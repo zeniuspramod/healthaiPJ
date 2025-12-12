@@ -1,0 +1,188 @@
+'use client'
+
+import type React from 'react'
+import { useSession, signOut } from 'next-auth/react'
+import {
+  Button,
+  Avatar,
+  AvatarFallback,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+  Toaster,
+} from "@/components/ui"
+import {
+  Activity,
+  BarChart3,
+  Users,
+  CreditCard,
+  Shield,
+  FileText,
+  LogOut,
+  Menu,
+  X,
+  Package,
+  Stethoscope,
+  Network,
+  Settings,
+  Database,
+} from 'lucide-react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { cn } from "@/lib/utils"
+import { useState } from 'react'
+
+interface SuperAdminLayoutProps {
+  children: React.ReactNode
+}
+
+function getInitials(name: string): string {
+  const parts = name.split(' ')
+  if (parts.length >= 2) {
+    return `${parts[0][0]}${parts[1][0]}`.toUpperCase()
+  }
+  return name.substring(0, 2).toUpperCase()
+}
+
+export function SuperAdminLayout({ children }: SuperAdminLayoutProps) {
+  const { data: session } = useSession()
+  const pathname = usePathname()
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+
+  const navigation = [
+    { name: 'Dashboard', href: '/dashboard', icon: BarChart3 },
+    { name: 'Tenants', href: '/tenants', icon: Users },
+    { name: 'Tenant Hierarchy', href: '/tenant-hierarchy', icon: Network },
+    { name: 'DB Management', href: '/db-management', icon: Database },
+    { name: 'Specialties', href: '/specialties', icon: Stethoscope },
+    { name: 'Subscriptions', href: '/subscriptions', icon: CreditCard },
+    { name: 'Licenses', href: '/licenses', icon: Shield },
+    { name: 'Integrations', href: '/integrations', icon: Package },
+    { name: 'Analytics', href: '/analytics', icon: Activity },
+    { name: 'Audit Logs', href: '/audit-logs', icon: FileText },
+    { name: 'Settings', href: '/settings', icon: Settings },
+  ]
+
+  if (!session?.user) {
+    return null
+  }
+
+  return (
+    <div className="min-h-screen bg-[#F8FAFB]">
+      {/* Header */}
+      <header className="bg-white border-b border-[#E2E8F0] sticky top-0 z-50">
+        <div className="flex items-center justify-between px-4 py-3 lg:px-6">
+          <div className="flex items-center gap-4">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="lg:hidden"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            >
+              {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </Button>
+
+            <Link href="/dashboard" className="flex items-center gap-2">
+              <div className="bg-secondary p-2 rounded-lg">
+                <Shield className="h-5 w-5 text-white" />
+              </div>
+              <div className="hidden sm:block">
+                <h1 className="text-lg font-bold text-[#1E3A5F]">Super Admin Portal</h1>
+                <p className="text-xs text-muted-foreground">Zenius HealthAI Platform</p>
+              </div>
+            </Link>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" className="flex items-center gap-2">
+                  <Avatar className="h-8 w-8 bg-secondary">
+                    <AvatarFallback className="bg-secondary text-white text-sm">
+                      {getInitials(session.user.name || 'SA')}
+                    </AvatarFallback>
+                  </Avatar>
+                  <div className="hidden md:block text-left">
+                    <p className="text-sm font-medium">{session.user.name}</p>
+                    <p className="text-xs text-muted-foreground">Super Admin</p>
+                  </div>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={() => signOut({ callbackUrl: '/login' })}>
+                  <LogOut className="mr-2 h-4 w-4" />
+                  <span>Log out</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        </div>
+
+        {/* Mobile Sidebar */}
+        {isMobileMenuOpen && (
+          <div className="lg:hidden fixed inset-0 z-40 bg-black/50" onClick={() => setIsMobileMenuOpen(false)}>
+            <aside className="w-64 bg-white h-full overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+              <nav className="p-4 space-y-2">
+                {navigation.map((item) => {
+                  const isActive = pathname === item.href
+                  return (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className={cn(
+                        'flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors',
+                        isActive
+                          ? 'bg-secondary text-white'
+                          : 'text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#1E3A5F]'
+                      )}
+                    >
+                      <item.icon className="h-5 w-5" />
+                      {item.name}
+                    </Link>
+                  )
+                })}
+              </nav>
+            </aside>
+          </div>
+        )}
+      </header>
+
+      <div className="flex">
+        {/* Sidebar - Desktop */}
+        <aside className="hidden lg:block bg-white border-r border-[#E2E8F0] w-64 min-h-[calc(100vh-57px)]">
+          <nav className="p-4 space-y-2">
+            {navigation.map((item) => {
+              const isActive = pathname === item.href
+              return (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  className={cn(
+                    'flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors',
+                    isActive
+                      ? 'bg-secondary text-white'
+                      : 'text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#1E3A5F]'
+                  )}
+                >
+                  <item.icon className="h-5 w-5" />
+                  {item.name}
+                </Link>
+              )
+            })}
+          </nav>
+        </aside>
+
+        {/* Main Content */}
+        <main className="flex-1 p-4 lg:p-6">{children}</main>
+      </div>
+      <Toaster />
+    </div>
+  )
+}
+

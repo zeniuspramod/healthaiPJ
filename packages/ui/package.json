@@ -1,0 +1,17 @@
+{
+    "name": "@healthai/ui",
+    "version": "0.0.0",
+    "main": "./index.tsx",
+    "types": "./index.tsx",
+    "dependencies": {
+        "react": "^18.2.0",
+        "react-dom": "^18.2.0",
+        "tailwind-merge": "^2.0.0",
+        "clsx": "^2.0.0",
+        "class-variance-authority": "^0.7.0"
+    },
+    "devDependencies": {
+        "typescript": "^5.0.0",
+        "@healthai/tsconfig": "*"
+    }
+}

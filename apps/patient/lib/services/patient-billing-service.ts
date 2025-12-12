@@ -1,0 +1,431 @@
+import { dbConnectionManager } from '@/lib/services/database-connection-manager'
+import { Invoice, Payment, InvoiceStatus, PaymentStatus } from '@/lib/types'
+
+// ============================================
+// TYPE DEFINITIONS
+// ============================================
+
+export interface BillingSummary {
+  totalOutstanding: number
+  totalPaid: number
+  overdueAmount: number
+  recentPayments: Payment[]
+  upcomingDues: Invoice[]
+}
+
+export interface PaymentHistory {
+  payments: Payment[]
+  totalPaid: number
+  lastPaymentDate?: Date
+}
+
+// ============================================
+// PATIENT BILLING SERVICE
+// ============================================
+
+export class PatientBillingService {
+  /**
+   * Get billing summary for a patient
+   * CRITICAL: ALL queries include patientId filter for patient-level isolation
+   */
+  static async getBillingSummary(patientId: string, tenantId: string): Promise<BillingSummary> {
+    try {
+      // Get database connection for this tenant
+      const connection = await dbConnectionManager.getConnection(tenantId)
+      const prisma = connection.client
+
+      // Get all invoices for this patient
+      const invoices = await prisma.invoice.findMany({
+        where: {
+          tenantId, // REQUIRED: Tenant isolation
+          patientId, // REQUIRED: Patient isolation
+        },
+        include: {
+          items: true,
+        },
+        orderBy: {
+          invoiceDate: 'desc',
+        },
+      })
+
+      // Get all payments for this patient
+      const payments = await prisma.payment.findMany({
+        where: {
+          tenantId, // REQUIRED: Tenant isolation
+          patientId, // REQUIRED: Patient isolation
+        },
+        orderBy: {
+          paymentDate: 'desc',
+        },
+        take: 5, // Get last 5 payments for summary
+      })
+
+      // Calculate totals
+      const totalOutstanding = invoices
+        .filter(invoice => invoice.status !== 'paid' && invoice.status !== 'cancelled')
+        .reduce((sum, invoice) => sum + invoice.amountDue, 0)
+
+      const totalPaid = invoices
+        .reduce((sum, invoice) => sum + invoice.amountPaid, 0)
+
+      const overdueAmount = invoices
+        .filter(invoice => 
+          invoice.status === 'overdue' || 
+          (invoice.dueDate < new Date() && invoice.amountDue > 0)
+        )
+        .reduce((sum, invoice) => sum + invoice.amountDue, 0)
+
+      // Get upcoming dues (next 30 days)
+      const thirtyDaysFromNow = new Date()
+      thirtyDaysFromNow.setDate(thirtyDaysFromNow.getDate() + 30)
+
+      const upcomingDues = invoices
+        .filter(invoice => 
+          invoice.amountDue > 0 && 
+          invoice.dueDate <= thirtyDaysFromNow &&
+          invoice.dueDate >= new Date() &&
+          invoice.status !== 'paid' &&
+          invoice.status !== 'cancelled'
+        )
+        .slice(0, 5) // Limit to 5 upcoming dues
+
+      return {
+        totalOutstanding,
+        totalPaid,
+        overdueAmount,
+        recentPayments: payments,
+        upcomingDues,
+      }
+    } catch (error) {
+      console.error(`Failed to get billing summary for patient ${patientId}:`, error)
+      throw new Error('Failed to retrieve billing summary')
+    }
+  }
+
+  /**
+   * Get all invoices for a patient
+   * CRITICAL: ALL queries include patientId filter for patient-level isolation
+   */
+  static async getPatientInvoices(
+    patientId: string, 
+    tenantId: string,
+    options: {
+      status?: InvoiceStatus
+      limit?: number
+      offset?: number
+    } = {}
+  ): Promise<Invoice[]> {
+    try {
+      const connection = await dbConnectionManager.getConnection(tenantId)
+      const prisma = connection.client
+
+      const whereClause: any = {
+        tenantId, // REQUIRED: Tenant isolation
+        patientId, // REQUIRED: Patient isolation
+      }
+
+      if (options.status) {
+        whereClause.status = options.status
+      }
+
+      const invoices = await prisma.invoice.findMany({
+        where: whereClause,
+        include: {
+          items: true,
+        },
+        orderBy: {
+          invoiceDate: 'desc',
+        },
+        take: options.limit || 50,
+        skip: options.offset || 0,
+      })
+
+      return invoices
+    } catch (error) {
+      console.error(`Failed to get invoices for patient ${patientId}:`, error)
+      throw new Error('Failed to retrieve invoices')
+    }
+  }
+
+  /**
+   * Get a specific invoice by ID
+   * CRITICAL: ALL queries include patientId filter for patient-level isolation
+   */
+  static async getInvoiceById(
+    invoiceId: string, 
+    patientId: string, 
+    tenantId: string
+  ): Promise<Invoice | null> {
+    try {
+      const connection = await dbConnectionManager.getConnection(tenantId)
+      const prisma = connection.client
+
+      const invoice = await prisma.invoice.findFirst({
+        where: {
+          id: invoiceId,
+          tenantId, // REQUIRED: Tenant isolation
+          patientId, // REQUIRED: Patient isolation
+        },
+        include: {
+          items: true,
+        },
+      })
+
+      return invoice
+    } catch (error) {
+      console.error(`Failed to get invoice ${invoiceId} for patient ${patientId}:`, error)
+      throw new Error('Failed to retrieve invoice')
+    }
+  }
+
+  /**
+   * Get payment history for a patient
+   * CRITICAL: ALL queries include patientId filter for patient-level isolation
+   */
+  static async getPaymentHistory(
+    patientId: string, 
+    tenantId: string,
+    options: {
+      limit?: number
+      offset?: number
+    } = {}
+  ): Promise<PaymentHistory> {
+    try {
+      const connection = await dbConnectionManager.getConnection(tenantId)
+      const prisma = connection.client
+
+      const payments = await prisma.payment.findMany({
+        where: {
+          tenantId, // REQUIRED: Tenant isolation
+          patientId, // REQUIRED: Patient isolation
+          status: 'completed', // Only show completed payments
+        },
+        orderBy: {
+          paymentDate: 'desc',
+        },
+        take: options.limit || 50,
+        skip: options.offset || 0,
+      })
+
+      const totalPaid = payments.reduce((sum, payment) => sum + payment.amount, 0)
+      const lastPaymentDate = payments.length > 0 ? payments[0].paymentDate : undefined
+
+      return {
+        payments,
+        totalPaid,
+        lastPaymentDate,
+      }
+    } catch (error) {
+      console.error(`Failed to get payment history for patient ${patientId}:`, error)
+      throw new Error('Failed to retrieve payment history')
+    }
+  }
+
+  /**
+   * Get outstanding invoices for a patient
+   * CRITICAL: ALL queries include patientId filter for patient-level isolation
+   */
+  static async getOutstandingInvoices(patientId: string, tenantId: string): Promise<Invoice[]> {
+    try {
+      const connection = await dbConnectionManager.getConnection(tenantId)
+      const prisma = connection.client
+
+      const invoices = await prisma.invoice.findMany({
+        where: {
+          tenantId, // REQUIRED: Tenant isolation
+          patientId, // REQUIRED: Patient isolation
+          amountDue: {
+            gt: 0, // Greater than 0
+          },
+          status: {
+            notIn: ['paid', 'cancelled'],
+          },
+        },
+        include: {
+          items: true,
+        },
+        orderBy: {
+          dueDate: 'asc', // Oldest due date first
+        },
+      })
+
+      return invoices
+    } catch (error) {
+      console.error(`Failed to get outstanding invoices for patient ${patientId}:`, error)
+      throw new Error('Failed to retrieve outstanding invoices')
+    }
+  }
+
+  /**
+   * Get overdue invoices for a patient
+   * CRITICAL: ALL queries include patientId filter for patient-level isolation
+   */
+  static async getOverdueInvoices(patientId: string, tenantId: string): Promise<Invoice[]> {
+    try {
+      const connection = await dbConnectionManager.getConnection(tenantId)
+      const prisma = connection.client
+
+      const today = new Date()
+
+      const invoices = await prisma.invoice.findMany({
+        where: {
+          tenantId, // REQUIRED: Tenant isolation
+          patientId, // REQUIRED: Patient isolation
+          dueDate: {
+            lt: today, // Less than today (overdue)
+          },
+          amountDue: {
+            gt: 0, // Greater than 0
+          },
+          status: {
+            notIn: ['paid', 'cancelled'],
+          },
+        },
+        include: {
+          items: true,
+        },
+        orderBy: {
+          dueDate: 'asc', // Oldest due date first
+        },
+      })
+
+      return invoices
+    } catch (error) {
+      console.error(`Failed to get overdue invoices for patient ${patientId}:`, error)
+      throw new Error('Failed to retrieve overdue invoices')
+    }
+  }
+
+  /**
+   * Get payments for a specific invoice
+   * CRITICAL: ALL queries include patientId filter for patient-level isolation
+   */
+  static async getInvoicePayments(
+    invoiceId: string, 
+    patientId: string, 
+    tenantId: string
+  ): Promise<Payment[]> {
+    try {
+      const connection = await dbConnectionManager.getConnection(tenantId)
+      const prisma = connection.client
+
+      const payments = await prisma.payment.findMany({
+        where: {
+          invoiceId,
+          tenantId, // REQUIRED: Tenant isolation
+          patientId, // REQUIRED: Patient isolation
+        },
+        orderBy: {
+          paymentDate: 'desc',
+        },
+      })
+
+      return payments
+    } catch (error) {
+      console.error(`Failed to get payments for invoice ${invoiceId}:`, error)
+      throw new Error('Failed to retrieve invoice payments')
+    }
+  }
+
+  /**
+   * Format currency amount for display
+   */
+  static formatCurrency(amount: number): string {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+    }).format(amount)
+  }
+
+  /**
+   * Get invoice status display text
+   */
+  static getInvoiceStatusDisplay(status: InvoiceStatus): string {
+    const statusMap: Record<InvoiceStatus, string> = {
+      draft: 'Draft',
+      pending: 'Pending',
+      paid: 'Paid',
+      'partially-paid': 'Partially Paid',
+      overdue: 'Overdue',
+      cancelled: 'Cancelled',
+    }
+    return statusMap[status] || status
+  }
+
+  /**
+   * Get payment method display text
+   */
+  static getPaymentMethodDisplay(method: string): string {
+    const methodMap: Record<string, string> = {
+      cash: 'Cash',
+      card: 'Credit/Debit Card',
+      insurance: 'Insurance',
+      'bank-transfer': 'Bank Transfer',
+      check: 'Check',
+    }
+    return methodMap[method] || method
+  }
+
+  /**
+   * Check if invoice is overdue
+   */
+  static isInvoiceOverdue(invoice: Invoice): boolean {
+    return invoice.dueDate < new Date() && invoice.amountDue > 0 && invoice.status !== 'paid'
+  }
+
+  /**
+   * Get days until due (negative if overdue)
+   */
+  static getDaysUntilDue(dueDate: Date): number {
+    const today = new Date()
+    const diffTime = dueDate.getTime() - today.getTime()
+    return Math.ceil(diffTime / (1000 * 60 * 60 * 24))
+  }
+}
+
+// ============================================
+// CONVENIENCE FUNCTIONS
+// ============================================
+
+/**
+ * Get billing summary for a patient (convenience function)
+ */
+export async function getBillingSummary(patientId: string, tenantId: string): Promise<BillingSummary> {
+  return PatientBillingService.getBillingSummary(patientId, tenantId)
+}
+
+/**
+ * Get patient invoices (convenience function)
+ */
+export async function getPatientInvoices(
+  patientId: string, 
+  tenantId: string,
+  options?: {
+    status?: InvoiceStatus
+    limit?: number
+    offset?: number
+  }
+): Promise<Invoice[]> {
+  return PatientBillingService.getPatientInvoices(patientId, tenantId, options)
+}
+
+/**
+ * Get payment history (convenience function)
+ */
+export async function getPaymentHistory(
+  patientId: string, 
+  tenantId: string,
+  options?: {
+    limit?: number
+    offset?: number
+  }
+): Promise<PaymentHistory> {
+  return PatientBillingService.getPaymentHistory(patientId, tenantId, options)
+}
+
+/**
+ * Format currency (convenience function)
+ */
+export function formatCurrency(amount: number): string {
+  return PatientBillingService.formatCurrency(amount)
+}

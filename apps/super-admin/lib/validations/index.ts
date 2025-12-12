@@ -1,0 +1,13 @@
+// Export all validation schemas
+export * from './patient'
+export * from './appointment'
+export * from './staff'
+export * from './admission'
+export * from './surgery'
+export * from './triage'
+export * from './referral'
+export * from './attendance'
+export * from './certification'
+export * from './department'
+export * from './leave-request'
+export * from './operation-theater'

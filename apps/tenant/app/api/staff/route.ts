@@ -1,0 +1,227 @@
+import { NextRequest } from 'next/server'
+import prisma from '@/lib/db'
+import { successResponse, errorResponse, handleApiError, getPaginationParams, getPaginationMeta } from '@/lib/api-utils'
+import { createStaffSchema, staffQuerySchema } from '@/lib/validations/staff'
+import { auth } from '@/auth'
+import bcrypt from 'bcryptjs'
+
+/**
+ * GET /api/staff
+ * List all staff members with pagination and filtering
+ */
+export async function GET(request: NextRequest) {
+    try {
+        const session = await auth()
+        if (!session?.user) {
+            return errorResponse('Unauthorized', 401, 'UNAUTHORIZED')
+        }
+
+        const { searchParams } = new URL(request.url)
+        const { page, limit } = getPaginationParams(searchParams)
+        const search = searchParams.get('search') || ''
+        const department = searchParams.get('department') || undefined
+        const role = searchParams.get('role') || undefined
+        const employmentType = searchParams.get('employmentType') || undefined
+        const isActive = searchParams.get('isActive')
+
+        // Build where clause for staff members
+        const staffWhere: any = {
+            tenantId: session.user.tenantId,
+        }
+
+        if (department) {
+            staffWhere.department = department
+        }
+
+        if (employmentType) {
+            staffWhere.employmentType = employmentType
+        }
+
+        // Build where clause for user
+        const userWhere: any = {}
+
+        if (search) {
+            userWhere.OR = [
+                { firstName: { contains: search, mode: 'insensitive' } },
+                { lastName: { contains: search, mode: 'insensitive' } },
+                { email: { contains: search, mode: 'insensitive' } },
+            ]
+        }
+
+        if (role) {
+            userWhere.role = role
+        }
+
+        if (isActive !== null && isActive !== undefined) {
+            userWhere.isActive = isActive === 'true'
+        }
+
+        // Get total count
+        const total = await prisma.staffMember.count({
+            where: {
+                ...staffWhere,
+                ...(Object.keys(userWhere).length > 0 && {
+                    userId: {
+                        in: (await prisma.user.findMany({
+                            where: userWhere,
+                            select: { id: true }
+                        })).map(u => u.id)
+                    }
+                })
+            }
+        })
+
+        // Get staff members with user data
+        const staffMembers = await prisma.staffMember.findMany({
+            where: {
+                ...staffWhere,
+                ...(Object.keys(userWhere).length > 0 && {
+                    userId: {
+                        in: (await prisma.user.findMany({
+                            where: userWhere,
+                            select: { id: true }
+                        })).map(u => u.id)
+                    }
+                })
+            },
+            skip: (page - 1) * limit,
+            take: limit,
+            orderBy: { createdAt: 'desc' },
+            include: {
+                certifications: {
+                    where: { status: 'active' },
+                    orderBy: { expiryDate: 'asc' }
+                }
+            }
+        })
+
+        // Fetch user data separately
+        const userIds = staffMembers.map(s => s.userId)
+        const users = await prisma.user.findMany({
+            where: { id: { in: userIds } },
+            select: {
+                id: true,
+                email: true,
+                firstName: true,
+                lastName: true,
+                role: true,
+                phone: true,
+                avatar: true,
+                isActive: true,
+            }
+        })
+
+        // Combine staff and user data
+        const staffWithUsers = staffMembers.map(staff => {
+            const user = users.find(u => u.id === staff.userId)
+            return {
+                ...staff,
+                user,
+            }
+        })
+
+        return successResponse(staffWithUsers, getPaginationMeta(total, page, limit))
+    } catch (error) {
+        return handleApiError(error)
+    }
+}
+
+/**
+ * POST /api/staff
+ * Create a new staff member (creates both User and StaffMember)
+ */
+export async function POST(request: NextRequest) {
+    try {
+        const session = await auth()
+        if (!session?.user) {
+            return errorResponse('Unauthorized', 401, 'UNAUTHORIZED')
+        }
+
+        // Only admins can create staff
+        if (session.user.role !== 'admin') {
+            return errorResponse('Forbidden: Only admins can create staff members', 403, 'FORBIDDEN')
+        }
+
+        const body = await request.json()
+        const validatedData = createStaffSchema.parse(body)
+
+        // Check if email already exists
+        const existingUser = await prisma.user.findUnique({
+            where: { email: validatedData.email }
+        })
+
+        if (existingUser) {
+            return errorResponse('Email already exists', 400, 'EMAIL_EXISTS')
+        }
+
+        // Hash password
+        const hashedPassword = await bcrypt.hash(validatedData.password, 10)
+
+        // Generate employee ID
+        const lastStaff = await prisma.staffMember.findFirst({
+            where: { tenantId: session.user.tenantId },
+            orderBy: { createdAt: 'desc' },
+        })
+
+        const empNumber = lastStaff
+            ? parseInt(lastStaff.employeeId.replace('EMP', '')) + 1
+            : 1
+        const employeeId = `EMP${empNumber.toString().padStart(6, '0')}`
+
+        // Create user and staff member in a transaction
+        const result = await prisma.$transaction(async (tx) => {
+            // Create user
+            const user = await tx.user.create({
+                data: {
+                    tenantId: session.user.tenantId,
+                    email: validatedData.email,
+                    password: hashedPassword,
+                    firstName: validatedData.firstName,
+                    lastName: validatedData.lastName,
+                    role: validatedData.role,
+                    phone: validatedData.phone,
+                    avatar: validatedData.avatar,
+                    isActive: true,
+                }
+            })
+
+            // Create staff member
+            const staffMember = await tx.staffMember.create({
+                data: {
+                    tenantId: session.user.tenantId,
+                    userId: user.id,
+                    employeeId,
+                    department: validatedData.department,
+                    position: validatedData.position,
+                    specialization: validatedData.specialization,
+                    licenseNumber: validatedData.licenseNumber,
+                    licenseExpiry: validatedData.licenseExpiry ? new Date(validatedData.licenseExpiry) : null,
+                    qualifications: validatedData.qualifications,
+                    experience: validatedData.experience,
+                    joinDate: new Date(validatedData.joinDate),
+                    employmentType: validatedData.employmentType,
+                    salary: validatedData.salary,
+                    emergencyContactName: validatedData.emergencyContactName,
+                    emergencyContactRelationship: validatedData.emergencyContactRelationship,
+                    emergencyContactPhone: validatedData.emergencyContactPhone,
+                    address: validatedData.address,
+                    dateOfBirth: new Date(validatedData.dateOfBirth),
+                    bloodType: validatedData.bloodType,
+                    skills: validatedData.skills,
+                    languages: validatedData.languages,
+                }
+            })
+
+            return { user, staffMember }
+        })
+
+        // Return combined data (excluding password)
+        const { password, ...userWithoutPassword } = result.user
+        return successResponse({
+            ...result.staffMember,
+            user: userWithoutPassword,
+        }, undefined)
+    } catch (error) {
+        return handleApiError(error)
+    }
+}

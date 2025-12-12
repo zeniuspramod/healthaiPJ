@@ -1,0 +1,189 @@
+import { NextRequest } from 'next/server'
+import { getDbClient } from '@/lib/db-client'
+import { successResponse, errorResponse, handleApiError } from '@/lib/api-utils'
+import { auth } from '@/auth'
+import { LicenseValidationService } from '@/lib/services/license-validation-service'
+import { IntegrationConfigService } from '@/lib/services/integration-config-service'
+
+/**
+ * GET /api/dashboard/stats
+ * Get dashboard statistics
+ */
+export async function GET(request: NextRequest) {
+    try {
+        const session = await auth()
+        if (!session?.user) {
+            return errorResponse('Unauthorized', 401, 'UNAUTHORIZED')
+        }
+
+        const tenantId = session.user.tenantId
+        const prisma = await getDbClient()
+        
+        // Verify tenant isolation is enforced
+        // All queries below include tenantId filter for data isolation
+
+        // Get total patients count
+        const totalPatients = await prisma.patient.count({
+            where: { tenantId },
+        })
+
+        // Get today's date range
+        const today = new Date()
+        today.setHours(0, 0, 0, 0)
+        const tomorrow = new Date(today)
+        tomorrow.setDate(tomorrow.getDate() + 1)
+
+        // Get today's appointments
+        const todayAppointments = await prisma.appointment.findMany({
+            where: {
+                tenantId,
+                appointmentDate: {
+                    gte: today,
+                    lt: tomorrow,
+                },
+            },
+            include: {
+                patient: true,
+            },
+        })
+
+        // Count appointments by status
+        const completedToday = todayAppointments.filter(apt => apt.status === 'completed').length
+        const noShowsToday = todayAppointments.filter(apt => apt.status === 'no-show').length
+        const pendingConfirmations = todayAppointments.filter(apt => apt.status === 'scheduled').length
+
+        // Get active triage queue
+        const activeTriageCount = await prisma.triageAssessment.count({
+            where: {
+                patient: {
+                    tenantId,
+                },
+                status: {
+                    in: ['waiting', 'in-progress'],
+                },
+            },
+        })
+
+        // Get recent activity (last 10 appointments with status changes)
+        const recentAppointments = await prisma.appointment.findMany({
+            where: { tenantId },
+            include: {
+                patient: true,
+            },
+            orderBy: { updatedAt: 'desc' },
+            take: 10,
+        })
+
+        const recentActivity = recentAppointments.map(apt => ({
+            patient: `${apt.patient.firstName} ${apt.patient.lastName}`,
+            action: getActivityAction(apt.status, apt.type),
+            time: getRelativeTime(apt.updatedAt),
+            type: apt.status,
+        }))
+
+        // Calculate average wait time for triage (in minutes)
+        const triageAssessments = await prisma.triageAssessment.findMany({
+            where: {
+                patient: {
+                    tenantId,
+                },
+                status: 'completed',
+                createdAt: {
+                    gte: today,
+                },
+            },
+            select: {
+                createdAt: true,
+                updatedAt: true,
+            },
+        })
+
+        const avgWaitTime = triageAssessments.length > 0
+            ? Math.round(
+                triageAssessments.reduce((sum, assessment) => {
+                    const waitTime = (assessment.updatedAt.getTime() - assessment.createdAt.getTime()) / (1000 * 60)
+                    return sum + waitTime
+                }, 0) / triageAssessments.length
+            )
+            : 0
+
+        // Get user count for seat tracking
+        const userCount = await prisma.user.count({
+            where: { tenantId, isActive: true },
+        })
+
+        // Get active licenses from Super Admin API
+        const licenseResult = await LicenseValidationService.getActiveLicensesWithMetadata(tenantId)
+        const activeLicenses = licenseResult.licenses
+
+        // Get tenant configuration for user limits
+        const { TenantConfigService } = await import('@/lib/services/tenant-config-service')
+        const tenantConfig = await TenantConfigService.getConfig(tenantId)
+        
+        // Default user limits if not configured
+        const maxUsers = tenantConfig?.settings?.maxUsers || 10
+
+        return successResponse({
+            stats: {
+                totalPatients,
+                todayAppointments: todayAppointments.length,
+                completedToday,
+                activeTriageQueue: activeTriageCount,
+                avgWaitTime,
+            },
+            alerts: {
+                noShows: noShowsToday,
+                pendingConfirmations,
+            },
+            recentActivity,
+            licensing: {
+                activeLicenses: activeLicenses.map((license) => ({
+                    key: license.key,
+                    name: license.name,
+                    category: license.category,
+                    hasQuantity: license.hasQuantity,
+                    quantity: license.quantity,
+                    isActive: license.isActive,
+                })),
+                userSeats: {
+                    used: userCount,
+                    total: maxUsers,
+                },
+                subscription: null, // Subscription info now comes from Super Admin API
+                cacheStatus: {
+                    isStale: licenseResult.isStale,
+                    cacheAge: licenseResult.cacheAge,
+                    lastSync: licenseResult.lastSync,
+                },
+            },
+        })
+    } catch (error) {
+        return handleApiError(error)
+    }
+}
+
+function getActivityAction(status: string, type: string): string {
+    const actions: Record<string, string> = {
+        'checked-in': 'Checked in for appointment',
+        'completed': `${type === 'telehealth' ? 'Telehealth session' : 'Appointment'} completed`,
+        'scheduled': 'Appointment scheduled',
+        'confirmed': 'Appointment confirmed',
+        'cancelled': 'Appointment cancelled',
+        'no-show': 'Marked as no-show',
+    }
+    return actions[status] || 'Status updated'
+}
+
+function getRelativeTime(date: Date): string {
+    const now = new Date()
+    const diffInMinutes = Math.floor((now.getTime() - date.getTime()) / (1000 * 60))
+
+    if (diffInMinutes < 1) return 'Just now'
+    if (diffInMinutes < 60) return `${diffInMinutes} minute${diffInMinutes > 1 ? 's' : ''} ago`
+
+    const diffInHours = Math.floor(diffInMinutes / 60)
+    if (diffInHours < 24) return `${diffInHours} hour${diffInHours > 1 ? 's' : ''} ago`
+
+    const diffInDays = Math.floor(diffInHours / 24)
+    return `${diffInDays} day${diffInDays > 1 ? 's' : ''} ago`
+}

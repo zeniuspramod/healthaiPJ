@@ -1,0 +1,168 @@
+import { NextRequest } from 'next/server'
+import { getDbClient } from '@/lib/db-client'
+import { successResponse, errorResponse, handleApiError, getPaginationParams, getPaginationMeta } from '@/lib/api-utils'
+import { createAppointmentSchema } from '@/lib/validations/appointment'
+import { auth } from '@/auth'
+import { checkAppointmentConflict } from '@/lib/services/appointment-conflict-service'
+
+/**
+ * GET /api/appointments
+ * List all appointments with pagination and filtering
+ */
+export async function GET(request: NextRequest) {
+    try {
+        const session = await auth()
+        if (!session?.user) {
+            return errorResponse('Unauthorized', 401, 'UNAUTHORIZED')
+        }
+
+        const tenantId = session.user.tenantId
+        const prisma = await getDbClient()
+        
+        // Verify tenant isolation is enforced
+        // All queries below include tenantId filter for data isolation
+
+        const { searchParams } = new URL(request.url)
+        const { page, limit } = getPaginationParams(searchParams)
+
+        const status = searchParams.get('status')
+        const type = searchParams.get('type')
+        const startDate = searchParams.get('startDate')
+        const endDate = searchParams.get('endDate')
+        const patientId = searchParams.get('patientId')
+        const doctorId = searchParams.get('doctorId')
+
+        // Build where clause
+        const where: any = {
+            tenantId,
+        }
+
+        if (status) where.status = status
+        if (type) where.type = type
+        if (patientId) where.patientId = patientId
+        if (doctorId) where.doctorId = doctorId
+
+        if (startDate || endDate) {
+            where.appointmentDate = {}
+            if (startDate) where.appointmentDate.gte = new Date(startDate)
+            if (endDate) where.appointmentDate.lte = new Date(endDate)
+        }
+
+        // Get total count
+        const total = await prisma.appointment.count({ where })
+
+        // Get appointments
+        const appointments = await prisma.appointment.findMany({
+            where,
+            skip: (page - 1) * limit,
+            take: limit,
+            orderBy: { appointmentDate: 'asc' },
+            include: {
+                patient: true,
+                doctor: true,
+            },
+        })
+
+        return successResponse(appointments, getPaginationMeta(total, page, limit))
+    } catch (error) {
+        return handleApiError(error)
+    }
+}
+
+/**
+ * POST /api/appointments
+ * Create a new appointment
+ */
+export async function POST(request: NextRequest) {
+    try {
+        const session = await auth()
+        if (!session?.user) {
+            return errorResponse('Unauthorized', 401, 'UNAUTHORIZED')
+        }
+
+        const tenantId = session.user.tenantId
+        const prisma = await getDbClient()
+        
+        // Verify tenant isolation is enforced
+        // All queries below include tenantId filter for data isolation
+
+        const body = await request.json()
+        const validatedData = createAppointmentSchema.parse(body)
+
+        // Check for appointment conflicts using the conflict detection service
+        const conflictCheck = await checkAppointmentConflict({
+            tenantId,
+            doctorId: validatedData.doctorId,
+            appointmentDate: new Date(validatedData.appointmentDate),
+            duration: validatedData.duration || 30,
+        })
+
+        if (conflictCheck.hasConflict) {
+            return errorResponse(
+                conflictCheck.message || 'Doctor is not available at this time',
+                409,
+                'APPOINTMENT_CONFLICT',
+                {
+                    conflictingAppointments: conflictCheck.conflictingAppointments,
+                }
+            )
+        }
+
+        const appointment = await prisma.appointment.create({
+            data: {
+                ...validatedData,
+                tenantId,
+                appointmentDate: new Date(validatedData.appointmentDate),
+                status: 'scheduled',
+            },
+            include: {
+                patient: true,
+                doctor: true,
+            },
+        })
+
+        console.log('✅ Appointment created:', appointment.id, 'Type:', appointment.type)
+
+        // Send appointment confirmation email for ALL appointments
+        try {
+            console.log('📧 Sending appointment confirmation email...')
+            const { sendAppointmentConfirmation } = await import('@/lib/services/appointment-notification-service')
+            await sendAppointmentConfirmation(appointment.id, tenantId)
+            console.log('✅ Appointment confirmation email sent')
+        } catch (emailError: any) {
+            console.error('❌ Error sending appointment confirmation:', emailError.message)
+            // Don't fail appointment creation if email fails
+        }
+
+        // If telehealth appointment, create session and send invitation
+        if (validatedData.type === 'telehealth') {
+            console.log('📹 Creating telehealth session for appointment:', appointment.id)
+            try {
+                const { createTelehealthSession, sendTelehealthInvitation } = await import('@/lib/services/telehealth-service')
+
+                // Create telehealth session with Daily.co
+                console.log('📹 Step 1: Creating Daily.co room...')
+                const telehealthSession = await createTelehealthSession(appointment.id, tenantId)
+                console.log('✅ Daily.co room created:', telehealthSession.roomUrl)
+
+                // Send email invitation to patient
+                console.log('📧 Step 2: Sending telehealth invitation email...')
+                const emailResult = await sendTelehealthInvitation(appointment.id, tenantId)
+                console.log('✅ Telehealth invitation email sent:', emailResult)
+            } catch (telehealthError: any) {
+                console.error('❌ Error setting up telehealth session:', telehealthError)
+                console.error('❌ Error details:', {
+                    message: telehealthError.message,
+                    stack: telehealthError.stack,
+                    cause: telehealthError.cause
+                })
+                // Don't fail the appointment creation, but log the error
+                // The session can be created manually later if needed
+            }
+        }
+
+        return successResponse(appointment)
+    } catch (error) {
+        return handleApiError(error)
+    }
+}

@@ -1,0 +1,63 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  /* HealthAI Color Scheme */
+  --primary: #1E3A5F;
+  --secondary: #FF6B35;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --error: #EF4444;
+  --background: #ffffff;
+  --foreground: #1E3A5F;
+  --muted: #6B7280;
+  --border: #E5E7EB;
+  --input: #F3F4F6;
+  --ring: #1E3A5F;
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Base layer styles */
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* CRITICAL FIX: Ensure Radix UI portals render above all content */
+/* Radix UI portals are rendered as direct children of body */
+[data-radix-portal] {
+  z-index: 9999 !important;
+}
+
+/* Prevent parent containers from clipping dropdown content */
+/* Cards and containers should not create stacking contexts that interfere with portals */
+[data-slot="card"] {
+  isolation: auto !important;
+}
+
+
