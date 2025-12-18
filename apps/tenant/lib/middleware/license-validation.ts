@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server'
+import { NextResponse, NextRequest } from 'next/server'
 import { getTenantContext } from './tenant-isolation'
 import { LicenseService } from '../services/license-service'
 import prisma from '@/lib/db'
@@ -38,8 +38,8 @@ export function requireLicense(moduleKey: string) {
 /**
  * Higher-order function to protect routes with license requirement
  */
-export function withLicense(moduleKey: string, handler: (request: Request, context?: any) => Promise<Response>) {
-    return async (request: Request, routeContext?: any) => {
+export function withLicense(moduleKey: string, handler: (request: NextRequest, context?: any) => Promise<Response>) {
+    return async (request: NextRequest, routeContext?: any) => {
         const licenseCheck = await requireLicense(moduleKey)(request, routeContext)
 
         if (licenseCheck) {

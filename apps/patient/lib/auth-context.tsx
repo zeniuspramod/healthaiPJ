@@ -8,6 +8,8 @@ interface AuthUser {
   id: string
   email: string
   name: string
+  firstName?: string
+  lastName?: string
   role: string
   tenantId: string
   patientId?: string // For patient users
@@ -16,7 +18,7 @@ interface AuthUser {
 interface AuthContextType {
   user: AuthUser | null
   isAuthenticated: boolean
-  login: (email: string, password: string) => Promise<boolean>
+  login: (email: string, password: string, tenantId?: string, subdomain?: string) => Promise<boolean>
   logout: () => void
   hasRole: (roles: UserRole[]) => boolean
   isLoading: boolean
@@ -49,9 +51,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const login = async (
-    email: string, 
-    password: string, 
-    tenantId?: string, 
+    email: string,
+    password: string,
+    tenantId?: string,
     subdomain?: string
   ): Promise<boolean> => {
     try {

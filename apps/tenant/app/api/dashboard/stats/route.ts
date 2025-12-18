@@ -18,7 +18,7 @@ export async function GET(request: NextRequest) {
 
         const tenantId = session.user.tenantId
         const prisma = await getDbClient()
-        
+
         // Verify tenant isolation is enforced
         // All queries below include tenantId filter for data isolation
 
@@ -119,9 +119,9 @@ export async function GET(request: NextRequest) {
         // Get tenant configuration for user limits
         const { TenantConfigService } = await import('@/lib/services/tenant-config-service')
         const tenantConfig = await TenantConfigService.getConfig(tenantId)
-        
+
         // Default user limits if not configured
-        const maxUsers = tenantConfig?.settings?.maxUsers || 10
+        const maxUsers = (tenantConfig as any)?.settings?.maxUsers || 10
 
         return successResponse({
             stats: {

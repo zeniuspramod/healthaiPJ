@@ -1,22 +1,24 @@
 "use client"
 
 import { useState } from "react"
-import { Button } from "@/components/ui"
 import {
+  Button,
   Dialog,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui"
-import { Input } from "@/components/ui"
-import { Label } from "@/components/ui"
-import { Textarea } from "@/components/ui"
-import { Calendar } from "@/components/ui"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui"
+  Input,
+  Label,
+  Textarea,
+  Calendar,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  useToast,
+} from "@healthai/ui"
 import { Loader2, AlertCircle, Calendar as CalendarIcon } from "lucide-react"
-import { useToast } from "@/components/ui"
 import { format } from "date-fns"
 import { cn } from "@/lib/utils"
 

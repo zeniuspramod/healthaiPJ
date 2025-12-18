@@ -196,7 +196,7 @@ export default function AdministrationPage() {
             </Card>
           </div>
 
-          <Tabs value={selectedTab} onValueChange={setSelectedTab} className="space-y-4">
+          <Tabs value={selectedTab} onValueChange={(val) => setSelectedTab(val)} className="space-y-4">
             <TabsList>
               <TabsTrigger value="overview">Overview</TabsTrigger>
               <TabsTrigger value="departments">Departments</TabsTrigger>

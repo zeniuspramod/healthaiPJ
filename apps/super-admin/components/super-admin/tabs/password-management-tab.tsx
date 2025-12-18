@@ -1,23 +1,30 @@
+
 'use client'
 
 import React, { useState } from 'react'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Progress } from '@/components/ui/progress'
-import { 
-  Shield, 
-  Eye, 
-  EyeOff, 
-  CheckCircle, 
-  XCircle, 
+import {
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Input,
+  Label,
+  Progress,
+  useToast,
+  Badge,
+} from "@healthai/ui"
+import {
+  Shield,
+  Eye,
+  EyeOff,
+  CheckCircle,
+  XCircle,
   AlertTriangle,
   Key,
   Lock
 } from 'lucide-react'
-import { useToast } from '@/components/ui/use-toast'
-import { Badge } from '@/components/ui/badge'
 
 interface PasswordStrength {
   score: number
@@ -118,7 +125,7 @@ export function PasswordManagementTab() {
 
     try {
       setLoading(true)
-      
+
       const response = await fetch('/api/settings/change-password', {
         method: 'POST',
         headers: {
@@ -136,7 +143,7 @@ export function PasswordManagementTab() {
           title: 'Success',
           description: 'Password changed successfully'
         })
-        
+
         // Clear form
         setCurrentPassword('')
         setNewPassword('')
@@ -282,7 +289,7 @@ export function PasswordManagementTab() {
                 )}
               </Button>
             </div>
-            
+
             {/* Password Strength Indicator */}
             {newPassword && (
               <div className="space-y-3">
@@ -293,12 +300,12 @@ export function PasswordManagementTab() {
                       {getStrengthLabel(passwordStrength.score)}
                     </Badge>
                   </div>
-                  <Progress 
-                    value={passwordStrength.score} 
+                  <Progress
+                    value={passwordStrength.score}
                     className="h-2"
                   />
                 </div>
-                
+
                 {/* Requirements Checklist */}
                 <div className="grid grid-cols-1 gap-2 text-sm">
                   <div className="flex items-center gap-2">
@@ -382,7 +389,7 @@ export function PasswordManagementTab() {
                 )}
               </Button>
             </div>
-            
+
             {/* Password Match Indicator */}
             {confirmPassword && (
               <div className="flex items-center gap-2 text-sm">

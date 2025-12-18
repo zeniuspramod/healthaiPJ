@@ -1,27 +1,25 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Button } from "@/components/ui"
-import { Input } from "@/components/ui"
-import { Label } from "@/components/ui"
-import { Switch } from "@/components/ui"
-import { Textarea } from "@/components/ui"
-import { useToast } from "@/components/ui"
 import {
+  Button,
+  Input,
+  Label,
+  Switch,
+  Textarea,
+  useToast,
   Dialog,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui"
-import {
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
-} from "@/components/ui"
-import { Badge } from "@/components/ui"
+  Badge,
+} from "@healthai/ui"
 import { Loader2, RefreshCw, Eye, EyeOff, Mail, Shield, AlertCircle, CheckCircle } from "lucide-react"
 
 interface TenantAdmin {
@@ -118,7 +116,7 @@ export function TenantAdminPasswordResetDialog({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ type: 'tenant_admin' })
       })
-      
+
       if (response.ok) {
         const data = await response.json()
         setGeneratedPassword(data.password)
@@ -140,7 +138,7 @@ export function TenantAdminPasswordResetDialog({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ password, type: 'tenant_admin' })
       })
-      
+
       if (response.ok) {
         const result = await response.json()
         setPasswordStrength(result)
@@ -154,7 +152,7 @@ export function TenantAdminPasswordResetDialog({
     if (!admin) return
 
     const password = activeTab === "generate" ? generatedPassword : customPassword
-    
+
     if (!password) {
       toast({
         title: "Error",
@@ -330,7 +328,7 @@ export function TenantAdminPasswordResetDialog({
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
                     <span className="text-sm font-medium">Password Strength:</span>
-                    <Badge 
+                    <Badge
                       variant={passwordStrength.isValid ? "default" : "destructive"}
                       className={passwordStrength.isValid ? "bg-green-100 text-green-800" : ""}
                     >

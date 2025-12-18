@@ -6,9 +6,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { 
-  Calendar, 
-  Clock, 
+import {
+  Calendar,
+  Clock,
   Plus,
   Filter,
   Search,
@@ -16,7 +16,10 @@ import {
   Phone,
   Video
 } from 'lucide-react'
-import { PatientAppointmentService } from '@/lib/services/patient-appointment-service'
+import {
+  getUpcomingAppointmentsAction,
+  getAppointmentHistoryAction
+} from '@/app/actions/patient-appointment-actions'
 import type { Appointment } from '@/lib/types'
 
 export default function AppointmentsPage() {
@@ -37,20 +40,16 @@ export default function AppointmentsPage() {
 
     try {
       setLoading(true)
-      
+
       // Load upcoming appointments
-      const upcoming = await PatientAppointmentService.getMyAppointments(
-        user.patientId, 
+      const upcoming = await getUpcomingAppointmentsAction(
+        user.patientId,
         user.tenantId,
-        {
-          startDate: new Date(),
-          status: ['scheduled', 'confirmed', 'checked-in'],
-          limit: 50
-        }
+        50
       )
 
       // Load past appointments
-      const past = await PatientAppointmentService.getAppointmentHistory(
+      const past = await getAppointmentHistoryAction(
         user.patientId,
         user.tenantId,
         20
@@ -117,11 +116,11 @@ export default function AppointmentsPage() {
               <div className="flex items-center gap-4 mt-2 text-sm text-muted-foreground">
                 <div className="flex items-center gap-1">
                   <Calendar className="h-4 w-4" />
-                  {formatDate(appointment.appointmentDate)}
+                  {formatDate(appointment.scheduledDate)}
                 </div>
                 <div className="flex items-center gap-1">
                   <Clock className="h-4 w-4" />
-                  {formatTime(appointment.appointmentDate)} ({appointment.duration} min)
+                  {formatTime(appointment.scheduledDate)} ({appointment.duration} min)
                 </div>
               </div>
             </div>
@@ -134,9 +133,9 @@ export default function AppointmentsPage() {
         <div className="space-y-2 mb-4">
           <div>
             <span className="font-medium">Reason for Visit:</span>
-            <p className="text-muted-foreground">{appointment.reasonForVisit}</p>
+            <p className="text-muted-foreground">{appointment.reason}</p>
           </div>
-          
+
           {appointment.notes && (
             <div>
               <span className="font-medium">Notes:</span>

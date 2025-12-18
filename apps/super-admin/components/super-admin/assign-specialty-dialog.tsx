@@ -1,24 +1,23 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Button } from "@/components/ui"
 import {
+  Button,
   Dialog,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui"
-import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui"
-import { Label } from "@/components/ui"
-import { useToast } from "@/components/ui"
+  Label,
+  useToast,
+} from "@healthai/ui"
+
 import { Loader2, Stethoscope } from "lucide-react"
 
 interface Specialty {

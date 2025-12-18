@@ -8,16 +8,23 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Badge } from '@/components/ui/badge'
 import { InvoiceList } from '@/components/billing/invoice-card'
 import { PaymentHistory, PaymentSummary } from '@/components/billing/payment-history'
-import { 
-  PatientBillingService, 
-  BillingSummary,
-  PaymentHistory as PaymentHistoryType 
+import {
+  getBillingSummaryAction,
+  getPatientInvoicesAction,
+  getPaymentHistoryAction,
+  payInvoiceAction
+} from '@/app/actions/patient-billing-actions'
+import {
+  PatientBillingService,
+  formatCurrency,
+  type BillingSummary,
+  type PaymentHistory as PaymentHistoryType
 } from '@/lib/services/patient-billing-service'
 import { Invoice, Payment } from '@/lib/types'
-import { 
-  DollarSign, 
-  FileText, 
-  CreditCard, 
+import {
+  DollarSign,
+  FileText,
+  CreditCard,
   AlertTriangle,
   TrendingUp,
   Calendar,
@@ -33,7 +40,7 @@ import { useToast } from '@/components/ui/use-toast'
 export default function BillingPage() {
   const { user } = useAuth()
   const { toast } = useToast()
-  
+
   const [billingSummary, setBillingSummary] = useState<BillingSummary | null>(null)
   const [allInvoices, setAllInvoices] = useState<Invoice[]>([])
   const [paymentHistory, setPaymentHistory] = useState<PaymentHistoryType | null>(null)
@@ -50,11 +57,11 @@ export default function BillingPage() {
 
     try {
       setRefreshing(true)
-      
+
       const [summary, invoices, payments] = await Promise.all([
-        PatientBillingService.getBillingSummary(patientId, tenantId),
-        PatientBillingService.getPatientInvoices(patientId, tenantId, { limit: 50 }),
-        PatientBillingService.getPaymentHistory(patientId, tenantId, { limit: 50 })
+        getBillingSummaryAction(patientId, tenantId),
+        getPatientInvoicesAction(patientId, tenantId, { limit: 50 }),
+        getPaymentHistoryAction(patientId, tenantId, { limit: 50 })
       ])
 
       setBillingSummary(summary)
@@ -87,12 +94,46 @@ export default function BillingPage() {
     })
   }
 
-  const handlePayNow = (invoice: Invoice) => {
-    // TODO: Implement payment flow
-    toast({
-      title: 'Payment',
-      description: `Initiating payment for invoice #${invoice.invoiceNumber}`,
-    })
+  const handlePayNow = async (invoice: Invoice) => {
+    if (!patientId || !tenantId) return
+
+    try {
+      toast({
+        title: 'Processing Payment',
+        description: `Initiating payment for invoice #${invoice.invoiceNumber}...`,
+      })
+
+      const success = await payInvoiceAction(
+        invoice.id,
+        patientId,
+        tenantId,
+        invoice.amountDue,
+        'card' // Default to card for now
+      )
+
+      if (success) {
+        toast({
+          title: 'Payment Successful',
+          description: `Payment for invoice #${invoice.invoiceNumber} processed successfully.`,
+          variant: 'default', // success variant? use default for now
+        })
+        loadBillingData() // Refresh data
+      } else {
+        toast({
+          title: 'Payment Failed',
+          description: `Payment for invoice #${invoice.invoiceNumber} failed.`,
+          variant: 'destructive',
+        })
+      }
+
+    } catch (error) {
+      console.error('Payment failed', error)
+      toast({
+        title: 'Payment Error',
+        description: 'An error occurred while processing payment.',
+        variant: 'destructive',
+      })
+    }
   }
 
   const handleRefresh = () => {
@@ -128,7 +169,7 @@ export default function BillingPage() {
   const outstandingInvoices = allInvoices.filter(
     invoice => invoice.amountDue > 0 && invoice.status !== 'cancelled'
   )
-  
+
   const overdueInvoices = allInvoices.filter(
     invoice => PatientBillingService.isInvoiceOverdue(invoice)
   )
@@ -147,7 +188,7 @@ export default function BillingPage() {
             Manage your medical bills and payment history
           </p>
         </div>
-        
+
         <div className="flex space-x-2">
           <Button
             variant="outline"
@@ -158,7 +199,7 @@ export default function BillingPage() {
             <RefreshCw className={`h-4 w-4 mr-2 ${refreshing ? 'animate-spin' : ''}`} />
             Refresh
           </Button>
-          
+
           <Button variant="outline" size="sm">
             <Download className="h-4 w-4 mr-2" />
             Export
@@ -175,9 +216,7 @@ export default function BillingPage() {
                 <AlertTriangle className="h-5 w-5 text-red-600" />
                 <div>
                   <p className="text-sm text-gray-500">Outstanding Balance</p>
-                  <p className="text-2xl font-bold text-red-600">
-                    {PatientBillingService.formatCurrency(billingSummary.totalOutstanding)}
-                  </p>
+                  {formatCurrency(billingSummary.totalOutstanding)}
                 </div>
               </div>
             </CardContent>
@@ -189,9 +228,7 @@ export default function BillingPage() {
                 <TrendingUp className="h-5 w-5 text-green-600" />
                 <div>
                   <p className="text-sm text-gray-500">Total Paid</p>
-                  <p className="text-2xl font-bold text-green-600">
-                    {PatientBillingService.formatCurrency(billingSummary.totalPaid)}
-                  </p>
+                  {formatCurrency(billingSummary.totalPaid)}
                 </div>
               </div>
             </CardContent>
@@ -203,9 +240,7 @@ export default function BillingPage() {
                 <AlertTriangle className="h-5 w-5 text-orange-600" />
                 <div>
                   <p className="text-sm text-gray-500">Overdue Amount</p>
-                  <p className="text-2xl font-bold text-orange-600">
-                    {PatientBillingService.formatCurrency(billingSummary.overdueAmount)}
-                  </p>
+                  {formatCurrency(billingSummary.overdueAmount)}
                 </div>
               </div>
             </CardContent>
@@ -395,7 +430,7 @@ export default function BillingPage() {
                 totalPaid={paymentHistory.totalPaid}
                 lastPaymentDate={paymentHistory.lastPaymentDate}
               />
-              
+
               <Card>
                 <CardHeader>
                   <CardTitle>Payment History</CardTitle>

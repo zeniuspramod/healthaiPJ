@@ -7,8 +7,9 @@ import { cn } from '@/lib/utils'
 
 function Avatar({
   className,
+  children,
   ...props
-}: React.ComponentProps<typeof AvatarPrimitive.Root>) {
+}: React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Root> & { className?: string; children?: React.ReactNode }) {
   return (
     <AvatarPrimitive.Root
       data-slot="avatar"
@@ -17,27 +18,33 @@ function Avatar({
         className,
       )}
       {...props}
-    />
+    >
+      {children}
+    </AvatarPrimitive.Root>
   )
 }
 
 function AvatarImage({
   className,
+  children,
   ...props
-}: React.ComponentProps<typeof AvatarPrimitive.Image>) {
+}: React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Image> & { className?: string; children?: React.ReactNode }) {
   return (
     <AvatarPrimitive.Image
       data-slot="avatar-image"
       className={cn('aspect-square size-full', className)}
       {...props}
-    />
+    >
+      {children}
+    </AvatarPrimitive.Image>
   )
 }
 
 function AvatarFallback({
   className,
+  children,
   ...props
-}: React.ComponentProps<typeof AvatarPrimitive.Fallback>) {
+}: React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Fallback> & { className?: string; children?: React.ReactNode }) {
   return (
     <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"
@@ -46,7 +53,9 @@ function AvatarFallback({
         className,
       )}
       {...props}
-    />
+    >
+      {children}
+    </AvatarPrimitive.Fallback>
   )
 }
 

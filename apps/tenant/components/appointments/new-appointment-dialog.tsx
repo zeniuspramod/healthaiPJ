@@ -122,12 +122,12 @@ export function NewAppointmentDialog({ open: controlledOpen, onOpenChange, defau
                     </DialogDescription>
                 </DialogHeader>
 
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 py-4">
+                <form onSubmit={form.handleSubmit(onSubmit as any)} className="space-y-4 py-4">
                     <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-2">
                             <Label htmlFor="patient">Patient</Label>
                             <Select
-                                onValueChange={(value) => form.setValue("patientId", value)}
+                                onValueChange={(value: string) => form.setValue("patientId", value)}
                                 defaultValue={form.getValues("patientId")}
                             >
                                 <SelectTrigger>
@@ -149,7 +149,7 @@ export function NewAppointmentDialog({ open: controlledOpen, onOpenChange, defau
                         <div className="space-y-2">
                             <Label htmlFor="doctor">Doctor</Label>
                             <Select
-                                onValueChange={(value) => form.setValue("doctorId", value)}
+                                onValueChange={(value: string) => form.setValue("doctorId", value)}
                                 defaultValue={form.getValues("doctorId")}
                             >
                                 <SelectTrigger>

@@ -86,7 +86,7 @@ export const POST = withLicense('laboratory', async (request: NextRequest) => {
                 description,
                 normalRange,
                 unit,
-                turnaroundTime: parseInt(turnaroundTime),
+                turnaround: parseInt(turnaroundTime),
                 price: parseFloat(price),
                 requiresFasting: requiresFasting || false,
                 instructions,

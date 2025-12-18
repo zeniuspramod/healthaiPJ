@@ -9,7 +9,7 @@ import { ScheduleSurgeryDialog } from "@/components/surgery/schedule-surgery-dia
 import { OTStatusBoard } from "@/components/surgery/ot-status-board"
 import { SurgeryDetailsCard } from "@/components/surgery/surgery-details-card"
 import { useSurgeries } from "@/lib/hooks/use-surgeries"
-import { useOperationTheaters } from "@/lib/hooks/user-operation-theaters"
+import { useOperationTheaters } from "@/lib/hooks/use-operation-theaters"
 import { format } from "date-fns"
 import { ProtectedRoute } from "@/components/protected-route"
 import { DashboardLayout } from "@/components/dashboard-layout"

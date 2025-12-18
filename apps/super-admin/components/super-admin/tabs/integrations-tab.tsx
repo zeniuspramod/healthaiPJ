@@ -1,11 +1,22 @@
+
 "use client"
 
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  Button,
+  Input,
+  Label,
+  Switch,
+  Badge,
+  useToast,
+} from "@healthai/ui"
 import { useState, useEffect } from "react"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Switch } from "@/components/ui/switch"
-import { Share2, Package, Loader2, Plug } from "lucide-react"
-import { useToast } from "@/components/ui/use-toast"
+import { Loader2, Plug, Share2, Package } from "lucide-react"
 
 interface IntegrationsTabProps {
   tenantId: string
@@ -27,19 +38,19 @@ export function IntegrationsTab({ tenantId }: IntegrationsTabProps) {
   const fetchData = async () => {
     try {
       setIsLoading(true)
-      
+
       // Fetch all templates (excluding deprecated ones)
       const templatesResponse = await fetch('/api/integration-templates?isDeprecated=false')
       if (!templatesResponse.ok) {
-        throw new Error(`Failed to fetch templates: ${templatesResponse.statusText}`)
+        throw new Error(`Failed to fetch templates: ${templatesResponse.statusText} `)
       }
       const templatesData = await templatesResponse.json()
       setAllTemplates(templatesData.templates || [])
 
       // Fetch assignments
-      const assignmentsResponse = await fetch(`/api/integration-assignments?tenantId=${tenantId}`)
+      const assignmentsResponse = await fetch(`/ api / integration - assignments ? tenantId = ${tenantId} `)
       if (!assignmentsResponse.ok) {
-        throw new Error(`Failed to fetch assignments: ${assignmentsResponse.statusText}`)
+        throw new Error(`Failed to fetch assignments: ${assignmentsResponse.statusText} `)
       }
       const assignmentsData = await assignmentsResponse.json()
       setAssignments(assignmentsData.assignments || [])
@@ -71,7 +82,7 @@ export function IntegrationsTab({ tenantId }: IntegrationsTabProps) {
         const response = await fetch('/api/integration-assignments', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ 
+          body: JSON.stringify({
             tenantId,
             templateId,
             isShared: false,
@@ -93,7 +104,7 @@ export function IntegrationsTab({ tenantId }: IntegrationsTabProps) {
           throw new Error('Assignment not found')
         }
 
-        const response = await fetch(`/api/integration-assignments/${assignment.id}`, {
+        const response = await fetch(`/ api / integration - assignments / ${assignment.id} `, {
           method: 'DELETE',
         })
 
@@ -144,9 +155,8 @@ export function IntegrationsTab({ tenantId }: IntegrationsTabProps) {
                 return (
                   <div
                     key={template.id}
-                    className={`flex items-center justify-between p-3 border rounded-lg transition-colors ${
-                      assigned ? 'bg-green-50 border-green-200' : 'bg-gray-50 hover:bg-gray-100'
-                    }`}
+                    className={`flex items - center justify - between p - 3 border rounded - lg transition - colors ${assigned ? 'bg-green-50 border-green-200' : 'bg-gray-50 hover:bg-gray-100'
+                      } `}
                   >
                     <div className="flex items-center gap-3 flex-1 min-w-0">
                       <Plug className="h-5 w-5 text-[#FF6B35] flex-shrink-0" />

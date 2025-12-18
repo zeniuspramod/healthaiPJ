@@ -1,36 +1,20 @@
 "use client"
 
 import { SuperAdminLayout } from "@/components/super-admin-layout"
-import { Button } from "@/components/ui"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui"
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui"
-import { Badge } from "@/components/ui"
-import { Pagination } from "@/components/ui/pagination"
+  Card, CardContent, CardDescription, CardHeader, CardTitle, Button, Input, Label,
+  Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
+  Badge,
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+  useToast,
+  Pagination,
+} from "@healthai/ui"
 import { Plus, Loader2, Stethoscope, Users, Edit, XCircle, Search } from "lucide-react"
-import { useState, useEffect } from "react"
+import { useState, useEffect, Suspense } from "react"
 import { withSuperAdminPage } from "@/lib/with-super-admin-page"
-import { useToast } from "@/components/ui"
 import { useSpecialties, type Specialty } from "@/lib/hooks"
 import { CreateSpecialtyDialog } from "@/components/super-admin/create-specialty-dialog"
 import { EditSpecialtyDialog } from "@/components/super-admin/edit-specialty-dialog"
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui"
-import { Input } from "@/components/ui"
 import { useRouter, useSearchParams } from "next/navigation"
 
 function SpecialtiesPage() {

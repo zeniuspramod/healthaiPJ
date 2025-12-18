@@ -1,7 +1,8 @@
+
 "use client"
 
 import { useState } from "react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui"
+import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
 import { Database, Server, Trash2 } from "lucide-react"
 import { SharedDatabaseTab } from "./tabs/shared-database-tab"
 import { IsolatedDatabasesTab } from "./tabs/isolated-databases-tab"

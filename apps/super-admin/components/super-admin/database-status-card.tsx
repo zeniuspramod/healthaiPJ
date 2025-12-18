@@ -1,10 +1,18 @@
 "use client"
 
 import { useState } from "react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui"
-import { Button } from "@/components/ui"
-import { Badge } from "@/components/ui"
-import { Alert, AlertDescription } from "@/components/ui"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Button,
+  Badge,
+  Alert,
+  AlertDescription,
+  useToast,
+} from "@healthai/ui"
 import {
   Database,
   CheckCircle2,
@@ -16,7 +24,7 @@ import {
   RefreshCw,
   ArrowRight,
 } from "lucide-react"
-import { useToast } from "@/components/ui"
+
 import { format } from "date-fns"
 import { DatabaseMigrationDialog } from "./database-migration-dialog"
 
@@ -85,7 +93,7 @@ export function DatabaseStatusCard({ tenantId, tenantName, deploymentModel }: Da
         method: "POST",
       })
       const data = await response.json()
-      
+
       if (!response.ok) {
         setTestResult({ success: false, error: data.error?.message || "Connection test failed" })
         toast({
@@ -276,7 +284,7 @@ export function DatabaseStatusCard({ tenantId, tenantName, deploymentModel }: Da
             {status.deploymentModel === "isolated" && status.databaseInstance && (
               <div className="space-y-3 pt-2 border-t">
                 <h4 className="text-sm font-semibold text-[#1E3A5F]">Database Instance Details</h4>
-                
+
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <p className="text-xs text-muted-foreground">Host</p>

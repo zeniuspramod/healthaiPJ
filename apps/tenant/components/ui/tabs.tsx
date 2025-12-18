@@ -7,21 +7,25 @@ import { cn } from '@/lib/utils'
 
 function Tabs({
   className,
+  children,
   ...props
-}: React.ComponentProps<typeof TabsPrimitive.Root>) {
+}: React.ComponentPropsWithoutRef<typeof TabsPrimitive.Root> & { className?: string; children?: React.ReactNode }) {
   return (
     <TabsPrimitive.Root
       data-slot="tabs"
       className={cn('flex flex-col gap-2', className)}
       {...props}
-    />
+    >
+      {children}
+    </TabsPrimitive.Root>
   )
 }
 
 function TabsList({
   className,
+  children,
   ...props
-}: React.ComponentProps<typeof TabsPrimitive.List>) {
+}: React.ComponentPropsWithoutRef<typeof TabsPrimitive.List> & { className?: string; children?: React.ReactNode }) {
   return (
     <TabsPrimitive.List
       data-slot="tabs-list"
@@ -30,14 +34,17 @@ function TabsList({
         className,
       )}
       {...props}
-    />
+    >
+      {children}
+    </TabsPrimitive.List>
   )
 }
 
 function TabsTrigger({
   className,
+  children,
   ...props
-}: React.ComponentProps<typeof TabsPrimitive.Trigger>) {
+}: React.ComponentPropsWithoutRef<typeof TabsPrimitive.Trigger> & { className?: string; children?: React.ReactNode }) {
   return (
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
@@ -46,20 +53,25 @@ function TabsTrigger({
         className,
       )}
       {...props}
-    />
+    >
+      {children}
+    </TabsPrimitive.Trigger>
   )
 }
 
 function TabsContent({
   className,
+  children,
   ...props
-}: React.ComponentProps<typeof TabsPrimitive.Content>) {
+}: React.ComponentPropsWithoutRef<typeof TabsPrimitive.Content> & { className?: string; children?: React.ReactNode }) {
   return (
     <TabsPrimitive.Content
       data-slot="tabs-content"
       className={cn('flex-1 outline-none', className)}
       {...props}
-    />
+    >
+      {children}
+    </TabsPrimitive.Content>
   )
 }
 

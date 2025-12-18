@@ -1,4 +1,4 @@
-import { getDbClientForTenant } from '@/lib/db-client'
+import { getDbClient } from '@/lib/db'
 import type { Message, MessageStatus, MessageChannel } from '@/lib/types'
 
 // ============================================
@@ -51,8 +51,8 @@ export class PatientMessagingService {
     userId: string,
     data: SendMessageDto
   ): Promise<Message> {
-    const db = await getDbClientForTenant(tenantId)
-    
+    const db = await getDbClient(tenantId)
+
     // Verify recipient is a healthcare provider in the same tenant
     const recipient = await db.user.findUnique({
       where: {
@@ -112,7 +112,7 @@ export class PatientMessagingService {
       }
     })
 
-    return message as Message
+    return message as unknown as Message
   }
 
   /**
@@ -125,8 +125,8 @@ export class PatientMessagingService {
     userId: string,
     filters: MessageFilters = {}
   ): Promise<Message[]> {
-    const db = await getDbClientForTenant(tenantId)
-    
+    const db = await getDbClient(tenantId)
+
     const whereClause: any = {
       tenantId,
       patientId,
@@ -175,7 +175,7 @@ export class PatientMessagingService {
       skip: filters.offset || 0,
     })
 
-    return messages as Message[]
+    return messages as unknown as Message[]
   }
 
   /**
@@ -188,8 +188,8 @@ export class PatientMessagingService {
     tenantId: string,
     userId: string
   ): Promise<Message> {
-    const db = await getDbClientForTenant(tenantId)
-    
+    const db = await getDbClient(tenantId)
+
     // Verify the message belongs to the patient and they are the recipient
     const message = await db.message.findUnique({
       where: {
@@ -215,7 +215,7 @@ export class PatientMessagingService {
       }
     })
 
-    return updatedMessage as Message
+    return updatedMessage as unknown as Message
   }
 
   /**
@@ -230,8 +230,8 @@ export class PatientMessagingService {
     limit: number = 50,
     offset: number = 0
   ): Promise<Message[]> {
-    const db = await getDbClientForTenant(tenantId)
-    
+    const db = await getDbClient(tenantId)
+
     // Verify provider exists and is not a patient
     const provider = await db.user.findUnique({
       where: {
@@ -267,7 +267,7 @@ export class PatientMessagingService {
       skip: offset,
     })
 
-    return messages as Message[]
+    return messages as unknown as Message[]
   }
 
   /**
@@ -280,8 +280,8 @@ export class PatientMessagingService {
     userId: string,
     limit: number = 20
   ): Promise<MessageThread[]> {
-    const db = await getDbClientForTenant(tenantId)
-    
+    const db = await getDbClient(tenantId)
+
     // Get all messages for the patient
     const messages = await db.message.findMany({
       where: {
@@ -298,8 +298,8 @@ export class PatientMessagingService {
     })
 
     // Group messages by thread
-    const threadMap = new Map<string, Message[]>()
-    
+    const threadMap = new Map<string, any[]>()
+
     messages.forEach(message => {
       const threadId = message.threadId || `thread_${message.senderId}_${message.receiverId}`
       if (!threadMap.has(threadId)) {
@@ -310,24 +310,24 @@ export class PatientMessagingService {
 
     // Convert to MessageThread format
     const threads: MessageThread[] = []
-    
-    for (const [threadId, threadMessages] of threadMap.entries()) {
+
+    for (const [threadId, threadMessages] of Array.from(threadMap.entries())) {
       if (threadMessages.length === 0) continue
-      
+
       // Sort messages by date (newest first for last message, oldest first for thread)
-      const sortedMessages = threadMessages.sort((a, b) => 
+      const sortedMessages = threadMessages.sort((a: any, b: any) =>
         new Date(b.sentAt).getTime() - new Date(a.sentAt).getTime()
       )
-      
+
       const lastMessage = sortedMessages[0]
-      
+
       // Get unique participant IDs
       const participantIds = new Set<string>()
       threadMessages.forEach(msg => {
         participantIds.add(msg.senderId)
         participantIds.add(msg.receiverId)
       })
-      
+
       // Get participant details
       const participants = await db.user.findMany({
         where: {
@@ -346,7 +346,7 @@ export class PatientMessagingService {
       })
 
       // Count unread messages (messages received by the patient that are unread)
-      const unreadCount = threadMessages.filter(msg => 
+      const unreadCount = threadMessages.filter(msg =>
         msg.receiverId === userId && msg.status !== 'read'
       ).length
 
@@ -358,14 +358,14 @@ export class PatientMessagingService {
           role: p.role,
           avatar: p.avatar || undefined,
         })),
-        lastMessage: lastMessage as Message,
+        lastMessage: lastMessage as unknown as Message,
         unreadCount,
-        messages: threadMessages.reverse() as Message[], // Chronological order for display
+        messages: threadMessages.reverse() as unknown as Message[], // Chronological order for display
       })
     }
 
     // Sort threads by last message date (newest first)
-    threads.sort((a, b) => 
+    threads.sort((a, b) =>
       new Date(b.lastMessage.sentAt).getTime() - new Date(a.lastMessage.sentAt).getTime()
     )
 
@@ -380,8 +380,8 @@ export class PatientMessagingService {
     patientId: string,
     tenantId: string
   ): Promise<any[]> {
-    const db = await getDbClientForTenant(tenantId)
-    
+    const db = await getDbClient(tenantId)
+
     const providers = await db.user.findMany({
       where: {
         tenantId,
@@ -421,8 +421,8 @@ export class PatientMessagingService {
     tenantId: string,
     userId: string
   ): Promise<number> {
-    const db = await getDbClientForTenant(tenantId)
-    
+    const db = await getDbClient(tenantId)
+
     const count = await db.message.count({
       where: {
         tenantId,
@@ -448,8 +448,8 @@ export class PatientMessagingService {
     searchTerm: string,
     limit: number = 20
   ): Promise<Message[]> {
-    const db = await getDbClientForTenant(tenantId)
-    
+    const db = await getDbClient(tenantId)
+
     const messages = await db.message.findMany({
       where: {
         tenantId,
@@ -483,7 +483,7 @@ export class PatientMessagingService {
       take: limit,
     })
 
-    return messages as Message[]
+    return messages as unknown as Message[]
   }
 
   /**
@@ -496,8 +496,8 @@ export class PatientMessagingService {
     tenantId: string,
     userId: string
   ): Promise<boolean> {
-    const db = await getDbClientForTenant(tenantId)
-    
+    const db = await getDbClient(tenantId)
+
     // Verify the message belongs to the patient and they are the sender
     const message = await db.message.findUnique({
       where: {

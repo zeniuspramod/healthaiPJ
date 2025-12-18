@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/db'
-import { sendSubscriptionExpirationWarning } from './tenant-notification-service'
+import { sendSubscriptionExpirationWarning } from '@healthai/services'
 
 export interface CreateSubscriptionData {
     tenantId: string

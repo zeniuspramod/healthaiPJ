@@ -1,11 +1,11 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@healthai/ui'
+import { Button } from '@healthai/ui'
+import { Input } from '@healthai/ui'
+import { Label } from '@healthai/ui'
 import { useAuth } from '@/lib/auth-context'
 import { useToast } from '@/components/ui/use-toast'
 import { Heart, Shield, Clock, Users, ArrowLeft } from 'lucide-react'
@@ -15,30 +15,72 @@ export default function LoginPage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [isLoading, setIsLoading] = useState(false)
+  const [resolvingTenant, setResolvingTenant] = useState(true)
+  const [resolvedTenant, setResolvedTenant] = useState<{ id: string, name: string } | null>(null)
   const { login, isAuthenticated } = useAuth()
   const { toast } = useToast()
   const router = useRouter()
 
   // Redirect if already authenticated
-  if (isAuthenticated) {
-    router.push('/dashboard')
-    return null
-  }
+  useEffect(() => {
+    if (isAuthenticated) {
+      router.push('/dashboard')
+    }
+  }, [isAuthenticated, router])
+
+
+
+
+  // Resolve Tenant on Mount
+  useEffect(() => {
+    const resolveTenant = async () => {
+      setResolvingTenant(true)
+      try {
+        // Ensure window is defined
+        if (typeof window !== 'undefined') {
+          const hostname = window.location.hostname
+          const parts = hostname.split('.')
+          let subdomain = ''
+
+          if (parts.length > 1) {
+            if (hostname.includes('localhost')) {
+              if (parts.length >= 2 && parts[0] !== 'localhost') subdomain = parts[0]
+            } else {
+              if (parts[0] !== 'www') subdomain = parts[0]
+            }
+          }
+
+          if (subdomain) {
+            const res = await fetch(`/api/resolve-tenant?subdomain=${subdomain}`)
+            if (res.ok) {
+              const data = await res.json()
+              setResolvedTenant({ id: data.tenantId, name: data.tenantName || 'Your Clinic' })
+            }
+          }
+        }
+      } catch (e) {
+        console.error(e)
+      } finally {
+        setResolvingTenant(false)
+      }
+    }
+    resolveTenant()
+  }, [])
+
+  // Early return must happen AFTER all hooks are called
+  if (isAuthenticated) return null
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsLoading(true)
 
     try {
-      // Extract subdomain from current URL
-      const hostname = window.location.hostname
-      const parts = hostname.split('.')
-      let subdomain = null
-      if (parts.length > 2 && parts[parts.length - 2] === 'patient-portal') {
-        subdomain = parts[0]
-      }
+      // Use resolved tenantId if available
+      const tenantId = resolvedTenant?.id
 
-      const success = await login(email, password, undefined, subdomain)
+      // Pass resolved tenantId as the 3rd argument (tenantId parameter)
+      const success = await login(email, password, tenantId || undefined)
+
       if (success) {
         toast({
           title: 'Welcome back!',
@@ -149,7 +191,9 @@ export default function LoginPage() {
           <div className="flex justify-center">
             <Card className="w-full max-w-md bg-white/10 backdrop-blur-sm border-white/20">
               <CardHeader className="text-center">
-                <CardTitle className="text-2xl text-white">Sign In</CardTitle>
+                <CardTitle className="text-2xl text-white">
+                  {resolvingTenant ? 'Loading...' : resolvedTenant ? `Sign In to ${resolvedTenant.name}` : 'Sign In'}
+                </CardTitle>
                 <CardDescription className="text-white/70">
                   Enter your credentials to access your patient portal
                 </CardDescription>
@@ -190,6 +234,12 @@ export default function LoginPage() {
                 </form>
 
                 <div className="mt-6 text-center">
+                  <p className="text-sm text-white/60 mb-2">
+                    Don't have an account?{' '}
+                    <Link href="/register" className="text-[#4ECDC4] hover:underline font-medium">
+                      Sign Up
+                    </Link>
+                  </p>
                   <p className="text-sm text-white/60">
                     Need help accessing your account?{' '}
                     <a href="#" className="text-[#4ECDC4] hover:underline">

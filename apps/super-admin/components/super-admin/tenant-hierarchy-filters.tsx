@@ -1,16 +1,16 @@
 "use client"
 
-import { Label } from "@/components/ui"
 import {
+  Label,
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui"
-import { Badge } from "@/components/ui"
+  Badge,
+  Button,
+} from "@healthai/ui"
 import { X } from "lucide-react"
-import { Button } from "@/components/ui"
 
 interface Specialty {
   id: string

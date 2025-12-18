@@ -4,39 +4,59 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  /* Brand: Orange #FF6B35, Dark Blue #1E3A5F, Teal #4ECDC4 */
+  --background: oklch(0.97 0 0);
+  /* #F8FAFB */
+  --foreground: oklch(0.35 0.08 260);
+  /* #1E3A5F (Dark Blue) */
+
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  /* White */
+  --card-foreground: oklch(0.35 0.08 260);
+  /* #1E3A5F */
+
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
+  --popover-foreground: oklch(0.35 0.08 260);
+
+  --primary: oklch(0.64 0.18 45);
+  /* #FF6B35 (Orange) */
+  --primary-foreground: oklch(1 0 0);
+  /* White */
+
   --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  /* Very light grey/blue */
+  --secondary-foreground: oklch(0.35 0.08 260);
+
+  --muted: oklch(0.96 0.01 260);
+  /* Light blue-grey */
+  --muted-foreground: oklch(0.55 0.05 260);
+
+  --accent: oklch(0.88 0.1 170);
+  /* #4ECDC4 (Teal light variation) or just Light Blue */
+  --accent-foreground: oklch(0.35 0.08 260);
+
   --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
+  --destructive-foreground: oklch(1 0 0);
+
+  --border: oklch(0.92 0.02 260);
+  --input: oklch(0.92 0.02 260);
+  --ring: oklch(0.64 0.18 45);
+  /* Orange ring */
+
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+
+  --sidebar: oklch(0.35 0.08 260);
+  /* #1E3A5F (Dark Blue Sidebar) */
+  --sidebar-foreground: oklch(1 0 0);
+  /* White text */
+  --sidebar-primary: oklch(0.64 0.18 45);
+  /* Orange active state */
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.40 0.08 260);
+  /* Slightly lighter blue for hover */
+  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(0.40 0.08 260);
+  --sidebar-ring: oklch(0.64 0.18 45);
 }
 
 .dark {
@@ -79,16 +99,20 @@
   --font-mono: "Geist Mono", "Geist Mono Fallback";
 
   /* Patient-Friendly Healthcare Theme Colors */
-  --color-primary: #4ecdc4; /* Calming teal for primary actions */
+  --color-primary: #ff6b35;
+  /* Warm orange for primary actions (Matches Tenant Portal) */
   --color-primary-foreground: #ffffff;
 
-  --color-secondary: #1e3a5f; /* Professional dark blue */
+  --color-secondary: #1e3a5f;
+  /* Professional dark blue */
   --color-secondary-foreground: #ffffff;
 
-  --color-accent: #ff6b35; /* Warm orange for highlights */
-  --color-accent-foreground: #ffffff;
+  --color-accent: #4ecdc4;
+  /* Calming teal for highlights */
+  --color-accent-foreground: #1e3a5f;
 
-  --color-background: #f8fafb; /* Very light background for comfort */
+  --color-background: #f8fafb;
+  /* Very light background for comfort */
   --color-foreground: #1e3a5f;
 
   --color-card: #ffffff;
@@ -99,18 +123,23 @@
 
   --color-border: #e2e8f0;
   --color-input: #e2e8f0;
-  --color-ring: #4ecdc4; /* Calming teal for focus rings */
+  --color-ring: #ff6b35;
+  /* Orange for focus rings */
 
-  --color-success: #10b981; /* Green for positive actions */
+  --color-success: #10b981;
+  /* Green for positive actions */
   --color-success-foreground: #ffffff;
 
-  --color-warning: #f59e0b; /* Amber for warnings */
+  --color-warning: #f59e0b;
+  /* Amber for warnings */
   --color-warning-foreground: #ffffff;
 
-  --color-destructive: #ef4444; /* Red for critical actions */
+  --color-destructive: #ef4444;
+  /* Red for critical actions */
   --color-destructive-foreground: #ffffff;
 
-  --radius: 0.75rem; /* Slightly more rounded for friendlier feel */
+  --radius: 0.75rem;
+  /* Slightly more rounded for friendlier feel */
 
   /* Map to CSS variables */
   --color-background: var(--background);
@@ -155,22 +184,36 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
-    font-size: 16px; /* Larger base font size for better readability */
-    line-height: 1.6; /* Better line spacing for readability */
+    font-size: 16px;
+    /* Larger base font size for better readability */
+    line-height: 1.6;
+    /* Better line spacing for readability */
   }
-  
+
   /* Patient-friendly typography */
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-medium; /* Less bold headings for softer appearance */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-medium;
+    /* Less bold headings for softer appearance */
   }
-  
+
   /* Larger touch targets for mobile accessibility */
-  button, a, input, select, textarea {
-    min-height: 44px; /* WCAG recommended minimum touch target size */
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    min-height: 44px;
+    /* WCAG recommended minimum touch target size */
   }
-  
+
   /* Better focus indicators for accessibility */
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-primary;

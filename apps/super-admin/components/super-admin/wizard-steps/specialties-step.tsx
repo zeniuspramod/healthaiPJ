@@ -2,9 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { StepProps } from "../tenant-onboarding-wizard";
-import { Button } from "@/components/ui";
-import { Checkbox } from "@/components/ui";
-import { Label } from "@/components/ui";
+import { Button, Checkbox, Label } from "@healthai/ui"
 import { Loader2 } from "lucide-react";
 
 interface Specialty {
@@ -39,7 +37,7 @@ export function SpecialtiesStep({ data, onChange }: StepProps) {
     const newIds = currentIds.includes(specialtyId)
       ? currentIds.filter(id => id !== specialtyId)
       : [...currentIds, specialtyId];
-    
+
     onChange({ specialtyIds: newIds });
   };
 

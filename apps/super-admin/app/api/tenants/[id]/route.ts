@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server"
 import { prisma } from "@/lib/db"
-import { TenantService } from '@/lib/services/tenant-service'
-import { CleanupOrchestrationService } from '@/lib/services/cleanup-orchestration-service'
+import { TenantService, CleanupOrchestrationService } from '@healthai/services'
 import { withSuperAdmin } from "@/lib/super-admin-auth"
 
 // GET /api/super-admin/tenants/[id] - Get tenant details
@@ -279,7 +278,7 @@ async function deleteTenant(
         let standardCleanupSucceeded = false
         if (canConnectToDatabase || cleanupOptions.skipDatabaseValidation) {
           try {
-            const { DatabaseIsolationService } = await import('@/lib/services/database-isolation-service')
+            const { DatabaseIsolationService } = await import('@healthai/services')
             await DatabaseIsolationService.cleanupDedicatedDatabase(tenantId)
             standardCleanupSucceeded = true
             console.log(`✓ Standard database cleanup completed`)

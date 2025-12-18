@@ -1,7 +1,7 @@
 "use client";
 
 import { StepProps } from "../tenant-onboarding-wizard";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 
 export function ReviewStep({ data }: StepProps) {
 
@@ -65,7 +65,7 @@ export function ReviewStep({ data }: StepProps) {
               <p>{data.primaryContact.phone}</p>
             </div>
           </div>
-          
+
           {data.adminContact && data.adminContact.name && (
             <div>
               <p className="font-medium mb-2">Admin Contact</p>
@@ -76,7 +76,7 @@ export function ReviewStep({ data }: StepProps) {
               </div>
             </div>
           )}
-          
+
           {data.billingContact && data.billingContact.name && (
             <div>
               <p className="font-medium mb-2">Billing Contact</p>

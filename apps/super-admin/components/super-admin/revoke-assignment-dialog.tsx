@@ -1,20 +1,21 @@
 "use client"
 
 import { useState } from "react"
-import { Button } from "@/components/ui"
 import {
+  Button,
   Dialog,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui"
-import { Label } from "@/components/ui"
-import { Textarea } from "@/components/ui"
+  Label,
+  Textarea,
+  Alert,
+  AlertDescription,
+  Badge,
+} from "@healthai/ui"
 import { Loader2, AlertCircle, AlertTriangle, Package, Building2 } from "lucide-react"
-import { Alert, AlertDescription } from "@/components/ui"
-import { Badge } from "@/components/ui"
 
 interface RevokeAssignmentDialogProps {
   open: boolean
@@ -55,7 +56,7 @@ export function RevokeAssignmentDialog({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    
+
     if (!assignment) return
 
     if (!reason.trim()) {
@@ -133,7 +134,7 @@ export function RevokeAssignmentDialog({
           <div className="space-y-4 p-4 border rounded-lg bg-gray-50">
             <div>
               <h4 className="font-medium text-sm mb-3 text-[#1E3A5F]">Assignment Details</h4>
-              
+
               <div className="space-y-3">
                 <div className="flex items-start gap-3">
                   <Package className="h-5 w-5 text-muted-foreground mt-0.5" />
@@ -172,9 +173,9 @@ export function RevokeAssignmentDialog({
               <AlertDescription>
                 <p className="font-medium mb-1">Warning: Active Integration Instances</p>
                 <p className="text-sm">
-                  This assignment has {assignment.integrations.filter(i => i.status === "active").length} active 
-                  integration instance{assignment.integrations.filter(i => i.status === "active").length !== 1 ? "s" : ""}. 
-                  Revoking this assignment will deactivate {assignment.integrations.filter(i => i.status === "active").length === 1 ? "it" : "them"} 
+                  This assignment has {assignment.integrations.filter(i => i.status === "active").length} active
+                  integration instance{assignment.integrations.filter(i => i.status === "active").length !== 1 ? "s" : ""}.
+                  Revoking this assignment will deactivate {assignment.integrations.filter(i => i.status === "active").length === 1 ? "it" : "them"}
                   and may disrupt the tenant's operations.
                 </p>
               </AlertDescription>
@@ -188,7 +189,7 @@ export function RevokeAssignmentDialog({
               <AlertDescription>
                 <p className="font-medium mb-1">Confirmation Required</p>
                 <p className="text-sm">
-                  You are about to revoke an assignment with active instances. 
+                  You are about to revoke an assignment with active instances.
                   Click "Revoke Assignment" again to confirm this action.
                 </p>
               </AlertDescription>

@@ -10,7 +10,7 @@
  */
 
 import { SubscriptionService } from '@/lib/services/subscription-service'
-import { TenantService } from '@/lib/services/tenant-service'
+
 
 export interface JobResult {
     success: boolean
@@ -41,9 +41,9 @@ export async function runSubscriptionExpirationJob(): Promise<JobResult> {
         // Step 1: Send expiration warnings for subscriptions expiring in 30 days or less
         console.log('[Subscription Expiration Job] Sending expiration warnings...')
         const warningResults = await SubscriptionService.sendExpirationWarnings(30)
-        
+
         result.warningsSent = warningResults.filter(r => r.success !== false).length
-        
+
         // Log any warning failures
         const warningFailures = warningResults.filter(r => r.success === false)
         warningFailures.forEach(failure => {
@@ -59,7 +59,7 @@ export async function runSubscriptionExpirationJob(): Promise<JobResult> {
         // Step 2: Mark expired subscriptions
         console.log('[Subscription Expiration Job] Marking expired subscriptions...')
         const expiredResult = await SubscriptionService.markExpiredSubscriptions()
-        
+
         result.subscriptionsExpired = expiredResult.count
 
         console.log(`[Subscription Expiration Job] Marked ${result.subscriptionsExpired} subscriptions as expired`)
@@ -67,7 +67,7 @@ export async function runSubscriptionExpirationJob(): Promise<JobResult> {
         // Step 3: Suspend tenants with expired subscriptions (already handled in markExpiredSubscriptions)
         // The markExpiredSubscriptions method already suspends tenants, but let's count them
         // We'll query for recently suspended tenants to get an accurate count
-        
+
         console.log('[Subscription Expiration Job] Job completed successfully')
 
     } catch (error) {

@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useState, useEffect } from 'react'
@@ -11,12 +12,14 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@/components/ui/alert-dialog'
-import { Button } from '@/components/ui/button'
-import { Checkbox } from '@/components/ui/checkbox'
-import { Progress } from '@/components/ui/progress'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { Badge } from '@/components/ui/badge'
+} from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Checkbox } from "@healthai/ui"
+import { Input } from "@healthai/ui"
+import { Label } from "@healthai/ui"
+import { Progress } from "@healthai/ui"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
 import { Tenant } from '@/lib/hooks/use-tenants'
 
 // ============================================
@@ -131,9 +134,9 @@ export function DeleteTenantConfirmationDialog({
     setDiagnosticsError(null)
 
     try {
-      console.log(`🔍 Running pre-deletion diagnostics for tenant ${tenant.id}`)
-      
-      const response = await fetch(`/api/tenants/${tenant.id}/diagnostics`, {
+      console.log(`🔍 Running pre - deletion diagnostics for tenant ${tenant.id}`)
+
+      const response = await fetch(`/ api / tenants / ${tenant.id}/diagnostics`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ includePostgreSQLCheck: true })
@@ -363,7 +366,7 @@ export function DeleteTenantConfirmationDialog({
                     {renderDiagnosticBadge(diagnostics.state)}
                   </div>
                   <p className="text-sm text-gray-600">
-                    Deployment: {diagnostics.deploymentModel} | 
+                    Deployment: {diagnostics.deploymentModel} |
                     Database: {diagnostics.databaseConfigured ? 'Configured' : 'Not configured'} |
                     Connection: {diagnostics.databaseConnectable ? 'Active' : 'Failed'}
                   </p>
@@ -603,7 +606,7 @@ export function DeleteTenantConfirmationDialog({
               </Button>
             )}
           </div>
-          
+
           <div className="flex items-center gap-2">
             <AlertDialogCancel disabled={isDeleting}>
               Cancel

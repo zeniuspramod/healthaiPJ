@@ -6,10 +6,8 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server'
-import { PrismaClient } from '@healthai/database'
+import { prisma } from '@/lib/db'
 import crypto from 'crypto'
-
-const prisma = new PrismaClient()
 
 export interface ApiAuthContext {
   tenantId: string

@@ -56,8 +56,8 @@ export const POST = withLicense('pharmacy', async (req: Request) => {
             return new NextResponse("Medication not found", { status: 404 })
         }
 
-        let newStock = medication.stockQuantity
-        const qty = parseInt(quantity)
+        let newStock = medication.stock
+        const qty = typeof quantity === 'string' ? parseInt(quantity) : quantity
 
         if (type === "purchase" || type === "return") {
             newStock += qty
@@ -69,22 +69,11 @@ export const POST = withLicense('pharmacy', async (req: Request) => {
             return new NextResponse("Insufficient stock", { status: 400 })
         }
 
-        // Update medication stock and status
-        let status = medication.status
-        if (newStock === 0) {
-            status = "out-of-stock"
-        } else if (newStock <= medication.reorderLevel) {
-            status = "low-stock"
-        } else {
-            status = "in-stock"
-        }
-
         const result = await db.$transaction([
             db.medication.update({
                 where: { id: medicationId },
                 data: {
-                    stockQuantity: newStock,
-                    status,
+                    stock: newStock,
                 },
             }),
             db.stockMovement.create({
@@ -93,7 +82,7 @@ export const POST = withLicense('pharmacy', async (req: Request) => {
                     medicationId,
                     movementType: type,
                     quantity: qty,
-                    previousStock: medication.stockQuantity,
+                    previousStock: medication.stock,
                     newStock,
                     notes,
                 },

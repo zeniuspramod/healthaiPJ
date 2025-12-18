@@ -1,13 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui";
-import { RadioGroup, RadioGroupItem } from "@/components/ui";
-import { Label } from "@/components/ui";
-import { Input } from "@/components/ui";
-import { Switch } from "@/components/ui";
-import { Alert, AlertDescription } from "@/components/ui";
+import {
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  RadioGroup,
+  RadioGroupItem,
+  Label,
+  Input,
+  Switch,
+  Alert,
+  AlertDescription,
+  useToast,
+} from "@healthai/ui";
 import {
   Database,
   CheckCircle,
@@ -19,7 +28,6 @@ import {
   EyeOff,
   RefreshCw
 } from "lucide-react";
-import { useToast } from "@/components/ui";
 
 interface DatabaseProvisioningWizardProps {
   tenantId: string;
@@ -597,8 +605,8 @@ export function DatabaseProvisioningWizard({ tenantId, tenantName, onSuccess }: 
               {/* Connection Test Results */}
               {connectionTestResult && (
                 <div className={`p-3 rounded-lg border ${connectionTestResult.success
-                    ? 'bg-green-50 border-green-200'
-                    : 'bg-red-50 border-red-200'
+                  ? 'bg-green-50 border-green-200'
+                  : 'bg-red-50 border-red-200'
                   }`}>
                   <div className="flex items-start gap-2">
                     {connectionTestResult.success ? (

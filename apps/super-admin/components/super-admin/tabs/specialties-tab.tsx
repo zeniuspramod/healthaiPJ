@@ -1,10 +1,26 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { Switch } from "@/components/ui/switch"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Button,
+  Input,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  Badge,
+  Switch,
+  useToast,
+} from "@healthai/ui"
+
 import { Loader2, Stethoscope } from "lucide-react"
-import { useToast } from "@/components/ui/use-toast"
 
 interface SpecialtiesTabProps {
   tenantId: string
@@ -120,9 +136,8 @@ export function SpecialtiesTab({ tenantId, tenantName, specialties, onRefresh }:
                 return (
                   <div
                     key={specialty.id}
-                    className={`flex items-center justify-between p-3 border rounded-lg transition-colors ${
-                      assigned ? 'bg-green-50 border-green-200' : 'bg-gray-50 hover:bg-gray-100'
-                    }`}
+                    className={`flex items-center justify-between p-3 border rounded-lg transition-colors ${assigned ? 'bg-green-50 border-green-200' : 'bg-gray-50 hover:bg-gray-100'
+                      }`}
                   >
                     <div className="flex items-center gap-3 flex-1 min-w-0">
                       <Stethoscope className="h-5 w-5 text-[#FF6B35] flex-shrink-0" />

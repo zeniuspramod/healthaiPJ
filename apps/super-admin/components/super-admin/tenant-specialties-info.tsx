@@ -1,12 +1,15 @@
 "use client"
 
 import { useState } from "react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui"
-import { Button } from "@/components/ui"
-import { Badge } from "@/components/ui"
-import { useToast } from "@/components/ui"
-import { Loader2, Plus, Stethoscope, X } from "lucide-react"
 import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Button,
+  Badge,
+  useToast,
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
@@ -15,7 +18,8 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@/components/ui"
+} from "@healthai/ui"
+import { Loader2, Plus, Stethoscope, X } from "lucide-react"
 import { AssignSpecialtyDialog } from "./assign-specialty-dialog"
 
 interface Specialty {

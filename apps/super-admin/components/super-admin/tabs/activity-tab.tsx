@@ -1,6 +1,6 @@
 "use client"
 
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui"
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@healthai/ui"
 
 interface ActivityTabProps {
   tenantId: string

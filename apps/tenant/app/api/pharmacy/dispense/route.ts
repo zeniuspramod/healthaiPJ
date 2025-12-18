@@ -18,21 +18,13 @@ export const GET = withLicense('pharmacy', async (req: Request) => {
             },
             include: {
                 medication: true,
-                prescription: {
-                    include: {
-                        medicalRecord: {
-                            include: {
-                                patient: true,
-                                doctor: {
-                                    select: {
-                                        firstName: true,
-                                        lastName: true,
-                                    }
-                                }
-                            },
-                        },
-                    },
-                },
+                patient: true,
+                doctor: {
+                    select: {
+                        firstName: true,
+                        lastName: true,
+                    }
+                }
             },
             orderBy: {
                 createdAt: "asc",
@@ -73,8 +65,12 @@ export const POST = withLicense('pharmacy', async (req: Request) => {
             return new NextResponse("Order already processed", { status: 400 })
         }
 
+        if (!order.medication || !order.medicationId) {
+            return new NextResponse("Medication not found", { status: 400 })
+        }
+
         // Check stock
-        if (order.medication.stockQuantity < order.quantity) {
+        if (order.medication.stock < order.quantity) {
             return new NextResponse("Insufficient stock", { status: 400 })
         }
 
@@ -85,26 +81,26 @@ export const POST = withLicense('pharmacy', async (req: Request) => {
                 where: { id: orderId },
                 data: {
                     status: "dispensed",
-                    dispensedAt: new Date(),
+                    dispensedDate: new Date(),
                     dispensedBy: session.user.id,
                 },
             }),
             // Update medication stock
             db.medication.update({
-                where: { id: order.medicationId },
+                where: { id: order.medicationId! },
                 data: {
-                    stockQuantity: { decrement: order.quantity },
+                    stock: { decrement: order.quantity },
                 },
             }),
             // Log stock movement
             db.stockMovement.create({
                 data: {
                     tenantId: session.user.tenantId,
-                    medicationId: order.medicationId,
+                    medicationId: order.medicationId!,
                     movementType: "dispensed",
                     quantity: order.quantity,
-                    previousStock: order.medication.stockQuantity,
-                    newStock: order.medication.stockQuantity - order.quantity,
+                    previousStock: order.medication.stock,
+                    newStock: order.medication.stock - order.quantity,
                     notes: `Dispensed for Order #${order.id.slice(-6)}`,
                 },
             }),

@@ -58,7 +58,7 @@ export const GET = protectExternalApiRoute(
       // We'll use a direct database connection for this lookup
       const { PrismaClient } = await import('@prisma/client')
       const db = new PrismaClient()
-      
+
       const patient = await db.patient.findUnique({
         where: { id: patientId },
         select: {
@@ -69,7 +69,7 @@ export const GET = protectExternalApiRoute(
           mrn: true,
         },
       })
-      
+
       // Clean up the temporary connection
       await db.$disconnect()
 
@@ -121,7 +121,7 @@ export const GET = protectExternalApiRoute(
       }).then(results => results.length)
 
       // Sanitize sensitive information for patient portal
-      const sanitizedRecords = medicalRecords.map(record => ({
+      const sanitizedRecords = medicalRecords.map((record: any) => ({
         id: record.id,
         visitDate: record.visitDate,
         chiefComplaint: record.chiefComplaint,
@@ -149,7 +149,7 @@ export const GET = protectExternalApiRoute(
 
     } catch (error) {
       console.error('Error retrieving patient medical records:', error)
-      
+
       return NextResponse.json({
         success: false,
         error: {

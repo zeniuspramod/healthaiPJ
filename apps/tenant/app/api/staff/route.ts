@@ -96,7 +96,10 @@ export async function GET(request: NextRequest) {
         })
 
         // Fetch user data separately
-        const userIds = staffMembers.map(s => s.userId)
+        const userIds = staffMembers
+            .map(s => s.userId)
+            .filter((id): id is string => id !== null)
+
         const users = await prisma.user.findMany({
             where: { id: { in: userIds } },
             select: {
@@ -191,13 +194,13 @@ export async function POST(request: NextRequest) {
                     tenantId: session.user.tenantId,
                     userId: user.id,
                     employeeId,
-                    department: validatedData.department,
+                    departmentId: validatedData.department,
                     position: validatedData.position,
                     specialization: validatedData.specialization,
                     licenseNumber: validatedData.licenseNumber,
                     licenseExpiry: validatedData.licenseExpiry ? new Date(validatedData.licenseExpiry) : null,
-                    qualifications: validatedData.qualifications,
-                    experience: validatedData.experience,
+                    qualifications: validatedData.qualifications.join(', '),
+                    experience: validatedData.experience.toString(),
                     joinDate: new Date(validatedData.joinDate),
                     employmentType: validatedData.employmentType,
                     salary: validatedData.salary,
@@ -209,6 +212,13 @@ export async function POST(request: NextRequest) {
                     bloodType: validatedData.bloodType,
                     skills: validatedData.skills,
                     languages: validatedData.languages,
+                    // Redundant fields required by schema
+                    firstName: validatedData.firstName,
+                    lastName: validatedData.lastName,
+                    email: validatedData.email,
+                    phone: validatedData.phone,
+                    role: validatedData.role,
+                    status: 'active',
                 }
             })
 

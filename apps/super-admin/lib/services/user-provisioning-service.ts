@@ -10,7 +10,8 @@
  */
 
 import { prisma } from '@/lib/db'
-import { sendTenantAdminWelcomeEmail } from './tenant-notification-service'
+
+import { sendTenantAdminWelcomeEmail } from '@healthai/services'
 
 export interface CreateTenantAdminData {
     tenantId: string

@@ -1,7 +1,7 @@
-import { PrismaClient } from '@healthai/database'
+import { managementDb } from '@healthai/database'
 import bcrypt from 'bcryptjs'
 
-const prisma = new PrismaClient()
+const prisma = managementDb
 
 async function main() {
   console.log('🌱 Starting database seed...')
@@ -63,6 +63,7 @@ async function main() {
     {
       name: 'Basic Plan',
       description: 'Essential features for small practices',
+      planType: 'basic',
       price: 99.0,
       billingCycle: 'monthly',
       currency: 'USD',
@@ -77,6 +78,7 @@ async function main() {
     {
       name: 'Professional Plan',
       description: 'Advanced features for growing practices',
+      planType: 'professional',
       price: 299.0,
       billingCycle: 'monthly',
       currency: 'USD',
@@ -93,6 +95,7 @@ async function main() {
     {
       name: 'Enterprise Plan',
       description: 'Full features for large organizations',
+      planType: 'enterprise',
       price: 999.0,
       billingCycle: 'monthly',
       currency: 'USD',
@@ -108,6 +111,7 @@ async function main() {
     {
       name: 'Trial Plan',
       description: '30-day trial with full features',
+      planType: 'free',
       price: 0.0,
       billingCycle: 'monthly',
       currency: 'USD',

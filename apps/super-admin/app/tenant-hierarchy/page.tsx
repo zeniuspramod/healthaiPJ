@@ -1,16 +1,15 @@
 "use client"
 
 import { SuperAdminLayout } from "@/components/super-admin-layout"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui"
-import { Loader2 } from "lucide-react"
-import { useState, useEffect } from "react"
-import { withSuperAdminPage } from "@/lib/with-super-admin-page"
-import { TenantHierarchyTree } from "@/components/super-admin/tenant-hierarchy-tree"
-import { TenantHierarchyFilters } from "@/components/super-admin/tenant-hierarchy-filters"
-import { TenantHierarchyDetailPanel } from "@/components/super-admin/tenant-hierarchy-detail-panel"
-import { Pagination } from "@/components/ui/pagination"
+import { Card, CardContent, CardHeader, CardTitle, Pagination } from "@healthai/ui"
 import { useTenantHierarchy } from "@/lib/hooks/use-tenant-hierarchy"
 import { useRouter, useSearchParams } from "next/navigation"
+import { useState, useEffect, Suspense } from "react"
+import { Loader2 } from "lucide-react"
+import { TenantHierarchyFilters } from "@/components/super-admin/tenant-hierarchy-filters"
+import { TenantHierarchyTree } from "@/components/super-admin/tenant-hierarchy-tree"
+import { TenantHierarchyDetailPanel } from "@/components/super-admin/tenant-hierarchy-detail-panel"
+import { withSuperAdminPage } from "@/lib/with-super-admin-page"
 
 interface Specialty {
   id: string
@@ -56,7 +55,7 @@ interface TenantDetails {
   integrationAssignments: IntegrationAssignment[]
 }
 
-function TenantHierarchyPage() {
+const TenantHierarchyContent = () => {
   const router = useRouter()
   const searchParams = useSearchParams()
   const [specialties, setSpecialties] = useState<Specialty[]>([])
@@ -124,7 +123,7 @@ function TenantHierarchyPage() {
 
   const updateUrlParams = (updates: Record<string, string | number>) => {
     const params = new URLSearchParams(searchParams.toString())
-    
+
     Object.entries(updates).forEach(([key, value]) => {
       if (value === "all" || value === "" || value === 1) {
         params.delete(key)
@@ -158,100 +157,112 @@ function TenantHierarchyPage() {
   }
 
   return (
-    <SuperAdminLayout>
-      <div className="space-y-6">
-        {/* Header */}
-        <div>
-          <h1 className="text-3xl font-bold text-[#1E3A5F]">Tenant Hierarchy</h1>
-          <p className="text-muted-foreground">
-            View and manage organizational relationships between tenants
-          </p>
+    <div className="space-y-6">
+      {/* Header */}
+      <div>
+        <h1 className="text-3xl font-bold text-[#1E3A5F]">Tenant Hierarchy</h1>
+        <p className="text-muted-foreground">
+          View and manage organizational relationships between tenants
+        </p>
+      </div>
+
+      {/* Main Content */}
+      <div className="grid gap-6 lg:grid-cols-12">
+        {/* Left Sidebar - Filters */}
+        <div className="lg:col-span-3">
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-[#1E3A5F]">Filters</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <TenantHierarchyFilters
+                organizationType={organizationType}
+                onOrganizationTypeChange={handleOrganizationTypeChange}
+                specialtyId={specialtyId}
+                onSpecialtyChange={handleSpecialtyChange}
+                specialties={specialties}
+                onClearFilters={handleClearFilters}
+              />
+            </CardContent>
+          </Card>
         </div>
 
-        {/* Main Content */}
-        <div className="grid gap-6 lg:grid-cols-12">
-          {/* Left Sidebar - Filters */}
-          <div className="lg:col-span-3">
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-[#1E3A5F]">Filters</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <TenantHierarchyFilters
-                  organizationType={organizationType}
-                  onOrganizationTypeChange={handleOrganizationTypeChange}
-                  specialtyId={specialtyId}
-                  onSpecialtyChange={handleSpecialtyChange}
-                  specialties={specialties}
-                  onClearFilters={handleClearFilters}
-                />
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Center - Hierarchy Tree */}
-          <div className="lg:col-span-4">
-            <Card className="h-[calc(100vh-16rem)] flex flex-col">
-              <CardHeader>
-                <CardTitle className="text-[#1E3A5F]">Organization Tree</CardTitle>
-              </CardHeader>
-              <CardContent className="flex-1 overflow-auto">
-                {isLoading ? (
-                  <div className="flex items-center justify-center py-12">
-                    <Loader2 className="h-8 w-8 animate-spin text-secondary" />
-                  </div>
-                ) : isError ? (
-                  <div className="text-center py-12">
-                    <p className="text-red-600 mb-4">
-                      {error?.message || "Failed to load tenant hierarchy"}
-                    </p>
-                    <button
-                      onClick={refetch}
-                      className="px-4 py-2 bg-secondary text-white rounded hover:bg-secondary/90"
-                    >
-                      Retry
-                    </button>
-                  </div>
-                ) : (
-                  <TenantHierarchyTree
-                    nodes={hierarchyData}
-                    selectedTenantId={selectedTenantId}
-                    onSelectTenant={setSelectedTenantId}
-                  />
-                )}
-              </CardContent>
-              
-              {/* Pagination Controls */}
-              {!isLoading && !isError && pagination.totalPages > 1 && (
-                <Pagination
-                  currentPage={pagination.page}
-                  totalPages={pagination.totalPages}
-                  pageSize={pagination.pageSize}
-                  pageSizeOptions={[10, 25, 50, 100]}
-                  total={pagination.total}
-                  itemName="root organizations"
-                  onPageChange={handlePageChange}
-                  onPageSizeChange={handlePageSizeChange}
-                  isLoading={isLoading}
-                  isError={isError}
-                  error={error}
-                  onRetry={() => refetch()}
+        {/* Center - Hierarchy Tree */}
+        <div className="lg:col-span-4">
+          <Card className="h-[calc(100vh-16rem)] flex flex-col">
+            <CardHeader>
+              <CardTitle className="text-[#1E3A5F]">Organization Tree</CardTitle>
+            </CardHeader>
+            <CardContent className="flex-1 overflow-auto">
+              {isLoading ? (
+                <div className="flex items-center justify-center py-12">
+                  <Loader2 className="h-8 w-8 animate-spin text-secondary" />
+                </div>
+              ) : isError ? (
+                <div className="text-center py-12">
+                  <p className="text-red-600 mb-4">
+                    {error?.message || "Failed to load tenant hierarchy"}
+                  </p>
+                  <button
+                    onClick={refetch}
+                    className="px-4 py-2 bg-secondary text-white rounded hover:bg-secondary/90"
+                  >
+                    Retry
+                  </button>
+                </div>
+              ) : (
+                <TenantHierarchyTree
+                  nodes={hierarchyData}
+                  selectedTenantId={selectedTenantId}
+                  onSelectTenant={setSelectedTenantId}
                 />
               )}
-            </Card>
-          </div>
+            </CardContent>
 
-          {/* Right - Detail Panel */}
-          <div className="lg:col-span-5">
-            <div className="h-[calc(100vh-16rem)]">
-              <TenantHierarchyDetailPanel
-                tenant={selectedTenantDetails}
-                isLoading={isLoadingDetails}
+            {/* Pagination Controls */}
+            {!isLoading && !isError && pagination.totalPages > 1 && (
+              <Pagination
+                currentPage={pagination.page}
+                totalPages={pagination.totalPages}
+                pageSize={pagination.pageSize}
+                pageSizeOptions={[10, 25, 50, 100]}
+                total={pagination.total}
+                itemName="root organizations"
+                onPageChange={handlePageChange}
+                onPageSizeChange={handlePageSizeChange}
+                isLoading={isLoading}
+                isError={isError}
+                error={error}
+                onRetry={() => refetch()}
               />
-            </div>
+            )}
+          </Card>
+        </div>
+
+        {/* Right - Detail Panel */}
+        <div className="lg:col-span-5">
+          <div className="h-[calc(100vh-16rem)]">
+            <TenantHierarchyDetailPanel
+              tenant={selectedTenantDetails}
+              isLoading={isLoadingDetails}
+            />
           </div>
         </div>
       </div>
+    </div>
+  )
+}
+
+function TenantHierarchyPage() {
+  return (
+    <SuperAdminLayout>
+      <Suspense fallback={
+        <div className="flex items-center justify-center py-12">
+          <Loader2 className="h-8 w-8 animate-spin text-secondary" />
+        </div>
+      }>
+        <TenantHierarchyContent />
+      </Suspense>
     </SuperAdminLayout>
   )
 }

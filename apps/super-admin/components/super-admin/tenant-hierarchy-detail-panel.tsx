@@ -1,9 +1,14 @@
 "use client"
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui"
-import { Badge } from "@/components/ui"
-import { Button } from "@/components/ui"
-import { Separator } from "@/components/ui"
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  Badge,
+  Button,
+  Separator,
+} from "@healthai/ui"
 import {
   Building2,
   Mail,

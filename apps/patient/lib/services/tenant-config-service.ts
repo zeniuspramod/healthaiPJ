@@ -1,4 +1,4 @@
-import db from '@/lib/db'
+import { getDbClient } from '@/lib/db'
 import crypto from 'crypto'
 
 // ============================================
@@ -59,26 +59,90 @@ export interface UpdateTenantConfigDto {
 // ============================================
 
 export class TenantConfigService {
+  // In-memory cache for configs fetched from API (matches Tenant Portal auth.ts logic)
+  private static configCache = new Map<string, { config: TenantConfig; expires: number }>()
+  private static CACHE_TTL = 5 * 60 * 1000 // 5 minutes
+
   /**
    * Get tenant configuration by tenant ID
    */
   static async getConfig(tenantId: string): Promise<TenantConfig | null> {
+    // 1. Check in-memory cache first (for API-fetched configs)
+    const cached = this.configCache.get(tenantId)
+    if (cached && cached.expires > Date.now()) {
+      return cached.config
+    }
+
+    // 2. Check local database
+    const db = await getDbClient(tenantId)
     const config = await db.tenantConfig.findUnique({
       where: { tenantId },
     })
 
-    if (!config) {
-      return null
+    if (config) {
+      return {
+        ...config,
+        superAdminApiKey: this.decryptApiKey(config.superAdminApiKey),
+        databaseConnectionString: config.databaseConnectionString
+          ? this.decryptConnectionString(config.databaseConnectionString)
+          : null,
+      } as TenantConfig
     }
 
-    // Decrypt sensitive fields before returning
-    return {
-      ...config,
-      superAdminApiKey: this.decryptApiKey(config.superAdminApiKey),
-      databaseConnectionString: config.databaseConnectionString
-        ? this.decryptConnectionString(config.databaseConnectionString)
-        : null,
-    } as TenantConfig
+    // 3. Fallback: Fetch from Super Admin API
+    try {
+      console.log(`[TenantConfigService] Local config not found for ${tenantId}, fetching from Super Admin API...`)
+      const superAdminBase = process.env.SUPER_ADMIN_API_BASE_URL || 'http://localhost:3000'
+      const baseUrl = superAdminBase.replace(/\/$/, '').replace(/\/api$/, '')
+
+      const response = await fetch(`${baseUrl}/api/tenants/${tenantId}/config`, {
+        headers: {
+          'Authorization': `Bearer ${process.env.SUPER_ADMIN_API_KEY || ''}`,
+          'Content-Type': 'application/json'
+        },
+        cache: 'no-store'
+      })
+
+      if (response.ok) {
+        const data = await response.json()
+        console.log(`[TenantConfigService] Fetched config for ${tenantId}`)
+
+        // Map API response to TenantConfig structure
+        const mappedConfig: TenantConfig = {
+          id: tenantId,
+          tenantId: data.tenantId,
+          tenantName: data.tenantName,
+          deploymentModel: data.deploymentModel,
+          databaseConnectionString: data.databaseUrl || null,
+          superAdminApiUrl: baseUrl,
+          superAdminApiKey: '',
+          timezone: 'UTC',
+          workingHoursStart: '09:00',
+          workingHoursEnd: '17:00',
+          appointmentDuration: 30,
+          cachedLicenses: null,
+          cachedIntegrations: null,
+          lastLicenseSync: null,
+          lastIntegrationSync: null,
+          createdAt: new Date(),
+          updatedAt: new Date()
+        }
+
+        // Cache the result
+        this.configCache.set(tenantId, {
+          config: mappedConfig,
+          expires: Date.now() + this.CACHE_TTL
+        })
+
+        return mappedConfig
+      } else {
+        console.error(`[TenantConfigService] Failed to fetch config from Super Admin API: ${response.status}`)
+      }
+    } catch (error) {
+      console.error(`[TenantConfigService] Error fetching from Super Admin API:`, error)
+    }
+
+    return null
   }
 
   /**
@@ -91,6 +155,7 @@ export class TenantConfigService {
       ? this.encryptConnectionString(data.databaseConnectionString)
       : null
 
+    const db = await getDbClient(data.tenantId)
     const config = await db.tenantConfig.create({
       data: {
         tenantId: data.tenantId,
@@ -134,6 +199,7 @@ export class TenantConfigService {
       )
     }
 
+    const db = await getDbClient(tenantId)
     const config = await db.tenantConfig.update({
       where: { tenantId },
       data: updateData,
@@ -147,7 +213,7 @@ export class TenantConfigService {
         : this.decryptApiKey(config.superAdminApiKey),
       databaseConnectionString: config.databaseConnectionString
         ? data.databaseConnectionString ||
-          this.decryptConnectionString(config.databaseConnectionString)
+        this.decryptConnectionString(config.databaseConnectionString)
         : null,
     } as TenantConfig
   }
@@ -156,6 +222,7 @@ export class TenantConfigService {
    * Delete tenant configuration
    */
   static async deleteConfig(tenantId: string): Promise<void> {
+    const db = await getDbClient(tenantId)
     await db.tenantConfig.delete({
       where: { tenantId },
     })
@@ -165,6 +232,7 @@ export class TenantConfigService {
    * Check if tenant configuration exists
    */
   static async configExists(tenantId: string): Promise<boolean> {
+    const db = await getDbClient(tenantId)
     const count = await db.tenantConfig.count({
       where: { tenantId },
     })

@@ -44,7 +44,7 @@ export function NewAdmissionDialog({
         admissionDate: new Date(),
         estimatedDischargeDate: null as Date | null,
     })
-    
+
     // License validation for inpatient feature
     const { hasFeature: hasInpatient, isLoading: licenseLoading, warningMessage } = useLicenseValidation('inpatient')
 
@@ -123,7 +123,7 @@ export function NewAdmissionDialog({
                             <Label htmlFor="patient">Patient *</Label>
                             <Select
                                 value={formData.patientId}
-                                onValueChange={(value) => setFormData({ ...formData, patientId: value })}
+                                onValueChange={(value: string) => setFormData({ ...formData, patientId: value })}
                                 required
                             >
                                 <SelectTrigger>
@@ -144,7 +144,7 @@ export function NewAdmissionDialog({
                             <Label htmlFor="doctor">Attending Doctor *</Label>
                             <Select
                                 value={formData.doctorId}
-                                onValueChange={(value) => setFormData({ ...formData, doctorId: value })}
+                                onValueChange={(value: string) => setFormData({ ...formData, doctorId: value })}
                                 required
                             >
                                 <SelectTrigger>
@@ -167,7 +167,7 @@ export function NewAdmissionDialog({
                             <Label htmlFor="admissionType">Admission Type *</Label>
                             <Select
                                 value={formData.admissionType}
-                                onValueChange={(value) => setFormData({ ...formData, admissionType: value })}
+                                onValueChange={(value: string) => setFormData({ ...formData, admissionType: value })}
                                 required
                             >
                                 <SelectTrigger>
@@ -243,7 +243,7 @@ export function NewAdmissionDialog({
                             <Label htmlFor="bed">Assign Bed (Optional)</Label>
                             <Select
                                 value={formData.bedId || undefined}
-                                onValueChange={(value) => setFormData({ ...formData, bedId: value })}
+                                onValueChange={(value: string) => setFormData({ ...formData, bedId: value })}
                             >
                                 <SelectTrigger>
                                     <SelectValue placeholder="No bed assignment (optional)" />

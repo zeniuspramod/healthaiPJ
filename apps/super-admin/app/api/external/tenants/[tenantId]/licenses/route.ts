@@ -7,9 +7,7 @@
 
 import { NextRequest, NextResponse } from 'next/server'
 import { withApiAuth, ApiAuthContext } from '@/lib/api-auth'
-import { PrismaClient } from '@healthai/database'
-
-const prisma = new PrismaClient()
+import { prisma } from '@/lib/db'
 
 async function handleGetLicenses(
   request: NextRequest,

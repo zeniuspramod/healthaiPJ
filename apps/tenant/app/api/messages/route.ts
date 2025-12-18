@@ -69,6 +69,7 @@ export async function POST(req: NextRequest) {
         const message = await prisma.message.create({
             data: {
                 tenantId: session.user.tenantId,
+                patientId: receiverId, // Assuming message is for a patient
                 senderId: session.user.id,
                 senderType: "user",
                 receiverId,

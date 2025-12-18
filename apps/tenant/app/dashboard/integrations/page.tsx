@@ -92,11 +92,11 @@ function IntegrationsPage() {
   const fetchIntegrations = async () => {
     try {
       setLoading(true)
-      
+
       // Get tenant ID from session
       const session = await fetch('/api/auth/session').then(res => res.json())
       const tenantId = session?.user?.tenantId
-      
+
       if (!tenantId) {
         throw new Error("No tenant ID found")
       }
@@ -104,7 +104,7 @@ function IntegrationsPage() {
       // Fetch integrations using the integration config service
       const activeIntegrations = await IntegrationConfigService.getActiveIntegrations(tenantId)
       setIntegrations(activeIntegrations || [])
-      
+
       // Fetch available integrations from API (these are templates from Super Admin)
       const res = await fetch("/api/integrations?includeAvailable=true")
       if (res.ok) {
@@ -187,7 +187,7 @@ function IntegrationsPage() {
       // Build config object from form data
       const config: Record<string, any> = {}
       const template = templates.find(t => t.provider === selectedIntegration.provider)
-      
+
       if (template) {
         template.configFields.forEach((field: any) => {
           if (formData[`config_${field.key}`] !== undefined && formData[`config_${field.key}`] !== '') {
@@ -286,7 +286,7 @@ function IntegrationsPage() {
 
     try {
       const config: Record<string, any> = {}
-      
+
       // Get template to know config fields
       const template = await fetch(`/api/super-admin/integration-templates/${selectedOverrideIntegration.templateId || selectedOverrideIntegration.assignmentId}`)
       if (template.ok) {
@@ -501,7 +501,7 @@ function IntegrationsPage() {
                     const isInherited = integration.source === "inherited"
                     const isOverride = integration.source === "override"
                     const isDeprecated = integration.isDeprecated
-                    
+
                     return (
                       <Card key={integration.id} className={`hover:shadow-md transition-shadow ${isDeprecated ? 'border-orange-200' : ''}`}>
                         <CardHeader>
@@ -563,9 +563,9 @@ function IntegrationsPage() {
                             <div className="flex justify-between">
                               <span className="text-muted-foreground">Source:</span>
                               <span className="font-medium capitalize">
-                                {integration.source === 'direct' ? 'Directly Assigned' : 
-                                 integration.source === 'inherited' ? 'Inherited from Parent' :
-                                 integration.source === 'override' ? 'Local Override' : integration.source}
+                                {integration.source === 'direct' ? 'Directly Assigned' :
+                                  integration.source === 'inherited' ? 'Inherited from Parent' :
+                                    integration.source === 'override' ? 'Local Override' : integration.source}
                               </span>
                             </div>
                             {integration.parentTenantId && (
@@ -623,7 +623,7 @@ function IntegrationsPage() {
                               )}
                               Test
                             </Button>
-                            
+
                             {/* Show override button for inherited integrations */}
                             {isInherited && !isOverride && (
                               <Button
@@ -640,7 +640,7 @@ function IntegrationsPage() {
                                 Override
                               </Button>
                             )}
-                            
+
                             {/* Show remove override button for overrides */}
                             {isOverride && (
                               <Button
@@ -653,7 +653,7 @@ function IntegrationsPage() {
                                 Remove Override
                               </Button>
                             )}
-                            
+
                             {/* Show edit button for direct integrations and overrides */}
                             {!isInherited && (
                               <Button
@@ -663,16 +663,16 @@ function IntegrationsPage() {
                                 onClick={async () => {
                                   setLoadingConfig(integration.id)
                                   setSelectedIntegration(integration)
-                                  
+
                                   // Fetch decrypted config
                                   try {
                                     const res = await fetch(`/api/integrations/${integration.id}`)
                                     if (res.ok) {
                                       const data = await res.json()
                                       const decryptedConfig = data.integration?.config || {}
-                                      
+
                                       console.log('Fetched integration config:', decryptedConfig)
-                                      
+
                                       // Prepare form data with config fields
                                       const initialFormData: Record<string, any> = {
                                         name: integration.name,
@@ -680,12 +680,12 @@ function IntegrationsPage() {
                                         isPrimary: integration.isPrimary,
                                         priority: integration.priority,
                                       }
-                                      
+
                                       // Add config fields with prefix
                                       Object.keys(decryptedConfig).forEach(key => {
                                         initialFormData[`config_${key}`] = decryptedConfig[key]
                                       })
-                                      
+
                                       console.log('Initial form data:', initialFormData)
                                       setFormData(initialFormData)
                                       setConfigDialogOpen(true)
@@ -723,7 +723,7 @@ function IntegrationsPage() {
                                 Edit
                               </Button>
                             )}
-                            
+
                             {!integration.isPrimary && !isInherited && (
                               <Button
                                 variant="outline"
@@ -774,7 +774,7 @@ function IntegrationsPage() {
                     const Icon = categoryIcons[available.templateCategory as keyof typeof categoryIcons] || Link2
                     const isInherited = available.source === "inherited"
                     const isDeprecated = available.isDeprecated
-                    
+
                     return (
                       <Card key={available.assignmentId} className={`hover:shadow-md transition-shadow ${isDeprecated ? 'border-orange-200' : ''}`}>
                         <CardHeader>
@@ -813,7 +813,7 @@ function IntegrationsPage() {
                               </AlertDescription>
                             </Alert>
                           )}
-                          
+
                           <p className="text-sm text-muted-foreground">
                             This integration is available for configuration.
                           </p>
@@ -903,7 +903,7 @@ function IntegrationsPage() {
                         {field.type === "select" && field.options ? (
                           <Select
                             value={formData[field.key] || ""}
-                            onValueChange={(value) => setFormData({ ...formData, [field.key]: value })}
+                            onValueChange={(value: string) => setFormData({ ...formData, [field.key]: value })}
                           >
                             <SelectTrigger id={field.key}>
                               <SelectValue placeholder={`Select ${field.label}`} />
@@ -950,7 +950,7 @@ function IntegrationsPage() {
                   <Button variant="outline" onClick={() => setAddDialogOpen(false)}>
                     Cancel
                   </Button>
-                  <Button 
+                  <Button
                     onClick={handleAddIntegration}
                     disabled={!selectedTemplate.assignmentId}
                   >
@@ -977,7 +977,7 @@ function IntegrationsPage() {
                 <Alert className="bg-blue-50 border-blue-200">
                   <Info className="h-4 w-4 text-blue-600" />
                   <AlertDescription className="text-sm text-blue-800">
-                    <strong>About Overrides:</strong> By creating an override, you'll use your own configuration instead of the parent organization's settings. 
+                    <strong>About Overrides:</strong> By creating an override, you'll use your own configuration instead of the parent organization's settings.
                     This allows you to customize credentials and settings specific to your location.
                   </AlertDescription>
                 </Alert>
@@ -1072,7 +1072,7 @@ function IntegrationsPage() {
                   <Label htmlFor="edit-status">Status</Label>
                   <Select
                     value={formData.status || "active"}
-                    onValueChange={(value) => setFormData({ ...formData, status: value })}
+                    onValueChange={(value: string) => setFormData({ ...formData, status: value })}
                   >
                     <SelectTrigger id="edit-status">
                       <SelectValue />
@@ -1125,7 +1125,7 @@ function IntegrationsPage() {
                               {field.type === "select" && field.options ? (
                                 <Select
                                   value={formData[`config_${field.key}`] || ""}
-                                  onValueChange={(value) => setFormData({ ...formData, [`config_${field.key}`]: value })}
+                                  onValueChange={(value: string) => setFormData({ ...formData, [`config_${field.key}`]: value })}
                                 >
                                   <SelectTrigger id={`edit-config-${field.key}`}>
                                     <SelectValue placeholder={`Select ${field.label}`} />

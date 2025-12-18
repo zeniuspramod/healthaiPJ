@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { withSuperAdmin } from '@/lib/super-admin-auth'
 import { AdministratorProvisioningServiceFixed } from '@/lib/services/administrator-provisioning-service-fixed'
 import { TenantAdminPasswordService } from '@/lib/services/tenant-admin-password-service'
-import { AuditService } from '@/lib/services/audit-service'
+import { AuditService } from '@healthai/services'
 
 /**
  * POST /api/tenants/[id]/admins/[userId]/reset-password
@@ -79,8 +79,8 @@ export const POST = withSuperAdmin(async (request: NextRequest, context: any) =>
       userId,
       {
         beforeState: { tenantId },
-        afterState: { 
-          tenantId, 
+        afterState: {
+          tenantId,
           passwordGenerated: generatePassword,
           emailSent: result.emailSent,
           resetMethod: generatePassword ? 'generated' : 'custom'

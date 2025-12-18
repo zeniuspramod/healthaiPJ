@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { withSuperAdmin } from '@/lib/super-admin-auth'
 import { LicenseService } from '@/lib/services/license-service'
-import { AuditService } from '@/lib/services/audit-service'
+import { AuditService } from '@healthai/services'
 
 // POST /api/super-admin/licenses/bulk-assign - Bulk assign licenses
 export const POST = withSuperAdmin(async (request: NextRequest, context: any) => {

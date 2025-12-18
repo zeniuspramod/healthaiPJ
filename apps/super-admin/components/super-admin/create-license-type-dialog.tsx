@@ -1,21 +1,25 @@
 "use client"
 
 import { useState } from "react"
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui"
-import { Button } from "@/components/ui"
-import { Input } from "@/components/ui"
-import { Label } from "@/components/ui"
-import { Textarea } from "@/components/ui"
 import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  Button,
+  Input,
+  Label,
+  Textarea,
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui"
-import { Switch } from "@/components/ui"
+  Switch,
+  useToast,
+} from "@healthai/ui"
 import { Loader2, Plus } from "lucide-react"
-import { useToast } from "@/components/ui"
 
 interface CreateLicenseTypeDialogProps {
   open: boolean

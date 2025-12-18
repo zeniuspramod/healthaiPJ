@@ -1,14 +1,14 @@
 "use client"
 
 import { useState } from "react"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui"
-import { Badge } from "@/components/ui"
-import { Button } from "@/components/ui"
-import { Loader2, Calendar, CreditCard, Edit, XCircle } from "lucide-react"
-import useSWR from "swr"
-import { format } from "date-fns"
-import { ModifySubscriptionDialog } from "./modify-subscription-dialog"
 import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  Badge,
+  Button,
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
@@ -17,8 +17,12 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@/components/ui"
-import { useToast } from "@/components/ui"
+  useToast,
+} from "@healthai/ui"
+import { Loader2, Calendar, CreditCard, Edit, XCircle } from "lucide-react"
+import useSWR from "swr"
+import { format } from "date-fns"
+import { ModifySubscriptionDialog } from "./modify-subscription-dialog"
 
 const fetcher = (url: string) => fetch(url).then((res) => res.json())
 
@@ -167,7 +171,7 @@ export function TenantSubscriptionInfo({ tenantId }: TenantSubscriptionInfoProps
 
       <ModifySubscriptionDialog
         open={!!modifyingSubscription}
-        onOpenChange={(open) => !open && setModifyingSubscription(null)}
+        onOpenChange={(open: boolean) => !open && setModifyingSubscription(null)}
         subscription={modifyingSubscription}
         onSuccess={() => {
           mutate()
@@ -177,7 +181,7 @@ export function TenantSubscriptionInfo({ tenantId }: TenantSubscriptionInfoProps
 
       <AlertDialog
         open={!!deactivatingSubscription}
-        onOpenChange={(open) => !open && setDeactivatingSubscription(null)}
+        onOpenChange={(open: boolean) => !open && setDeactivatingSubscription(null)}
       >
         <AlertDialogContent>
           <AlertDialogHeader>

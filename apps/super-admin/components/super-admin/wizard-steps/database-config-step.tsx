@@ -2,10 +2,17 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import { StepProps } from "../tenant-onboarding-wizard";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui";
-import { RadioGroup, RadioGroupItem } from "@/components/ui";
-import { Label } from "@/components/ui";
-import { Input } from "@/components/ui";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  RadioGroup,
+  RadioGroupItem,
+  Label,
+  Input,
+} from "@healthai/ui"
 import { Database, Shield, CheckCircle, XCircle, Loader2, Globe } from "lucide-react";
 import { debounce } from "lodash";
 

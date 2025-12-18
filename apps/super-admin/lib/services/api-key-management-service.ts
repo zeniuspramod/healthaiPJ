@@ -5,11 +5,9 @@
  * and Tenant Portal API keys with generation, validation, usage tracking, and rotation.
  */
 
-import { PrismaClient } from '@healthai/database'
+import { prisma } from '@/lib/db'
 import * as crypto from 'crypto'
 import * as bcrypt from 'bcryptjs'
-
-const prisma = new PrismaClient()
 
 export interface APIKeyResult {
   keyId: string

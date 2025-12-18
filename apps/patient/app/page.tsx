@@ -30,9 +30,14 @@ export default function Home() {
               </div>
               <span className="text-xl font-bold text-white">HealthAI Patient Portal</span>
             </div>
-            <Link href="/login">
-              <Button className="bg-white text-[#1E3A5F] hover:bg-white/90 font-medium">Sign In</Button>
-            </Link>
+            <div className="flex gap-3">
+              <Link href="/register">
+                <Button variant="ghost" className="text-white hover:text-white/80 hover:bg-white/10 font-medium">Sign Up</Button>
+              </Link>
+              <Link href="/login">
+                <Button className="bg-white text-[#1E3A5F] hover:bg-white/90 font-medium">Sign In</Button>
+              </Link>
+            </div>
           </div>
         </div>
       </header>
@@ -53,7 +58,7 @@ export default function Home() {
           </h1>
 
           <p className="text-xl text-white/70 mb-10 leading-relaxed max-w-3xl mx-auto">
-            Access your medical records, schedule appointments, communicate with your healthcare team, 
+            Access your medical records, schedule appointments, communicate with your healthcare team,
             and manage your health journey - all in one secure platform.
           </p>
 
@@ -166,7 +171,7 @@ export default function Home() {
             <div>
               <h2 className="text-4xl font-bold text-white mb-6">Take Control of Your Healthcare Journey</h2>
               <p className="text-xl text-white/70 mb-8">
-                Join thousands of patients who trust our secure platform to manage their health information and 
+                Join thousands of patients who trust our secure platform to manage their health information and
                 communicate with their healthcare providers.
               </p>
               <div className="space-y-4">

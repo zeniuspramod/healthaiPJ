@@ -1,15 +1,21 @@
 "use client"
 
 import { useState } from "react"
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui"
-import { Button } from "@/components/ui"
-import { Input } from "@/components/ui"
-import { Label } from "@/components/ui"
-import { Checkbox } from "@/components/ui"
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  Button,
+  Input,
+  Label,
+  Checkbox,
+  ScrollArea,
+  useToast,
+} from "@healthai/ui"
 import { Loader2, Package, Building2, AlertCircle, CheckCircle2 } from "lucide-react"
 import { useTenants } from "@/lib/hooks/use-tenants"
-import { useToast } from "@/components/ui"
-import { ScrollArea } from "@/components/ui"
 
 interface BulkAssignLicenseDialogProps {
   open: boolean
@@ -49,7 +55,7 @@ export function BulkAssignLicenseDialog({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    
+
     if (selectedTenantIds.length === 0) {
       toast({
         title: "Validation Error",

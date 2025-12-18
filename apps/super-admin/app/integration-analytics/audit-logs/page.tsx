@@ -2,33 +2,32 @@
 
 import { useState, useEffect } from "react"
 import { SuperAdminLayout } from "@/components/super-admin-layout"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui"
 import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui"
-import { Badge } from "@/components/ui"
-import { Button } from "@/components/ui"
-import { Input } from "@/components/ui"
-import { Label } from "@/components/ui"
-import {
+  Badge,
+  Button,
+  Input,
+  Label,
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui"
-import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui"
+} from "@healthai/ui"
 import {
   Loader2,
   Download,

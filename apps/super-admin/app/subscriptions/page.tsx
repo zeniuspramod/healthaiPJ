@@ -28,23 +28,23 @@ import {
   AlertDialogTitle,
   useToast,
   Pagination,
-} from "@/components/ui"
+} from "@healthai/ui"
 import { Plus, CreditCard, Loader2, MoreVertical, Pencil, Trash2 } from 'lucide-react'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useSubscriptionPlans } from '@/lib/hooks'
 import { CreateSubscriptionDialog } from '@/components/super-admin/create-subscription-dialog'
 import { EditSubscriptionPlanDialog } from '@/components/super-admin/edit-subscription-plan-dialog'
 
-export default function SubscriptionsPage() {
+const SubscriptionsContent = () => {
   const router = useRouter()
   const searchParams = useSearchParams()
   const { toast } = useToast()
-  
+
   // Initialize state from URL parameters
   const [currentPage, setCurrentPage] = useState(parseInt(searchParams.get('page') || '1'))
   const [pageSize, setPageSize] = useState(parseInt(searchParams.get('pageSize') || '20'))
-  
+
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false)
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false)
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false)
@@ -60,13 +60,13 @@ export default function SubscriptionsPage() {
   // Update URL when pagination changes
   useEffect(() => {
     const params = new URLSearchParams()
-    
+
     if (currentPage > 1) params.set('page', currentPage.toString())
     if (pageSize !== 20) params.set('pageSize', pageSize.toString())
-    
+
     const queryString = params.toString()
     const newUrl = queryString ? `?${queryString}` : '/subscriptions'
-    
+
     router.replace(newUrl, { scroll: false })
   }, [currentPage, pageSize, router])
 
@@ -139,7 +139,7 @@ export default function SubscriptionsPage() {
   }
 
   return (
-    <SuperAdminLayout>
+    <>
       <div className="space-y-6">
         {/* Header */}
         <div className="flex items-center justify-between">
@@ -147,7 +147,7 @@ export default function SubscriptionsPage() {
             <h1 className="text-3xl font-bold text-[#1E3A5F]">Subscription Management</h1>
             <p className="text-muted-foreground">Manage subscription plan templates</p>
           </div>
-          <Button 
+          <Button
             className="bg-secondary hover:bg-secondary/90"
             onClick={() => setIsCreateDialogOpen(true)}
           >
@@ -246,7 +246,7 @@ export default function SubscriptionsPage() {
                                   <Pencil className="h-4 w-4 mr-2" />
                                   Edit
                                 </DropdownMenuItem>
-                                <DropdownMenuItem 
+                                <DropdownMenuItem
                                   onClick={() => handleDeleteClick(plan)}
                                   className="text-red-600"
                                 >
@@ -320,7 +320,7 @@ export default function SubscriptionsPage() {
               Are you sure you want to delete "{planToDelete?.name}"? This action cannot be undone.
               {planToDelete?._count?.subscriptions > 0 && (
                 <span className="block mt-2 text-red-600 font-medium">
-                  Warning: This plan has {planToDelete._count.subscriptions} active subscription(s). 
+                  Warning: This plan has {planToDelete._count.subscriptions} active subscription(s).
                   Deletion will fail if subscriptions exist.
                 </span>
               )}
@@ -345,6 +345,20 @@ export default function SubscriptionsPage() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+    </>
+  )
+}
+
+export default function SubscriptionsPage() {
+  return (
+    <SuperAdminLayout>
+      <Suspense fallback={
+        <div className="flex items-center justify-center py-12">
+          <Loader2 className="h-8 w-8 animate-spin text-secondary" />
+        </div>
+      }>
+        <SubscriptionsContent />
+      </Suspense>
     </SuperAdminLayout>
   )
 }

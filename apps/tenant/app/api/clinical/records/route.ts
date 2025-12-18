@@ -28,8 +28,6 @@ export async function GET(req: Request) {
                         lastName: true,
                     },
                 },
-                attachments: true,
-                prescriptions: true,
             },
             orderBy: {
                 visitDate: "desc",
@@ -57,9 +55,7 @@ export async function POST(req: Request) {
             visitDate,
             chiefComplaint,
             diagnosis,
-            treatment,
             notes,
-            vitals,
         } = body
 
         if (!patientId || !doctorId || !visitDate) {
@@ -74,16 +70,7 @@ export async function POST(req: Request) {
                 visitDate: new Date(visitDate),
                 chiefComplaint,
                 diagnosis,
-                treatment,
                 notes,
-                // Vitals
-                temperature: vitals?.temperature ? parseFloat(vitals.temperature) : null,
-                bloodPressure: vitals?.bloodPressure,
-                heartRate: vitals?.heartRate ? parseInt(vitals.heartRate) : null,
-                respiratoryRate: vitals?.respiratoryRate ? parseInt(vitals.respiratoryRate) : null,
-                oxygenSaturation: vitals?.oxygenSaturation ? parseFloat(vitals.oxygenSaturation) : null,
-                weight: vitals?.weight ? parseFloat(vitals.weight) : null,
-                height: vitals?.height ? parseFloat(vitals.height) : null,
             },
         })
 

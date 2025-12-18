@@ -42,9 +42,14 @@ export default function Home() {
               </div>
               <span className="text-xl font-bold text-white">Zenius HealthAI - Tenant Portal</span>
             </div>
-            <Link href="/login">
-              <Button className="bg-white text-[#1E3A5F] hover:bg-white/90 font-medium">Sign In</Button>
-            </Link>
+            <div className="flex gap-3">
+              <Link href="/signup">
+                <Button variant="ghost" className="text-white hover:text-white/80 hover:bg-white/10 font-medium">Sign Up</Button>
+              </Link>
+              <Link href="/login">
+                <Button className="bg-white text-[#1E3A5F] hover:bg-white/90 font-medium">Sign In</Button>
+              </Link>
+            </div>
           </div>
         </div>
       </header>
@@ -70,7 +75,7 @@ export default function Home() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/login">
+            <Link href="/signup">
               <Button
                 size="lg"
                 className="bg-[#FF6B35] hover:bg-[#FF6B35]/90 text-white font-medium px-8 py-6 text-lg group"

@@ -7,10 +7,8 @@
 
 import { NextRequest, NextResponse } from 'next/server'
 import { withApiAuth, ApiAuthContext } from '@/lib/api-auth'
-import { PrismaClient } from '@healthai/database'
+import { prisma } from '@/lib/db'
 import { z } from 'zod'
-
-const prisma = new PrismaClient()
 
 const metricsSchema = z.object({
   activeUsers: z.number().int().min(0),

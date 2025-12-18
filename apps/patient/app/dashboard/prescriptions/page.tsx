@@ -6,8 +6,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { 
-  Pill, 
+import {
+  Pill,
   Calendar,
   User,
   Clock,
@@ -15,7 +15,10 @@ import {
   CheckCircle,
   RefreshCw
 } from 'lucide-react'
-import { PatientMedicalRecordsService } from '@/lib/services/patient-medical-records-service'
+import {
+  getActivePrescriptionsAction,
+  getMyPrescriptionsAction
+} from '@/app/actions/patient-medical-records-actions'
 import type { PrescriptionOrder } from '@/lib/types'
 
 export default function PrescriptionsPage() {
@@ -36,18 +39,17 @@ export default function PrescriptionsPage() {
 
     try {
       setLoading(true)
-      
+
       // Load active prescriptions
-      const active = await PatientMedicalRecordsService.getActivePrescriptions(
+      const active = await getActivePrescriptionsAction(
         user.patientId,
         user.tenantId
       )
 
       // Load all prescriptions
-      const all = await PatientMedicalRecordsService.getMyPrescriptions(
+      const all = await getMyPrescriptionsAction(
         user.patientId,
-        user.tenantId,
-        { limit: 100 }
+        user.tenantId
       )
 
       setActivePrescriptions(active)

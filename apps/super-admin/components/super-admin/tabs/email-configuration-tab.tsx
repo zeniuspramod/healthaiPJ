@@ -1,19 +1,28 @@
+
 'use client'
 
 import React, { useState, useEffect } from 'react'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Switch } from '@/components/ui/switch'
-import { Badge } from '@/components/ui/badge'
-import { 
-  Mail, 
-  Send, 
-  CheckCircle, 
-  XCircle, 
-  AlertTriangle, 
-  Eye, 
+import {
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  Input,
+  Label,
+  Switch,
+  Badge,
+  useToast,
+} from "@healthai/ui"
+import {
+  Mail,
+  Send,
+  CheckCircle,
+  XCircle,
+  AlertTriangle,
+  Eye,
   EyeOff,
   TestTube,
   Settings,
@@ -22,7 +31,6 @@ import {
   Clock,
   AlertCircle
 } from 'lucide-react'
-import { useToast } from '@/components/ui/use-toast'
 import { format } from 'date-fns'
 
 interface EmailConfig {
@@ -100,7 +108,7 @@ export function EmailConfigurationTab() {
     try {
       setLoading(true)
       const response = await fetch('/api/settings/email-config')
-      
+
       if (response.ok) {
         const data = await response.json()
         if (data) {
@@ -161,11 +169,11 @@ export function EmailConfigurationTab() {
 
   const validateForm = (): string[] => {
     const errors: string[] = []
-    
+
     if (!config.apiKey?.trim()) {
       errors.push('API Key is required')
     }
-    
+
     if (!config.fromEmail?.trim()) {
       errors.push('From Email is required')
     } else {
@@ -174,18 +182,18 @@ export function EmailConfigurationTab() {
         errors.push('From Email must be a valid email address')
       }
     }
-    
+
     if (!config.fromName?.trim()) {
       errors.push('From Name is required')
     }
-    
+
     if (config.replyToEmail?.trim()) {
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
       if (!emailRegex.test(config.replyToEmail)) {
         errors.push('Reply-To Email must be a valid email address')
       }
     }
-    
+
     return errors
   }
 
@@ -193,21 +201,21 @@ export function EmailConfigurationTab() {
     try {
       setSaving(true)
       setSaveError(null)
-      
+
       // Validate form before saving
       const errors = validateForm()
       if (errors.length > 0) {
         setValidationErrors(errors)
         toast({
           title: 'Validation Error',
-          description: `Please fix the following errors: ${errors.join(', ')}`,
+          description: `Please fix the following errors: ${errors.join(', ')} `,
           variant: 'destructive'
         })
         return
       }
-      
+
       setValidationErrors([])
-      
+
       const response = await fetch('/api/settings/email-config', {
         method: 'POST',
         headers: {
@@ -218,23 +226,23 @@ export function EmailConfigurationTab() {
 
       if (response.ok) {
         const result = await response.json()
-        
+
         // Handle enhanced response format
         if (result.success !== undefined) {
           if (result.success) {
             setConfig(result.config || result)
             setOriginalConfig(result.config || result)
             setHasUnsavedChanges(false)
-            
+
             // Immediately refresh status after successful save
             await fetchConfigurationStatus()
-            
+
             toast({
               title: 'Success',
               description: 'Email configuration saved successfully',
               duration: 5000
             })
-            
+
             // Auto-test the connection after saving
             if (result.config?.fromEmail) {
               setTimeout(() => {
@@ -255,14 +263,14 @@ export function EmailConfigurationTab() {
           setConfig(result)
           setOriginalConfig(result)
           setHasUnsavedChanges(false)
-          
+
           await fetchConfigurationStatus()
-          
+
           toast({
             title: 'Success',
             description: 'Email configuration saved successfully'
           })
-          
+
           if (result.apiKey && result.fromEmail) {
             handleTestConnection()
           }
@@ -271,7 +279,7 @@ export function EmailConfigurationTab() {
         const error = await response.json().catch(() => ({ message: 'Unknown error' }))
         const errorMessage = error.message || error.error || 'Failed to save email configuration'
         setSaveError(errorMessage)
-        
+
         toast({
           title: 'Save Failed',
           description: errorMessage,
@@ -282,7 +290,7 @@ export function EmailConfigurationTab() {
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Network error occurred'
       setSaveError(errorMessage)
-      
+
       toast({
         title: 'Save Failed',
         description: 'Failed to save email configuration. Please check your connection and try again.',
@@ -298,7 +306,7 @@ export function EmailConfigurationTab() {
     try {
       setTesting(true)
       setConnectionStatus(null)
-      
+
       const response = await fetch('/api/settings/email-config/test', {
         method: 'POST',
         headers: {
@@ -313,7 +321,7 @@ export function EmailConfigurationTab() {
 
       const result = await response.json()
       setConnectionStatus(result)
-      
+
       if (result.success) {
         // Refresh status after successful test
         await fetchConfigurationStatus()
@@ -356,7 +364,7 @@ export function EmailConfigurationTab() {
 
     try {
       setSendingTest(true)
-      
+
       const response = await fetch('/api/settings/email-config/send-test', {
         method: 'POST',
         headers: {
@@ -368,11 +376,11 @@ export function EmailConfigurationTab() {
       })
 
       const result = await response.json()
-      
+
       if (result.success) {
         toast({
           title: 'Test Email Sent',
-          description: `Test email sent successfully to ${testEmail}`
+          description: `Test email sent successfully to ${testEmail} `
         })
         setTestEmail('')
       } else {
@@ -394,9 +402,9 @@ export function EmailConfigurationTab() {
   }
 
   const isFormValid = () => {
-    return (config.apiKey || '').trim() !== '' && 
-           (config.fromEmail || '').trim() !== '' && 
-           (config.fromName || '').trim() !== ''
+    return (config.apiKey || '').trim() !== '' &&
+      (config.fromEmail || '').trim() !== '' &&
+      (config.fromName || '').trim() !== ''
   }
 
   const getStatusBadge = () => {
@@ -410,7 +418,7 @@ export function EmailConfigurationTab() {
           </Badge>
         )
       }
-      
+
       if (!configurationStatus.complete) {
         return (
           <Badge variant="outline" className="flex items-center gap-1">
@@ -419,7 +427,7 @@ export function EmailConfigurationTab() {
           </Badge>
         )
       }
-      
+
       if (configurationStatus.tested && configurationStatus.lastTestSuccess) {
         return (
           <Badge variant="default" className="bg-green-600 flex items-center gap-1">
@@ -428,7 +436,7 @@ export function EmailConfigurationTab() {
           </Badge>
         )
       }
-      
+
       if (configurationStatus.tested && configurationStatus.lastTestSuccess === false) {
         return (
           <Badge variant="destructive" className="flex items-center gap-1">
@@ -437,7 +445,7 @@ export function EmailConfigurationTab() {
           </Badge>
         )
       }
-      
+
       return (
         <Badge variant="outline" className="flex items-center gap-1">
           <Clock className="h-3 w-3" />
@@ -445,16 +453,16 @@ export function EmailConfigurationTab() {
         </Badge>
       )
     }
-    
+
     // Legacy fallback logic
     if (!config.apiKey || !config.fromEmail) {
       return <Badge variant="secondary">Not Configured</Badge>
     }
-    
+
     if (connectionStatus === null) {
       return <Badge variant="outline">Unknown</Badge>
     }
-    
+
     return connectionStatus.success ? (
       <Badge variant="default" className="bg-green-600">
         <CheckCircle className="h-3 w-3 mr-1" />
@@ -548,7 +556,7 @@ export function EmailConfigurationTab() {
                   setSaveError(null) // Clear save error on input change
                 }}
                 placeholder="Enter your Resend API key"
-                className={`pr-10 ${validationErrors.some(e => e.includes('API Key')) ? 'border-red-500' : ''}`}
+                className={`pr - 10 ${validationErrors.some(e => e.includes('API Key')) ? 'border-red-500' : ''} `}
               />
               <Button
                 type="button"
@@ -663,7 +671,7 @@ export function EmailConfigurationTab() {
                 <span className="font-medium">Email Sending</span>
               </div>
               <p className="text-sm text-muted-foreground">
-                When enabled, passwords and notifications are sent via email. 
+                When enabled, passwords and notifications are sent via email.
                 When disabled, passwords are displayed directly to administrators.
               </p>
             </div>
@@ -678,11 +686,10 @@ export function EmailConfigurationTab() {
 
           {/* Connection Status */}
           {connectionStatus && (
-            <div className={`p-4 border rounded-lg ${
-              connectionStatus.success 
-                ? 'bg-green-50 border-green-200' 
-                : 'bg-red-50 border-red-200'
-            }`}>
+            <div className={`p - 4 border rounded - lg ${connectionStatus.success
+              ? 'bg-green-50 border-green-200'
+              : 'bg-red-50 border-red-200'
+              } `}>
               <div className="flex items-start gap-3">
                 {connectionStatus.success ? (
                   <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
@@ -690,14 +697,12 @@ export function EmailConfigurationTab() {
                   <XCircle className="h-5 w-5 text-red-600 mt-0.5" />
                 )}
                 <div className="space-y-1">
-                  <p className={`font-medium ${
-                    connectionStatus.success ? 'text-green-900' : 'text-red-900'
-                  }`}>
+                  <p className={`font - medium ${connectionStatus.success ? 'text-green-900' : 'text-red-900'
+                    } `}>
                     {connectionStatus.success ? 'Connection Successful' : 'Connection Failed'}
                   </p>
-                  <p className={`text-sm ${
-                    connectionStatus.success ? 'text-green-800' : 'text-red-800'
-                  }`}>
+                  <p className={`text - sm ${connectionStatus.success ? 'text-green-800' : 'text-red-800'
+                    } `}>
                     {connectionStatus.message}
                   </p>
                   {connectionStatus.details && (
@@ -721,7 +726,7 @@ export function EmailConfigurationTab() {
                   </span>
                 )}
               </div>
-              
+
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div className="flex items-center gap-2">
                   {configurationStatus.configured ? (
@@ -731,7 +736,7 @@ export function EmailConfigurationTab() {
                   )}
                   <span>Configured: {configurationStatus.configured ? 'Yes' : 'No'}</span>
                 </div>
-                
+
                 <div className="flex items-center gap-2">
                   {configurationStatus.complete ? (
                     <CheckCircle className="h-4 w-4 text-green-500" />
@@ -740,7 +745,7 @@ export function EmailConfigurationTab() {
                   )}
                   <span>Complete: {configurationStatus.complete ? 'Yes' : 'No'}</span>
                 </div>
-                
+
                 <div className="flex items-center gap-2">
                   {configurationStatus.tested ? (
                     <CheckCircle className="h-4 w-4 text-green-500" />
@@ -749,7 +754,7 @@ export function EmailConfigurationTab() {
                   )}
                   <span>Tested: {configurationStatus.tested ? 'Yes' : 'No'}</span>
                 </div>
-                
+
                 <div className="flex items-center gap-2">
                   {configurationStatus.sendingEnabled ? (
                     <CheckCircle className="h-4 w-4 text-green-500" />
@@ -759,24 +764,24 @@ export function EmailConfigurationTab() {
                   <span>Sending: {configurationStatus.sendingEnabled ? 'Enabled' : 'Disabled'}</span>
                 </div>
               </div>
-              
+
               {configurationStatus.lastTestDate && (
                 <div className="text-xs text-muted-foreground">
                   Last tested: {format(new Date(configurationStatus.lastTestDate), 'MMM dd, yyyy HH:mm:ss')}
                   {configurationStatus.lastTestSuccess !== undefined && (
-                    <span className={`ml-2 ${configurationStatus.lastTestSuccess ? 'text-green-600' : 'text-red-600'}`}>
+                    <span className={`ml - 2 ${configurationStatus.lastTestSuccess ? 'text-green-600' : 'text-red-600'} `}>
                       ({configurationStatus.lastTestSuccess ? 'Success' : 'Failed'})
                     </span>
                   )}
                 </div>
               )}
-              
+
               {configurationStatus.missingFields && configurationStatus.missingFields.length > 0 && (
                 <div className="text-xs text-red-600">
                   Missing fields: {configurationStatus.missingFields.join(', ')}
                 </div>
               )}
-              
+
               {configurationStatus.errorDetails && (
                 <div className="text-xs text-red-600">
                   Error: {configurationStatus.errorDetails}
@@ -784,7 +789,7 @@ export function EmailConfigurationTab() {
               )}
             </div>
           )}
-          
+
           {/* Legacy Last Test Information */}
           {!configurationStatus && config.lastTestedAt && (
             <div className="text-sm text-muted-foreground">
@@ -811,7 +816,7 @@ export function EmailConfigurationTab() {
                 </>
               )}
             </Button>
-            
+
             <div className="flex gap-2">
               {(hasUnsavedChanges || saveError) && (
                 <Button
@@ -836,11 +841,10 @@ export function EmailConfigurationTab() {
               <Button
                 onClick={handleSaveConfig}
                 disabled={saving || (!hasUnsavedChanges && !saveError)}
-                className={`${
-                  saveError 
-                    ? 'bg-red-600 hover:bg-red-700' 
-                    : 'bg-[#FF6B35] hover:bg-[#FF6B35]/90'
-                }`}
+                className={`${saveError
+                  ? 'bg-red-600 hover:bg-red-700'
+                  : 'bg-[#FF6B35] hover:bg-[#FF6B35]/90'
+                  } `}
               >
                 {saving ? (
                   <>
@@ -903,7 +907,7 @@ export function EmailConfigurationTab() {
               )}
             </Button>
           </div>
-          
+
           {(!config.apiKey || !config.fromEmail) && (
             <div className="flex items-start gap-3 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
               <AlertTriangle className="h-4 w-4 text-yellow-600 mt-0.5" />
@@ -939,13 +943,13 @@ export function EmailConfigurationTab() {
                   <span className="font-medium">Email Sending</span>
                 </div>
                 <p className="text-sm text-muted-foreground">
-                  {config.emailSendingEnabled 
+                  {config.emailSendingEnabled
                     ? 'Passwords and notifications will be sent via email'
                     : 'Passwords will be displayed directly to administrators'
                   }
                 </p>
               </div>
-              
+
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
                   {config.apiKey && config.fromEmail ? (
@@ -963,14 +967,14 @@ export function EmailConfigurationTab() {
                 </p>
               </div>
             </div>
-            
+
             {(!config.apiKey || !config.fromEmail) && config.emailSendingEnabled && (
               <div className="flex items-start gap-3 p-4 bg-red-50 border border-red-200 rounded-lg">
                 <AlertTriangle className="h-5 w-5 text-red-600 mt-0.5" />
                 <div className="space-y-1">
                   <p className="font-medium text-red-900">Configuration Required</p>
                   <p className="text-sm text-red-800">
-                    Email sending is enabled but provider configuration is incomplete. 
+                    Email sending is enabled but provider configuration is incomplete.
                     Email-dependent features may not work properly.
                   </p>
                 </div>

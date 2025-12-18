@@ -128,7 +128,7 @@ export function EditInsuranceDialog({ patientId, policies, open: controlledOpen,
     }
 
     return (
-        <Dialog open={open} onOpenChange={(val) => {
+        <Dialog open={open} onOpenChange={(val: boolean) => {
             setOpen(val)
             if (!val) setView('list')
         }}>
@@ -223,7 +223,7 @@ export function EditInsuranceDialog({ patientId, policies, open: controlledOpen,
                             </div>
                             <div className="space-y-2">
                                 <Label htmlFor="coverageType">Coverage Type</Label>
-                                <Select value={formData.coverageType} onValueChange={(val) => setFormData({ ...formData, coverageType: val })}>
+                                <Select value={formData.coverageType} onValueChange={(val: string) => setFormData({ ...formData, coverageType: val })}>
                                     <SelectTrigger>
                                         <SelectValue placeholder="Select type" />
                                     </SelectTrigger>
@@ -237,7 +237,7 @@ export function EditInsuranceDialog({ patientId, policies, open: controlledOpen,
                             </div>
                             <div className="space-y-2">
                                 <Label htmlFor="status">Status</Label>
-                                <Select value={formData.status} onValueChange={(val) => setFormData({ ...formData, status: val })}>
+                                <Select value={formData.status} onValueChange={(val: string) => setFormData({ ...formData, status: val })}>
                                     <SelectTrigger>
                                         <SelectValue placeholder="Select status" />
                                     </SelectTrigger>

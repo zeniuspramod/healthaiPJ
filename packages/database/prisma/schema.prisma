@@ -46,12 +46,19 @@ model TenantConfig {
 }
 
 // ============================================
+// INTEGRATIONS (NEW)
+// ============================================
+
+
+
+// ============================================
 // CORE MODELS - Users & Sessions
 // ============================================
 
 model User {
   id        String   @id @default(cuid())
-  tenantId  String   // References tenant in Super Admin DB (via API)
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id])
   patientId String?  @unique // NEW: If role is 'patient', links to Patient record
   email     String   @unique
   password  String
@@ -70,12 +77,14 @@ model User {
   medicalRecords      MedicalRecord[]
   treatmentPlans      TreatmentPlan[]
   labOrders           LabOrder[]
+  imagingOrders       ImagingOrder[]
   prescriptionOrders  PrescriptionOrder[]
   sessions            Session[]
   referrals           Referral[]          @relation("ReferringDoctor")
   specialistReferrals Referral[]          @relation("Specialist")
   surgeries           Surgery[]           @relation("Surgeon")
   surgeryTeamMembers  SurgeryTeamMember[] @relation("SurgeryTeam")
+  staffMember         StaffMember?
   clinicalDecisions   ClinicalDecision[]
 
   @@index([tenantId])
@@ -146,6 +155,8 @@ model Patient {
   admissions          Admission[]
   outpatientVisits    OutpatientVisit[]
   labOrders           LabOrder[]
+  labResults          LabResult[]
+  imagingOrders       ImagingOrder[]
   prescriptionOrders  PrescriptionOrder[]
   invoices            Invoice[]
   treatmentPlans      TreatmentPlan[]
@@ -489,13 +500,14 @@ model TelehealthSession {
 
 model MedicalRecord {
   id             String   @id @default(cuid())
+  tenantId       String
   patientId      String
   doctorId       String
   visitDate      DateTime
   chiefComplaint String   @db.Text
-  symptoms       String   @db.Text
+  symptoms       String?  @db.Text
   diagnosis      String   @db.Text
-  prescription   String   @db.Text
+  prescription   String?  @db.Text
   notes          String   @db.Text
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
@@ -503,6 +515,7 @@ model MedicalRecord {
   patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
   doctor  User    @relation(fields: [doctorId], references: [id])
 
+  @@index([tenantId])
   @@index([patientId])
   @@index([doctorId])
   @@map("medical_records")
@@ -510,13 +523,14 @@ model MedicalRecord {
 
 model TreatmentPlan {
   id          String    @id @default(cuid())
+  tenantId    String
   patientId   String
   doctorId    String
   diagnosis   String    @db.Text
-  goals       String    @db.Text
-  medications String    @db.Text
-  procedures  String    @db.Text
-  followUp    String    @db.Text
+  goals       String?   @db.Text
+  medications String?   @db.Text
+  procedures  String?   @db.Text
+  followUp    String?   @db.Text
   startDate   DateTime
   endDate     DateTime?
   status      String
@@ -526,6 +540,7 @@ model TreatmentPlan {
   patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
   doctor  User    @relation(fields: [doctorId], references: [id])
 
+  @@index([tenantId])
   @@index([patientId])
   @@index([doctorId])
   @@map("treatment_plans")
@@ -544,6 +559,11 @@ model LabTest {
   description String   @db.Text
   price       Float
   turnaround  Int
+  sampleType  String?
+  normalRange String?
+  unit        String?
+  requiresFasting Boolean  @default(false)
+  instructions String?     @db.Text
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
@@ -553,6 +573,10 @@ model LabTest {
 
 model LabOrder {
   id             String    @id @default(cuid())
+  tenantId       String
+  orderNumber    String?   @unique
+  clinicalNotes  String?   @db.Text
+  expectedCompletionDate DateTime?
   patientId      String
   doctorId       String
   testCode       String
@@ -570,10 +594,111 @@ model LabOrder {
   patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
   doctor  User    @relation(fields: [doctorId], references: [id])
 
+  @@index([tenantId])
+  @@index([patientId])
+  @@index([doctorId])
+  samples        LabSample[]
+  results        LabResult[]
+  @@index([status])
+  @@map("lab_orders")
+}
+
+model LabResult {
+  id             String    @id @default(cuid())
+  tenantId       String
+  labOrderId     String
+  testId         String
+  testName       String
+  patientId      String
+  resultDate     DateTime  @default(now())
+  status         String
+  interpretation String?   @db.Text
+  criticalValues Boolean   @default(false)
+  reportedBy     String
+  reportedDate   DateTime  @default(now())
+  reviewedBy     String?
+  reviewedDate   DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  labOrder    LabOrder        @relation(fields: [labOrderId], references: [id], onDelete: Cascade)
+  patient     Patient         @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  resultItems LabResultItem[]
+
+  @@index([tenantId])
+  @@index([labOrderId])
+  @@index([patientId])
+  @@map("lab_results")
+}
+
+model LabResultItem {
+  id          String   @id @default(cuid())
+  labResultId String
+  parameter   String
+  value       String
+  unit        String?
+  normalRange String?
+  flag        String?
+  notes       String?  @db.Text
+
+  labResult LabResult @relation(fields: [labResultId], references: [id], onDelete: Cascade)
+
+  @@index([labResultId])
+  @@map("lab_result_items")
+}
+
+model LabSample {
+  id              String    @id @default(cuid())
+  tenantId        String
+  sampleNumber    String?   @unique
+  labOrderId      String
+  sampleType      String
+  status          String
+  collectionDate  DateTime?
+  collectedBy     String?
+  receivedDate    DateTime?
+  receivedBy      String?
+  rejectionReason String?
+  notes           String?   @db.Text
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  labOrder LabOrder @relation(fields: [labOrderId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([labOrderId])
+  @@index([status])
+  @@map("lab_samples")
+}
+
+model ImagingOrder {
+  id               String    @id @default(cuid())
+  tenantId         String
+  patientId        String
+  doctorId         String
+  status           String
+  orderDate        DateTime
+  orderNumber      String    @unique
+  imagingType      String
+  bodyPart         String
+  priority         String
+  clinicalIndication String  @db.Text
+  findings         String?   @db.Text
+  impression       String?   @db.Text
+  radiologistNotes String?   @db.Text
+  scheduledDate    DateTime?
+  completedDate    DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  doctor  User    @relation(fields: [doctorId], references: [id])
+
+  @@index([tenantId])
   @@index([patientId])
   @@index([doctorId])
   @@index([status])
-  @@map("lab_orders")
+  @@map("imaging_orders")
 }
 
 // ============================================
@@ -593,8 +718,10 @@ model Medication {
   price        Float
   stock        Int
   reorderLevel Int
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  prescriptionOrders PrescriptionOrder[]
+  stockMovements     StockMovement[]
 
   @@index([tenantId])
   @@map("medications")
@@ -602,10 +729,12 @@ model Medication {
 
 model PrescriptionOrder {
   id             String    @id @default(cuid())
+  tenantId       String
   patientId      String
   doctorId       String
   medicationCode String
   medicationName String
+  medicationId   String?
   dosage         String
   frequency      String
   duration       String
@@ -615,16 +744,38 @@ model PrescriptionOrder {
   status         String
   prescribedDate DateTime  @default(now())
   dispensedDate  DateTime?
+  dispensedBy    String?
   createdAt      DateTime  @default(now())
   updatedAt      DateTime  @updatedAt
 
-  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
-  doctor  User    @relation(fields: [doctorId], references: [id])
+  patient    Patient     @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  doctor     User        @relation(fields: [doctorId], references: [id])
+  medication Medication? @relation(fields: [medicationId], references: [id])
 
+  @@index([tenantId])
   @@index([patientId])
   @@index([doctorId])
   @@index([status])
+  @@index([medicationId])
   @@map("prescription_orders")
+}
+
+model StockMovement {
+  id            String   @id @default(cuid())
+  tenantId      String
+  medicationId  String
+  movementType  String
+  quantity      Int
+  previousStock Int
+  newStock      Int
+  notes         String?
+  createdAt     DateTime @default(now())
+
+  medication Medication @relation(fields: [medicationId], references: [id])
+
+  @@index([tenantId])
+  @@index([medicationId])
+  @@map("stock_movements")
 }
 
 // ============================================
@@ -683,20 +834,103 @@ model StaffMember {
   firstName      String
   lastName       String
   role           String
+  position       String?
   specialization String?
+  licenseNumber  String?
+  licenseExpiry  DateTime?
+  qualifications String?
+  experience     String?
+  joinDate       DateTime  @default(now()) // Mapped from dateOfJoining
+  employmentType String?
+  salary         Float?
+  emergencyContactName String?
+  emergencyContactRelationship String?
+  emergencyContactPhone String?
+  address        String?
+  dateOfBirth    DateTime? // Nullable to match usage? Route says `new Date(validatedData.dateOfBirth)` so assume required, but safer nullable if migration issues
+  bloodType      String?
+  skills         String[] @default([])
+  languages      String[] @default([])
+  
   phone          String
   email          String
-  dateOfJoining  DateTime
+  // dateOfJoining removed/renamed to joinDate to match route usage? Route says `joinDate: new Date(validatedData.joinDate)`
+  // Route also uses `dateOfJoining` in GET/POST? No, POST uses `joinDate`. GET uses fields.
+  // I'll keep `dateOfJoining` if existing, or rename to `joinDate`. Route uses `joinDate`.
+  // I will replace `dateOfJoining` with `joinDate` to match route.
   status         String
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
   department Department @relation(fields: [departmentId], references: [id])
+  userId        String?   @unique
+  user          User?     @relation(fields: [userId], references: [id])
   shifts     Shift[]
+  certifications Certification[]
+  leaveRequests  LeaveRequest[]
+  attendances    Attendance[]
 
   @@index([tenantId])
   @@index([departmentId])
   @@map("staff_members")
+}
+
+model Certification {
+  id             String    @id @default(cuid())
+  staffId        String
+  name           String
+  issuingBody    String
+  issueDate      DateTime
+  expiryDate     DateTime?
+  licenseNumber  String?
+  status         String    @default("active")
+  verificationUrl String?
+  attachments    String[]  @default([])
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  staff          StaffMember @relation(fields: [staffId], references: [id], onDelete: Cascade)
+
+  @@index([staffId])
+  @@map("certifications")
+}
+
+model LeaveRequest {
+  id          String    @id @default(cuid())
+  staffId     String
+  type        String // sick, vacation, etc.
+  startDate   DateTime
+  endDate     DateTime
+  reason      String?
+  status      String    @default("pending") // pending, approved, rejected
+  approvedBy  String?
+  approvedAt  DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  staff       StaffMember @relation(fields: [staffId], references: [id], onDelete: Cascade)
+
+  @@index([staffId])
+  @@index([status])
+  @@map("leave_requests")
+}
+
+model Attendance {
+  id          String    @id @default(cuid())
+  staffId     String
+  date        DateTime
+  status      String    // present, absent, late, etc.
+  checkIn     DateTime?
+  checkOut    DateTime?
+  notes       String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  staff       StaffMember @relation(fields: [staffId], references: [id], onDelete: Cascade)
+
+  @@index([staffId])
+  @@index([date])
+  @@map("attendances")
 }
 
 model Shift {
@@ -1198,6 +1432,7 @@ model Integration {
   overridesIntegrationId String?
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
+  tenant          Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
   @@unique([tenantId, provider, name])
   @@index([tenantId, category])
@@ -1272,6 +1507,8 @@ model Tenant {
   primaryContactTitle    String?
   adminContactName       String?
   adminContactEmail      String?
+
+  users                  User[]
   adminContactPhone      String?
   adminContactTitle      String?
   billingContactName     String?
@@ -1326,6 +1563,7 @@ model Tenant {
   specialties            TenantSpecialty[]
   databaseConfigHistory  DatabaseConfigHistory[]
   temporaryPasswords     TenantAdminTemporaryPassword[]
+  integrations           Integration[]
   parentTenant           Tenant?                 @relation("TenantHierarchy", fields: [parentTenantId], references: [id])
   childTenants           Tenant[]                @relation("TenantHierarchy")
 

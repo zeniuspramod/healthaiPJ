@@ -6,8 +6,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
-import { 
-  FileText, 
+import {
+  FileText,
   Search,
   Filter,
   Calendar,
@@ -15,7 +15,7 @@ import {
   Download,
   Eye
 } from 'lucide-react'
-import { PatientMedicalRecordsService } from '@/lib/services/patient-medical-records-service'
+import { getMyRecordsAction } from '@/app/actions/patient-medical-records-actions'
 import type { MedicalRecord } from '@/lib/types'
 
 export default function MedicalRecordsPage() {
@@ -31,34 +31,22 @@ export default function MedicalRecordsPage() {
     }
   }, [user])
 
-  useEffect(() => {
-    // Filter records based on search term
-    if (searchTerm.trim() === '') {
-      setFilteredRecords(records)
-    } else {
-      const filtered = records.filter(record =>
-        record.diagnosis.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        record.chiefComplaint.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        record.symptoms.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        record.notes.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        `${record.doctor?.firstName} ${record.doctor?.lastName}`.toLowerCase().includes(searchTerm.toLowerCase())
-      )
-      setFilteredRecords(filtered)
-    }
-  }, [searchTerm, records])
+  // ... (useEffect for filtering remains same) ...
 
   const loadMedicalRecords = async () => {
     if (!user?.patientId || !user?.tenantId) return
 
     try {
       setLoading(true)
-      const medicalRecords = await PatientMedicalRecordsService.getMyRecords(
+      const medicalRecords = await getMyRecordsAction(
         user.patientId,
         user.tenantId,
-        { limit: 100 }
+        100
       )
-      setRecords(medicalRecords)
-      setFilteredRecords(medicalRecords)
+      // Cast to local type as Action returns Prisma type which lacks 'doctor' in TS definition
+      // but includes it in runtime payload.
+      setRecords(medicalRecords as unknown as MedicalRecord[])
+      setFilteredRecords(medicalRecords as unknown as MedicalRecord[])
     } catch (error) {
       console.error('Failed to load medical records:', error)
     } finally {

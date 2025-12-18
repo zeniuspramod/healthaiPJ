@@ -217,7 +217,7 @@ export default function BillingPage() {
 
                           <div className="space-y-2 mb-3">
                             <div className="text-sm font-medium">Invoice Items:</div>
-                            {invoice.items.map((item) => (
+                            {(invoice.items as unknown as any[]).map((item) => (
                               <div key={item.id} className="flex justify-between text-sm pl-4">
                                 <span className="text-muted-foreground">
                                   {item.description} (x{item.quantity})

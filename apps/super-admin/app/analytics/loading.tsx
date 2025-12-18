@@ -1,8 +1,7 @@
 "use client"
 
 import { SuperAdminLayout } from "@/components/super-admin-layout"
-import { Skeleton } from "@/components/ui"
-import { Card, CardContent, CardHeader } from "@/components/ui"
+import { Skeleton, Card, CardContent, CardHeader } from "@healthai/ui"
 
 export default function AnalyticsLoading() {
   return (
@@ -35,7 +34,7 @@ export default function AnalyticsLoading() {
         {/* Tabs */}
         <div className="space-y-4">
           <Skeleton className="h-10 w-full max-w-md" />
-          
+
           {/* Chart Card */}
           <Card>
             <CardHeader>

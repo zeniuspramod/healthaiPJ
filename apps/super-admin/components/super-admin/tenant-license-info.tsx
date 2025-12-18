@@ -1,9 +1,16 @@
 "use client"
 
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui"
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  Alert,
+  AlertDescription,
+} from "@healthai/ui"
 import { Loader2, Shield, Info } from "lucide-react"
 import useSWR from "swr"
-import { Alert, AlertDescription } from "@/components/ui"
 
 const fetcher = (url: string) => fetch(url).then((res) => res.json())
 
@@ -73,13 +80,13 @@ export function TenantLicenseInfo({ tenantId }: TenantLicenseInfoProps) {
                       </div>
                     </div>
                   </div>
-                  
+
                   {license.licenseType.description && (
                     <p className="text-xs text-muted-foreground mb-2">
                       {license.licenseType.description}
                     </p>
                   )}
-                  
+
                   {/* Display quantity as read-only */}
                   {hasQuantity && (
                     <div className="mt-2 flex items-center gap-2">
@@ -91,7 +98,7 @@ export function TenantLicenseInfo({ tenantId }: TenantLicenseInfoProps) {
                       </span>
                     </div>
                   )}
-                  
+
                   <div className="mt-2 text-right">
                     <span className="text-xs text-green-700 font-medium">
                       Included in Plan
@@ -106,8 +113,8 @@ export function TenantLicenseInfo({ tenantId }: TenantLicenseInfoProps) {
             <Shield className="h-12 w-12 text-muted-foreground mx-auto mb-3" />
             <p className="text-sm text-muted-foreground">No licenses assigned</p>
             <p className="text-xs text-muted-foreground mt-1">
-              {activeSubscription 
-                ? "This subscription plan does not include any licenses" 
+              {activeSubscription
+                ? "This subscription plan does not include any licenses"
                 : "No active subscription found. Create a subscription to assign licenses."}
             </p>
           </div>

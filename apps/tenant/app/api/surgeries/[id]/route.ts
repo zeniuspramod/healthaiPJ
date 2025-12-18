@@ -6,9 +6,10 @@ import { withLicense } from "@/lib/middleware/license-validation"
 
 export const GET = withLicense('surgery', async (
     request: NextRequest,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) => {
     try {
+        const { id } = await params
         const session = await auth()
         if (!session?.user?.tenantId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
@@ -16,7 +17,7 @@ export const GET = withLicense('surgery', async (
 
         const surgery = await prisma.surgery.findFirst({
             where: {
-                id: params.id,
+                id,
                 tenantId: session.user.tenantId,
             },
             include: {
@@ -44,9 +45,10 @@ export const GET = withLicense('surgery', async (
 
 export const PUT = withLicense('surgery', async (
     request: NextRequest,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) => {
     try {
+        const { id } = await params
         const session = await auth()
         if (!session?.user?.tenantId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
@@ -57,7 +59,7 @@ export const PUT = withLicense('surgery', async (
 
         const existing = await prisma.surgery.findFirst({
             where: {
-                id: params.id,
+                id,
                 tenantId: session.user.tenantId,
             },
         })
@@ -67,7 +69,7 @@ export const PUT = withLicense('surgery', async (
         }
 
         const surgery = await prisma.surgery.update({
-            where: { id: params.id },
+            where: { id },
             data: {
                 ...validatedData,
                 scheduledDate: validatedData.scheduledDate
@@ -105,9 +107,10 @@ export const PUT = withLicense('surgery', async (
 
 export const DELETE = withLicense('surgery', async (
     request: NextRequest,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) => {
     try {
+        const { id } = await params
         const session = await auth()
         if (!session?.user?.tenantId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
@@ -115,7 +118,7 @@ export const DELETE = withLicense('surgery', async (
 
         const existing = await prisma.surgery.findFirst({
             where: {
-                id: params.id,
+                id,
                 tenantId: session.user.tenantId,
             },
         })
@@ -125,7 +128,7 @@ export const DELETE = withLicense('surgery', async (
         }
 
         await prisma.surgery.delete({
-            where: { id: params.id },
+            where: { id },
         })
 
         return NextResponse.json({ message: "Surgery deleted successfully" })

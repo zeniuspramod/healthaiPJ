@@ -8,7 +8,7 @@
  * Prisma client is configured for the super-admin schema, not the tenant-patient schema
  */
 
-import { Client, Pool } from 'pg'
+import { Client, Pool, PoolClient } from 'pg'
 
 // Create a connection pool for the shared database
 const sharedDbPool = new Pool({
@@ -28,8 +28,8 @@ export { sharedDbPool }
 /**
  * Get a client from the pool for executing queries
  */
-export async function getSharedDbClient(): Promise<Client> {
-  return sharedDbPool.connect() as Promise<Client>
+export async function getSharedDbClient(): Promise<PoolClient> {
+  return sharedDbPool.connect()
 }
 
 /**

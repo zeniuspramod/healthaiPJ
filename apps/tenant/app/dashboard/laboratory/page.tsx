@@ -389,7 +389,7 @@ export default function LaboratoryPage() {
 
                           <div className="space-y-2 mb-3">
                             <div className="text-sm font-medium">Tests Ordered:</div>
-                            {order.tests.map((test, idx) => (
+                            {order.tests.map((test: any, idx: number) => (
                               <div key={idx} className="flex items-center justify-between bg-muted/50 rounded p-2">
                                 <div>
                                   <span className="font-medium text-sm">{test.testName}</span>
@@ -494,7 +494,7 @@ export default function LaboratoryPage() {
                                   </tr>
                                 </thead>
                                 <tbody>
-                                  {result.results.map((item, idx) => (
+                                  {result.results.map((item: any, idx: number) => (
                                     <tr key={idx} className="border-t">
                                       <td className="p-2 font-medium">{item.parameter}</td>
                                       <td className="p-2">{item.value}</td>

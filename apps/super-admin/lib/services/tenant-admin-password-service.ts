@@ -11,7 +11,7 @@ import { prisma } from '@/lib/db'
 import { DatabaseConfigurationService } from './database-configuration-service'
 import { PasswordManagementService } from './password-management-service'
 import { DatabaseEncryptionService } from './database-encryption-service'
-import { sendTenantAdminWelcomeEmail } from './tenant-notification-service'
+import { sendTenantAdminWelcomeEmail } from '@healthai/services'
 import { Client } from 'pg'
 import crypto from 'crypto'
 
@@ -115,7 +115,7 @@ export class TenantAdminPasswordService {
   static async validateTenantDatabaseConnection(tenantId: string): Promise<boolean> {
     try {
       const connection = await this.getTenantDatabaseConnection(tenantId)
-      
+
       if (connection.type === 'isolated') {
         if (!connection.connectionString) {
           return false
@@ -150,7 +150,7 @@ export class TenantAdminPasswordService {
   static async getTenantAdmins(tenantId: string): Promise<TenantAdmin[]> {
     try {
       const connection = await this.getTenantDatabaseConnection(tenantId)
-      
+
       if (connection.type === 'isolated') {
         if (!connection.connectionString) {
           throw new Error('Connection string required for isolated deployment')
@@ -184,10 +184,10 @@ export class TenantAdminPasswordService {
       } else {
         // For shared deployments, query the shared tenant-patient database
         console.log(`[TENANT ADMIN PASSWORD] Querying shared database for tenant: ${tenantId}`)
-        
+
         // Import the shared database client
         const { querySharedDb } = await import('./shared-database-client')
-        
+
         const result = await querySharedDb(`
           SELECT id, email, "firstName", "lastName", phone, role, "isActive", "createdAt"
           FROM users
@@ -246,7 +246,7 @@ export class TenantAdminPasswordService {
       const connection = await this.getTenantDatabaseConnection(tenantId)
 
       // Generate or use provided password
-      const newPassword = generatePassword 
+      const newPassword = generatePassword
         ? PasswordManagementService.generateTenantAdminPassword()
         : customPassword!
 
@@ -288,10 +288,10 @@ export class TenantAdminPasswordService {
         console.log(`[TENANT ADMIN PASSWORD] Updating password in shared database`)
         console.log(`  Tenant ID: ${tenantId}`)
         console.log(`  User ID: ${userId}`)
-        
+
         // Import the shared database client
         const { querySharedDb } = await import('./shared-database-client')
-        
+
         const result = await querySharedDb(`
           UPDATE users 
           SET password = $1, "updatedAt" = $2, "passwordChangedAt" = $3
@@ -328,7 +328,7 @@ export class TenantAdminPasswordService {
 
           if (tenant) {
             const loginUrl = tenant.tenantPortalUrl || process.env.TENANT_PORTAL_URL || 'http://localhost:3001'
-            
+
             await sendTenantAdminWelcomeEmail(tenantId, userEmail, {
               email: userEmail,
               password: newPassword,
@@ -346,7 +346,7 @@ export class TenantAdminPasswordService {
       // Store temporary password record for audit purposes
       const encryptedPasswordData = DatabaseEncryptionService.encrypt(newPassword)
       const serializedEncryptedPassword = DatabaseEncryptionService.serialize(encryptedPasswordData)
-      
+
       await prisma.tenantAdminTemporaryPassword.create({
         data: {
           tenantId,
@@ -378,7 +378,7 @@ export class TenantAdminPasswordService {
   static async getTenantAdminById(tenantId: string, userId: string): Promise<TenantAdmin | null> {
     try {
       const connection = await this.getTenantDatabaseConnection(tenantId)
-      
+
       if (connection.type === 'isolated') {
         if (!connection.connectionString) {
           throw new Error('Connection string required for isolated deployment')
@@ -418,10 +418,10 @@ export class TenantAdminPasswordService {
         console.log(`[TENANT ADMIN PASSWORD] Querying admin from shared database`)
         console.log(`  Tenant ID: ${tenantId}`)
         console.log(`  User ID: ${userId}`)
-        
+
         // Import the shared database client
         const { querySharedDb } = await import('./shared-database-client')
-        
+
         const result = await querySharedDb(`
           SELECT id, email, "firstName", "lastName", phone, role, "isActive", "createdAt"
           FROM users
@@ -463,7 +463,7 @@ export class TenantAdminPasswordService {
   ): Promise<void> {
     try {
       const connection = await this.getTenantDatabaseConnection(tenantId)
-      
+
       if (connection.type === 'isolated') {
         if (!connection.connectionString) {
           throw new Error('Connection string required for isolated deployment')
@@ -492,10 +492,10 @@ export class TenantAdminPasswordService {
         console.log(`  Tenant ID: ${tenantId}`)
         console.log(`  User ID: ${userId}`)
         console.log(`  Active: ${isActive}`)
-        
+
         // Import the shared database client
         const { querySharedDb } = await import('./shared-database-client')
-        
+
         const result = await querySharedDb(`
           UPDATE users 
           SET "isActive" = $1, "updatedAt" = $2

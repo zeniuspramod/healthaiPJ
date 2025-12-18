@@ -2,12 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { StepProps, IntegrationAssignment } from "../tenant-onboarding-wizard";
-import { Checkbox } from "@/components/ui";
-import { Label } from "@/components/ui";
-import { Loader2, AlertCircle } from "lucide-react";
-import { Badge } from "@/components/ui";
-import { Button } from "@/components/ui";
-import { Alert, AlertDescription } from "@/components/ui";
+import {
+  Checkbox,
+  Label,
+  Badge,
+  Button,
+  Alert,
+  AlertDescription,
+} from "@healthai/ui"
+import { Loader2, AlertCircle } from "lucide-react"
 
 interface IntegrationTemplate {
   id: string;
@@ -31,18 +34,18 @@ export function IntegrationsStep({ data, onChange }: StepProps) {
     try {
       setIsLoading(true);
       setError(null);
-      
+
       const response = await fetch('/api/integration-templates?pageSize=100');
-      
+
       if (!response.ok) {
         throw new Error(`Failed to fetch integration templates: ${response.statusText}`);
       }
-      
+
       const result = await response.json();
-      
+
       // Handle both array response and object with templates property
       const templatesData = Array.isArray(result) ? result : (result.templates || []);
-      
+
       // Ensure we have an array of templates
       if (Array.isArray(templatesData)) {
         setTemplates(templatesData);
@@ -106,9 +109,9 @@ export function IntegrationsStep({ data, onChange }: StepProps) {
           <AlertCircle className="h-4 w-4" />
           <AlertDescription className="flex items-center justify-between">
             <span>{error}</span>
-            <Button 
-              variant="outline" 
-              size="sm" 
+            <Button
+              variant="outline"
+              size="sm"
               onClick={fetchTemplates}
               className="ml-4"
             >

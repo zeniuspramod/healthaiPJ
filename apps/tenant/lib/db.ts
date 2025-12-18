@@ -1,13 +1,20 @@
-import { PrismaClient } from '@healthai/database'
+import { getTenantContext, sharedApplicationDb, ApplicationClient } from '@healthai/database'
 
-const globalForPrisma = globalThis as unknown as {
-  prisma: PrismaClient | undefined
+// Re-export the shared client for valid static usages (if any)
+// But encourage using getDbClient for tenant-aware operations
+export const db = sharedApplicationDb
+export const prisma = sharedApplicationDb
+
+/**
+ * Retrieves the database client for a specific tenant.
+ * Uses the centralized client-factory to handle shared vs isolated logic.
+ */
+export async function getDbClient(tenantId: string): Promise<ApplicationClient> {
+  const context = await getTenantContext(tenantId)
+  return context.db
 }
 
-export const db = globalForPrisma.prisma ?? new PrismaClient({
-  log: process.env.NODE_ENV === 'development' ? ['query', 'error', 'warn'] : ['error'],
-})
+// Helper to get tenant context easily (includes settings, etc.)
+export { getTenantContext }
 
-if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = db
-
-export default db
+export default prisma

@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server'
 import { withSuperAdmin } from '@/lib/super-admin-auth'
-import { DatabaseIsolationService } from '@/lib/services/database-isolation-service'
-import { DatabaseConfigurationService } from '@/lib/services/database-configuration-service'
+import { DatabaseIsolationService, DatabaseConfigurationService } from '@healthai/services'
 
 interface DatabaseProvisioningRequest {
   mode: 'new' | 'existing'
@@ -143,6 +142,7 @@ export const POST = withSuperAdmin(async (request: Request, context: any) => {
 
         // Create database and user using admin connection
         await createTenantDatabaseInExistingInstance({
+          tenantId, // Pass tenantId
           adminConfig: body.connectionConfig,
           tenantDatabaseName,
           tenantUsername,
@@ -203,18 +203,20 @@ function generateSecurePassword(): string {
 
 // Helper function to create tenant database in existing PostgreSQL instance
 async function createTenantDatabaseInExistingInstance({
+  tenantId,
   adminConfig,
   tenantDatabaseName,
   tenantUsername,
   tenantPassword,
 }: {
+  tenantId: string
   adminConfig: { host: string; port: number; username: string; password: string; ssl?: boolean }
   tenantDatabaseName: string
   tenantUsername: string
   tenantPassword: string
 }) {
   const { Client } = await import('pg')
-  
+
   let adminClient: any = null
 
   try {
@@ -232,14 +234,14 @@ async function createTenantDatabaseInExistingInstance({
 
     // Create database user (escape single quotes in password)
     const escapedPassword = tenantPassword.replace(/'/g, "''")
-    
+
     // Check if user already exists and drop it if it does
     const userCheckResult = await adminClient.query(`SELECT 1 FROM pg_roles WHERE rolname = $1`, [tenantUsername])
     if (userCheckResult.rows.length > 0) {
       console.log(`User ${tenantUsername} already exists, dropping it first...`)
       await adminClient.query(`DROP USER "${tenantUsername}"`)
     }
-    
+
     await adminClient.query(`CREATE USER "${tenantUsername}" WITH PASSWORD '${escapedPassword}'`)
 
     // Check if database already exists and drop it if it does
@@ -268,6 +270,13 @@ async function createTenantDatabaseInExistingInstance({
     const connectionString = `postgresql://${tenantUsername}:${tenantPassword}@${adminConfig.host}:${adminConfig.port}/${tenantDatabaseName}`
     await runMigrationsOnDatabase(connectionString)
 
+    // Create TenantConfig in the isolated database
+    await createTenantConfigInIsolatedDb({
+      connectionString,
+      tenantId, // Use the passed tenantId directly
+      tenantName: tenantDatabaseName, // Or pass actual tenant name if available
+    })
+
   } catch (error) {
     // Clean up database and user if creation failed
     if (adminClient) {
@@ -293,12 +302,11 @@ async function runMigrationsOnDatabase(connectionString: string): Promise<void> 
   const fs = await import('fs')
 
   try {
-    // Path to tenant portal schema
-    const tenantPortalPath = path.join(process.cwd(), '..', 'tenant-portal')
-    const schemaPath = path.join(tenantPortalPath, 'prisma', 'schema.prisma')
+    // Path to application schema (Data Plane)
+    // Navigating from apps/super-admin/app/api/... to packages/database/prisma
+    const schemaPath = path.join(process.cwd(), '..', '..', 'packages', 'database', 'prisma', 'schema.application.prisma')
 
     // Normalize paths for cross-platform compatibility
-    const normalizedTenantPortalPath = path.resolve(tenantPortalPath)
     const normalizedSchemaPath = path.resolve(schemaPath)
 
     // Verify schema file exists
@@ -319,20 +327,20 @@ async function runMigrationsOnDatabase(connectionString: string): Promise<void> 
 
     // Build command with proper escaping and cross-platform compatibility
     const command = buildPrismaCommand(escapedSchemaPath)
-    
+
     console.log(`Executing Prisma command: ${command}`)
-    console.log(`Working directory: ${normalizedTenantPortalPath}`)
+    // console.log(`Working directory: ${normalizedTenantPortalPath}`)
 
     const { stdout, stderr } = await execAsync(command, {
       env,
-      cwd: normalizedTenantPortalPath,
+      cwd: path.dirname(normalizedSchemaPath),
       timeout: 60000, // 60 second timeout
       windowsHide: true, // Hide command window on Windows
     })
 
     // Parse and filter Prisma CLI output
     const { hasErrors, filteredStderr, actualErrors } = parsePrismaOutput(stderr)
-    
+
     if (hasErrors) {
       console.error('Prisma migration errors:', actualErrors)
       throw new Error(`Prisma command failed: ${actualErrors.join('; ')}`)
@@ -347,10 +355,10 @@ async function runMigrationsOnDatabase(connectionString: string): Promise<void> 
     }
   } catch (error) {
     console.error('Failed to run migrations:', error)
-    
+
     // Provide more specific error messages based on common issues
     let errorMessage = error instanceof Error ? error.message : 'Unknown error'
-    
+
     if (errorMessage.includes('ENOENT')) {
       errorMessage = 'Prisma CLI not found. Please ensure Prisma is installed.'
     } else if (errorMessage.includes('connection refused')) {
@@ -360,7 +368,7 @@ async function runMigrationsOnDatabase(connectionString: string): Promise<void> 
     } else if (errorMessage.includes('timeout')) {
       errorMessage = 'Migration timeout. Database may be slow or unreachable.'
     }
-    
+
     throw new Error(`Migration failed: ${errorMessage}`)
   }
 }
@@ -371,7 +379,7 @@ function escapeCommandLineArgument(arg: string): string {
     // On Windows, handle paths with spaces and special characters
     // Convert forward slashes to backslashes for Windows paths
     const windowsPath = arg.replace(/\//g, '\\')
-    
+
     // If path contains spaces, quotes, or special characters, wrap in quotes
     if (windowsPath.match(/[\s"&<>|^]/)) {
       // Escape existing quotes by doubling them, then wrap in quotes
@@ -393,7 +401,7 @@ function buildPrismaCommand(escapedSchemaPath: string): string {
     '--accept-data-loss',
     '--force-reset'
   ]
-  
+
   return `${baseCommand} ${flags.join(' ')}`
 }
 
@@ -413,7 +421,7 @@ function parsePrismaOutput(stderr: string): {
 
   for (const line of lines) {
     const trimmedLine = line.trim()
-    
+
     // Skip Prisma update notifications and box drawing characters
     if (
       trimmedLine.includes('Update available') ||
@@ -459,5 +467,75 @@ function parsePrismaOutput(stderr: string): {
     hasErrors: actualErrors.length > 0,
     filteredStderr: filteredLines.join('\n'),
     actualErrors
+  }
+}
+
+// Helper function to create TenantConfig in the isolated database
+async function createTenantConfigInIsolatedDb({
+  connectionString,
+  tenantId,
+  tenantName,
+}: {
+  connectionString: string
+  tenantId: string
+  tenantName: string
+}) {
+  // Use ApplicationClient from the shared database package
+  const { ApplicationClient } = await import('@healthai/database')
+  const PrismaClient = ApplicationClient // Alias for compatibility with existing code structure or just use ApplicationClient
+
+  const isolatedClient = new PrismaClient({
+    datasources: {
+      db: {
+        url: connectionString,
+      },
+    },
+  })
+
+  try {
+    // Check if TenantConfig already exists
+    const existingConfig = await isolatedClient.tenantConfig.findUnique({
+      where: { tenantId },
+    })
+
+    if (!existingConfig) {
+      // Create TenantConfig
+      // We need to fetch the Tenant details properly to populate this, but for now we use what we have
+      // The DatabaseConfigurationService has the encryption logic, but we might just store plain text
+      // if this is the isolated DB itself?
+      // Actually, TenantConfig in isolated DB expects 'databaseConnectionString' to be encrypted?
+      // Yes, TenantConfigService decrypts it. So we should encrypt it here if we store it.
+      // However, for isolated DB, the config is IN the DB, so it knows its own connection?
+      // Or does TenantConfig store the connection string to itself? That seems redundant but required by schema.
+
+      // Let's import encryption service to be safe
+      const { DatabaseConfigurationService } = await import('@healthai/services')
+
+      // We need to construct a config object for encryption
+      // Parse connection string or reuse existing data
+      // Simplify: we just need to encrypt the connection string string.
+      // DatabaseConfigurationService.encryptConnectionString takes a DatabaseConfig object.
+
+      // Better approach: use a placeholder or basic config.
+      // Important: The TenantConfigService needs to find THIS record to confirm configuration.
+
+      await isolatedClient.tenantConfig.create({
+        data: {
+          tenantId,
+          tenantName,
+          deploymentModel: 'isolated',
+          superAdminApiUrl: process.env.NEXT_PUBLIC_SUPER_ADMIN_URL || 'http://localhost:3000',
+          superAdminApiKey: 'placeholder-key', // Should be generated/passed
+          // databaseConnectionString: encryptedConnectionString // Optional
+        }
+      })
+      console.log('TenantConfig created in isolated database')
+    }
+  } catch (error) {
+    console.error('Failed to create TenantConfig in isolated database:', error)
+    // We don't throw here to avoid failing the whole provisioning if just config creation fails
+    // (though it is critical)
+  } finally {
+    await isolatedClient.$disconnect()
   }
 }

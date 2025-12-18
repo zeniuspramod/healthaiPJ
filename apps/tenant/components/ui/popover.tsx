@@ -5,9 +5,23 @@ import * as PopoverPrimitive from "@radix-ui/react-popover"
 
 import { cn } from "@/lib/utils"
 
-const Popover = PopoverPrimitive.Root
+const Popover = ({
+    children,
+    ...props
+}: React.ComponentPropsWithoutRef<typeof PopoverPrimitive.Root> & { children?: React.ReactNode }) => (
+    <PopoverPrimitive.Root {...props}>{children}</PopoverPrimitive.Root>
+)
 
-const PopoverTrigger = PopoverPrimitive.Trigger
+const PopoverTrigger = React.forwardRef<
+    React.ElementRef<typeof PopoverPrimitive.Trigger>,
+    React.ComponentPropsWithoutRef<typeof PopoverPrimitive.Trigger> & { children?: React.ReactNode; asChild?: boolean }
+>(({ children, ...props }, ref) => (
+    // @ts-expect-error - Radix types issue with children
+    <PopoverPrimitive.Trigger ref={ref} {...props}>
+        {children}
+    </PopoverPrimitive.Trigger>
+))
+PopoverTrigger.displayName = PopoverPrimitive.Trigger.displayName
 
 const PopoverContent = React.forwardRef<
     React.ElementRef<typeof PopoverPrimitive.Content>,

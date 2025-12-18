@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { withSuperAdmin } from '@/lib/super-admin-auth'
 import { SubscriptionService } from '@/lib/services/subscription-service'
-import { AuditService } from '@/lib/services/audit-service'
+import { AuditService } from '@healthai/services'
 
 // POST /api/super-admin/subscriptions/[id]/renew - Renew subscription
 export const POST = withSuperAdmin(async (request: NextRequest, context: any) => {

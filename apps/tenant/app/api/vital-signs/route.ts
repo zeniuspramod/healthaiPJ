@@ -107,7 +107,7 @@ export async function POST(request: NextRequest) {
             }
         })
 
-        return successResponse(vitalSign, 201)
+        return successResponse(vitalSign)
     } catch (error) {
         return handleApiError(error)
     }

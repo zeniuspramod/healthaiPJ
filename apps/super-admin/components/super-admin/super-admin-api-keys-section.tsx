@@ -1,24 +1,21 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
-import { Card, CardContent } from '@/components/ui/card'
-import { 
-  Table, 
-  TableBody, 
-  TableCell, 
-  TableHead, 
-  TableHeader, 
-  TableRow 
-} from '@/components/ui/table'
-import { 
+import {
+  Button,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  Badge,
+  Card,
+  CardContent,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
-import { 
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
@@ -27,20 +24,20 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@/components/ui/alert-dialog'
-import { Input } from '@/components/ui/input'
-import { 
-  Key, 
-  Plus, 
-  MoreHorizontal, 
-  Edit3, 
+  Input,
+  useToast,
+} from "@healthai/ui"
+import {
+  Key,
+  Plus,
+  MoreHorizontal,
+  Edit3,
   AlertTriangle,
   Clock,
   Activity,
   Ban
 } from 'lucide-react'
 import { GenerateAPIKeyDialog } from './generate-api-key-dialog'
-import { useToast } from '@/components/ui/use-toast'
 import { format, formatDistanceToNow, isAfter, subDays } from 'date-fns'
 
 interface APIKey {
@@ -329,7 +326,7 @@ export function SuperAdminAPIKeysSection() {
                     </TableCell>
                     <TableCell>
                       <div className="flex items-center gap-2">
-                        <Badge 
+                        <Badge
                           variant={apiKey.isActive ? 'default' : 'secondary'}
                           className={apiKey.isActive ? 'bg-[#FF6B35] hover:bg-[#FF6B35]/90' : ''}
                         >

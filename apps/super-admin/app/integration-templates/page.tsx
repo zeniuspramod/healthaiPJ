@@ -1,32 +1,31 @@
 "use client"
 
 import { SuperAdminLayout } from "@/components/super-admin-layout"
-import { Button } from "@/components/ui"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui"
 import {
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui"
-import { Badge } from "@/components/ui"
-import { Input } from "@/components/ui"
-import {
+  Badge,
+  Input,
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui"
-import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui"
+} from "@healthai/ui"
 import { Plus, Loader2, Search, Package, TrendingUp, AlertCircle, MoreVertical, Edit, Ban, Users, BarChart } from "lucide-react"
 import { useState, useEffect } from "react"
 import { withSuperAdminPage } from "@/lib/with-super-admin-page"
@@ -69,7 +68,7 @@ function IntegrationTemplatesPage() {
   })
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  
+
   // Filters
   const [searchQuery, setSearchQuery] = useState("")
   const [categoryFilter, setCategoryFilter] = useState<string>("all")
@@ -106,7 +105,7 @@ function IntegrationTemplatesPage() {
       }
 
       const response = await fetch(`/api/integration-templates?${params}`)
-      
+
       if (!response.ok) {
         throw new Error("Failed to fetch templates")
       }

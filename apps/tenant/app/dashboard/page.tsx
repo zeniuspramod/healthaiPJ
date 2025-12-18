@@ -2,7 +2,7 @@
 
 import { ProtectedRoute } from "@/components/protected-route"
 import { DashboardLayout } from "@/components/dashboard-layout"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { Badge } from "@/components/ui/badge"
 import { Progress } from "@/components/ui/progress"
 import { Alert, AlertDescription } from "@/components/ui/alert"
@@ -12,14 +12,14 @@ import { useActiveLicenses } from "@/lib/hooks/use-license-validation"
 
 export default function DashboardPage() {
   const { stats, alerts, recentActivity, licensing, isLoading, isError } = useDashboardStats()
-  
+
   // License validation for dashboard features
-  const { 
-    licenses: activeLicenses, 
-    isLoading: licenseLoading, 
+  const {
+    licenses: activeLicenses,
+    isLoading: licenseLoading,
     error: licenseError,
     isStale: licenseStale,
-    warningMessage: licenseWarning 
+    warningMessage: licenseWarning
   } = useActiveLicenses()
 
   if (isLoading) {
@@ -172,8 +172,8 @@ export default function DashboardPage() {
                           {licensing.userSeats.used} of {licensing.userSeats.total} seats used
                         </span>
                       </div>
-                      <Progress 
-                        value={(licensing.userSeats.used / licensing.userSeats.total) * 100} 
+                      <Progress
+                        value={(licensing.userSeats.used / licensing.userSeats.total) * 100}
                         className="h-2"
                       />
                       {licensing.userSeats.used >= licensing.userSeats.total && (
@@ -181,12 +181,12 @@ export default function DashboardPage() {
                           Seat limit reached. Contact support to add more users.
                         </p>
                       )}
-                      {licensing.userSeats.used / licensing.userSeats.total >= 0.8 && 
-                       licensing.userSeats.used < licensing.userSeats.total && (
-                        <p className="text-xs text-yellow-600">
-                          Approaching seat limit. Consider upgrading soon.
-                        </p>
-                      )}
+                      {licensing.userSeats.used / licensing.userSeats.total >= 0.8 &&
+                        licensing.userSeats.used < licensing.userSeats.total && (
+                          <p className="text-xs text-yellow-600">
+                            Approaching seat limit. Consider upgrading soon.
+                          </p>
+                        )}
                     </div>
                   </div>
 
@@ -200,7 +200,7 @@ export default function DashboardPage() {
                       <div className="space-y-2">
                         <div className="flex items-center justify-between">
                           <span className="text-sm text-[#1E3A5F]">{licensing.subscription.planName}</span>
-                          <Badge 
+                          <Badge
                             variant={licensing.subscription.status === 'active' ? 'default' : 'secondary'}
                             className="text-xs"
                           >
@@ -212,11 +212,11 @@ export default function DashboardPage() {
                         </div>
                         <div className="text-sm">
                           <span className={
-                            licensing.subscription.daysRemaining <= 7 
-                              ? "text-red-600 font-medium" 
-                              : licensing.subscription.daysRemaining <= 30 
-                              ? "text-yellow-600 font-medium"
-                              : "text-green-600"
+                            licensing.subscription.daysRemaining <= 7
+                              ? "text-red-600 font-medium"
+                              : licensing.subscription.daysRemaining <= 30
+                                ? "text-yellow-600 font-medium"
+                                : "text-green-600"
                           }>
                             {licensing.subscription.daysRemaining} days remaining
                           </span>

@@ -2,9 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { StepProps } from "../tenant-onboarding-wizard";
-import { Input } from "@/components/ui";
-import { Label } from "@/components/ui";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui";
+import {
+  Input,
+  Label,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@healthai/ui"
 
 const TIMEZONES = [
   { value: 'UTC', label: 'UTC' },

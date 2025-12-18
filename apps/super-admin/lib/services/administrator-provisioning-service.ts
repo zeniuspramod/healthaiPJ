@@ -10,7 +10,7 @@
 import { prisma } from '@/lib/db'
 
 import { DatabaseEncryptionService } from './database-encryption-service'
-import { sendTenantAdminWelcomeEmail } from './tenant-notification-service'
+import { sendTenantAdminWelcomeEmail } from '@healthai/services'
 import { Client } from 'pg'
 import crypto from 'crypto'
 
@@ -118,7 +118,7 @@ export class AdministratorProvisioningService {
       // Decrypt the connection string (it's stored as serialized encrypted data)
       const encryptedData = DatabaseEncryptionService.deserialize(tenant.databasePassword)
       const connectionString = DatabaseEncryptionService.decrypt(encryptedData)
-      
+
       return {
         type: 'isolated',
         connectionString
@@ -143,7 +143,7 @@ export class AdministratorProvisioningService {
     const allChars = lowercase + uppercase + numbers + symbols
 
     let password = ''
-    
+
     // Ensure at least one character from each category
     password += lowercase[Math.floor(Math.random() * lowercase.length)]
     password += uppercase[Math.floor(Math.random() * uppercase.length)]
@@ -184,7 +184,7 @@ export class AdministratorProvisioningService {
 
       const tenant = result[0]
       const loginUrl = tenant.tenantPortalUrl || process.env.TENANT_PORTAL_URL || 'http://localhost:3001'
-      
+
       await sendTenantAdminWelcomeEmail(tenantId, email, {
         email,
         password: temporaryPassword,
@@ -224,7 +224,7 @@ export class AdministratorProvisioningService {
 
         // Hash the temporary password (in production, use bcrypt)
         const hashedPassword = crypto.createHash('sha256').update(temporaryPassword).digest('hex')
-        
+
         const result = await client.query(`
           INSERT INTO users (id, "tenantId", email, password, "firstName", "lastName", phone, role, "isActive", "createdAt", "updatedAt")
           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
@@ -249,13 +249,13 @@ export class AdministratorProvisioningService {
         // This would typically use a separate Prisma client for the tenant database
         // For now, we'll simulate this with a mock implementation
         userId = crypto.randomUUID()
-        
+
         console.log(`[ADMIN PROVISIONING] Creating admin in shared database for tenant: ${tenantId}`)
         console.log(`  Email: ${adminData.email}`)
         console.log(`  Name: ${adminData.firstName} ${adminData.lastName}`)
         console.log(`  Role: ${adminData.role || 'admin'}`)
         console.log(`  Temporary Password: ${temporaryPassword}`)
-        
+
         // In production, this would:
         // 1. Connect to the shared Tenant-Patient database
         // 2. Insert the user with the correct tenantId
@@ -314,7 +314,7 @@ export class AdministratorProvisioningService {
         console.log(`[ADMIN PROVISIONING] Deactivating admin in shared database`)
         console.log(`  Tenant ID: ${tenantId}`)
         console.log(`  User ID: ${userId}`)
-        
+
         // In production, this would:
         // 1. Connect to the shared Tenant-Patient database
         // 2. Update the user's is_active status to false
@@ -359,7 +359,7 @@ export class AdministratorProvisioningService {
         console.log(`[ADMIN PROVISIONING] Reactivating admin in shared database`)
         console.log(`  Tenant ID: ${tenantId}`)
         console.log(`  User ID: ${userId}`)
-        
+
         // In production, this would:
         // 1. Connect to the shared Tenant-Patient database
         // 2. Update the user's is_active status to true
@@ -411,7 +411,7 @@ export class AdministratorProvisioningService {
         }
 
         const user = result.rows[0]
-        
+
         // Send email with new temporary password
         await this.sendWelcomeEmail(tenantId, user.email, temporaryPassword, user.firstName, user.lastName)
       } else {
@@ -420,7 +420,7 @@ export class AdministratorProvisioningService {
         console.log(`  Tenant ID: ${tenantId}`)
         console.log(`  User ID: ${userId}`)
         console.log(`  New Temporary Password: ${temporaryPassword}`)
-        
+
         // In production, this would:
         // 1. Connect to the shared Tenant-Patient database
         // 2. Update the user's password and set requires_password_change
@@ -481,12 +481,12 @@ export class AdministratorProvisioningService {
       } else {
         // Query administrators from shared Tenant-Patient database
         console.log(`[ADMIN PROVISIONING] Listing admins from shared database for tenant: ${tenantId}`)
-        
+
         // In production, this would:
         // 1. Connect to the shared Tenant-Patient database
         // 2. Query users with admin roles for the specific tenant
         // 3. Return the list of administrators
-        
+
         // Return mock data for now
         return [
           {
@@ -560,7 +560,7 @@ export class AdministratorProvisioningService {
         console.log(`[ADMIN PROVISIONING] Getting admin details from shared database`)
         console.log(`  Tenant ID: ${tenantId}`)
         console.log(`  User ID: ${userId}`)
-        
+
         // Return mock data for now
         return {
           id: userId,
@@ -616,7 +616,7 @@ export class AdministratorProvisioningService {
         if (!emailRegex.test(row.email)) {
           errors.push(`Row ${rowNum}: Invalid email format`)
         }
-        
+
         // Check for duplicate emails
         if (emailSet.has(row.email.toLowerCase())) {
           errors.push(`Row ${rowNum}: Duplicate email address`)
@@ -659,7 +659,7 @@ export class AdministratorProvisioningService {
     // Parse header
     const headers = lines[0].split(',').map(h => h.trim().toLowerCase())
     const requiredHeaders = ['tenantid', 'firstname', 'lastname', 'email']
-    
+
     // Validate headers
     for (const required of requiredHeaders) {
       if (!headers.includes(required)) {
@@ -677,14 +677,14 @@ export class AdministratorProvisioningService {
       if (!line) continue // Skip empty lines
 
       const values = line.split(',').map(v => v.trim())
-      
+
       if (values.length !== headers.length) {
         errors.push(`Row ${i + 1}: Column count mismatch`)
         continue
       }
 
       const rowData: Partial<BulkAdministratorData> = {}
-      
+
       for (let j = 0; j < headers.length; j++) {
         const header = headers[j]
         const value = values[j]
@@ -741,7 +741,7 @@ export class AdministratorProvisioningService {
     // Process in chunks
     for (let i = 0; i < data.length; i += this.BULK_CHUNK_SIZE) {
       const chunk = data.slice(i, i + this.BULK_CHUNK_SIZE)
-      
+
       console.log(`[BULK PROVISIONING] Processing chunk ${Math.floor(i / this.BULK_CHUNK_SIZE) + 1} (${chunk.length} administrators)`)
 
       // Process each administrator in the chunk

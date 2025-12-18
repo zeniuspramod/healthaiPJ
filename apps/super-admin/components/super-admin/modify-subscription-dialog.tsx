@@ -1,25 +1,23 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Button } from "@/components/ui"
 import {
+  Button,
   Dialog,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui"
-import { Input } from "@/components/ui"
-import { Label } from "@/components/ui"
-import {
+  Input,
+  Label,
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui"
-import { useToast } from "@/components/ui"
+  useToast,
+} from "@healthai/ui"
 import { Loader2, Shield } from "lucide-react"
 import { format } from "date-fns"
 import useSWR, { mutate as globalMutate } from "swr"
@@ -91,7 +89,7 @@ export function ModifySubscriptionDialog({
     // Validate end date
     const endDateTime = new Date(endDate)
     const startDateTime = new Date(subscription.startDate)
-    
+
     if (endDateTime <= startDateTime) {
       toast({
         title: "Validation Error",
@@ -105,7 +103,7 @@ export function ModifySubscriptionDialog({
     try {
       // Get the selected plan details
       const selectedPlan = plansData?.plans?.find((p: any) => p.id === selectedPlanId)
-      
+
       if (!selectedPlan) {
         throw new Error("Selected plan not found")
       }

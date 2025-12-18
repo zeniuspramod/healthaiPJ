@@ -99,7 +99,7 @@ export default function PatientDetailPage() {
           />
 
           <EditPatientDialog
-            patient={patient}
+            patient={patient as unknown as any}
             open={isEditDialogOpen}
             onOpenChange={setIsEditDialogOpen}
             onSuccess={() => mutate()}

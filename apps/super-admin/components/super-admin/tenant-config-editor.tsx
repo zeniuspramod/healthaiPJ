@@ -1,19 +1,23 @@
 "use client"
 
 import { useState } from "react"
-import { Button } from "@/components/ui"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui"
-import { Input } from "@/components/ui"
-import { Label } from "@/components/ui"
 import {
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  Input,
+  Label,
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui"
+  useToast,
+} from "@healthai/ui"
 import { Loader2, Save } from "lucide-react"
-import { useToast } from "@/components/ui"
 
 interface TenantConfigEditorProps {
   tenant: {

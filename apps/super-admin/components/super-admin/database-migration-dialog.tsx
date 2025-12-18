@@ -1,17 +1,19 @@
 "use client"
 
 import { useState } from "react"
-import { Button } from "@/components/ui"
 import {
+  Button,
   Dialog,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui"
-import { Alert, AlertDescription } from "@/components/ui"
-import { Progress } from "@/components/ui"
+  Alert,
+  AlertDescription,
+  Progress,
+  useToast,
+} from "@healthai/ui"
 import {
   Database,
   ArrowRight,
@@ -22,7 +24,7 @@ import {
   Clock,
   HardDrive,
 } from "lucide-react"
-import { useToast } from "@/components/ui"
+
 
 interface DatabaseMigrationDialogProps {
   open: boolean

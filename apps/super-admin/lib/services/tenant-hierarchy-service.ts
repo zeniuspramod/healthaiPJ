@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/db'
-import { Prisma } from '@healthai/database'
+import { ManagementTypes } from '@healthai/database'
 
 // ============================================
 // TYPE DEFINITIONS
@@ -295,7 +295,7 @@ export class TenantHierarchyService {
     pageSize?: number,
     search?: string
   ) {
-    const where: Prisma.SpecialtyWhereInput = {}
+    const where: ManagementTypes.Prisma.SpecialtyWhereInput = {}
 
     if (!includeInactive) {
       where.isActive = true
@@ -469,7 +469,7 @@ export class TenantHierarchyService {
     const pageSize = criteria.pageSize || 20
     const skip = (page - 1) * pageSize
 
-    const where: Prisma.TenantWhereInput = {}
+    const where: ManagementTypes.Prisma.TenantWhereInput = {}
 
     // Search filter
     if (criteria.search) {

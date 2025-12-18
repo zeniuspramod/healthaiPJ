@@ -1,0 +1,550 @@
+// Management Database Schema (Control Plane)
+// Contains Tenants, Subscriptions, Licenses, and Global Config
+
+generator key {
+  provider = "prisma-client-js"
+  output   = "../src/generated/management-client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("MANAGEMENT_DATABASE_URL")
+}
+
+// ============================================
+// TENANT CONFIGURATION
+// ============================================
+
+model TenantConfig {
+  id         String @id @default(cuid())
+  tenantId   String @unique
+  tenantName String
+
+  // Deployment Model Configuration
+  deploymentModel          String  @default("shared") // shared, isolated
+  databaseConnectionString String? // For isolated deployments (encrypted)
+
+  // Super Admin API Configuration
+  superAdminApiUrl String
+  superAdminApiKey String // Encrypted
+
+  // Local Settings
+  timezone            String @default("UTC")
+  workingHoursStart   String @default("09:00")
+  workingHoursEnd     String @default("17:00")
+  appointmentDuration Int    @default(30)
+
+  // Cached License Data (refreshed periodically)
+  cachedLicenses      Json? // LicenseType[]
+  cachedIntegrations  Json? // IntegrationConfig[]
+  lastLicenseSync     DateTime?
+  lastIntegrationSync DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("tenant_config")
+}
+
+// ============================================
+// SUPER ADMIN MODELS
+// ============================================
+
+model SuperAdmin {
+  id                    String                         @id @default(cuid())
+  email                 String                         @unique
+  password              String
+  firstName             String
+  lastName              String
+  role                  String                         @default("super_admin")
+  phone                 String?
+  avatar                String?
+  isActive              Boolean                        @default(true)
+  lastLoginAt           DateTime?
+  passwordChangedAt     DateTime?                      @default(now())
+  createdBy             String?
+  createdAt             DateTime                       @default(now())
+  updatedAt             DateTime                       @updatedAt
+  auditLogs             AuditLog[]
+  apiKeys               SuperAdminAPIKey[]
+  databaseConfigChanges DatabaseConfigHistory[]
+  temporaryPasswords    TenantAdminTemporaryPassword[]
+  emailConfigs          EmailProviderConfig[]
+  createdByAdmin        SuperAdmin?                    @relation("SuperAdminCreatedBy", fields: [createdBy], references: [id])
+  createdAdmins         SuperAdmin[]                   @relation("SuperAdminCreatedBy")
+
+  @@index([email])
+  @@index([isActive])
+  @@index([createdBy])
+  @@map("super_admins")
+}
+
+model Tenant {
+  id                   String    @id @default(cuid())
+  name                 String
+  type                 String
+  status               String    @default("active")
+  email                String    @unique
+  phone                String
+  primaryContactName   String?
+  primaryContactEmail  String?
+  primaryContactPhone  String?
+  primaryContactTitle  String?
+  adminContactName     String?
+  adminContactEmail    String?
+  adminContactPhone    String?
+  adminContactTitle    String?
+  billingContactName   String?
+  billingContactEmail  String?
+  billingContactPhone  String?
+  billingContactTitle  String?
+  street               String?
+  city                 String?
+  state                String?
+  zipCode              String?
+  country              String?   @default("USA")
+  timezone             String    @default("UTC")
+  workingHoursStart    String    @default("09:00")
+  workingHoursEnd      String    @default("17:00")
+  appointmentDuration  Int       @default(30)
+  maxUsers             Int       @default(10)
+  currentUserCount     Int       @default(0)
+  storageQuotaMB       Float     @default(1000)
+  apiRateLimit         Int       @default(1000)
+  trialEndsAt          DateTime?
+  parentTenantId       String?
+  deploymentModel      String    @default("shared") // 'shared' | 'isolated'
+  dedicatedDatabaseUrl String? // Encrypted connection string for isolated deployments
+  tenantPortalUrl      String?
+  patientPortalUrl     String?
+  tenantApiUrl         String?
+  tenantApiKey         String?
+
+  // Subdomain foundation
+  subdomain           String?   @unique
+  subdomainStatus     String?   @default("active")
+  subdomainReservedAt DateTime?
+
+  // Database configuration fields for isolated deployments (encrypted)
+  databaseHost     String?
+  databasePort     Int?
+  databaseName     String?
+  databaseUsername String?
+  databasePassword String?
+  databaseSSL      Boolean @default(true)
+
+  // Tenant Portal API Key fields
+  tenantApiKeyHash       String?
+  tenantApiKeyLabel      String?
+  tenantApiKeyCreatedAt  DateTime?
+  tenantApiKeyLastUsedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  backupSchedule         DatabaseBackupSchedule?
+  databaseInstance       DatabaseInstance?
+  integrationAssignments IntegrationAssignment[]
+  subscriptions          Subscription[]
+  activityLogs           TenantActivityLog[]
+  metrics                TenantMetrics?
+  specialties            TenantSpecialty[]
+  databaseConfigHistory  DatabaseConfigHistory[]
+  temporaryPasswords     TenantAdminTemporaryPassword[]
+
+  parentTenant Tenant?  @relation("TenantHierarchy", fields: [parentTenantId], references: [id])
+  childTenants Tenant[] @relation("TenantHierarchy")
+
+  @@index([status])
+  @@index([parentTenantId])
+  @@index([deploymentModel])
+  @@index([subdomain])
+  @@map("tenants")
+}
+
+model SubscriptionPlan {
+  id            String                    @id @default(cuid())
+  name          String                    @unique
+  description   String?
+  planType      String // 'free', 'basic', 'professional', 'enterprise'
+  price         Float
+  currency      String                    @default("USD")
+  billingCycle  String // 'monthly', 'quarterly', 'annual'
+  licenseTypes  SubscriptionPlanLicense[]
+  subscriptions Subscription[]
+  createdAt     DateTime                  @default(now())
+  updatedAt     DateTime                  @updatedAt
+
+  @@index([planType])
+  @@map("subscription_plans")
+}
+
+model Subscription {
+  id                 String                @id @default(cuid())
+  tenantId           String
+  planId             String?
+  planName           String
+  planType           String
+  status             String
+  billingCycle       String
+  price              Float
+  currency           String                @default("USD")
+  startDate          DateTime
+  endDate            DateTime?
+  renewalDate        DateTime?
+  autoRenew          Boolean               @default(true)
+  paymentMethod      String?
+  lastPaymentDate    DateTime?
+  nextPaymentDate    DateTime?
+  cancellationDate   DateTime?
+  cancellationReason String?
+  createdAt          DateTime              @default(now())
+  updatedAt          DateTime              @updatedAt
+  licenses           SubscriptionLicense[]
+  tenant             Tenant                @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  plan               SubscriptionPlan?     @relation(fields: [planId], references: [id])
+
+  @@index([tenantId])
+  @@index([planId])
+  @@index([status])
+  @@index([endDate])
+  @@map("subscriptions")
+}
+
+model LicenseType {
+  id                   String                    @id @default(cuid())
+  key                  String                    @unique
+  name                 String
+  description          String?
+  category             String
+  hasQuantity          Boolean                   @default(false)
+  isActive             Boolean                   @default(true)
+  createdAt            DateTime                  @default(now())
+  updatedAt            DateTime                  @updatedAt
+  usageLogs            LicenseUsageLog[]
+  subscriptionLicenses SubscriptionLicense[]
+  planLicenses         SubscriptionPlanLicense[]
+
+  @@index([key])
+  @@index([category])
+  @@index([isActive])
+  @@map("license_types")
+}
+
+model SubscriptionPlanLicense {
+  id            String           @id @default(cuid())
+  planId        String
+  licenseTypeId String
+  quantity      Int              @default(1)
+  plan          SubscriptionPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+  licenseType   LicenseType      @relation(fields: [licenseTypeId], references: [id])
+
+  @@unique([planId, licenseTypeId])
+  @@index([planId])
+  @@index([licenseTypeId])
+  @@map("subscription_plan_licenses")
+}
+
+model SubscriptionLicense {
+  id             String       @id @default(cuid())
+  subscriptionId String
+  licenseTypeId  String
+  quantity       Int?
+  isActive       Boolean      @default(true)
+  activatedAt    DateTime     @default(now())
+  expiresAt      DateTime?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  licenseType    LicenseType  @relation(fields: [licenseTypeId], references: [id])
+  subscription   Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+
+  @@unique([subscriptionId, licenseTypeId])
+  @@index([subscriptionId])
+  @@index([licenseTypeId])
+  @@index([isActive])
+  @@map("subscription_licenses")
+}
+
+model LicenseUsageLog {
+  id            String      @id @default(cuid())
+  tenantId      String
+  licenseTypeId String
+  usageCount    Int         @default(1)
+  timestamp     DateTime    @default(now())
+  metadata      Json?
+  licenseType   LicenseType @relation(fields: [licenseTypeId], references: [id])
+
+  @@index([tenantId, licenseTypeId])
+  @@index([timestamp])
+  @@map("license_usage_logs")
+}
+
+model IntegrationTemplate {
+  id                     String                  @id @default(cuid())
+  name                   String
+  provider               String
+  category               String
+  description            String
+  configSchema           Json
+  isPopular              Boolean                 @default(false)
+  documentation          String?
+  isDeprecated           Boolean                 @default(false)
+  deprecatedAt           DateTime?
+  deprecationReason      String?
+  recommendedAlternative String?
+  endOfLifeDate          DateTime?
+  createdAt              DateTime                @default(now())
+  updatedAt              DateTime                @updatedAt
+  createdBy              String
+  assignments            IntegrationAssignment[]
+
+  @@unique([provider, name])
+  @@index([category])
+  @@index([isDeprecated])
+  @@map("integration_templates")
+}
+
+model IntegrationAssignment {
+  id                String              @id @default(cuid())
+  templateId        String
+  tenantId          String
+  isShared          Boolean             @default(false)
+  requestsPerDay    Int?
+  requestsPerMonth  Int?
+  rateLimit         Int?
+  enforcementPolicy String?
+  assignedAt        DateTime            @default(now())
+  assignedBy        String
+  revokedAt         DateTime?
+  revokedBy         String?
+  revocationReason  String?
+  template          IntegrationTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  tenant            Tenant              @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([templateId, tenantId])
+  @@index([tenantId])
+  @@index([templateId])
+  @@index([isShared])
+  @@map("integration_assignments")
+}
+
+model Specialty {
+  id          String            @id @default(cuid())
+  name        String            @unique
+  description String?
+  code        String?
+  isActive    Boolean           @default(true)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  tenants     TenantSpecialty[]
+
+  @@index([isActive])
+  @@map("specialties")
+}
+
+model TenantSpecialty {
+  id          String    @id @default(cuid())
+  tenantId    String
+  specialtyId String
+  assignedAt  DateTime  @default(now())
+  specialty   Specialty @relation(fields: [specialtyId], references: [id], onDelete: Cascade)
+  tenant      Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, specialtyId])
+  @@index([tenantId])
+  @@index([specialtyId])
+  @@map("tenant_specialties")
+}
+
+model AuditLog {
+  id          String     @id @default(cuid())
+  adminId     String
+  adminType   String
+  action      String
+  entityType  String
+  entityId    String
+  beforeState Json?
+  afterState  Json?
+  ipAddress   String?
+  userAgent   String?
+  severity    String     @default("info")
+  createdAt   DateTime   @default(now())
+  admin       SuperAdmin @relation(fields: [adminId], references: [id])
+
+  @@index([adminId])
+  @@index([entityType, entityId])
+  @@index([createdAt])
+  @@index([severity])
+  @@map("audit_logs")
+}
+
+model TenantMetrics {
+  id             String    @id @default(cuid())
+  tenantId       String    @unique
+  activeUsers    Int       @default(0)
+  totalUsers     Int       @default(0)
+  storageUsedMB  Float     @default(0)
+  apiCallsToday  Int       @default(0)
+  lastActivityAt DateTime?
+  lastSyncAt     DateTime?
+  updatedAt      DateTime  @updatedAt
+  tenant         Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@map("tenant_metrics")
+}
+
+model TenantActivityLog {
+  id         String   @id @default(cuid())
+  tenantId   String
+  userId     String?
+  userName   String?
+  action     String
+  entityType String
+  entityId   String?
+  entityName String?
+  details    Json?
+  ipAddress  String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+  tenant     Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, createdAt])
+  @@index([action])
+  @@map("tenant_activity_logs")
+}
+
+model DatabaseInstance {
+  id        String   @id @default(cuid())
+  tenantId  String   @unique
+  host      String
+  port      Int
+  database  String
+  username  String
+  password  String
+  status    String   @default("active")
+  version   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@map("database_instances")
+}
+
+model DatabaseBackupSchedule {
+  id                   String    @id @default(cuid())
+  tenantId             String    @unique
+  frequency            String
+  time                 String
+  dayOfWeek            Int?
+  dayOfMonth           Int?
+  incrementalEnabled   Boolean   @default(false)
+  incrementalFrequency String?
+  location             String
+  retentionDays        Int       @default(30)
+  isActive             Boolean   @default(true)
+  lastBackupAt         DateTime?
+  nextBackupAt         DateTime?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+  tenant               Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([nextBackupAt])
+  @@map("database_backup_schedules")
+}
+
+model SuperAdminAPIKey {
+  id         String           @id @default(cuid())
+  label      String?
+  hashedKey  String           @unique
+  createdBy  String
+  createdAt  DateTime         @default(now())
+  lastUsedAt DateTime?
+  expiresAt  DateTime?
+  isActive   Boolean          @default(true)
+  usageCount Int              @default(0)
+  creator    SuperAdmin       @relation(fields: [createdBy], references: [id])
+  usageLogs  APIKeyUsageLog[]
+
+  @@index([hashedKey])
+  @@index([isActive])
+  @@map("super_admin_api_keys")
+}
+
+model APIKeyUsageLog {
+  id         String           @id @default(cuid())
+  apiKeyId   String
+  endpoint   String
+  method     String
+  statusCode Int
+  ipAddress  String?
+  userAgent  String?
+  timestamp  DateTime         @default(now())
+  apiKey     SuperAdminAPIKey @relation(fields: [apiKeyId], references: [id], onDelete: Cascade)
+
+  @@index([apiKeyId])
+  @@index([timestamp])
+  @@map("api_key_usage_logs")
+}
+
+model DatabaseConfigHistory {
+  id            String     @id @default(cuid())
+  tenantId      String
+  changedBy     String
+  action        String // created, updated, tested, exported, imported
+  changes       Json? // Changed fields (passwords excluded)
+  metadata      Json? // Additional context
+  timestamp     DateTime   @default(now())
+  tenant        Tenant     @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  changedByUser SuperAdmin @relation(fields: [changedBy], references: [id])
+
+  @@index([tenantId])
+  @@index([timestamp])
+  @@map("database_config_history")
+}
+
+model TenantAdminTemporaryPassword {
+  id                String     @id @default(cuid())
+  tenantId          String
+  userId            String // The user ID in the tenant database
+  userEmail         String
+  encryptedPassword String // Encrypted temporary password
+  expiresAt         DateTime
+  isUsed            Boolean    @default(false)
+  usedAt            DateTime?
+  createdAt         DateTime   @default(now())
+  createdBy         String
+  tenant            Tenant     @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  creator           SuperAdmin @relation(fields: [createdBy], references: [id])
+
+  @@unique([tenantId, userId])
+  @@index([tenantId])
+  @@index([userId])
+  @@index([expiresAt])
+  @@index([isUsed])
+  @@map("tenant_admin_temporary_passwords")
+}
+
+model EmailProviderConfig {
+  id                  String     @id @default(cuid())
+  provider            String     @default("resend")
+  apiKeyEncrypted     String     @map("api_key_encrypted")
+  fromEmail           String     @map("from_email")
+  fromName            String     @map("from_name")
+  replyToEmail        String?    @map("reply_to_email")
+  emailSendingEnabled Boolean    @default(true) @map("email_sending_enabled")
+  isActive            Boolean    @default(true) @map("is_active")
+  createdAt           DateTime   @default(now()) @map("created_at")
+  updatedAt           DateTime   @updatedAt @map("updated_at")
+  createdBy           String     @map("created_by")
+  lastTestedAt        DateTime?  @map("last_tested_at")
+  lastTestResult      Json?      @map("last_test_result")
+  creator             SuperAdmin @relation(fields: [createdBy], references: [id])
+
+  @@index([provider])
+  @@index([isActive])
+  @@index([createdBy])
+  @@map("email_provider_configs")
+}

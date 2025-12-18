@@ -3,15 +3,16 @@ import { auth } from "@/auth"
 import { db } from "@/lib/db"
 
 // GET /api/laboratory/results/[id] - Get specific lab result
-export async function GET(request: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
     try {
+        const { id } = await params
         const session = await auth()
         if (!session?.user) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
         const result = await db.labResult.findUnique({
-            where: { id: params.id },
+            where: { id },
             include: {
                 labOrder: {
                     include: {
@@ -55,8 +56,9 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
 }
 
 // PATCH /api/laboratory/results/[id] - Update/review lab result
-export async function PATCH(request: NextRequest, { params }: { params: { id: string } }) {
+export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
     try {
+        const { id } = await params
         const session = await auth()
         if (!session?.user) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
@@ -67,7 +69,7 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
 
         // Verify result exists and belongs to tenant
         const existingResult = await db.labResult.findUnique({
-            where: { id: params.id },
+            where: { id },
         })
 
         if (!existingResult) {
@@ -89,12 +91,12 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
         }
 
         if (reviewed) {
-            updateData.reviewedBy = `${session.user.firstName} ${session.user.lastName}`
+            updateData.reviewedBy = session.user.name
             updateData.reviewedDate = new Date()
         }
 
         const result = await db.labResult.update({
-            where: { id: params.id },
+            where: { id },
             data: updateData,
             include: {
                 resultItems: true,

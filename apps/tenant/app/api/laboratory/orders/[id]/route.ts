@@ -3,15 +3,16 @@ import { auth } from "@/auth"
 import { db } from "@/lib/db"
 
 // GET /api/laboratory/orders/[id] - Get specific lab order
-export async function GET(request: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
     try {
+        const { id } = await params
         const session = await auth()
         if (!session?.user) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
         const order = await db.labOrder.findUnique({
-            where: { id: params.id },
+            where: { id },
             include: {
                 patient: {
                     select: {
@@ -31,11 +32,7 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
                     },
                 },
                 samples: true,
-                results: {
-                    include: {
-                        resultItems: true,
-                    },
-                },
+
             },
         })
 
@@ -56,19 +53,20 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
 }
 
 // PATCH /api/laboratory/orders/[id] - Update lab order status
-export async function PATCH(request: NextRequest, { params }: { params: { id: string } }) {
+export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
     try {
+        const { id } = await params
         const session = await auth()
         if (!session?.user) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
         const body = await request.json()
-        const { status, sampleCollectedBy, sampleCollectionDate } = body
+        const { status } = body
 
         // Verify order exists and belongs to tenant
         const existingOrder = await db.labOrder.findUnique({
-            where: { id: params.id },
+            where: { id },
         })
 
         if (!existingOrder) {
@@ -85,34 +83,11 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
             updateData.status = status
         }
 
-        if (sampleCollectedBy) {
-            updateData.sampleCollectedBy = sampleCollectedBy
-        }
 
-        if (sampleCollectionDate) {
-            updateData.sampleCollectionDate = new Date(sampleCollectionDate)
-        }
 
         const order = await db.labOrder.update({
-            where: { id: params.id },
+            where: { id },
             data: updateData,
-            include: {
-                patient: {
-                    select: {
-                        id: true,
-                        firstName: true,
-                        lastName: true,
-                        mrn: true,
-                    },
-                },
-                doctor: {
-                    select: {
-                        id: true,
-                        firstName: true,
-                        lastName: true,
-                    },
-                },
-            },
         })
 
         return NextResponse.json(order)
@@ -123,8 +98,9 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
 }
 
 // DELETE /api/laboratory/orders/[id] - Cancel lab order
-export async function DELETE(request: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
     try {
+        const { id } = await params
         const session = await auth()
         if (!session?.user) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
@@ -132,7 +108,7 @@ export async function DELETE(request: NextRequest, { params }: { params: { id: s
 
         // Verify order exists and belongs to tenant
         const existingOrder = await db.labOrder.findUnique({
-            where: { id: params.id },
+            where: { id },
         })
 
         if (!existingOrder) {
@@ -149,7 +125,7 @@ export async function DELETE(request: NextRequest, { params }: { params: { id: s
         }
 
         const order = await db.labOrder.update({
-            where: { id: params.id },
+            where: { id },
             data: { status: "cancelled" },
         })
 

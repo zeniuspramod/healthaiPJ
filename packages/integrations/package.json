@@ -1,0 +1,24 @@
+{
+    "name": "@healthai/integrations",
+    "version": "0.0.0",
+    "main": "./src/index.ts",
+    "types": "./src/index.ts",
+    "scripts": {
+        "lint": "eslint \"**/*.ts*\"",
+        "clean": "rm -rf .turbo node_modules"
+    },
+    "dependencies": {
+        "@healthai/database": "*",
+        "resend": "^3.2.0",
+        "twilio": "^5.0.0",
+        "@daily-co/daily-js": "^0.59.0",
+        "@google/generative-ai": "^0.1.0",
+        "@deepgram/sdk": "^3.0.0",
+        "zod": "^3.22.4"
+    },
+    "devDependencies": {
+        "@healthai/tsconfig": "*",
+        "eslint": "^8.57.0",
+        "typescript": "^5.3.3"
+    }
+}

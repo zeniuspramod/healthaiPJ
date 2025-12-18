@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { SubdomainService } from '@/lib/services/subdomain-service'
+import { SubdomainService } from '@healthai/services'
 
 /**
  * GET /api/subdomains/check

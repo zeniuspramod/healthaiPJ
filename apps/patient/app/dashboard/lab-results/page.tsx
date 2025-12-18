@@ -6,8 +6,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
-import { 
-  Activity, 
+import {
+  Activity,
   Search,
   Filter,
   Calendar,
@@ -18,15 +18,17 @@ import {
   CheckCircle,
   Clock
 } from 'lucide-react'
-import { PatientMedicalRecordsService } from '@/lib/services/patient-medical-records-service'
-import type { LabOrder } from '@/lib/types'
+import {
+  getMyLabResultsAction
+} from '@/app/actions/patient-medical-records-actions'
+import type { LabResult } from '@/lib/types'
 
 export default function LabResultsPage() {
   const { user } = useAuth()
-  const [labResults, setLabResults] = useState<LabOrder[]>([])
+  const [labResults, setLabResults] = useState<LabResult[]>([])
   const [loading, setLoading] = useState(true)
   const [searchTerm, setSearchTerm] = useState('')
-  const [filteredResults, setFilteredResults] = useState<LabOrder[]>([])
+  const [filteredResults, setFilteredResults] = useState<LabResult[]>([])
 
   useEffect(() => {
     if (user?.patientId && user?.tenantId) {
@@ -41,9 +43,7 @@ export default function LabResultsPage() {
     } else {
       const filtered = labResults.filter(result =>
         result.testName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        result.testCode.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        (result.result && result.result.toLowerCase().includes(searchTerm.toLowerCase())) ||
-        `${result.doctor?.firstName} ${result.doctor?.lastName}`.toLowerCase().includes(searchTerm.toLowerCase())
+        (`${result.doctor?.firstName} ${result.doctor?.lastName}`.toLowerCase().includes(searchTerm.toLowerCase()))
       )
       setFilteredResults(filtered)
     }
@@ -54,10 +54,10 @@ export default function LabResultsPage() {
 
     try {
       setLoading(true)
-      const results = await PatientMedicalRecordsService.getMyLabResults(
+      const results = await getMyLabResultsAction(
         user.patientId,
         user.tenantId,
-        { limit: 100 }
+        100
       )
       setLabResults(results)
       setFilteredResults(results)
@@ -119,34 +119,34 @@ export default function LabResultsPage() {
     }
   }
 
-  const LabResultCard = ({ labOrder }: { labOrder: LabOrder }) => (
+  const LabResultCard = ({ labResult }: { labResult: LabResult }) => (
     <Card className="mb-4">
       <CardHeader>
         <div className="flex items-start justify-between">
           <div>
             <CardTitle className="text-lg flex items-center gap-2">
               <Activity className="h-5 w-5 text-primary" />
-              {labOrder.testName}
+              {labResult.testName}
             </CardTitle>
             <CardDescription className="flex items-center gap-4 mt-1">
               <div className="flex items-center gap-1">
                 <User className="h-4 w-4" />
-                Dr. {labOrder.doctor?.firstName} {labOrder.doctor?.lastName}
+                Dr. {labResult.doctor?.firstName} {labResult.doctor?.lastName}
               </div>
               <div className="flex items-center gap-1">
                 <Calendar className="h-4 w-4" />
-                Ordered {formatDate(labOrder.orderDate)}
+                Result Date: {formatDate(labResult.resultDate)}
               </div>
             </CardDescription>
           </div>
           <div className="flex flex-col gap-2 items-end">
-            <Badge variant={getStatusColor(labOrder.status)} className="flex items-center gap-1">
-              {getStatusIcon(labOrder.status)}
-              {labOrder.status}
+            <Badge variant={getStatusColor(labResult.status)} className="flex items-center gap-1">
+              {getStatusIcon(labResult.status)}
+              {labResult.status}
             </Badge>
-            <Badge variant={getPriorityColor(labOrder.priority)}>
-              {labOrder.priority}
-            </Badge>
+            {labResult.criticalValues && (
+              <Badge variant="destructive">Critical Values</Badge>
+            )}
           </div>
         </div>
       </CardHeader>
@@ -156,35 +156,46 @@ export default function LabResultsPage() {
             <div>
               <h4 className="font-semibold mb-2">Test Information</h4>
               <div className="space-y-1 text-sm">
-                <p><strong>Test Code:</strong> {labOrder.testCode}</p>
-                <p><strong>Order Date:</strong> {formatDate(labOrder.orderDate)}</p>
-                {labOrder.sampleCollectionDate && (
-                  <p><strong>Sample Collected:</strong> {formatDate(labOrder.sampleCollectionDate)}</p>
-                )}
-                {labOrder.resultDate && (
-                  <p><strong>Result Date:</strong> {formatDate(labOrder.resultDate)}</p>
+                <p><strong>Result Date:</strong> {formatDate(labResult.resultDate)}</p>
+                {labResult.reportedDate && (
+                  <p><strong>Reported Date:</strong> {formatDate(labResult.reportedDate)}</p>
                 )}
               </div>
             </div>
 
-            {labOrder.result && (
+            {labResult.resultItems && labResult.resultItems.length > 0 && (
               <div>
                 <h4 className="font-semibold mb-2">Results</h4>
-                <div className="p-3 bg-muted rounded-lg">
-                  <p className="text-sm whitespace-pre-wrap">{labOrder.result}</p>
+                <div className="space-y-2">
+                  {labResult.resultItems.map((item, index) => (
+                    <div key={index} className="p-3 bg-muted rounded-lg text-sm">
+                      <div className="flex justify-between font-medium">
+                        <span>{item.parameter}</span>
+                        <span>{item.value} {item.unit}</span>
+                      </div>
+                      <div className="text-xs text-muted-foreground mt-1">
+                        Normal Range: {item.normalRange}
+                      </div>
+                      {item.notes && (
+                        <div className="text-xs mt-1 text-muted-foreground italic">
+                          {item.notes}
+                        </div>
+                      )}
+                    </div>
+                  ))}
                 </div>
               </div>
             )}
           </div>
 
-          {labOrder.notes && (
+          {labResult.interpretation && (
             <div>
-              <h4 className="font-semibold mb-2">Clinical Notes</h4>
-              <p className="text-sm text-muted-foreground">{labOrder.notes}</p>
+              <h4 className="font-semibold mb-2">Interpretation</h4>
+              <p className="text-sm text-muted-foreground">{labResult.interpretation}</p>
             </div>
           )}
 
-          {labOrder.status === 'completed' && (
+          {labResult.status === 'completed' || labResult.status === 'final' ? (
             <div className="flex gap-2">
               <Button variant="outline" size="sm">
                 <Eye className="h-4 w-4 mr-2" />
@@ -195,21 +206,7 @@ export default function LabResultsPage() {
                 Download PDF
               </Button>
             </div>
-          )}
-
-          {labOrder.status === 'ordered' && (
-            <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
-              <div className="flex items-start gap-2">
-                <Clock className="h-4 w-4 text-blue-600 mt-0.5" />
-                <div>
-                  <p className="text-sm font-medium text-blue-900">Test Ordered</p>
-                  <p className="text-xs text-blue-700">
-                    Please visit the lab for sample collection. Results will be available here once completed.
-                  </p>
-                </div>
-              </div>
-            </div>
-          )}
+          ) : null}
         </div>
       </CardContent>
     </Card>
@@ -283,8 +280,8 @@ export default function LabResultsPage() {
         {/* Lab Results List */}
         {filteredResults.length > 0 ? (
           <div>
-            {filteredResults.map((labOrder) => (
-              <LabResultCard key={labOrder.id} labOrder={labOrder} />
+            {filteredResults.map((result) => (
+              <LabResultCard key={result.id} labResult={result} />
             ))}
           </div>
         ) : labResults.length === 0 ? (

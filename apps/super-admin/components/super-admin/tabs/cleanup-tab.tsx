@@ -15,7 +15,7 @@ import {
   Progress,
   Separator,
   useToast,
-} from "@/components/ui"
+} from "@healthai/ui"
 import {
   AlertTriangle,
   CheckCircle,
@@ -87,13 +87,13 @@ export function CleanupTab({ tenantId, tenantName, onRefresh }: CleanupTabProps)
       // Get cleanup candidates to see if this tenant has issues
       const candidatesResponse = await fetch('/api/tenants/cleanup-candidates')
       let tenantCandidate = null
-      
+
       if (candidatesResponse.ok) {
         const candidatesData = await candidatesResponse.json()
         const candidates = candidatesData.data || []
         tenantCandidate = candidates.find((c: any) => c.tenantId === tenantId)
       }
-      
+
       // Get database status
       let databaseStatus
       try {
@@ -182,7 +182,7 @@ export function CleanupTab({ tenantId, tenantName, onRefresh }: CleanupTabProps)
         `• Cannot be undone\n\n` +
         `Are you sure you want to proceed?`
       )
-      
+
       if (!confirmed) {
         return
       }
@@ -235,7 +235,7 @@ export function CleanupTab({ tenantId, tenantName, onRefresh }: CleanupTabProps)
 
     } catch (error) {
       console.error(`${operationType} operation failed:`, error)
-      
+
       setOperationProgress({
         status: 'failed',
         message: `${operationType} operation failed: ${error instanceof Error ? error.message : 'Unknown error'}`,
@@ -249,7 +249,7 @@ export function CleanupTab({ tenantId, tenantName, onRefresh }: CleanupTabProps)
       })
     } finally {
       setOperationInProgress(null)
-      
+
       // Clear progress after a delay
       setTimeout(() => {
         setOperationProgress(null)
@@ -265,10 +265,10 @@ export function CleanupTab({ tenantId, tenantName, onRefresh }: CleanupTabProps)
       failed: { className: 'bg-red-100 text-red-800', icon: XCircle },
       stuck: { className: 'bg-purple-100 text-purple-800', icon: AlertCircle },
     }
-    
+
     const variant = variants[state] || variants.failed
     const Icon = variant.icon
-    
+
     return (
       <Badge className={variant.className}>
         <Icon className="h-3 w-3 mr-1" />
@@ -283,7 +283,7 @@ export function CleanupTab({ tenantId, tenantName, onRefresh }: CleanupTabProps)
       error: 'bg-orange-100 text-orange-800',
       critical: 'bg-red-100 text-red-800',
     }
-    
+
     return (
       <Badge className={variants[severity] || variants.warning}>
         {severity.charAt(0).toUpperCase() + severity.slice(1)}

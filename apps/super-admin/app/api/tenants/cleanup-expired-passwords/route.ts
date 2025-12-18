@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { withSuperAdmin } from '@/lib/super-admin-auth'
 import { TenantAdminPasswordService } from '@/lib/services/tenant-admin-password-service'
-import { AuditService } from '@/lib/services/audit-service'
+import { AuditService } from '@healthai/services'
 
 /**
  * POST /api/tenants/cleanup-expired-passwords

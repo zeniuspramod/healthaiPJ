@@ -2,10 +2,23 @@
 
 import { useState, useEffect } from "react"
 import { SuperAdminLayout } from "@/components/super-admin-layout"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui"
-import { Button } from "@/components/ui"
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Button,
+} from "@healthai/ui"
 import { Loader2, Package, CheckCircle, XCircle, AlertCircle, TrendingUp, Activity } from "lucide-react"
 import {
   BarChart,

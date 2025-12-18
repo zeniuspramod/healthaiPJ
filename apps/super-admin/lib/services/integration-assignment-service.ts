@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/db'
-import { AuditService } from './audit-service'
+import { AuditService } from '@healthai/services'
 
 // ============================================
 // TYPE DEFINITIONS
@@ -192,7 +192,7 @@ export class IntegrationAssignmentService {
     // Process each template-tenant combination
     for (const templateId of templateIds) {
       const template = templateMap.get(templateId)
-      
+
       if (!template) {
         for (const tenantId of tenantIds) {
           result.failed.push({

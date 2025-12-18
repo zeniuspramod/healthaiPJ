@@ -2,12 +2,23 @@
 
 import { useEffect, useState } from "react";
 import { StepProps } from "../tenant-onboarding-wizard";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui";
-import { Badge } from "@/components/ui";
-import { Button } from "@/components/ui";
-import { Loader2, AlertCircle, RefreshCw } from "lucide-react";
-import { Alert, AlertDescription } from "@/components/ui";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Badge,
+  Button,
+  Alert,
+  AlertDescription,
+} from "@healthai/ui"
+import { Loader2, AlertCircle, RefreshCw } from "lucide-react"
 
 interface LicenseType {
   id: string;
@@ -44,14 +55,14 @@ export function LicensesStep({ data, onChange }: StepProps) {
   const fetchSubscriptionPlans = async () => {
     setIsLoading(true);
     setError(null);
-    
+
     try {
       const response = await fetch('/api/subscription-plans');
-      
+
       if (!response.ok) {
         throw new Error('Failed to fetch subscription plans');
       }
-      
+
       const result = await response.json();
       setPlans(result.plans || []);
     } catch (err) {
@@ -64,7 +75,7 @@ export function LicensesStep({ data, onChange }: StepProps) {
 
   const handlePlanSelect = (value: string) => {
     setSelectedPlanId(value);
-    
+
     // Update form data with subscriptionPlanId
     // Use empty string for "none" selection
     onChange({

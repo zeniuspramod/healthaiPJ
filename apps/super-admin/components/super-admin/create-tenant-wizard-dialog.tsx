@@ -2,6 +2,15 @@
 
 import { TenantOnboardingWizard, WizardStep } from "./tenant-onboarding-wizard";
 import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@healthai/ui";
+import {
   BasicDetailsStep,
   ContactsStep,
   SpecialtiesStep,

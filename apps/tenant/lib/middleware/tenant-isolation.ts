@@ -1,8 +1,8 @@
 import { auth } from '@/auth'
 import { NextRequest, NextResponse } from 'next/server'
 import { getDbClient, requiresTenantFilter } from '@/lib/db-client'
-import { DatabaseIsolationService } from '@/lib/services/database-isolation-service'
-import { PrismaClient } from '@prisma/client'
+
+import { ApplicationClient } from '@healthai/database'
 
 export interface TenantContext {
     tenantId: string
@@ -34,13 +34,12 @@ export async function getTenantContext(): Promise<TenantContext | null> {
 
     // Get database strategy for tenant
     const requiresFilter = await requiresTenantFilter(session.user.tenantId)
-    const dbConnection = await DatabaseIsolationService.getTenantDatabaseConnection(session.user.tenantId)
 
     return {
         tenantId: session.user.tenantId,
         userId: session.user.id,
         role: session.user.role,
-        deploymentModel: dbConnection.type === 'dedicated' ? 'isolated' : 'shared',
+        deploymentModel: requiresFilter ? 'shared' : 'isolated',
         requiresTenantFilter: requiresFilter,
         subdomain: (session.user as any).subdomain,
     }
@@ -98,7 +97,7 @@ export async function enforceTenantIsolation(request?: NextRequest) {
     if (request) {
         const host = request.headers.get('host')
         const subdomain = getTenantFromHost(host)
-        
+
         // If accessing via subdomain, validate it matches user's tenant
         if (subdomain && (session.user as any).subdomain && subdomain !== (session.user as any).subdomain) {
             await logSecurityViolation(
@@ -107,7 +106,7 @@ export async function enforceTenantIsolation(request?: NextRequest) {
                 'subdomain_mismatch',
                 `Attempted access to ${subdomain} from ${(session.user as any).subdomain}`
             )
-            
+
             return {
                 error: NextResponse.json(
                     { error: { code: 'FORBIDDEN', message: 'Subdomain access denied' } },
@@ -122,12 +121,12 @@ export async function enforceTenantIsolation(request?: NextRequest) {
     try {
         // First, try to get tenant config from local database
         let tenantConfig = await getLocalTenantConfig(session.user.tenantId)
-        
+
         // If not found locally, try Super Admin API (for shared deployments)
         if (!tenantConfig) {
             tenantConfig = await getTenantConfigFromSuperAdmin(session.user.tenantId)
         }
-        
+
         // For isolated deployments, we may not have Super Admin API access
         // In this case, we'll allow the tenant to proceed if they have a valid session
         if (!tenantConfig) {
@@ -157,15 +156,15 @@ export async function enforceTenantIsolation(request?: NextRequest) {
             }
         }
 
-        // Get database connection info for tenant
-        const dbConnection = await DatabaseIsolationService.getTenantDatabaseConnection(session.user.tenantId)
+        // Check isolation strategy using db-client helper
+        const requiresFilter = await requiresTenantFilter(session.user.tenantId)
 
         const context: TenantContext = {
             tenantId: session.user.tenantId,
             userId: session.user.id,
             role: session.user.role,
-            deploymentModel: dbConnection.type === 'dedicated' ? 'isolated' : 'shared',
-            requiresTenantFilter: dbConnection.requiresTenantFilter,
+            deploymentModel: requiresFilter ? 'shared' : 'isolated',
+            requiresTenantFilter: requiresFilter,
             subdomain: (session.user as any).subdomain,
         }
 
@@ -183,15 +182,13 @@ export async function enforceTenantIsolation(request?: NextRequest) {
 }
 
 /**
- * Get tenant configuration from local database
+ * Get tenant configuration from Management DB (via @healthai/database)
  */
 async function getLocalTenantConfig(tenantId: string) {
     try {
-        // Import prisma dynamically to avoid circular dependencies
-        const { PrismaClient } = await import('@prisma/client')
-        const prisma = new PrismaClient()
-        
-        const tenant = await (prisma as any).tenant.findUnique({
+        const { managementDb } = await import('@healthai/database')
+
+        const tenant = await managementDb.tenant.findUnique({
             where: { id: tenantId },
             select: {
                 id: true,
@@ -200,12 +197,10 @@ async function getLocalTenantConfig(tenantId: string) {
                 deploymentModel: true,
             },
         })
-        
-        await prisma.$disconnect()
-        
+
         return tenant
     } catch (error) {
-        console.error('Error fetching tenant config from local database:', error)
+        console.error('Error fetching tenant config from management database:', error)
         return null
     }
 }
@@ -238,22 +233,22 @@ async function getTenantConfigFromSuperAdmin(tenantId: string) {
  */
 function getTenantFromHost(host: string | null): string | null {
     if (!host) return null
-    
+
     const parts = host.split('.')
     if (parts.length < 2) return null
-    
+
     const subdomain = parts[0]
-    
+
     // Skip common subdomains
     if (['www', 'app', 'api', 'admin', 'localhost'].includes(subdomain)) {
         return null
     }
-    
+
     // Validate subdomain format
     if (!/^[a-z0-9-]+$/.test(subdomain)) {
         return null
     }
-    
+
     return subdomain
 }
 
@@ -323,7 +318,7 @@ export function addTenantFilter(context: TenantContext | null, where: any = {}) 
  * For shared databases: Returns the default prisma client
  * For dedicated databases: Returns a client connected to the tenant's database
  */
-export async function getTenantPrismaClient(tenantId: string): Promise<PrismaClient> {
+export async function getTenantPrismaClient(tenantId: string): Promise<ApplicationClient> {
     return getDbClient()
 }
 
@@ -334,15 +329,15 @@ export async function getTenantPrismaClient(tenantId: string): Promise<PrismaCli
  */
 export async function enforceTenantFiltering<T extends Record<string, any>>(
     tenantId: string,
-    queryFn: (prisma: PrismaClient, where: T) => Promise<any>,
+    queryFn: (prisma: ApplicationClient, where: T) => Promise<any>,
     where: T = {} as T
 ): Promise<any> {
     const prisma = await getTenantPrismaClient(tenantId)
     const requiresFilter = await requiresTenantFilter(tenantId)
-    
+
     // Always add tenant filter for security, regardless of deployment model
     const filteredWhere = addTenantFilter({ tenantId, requiresTenantFilter: requiresFilter } as TenantContext, where)
-    
+
     return queryFn(prisma, filteredWhere)
 }
 
@@ -390,13 +385,13 @@ export async function createWithTenantId<T extends Record<string, any>>(
     options: any = {}
 ) {
     const prisma = await getTenantPrismaClient(tenantId)
-    
+
     // Always add tenantId to data for consistency
     const dataWithTenant = {
         ...data,
         tenantId,
     }
-    
+
     return (prisma as any)[model].create({
         data: dataWithTenant,
         ...options,

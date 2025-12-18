@@ -1,7 +1,7 @@
 import NextAuth, { NextAuthOptions } from 'next-auth'
 import CredentialsProvider from 'next-auth/providers/credentials'
 import bcrypt from 'bcryptjs'
-import { PrismaClient } from '@prisma/client'
+import { ApplicationClient, ManagementClient, type ManagementTypes } from '@healthai/database'
 import { getServerSession } from 'next-auth'
 
 // Tenant Configuration Interface
@@ -25,7 +25,7 @@ async function getTenantConfig(tenantId: string): Promise<TenantConfig | null> {
   }
 
   try {
-    const response = await fetch(`${process.env.SUPER_ADMIN_API_BASE_URL}/api/tenants/${tenantId}/config`, {
+    const response = await fetch(`${process.env.SUPER_ADMIN_API_BASE_URL}/tenants/${tenantId}/config`, {
       headers: {
         'Authorization': `Bearer ${process.env.SUPER_ADMIN_API_KEY}`
       }
@@ -37,7 +37,7 @@ async function getTenantConfig(tenantId: string): Promise<TenantConfig | null> {
     }
 
     const config = await response.json()
-    
+
     // Cache for 5 minutes
     tenantConfigCache.set(tenantId, {
       config,
@@ -54,48 +54,56 @@ async function getTenantConfig(tenantId: string): Promise<TenantConfig | null> {
 // Get tenant from subdomain
 function getTenantFromHost(host: string | null): string | null {
   if (!host) return null
-  
+
   const parts = host.split('.')
   if (parts.length < 2) return null
-  
+
   const subdomain = parts[0]
-  
+
   // Skip common subdomains
   if (['www', 'app', 'api', 'admin'].includes(subdomain)) {
     return null
   }
-  
+
   // Validate subdomain format
   if (!/^[a-z0-9-]+$/.test(subdomain)) {
     return null
   }
-  
+
   return subdomain
 }
 
 // Get tenant ID by subdomain from Super Admin API
 async function getTenantIdBySubdomain(subdomain: string): Promise<string | null> {
   try {
-    const response = await fetch(`${process.env.SUPER_ADMIN_API_BASE_URL}/api/tenants/by-subdomain/${subdomain}`, {
+    const url = `${process.env.SUPER_ADMIN_API_BASE_URL}/tenants/by-subdomain/${subdomain}`
+    console.log(`[Auth] Fetching Tenant ID from: ${url}`)
+
+    const response = await fetch(url, {
       headers: {
         'Authorization': `Bearer ${process.env.SUPER_ADMIN_API_KEY}`
       }
     })
 
+    console.log(`[Auth] Response Status: ${response.status}`)
+
     if (!response.ok) {
+      const text = await response.text()
+      console.error(`[Auth] Failed to fetch tenant ID. Status: ${response.status}, Body: ${text}`)
       return null
     }
 
     const tenantData = await response.json()
+    console.log(`[Auth] Tenant Data received:`, JSON.stringify(tenantData))
     return tenantData.tenantId || null
   } catch (error) {
-    console.error('Error fetching tenant ID by subdomain:', error)
+    console.error('[Auth] Error fetching tenant ID by subdomain:', error)
     return null
   }
 }
 
 // Create database client for tenant
-function createDatabaseClient(tenantConfig: TenantConfig): PrismaClient {
+function createDatabaseClient(tenantConfig: TenantConfig): ApplicationClient {
   let databaseUrl: string
 
   if (tenantConfig.deploymentModel === 'isolated' && tenantConfig.databaseUrl) {
@@ -105,7 +113,7 @@ function createDatabaseClient(tenantConfig: TenantConfig): PrismaClient {
     databaseUrl = process.env.DATABASE_URL!
   }
 
-  return new PrismaClient({
+  return new ApplicationClient({
     datasources: {
       db: {
         url: databaseUrl,
@@ -116,143 +124,199 @@ function createDatabaseClient(tenantConfig: TenantConfig): PrismaClient {
 }
 
 export const authOptions: NextAuthOptions = {
-    providers: [
-        CredentialsProvider({
-            name: 'Credentials',
-            credentials: {
-                email: { label: 'Email', type: 'email' },
-                password: { label: 'Password', type: 'password' },
-            },
-            async authorize(credentials, req) {
-                if (!credentials?.email || !credentials?.password) {
-                    return null
-                }
+  providers: [
+    CredentialsProvider({
+      name: 'Credentials',
+      credentials: {
+        email: { label: 'Email', type: 'email' },
+        password: { label: 'Password', type: 'password' },
+      },
+      async authorize(credentials, req) {
+        if (!credentials?.email || !credentials?.password) {
+          return null
+        }
 
-                try {
-                    let tenantConfig: TenantConfig | null = null
-                    let prisma: PrismaClient
+        try {
+          console.log('[Auth] Starting authorization...')
+          let tenantConfig: TenantConfig | null = null
+          let prisma: ApplicationClient
 
-                    // Check if request has subdomain
-                    const host = req?.headers?.host
-                    const subdomain = getTenantFromHost(host)
+          // Check if request has subdomain
+          const host = req?.headers?.host
+          const subdomain = getTenantFromHost(host)
+          console.log(`[Auth] Host: ${host}, Subdomain: ${subdomain}`)
 
-                    if (subdomain) {
-                        // Subdomain-based authentication - CORRECT WORKFLOW
-                        console.log(`Authenticating via subdomain: ${subdomain}`)
-                        
-                        // Step 1: Get tenant ID from subdomain
-                        const tenantId = await getTenantIdBySubdomain(subdomain)
-                        if (!tenantId) {
-                            console.error(`Tenant not found for subdomain: ${subdomain}`)
-                            return null
-                        }
-                        
-                        // Step 2: Get tenant configuration using tenant ID
-                        tenantConfig = await getTenantConfig(tenantId)
-                        if (!tenantConfig) {
-                            console.error(`Tenant config not found for tenant ID: ${tenantId}`)
-                            return null
-                        }
+          if (subdomain) {
+            // Subdomain-based authentication - CORRECT WORKFLOW
+            console.log(`[Auth] Authenticating via subdomain: ${subdomain}`)
 
-                        // Step 3: Create database client based on tenant configuration
-                        prisma = createDatabaseClient(tenantConfig)
-                    } else {
-                        // Fallback to shared database (no subdomain)
-                        console.log('Authenticating via shared database (no subdomain)')
-                        prisma = new PrismaClient({
-                            datasources: {
-                                db: {
-                                    url: process.env.DATABASE_URL,
-                                },
-                            },
-                            log: process.env.NODE_ENV === 'development' ? ['query', 'error', 'warn'] : ['error'],
-                        })
-                    }
-
-                    // Find user in the appropriate database
-                    const user = await prisma.user.findUnique({
-                        where: { email: credentials.email as string },
-                    })
-
-                    if (!user || !user.isActive) {
-                        await prisma.$disconnect()
-                        return null
-                    }
-
-                    // Exclude patient role - patients should use the Patient Portal
-                    if (user.role === 'patient') {
-                        await prisma.$disconnect()
-                        throw new Error('Patients should use the Patient Portal to log in.')
-                    }
-
-                    // For subdomain-based auth, verify user belongs to the tenant
-                    if (tenantConfig && tenantConfig.deploymentModel === 'shared') {
-                        if (user.tenantId !== tenantConfig.tenantId) {
-                            console.error(`User ${user.email} does not belong to tenant ${tenantConfig.tenantId}`)
-                            await prisma.$disconnect()
-                            return null
-                        }
-                    }
-
-                    // Verify password
-                    const isPasswordValid = await bcrypt.compare(
-                        credentials.password as string,
-                        user.password
-                    )
-
-                    await prisma.$disconnect()
-
-                    if (!isPasswordValid) {
-                        return null
-                    }
-
-                    // Return user data for JWT
-                    return {
-                        id: user.id,
-                        email: user.email,
-                        name: `${user.firstName} ${user.lastName}`,
-                        role: user.role,
-                        tenantId: tenantConfig ? tenantConfig.tenantId : user.tenantId,
-                        subdomain: subdomain,
-                    }
-                } catch (error) {
-                    console.error('Auth error:', error)
-                    return null
-                }
-            },
-        }),
-    ],
-    callbacks: {
-        async jwt({ token, user }) {
-            if (user) {
-                token.id = user.id
-                token.role = (user as any).role
-                token.tenantId = (user as any).tenantId
-                token.subdomain = (user as any).subdomain
-                // Add portal-specific claim
-                token.portal = 'tenant'
+            // Step 1: Get tenant ID from subdomain
+            const tenantId = await getTenantIdBySubdomain(subdomain)
+            if (!tenantId) {
+              console.error(`[Auth] Tenant not found for subdomain: ${subdomain}`)
+              return null
             }
-            return token
-        },
-        async session({ session, token }) {
-            if (session.user) {
-                (session.user as any).id = token.id as string
-                ;(session.user as any).role = token.role as string
-                ;(session.user as any).tenantId = token.tenantId as string
-                ;(session.user as any).subdomain = token.subdomain as string
-                // Add portal-specific claim to session
-                ;(session.user as any).portal = token.portal as string
+            console.log(`[Auth] Found Tenant ID: ${tenantId}`)
+
+            // Step 2: Get tenant configuration using tenant ID
+            tenantConfig = await getTenantConfig(tenantId)
+            if (!tenantConfig) {
+              console.error(`[Auth] Tenant config not found for tenant ID: ${tenantId}`)
+              return null
             }
-            return session
-        },
+            console.log(`[Auth] Loaded Tenant Config. Model: ${tenantConfig.deploymentModel}`)
+
+            // Step 3: Create database client based on tenant configuration
+            prisma = createDatabaseClient(tenantConfig)
+            // Log connection info (masked)
+            // @ts-ignore
+            const dbUrl = prisma._engineConfig?.datasources?.[0]?.url || 'unknown'
+            console.log(`[Auth] Connecting to DB: ${dbUrl.substring(0, 15)}...`)
+          } else {
+            // Fallback to shared database (no subdomain)
+            console.log('[Auth] Authenticating via shared database (no subdomain)')
+            prisma = new ApplicationClient({
+              datasources: {
+                db: {
+                  url: process.env.DATABASE_URL,
+                },
+              },
+              log: process.env.NODE_ENV === 'development' ? ['query', 'error', 'warn'] : ['error'],
+            })
+          }
+
+          // Find user in the appropriate database
+          console.log(`[Auth] Looking up user email: ${credentials.email}`)
+          const user = await prisma.user.findUnique({
+            where: { email: credentials.email as string },
+          })
+
+          if (!user) {
+            console.error(`[Auth] User not found: ${credentials.email}`)
+            await prisma.$disconnect()
+            return null
+          }
+          console.log(`[Auth] User found: ${user.id}, Role: ${user.role}, IsActive: ${user.isActive}`)
+
+          if (!user.isActive) {
+            console.error(`[Auth] User is inactive`)
+            await prisma.$disconnect()
+            return null
+          }
+
+          // Exclude patient role - patients should use the Patient Portal
+          if (user.role === 'patient') {
+            console.error(`[Auth] User is patient, rejecting`)
+            await prisma.$disconnect()
+            throw new Error('Patients should use the Patient Portal to log in.')
+          }
+
+          // For subdomain-based auth, verify user belongs to the tenant
+          if (tenantConfig && tenantConfig.deploymentModel === 'shared') {
+            if (user.tenantId !== tenantConfig.tenantId) {
+              console.error(`[Auth] User ${user.email} does not belong to tenant ${tenantConfig.tenantId}`)
+              await prisma.$disconnect()
+              return null
+            }
+          }
+
+          // Verify password
+          const isPasswordValid = await bcrypt.compare(
+            credentials.password as string,
+            user.password
+          )
+
+          if (!isPasswordValid) {
+            console.error(`[Auth] Invalid password for ${credentials.email}`)
+            await prisma.$disconnect()
+            return null
+          }
+          console.log(`[Auth] Credentials valid. Logging in.`)
+
+          // Fetch Active Licenses for the Tenant (From Management DB)
+          console.log(`[Auth] Fetching active licenses for tenant: ${user.tenantId}`)
+
+          const managementDb = new ManagementClient({
+            datasources: {
+              db: {
+                url: process.env.MANAGEMENT_DATABASE_URL || process.env.DATABASE_URL
+              }
+            }
+          })
+
+          const activeLicenses = await managementDb.subscriptionLicense.findMany({
+            where: {
+              subscription: {
+                tenantId: user.tenantId,
+                status: 'active',
+              },
+              isActive: true,
+              OR: [
+                { expiresAt: null },
+                { expiresAt: { gt: new Date() } }
+              ]
+            },
+            include: {
+              licenseType: true
+            }
+          })
+
+          const licenseKeys = activeLicenses.map(al => al.licenseType.key)
+          console.log(`[Auth] Found ${licenseKeys.length} active licenses`)
+
+          await prisma.$disconnect()
+          await managementDb.$disconnect()
+
+          // Return user data for JWT
+          return {
+            id: user.id,
+            email: user.email,
+            name: `${user.firstName} ${user.lastName}`,
+            role: user.role,
+            tenantId: tenantConfig ? tenantConfig.tenantId : user.tenantId,
+            subdomain: subdomain,
+            licenses: licenseKeys,
+          }
+        } catch (error) {
+          console.error('[Auth] Critical Auth error:', error)
+          return null
+        }
+      },
+    }),
+  ],
+  callbacks: {
+    async jwt({ token, user }) {
+      if (user) {
+        token.id = user.id
+        token.role = (user as any).role
+        token.tenantId = (user as any).tenantId
+        token.subdomain = (user as any).subdomain
+        token.capabilities = (user as any).capabilities
+        // Add portal-specific claim
+        token.portal = 'tenant'
+      }
+      return token
     },
-    secret: process.env.NEXTAUTH_SECRET,
-    pages: { 
-        signIn: '/login' 
+    async session({ session, token }) {
+      if (session.user) {
+        (session.user as any).id = token.id as string
+          ; (session.user as any).role = token.role as string
+          ; (session.user as any).tenantId = token.tenantId as string
+          ; (session.user as any).subdomain = token.subdomain as string
+          ; (session.user as any).capabilities = token.capabilities as Record<string, boolean | number>
+          // Add portal-specific claim to session
+          ; (session.user as any).portal = token.portal as string
+      }
+      return session
     },
-    session: {
-        strategy: 'jwt',
-    },
+  },
+  secret: process.env.NEXTAUTH_SECRET,
+  pages: {
+    signIn: '/login'
+  },
+  session: {
+    strategy: 'jwt',
+  },
 }
 
 const handler = NextAuth(authOptions)

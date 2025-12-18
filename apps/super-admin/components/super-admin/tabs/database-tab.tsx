@@ -3,15 +3,26 @@
 import { useState, useEffect } from "react"
 import { DatabaseStatusCard } from "@/components/super-admin/database-status-card"
 import { DatabaseProvisioningWizard } from "@/components/super-admin/database-provisioning-wizard"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui"
-import { Button } from "@/components/ui"
-import { Input } from "@/components/ui"
-import { Label } from "@/components/ui"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui"
-import { Switch } from "@/components/ui"
-import { Badge } from "@/components/ui"
-import { Progress } from "@/components/ui"
-import { Textarea } from "@/components/ui"
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  Button,
+  Input,
+  Label,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Switch,
+  Badge,
+  Progress,
+  Textarea,
+  useToast,
+} from "@healthai/ui"
 import {
   Loader2,
   Save,
@@ -37,7 +48,6 @@ import {
   Square,
   RotateCcw
 } from "lucide-react"
-import { useToast } from "@/components/ui"
 
 interface DatabaseTabProps {
   tenantId: string
@@ -935,8 +945,8 @@ export function DatabaseTab({ tenantId, tenantName, deploymentModel, tenant }: D
                 <Label>Status</Label>
                 <div className="flex items-center gap-2">
                   <div className={`w-2 h-2 rounded-full ${tenant.subdomainStatus === 'active' ? 'bg-green-500' :
-                      tenant.subdomainStatus === 'reserved' ? 'bg-yellow-500' :
-                        'bg-red-500'
+                    tenant.subdomainStatus === 'reserved' ? 'bg-yellow-500' :
+                      'bg-red-500'
                     }`} />
                   <span className="text-sm capitalize">{tenant.subdomainStatus || 'inactive'}</span>
                 </div>

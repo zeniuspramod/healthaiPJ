@@ -1,20 +1,25 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui"
-import { Button } from "@/components/ui"
-import { Input } from "@/components/ui"
-import { Label } from "@/components/ui"
 import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  Button,
+  Input,
+  Label,
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui"
+  useToast,
+} from "@healthai/ui"
 import { Loader2, Key, Building2 } from "lucide-react"
 import { useTenants } from "@/lib/hooks/use-tenants"
-import { useToast } from "@/components/ui"
+
 
 interface AssignLicenseDialogProps {
   open: boolean
@@ -72,7 +77,7 @@ export function AssignLicenseDialog({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    
+
     if (!tenantId) {
       toast({
         title: "Validation Error",
@@ -83,7 +88,7 @@ export function AssignLicenseDialog({
     }
 
     const licenseTypeToUse = licenseType || licenseTypes.find(lt => lt.id === selectedLicenseTypeId)
-    
+
     if (!licenseTypeToUse) {
       toast({
         title: "Validation Error",

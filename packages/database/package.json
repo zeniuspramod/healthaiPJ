@@ -4,8 +4,11 @@
     "main": "./index.ts",
     "types": "./index.ts",
     "scripts": {
-        "db:generate": "prisma generate",
-        "db:push": "prisma db push",
+        "db:generate": "npm run generate:management && npm run generate:application",
+        "generate:management": "prisma generate --schema=./prisma/schema.management.prisma",
+        "generate:application": "prisma generate --schema=./prisma/schema.application.prisma",
+        "db:push:management": "prisma db push --schema=./prisma/schema.management.prisma",
+        "db:push:application": "prisma db push --schema=./prisma/schema.application.prisma",
         "db:studio": "prisma studio"
     },
     "dependencies": {

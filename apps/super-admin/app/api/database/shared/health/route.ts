@@ -153,7 +153,7 @@ async function getDatabaseSize(): Promise<number> {
     try {
       const [tenantCount, userCount] = await Promise.all([
         prisma.tenant.count().catch(() => 0),
-        prisma.user.count().catch(() => 0)
+        prisma.superAdmin.count().catch(() => 0)
       ])
 
       // Rough estimate: 1MB per tenant + 0.1MB per user

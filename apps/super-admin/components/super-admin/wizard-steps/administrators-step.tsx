@@ -2,10 +2,16 @@
 
 import { useState } from "react";
 import { StepProps, TenantAdminInfo } from "../tenant-onboarding-wizard";
-import { Button } from "@/components/ui";
-import { Input } from "@/components/ui";
-import { Label } from "@/components/ui";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui";
+import {
+  Button,
+  Input,
+  Label,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@healthai/ui"
 import { Plus, Trash2 } from "lucide-react";
 
 export function AdministratorsStep({ data, onChange }: StepProps) {

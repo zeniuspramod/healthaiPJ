@@ -93,17 +93,15 @@ export const POST = withLicense('pharmacy', async (req: Request) => {
                 tenantId: session.user.tenantId,
                 name,
                 genericName,
+                code: `MED-${Date.now()}-${Math.floor(Math.random() * 1000)}`, // Generate code
                 category,
-                manufacturer,
+                manufacturer: manufacturer || "Unknown",
                 dosageForm,
                 strength,
-                unitPrice: parseFloat(unitPrice),
-                stockQuantity: parseInt(stockQuantity),
+                price: parseFloat(unitPrice),
+                stock: parseInt(stockQuantity),
                 reorderLevel: parseInt(reorderLevel),
-                expiryDate: new Date(expiryDate),
-                batchNumber,
-                status,
-                description,
+                // expiryDate, batchNumber, status not in schema
             },
         })
 

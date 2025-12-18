@@ -1,8 +1,13 @@
 {
-    "extends": "@healthai/tsconfig/react-library.json",
+    "extends": "@healthai/tsconfig/base.json",
+    "compilerOptions": {
+        "jsx": "react-jsx",
+        "module": "ESNext",
+        "moduleResolution": "Bundler",
+        "skipLibCheck": true
+    },
     "include": [
-        "**/*.ts",
-        "**/*.tsx"
+        "src/**/*"
     ],
     "exclude": [
         "node_modules",

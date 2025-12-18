@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { withSuperAdmin } from '@/lib/super-admin-auth'
 import { prisma } from '@/lib/db'
-import { AuditService } from '@/lib/services/audit-service'
+import { AuditService } from '@healthai/services'
 
 /**
  * DELETE /api/super-admin/licenses/assignments/[id]

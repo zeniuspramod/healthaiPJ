@@ -7,6 +7,7 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  transpilePackages: ['@healthai/services', '@healthai/database'],
 }
 
 export default nextConfig

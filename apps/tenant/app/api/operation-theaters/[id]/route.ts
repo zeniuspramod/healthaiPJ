@@ -4,16 +4,17 @@ import { updateOperationTheaterSchema } from "@/lib/validations/operation-theate
 import { auth } from "@/auth"
 export async function GET(
     request: NextRequest,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) {
     try {
+        const { id } = await params
         const session = await auth()
         if (!session?.user?.tenantId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
         const theater = await prisma.operationTheater.findFirst({
             where: {
-                id: params.id,
+                id,
                 tenantId: session.user.tenantId,
             },
             include: {
@@ -44,9 +45,10 @@ export async function GET(
 }
 export async function PUT(
     request: NextRequest,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) {
     try {
+        const { id } = await params
         const session = await auth()
         if (!session?.user?.tenantId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
@@ -55,7 +57,7 @@ export async function PUT(
         const validatedData = updateOperationTheaterSchema.parse(body)
         const existing = await prisma.operationTheater.findFirst({
             where: {
-                id: params.id,
+                id,
                 tenantId: session.user.tenantId,
             },
         })
@@ -63,7 +65,7 @@ export async function PUT(
             return NextResponse.json({ error: "Operation theater not found" }, { status: 404 })
         }
         const theater = await prisma.operationTheater.update({
-            where: { id: params.id },
+            where: { id },
             data: validatedData,
         })
         return NextResponse.json(theater)
@@ -74,16 +76,17 @@ export async function PUT(
 }
 export async function DELETE(
     request: NextRequest,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) {
     try {
+        const { id } = await params
         const session = await auth()
         if (!session?.user?.tenantId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
         const existing = await prisma.operationTheater.findFirst({
             where: {
-                id: params.id,
+                id,
                 tenantId: session.user.tenantId,
             },
         })
@@ -91,7 +94,7 @@ export async function DELETE(
             return NextResponse.json({ error: "Operation theater not found" }, { status: 404 })
         }
         await prisma.operationTheater.delete({
-            where: { id: params.id },
+            where: { id },
         })
         return NextResponse.json({ message: "Operation theater deleted successfully" })
     } catch (error) {

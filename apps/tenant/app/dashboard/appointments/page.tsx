@@ -39,7 +39,7 @@ export default function AppointmentsPage() {
 
   // Fetch appointments using the hook
   const { appointments, isLoading, isError, mutate } = useAppointments(filterParams)
-  
+
   // Fetch AI scheduler statistics
   const { stats, isLoading: statsLoading, isError: statsError, mutate: mutateStats } = useAISchedulerStats()
 
@@ -72,15 +72,30 @@ export default function AppointmentsPage() {
               <h1 className="text-3xl font-bold text-[#1E3A5F]">Appointments</h1>
               <p className="text-muted-foreground">Manage and schedule patient appointments</p>
             </div>
+            import {FeatureGuard} from "@/components/feature-guard"
+
+            // ... imports
+
             <div className="flex gap-2">
-              <Button
-                variant="outline"
-                onClick={() => setShowAIScheduler(true)}
-                className="border-[#FF6B35] text-[#FF6B35] hover:bg-[#FF6B35]/10"
+              <FeatureGuard
+                license="FEATURE_AI_SCHEDULER"
+                showLock
+                fallback={
+                  <Button variant="outline" disabled className="opacity-50 border-[#FF6B35] text-[#FF6B35]">
+                    <Bot className="mr-2 h-4 w-4" />
+                    AI Scheduler
+                  </Button>
+                }
               >
-                <Bot className="mr-2 h-4 w-4" />
-                AI Scheduler
-              </Button>
+                <Button
+                  variant="outline"
+                  onClick={() => setShowAIScheduler(true)}
+                  className="border-[#FF6B35] text-[#FF6B35] hover:bg-[#FF6B35]/10"
+                >
+                  <Bot className="mr-2 h-4 w-4" />
+                  AI Scheduler
+                </Button>
+              </FeatureGuard>
               <NewAppointmentDialog onAppointmentCreated={() => {
                 mutate()
                 mutateStats()
@@ -89,55 +104,58 @@ export default function AppointmentsPage() {
           </div>
 
           {/* AI Scheduler Stats */}
-          <Card className="border-[#FF6B35]/20 bg-gradient-to-r from-[#FF6B35]/5 to-transparent">
-            <CardContent className="pt-6">
-              <div className="flex items-start gap-4">
-                <div className="bg-[#FF6B35] p-3 rounded-lg">
-                  <Bot className="h-6 w-6 text-white" />
-                </div>
-                <div className="flex-1">
-                  <div className="flex items-center justify-between mb-1">
-                    <h3 className="font-semibold text-[#1E3A5F]">AI Scheduler Active</h3>
-                    {statsLoading && (
-                      <Loader2 className="h-4 w-4 animate-spin text-[#FF6B35]" />
-                    )}
-                    {statsError && (
-                      <span className="text-xs text-red-600">Unable to load statistics</span>
-                    )}
+          <FeatureGuard license="FEATURE_AI_SCHEDULER">
+            <Card className="border-[#FF6B35]/20 bg-gradient-to-r from-[#FF6B35]/5 to-transparent">
+              {/* ... existing stats content ... */}
+              <CardContent className="pt-6">
+                <div className="flex items-start gap-4">
+                  <div className="bg-[#FF6B35] p-3 rounded-lg">
+                    <Bot className="h-6 w-6 text-white" />
                   </div>
-                  <p className="text-sm text-muted-foreground mb-3">
-                    Intelligently managing appointments, optimizing schedules, and reducing no-shows
-                  </p>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div>
-                      <p className="text-2xl font-bold text-[#FF6B35]">
-                        {statsLoading ? "..." : stats.autoScheduledToday}
-                      </p>
-                      <p className="text-xs text-muted-foreground">Auto-scheduled today</p>
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between mb-1">
+                      <h3 className="font-semibold text-[#1E3A5F]">AI Scheduler Active</h3>
+                      {statsLoading && (
+                        <Loader2 className="h-4 w-4 animate-spin text-[#FF6B35]" />
+                      )}
+                      {statsError && (
+                        <span className="text-xs text-red-600">Unable to load statistics</span>
+                      )}
                     </div>
-                    <div>
-                      <p className="text-2xl font-bold text-[#FF6B35]">
-                        {statsLoading ? "..." : stats.conflictsResolvedToday}
-                      </p>
-                      <p className="text-xs text-muted-foreground">Conflicts resolved</p>
-                    </div>
-                    <div>
-                      <p className="text-2xl font-bold text-[#FF6B35]">
-                        {statsLoading ? "..." : `${stats.optimizationRate.toFixed(0)}%`}
-                      </p>
-                      <p className="text-xs text-muted-foreground">Optimization rate</p>
-                    </div>
-                    <div>
-                      <p className="text-2xl font-bold text-[#FF6B35]">
-                        {statsLoading ? "..." : `${stats.avgBookingTime.toFixed(0)}min`}
-                      </p>
-                      <p className="text-xs text-muted-foreground">Avg booking time</p>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Intelligently managing appointments, optimizing schedules, and reducing no-shows
+                    </p>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                      <div>
+                        <p className="text-2xl font-bold text-[#FF6B35]">
+                          {statsLoading ? "..." : stats.autoScheduledToday}
+                        </p>
+                        <p className="text-xs text-muted-foreground">Auto-scheduled today</p>
+                      </div>
+                      <div>
+                        <p className="text-2xl font-bold text-[#FF6B35]">
+                          {statsLoading ? "..." : stats.conflictsResolvedToday}
+                        </p>
+                        <p className="text-xs text-muted-foreground">Conflicts resolved</p>
+                      </div>
+                      <div>
+                        <p className="text-2xl font-bold text-[#FF6B35]">
+                          {statsLoading ? "..." : `${stats.optimizationRate.toFixed(0)}%`}
+                        </p>
+                        <p className="text-xs text-muted-foreground">Optimization rate</p>
+                      </div>
+                      <div>
+                        <p className="text-2xl font-bold text-[#FF6B35]">
+                          {statsLoading ? "..." : `${stats.avgBookingTime.toFixed(0)}min`}
+                        </p>
+                        <p className="text-xs text-muted-foreground">Avg booking time</p>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
+          </FeatureGuard>
 
           {/* View Toggle */}
           <div className="flex items-center justify-between">
@@ -255,8 +273,8 @@ export default function AppointmentsPage() {
           )}
         </div>
 
-        <AISchedulerDialog 
-          open={showAIScheduler} 
+        <AISchedulerDialog
+          open={showAIScheduler}
           onOpenChange={setShowAIScheduler}
           onSuccess={() => {
             mutate()
@@ -327,15 +345,7 @@ function AppointmentCard({
               )}
             </div>
 
-            {appointment.symptoms && appointment.symptoms.length > 0 && (
-              <div className="flex gap-2 flex-wrap">
-                {appointment.symptoms.map((symptom: string, idx: number) => (
-                  <Badge key={idx} variant="secondary" className="text-xs">
-                    {symptom}
-                  </Badge>
-                ))}
-              </div>
-            )}
+
           </div>
 
           <div className="flex md:flex-col gap-2">

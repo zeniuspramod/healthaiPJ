@@ -121,11 +121,12 @@ export interface MedicalRecord {
   visitDate: Date
   doctorId: string
   chiefComplaint: string
-  symptoms: string[]
+  symptoms: string | null
   diagnosis: string
-  treatment: string
-  prescriptions: Prescription[]
-  vitalSigns: {
+  prescription: string | null
+  // Treatment is not in schema, removing or mapping
+  // treatment: string 
+  vitalSigns?: {
     temperature?: number
     bloodPressure?: string
     heartRate?: number
@@ -137,6 +138,12 @@ export interface MedicalRecord {
   notes: string
   followUpDate?: Date
   createdAt: Date
+  // Expanded fields
+  doctor?: {
+    firstName: string
+    lastName: string
+    role: string
+  }
 }
 
 export interface Prescription {
@@ -167,8 +174,12 @@ export interface Appointment {
   type: AppointmentType
   status: AppointmentStatus
   scheduledDate: Date
+  // Alias for legacy support or FE preference
+  appointmentDate?: Date
   duration: number // in minutes
   reason: string
+  // Alias
+  reasonForVisit?: string
   symptoms?: string[]
   notes?: string
   roomNumber?: string
@@ -178,6 +189,13 @@ export interface Appointment {
   }
   createdAt: Date
   updatedAt: Date
+  // Expanded fields
+  doctor?: {
+    firstName: string
+    lastName: string
+    role: string
+    specialization?: string
+  }
 }
 
 // Doctor/Staff
@@ -214,30 +232,35 @@ export interface PrescriptionOrder {
   tenantId: string
   patientId: string
   doctorId: string
-  prescriptionDate: Date
-  status: PrescriptionStatus
-  medications: PrescriptionMedication[]
-  notes?: string
-  dispensedBy?: string
-  dispensedDate?: Date
-  createdAt: Date
-  updatedAt: Date
-}
-
-export interface PrescriptionMedication {
-  medicationId: string
+  medicationCode: string
   medicationName: string
+  medicationId?: string | null
   dosage: string
   frequency: string
   duration: string
   quantity: number
+  refills: number
   instructions: string
-  dispensedQuantity?: number
+  status: PrescriptionStatus
+  prescribedDate: Date
+  dispensedBy?: string
+  dispensedDate?: Date
+  createdAt: Date
+  updatedAt: Date
+  // Expanded fields
+  doctor?: {
+    firstName: string
+    lastName: string
+    role: string
+  }
 }
+
+// Removed PrescriptionMedication as it is not used in the schema
+// export interface PrescriptionMedication ...
 
 // Laboratory & Diagnostics
 export type TestStatus = "ordered" | "sample-collected" | "in-progress" | "completed" | "cancelled"
-export type ResultStatus = "pending" | "preliminary" | "final" | "amended" | "cancelled"
+export type ResultStatus = "pending" | "preliminary" | "final" | "amended" | "cancelled" | "completed" | "in-progress" | "sample-collected"
 export type CriticalFlag = "normal" | "abnormal" | "critical-low" | "critical-high"
 
 export interface LabOrder {
@@ -275,7 +298,7 @@ export interface LabResult {
   patientId: string
   resultDate: Date
   status: ResultStatus
-  results: TestResultItem[]
+  resultItems: TestResultItem[]
   interpretation?: string
   criticalValues: boolean
   reviewedBy?: string
@@ -284,6 +307,11 @@ export interface LabResult {
   reportedDate: Date
   createdAt: Date
   updatedAt: Date
+  // Expanded fields
+  doctor?: {
+    firstName: string
+    lastName: string
+  }
 }
 
 export interface TestResultItem {

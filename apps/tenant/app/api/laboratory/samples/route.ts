@@ -96,7 +96,7 @@ export const POST = withLicense('laboratory', async (request: NextRequest) => {
                 sampleNumber,
                 sampleType,
                 collectionDate: new Date(),
-                collectedBy: `${session.user.firstName} ${session.user.lastName}`,
+                collectedBy: session.user.name,
                 status: "collected",
                 notes,
             },
@@ -121,8 +121,6 @@ export const POST = withLicense('laboratory', async (request: NextRequest) => {
             where: { id: labOrderId },
             data: {
                 status: "sample-collected",
-                sampleCollectedBy: `${session.user.firstName} ${session.user.lastName}`,
-                sampleCollectionDate: new Date(),
             },
         })
 

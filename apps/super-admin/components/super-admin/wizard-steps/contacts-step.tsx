@@ -2,10 +2,16 @@
 
 import { useState } from "react";
 import { StepProps, ContactInfo } from "../tenant-onboarding-wizard";
-import { Input } from "@/components/ui";
-import { Label } from "@/components/ui";
-import { Button } from "@/components/ui";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui";
+import {
+  Input,
+  Label,
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@healthai/ui"
 import { Copy } from "lucide-react";
 
 interface ContactFormProps {
@@ -83,7 +89,7 @@ export function ContactsStep({ data, onChange }: StepProps) {
 
   const copyFromPrimary = (target: 'admin' | 'billing') => {
     const copiedContact = { ...data.primaryContact };
-    
+
     if (target === 'admin') {
       onChange({ adminContact: copiedContact });
     } else {

@@ -56,7 +56,7 @@ export const POST = withLicense('telehealth', async (
                 if (!dailyIntegration) {
                     throw new Error('Daily.co integration not configured')
                 }
-                const dailyConfig = decryptConfig(dailyIntegration.config as string) as DailyConfig
+                const dailyConfig = decryptConfig(dailyIntegration.config as unknown as string) as DailyConfig
                 const dailyProvider = createDailyProvider(dailyConfig)
 
                 // Create room
@@ -109,7 +109,7 @@ export const POST = withLicense('telehealth', async (
         if (!dailyIntegration) {
             throw new Error('Daily.co integration not configured')
         }
-        const dailyConfig = decryptConfig(dailyIntegration.config as string) as DailyConfig
+        const dailyConfig = decryptConfig(dailyIntegration.config as unknown as string) as DailyConfig
         const dailyProvider = createDailyProvider(dailyConfig)
 
         const tokenResult = await dailyProvider.createMeetingToken(telehealthSession.roomId, {

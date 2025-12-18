@@ -11,6 +11,7 @@ export interface LicenseType {
   description?: string
   category: 'module' | 'feature' | 'capacity'
   hasQuantity: boolean
+  quantity?: number
   isActive: boolean
   createdAt: Date
   updatedAt: Date
@@ -76,7 +77,7 @@ export class SuperAdminApiClient {
    */
   static async fromTenantConfig(tenantId: string): Promise<SuperAdminApiClient> {
     const config = await TenantConfigService.getConfig(tenantId)
-    
+
     if (!config) {
       throw new Error(`Tenant configuration not found for tenant: ${tenantId}`)
     }
@@ -89,7 +90,7 @@ export class SuperAdminApiClient {
    */
   async getLicenses(tenantId: string): Promise<LicenseType[]> {
     const cacheKey = `licenses:${tenantId}`
-    
+
     // Check cache first
     const cached = this.getFromCache<LicenseType[]>(cacheKey)
     if (cached) {
@@ -102,18 +103,18 @@ export class SuperAdminApiClient {
       )
 
       const licenses = response.licenses || []
-      
+
       // Cache the result
       this.setCache(cacheKey, licenses)
-      
+
       // Update tenant config cache
       await TenantConfigService.updateCachedLicenses(tenantId, licenses)
-      
+
       return licenses
     } catch (error) {
       // Graceful degradation: try to get cached data from database
       console.warn(`Failed to fetch licenses from Super Admin API for tenant ${tenantId}:`, error)
-      
+
       const cachedLicenses = await TenantConfigService.getCachedLicenses(tenantId)
       if (cachedLicenses) {
         console.info(`Using cached licenses for tenant ${tenantId}`)
@@ -131,7 +132,7 @@ export class SuperAdminApiClient {
    */
   async getIntegrations(tenantId: string): Promise<IntegrationConfig[]> {
     const cacheKey = `integrations:${tenantId}`
-    
+
     // Check cache first
     const cached = this.getFromCache<IntegrationConfig[]>(cacheKey)
     if (cached) {
@@ -144,18 +145,18 @@ export class SuperAdminApiClient {
       )
 
       const integrations = response.integrations || []
-      
+
       // Cache the result
       this.setCache(cacheKey, integrations)
-      
+
       // Update tenant config cache
       await TenantConfigService.updateCachedIntegrations(tenantId, integrations)
-      
+
       return integrations
     } catch (error) {
       // Graceful degradation: try to get cached data from database
       console.warn(`Failed to fetch integrations from Super Admin API for tenant ${tenantId}:`, error)
-      
+
       const cachedIntegrations = await TenantConfigService.getCachedIntegrations(tenantId)
       if (cachedIntegrations) {
         console.info(`Using cached integrations for tenant ${tenantId}`)
@@ -173,7 +174,7 @@ export class SuperAdminApiClient {
    */
   async getFeatures(tenantId: string): Promise<FeatureFlags> {
     const cacheKey = `features:${tenantId}`
-    
+
     // Check cache first
     const cached = this.getFromCache<FeatureFlags>(cacheKey)
     if (cached) {
@@ -186,10 +187,10 @@ export class SuperAdminApiClient {
       )
 
       const features = response.features || {}
-      
+
       // Cache the result
       this.setCache(cacheKey, features)
-      
+
       return features
     } catch (error) {
       // Graceful degradation: return empty features object
@@ -228,7 +229,7 @@ export class SuperAdminApiClient {
     options: RequestInit = {}
   ): Promise<T> {
     const url = `${this.baseUrl}${endpoint}`
-    
+
     const requestOptions: RequestInit = {
       ...options,
       headers: {
@@ -251,7 +252,7 @@ export class SuperAdminApiClient {
         if (!response.ok) {
           const errorText = await response.text()
           let errorMessage = `HTTP ${response.status}: ${response.statusText}`
-          
+
           try {
             const errorJson = JSON.parse(errorText)
             errorMessage = errorJson.error?.message || errorMessage
@@ -274,14 +275,14 @@ export class SuperAdminApiClient {
         return data.data as T
       } catch (error) {
         const isLastAttempt = attempt === maxRetries
-        
+
         if (isLastAttempt) {
           throw error
         }
 
         // Calculate delay with exponential backoff
         const delay = baseDelay * Math.pow(2, attempt)
-        
+
         console.warn(
           `API request failed (attempt ${attempt + 1}/${maxRetries + 1}), retrying in ${delay}ms:`,
           error
@@ -301,13 +302,13 @@ export class SuperAdminApiClient {
    */
   private getFromCache<T>(key: string): T | null {
     const entry = this.cache.get(key)
-    
+
     if (!entry) {
       return null
     }
 
     const now = Date.now()
-    
+
     // Check if cache entry is expired
     if (now > entry.expiresAt) {
       this.cache.delete(key)
@@ -328,7 +329,7 @@ export class SuperAdminApiClient {
    */
   private setCache<T>(key: string, data: T): void {
     const now = Date.now()
-    
+
     this.cache.set(key, {
       data,
       timestamp: now,
@@ -344,7 +345,7 @@ export class SuperAdminApiClient {
    */
   private cleanupCache(): void {
     const now = Date.now()
-    
+
     for (const [key, entry] of this.cache.entries()) {
       if (now > entry.expiresAt) {
         this.cache.delete(key)
@@ -374,7 +375,7 @@ export class SuperAdminApiClient {
    */
   public isCacheStale(key: string): boolean {
     const entry = this.cache.get(key)
-    
+
     if (!entry) {
       return true
     }
@@ -402,7 +403,7 @@ export async function getSuperAdminApiClient(tenantId: string): Promise<SuperAdm
   // Create new client and cache it
   const client = await SuperAdminApiClient.fromTenantConfig(tenantId)
   clientCache.set(tenantId, client)
-  
+
   return client
 }
 

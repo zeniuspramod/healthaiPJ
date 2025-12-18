@@ -1,15 +1,25 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui"
-import { Button } from "@/components/ui"
-import { Input } from "@/components/ui"
-import { Badge } from "@/components/ui"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui"
-import { useToast } from "@/components/ui"
-import { 
-  Loader2, 
-  Database, 
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Button,
+  Input,
+  Badge,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  useToast,
+} from "@healthai/ui"
+import {
+  Loader2,
+  Database,
   Search,
   RefreshCw,
   CheckCircle,
@@ -91,11 +101,11 @@ export function IsolatedDatabasesTab() {
             try {
               const healthResponse = await fetch(`/api/tenants/${tenant.id}/database/health`)
               console.log(`Health check for ${tenant.name}: ${healthResponse.status}`)
-              
+
               if (healthResponse.ok) {
                 const healthData = await healthResponse.json()
                 console.log(`Health data for ${tenant.name}:`, healthData)
-                
+
                 if (healthData.healthMetrics) {
                   databaseStatus = healthData.healthMetrics.connectionStatus ? 'connected' : 'disconnected'
                   lastHealthCheck = new Date() // Current time as last check time
@@ -184,7 +194,7 @@ export function IsolatedDatabasesTab() {
   const formatTimeAgo = (date: Date) => {
     const now = new Date()
     const diffInMinutes = Math.floor((now.getTime() - date.getTime()) / (1000 * 60))
-    
+
     if (diffInMinutes < 60) {
       return `${diffInMinutes} minutes ago`
     } else if (diffInMinutes < 1440) {
@@ -197,7 +207,7 @@ export function IsolatedDatabasesTab() {
   const refreshTenantHealth = async (tenantId: string) => {
     try {
       setRefreshingTenantId(tenantId)
-      
+
       const healthResponse = await fetch(`/api/tenants/${tenantId}/database/health`)
       let databaseStatus: 'connected' | 'disconnected' | 'error' | 'unknown' = 'unknown'
       let lastHealthCheck: Date | undefined
@@ -217,9 +227,9 @@ export function IsolatedDatabasesTab() {
       }
 
       // Update the tenant in the list
-      setTenants(prevTenants => 
-        prevTenants.map(tenant => 
-          tenant.id === tenantId 
+      setTenants(prevTenants =>
+        prevTenants.map(tenant =>
+          tenant.id === tenantId
             ? { ...tenant, databaseStatus, lastHealthCheck, databaseSize }
             : tenant
         )
@@ -333,7 +343,7 @@ export function IsolatedDatabasesTab() {
               </div>
               <p className="text-xl font-bold">{filteredTenants.length}</p>
             </div>
-            
+
             <div className="p-3 border rounded-lg">
               <div className="flex items-center gap-2 mb-1">
                 <CheckCircle className="h-4 w-4 text-green-500" />
@@ -343,7 +353,7 @@ export function IsolatedDatabasesTab() {
                 {filteredTenants.filter(t => t.databaseStatus === 'connected').length}
               </p>
             </div>
-            
+
             <div className="p-3 border rounded-lg">
               <div className="flex items-center gap-2 mb-1">
                 <AlertTriangle className="h-4 w-4 text-red-500" />
@@ -353,7 +363,7 @@ export function IsolatedDatabasesTab() {
                 {filteredTenants.filter(t => t.databaseStatus === 'error' || t.databaseStatus === 'disconnected').length}
               </p>
             </div>
-            
+
             <div className="p-3 border rounded-lg">
               <div className="flex items-center gap-2 mb-1">
                 <Server className="h-4 w-4 text-purple-500" />
@@ -393,7 +403,7 @@ export function IsolatedDatabasesTab() {
                       {getStatusIcon(tenant.databaseStatus)}
                       <Database className="h-5 w-5 text-muted-foreground" />
                     </div>
-                    
+
                     <div className="flex-1">
                       <div className="flex items-center gap-3 mb-1">
                         <h3 className="font-semibold text-[#1E3A5F]">{tenant.name}</h3>
@@ -429,7 +439,7 @@ export function IsolatedDatabasesTab() {
                         <p>{formatTimeAgo(tenant.lastHealthCheck)}</p>
                       </div>
                     )}
-                    
+
                     <div className="flex gap-2">
                       <Button
                         size="sm"
@@ -469,7 +479,7 @@ export function IsolatedDatabasesTab() {
                 {searchQuery ? 'No matching tenants found' : 'No isolated database tenants found'}
               </h3>
               <p className="text-muted-foreground">
-                {searchQuery 
+                {searchQuery
                   ? 'Try adjusting your search criteria'
                   : 'Tenants with isolated databases will appear here'
                 }

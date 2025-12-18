@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { withSuperAdmin } from '@/lib/super-admin-auth'
 import { LicenseService } from '@/lib/services/license-service'
-import { AuditService } from '@/lib/services/audit-service'
+import { AuditService } from '@healthai/services'
 
 // DELETE /api/super-admin/licenses/revoke - Revoke license from tenant
 export const DELETE = withSuperAdmin(async (request: NextRequest, context: any) => {

@@ -8,24 +8,31 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Textarea } from '@/components/ui/textarea'
-import { Alert, AlertDescription } from '@/components/ui/alert'
-import { Badge } from '@/components/ui/badge'
-import { 
-  Key, 
-  Copy, 
-  Check, 
-  AlertTriangle, 
-  Eye, 
+  DialogTrigger,
+  Button,
+  Input,
+  Label,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Textarea,
+  Alert,
+  AlertDescription,
+  Badge,
+  useToast,
+} from "@healthai/ui"
+import {
+  Key,
+  Copy,
+  Check,
+  AlertTriangle,
+  Eye,
   EyeOff,
   Shield,
   Clock
 } from 'lucide-react'
-import { useToast } from '@/components/ui/use-toast'
 import { format } from 'date-fns'
 
 interface GenerateAPIKeyDialogProps {
@@ -53,7 +60,7 @@ export function GenerateAPIKeyDialog({ open, onOpenChange, onSuccess }: Generate
   const handleGenerate = async () => {
     try {
       setLoading(true)
-      
+
       const response = await fetch('/api/settings/api-keys', {
         method: 'POST',
         headers: {
@@ -71,18 +78,18 @@ export function GenerateAPIKeyDialog({ open, onOpenChange, onSuccess }: Generate
 
       const data = await response.json()
       console.log('API Response:', data) // Debug log
-      
+
       const keyData = {
         keyId: data.data.keyId,
         key: data.data.key,
         label: data.data.label,
         createdAt: new Date(data.data.createdAt)
       }
-      
+
       console.log('Generated Key Data:', keyData) // Debug log
       setGeneratedKey(keyData)
       setStep('generated')
-      
+
       toast({
         title: 'Success',
         description: 'API key generated successfully.',
@@ -119,13 +126,13 @@ export function GenerateAPIKeyDialog({ open, onOpenChange, onSuccess }: Generate
         document.execCommand('copy')
         textArea.remove()
       }
-      
+
       setCopied(true)
       toast({
         title: 'Copied',
         description: 'API key copied to clipboard.',
       })
-      
+
       // Reset copied state after 2 seconds
       setTimeout(() => setCopied(false), 2000)
     } catch (error) {
@@ -142,7 +149,7 @@ export function GenerateAPIKeyDialog({ open, onOpenChange, onSuccess }: Generate
     if (step === 'generated') {
       onSuccess()
     }
-    
+
     // Reset state
     setStep('form')
     setLabel('')
@@ -194,7 +201,7 @@ export function GenerateAPIKeyDialog({ open, onOpenChange, onSuccess }: Generate
               <Alert>
                 <Shield className="h-4 w-4" />
                 <AlertDescription>
-                  <strong>Security Notice:</strong> The API key will only be shown once after generation. 
+                  <strong>Security Notice:</strong> The API key will only be shown once after generation.
                   Make sure to copy and store it securely before closing this dialog.
                 </AlertDescription>
               </Alert>
@@ -285,7 +292,7 @@ export function GenerateAPIKeyDialog({ open, onOpenChange, onSuccess }: Generate
                         )}
                       </Button>
                     </div>
-                    
+
                     <div className="relative">
                       <Textarea
                         value={keyVisible ? (generatedKey.key || 'Key not available') : maskKey(generatedKey.key || '')}
@@ -312,7 +319,7 @@ export function GenerateAPIKeyDialog({ open, onOpenChange, onSuccess }: Generate
                   <Alert>
                     <AlertTriangle className="h-4 w-4" />
                     <AlertDescription>
-                      <strong>Important:</strong> This is the only time you'll see this API key. 
+                      <strong>Important:</strong> This is the only time you'll see this API key.
                       Copy it now and store it securely. If you lose it, you'll need to generate a new one.
                     </AlertDescription>
                   </Alert>

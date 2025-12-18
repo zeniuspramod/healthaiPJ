@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { withSuperAdmin } from '@/lib/super-admin-auth'
-import { TenantService } from '@/lib/services/tenant-service'
-import { AuditService } from '@/lib/services/audit-service'
+import { TenantService } from '@healthai/services'
+import { AuditService } from '@healthai/services'
 
 // PATCH /api/super-admin/tenants/[id]/status - Update tenant status
 export const PATCH = withSuperAdmin(async (request: NextRequest, context: any) => {

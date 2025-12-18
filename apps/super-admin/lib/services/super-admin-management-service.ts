@@ -1,4 +1,3 @@
-import { PrismaClient } from '@healthai/database'
 import { PasswordManagementService } from './password-management-service'
 import { AuditService } from './audit-service'
 import { prisma as defaultPrisma } from '@/lib/db'
@@ -77,9 +76,9 @@ export interface UpdateSuperAdminResponse {
 }
 
 export class SuperAdminManagementService {
-  private prisma: PrismaClient
+  private prisma: typeof defaultPrisma
 
-  constructor(prisma?: PrismaClient) {
+  constructor(prisma?: typeof defaultPrisma) {
     this.prisma = prisma || defaultPrisma
   }
 

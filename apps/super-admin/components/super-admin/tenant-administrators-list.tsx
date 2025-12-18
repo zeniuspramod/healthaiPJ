@@ -1,20 +1,21 @@
 "use client"
 
 import React, { useState, useEffect } from "react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui"
-import { Button } from "@/components/ui"
-import { Badge } from "@/components/ui"
 import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Button,
+  Badge,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui"
-import { useToast } from "@/components/ui"
-import { Loader2, Mail, RefreshCw, UserCog, Users, UserX, UserCheck, ChevronDown, ChevronRight, Phone, Shield, Clock, Eye, EyeOff, Trash2, RotateCcw, AlertCircle } from "lucide-react"
-import {
+  useToast,
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
@@ -23,20 +24,17 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@/components/ui"
-import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui"
-import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui"
+} from "@healthai/ui"
+import { Loader2, Mail, RefreshCw, UserCog, Users, UserX, UserCheck, ChevronDown, ChevronRight, Phone, Shield, Clock, Eye, EyeOff, Trash2, RotateCcw, AlertCircle } from "lucide-react"
 import { format } from "date-fns"
 import { TenantAdminPasswordResetDialog } from "./tenant-admin-password-reset-dialog"
 

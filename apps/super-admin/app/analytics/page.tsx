@@ -2,8 +2,7 @@
 
 import { useState } from "react"
 import { SuperAdminLayout } from "@/components/super-admin-layout"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui"
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@healthai/ui"
 import { Loader2, TrendingUp, Users, DollarSign, Package } from "lucide-react"
 import { useAnalytics } from "@/lib/hooks/use-analytics"
 

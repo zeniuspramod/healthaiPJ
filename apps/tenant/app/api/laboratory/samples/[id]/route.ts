@@ -3,8 +3,9 @@ import { auth } from "@/auth"
 import { db } from "@/lib/db"
 
 // PATCH /api/laboratory/samples/[id] - Update sample status
-export async function PATCH(request: NextRequest, { params }: { params: { id: string } }) {
+export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
     try {
+        const { id } = await params
         const session = await auth()
         if (!session?.user) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
@@ -15,7 +16,7 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
 
         // Verify sample exists and belongs to tenant
         const existingSample = await db.labSample.findUnique({
-            where: { id: params.id },
+            where: { id },
         })
 
         if (!existingSample) {
@@ -34,7 +35,7 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
             // If receiving sample, set received date and by
             if (status === "received") {
                 updateData.receivedDate = new Date()
-                updateData.receivedBy = `${session.user.firstName} ${session.user.lastName}`
+                updateData.receivedBy = session.user.name
             }
         }
 
@@ -47,7 +48,7 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
         }
 
         const sample = await db.labSample.update({
-            where: { id: params.id },
+            where: { id },
             data: updateData,
             include: {
                 labOrder: {

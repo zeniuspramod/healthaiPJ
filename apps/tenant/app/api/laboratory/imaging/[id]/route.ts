@@ -3,15 +3,16 @@ import { auth } from "@/auth"
 import { db } from "@/lib/db"
 
 // GET /api/laboratory/imaging/[id] - Get specific imaging order
-export async function GET(request: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
     try {
+        const { id } = await params
         const session = await auth()
         if (!session?.user) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
         const order = await db.imagingOrder.findUnique({
-            where: { id: params.id },
+            where: { id },
             include: {
                 patient: {
                     select: {
@@ -50,8 +51,9 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
 }
 
 // PATCH /api/laboratory/imaging/[id] - Update imaging order
-export async function PATCH(request: NextRequest, { params }: { params: { id: string } }) {
+export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
     try {
+        const { id } = await params
         const session = await auth()
         if (!session?.user) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
@@ -62,7 +64,7 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
 
         // Verify order exists and belongs to tenant
         const existingOrder = await db.imagingOrder.findUnique({
-            where: { id: params.id },
+            where: { id },
         })
 
         if (!existingOrder) {
@@ -106,7 +108,7 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
         }
 
         const order = await db.imagingOrder.update({
-            where: { id: params.id },
+            where: { id },
             data: updateData,
             include: {
                 patient: {

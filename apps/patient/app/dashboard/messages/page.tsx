@@ -7,16 +7,37 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Badge } from '@/components/ui/badge'
-import { 
-  MessageSquare, 
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+import { Label } from '@/components/ui/label'
+import {
+  MessageSquare,
   Send,
   Plus,
   Search,
   User,
   Clock
 } from 'lucide-react'
-import { PatientMessagingService } from '@/lib/services/patient-messaging-service'
-import type { MessageThread, Message } from '@/lib/types'
+import {
+  getMessageThreadsAction,
+  getAvailableProvidersAction,
+  sendMessageAction
+} from '@/app/actions/patient-messaging-actions'
+import type { MessageThread } from '@/lib/services/patient-messaging-service'
+import type { Message } from '@/lib/types'
 
 export default function MessagesPage() {
   const { user } = useAuth()
@@ -26,9 +47,17 @@ export default function MessagesPage() {
   const [loading, setLoading] = useState(true)
   const [sending, setSending] = useState(false)
 
+  // New Message State
+  const [isNewMessageOpen, setIsNewMessageOpen] = useState(false)
+  const [availableProviders, setAvailableProviders] = useState<{ id: string, name: string, role: string }[]>([])
+  const [selectedProviderId, setSelectedProviderId] = useState('')
+  const [newMessageSubject, setNewMessageSubject] = useState('')
+  const [newMessageContent, setNewMessageContent] = useState('')
+
   useEffect(() => {
     if (user?.patientId && user?.tenantId && user?.id) {
       loadMessageThreads()
+      loadProviders()
     }
   }, [user])
 
@@ -37,14 +66,14 @@ export default function MessagesPage() {
 
     try {
       setLoading(true)
-      const messageThreads = await PatientMessagingService.getMessageThreads(
+      const messageThreads = await getMessageThreadsAction(
         user.patientId,
         user.tenantId,
         user.id,
         20
       )
       setThreads(messageThreads)
-      
+
       // Auto-select first thread if available
       if (messageThreads.length > 0 && !selectedThread) {
         setSelectedThread(messageThreads[0])
@@ -56,17 +85,63 @@ export default function MessagesPage() {
     }
   }
 
+  const loadProviders = async () => {
+    if (!user?.patientId || !user?.tenantId) return
+
+    try {
+      const providers = await getAvailableProvidersAction(
+        user.patientId,
+        user.tenantId
+      )
+      setAvailableProviders(providers)
+    } catch (error) {
+      console.error('Failed to load providers:', error)
+    }
+  }
+
+  const handleStartConversation = async () => {
+    if (!selectedProviderId || !newMessageContent.trim() || !user?.patientId || !user?.tenantId || !user?.id) return
+
+    try {
+      setSending(true)
+
+      const message = await sendMessageAction(
+        user.patientId,
+        user.tenantId,
+        user.id,
+        {
+          recipientId: selectedProviderId,
+          subject: newMessageSubject,
+          content: newMessageContent,
+        }
+      )
+
+      setIsNewMessageOpen(false)
+      setNewMessageSubject('')
+      setNewMessageContent('')
+      setSelectedProviderId('')
+
+      // Reload threads and select the new/updated one
+      await loadMessageThreads()
+
+    } catch (error) {
+      console.error('Failed to start conversation:', error)
+    } finally {
+      setSending(false)
+    }
+  }
+
   const sendMessage = async () => {
     if (!newMessage.trim() || !selectedThread || !user?.patientId || !user?.tenantId || !user?.id) return
 
     try {
       setSending(true)
-      
+
       // Find the healthcare provider in the thread (not the patient)
       const provider = selectedThread.participants.find(p => p.id !== user.id)
       if (!provider) return
 
-      await PatientMessagingService.sendMessage(
+      await sendMessageAction(
         user.patientId,
         user.tenantId,
         user.id,
@@ -122,9 +197,8 @@ export default function MessagesPage() {
 
     return (
       <div
-        className={`p-4 border-b cursor-pointer hover:bg-muted/50 transition-colors ${
-          isSelected ? 'bg-muted border-l-4 border-l-primary' : ''
-        }`}
+        className={`p-4 border-b cursor-pointer hover:bg-muted/50 transition-colors ${isSelected ? 'bg-muted border-l-4 border-l-primary' : ''
+          }`}
         onClick={() => setSelectedThread(thread)}
       >
         <div className="flex items-start justify-between mb-2">
@@ -161,19 +235,17 @@ export default function MessagesPage() {
     return (
       <div className={`flex ${isFromUser ? 'justify-end' : 'justify-start'} mb-4`}>
         <div
-          className={`max-w-[70%] p-3 rounded-lg ${
-            isFromUser
-              ? 'bg-primary text-primary-foreground'
-              : 'bg-muted text-muted-foreground'
-          }`}
+          className={`max-w-[70%] p-3 rounded-lg ${isFromUser
+            ? 'bg-primary text-primary-foreground'
+            : 'bg-muted text-muted-foreground'
+            }`}
         >
           {message.subject && (
             <p className="font-semibold mb-1">{message.subject}</p>
           )}
           <p className="text-sm">{message.content}</p>
-          <p className={`text-xs mt-2 ${
-            isFromUser ? 'text-primary-foreground/70' : 'text-muted-foreground/70'
-          }`}>
+          <p className={`text-xs mt-2 ${isFromUser ? 'text-primary-foreground/70' : 'text-muted-foreground/70'
+            }`}>
             {formatTime(message.sentAt)}
           </p>
         </div>
@@ -204,7 +276,7 @@ export default function MessagesPage() {
                 Secure communication with your healthcare team
               </p>
             </div>
-            <Button>
+            <Button onClick={() => setIsNewMessageOpen(true)}>
               <Plus className="h-4 w-4 mr-2" />
               New Message
             </Button>
@@ -233,7 +305,7 @@ export default function MessagesPage() {
                   <div className="text-center py-8 px-4">
                     <MessageSquare className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
                     <p className="text-muted-foreground">No conversations yet</p>
-                    <Button className="mt-4" size="sm">
+                    <Button className="mt-4" size="sm" onClick={() => setIsNewMessageOpen(true)}>
                       Start a conversation
                     </Button>
                   </div>
@@ -312,6 +384,62 @@ export default function MessagesPage() {
           </Card>
         </div>
       </div>
+
+      <Dialog open={isNewMessageOpen} onOpenChange={setIsNewMessageOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>New Message</DialogTitle>
+            <DialogDescription>
+              Start a new conversation with a healthcare provider.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4 py-4">
+            <div className="space-y-2">
+              <Label>Recipient</Label>
+              <Select value={selectedProviderId} onValueChange={setSelectedProviderId}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Select a provider" />
+                </SelectTrigger>
+                <SelectContent>
+                  {availableProviders.map((provider) => (
+                    <SelectItem key={provider.id} value={provider.id}>
+                      {provider.name} ({provider.role})
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label>Subject</Label>
+              <Input
+                placeholder="Message subject"
+                value={newMessageSubject}
+                onChange={(e) => setNewMessageSubject(e.target.value)}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label>Message</Label>
+              <Textarea
+                placeholder="Type your message..."
+                value={newMessageContent}
+                onChange={(e) => setNewMessageContent(e.target.value)}
+                className="min-h-[100px]"
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setIsNewMessageOpen(false)}>
+              Cancel
+            </Button>
+            <Button
+              onClick={handleStartConversation}
+              disabled={!selectedProviderId || !newMessageContent.trim() || sending}
+            >
+              {sending ? 'Sending...' : 'Send Message'}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }

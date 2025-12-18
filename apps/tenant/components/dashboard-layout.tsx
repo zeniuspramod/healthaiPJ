@@ -103,19 +103,20 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
           icon: Calendar,
           roles: ["admin", "doctor", "nurse", "receptionist"],
         },
-        { name: "Triage", href: "/dashboard/triage", icon: AlertTriangle, roles: ["admin", "doctor", "nurse"] },
-        { name: "Referrals", href: "/dashboard/referrals", icon: UserPlus, roles: ["admin", "doctor", "nurse"] },
+        { name: "Triage", href: "/dashboard/triage", icon: AlertTriangle, roles: ["admin", "doctor", "nurse"], license: "MODULE_TRIAGE" },
+        { name: "Referrals", href: "/dashboard/referrals", icon: UserPlus, roles: ["admin", "doctor", "nurse"], license: "MODULE_REFERRALS" },
       ],
     },
     {
       name: "Clinical Operations",
       items: [
-        { name: "Inpatient", href: "/dashboard/inpatient", icon: Building2, roles: ["admin", "doctor", "nurse"] },
+        { name: "Inpatient", href: "/dashboard/inpatient", icon: Building2, roles: ["admin", "doctor", "nurse"], license: "MODULE_INPATIENT" },
         {
           name: "Outpatient",
           href: "/dashboard/outpatient",
           icon: Stethoscope,
           roles: ["admin", "doctor", "nurse", "receptionist"],
+          license: "MODULE_OUTPATIENT"
         },
         { name: "Medical Records", href: "/dashboard/records", icon: FileText, roles: ["admin", "doctor", "nurse"] },
         {
@@ -123,54 +124,57 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
           href: "/dashboard/treatment-plans",
           icon: ClipboardList,
           roles: ["admin", "doctor", "nurse"],
+          license: "MODULE_TREATMENT_PLANS"
         },
         {
           name: "Surgery",
           href: "/dashboard/surgery",
           icon: Scissors,
           roles: ["admin", "doctor", "nurse"],
+          license: "MODULE_SURGERY"
         },
       ],
     },
     {
       name: "Diagnostics & Pharmacy",
       items: [
-        { name: "Laboratory", href: "/dashboard/laboratory", icon: FlaskConical, roles: ["admin", "doctor", "nurse"] },
-        { name: "Pharmacy", href: "/dashboard/pharmacy", icon: Pill, roles: ["admin", "doctor", "nurse"] },
+        { name: "Laboratory", href: "/dashboard/laboratory", icon: FlaskConical, roles: ["admin", "doctor", "nurse"], license: "MODULE_LABORATORY" },
+        { name: "Pharmacy", href: "/dashboard/pharmacy", icon: Pill, roles: ["admin", "doctor", "nurse"], license: "MODULE_PHARMACY" },
       ],
     },
     {
       name: "Telehealth & Communication",
       items: [
-        { name: "Telehealth", href: "/dashboard/telehealth", icon: Video, roles: ["admin", "doctor"] },
+        { name: "Telehealth", href: "/dashboard/telehealth", icon: Video, roles: ["admin", "doctor"], license: "MODULE_TELEHEALTH" },
         {
           name: "Communications",
           href: "/dashboard/communications",
           icon: MessageSquare,
           roles: ["admin", "receptionist"],
+          license: "MODULE_COMMUNICATIONS"
         },
-        { name: "Voice Agent", href: "/dashboard/voice-agent", icon: Phone, roles: ["admin", "receptionist"] },
+        { name: "Voice Agent", href: "/dashboard/voice-agent", icon: Phone, roles: ["admin", "receptionist"], license: "MODULE_VOICE_AGENT" },
       ],
     },
     {
       name: "AI & Analytics",
       items: [
-        { name: "AI Assistant", href: "/dashboard/ai-assistant", icon: Bot, roles: ["admin", "doctor", "nurse"] },
-        { name: "Clinical AI", href: "/dashboard/clinical-ai", icon: Brain, roles: ["admin", "doctor", "nurse"] },
-        { name: "Analytics", href: "/dashboard/analytics", icon: Activity, roles: ["admin", "doctor"] },
-        { name: "Surveys", href: "/dashboard/surveys", icon: ClipboardCheck, roles: ["admin", "doctor", "nurse"] },
+        { name: "AI Assistant", href: "/dashboard/ai-assistant", icon: Bot, roles: ["admin", "doctor", "nurse"], license: "MODULE_AI_ASSISTANT" },
+        { name: "Clinical AI", href: "/dashboard/clinical-ai", icon: Brain, roles: ["admin", "doctor", "nurse"], license: "MODULE_CLINICAL_AI" },
+        { name: "Analytics", href: "/dashboard/analytics", icon: Activity, roles: ["admin", "doctor"], license: "MODULE_ANALYTICS" },
+        { name: "Surveys", href: "/dashboard/surveys", icon: ClipboardCheck, roles: ["admin", "doctor", "nurse"], license: "MODULE_SURVEYS" },
       ],
     },
     {
       name: "Medical Devices",
       items: [
-        { name: "Devices", href: "/dashboard/devices", icon: Cpu, roles: ["admin", "doctor", "nurse"] },
-        { name: "Specialists", href: "/dashboard/specialists", icon: UserCog, roles: ["admin", "doctor", "nurse"] },
+        { name: "Devices", href: "/dashboard/devices", icon: Cpu, roles: ["admin", "doctor", "nurse"], license: "MODULE_DEVICES" },
+        { name: "Specialists", href: "/dashboard/specialists", icon: UserCog, roles: ["admin", "doctor", "nurse"], license: "MODULE_SPECIALISTS" },
       ],
     },
     {
       name: "Billing & Finance",
-      items: [{ name: "Billing", href: "/dashboard/billing", icon: DollarSign, roles: ["admin", "receptionist"] }],
+      items: [{ name: "Billing", href: "/dashboard/billing", icon: DollarSign, roles: ["admin", "receptionist"], license: "MODULE_BILLING" }],
     },
     {
       name: "Administration",

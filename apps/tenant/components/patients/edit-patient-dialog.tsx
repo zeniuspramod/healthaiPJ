@@ -120,7 +120,7 @@ export function EditPatientDialog({ patient, onSuccess, open: controlledOpen, on
                             </div>
                             <div className="space-y-2">
                                 <Label htmlFor="gender">Gender *</Label>
-                                <Select value={formData.gender} onValueChange={(value) => setFormData({ ...formData, gender: value as "male" | "female" | "other" })}>
+                                <Select value={formData.gender} onValueChange={(value: string) => setFormData({ ...formData, gender: value as "male" | "female" | "other" })}>
                                     <SelectTrigger>
                                         <SelectValue placeholder="Select gender" />
                                     </SelectTrigger>
@@ -209,7 +209,7 @@ export function EditPatientDialog({ patient, onSuccess, open: controlledOpen, on
                             <Label htmlFor="bloodType">Blood Type</Label>
                             <Select
                                 value={formData.bloodType}
-                                onValueChange={(value) => setFormData({ ...formData, bloodType: value })}
+                                onValueChange={(value: string) => setFormData({ ...formData, bloodType: value })}
                             >
                                 <SelectTrigger>
                                     <SelectValue placeholder="Select blood type" />
@@ -231,7 +231,7 @@ export function EditPatientDialog({ patient, onSuccess, open: controlledOpen, on
                             <Label htmlFor="communicationChannel">Preferred Communication Channel</Label>
                             <Select
                                 value={formData.communicationChannel}
-                                onValueChange={(value) => setFormData({ ...formData, communicationChannel: value })}
+                                onValueChange={(value: string) => setFormData({ ...formData, communicationChannel: value })}
                             >
                                 <SelectTrigger>
                                     <SelectValue placeholder="Select channel" />

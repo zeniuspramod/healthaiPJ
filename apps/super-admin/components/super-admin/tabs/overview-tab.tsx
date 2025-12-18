@@ -1,12 +1,23 @@
 "use client"
 
 import { useState } from "react"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui"
-import { Badge } from "@/components/ui"
-import { Button } from "@/components/ui"
-import { Input } from "@/components/ui"
-import { Label } from "@/components/ui"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui"
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  Badge,
+  Button,
+  Input,
+  Label,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  useToast,
+} from "@healthai/ui"
 import {
   Building2,
   Mail,
@@ -21,7 +32,6 @@ import {
 } from "lucide-react"
 import { format } from "date-fns"
 import Link from "next/link"
-import { useToast } from "@/components/ui"
 
 const TIMEZONES = [
   { value: 'UTC', label: 'UTC' },

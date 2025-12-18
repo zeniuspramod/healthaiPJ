@@ -10,9 +10,10 @@ import { auth } from '@/auth'
  */
 export async function GET(
     request: NextRequest,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) {
     try {
+        const { id } = await params
         const session = await auth()
         if (!session?.user) {
             return errorResponse('Unauthorized', 401, 'UNAUTHORIZED')
@@ -20,7 +21,7 @@ export async function GET(
 
         const staffMember = await prisma.staffMember.findUnique({
             where: {
-                id: params.id,
+                id,
                 tenantId: session.user.tenantId,
             },
             include: {
@@ -47,19 +48,22 @@ export async function GET(
         }
 
         // Fetch user data
-        const user = await prisma.user.findUnique({
-            where: { id: staffMember.userId },
-            select: {
-                id: true,
-                email: true,
-                firstName: true,
-                lastName: true,
-                role: true,
-                phone: true,
-                avatar: true,
-                isActive: true,
-            }
-        })
+        let user = null
+        if (staffMember.userId) {
+            user = await prisma.user.findUnique({
+                where: { id: staffMember.userId },
+                select: {
+                    id: true,
+                    email: true,
+                    firstName: true,
+                    lastName: true,
+                    role: true,
+                    phone: true,
+                    avatar: true,
+                    isActive: true,
+                }
+            })
+        }
 
         return successResponse({
             ...staffMember,
@@ -76,9 +80,10 @@ export async function GET(
  */
 export async function PUT(
     request: NextRequest,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) {
     try {
+        const { id } = await params
         const session = await auth()
         if (!session?.user) {
             return errorResponse('Unauthorized', 401, 'UNAUTHORIZED')
@@ -95,7 +100,7 @@ export async function PUT(
         // Check if staff member exists
         const existingStaff = await prisma.staffMember.findUnique({
             where: {
-                id: params.id,
+                id,
                 tenantId: session.user.tenantId,
             }
         })
@@ -109,20 +114,29 @@ export async function PUT(
         const staffFields: any = {}
 
         // User fields
-        if (validatedData.firstName !== undefined) userFields.firstName = validatedData.firstName
-        if (validatedData.lastName !== undefined) userFields.lastName = validatedData.lastName
-        if (validatedData.phone !== undefined) userFields.phone = validatedData.phone
+        if (validatedData.firstName !== undefined) {
+            userFields.firstName = validatedData.firstName
+            staffFields.firstName = validatedData.firstName
+        }
+        if (validatedData.lastName !== undefined) {
+            userFields.lastName = validatedData.lastName
+            staffFields.lastName = validatedData.lastName
+        }
+        if (validatedData.phone !== undefined) {
+            userFields.phone = validatedData.phone
+            staffFields.phone = validatedData.phone
+        }
         if (validatedData.avatar !== undefined) userFields.avatar = validatedData.avatar
         if (validatedData.isActive !== undefined) userFields.isActive = validatedData.isActive
 
         // Staff fields
-        if (validatedData.department !== undefined) staffFields.department = validatedData.department
+        if (validatedData.department !== undefined) staffFields.departmentId = validatedData.department
         if (validatedData.position !== undefined) staffFields.position = validatedData.position
         if (validatedData.specialization !== undefined) staffFields.specialization = validatedData.specialization
         if (validatedData.licenseNumber !== undefined) staffFields.licenseNumber = validatedData.licenseNumber
         if (validatedData.licenseExpiry !== undefined) staffFields.licenseExpiry = validatedData.licenseExpiry ? new Date(validatedData.licenseExpiry) : null
-        if (validatedData.qualifications !== undefined) staffFields.qualifications = validatedData.qualifications
-        if (validatedData.experience !== undefined) staffFields.experience = validatedData.experience
+        if (validatedData.qualifications !== undefined) staffFields.qualifications = validatedData.qualifications.join(', ')
+        if (validatedData.experience !== undefined) staffFields.experience = validatedData.experience.toString()
         if (validatedData.employmentType !== undefined) staffFields.employmentType = validatedData.employmentType
         if (validatedData.salary !== undefined) staffFields.salary = validatedData.salary
         if (validatedData.emergencyContactName !== undefined) staffFields.emergencyContactName = validatedData.emergencyContactName
@@ -139,7 +153,7 @@ export async function PUT(
         // Update in transaction
         const result = await prisma.$transaction(async (tx) => {
             // Update user if there are user fields
-            if (Object.keys(userFields).length > 0) {
+            if (Object.keys(userFields).length > 0 && existingStaff.userId) {
                 await tx.user.update({
                     where: { id: existingStaff.userId },
                     data: userFields,
@@ -149,29 +163,32 @@ export async function PUT(
             // Update staff member if there are staff fields
             if (Object.keys(staffFields).length > 0) {
                 await tx.staffMember.update({
-                    where: { id: params.id },
+                    where: { id },
                     data: staffFields,
                 })
             }
 
             // Fetch updated data
             const updatedStaff = await tx.staffMember.findUnique({
-                where: { id: params.id },
+                where: { id },
             })
 
-            const updatedUser = await tx.user.findUnique({
-                where: { id: existingStaff.userId },
-                select: {
-                    id: true,
-                    email: true,
-                    firstName: true,
-                    lastName: true,
-                    role: true,
-                    phone: true,
-                    avatar: true,
-                    isActive: true,
-                }
-            })
+            let updatedUser = null
+            if (existingStaff.userId) {
+                updatedUser = await tx.user.findUnique({
+                    where: { id: existingStaff.userId },
+                    select: {
+                        id: true,
+                        email: true,
+                        firstName: true,
+                        lastName: true,
+                        role: true,
+                        phone: true,
+                        avatar: true,
+                        isActive: true,
+                    }
+                })
+            }
 
             return { staff: updatedStaff, user: updatedUser }
         })
@@ -191,9 +208,10 @@ export async function PUT(
  */
 export async function DELETE(
     request: NextRequest,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) {
     try {
+        const { id } = await params
         const session = await auth()
         if (!session?.user) {
             return errorResponse('Unauthorized', 401, 'UNAUTHORIZED')
@@ -207,7 +225,7 @@ export async function DELETE(
         // Check if staff member exists
         const existingStaff = await prisma.staffMember.findUnique({
             where: {
-                id: params.id,
+                id,
                 tenantId: session.user.tenantId,
             }
         })
@@ -217,10 +235,12 @@ export async function DELETE(
         }
 
         // Soft delete by setting user as inactive
-        await prisma.user.update({
-            where: { id: existingStaff.userId },
-            data: { isActive: false },
-        })
+        if (existingStaff.userId) {
+            await prisma.user.update({
+                where: { id: existingStaff.userId },
+                data: { isActive: false },
+            })
+        }
 
         return successResponse({ message: 'Staff member deactivated successfully' }, undefined)
     } catch (error) {

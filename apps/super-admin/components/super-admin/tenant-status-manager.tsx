@@ -1,15 +1,13 @@
 "use client"
 
 import { useState } from "react"
-import { Button } from "@/components/ui"
 import {
+  Button,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
   DropdownMenuSeparator,
-} from "@/components/ui"
-import {
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
@@ -18,9 +16,9 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@/components/ui"
+  useToast,
+} from "@healthai/ui"
 import { ChevronDown, Loader2, CheckCircle, XCircle, Pause, Trash2 } from "lucide-react"
-import { useToast } from "@/components/ui"
 
 interface TenantStatusManagerProps {
   tenant: {

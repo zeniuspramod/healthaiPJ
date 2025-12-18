@@ -1,58 +1,54 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
-import { 
-  Table, 
-  TableBody, 
-  TableCell, 
-  TableHead, 
-  TableHeader, 
-  TableRow 
-} from '@/components/ui/table'
-import { 
-  DropdownMenu, 
-  DropdownMenuContent, 
-  DropdownMenuItem, 
-  DropdownMenuTrigger 
-} from '@/components/ui/dropdown-menu'
-import { 
-  Tooltip, 
-  TooltipContent, 
-  TooltipProvider, 
-  TooltipTrigger 
-} from '@/components/ui/tooltip'
-import { 
-  Dialog, 
-  DialogContent, 
-  DialogDescription, 
-  DialogHeader, 
-  DialogTitle, 
-  DialogTrigger 
-} from '@/components/ui/dialog'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
-import { Textarea } from '@/components/ui/textarea'
-import { Switch } from '@/components/ui/switch'
-import { 
-  UserPlus, 
-  MoreHorizontal, 
-  Shield, 
-  ShieldOff, 
-  Key, 
-  Eye, 
-  EyeOff,
-  Copy,
-  CheckCircle,
-  AlertCircle,
+
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  Input,
+  Label,
+  RadioGroup,
+  RadioGroupItem,
+  Textarea,
+  Switch,
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Badge,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+  useToast,
+} from "@healthai/ui"
+import {
   Users,
+  UserPlus,
+  CheckCircle,
+  Copy,
   Edit,
-  Loader2
-} from 'lucide-react'
-import { useToast } from '@/components/ui/use-toast'
+  Shield,
+  ShieldOff,
+  Key,
+  Loader2,
+} from "lucide-react"
 import { format } from 'date-fns'
 
 interface SuperAdmin {
@@ -172,12 +168,12 @@ export function SuperAdministratorsTab() {
         if (result.password) {
           setGeneratedPassword(result.password)
         }
-        
+
         toast({
           title: 'Success',
           description: 'Super administrator created successfully'
         })
-        
+
         setFormData({
           email: '',
           firstName: '',
@@ -186,9 +182,9 @@ export function SuperAdministratorsTab() {
           passwordOption: 'generate',
           customPassword: ''
         })
-        
+
         fetchAdmins()
-        
+
         if (result.password) {
           // Keep dialog open to show password
           setShowPassword(true)
@@ -268,15 +264,15 @@ export function SuperAdministratorsTab() {
           setGeneratedPassword(result.password)
           setShowPassword(true)
         }
-        
+
         toast({
           title: 'Success',
           description: 'Password reset successfully'
         })
-        
+
         setResetPasswordOption('generate')
         setCustomResetPassword('')
-        
+
         if (!result.password) {
           setResetPasswordDialogOpen(false)
         }
@@ -446,14 +442,14 @@ export function SuperAdministratorsTab() {
                   Add a new super administrator account with full system privileges
                 </DialogDescription>
               </DialogHeader>
-              
+
               {generatedPassword && showPassword ? (
                 <div className="space-y-4">
                   <div className="flex items-center gap-2 text-green-600">
                     <CheckCircle className="h-5 w-5" />
                     <span className="font-medium">Administrator Created Successfully</span>
                   </div>
-                  
+
                   <div className="space-y-2">
                     <Label>Generated Password</Label>
                     <div className="flex items-center gap-2">
@@ -475,7 +471,7 @@ export function SuperAdministratorsTab() {
                       Please save this password securely. It will not be shown again.
                     </p>
                   </div>
-                  
+
                   <div className="flex justify-end">
                     <Button onClick={closePasswordDialog} className="bg-[#FF6B35] hover:bg-[#FF6B35]/90">
                       Done
@@ -504,7 +500,7 @@ export function SuperAdministratorsTab() {
                       />
                     </div>
                   </div>
-                  
+
                   <div className="space-y-2">
                     <Label htmlFor="email">Email Address</Label>
                     <Input
@@ -515,7 +511,7 @@ export function SuperAdministratorsTab() {
                       placeholder="Enter email address"
                     />
                   </div>
-                  
+
                   <div className="space-y-2">
                     <Label htmlFor="phoneNumber">Phone Number (Optional)</Label>
                     <Input
@@ -525,12 +521,12 @@ export function SuperAdministratorsTab() {
                       placeholder="Enter phone number"
                     />
                   </div>
-                  
+
                   <div className="space-y-3">
                     <Label>Password Options</Label>
                     <RadioGroup
                       value={formData.passwordOption}
-                      onValueChange={(value: 'generate' | 'custom') => 
+                      onValueChange={(value: 'generate' | 'custom') =>
                         setFormData(prev => ({ ...prev, passwordOption: value }))
                       }
                     >
@@ -543,7 +539,7 @@ export function SuperAdministratorsTab() {
                         <Label htmlFor="custom">Set custom password</Label>
                       </div>
                     </RadioGroup>
-                    
+
                     {formData.passwordOption === 'custom' && (
                       <div className="space-y-2">
                         <Label htmlFor="customPassword">Custom Password</Label>
@@ -560,7 +556,7 @@ export function SuperAdministratorsTab() {
                       </div>
                     )}
                   </div>
-                  
+
                   <div className="flex justify-end gap-2">
                     <Button variant="outline" onClick={() => setCreateDialogOpen(false)}>
                       Cancel
@@ -610,9 +606,9 @@ export function SuperAdministratorsTab() {
                   <TableCell>{admin.email}</TableCell>
                   <TableCell>{admin.phoneNumber || '-'}</TableCell>
                   <TableCell>
-                    <Badge 
-                      className={admin.isActive 
-                        ? 'bg-green-100 text-green-800 border-green-200' 
+                    <Badge
+                      className={admin.isActive
+                        ? 'bg-green-100 text-green-800 border-green-200'
                         : 'bg-red-100 text-red-800 border-red-200'
                       }
                     >
@@ -623,7 +619,7 @@ export function SuperAdministratorsTab() {
                     {format(new Date(admin.createdAt), 'MMM dd, yyyy')}
                   </TableCell>
                   <TableCell>
-                    {admin.lastLoginAt 
+                    {admin.lastLoginAt
                       ? format(new Date(admin.lastLoginAt), 'MMM dd, yyyy')
                       : 'Never'
                     }
@@ -633,8 +629,8 @@ export function SuperAdministratorsTab() {
                       <TooltipProvider>
                         <Tooltip>
                           <TooltipTrigger asChild>
-                            <Button 
-                              variant="ghost" 
+                            <Button
+                              variant="ghost"
                               size="sm"
                               className="h-8 w-8 p-0 hover:bg-blue-50"
                               onClick={() => handleEditClick(admin)}
@@ -647,12 +643,12 @@ export function SuperAdministratorsTab() {
                           </TooltipContent>
                         </Tooltip>
                       </TooltipProvider>
-                      
+
                       <TooltipProvider>
                         <Tooltip>
                           <TooltipTrigger asChild>
-                            <Button 
-                              variant="ghost" 
+                            <Button
+                              variant="ghost"
                               size="sm"
                               className={`h-8 w-8 p-0 ${admin.isActive ? 'hover:bg-red-50' : 'hover:bg-green-50'}`}
                               onClick={() => handleStatusToggle(admin)}
@@ -669,12 +665,12 @@ export function SuperAdministratorsTab() {
                           </TooltipContent>
                         </Tooltip>
                       </TooltipProvider>
-                      
+
                       <TooltipProvider>
                         <Tooltip>
                           <TooltipTrigger asChild>
-                            <Button 
-                              variant="ghost" 
+                            <Button
+                              variant="ghost"
                               size="sm"
                               className="h-8 w-8 p-0 hover:bg-orange-50"
                               onClick={() => {
@@ -708,7 +704,7 @@ export function SuperAdministratorsTab() {
               Update the administrator's contact information and details
             </DialogDescription>
           </DialogHeader>
-          
+
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
@@ -732,7 +728,7 @@ export function SuperAdministratorsTab() {
                 />
               </div>
             </div>
-            
+
             <div className="space-y-2">
               <Label htmlFor="edit-email">Email Address *</Label>
               <Input
@@ -747,7 +743,7 @@ export function SuperAdministratorsTab() {
                 <p className="text-sm text-red-600">Please enter a valid email address</p>
               )}
             </div>
-            
+
             <div className="space-y-2">
               <Label htmlFor="edit-phoneNumber">Phone Number</Label>
               <Input
@@ -763,17 +759,17 @@ export function SuperAdministratorsTab() {
                 International format recommended (e.g., +1234567890)
               </p>
             </div>
-            
+
             <div className="flex justify-end gap-2 pt-4">
-              <Button 
-                variant="outline" 
+              <Button
+                variant="outline"
                 onClick={() => setEditDialogOpen(false)}
                 disabled={isUpdating}
               >
                 Cancel
               </Button>
-              <Button 
-                onClick={handleEditSubmit} 
+              <Button
+                onClick={handleEditSubmit}
                 className="bg-[#FF6B35] hover:bg-[#FF6B35]/90"
                 disabled={!isEditFormValid() || isUpdating}
               >
@@ -800,14 +796,14 @@ export function SuperAdministratorsTab() {
               Reset password for {selectedAdmin?.firstName} {selectedAdmin?.lastName}
             </DialogDescription>
           </DialogHeader>
-          
+
           {generatedPassword && showPassword ? (
             <div className="space-y-4">
               <div className="flex items-center gap-2 text-green-600">
                 <CheckCircle className="h-5 w-5" />
                 <span className="font-medium">Password Reset Successfully</span>
               </div>
-              
+
               <div className="space-y-2">
                 <Label>New Password</Label>
                 <div className="flex items-center gap-2">
@@ -829,7 +825,7 @@ export function SuperAdministratorsTab() {
                   Please save this password securely and share it with the administrator.
                 </p>
               </div>
-              
+
               <div className="flex justify-end">
                 <Button onClick={closePasswordDialog} className="bg-[#FF6B35] hover:bg-[#FF6B35]/90">
                   Done
@@ -853,7 +849,7 @@ export function SuperAdministratorsTab() {
                     <Label htmlFor="reset-custom">Set custom password</Label>
                   </div>
                 </RadioGroup>
-                
+
                 {resetPasswordOption === 'custom' && (
                   <div className="space-y-2">
                     <Label htmlFor="customResetPassword">Custom Password</Label>
@@ -870,7 +866,7 @@ export function SuperAdministratorsTab() {
                   </div>
                 )}
               </div>
-              
+
               <div className="flex justify-end gap-2">
                 <Button variant="outline" onClick={() => setResetPasswordDialogOpen(false)}>
                   Cancel

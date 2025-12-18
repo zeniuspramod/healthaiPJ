@@ -1,6 +1,10 @@
 import type { Metadata } from 'next'
 import { SessionProvider } from 'next-auth/react'
+import { Inter } from 'next/font/google'
+import { Toaster } from '@healthai/ui'
 import './globals.css'
+
+const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
   title: 'Super Admin Portal - HealthAI',
@@ -14,8 +18,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="font-sans antialiased">
-        <SessionProvider>{children}</SessionProvider>
+      <body className={`font-sans antialiased ${inter.className}`}>
+        <SessionProvider>
+          {children}
+          <Toaster />
+        </SessionProvider>
       </body>
     </html>
   )

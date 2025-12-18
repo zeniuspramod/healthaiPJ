@@ -1,31 +1,31 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Button } from "@/components/ui"
 import {
+  Button,
   Dialog,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui"
-import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui"
-import { Input } from "@/components/ui"
-import { Label } from "@/components/ui"
-import { Switch } from "@/components/ui"
-import { Checkbox } from "@/components/ui"
-import { RadioGroup, RadioGroupItem } from "@/components/ui"
+  Input,
+  Label,
+  Switch,
+  Checkbox,
+  RadioGroup,
+  RadioGroupItem,
+  Alert,
+  AlertDescription,
+  Badge,
+  ScrollArea,
+} from "@healthai/ui"
 import { Loader2, AlertCircle, Users, Building2, Stethoscope, CheckCircle, XCircle, AlertTriangle } from "lucide-react"
-import { Alert, AlertDescription } from "@/components/ui"
-import { Badge } from "@/components/ui"
-import { ScrollArea } from "@/components/ui"
 
 interface BulkAssignIntegrationDialogProps {
   open: boolean
@@ -70,7 +70,7 @@ export function BulkAssignIntegrationDialog({
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [result, setResult] = useState<BulkAssignmentResult | null>(null)
-  
+
   // Form state
   const [selectedTemplateIds, setSelectedTemplateIds] = useState<string[]>([])
   const [selectionMode, setSelectionMode] = useState<"individual" | "organizationType" | "specialty">("individual")
@@ -83,7 +83,7 @@ export function BulkAssignIntegrationDialog({
   const [requestsPerMonth, setRequestsPerMonth] = useState("")
   const [rateLimit, setRateLimit] = useState("")
   const [enforcementPolicy, setEnforcementPolicy] = useState<"throttle" | "block" | "notify">("notify")
-  
+
   // Data
   const [templates, setTemplates] = useState<IntegrationTemplate[]>([])
   const [tenants, setTenants] = useState<Tenant[]>([])
@@ -126,13 +126,13 @@ export function BulkAssignIntegrationDialog({
         (t: IntegrationTemplate) => !t.isDeprecated
       )
       setTemplates(activeTemplates)
-      
+
       // Filter active tenants
       const activeTenants = tenantsData.tenants.filter(
         (t: Tenant) => t.status === "active" || t.status === "trial"
       )
       setTenants(activeTenants)
-      
+
       setSpecialties(specialtiesData.specialties || [])
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load data")
@@ -186,7 +186,7 @@ export function BulkAssignIntegrationDialog({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    
+
     if (selectedTemplateIds.length === 0) {
       setError("Please select at least one template")
       return
@@ -213,7 +213,7 @@ export function BulkAssignIntegrationDialog({
         body.usageQuota = {
           enforcementPolicy,
         }
-        
+
         if (requestsPerDay) {
           body.usageQuota.requestsPerDay = parseInt(requestsPerDay)
         }
@@ -240,7 +240,7 @@ export function BulkAssignIntegrationDialog({
 
       const resultData: BulkAssignmentResult = await response.json()
       setResult(resultData)
-      
+
       // If all successful, close dialog and call onSuccess
       if (resultData.failed.length === 0 && resultData.skipped.length === 0) {
         setTimeout(() => {
@@ -303,7 +303,7 @@ export function BulkAssignIntegrationDialog({
                 </div>
                 <p className="text-2xl font-bold text-green-900">{result.successful.length}</p>
               </div>
-              
+
               <div className="p-4 border rounded-lg bg-yellow-50">
                 <div className="flex items-center gap-2 mb-2">
                   <AlertTriangle className="h-5 w-5 text-yellow-600" />
@@ -311,7 +311,7 @@ export function BulkAssignIntegrationDialog({
                 </div>
                 <p className="text-2xl font-bold text-yellow-900">{result.skipped.length}</p>
               </div>
-              
+
               <div className="p-4 border rounded-lg bg-red-50">
                 <div className="flex items-center gap-2 mb-2">
                   <XCircle className="h-5 w-5 text-red-600" />
@@ -340,7 +340,7 @@ export function BulkAssignIntegrationDialog({
                     </div>
                   </div>
                 )}
-                
+
                 {result.failed.length > 0 && (
                   <div>
                     <h4 className="font-medium text-sm mb-2 text-red-900">Failed Assignments:</h4>

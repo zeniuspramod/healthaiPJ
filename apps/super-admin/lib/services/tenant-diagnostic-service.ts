@@ -1,7 +1,10 @@
 import { prisma } from '@/lib/db'
-import { Prisma } from '@prisma/client'
+// Removed unused import
+
 
 // Define types for the diagnostic result
+export type DiagnosticState = 'clean' | 'partial_config' | 'complete_config' | 'shared'
+
 export interface TenantDiagnosticData {
     tenant: {
         id: string
@@ -35,7 +38,7 @@ export interface TenantDiagnosticData {
         database: string
     } | null
     analysis: {
-        state: 'clean' | 'partial_config' | 'complete_config' | 'shared'
+        state: DiagnosticState
         isShared: boolean
         hasPartialConfig: boolean
         hasCompleteConfig: boolean
@@ -101,7 +104,7 @@ export class TenantDiagnosticService {
             const hasPartialConfig = !!(tenant.databaseHost || tenant.databasePassword || tenant.dedicatedDatabaseUrl);
             const hasCompleteConfig = !!(tenant.databaseHost && tenant.databasePort && tenant.databaseName && tenant.databaseUsername);
 
-            let state: TenantDiagnosticData['analysis']['state'] = 'clean';
+            let state: DiagnosticState = 'clean';
             if (tenant.deploymentModel !== 'isolated') {
                 state = 'shared';
             } else if (!hasPartialConfig) {

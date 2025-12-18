@@ -10,6 +10,7 @@ interface AuthUser {
   name: string
   role: string
   tenantId: string
+  capabilities: Record<string, boolean | number>
 }
 
 interface AuthContextType {
@@ -18,6 +19,8 @@ interface AuthContextType {
   login: (email: string, password: string, role?: UserRole) => Promise<boolean>
   logout: () => void
   hasRole: (roles: UserRole[]) => boolean
+  hasLicense: (license: string) => boolean
+  getCapability: (key: string) => boolean | number | undefined
   isLoading: boolean
 }
 
@@ -37,6 +40,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         name: session.user.name as string,
         role: (session.user as any).role as string,
         tenantId: (session.user as any).tenantId as string,
+        capabilities: (session.user as any).capabilities || {},
       })
     } else {
       setUser(null)
@@ -74,6 +78,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return roles.includes(user.role as UserRole)
   }
 
+  const getCapability = (key: string): boolean | number | undefined => {
+    if (!user?.capabilities) return undefined
+    return user.capabilities[key]
+  }
+
+  const hasLicense = (license: string): boolean => {
+    const cap = getCapability(license)
+    return cap === true || (typeof cap === 'number' && cap > 0)
+  }
+
   return (
     <AuthContext.Provider
       value={{
@@ -82,6 +96,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         login,
         logout,
         hasRole,
+        hasLicense,
+        getCapability,
         isLoading
       }}
     >

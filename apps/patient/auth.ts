@@ -1,8 +1,5 @@
 import NextAuth from 'next-auth'
 import CredentialsProvider from 'next-auth/providers/credentials'
-import bcrypt from 'bcryptjs'
-import { getDbClientForTenant } from '@/lib/db-client'
-import { TenantConfigService } from '@/lib/services/tenant-config-service'
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
   providers: [
@@ -20,60 +17,51 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         }
 
         try {
-          // Determine tenant ID from subdomain or explicit tenantId
+          // Determine tenant ID from explicit tenantId or resolve from subdomain
           let tenantId = credentials.tenantId as string
-          
+
           if (!tenantId && credentials.subdomain) {
-            // In a real implementation, you would look up tenant by subdomain
-            // For now, we'll use the subdomain as tenantId
-            tenantId = credentials.subdomain as string
+            // ... (Keep existing subdomain resolution logic or move it to a service eventually)
+            // For now, assume it works as is, or I need to import the resolution logic.
+            // The existing code has explicit fetch here. I'll keep it for now.
+            try {
+              const superAdminBase = process.env.SUPER_ADMIN_API_BASE_URL || 'http://localhost:3000'
+              const baseUrl = superAdminBase.replace(/\/$/, '').replace(/\/api$/, '')
+              const res = await fetch(`${baseUrl}/api/tenants/by-subdomain/${credentials.subdomain}`, {
+                headers: {
+                  'Content-Type': 'application/json',
+                  'Authorization': `Bearer ${process.env.SUPER_ADMIN_API_KEY || ''}`
+                }
+              })
+
+              if (res.ok) {
+                const data = await res.json()
+                if (data.tenantId) {
+                  tenantId = data.tenantId
+                }
+              }
+            } catch (e) {
+              console.error('Failed to resolve subdomain in auth', e)
+            }
           }
 
           if (!tenantId) {
             throw new Error('Tenant identification required')
           }
 
-          // Get database client for the tenant
-          const db = await getDbClientForTenant(tenantId)
+          // Use Shared Services
+          const { getTenantContext } = await import('@healthai/database')
+          const { AuthService } = await import('@healthai/services')
 
-          // Find user with role 'patient'
-          const user = await db.user.findUnique({
-            where: { 
-              email: credentials.email as string,
-            },
-            include: {
-              patient: true,
-            },
-          })
+          const { db } = await getTenantContext(tenantId)
+          const authService = new AuthService(db, tenantId)
 
-          if (!user) {
-            return null
-          }
-
-          // Verify user is a patient
-          if (user.role !== 'patient') {
-            throw new Error('Access denied: Patient portal access only')
-          }
-
-          // Verify user belongs to the correct tenant
-          if (user.tenantId !== tenantId) {
-            throw new Error('Access denied: Invalid tenant')
-          }
-
-          // Verify password
-          const isValidPassword = await bcrypt.compare(
-            credentials.password as string,
-            user.password
+          const user = await authService.validatePatient(
+            credentials.email as string,
+            credentials.password as string
           )
 
-          if (!isValidPassword) {
-            return null
-          }
-
-          // Verify user is active
-          if (!user.isActive) {
-            throw new Error('Account is inactive')
-          }
+          if (!user) return null
 
           // Return user data for session
           return {

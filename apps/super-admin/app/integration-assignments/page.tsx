@@ -1,33 +1,32 @@
 "use client"
 
 import { SuperAdminLayout } from "@/components/super-admin-layout"
-import { Button } from "@/components/ui"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui"
 import {
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui"
-import { Badge } from "@/components/ui"
-import {
+  Badge,
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui"
-import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui"
+} from "@healthai/ui"
 import { Plus, Loader2, AlertCircle, MoreVertical, Trash2, BarChart, Share2, Users, Package } from "lucide-react"
-import { useState, useEffect } from "react"
+import { useState, useEffect, Suspense } from "react"
 import { withSuperAdminPage } from "@/lib/with-super-admin-page"
 import { useRouter, useSearchParams } from "next/navigation"
 import { format } from "date-fns"
@@ -64,23 +63,23 @@ interface IntegrationAssignment {
   }>
 }
 
-function IntegrationAssignmentsPage() {
+const IntegrationAssignmentsContent = () => {
   const router = useRouter()
   const searchParams = useSearchParams()
   const [assignments, setAssignments] = useState<IntegrationAssignment[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  
+
   // Filters
   const [tenantFilter, setTenantFilter] = useState<string>(searchParams.get("tenantId") || "all")
   const [templateFilter, setTemplateFilter] = useState<string>(searchParams.get("templateId") || "all")
-  
+
   // Dialogs
   const [isAssignDialogOpen, setIsAssignDialogOpen] = useState(false)
   const [isBulkAssignDialogOpen, setIsBulkAssignDialogOpen] = useState(false)
   const [isRevokeDialogOpen, setIsRevokeDialogOpen] = useState(false)
   const [selectedAssignment, setSelectedAssignment] = useState<IntegrationAssignment | null>(null)
-  
+
   // Data for filters
   const [tenants, setTenants] = useState<Array<{ id: string; name: string }>>([])
   const [templates, setTemplates] = useState<Array<{ id: string; name: string }>>([])
@@ -104,7 +103,7 @@ function IntegrationAssignmentsPage() {
       }
 
       const response = await fetch(`/api/integration-assignments?${params}`)
-      
+
       if (!response.ok) {
         throw new Error("Failed to fetch assignments")
       }
@@ -180,7 +179,7 @@ function IntegrationAssignmentsPage() {
   }
 
   return (
-    <SuperAdminLayout>
+    <>
       <div className="space-y-6">
         {/* Header */}
         <div className="flex items-center justify-between">
@@ -347,8 +346,8 @@ function IntegrationAssignmentsPage() {
                         </TableCell>
                         <TableCell>
                           {assignment.requestsPerDay ||
-                          assignment.requestsPerMonth ||
-                          assignment.rateLimit ? (
+                            assignment.requestsPerMonth ||
+                            assignment.rateLimit ? (
                             <div className="text-sm space-y-1">
                               {assignment.requestsPerDay && (
                                 <div className="text-muted-foreground">
@@ -462,9 +461,25 @@ function IntegrationAssignmentsPage() {
         assignment={selectedAssignment}
         onSuccess={fetchAssignments}
       />
+    </>
+  )
+}
+
+function IntegrationAssignmentsPage() {
+  return (
+    <SuperAdminLayout>
+      <Suspense fallback={
+        <div className="flex items-center justify-center py-12">
+          <Loader2 className="h-8 w-8 animate-spin text-secondary" />
+        </div>
+      }>
+        <IntegrationAssignmentsContent />
+      </Suspense>
     </SuperAdminLayout>
   )
 }
 
 export default withSuperAdminPage(IntegrationAssignmentsPage)
+
+
 

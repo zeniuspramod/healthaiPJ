@@ -1,26 +1,25 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Button } from "@/components/ui"
 import {
+  Button,
   Dialog,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui"
-import { Label } from "@/components/ui"
-import {
+  Label,
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui"
-import { Alert, AlertDescription } from "@/components/ui"
+  Alert,
+  AlertDescription,
+  useToast,
+} from "@healthai/ui"
 import { Loader2, AlertCircle, Building2, ArrowRight } from "lucide-react"
-import { useToast } from "@/components/ui"
 
 interface Tenant {
   id: string

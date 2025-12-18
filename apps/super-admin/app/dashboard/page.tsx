@@ -1,7 +1,7 @@
 'use client'
 
 import { SuperAdminLayout } from '@/components/super-admin-layout'
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { Users, Building2, CreditCard, Shield } from 'lucide-react'
 
 export default function DashboardPage() {

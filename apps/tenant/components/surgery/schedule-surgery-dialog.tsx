@@ -43,7 +43,7 @@ import {
 import { cn } from "@/lib/utils"
 import { createSurgerySchema } from "@/lib/validations/surgery"
 import { usePatients } from "@/lib/hooks/use-patients"
-import { useOperationTheaters } from "@/lib/hooks/user-operation-theaters"
+import { useOperationTheaters } from "@/lib/hooks/use-operation-theaters"
 import { createSurgery } from "@/lib/hooks/use-surgeries"
 import { toast } from "sonner"
 import useSWR from "swr"

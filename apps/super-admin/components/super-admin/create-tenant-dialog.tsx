@@ -2,13 +2,16 @@
 
 import { useState, useEffect } from 'react'
 import {
-  Button,
   Dialog,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  DialogTrigger,
+  Alert,
+  AlertDescription,
+  Button,
   Input,
   Label,
   Select,
@@ -17,11 +20,9 @@ import {
   SelectTrigger,
   SelectValue,
   Checkbox,
-  Alert,
-  AlertDescription,
-} from "@/components/ui"
+  useToast,
+} from "@healthai/ui"
 import { Loader2, AlertCircle } from 'lucide-react'
-import { useToast } from "@/components/ui"
 
 interface Specialty {
   id: string

@@ -8,7 +8,7 @@
 import React, { useState } from 'react'
 import { DeleteTenantConfirmationDialog } from './delete-tenant-confirmation-dialog'
 import { Tenant } from '@/lib/hooks/use-tenants'
-import { toast } from '@/components/ui/use-toast'
+import { toast } from "@healthai/ui"
 
 export function TenantActionsExample() {
   const [showDeleteDialog, setShowDeleteDialog] = useState(false)
@@ -41,7 +41,7 @@ export function TenantActionsExample() {
     if (!selectedTenant) return
 
     setIsDeleting(true)
-    
+
     try {
       // Call the DELETE API endpoint
       const response = await fetch(`/api/tenants/${selectedTenant.id}`, {
@@ -57,7 +57,7 @@ export function TenantActionsExample() {
       }
 
       const result = await response.json()
-      
+
       // Show success message
       toast({
         title: 'Tenant Deleted',
@@ -68,13 +68,13 @@ export function TenantActionsExample() {
       // Close dialog and reset state
       setShowDeleteDialog(false)
       setSelectedTenant(null)
-      
+
       // Refresh tenant list (implementation depends on your data fetching strategy)
       // For example: mutate('/api/tenants') if using SWR
-      
+
     } catch (error) {
       console.error('Delete tenant error:', error)
-      
+
       // Show error message
       toast({
         title: 'Delete Failed',
@@ -98,7 +98,7 @@ export function TenantActionsExample() {
   return (
     <div className="p-4">
       <h2 className="text-xl font-semibold mb-4">Tenant Actions Example</h2>
-      
+
       {/* Example tenant card with delete action */}
       <div className="border rounded-lg p-4 mb-4">
         <div className="flex justify-between items-center">

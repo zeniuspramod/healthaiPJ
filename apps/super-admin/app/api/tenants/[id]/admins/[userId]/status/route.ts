@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import { withSuperAdmin } from '@/lib/super-admin-auth'
 import { AdministratorProvisioningServiceFixed } from "@/lib/services/administrator-provisioning-service-fixed"
-import { AuditService } from '@/lib/services/audit-service'
+import { AuditService } from '@healthai/services'
 
 /**
  * PATCH /api/tenants/[id]/admins/[userId]/status

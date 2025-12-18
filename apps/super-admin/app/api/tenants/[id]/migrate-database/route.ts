@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server'
 import { withSuperAdmin } from '@/lib/super-admin-auth'
-import { DatabaseIsolationService } from '@/lib/services/database-isolation-service'
-import { AuditService } from '@/lib/services/audit-service'
+import { DatabaseIsolationService, AuditService } from '@healthai/services'
 
 /**
  * POST /api/super-admin/tenants/[id]/migrate-database

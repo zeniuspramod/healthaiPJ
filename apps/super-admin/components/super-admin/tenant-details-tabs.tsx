@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
 import {
   Building2,
   HardDrive,
@@ -120,8 +120,8 @@ export function TenantDetailsTabs({ tenant, onRefresh }: TenantDetailsTabsProps)
       </TabsContent>
 
       <TabsContent value="administrators">
-        <AdministratorsTab 
-          tenantId={tenant.id} 
+        <AdministratorsTab
+          tenantId={tenant.id}
           tenantName={tenant.name}
           deploymentModel={tenant.deploymentModel || "shared"}
         />

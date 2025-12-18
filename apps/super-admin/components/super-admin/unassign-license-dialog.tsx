@@ -10,8 +10,8 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@/components/ui"
-import { useToast } from "@/components/ui"
+  useToast,
+} from "@healthai/ui"
 import { Loader2 } from "lucide-react"
 
 interface LicenseAssignment {

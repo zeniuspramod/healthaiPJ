@@ -1,27 +1,25 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Button } from "@/components/ui"
 import {
+  Button,
   Dialog,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui"
-import { Input } from "@/components/ui"
-import { Label } from "@/components/ui"
-import {
+  Input,
+  Label,
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui"
+  Checkbox,
+  useToast,
+} from "@healthai/ui"
 import { Loader2 } from "lucide-react"
-import { useToast } from "@/components/ui"
-import { Checkbox } from "@/components/ui"
 
 interface EditSubscriptionPlanDialogProps {
   open: boolean

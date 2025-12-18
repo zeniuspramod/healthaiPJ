@@ -27,7 +27,7 @@ vi.mock('@prisma/client', () => ({
   PrismaClient: vi.fn().mockImplementation(() => mockPrismaClient),
 }))
 
-const { findManyTenantFiltered, findFirstTenantFiltered } = await import('@/lib/middleware/database-helpers')
+import { findManyTenantFiltered, findFirstTenantFiltered } from '@/lib/middleware/database-helpers'
 
 describe('GET /api/external/patients/[id]/appointments', () => {
   const mockPatient = {
@@ -89,7 +89,7 @@ describe('GET /api/external/patients/[id]/appointments', () => {
     vi.mocked(findManyTenantFiltered).mockResolvedValueOnce(mockAppointments).mockResolvedValueOnce(mockAppointments)
 
     const request = new NextRequest('http://localhost:3001/api/external/patients/patient-123/appointments')
-    
+
     const response = await GET(request, { authenticatedCaller: 'patient-portal' } as any)
     const data = await response.json()
 
@@ -102,12 +102,12 @@ describe('GET /api/external/patients/[id]/appointments', () => {
 
   it('should filter appointments by status', async () => {
     const scheduledAppointments = [mockAppointments[0]]
-    
+
     mockPrismaClient.patient.findUnique.mockResolvedValue(mockPatient)
     vi.mocked(findManyTenantFiltered).mockResolvedValueOnce(scheduledAppointments).mockResolvedValueOnce(scheduledAppointments)
 
     const request = new NextRequest('http://localhost:3001/api/external/patients/patient-123/appointments?status=scheduled')
-    
+
     const response = await GET(request, { authenticatedCaller: 'patient-portal' } as any)
     const data = await response.json()
 
@@ -122,13 +122,13 @@ describe('GET /api/external/patients/[id]/appointments', () => {
     vi.mocked(findManyTenantFiltered).mockResolvedValueOnce(mockAppointments).mockResolvedValueOnce(mockAppointments)
 
     const request = new NextRequest('http://localhost:3001/api/external/patients/patient-123/appointments?from=2023-12-14&to=2023-12-16')
-    
+
     const response = await GET(request, { authenticatedCaller: 'patient-portal' } as any)
     const data = await response.json()
 
     expect(response.status).toBe(200)
     expect(data.success).toBe(true)
-    
+
     // Verify that findManyTenantFiltered was called with date filters
     expect(findManyTenantFiltered).toHaveBeenCalledWith(
       mockPatient.tenantId,
@@ -148,7 +148,7 @@ describe('GET /api/external/patients/[id]/appointments', () => {
     mockPrismaClient.patient.findUnique.mockResolvedValue(null)
 
     const request = new NextRequest('http://localhost:3001/api/external/patients/non-existent/appointments')
-    
+
     const response = await GET(request, { authenticatedCaller: 'patient-portal' } as any)
     const data = await response.json()
 
@@ -159,7 +159,7 @@ describe('GET /api/external/patients/[id]/appointments', () => {
 
   it('should return 400 for missing patient ID', async () => {
     const request = new NextRequest('http://localhost:3001/api/external/patients//appointments')
-    
+
     const response = await GET(request, { authenticatedCaller: 'patient-portal' } as any)
     const data = await response.json()
 
@@ -173,13 +173,13 @@ describe('GET /api/external/patients/[id]/appointments', () => {
     vi.mocked(findManyTenantFiltered).mockResolvedValueOnce([mockAppointments[0]]).mockResolvedValueOnce(mockAppointments)
 
     const request = new NextRequest('http://localhost:3001/api/external/patients/patient-123/appointments?limit=1')
-    
+
     const response = await GET(request, { authenticatedCaller: 'patient-portal' } as any)
     const data = await response.json()
 
     expect(response.status).toBe(200)
     expect(data.success).toBe(true)
-    
+
     // Verify that findManyTenantFiltered was called with take: 1
     expect(findManyTenantFiltered).toHaveBeenCalledWith(
       mockPatient.tenantId,
@@ -195,9 +195,9 @@ describe('GET /api/external/patients/[id]/appointments', () => {
     vi.mocked(findManyTenantFiltered).mockResolvedValueOnce(mockAppointments).mockResolvedValueOnce(mockAppointments)
 
     const request = new NextRequest('http://localhost:3001/api/external/patients/patient-123/appointments?limit=200')
-    
+
     const response = await GET(request, { authenticatedCaller: 'patient-portal' } as any)
-    
+
     // Verify that findManyTenantFiltered was called with take: 100 (max limit)
     expect(findManyTenantFiltered).toHaveBeenCalledWith(
       mockPatient.tenantId,

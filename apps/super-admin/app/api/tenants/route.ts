@@ -1,9 +1,11 @@
 import { NextResponse } from 'next/server'
 import { withSuperAdmin } from '@/lib/super-admin-auth'
-import { TenantService } from '@/lib/services/tenant-service'
-import { TenantHierarchyService } from '@/lib/services/tenant-hierarchy-service'
-import { AuditService } from '@/lib/services/audit-service'
-import { DatabaseConfigurationService } from '@/lib/services/database-configuration-service'
+import {
+    TenantService,
+    TenantHierarchyService,
+    AuditService,
+    DatabaseConfigurationService
+} from '@healthai/services'
 import { prisma } from '@/lib/db'
 
 // GET /api/super-admin/tenants - List/search tenants with enhanced filtering
@@ -83,8 +85,8 @@ export const POST = withSuperAdmin(async (request: Request, context: any) => {
 
         // Validate subdomain if provided
         if (body.subdomain) {
-            const { SubdomainService } = await import('@/lib/services/subdomain-service')
-            
+            const { SubdomainService } = await import('@healthai/services')
+
             const validation = SubdomainService.validateSubdomainFormat(body.subdomain)
             if (!validation.valid) {
                 return NextResponse.json(
@@ -239,7 +241,7 @@ export const POST = withSuperAdmin(async (request: Request, context: any) => {
             billingContactTitle: body.billingContact?.title,
             // Subdomain foundation
             subdomain: body.subdomain?.toLowerCase(),
-        })
+        }, context.session.user.id)
 
         // Store database provisioning information for post-creation processing
         // Database provisioning will be handled separately after tenant creation
@@ -263,13 +265,7 @@ export const POST = withSuperAdmin(async (request: Request, context: any) => {
             })
         }
 
-        // Log the action
-        await AuditService.logTenantCreation(
-            context.session.user.id,
-            tenant,
-            request.headers.get('x-forwarded-for') || undefined,
-            request.headers.get('user-agent') || undefined
-        )
+        // Audit log is now handled within TenantService.createTenant
 
         return NextResponse.json(tenant, { status: 201 })
     } catch (error) {

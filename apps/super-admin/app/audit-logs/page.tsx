@@ -19,7 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
   Button,
-} from "@/components/ui"
+} from "@healthai/ui"
 import { FileText, Loader2, AlertCircle, Info, AlertTriangle, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import { format } from 'date-fns'

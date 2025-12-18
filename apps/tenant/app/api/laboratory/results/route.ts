@@ -108,7 +108,7 @@ export const POST = withLicense('laboratory', async (request: NextRequest) => {
                 status: "final",
                 interpretation,
                 criticalValues: hasCriticalValues,
-                reportedBy: `${session.user.firstName} ${session.user.lastName}`,
+                reportedBy: session.user.name,
                 reportedDate: new Date(),
                 resultItems: {
                     create: resultItems.map((item: any) => ({

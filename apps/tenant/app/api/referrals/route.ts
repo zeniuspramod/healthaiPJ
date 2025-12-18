@@ -69,9 +69,15 @@ export const POST = withLicense('referrals', async (request: NextRequest) => {
 
         const referral = await prisma.referral.create({
             data: {
-                ...validatedData,
-                referringDoctorId: session.user.id, // Use logged-in user as referring doctor
                 tenantId: session.user.tenantId,
+                patientId: validatedData.patientId,
+                referringDoctorId: session.user.id,
+                specialtyRequired: "General", // Default as not in validation
+                reason: validatedData.reason,
+                urgency: validatedData.priority,
+                status: "pending",
+                referralDate: new Date(),
+                notes: validatedData.clinicalNotes,
                 appointmentDate: validatedData.appointmentDate
                     ? new Date(validatedData.appointmentDate)
                     : null,

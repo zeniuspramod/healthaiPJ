@@ -7,9 +7,23 @@ import { cn } from "@/lib/utils"
 
 const TooltipProvider = TooltipPrimitive.Provider
 
-const Tooltip = TooltipPrimitive.Root
+const Tooltip = ({
+    children,
+    ...props
+}: React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Root> & { children?: React.ReactNode }) => (
+    <TooltipPrimitive.Root {...props}>{children}</TooltipPrimitive.Root>
+)
 
-const TooltipTrigger = TooltipPrimitive.Trigger
+const TooltipTrigger = React.forwardRef<
+    React.ElementRef<typeof TooltipPrimitive.Trigger>,
+    React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Trigger> & { children?: React.ReactNode; asChild?: boolean }
+>(({ children, ...props }, ref) => (
+    // @ts-expect-error - Radix types issue with children
+    <TooltipPrimitive.Trigger ref={ref} {...props}>
+        {children}
+    </TooltipPrimitive.Trigger>
+))
+TooltipTrigger.displayName = TooltipPrimitive.Trigger.displayName
 
 const TooltipContent = React.forwardRef<
     React.ElementRef<typeof TooltipPrimitive.Content>,

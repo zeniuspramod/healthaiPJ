@@ -1,11 +1,11 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { 
-  Card, 
-  CardContent, 
-  CardDescription, 
-  CardHeader, 
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
   CardTitle,
   Button,
   Badge,
@@ -30,28 +30,53 @@ import {
   TooltipProvider,
   TooltipTrigger,
   useToast,
-  TableSkeleton,
+  Skeleton,
   Separator
-} from "@/components/ui"
-import { 
-  AlertTriangle, 
-  CheckCircle, 
-  XCircle, 
-  Clock, 
-  RefreshCw, 
-  Trash2, 
-  Settings, 
-  Database, 
-  Users, 
-  AlertCircle,
+} from "@healthai/ui"
+import {
+  MoreVertical,
+  AlertTriangle,
+  CheckCircle,
+  XCircle,
+  Clock,
+  RefreshCw,
+  Trash2,
+  Archive,
+  Search,
+  Filter,
+  ArrowUpDown,
+  Calendar as CalendarIcon,
   Play,
   Pause,
   Eye,
-  Filter,
   Download,
-  Upload
+  Upload,
+  Settings,
+  Database,
+  Users,
+  AlertCircle
 } from "lucide-react"
 import { format } from "date-fns"
+
+// Local TableSkeleton component since it's not yet in @healthai/ui
+function TableSkeleton({ rows, columns }: { rows: number; columns: number }) {
+  return (
+    <div className="space-y-3 p-4">
+      <div className="flex gap-4 mb-4">
+        {Array.from({ length: columns }).map((_, i) => (
+          <Skeleton key={`header-${i}`} className="h-4 w-full" />
+        ))}
+      </div>
+      {Array.from({ length: rows }).map((_, i) => (
+        <div key={`row-${i}`} className="flex gap-4">
+          {Array.from({ length: columns }).map((_, j) => (
+            <Skeleton key={`cell-${i}-${j}`} className="h-8 w-full" />
+          ))}
+        </div>
+      ))}
+    </div>
+  )
+}
 
 // Type definitions
 type CleanupCandidate = {
@@ -121,10 +146,10 @@ export interface CleanupDashboardProps {
 // Cleanup Dashboard Component
 // ============================================
 
-export function TenantCleanupDashboard({ 
-  tenants: initialTenants = [], 
+export function TenantCleanupDashboard({
+  tenants: initialTenants = [],
   onRefresh,
-  onBulkCleanup 
+  onBulkCleanup
 }: CleanupDashboardProps) {
   const [tenants, setTenants] = useState<TenantWithCleanupStatus[]>(initialTenants)
   const [isLoading, setIsLoading] = useState(false)
@@ -160,7 +185,7 @@ export function TenantCleanupDashboard({
       duration?: number
     }>
   } | null>(null)
-  
+
   const { toast } = useToast()
 
   // ============================================
@@ -177,15 +202,15 @@ export function TenantCleanupDashboard({
     setIsLoading(true)
     try {
       console.log('🔍 Loading cleanup candidates...')
-      
+
       const response = await fetch('/api/tenants/cleanup-candidates')
       if (!response.ok) {
         throw new Error('Failed to fetch cleanup candidates')
       }
-      
+
       const data = await response.json()
       const candidates = data.data || []
-      
+
       // Transform candidates to TenantWithCleanupStatus format
       const tenantsWithStatus: TenantWithCleanupStatus[] = candidates.map((candidate: any) => ({
         id: candidate.tenantId,
@@ -203,15 +228,15 @@ export function TenantCleanupDashboard({
           recommendedAction: candidate.recommendedAction?.type || 'none'
         }
       }))
-      
+
       setTenants(tenantsWithStatus)
-      
+
       toast({
         title: "Cleanup Candidates Loaded",
         description: `Found ${candidates.length} tenants requiring attention`,
         variant: candidates.length > 0 ? "default" : "default"
       })
-      
+
     } catch (error) {
       console.error('❌ Error loading cleanup candidates:', error)
       toast({
@@ -232,7 +257,7 @@ export function TenantCleanupDashboard({
       } else {
         await loadCleanupCandidates()
       }
-      
+
       toast({
         title: "Data Refreshed",
         description: "Cleanup candidates have been updated",
@@ -256,14 +281,14 @@ export function TenantCleanupDashboard({
     if (stateFilter !== 'all' && tenant.cleanupStatus.state !== stateFilter) {
       return false
     }
-    
+
     if (priorityFilter !== 'all') {
       const priority = calculatePriority(tenant.cleanupStatus.issues, tenant.cleanupStatus.lastChecked)
       if (priority !== priorityFilter) {
         return false
       }
     }
-    
+
     return true
   })
 
@@ -310,7 +335,7 @@ export function TenantCleanupDashboard({
         `Each tenant will require individual confirmation during processing.\n\n` +
         `Are you sure you want to proceed?`
       )
-      
+
       if (!confirmed) {
         return
       }
@@ -319,9 +344,9 @@ export function TenantCleanupDashboard({
     setBulkOperationInProgress(true)
     setBulkOperationSummary(null)
     const startTime = new Date()
-    setOperationProgress({ 
-      current: 0, 
-      total: selectedTenants.size, 
+    setOperationProgress({
+      current: 0,
+      total: selectedTenants.size,
       startTime,
       status: 'processing'
     })
@@ -410,7 +435,7 @@ export function TenantCleanupDashboard({
     } finally {
       setBulkOperationInProgress(false)
       setOperationProgress(null)
-      
+
       // Keep summary visible for a few seconds before clearing
       setTimeout(() => {
         setBulkOperationSummary(null)
@@ -467,14 +492,14 @@ export function TenantCleanupDashboard({
   const calculatePriority = (issues: any[], lastChecked: Date): 'low' | 'medium' | 'high' | 'critical' => {
     const criticalIssues = issues.filter(i => i.severity === 'critical')
     const errorIssues = issues.filter(i => i.severity === 'error')
-    
+
     if (criticalIssues.length > 0) return 'critical'
     if (errorIssues.length > 0) return 'high'
-    
+
     const hoursSinceCheck = (Date.now() - lastChecked.getTime()) / (1000 * 60 * 60)
     if (hoursSinceCheck > 24) return 'high'
     if (hoursSinceCheck > 4) return 'medium'
-    
+
     return 'low'
   }
 
@@ -486,10 +511,10 @@ export function TenantCleanupDashboard({
       failed: { className: 'bg-red-100 text-red-800', icon: XCircle },
       stuck: { className: 'bg-purple-100 text-purple-800', icon: AlertCircle },
     }
-    
+
     const variant = variants[state] || variants.failed
     const Icon = variant.icon
-    
+
     return (
       <Badge className={variant.className}>
         <Icon className="h-3 w-3 mr-1" />
@@ -505,7 +530,7 @@ export function TenantCleanupDashboard({
       high: 'bg-orange-100 text-orange-800',
       critical: 'bg-red-100 text-red-800',
     }
-    
+
     return (
       <Badge className={variants[priority] || variants.low}>
         {priority.charAt(0).toUpperCase() + priority.slice(1)}
@@ -515,17 +540,17 @@ export function TenantCleanupDashboard({
 
   const getRecommendedActionButton = (tenant: TenantWithCleanupStatus) => {
     const { recommendedAction } = tenant.cleanupStatus
-    
+
     const actionConfig: Record<string, { label: string; variant: any; icon: any }> = {
       recover: { label: 'Recover', variant: 'default', icon: RefreshCw },
       cleanup: { label: 'Cleanup', variant: 'secondary', icon: Settings },
       force_delete: { label: 'Force Delete', variant: 'destructive', icon: Trash2 },
       none: { label: 'No Action', variant: 'ghost', icon: CheckCircle },
     }
-    
+
     const config = actionConfig[recommendedAction] || actionConfig.none
     const Icon = config.icon
-    
+
     return (
       <TooltipProvider>
         <Tooltip>
@@ -661,10 +686,10 @@ export function TenantCleanupDashboard({
                 <span>
                   Processing: {operationProgress.currentTenantName || operationProgress.currentTenant || 'Unknown'}
                   {operationProgress.status && (
-                    <Badge 
-                      variant={operationProgress.status === 'completed' ? 'default' : 
-                              operationProgress.status === 'failed' ? 'destructive' : 
-                              operationProgress.status === 'skipped' ? 'secondary' : 'outline'}
+                    <Badge
+                      variant={operationProgress.status === 'completed' ? 'default' :
+                        operationProgress.status === 'failed' ? 'destructive' :
+                          operationProgress.status === 'skipped' ? 'secondary' : 'outline'}
                       className="ml-2"
                     >
                       {operationProgress.status}
@@ -673,8 +698,8 @@ export function TenantCleanupDashboard({
                 </span>
                 <span>{operationProgress.current} / {operationProgress.total}</span>
               </div>
-              <Progress 
-                value={(operationProgress.current / operationProgress.total) * 100} 
+              <Progress
+                value={(operationProgress.current / operationProgress.total) * 100}
                 className="w-full"
               />
               {operationProgress.startTime && (
@@ -685,7 +710,7 @@ export function TenantCleanupDashboard({
                   {operationProgress.current > 0 && (
                     <span>
                       Est. remaining: {Math.floor(
-                        ((Date.now() - operationProgress.startTime.getTime()) / operationProgress.current) * 
+                        ((Date.now() - operationProgress.startTime.getTime()) / operationProgress.current) *
                         (operationProgress.total - operationProgress.current) / 1000
                       )}s
                     </span>
@@ -722,7 +747,7 @@ export function TenantCleanupDashboard({
                   <p className="text-muted-foreground">Success Rate</p>
                 </div>
               </div>
-              
+
               {Object.keys(bulkOperationSummary.errorsByType).length > 0 && (
                 <div>
                   <p className="text-sm font-medium mb-2">Error Breakdown:</p>
@@ -735,7 +760,7 @@ export function TenantCleanupDashboard({
                   </div>
                 </div>
               )}
-              
+
               <div className="text-xs text-muted-foreground">
                 Total processing time: {(bulkOperationSummary.totalDuration / 1000).toFixed(1)}s
               </div>
@@ -807,10 +832,10 @@ export function TenantCleanupDashboard({
                     Operations will be processed sequentially with individual progress tracking
                   </div>
                 </div>
-                
+
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-xs text-blue-700 font-medium">Bulk Actions:</span>
-                  
+
                   <TooltipProvider>
                     <Tooltip>
                       <TooltipTrigger asChild>
@@ -917,14 +942,14 @@ export function TenantCleanupDashboard({
                   const tenant = tenants.find(t => t.id === id)
                   return tenant?.cleanupStatus.recommendedAction === 'force_delete'
                 }) && (
-                  <Alert className="bg-red-50 border-red-200">
-                    <AlertTriangle className="h-4 w-4 text-red-600" />
-                    <AlertTitle className="text-red-800">Safety Notice</AlertTitle>
-                    <AlertDescription className="text-red-700 text-sm">
-                      Some selected tenants are recommended for force deletion. This operation will permanently remove tenant data and cannot be undone. Each tenant will require individual confirmation during processing.
-                    </AlertDescription>
-                  </Alert>
-                )}
+                    <Alert className="bg-red-50 border-red-200">
+                      <AlertTriangle className="h-4 w-4 text-red-600" />
+                      <AlertTitle className="text-red-800">Safety Notice</AlertTitle>
+                      <AlertDescription className="text-red-700 text-sm">
+                        Some selected tenants are recommended for force deletion. This operation will permanently remove tenant data and cannot be undone. Each tenant will require individual confirmation during processing.
+                      </AlertDescription>
+                    </Alert>
+                  )}
               </div>
             )}
           </div>
@@ -958,7 +983,7 @@ export function TenantCleanupDashboard({
                 <TableBody>
                   {filteredTenants.map((tenant) => {
                     const priority = calculatePriority(tenant.cleanupStatus.issues, tenant.cleanupStatus.lastChecked)
-                    
+
                     return (
                       <TableRow key={tenant.id}>
                         <TableCell>

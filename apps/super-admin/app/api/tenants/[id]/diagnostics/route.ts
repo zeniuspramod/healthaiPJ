@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { AuditService } from '@/lib/services/audit-service'
+import { AuditService } from '@healthai/services'
 import { prisma } from '@/lib/db'
 
 /**
@@ -84,7 +84,7 @@ export async function POST(
     // Check database configuration completeness
     const hasPartialConfig = !!(tenant.databaseHost || tenant.databasePassword || tenant.dedicatedDatabaseUrl)
     const hasCompleteConfig = !!(tenant.databaseHost && tenant.databasePort && tenant.databaseName && tenant.databaseUsername)
-    
+
     diagnosticResult.databaseConfigured = hasCompleteConfig
 
     // Analyze configuration state
@@ -117,7 +117,7 @@ export async function POST(
       // TODO: Implement actual connection validation in tasks 9-10
       diagnosticResult.databaseConnectable = true
       diagnosticResult.state = 'clean'
-      
+
       if (!tenant.dedicatedDatabaseUrl) {
         diagnosticResult.issues.push({
           type: 'database_config_mismatch',
@@ -160,7 +160,7 @@ export async function POST(
         take: 5
       })
 
-      const failedAttempts = recentHistory.filter(h => 
+      const failedAttempts = recentHistory.filter(h =>
         h.action.includes('failed') || h.action.includes('error')
       ).length
 
@@ -205,9 +205,9 @@ export async function POST(
 
   } catch (error) {
     console.error('Diagnostics endpoint error:', error)
-    
+
     return NextResponse.json(
-      { 
+      {
         error: 'Diagnostics failed',
         details: error instanceof Error ? error.message : 'Unknown error'
       },

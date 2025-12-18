@@ -2,8 +2,7 @@
 
 import { useState } from "react"
 import { ChevronRight, ChevronDown, Building2, Users } from "lucide-react"
-import { Badge } from "@/components/ui"
-import { Button } from "@/components/ui"
+import { Badge, Button } from "@healthai/ui"
 import { cn } from "@/lib/utils"
 
 interface TenantNode {

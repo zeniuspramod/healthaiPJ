@@ -1,7 +1,6 @@
 "use client"
 
-import { Card } from "@/components/ui"
-import { Badge } from "@/components/ui"
+import { Card, Badge } from "@healthai/ui"
 import { TrendingUp, Users, Package } from "lucide-react"
 
 interface LicenseUsage {
@@ -82,7 +81,7 @@ export function LicenseUsageChart({ usage }: LicenseUsageChartProps) {
                   usage
                     .filter((u) => u.totalQuantity)
                     .reduce((sum, u) => sum + getUsagePercentage(u.usedQuantity, u.totalQuantity), 0) /
-                    usage.filter((u) => u.totalQuantity).length || 0
+                  usage.filter((u) => u.totalQuantity).length || 0
                 )}%
               </p>
             </div>

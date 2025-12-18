@@ -1,20 +1,20 @@
 "use client"
 
 import { useState } from "react"
-import { Button } from "@/components/ui"
 import {
+  Button,
   Dialog,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui"
-import { Input } from "@/components/ui"
-import { Label } from "@/components/ui"
-import { Textarea } from "@/components/ui"
+  Input,
+  Label,
+  Textarea,
+  useToast,
+} from "@healthai/ui"
 import { Loader2 } from "lucide-react"
-import { useToast } from "@/components/ui"
 
 interface CreateSpecialtyDialogProps {
   open: boolean

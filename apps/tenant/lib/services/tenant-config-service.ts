@@ -1,3 +1,4 @@
+import { PrismaClient } from '@prisma/client'
 import prisma from '@/lib/db'
 import crypto from 'crypto'
 
@@ -62,23 +63,78 @@ export class TenantConfigService {
   /**
    * Get tenant configuration by tenant ID
    */
+  /**
+   * Get tenant configuration by tenant ID
+   */
   static async getConfig(tenantId: string): Promise<TenantConfig | null> {
+    // 1. Try to find config in the default (shared) database
     const config = await prisma.tenantConfig.findUnique({
       where: { tenantId },
     })
 
-    if (!config) {
-      return null
+    if (config) {
+      // Decrypt sensitive fields before returning
+      return {
+        ...config,
+        superAdminApiKey: this.decryptApiKey(config.superAdminApiKey),
+        databaseConnectionString: config.databaseConnectionString
+          ? this.decryptConnectionString(config.databaseConnectionString)
+          : null,
+      } as TenantConfig
     }
 
-    // Decrypt sensitive fields before returning
-    return {
-      ...config,
-      superAdminApiKey: this.decryptApiKey(config.superAdminApiKey),
-      databaseConnectionString: config.databaseConnectionString
-        ? this.decryptConnectionString(config.databaseConnectionString)
-        : null,
-    } as TenantConfig
+    // 2. If not found, check if it's an isolated tenant in the Tenant registry
+    // This allows us to bootstrap the connection to the isolated database
+    try {
+      // We cast to any because accessing the Tenant model which might not be exposed 
+      // in the default Tenant App Prisma client types, though currently it shares the schema.
+      const tenant = await (prisma as any).tenant.findUnique({
+        where: { id: tenantId },
+      })
+
+      if (
+        tenant &&
+        tenant.deploymentModel === 'isolated' &&
+        tenant.dedicatedDatabaseUrl
+      ) {
+        // Decrypt the connection string for the isolated database
+        // Note: This assumes the encryption key is shared or compatible
+        const connectionString = this.decryptConnectionString(tenant.dedicatedDatabaseUrl)
+
+        if (connectionString) {
+          // Connect to the isolated database to fetch the config
+          const isolatedClient = new PrismaClient({
+            datasources: {
+              db: {
+                url: connectionString,
+              },
+            },
+          })
+
+          try {
+            const isolatedConfig = await isolatedClient.tenantConfig.findUnique({
+              where: { tenantId },
+            })
+
+            if (isolatedConfig) {
+              return {
+                ...isolatedConfig,
+                superAdminApiKey: this.decryptApiKey(isolatedConfig.superAdminApiKey),
+                databaseConnectionString: isolatedConfig.databaseConnectionString
+                  ? this.decryptConnectionString(isolatedConfig.databaseConnectionString)
+                  : null,
+              } as TenantConfig
+            }
+          } finally {
+            await isolatedClient.$disconnect()
+          }
+        }
+      }
+    } catch (error) {
+      console.error('Failed to lookup isolated tenant config:', error)
+    }
+
+    return null
   }
 
   /**
@@ -121,11 +177,53 @@ export class TenantConfigService {
     })
 
     // Return with decrypted fields
-    return {
+    const decryptedConfig = {
       ...config,
       superAdminApiKey: data.superAdminApiKey,
       databaseConnectionString: data.databaseConnectionString || null,
     } as TenantConfig
+
+    // 2. Redundancy: If isolated deployment, also write config to the isolated database
+    if (data.deploymentModel === 'isolated' && data.databaseConnectionString) {
+      try {
+        console.log(`[TenantConfig] Writing redundant config to isolated DB for ${data.tenantId}`)
+        const connectionString = data.databaseConnectionString
+
+        // Connect to isolated DB
+        const isolatedClient = new PrismaClient({
+          datasources: { db: { url: connectionString } }
+        })
+
+        try {
+          // Ensure the config table exists (it should via migration)
+          // We use the same encrypted values for consistency
+          await isolatedClient.tenantConfig.create({
+            data: {
+              tenantId: data.tenantId,
+              tenantName: data.tenantName,
+              deploymentModel: 'isolated',
+              databaseConnectionString: encryptedConnectionString, // Store self-reference encrypted
+              superAdminApiUrl: data.superAdminApiUrl,
+              superAdminApiKey: encryptedApiKey,
+              timezone: data.timezone || 'UTC',
+              workingHoursStart: data.workingHoursStart || '09:00',
+              workingHoursEnd: data.workingHoursEnd || '17:00',
+              appointmentDuration: data.appointmentDuration || 30,
+            }
+          })
+          console.log(`[TenantConfig] Successfully wrote redundant config to isolated DB`)
+        } catch (isolatedError) {
+          console.error(`[TenantConfig] Failed to write redundant config (Non-blocking):`, isolatedError)
+          // Do not fail the main operation if redundancy fails
+        } finally {
+          await isolatedClient.$disconnect()
+        }
+      } catch (connError) {
+        console.error(`[TenantConfig] Failed to connect to isolated DB for redundancy:`, connError)
+      }
+    }
+
+    return decryptedConfig
   }
 
   /**
@@ -161,7 +259,7 @@ export class TenantConfigService {
         : this.decryptApiKey(config.superAdminApiKey),
       databaseConnectionString: config.databaseConnectionString
         ? data.databaseConnectionString ||
-          this.decryptConnectionString(config.databaseConnectionString)
+        this.decryptConnectionString(config.databaseConnectionString)
         : null,
     } as TenantConfig
   }

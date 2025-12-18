@@ -2,7 +2,7 @@
 
 import { use, useState, useEffect } from "react"
 import { SuperAdminLayout } from "@/components/super-admin-layout"
-import { Button, Card, CardContent, CardHeader, CardTitle, Badge } from "@/components/ui"
+import { Button, Card, CardContent, CardHeader, CardTitle, Badge } from "@healthai/ui"
 import {
   Users,
   HardDrive,
@@ -48,7 +48,7 @@ function TenantDetailsPage({ params }: TenantDetailsPageProps) {
         const data = await response.json()
         const candidates = data.data || []
         const tenantCandidate = candidates.find((c: any) => c.tenantId === id)
-        
+
         if (tenantCandidate) {
           const priority = calculateCleanupPriority(tenantCandidate.issues, new Date(tenantCandidate.detectedAt))
           setCleanupStatus({
@@ -79,14 +79,14 @@ function TenantDetailsPage({ params }: TenantDetailsPageProps) {
   const calculateCleanupPriority = (issues: any[], detectedAt: Date): 'low' | 'medium' | 'high' | 'critical' => {
     const criticalIssues = issues.filter(i => i.severity === 'critical')
     const errorIssues = issues.filter(i => i.severity === 'error')
-    
+
     if (criticalIssues.length > 0) return 'critical'
     if (errorIssues.length > 0) return 'high'
-    
+
     const hoursSinceDetection = (Date.now() - detectedAt.getTime()) / (1000 * 60 * 60)
     if (hoursSinceDetection > 24) return 'high'
     if (hoursSinceDetection > 4) return 'medium'
-    
+
     return 'low'
   }
 
@@ -106,10 +106,10 @@ function TenantDetailsPage({ params }: TenantDetailsPageProps) {
       failed: { className: 'bg-red-100 text-red-800', icon: XCircle },
       stuck: { className: 'bg-purple-100 text-purple-800', icon: AlertCircle },
     }
-    
+
     const variant = variants[cleanupStatus.state] || variants.failed
     const Icon = variant.icon
-    
+
     return (
       <Badge className={variant.className}>
         <Icon className="h-3 w-3 mr-1" />
@@ -254,8 +254,8 @@ function TenantDetailsPage({ params }: TenantDetailsPageProps) {
                     {tenant.subscriptions?.[0]?.planName || "No Plan"}
                   </div>
                   <p className="text-xs text-muted-foreground mt-1">
-                    {tenant.subscriptions?.[0]?.billingCycle ? 
-                      `${tenant.subscriptions[0].billingCycle.charAt(0).toUpperCase() + tenant.subscriptions[0].billingCycle.slice(1)} billing` : 
+                    {tenant.subscriptions?.[0]?.billingCycle ?
+                      `${tenant.subscriptions[0].billingCycle.charAt(0).toUpperCase() + tenant.subscriptions[0].billingCycle.slice(1)} billing` :
                       "No active subscription"}
                   </p>
                 </div>

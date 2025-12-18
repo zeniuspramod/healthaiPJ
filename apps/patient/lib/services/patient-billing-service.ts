@@ -1,5 +1,5 @@
-import { dbConnectionManager } from '@/lib/services/database-connection-manager'
-import { Invoice, Payment, InvoiceStatus, PaymentStatus } from '@/lib/types'
+import { getDbClient } from '@/lib/db'
+import { Invoice, Payment, InvoiceStatus, PaymentStatus, InvoiceItem, PaymentMethod } from '@/lib/types'
 
 // ============================================
 // TYPE DEFINITIONS
@@ -25,31 +25,89 @@ export interface PaymentHistory {
 
 export class PatientBillingService {
   /**
+   * Helper to map Prisma invoice to application Invoice type
+   */
+  private static mapToInvoice(prismaInvoice: any): Invoice {
+    const total = prismaInvoice.totalAmount
+    const amountPaid = prismaInvoice.paidAmount
+    const amountDue = total - amountPaid
+
+    // Parse items if string, otherwise use as is (Prisma handles JSON)
+    let items: InvoiceItem[] = []
+    if (typeof prismaInvoice.items === 'string') {
+      try {
+        items = JSON.parse(prismaInvoice.items)
+      } catch (e) {
+        items = []
+      }
+    } else if (Array.isArray(prismaInvoice.items)) {
+      items = prismaInvoice.items as any
+    }
+
+    return {
+      id: prismaInvoice.id,
+      tenantId: prismaInvoice.tenantId,
+      patientId: prismaInvoice.patientId,
+      invoiceNumber: prismaInvoice.invoiceNumber,
+      invoiceDate: prismaInvoice.invoiceDate,
+      dueDate: prismaInvoice.dueDate,
+      status: prismaInvoice.status as InvoiceStatus,
+      items: items,
+      subtotal: total, // Assuming no separate subtotal in simplified DB model
+      tax: 0, // Simplified
+      discount: 0, // Simplified
+      total: total,
+      amountPaid: amountPaid,
+      amountDue: amountDue,
+      notes: prismaInvoice.notes || undefined,
+      createdAt: prismaInvoice.createdAt,
+      updatedAt: prismaInvoice.updatedAt
+    }
+  }
+
+  /**
+   * Helper to map Prisma payment to application Payment type
+   */
+  private static mapToPayment(prismaPayment: any): Payment {
+    return {
+      id: prismaPayment.id,
+      tenantId: prismaPayment.tenantId,
+      invoiceId: prismaPayment.invoiceId || '',
+      patientId: prismaPayment.patientId,
+      amount: prismaPayment.amount,
+      method: prismaPayment.method as PaymentMethod,
+      status: prismaPayment.status as any,
+      transactionId: prismaPayment.transactionId || undefined,
+      paymentDate: prismaPayment.paymentDate,
+      notes: prismaPayment.notes || undefined,
+      createdAt: prismaPayment.createdAt
+    }
+  }
+
+  /**
    * Get billing summary for a patient
    * CRITICAL: ALL queries include patientId filter for patient-level isolation
    */
   static async getBillingSummary(patientId: string, tenantId: string): Promise<BillingSummary> {
     try {
       // Get database connection for this tenant
-      const connection = await dbConnectionManager.getConnection(tenantId)
-      const prisma = connection.client
+      const prisma = await getDbClient(tenantId)
 
       // Get all invoices for this patient
-      const invoices = await prisma.invoice.findMany({
+      const prismaInvoices = await prisma.invoice.findMany({
         where: {
           tenantId, // REQUIRED: Tenant isolation
           patientId, // REQUIRED: Patient isolation
-        },
-        include: {
-          items: true,
         },
         orderBy: {
           invoiceDate: 'desc',
         },
       })
 
+      const invoices = prismaInvoices.map(this.mapToInvoice)
+
       // Get all payments for this patient
-      const payments = await prisma.payment.findMany({
+      const prismaPayments = await prisma.payment.findMany({
         where: {
           tenantId, // REQUIRED: Tenant isolation
           patientId, // REQUIRED: Patient isolation
@@ -60,6 +118,8 @@ export class PatientBillingService {
         take: 5, // Get last 5 payments for summary
       })
 
+      const payments = prismaPayments.map(this.mapToPayment)
+
       // Calculate totals
       const totalOutstanding = invoices
         .filter(invoice => invoice.status !== 'paid' && invoice.status !== 'cancelled')
@@ -69,8 +129,8 @@ export class PatientBillingService {
         .reduce((sum, invoice) => sum + invoice.amountPaid, 0)
 
       const overdueAmount = invoices
-        .filter(invoice => 
-          invoice.status === 'overdue' || 
+        .filter(invoice =>
+          invoice.status === 'overdue' ||
           (invoice.dueDate < new Date() && invoice.amountDue > 0)
         )
         .reduce((sum, invoice) => sum + invoice.amountDue, 0)
@@ -80,8 +140,8 @@ export class PatientBillingService {
       thirtyDaysFromNow.setDate(thirtyDaysFromNow.getDate() + 30)
 
       const upcomingDues = invoices
-        .filter(invoice => 
-          invoice.amountDue > 0 && 
+        .filter(invoice =>
+          invoice.amountDue > 0 &&
           invoice.dueDate <= thirtyDaysFromNow &&
           invoice.dueDate >= new Date() &&
           invoice.status !== 'paid' &&
@@ -107,7 +167,7 @@ export class PatientBillingService {
    * CRITICAL: ALL queries include patientId filter for patient-level isolation
    */
   static async getPatientInvoices(
-    patientId: string, 
+    patientId: string,
     tenantId: string,
     options: {
       status?: InvoiceStatus
@@ -116,8 +176,7 @@ export class PatientBillingService {
     } = {}
   ): Promise<Invoice[]> {
     try {
-      const connection = await dbConnectionManager.getConnection(tenantId)
-      const prisma = connection.client
+      const prisma = await getDbClient(tenantId)
 
       const whereClause: any = {
         tenantId, // REQUIRED: Tenant isolation
@@ -128,11 +187,8 @@ export class PatientBillingService {
         whereClause.status = options.status
       }
 
-      const invoices = await prisma.invoice.findMany({
+      const prismaInvoices = await prisma.invoice.findMany({
         where: whereClause,
-        include: {
-          items: true,
-        },
         orderBy: {
           invoiceDate: 'desc',
         },
@@ -140,7 +196,7 @@ export class PatientBillingService {
         skip: options.offset || 0,
       })
 
-      return invoices
+      return prismaInvoices.map(this.mapToInvoice)
     } catch (error) {
       console.error(`Failed to get invoices for patient ${patientId}:`, error)
       throw new Error('Failed to retrieve invoices')
@@ -152,13 +208,12 @@ export class PatientBillingService {
    * CRITICAL: ALL queries include patientId filter for patient-level isolation
    */
   static async getInvoiceById(
-    invoiceId: string, 
-    patientId: string, 
+    invoiceId: string,
+    patientId: string,
     tenantId: string
   ): Promise<Invoice | null> {
     try {
-      const connection = await dbConnectionManager.getConnection(tenantId)
-      const prisma = connection.client
+      const prisma = await getDbClient(tenantId)
 
       const invoice = await prisma.invoice.findFirst({
         where: {
@@ -166,12 +221,11 @@ export class PatientBillingService {
           tenantId, // REQUIRED: Tenant isolation
           patientId, // REQUIRED: Patient isolation
         },
-        include: {
-          items: true,
-        },
       })
 
-      return invoice
+      if (!invoice) return null
+      return this.mapToInvoice(invoice)
+
     } catch (error) {
       console.error(`Failed to get invoice ${invoiceId} for patient ${patientId}:`, error)
       throw new Error('Failed to retrieve invoice')
@@ -183,7 +237,7 @@ export class PatientBillingService {
    * CRITICAL: ALL queries include patientId filter for patient-level isolation
    */
   static async getPaymentHistory(
-    patientId: string, 
+    patientId: string,
     tenantId: string,
     options: {
       limit?: number
@@ -191,10 +245,9 @@ export class PatientBillingService {
     } = {}
   ): Promise<PaymentHistory> {
     try {
-      const connection = await dbConnectionManager.getConnection(tenantId)
-      const prisma = connection.client
+      const prisma = await getDbClient(tenantId)
 
-      const payments = await prisma.payment.findMany({
+      const prismaPayments = await prisma.payment.findMany({
         where: {
           tenantId, // REQUIRED: Tenant isolation
           patientId, // REQUIRED: Patient isolation
@@ -206,6 +259,8 @@ export class PatientBillingService {
         take: options.limit || 50,
         skip: options.offset || 0,
       })
+
+      const payments = prismaPayments.map(this.mapToPayment)
 
       const totalPaid = payments.reduce((sum, payment) => sum + payment.amount, 0)
       const lastPaymentDate = payments.length > 0 ? payments[0].paymentDate : undefined
@@ -227,29 +282,28 @@ export class PatientBillingService {
    */
   static async getOutstandingInvoices(patientId: string, tenantId: string): Promise<Invoice[]> {
     try {
-      const connection = await dbConnectionManager.getConnection(tenantId)
-      const prisma = connection.client
+      const prisma = await getDbClient(tenantId)
 
-      const invoices = await prisma.invoice.findMany({
+      // Since we can't query computed column amountDue, we fetch potential outstanding invoices and filter in memory
+      // Fetch invoices where status is NOT paid and NOT cancelled
+      const prismaInvoices = await prisma.invoice.findMany({
         where: {
           tenantId, // REQUIRED: Tenant isolation
           patientId, // REQUIRED: Patient isolation
-          amountDue: {
-            gt: 0, // Greater than 0
-          },
           status: {
             notIn: ['paid', 'cancelled'],
           },
-        },
-        include: {
-          items: true,
         },
         orderBy: {
           dueDate: 'asc', // Oldest due date first
         },
       })
 
-      return invoices
+      const invoices = prismaInvoices.map(this.mapToInvoice)
+
+      // Filter for actual outstanding amount > 0
+      return invoices.filter(inv => inv.amountDue > 0)
+
     } catch (error) {
       console.error(`Failed to get outstanding invoices for patient ${patientId}:`, error)
       throw new Error('Failed to retrieve outstanding invoices')
@@ -262,34 +316,32 @@ export class PatientBillingService {
    */
   static async getOverdueInvoices(patientId: string, tenantId: string): Promise<Invoice[]> {
     try {
-      const connection = await dbConnectionManager.getConnection(tenantId)
-      const prisma = connection.client
+      const prisma = await getDbClient(tenantId)
 
       const today = new Date()
 
-      const invoices = await prisma.invoice.findMany({
+      // Fetch potential overdue invoices
+      const prismaInvoices = await prisma.invoice.findMany({
         where: {
           tenantId, // REQUIRED: Tenant isolation
           patientId, // REQUIRED: Patient isolation
           dueDate: {
             lt: today, // Less than today (overdue)
           },
-          amountDue: {
-            gt: 0, // Greater than 0
-          },
           status: {
             notIn: ['paid', 'cancelled'],
           },
-        },
-        include: {
-          items: true,
         },
         orderBy: {
           dueDate: 'asc', // Oldest due date first
         },
       })
 
-      return invoices
+      const invoices = prismaInvoices.map(this.mapToInvoice)
+
+      // Filter for actual outstanding amount > 0
+      return invoices.filter(inv => inv.amountDue > 0)
+
     } catch (error) {
       console.error(`Failed to get overdue invoices for patient ${patientId}:`, error)
       throw new Error('Failed to retrieve overdue invoices')
@@ -301,15 +353,14 @@ export class PatientBillingService {
    * CRITICAL: ALL queries include patientId filter for patient-level isolation
    */
   static async getInvoicePayments(
-    invoiceId: string, 
-    patientId: string, 
+    invoiceId: string,
+    patientId: string,
     tenantId: string
   ): Promise<Payment[]> {
     try {
-      const connection = await dbConnectionManager.getConnection(tenantId)
-      const prisma = connection.client
+      const prisma = await getDbClient(tenantId)
 
-      const payments = await prisma.payment.findMany({
+      const prismaPayments = await prisma.payment.findMany({
         where: {
           invoiceId,
           tenantId, // REQUIRED: Tenant isolation
@@ -320,7 +371,7 @@ export class PatientBillingService {
         },
       })
 
-      return payments
+      return prismaPayments.map(this.mapToPayment)
     } catch (error) {
       console.error(`Failed to get payments for invoice ${invoiceId}:`, error)
       throw new Error('Failed to retrieve invoice payments')
@@ -398,7 +449,7 @@ export async function getBillingSummary(patientId: string, tenantId: string): Pr
  * Get patient invoices (convenience function)
  */
 export async function getPatientInvoices(
-  patientId: string, 
+  patientId: string,
   tenantId: string,
   options?: {
     status?: InvoiceStatus
@@ -413,7 +464,7 @@ export async function getPatientInvoices(
  * Get payment history (convenience function)
  */
 export async function getPaymentHistory(
-  patientId: string, 
+  patientId: string,
   tenantId: string,
   options?: {
     limit?: number

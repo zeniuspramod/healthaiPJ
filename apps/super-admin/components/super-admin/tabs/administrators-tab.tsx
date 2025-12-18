@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { TenantAdministratorsList } from "@/components/super-admin/tenant-administrators-list"
 import { CreateTenantAdminDialog } from "@/components/super-admin/create-tenant-admin-dialog"
-import { Button } from "@/components/ui"
+import { Button } from "@healthai/ui"
 import { UserPlus } from "lucide-react"
 
 interface AdministratorsTabProps {
@@ -39,8 +39,8 @@ export function AdministratorsTab({ tenantId, tenantName, deploymentModel = "sha
         </Button>
       </div>
 
-      <TenantAdministratorsList 
-        tenantId={tenantId} 
+      <TenantAdministratorsList
+        tenantId={tenantId}
         tenantName={tenantName}
         refreshKey={refreshKey}
       />

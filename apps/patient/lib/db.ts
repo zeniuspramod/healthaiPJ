@@ -1,24 +1,12 @@
-/**
- * Database Client for Patient Portal
- * Provides a singleton Prisma client instance for the Tenant-Patient Shared Database
- */
+import { ApplicationClient, getTenantContext } from '@healthai/database'
 
-import { PrismaClient } from '@healthai/database'
-
-const globalForPrisma = globalThis as unknown as {
-  prisma: PrismaClient | undefined
+export async function getDbClient(tenantId?: string): Promise<ApplicationClient> {
+  if (!tenantId) {
+    throw new Error('Tenant ID is required to get database client')
+  }
+  const context = await getTenantContext(tenantId)
+  return context.db
 }
 
-export const db = globalForPrisma.prisma ?? new PrismaClient({
-  log: process.env.NODE_ENV === 'development' ? ['query', 'error', 'warn'] : ['error'],
-})
+export { getTenantContext }
 
-if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = db
-
-export default db
-
-if (process.env.NODE_ENV !== 'production') {
-  globalThis.__prisma = db
-}
-
-export default db

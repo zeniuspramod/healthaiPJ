@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { withSuperAdmin } from '@/lib/super-admin-auth'
-import { AuditService } from '@/lib/services/audit-service'
+import { AuditService } from '@healthai/services'
 
 /**
  * GET /api/super-admin/audit-logs/export

@@ -1,8 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Progress, Alert, AlertDescription } from "@/components/ui";
 import {
+  Button,
+  Progress,
+  Alert,
+  AlertDescription,
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
@@ -11,7 +14,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@/components/ui";
+} from "@healthai/ui"
 import { AlertCircle, Check, Loader2 } from "lucide-react";
 
 // Step interfaces
@@ -54,19 +57,19 @@ export interface TenantFormData {
   email: string;
   timezone: string;
   parentTenantId?: string;
-  
+
   // Step 2: Contacts
   primaryContact: ContactInfo;
   adminContact?: ContactInfo;
   billingContact?: ContactInfo;
-  
+
   // Step 3: Specialties (Optional)
   specialtyIds: string[];
-  
+
   // Step 4: Deployment Model (Required)
   deploymentModel: 'shared' | 'isolated' | '';
   subdomain?: string;
-  
+
   // Database Configuration (for isolated deployments)
   databaseProvisioningMode?: 'existing' | 'new';
   databaseConnectionConfig?: {
@@ -76,16 +79,16 @@ export interface TenantFormData {
     password: string;
     ssl?: boolean;
   };
-  
+
   // Step 5: Subscription Plan (Optional) - replaces individual licenses
   subscriptionPlanId?: string;
-  
+
   // Step 6: Integrations (Optional)
   integrations: IntegrationAssignment[];
-  
+
   // Step 7: Administrators (Optional)
   administrators: TenantAdminInfo[];
-  
+
   // Deprecated: kept for backward compatibility
   licenses?: LicenseAssignment[];
 }
@@ -192,13 +195,13 @@ export function TenantOnboardingWizard({
   const validateStep = async (): Promise<boolean> => {
     // Step 1: Basic Details validation
     if (currentStepIndex === 0) {
-      if (!formData.name.trim() || !formData.type || !formData.street.trim() || 
-          !formData.city.trim() || !formData.state.trim() || !formData.zipCode.trim() ||
-          !formData.country.trim() || !formData.phone.trim() || !formData.email.trim()) {
+      if (!formData.name.trim() || !formData.type || !formData.street.trim() ||
+        !formData.city.trim() || !formData.state.trim() || !formData.zipCode.trim() ||
+        !formData.country.trim() || !formData.phone.trim() || !formData.email.trim()) {
         setError('Please fill in all required fields');
         return false;
       }
-      
+
       // Check email uniqueness
       try {
         const response = await fetch(`/api/tenants/check-email?email=${encodeURIComponent(formData.email)}`);
@@ -211,23 +214,23 @@ export function TenantOnboardingWizard({
         console.error('Error checking email:', err);
       }
     }
-    
+
     // Step 2: Contacts validation
     if (currentStepIndex === 1) {
-      if (!formData.primaryContact.name.trim() || !formData.primaryContact.email.trim() || 
-          !formData.primaryContact.phone.trim()) {
+      if (!formData.primaryContact.name.trim() || !formData.primaryContact.email.trim() ||
+        !formData.primaryContact.phone.trim()) {
         setError('Please fill in all required primary contact fields');
         return false;
       }
     }
-    
+
     // Step 4: Database configuration validation
     if (currentStepIndex === 3) {
       if (!formData.deploymentModel) {
         setError('Please select a deployment model');
         return false;
       }
-      
+
       // Validate database configuration for isolated deployments
       if (formData.deploymentModel === 'isolated') {
         // For isolated deployments, ensure automatic provisioning is set
@@ -235,37 +238,37 @@ export function TenantOnboardingWizard({
           setError('Isolated deployments require automatic database provisioning');
           return false;
         }
-        
+
         // Ensure subdomain is available for isolated deployments
         if (!formData.subdomain?.trim()) {
           setError('Subdomain is required for isolated deployments');
           return false;
         }
-        
+
         // No additional validation needed for automatic provisioning
         // The provisioning will happen after tenant creation
       }
     }
-    
+
     return true;
   };
 
   const handleNext = async () => {
     const isValid = await validateStep();
     if (!isValid) return;
-    
+
     // If this is the review step, submit the form
     if (currentStepIndex === steps.length - 1) {
       await handleSubmit();
       return;
     }
-    
+
     if (currentStepIndex < steps.length - 1) {
       setCurrentStepIndex(prev => prev + 1);
       setError(null);
     }
   };
-  
+
   const handleSubmit = async () => {
     setIsSubmitting(true);
     setError(null);
@@ -304,7 +307,7 @@ export function TenantOnboardingWizard({
       }
 
       const result = await response.json();
-      
+
       // Update progress - tenant created successfully
       setCreationState(prev => ({
         ...prev,
@@ -320,7 +323,7 @@ export function TenantOnboardingWizard({
       if (formData.deploymentModel === 'isolated') {
         try {
           await provisionDatabaseForTenant(result.id, formData);
-          
+
           // Update progress - database provisioned successfully
           setCreationState(prev => ({
             ...prev,
@@ -355,7 +358,7 @@ export function TenantOnboardingWizard({
       if (formData.administrators.length > 0) {
         try {
           await createAdministrators(result.id, formData.administrators);
-          
+
           // Update progress - administrators created successfully
           setCreationState(prev => ({
             ...prev,
@@ -386,7 +389,7 @@ export function TenantOnboardingWizard({
           },
         }));
       }
-      
+
       // Success - reset form and close dialog
       setTimeout(() => {
         setFormData(initialFormData);
@@ -405,11 +408,11 @@ export function TenantOnboardingWizard({
           },
         });
         onOpenChange(false);
-        
+
         // Call success callback
         onSuccess(result.id);
       }, 2000); // Show success state for 2 seconds
-      
+
     } catch (err: any) {
       setCreationState(prev => ({
         ...prev,
@@ -447,7 +450,7 @@ export function TenantOnboardingWizard({
           if (attempt > 0) {
             // Add delay before retry
             await new Promise(resolve => setTimeout(resolve, RETRY_DELAY * attempt));
-            
+
             // Update progress to show retry attempt
             setCreationState(prev => ({
               ...prev,
@@ -528,28 +531,28 @@ export function TenantOnboardingWizard({
   // Helper function to get specific error messages for administrator creation
   const getSpecificErrorMessage = (errorData: any, email: string): string => {
     const baseMessage = errorData.error?.message || errorData.error || `Failed to create administrator: ${email}`;
-    
+
     // Check for specific error types and provide helpful messages
     if (baseMessage.includes('duplicate') || baseMessage.includes('already exists')) {
       return `Administrator with email ${email} already exists in the system`;
     }
-    
+
     if (baseMessage.includes('invalid email')) {
       return `Invalid email format for administrator: ${email}`;
     }
-    
+
     if (baseMessage.includes('database') || baseMessage.includes('connection')) {
       return `Database connection error while creating administrator ${email}. This may be temporary.`;
     }
-    
+
     if (baseMessage.includes('permission') || baseMessage.includes('unauthorized')) {
       return `Permission denied while creating administrator ${email}. Check system permissions.`;
     }
-    
+
     if (baseMessage.includes('validation')) {
       return `Validation error for administrator ${email}. Check that all required fields are provided.`;
     }
-    
+
     return baseMessage;
   };
 
@@ -572,7 +575,7 @@ export function TenantOnboardingWizard({
       const response = await fetch(`/api/tenants/${tenantId}/database/provision`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ 
+        body: JSON.stringify({
           mode: 'existing',
           connectionConfig: formData.databaseConnectionConfig
         })
@@ -620,7 +623,7 @@ export function TenantOnboardingWizard({
 
     setIsSubmitting(true);
     setShowDeleteConfirmDialog(false);
-    
+
     try {
       const response = await fetch(`/api/tenants/${creationState.tenantId}`, {
         method: 'DELETE',
@@ -661,9 +664,9 @@ export function TenantOnboardingWizard({
 
     setIsSubmitting(true);
     setError(null);
-    
+
     // Reset administrator progress and retry only failed administrators
-    const failedAdministrators = formData.administrators.filter(admin => 
+    const failedAdministrators = formData.administrators.filter(admin =>
       creationState.administratorProgress?.errors.some(error => error.email === admin.email)
     );
 
@@ -681,7 +684,7 @@ export function TenantOnboardingWizard({
 
     try {
       await createAdministrators(creationState.tenantId, failedAdministrators);
-      
+
       // Update progress - administrators created successfully
       setCreationState(prev => ({
         ...prev,
@@ -718,12 +721,12 @@ export function TenantOnboardingWizard({
   return (
     <>
       {/* Custom Modal Implementation */}
-      <div 
+      <div
         className="fixed inset-0 bg-black/50 flex items-center justify-center p-4"
         style={{ zIndex: 9998 }}
         onClick={() => !isSubmitting && onOpenChange(false)}
       >
-        <div 
+        <div
           className="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col"
           onClick={(e) => e.stopPropagation()}
         >
@@ -752,13 +755,12 @@ export function TenantOnboardingWizard({
                   key={step.id}
                   onClick={() => handleJumpToStep(index)}
                   disabled={index > currentStepIndex}
-                  className={`flex items-center gap-1 px-3 py-1 rounded-full text-xs transition-colors ${
-                    index === currentStepIndex
+                  className={`flex items-center gap-1 px-3 py-1 rounded-full text-xs transition-colors ${index === currentStepIndex
                       ? 'bg-secondary text-white'
                       : index < currentStepIndex
-                      ? 'bg-green-100 text-green-700 hover:bg-green-200 cursor-pointer'
-                      : 'bg-muted text-muted-foreground cursor-not-allowed'
-                  }`}
+                        ? 'bg-green-100 text-green-700 hover:bg-green-200 cursor-pointer'
+                        : 'bg-muted text-muted-foreground cursor-not-allowed'
+                    }`}
                 >
                   {index < currentStepIndex && <Check className="h-3 w-3" />}
                   <span>{step.title}</span>
@@ -794,7 +796,7 @@ export function TenantOnboardingWizard({
               <div className="mb-4 p-4 bg-white border rounded-lg">
                 <div className="space-y-3">
                   <h4 className="font-medium text-[#1E3A5F]">Creation Progress</h4>
-                  
+
                   {/* Tenant Creation Step */}
                   <div className="flex items-center gap-3">
                     {creationState.progress.tenantCreated ? (
@@ -804,10 +806,9 @@ export function TenantOnboardingWizard({
                     ) : (
                       <div className="h-5 w-5 rounded-full border-2 border-gray-300" />
                     )}
-                    <span className={`text-sm ${
-                      creationState.progress.tenantCreated ? 'text-green-700' : 
-                      creationState.status === 'creating-tenant' ? 'text-blue-700' : 'text-gray-500'
-                    }`}>
+                    <span className={`text-sm ${creationState.progress.tenantCreated ? 'text-green-700' :
+                        creationState.status === 'creating-tenant' ? 'text-blue-700' : 'text-gray-500'
+                      }`}>
                       Create tenant record
                     </span>
                   </div>
@@ -822,10 +823,9 @@ export function TenantOnboardingWizard({
                       ) : (
                         <div className="h-5 w-5 rounded-full border-2 border-gray-300" />
                       )}
-                      <span className={`text-sm ${
-                        creationState.progress.databaseProvisioned ? 'text-green-700' : 
-                        creationState.status === 'provisioning-database' ? 'text-blue-700' : 'text-gray-500'
-                      }`}>
+                      <span className={`text-sm ${creationState.progress.databaseProvisioned ? 'text-green-700' :
+                          creationState.status === 'provisioning-database' ? 'text-blue-700' : 'text-gray-500'
+                        }`}>
                         Provision isolated database
                       </span>
                     </div>
@@ -841,10 +841,9 @@ export function TenantOnboardingWizard({
                       ) : (
                         <div className="h-5 w-5 rounded-full border-2 border-gray-300" />
                       )}
-                      <span className={`text-sm ${
-                        creationState.progress.administratorsCreated ? 'text-green-700' : 
-                        creationState.status === 'creating-administrators' ? 'text-blue-700' : 'text-gray-500'
-                      }`}>
+                      <span className={`text-sm ${creationState.progress.administratorsCreated ? 'text-green-700' :
+                          creationState.status === 'creating-administrators' ? 'text-blue-700' : 'text-gray-500'
+                        }`}>
                         Create administrators ({creationState.administratorProgress?.completed || 0}/{creationState.administratorProgress?.total || 0})
                       </span>
                     </div>
@@ -856,8 +855,8 @@ export function TenantOnboardingWizard({
                   )}
                   {creationState.status === 'provisioning-database' && (
                     <p className="text-sm text-blue-600">
-                      {formData.databaseProvisioningMode === 'new' 
-                        ? 'Provisioning new database instance...' 
+                      {formData.databaseProvisioningMode === 'new'
+                        ? 'Provisioning new database instance...'
                         : 'Setting up database in existing PostgreSQL instance...'}
                     </p>
                   )}
@@ -1061,7 +1060,7 @@ export function TenantOnboardingWizard({
                     Back
                   </Button>
                 )}
-                
+
                 {currentStep.optional && currentStepIndex < steps.length - 1 && creationState.status === 'idle' && (
                   <Button
                     variant="ghost"
@@ -1071,10 +1070,10 @@ export function TenantOnboardingWizard({
                     Skip
                   </Button>
                 )}
-                
+
                 {creationState.status === 'idle' && (
-                  <Button 
-                    onClick={handleNext} 
+                  <Button
+                    onClick={handleNext}
                     disabled={isSubmitting}
                     className="bg-[#FF6B35] hover:bg-[#FF6B35]/90"
                   >
@@ -1136,8 +1135,8 @@ export function TenantOnboardingWizard({
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={isSubmitting}>Keep Tenant</AlertDialogCancel>
-            <AlertDialogAction 
-              onClick={handleDeleteConfirm} 
+            <AlertDialogAction
+              onClick={handleDeleteConfirm}
               className="bg-destructive hover:bg-destructive/90"
               disabled={isSubmitting}
             >

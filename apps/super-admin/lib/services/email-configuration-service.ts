@@ -1,4 +1,4 @@
-import { PrismaClient } from '@healthai/database'
+import { ManagementClient } from '@healthai/database'
 import { prisma as defaultPrisma } from '@/lib/db'
 import { DatabaseEncryptionService } from './database-encryption-service'
 
@@ -92,9 +92,9 @@ export interface DebugInfo {
 }
 
 export class EmailConfigurationService {
-  private prisma: PrismaClient
+  private prisma: ManagementClient
 
-  constructor(prisma?: PrismaClient) {
+  constructor(prisma?: ManagementClient) {
     this.prisma = prisma || defaultPrisma
   }
 
@@ -277,7 +277,7 @@ export class EmailConfigurationService {
         isActive: result.isActive,
         createdBy: result.createdBy,
         lastTestedAt: result.lastTestedAt || undefined,
-        lastTestResult: result.lastTestResult as EmailTestResult || undefined,
+        lastTestResult: (result.lastTestResult as unknown) as EmailTestResult || undefined,
         createdAt: result.createdAt,
         updatedAt: result.updatedAt,
       }
@@ -375,7 +375,7 @@ export class EmailConfigurationService {
         isActive: config.isActive,
         createdBy: config.createdBy,
         lastTestedAt: config.lastTestedAt || undefined,
-        lastTestResult: config.lastTestResult as EmailTestResult || undefined,
+        lastTestResult: (config.lastTestResult as unknown) as EmailTestResult || undefined,
         createdAt: config.createdAt,
         updatedAt: config.updatedAt,
       }

@@ -1,27 +1,26 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Button } from "@/components/ui"
 import {
+  Button,
   Dialog,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui"
-import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui"
-import { Input } from "@/components/ui"
-import { Label } from "@/components/ui"
-import { Switch } from "@/components/ui"
+  Input,
+  Label,
+  Switch,
+  Alert,
+  AlertDescription,
+} from "@healthai/ui"
 import { Loader2, AlertCircle } from "lucide-react"
-import { Alert, AlertDescription } from "@/components/ui"
 
 interface AssignIntegrationDialogProps {
   open: boolean
@@ -56,7 +55,7 @@ export function AssignIntegrationDialog({
   const [isLoading, setIsLoading] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  
+
   // Form state
   const [templateId, setTemplateId] = useState(preselectedTemplateId || "")
   const [tenantId, setTenantId] = useState(preselectedTenantId || "")
@@ -65,7 +64,7 @@ export function AssignIntegrationDialog({
   const [requestsPerMonth, setRequestsPerMonth] = useState("")
   const [rateLimit, setRateLimit] = useState("")
   const [enforcementPolicy, setEnforcementPolicy] = useState<"throttle" | "block" | "notify">("notify")
-  
+
   // Data
   const [templates, setTemplates] = useState<IntegrationTemplate[]>([])
   const [tenants, setTenants] = useState<Tenant[]>([])
@@ -95,14 +94,14 @@ export function AssignIntegrationDialog({
       const tenantsData = await tenantsRes.json()
 
       // Safely filter out deprecated templates with null/undefined checks
-      const templatesArray = Array.isArray(templatesData?.templates) 
-        ? templatesData.templates 
+      const templatesArray = Array.isArray(templatesData?.templates)
+        ? templatesData.templates
         : []
       const activeTemplates = templatesArray.filter(
         (t: IntegrationTemplate) => !t.isDeprecated
       )
       setTemplates(activeTemplates)
-      
+
       // Safely filter active tenants with null/undefined checks
       const tenantsArray = Array.isArray(tenantsData?.tenants)
         ? tenantsData.tenants
@@ -120,7 +119,7 @@ export function AssignIntegrationDialog({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    
+
     if (!templateId || !tenantId) {
       setError("Please select both a template and a tenant")
       return
@@ -141,7 +140,7 @@ export function AssignIntegrationDialog({
         body.usageQuota = {
           enforcementPolicy,
         }
-        
+
         if (requestsPerDay) {
           body.usageQuota.requestsPerDay = parseInt(requestsPerDay)
         }
@@ -262,7 +261,7 @@ export function AssignIntegrationDialog({
                 </SelectContent>
               </Select>
               <p className="text-sm text-muted-foreground">
-                {templates.length === 0 
+                {templates.length === 0
                   ? "No active integration templates are available to assign"
                   : "Select the integration template to assign"}
               </p>

@@ -1,26 +1,24 @@
 "use client"
 
 import { useState } from "react"
-import { Button } from "@/components/ui"
 import {
+  Button,
   Dialog,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui"
-import { Input } from "@/components/ui"
-import { Label } from "@/components/ui"
-import {
+  Input,
+  Label,
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui"
+  useToast,
+} from "@healthai/ui"
 import { Loader2, Calendar } from "lucide-react"
-import { useToast } from "@/components/ui"
 import { format, addDays } from "date-fns"
 
 interface RenewSubscriptionDialogProps {
@@ -37,11 +35,11 @@ interface RenewSubscriptionDialogProps {
   } | null
 }
 
-export function RenewSubscriptionDialog({ 
-  open, 
-  onOpenChange, 
+export function RenewSubscriptionDialog({
+  open,
+  onOpenChange,
   onSuccess,
-  subscription 
+  subscription
 }: RenewSubscriptionDialogProps) {
   const { toast } = useToast()
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -64,7 +62,7 @@ export function RenewSubscriptionDialog({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    
+
     if (!subscription) return
 
     const durationDays = getDurationDays()

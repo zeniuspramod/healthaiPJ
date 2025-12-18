@@ -63,11 +63,7 @@ export const GET = withLicense('laboratory', async (request: NextRequest) => {
                     },
                 },
                 samples: true,
-                results: {
-                    include: {
-                        resultItems: true,
-                    },
-                },
+
             },
             orderBy: { orderDate: "desc" },
         })
@@ -113,7 +109,7 @@ export const POST = withLicense('laboratory', async (request: NextRequest) => {
             },
         })
 
-        const maxTurnaround = Math.max(...testDetails.map((t) => t.turnaroundTime))
+        const maxTurnaround = Math.max(...testDetails.map((t) => t.turnaround))
         const expectedCompletionDate = new Date()
         expectedCompletionDate.setHours(expectedCompletionDate.getHours() + maxTurnaround)
 
@@ -129,6 +125,8 @@ export const POST = withLicense('laboratory', async (request: NextRequest) => {
                 priority: priority || "routine",
                 clinicalNotes,
                 expectedCompletionDate,
+                testCode: testDetails.map(t => t.code).join(', '),
+                testName: testDetails.map(t => t.name).join(', '),
             },
             include: {
                 patient: {

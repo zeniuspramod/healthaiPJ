@@ -18,7 +18,12 @@ const publicRoutes = [
   '/api/health',
   '/_next',
   '/favicon.ico',
-  '/public'
+  '/public',
+  '/signup',
+  '/api/register-tenant',
+  '/api/internal/sync-tenant',
+  '/api/check-subdomain',
+  '/api/subscription-plans'
 ]
 
 // API routes that require tenant isolation
@@ -49,6 +54,7 @@ const protectedApiRoutes = [
 ]
 
 function isPublicRoute(pathname: string): boolean {
+  if (pathname === '/') return true
   return publicRoutes.some(route => pathname.startsWith(route))
 }
 
@@ -58,29 +64,29 @@ function isProtectedApiRoute(pathname: string): boolean {
 
 function getTenantFromHost(host: string | null): string | null {
   if (!host) return null
-  
+
   const parts = host.split('.')
   if (parts.length < 2) return null
-  
+
   const subdomain = parts[0]
-  
+
   // Skip common subdomains
   if (['www', 'app', 'api', 'admin', 'localhost'].includes(subdomain)) {
     return null
   }
-  
+
   // Validate subdomain format
   if (!/^[a-z0-9-]+$/.test(subdomain)) {
     return null
   }
-  
+
   return subdomain
 }
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
   const host = request.headers.get('host')
-  
+
   // Skip middleware for public routes
   if (isPublicRoute(pathname)) {
     return NextResponse.next()
@@ -97,16 +103,16 @@ export async function middleware(request: NextRequest) {
     if (!token) {
       if (isProtectedApiRoute(pathname)) {
         return NextResponse.json(
-          { 
-            error: { 
-              code: 'UNAUTHORIZED', 
-              message: 'Authentication required' 
-            } 
+          {
+            error: {
+              code: 'UNAUTHORIZED',
+              message: 'Authentication required'
+            }
           },
           { status: 401 }
         )
       }
-      
+
       // Redirect to login for protected pages
       const loginUrl = new URL('/login', request.url)
       loginUrl.searchParams.set('callbackUrl', request.url)
@@ -116,11 +122,11 @@ export async function middleware(request: NextRequest) {
     // Validate portal access - ensure user is accessing correct portal
     if (token.portal !== 'tenant') {
       return NextResponse.json(
-        { 
-          error: { 
-            code: 'FORBIDDEN', 
-            message: 'Invalid portal access. This is the Tenant Portal.' 
-          } 
+        {
+          error: {
+            code: 'FORBIDDEN',
+            message: 'Invalid portal access. This is the Tenant Portal.'
+          }
         },
         { status: 403 }
       )
@@ -134,19 +140,19 @@ export async function middleware(request: NextRequest) {
     // For subdomain-based access, validate subdomain matches token
     if (subdomain && tokenSubdomain && subdomain !== tokenSubdomain) {
       console.error(`Subdomain mismatch: URL subdomain '${subdomain}' does not match token subdomain '${tokenSubdomain}'`)
-      
+
       if (isProtectedApiRoute(pathname)) {
         return NextResponse.json(
-          { 
-            error: { 
-              code: 'FORBIDDEN', 
-              message: 'Subdomain access denied. You do not have access to this tenant.' 
-            } 
+          {
+            error: {
+              code: 'FORBIDDEN',
+              message: 'Subdomain access denied. You do not have access to this tenant.'
+            }
           },
           { status: 403 }
         )
       }
-      
+
       // Redirect to correct subdomain or login
       const correctUrl = new URL(request.url)
       if (tokenSubdomain) {
@@ -165,7 +171,7 @@ export async function middleware(request: NextRequest) {
       requestHeaders.set('x-tenant-id', tokenTenantId)
       requestHeaders.set('x-user-id', token.id as string)
       requestHeaders.set('x-user-role', token.role as string)
-      
+
       if (tokenSubdomain) {
         requestHeaders.set('x-subdomain', tokenSubdomain)
       }
@@ -182,19 +188,19 @@ export async function middleware(request: NextRequest) {
 
   } catch (error) {
     console.error('Middleware error:', error)
-    
+
     if (isProtectedApiRoute(pathname)) {
       return NextResponse.json(
-        { 
-          error: { 
-            code: 'INTERNAL_ERROR', 
-            message: 'Authentication validation failed' 
-          } 
+        {
+          error: {
+            code: 'INTERNAL_ERROR',
+            message: 'Authentication validation failed'
+          }
         },
         { status: 500 }
       )
     }
-    
+
     // Redirect to login on error
     const loginUrl = new URL('/login', request.url)
     return NextResponse.redirect(loginUrl)

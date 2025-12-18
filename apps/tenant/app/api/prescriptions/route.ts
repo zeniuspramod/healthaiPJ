@@ -16,28 +16,22 @@ export async function POST(req: NextRequest) {
             return new NextResponse("Missing required fields", { status: 400 })
         }
 
-        // Create prescription order with medication
+        // Create prescription order
         const prescriptionOrder = await prisma.prescriptionOrder.create({
             data: {
                 tenantId: session.user.tenantId,
                 patientId,
                 doctorId: session.user.id,
-                prescriptionDate: new Date(),
+                prescribedDate: new Date(),
                 status: "active",
-                medications: {
-                    create: {
-                        medicationName,
-                        dosage,
-                        frequency,
-                        instructions,
-                        duration,
-                        quantity
-                    }
-                }
+                medicationName,
+                medicationCode: `RX-${Date.now()}`, // Auto-generate code
+                dosage,
+                frequency,
+                instructions,
+                duration,
+                quantity: parseInt(quantity),
             },
-            include: {
-                medications: true
-            }
         })
 
         return NextResponse.json(prescriptionOrder)

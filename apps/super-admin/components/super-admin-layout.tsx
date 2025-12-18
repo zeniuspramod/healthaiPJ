@@ -13,7 +13,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
   Toaster,
-} from "@/components/ui"
+} from "@healthai/ui"
 import {
   Activity,
   BarChart3,

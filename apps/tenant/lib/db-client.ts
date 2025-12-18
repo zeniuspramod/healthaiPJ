@@ -1,27 +1,27 @@
-import { PrismaClient } from '@prisma/client'
-import { dbConnectionManager } from '@/lib/services/database-connection-manager'
+import { ApplicationClient } from '@healthai/database'
+import { getDbClient as getClientFromDb, getTenantContext } from './db'
 import { auth } from '@/auth'
 
 /**
  * Get database client for the current authenticated tenant
  * This replaces the old static prisma import
  */
-export async function getDbClient(): Promise<PrismaClient> {
+export async function getDbClient(): Promise<ApplicationClient> {
   const session = await auth()
-  
+
   if (!session?.user?.tenantId) {
     throw new Error('No authenticated tenant found')
   }
 
-  return dbConnectionManager.getClient(session.user.tenantId)
+  return getClientFromDb(session.user.tenantId)
 }
 
 /**
  * Get database client for a specific tenant
  * Used in API routes where tenant ID is known
  */
-export async function getDbClientForTenant(tenantId: string): Promise<PrismaClient> {
-  return dbConnectionManager.getClient(tenantId)
+export async function getDbClientForTenant(tenantId: string): Promise<ApplicationClient> {
+  return getClientFromDb(tenantId)
 }
 
 /**
@@ -29,7 +29,10 @@ export async function getDbClientForTenant(tenantId: string): Promise<PrismaClie
  * Returns true for shared deployments, false for isolated
  */
 export async function requiresTenantFilter(tenantId: string): Promise<boolean> {
-  return dbConnectionManager.requiresTenantFilter(tenantId)
+  const context = await getTenantContext(tenantId)
+  // If undefined (error case handled by getTenantContext usually), assume shared/safe default? 
+  // getTenantContext throws if not found.
+  return !context.isIsolated
 }
 
 /**

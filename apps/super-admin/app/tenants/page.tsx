@@ -27,9 +27,9 @@ import {
   useToast,
   Pagination,
   TableSkeleton,
-} from "@/components/ui"
+} from "@healthai/ui"
 import { Plus, Search, Loader2, Building2, Users, Calendar, Eye, Trash2, AlertTriangle, CheckCircle, Clock, XCircle, AlertCircle } from 'lucide-react'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { CreateTenantWizardDialog } from '@/components/super-admin/create-tenant-wizard-dialog'
 import { DeleteTenantConfirmationDialog } from '@/components/super-admin/delete-tenant-confirmation-dialog'
@@ -39,17 +39,17 @@ import { withSuperAdminPage } from '@/lib/with-super-admin-page'
 import { useTenants } from '@/lib/hooks'
 import type { Tenant } from '@/lib/hooks/use-tenants'
 
-function TenantsPage() {
+const TenantsContent = () => {
   const router = useRouter()
   const searchParams = useSearchParams()
-  
+
   // Initialize state from URL parameters
   const [search, setSearch] = useState(searchParams.get('search') || '')
   const [typeFilter, setTypeFilter] = useState<string>(searchParams.get('type') || 'all')
   const [statusFilter, setStatusFilter] = useState<string>(searchParams.get('status') || 'all')
   const [currentPage, setCurrentPage] = useState(parseInt(searchParams.get('page') || '1'))
   const [pageSize, setPageSize] = useState(parseInt(searchParams.get('pageSize') || '20'))
-  
+
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false)
   const [showDeleteDialog, setShowDeleteDialog] = useState(false)
   const [selectedTenant, setSelectedTenant] = useState<Tenant | null>(null)
@@ -85,7 +85,7 @@ function TenantsPage() {
         const data = await response.json()
         const candidates = data.data || []
         const statusMap: Record<string, any> = {}
-        
+
         // Create a map of tenant IDs to their cleanup status
         candidates.forEach((candidate: any) => {
           const priority = calculateCleanupPriority(candidate.issues, new Date(candidate.detectedAt))
@@ -95,7 +95,7 @@ function TenantsPage() {
             priority
           }
         })
-        
+
         // Mark tenants not in candidates as clean
         tenants.forEach(tenant => {
           if (!statusMap[tenant.id]) {
@@ -106,7 +106,7 @@ function TenantsPage() {
             }
           }
         })
-        
+
         setCleanupStatuses(statusMap)
       } else {
         throw new Error('Failed to fetch cleanup candidates')
@@ -129,30 +129,30 @@ function TenantsPage() {
   const calculateCleanupPriority = (issues: any[], detectedAt: Date): 'low' | 'medium' | 'high' | 'critical' => {
     const criticalIssues = issues.filter(i => i.severity === 'critical')
     const errorIssues = issues.filter(i => i.severity === 'error')
-    
+
     if (criticalIssues.length > 0) return 'critical'
     if (errorIssues.length > 0) return 'high'
-    
+
     const hoursSinceDetection = (Date.now() - detectedAt.getTime()) / (1000 * 60 * 60)
     if (hoursSinceDetection > 24) return 'high'
     if (hoursSinceDetection > 4) return 'medium'
-    
+
     return 'low'
   }
 
   // Update URL when filters or pagination change
   useEffect(() => {
     const params = new URLSearchParams()
-    
+
     if (search) params.set('search', search)
     if (typeFilter !== 'all') params.set('type', typeFilter)
     if (statusFilter !== 'all') params.set('status', statusFilter)
     if (currentPage > 1) params.set('page', currentPage.toString())
     if (pageSize !== 20) params.set('pageSize', pageSize.toString())
-    
+
     const queryString = params.toString()
     const newUrl = queryString ? `?${queryString}` : '/tenants'
-    
+
     router.replace(newUrl, { scroll: false })
   }, [search, typeFilter, statusFilter, currentPage, pageSize, router])
 
@@ -226,10 +226,10 @@ function TenantsPage() {
       failed: { className: 'bg-red-100 text-red-800', icon: XCircle },
       stuck: { className: 'bg-purple-100 text-purple-800', icon: AlertCircle },
     }
-    
+
     const variant = variants[status.state] || variants.failed
     const Icon = variant.icon
-    
+
     return (
       <TooltipProvider>
         <Tooltip>
@@ -259,14 +259,14 @@ function TenantsPage() {
     if (isDeleting && deletingTenantId === tenant.id) {
       return
     }
-    
+
     setSelectedTenant(tenant)
     setShowDeleteDialog(true)
   }
 
   const performDelete = async (
-    tenant: Tenant, 
-    attempt: number = 1, 
+    tenant: Tenant,
+    attempt: number = 1,
     cleanupOptions?: {
       forcePostgreSQLCleanup: boolean
       skipDatabaseValidation: boolean
@@ -275,10 +275,10 @@ function TenantsPage() {
     }
   ): Promise<void> => {
     const maxRetries = 3
-    
+
     try {
       const requestBody = cleanupOptions ? { cleanupOptions } : {}
-      
+
       const response = await fetch(`/api/tenants/${tenant.id}`, {
         method: 'DELETE',
         headers: {
@@ -336,7 +336,7 @@ function TenantsPage() {
         if (cleanupInfo?.operations) {
           const completedOperations: string[] = []
           const failedOperations: string[] = []
-          
+
           Object.entries(cleanupInfo.operations).forEach(([operation, result]: [string, any]) => {
             if (result.success) {
               completedOperations.push(operation.replace(/([A-Z])/g, ' $1').toLowerCase())
@@ -344,11 +344,11 @@ function TenantsPage() {
               failedOperations.push(`${operation.replace(/([A-Z])/g, ' $1').toLowerCase()}: ${result.error}`)
             }
           })
-          
+
           if (completedOperations.length > 0) {
             userFriendlyMessage += ` Completed operations: ${completedOperations.join(', ')}.`
           }
-          
+
           if (failedOperations.length > 0) {
             userFriendlyMessage += ` Failed operations: ${failedOperations.join('; ')}.`
           }
@@ -361,10 +361,10 @@ function TenantsPage() {
 
         // Create structured error for better handling
         const structuredError = new Error(userFriendlyMessage)
-        ;(structuredError as any).code = errorCode
-        ;(structuredError as any).details = errorDetails
-        ;(structuredError as any).cleanup = cleanupInfo
-        
+          ; (structuredError as any).code = errorCode
+          ; (structuredError as any).details = errorDetails
+          ; (structuredError as any).cleanup = cleanupInfo
+
         throw structuredError
       }
 
@@ -373,7 +373,7 @@ function TenantsPage() {
       const cleanupDetails = responseData.cleanup?.details
 
       let successMessage = `${tenant.name} has been successfully deleted.`
-      
+
       // Add cleanup details to success message
       if (cleanupDetails) {
         const cleanupItems = []
@@ -382,7 +382,7 @@ function TenantsPage() {
         if (cleanupDetails.specialtiesRemoved > 0) cleanupItems.push(`${cleanupDetails.specialtiesRemoved} specialty assignment(s)`)
         if (cleanupDetails.integrationsRemoved > 0) cleanupItems.push(`${cleanupDetails.integrationsRemoved} integration(s)`)
         if (cleanupDetails.usersRemoved > 0) cleanupItems.push(`${cleanupDetails.usersRemoved} user account(s)`)
-        
+
         if (cleanupItems.length > 0) {
           successMessage += ` Cleaned up: ${cleanupItems.join(', ')}.`
         }
@@ -400,19 +400,19 @@ function TenantsPage() {
       if (cleanupSummary?.hasErrors) {
         successMessage += ' Some cleanup operations had warnings - check logs for details.'
       }
-      
+
       toast({
         title: 'Tenant Deleted Successfully',
         description: successMessage,
         variant: toastVariant,
       })
-      
+
     } catch (error) {
       console.error('Delete tenant error:', error)
-      
+
       // Handle network errors and other exceptions
       let errorMessage = 'An unexpected error occurred'
-      
+
       if (error instanceof Error) {
         errorMessage = error.message
       } else if (typeof error === 'string') {
@@ -421,18 +421,18 @@ function TenantsPage() {
 
       // Check for network errors and retry if possible
       const isNetworkError = errorMessage.includes('fetch') || errorMessage.includes('NetworkError') || errorMessage.includes('timeout')
-      
+
       if (isNetworkError && attempt < maxRetries) {
         console.log(`Retrying delete operation (attempt ${attempt + 1}/${maxRetries})`)
         // Wait before retrying (exponential backoff)
         await new Promise(resolve => setTimeout(resolve, Math.pow(2, attempt) * 1000))
         return performDelete(tenant, attempt + 1, cleanupOptions)
       }
-      
+
       if (isNetworkError) {
         errorMessage = `Network error after ${maxRetries} attempts. Please check your connection and try again.`
       }
-      
+
       throw new Error(errorMessage)
     }
   }
@@ -448,25 +448,25 @@ function TenantsPage() {
     setIsDeleting(true)
     setDeletingTenantId(selectedTenant.id)
     setRetryCount(0)
-    
+
     try {
       await performDelete(selectedTenant, 1, cleanupOptions)
-      
+
       // Success - close dialog and refresh
       setShowDeleteDialog(false)
       setSelectedTenant(null)
       setDeletingTenantId(null)
-      
+
       // Refresh the tenant list
-      mutate() 
-      
+      mutate()
+
     } catch (error) {
       console.error('Delete tenant error:', error)
-      
+
       let errorMessage = 'An unexpected error occurred'
       let errorCode = 'UNKNOWN_ERROR'
       let cleanupInfo = null
-      
+
       if (error instanceof Error) {
         errorMessage = error.message
         errorCode = (error as any).code || 'UNKNOWN_ERROR'
@@ -474,10 +474,10 @@ function TenantsPage() {
       } else if (typeof error === 'string') {
         errorMessage = error
       }
-      
+
       // Create detailed failure message similar to success message format
       let detailedErrorMessage = `Failed to delete ${selectedTenant.name}.`
-      
+
       // Add specific error guidance based on error code
       switch (errorCode) {
         case 'NOT_FOUND':
@@ -506,7 +506,7 @@ function TenantsPage() {
             detailedErrorMessage += ' Please try again or contact support if the problem persists.'
           }
       }
-      
+
       // Add cleanup information if available (similar to success message)
       if (cleanupInfo?.summary) {
         const { successfulOperations, totalOperations } = cleanupInfo.summary
@@ -514,7 +514,7 @@ function TenantsPage() {
           detailedErrorMessage += ` Partial cleanup completed: ${successfulOperations}/${totalOperations} operations succeeded.`
         }
       }
-      
+
       // Add technical details for debugging
       if (errorMessage.includes('Additional details:')) {
         const technicalDetails = errorMessage.split('Additional details:')[1]?.trim()
@@ -522,19 +522,19 @@ function TenantsPage() {
           detailedErrorMessage += ` Technical info: ${technicalDetails}`
         }
       }
-      
+
       // Determine if retry is appropriate
-      const canRetry = ['TIMEOUT_ERROR', 'UNKNOWN_ERROR'].includes(errorCode) || 
-                      errorMessage.includes('network') || 
-                      errorMessage.includes('timeout')
-      
+      const canRetry = ['TIMEOUT_ERROR', 'UNKNOWN_ERROR'].includes(errorCode) ||
+        errorMessage.includes('network') ||
+        errorMessage.includes('timeout')
+
       toast({
         title: 'Tenant Deletion Failed',
         description: detailedErrorMessage,
         variant: 'destructive',
         duration: 12000, // Show longer for error messages so users can read all the details
       })
-      
+
       // For retryable errors, show a follow-up suggestion
       if (canRetry) {
         setTimeout(() => {
@@ -565,7 +565,7 @@ function TenantsPage() {
   }
 
   return (
-    <SuperAdminLayout>
+    <>
       <div className="space-y-6">
         {/* Header */}
         <div className="flex items-center justify-between">
@@ -692,8 +692,8 @@ function TenantsPage() {
                                 <Tooltip>
                                   <TooltipTrigger asChild>
                                     <Link href={`/tenants/${tenant.id}`}>
-                                      <Button 
-                                        variant="ghost" 
+                                      <Button
+                                        variant="ghost"
                                         size="sm"
                                         className="h-8 w-8 p-0 hover:bg-blue-50"
                                       >
@@ -706,12 +706,12 @@ function TenantsPage() {
                                   </TooltipContent>
                                 </Tooltip>
                               </TooltipProvider>
-                              
+
                               <TooltipProvider>
                                 <Tooltip>
                                   <TooltipTrigger asChild>
-                                    <Button 
-                                      variant="ghost" 
+                                    <Button
+                                      variant="ghost"
                                       size="sm"
                                       className="h-8 w-8 p-0 hover:bg-red-50"
                                       onClick={() => handleDeleteClick(tenant)}
@@ -782,10 +782,22 @@ function TenantsPage() {
         onConfirm={handleDeleteConfirm}
         isDeleting={isDeleting}
       />
-    </SuperAdminLayout>
+    </>
   )
 }
 
-
+function TenantsPage() {
+  return (
+    <SuperAdminLayout>
+      <Suspense fallback={
+        <div className="flex items-center justify-center py-12">
+          <Loader2 className="h-8 w-8 animate-spin text-secondary" />
+        </div>
+      }>
+        <TenantsContent />
+      </Suspense>
+    </SuperAdminLayout>
+  )
+}
 
 export default withSuperAdminPage(TenantsPage)

@@ -1,30 +1,29 @@
 "use client"
 
 import { useState } from "react"
-import { Button } from "@/components/ui"
 import {
+  Button,
   Dialog,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui"
-import { Input } from "@/components/ui"
-import { Label } from "@/components/ui"
-import { Textarea } from "@/components/ui"
-import {
+  Input,
+  Label,
+  Textarea,
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui"
-import { Badge } from "@/components/ui"
-import { Card, CardContent } from "@/components/ui"
-import { Checkbox } from "@/components/ui"
+  Badge,
+  Card,
+  CardContent,
+  Checkbox,
+  useToast,
+} from "@healthai/ui"
 import { Loader2, Plus, Trash2, X } from "lucide-react"
-import { useToast } from "@/components/ui"
 
 interface ConfigField {
   key: string
