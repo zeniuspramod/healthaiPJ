@@ -8,30 +8,22 @@ import { SuperAdministratorsTab } from '@/components/super-admin/tabs/super-admi
 import { PasswordManagementTab } from '@/components/super-admin/tabs/password-management-tab'
 import { EmailConfigurationTab } from '@/components/super-admin/tabs/email-configuration-tab'
 import { Tabs, TabsContent, TabsList, TabsTrigger, Card, CardContent, Separator } from "@healthai/ui"
-import { Settings, Key, Users, Lock, Mail } from 'lucide-react'
+import { OrganizationSettingsTab } from '@/components/super-admin/tabs/organization-settings-tab'
+import { Settings, Key, Users, Lock, Mail, Building2 } from 'lucide-react'
 
 
 const SettingsContent = () => {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const defaultTab = searchParams.get('tab') || 'super-admins'
-  const [activeTab, setActiveTab] = useState(defaultTab)
+  const activeTab = searchParams.get('tab') || 'organization'
 
   // Update URL when tab changes
   const handleTabChange = (tab: string) => {
-    setActiveTab(tab)
+    if (tab === activeTab) return
     const url = new URL(window.location.href)
     url.searchParams.set('tab', tab)
-    router.push(url.pathname + url.search, { scroll: false })
+    router.replace(url.pathname + url.search, { scroll: false })
   }
-
-  // Update active tab when URL changes
-  useEffect(() => {
-    const tab = searchParams.get('tab')
-    if (tab && tab !== activeTab) {
-      setActiveTab(tab)
-    }
-  }, [searchParams])
 
   return (
     <div className="space-y-6">
@@ -52,7 +44,11 @@ const SettingsContent = () => {
 
       {/* Tabbed Interface */}
       <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-4">
-        <TabsList className="grid w-full grid-cols-4">
+        <TabsList className="grid w-full grid-cols-5">
+          <TabsTrigger value="organization" className="flex items-center gap-2">
+            <Building2 className="h-4 w-4" />
+            Organization Profile
+          </TabsTrigger>
           <TabsTrigger value="super-admins" className="flex items-center gap-2">
             <Users className="h-4 w-4" />
             Super Administrators
@@ -70,6 +66,10 @@ const SettingsContent = () => {
             API Keys
           </TabsTrigger>
         </TabsList>
+
+        <TabsContent value="organization">
+          <OrganizationSettingsTab />
+        </TabsContent>
 
         <TabsContent value="super-admins">
           <SuperAdministratorsTab />

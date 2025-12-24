@@ -57,6 +57,9 @@ export interface TenantFormData {
   email: string;
   timezone: string;
   parentTenantId?: string;
+  // New Context-Aware Fields
+  orgCode: string; // e.g. "APOLLO-MUM"
+  organizationTypeId?: string; // ID of the selected Organization Type
 
   // Step 2: Contacts
   primaryContact: ContactInfo;
@@ -148,6 +151,8 @@ const initialFormData: TenantFormData = {
   phone: '',
   email: '',
   timezone: 'UTC',
+  orgCode: '',
+  organizationTypeId: undefined,
   primaryContact: { name: '', email: '', phone: '', title: '' },
   adminContact: undefined,
   billingContact: undefined,
@@ -354,32 +359,18 @@ export function TenantOnboardingWizard({
         }));
       }
 
-      // Step 3: Create administrators if any are specified
+      // Step 3: Administrators are created by the backend API during tenant creation
+      // We just need to update the UI progress
       if (formData.administrators.length > 0) {
-        try {
-          await createAdministrators(result.id, formData.administrators);
-
-          // Update progress - administrators created successfully
-          setCreationState(prev => ({
-            ...prev,
-            status: 'complete',
-            progress: {
-              ...prev.progress,
-              administratorsCreated: true,
-            },
-          }));
-        } catch (adminError) {
-          // Administrator creation failed - provide information about partial success
-          setCreationState(prev => ({
-            ...prev,
-            status: 'error',
-            error: `Administrator creation failed: ${adminError instanceof Error ? adminError.message : 'Unknown error'}. Tenant and database created successfully (ID: ${result.id}). You can retry administrator creation or create them later from the tenant details page.`,
-            canRetryAdministrators: true,
-          }));
-          return; // Don't proceed to success
-        }
+        setCreationState(prev => ({
+          ...prev,
+          status: 'complete',
+          progress: {
+            ...prev.progress,
+            administratorsCreated: true,
+          },
+        }));
       } else {
-        // No administrators to create, mark as complete
         setCreationState(prev => ({
           ...prev,
           status: 'complete',
@@ -756,7 +747,7 @@ export function TenantOnboardingWizard({
                   onClick={() => handleJumpToStep(index)}
                   disabled={index > currentStepIndex}
                   className={`flex items-center gap-1 px-3 py-1 rounded-full text-xs transition-colors ${index === currentStepIndex
-                    ? 'bg-secondary text-white'
+                    ? 'bg-[#FF6B35] text-white'
                     : index < currentStepIndex
                       ? 'bg-green-100 text-green-700 hover:bg-green-200 cursor-pointer'
                       : 'bg-muted text-muted-foreground cursor-not-allowed'

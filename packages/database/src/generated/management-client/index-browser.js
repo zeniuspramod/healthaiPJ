@@ -122,6 +122,45 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
+exports.Prisma.OrganizationTypeScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  description: 'description',
+  defaultModules: 'defaultModules',
+  defaultSettings: 'defaultSettings',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.TimezoneScalarFieldEnum = {
+  id: 'id',
+  identifier: 'identifier',
+  label: 'label',
+  utcOffset: 'utcOffset',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.CountryScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  phoneCode: 'phoneCode',
+  currency: 'currency',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.StateScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  countryCode: 'countryCode',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.TenantConfigScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -137,6 +176,7 @@ exports.Prisma.TenantConfigScalarFieldEnum = {
   currency: 'currency',
   dateFormat: 'dateFormat',
   systemOfMeasurement: 'systemOfMeasurement',
+  moduleOverrides: 'moduleOverrides',
   cachedLicenses: 'cachedLicenses',
   cachedIntegrations: 'cachedIntegrations',
   lastLicenseSync: 'lastLicenseSync',
@@ -202,6 +242,7 @@ exports.Prisma.TenantScalarFieldEnum = {
   patientPortalUrl: 'patientPortalUrl',
   tenantApiUrl: 'tenantApiUrl',
   tenantApiKey: 'tenantApiKey',
+  orgCode: 'orgCode',
   subdomain: 'subdomain',
   subdomainStatus: 'subdomainStatus',
   subdomainReservedAt: 'subdomainReservedAt',
@@ -227,6 +268,9 @@ exports.Prisma.SubscriptionPlanScalarFieldEnum = {
   price: 'price',
   currency: 'currency',
   billingCycle: 'billingCycle',
+  organizationTypeId: 'organizationTypeId',
+  includedModules: 'includedModules',
+  featureFlags: 'featureFlags',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -493,17 +537,85 @@ exports.Prisma.MessagingProviderConfigScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.BillingProfileScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  legalName: 'legalName',
+  taxId: 'taxId',
+  addressLine1: 'addressLine1',
+  addressLine2: 'addressLine2',
+  city: 'city',
+  state: 'state',
+  postalCode: 'postalCode',
+  country: 'country',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.PlatformInvoiceScalarFieldEnum = {
+  id: 'id',
+  invoiceNumber: 'invoiceNumber',
+  tenantId: 'tenantId',
+  billingPeriod: 'billingPeriod',
+  dateIssued: 'dateIssued',
+  dueDate: 'dueDate',
+  subtotal: 'subtotal',
+  taxTotal: 'taxTotal',
+  totalAmount: 'totalAmount',
+  currency: 'currency',
+  taxBreakdown: 'taxBreakdown',
+  status: 'status',
+  pdfUrl: 'pdfUrl',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.PlatformInvoiceItemScalarFieldEnum = {
+  id: 'id',
+  invoiceId: 'invoiceId',
+  description: 'description',
+  quantity: 'quantity',
+  unitPrice: 'unitPrice',
+  totalPrice: 'totalPrice',
+  taxRate: 'taxRate'
+};
+
+exports.Prisma.PlatformSettingsScalarFieldEnum = {
+  id: 'id',
+  companyName: 'companyName',
+  taxId: 'taxId',
+  addressLine1: 'addressLine1',
+  city: 'city',
+  state: 'state',
+  postalCode: 'postalCode',
+  country: 'country',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.PlatformBankingDetailScalarFieldEnum = {
+  id: 'id',
+  countryCode: 'countryCode',
+  bankName: 'bankName',
+  accountNumber: 'accountNumber',
+  routingCode: 'routingCode',
+  swiftCode: 'swiftCode',
+  beneficiaryName: 'beneficiaryName',
+  platformSettingsId: 'platformSettingsId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
 };
 
-exports.Prisma.NullableJsonNullValueInput = {
-  DbNull: Prisma.DbNull,
+exports.Prisma.JsonNullValueInput = {
   JsonNull: Prisma.JsonNull
 };
 
-exports.Prisma.JsonNullValueInput = {
+exports.Prisma.NullableJsonNullValueInput = {
+  DbNull: Prisma.DbNull,
   JsonNull: Prisma.JsonNull
 };
 
@@ -525,6 +637,10 @@ exports.Prisma.NullsOrder = {
 
 
 exports.Prisma.ModelName = {
+  OrganizationType: 'OrganizationType',
+  Timezone: 'Timezone',
+  Country: 'Country',
+  State: 'State',
   TenantConfig: 'TenantConfig',
   SuperAdmin: 'SuperAdmin',
   Tenant: 'Tenant',
@@ -548,7 +664,12 @@ exports.Prisma.ModelName = {
   DatabaseConfigHistory: 'DatabaseConfigHistory',
   TenantAdminTemporaryPassword: 'TenantAdminTemporaryPassword',
   EmailProviderConfig: 'EmailProviderConfig',
-  MessagingProviderConfig: 'MessagingProviderConfig'
+  MessagingProviderConfig: 'MessagingProviderConfig',
+  BillingProfile: 'BillingProfile',
+  PlatformInvoice: 'PlatformInvoice',
+  PlatformInvoiceItem: 'PlatformInvoiceItem',
+  PlatformSettings: 'PlatformSettings',
+  PlatformBankingDetail: 'PlatformBankingDetail'
 };
 
 /**

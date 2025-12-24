@@ -203,9 +203,13 @@ export const POST = withSuperAdmin(async (request: Request, context: any) => {
             // For new database provisioning, no validation needed - will be handled post-creation
         }
 
+        // Auto-generate orgCode if not provided using name (e.g. "City Hospital" -> "CITY-HOSPITAL")
+        const orgCode = body.orgCode || body.name.toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/(^-|-$)/g, '').substring(0, 20);
+
         const tenant = await TenantService.createTenant({
             name: body.name,
-            type: body.type,
+            type: body.type, // This should match OrganizationType code
+            orgCode: orgCode,
             // Use split address fields
             street: body.street,
             city: body.city,

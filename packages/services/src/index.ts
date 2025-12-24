@@ -17,6 +17,7 @@ export * from './platform/tenant-diagnostic-service'
 export * from './platform/cleanup-orchestration-service'
 
 export * from './platform/tenant-config-service'
+export * from './platform/billing-service'
 export { LicenseValidationService } from './platform/license-validation-service'
 
 // Integration Services

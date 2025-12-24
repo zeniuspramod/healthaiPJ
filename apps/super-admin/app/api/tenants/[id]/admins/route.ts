@@ -92,7 +92,7 @@ export const GET = withSuperAdmin(async (request: Request, context: any) => {
             deploymentModel: tenant.deploymentModel
           }
         })
-      } catch (jsonError) {
+      } catch (jsonError: any) {
         console.error(`[SuperAdmin] JSON Parse Error. Raw body: ${text.substring(0, 200)}`)
         throw new Error(`Invalid JSON response: ${jsonError.message}`)
       }

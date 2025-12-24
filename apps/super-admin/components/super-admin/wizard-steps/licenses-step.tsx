@@ -49,15 +49,27 @@ export function LicensesStep({ data, onChange }: StepProps) {
   );
 
   useEffect(() => {
-    fetchSubscriptionPlans();
-  }, []);
+    if (data.organizationTypeId) {
+      fetchSubscriptionPlans();
+    } else {
+      // If no org type selected yet (shouldn't happen if flow is followed), load all available?
+      // Or maybe wait? valid flow implies orgType is selected.
+      fetchSubscriptionPlans();
+    }
+  }, [data.organizationTypeId]);
 
   const fetchSubscriptionPlans = async () => {
     setIsLoading(true);
     setError(null);
 
     try {
-      const response = await fetch('/api/subscription-plans');
+      const queryParams = new URLSearchParams();
+      queryParams.set('available', 'true');
+      if (data.organizationTypeId) {
+        queryParams.set('organizationTypeId', data.organizationTypeId);
+      }
+
+      const response = await fetch(`/api/subscription-plans?${queryParams.toString()}`);
 
       if (!response.ok) {
         throw new Error('Failed to fetch subscription plans');

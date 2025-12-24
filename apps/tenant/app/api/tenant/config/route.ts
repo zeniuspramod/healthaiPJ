@@ -10,7 +10,7 @@ export async function GET(req: NextRequest) {
             return new NextResponse("Unauthorized", { status: 401 });
         }
 
-        const config = await TenantConfigurationService.getLocalizationConfig(user.tenantId);
+        const config = await TenantConfigurationService.getHydratedConfig(user.tenantId);
 
         return NextResponse.json(config);
     } catch (error) {

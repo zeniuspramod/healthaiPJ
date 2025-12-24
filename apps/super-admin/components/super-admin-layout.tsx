@@ -1,6 +1,7 @@
 'use client'
 
 import type React from 'react'
+// Force HMR refresh
 import { useSession, signOut } from 'next-auth/react'
 import {
   Button,
@@ -29,6 +30,7 @@ import {
   Network,
   Settings,
   Database,
+  Banknote,
 } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -57,6 +59,7 @@ export function SuperAdminLayout({ children }: SuperAdminLayoutProps) {
     { name: 'Tenants', href: '/tenants', icon: Users },
     { name: 'Tenant Hierarchy', href: '/tenant-hierarchy', icon: Network },
     { name: 'DB Management', href: '/db-management', icon: Database },
+    { name: 'Finance', href: '/finance', icon: Banknote },
     { name: 'Specialties', href: '/specialties', icon: Stethoscope },
     { name: 'Subscriptions', href: '/subscriptions', icon: CreditCard },
     { name: 'Licenses', href: '/licenses', icon: Shield },
@@ -86,7 +89,7 @@ export function SuperAdminLayout({ children }: SuperAdminLayoutProps) {
             </Button>
 
             <Link href="/dashboard" className="flex items-center gap-2">
-              <div className="bg-secondary p-2 rounded-lg">
+              <div className="bg-[#FF6B35] p-2 rounded-lg">
                 <Shield className="h-5 w-5 text-white" />
               </div>
               <div className="hidden sm:block">
@@ -100,8 +103,8 @@ export function SuperAdminLayout({ children }: SuperAdminLayoutProps) {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="flex items-center gap-2">
-                  <Avatar className="h-8 w-8 bg-secondary">
-                    <AvatarFallback className="bg-secondary text-white text-sm">
+                  <Avatar className="h-8 w-8 bg-[#FF6B35]">
+                    <AvatarFallback className="bg-[#FF6B35] text-white text-sm">
                       {getInitials(session.user.name || 'SA')}
                     </AvatarFallback>
                   </Avatar>
@@ -185,4 +188,3 @@ export function SuperAdminLayout({ children }: SuperAdminLayoutProps) {
     </div>
   )
 }
-

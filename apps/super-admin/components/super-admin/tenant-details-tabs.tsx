@@ -5,22 +5,20 @@ import { useRouter, useSearchParams } from "next/navigation"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
 import {
   Building2,
-  HardDrive,
   Stethoscope,
   Shield,
   Share2,
   Users,
   Activity,
-  Wrench,
+  CreditCard,
 } from "lucide-react"
 import { OverviewTab } from "./tabs/overview-tab"
-import { DatabaseTab } from "./tabs/database-tab"
 import { SpecialtiesTab } from "./tabs/specialties-tab"
 import { LicensesTab } from "./tabs/licenses-tab"
+import { BillingTab } from "./tabs/billing-tab"
 import { IntegrationsTab } from "./tabs/integrations-tab"
 import { AdministratorsTab } from "./tabs/administrators-tab"
 import { ActivityTab } from "./tabs/activity-tab"
-import { CleanupTab } from "./tabs/cleanup-tab"
 
 interface TenantDetailsTabsProps {
   tenant: any
@@ -56,10 +54,6 @@ export function TenantDetailsTabs({ tenant, onRefresh }: TenantDetailsTabsProps)
           <Building2 className="h-4 w-4 mr-2" />
           Overview
         </TabsTrigger>
-        <TabsTrigger value="database">
-          <HardDrive className="h-4 w-4 mr-2" />
-          Database
-        </TabsTrigger>
         <TabsTrigger value="specialties">
           <Stethoscope className="h-4 w-4 mr-2" />
           Specialties
@@ -67,6 +61,10 @@ export function TenantDetailsTabs({ tenant, onRefresh }: TenantDetailsTabsProps)
         <TabsTrigger value="licenses">
           <Shield className="h-4 w-4 mr-2" />
           Subscriptions & Licenses
+        </TabsTrigger>
+        <TabsTrigger value="billing">
+          <CreditCard className="h-4 w-4 mr-2" />
+          Billing & Invoices
         </TabsTrigger>
         <TabsTrigger value="integrations">
           <Share2 className="h-4 w-4 mr-2" />
@@ -80,26 +78,10 @@ export function TenantDetailsTabs({ tenant, onRefresh }: TenantDetailsTabsProps)
           <Activity className="h-4 w-4 mr-2" />
           Activity
         </TabsTrigger>
-        <TabsTrigger value="cleanup">
-          <Wrench className="h-4 w-4 mr-2" />
-          Cleanup
-        </TabsTrigger>
       </TabsList>
 
       <TabsContent value="overview">
         <OverviewTab tenant={tenant} onRefresh={onRefresh} />
-      </TabsContent>
-
-      <TabsContent value="database">
-        <DatabaseTab
-          tenantId={tenant.id}
-          tenantName={tenant.name}
-          deploymentModel={tenant.deploymentModel || "shared"}
-          tenant={{
-            subdomain: tenant.subdomain,
-            subdomainStatus: tenant.subdomainStatus
-          }}
-        />
       </TabsContent>
 
       <TabsContent value="specialties">
@@ -113,6 +95,10 @@ export function TenantDetailsTabs({ tenant, onRefresh }: TenantDetailsTabsProps)
 
       <TabsContent value="licenses">
         <LicensesTab tenantId={tenant.id} />
+      </TabsContent>
+
+      <TabsContent value="billing">
+        <BillingTab tenantId={tenant.id} tenantName={tenant.name} />
       </TabsContent>
 
       <TabsContent value="integrations">
@@ -129,10 +115,6 @@ export function TenantDetailsTabs({ tenant, onRefresh }: TenantDetailsTabsProps)
 
       <TabsContent value="activity">
         <ActivityTab tenantId={tenant.id} />
-      </TabsContent>
-
-      <TabsContent value="cleanup">
-        <CleanupTab tenantId={tenant.id} tenantName={tenant.name} onRefresh={onRefresh} />
       </TabsContent>
     </Tabs>
   )

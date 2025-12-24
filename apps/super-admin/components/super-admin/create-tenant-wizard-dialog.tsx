@@ -2,21 +2,8 @@
 
 import { TenantOnboardingWizard, WizardStep } from "./tenant-onboarding-wizard";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@healthai/ui";
-import {
   BasicDetailsStep,
-  ContactsStep,
-  SpecialtiesStep,
   DatabaseConfigStep,
-  LicensesStep,
-  IntegrationsStep,
   AdministratorsStep,
   ReviewStep
 } from "./wizard-steps";
@@ -29,58 +16,30 @@ interface CreateTenantWizardDialogProps {
 
 const wizardSteps: WizardStep[] = [
   {
-    id: 'basic-details',
-    title: 'Basic Details',
-    description: 'Organization information',
+    id: 'organization-profile',
+    title: 'Organization Profile',
+    description: 'Basic info & contacts',
     optional: false,
     component: BasicDetailsStep
   },
   {
-    id: 'contacts',
-    title: 'Contacts',
-    description: 'Contact information',
-    optional: false,
-    component: ContactsStep
-  },
-  {
-    id: 'specialties',
-    title: 'Specialties',
-    description: 'Medical specialties',
-    optional: true,
-    component: SpecialtiesStep
-  },
-  {
-    id: 'database',
-    title: 'Database',
-    description: 'Database configuration',
+    id: 'platform-configuration',
+    title: 'Platform Configuration',
+    description: 'Deployment & subscription',
     optional: false,
     component: DatabaseConfigStep
   },
   {
-    id: 'licenses',
-    title: 'Licenses',
-    description: 'License assignment',
-    optional: true,
-    component: LicensesStep
-  },
-  {
-    id: 'integrations',
-    title: 'Integrations',
-    description: 'Integration setup',
-    optional: true,
-    component: IntegrationsStep
-  },
-  {
     id: 'administrators',
-    title: 'Administrators',
-    description: 'Tenant admins',
-    optional: true,
+    title: 'Administrator',
+    description: 'Tenant admin access',
+    optional: false,
     component: AdministratorsStep
   },
   {
     id: 'review',
     title: 'Review',
-    description: 'Review and submit',
+    description: 'Review and confirm',
     optional: false,
     component: ReviewStep
   }
@@ -100,4 +59,3 @@ export function CreateTenantWizardDialog({
     />
   );
 }
-

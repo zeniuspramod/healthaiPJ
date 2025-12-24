@@ -97,8 +97,13 @@ export class SubscriptionPlanService {
      * Get all subscription plans with optional filtering
      * Requirements: 4.2, 7.1, 9.1
      */
-    static async getAll(options?: { available?: boolean }) {
+    static async getAll(options?: { available?: boolean, organizationTypeId?: string }) {
         const where: any = {}
+
+        // Filter by Organization Type
+        if (options?.organizationTypeId) {
+            where.organizationTypeId = options.organizationTypeId
+        }
 
         // If filtering for available (unassigned) plans
         if (options?.available) {

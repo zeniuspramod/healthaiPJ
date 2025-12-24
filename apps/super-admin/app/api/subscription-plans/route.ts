@@ -10,9 +10,12 @@ async function getSubscriptionPlans(request: Request, context: any) {
     const page = parseInt(url.searchParams.get('page') || '1')
     const pageSize = parseInt(url.searchParams.get('pageSize') || '20')
 
+    const organizationTypeId = url.searchParams.get('organizationTypeId')
+
     // Use service layer to fetch plans
     const plans = await SubscriptionPlanService.getAll({
-      available: available === 'true'
+      available: available === 'true',
+      organizationTypeId: organizationTypeId || undefined
     })
 
     // Transform the response to flatten license types
@@ -43,7 +46,7 @@ async function getSubscriptionPlans(request: Request, context: any) {
     const endIndex = startIndex + pageSize
     const paginatedPlans = transformedPlans.slice(startIndex, endIndex)
 
-    return NextResponse.json({ 
+    return NextResponse.json({
       plans: paginatedPlans,
       total,
       page,

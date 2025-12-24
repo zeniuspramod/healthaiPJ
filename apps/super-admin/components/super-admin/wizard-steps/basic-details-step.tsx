@@ -12,24 +12,6 @@ import {
   SelectValue,
 } from "@healthai/ui"
 
-const TIMEZONES = [
-  { value: 'UTC', label: 'UTC' },
-  { value: 'America/New_York', label: 'Eastern Time (ET)' },
-  { value: 'America/Chicago', label: 'Central Time (CT)' },
-  { value: 'America/Denver', label: 'Mountain Time (MT)' },
-  { value: 'America/Los_Angeles', label: 'Pacific Time (PT)' },
-  { value: 'America/Phoenix', label: 'Arizona Time (MST)' },
-  { value: 'America/Anchorage', label: 'Alaska Time (AKT)' },
-  { value: 'Pacific/Honolulu', label: 'Hawaii Time (HST)' },
-  { value: 'Europe/London', label: 'London (GMT)' },
-  { value: 'Europe/Paris', label: 'Paris (CET)' },
-  { value: 'Asia/Dubai', label: 'Dubai (GST)' },
-  { value: 'Asia/Kolkata', label: 'India (IST)' },
-  { value: 'Asia/Singapore', label: 'Singapore (SGT)' },
-  { value: 'Asia/Tokyo', label: 'Tokyo (JST)' },
-  { value: 'Australia/Sydney', label: 'Sydney (AEDT)' },
-];
-
 // Country-specific states/provinces
 const COUNTRY_STATES: Record<string, string[]> = {
   USA: ['Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut', 'Delaware', 'Florida', 'Georgia', 'Hawaii', 'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kansas', 'Kentucky', 'Louisiana', 'Maine', 'Maryland', 'Massachusetts', 'Michigan', 'Minnesota', 'Mississippi', 'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire', 'New Jersey', 'New Mexico', 'New York', 'North Carolina', 'North Dakota', 'Ohio', 'Oklahoma', 'Oregon', 'Pennsylvania', 'Rhode Island', 'South Carolina', 'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont', 'Virginia', 'Washington', 'West Virginia', 'Wisconsin', 'Wyoming'],
@@ -73,15 +55,52 @@ interface Tenant {
   type: string;
 }
 
+interface OrganizationType {
+  id: string;
+  code: string;
+  name: string;
+}
+
+interface Timezone {
+  id: string;
+  identifier: string;
+  label: string;
+}
+
 export function BasicDetailsStep({ data, onChange }: StepProps) {
   const [tenants, setTenants] = useState<Tenant[]>([]);
+  const [orgTypes, setOrgTypes] = useState<OrganizationType[]>([]);
+  const [timezones, setTimezones] = useState<Timezone[]>([]);
   const [isLoadingTenants, setIsLoadingTenants] = useState(false);
+  const [isLoadingMasterData, setIsLoadingMasterData] = useState(false);
   const [phoneError, setPhoneError] = useState<string>('');
   const [zipError, setZipError] = useState<string>('');
 
   useEffect(() => {
     fetchTenants();
+    fetchMasterData();
   }, []);
+
+  const fetchMasterData = async () => {
+    setIsLoadingMasterData(true);
+    try {
+      const [orgTypesRes, timezonesRes] = await Promise.all([
+        fetch('/api/master/organization-types'),
+        fetch('/api/master/timezones')
+      ]);
+
+      if (orgTypesRes.ok) {
+        setOrgTypes(await orgTypesRes.json());
+      }
+      if (timezonesRes.ok) {
+        setTimezones(await timezonesRes.json());
+      }
+    } catch (error) {
+      console.error('Error fetching master data:', error);
+    } finally {
+      setIsLoadingMasterData(false);
+    }
+  };
 
   const fetchTenants = async () => {
     setIsLoadingTenants(true);
@@ -144,9 +163,9 @@ export function BasicDetailsStep({ data, onChange }: StepProps) {
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="text-lg font-semibold mb-2">Basic Tenant Information</h3>
+        <h3 className="text-lg font-semibold mb-2 text-[#1E3A5F]">Organization Profile</h3>
         <p className="text-sm text-muted-foreground">
-          Enter the fundamental details about the healthcare organization.
+          Enter the business identity and primary contact information.
         </p>
       </div>
 
@@ -164,73 +183,165 @@ export function BasicDetailsStep({ data, onChange }: StepProps) {
           />
         </div>
 
-        {/* Organization Type */}
-        <div className="space-y-2">
-          <Label htmlFor="type">
-            Organization Type <span className="text-destructive">*</span>
-          </Label>
-          <Select
-            value={data.type}
-            onValueChange={(value: string) => onChange({ type: value as 'hospital' | 'clinic' | 'practice' | 'diagnostic_center' })}
-          >
-            <SelectTrigger>
-              <SelectValue placeholder="Select organization type" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="hospital">Hospital</SelectItem>
-              <SelectItem value="clinic">Clinic</SelectItem>
-              <SelectItem value="practice">Practice</SelectItem>
-              <SelectItem value="diagnostic_center">Diagnostic Center</SelectItem>
-            </SelectContent>
-          </Select>
+        {/* Organization Type & Parent */}
+        <div className="grid grid-cols-2 gap-4">
+          <div className="space-y-2">
+            <Label htmlFor="type">
+              Organization Type <span className="text-destructive">*</span>
+            </Label>
+            <Select
+              value={data.organizationTypeId || ''}
+              onValueChange={(value: string) => {
+                const selected = orgTypes.find(t => t.id === value);
+                if (selected) {
+                  onChange({
+                    organizationTypeId: value,
+                    type: selected.code as any
+                  });
+                }
+              }}
+              disabled={isLoadingMasterData}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder={isLoadingMasterData ? "Loading..." : "Select type"} />
+              </SelectTrigger>
+              <SelectContent>
+                {orgTypes.map((type) => (
+                  <SelectItem key={type.id} value={type.id}>
+                    {type.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="parentTenant">Parent Organization (Optional)</Label>
+            <Select
+              value={data.parentTenantId || 'none'}
+              onValueChange={(value: string) => onChange({ parentTenantId: value === 'none' ? undefined : value })}
+              disabled={isLoadingTenants}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder={isLoadingTenants ? "Loading..." : "None"} />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="none">None (Independent)</SelectItem>
+                {tenants.map((tenant) => (
+                  <SelectItem key={tenant.id} value={tenant.id}>
+                    {tenant.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
         </div>
 
-        {/* Parent Tenant (Optional) */}
-        <div className="space-y-2">
-          <Label htmlFor="parentTenant">Parent Organization (Optional)</Label>
-          <Select
-            value={data.parentTenantId || 'none'}
-            onValueChange={(value: string) => onChange({ parentTenantId: value === 'none' ? undefined : value })}
-            disabled={isLoadingTenants}
-          >
-            <SelectTrigger>
-              <SelectValue placeholder={isLoadingTenants ? "Loading..." : "Select parent organization (optional)"} />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="none">None (Independent Organization)</SelectItem>
-              {tenants.map((tenant) => (
-                <SelectItem key={tenant.id} value={tenant.id}>
-                  {tenant.name} ({tenant.type})
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          <p className="text-xs text-muted-foreground">
-            Select a parent organization if this is a subsidiary or branch location
-          </p>
+        {/* Primary Contact Section */}
+        <div className="p-4 border rounded-lg bg-gray-50 space-y-4">
+          <h4 className="font-medium text-sm text-[#1E3A5F]">Primary Contact Information</h4>
+
+          <div className="space-y-2">
+            <Label htmlFor="contactName">
+              Contact Name <span className="text-destructive">*</span>
+            </Label>
+            <Input
+              id="contactName"
+              value={data.primaryContact?.name || ''}
+              onChange={(e) => onChange({
+                primaryContact: { ...data.primaryContact, name: e.target.value }
+              })}
+              placeholder="Full Name"
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="email">
+                Email Address <span className="text-destructive">*</span>
+              </Label>
+              <Input
+                id="email"
+                type="email"
+                value={data.primaryContact?.email || ''}
+                onChange={(e) => onChange({
+                  email: e.target.value,
+                  primaryContact: { ...data.primaryContact, email: e.target.value }
+                })}
+                placeholder="contact@hospital.com"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="phone">
+                Phone Number <span className="text-destructive">*</span>
+              </Label>
+              <Input
+                id="phone"
+                value={data.primaryContact?.phone || ''}
+                onChange={(e) => {
+                  onChange({
+                    phone: e.target.value,
+                    primaryContact: { ...data.primaryContact, phone: e.target.value }
+                  });
+                  validatePhone(e.target.value);
+                }}
+                onBlur={(e) => validatePhone(e.target.value)}
+                placeholder={countryValidation.phone.placeholder}
+                className={phoneError ? 'border-destructive' : ''}
+              />
+              {phoneError && (
+                <p className="text-xs text-destructive">{phoneError}</p>
+              )}
+            </div>
+          </div>
         </div>
 
-        {/* Country - Moved to top */}
-        <div className="space-y-2">
-          <Label htmlFor="country">
-            Country <span className="text-destructive">*</span>
-          </Label>
-          <Select
-            value={data.country}
-            onValueChange={handleCountryChange}
-          >
-            <SelectTrigger>
-              <SelectValue placeholder="Select country" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="USA">United States</SelectItem>
-              <SelectItem value="Canada">Canada</SelectItem>
-              <SelectItem value="UK">United Kingdom</SelectItem>
-              <SelectItem value="Australia">Australia</SelectItem>
-              <SelectItem value="India">India</SelectItem>
-              <SelectItem value="Other">Other</SelectItem>
-            </SelectContent>
-          </Select>
+        {/* Address & Location */}
+        <div className="grid grid-cols-2 gap-4">
+          <div className="space-y-2">
+            <Label htmlFor="country">
+              Country <span className="text-destructive">*</span>
+            </Label>
+            <Select
+              value={data.country}
+              onValueChange={handleCountryChange}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder="Select country" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="USA">United States</SelectItem>
+                <SelectItem value="Canada">Canada</SelectItem>
+                <SelectItem value="UK">United Kingdom</SelectItem>
+                <SelectItem value="Australia">Australia</SelectItem>
+                <SelectItem value="India">India</SelectItem>
+                <SelectItem value="Other">Other</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="timezone">
+              Timezone <span className="text-destructive">*</span>
+            </Label>
+            <Select
+              value={data.timezone}
+              onValueChange={(value: string) => onChange({ timezone: value })}
+              disabled={isLoadingMasterData}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder={isLoadingMasterData ? "Loading..." : "Select timezone"} />
+              </SelectTrigger>
+              <SelectContent>
+                {timezones.map((tz) => (
+                  <SelectItem key={tz.id} value={tz.identifier}>
+                    {tz.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
         </div>
 
         {/* Street Address */}
@@ -247,7 +358,7 @@ export function BasicDetailsStep({ data, onChange }: StepProps) {
         </div>
 
         {/* City and State */}
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-3 gap-4">
           <div className="space-y-2">
             <Label htmlFor="city">
               City <span className="text-destructive">*</span>
@@ -256,7 +367,7 @@ export function BasicDetailsStep({ data, onChange }: StepProps) {
               id="city"
               value={data.city}
               onChange={(e) => onChange({ city: e.target.value })}
-              placeholder="e.g., New York"
+              placeholder="City"
             />
           </div>
           <div className="space-y-2">
@@ -269,7 +380,7 @@ export function BasicDetailsStep({ data, onChange }: StepProps) {
                 onValueChange={(value: string) => onChange({ state: value })}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Select state/province" />
+                  <SelectValue placeholder="State" />
                 </SelectTrigger>
                 <SelectContent>
                   {availableStates.map((state) => (
@@ -284,87 +395,31 @@ export function BasicDetailsStep({ data, onChange }: StepProps) {
                 id="state"
                 value={data.state}
                 onChange={(e) => onChange({ state: e.target.value })}
-                placeholder="Enter state/province"
+                placeholder="State"
               />
+            )}
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="zipCode">
+              {countryValidation.zipCode.label} <span className="text-destructive">*</span>
+            </Label>
+            <Input
+              id="zipCode"
+              value={data.zipCode}
+              onChange={(e) => {
+                onChange({ zipCode: e.target.value });
+                validateZipCode(e.target.value);
+              }}
+              onBlur={(e) => validateZipCode(e.target.value)}
+              placeholder={countryValidation.zipCode.placeholder}
+              className={zipError ? 'border-destructive' : ''}
+            />
+            {zipError && (
+              <p className="text-xs text-destructive">{zipError}</p>
             )}
           </div>
         </div>
 
-        {/* Zip Code */}
-        <div className="space-y-2">
-          <Label htmlFor="zipCode">
-            {countryValidation.zipCode.label} <span className="text-destructive">*</span>
-          </Label>
-          <Input
-            id="zipCode"
-            value={data.zipCode}
-            onChange={(e) => {
-              onChange({ zipCode: e.target.value });
-              validateZipCode(e.target.value);
-            }}
-            onBlur={(e) => validateZipCode(e.target.value)}
-            placeholder={countryValidation.zipCode.placeholder}
-            className={zipError ? 'border-destructive' : ''}
-          />
-          {zipError && (
-            <p className="text-xs text-destructive">{zipError}</p>
-          )}
-        </div>
-
-        {/* Phone */}
-        <div className="space-y-2">
-          <Label htmlFor="phone">
-            Phone Number <span className="text-destructive">*</span>
-          </Label>
-          <Input
-            id="phone"
-            value={data.phone}
-            onChange={(e) => {
-              onChange({ phone: e.target.value });
-              validatePhone(e.target.value);
-            }}
-            onBlur={(e) => validatePhone(e.target.value)}
-            placeholder={countryValidation.phone.placeholder}
-            className={phoneError ? 'border-destructive' : ''}
-          />
-          {phoneError && (
-            <p className="text-xs text-destructive">{phoneError}</p>
-          )}
-        </div>
-
-        {/* Email */}
-        <div className="space-y-2">
-          <Label htmlFor="email">
-            Email Address <span className="text-destructive">*</span>
-          </Label>
-          <Input
-            id="email"
-            type="email"
-            value={data.email}
-            onChange={(e) => onChange({ email: e.target.value })}
-            placeholder="e.g., contact@hospital.com"
-          />
-        </div>
-
-        {/* Timezone */}
-        <div className="space-y-2">
-          <Label htmlFor="timezone">Timezone</Label>
-          <Select
-            value={data.timezone}
-            onValueChange={(value: string) => onChange({ timezone: value })}
-          >
-            <SelectTrigger>
-              <SelectValue placeholder="Select timezone" />
-            </SelectTrigger>
-            <SelectContent>
-              {TIMEZONES.map((tz) => (
-                <SelectItem key={tz.value} value={tz.value}>
-                  {tz.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
       </div>
 
     </div>

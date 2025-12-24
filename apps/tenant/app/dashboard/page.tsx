@@ -9,9 +9,12 @@ import { Alert, AlertDescription } from "@healthai/ui"
 import { Users, Calendar, Activity, TrendingUp, Clock, AlertCircle, Loader2, Shield, UserCheck, CalendarClock, AlertTriangle } from "lucide-react"
 import { useDashboardStats } from "@/lib/hooks/use-dashboard"
 import { useActiveLicenses } from "@/lib/hooks/use-license-validation"
+import { useTenantConfig } from "@/lib/hooks/use-tenant-config"
 
 export default function DashboardPage() {
   const { stats, alerts, recentActivity, licensing, isLoading, isError } = useDashboardStats()
+  const { config } = useTenantConfig()
+  const modules = config?.modules
 
   // License validation for dashboard features
   const {
@@ -53,6 +56,7 @@ export default function DashboardPage() {
       icon: Users,
       trend: "Active patients",
       trendUp: true,
+      module: null // Always show
     },
     {
       title: "Today's Appointments",
@@ -60,6 +64,7 @@ export default function DashboardPage() {
       icon: Calendar,
       trend: `${stats?.completedToday || 0} completed`,
       trendUp: true,
+      module: null // Always show (or 'appointments' if modular)
     },
     {
       title: "Active Triage Queue",
@@ -67,6 +72,7 @@ export default function DashboardPage() {
       icon: Activity,
       trend: "Patients waiting",
       trendUp: false,
+      module: 'triage'
     },
     {
       title: "Avg Wait Time",
@@ -74,8 +80,9 @@ export default function DashboardPage() {
       icon: Clock,
       trend: "Today's average",
       trendUp: true,
+      module: null
     },
-  ]
+  ].filter(stat => !stat.module || modules?.includes(stat.module))
 
   return (
     <ProtectedRoute allowedRoles={["admin", "doctor", "nurse", "receptionist"]}>
@@ -294,7 +301,7 @@ export default function DashboardPage() {
                     </div>
                   )}
 
-                  {stats && stats.activeTriageQueue > 0 && (
+                  {modules?.includes('triage') && stats && stats.activeTriageQueue > 0 && (
                     <div className="flex items-start gap-3 p-3 bg-red-50 rounded-lg border border-red-200">
                       <Activity className="h-5 w-5 text-red-600 mt-0.5" />
                       <div>

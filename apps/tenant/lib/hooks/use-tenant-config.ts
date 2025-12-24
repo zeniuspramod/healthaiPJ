@@ -4,21 +4,50 @@ import useSWR from "swr";
 import { fetcher } from "@/lib/utils";
 
 export interface TenantConfig {
+    // Localization (Flattened)
     currency: string;
     dateFormat: string;
     systemOfMeasurement: string;
     timezone: string;
+    // New Fields
+    modules: string[];
+    flags: Record<string, boolean>;
+    orgType: string;
+    planName: string;
+}
+
+// Raw response from API
+interface HydratedApiResponse {
+    localization: {
+        currency: string;
+        dateFormat: string;
+        systemOfMeasurement: string;
+        timezone: string;
+    };
+    modules: string[];
+    flags: Record<string, boolean>;
+    orgType: string;
+    planName: string;
 }
 
 export function useTenantConfig() {
-    const { data, error, isLoading } = useSWR<TenantConfig>(
+    const { data: rawData, error, isLoading } = useSWR<HydratedApiResponse>(
         "/api/tenant/config",
         fetcher,
         {
             revalidateOnFocus: false,
-            dedupingInterval: 60000, // 1 minute
+            dedupingInterval: 60000,
         }
     );
+
+    // Flatten the response for backward compatibility
+    const data: TenantConfig | undefined = rawData ? {
+        ...rawData.localization,
+        modules: rawData.modules,
+        flags: rawData.flags,
+        orgType: rawData.orgType,
+        planName: rawData.planName
+    } : undefined;
 
     const formatCurrency = (amount: number) => {
         if (!data) return `${amount}`; // Fallback while loading

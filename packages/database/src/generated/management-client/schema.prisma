@@ -12,6 +12,62 @@ datasource db {
 }
 
 // ============================================
+// MASTER DATA (CONFIGURATION FOUNDATION)
+// ============================================
+
+model OrganizationType {
+  id                String             @id @default(cuid())
+  code              String             @unique // e.g., "diagnostic_center"
+  name              String
+  description       String?
+  defaultModules    Json // e.g., ["laboratory", "billing"]
+  defaultSettings   Json? // e.g., { "enable_inpatient": false }
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  subscriptionPlans SubscriptionPlan[]
+
+  @@map("organization_types")
+}
+
+model Timezone {
+  id         String   @id @default(cuid())
+  identifier String   @unique // e.g., "Asia/Kolkata"
+  label      String // e.g., "(GMT+05:30) Chennai, Kolkata..."
+  utcOffset  String // e.g., "+05:30"
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@map("timezones")
+}
+
+model Country {
+  id        String   @id @default(cuid())
+  code      String   @unique // ISO-2, e.g., "IN"
+  name      String
+  phoneCode String // e.g., "+91"
+  currency  String // Default currency, e.g., "INR"
+  states    State[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("countries")
+}
+
+model State {
+  id          String   @id @default(cuid())
+  code        String // e.g., "KA"
+  name        String
+  countryCode String
+  country     Country  @relation(fields: [countryCode], references: [code])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([countryCode, code])
+  @@index([countryCode])
+  @@map("states")
+}
+
+// ============================================
 // TENANT CONFIGURATION
 // ============================================
 
@@ -40,6 +96,7 @@ model TenantConfig {
   systemOfMeasurement String @default("metric")
 
   // Cached License Data (refreshed periodically)
+  moduleOverrides     Json? // Emergency one-off overrides
   cachedLicenses      Json? // LicenseType[]
   cachedIntegrations  Json? // IntegrationConfig[]
   lastLicenseSync     DateTime?
@@ -125,6 +182,9 @@ model Tenant {
   tenantApiUrl         String?
   tenantApiKey         String?
 
+  // Organization Identity
+  orgCode String? @unique // e.g., "APOLLO-MUM" for global login
+
   // Subdomain foundation
   subdomain           String?   @unique
   subdomainStatus     String?   @default("active")
@@ -157,6 +217,8 @@ model Tenant {
   databaseConfigHistory  DatabaseConfigHistory[]
   temporaryPasswords     TenantAdminTemporaryPassword[]
   messagingConfig        MessagingProviderConfig?
+  billingProfile         BillingProfile?
+  invoices               PlatformInvoice[]
 
   parentTenant Tenant?  @relation("TenantHierarchy", fields: [parentTenantId], references: [id])
   childTenants Tenant[] @relation("TenantHierarchy")
@@ -169,18 +231,28 @@ model Tenant {
 }
 
 model SubscriptionPlan {
-  id            String                    @id @default(cuid())
-  name          String                    @unique
-  description   String?
-  planType      String // 'free', 'basic', 'professional', 'enterprise'
-  price         Float
-  currency      String                    @default("USD")
-  billingCycle  String // 'monthly', 'quarterly', 'annual'
+  id           String  @id @default(cuid())
+  name         String  @unique
+  description  String?
+  planType     String // 'free', 'basic', 'professional', 'enterprise'
+  price        Float
+  currency     String  @default("USD")
+  billingCycle String // 'monthly', 'quarterly', 'annual'
+
+  // Vertical Specificity
+  organizationTypeId String?
+  organizationType   OrganizationType? @relation(fields: [organizationTypeId], references: [id])
+
+  // Feature Configuration
+  includedModules Json? // Overrides OrgType defaults
+  featureFlags    Json? // Granular toggles { "has_whatsapp": true }
+
   licenseTypes  SubscriptionPlanLicense[]
   subscriptions Subscription[]
   createdAt     DateTime                  @default(now())
   updatedAt     DateTime                  @updatedAt
 
+  @@index([organizationTypeId])
   @@index([planType])
   @@map("subscription_plans")
 }
@@ -569,4 +641,104 @@ model MessagingProviderConfig {
 
   @@index([tenantId])
   @@map("messaging_provider_configs")
+}
+
+model BillingProfile {
+  id           String   @id @default(cuid())
+  tenantId     String   @unique
+  tenant       Tenant   @relation(fields: [tenantId], references: [id])
+  legalName    String
+  taxId        String? // GSTIN, VAT, etc.
+  addressLine1 String?
+  addressLine2 String?
+  city         String?
+  state        String? // Critical for Tax Logic
+  postalCode   String?
+  country      String   @default("US")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("billing_profiles")
+}
+
+model PlatformInvoice {
+  id            String   @id @default(cuid())
+  invoiceNumber String   @unique // INV-2024-001
+  tenantId      String
+  tenant        Tenant   @relation(fields: [tenantId], references: [id])
+  billingPeriod String? // "Dec 2024"
+  dateIssued    DateTime @default(now())
+  dueDate       DateTime
+
+  // Financials
+  subtotal    Float
+  taxTotal    Float
+  totalAmount Float
+  currency    String @default("USD")
+
+  // Tax Details (JSON for flexibility)
+  taxBreakdown Json? // { "IGST": 180, "CGST": 0 }
+
+  status String  @default("draft") // draft, sent, paid, overdue, void
+  pdfUrl String?
+
+  items PlatformInvoiceItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+  @@index([status])
+  @@index([dateIssued])
+  @@map("platform_invoices")
+}
+
+model PlatformInvoiceItem {
+  id          String          @id @default(cuid())
+  invoiceId   String
+  invoice     PlatformInvoice @relation(fields: [invoiceId], references: [id])
+  description String
+  quantity    Int
+  unitPrice   Float
+  totalPrice  Float
+  taxRate     Float // 18.0
+
+  @@index([invoiceId])
+  @@map("platform_invoice_items")
+}
+
+model PlatformSettings {
+  id           String  @id @default(cuid())
+  companyName  String
+  taxId        String? // Global GSTIN / VAT
+  addressLine1 String?
+  city         String?
+  state        String? // Operating State (for Tax Logic)
+  postalCode   String?
+  country      String  @default("US")
+
+  updatedAt DateTime @updatedAt
+
+  bankingDetails PlatformBankingDetail[]
+
+  @@map("platform_settings")
+}
+
+model PlatformBankingDetail {
+  id              String  @id @default(cuid())
+  countryCode     String // "IN", "US"
+  bankName        String
+  accountNumber   String
+  routingCode     String // IFSC / ABA / Sort Code
+  swiftCode       String?
+  beneficiaryName String
+
+  platformSettingsId String
+  platformSettings   PlatformSettings @relation(fields: [platformSettingsId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([platformSettingsId, countryCode])
+  @@map("platform_banking_details")
 }

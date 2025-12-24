@@ -28,98 +28,7 @@ interface TenantDetailsPageProps {
 function TenantDetailsPage({ params }: TenantDetailsPageProps) {
   const { id } = use(params)
   const { tenant, isLoading, isError, mutate } = useTenant(id)
-  const [cleanupStatus, setCleanupStatus] = useState<{
-    state: 'clean' | 'partial' | 'orphaned' | 'failed' | 'stuck'
-    issueCount: number
-    priority: 'low' | 'medium' | 'high' | 'critical'
-  } | null>(null)
-
-  // Load cleanup status when tenant is loaded
-  useEffect(() => {
-    if (tenant) {
-      loadCleanupStatus()
-    }
-  }, [tenant])
-
-  const loadCleanupStatus = async () => {
-    try {
-      const response = await fetch('/api/tenants/cleanup-candidates')
-      if (response.ok) {
-        const data = await response.json()
-        const candidates = data.data || []
-        const tenantCandidate = candidates.find((c: any) => c.tenantId === id)
-
-        if (tenantCandidate) {
-          const priority = calculateCleanupPriority(tenantCandidate.issues, new Date(tenantCandidate.detectedAt))
-          setCleanupStatus({
-            state: tenantCandidate.state,
-            issueCount: tenantCandidate.issues.length,
-            priority
-          })
-        } else {
-          setCleanupStatus({
-            state: 'clean',
-            issueCount: 0,
-            priority: 'low'
-          })
-        }
-      } else {
-        throw new Error('Failed to fetch cleanup candidates')
-      }
-    } catch (error) {
-      console.error('Failed to load cleanup status:', error)
-      setCleanupStatus({
-        state: 'clean',
-        issueCount: 0,
-        priority: 'low'
-      })
-    }
-  }
-
-  const calculateCleanupPriority = (issues: any[], detectedAt: Date): 'low' | 'medium' | 'high' | 'critical' => {
-    const criticalIssues = issues.filter(i => i.severity === 'critical')
-    const errorIssues = issues.filter(i => i.severity === 'error')
-
-    if (criticalIssues.length > 0) return 'critical'
-    if (errorIssues.length > 0) return 'high'
-
-    const hoursSinceDetection = (Date.now() - detectedAt.getTime()) / (1000 * 60 * 60)
-    if (hoursSinceDetection > 24) return 'high'
-    if (hoursSinceDetection > 4) return 'medium'
-
-    return 'low'
-  }
-
-  const getCleanupStatusBadge = () => {
-    if (!cleanupStatus || cleanupStatus.state === 'clean') {
-      return (
-        <Badge className="bg-green-100 text-green-800">
-          <CheckCircle className="h-3 w-3 mr-1" />
-          Clean
-        </Badge>
-      )
-    }
-
-    const variants: Record<string, { className: string; icon: any }> = {
-      partial: { className: 'bg-yellow-100 text-yellow-800', icon: Clock },
-      orphaned: { className: 'bg-orange-100 text-orange-800', icon: AlertTriangle },
-      failed: { className: 'bg-red-100 text-red-800', icon: XCircle },
-      stuck: { className: 'bg-purple-100 text-purple-800', icon: AlertCircle },
-    }
-
-    const variant = variants[cleanupStatus.state] || variants.failed
-    const Icon = variant.icon
-
-    return (
-      <Badge className={variant.className}>
-        <Icon className="h-3 w-3 mr-1" />
-        {cleanupStatus.state.charAt(0).toUpperCase() + cleanupStatus.state.slice(1)}
-        {cleanupStatus.issueCount > 0 && (
-          <span className="ml-1 text-xs">({cleanupStatus.issueCount})</span>
-        )}
-      </Badge>
-    )
-  }
+  // Cleanup logic removed as per user request to declutter
 
   // Safe date formatter
   const safeFormat = (date: any, formatStr: string) => {
@@ -209,12 +118,7 @@ function TenantDetailsPage({ params }: TenantDetailsPageProps) {
                     {tenant.deploymentModel === "isolated" ? "Isolated DB" : "Shared DB"}
                   </Badge>
                 )}
-                {cleanupStatus && (
-                  <div className="flex items-center gap-1">
-                    <Wrench className="h-4 w-4 text-muted-foreground" />
-                    {getCleanupStatusBadge()}
-                  </div>
-                )}
+                {/* Cleanup badge removed */}
               </div>
               <p className="text-muted-foreground">Tenant ID: {tenant.id}</p>
             </div>

@@ -20,6 +20,7 @@ import {
 } from "lucide-react"
 
 import { useAuth } from "@/lib/auth-context"
+import { useTenantConfig } from "@/lib/hooks/use-tenant-config"
 import { Button } from "@healthai/ui"
 import { Avatar, AvatarFallback } from "@healthai/ui"
 import {
@@ -188,37 +189,32 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
     },
   ]
 
+  const { config } = useTenantConfig()
+  const modules = config?.modules
+
   const filteredSections = navigationSections
     .map((section) => {
-      // Clone items to avoid mutating original
-      let items = section.items.filter((item) => hasRole(item.roles as any))
+      // Filter items based on roles AND modules
+      let items = section.items.filter((item) => {
+        // 1. Role Check
+        const hasRoleAccess = hasRole(item.roles as any)
+        if (!hasRoleAccess) return false
 
-      // Apply tenant type filtering
-      if (user?.tenantType === 'diagnostic_center') {
-        // Diagnostic Center Restrictions
-        // Remove Clinical Operations except Medical Records? Actually remove all clinical ops as they are for hospitals/clinics
-        // Remove Triage from Patient Care
-        // Remove Telehealth
-        // Remove Medical Devices
+        // 2. Module/License Check
+        if (item.license) {
+          // Convert MODULE_NAME to name (lowercase) to match config keys in database
+          // e.g. MODULE_INPATIENT -> inpatient
+          // e.g. MODULE_AI_ASSISTANT -> ai_assistant
+          const moduleKey = item.license.replace('MODULE_', '').toLowerCase()
 
-        switch (section.name) {
-          case "Patient Care":
-            items = items.filter(item => !["Triage"].includes(item.name))
-            break
-          case "Clinical Operations":
-            // Diagnostic centers don't need Inpatient, Surgery, Treatment Plans, etc.
-            // Maybe they keep Medical Records, but for now let's hide the whole section to be clean, 
-            // unless they specifically have a 'records' license/need.
-            items = []
-            break
-          case "Telehealth & Communication":
-            items = items.filter(item => !["Telehealth"].includes(item.name))
-            break
-          case "Medical Devices":
-            items = []
-            break
+          // Debug check for development
+          // console.log(`Checking module ${moduleKey}: ${modules?.[moduleKey]}`)
+
+          return modules?.includes(moduleKey)
         }
-      }
+
+        return true
+      })
 
       return {
         ...section,

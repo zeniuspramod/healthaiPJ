@@ -121,7 +121,7 @@ export default function LoginPage() {
               </div>
             </Link>
             <div className="text-sm text-white/60">
-              Secure â€¢ Private â€¢ Always Available
+              Secure • Private • Always Available
             </div>
           </div>
         </div>
@@ -212,6 +212,7 @@ export default function LoginPage() {
                       className="h-12 bg-white/10 border-white/20 text-white placeholder:text-white/50"
                     />
                   </div>
+
                   <div className="space-y-2">
                     <Label htmlFor="password" className="text-white">Password</Label>
                     <Input
@@ -257,7 +258,7 @@ export default function LoginPage() {
       <footer className="border-t border-white/10 mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="text-center text-sm text-white/50">
-            <p>Â© 2025 HealthAI Patient Portal. Your privacy and security are our top priorities.</p>
+            <p>© 2025 HealthAI Patient Portal. Your privacy and security are our top priorities.</p>
           </div>
         </div>
       </footer>
