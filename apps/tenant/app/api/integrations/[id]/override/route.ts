@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { auth } from '@/auth'
-import { IntegrationInheritanceService } from '@/lib/services/integration-inheritance-service'
+import { IntegrationInheritanceService } from '@healthai/services'
 
 /**
  * POST /api/integrations/[id]/override

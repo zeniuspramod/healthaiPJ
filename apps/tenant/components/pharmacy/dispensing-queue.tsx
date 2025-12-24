@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useEffect, useState } from "react"
 import {
@@ -8,11 +8,11 @@ import {
     TableHead,
     TableHeader,
     TableRow,
-} from "@/components/ui/table"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { useToast } from "@/components/ui/use-toast"
+} from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { useToast } from "@healthai/ui"
 import { CheckCircle2, Clock } from "lucide-react"
 
 interface PrescriptionOrder {
@@ -170,3 +170,4 @@ export function DispensingQueue() {
         </Card>
     )
 }
+

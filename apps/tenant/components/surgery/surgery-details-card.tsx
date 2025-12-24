@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import {
     Card,
@@ -6,9 +6,9 @@ import {
     CardDescription,
     CardHeader,
     CardTitle,
-} from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Separator } from "@/components/ui/separator"
+} from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Separator } from "@healthai/ui"
 import {
     Clock,
     User,
@@ -177,3 +177,4 @@ export function SurgeryDetailsCard({ surgery }: SurgeryDetailsCardProps) {
         </Card>
     )
 }
+

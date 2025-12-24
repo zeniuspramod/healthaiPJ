@@ -1,13 +1,13 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import { ProtectedRoute } from "@/components/protected-route"
 import { DashboardLayout } from "@/components/dashboard-layout"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Badge } from "@/components/ui/badge"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Input } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
 import { ClipboardList, Plus, Search, BarChart3, Users, TrendingUp, FileText, CheckCircle2, Clock } from "lucide-react"
 import { mockSurveys, mockSurveyResponses, getSurveyResponsesBySurvey } from "@/lib/mock-data"
 import type { Survey } from "@/lib/types"
@@ -222,3 +222,4 @@ export default function SurveysPage() {
     </ProtectedRoute>
   )
 }
+

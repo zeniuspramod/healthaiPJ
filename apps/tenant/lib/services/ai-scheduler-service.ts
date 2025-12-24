@@ -1,7 +1,7 @@
-import { dbConnectionManager } from '@/lib/services/database-connection-manager'
-import { LicenseValidationService } from '@/lib/services/license-validation-service'
-import { IntegrationConfigService } from '@/lib/services/integration-config-service'
-import { GeminiProvider } from "@/lib/integrations/providers/gemini"
+import { getApplicationClient } from '@healthai/services'
+import { LicenseValidationService } from '@healthai/services'
+import { IntegrationConfigurationService as IntegrationConfigService } from '@healthai/services'
+import { GeminiProvider } from '@healthai/services'
 
 interface AISchedulerRequest {
     patientId: string
@@ -96,8 +96,7 @@ export class AISchedulerService {
         reasonForVisit?: string
     ) {
         // Get database connection for this tenant
-        const connection = await dbConnectionManager.getConnection(tenantId)
-        const prisma = connection.client
+        const prisma = getApplicationClient()
 
         if (doctorId) {
             const doctor = await prisma.user.findFirst({
@@ -128,12 +127,11 @@ export class AISchedulerService {
      */
     private async getPatientHistory(patientId: string, tenantId: string) {
         // Get database connection for this tenant
-        const connection = await dbConnectionManager.getConnection(tenantId)
-        const prisma = connection.client
+        const prisma = getApplicationClient()
 
         const [appointments, patient] = await Promise.all([
             prisma.appointment.findMany({
-                where: { 
+                where: {
                     patientId,
                     tenantId, // REQUIRED: Tenant isolation
                 },
@@ -150,7 +148,7 @@ export class AISchedulerService {
                 },
             }),
             prisma.patient.findUnique({
-                where: { 
+                where: {
                     id: patientId,
                     tenantId, // REQUIRED: Tenant isolation
                 },
@@ -180,8 +178,7 @@ export class AISchedulerService {
         tenantId: string
     ) {
         // Get database connection for this tenant
-        const connection = await dbConnectionManager.getConnection(tenantId)
-        const prisma = connection.client
+        const prisma = getApplicationClient()
         const now = new Date()
         const endDate = new Date()
 
@@ -230,16 +227,17 @@ export class AISchedulerService {
     private async getActiveLLMProvider(tenantId: string) {
         // Try to get Gemini integration first
         const geminiIntegration = await IntegrationConfigService.getIntegration(tenantId, 'gemini')
-        if (geminiIntegration && geminiIntegration.isActive) {
+        if (geminiIntegration && geminiIntegration.status === 'active') {
+            const config = geminiIntegration.config as any
             return new GeminiProvider({
-                apiKey: geminiIntegration.config.apiKey || "",
-                model: geminiIntegration.config.model || "gemini-1.5-flash",
+                apiKey: config.apiKey || "",
+                model: config.model || "gemini-1.5-flash",
             })
         }
 
         // Try OpenAI integration
         const openaiIntegration = await IntegrationConfigService.getIntegration(tenantId, 'openai')
-        if (openaiIntegration && openaiIntegration.isActive) {
+        if (openaiIntegration && openaiIntegration.status === 'active') {
             // Add OpenAI provider support here if needed
             // return new OpenAIProvider(openaiIntegration.config)
         }

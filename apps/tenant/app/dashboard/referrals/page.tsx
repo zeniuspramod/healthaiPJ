@@ -1,13 +1,13 @@
-"use client"
+﻿"use client"
 
 import { useState, useEffect } from "react"
 import { ProtectedRoute } from "@/components/protected-route"
 import { DashboardLayout } from "@/components/dashboard-layout"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Badge } from "@/components/ui/badge"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Input } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
 import {
   UserPlus,
   Search,
@@ -23,7 +23,7 @@ import type { ReferralStatus } from "@/lib/types"
 import { formatDate, formatDateTime } from "@/lib/utils/date-utils"
 import { NewReferralDialog } from "@/components/referrals/new-referral-dialog"
 import { ViewReferralDialog } from "@/components/referrals/view-referral-dialog"
-import { useToast } from "@/components/ui/use-toast"
+import { useToast } from "@healthai/ui"
 
 interface Referral {
   id: string
@@ -430,3 +430,4 @@ export default function ReferralsPage() {
     </ProtectedRoute>
   )
 }
+

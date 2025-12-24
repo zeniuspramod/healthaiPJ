@@ -48,7 +48,7 @@ export function IntegrationsTab({ tenantId }: IntegrationsTabProps) {
       setAllTemplates(templatesData.templates || [])
 
       // Fetch assignments
-      const assignmentsResponse = await fetch(`/ api / integration - assignments ? tenantId = ${tenantId} `)
+      const assignmentsResponse = await fetch(`/api/integration-assignments?tenantId=${tenantId}`)
       if (!assignmentsResponse.ok) {
         throw new Error(`Failed to fetch assignments: ${assignmentsResponse.statusText} `)
       }
@@ -104,7 +104,7 @@ export function IntegrationsTab({ tenantId }: IntegrationsTabProps) {
           throw new Error('Assignment not found')
         }
 
-        const response = await fetch(`/ api / integration - assignments / ${assignment.id} `, {
+        const response = await fetch(`/api/integration-assignments/${assignment.id}`, {
           method: 'DELETE',
         })
 
@@ -155,8 +155,8 @@ export function IntegrationsTab({ tenantId }: IntegrationsTabProps) {
                 return (
                   <div
                     key={template.id}
-                    className={`flex items - center justify - between p - 3 border rounded - lg transition - colors ${assigned ? 'bg-green-50 border-green-200' : 'bg-gray-50 hover:bg-gray-100'
-                      } `}
+                    className={`flex items-center justify-between p-3 border rounded-lg transition-colors ${assigned ? 'bg-green-50 border-green-200' : 'bg-gray-50 hover:bg-gray-100'
+                      }`}
                   >
                     <div className="flex items-center gap-3 flex-1 min-w-0">
                       <Plug className="h-5 w-5 text-[#FF6B35] flex-shrink-0" />

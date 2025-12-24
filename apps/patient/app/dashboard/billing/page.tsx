@@ -1,11 +1,11 @@
-'use client'
+﻿'use client'
 
 import { useState, useEffect } from 'react'
 import { useAuth } from '@/lib/auth-context'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { Badge } from '@/components/ui/badge'
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
 import { InvoiceList } from '@/components/billing/invoice-card'
 import { PaymentHistory, PaymentSummary } from '@/components/billing/payment-history'
 import {
@@ -31,7 +31,7 @@ import {
   Download,
   RefreshCw
 } from 'lucide-react'
-import { useToast } from '@/components/ui/use-toast'
+import { useToast } from "@healthai/ui"
 
 // ============================================
 // BILLING PAGE COMPONENT

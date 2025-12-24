@@ -1,11 +1,11 @@
-'use client'
+﻿'use client'
 
 import { ReactNode } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useAuth } from '@/lib/auth-context'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
+import { Button } from "@healthai/ui"
+import { Card, CardContent } from "@healthai/ui"
 import { 
   Calendar, 
   FileText, 

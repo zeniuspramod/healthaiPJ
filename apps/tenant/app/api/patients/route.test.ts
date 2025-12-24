@@ -19,9 +19,6 @@ vi.mock('@/lib/db', () => ({
       count: vi.fn(),
       findMany: vi.fn(),
     },
-    tenant: {
-      findUnique: vi.fn(),
-    },
   },
 }))
 
@@ -60,14 +57,13 @@ describe('POST /api/patients', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     vi.mocked(auth).mockResolvedValue(mockSession as any)
-    vi.mocked(prisma.tenant.findUnique).mockResolvedValue(mockTenant as any)
   })
 
   it('should auto-generate MRN when not provided', async () => {
     // Mock: No existing patients
     vi.mocked(prisma.patient.findFirst).mockResolvedValue(null)
     vi.mocked(prisma.patient.findUnique).mockResolvedValue(null)
-    
+
     const mockCreatedPatient = {
       id: 'patient-1',
       ...validPatientData,
@@ -91,10 +87,10 @@ describe('POST /api/patients', () => {
 
   it('should accept valid custom MRN', async () => {
     const customMRN = 'HSP-123456'
-    
+
     // Mock: MRN is unique
     vi.mocked(prisma.patient.findUnique).mockResolvedValue(null)
-    
+
     const mockCreatedPatient = {
       id: 'patient-1',
       ...validPatientData,
@@ -136,7 +132,7 @@ describe('POST /api/patients', () => {
 
   it('should reject duplicate MRN', async () => {
     const duplicateMRN = 'HSP-000001'
-    
+
     // Mock: MRN already exists
     vi.mocked(prisma.patient.findUnique).mockResolvedValue({
       id: 'existing-patient',
@@ -166,7 +162,7 @@ describe('POST /api/patients', () => {
       mrn: 'CTY-000005',
     } as any)
     vi.mocked(prisma.patient.findUnique).mockResolvedValue(null)
-    
+
     const mockCreatedPatient = {
       id: 'patient-2',
       ...validPatientData,

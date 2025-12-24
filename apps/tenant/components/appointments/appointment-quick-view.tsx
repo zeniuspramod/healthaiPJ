@@ -1,9 +1,9 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
+import { Popover, PopoverContent, PopoverTrigger } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
 import { Edit, Trash2, Calendar, Clock, User, FileText, Video, MapPin } from "lucide-react"
 import { formatDate, formatTime } from "@/lib/utils/date-utils"
 import { getStatusColor } from "@/lib/utils/format-utils"
@@ -18,7 +18,7 @@ import {
     AlertDialogFooter,
     AlertDialogHeader,
     AlertDialogTitle,
-} from "@/components/ui/alert-dialog"
+} from "@healthai/ui"
 
 interface AppointmentQuickViewProps {
     appointment: any
@@ -76,7 +76,7 @@ export function AppointmentQuickView({ appointment, children, onEdit, onDelete }
                             </div>
                             <div className="flex items-center gap-2 text-sm">
                                 <Clock className="h-4 w-4 text-muted-foreground" />
-                                <span>{formatTime(appointment.scheduledDate)} • {appointment.duration} min</span>
+                                <span>{formatTime(appointment.scheduledDate)} â€¢ {appointment.duration} min</span>
                             </div>
                             <div className="flex items-center gap-2 text-sm">
                                 <User className="h-4 w-4 text-muted-foreground" />
@@ -151,3 +151,4 @@ export function AppointmentQuickView({ appointment, children, onEdit, onDelete }
         </>
     )
 }
+

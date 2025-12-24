@@ -5,6 +5,18 @@
     "paths": {
       "@/*": [
         "./*"
+      ],
+      "@healthai/services": [
+        "../../packages/services/src/index.ts"
+      ],
+      "@healthai/database": [
+        "../../packages/database/src/index.ts"
+      ],
+      "@healthai/ui": [
+        "../../packages/ui/src/index.ts"
+      ],
+      "@healthai/ui/*": [
+        "../../packages/ui/src/*"
       ]
     }
   },

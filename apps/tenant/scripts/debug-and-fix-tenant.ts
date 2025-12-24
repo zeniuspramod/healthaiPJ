@@ -1,5 +1,5 @@
 
-import { PrismaClient } from '../../../packages/database'
+import { ManagementClient } from '@healthai/database'
 import dotenv from 'dotenv'
 import path from 'path'
 
@@ -7,11 +7,13 @@ import path from 'path'
 dotenv.config({ path: path.resolve(process.cwd(), 'apps/tenant/.env') })
 dotenv.config({ path: path.resolve(process.cwd(), 'apps/super-admin/.env') })
 
+import * as fs from 'fs'
+
 // import { DatabaseConfigurationService } from '../../apps/super-admin/lib/services/database-configuration-service' // Assuming we can use this, or we replicate logic
 // Since we are in tenant app context, we might not have access to super-admin services easily due to build constraints.
 // We will rely on reading the raw Tenant record.
 
-const SHARED_PRISMA = new PrismaClient()
+const SHARED_PRISMA = new ManagementClient()
 const TENANT_ID = 'cmj0y7rov0000he1q96mvj3r2'
 
 async function main() {
@@ -42,7 +44,7 @@ async function main() {
         process.exit(1)
     }
 
-    const SUPER_ADMIN_PRISMA = new PrismaClient({
+    const SUPER_ADMIN_PRISMA = new ManagementClient({
         datasources: {
             db: {
                 url: SUPER_ADMIN_DB_URL,
@@ -145,7 +147,7 @@ async function main() {
         // C. Create TenantConfig in ISOLATED DB
         console.log('Creating TenantConfig in ISOLATED database...')
 
-        const isolatedClient = new PrismaClient({
+        const isolatedClient = new ManagementClient({
             datasources: {
                 db: {
                     url: connectionString,

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { withSuperAdmin } from '@/lib/super-admin-auth'
-import { TenantHierarchyService } from '@/lib/services/tenant-hierarchy-service'
+import { TenantHierarchyService } from '@healthai/services'
 
 /**
  * GET /api/super-admin/tenants/[id]/hierarchy

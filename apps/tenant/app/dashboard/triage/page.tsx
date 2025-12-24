@@ -1,14 +1,14 @@
-"use client"
+﻿"use client"
 
 import { ProtectedRoute } from "@/components/protected-route"
 import { DashboardLayout } from "@/components/dashboard-layout"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Input } from "@healthai/ui"
+import { Label } from "@healthai/ui"
+import { Textarea } from "@healthai/ui"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@healthai/ui"
 import { Activity, Clock, User, AlertCircle, Heart, Thermometer, Wind, Droplets } from "lucide-react"
 import { useState } from "react"
 import { useTriageQueue, useTriageAssessment, updateTriageAssessment, createTriageAssessment } from "@/lib/hooks/use-triage"
@@ -232,7 +232,7 @@ function CreateTriageForm({ onCancel, onSuccess }: { onCancel: () => void, onSuc
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Temperature (°C)</Label>
+              <Label>Temperature (Â°C)</Label>
               <div className="relative">
                 <Thermometer className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
                 <Input className="pl-8" type="number" step="0.1" value={formData.temperature} onChange={(e) => setFormData({ ...formData, temperature: e.target.value })} />
@@ -306,7 +306,7 @@ function TriageDetail({ id, onUpdate }: { id: string, onUpdate: () => void }) {
               {assessment.patient.firstName} {assessment.patient.lastName}
             </CardTitle>
             <p className="text-sm text-muted-foreground mt-1">
-              MRN: {assessment.patient.mrn} • {assessment.patient.gender} • {new Date().getFullYear() - new Date(assessment.patient.dateOfBirth).getFullYear()} yo
+              MRN: {assessment.patient.mrn} â€¢ {assessment.patient.gender} â€¢ {new Date().getFullYear() - new Date(assessment.patient.dateOfBirth).getFullYear()} yo
             </p>
           </div>
           <div className="flex gap-2">
@@ -365,7 +365,7 @@ function TriageDetail({ id, onUpdate }: { id: string, onUpdate: () => void }) {
             <CardContent className="p-4 flex flex-col items-center justify-center text-center">
               <Thermometer className="h-5 w-5 text-orange-500 mb-2" />
               <div className="text-2xl font-bold">{assessment.temperature || "--"}</div>
-              <div className="text-xs text-muted-foreground">°C</div>
+              <div className="text-xs text-muted-foreground">Â°C</div>
             </CardContent>
           </Card>
           <Card>
@@ -416,3 +416,4 @@ function TriageDetail({ id, onUpdate }: { id: string, onUpdate: () => void }) {
     </div>
   )
 }
+

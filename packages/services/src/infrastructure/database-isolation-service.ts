@@ -110,6 +110,103 @@ export class DatabaseIsolationService {
     }
 
     /**
+     * Cleanup (delete) a dedicated database or schema for a tenant
+     * Requirements: 6.5, 21.4
+     */
+    static async cleanupDedicatedDatabase(tenantId: string): Promise<void> {
+        const tenant = await prisma.tenant.findUnique({
+            where: { id: tenantId },
+            include: {
+                databaseInstance: true,
+            },
+        })
+
+        if (!tenant || !tenant.databaseInstance) {
+            // Nothing to clean up
+            return
+        }
+
+        const dbInstance = tenant.databaseInstance
+        const config = this.getProvisioningConfig()
+        const adminUser = config.adminUser || 'postgres'
+
+        try {
+            // Determine if it's schema mode or separate database mode based on username
+            // Schema mode uses the admin user (postgres)
+            // Separate database mode uses a generated user (user_...)
+            const isSchemaMode = dbInstance.username === adminUser
+
+            if (isSchemaMode) {
+                // Schema mode: Connect to postgres db and drop schema
+                const password = this.decryptPassword(dbInstance.password)
+
+                const adminClient = new Client({
+                    host: dbInstance.host,
+                    port: dbInstance.port,
+                    user: dbInstance.username,
+                    password: password,
+                    database: 'postgres',
+                })
+
+                await adminClient.connect()
+                await adminClient.query(`DROP SCHEMA IF EXISTS "${dbInstance.database}" CASCADE`)
+                await adminClient.end()
+            } else {
+                // Separate DB mode: Connect as admin to drop db and user
+                if (!config.adminPassword) {
+                    throw new Error('Admin password required for database cleanup')
+                }
+
+                const adminClient = new Client({
+                    host: dbInstance.host,
+                    port: dbInstance.port,
+                    user: adminUser,
+                    password: config.adminPassword,
+                    database: 'postgres',
+                })
+
+                await adminClient.connect()
+                // Drop database (must be done before dropping user)
+                // Force close connections to the database first
+                await adminClient.query(`
+                    SELECT pg_terminate_backend(pid)
+                    FROM pg_stat_activity
+                    WHERE datname = '${dbInstance.database}'
+                `)
+                await adminClient.query(`DROP DATABASE IF EXISTS "${dbInstance.database}"`)
+                // Drop user
+                await adminClient.query(`DROP USER IF EXISTS "${dbInstance.username}"`)
+                await adminClient.end()
+            }
+
+            // Cleanup databaseInstance record
+            await prisma.databaseInstance.delete({
+                where: { id: dbInstance.id },
+            })
+
+            // Cleanup tenant fields
+            await prisma.tenant.update({
+                where: { id: tenantId },
+                data: {
+                    databaseHost: null,
+                    databasePort: null,
+                    databaseName: null,
+                    databaseUsername: null,
+                    databasePassword: null,
+                    databaseSSL: false,
+                    dedicatedDatabaseUrl: null,
+                    deploymentModel: 'shared', // Revert to shared model
+                },
+            })
+
+            console.log(`✓ Cleanup completed for tenant ${tenantId}`)
+        } catch (error) {
+            console.error('Cleanup failed:', error)
+            throw new Error(`Failed to cleanup dedicated database: ${error instanceof Error ? error.message : 'Unknown error'}`)
+        }
+    }
+
+    /**
      * Provision a separate PostgreSQL database for a tenant
      * This provides true physical isolation
      */

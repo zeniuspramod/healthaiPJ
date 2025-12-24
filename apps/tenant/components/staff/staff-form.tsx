@@ -1,10 +1,10 @@
-"use client"
+﻿"use client"
 
 import { useState, useEffect } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { createStaffSchema, type CreateStaffInput } from "@/lib/validations/staff"
-import { Button } from "@/components/ui/button"
+import { Button } from "@healthai/ui"
 import {
     Dialog,
     DialogContent,
@@ -12,7 +12,7 @@ import {
     DialogFooter,
     DialogHeader,
     DialogTitle,
-} from "@/components/ui/dialog"
+} from "@healthai/ui"
 import {
     Form,
     FormControl,
@@ -20,17 +20,17 @@ import {
     FormItem,
     FormLabel,
     FormMessage,
-} from "@/components/ui/form"
-import { Input } from "@/components/ui/input"
+} from "@healthai/ui"
+import { Input } from "@healthai/ui"
 import {
     Select,
     SelectContent,
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from "@/components/ui/select"
-import { Textarea } from "@/components/ui/textarea"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+} from "@healthai/ui"
+import { Textarea } from "@healthai/ui"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
 import { Loader2, User, Briefcase, Phone, FileText } from "lucide-react"
 import { toast } from "sonner"
 import { createStaff, updateStaff, type StaffWithUser } from "@/lib/hooks/use-staff"
@@ -85,7 +85,7 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
                     lastName: staffToEdit.user.lastName,
                     role: staffToEdit.user.role as any,
                     phone: staffToEdit.user.phone || "",
-                    department: staffToEdit.department,
+                    department: staffToEdit.departmentId,
                     position: staffToEdit.position,
                     specialization: staffToEdit.specialization || "",
                     experience: staffToEdit.experience,
@@ -586,3 +586,4 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
         </Dialog>
     )
 }
+

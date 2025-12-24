@@ -1,6 +1,6 @@
 import { prisma } from '@/lib/db'
 import { Client } from 'pg'
-import { DatabaseConfigurationService } from './database-configuration-service'
+import { DatabaseConfigurationService } from '@healthai/services'
 
 // ============================================
 // Database Status Validation Service
@@ -62,7 +62,7 @@ export interface DatabaseConfig {
 }
 
 export interface ResourceInventory {
-  databases: Array<{ 
+  databases: Array<{
     name: string
     owner: string
     size?: string
@@ -70,7 +70,7 @@ export interface ResourceInventory {
     tenantId?: string
     cleanupRecommendation: 'safe' | 'caution' | 'unsafe'
   }>
-  users: Array<{ 
+  users: Array<{
     name: string
     canLogin: boolean
     memberOf: string[]
@@ -78,7 +78,7 @@ export interface ResourceInventory {
     tenantId?: string
     cleanupRecommendation: 'safe' | 'caution' | 'unsafe'
   }>
-  schemas: Array<{ 
+  schemas: Array<{
     name: string
     database: string
     owner: string
@@ -89,7 +89,7 @@ export interface ResourceInventory {
 }
 
 export class DatabaseStatusValidator {
-  
+
   /**
    * Validate database connection for a tenant with live validation
    * Requirements: 7.1 - Perform live connection validation rather than relying on cached status
@@ -97,10 +97,10 @@ export class DatabaseStatusValidator {
   static async validateConnection(tenantId: string, forceLive: boolean = true): Promise<ConnectionStatus> {
     try {
       console.log(`🔍 Validating connection for tenant ${tenantId} (live: ${forceLive})`)
-      
+
       // Get tenant configuration using the existing service
       const config = await DatabaseConfigurationService.getConfiguration(tenantId)
-      
+
       if (!config) {
         return {
           connected: false,
@@ -117,7 +117,7 @@ export class DatabaseStatusValidator {
 
       // Perform live connection test
       const testResult = await DatabaseConfigurationService.testConnection(config)
-      
+
       const diagnostics = this.generateDiagnostics(testResult, config)
 
       return {
@@ -211,10 +211,10 @@ export class DatabaseStatusValidator {
   static async refreshStatus(tenantId: string): Promise<void> {
     try {
       console.log(`🔄 Refreshing status for tenant ${tenantId}`)
-      
+
       // Force live validation
       const status = await this.validateConnection(tenantId, true)
-      
+
       // Update database instance status if it exists
       const dbInstance = await prisma.databaseInstance.findFirst({
         where: { tenantId: tenantId }
@@ -251,7 +251,7 @@ export class DatabaseStatusValidator {
 
     } catch (error) {
       console.error(`Error refreshing status for tenant ${tenantId}:`, error)
-      
+
       // Log the error in configuration history
       await prisma.databaseConfigHistory.create({
         data: {
@@ -267,7 +267,7 @@ export class DatabaseStatusValidator {
       }).catch(logError => {
         console.error('Failed to log refresh error:', logError)
       })
-      
+
       throw error
     }
   }
@@ -280,7 +280,7 @@ export class DatabaseStatusValidator {
   static async detectOrphanedResources(connectionConfig: DatabaseConfig): Promise<OrphanedResource[]> {
     try {
       console.log('🔍 Detecting orphaned PostgreSQL resources with enhanced pattern matching...')
-      
+
       const client = new Client({
         host: connectionConfig.host,
         port: connectionConfig.port,
@@ -291,7 +291,7 @@ export class DatabaseStatusValidator {
       })
 
       await client.connect()
-      
+
       const orphanedResources: OrphanedResource[] = []
 
       try {
@@ -326,10 +326,10 @@ export class DatabaseStatusValidator {
         // Get all tenant records for cross-referencing
         const tenants = await prisma.tenant.findMany({
           where: { deploymentModel: 'isolated' },
-          select: { 
-            id: true, 
+          select: {
+            id: true,
             name: true,
-            databaseName: true, 
+            databaseName: true,
             databaseUsername: true,
             databaseHost: true,
             databasePort: true
@@ -348,7 +348,7 @@ export class DatabaseStatusValidator {
           if (tenant.databaseUsername) {
             knownUsers.set(tenant.databaseUsername, tenant)
           }
-          
+
           // Group tenants by host for better cross-referencing
           const hostKey = `${tenant.databaseHost}:${tenant.databasePort}`
           if (!tenantsByHost.has(hostKey)) {
@@ -361,7 +361,7 @@ export class DatabaseStatusValidator {
         for (const row of databasesResult.rows) {
           const dbName = row.datname
           const matchesPattern = this.matchesTenantPattern(dbName)
-          
+
           let crossReferenceResult: OrphanedResource['crossReferenceResult'] = 'orphaned'
           let extractedTenantId: string | undefined
 
@@ -402,7 +402,7 @@ export class DatabaseStatusValidator {
         for (const row of usersResult.rows) {
           const userName = row.rolname
           const matchesPattern = this.matchesTenantUserPattern(userName)
-          
+
           let crossReferenceResult: OrphanedResource['crossReferenceResult'] = 'orphaned'
           let extractedTenantId: string | undefined
 
@@ -475,13 +475,13 @@ export class DatabaseStatusValidator {
     if (tenantMatch) {
       return tenantMatch[1].replace(/_/g, '-')
     }
-    
+
     // Try UUID pattern
     const uuidMatch = dbName.match(/^([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$/)
     if (uuidMatch) {
       return uuidMatch[1]
     }
-    
+
     return undefined
   }
 
@@ -494,13 +494,13 @@ export class DatabaseStatusValidator {
     if (userMatch) {
       return userMatch[1]
     }
-    
+
     // Try tenant_xxx pattern
     const tenantMatch = userName.match(/^tenant_(.+)/)
     if (tenantMatch) {
       return tenantMatch[1].replace(/_/g, '-')
     }
-    
+
     return undefined
   }
 
@@ -516,7 +516,7 @@ export class DatabaseStatusValidator {
         WHERE datname = $1 
         AND pid != pg_backend_pid()
       `, [dbName])
-      
+
       const activeConnections = parseInt(connectionsResult.rows[0]?.connection_count || '0')
       return activeConnections === 0
     } catch (error) {
@@ -537,18 +537,18 @@ export class DatabaseStatusValidator {
         JOIN pg_roles r ON d.datdba = r.oid
         WHERE r.rolname = $1
       `, [userName])
-      
+
       const ownedDatabases = parseInt(ownershipResult.rows[0]?.owned_databases || '0')
-      
+
       // Check for active sessions
       const sessionsResult = await client.query(`
         SELECT count(*) as active_sessions
         FROM pg_stat_activity
         WHERE usename = $1
       `, [userName])
-      
+
       const activeSessions = parseInt(sessionsResult.rows[0]?.active_sessions || '0')
-      
+
       return ownedDatabases === 0 && activeSessions === 0
     } catch (error) {
       console.warn(`Could not check safety for user ${userName}:`, error)
@@ -564,7 +564,7 @@ export class DatabaseStatusValidator {
   static async syncConfigurationState(tenantId: string): Promise<SyncResult> {
     try {
       console.log(`🔄 Syncing configuration state for tenant ${tenantId}`)
-      
+
       const result: SyncResult = {
         success: true,
         changes: [],
@@ -607,7 +607,7 @@ export class DatabaseStatusValidator {
           before: { hasConfig: false, hasInstance: true },
           after: { recommendation: 'sync_from_instance_or_cleanup' }
         })
-        
+
         result.options!.canRestore = true
         result.options!.canCleanup = true
         result.options!.diagnosticTools.push('Sync configuration from instance record')
@@ -621,7 +621,7 @@ export class DatabaseStatusValidator {
           before: { hasConfig: true, hasInstance: false },
           after: { recommendation: 'create_instance_record_or_cleanup_config' }
         })
-        
+
         result.options!.canRestore = true
         result.options!.canCleanup = true
         result.options!.diagnosticTools.push('Create missing instance record')
@@ -630,14 +630,14 @@ export class DatabaseStatusValidator {
       // Validate connection if configuration exists
       if (tenant.databaseHost) {
         const connectionStatus = await this.validateConnection(tenantId, true)
-        
+
         if (!connectionStatus.connected) {
           // Requirements: 7.2 - Detect disconnected state
           result.changes.push({
             type: 'mismatch_detected',
             description: 'Configuration exists but database is not accessible - may have been manually deleted',
             before: { configured: true, accessible: false },
-            after: { 
+            after: {
               error: connectionStatus.error,
               diagnostics: connectionStatus.diagnostics
             }
@@ -663,7 +663,7 @@ export class DatabaseStatusValidator {
             }
           })
           result.options!.canCleanup = true
-          
+
           // Add diagnostic tools
           result.options!.diagnosticTools.push(
             'Test connection manually',
@@ -730,7 +730,7 @@ export class DatabaseStatusValidator {
    * Verify no active connections before cleanup
    */
   static async verifyNoActiveConnections(
-    connectionConfig: DatabaseConfig, 
+    connectionConfig: DatabaseConfig,
     targetDatabase: string
   ): Promise<{ safe: boolean; activeConnections: number; details?: any[] }> {
     try {
@@ -789,7 +789,7 @@ export class DatabaseStatusValidator {
   static async getResourceInventory(connectionConfig: DatabaseConfig): Promise<ResourceInventory> {
     try {
       console.log('📊 Getting PostgreSQL resource inventory with cleanup recommendations...')
-      
+
       const client = new Client({
         host: connectionConfig.host,
         port: connectionConfig.port,
@@ -836,10 +836,10 @@ export class DatabaseStatusValidator {
         // Get tenant records for cross-referencing
         const tenants = await prisma.tenant.findMany({
           where: { deploymentModel: 'isolated' },
-          select: { 
-            id: true, 
+          select: {
+            id: true,
             name: true,
-            databaseName: true, 
+            databaseName: true,
             databaseUsername: true,
             databaseHost: true,
             databasePort: true
@@ -858,7 +858,7 @@ export class DatabaseStatusValidator {
           const sizeBytes = parseInt(row.size_bytes || '0')
 
           let cleanupRecommendation: 'safe' | 'caution' | 'unsafe' = 'safe'
-          
+
           if (isKnown) {
             cleanupRecommendation = 'unsafe' // Known tenant database
           } else if (activeConnections > 0) {
@@ -888,7 +888,7 @@ export class DatabaseStatusValidator {
           const activeSessions = parseInt(row.active_sessions || '0')
 
           let cleanupRecommendation: 'safe' | 'caution' | 'unsafe' = 'safe'
-          
+
           if (isKnown) {
             cleanupRecommendation = 'unsafe' // Known tenant user
           } else if (activeSessions > 0) {

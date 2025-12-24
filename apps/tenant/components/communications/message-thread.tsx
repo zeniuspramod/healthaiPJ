@@ -1,8 +1,8 @@
-"use client"
+﻿"use client"
 
 import { useEffect, useRef } from "react"
-import { Card, CardContent } from "@/components/ui/card"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Card, CardContent } from "@healthai/ui"
+import { Avatar, AvatarFallback, AvatarImage } from "@healthai/ui"
 import { formatDateTime } from "@/lib/utils/date-utils"
 import { cn } from "@/lib/utils"
 
@@ -67,3 +67,4 @@ export function MessageThread({ messages, currentUserId }: MessageThreadProps) {
         </div>
     )
 }
+

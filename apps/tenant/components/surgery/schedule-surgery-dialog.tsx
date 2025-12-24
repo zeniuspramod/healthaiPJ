@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import { useForm } from "react-hook-form"
@@ -7,7 +7,7 @@ import * as z from "zod"
 import { format } from "date-fns"
 import { Calendar as CalendarIcon, Loader2 } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { Button } from "@healthai/ui"
 import {
     Dialog,
     DialogContent,
@@ -16,7 +16,7 @@ import {
     DialogHeader,
     DialogTitle,
     DialogTrigger,
-} from "@/components/ui/dialog"
+} from "@healthai/ui"
 import {
     Form,
     FormControl,
@@ -24,22 +24,22 @@ import {
     FormItem,
     FormLabel,
     FormMessage,
-} from "@/components/ui/form"
-import { Input } from "@/components/ui/input"
+} from "@healthai/ui"
+import { Input } from "@healthai/ui"
 import {
     Select,
     SelectContent,
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from "@/components/ui/select"
-import { Textarea } from "@/components/ui/textarea"
-import { Calendar } from "@/components/ui/calendar"
+} from "@healthai/ui"
+import { Textarea } from "@healthai/ui"
+import { Calendar } from "@healthai/ui"
 import {
     Popover,
     PopoverContent,
     PopoverTrigger,
-} from "@/components/ui/popover"
+} from "@healthai/ui"
 import { cn } from "@/lib/utils"
 import { createSurgerySchema } from "@/lib/validations/surgery"
 import { usePatients } from "@/lib/hooks/use-patients"
@@ -357,3 +357,4 @@ export function ScheduleSurgeryDialog({
         </Dialog>
     )
 }
+

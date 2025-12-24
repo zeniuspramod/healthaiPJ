@@ -6,8 +6,8 @@
  * Requirements: 7.1, 7.2, 7.3, 7.4, 9.2, 9.3, 9.4, 10.2, 10.3, 16.2, 16.3, 16.4, 16.5
  */
 
-import { managementDb } from '@healthai/database'
-import { querySharedDb } from '../infrastructure/shared-database-client'
+import { managementDb, getTenantContext } from '@healthai/database'
+import { getApplicationClient, querySharedDb } from '../infrastructure/shared-database-client'
 import { DatabaseEncryptionService } from '../infrastructure/database-encryption-service'
 import { sendTenantAdminWelcomeEmail, sendTenantAdminPasswordResetEmail } from './tenant-notification-service'
 import { Client } from 'pg'
@@ -272,12 +272,14 @@ export class AdministratorProvisioningService {
      * Create administrator account in the correct database
      * Requirements: 7.1, 7.2, 7.3, 7.4
      */
+    /**
+     * Create administrator account in the correct database
+     * Requirements: 7.1, 7.2, 7.3, 7.4
+     */
     static async createAdministrator(
         tenantId: string,
         adminData: CreateAdministratorDto
     ): Promise<AdministratorResult> {
-        const databaseTarget = await this.determineTargetDatabase(tenantId)
-
         // Validate manual password if provided
         if (adminData.passwordMethod === 'manual') {
             if (!adminData.password) {
@@ -292,94 +294,49 @@ export class AdministratorProvisioningService {
         const temporaryPassword = adminData.passwordMethod === 'manual' ? adminData.password! : this.generateTemporaryPassword()
         const passwordExpiresAt = new Date(Date.now() + this.PASSWORD_EXPIRY_HOURS * 60 * 60 * 1000)
 
-        let userId: string
-        let client: Client | null = null
+        // Hash the temporary password using bcrypt
+        const hashedPassword = await bcrypt.hash(temporaryPassword, 12)
 
         try {
-            if (databaseTarget.type === 'isolated') {
-                // Create user in isolated database
-                if (!databaseTarget.connectionString) {
-                    throw new Error('Connection string required for isolated deployment')
-                }
+            // Use getTenantContext to automatically handle shared/isolated DB resolution
+            const { db } = await getTenantContext(tenantId)
 
-                client = new Client({ connectionString: databaseTarget.connectionString })
-                await client.connect()
+            console.log(`[ADMIN PROVISIONING] Creating admin user for tenant: ${tenantId}`)
 
-                // Hash the temporary password using bcrypt
-                const hashedPassword = await bcrypt.hash(temporaryPassword, 12)
+            // Check if user already exists
+            const existingUser = await db.user.findUnique({
+                where: { email: adminData.email }
+            })
 
-                const result = await client.query(`
-          INSERT INTO users (id, "tenantId", email, password, "firstName", "lastName", phone, role, "isActive", "createdAt", "updatedAt")
-          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
-          RETURNING id
-        `, [
-                    crypto.randomUUID(),
-                    tenantId,
-                    adminData.email,
-                    hashedPassword,
-                    adminData.firstName,
-                    adminData.lastName,
-                    adminData.phone || '',
-                    adminData.role || 'admin',
-                    true,
-                    new Date(),
-                    new Date()
-                ])
-
-                userId = result.rows[0].id
-            } else {
-                // Create user in shared Tenant-Patient database
-                console.log(`[ADMIN PROVISIONING] Creating admin in shared database for tenant: ${tenantId}`)
-                console.log(`  Email: ${adminData.email}`)
-                console.log(`  Name: ${adminData.firstName} ${adminData.lastName}`)
-                console.log(`  Role: ${adminData.role || 'admin'}`)
-
-                // Check if user already exists
-                const existingUserResult = await querySharedDb(
-                    'SELECT id FROM users WHERE email = $1',
-                    [adminData.email]
-                )
-
-                if (existingUserResult.rows.length > 0) {
-                    throw new Error(`User with email ${adminData.email} already exists`)
-                }
-
-                // Hash the temporary password using bcrypt
-                const hashedPassword = await bcrypt.hash(temporaryPassword, 12)
-
-                // Generate user ID
-                userId = crypto.randomUUID()
-
-                // Create user in shared database
-                await querySharedDb(`
-          INSERT INTO users (id, "tenantId", email, password, "firstName", "lastName", phone, role, "isActive", "createdAt", "updatedAt")
-          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
-        `, [
-                    userId,
-                    tenantId,
-                    adminData.email,
-                    hashedPassword,
-                    adminData.firstName,
-                    adminData.lastName,
-                    adminData.phone || '',
-                    adminData.role || 'admin',
-                    true,
-                    new Date(),
-                    new Date()
-                ])
-
-                console.log(`  ✅ Successfully created user with ID: ${userId}`)
+            if (existingUser) {
+                throw new Error(`User with email ${adminData.email} already exists`)
             }
+
+            // Create user using Prisma Client
+            const user = await db.user.create({
+                data: {
+                    tenantId,
+                    email: adminData.email,
+                    password: hashedPassword,
+                    firstName: adminData.firstName,
+                    lastName: adminData.lastName,
+                    phone: adminData.phone || '',
+                    role: adminData.role || 'admin',
+                    isActive: true,
+                }
+            })
+
+            console.log(`  ✅ Successfully created user with ID: ${user.id}`)
 
             // Send welcome email
             await this.sendWelcomeEmail(tenantId, adminData.email, temporaryPassword, adminData.firstName, adminData.lastName)
 
             // Store temporary password in super admin database for later retrieval
-            await this.storeTemporaryPassword(tenantId, userId, adminData.email, temporaryPassword, passwordExpiresAt)
+            await this.storeTemporaryPassword(tenantId, user.id, adminData.email, temporaryPassword, passwordExpiresAt)
 
             return {
                 user: {
-                    id: userId,
+                    id: user.id,
                     name: `${adminData.firstName} ${adminData.lastName}`,
                     email: adminData.email,
                     role: adminData.role || 'admin'
@@ -391,10 +348,6 @@ export class AdministratorProvisioningService {
             throw new Error(
                 `Failed to create administrator: ${error instanceof Error ? error.message : 'Unknown error'}`
             )
-        } finally {
-            if (client) {
-                await client.end()
-            }
         }
     }
 
@@ -602,7 +555,7 @@ export class AdministratorProvisioningService {
                 const result = await client.query(`
           SELECT id, email, "firstName", "lastName", phone, role, "isActive", "createdAt"
           FROM users
-          WHERE role IN ('admin', 'super_admin')
+          WHERE role IN ('admin', 'super_admin', 'owner', 'tenant_admin')
           ORDER BY "createdAt" DESC
         `)
 
@@ -623,7 +576,7 @@ export class AdministratorProvisioningService {
                 const result = await querySharedDb(`
           SELECT id, email, "firstName", "lastName", phone, role, "isActive", "createdAt"
           FROM users
-          WHERE "tenantId" = $1 AND role IN ('admin', 'super_admin')
+          WHERE "tenantId" = $1 AND role IN ('admin', 'super_admin', 'owner', 'tenant_admin')
           ORDER BY "createdAt" DESC
         `, [tenantId])
 

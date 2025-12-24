@@ -1,5 +1,7 @@
 import useSWR from 'swr'
-import type { StaffMember, User } from '@prisma/client'
+import type { ApplicationTypes } from '@healthai/database'
+type StaffMember = ApplicationTypes.StaffMember
+type User = ApplicationTypes.User
 
 // Extended Staff type to include user details
 export type StaffWithUser = StaffMember & {

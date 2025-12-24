@@ -1,10 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getDbClient } from '@/lib/db-client'
 import { auth } from '@/auth'
-import { IntegrationConfigService } from '@/lib/services/integration-config-service'
-import { createDailyProvider } from '@/lib/integrations/providers/daily'
-import { decryptConfig } from '@/lib/integrations/encryption'
-import type { DailyConfig } from '@/lib/integrations/types'
+import { IntegrationConfigurationService } from '@healthai/services'
+import { createDailyProvider, decryptConfig, type DailyConfig } from '@healthai/services'
 import { withLicense } from '@/lib/middleware/license-validation'
 
 /**
@@ -51,8 +49,7 @@ export const POST = withLicense('telehealth', async (
         // If no session exists, create Daily.co room
         if (!telehealthSession) {
             try {
-                // Get Daily.co integration using integration config service
-                const dailyIntegration = await IntegrationConfigService.getIntegration(session.user.tenantId, 'daily')
+                const dailyIntegration = await IntegrationConfigurationService.getIntegration(session.user.tenantId, 'daily.co')
                 if (!dailyIntegration) {
                     throw new Error('Daily.co integration not configured')
                 }
@@ -105,7 +102,7 @@ export const POST = withLicense('telehealth', async (
 
         // Generate meeting token for the doctor (owner)
         // We need to get the integration config again if we didn't just create the room
-        const dailyIntegration = await IntegrationConfigService.getIntegration(session.user.tenantId, 'daily')
+        const dailyIntegration = await IntegrationConfigurationService.getIntegration(session.user.tenantId, 'daily.co')
         if (!dailyIntegration) {
             throw new Error('Daily.co integration not configured')
         }

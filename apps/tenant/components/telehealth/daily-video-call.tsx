@@ -1,11 +1,11 @@
-"use client"
+﻿"use client"
 
 import { useEffect, useCallback, useState } from 'react'
 import DailyIframe, { DailyCall } from '@daily-co/daily-js'
-import { Button } from '@/components/ui/button'
+import { Button } from "@healthai/ui"
 import { Video, VideoOff, Mic, MicOff, Monitor, Phone, Loader2, AlertCircle } from 'lucide-react'
 import { useSession } from 'next-auth/react'
-import { IntegrationConfigService } from '@/lib/services/integration-config-service'
+
 
 interface DailyVideoCallProps {
   roomUrl: string
@@ -33,9 +33,11 @@ export function DailyVideoCall({ roomUrl, token, userName, onLeave }: DailyVideo
 
       try {
         setConfigLoading(true)
-        const config = await IntegrationConfigService.getIntegration(session.user.tenantId, 'daily')
+        // Use server action instead of direct service call
+        const { getIntegrationConfig } = await import('@/app/actions/integrations')
+        const config = await getIntegrationConfig('daily.co')
         setIntegrationConfig(config)
-        
+
         if (!config) {
           setError('Daily.co integration is not configured for your organization')
           return
@@ -207,14 +209,7 @@ export function DailyVideoCall({ roomUrl, token, userName, onLeave }: DailyVideo
         <div className="text-center">
           <Loader2 className="h-12 w-12 animate-spin mx-auto mb-4" />
           <p>{configLoading ? 'Loading configuration...' : 'Joining call...'}</p>
-          {integrationConfig && IntegrationConfigService.isCacheStale(session?.user?.tenantId || '') && (
-            <div className="mt-4 p-3 bg-yellow-900/50 border border-yellow-600 rounded text-sm">
-              <div className="flex items-center gap-2 text-yellow-200">
-                <AlertCircle className="h-4 w-4" />
-                <span>Using cached integration settings. Some features may not reflect recent changes.</span>
-              </div>
-            </div>
-          )}
+
         </div>
       </div>
     )
@@ -273,3 +268,4 @@ export function DailyVideoCall({ roomUrl, token, userName, onLeave }: DailyVideo
     </div>
   )
 }
+

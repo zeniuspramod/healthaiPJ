@@ -1,8 +1,8 @@
-"use client"
+﻿"use client"
 
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
-import { Button } from "@/components/ui/button"
+import { Button } from "@healthai/ui"
 import { Activity, ArrowRight, Calendar, FileText, Heart, MessageSquare, Pill, Shield, User, CheckCircle2 } from "lucide-react"
 import Link from "next/link"
 
@@ -220,7 +220,7 @@ export default function Home() {
               </div>
               <span className="text-lg font-bold text-white">HealthAI Patient Portal</span>
             </div>
-            <p className="text-white/50 text-sm">© 2025 HealthAI. All rights reserved.</p>
+            <p className="text-white/50 text-sm">Â© 2025 HealthAI. All rights reserved.</p>
           </div>
         </div>
       </footer>

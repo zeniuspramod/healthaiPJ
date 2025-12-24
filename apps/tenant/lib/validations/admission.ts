@@ -3,12 +3,8 @@ import * as z from "zod"
 export const createAdmissionSchema = z.object({
     patientId: z.string().min(1, "Patient is required"),
     doctorId: z.string().min(1, "Doctor is required"),
-    admissionDate: z.date({
-        required_error: "Admission date is required",
-    }),
-    admissionType: z.enum(["emergency", "planned", "transfer"], {
-        required_error: "Admission type is required",
-    }),
+    admissionDate: z.date(),
+    admissionType: z.enum(["emergency", "planned", "transfer"]),
     diagnosis: z.string().min(1, "Diagnosis is required"),
     treatmentPlan: z.string().optional(),
     notes: z.string().optional(),
@@ -39,9 +35,7 @@ export const transferPatientSchema = z.object({
 export type TransferPatientInput = z.infer<typeof transferPatientSchema>
 
 export const dischargePatientSchema = z.object({
-    dischargeDate: z.date({
-        required_error: "Discharge date is required",
-    }),
+    dischargeDate: z.date(),
     dischargeSummary: z.string().min(1, "Discharge summary is required"),
     dischargeInstructions: z.string().optional(),
 })

@@ -1,13 +1,13 @@
-"use client"
+﻿"use client"
 
 import { useState, useEffect } from "react"
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Textarea } from "@/components/ui/textarea"
-import { Badge } from "@/components/ui/badge"
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Input } from "@healthai/ui"
+import { Label } from "@healthai/ui"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@healthai/ui"
+import { Textarea } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
 import { Bot, Calendar, Clock, Sparkles, CheckCircle2, Loader2 } from "lucide-react"
 import { formatDate, formatTime } from "@/lib/utils/date-utils"
 import { toast } from "sonner"
@@ -277,10 +277,10 @@ export function AISchedulerDialog({ open, onOpenChange, onSuccess }: AIScheduler
                 <div className="text-sm">
                   <p className="font-medium text-[#1E3A5F] mb-1">AI will analyze:</p>
                   <ul className="text-muted-foreground space-y-1">
-                    <li>• Doctor availability and specialization match</li>
-                    <li>• Patient history and preferences</li>
-                    <li>• Optimal time slots to minimize wait times</li>
-                    <li>• Urgency level and symptom severity</li>
+                    <li>â€¢ Doctor availability and specialization match</li>
+                    <li>â€¢ Patient history and preferences</li>
+                    <li>â€¢ Optimal time slots to minimize wait times</li>
+                    <li>â€¢ Urgency level and symptom severity</li>
                   </ul>
                 </div>
               </div>
@@ -383,3 +383,4 @@ export function AISchedulerDialog({ open, onOpenChange, onSuccess }: AIScheduler
     </Dialog>
   )
 }
+

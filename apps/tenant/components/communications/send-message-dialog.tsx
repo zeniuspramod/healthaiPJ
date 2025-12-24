@@ -1,13 +1,13 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Badge } from "@/components/ui/badge"
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Input } from "@healthai/ui"
+import { Label } from "@healthai/ui"
+import { Textarea } from "@healthai/ui"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
 import { Send, MessageSquare, Mail, Phone, CheckCircle2 } from "lucide-react"
 import { mockPatients } from "@/lib/mock-data"
 
@@ -166,3 +166,4 @@ export function SendMessageDialog({ open, onOpenChange }: SendMessageDialogProps
     </Dialog>
   )
 }
+

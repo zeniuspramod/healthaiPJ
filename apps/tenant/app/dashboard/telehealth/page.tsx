@@ -1,13 +1,13 @@
-"use client"
+﻿"use client"
 
 import { useEffect, useState } from "react"
 import { ProtectedRoute } from "@/components/protected-route"
 import { DashboardLayout } from "@/components/dashboard-layout"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Alert, AlertDescription } from "@/components/ui/alert"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
+import { Alert, AlertDescription } from "@healthai/ui"
 import { Video, Clock, Users, Calendar, Loader2, Shield, AlertTriangle } from "lucide-react"
 import { formatDate, formatTime, formatDateTime } from "@/lib/utils/date-utils"
 import { useLicenseValidation } from "@/lib/hooks/use-license-validation"
@@ -296,7 +296,7 @@ export default function TelehealthPage() {
                           </div>
                           <p className="text-sm text-muted-foreground">{appointment.reasonForVisit}</p>
                           <p className="text-sm text-muted-foreground">
-                            {formatDateTime(new Date(appointment.appointmentDate))} • {appointment.duration} minutes
+                            {formatDateTime(new Date(appointment.appointmentDate))} â€¢ {appointment.duration} minutes
                           </p>
                         </div>
                         <Button variant="outline" size="sm">
@@ -321,3 +321,4 @@ export default function TelehealthPage() {
     </ProtectedRoute>
   )
 }
+

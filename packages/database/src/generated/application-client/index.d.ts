@@ -114,6 +114,31 @@ export type TreatmentPlan = $Result.DefaultSelection<Prisma.$TreatmentPlanPayloa
  */
 export type LabTest = $Result.DefaultSelection<Prisma.$LabTestPayload>
 /**
+ * Model LabPackage
+ * 
+ */
+export type LabPackage = $Result.DefaultSelection<Prisma.$LabPackagePayload>
+/**
+ * Model ReferringProvider
+ * 
+ */
+export type ReferringProvider = $Result.DefaultSelection<Prisma.$ReferringProviderPayload>
+/**
+ * Model CommissionRule
+ * 
+ */
+export type CommissionRule = $Result.DefaultSelection<Prisma.$CommissionRulePayload>
+/**
+ * Model CommissionLedger
+ * 
+ */
+export type CommissionLedger = $Result.DefaultSelection<Prisma.$CommissionLedgerPayload>
+/**
+ * Model ChatSession
+ * 
+ */
+export type ChatSession = $Result.DefaultSelection<Prisma.$ChatSessionPayload>
+/**
  * Model LabOrder
  * 
  */
@@ -631,6 +656,56 @@ export class PrismaClient<
     * ```
     */
   get labTest(): Prisma.LabTestDelegate<ExtArgs>;
+
+  /**
+   * `prisma.labPackage`: Exposes CRUD operations for the **LabPackage** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more LabPackages
+    * const labPackages = await prisma.labPackage.findMany()
+    * ```
+    */
+  get labPackage(): Prisma.LabPackageDelegate<ExtArgs>;
+
+  /**
+   * `prisma.referringProvider`: Exposes CRUD operations for the **ReferringProvider** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ReferringProviders
+    * const referringProviders = await prisma.referringProvider.findMany()
+    * ```
+    */
+  get referringProvider(): Prisma.ReferringProviderDelegate<ExtArgs>;
+
+  /**
+   * `prisma.commissionRule`: Exposes CRUD operations for the **CommissionRule** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CommissionRules
+    * const commissionRules = await prisma.commissionRule.findMany()
+    * ```
+    */
+  get commissionRule(): Prisma.CommissionRuleDelegate<ExtArgs>;
+
+  /**
+   * `prisma.commissionLedger`: Exposes CRUD operations for the **CommissionLedger** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CommissionLedgers
+    * const commissionLedgers = await prisma.commissionLedger.findMany()
+    * ```
+    */
+  get commissionLedger(): Prisma.CommissionLedgerDelegate<ExtArgs>;
+
+  /**
+   * `prisma.chatSession`: Exposes CRUD operations for the **ChatSession** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ChatSessions
+    * const chatSessions = await prisma.chatSession.findMany()
+    * ```
+    */
+  get chatSession(): Prisma.ChatSessionDelegate<ExtArgs>;
 
   /**
    * `prisma.labOrder`: Exposes CRUD operations for the **LabOrder** model.
@@ -1482,6 +1557,11 @@ export namespace Prisma {
     MedicalRecord: 'MedicalRecord',
     TreatmentPlan: 'TreatmentPlan',
     LabTest: 'LabTest',
+    LabPackage: 'LabPackage',
+    ReferringProvider: 'ReferringProvider',
+    CommissionRule: 'CommissionRule',
+    CommissionLedger: 'CommissionLedger',
+    ChatSession: 'ChatSession',
     LabOrder: 'LabOrder',
     LabResult: 'LabResult',
     LabResultItem: 'LabResultItem',
@@ -1536,7 +1616,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "tenantConfig" | "user" | "session" | "patient" | "condition" | "insurancePolicy" | "lifestyleHistory" | "consent" | "patientDocument" | "ward" | "bed" | "admission" | "admissionStatusHistory" | "bedAssignment" | "outpatientVisit" | "appointment" | "telehealthSession" | "medicalRecord" | "treatmentPlan" | "labTest" | "labOrder" | "labResult" | "labResultItem" | "labSample" | "imagingOrder" | "medication" | "prescriptionOrder" | "stockMovement" | "invoice" | "payment" | "department" | "staffMember" | "certification" | "leaveRequest" | "attendance" | "shift" | "triageAssessment" | "referral" | "message" | "survey" | "surveyQuestion" | "surveyResponse" | "surveyAnswer" | "surgery" | "operationTheater" | "surgeryTeamMember" | "patientLifestyle" | "socialDeterminant" | "mentalHealthAssessment" | "aIInsight" | "careGap" | "patientJourney" | "symptomLog" | "reminder" | "vitalSign" | "clinicalDecision" | "agentSystem" | "integration" | "integrationLog"
+      modelProps: "tenantConfig" | "user" | "session" | "patient" | "condition" | "insurancePolicy" | "lifestyleHistory" | "consent" | "patientDocument" | "ward" | "bed" | "admission" | "admissionStatusHistory" | "bedAssignment" | "outpatientVisit" | "appointment" | "telehealthSession" | "medicalRecord" | "treatmentPlan" | "labTest" | "labPackage" | "referringProvider" | "commissionRule" | "commissionLedger" | "chatSession" | "labOrder" | "labResult" | "labResultItem" | "labSample" | "imagingOrder" | "medication" | "prescriptionOrder" | "stockMovement" | "invoice" | "payment" | "department" | "staffMember" | "certification" | "leaveRequest" | "attendance" | "shift" | "triageAssessment" | "referral" | "message" | "survey" | "surveyQuestion" | "surveyResponse" | "surveyAnswer" | "surgery" | "operationTheater" | "surgeryTeamMember" | "patientLifestyle" | "socialDeterminant" | "mentalHealthAssessment" | "aIInsight" | "careGap" | "patientJourney" | "symptomLog" | "reminder" | "vitalSign" | "clinicalDecision" | "agentSystem" | "integration" | "integrationLog"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2937,6 +3017,356 @@ export namespace Prisma {
           count: {
             args: Prisma.LabTestCountArgs<ExtArgs>
             result: $Utils.Optional<LabTestCountAggregateOutputType> | number
+          }
+        }
+      }
+      LabPackage: {
+        payload: Prisma.$LabPackagePayload<ExtArgs>
+        fields: Prisma.LabPackageFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.LabPackageFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LabPackagePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.LabPackageFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LabPackagePayload>
+          }
+          findFirst: {
+            args: Prisma.LabPackageFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LabPackagePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.LabPackageFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LabPackagePayload>
+          }
+          findMany: {
+            args: Prisma.LabPackageFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LabPackagePayload>[]
+          }
+          create: {
+            args: Prisma.LabPackageCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LabPackagePayload>
+          }
+          createMany: {
+            args: Prisma.LabPackageCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.LabPackageCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LabPackagePayload>[]
+          }
+          delete: {
+            args: Prisma.LabPackageDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LabPackagePayload>
+          }
+          update: {
+            args: Prisma.LabPackageUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LabPackagePayload>
+          }
+          deleteMany: {
+            args: Prisma.LabPackageDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.LabPackageUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.LabPackageUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LabPackagePayload>
+          }
+          aggregate: {
+            args: Prisma.LabPackageAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLabPackage>
+          }
+          groupBy: {
+            args: Prisma.LabPackageGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LabPackageGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.LabPackageCountArgs<ExtArgs>
+            result: $Utils.Optional<LabPackageCountAggregateOutputType> | number
+          }
+        }
+      }
+      ReferringProvider: {
+        payload: Prisma.$ReferringProviderPayload<ExtArgs>
+        fields: Prisma.ReferringProviderFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ReferringProviderFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReferringProviderPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ReferringProviderFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReferringProviderPayload>
+          }
+          findFirst: {
+            args: Prisma.ReferringProviderFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReferringProviderPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ReferringProviderFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReferringProviderPayload>
+          }
+          findMany: {
+            args: Prisma.ReferringProviderFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReferringProviderPayload>[]
+          }
+          create: {
+            args: Prisma.ReferringProviderCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReferringProviderPayload>
+          }
+          createMany: {
+            args: Prisma.ReferringProviderCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ReferringProviderCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReferringProviderPayload>[]
+          }
+          delete: {
+            args: Prisma.ReferringProviderDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReferringProviderPayload>
+          }
+          update: {
+            args: Prisma.ReferringProviderUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReferringProviderPayload>
+          }
+          deleteMany: {
+            args: Prisma.ReferringProviderDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ReferringProviderUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.ReferringProviderUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReferringProviderPayload>
+          }
+          aggregate: {
+            args: Prisma.ReferringProviderAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateReferringProvider>
+          }
+          groupBy: {
+            args: Prisma.ReferringProviderGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ReferringProviderGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ReferringProviderCountArgs<ExtArgs>
+            result: $Utils.Optional<ReferringProviderCountAggregateOutputType> | number
+          }
+        }
+      }
+      CommissionRule: {
+        payload: Prisma.$CommissionRulePayload<ExtArgs>
+        fields: Prisma.CommissionRuleFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CommissionRuleFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommissionRulePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CommissionRuleFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommissionRulePayload>
+          }
+          findFirst: {
+            args: Prisma.CommissionRuleFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommissionRulePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CommissionRuleFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommissionRulePayload>
+          }
+          findMany: {
+            args: Prisma.CommissionRuleFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommissionRulePayload>[]
+          }
+          create: {
+            args: Prisma.CommissionRuleCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommissionRulePayload>
+          }
+          createMany: {
+            args: Prisma.CommissionRuleCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CommissionRuleCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommissionRulePayload>[]
+          }
+          delete: {
+            args: Prisma.CommissionRuleDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommissionRulePayload>
+          }
+          update: {
+            args: Prisma.CommissionRuleUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommissionRulePayload>
+          }
+          deleteMany: {
+            args: Prisma.CommissionRuleDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CommissionRuleUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.CommissionRuleUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommissionRulePayload>
+          }
+          aggregate: {
+            args: Prisma.CommissionRuleAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCommissionRule>
+          }
+          groupBy: {
+            args: Prisma.CommissionRuleGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CommissionRuleGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CommissionRuleCountArgs<ExtArgs>
+            result: $Utils.Optional<CommissionRuleCountAggregateOutputType> | number
+          }
+        }
+      }
+      CommissionLedger: {
+        payload: Prisma.$CommissionLedgerPayload<ExtArgs>
+        fields: Prisma.CommissionLedgerFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CommissionLedgerFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommissionLedgerPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CommissionLedgerFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommissionLedgerPayload>
+          }
+          findFirst: {
+            args: Prisma.CommissionLedgerFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommissionLedgerPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CommissionLedgerFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommissionLedgerPayload>
+          }
+          findMany: {
+            args: Prisma.CommissionLedgerFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommissionLedgerPayload>[]
+          }
+          create: {
+            args: Prisma.CommissionLedgerCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommissionLedgerPayload>
+          }
+          createMany: {
+            args: Prisma.CommissionLedgerCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CommissionLedgerCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommissionLedgerPayload>[]
+          }
+          delete: {
+            args: Prisma.CommissionLedgerDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommissionLedgerPayload>
+          }
+          update: {
+            args: Prisma.CommissionLedgerUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommissionLedgerPayload>
+          }
+          deleteMany: {
+            args: Prisma.CommissionLedgerDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CommissionLedgerUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.CommissionLedgerUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommissionLedgerPayload>
+          }
+          aggregate: {
+            args: Prisma.CommissionLedgerAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCommissionLedger>
+          }
+          groupBy: {
+            args: Prisma.CommissionLedgerGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CommissionLedgerGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CommissionLedgerCountArgs<ExtArgs>
+            result: $Utils.Optional<CommissionLedgerCountAggregateOutputType> | number
+          }
+        }
+      }
+      ChatSession: {
+        payload: Prisma.$ChatSessionPayload<ExtArgs>
+        fields: Prisma.ChatSessionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ChatSessionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatSessionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ChatSessionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatSessionPayload>
+          }
+          findFirst: {
+            args: Prisma.ChatSessionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatSessionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ChatSessionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatSessionPayload>
+          }
+          findMany: {
+            args: Prisma.ChatSessionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatSessionPayload>[]
+          }
+          create: {
+            args: Prisma.ChatSessionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatSessionPayload>
+          }
+          createMany: {
+            args: Prisma.ChatSessionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ChatSessionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatSessionPayload>[]
+          }
+          delete: {
+            args: Prisma.ChatSessionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatSessionPayload>
+          }
+          update: {
+            args: Prisma.ChatSessionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatSessionPayload>
+          }
+          deleteMany: {
+            args: Prisma.ChatSessionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ChatSessionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.ChatSessionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChatSessionPayload>
+          }
+          aggregate: {
+            args: Prisma.ChatSessionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateChatSession>
+          }
+          groupBy: {
+            args: Prisma.ChatSessionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ChatSessionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ChatSessionCountArgs<ExtArgs>
+            result: $Utils.Optional<ChatSessionCountAggregateOutputType> | number
           }
         }
       }
@@ -6342,6 +6772,108 @@ export namespace Prisma {
 
 
   /**
+   * Count Type LabTestCountOutputType
+   */
+
+  export type LabTestCountOutputType = {
+    packages: number
+  }
+
+  export type LabTestCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    packages?: boolean | LabTestCountOutputTypeCountPackagesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * LabTestCountOutputType without action
+   */
+  export type LabTestCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LabTestCountOutputType
+     */
+    select?: LabTestCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * LabTestCountOutputType without action
+   */
+  export type LabTestCountOutputTypeCountPackagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LabPackageWhereInput
+  }
+
+
+  /**
+   * Count Type LabPackageCountOutputType
+   */
+
+  export type LabPackageCountOutputType = {
+    tests: number
+  }
+
+  export type LabPackageCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tests?: boolean | LabPackageCountOutputTypeCountTestsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * LabPackageCountOutputType without action
+   */
+  export type LabPackageCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LabPackageCountOutputType
+     */
+    select?: LabPackageCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * LabPackageCountOutputType without action
+   */
+  export type LabPackageCountOutputTypeCountTestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LabTestWhereInput
+  }
+
+
+  /**
+   * Count Type ReferringProviderCountOutputType
+   */
+
+  export type ReferringProviderCountOutputType = {
+    commissionRules: number
+    referrals: number
+  }
+
+  export type ReferringProviderCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    commissionRules?: boolean | ReferringProviderCountOutputTypeCountCommissionRulesArgs
+    referrals?: boolean | ReferringProviderCountOutputTypeCountReferralsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ReferringProviderCountOutputType without action
+   */
+  export type ReferringProviderCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReferringProviderCountOutputType
+     */
+    select?: ReferringProviderCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ReferringProviderCountOutputType without action
+   */
+  export type ReferringProviderCountOutputTypeCountCommissionRulesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CommissionRuleWhereInput
+  }
+
+  /**
+   * ReferringProviderCountOutputType without action
+   */
+  export type ReferringProviderCountOutputTypeCountReferralsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ReferralWhereInput
+  }
+
+
+  /**
    * Count Type LabOrderCountOutputType
    */
 
@@ -6772,6 +7304,9 @@ export namespace Prisma {
     workingHoursStart: string | null
     workingHoursEnd: string | null
     appointmentDuration: number | null
+    currency: string | null
+    dateFormat: string | null
+    systemOfMeasurement: string | null
     lastLicenseSync: Date | null
     lastIntegrationSync: Date | null
     createdAt: Date | null
@@ -6790,6 +7325,9 @@ export namespace Prisma {
     workingHoursStart: string | null
     workingHoursEnd: string | null
     appointmentDuration: number | null
+    currency: string | null
+    dateFormat: string | null
+    systemOfMeasurement: string | null
     lastLicenseSync: Date | null
     lastIntegrationSync: Date | null
     createdAt: Date | null
@@ -6808,6 +7346,9 @@ export namespace Prisma {
     workingHoursStart: number
     workingHoursEnd: number
     appointmentDuration: number
+    currency: number
+    dateFormat: number
+    systemOfMeasurement: number
     cachedLicenses: number
     cachedIntegrations: number
     lastLicenseSync: number
@@ -6838,6 +7379,9 @@ export namespace Prisma {
     workingHoursStart?: true
     workingHoursEnd?: true
     appointmentDuration?: true
+    currency?: true
+    dateFormat?: true
+    systemOfMeasurement?: true
     lastLicenseSync?: true
     lastIntegrationSync?: true
     createdAt?: true
@@ -6856,6 +7400,9 @@ export namespace Prisma {
     workingHoursStart?: true
     workingHoursEnd?: true
     appointmentDuration?: true
+    currency?: true
+    dateFormat?: true
+    systemOfMeasurement?: true
     lastLicenseSync?: true
     lastIntegrationSync?: true
     createdAt?: true
@@ -6874,6 +7421,9 @@ export namespace Prisma {
     workingHoursStart?: true
     workingHoursEnd?: true
     appointmentDuration?: true
+    currency?: true
+    dateFormat?: true
+    systemOfMeasurement?: true
     cachedLicenses?: true
     cachedIntegrations?: true
     lastLicenseSync?: true
@@ -6981,6 +7531,9 @@ export namespace Prisma {
     workingHoursStart: string
     workingHoursEnd: string
     appointmentDuration: number
+    currency: string
+    dateFormat: string
+    systemOfMeasurement: string
     cachedLicenses: JsonValue | null
     cachedIntegrations: JsonValue | null
     lastLicenseSync: Date | null
@@ -7020,6 +7573,9 @@ export namespace Prisma {
     workingHoursStart?: boolean
     workingHoursEnd?: boolean
     appointmentDuration?: boolean
+    currency?: boolean
+    dateFormat?: boolean
+    systemOfMeasurement?: boolean
     cachedLicenses?: boolean
     cachedIntegrations?: boolean
     lastLicenseSync?: boolean
@@ -7040,6 +7596,9 @@ export namespace Prisma {
     workingHoursStart?: boolean
     workingHoursEnd?: boolean
     appointmentDuration?: boolean
+    currency?: boolean
+    dateFormat?: boolean
+    systemOfMeasurement?: boolean
     cachedLicenses?: boolean
     cachedIntegrations?: boolean
     lastLicenseSync?: boolean
@@ -7060,6 +7619,9 @@ export namespace Prisma {
     workingHoursStart?: boolean
     workingHoursEnd?: boolean
     appointmentDuration?: boolean
+    currency?: boolean
+    dateFormat?: boolean
+    systemOfMeasurement?: boolean
     cachedLicenses?: boolean
     cachedIntegrations?: boolean
     lastLicenseSync?: boolean
@@ -7084,6 +7646,9 @@ export namespace Prisma {
       workingHoursStart: string
       workingHoursEnd: string
       appointmentDuration: number
+      currency: string
+      dateFormat: string
+      systemOfMeasurement: string
       cachedLicenses: Prisma.JsonValue | null
       cachedIntegrations: Prisma.JsonValue | null
       lastLicenseSync: Date | null
@@ -7494,6 +8059,9 @@ export namespace Prisma {
     readonly workingHoursStart: FieldRef<"TenantConfig", 'String'>
     readonly workingHoursEnd: FieldRef<"TenantConfig", 'String'>
     readonly appointmentDuration: FieldRef<"TenantConfig", 'Int'>
+    readonly currency: FieldRef<"TenantConfig", 'String'>
+    readonly dateFormat: FieldRef<"TenantConfig", 'String'>
+    readonly systemOfMeasurement: FieldRef<"TenantConfig", 'String'>
     readonly cachedLicenses: FieldRef<"TenantConfig", 'Json'>
     readonly cachedIntegrations: FieldRef<"TenantConfig", 'Json'>
     readonly lastLicenseSync: FieldRef<"TenantConfig", 'DateTime'>
@@ -27765,11 +28333,13 @@ export namespace Prisma {
   export type LabTestAvgAggregateOutputType = {
     price: number | null
     turnaround: number | null
+    durationMinutes: number | null
   }
 
   export type LabTestSumAggregateOutputType = {
     price: number | null
     turnaround: number | null
+    durationMinutes: number | null
   }
 
   export type LabTestMinAggregateOutputType = {
@@ -27786,6 +28356,7 @@ export namespace Prisma {
     unit: string | null
     requiresFasting: boolean | null
     instructions: string | null
+    durationMinutes: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -27804,6 +28375,7 @@ export namespace Prisma {
     unit: string | null
     requiresFasting: boolean | null
     instructions: string | null
+    durationMinutes: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -27822,6 +28394,7 @@ export namespace Prisma {
     unit: number
     requiresFasting: number
     instructions: number
+    durationMinutes: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -27831,11 +28404,13 @@ export namespace Prisma {
   export type LabTestAvgAggregateInputType = {
     price?: true
     turnaround?: true
+    durationMinutes?: true
   }
 
   export type LabTestSumAggregateInputType = {
     price?: true
     turnaround?: true
+    durationMinutes?: true
   }
 
   export type LabTestMinAggregateInputType = {
@@ -27852,6 +28427,7 @@ export namespace Prisma {
     unit?: true
     requiresFasting?: true
     instructions?: true
+    durationMinutes?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -27870,6 +28446,7 @@ export namespace Prisma {
     unit?: true
     requiresFasting?: true
     instructions?: true
+    durationMinutes?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -27888,6 +28465,7 @@ export namespace Prisma {
     unit?: true
     requiresFasting?: true
     instructions?: true
+    durationMinutes?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -27993,6 +28571,7 @@ export namespace Prisma {
     unit: string | null
     requiresFasting: boolean
     instructions: string | null
+    durationMinutes: number
     createdAt: Date
     updatedAt: Date
     _count: LabTestCountAggregateOutputType | null
@@ -28030,8 +28609,11 @@ export namespace Prisma {
     unit?: boolean
     requiresFasting?: boolean
     instructions?: boolean
+    durationMinutes?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    packages?: boolean | LabTest$packagesArgs<ExtArgs>
+    _count?: boolean | LabTestCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["labTest"]>
 
   export type LabTestSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -28048,6 +28630,7 @@ export namespace Prisma {
     unit?: boolean
     requiresFasting?: boolean
     instructions?: boolean
+    durationMinutes?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["labTest"]>
@@ -28066,14 +28649,22 @@ export namespace Prisma {
     unit?: boolean
     requiresFasting?: boolean
     instructions?: boolean
+    durationMinutes?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
+  export type LabTestInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    packages?: boolean | LabTest$packagesArgs<ExtArgs>
+    _count?: boolean | LabTestCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type LabTestIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
 
   export type $LabTestPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "LabTest"
-    objects: {}
+    objects: {
+      packages: Prisma.$LabPackagePayload<ExtArgs>[]
+    }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       tenantId: string
@@ -28088,6 +28679,7 @@ export namespace Prisma {
       unit: string | null
       requiresFasting: boolean
       instructions: string | null
+      durationMinutes: number
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["labTest"]>
@@ -28454,6 +29046,7 @@ export namespace Prisma {
    */
   export interface Prisma__LabTestClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    packages<T extends LabTest$packagesArgs<ExtArgs> = {}>(args?: Subset<T, LabTest$packagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LabPackagePayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -28496,6 +29089,7 @@ export namespace Prisma {
     readonly unit: FieldRef<"LabTest", 'String'>
     readonly requiresFasting: FieldRef<"LabTest", 'Boolean'>
     readonly instructions: FieldRef<"LabTest", 'String'>
+    readonly durationMinutes: FieldRef<"LabTest", 'Int'>
     readonly createdAt: FieldRef<"LabTest", 'DateTime'>
     readonly updatedAt: FieldRef<"LabTest", 'DateTime'>
   }
@@ -28511,6 +29105,10 @@ export namespace Prisma {
      */
     select?: LabTestSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabTestInclude<ExtArgs> | null
+    /**
      * Filter, which LabTest to fetch.
      */
     where: LabTestWhereUniqueInput
@@ -28525,6 +29123,10 @@ export namespace Prisma {
      */
     select?: LabTestSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabTestInclude<ExtArgs> | null
+    /**
      * Filter, which LabTest to fetch.
      */
     where: LabTestWhereUniqueInput
@@ -28538,6 +29140,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the LabTest
      */
     select?: LabTestSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabTestInclude<ExtArgs> | null
     /**
      * Filter, which LabTest to fetch.
      */
@@ -28583,6 +29189,10 @@ export namespace Prisma {
      */
     select?: LabTestSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabTestInclude<ExtArgs> | null
+    /**
      * Filter, which LabTest to fetch.
      */
     where?: LabTestWhereInput
@@ -28627,6 +29237,10 @@ export namespace Prisma {
      */
     select?: LabTestSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabTestInclude<ExtArgs> | null
+    /**
      * Filter, which LabTests to fetch.
      */
     where?: LabTestWhereInput
@@ -28665,6 +29279,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the LabTest
      */
     select?: LabTestSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabTestInclude<ExtArgs> | null
     /**
      * The data needed to create a LabTest.
      */
@@ -28706,6 +29324,10 @@ export namespace Prisma {
      */
     select?: LabTestSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabTestInclude<ExtArgs> | null
+    /**
      * The data needed to update a LabTest.
      */
     data: XOR<LabTestUpdateInput, LabTestUncheckedUpdateInput>
@@ -28738,6 +29360,10 @@ export namespace Prisma {
      */
     select?: LabTestSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabTestInclude<ExtArgs> | null
+    /**
      * The filter to search for the LabTest to update in case it exists.
      */
     where: LabTestWhereUniqueInput
@@ -28760,6 +29386,10 @@ export namespace Prisma {
      */
     select?: LabTestSelect<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabTestInclude<ExtArgs> | null
+    /**
      * Filter which LabTest to delete.
      */
     where: LabTestWhereUniqueInput
@@ -28776,6 +29406,26 @@ export namespace Prisma {
   }
 
   /**
+   * LabTest.packages
+   */
+  export type LabTest$packagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LabPackage
+     */
+    select?: LabPackageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabPackageInclude<ExtArgs> | null
+    where?: LabPackageWhereInput
+    orderBy?: LabPackageOrderByWithRelationInput | LabPackageOrderByWithRelationInput[]
+    cursor?: LabPackageWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LabPackageScalarFieldEnum | LabPackageScalarFieldEnum[]
+  }
+
+  /**
    * LabTest without action
    */
   export type LabTestDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -28783,6 +29433,4976 @@ export namespace Prisma {
      * Select specific fields to fetch from the LabTest
      */
     select?: LabTestSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabTestInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model LabPackage
+   */
+
+  export type AggregateLabPackage = {
+    _count: LabPackageCountAggregateOutputType | null
+    _avg: LabPackageAvgAggregateOutputType | null
+    _sum: LabPackageSumAggregateOutputType | null
+    _min: LabPackageMinAggregateOutputType | null
+    _max: LabPackageMaxAggregateOutputType | null
+  }
+
+  export type LabPackageAvgAggregateOutputType = {
+    price: number | null
+    durationMinutes: number | null
+  }
+
+  export type LabPackageSumAggregateOutputType = {
+    price: number | null
+    durationMinutes: number | null
+  }
+
+  export type LabPackageMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    name: string | null
+    description: string | null
+    price: number | null
+    durationMinutes: number | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type LabPackageMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    name: string | null
+    description: string | null
+    price: number | null
+    durationMinutes: number | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type LabPackageCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    name: number
+    description: number
+    price: number
+    durationMinutes: number
+    isActive: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type LabPackageAvgAggregateInputType = {
+    price?: true
+    durationMinutes?: true
+  }
+
+  export type LabPackageSumAggregateInputType = {
+    price?: true
+    durationMinutes?: true
+  }
+
+  export type LabPackageMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    name?: true
+    description?: true
+    price?: true
+    durationMinutes?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type LabPackageMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    name?: true
+    description?: true
+    price?: true
+    durationMinutes?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type LabPackageCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    name?: true
+    description?: true
+    price?: true
+    durationMinutes?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type LabPackageAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LabPackage to aggregate.
+     */
+    where?: LabPackageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LabPackages to fetch.
+     */
+    orderBy?: LabPackageOrderByWithRelationInput | LabPackageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: LabPackageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LabPackages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LabPackages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned LabPackages
+    **/
+    _count?: true | LabPackageCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: LabPackageAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: LabPackageSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: LabPackageMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: LabPackageMaxAggregateInputType
+  }
+
+  export type GetLabPackageAggregateType<T extends LabPackageAggregateArgs> = {
+        [P in keyof T & keyof AggregateLabPackage]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLabPackage[P]>
+      : GetScalarType<T[P], AggregateLabPackage[P]>
+  }
+
+
+
+
+  export type LabPackageGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LabPackageWhereInput
+    orderBy?: LabPackageOrderByWithAggregationInput | LabPackageOrderByWithAggregationInput[]
+    by: LabPackageScalarFieldEnum[] | LabPackageScalarFieldEnum
+    having?: LabPackageScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LabPackageCountAggregateInputType | true
+    _avg?: LabPackageAvgAggregateInputType
+    _sum?: LabPackageSumAggregateInputType
+    _min?: LabPackageMinAggregateInputType
+    _max?: LabPackageMaxAggregateInputType
+  }
+
+  export type LabPackageGroupByOutputType = {
+    id: string
+    tenantId: string
+    name: string
+    description: string | null
+    price: number
+    durationMinutes: number | null
+    isActive: boolean
+    createdAt: Date
+    updatedAt: Date
+    _count: LabPackageCountAggregateOutputType | null
+    _avg: LabPackageAvgAggregateOutputType | null
+    _sum: LabPackageSumAggregateOutputType | null
+    _min: LabPackageMinAggregateOutputType | null
+    _max: LabPackageMaxAggregateOutputType | null
+  }
+
+  type GetLabPackageGroupByPayload<T extends LabPackageGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LabPackageGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LabPackageGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LabPackageGroupByOutputType[P]>
+            : GetScalarType<T[P], LabPackageGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type LabPackageSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    name?: boolean
+    description?: boolean
+    price?: boolean
+    durationMinutes?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    tests?: boolean | LabPackage$testsArgs<ExtArgs>
+    _count?: boolean | LabPackageCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["labPackage"]>
+
+  export type LabPackageSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    name?: boolean
+    description?: boolean
+    price?: boolean
+    durationMinutes?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["labPackage"]>
+
+  export type LabPackageSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    name?: boolean
+    description?: boolean
+    price?: boolean
+    durationMinutes?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type LabPackageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tests?: boolean | LabPackage$testsArgs<ExtArgs>
+    _count?: boolean | LabPackageCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type LabPackageIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $LabPackagePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "LabPackage"
+    objects: {
+      tests: Prisma.$LabTestPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      name: string
+      description: string | null
+      price: number
+      durationMinutes: number | null
+      isActive: boolean
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["labPackage"]>
+    composites: {}
+  }
+
+  type LabPackageGetPayload<S extends boolean | null | undefined | LabPackageDefaultArgs> = $Result.GetResult<Prisma.$LabPackagePayload, S>
+
+  type LabPackageCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<LabPackageFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: LabPackageCountAggregateInputType | true
+    }
+
+  export interface LabPackageDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['LabPackage'], meta: { name: 'LabPackage' } }
+    /**
+     * Find zero or one LabPackage that matches the filter.
+     * @param {LabPackageFindUniqueArgs} args - Arguments to find a LabPackage
+     * @example
+     * // Get one LabPackage
+     * const labPackage = await prisma.labPackage.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends LabPackageFindUniqueArgs>(args: SelectSubset<T, LabPackageFindUniqueArgs<ExtArgs>>): Prisma__LabPackageClient<$Result.GetResult<Prisma.$LabPackagePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one LabPackage that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {LabPackageFindUniqueOrThrowArgs} args - Arguments to find a LabPackage
+     * @example
+     * // Get one LabPackage
+     * const labPackage = await prisma.labPackage.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends LabPackageFindUniqueOrThrowArgs>(args: SelectSubset<T, LabPackageFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LabPackageClient<$Result.GetResult<Prisma.$LabPackagePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first LabPackage that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LabPackageFindFirstArgs} args - Arguments to find a LabPackage
+     * @example
+     * // Get one LabPackage
+     * const labPackage = await prisma.labPackage.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends LabPackageFindFirstArgs>(args?: SelectSubset<T, LabPackageFindFirstArgs<ExtArgs>>): Prisma__LabPackageClient<$Result.GetResult<Prisma.$LabPackagePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first LabPackage that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LabPackageFindFirstOrThrowArgs} args - Arguments to find a LabPackage
+     * @example
+     * // Get one LabPackage
+     * const labPackage = await prisma.labPackage.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends LabPackageFindFirstOrThrowArgs>(args?: SelectSubset<T, LabPackageFindFirstOrThrowArgs<ExtArgs>>): Prisma__LabPackageClient<$Result.GetResult<Prisma.$LabPackagePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more LabPackages that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LabPackageFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all LabPackages
+     * const labPackages = await prisma.labPackage.findMany()
+     * 
+     * // Get first 10 LabPackages
+     * const labPackages = await prisma.labPackage.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const labPackageWithIdOnly = await prisma.labPackage.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends LabPackageFindManyArgs>(args?: SelectSubset<T, LabPackageFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LabPackagePayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a LabPackage.
+     * @param {LabPackageCreateArgs} args - Arguments to create a LabPackage.
+     * @example
+     * // Create one LabPackage
+     * const LabPackage = await prisma.labPackage.create({
+     *   data: {
+     *     // ... data to create a LabPackage
+     *   }
+     * })
+     * 
+     */
+    create<T extends LabPackageCreateArgs>(args: SelectSubset<T, LabPackageCreateArgs<ExtArgs>>): Prisma__LabPackageClient<$Result.GetResult<Prisma.$LabPackagePayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many LabPackages.
+     * @param {LabPackageCreateManyArgs} args - Arguments to create many LabPackages.
+     * @example
+     * // Create many LabPackages
+     * const labPackage = await prisma.labPackage.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends LabPackageCreateManyArgs>(args?: SelectSubset<T, LabPackageCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many LabPackages and returns the data saved in the database.
+     * @param {LabPackageCreateManyAndReturnArgs} args - Arguments to create many LabPackages.
+     * @example
+     * // Create many LabPackages
+     * const labPackage = await prisma.labPackage.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many LabPackages and only return the `id`
+     * const labPackageWithIdOnly = await prisma.labPackage.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends LabPackageCreateManyAndReturnArgs>(args?: SelectSubset<T, LabPackageCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LabPackagePayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a LabPackage.
+     * @param {LabPackageDeleteArgs} args - Arguments to delete one LabPackage.
+     * @example
+     * // Delete one LabPackage
+     * const LabPackage = await prisma.labPackage.delete({
+     *   where: {
+     *     // ... filter to delete one LabPackage
+     *   }
+     * })
+     * 
+     */
+    delete<T extends LabPackageDeleteArgs>(args: SelectSubset<T, LabPackageDeleteArgs<ExtArgs>>): Prisma__LabPackageClient<$Result.GetResult<Prisma.$LabPackagePayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one LabPackage.
+     * @param {LabPackageUpdateArgs} args - Arguments to update one LabPackage.
+     * @example
+     * // Update one LabPackage
+     * const labPackage = await prisma.labPackage.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends LabPackageUpdateArgs>(args: SelectSubset<T, LabPackageUpdateArgs<ExtArgs>>): Prisma__LabPackageClient<$Result.GetResult<Prisma.$LabPackagePayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more LabPackages.
+     * @param {LabPackageDeleteManyArgs} args - Arguments to filter LabPackages to delete.
+     * @example
+     * // Delete a few LabPackages
+     * const { count } = await prisma.labPackage.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends LabPackageDeleteManyArgs>(args?: SelectSubset<T, LabPackageDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LabPackages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LabPackageUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many LabPackages
+     * const labPackage = await prisma.labPackage.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends LabPackageUpdateManyArgs>(args: SelectSubset<T, LabPackageUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one LabPackage.
+     * @param {LabPackageUpsertArgs} args - Arguments to update or create a LabPackage.
+     * @example
+     * // Update or create a LabPackage
+     * const labPackage = await prisma.labPackage.upsert({
+     *   create: {
+     *     // ... data to create a LabPackage
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the LabPackage we want to update
+     *   }
+     * })
+     */
+    upsert<T extends LabPackageUpsertArgs>(args: SelectSubset<T, LabPackageUpsertArgs<ExtArgs>>): Prisma__LabPackageClient<$Result.GetResult<Prisma.$LabPackagePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of LabPackages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LabPackageCountArgs} args - Arguments to filter LabPackages to count.
+     * @example
+     * // Count the number of LabPackages
+     * const count = await prisma.labPackage.count({
+     *   where: {
+     *     // ... the filter for the LabPackages we want to count
+     *   }
+     * })
+    **/
+    count<T extends LabPackageCountArgs>(
+      args?: Subset<T, LabPackageCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LabPackageCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a LabPackage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LabPackageAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LabPackageAggregateArgs>(args: Subset<T, LabPackageAggregateArgs>): Prisma.PrismaPromise<GetLabPackageAggregateType<T>>
+
+    /**
+     * Group by LabPackage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LabPackageGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends LabPackageGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: LabPackageGroupByArgs['orderBy'] }
+        : { orderBy?: LabPackageGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, LabPackageGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLabPackageGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the LabPackage model
+   */
+  readonly fields: LabPackageFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for LabPackage.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__LabPackageClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    tests<T extends LabPackage$testsArgs<ExtArgs> = {}>(args?: Subset<T, LabPackage$testsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LabTestPayload<ExtArgs>, T, "findMany"> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the LabPackage model
+   */ 
+  interface LabPackageFieldRefs {
+    readonly id: FieldRef<"LabPackage", 'String'>
+    readonly tenantId: FieldRef<"LabPackage", 'String'>
+    readonly name: FieldRef<"LabPackage", 'String'>
+    readonly description: FieldRef<"LabPackage", 'String'>
+    readonly price: FieldRef<"LabPackage", 'Float'>
+    readonly durationMinutes: FieldRef<"LabPackage", 'Int'>
+    readonly isActive: FieldRef<"LabPackage", 'Boolean'>
+    readonly createdAt: FieldRef<"LabPackage", 'DateTime'>
+    readonly updatedAt: FieldRef<"LabPackage", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * LabPackage findUnique
+   */
+  export type LabPackageFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LabPackage
+     */
+    select?: LabPackageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabPackageInclude<ExtArgs> | null
+    /**
+     * Filter, which LabPackage to fetch.
+     */
+    where: LabPackageWhereUniqueInput
+  }
+
+  /**
+   * LabPackage findUniqueOrThrow
+   */
+  export type LabPackageFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LabPackage
+     */
+    select?: LabPackageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabPackageInclude<ExtArgs> | null
+    /**
+     * Filter, which LabPackage to fetch.
+     */
+    where: LabPackageWhereUniqueInput
+  }
+
+  /**
+   * LabPackage findFirst
+   */
+  export type LabPackageFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LabPackage
+     */
+    select?: LabPackageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabPackageInclude<ExtArgs> | null
+    /**
+     * Filter, which LabPackage to fetch.
+     */
+    where?: LabPackageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LabPackages to fetch.
+     */
+    orderBy?: LabPackageOrderByWithRelationInput | LabPackageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LabPackages.
+     */
+    cursor?: LabPackageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LabPackages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LabPackages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LabPackages.
+     */
+    distinct?: LabPackageScalarFieldEnum | LabPackageScalarFieldEnum[]
+  }
+
+  /**
+   * LabPackage findFirstOrThrow
+   */
+  export type LabPackageFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LabPackage
+     */
+    select?: LabPackageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabPackageInclude<ExtArgs> | null
+    /**
+     * Filter, which LabPackage to fetch.
+     */
+    where?: LabPackageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LabPackages to fetch.
+     */
+    orderBy?: LabPackageOrderByWithRelationInput | LabPackageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LabPackages.
+     */
+    cursor?: LabPackageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LabPackages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LabPackages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LabPackages.
+     */
+    distinct?: LabPackageScalarFieldEnum | LabPackageScalarFieldEnum[]
+  }
+
+  /**
+   * LabPackage findMany
+   */
+  export type LabPackageFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LabPackage
+     */
+    select?: LabPackageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabPackageInclude<ExtArgs> | null
+    /**
+     * Filter, which LabPackages to fetch.
+     */
+    where?: LabPackageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LabPackages to fetch.
+     */
+    orderBy?: LabPackageOrderByWithRelationInput | LabPackageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing LabPackages.
+     */
+    cursor?: LabPackageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LabPackages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LabPackages.
+     */
+    skip?: number
+    distinct?: LabPackageScalarFieldEnum | LabPackageScalarFieldEnum[]
+  }
+
+  /**
+   * LabPackage create
+   */
+  export type LabPackageCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LabPackage
+     */
+    select?: LabPackageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabPackageInclude<ExtArgs> | null
+    /**
+     * The data needed to create a LabPackage.
+     */
+    data: XOR<LabPackageCreateInput, LabPackageUncheckedCreateInput>
+  }
+
+  /**
+   * LabPackage createMany
+   */
+  export type LabPackageCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many LabPackages.
+     */
+    data: LabPackageCreateManyInput | LabPackageCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LabPackage createManyAndReturn
+   */
+  export type LabPackageCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LabPackage
+     */
+    select?: LabPackageSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many LabPackages.
+     */
+    data: LabPackageCreateManyInput | LabPackageCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LabPackage update
+   */
+  export type LabPackageUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LabPackage
+     */
+    select?: LabPackageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabPackageInclude<ExtArgs> | null
+    /**
+     * The data needed to update a LabPackage.
+     */
+    data: XOR<LabPackageUpdateInput, LabPackageUncheckedUpdateInput>
+    /**
+     * Choose, which LabPackage to update.
+     */
+    where: LabPackageWhereUniqueInput
+  }
+
+  /**
+   * LabPackage updateMany
+   */
+  export type LabPackageUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update LabPackages.
+     */
+    data: XOR<LabPackageUpdateManyMutationInput, LabPackageUncheckedUpdateManyInput>
+    /**
+     * Filter which LabPackages to update
+     */
+    where?: LabPackageWhereInput
+  }
+
+  /**
+   * LabPackage upsert
+   */
+  export type LabPackageUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LabPackage
+     */
+    select?: LabPackageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabPackageInclude<ExtArgs> | null
+    /**
+     * The filter to search for the LabPackage to update in case it exists.
+     */
+    where: LabPackageWhereUniqueInput
+    /**
+     * In case the LabPackage found by the `where` argument doesn't exist, create a new LabPackage with this data.
+     */
+    create: XOR<LabPackageCreateInput, LabPackageUncheckedCreateInput>
+    /**
+     * In case the LabPackage was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<LabPackageUpdateInput, LabPackageUncheckedUpdateInput>
+  }
+
+  /**
+   * LabPackage delete
+   */
+  export type LabPackageDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LabPackage
+     */
+    select?: LabPackageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabPackageInclude<ExtArgs> | null
+    /**
+     * Filter which LabPackage to delete.
+     */
+    where: LabPackageWhereUniqueInput
+  }
+
+  /**
+   * LabPackage deleteMany
+   */
+  export type LabPackageDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LabPackages to delete
+     */
+    where?: LabPackageWhereInput
+  }
+
+  /**
+   * LabPackage.tests
+   */
+  export type LabPackage$testsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LabTest
+     */
+    select?: LabTestSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabTestInclude<ExtArgs> | null
+    where?: LabTestWhereInput
+    orderBy?: LabTestOrderByWithRelationInput | LabTestOrderByWithRelationInput[]
+    cursor?: LabTestWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LabTestScalarFieldEnum | LabTestScalarFieldEnum[]
+  }
+
+  /**
+   * LabPackage without action
+   */
+  export type LabPackageDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LabPackage
+     */
+    select?: LabPackageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabPackageInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ReferringProvider
+   */
+
+  export type AggregateReferringProvider = {
+    _count: ReferringProviderCountAggregateOutputType | null
+    _min: ReferringProviderMinAggregateOutputType | null
+    _max: ReferringProviderMaxAggregateOutputType | null
+  }
+
+  export type ReferringProviderMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    name: string | null
+    phone: string | null
+    email: string | null
+    clinicName: string | null
+    address: string | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ReferringProviderMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    name: string | null
+    phone: string | null
+    email: string | null
+    clinicName: string | null
+    address: string | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ReferringProviderCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    name: number
+    phone: number
+    email: number
+    clinicName: number
+    address: number
+    isActive: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ReferringProviderMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    name?: true
+    phone?: true
+    email?: true
+    clinicName?: true
+    address?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ReferringProviderMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    name?: true
+    phone?: true
+    email?: true
+    clinicName?: true
+    address?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ReferringProviderCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    name?: true
+    phone?: true
+    email?: true
+    clinicName?: true
+    address?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ReferringProviderAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ReferringProvider to aggregate.
+     */
+    where?: ReferringProviderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ReferringProviders to fetch.
+     */
+    orderBy?: ReferringProviderOrderByWithRelationInput | ReferringProviderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ReferringProviderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ReferringProviders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ReferringProviders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ReferringProviders
+    **/
+    _count?: true | ReferringProviderCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ReferringProviderMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ReferringProviderMaxAggregateInputType
+  }
+
+  export type GetReferringProviderAggregateType<T extends ReferringProviderAggregateArgs> = {
+        [P in keyof T & keyof AggregateReferringProvider]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateReferringProvider[P]>
+      : GetScalarType<T[P], AggregateReferringProvider[P]>
+  }
+
+
+
+
+  export type ReferringProviderGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ReferringProviderWhereInput
+    orderBy?: ReferringProviderOrderByWithAggregationInput | ReferringProviderOrderByWithAggregationInput[]
+    by: ReferringProviderScalarFieldEnum[] | ReferringProviderScalarFieldEnum
+    having?: ReferringProviderScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ReferringProviderCountAggregateInputType | true
+    _min?: ReferringProviderMinAggregateInputType
+    _max?: ReferringProviderMaxAggregateInputType
+  }
+
+  export type ReferringProviderGroupByOutputType = {
+    id: string
+    tenantId: string
+    name: string
+    phone: string | null
+    email: string | null
+    clinicName: string | null
+    address: string | null
+    isActive: boolean
+    createdAt: Date
+    updatedAt: Date
+    _count: ReferringProviderCountAggregateOutputType | null
+    _min: ReferringProviderMinAggregateOutputType | null
+    _max: ReferringProviderMaxAggregateOutputType | null
+  }
+
+  type GetReferringProviderGroupByPayload<T extends ReferringProviderGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ReferringProviderGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ReferringProviderGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ReferringProviderGroupByOutputType[P]>
+            : GetScalarType<T[P], ReferringProviderGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ReferringProviderSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    name?: boolean
+    phone?: boolean
+    email?: boolean
+    clinicName?: boolean
+    address?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    commissionRules?: boolean | ReferringProvider$commissionRulesArgs<ExtArgs>
+    referrals?: boolean | ReferringProvider$referralsArgs<ExtArgs>
+    _count?: boolean | ReferringProviderCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["referringProvider"]>
+
+  export type ReferringProviderSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    name?: boolean
+    phone?: boolean
+    email?: boolean
+    clinicName?: boolean
+    address?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["referringProvider"]>
+
+  export type ReferringProviderSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    name?: boolean
+    phone?: boolean
+    email?: boolean
+    clinicName?: boolean
+    address?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ReferringProviderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    commissionRules?: boolean | ReferringProvider$commissionRulesArgs<ExtArgs>
+    referrals?: boolean | ReferringProvider$referralsArgs<ExtArgs>
+    _count?: boolean | ReferringProviderCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type ReferringProviderIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $ReferringProviderPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ReferringProvider"
+    objects: {
+      commissionRules: Prisma.$CommissionRulePayload<ExtArgs>[]
+      referrals: Prisma.$ReferralPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      name: string
+      phone: string | null
+      email: string | null
+      clinicName: string | null
+      address: string | null
+      isActive: boolean
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["referringProvider"]>
+    composites: {}
+  }
+
+  type ReferringProviderGetPayload<S extends boolean | null | undefined | ReferringProviderDefaultArgs> = $Result.GetResult<Prisma.$ReferringProviderPayload, S>
+
+  type ReferringProviderCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<ReferringProviderFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: ReferringProviderCountAggregateInputType | true
+    }
+
+  export interface ReferringProviderDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ReferringProvider'], meta: { name: 'ReferringProvider' } }
+    /**
+     * Find zero or one ReferringProvider that matches the filter.
+     * @param {ReferringProviderFindUniqueArgs} args - Arguments to find a ReferringProvider
+     * @example
+     * // Get one ReferringProvider
+     * const referringProvider = await prisma.referringProvider.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ReferringProviderFindUniqueArgs>(args: SelectSubset<T, ReferringProviderFindUniqueArgs<ExtArgs>>): Prisma__ReferringProviderClient<$Result.GetResult<Prisma.$ReferringProviderPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one ReferringProvider that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {ReferringProviderFindUniqueOrThrowArgs} args - Arguments to find a ReferringProvider
+     * @example
+     * // Get one ReferringProvider
+     * const referringProvider = await prisma.referringProvider.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ReferringProviderFindUniqueOrThrowArgs>(args: SelectSubset<T, ReferringProviderFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ReferringProviderClient<$Result.GetResult<Prisma.$ReferringProviderPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first ReferringProvider that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReferringProviderFindFirstArgs} args - Arguments to find a ReferringProvider
+     * @example
+     * // Get one ReferringProvider
+     * const referringProvider = await prisma.referringProvider.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ReferringProviderFindFirstArgs>(args?: SelectSubset<T, ReferringProviderFindFirstArgs<ExtArgs>>): Prisma__ReferringProviderClient<$Result.GetResult<Prisma.$ReferringProviderPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first ReferringProvider that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReferringProviderFindFirstOrThrowArgs} args - Arguments to find a ReferringProvider
+     * @example
+     * // Get one ReferringProvider
+     * const referringProvider = await prisma.referringProvider.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ReferringProviderFindFirstOrThrowArgs>(args?: SelectSubset<T, ReferringProviderFindFirstOrThrowArgs<ExtArgs>>): Prisma__ReferringProviderClient<$Result.GetResult<Prisma.$ReferringProviderPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more ReferringProviders that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReferringProviderFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ReferringProviders
+     * const referringProviders = await prisma.referringProvider.findMany()
+     * 
+     * // Get first 10 ReferringProviders
+     * const referringProviders = await prisma.referringProvider.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const referringProviderWithIdOnly = await prisma.referringProvider.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ReferringProviderFindManyArgs>(args?: SelectSubset<T, ReferringProviderFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReferringProviderPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a ReferringProvider.
+     * @param {ReferringProviderCreateArgs} args - Arguments to create a ReferringProvider.
+     * @example
+     * // Create one ReferringProvider
+     * const ReferringProvider = await prisma.referringProvider.create({
+     *   data: {
+     *     // ... data to create a ReferringProvider
+     *   }
+     * })
+     * 
+     */
+    create<T extends ReferringProviderCreateArgs>(args: SelectSubset<T, ReferringProviderCreateArgs<ExtArgs>>): Prisma__ReferringProviderClient<$Result.GetResult<Prisma.$ReferringProviderPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many ReferringProviders.
+     * @param {ReferringProviderCreateManyArgs} args - Arguments to create many ReferringProviders.
+     * @example
+     * // Create many ReferringProviders
+     * const referringProvider = await prisma.referringProvider.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ReferringProviderCreateManyArgs>(args?: SelectSubset<T, ReferringProviderCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ReferringProviders and returns the data saved in the database.
+     * @param {ReferringProviderCreateManyAndReturnArgs} args - Arguments to create many ReferringProviders.
+     * @example
+     * // Create many ReferringProviders
+     * const referringProvider = await prisma.referringProvider.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ReferringProviders and only return the `id`
+     * const referringProviderWithIdOnly = await prisma.referringProvider.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ReferringProviderCreateManyAndReturnArgs>(args?: SelectSubset<T, ReferringProviderCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReferringProviderPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a ReferringProvider.
+     * @param {ReferringProviderDeleteArgs} args - Arguments to delete one ReferringProvider.
+     * @example
+     * // Delete one ReferringProvider
+     * const ReferringProvider = await prisma.referringProvider.delete({
+     *   where: {
+     *     // ... filter to delete one ReferringProvider
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ReferringProviderDeleteArgs>(args: SelectSubset<T, ReferringProviderDeleteArgs<ExtArgs>>): Prisma__ReferringProviderClient<$Result.GetResult<Prisma.$ReferringProviderPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one ReferringProvider.
+     * @param {ReferringProviderUpdateArgs} args - Arguments to update one ReferringProvider.
+     * @example
+     * // Update one ReferringProvider
+     * const referringProvider = await prisma.referringProvider.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ReferringProviderUpdateArgs>(args: SelectSubset<T, ReferringProviderUpdateArgs<ExtArgs>>): Prisma__ReferringProviderClient<$Result.GetResult<Prisma.$ReferringProviderPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more ReferringProviders.
+     * @param {ReferringProviderDeleteManyArgs} args - Arguments to filter ReferringProviders to delete.
+     * @example
+     * // Delete a few ReferringProviders
+     * const { count } = await prisma.referringProvider.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ReferringProviderDeleteManyArgs>(args?: SelectSubset<T, ReferringProviderDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ReferringProviders.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReferringProviderUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ReferringProviders
+     * const referringProvider = await prisma.referringProvider.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ReferringProviderUpdateManyArgs>(args: SelectSubset<T, ReferringProviderUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one ReferringProvider.
+     * @param {ReferringProviderUpsertArgs} args - Arguments to update or create a ReferringProvider.
+     * @example
+     * // Update or create a ReferringProvider
+     * const referringProvider = await prisma.referringProvider.upsert({
+     *   create: {
+     *     // ... data to create a ReferringProvider
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ReferringProvider we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ReferringProviderUpsertArgs>(args: SelectSubset<T, ReferringProviderUpsertArgs<ExtArgs>>): Prisma__ReferringProviderClient<$Result.GetResult<Prisma.$ReferringProviderPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of ReferringProviders.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReferringProviderCountArgs} args - Arguments to filter ReferringProviders to count.
+     * @example
+     * // Count the number of ReferringProviders
+     * const count = await prisma.referringProvider.count({
+     *   where: {
+     *     // ... the filter for the ReferringProviders we want to count
+     *   }
+     * })
+    **/
+    count<T extends ReferringProviderCountArgs>(
+      args?: Subset<T, ReferringProviderCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ReferringProviderCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ReferringProvider.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReferringProviderAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ReferringProviderAggregateArgs>(args: Subset<T, ReferringProviderAggregateArgs>): Prisma.PrismaPromise<GetReferringProviderAggregateType<T>>
+
+    /**
+     * Group by ReferringProvider.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReferringProviderGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ReferringProviderGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ReferringProviderGroupByArgs['orderBy'] }
+        : { orderBy?: ReferringProviderGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ReferringProviderGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetReferringProviderGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ReferringProvider model
+   */
+  readonly fields: ReferringProviderFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ReferringProvider.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ReferringProviderClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    commissionRules<T extends ReferringProvider$commissionRulesArgs<ExtArgs> = {}>(args?: Subset<T, ReferringProvider$commissionRulesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommissionRulePayload<ExtArgs>, T, "findMany"> | Null>
+    referrals<T extends ReferringProvider$referralsArgs<ExtArgs> = {}>(args?: Subset<T, ReferringProvider$referralsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReferralPayload<ExtArgs>, T, "findMany"> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ReferringProvider model
+   */ 
+  interface ReferringProviderFieldRefs {
+    readonly id: FieldRef<"ReferringProvider", 'String'>
+    readonly tenantId: FieldRef<"ReferringProvider", 'String'>
+    readonly name: FieldRef<"ReferringProvider", 'String'>
+    readonly phone: FieldRef<"ReferringProvider", 'String'>
+    readonly email: FieldRef<"ReferringProvider", 'String'>
+    readonly clinicName: FieldRef<"ReferringProvider", 'String'>
+    readonly address: FieldRef<"ReferringProvider", 'String'>
+    readonly isActive: FieldRef<"ReferringProvider", 'Boolean'>
+    readonly createdAt: FieldRef<"ReferringProvider", 'DateTime'>
+    readonly updatedAt: FieldRef<"ReferringProvider", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ReferringProvider findUnique
+   */
+  export type ReferringProviderFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReferringProvider
+     */
+    select?: ReferringProviderSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReferringProviderInclude<ExtArgs> | null
+    /**
+     * Filter, which ReferringProvider to fetch.
+     */
+    where: ReferringProviderWhereUniqueInput
+  }
+
+  /**
+   * ReferringProvider findUniqueOrThrow
+   */
+  export type ReferringProviderFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReferringProvider
+     */
+    select?: ReferringProviderSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReferringProviderInclude<ExtArgs> | null
+    /**
+     * Filter, which ReferringProvider to fetch.
+     */
+    where: ReferringProviderWhereUniqueInput
+  }
+
+  /**
+   * ReferringProvider findFirst
+   */
+  export type ReferringProviderFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReferringProvider
+     */
+    select?: ReferringProviderSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReferringProviderInclude<ExtArgs> | null
+    /**
+     * Filter, which ReferringProvider to fetch.
+     */
+    where?: ReferringProviderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ReferringProviders to fetch.
+     */
+    orderBy?: ReferringProviderOrderByWithRelationInput | ReferringProviderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ReferringProviders.
+     */
+    cursor?: ReferringProviderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ReferringProviders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ReferringProviders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ReferringProviders.
+     */
+    distinct?: ReferringProviderScalarFieldEnum | ReferringProviderScalarFieldEnum[]
+  }
+
+  /**
+   * ReferringProvider findFirstOrThrow
+   */
+  export type ReferringProviderFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReferringProvider
+     */
+    select?: ReferringProviderSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReferringProviderInclude<ExtArgs> | null
+    /**
+     * Filter, which ReferringProvider to fetch.
+     */
+    where?: ReferringProviderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ReferringProviders to fetch.
+     */
+    orderBy?: ReferringProviderOrderByWithRelationInput | ReferringProviderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ReferringProviders.
+     */
+    cursor?: ReferringProviderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ReferringProviders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ReferringProviders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ReferringProviders.
+     */
+    distinct?: ReferringProviderScalarFieldEnum | ReferringProviderScalarFieldEnum[]
+  }
+
+  /**
+   * ReferringProvider findMany
+   */
+  export type ReferringProviderFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReferringProvider
+     */
+    select?: ReferringProviderSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReferringProviderInclude<ExtArgs> | null
+    /**
+     * Filter, which ReferringProviders to fetch.
+     */
+    where?: ReferringProviderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ReferringProviders to fetch.
+     */
+    orderBy?: ReferringProviderOrderByWithRelationInput | ReferringProviderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ReferringProviders.
+     */
+    cursor?: ReferringProviderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ReferringProviders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ReferringProviders.
+     */
+    skip?: number
+    distinct?: ReferringProviderScalarFieldEnum | ReferringProviderScalarFieldEnum[]
+  }
+
+  /**
+   * ReferringProvider create
+   */
+  export type ReferringProviderCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReferringProvider
+     */
+    select?: ReferringProviderSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReferringProviderInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ReferringProvider.
+     */
+    data: XOR<ReferringProviderCreateInput, ReferringProviderUncheckedCreateInput>
+  }
+
+  /**
+   * ReferringProvider createMany
+   */
+  export type ReferringProviderCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ReferringProviders.
+     */
+    data: ReferringProviderCreateManyInput | ReferringProviderCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ReferringProvider createManyAndReturn
+   */
+  export type ReferringProviderCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReferringProvider
+     */
+    select?: ReferringProviderSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many ReferringProviders.
+     */
+    data: ReferringProviderCreateManyInput | ReferringProviderCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ReferringProvider update
+   */
+  export type ReferringProviderUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReferringProvider
+     */
+    select?: ReferringProviderSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReferringProviderInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ReferringProvider.
+     */
+    data: XOR<ReferringProviderUpdateInput, ReferringProviderUncheckedUpdateInput>
+    /**
+     * Choose, which ReferringProvider to update.
+     */
+    where: ReferringProviderWhereUniqueInput
+  }
+
+  /**
+   * ReferringProvider updateMany
+   */
+  export type ReferringProviderUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ReferringProviders.
+     */
+    data: XOR<ReferringProviderUpdateManyMutationInput, ReferringProviderUncheckedUpdateManyInput>
+    /**
+     * Filter which ReferringProviders to update
+     */
+    where?: ReferringProviderWhereInput
+  }
+
+  /**
+   * ReferringProvider upsert
+   */
+  export type ReferringProviderUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReferringProvider
+     */
+    select?: ReferringProviderSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReferringProviderInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ReferringProvider to update in case it exists.
+     */
+    where: ReferringProviderWhereUniqueInput
+    /**
+     * In case the ReferringProvider found by the `where` argument doesn't exist, create a new ReferringProvider with this data.
+     */
+    create: XOR<ReferringProviderCreateInput, ReferringProviderUncheckedCreateInput>
+    /**
+     * In case the ReferringProvider was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ReferringProviderUpdateInput, ReferringProviderUncheckedUpdateInput>
+  }
+
+  /**
+   * ReferringProvider delete
+   */
+  export type ReferringProviderDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReferringProvider
+     */
+    select?: ReferringProviderSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReferringProviderInclude<ExtArgs> | null
+    /**
+     * Filter which ReferringProvider to delete.
+     */
+    where: ReferringProviderWhereUniqueInput
+  }
+
+  /**
+   * ReferringProvider deleteMany
+   */
+  export type ReferringProviderDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ReferringProviders to delete
+     */
+    where?: ReferringProviderWhereInput
+  }
+
+  /**
+   * ReferringProvider.commissionRules
+   */
+  export type ReferringProvider$commissionRulesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommissionRule
+     */
+    select?: CommissionRuleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommissionRuleInclude<ExtArgs> | null
+    where?: CommissionRuleWhereInput
+    orderBy?: CommissionRuleOrderByWithRelationInput | CommissionRuleOrderByWithRelationInput[]
+    cursor?: CommissionRuleWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CommissionRuleScalarFieldEnum | CommissionRuleScalarFieldEnum[]
+  }
+
+  /**
+   * ReferringProvider.referrals
+   */
+  export type ReferringProvider$referralsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Referral
+     */
+    select?: ReferralSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReferralInclude<ExtArgs> | null
+    where?: ReferralWhereInput
+    orderBy?: ReferralOrderByWithRelationInput | ReferralOrderByWithRelationInput[]
+    cursor?: ReferralWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ReferralScalarFieldEnum | ReferralScalarFieldEnum[]
+  }
+
+  /**
+   * ReferringProvider without action
+   */
+  export type ReferringProviderDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReferringProvider
+     */
+    select?: ReferringProviderSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReferringProviderInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CommissionRule
+   */
+
+  export type AggregateCommissionRule = {
+    _count: CommissionRuleCountAggregateOutputType | null
+    _avg: CommissionRuleAvgAggregateOutputType | null
+    _sum: CommissionRuleSumAggregateOutputType | null
+    _min: CommissionRuleMinAggregateOutputType | null
+    _max: CommissionRuleMaxAggregateOutputType | null
+  }
+
+  export type CommissionRuleAvgAggregateOutputType = {
+    value: number | null
+  }
+
+  export type CommissionRuleSumAggregateOutputType = {
+    value: number | null
+  }
+
+  export type CommissionRuleMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    referringProviderId: string | null
+    testId: string | null
+    packageId: string | null
+    type: string | null
+    value: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type CommissionRuleMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    referringProviderId: string | null
+    testId: string | null
+    packageId: string | null
+    type: string | null
+    value: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type CommissionRuleCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    referringProviderId: number
+    testId: number
+    packageId: number
+    type: number
+    value: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type CommissionRuleAvgAggregateInputType = {
+    value?: true
+  }
+
+  export type CommissionRuleSumAggregateInputType = {
+    value?: true
+  }
+
+  export type CommissionRuleMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    referringProviderId?: true
+    testId?: true
+    packageId?: true
+    type?: true
+    value?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type CommissionRuleMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    referringProviderId?: true
+    testId?: true
+    packageId?: true
+    type?: true
+    value?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type CommissionRuleCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    referringProviderId?: true
+    testId?: true
+    packageId?: true
+    type?: true
+    value?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type CommissionRuleAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CommissionRule to aggregate.
+     */
+    where?: CommissionRuleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommissionRules to fetch.
+     */
+    orderBy?: CommissionRuleOrderByWithRelationInput | CommissionRuleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CommissionRuleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommissionRules from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommissionRules.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CommissionRules
+    **/
+    _count?: true | CommissionRuleCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CommissionRuleAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CommissionRuleSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CommissionRuleMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CommissionRuleMaxAggregateInputType
+  }
+
+  export type GetCommissionRuleAggregateType<T extends CommissionRuleAggregateArgs> = {
+        [P in keyof T & keyof AggregateCommissionRule]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCommissionRule[P]>
+      : GetScalarType<T[P], AggregateCommissionRule[P]>
+  }
+
+
+
+
+  export type CommissionRuleGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CommissionRuleWhereInput
+    orderBy?: CommissionRuleOrderByWithAggregationInput | CommissionRuleOrderByWithAggregationInput[]
+    by: CommissionRuleScalarFieldEnum[] | CommissionRuleScalarFieldEnum
+    having?: CommissionRuleScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CommissionRuleCountAggregateInputType | true
+    _avg?: CommissionRuleAvgAggregateInputType
+    _sum?: CommissionRuleSumAggregateInputType
+    _min?: CommissionRuleMinAggregateInputType
+    _max?: CommissionRuleMaxAggregateInputType
+  }
+
+  export type CommissionRuleGroupByOutputType = {
+    id: string
+    tenantId: string
+    referringProviderId: string | null
+    testId: string | null
+    packageId: string | null
+    type: string
+    value: number
+    createdAt: Date
+    updatedAt: Date
+    _count: CommissionRuleCountAggregateOutputType | null
+    _avg: CommissionRuleAvgAggregateOutputType | null
+    _sum: CommissionRuleSumAggregateOutputType | null
+    _min: CommissionRuleMinAggregateOutputType | null
+    _max: CommissionRuleMaxAggregateOutputType | null
+  }
+
+  type GetCommissionRuleGroupByPayload<T extends CommissionRuleGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CommissionRuleGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CommissionRuleGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CommissionRuleGroupByOutputType[P]>
+            : GetScalarType<T[P], CommissionRuleGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CommissionRuleSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    referringProviderId?: boolean
+    testId?: boolean
+    packageId?: boolean
+    type?: boolean
+    value?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    referringProvider?: boolean | CommissionRule$referringProviderArgs<ExtArgs>
+  }, ExtArgs["result"]["commissionRule"]>
+
+  export type CommissionRuleSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    referringProviderId?: boolean
+    testId?: boolean
+    packageId?: boolean
+    type?: boolean
+    value?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    referringProvider?: boolean | CommissionRule$referringProviderArgs<ExtArgs>
+  }, ExtArgs["result"]["commissionRule"]>
+
+  export type CommissionRuleSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    referringProviderId?: boolean
+    testId?: boolean
+    packageId?: boolean
+    type?: boolean
+    value?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type CommissionRuleInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    referringProvider?: boolean | CommissionRule$referringProviderArgs<ExtArgs>
+  }
+  export type CommissionRuleIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    referringProvider?: boolean | CommissionRule$referringProviderArgs<ExtArgs>
+  }
+
+  export type $CommissionRulePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CommissionRule"
+    objects: {
+      referringProvider: Prisma.$ReferringProviderPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      referringProviderId: string | null
+      testId: string | null
+      packageId: string | null
+      type: string
+      value: number
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["commissionRule"]>
+    composites: {}
+  }
+
+  type CommissionRuleGetPayload<S extends boolean | null | undefined | CommissionRuleDefaultArgs> = $Result.GetResult<Prisma.$CommissionRulePayload, S>
+
+  type CommissionRuleCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<CommissionRuleFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: CommissionRuleCountAggregateInputType | true
+    }
+
+  export interface CommissionRuleDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CommissionRule'], meta: { name: 'CommissionRule' } }
+    /**
+     * Find zero or one CommissionRule that matches the filter.
+     * @param {CommissionRuleFindUniqueArgs} args - Arguments to find a CommissionRule
+     * @example
+     * // Get one CommissionRule
+     * const commissionRule = await prisma.commissionRule.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CommissionRuleFindUniqueArgs>(args: SelectSubset<T, CommissionRuleFindUniqueArgs<ExtArgs>>): Prisma__CommissionRuleClient<$Result.GetResult<Prisma.$CommissionRulePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one CommissionRule that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {CommissionRuleFindUniqueOrThrowArgs} args - Arguments to find a CommissionRule
+     * @example
+     * // Get one CommissionRule
+     * const commissionRule = await prisma.commissionRule.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CommissionRuleFindUniqueOrThrowArgs>(args: SelectSubset<T, CommissionRuleFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CommissionRuleClient<$Result.GetResult<Prisma.$CommissionRulePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first CommissionRule that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommissionRuleFindFirstArgs} args - Arguments to find a CommissionRule
+     * @example
+     * // Get one CommissionRule
+     * const commissionRule = await prisma.commissionRule.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CommissionRuleFindFirstArgs>(args?: SelectSubset<T, CommissionRuleFindFirstArgs<ExtArgs>>): Prisma__CommissionRuleClient<$Result.GetResult<Prisma.$CommissionRulePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first CommissionRule that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommissionRuleFindFirstOrThrowArgs} args - Arguments to find a CommissionRule
+     * @example
+     * // Get one CommissionRule
+     * const commissionRule = await prisma.commissionRule.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CommissionRuleFindFirstOrThrowArgs>(args?: SelectSubset<T, CommissionRuleFindFirstOrThrowArgs<ExtArgs>>): Prisma__CommissionRuleClient<$Result.GetResult<Prisma.$CommissionRulePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more CommissionRules that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommissionRuleFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CommissionRules
+     * const commissionRules = await prisma.commissionRule.findMany()
+     * 
+     * // Get first 10 CommissionRules
+     * const commissionRules = await prisma.commissionRule.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const commissionRuleWithIdOnly = await prisma.commissionRule.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CommissionRuleFindManyArgs>(args?: SelectSubset<T, CommissionRuleFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommissionRulePayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a CommissionRule.
+     * @param {CommissionRuleCreateArgs} args - Arguments to create a CommissionRule.
+     * @example
+     * // Create one CommissionRule
+     * const CommissionRule = await prisma.commissionRule.create({
+     *   data: {
+     *     // ... data to create a CommissionRule
+     *   }
+     * })
+     * 
+     */
+    create<T extends CommissionRuleCreateArgs>(args: SelectSubset<T, CommissionRuleCreateArgs<ExtArgs>>): Prisma__CommissionRuleClient<$Result.GetResult<Prisma.$CommissionRulePayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many CommissionRules.
+     * @param {CommissionRuleCreateManyArgs} args - Arguments to create many CommissionRules.
+     * @example
+     * // Create many CommissionRules
+     * const commissionRule = await prisma.commissionRule.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CommissionRuleCreateManyArgs>(args?: SelectSubset<T, CommissionRuleCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CommissionRules and returns the data saved in the database.
+     * @param {CommissionRuleCreateManyAndReturnArgs} args - Arguments to create many CommissionRules.
+     * @example
+     * // Create many CommissionRules
+     * const commissionRule = await prisma.commissionRule.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CommissionRules and only return the `id`
+     * const commissionRuleWithIdOnly = await prisma.commissionRule.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CommissionRuleCreateManyAndReturnArgs>(args?: SelectSubset<T, CommissionRuleCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommissionRulePayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a CommissionRule.
+     * @param {CommissionRuleDeleteArgs} args - Arguments to delete one CommissionRule.
+     * @example
+     * // Delete one CommissionRule
+     * const CommissionRule = await prisma.commissionRule.delete({
+     *   where: {
+     *     // ... filter to delete one CommissionRule
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CommissionRuleDeleteArgs>(args: SelectSubset<T, CommissionRuleDeleteArgs<ExtArgs>>): Prisma__CommissionRuleClient<$Result.GetResult<Prisma.$CommissionRulePayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one CommissionRule.
+     * @param {CommissionRuleUpdateArgs} args - Arguments to update one CommissionRule.
+     * @example
+     * // Update one CommissionRule
+     * const commissionRule = await prisma.commissionRule.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CommissionRuleUpdateArgs>(args: SelectSubset<T, CommissionRuleUpdateArgs<ExtArgs>>): Prisma__CommissionRuleClient<$Result.GetResult<Prisma.$CommissionRulePayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more CommissionRules.
+     * @param {CommissionRuleDeleteManyArgs} args - Arguments to filter CommissionRules to delete.
+     * @example
+     * // Delete a few CommissionRules
+     * const { count } = await prisma.commissionRule.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CommissionRuleDeleteManyArgs>(args?: SelectSubset<T, CommissionRuleDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CommissionRules.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommissionRuleUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CommissionRules
+     * const commissionRule = await prisma.commissionRule.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CommissionRuleUpdateManyArgs>(args: SelectSubset<T, CommissionRuleUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one CommissionRule.
+     * @param {CommissionRuleUpsertArgs} args - Arguments to update or create a CommissionRule.
+     * @example
+     * // Update or create a CommissionRule
+     * const commissionRule = await prisma.commissionRule.upsert({
+     *   create: {
+     *     // ... data to create a CommissionRule
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CommissionRule we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CommissionRuleUpsertArgs>(args: SelectSubset<T, CommissionRuleUpsertArgs<ExtArgs>>): Prisma__CommissionRuleClient<$Result.GetResult<Prisma.$CommissionRulePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of CommissionRules.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommissionRuleCountArgs} args - Arguments to filter CommissionRules to count.
+     * @example
+     * // Count the number of CommissionRules
+     * const count = await prisma.commissionRule.count({
+     *   where: {
+     *     // ... the filter for the CommissionRules we want to count
+     *   }
+     * })
+    **/
+    count<T extends CommissionRuleCountArgs>(
+      args?: Subset<T, CommissionRuleCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CommissionRuleCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CommissionRule.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommissionRuleAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CommissionRuleAggregateArgs>(args: Subset<T, CommissionRuleAggregateArgs>): Prisma.PrismaPromise<GetCommissionRuleAggregateType<T>>
+
+    /**
+     * Group by CommissionRule.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommissionRuleGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CommissionRuleGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CommissionRuleGroupByArgs['orderBy'] }
+        : { orderBy?: CommissionRuleGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CommissionRuleGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCommissionRuleGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CommissionRule model
+   */
+  readonly fields: CommissionRuleFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CommissionRule.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CommissionRuleClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    referringProvider<T extends CommissionRule$referringProviderArgs<ExtArgs> = {}>(args?: Subset<T, CommissionRule$referringProviderArgs<ExtArgs>>): Prisma__ReferringProviderClient<$Result.GetResult<Prisma.$ReferringProviderPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CommissionRule model
+   */ 
+  interface CommissionRuleFieldRefs {
+    readonly id: FieldRef<"CommissionRule", 'String'>
+    readonly tenantId: FieldRef<"CommissionRule", 'String'>
+    readonly referringProviderId: FieldRef<"CommissionRule", 'String'>
+    readonly testId: FieldRef<"CommissionRule", 'String'>
+    readonly packageId: FieldRef<"CommissionRule", 'String'>
+    readonly type: FieldRef<"CommissionRule", 'String'>
+    readonly value: FieldRef<"CommissionRule", 'Float'>
+    readonly createdAt: FieldRef<"CommissionRule", 'DateTime'>
+    readonly updatedAt: FieldRef<"CommissionRule", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CommissionRule findUnique
+   */
+  export type CommissionRuleFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommissionRule
+     */
+    select?: CommissionRuleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommissionRuleInclude<ExtArgs> | null
+    /**
+     * Filter, which CommissionRule to fetch.
+     */
+    where: CommissionRuleWhereUniqueInput
+  }
+
+  /**
+   * CommissionRule findUniqueOrThrow
+   */
+  export type CommissionRuleFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommissionRule
+     */
+    select?: CommissionRuleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommissionRuleInclude<ExtArgs> | null
+    /**
+     * Filter, which CommissionRule to fetch.
+     */
+    where: CommissionRuleWhereUniqueInput
+  }
+
+  /**
+   * CommissionRule findFirst
+   */
+  export type CommissionRuleFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommissionRule
+     */
+    select?: CommissionRuleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommissionRuleInclude<ExtArgs> | null
+    /**
+     * Filter, which CommissionRule to fetch.
+     */
+    where?: CommissionRuleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommissionRules to fetch.
+     */
+    orderBy?: CommissionRuleOrderByWithRelationInput | CommissionRuleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CommissionRules.
+     */
+    cursor?: CommissionRuleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommissionRules from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommissionRules.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CommissionRules.
+     */
+    distinct?: CommissionRuleScalarFieldEnum | CommissionRuleScalarFieldEnum[]
+  }
+
+  /**
+   * CommissionRule findFirstOrThrow
+   */
+  export type CommissionRuleFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommissionRule
+     */
+    select?: CommissionRuleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommissionRuleInclude<ExtArgs> | null
+    /**
+     * Filter, which CommissionRule to fetch.
+     */
+    where?: CommissionRuleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommissionRules to fetch.
+     */
+    orderBy?: CommissionRuleOrderByWithRelationInput | CommissionRuleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CommissionRules.
+     */
+    cursor?: CommissionRuleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommissionRules from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommissionRules.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CommissionRules.
+     */
+    distinct?: CommissionRuleScalarFieldEnum | CommissionRuleScalarFieldEnum[]
+  }
+
+  /**
+   * CommissionRule findMany
+   */
+  export type CommissionRuleFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommissionRule
+     */
+    select?: CommissionRuleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommissionRuleInclude<ExtArgs> | null
+    /**
+     * Filter, which CommissionRules to fetch.
+     */
+    where?: CommissionRuleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommissionRules to fetch.
+     */
+    orderBy?: CommissionRuleOrderByWithRelationInput | CommissionRuleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CommissionRules.
+     */
+    cursor?: CommissionRuleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommissionRules from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommissionRules.
+     */
+    skip?: number
+    distinct?: CommissionRuleScalarFieldEnum | CommissionRuleScalarFieldEnum[]
+  }
+
+  /**
+   * CommissionRule create
+   */
+  export type CommissionRuleCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommissionRule
+     */
+    select?: CommissionRuleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommissionRuleInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CommissionRule.
+     */
+    data: XOR<CommissionRuleCreateInput, CommissionRuleUncheckedCreateInput>
+  }
+
+  /**
+   * CommissionRule createMany
+   */
+  export type CommissionRuleCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CommissionRules.
+     */
+    data: CommissionRuleCreateManyInput | CommissionRuleCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CommissionRule createManyAndReturn
+   */
+  export type CommissionRuleCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommissionRule
+     */
+    select?: CommissionRuleSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many CommissionRules.
+     */
+    data: CommissionRuleCreateManyInput | CommissionRuleCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommissionRuleIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CommissionRule update
+   */
+  export type CommissionRuleUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommissionRule
+     */
+    select?: CommissionRuleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommissionRuleInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CommissionRule.
+     */
+    data: XOR<CommissionRuleUpdateInput, CommissionRuleUncheckedUpdateInput>
+    /**
+     * Choose, which CommissionRule to update.
+     */
+    where: CommissionRuleWhereUniqueInput
+  }
+
+  /**
+   * CommissionRule updateMany
+   */
+  export type CommissionRuleUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CommissionRules.
+     */
+    data: XOR<CommissionRuleUpdateManyMutationInput, CommissionRuleUncheckedUpdateManyInput>
+    /**
+     * Filter which CommissionRules to update
+     */
+    where?: CommissionRuleWhereInput
+  }
+
+  /**
+   * CommissionRule upsert
+   */
+  export type CommissionRuleUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommissionRule
+     */
+    select?: CommissionRuleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommissionRuleInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CommissionRule to update in case it exists.
+     */
+    where: CommissionRuleWhereUniqueInput
+    /**
+     * In case the CommissionRule found by the `where` argument doesn't exist, create a new CommissionRule with this data.
+     */
+    create: XOR<CommissionRuleCreateInput, CommissionRuleUncheckedCreateInput>
+    /**
+     * In case the CommissionRule was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CommissionRuleUpdateInput, CommissionRuleUncheckedUpdateInput>
+  }
+
+  /**
+   * CommissionRule delete
+   */
+  export type CommissionRuleDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommissionRule
+     */
+    select?: CommissionRuleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommissionRuleInclude<ExtArgs> | null
+    /**
+     * Filter which CommissionRule to delete.
+     */
+    where: CommissionRuleWhereUniqueInput
+  }
+
+  /**
+   * CommissionRule deleteMany
+   */
+  export type CommissionRuleDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CommissionRules to delete
+     */
+    where?: CommissionRuleWhereInput
+  }
+
+  /**
+   * CommissionRule.referringProvider
+   */
+  export type CommissionRule$referringProviderArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReferringProvider
+     */
+    select?: ReferringProviderSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReferringProviderInclude<ExtArgs> | null
+    where?: ReferringProviderWhereInput
+  }
+
+  /**
+   * CommissionRule without action
+   */
+  export type CommissionRuleDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommissionRule
+     */
+    select?: CommissionRuleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommissionRuleInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CommissionLedger
+   */
+
+  export type AggregateCommissionLedger = {
+    _count: CommissionLedgerCountAggregateOutputType | null
+    _avg: CommissionLedgerAvgAggregateOutputType | null
+    _sum: CommissionLedgerSumAggregateOutputType | null
+    _min: CommissionLedgerMinAggregateOutputType | null
+    _max: CommissionLedgerMaxAggregateOutputType | null
+  }
+
+  export type CommissionLedgerAvgAggregateOutputType = {
+    amount: number | null
+  }
+
+  export type CommissionLedgerSumAggregateOutputType = {
+    amount: number | null
+  }
+
+  export type CommissionLedgerMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    referringProviderId: string | null
+    invoiceId: string | null
+    amount: number | null
+    status: string | null
+    paidAt: Date | null
+    notes: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type CommissionLedgerMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    referringProviderId: string | null
+    invoiceId: string | null
+    amount: number | null
+    status: string | null
+    paidAt: Date | null
+    notes: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type CommissionLedgerCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    referringProviderId: number
+    invoiceId: number
+    amount: number
+    status: number
+    paidAt: number
+    notes: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type CommissionLedgerAvgAggregateInputType = {
+    amount?: true
+  }
+
+  export type CommissionLedgerSumAggregateInputType = {
+    amount?: true
+  }
+
+  export type CommissionLedgerMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    referringProviderId?: true
+    invoiceId?: true
+    amount?: true
+    status?: true
+    paidAt?: true
+    notes?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type CommissionLedgerMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    referringProviderId?: true
+    invoiceId?: true
+    amount?: true
+    status?: true
+    paidAt?: true
+    notes?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type CommissionLedgerCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    referringProviderId?: true
+    invoiceId?: true
+    amount?: true
+    status?: true
+    paidAt?: true
+    notes?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type CommissionLedgerAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CommissionLedger to aggregate.
+     */
+    where?: CommissionLedgerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommissionLedgers to fetch.
+     */
+    orderBy?: CommissionLedgerOrderByWithRelationInput | CommissionLedgerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CommissionLedgerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommissionLedgers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommissionLedgers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CommissionLedgers
+    **/
+    _count?: true | CommissionLedgerCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CommissionLedgerAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CommissionLedgerSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CommissionLedgerMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CommissionLedgerMaxAggregateInputType
+  }
+
+  export type GetCommissionLedgerAggregateType<T extends CommissionLedgerAggregateArgs> = {
+        [P in keyof T & keyof AggregateCommissionLedger]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCommissionLedger[P]>
+      : GetScalarType<T[P], AggregateCommissionLedger[P]>
+  }
+
+
+
+
+  export type CommissionLedgerGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CommissionLedgerWhereInput
+    orderBy?: CommissionLedgerOrderByWithAggregationInput | CommissionLedgerOrderByWithAggregationInput[]
+    by: CommissionLedgerScalarFieldEnum[] | CommissionLedgerScalarFieldEnum
+    having?: CommissionLedgerScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CommissionLedgerCountAggregateInputType | true
+    _avg?: CommissionLedgerAvgAggregateInputType
+    _sum?: CommissionLedgerSumAggregateInputType
+    _min?: CommissionLedgerMinAggregateInputType
+    _max?: CommissionLedgerMaxAggregateInputType
+  }
+
+  export type CommissionLedgerGroupByOutputType = {
+    id: string
+    tenantId: string
+    referringProviderId: string
+    invoiceId: string | null
+    amount: number
+    status: string
+    paidAt: Date | null
+    notes: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: CommissionLedgerCountAggregateOutputType | null
+    _avg: CommissionLedgerAvgAggregateOutputType | null
+    _sum: CommissionLedgerSumAggregateOutputType | null
+    _min: CommissionLedgerMinAggregateOutputType | null
+    _max: CommissionLedgerMaxAggregateOutputType | null
+  }
+
+  type GetCommissionLedgerGroupByPayload<T extends CommissionLedgerGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CommissionLedgerGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CommissionLedgerGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CommissionLedgerGroupByOutputType[P]>
+            : GetScalarType<T[P], CommissionLedgerGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CommissionLedgerSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    referringProviderId?: boolean
+    invoiceId?: boolean
+    amount?: boolean
+    status?: boolean
+    paidAt?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["commissionLedger"]>
+
+  export type CommissionLedgerSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    referringProviderId?: boolean
+    invoiceId?: boolean
+    amount?: boolean
+    status?: boolean
+    paidAt?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["commissionLedger"]>
+
+  export type CommissionLedgerSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    referringProviderId?: boolean
+    invoiceId?: boolean
+    amount?: boolean
+    status?: boolean
+    paidAt?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+
+  export type $CommissionLedgerPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CommissionLedger"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      referringProviderId: string
+      invoiceId: string | null
+      amount: number
+      status: string
+      paidAt: Date | null
+      notes: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["commissionLedger"]>
+    composites: {}
+  }
+
+  type CommissionLedgerGetPayload<S extends boolean | null | undefined | CommissionLedgerDefaultArgs> = $Result.GetResult<Prisma.$CommissionLedgerPayload, S>
+
+  type CommissionLedgerCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<CommissionLedgerFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: CommissionLedgerCountAggregateInputType | true
+    }
+
+  export interface CommissionLedgerDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CommissionLedger'], meta: { name: 'CommissionLedger' } }
+    /**
+     * Find zero or one CommissionLedger that matches the filter.
+     * @param {CommissionLedgerFindUniqueArgs} args - Arguments to find a CommissionLedger
+     * @example
+     * // Get one CommissionLedger
+     * const commissionLedger = await prisma.commissionLedger.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CommissionLedgerFindUniqueArgs>(args: SelectSubset<T, CommissionLedgerFindUniqueArgs<ExtArgs>>): Prisma__CommissionLedgerClient<$Result.GetResult<Prisma.$CommissionLedgerPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one CommissionLedger that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {CommissionLedgerFindUniqueOrThrowArgs} args - Arguments to find a CommissionLedger
+     * @example
+     * // Get one CommissionLedger
+     * const commissionLedger = await prisma.commissionLedger.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CommissionLedgerFindUniqueOrThrowArgs>(args: SelectSubset<T, CommissionLedgerFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CommissionLedgerClient<$Result.GetResult<Prisma.$CommissionLedgerPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first CommissionLedger that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommissionLedgerFindFirstArgs} args - Arguments to find a CommissionLedger
+     * @example
+     * // Get one CommissionLedger
+     * const commissionLedger = await prisma.commissionLedger.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CommissionLedgerFindFirstArgs>(args?: SelectSubset<T, CommissionLedgerFindFirstArgs<ExtArgs>>): Prisma__CommissionLedgerClient<$Result.GetResult<Prisma.$CommissionLedgerPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first CommissionLedger that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommissionLedgerFindFirstOrThrowArgs} args - Arguments to find a CommissionLedger
+     * @example
+     * // Get one CommissionLedger
+     * const commissionLedger = await prisma.commissionLedger.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CommissionLedgerFindFirstOrThrowArgs>(args?: SelectSubset<T, CommissionLedgerFindFirstOrThrowArgs<ExtArgs>>): Prisma__CommissionLedgerClient<$Result.GetResult<Prisma.$CommissionLedgerPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more CommissionLedgers that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommissionLedgerFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CommissionLedgers
+     * const commissionLedgers = await prisma.commissionLedger.findMany()
+     * 
+     * // Get first 10 CommissionLedgers
+     * const commissionLedgers = await prisma.commissionLedger.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const commissionLedgerWithIdOnly = await prisma.commissionLedger.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CommissionLedgerFindManyArgs>(args?: SelectSubset<T, CommissionLedgerFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommissionLedgerPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a CommissionLedger.
+     * @param {CommissionLedgerCreateArgs} args - Arguments to create a CommissionLedger.
+     * @example
+     * // Create one CommissionLedger
+     * const CommissionLedger = await prisma.commissionLedger.create({
+     *   data: {
+     *     // ... data to create a CommissionLedger
+     *   }
+     * })
+     * 
+     */
+    create<T extends CommissionLedgerCreateArgs>(args: SelectSubset<T, CommissionLedgerCreateArgs<ExtArgs>>): Prisma__CommissionLedgerClient<$Result.GetResult<Prisma.$CommissionLedgerPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many CommissionLedgers.
+     * @param {CommissionLedgerCreateManyArgs} args - Arguments to create many CommissionLedgers.
+     * @example
+     * // Create many CommissionLedgers
+     * const commissionLedger = await prisma.commissionLedger.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CommissionLedgerCreateManyArgs>(args?: SelectSubset<T, CommissionLedgerCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CommissionLedgers and returns the data saved in the database.
+     * @param {CommissionLedgerCreateManyAndReturnArgs} args - Arguments to create many CommissionLedgers.
+     * @example
+     * // Create many CommissionLedgers
+     * const commissionLedger = await prisma.commissionLedger.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CommissionLedgers and only return the `id`
+     * const commissionLedgerWithIdOnly = await prisma.commissionLedger.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CommissionLedgerCreateManyAndReturnArgs>(args?: SelectSubset<T, CommissionLedgerCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommissionLedgerPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a CommissionLedger.
+     * @param {CommissionLedgerDeleteArgs} args - Arguments to delete one CommissionLedger.
+     * @example
+     * // Delete one CommissionLedger
+     * const CommissionLedger = await prisma.commissionLedger.delete({
+     *   where: {
+     *     // ... filter to delete one CommissionLedger
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CommissionLedgerDeleteArgs>(args: SelectSubset<T, CommissionLedgerDeleteArgs<ExtArgs>>): Prisma__CommissionLedgerClient<$Result.GetResult<Prisma.$CommissionLedgerPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one CommissionLedger.
+     * @param {CommissionLedgerUpdateArgs} args - Arguments to update one CommissionLedger.
+     * @example
+     * // Update one CommissionLedger
+     * const commissionLedger = await prisma.commissionLedger.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CommissionLedgerUpdateArgs>(args: SelectSubset<T, CommissionLedgerUpdateArgs<ExtArgs>>): Prisma__CommissionLedgerClient<$Result.GetResult<Prisma.$CommissionLedgerPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more CommissionLedgers.
+     * @param {CommissionLedgerDeleteManyArgs} args - Arguments to filter CommissionLedgers to delete.
+     * @example
+     * // Delete a few CommissionLedgers
+     * const { count } = await prisma.commissionLedger.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CommissionLedgerDeleteManyArgs>(args?: SelectSubset<T, CommissionLedgerDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CommissionLedgers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommissionLedgerUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CommissionLedgers
+     * const commissionLedger = await prisma.commissionLedger.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CommissionLedgerUpdateManyArgs>(args: SelectSubset<T, CommissionLedgerUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one CommissionLedger.
+     * @param {CommissionLedgerUpsertArgs} args - Arguments to update or create a CommissionLedger.
+     * @example
+     * // Update or create a CommissionLedger
+     * const commissionLedger = await prisma.commissionLedger.upsert({
+     *   create: {
+     *     // ... data to create a CommissionLedger
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CommissionLedger we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CommissionLedgerUpsertArgs>(args: SelectSubset<T, CommissionLedgerUpsertArgs<ExtArgs>>): Prisma__CommissionLedgerClient<$Result.GetResult<Prisma.$CommissionLedgerPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of CommissionLedgers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommissionLedgerCountArgs} args - Arguments to filter CommissionLedgers to count.
+     * @example
+     * // Count the number of CommissionLedgers
+     * const count = await prisma.commissionLedger.count({
+     *   where: {
+     *     // ... the filter for the CommissionLedgers we want to count
+     *   }
+     * })
+    **/
+    count<T extends CommissionLedgerCountArgs>(
+      args?: Subset<T, CommissionLedgerCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CommissionLedgerCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CommissionLedger.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommissionLedgerAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CommissionLedgerAggregateArgs>(args: Subset<T, CommissionLedgerAggregateArgs>): Prisma.PrismaPromise<GetCommissionLedgerAggregateType<T>>
+
+    /**
+     * Group by CommissionLedger.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CommissionLedgerGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CommissionLedgerGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CommissionLedgerGroupByArgs['orderBy'] }
+        : { orderBy?: CommissionLedgerGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CommissionLedgerGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCommissionLedgerGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CommissionLedger model
+   */
+  readonly fields: CommissionLedgerFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CommissionLedger.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CommissionLedgerClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CommissionLedger model
+   */ 
+  interface CommissionLedgerFieldRefs {
+    readonly id: FieldRef<"CommissionLedger", 'String'>
+    readonly tenantId: FieldRef<"CommissionLedger", 'String'>
+    readonly referringProviderId: FieldRef<"CommissionLedger", 'String'>
+    readonly invoiceId: FieldRef<"CommissionLedger", 'String'>
+    readonly amount: FieldRef<"CommissionLedger", 'Float'>
+    readonly status: FieldRef<"CommissionLedger", 'String'>
+    readonly paidAt: FieldRef<"CommissionLedger", 'DateTime'>
+    readonly notes: FieldRef<"CommissionLedger", 'String'>
+    readonly createdAt: FieldRef<"CommissionLedger", 'DateTime'>
+    readonly updatedAt: FieldRef<"CommissionLedger", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CommissionLedger findUnique
+   */
+  export type CommissionLedgerFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommissionLedger
+     */
+    select?: CommissionLedgerSelect<ExtArgs> | null
+    /**
+     * Filter, which CommissionLedger to fetch.
+     */
+    where: CommissionLedgerWhereUniqueInput
+  }
+
+  /**
+   * CommissionLedger findUniqueOrThrow
+   */
+  export type CommissionLedgerFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommissionLedger
+     */
+    select?: CommissionLedgerSelect<ExtArgs> | null
+    /**
+     * Filter, which CommissionLedger to fetch.
+     */
+    where: CommissionLedgerWhereUniqueInput
+  }
+
+  /**
+   * CommissionLedger findFirst
+   */
+  export type CommissionLedgerFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommissionLedger
+     */
+    select?: CommissionLedgerSelect<ExtArgs> | null
+    /**
+     * Filter, which CommissionLedger to fetch.
+     */
+    where?: CommissionLedgerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommissionLedgers to fetch.
+     */
+    orderBy?: CommissionLedgerOrderByWithRelationInput | CommissionLedgerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CommissionLedgers.
+     */
+    cursor?: CommissionLedgerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommissionLedgers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommissionLedgers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CommissionLedgers.
+     */
+    distinct?: CommissionLedgerScalarFieldEnum | CommissionLedgerScalarFieldEnum[]
+  }
+
+  /**
+   * CommissionLedger findFirstOrThrow
+   */
+  export type CommissionLedgerFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommissionLedger
+     */
+    select?: CommissionLedgerSelect<ExtArgs> | null
+    /**
+     * Filter, which CommissionLedger to fetch.
+     */
+    where?: CommissionLedgerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommissionLedgers to fetch.
+     */
+    orderBy?: CommissionLedgerOrderByWithRelationInput | CommissionLedgerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CommissionLedgers.
+     */
+    cursor?: CommissionLedgerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommissionLedgers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommissionLedgers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CommissionLedgers.
+     */
+    distinct?: CommissionLedgerScalarFieldEnum | CommissionLedgerScalarFieldEnum[]
+  }
+
+  /**
+   * CommissionLedger findMany
+   */
+  export type CommissionLedgerFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommissionLedger
+     */
+    select?: CommissionLedgerSelect<ExtArgs> | null
+    /**
+     * Filter, which CommissionLedgers to fetch.
+     */
+    where?: CommissionLedgerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CommissionLedgers to fetch.
+     */
+    orderBy?: CommissionLedgerOrderByWithRelationInput | CommissionLedgerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CommissionLedgers.
+     */
+    cursor?: CommissionLedgerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CommissionLedgers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CommissionLedgers.
+     */
+    skip?: number
+    distinct?: CommissionLedgerScalarFieldEnum | CommissionLedgerScalarFieldEnum[]
+  }
+
+  /**
+   * CommissionLedger create
+   */
+  export type CommissionLedgerCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommissionLedger
+     */
+    select?: CommissionLedgerSelect<ExtArgs> | null
+    /**
+     * The data needed to create a CommissionLedger.
+     */
+    data: XOR<CommissionLedgerCreateInput, CommissionLedgerUncheckedCreateInput>
+  }
+
+  /**
+   * CommissionLedger createMany
+   */
+  export type CommissionLedgerCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CommissionLedgers.
+     */
+    data: CommissionLedgerCreateManyInput | CommissionLedgerCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CommissionLedger createManyAndReturn
+   */
+  export type CommissionLedgerCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommissionLedger
+     */
+    select?: CommissionLedgerSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many CommissionLedgers.
+     */
+    data: CommissionLedgerCreateManyInput | CommissionLedgerCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CommissionLedger update
+   */
+  export type CommissionLedgerUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommissionLedger
+     */
+    select?: CommissionLedgerSelect<ExtArgs> | null
+    /**
+     * The data needed to update a CommissionLedger.
+     */
+    data: XOR<CommissionLedgerUpdateInput, CommissionLedgerUncheckedUpdateInput>
+    /**
+     * Choose, which CommissionLedger to update.
+     */
+    where: CommissionLedgerWhereUniqueInput
+  }
+
+  /**
+   * CommissionLedger updateMany
+   */
+  export type CommissionLedgerUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CommissionLedgers.
+     */
+    data: XOR<CommissionLedgerUpdateManyMutationInput, CommissionLedgerUncheckedUpdateManyInput>
+    /**
+     * Filter which CommissionLedgers to update
+     */
+    where?: CommissionLedgerWhereInput
+  }
+
+  /**
+   * CommissionLedger upsert
+   */
+  export type CommissionLedgerUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommissionLedger
+     */
+    select?: CommissionLedgerSelect<ExtArgs> | null
+    /**
+     * The filter to search for the CommissionLedger to update in case it exists.
+     */
+    where: CommissionLedgerWhereUniqueInput
+    /**
+     * In case the CommissionLedger found by the `where` argument doesn't exist, create a new CommissionLedger with this data.
+     */
+    create: XOR<CommissionLedgerCreateInput, CommissionLedgerUncheckedCreateInput>
+    /**
+     * In case the CommissionLedger was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CommissionLedgerUpdateInput, CommissionLedgerUncheckedUpdateInput>
+  }
+
+  /**
+   * CommissionLedger delete
+   */
+  export type CommissionLedgerDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommissionLedger
+     */
+    select?: CommissionLedgerSelect<ExtArgs> | null
+    /**
+     * Filter which CommissionLedger to delete.
+     */
+    where: CommissionLedgerWhereUniqueInput
+  }
+
+  /**
+   * CommissionLedger deleteMany
+   */
+  export type CommissionLedgerDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CommissionLedgers to delete
+     */
+    where?: CommissionLedgerWhereInput
+  }
+
+  /**
+   * CommissionLedger without action
+   */
+  export type CommissionLedgerDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommissionLedger
+     */
+    select?: CommissionLedgerSelect<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ChatSession
+   */
+
+  export type AggregateChatSession = {
+    _count: ChatSessionCountAggregateOutputType | null
+    _min: ChatSessionMinAggregateOutputType | null
+    _max: ChatSessionMaxAggregateOutputType | null
+  }
+
+  export type ChatSessionMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    userPhone: string | null
+    channel: string | null
+    state: string | null
+    lastActive: Date | null
+  }
+
+  export type ChatSessionMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    userPhone: string | null
+    channel: string | null
+    state: string | null
+    lastActive: Date | null
+  }
+
+  export type ChatSessionCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    userPhone: number
+    channel: number
+    state: number
+    metadata: number
+    lastActive: number
+    _all: number
+  }
+
+
+  export type ChatSessionMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    userPhone?: true
+    channel?: true
+    state?: true
+    lastActive?: true
+  }
+
+  export type ChatSessionMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    userPhone?: true
+    channel?: true
+    state?: true
+    lastActive?: true
+  }
+
+  export type ChatSessionCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    userPhone?: true
+    channel?: true
+    state?: true
+    metadata?: true
+    lastActive?: true
+    _all?: true
+  }
+
+  export type ChatSessionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ChatSession to aggregate.
+     */
+    where?: ChatSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChatSessions to fetch.
+     */
+    orderBy?: ChatSessionOrderByWithRelationInput | ChatSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ChatSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChatSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChatSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ChatSessions
+    **/
+    _count?: true | ChatSessionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ChatSessionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ChatSessionMaxAggregateInputType
+  }
+
+  export type GetChatSessionAggregateType<T extends ChatSessionAggregateArgs> = {
+        [P in keyof T & keyof AggregateChatSession]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateChatSession[P]>
+      : GetScalarType<T[P], AggregateChatSession[P]>
+  }
+
+
+
+
+  export type ChatSessionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ChatSessionWhereInput
+    orderBy?: ChatSessionOrderByWithAggregationInput | ChatSessionOrderByWithAggregationInput[]
+    by: ChatSessionScalarFieldEnum[] | ChatSessionScalarFieldEnum
+    having?: ChatSessionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ChatSessionCountAggregateInputType | true
+    _min?: ChatSessionMinAggregateInputType
+    _max?: ChatSessionMaxAggregateInputType
+  }
+
+  export type ChatSessionGroupByOutputType = {
+    id: string
+    tenantId: string
+    userPhone: string
+    channel: string
+    state: string
+    metadata: JsonValue | null
+    lastActive: Date
+    _count: ChatSessionCountAggregateOutputType | null
+    _min: ChatSessionMinAggregateOutputType | null
+    _max: ChatSessionMaxAggregateOutputType | null
+  }
+
+  type GetChatSessionGroupByPayload<T extends ChatSessionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ChatSessionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ChatSessionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ChatSessionGroupByOutputType[P]>
+            : GetScalarType<T[P], ChatSessionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ChatSessionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    userPhone?: boolean
+    channel?: boolean
+    state?: boolean
+    metadata?: boolean
+    lastActive?: boolean
+  }, ExtArgs["result"]["chatSession"]>
+
+  export type ChatSessionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    userPhone?: boolean
+    channel?: boolean
+    state?: boolean
+    metadata?: boolean
+    lastActive?: boolean
+  }, ExtArgs["result"]["chatSession"]>
+
+  export type ChatSessionSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    userPhone?: boolean
+    channel?: boolean
+    state?: boolean
+    metadata?: boolean
+    lastActive?: boolean
+  }
+
+
+  export type $ChatSessionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ChatSession"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      userPhone: string
+      channel: string
+      state: string
+      metadata: Prisma.JsonValue | null
+      lastActive: Date
+    }, ExtArgs["result"]["chatSession"]>
+    composites: {}
+  }
+
+  type ChatSessionGetPayload<S extends boolean | null | undefined | ChatSessionDefaultArgs> = $Result.GetResult<Prisma.$ChatSessionPayload, S>
+
+  type ChatSessionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<ChatSessionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: ChatSessionCountAggregateInputType | true
+    }
+
+  export interface ChatSessionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ChatSession'], meta: { name: 'ChatSession' } }
+    /**
+     * Find zero or one ChatSession that matches the filter.
+     * @param {ChatSessionFindUniqueArgs} args - Arguments to find a ChatSession
+     * @example
+     * // Get one ChatSession
+     * const chatSession = await prisma.chatSession.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ChatSessionFindUniqueArgs>(args: SelectSubset<T, ChatSessionFindUniqueArgs<ExtArgs>>): Prisma__ChatSessionClient<$Result.GetResult<Prisma.$ChatSessionPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one ChatSession that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {ChatSessionFindUniqueOrThrowArgs} args - Arguments to find a ChatSession
+     * @example
+     * // Get one ChatSession
+     * const chatSession = await prisma.chatSession.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ChatSessionFindUniqueOrThrowArgs>(args: SelectSubset<T, ChatSessionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ChatSessionClient<$Result.GetResult<Prisma.$ChatSessionPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first ChatSession that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChatSessionFindFirstArgs} args - Arguments to find a ChatSession
+     * @example
+     * // Get one ChatSession
+     * const chatSession = await prisma.chatSession.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ChatSessionFindFirstArgs>(args?: SelectSubset<T, ChatSessionFindFirstArgs<ExtArgs>>): Prisma__ChatSessionClient<$Result.GetResult<Prisma.$ChatSessionPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first ChatSession that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChatSessionFindFirstOrThrowArgs} args - Arguments to find a ChatSession
+     * @example
+     * // Get one ChatSession
+     * const chatSession = await prisma.chatSession.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ChatSessionFindFirstOrThrowArgs>(args?: SelectSubset<T, ChatSessionFindFirstOrThrowArgs<ExtArgs>>): Prisma__ChatSessionClient<$Result.GetResult<Prisma.$ChatSessionPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more ChatSessions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChatSessionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ChatSessions
+     * const chatSessions = await prisma.chatSession.findMany()
+     * 
+     * // Get first 10 ChatSessions
+     * const chatSessions = await prisma.chatSession.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const chatSessionWithIdOnly = await prisma.chatSession.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ChatSessionFindManyArgs>(args?: SelectSubset<T, ChatSessionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChatSessionPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a ChatSession.
+     * @param {ChatSessionCreateArgs} args - Arguments to create a ChatSession.
+     * @example
+     * // Create one ChatSession
+     * const ChatSession = await prisma.chatSession.create({
+     *   data: {
+     *     // ... data to create a ChatSession
+     *   }
+     * })
+     * 
+     */
+    create<T extends ChatSessionCreateArgs>(args: SelectSubset<T, ChatSessionCreateArgs<ExtArgs>>): Prisma__ChatSessionClient<$Result.GetResult<Prisma.$ChatSessionPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many ChatSessions.
+     * @param {ChatSessionCreateManyArgs} args - Arguments to create many ChatSessions.
+     * @example
+     * // Create many ChatSessions
+     * const chatSession = await prisma.chatSession.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ChatSessionCreateManyArgs>(args?: SelectSubset<T, ChatSessionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ChatSessions and returns the data saved in the database.
+     * @param {ChatSessionCreateManyAndReturnArgs} args - Arguments to create many ChatSessions.
+     * @example
+     * // Create many ChatSessions
+     * const chatSession = await prisma.chatSession.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ChatSessions and only return the `id`
+     * const chatSessionWithIdOnly = await prisma.chatSession.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ChatSessionCreateManyAndReturnArgs>(args?: SelectSubset<T, ChatSessionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChatSessionPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a ChatSession.
+     * @param {ChatSessionDeleteArgs} args - Arguments to delete one ChatSession.
+     * @example
+     * // Delete one ChatSession
+     * const ChatSession = await prisma.chatSession.delete({
+     *   where: {
+     *     // ... filter to delete one ChatSession
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ChatSessionDeleteArgs>(args: SelectSubset<T, ChatSessionDeleteArgs<ExtArgs>>): Prisma__ChatSessionClient<$Result.GetResult<Prisma.$ChatSessionPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one ChatSession.
+     * @param {ChatSessionUpdateArgs} args - Arguments to update one ChatSession.
+     * @example
+     * // Update one ChatSession
+     * const chatSession = await prisma.chatSession.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ChatSessionUpdateArgs>(args: SelectSubset<T, ChatSessionUpdateArgs<ExtArgs>>): Prisma__ChatSessionClient<$Result.GetResult<Prisma.$ChatSessionPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more ChatSessions.
+     * @param {ChatSessionDeleteManyArgs} args - Arguments to filter ChatSessions to delete.
+     * @example
+     * // Delete a few ChatSessions
+     * const { count } = await prisma.chatSession.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ChatSessionDeleteManyArgs>(args?: SelectSubset<T, ChatSessionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ChatSessions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChatSessionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ChatSessions
+     * const chatSession = await prisma.chatSession.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ChatSessionUpdateManyArgs>(args: SelectSubset<T, ChatSessionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one ChatSession.
+     * @param {ChatSessionUpsertArgs} args - Arguments to update or create a ChatSession.
+     * @example
+     * // Update or create a ChatSession
+     * const chatSession = await prisma.chatSession.upsert({
+     *   create: {
+     *     // ... data to create a ChatSession
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ChatSession we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ChatSessionUpsertArgs>(args: SelectSubset<T, ChatSessionUpsertArgs<ExtArgs>>): Prisma__ChatSessionClient<$Result.GetResult<Prisma.$ChatSessionPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of ChatSessions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChatSessionCountArgs} args - Arguments to filter ChatSessions to count.
+     * @example
+     * // Count the number of ChatSessions
+     * const count = await prisma.chatSession.count({
+     *   where: {
+     *     // ... the filter for the ChatSessions we want to count
+     *   }
+     * })
+    **/
+    count<T extends ChatSessionCountArgs>(
+      args?: Subset<T, ChatSessionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ChatSessionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ChatSession.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChatSessionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ChatSessionAggregateArgs>(args: Subset<T, ChatSessionAggregateArgs>): Prisma.PrismaPromise<GetChatSessionAggregateType<T>>
+
+    /**
+     * Group by ChatSession.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChatSessionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ChatSessionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ChatSessionGroupByArgs['orderBy'] }
+        : { orderBy?: ChatSessionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ChatSessionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetChatSessionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ChatSession model
+   */
+  readonly fields: ChatSessionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ChatSession.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ChatSessionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ChatSession model
+   */ 
+  interface ChatSessionFieldRefs {
+    readonly id: FieldRef<"ChatSession", 'String'>
+    readonly tenantId: FieldRef<"ChatSession", 'String'>
+    readonly userPhone: FieldRef<"ChatSession", 'String'>
+    readonly channel: FieldRef<"ChatSession", 'String'>
+    readonly state: FieldRef<"ChatSession", 'String'>
+    readonly metadata: FieldRef<"ChatSession", 'Json'>
+    readonly lastActive: FieldRef<"ChatSession", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ChatSession findUnique
+   */
+  export type ChatSessionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChatSession
+     */
+    select?: ChatSessionSelect<ExtArgs> | null
+    /**
+     * Filter, which ChatSession to fetch.
+     */
+    where: ChatSessionWhereUniqueInput
+  }
+
+  /**
+   * ChatSession findUniqueOrThrow
+   */
+  export type ChatSessionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChatSession
+     */
+    select?: ChatSessionSelect<ExtArgs> | null
+    /**
+     * Filter, which ChatSession to fetch.
+     */
+    where: ChatSessionWhereUniqueInput
+  }
+
+  /**
+   * ChatSession findFirst
+   */
+  export type ChatSessionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChatSession
+     */
+    select?: ChatSessionSelect<ExtArgs> | null
+    /**
+     * Filter, which ChatSession to fetch.
+     */
+    where?: ChatSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChatSessions to fetch.
+     */
+    orderBy?: ChatSessionOrderByWithRelationInput | ChatSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ChatSessions.
+     */
+    cursor?: ChatSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChatSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChatSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ChatSessions.
+     */
+    distinct?: ChatSessionScalarFieldEnum | ChatSessionScalarFieldEnum[]
+  }
+
+  /**
+   * ChatSession findFirstOrThrow
+   */
+  export type ChatSessionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChatSession
+     */
+    select?: ChatSessionSelect<ExtArgs> | null
+    /**
+     * Filter, which ChatSession to fetch.
+     */
+    where?: ChatSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChatSessions to fetch.
+     */
+    orderBy?: ChatSessionOrderByWithRelationInput | ChatSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ChatSessions.
+     */
+    cursor?: ChatSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChatSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChatSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ChatSessions.
+     */
+    distinct?: ChatSessionScalarFieldEnum | ChatSessionScalarFieldEnum[]
+  }
+
+  /**
+   * ChatSession findMany
+   */
+  export type ChatSessionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChatSession
+     */
+    select?: ChatSessionSelect<ExtArgs> | null
+    /**
+     * Filter, which ChatSessions to fetch.
+     */
+    where?: ChatSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChatSessions to fetch.
+     */
+    orderBy?: ChatSessionOrderByWithRelationInput | ChatSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ChatSessions.
+     */
+    cursor?: ChatSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChatSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChatSessions.
+     */
+    skip?: number
+    distinct?: ChatSessionScalarFieldEnum | ChatSessionScalarFieldEnum[]
+  }
+
+  /**
+   * ChatSession create
+   */
+  export type ChatSessionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChatSession
+     */
+    select?: ChatSessionSelect<ExtArgs> | null
+    /**
+     * The data needed to create a ChatSession.
+     */
+    data: XOR<ChatSessionCreateInput, ChatSessionUncheckedCreateInput>
+  }
+
+  /**
+   * ChatSession createMany
+   */
+  export type ChatSessionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ChatSessions.
+     */
+    data: ChatSessionCreateManyInput | ChatSessionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ChatSession createManyAndReturn
+   */
+  export type ChatSessionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChatSession
+     */
+    select?: ChatSessionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many ChatSessions.
+     */
+    data: ChatSessionCreateManyInput | ChatSessionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ChatSession update
+   */
+  export type ChatSessionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChatSession
+     */
+    select?: ChatSessionSelect<ExtArgs> | null
+    /**
+     * The data needed to update a ChatSession.
+     */
+    data: XOR<ChatSessionUpdateInput, ChatSessionUncheckedUpdateInput>
+    /**
+     * Choose, which ChatSession to update.
+     */
+    where: ChatSessionWhereUniqueInput
+  }
+
+  /**
+   * ChatSession updateMany
+   */
+  export type ChatSessionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ChatSessions.
+     */
+    data: XOR<ChatSessionUpdateManyMutationInput, ChatSessionUncheckedUpdateManyInput>
+    /**
+     * Filter which ChatSessions to update
+     */
+    where?: ChatSessionWhereInput
+  }
+
+  /**
+   * ChatSession upsert
+   */
+  export type ChatSessionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChatSession
+     */
+    select?: ChatSessionSelect<ExtArgs> | null
+    /**
+     * The filter to search for the ChatSession to update in case it exists.
+     */
+    where: ChatSessionWhereUniqueInput
+    /**
+     * In case the ChatSession found by the `where` argument doesn't exist, create a new ChatSession with this data.
+     */
+    create: XOR<ChatSessionCreateInput, ChatSessionUncheckedCreateInput>
+    /**
+     * In case the ChatSession was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ChatSessionUpdateInput, ChatSessionUncheckedUpdateInput>
+  }
+
+  /**
+   * ChatSession delete
+   */
+  export type ChatSessionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChatSession
+     */
+    select?: ChatSessionSelect<ExtArgs> | null
+    /**
+     * Filter which ChatSession to delete.
+     */
+    where: ChatSessionWhereUniqueInput
+  }
+
+  /**
+   * ChatSession deleteMany
+   */
+  export type ChatSessionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ChatSessions to delete
+     */
+    where?: ChatSessionWhereInput
+  }
+
+  /**
+   * ChatSession without action
+   */
+  export type ChatSessionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChatSession
+     */
+    select?: ChatSessionSelect<ExtArgs> | null
   }
 
 
@@ -37477,6 +43097,7 @@ export namespace Prisma {
     paidAmount: number | null
     status: string | null
     notes: string | null
+    paymentMode: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -37492,6 +43113,7 @@ export namespace Prisma {
     paidAmount: number | null
     status: string | null
     notes: string | null
+    paymentMode: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -37508,6 +43130,7 @@ export namespace Prisma {
     status: number
     items: number
     notes: number
+    paymentMode: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -37535,6 +43158,7 @@ export namespace Prisma {
     paidAmount?: true
     status?: true
     notes?: true
+    paymentMode?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -37550,6 +43174,7 @@ export namespace Prisma {
     paidAmount?: true
     status?: true
     notes?: true
+    paymentMode?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -37566,6 +43191,7 @@ export namespace Prisma {
     status?: true
     items?: true
     notes?: true
+    paymentMode?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -37669,6 +43295,7 @@ export namespace Prisma {
     status: string
     items: JsonValue
     notes: string | null
+    paymentMode: string | null
     createdAt: Date
     updatedAt: Date
     _count: InvoiceCountAggregateOutputType | null
@@ -37704,6 +43331,7 @@ export namespace Prisma {
     status?: boolean
     items?: boolean
     notes?: boolean
+    paymentMode?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     payments?: boolean | Invoice$paymentsArgs<ExtArgs>
@@ -37723,6 +43351,7 @@ export namespace Prisma {
     status?: boolean
     items?: boolean
     notes?: boolean
+    paymentMode?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     patient?: boolean | PatientDefaultArgs<ExtArgs>
@@ -37740,6 +43369,7 @@ export namespace Prisma {
     status?: boolean
     items?: boolean
     notes?: boolean
+    paymentMode?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
@@ -37771,6 +43401,7 @@ export namespace Prisma {
       status: string
       items: Prisma.JsonValue
       notes: string | null
+      paymentMode: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["invoice"]>
@@ -38179,6 +43810,7 @@ export namespace Prisma {
     readonly status: FieldRef<"Invoice", 'String'>
     readonly items: FieldRef<"Invoice", 'Json'>
     readonly notes: FieldRef<"Invoice", 'String'>
+    readonly paymentMode: FieldRef<"Invoice", 'String'>
     readonly createdAt: FieldRef<"Invoice", 'DateTime'>
     readonly updatedAt: FieldRef<"Invoice", 'DateTime'>
   }
@@ -47072,8 +52704,18 @@ export namespace Prisma {
 
   export type AggregateReferral = {
     _count: ReferralCountAggregateOutputType | null
+    _avg: ReferralAvgAggregateOutputType | null
+    _sum: ReferralSumAggregateOutputType | null
     _min: ReferralMinAggregateOutputType | null
     _max: ReferralMaxAggregateOutputType | null
+  }
+
+  export type ReferralAvgAggregateOutputType = {
+    commissionAmount: number | null
+  }
+
+  export type ReferralSumAggregateOutputType = {
+    commissionAmount: number | null
   }
 
   export type ReferralMinAggregateOutputType = {
@@ -47081,6 +52723,7 @@ export namespace Prisma {
     tenantId: string | null
     patientId: string | null
     referringDoctorId: string | null
+    referringProviderId: string | null
     specialistId: string | null
     specialtyRequired: string | null
     reason: string | null
@@ -47090,6 +52733,9 @@ export namespace Prisma {
     appointmentDate: Date | null
     notes: string | null
     specialistNotes: string | null
+    commissionAmount: number | null
+    commissionStatus: string | null
+    commissionPaidDate: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -47099,6 +52745,7 @@ export namespace Prisma {
     tenantId: string | null
     patientId: string | null
     referringDoctorId: string | null
+    referringProviderId: string | null
     specialistId: string | null
     specialtyRequired: string | null
     reason: string | null
@@ -47108,6 +52755,9 @@ export namespace Prisma {
     appointmentDate: Date | null
     notes: string | null
     specialistNotes: string | null
+    commissionAmount: number | null
+    commissionStatus: string | null
+    commissionPaidDate: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -47117,6 +52767,7 @@ export namespace Prisma {
     tenantId: number
     patientId: number
     referringDoctorId: number
+    referringProviderId: number
     specialistId: number
     specialtyRequired: number
     reason: number
@@ -47127,17 +52778,29 @@ export namespace Prisma {
     notes: number
     specialistNotes: number
     attachments: number
+    commissionAmount: number
+    commissionStatus: number
+    commissionPaidDate: number
     createdAt: number
     updatedAt: number
     _all: number
   }
 
 
+  export type ReferralAvgAggregateInputType = {
+    commissionAmount?: true
+  }
+
+  export type ReferralSumAggregateInputType = {
+    commissionAmount?: true
+  }
+
   export type ReferralMinAggregateInputType = {
     id?: true
     tenantId?: true
     patientId?: true
     referringDoctorId?: true
+    referringProviderId?: true
     specialistId?: true
     specialtyRequired?: true
     reason?: true
@@ -47147,6 +52810,9 @@ export namespace Prisma {
     appointmentDate?: true
     notes?: true
     specialistNotes?: true
+    commissionAmount?: true
+    commissionStatus?: true
+    commissionPaidDate?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -47156,6 +52822,7 @@ export namespace Prisma {
     tenantId?: true
     patientId?: true
     referringDoctorId?: true
+    referringProviderId?: true
     specialistId?: true
     specialtyRequired?: true
     reason?: true
@@ -47165,6 +52832,9 @@ export namespace Prisma {
     appointmentDate?: true
     notes?: true
     specialistNotes?: true
+    commissionAmount?: true
+    commissionStatus?: true
+    commissionPaidDate?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -47174,6 +52844,7 @@ export namespace Prisma {
     tenantId?: true
     patientId?: true
     referringDoctorId?: true
+    referringProviderId?: true
     specialistId?: true
     specialtyRequired?: true
     reason?: true
@@ -47184,6 +52855,9 @@ export namespace Prisma {
     notes?: true
     specialistNotes?: true
     attachments?: true
+    commissionAmount?: true
+    commissionStatus?: true
+    commissionPaidDate?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -47227,6 +52901,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: ReferralAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ReferralSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: ReferralMinAggregateInputType
@@ -47257,6 +52943,8 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: ReferralCountAggregateInputType | true
+    _avg?: ReferralAvgAggregateInputType
+    _sum?: ReferralSumAggregateInputType
     _min?: ReferralMinAggregateInputType
     _max?: ReferralMaxAggregateInputType
   }
@@ -47265,7 +52953,8 @@ export namespace Prisma {
     id: string
     tenantId: string
     patientId: string
-    referringDoctorId: string
+    referringDoctorId: string | null
+    referringProviderId: string | null
     specialistId: string | null
     specialtyRequired: string
     reason: string
@@ -47276,9 +52965,14 @@ export namespace Prisma {
     notes: string | null
     specialistNotes: string | null
     attachments: string[]
+    commissionAmount: number | null
+    commissionStatus: string | null
+    commissionPaidDate: Date | null
     createdAt: Date
     updatedAt: Date
     _count: ReferralCountAggregateOutputType | null
+    _avg: ReferralAvgAggregateOutputType | null
+    _sum: ReferralSumAggregateOutputType | null
     _min: ReferralMinAggregateOutputType | null
     _max: ReferralMaxAggregateOutputType | null
   }
@@ -47302,6 +52996,7 @@ export namespace Prisma {
     tenantId?: boolean
     patientId?: boolean
     referringDoctorId?: boolean
+    referringProviderId?: boolean
     specialistId?: boolean
     specialtyRequired?: boolean
     reason?: boolean
@@ -47312,10 +53007,14 @@ export namespace Prisma {
     notes?: boolean
     specialistNotes?: boolean
     attachments?: boolean
+    commissionAmount?: boolean
+    commissionStatus?: boolean
+    commissionPaidDate?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     patient?: boolean | PatientDefaultArgs<ExtArgs>
-    referringDoctor?: boolean | UserDefaultArgs<ExtArgs>
+    referringDoctor?: boolean | Referral$referringDoctorArgs<ExtArgs>
+    referringProvider?: boolean | Referral$referringProviderArgs<ExtArgs>
     specialist?: boolean | Referral$specialistArgs<ExtArgs>
   }, ExtArgs["result"]["referral"]>
 
@@ -47324,6 +53023,7 @@ export namespace Prisma {
     tenantId?: boolean
     patientId?: boolean
     referringDoctorId?: boolean
+    referringProviderId?: boolean
     specialistId?: boolean
     specialtyRequired?: boolean
     reason?: boolean
@@ -47334,10 +53034,14 @@ export namespace Prisma {
     notes?: boolean
     specialistNotes?: boolean
     attachments?: boolean
+    commissionAmount?: boolean
+    commissionStatus?: boolean
+    commissionPaidDate?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     patient?: boolean | PatientDefaultArgs<ExtArgs>
-    referringDoctor?: boolean | UserDefaultArgs<ExtArgs>
+    referringDoctor?: boolean | Referral$referringDoctorArgs<ExtArgs>
+    referringProvider?: boolean | Referral$referringProviderArgs<ExtArgs>
     specialist?: boolean | Referral$specialistArgs<ExtArgs>
   }, ExtArgs["result"]["referral"]>
 
@@ -47346,6 +53050,7 @@ export namespace Prisma {
     tenantId?: boolean
     patientId?: boolean
     referringDoctorId?: boolean
+    referringProviderId?: boolean
     specialistId?: boolean
     specialtyRequired?: boolean
     reason?: boolean
@@ -47356,18 +53061,23 @@ export namespace Prisma {
     notes?: boolean
     specialistNotes?: boolean
     attachments?: boolean
+    commissionAmount?: boolean
+    commissionStatus?: boolean
+    commissionPaidDate?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
   export type ReferralInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     patient?: boolean | PatientDefaultArgs<ExtArgs>
-    referringDoctor?: boolean | UserDefaultArgs<ExtArgs>
+    referringDoctor?: boolean | Referral$referringDoctorArgs<ExtArgs>
+    referringProvider?: boolean | Referral$referringProviderArgs<ExtArgs>
     specialist?: boolean | Referral$specialistArgs<ExtArgs>
   }
   export type ReferralIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     patient?: boolean | PatientDefaultArgs<ExtArgs>
-    referringDoctor?: boolean | UserDefaultArgs<ExtArgs>
+    referringDoctor?: boolean | Referral$referringDoctorArgs<ExtArgs>
+    referringProvider?: boolean | Referral$referringProviderArgs<ExtArgs>
     specialist?: boolean | Referral$specialistArgs<ExtArgs>
   }
 
@@ -47375,14 +53085,16 @@ export namespace Prisma {
     name: "Referral"
     objects: {
       patient: Prisma.$PatientPayload<ExtArgs>
-      referringDoctor: Prisma.$UserPayload<ExtArgs>
+      referringDoctor: Prisma.$UserPayload<ExtArgs> | null
+      referringProvider: Prisma.$ReferringProviderPayload<ExtArgs> | null
       specialist: Prisma.$UserPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       tenantId: string
       patientId: string
-      referringDoctorId: string
+      referringDoctorId: string | null
+      referringProviderId: string | null
       specialistId: string | null
       specialtyRequired: string
       reason: string
@@ -47393,6 +53105,9 @@ export namespace Prisma {
       notes: string | null
       specialistNotes: string | null
       attachments: string[]
+      commissionAmount: number | null
+      commissionStatus: string | null
+      commissionPaidDate: Date | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["referral"]>
@@ -47760,7 +53475,8 @@ export namespace Prisma {
   export interface Prisma__ReferralClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     patient<T extends PatientDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PatientDefaultArgs<ExtArgs>>): Prisma__PatientClient<$Result.GetResult<Prisma.$PatientPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
-    referringDoctor<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    referringDoctor<T extends Referral$referringDoctorArgs<ExtArgs> = {}>(args?: Subset<T, Referral$referringDoctorArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    referringProvider<T extends Referral$referringProviderArgs<ExtArgs> = {}>(args?: Subset<T, Referral$referringProviderArgs<ExtArgs>>): Prisma__ReferringProviderClient<$Result.GetResult<Prisma.$ReferringProviderPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     specialist<T extends Referral$specialistArgs<ExtArgs> = {}>(args?: Subset<T, Referral$specialistArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -47795,6 +53511,7 @@ export namespace Prisma {
     readonly tenantId: FieldRef<"Referral", 'String'>
     readonly patientId: FieldRef<"Referral", 'String'>
     readonly referringDoctorId: FieldRef<"Referral", 'String'>
+    readonly referringProviderId: FieldRef<"Referral", 'String'>
     readonly specialistId: FieldRef<"Referral", 'String'>
     readonly specialtyRequired: FieldRef<"Referral", 'String'>
     readonly reason: FieldRef<"Referral", 'String'>
@@ -47805,6 +53522,9 @@ export namespace Prisma {
     readonly notes: FieldRef<"Referral", 'String'>
     readonly specialistNotes: FieldRef<"Referral", 'String'>
     readonly attachments: FieldRef<"Referral", 'String[]'>
+    readonly commissionAmount: FieldRef<"Referral", 'Float'>
+    readonly commissionStatus: FieldRef<"Referral", 'String'>
+    readonly commissionPaidDate: FieldRef<"Referral", 'DateTime'>
     readonly createdAt: FieldRef<"Referral", 'DateTime'>
     readonly updatedAt: FieldRef<"Referral", 'DateTime'>
   }
@@ -48122,6 +53842,36 @@ export namespace Prisma {
      * Filter which Referrals to delete
      */
     where?: ReferralWhereInput
+  }
+
+  /**
+   * Referral.referringDoctor
+   */
+  export type Referral$referringDoctorArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * Referral.referringProvider
+   */
+  export type Referral$referringProviderArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReferringProvider
+     */
+    select?: ReferringProviderSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReferringProviderInclude<ExtArgs> | null
+    where?: ReferringProviderWhereInput
   }
 
   /**
@@ -69630,6 +75380,9 @@ export namespace Prisma {
     workingHoursStart: 'workingHoursStart',
     workingHoursEnd: 'workingHoursEnd',
     appointmentDuration: 'appointmentDuration',
+    currency: 'currency',
+    dateFormat: 'dateFormat',
+    systemOfMeasurement: 'systemOfMeasurement',
     cachedLicenses: 'cachedLicenses',
     cachedIntegrations: 'cachedIntegrations',
     lastLicenseSync: 'lastLicenseSync',
@@ -70004,11 +75757,87 @@ export namespace Prisma {
     unit: 'unit',
     requiresFasting: 'requiresFasting',
     instructions: 'instructions',
+    durationMinutes: 'durationMinutes',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
 
   export type LabTestScalarFieldEnum = (typeof LabTestScalarFieldEnum)[keyof typeof LabTestScalarFieldEnum]
+
+
+  export const LabPackageScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    name: 'name',
+    description: 'description',
+    price: 'price',
+    durationMinutes: 'durationMinutes',
+    isActive: 'isActive',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type LabPackageScalarFieldEnum = (typeof LabPackageScalarFieldEnum)[keyof typeof LabPackageScalarFieldEnum]
+
+
+  export const ReferringProviderScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    name: 'name',
+    phone: 'phone',
+    email: 'email',
+    clinicName: 'clinicName',
+    address: 'address',
+    isActive: 'isActive',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ReferringProviderScalarFieldEnum = (typeof ReferringProviderScalarFieldEnum)[keyof typeof ReferringProviderScalarFieldEnum]
+
+
+  export const CommissionRuleScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    referringProviderId: 'referringProviderId',
+    testId: 'testId',
+    packageId: 'packageId',
+    type: 'type',
+    value: 'value',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type CommissionRuleScalarFieldEnum = (typeof CommissionRuleScalarFieldEnum)[keyof typeof CommissionRuleScalarFieldEnum]
+
+
+  export const CommissionLedgerScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    referringProviderId: 'referringProviderId',
+    invoiceId: 'invoiceId',
+    amount: 'amount',
+    status: 'status',
+    paidAt: 'paidAt',
+    notes: 'notes',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type CommissionLedgerScalarFieldEnum = (typeof CommissionLedgerScalarFieldEnum)[keyof typeof CommissionLedgerScalarFieldEnum]
+
+
+  export const ChatSessionScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    userPhone: 'userPhone',
+    channel: 'channel',
+    state: 'state',
+    metadata: 'metadata',
+    lastActive: 'lastActive'
+  };
+
+  export type ChatSessionScalarFieldEnum = (typeof ChatSessionScalarFieldEnum)[keyof typeof ChatSessionScalarFieldEnum]
 
 
   export const LabOrderScalarFieldEnum: {
@@ -70187,6 +76016,7 @@ export namespace Prisma {
     status: 'status',
     items: 'items',
     notes: 'notes',
+    paymentMode: 'paymentMode',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -70356,6 +76186,7 @@ export namespace Prisma {
     tenantId: 'tenantId',
     patientId: 'patientId',
     referringDoctorId: 'referringDoctorId',
+    referringProviderId: 'referringProviderId',
     specialistId: 'specialistId',
     specialtyRequired: 'specialtyRequired',
     reason: 'reason',
@@ -70366,6 +76197,9 @@ export namespace Prisma {
     notes: 'notes',
     specialistNotes: 'specialistNotes',
     attachments: 'attachments',
+    commissionAmount: 'commissionAmount',
+    commissionStatus: 'commissionStatus',
+    commissionPaidDate: 'commissionPaidDate',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -70869,6 +76703,9 @@ export namespace Prisma {
     workingHoursStart?: StringFilter<"TenantConfig"> | string
     workingHoursEnd?: StringFilter<"TenantConfig"> | string
     appointmentDuration?: IntFilter<"TenantConfig"> | number
+    currency?: StringFilter<"TenantConfig"> | string
+    dateFormat?: StringFilter<"TenantConfig"> | string
+    systemOfMeasurement?: StringFilter<"TenantConfig"> | string
     cachedLicenses?: JsonNullableFilter<"TenantConfig">
     cachedIntegrations?: JsonNullableFilter<"TenantConfig">
     lastLicenseSync?: DateTimeNullableFilter<"TenantConfig"> | Date | string | null
@@ -70889,6 +76726,9 @@ export namespace Prisma {
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
     appointmentDuration?: SortOrder
+    currency?: SortOrder
+    dateFormat?: SortOrder
+    systemOfMeasurement?: SortOrder
     cachedLicenses?: SortOrderInput | SortOrder
     cachedIntegrations?: SortOrderInput | SortOrder
     lastLicenseSync?: SortOrderInput | SortOrder
@@ -70912,6 +76752,9 @@ export namespace Prisma {
     workingHoursStart?: StringFilter<"TenantConfig"> | string
     workingHoursEnd?: StringFilter<"TenantConfig"> | string
     appointmentDuration?: IntFilter<"TenantConfig"> | number
+    currency?: StringFilter<"TenantConfig"> | string
+    dateFormat?: StringFilter<"TenantConfig"> | string
+    systemOfMeasurement?: StringFilter<"TenantConfig"> | string
     cachedLicenses?: JsonNullableFilter<"TenantConfig">
     cachedIntegrations?: JsonNullableFilter<"TenantConfig">
     lastLicenseSync?: DateTimeNullableFilter<"TenantConfig"> | Date | string | null
@@ -70932,6 +76775,9 @@ export namespace Prisma {
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
     appointmentDuration?: SortOrder
+    currency?: SortOrder
+    dateFormat?: SortOrder
+    systemOfMeasurement?: SortOrder
     cachedLicenses?: SortOrderInput | SortOrder
     cachedIntegrations?: SortOrderInput | SortOrder
     lastLicenseSync?: SortOrderInput | SortOrder
@@ -70960,6 +76806,9 @@ export namespace Prisma {
     workingHoursStart?: StringWithAggregatesFilter<"TenantConfig"> | string
     workingHoursEnd?: StringWithAggregatesFilter<"TenantConfig"> | string
     appointmentDuration?: IntWithAggregatesFilter<"TenantConfig"> | number
+    currency?: StringWithAggregatesFilter<"TenantConfig"> | string
+    dateFormat?: StringWithAggregatesFilter<"TenantConfig"> | string
+    systemOfMeasurement?: StringWithAggregatesFilter<"TenantConfig"> | string
     cachedLicenses?: JsonNullableWithAggregatesFilter<"TenantConfig">
     cachedIntegrations?: JsonNullableWithAggregatesFilter<"TenantConfig">
     lastLicenseSync?: DateTimeNullableWithAggregatesFilter<"TenantConfig"> | Date | string | null
@@ -72897,8 +78746,10 @@ export namespace Prisma {
     unit?: StringNullableFilter<"LabTest"> | string | null
     requiresFasting?: BoolFilter<"LabTest"> | boolean
     instructions?: StringNullableFilter<"LabTest"> | string | null
+    durationMinutes?: IntFilter<"LabTest"> | number
     createdAt?: DateTimeFilter<"LabTest"> | Date | string
     updatedAt?: DateTimeFilter<"LabTest"> | Date | string
+    packages?: LabPackageListRelationFilter
   }
 
   export type LabTestOrderByWithRelationInput = {
@@ -72915,8 +78766,10 @@ export namespace Prisma {
     unit?: SortOrderInput | SortOrder
     requiresFasting?: SortOrder
     instructions?: SortOrderInput | SortOrder
+    durationMinutes?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    packages?: LabPackageOrderByRelationAggregateInput
   }
 
   export type LabTestWhereUniqueInput = Prisma.AtLeast<{
@@ -72936,8 +78789,10 @@ export namespace Prisma {
     unit?: StringNullableFilter<"LabTest"> | string | null
     requiresFasting?: BoolFilter<"LabTest"> | boolean
     instructions?: StringNullableFilter<"LabTest"> | string | null
+    durationMinutes?: IntFilter<"LabTest"> | number
     createdAt?: DateTimeFilter<"LabTest"> | Date | string
     updatedAt?: DateTimeFilter<"LabTest"> | Date | string
+    packages?: LabPackageListRelationFilter
   }, "id" | "code">
 
   export type LabTestOrderByWithAggregationInput = {
@@ -72954,6 +78809,7 @@ export namespace Prisma {
     unit?: SortOrderInput | SortOrder
     requiresFasting?: SortOrder
     instructions?: SortOrderInput | SortOrder
+    durationMinutes?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: LabTestCountOrderByAggregateInput
@@ -72980,8 +78836,388 @@ export namespace Prisma {
     unit?: StringNullableWithAggregatesFilter<"LabTest"> | string | null
     requiresFasting?: BoolWithAggregatesFilter<"LabTest"> | boolean
     instructions?: StringNullableWithAggregatesFilter<"LabTest"> | string | null
+    durationMinutes?: IntWithAggregatesFilter<"LabTest"> | number
     createdAt?: DateTimeWithAggregatesFilter<"LabTest"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"LabTest"> | Date | string
+  }
+
+  export type LabPackageWhereInput = {
+    AND?: LabPackageWhereInput | LabPackageWhereInput[]
+    OR?: LabPackageWhereInput[]
+    NOT?: LabPackageWhereInput | LabPackageWhereInput[]
+    id?: StringFilter<"LabPackage"> | string
+    tenantId?: StringFilter<"LabPackage"> | string
+    name?: StringFilter<"LabPackage"> | string
+    description?: StringNullableFilter<"LabPackage"> | string | null
+    price?: FloatFilter<"LabPackage"> | number
+    durationMinutes?: IntNullableFilter<"LabPackage"> | number | null
+    isActive?: BoolFilter<"LabPackage"> | boolean
+    createdAt?: DateTimeFilter<"LabPackage"> | Date | string
+    updatedAt?: DateTimeFilter<"LabPackage"> | Date | string
+    tests?: LabTestListRelationFilter
+  }
+
+  export type LabPackageOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    description?: SortOrderInput | SortOrder
+    price?: SortOrder
+    durationMinutes?: SortOrderInput | SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    tests?: LabTestOrderByRelationAggregateInput
+  }
+
+  export type LabPackageWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: LabPackageWhereInput | LabPackageWhereInput[]
+    OR?: LabPackageWhereInput[]
+    NOT?: LabPackageWhereInput | LabPackageWhereInput[]
+    tenantId?: StringFilter<"LabPackage"> | string
+    name?: StringFilter<"LabPackage"> | string
+    description?: StringNullableFilter<"LabPackage"> | string | null
+    price?: FloatFilter<"LabPackage"> | number
+    durationMinutes?: IntNullableFilter<"LabPackage"> | number | null
+    isActive?: BoolFilter<"LabPackage"> | boolean
+    createdAt?: DateTimeFilter<"LabPackage"> | Date | string
+    updatedAt?: DateTimeFilter<"LabPackage"> | Date | string
+    tests?: LabTestListRelationFilter
+  }, "id">
+
+  export type LabPackageOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    description?: SortOrderInput | SortOrder
+    price?: SortOrder
+    durationMinutes?: SortOrderInput | SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: LabPackageCountOrderByAggregateInput
+    _avg?: LabPackageAvgOrderByAggregateInput
+    _max?: LabPackageMaxOrderByAggregateInput
+    _min?: LabPackageMinOrderByAggregateInput
+    _sum?: LabPackageSumOrderByAggregateInput
+  }
+
+  export type LabPackageScalarWhereWithAggregatesInput = {
+    AND?: LabPackageScalarWhereWithAggregatesInput | LabPackageScalarWhereWithAggregatesInput[]
+    OR?: LabPackageScalarWhereWithAggregatesInput[]
+    NOT?: LabPackageScalarWhereWithAggregatesInput | LabPackageScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"LabPackage"> | string
+    tenantId?: StringWithAggregatesFilter<"LabPackage"> | string
+    name?: StringWithAggregatesFilter<"LabPackage"> | string
+    description?: StringNullableWithAggregatesFilter<"LabPackage"> | string | null
+    price?: FloatWithAggregatesFilter<"LabPackage"> | number
+    durationMinutes?: IntNullableWithAggregatesFilter<"LabPackage"> | number | null
+    isActive?: BoolWithAggregatesFilter<"LabPackage"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"LabPackage"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"LabPackage"> | Date | string
+  }
+
+  export type ReferringProviderWhereInput = {
+    AND?: ReferringProviderWhereInput | ReferringProviderWhereInput[]
+    OR?: ReferringProviderWhereInput[]
+    NOT?: ReferringProviderWhereInput | ReferringProviderWhereInput[]
+    id?: StringFilter<"ReferringProvider"> | string
+    tenantId?: StringFilter<"ReferringProvider"> | string
+    name?: StringFilter<"ReferringProvider"> | string
+    phone?: StringNullableFilter<"ReferringProvider"> | string | null
+    email?: StringNullableFilter<"ReferringProvider"> | string | null
+    clinicName?: StringNullableFilter<"ReferringProvider"> | string | null
+    address?: StringNullableFilter<"ReferringProvider"> | string | null
+    isActive?: BoolFilter<"ReferringProvider"> | boolean
+    createdAt?: DateTimeFilter<"ReferringProvider"> | Date | string
+    updatedAt?: DateTimeFilter<"ReferringProvider"> | Date | string
+    commissionRules?: CommissionRuleListRelationFilter
+    referrals?: ReferralListRelationFilter
+  }
+
+  export type ReferringProviderOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    phone?: SortOrderInput | SortOrder
+    email?: SortOrderInput | SortOrder
+    clinicName?: SortOrderInput | SortOrder
+    address?: SortOrderInput | SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    commissionRules?: CommissionRuleOrderByRelationAggregateInput
+    referrals?: ReferralOrderByRelationAggregateInput
+  }
+
+  export type ReferringProviderWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ReferringProviderWhereInput | ReferringProviderWhereInput[]
+    OR?: ReferringProviderWhereInput[]
+    NOT?: ReferringProviderWhereInput | ReferringProviderWhereInput[]
+    tenantId?: StringFilter<"ReferringProvider"> | string
+    name?: StringFilter<"ReferringProvider"> | string
+    phone?: StringNullableFilter<"ReferringProvider"> | string | null
+    email?: StringNullableFilter<"ReferringProvider"> | string | null
+    clinicName?: StringNullableFilter<"ReferringProvider"> | string | null
+    address?: StringNullableFilter<"ReferringProvider"> | string | null
+    isActive?: BoolFilter<"ReferringProvider"> | boolean
+    createdAt?: DateTimeFilter<"ReferringProvider"> | Date | string
+    updatedAt?: DateTimeFilter<"ReferringProvider"> | Date | string
+    commissionRules?: CommissionRuleListRelationFilter
+    referrals?: ReferralListRelationFilter
+  }, "id">
+
+  export type ReferringProviderOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    phone?: SortOrderInput | SortOrder
+    email?: SortOrderInput | SortOrder
+    clinicName?: SortOrderInput | SortOrder
+    address?: SortOrderInput | SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ReferringProviderCountOrderByAggregateInput
+    _max?: ReferringProviderMaxOrderByAggregateInput
+    _min?: ReferringProviderMinOrderByAggregateInput
+  }
+
+  export type ReferringProviderScalarWhereWithAggregatesInput = {
+    AND?: ReferringProviderScalarWhereWithAggregatesInput | ReferringProviderScalarWhereWithAggregatesInput[]
+    OR?: ReferringProviderScalarWhereWithAggregatesInput[]
+    NOT?: ReferringProviderScalarWhereWithAggregatesInput | ReferringProviderScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ReferringProvider"> | string
+    tenantId?: StringWithAggregatesFilter<"ReferringProvider"> | string
+    name?: StringWithAggregatesFilter<"ReferringProvider"> | string
+    phone?: StringNullableWithAggregatesFilter<"ReferringProvider"> | string | null
+    email?: StringNullableWithAggregatesFilter<"ReferringProvider"> | string | null
+    clinicName?: StringNullableWithAggregatesFilter<"ReferringProvider"> | string | null
+    address?: StringNullableWithAggregatesFilter<"ReferringProvider"> | string | null
+    isActive?: BoolWithAggregatesFilter<"ReferringProvider"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"ReferringProvider"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ReferringProvider"> | Date | string
+  }
+
+  export type CommissionRuleWhereInput = {
+    AND?: CommissionRuleWhereInput | CommissionRuleWhereInput[]
+    OR?: CommissionRuleWhereInput[]
+    NOT?: CommissionRuleWhereInput | CommissionRuleWhereInput[]
+    id?: StringFilter<"CommissionRule"> | string
+    tenantId?: StringFilter<"CommissionRule"> | string
+    referringProviderId?: StringNullableFilter<"CommissionRule"> | string | null
+    testId?: StringNullableFilter<"CommissionRule"> | string | null
+    packageId?: StringNullableFilter<"CommissionRule"> | string | null
+    type?: StringFilter<"CommissionRule"> | string
+    value?: FloatFilter<"CommissionRule"> | number
+    createdAt?: DateTimeFilter<"CommissionRule"> | Date | string
+    updatedAt?: DateTimeFilter<"CommissionRule"> | Date | string
+    referringProvider?: XOR<ReferringProviderNullableRelationFilter, ReferringProviderWhereInput> | null
+  }
+
+  export type CommissionRuleOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    referringProviderId?: SortOrderInput | SortOrder
+    testId?: SortOrderInput | SortOrder
+    packageId?: SortOrderInput | SortOrder
+    type?: SortOrder
+    value?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    referringProvider?: ReferringProviderOrderByWithRelationInput
+  }
+
+  export type CommissionRuleWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: CommissionRuleWhereInput | CommissionRuleWhereInput[]
+    OR?: CommissionRuleWhereInput[]
+    NOT?: CommissionRuleWhereInput | CommissionRuleWhereInput[]
+    tenantId?: StringFilter<"CommissionRule"> | string
+    referringProviderId?: StringNullableFilter<"CommissionRule"> | string | null
+    testId?: StringNullableFilter<"CommissionRule"> | string | null
+    packageId?: StringNullableFilter<"CommissionRule"> | string | null
+    type?: StringFilter<"CommissionRule"> | string
+    value?: FloatFilter<"CommissionRule"> | number
+    createdAt?: DateTimeFilter<"CommissionRule"> | Date | string
+    updatedAt?: DateTimeFilter<"CommissionRule"> | Date | string
+    referringProvider?: XOR<ReferringProviderNullableRelationFilter, ReferringProviderWhereInput> | null
+  }, "id">
+
+  export type CommissionRuleOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    referringProviderId?: SortOrderInput | SortOrder
+    testId?: SortOrderInput | SortOrder
+    packageId?: SortOrderInput | SortOrder
+    type?: SortOrder
+    value?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: CommissionRuleCountOrderByAggregateInput
+    _avg?: CommissionRuleAvgOrderByAggregateInput
+    _max?: CommissionRuleMaxOrderByAggregateInput
+    _min?: CommissionRuleMinOrderByAggregateInput
+    _sum?: CommissionRuleSumOrderByAggregateInput
+  }
+
+  export type CommissionRuleScalarWhereWithAggregatesInput = {
+    AND?: CommissionRuleScalarWhereWithAggregatesInput | CommissionRuleScalarWhereWithAggregatesInput[]
+    OR?: CommissionRuleScalarWhereWithAggregatesInput[]
+    NOT?: CommissionRuleScalarWhereWithAggregatesInput | CommissionRuleScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CommissionRule"> | string
+    tenantId?: StringWithAggregatesFilter<"CommissionRule"> | string
+    referringProviderId?: StringNullableWithAggregatesFilter<"CommissionRule"> | string | null
+    testId?: StringNullableWithAggregatesFilter<"CommissionRule"> | string | null
+    packageId?: StringNullableWithAggregatesFilter<"CommissionRule"> | string | null
+    type?: StringWithAggregatesFilter<"CommissionRule"> | string
+    value?: FloatWithAggregatesFilter<"CommissionRule"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"CommissionRule"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"CommissionRule"> | Date | string
+  }
+
+  export type CommissionLedgerWhereInput = {
+    AND?: CommissionLedgerWhereInput | CommissionLedgerWhereInput[]
+    OR?: CommissionLedgerWhereInput[]
+    NOT?: CommissionLedgerWhereInput | CommissionLedgerWhereInput[]
+    id?: StringFilter<"CommissionLedger"> | string
+    tenantId?: StringFilter<"CommissionLedger"> | string
+    referringProviderId?: StringFilter<"CommissionLedger"> | string
+    invoiceId?: StringNullableFilter<"CommissionLedger"> | string | null
+    amount?: FloatFilter<"CommissionLedger"> | number
+    status?: StringFilter<"CommissionLedger"> | string
+    paidAt?: DateTimeNullableFilter<"CommissionLedger"> | Date | string | null
+    notes?: StringNullableFilter<"CommissionLedger"> | string | null
+    createdAt?: DateTimeFilter<"CommissionLedger"> | Date | string
+    updatedAt?: DateTimeFilter<"CommissionLedger"> | Date | string
+  }
+
+  export type CommissionLedgerOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    referringProviderId?: SortOrder
+    invoiceId?: SortOrderInput | SortOrder
+    amount?: SortOrder
+    status?: SortOrder
+    paidAt?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CommissionLedgerWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: CommissionLedgerWhereInput | CommissionLedgerWhereInput[]
+    OR?: CommissionLedgerWhereInput[]
+    NOT?: CommissionLedgerWhereInput | CommissionLedgerWhereInput[]
+    tenantId?: StringFilter<"CommissionLedger"> | string
+    referringProviderId?: StringFilter<"CommissionLedger"> | string
+    invoiceId?: StringNullableFilter<"CommissionLedger"> | string | null
+    amount?: FloatFilter<"CommissionLedger"> | number
+    status?: StringFilter<"CommissionLedger"> | string
+    paidAt?: DateTimeNullableFilter<"CommissionLedger"> | Date | string | null
+    notes?: StringNullableFilter<"CommissionLedger"> | string | null
+    createdAt?: DateTimeFilter<"CommissionLedger"> | Date | string
+    updatedAt?: DateTimeFilter<"CommissionLedger"> | Date | string
+  }, "id">
+
+  export type CommissionLedgerOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    referringProviderId?: SortOrder
+    invoiceId?: SortOrderInput | SortOrder
+    amount?: SortOrder
+    status?: SortOrder
+    paidAt?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: CommissionLedgerCountOrderByAggregateInput
+    _avg?: CommissionLedgerAvgOrderByAggregateInput
+    _max?: CommissionLedgerMaxOrderByAggregateInput
+    _min?: CommissionLedgerMinOrderByAggregateInput
+    _sum?: CommissionLedgerSumOrderByAggregateInput
+  }
+
+  export type CommissionLedgerScalarWhereWithAggregatesInput = {
+    AND?: CommissionLedgerScalarWhereWithAggregatesInput | CommissionLedgerScalarWhereWithAggregatesInput[]
+    OR?: CommissionLedgerScalarWhereWithAggregatesInput[]
+    NOT?: CommissionLedgerScalarWhereWithAggregatesInput | CommissionLedgerScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CommissionLedger"> | string
+    tenantId?: StringWithAggregatesFilter<"CommissionLedger"> | string
+    referringProviderId?: StringWithAggregatesFilter<"CommissionLedger"> | string
+    invoiceId?: StringNullableWithAggregatesFilter<"CommissionLedger"> | string | null
+    amount?: FloatWithAggregatesFilter<"CommissionLedger"> | number
+    status?: StringWithAggregatesFilter<"CommissionLedger"> | string
+    paidAt?: DateTimeNullableWithAggregatesFilter<"CommissionLedger"> | Date | string | null
+    notes?: StringNullableWithAggregatesFilter<"CommissionLedger"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"CommissionLedger"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"CommissionLedger"> | Date | string
+  }
+
+  export type ChatSessionWhereInput = {
+    AND?: ChatSessionWhereInput | ChatSessionWhereInput[]
+    OR?: ChatSessionWhereInput[]
+    NOT?: ChatSessionWhereInput | ChatSessionWhereInput[]
+    id?: StringFilter<"ChatSession"> | string
+    tenantId?: StringFilter<"ChatSession"> | string
+    userPhone?: StringFilter<"ChatSession"> | string
+    channel?: StringFilter<"ChatSession"> | string
+    state?: StringFilter<"ChatSession"> | string
+    metadata?: JsonNullableFilter<"ChatSession">
+    lastActive?: DateTimeFilter<"ChatSession"> | Date | string
+  }
+
+  export type ChatSessionOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    userPhone?: SortOrder
+    channel?: SortOrder
+    state?: SortOrder
+    metadata?: SortOrderInput | SortOrder
+    lastActive?: SortOrder
+  }
+
+  export type ChatSessionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenantId_userPhone_channel?: ChatSessionTenantIdUserPhoneChannelCompoundUniqueInput
+    AND?: ChatSessionWhereInput | ChatSessionWhereInput[]
+    OR?: ChatSessionWhereInput[]
+    NOT?: ChatSessionWhereInput | ChatSessionWhereInput[]
+    tenantId?: StringFilter<"ChatSession"> | string
+    userPhone?: StringFilter<"ChatSession"> | string
+    channel?: StringFilter<"ChatSession"> | string
+    state?: StringFilter<"ChatSession"> | string
+    metadata?: JsonNullableFilter<"ChatSession">
+    lastActive?: DateTimeFilter<"ChatSession"> | Date | string
+  }, "id" | "tenantId_userPhone_channel">
+
+  export type ChatSessionOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    userPhone?: SortOrder
+    channel?: SortOrder
+    state?: SortOrder
+    metadata?: SortOrderInput | SortOrder
+    lastActive?: SortOrder
+    _count?: ChatSessionCountOrderByAggregateInput
+    _max?: ChatSessionMaxOrderByAggregateInput
+    _min?: ChatSessionMinOrderByAggregateInput
+  }
+
+  export type ChatSessionScalarWhereWithAggregatesInput = {
+    AND?: ChatSessionScalarWhereWithAggregatesInput | ChatSessionScalarWhereWithAggregatesInput[]
+    OR?: ChatSessionScalarWhereWithAggregatesInput[]
+    NOT?: ChatSessionScalarWhereWithAggregatesInput | ChatSessionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ChatSession"> | string
+    tenantId?: StringWithAggregatesFilter<"ChatSession"> | string
+    userPhone?: StringWithAggregatesFilter<"ChatSession"> | string
+    channel?: StringWithAggregatesFilter<"ChatSession"> | string
+    state?: StringWithAggregatesFilter<"ChatSession"> | string
+    metadata?: JsonNullableWithAggregatesFilter<"ChatSession">
+    lastActive?: DateTimeWithAggregatesFilter<"ChatSession"> | Date | string
   }
 
   export type LabOrderWhereInput = {
@@ -73852,6 +80088,7 @@ export namespace Prisma {
     status?: StringFilter<"Invoice"> | string
     items?: JsonFilter<"Invoice">
     notes?: StringNullableFilter<"Invoice"> | string | null
+    paymentMode?: StringNullableFilter<"Invoice"> | string | null
     createdAt?: DateTimeFilter<"Invoice"> | Date | string
     updatedAt?: DateTimeFilter<"Invoice"> | Date | string
     payments?: PaymentListRelationFilter
@@ -73870,6 +80107,7 @@ export namespace Prisma {
     status?: SortOrder
     items?: SortOrder
     notes?: SortOrderInput | SortOrder
+    paymentMode?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     payments?: PaymentOrderByRelationAggregateInput
@@ -73891,6 +80129,7 @@ export namespace Prisma {
     status?: StringFilter<"Invoice"> | string
     items?: JsonFilter<"Invoice">
     notes?: StringNullableFilter<"Invoice"> | string | null
+    paymentMode?: StringNullableFilter<"Invoice"> | string | null
     createdAt?: DateTimeFilter<"Invoice"> | Date | string
     updatedAt?: DateTimeFilter<"Invoice"> | Date | string
     payments?: PaymentListRelationFilter
@@ -73909,6 +80148,7 @@ export namespace Prisma {
     status?: SortOrder
     items?: SortOrder
     notes?: SortOrderInput | SortOrder
+    paymentMode?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: InvoiceCountOrderByAggregateInput
@@ -73933,6 +80173,7 @@ export namespace Prisma {
     status?: StringWithAggregatesFilter<"Invoice"> | string
     items?: JsonWithAggregatesFilter<"Invoice">
     notes?: StringNullableWithAggregatesFilter<"Invoice"> | string | null
+    paymentMode?: StringNullableWithAggregatesFilter<"Invoice"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Invoice"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Invoice"> | Date | string
   }
@@ -74753,7 +80994,8 @@ export namespace Prisma {
     id?: StringFilter<"Referral"> | string
     tenantId?: StringFilter<"Referral"> | string
     patientId?: StringFilter<"Referral"> | string
-    referringDoctorId?: StringFilter<"Referral"> | string
+    referringDoctorId?: StringNullableFilter<"Referral"> | string | null
+    referringProviderId?: StringNullableFilter<"Referral"> | string | null
     specialistId?: StringNullableFilter<"Referral"> | string | null
     specialtyRequired?: StringFilter<"Referral"> | string
     reason?: StringFilter<"Referral"> | string
@@ -74764,10 +81006,14 @@ export namespace Prisma {
     notes?: StringNullableFilter<"Referral"> | string | null
     specialistNotes?: StringNullableFilter<"Referral"> | string | null
     attachments?: StringNullableListFilter<"Referral">
+    commissionAmount?: FloatNullableFilter<"Referral"> | number | null
+    commissionStatus?: StringNullableFilter<"Referral"> | string | null
+    commissionPaidDate?: DateTimeNullableFilter<"Referral"> | Date | string | null
     createdAt?: DateTimeFilter<"Referral"> | Date | string
     updatedAt?: DateTimeFilter<"Referral"> | Date | string
     patient?: XOR<PatientRelationFilter, PatientWhereInput>
-    referringDoctor?: XOR<UserRelationFilter, UserWhereInput>
+    referringDoctor?: XOR<UserNullableRelationFilter, UserWhereInput> | null
+    referringProvider?: XOR<ReferringProviderNullableRelationFilter, ReferringProviderWhereInput> | null
     specialist?: XOR<UserNullableRelationFilter, UserWhereInput> | null
   }
 
@@ -74775,7 +81021,8 @@ export namespace Prisma {
     id?: SortOrder
     tenantId?: SortOrder
     patientId?: SortOrder
-    referringDoctorId?: SortOrder
+    referringDoctorId?: SortOrderInput | SortOrder
+    referringProviderId?: SortOrderInput | SortOrder
     specialistId?: SortOrderInput | SortOrder
     specialtyRequired?: SortOrder
     reason?: SortOrder
@@ -74786,10 +81033,14 @@ export namespace Prisma {
     notes?: SortOrderInput | SortOrder
     specialistNotes?: SortOrderInput | SortOrder
     attachments?: SortOrder
+    commissionAmount?: SortOrderInput | SortOrder
+    commissionStatus?: SortOrderInput | SortOrder
+    commissionPaidDate?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     patient?: PatientOrderByWithRelationInput
     referringDoctor?: UserOrderByWithRelationInput
+    referringProvider?: ReferringProviderOrderByWithRelationInput
     specialist?: UserOrderByWithRelationInput
   }
 
@@ -74800,7 +81051,8 @@ export namespace Prisma {
     NOT?: ReferralWhereInput | ReferralWhereInput[]
     tenantId?: StringFilter<"Referral"> | string
     patientId?: StringFilter<"Referral"> | string
-    referringDoctorId?: StringFilter<"Referral"> | string
+    referringDoctorId?: StringNullableFilter<"Referral"> | string | null
+    referringProviderId?: StringNullableFilter<"Referral"> | string | null
     specialistId?: StringNullableFilter<"Referral"> | string | null
     specialtyRequired?: StringFilter<"Referral"> | string
     reason?: StringFilter<"Referral"> | string
@@ -74811,10 +81063,14 @@ export namespace Prisma {
     notes?: StringNullableFilter<"Referral"> | string | null
     specialistNotes?: StringNullableFilter<"Referral"> | string | null
     attachments?: StringNullableListFilter<"Referral">
+    commissionAmount?: FloatNullableFilter<"Referral"> | number | null
+    commissionStatus?: StringNullableFilter<"Referral"> | string | null
+    commissionPaidDate?: DateTimeNullableFilter<"Referral"> | Date | string | null
     createdAt?: DateTimeFilter<"Referral"> | Date | string
     updatedAt?: DateTimeFilter<"Referral"> | Date | string
     patient?: XOR<PatientRelationFilter, PatientWhereInput>
-    referringDoctor?: XOR<UserRelationFilter, UserWhereInput>
+    referringDoctor?: XOR<UserNullableRelationFilter, UserWhereInput> | null
+    referringProvider?: XOR<ReferringProviderNullableRelationFilter, ReferringProviderWhereInput> | null
     specialist?: XOR<UserNullableRelationFilter, UserWhereInput> | null
   }, "id">
 
@@ -74822,7 +81078,8 @@ export namespace Prisma {
     id?: SortOrder
     tenantId?: SortOrder
     patientId?: SortOrder
-    referringDoctorId?: SortOrder
+    referringDoctorId?: SortOrderInput | SortOrder
+    referringProviderId?: SortOrderInput | SortOrder
     specialistId?: SortOrderInput | SortOrder
     specialtyRequired?: SortOrder
     reason?: SortOrder
@@ -74833,11 +81090,16 @@ export namespace Prisma {
     notes?: SortOrderInput | SortOrder
     specialistNotes?: SortOrderInput | SortOrder
     attachments?: SortOrder
+    commissionAmount?: SortOrderInput | SortOrder
+    commissionStatus?: SortOrderInput | SortOrder
+    commissionPaidDate?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: ReferralCountOrderByAggregateInput
+    _avg?: ReferralAvgOrderByAggregateInput
     _max?: ReferralMaxOrderByAggregateInput
     _min?: ReferralMinOrderByAggregateInput
+    _sum?: ReferralSumOrderByAggregateInput
   }
 
   export type ReferralScalarWhereWithAggregatesInput = {
@@ -74847,7 +81109,8 @@ export namespace Prisma {
     id?: StringWithAggregatesFilter<"Referral"> | string
     tenantId?: StringWithAggregatesFilter<"Referral"> | string
     patientId?: StringWithAggregatesFilter<"Referral"> | string
-    referringDoctorId?: StringWithAggregatesFilter<"Referral"> | string
+    referringDoctorId?: StringNullableWithAggregatesFilter<"Referral"> | string | null
+    referringProviderId?: StringNullableWithAggregatesFilter<"Referral"> | string | null
     specialistId?: StringNullableWithAggregatesFilter<"Referral"> | string | null
     specialtyRequired?: StringWithAggregatesFilter<"Referral"> | string
     reason?: StringWithAggregatesFilter<"Referral"> | string
@@ -74858,6 +81121,9 @@ export namespace Prisma {
     notes?: StringNullableWithAggregatesFilter<"Referral"> | string | null
     specialistNotes?: StringNullableWithAggregatesFilter<"Referral"> | string | null
     attachments?: StringNullableListFilter<"Referral">
+    commissionAmount?: FloatNullableWithAggregatesFilter<"Referral"> | number | null
+    commissionStatus?: StringNullableWithAggregatesFilter<"Referral"> | string | null
+    commissionPaidDate?: DateTimeNullableWithAggregatesFilter<"Referral"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Referral"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Referral"> | Date | string
   }
@@ -76692,6 +82958,9 @@ export namespace Prisma {
     workingHoursStart?: string
     workingHoursEnd?: string
     appointmentDuration?: number
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: Date | string | null
@@ -76712,6 +82981,9 @@ export namespace Prisma {
     workingHoursStart?: string
     workingHoursEnd?: string
     appointmentDuration?: number
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: Date | string | null
@@ -76732,6 +83004,9 @@ export namespace Prisma {
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
     appointmentDuration?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -76752,6 +83027,9 @@ export namespace Prisma {
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
     appointmentDuration?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -76772,6 +83050,9 @@ export namespace Prisma {
     workingHoursStart?: string
     workingHoursEnd?: string
     appointmentDuration?: number
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: Date | string | null
@@ -76792,6 +83073,9 @@ export namespace Prisma {
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
     appointmentDuration?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -76812,6 +83096,9 @@ export namespace Prisma {
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
     appointmentDuration?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -79079,8 +85366,10 @@ export namespace Prisma {
     unit?: string | null
     requiresFasting?: boolean
     instructions?: string | null
+    durationMinutes?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    packages?: LabPackageCreateNestedManyWithoutTestsInput
   }
 
   export type LabTestUncheckedCreateInput = {
@@ -79097,8 +85386,10 @@ export namespace Prisma {
     unit?: string | null
     requiresFasting?: boolean
     instructions?: string | null
+    durationMinutes?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    packages?: LabPackageUncheckedCreateNestedManyWithoutTestsInput
   }
 
   export type LabTestUpdateInput = {
@@ -79115,8 +85406,10 @@ export namespace Prisma {
     unit?: NullableStringFieldUpdateOperationsInput | string | null
     requiresFasting?: BoolFieldUpdateOperationsInput | boolean
     instructions?: NullableStringFieldUpdateOperationsInput | string | null
+    durationMinutes?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    packages?: LabPackageUpdateManyWithoutTestsNestedInput
   }
 
   export type LabTestUncheckedUpdateInput = {
@@ -79133,8 +85426,10 @@ export namespace Prisma {
     unit?: NullableStringFieldUpdateOperationsInput | string | null
     requiresFasting?: BoolFieldUpdateOperationsInput | boolean
     instructions?: NullableStringFieldUpdateOperationsInput | string | null
+    durationMinutes?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    packages?: LabPackageUncheckedUpdateManyWithoutTestsNestedInput
   }
 
   export type LabTestCreateManyInput = {
@@ -79151,6 +85446,7 @@ export namespace Prisma {
     unit?: string | null
     requiresFasting?: boolean
     instructions?: string | null
+    durationMinutes?: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -79169,6 +85465,7 @@ export namespace Prisma {
     unit?: NullableStringFieldUpdateOperationsInput | string | null
     requiresFasting?: BoolFieldUpdateOperationsInput | boolean
     instructions?: NullableStringFieldUpdateOperationsInput | string | null
+    durationMinutes?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -79187,8 +85484,440 @@ export namespace Prisma {
     unit?: NullableStringFieldUpdateOperationsInput | string | null
     requiresFasting?: BoolFieldUpdateOperationsInput | boolean
     instructions?: NullableStringFieldUpdateOperationsInput | string | null
+    durationMinutes?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LabPackageCreateInput = {
+    id?: string
+    tenantId: string
+    name: string
+    description?: string | null
+    price: number
+    durationMinutes?: number | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tests?: LabTestCreateNestedManyWithoutPackagesInput
+  }
+
+  export type LabPackageUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    name: string
+    description?: string | null
+    price: number
+    durationMinutes?: number | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tests?: LabTestUncheckedCreateNestedManyWithoutPackagesInput
+  }
+
+  export type LabPackageUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    price?: FloatFieldUpdateOperationsInput | number
+    durationMinutes?: NullableIntFieldUpdateOperationsInput | number | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tests?: LabTestUpdateManyWithoutPackagesNestedInput
+  }
+
+  export type LabPackageUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    price?: FloatFieldUpdateOperationsInput | number
+    durationMinutes?: NullableIntFieldUpdateOperationsInput | number | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tests?: LabTestUncheckedUpdateManyWithoutPackagesNestedInput
+  }
+
+  export type LabPackageCreateManyInput = {
+    id?: string
+    tenantId: string
+    name: string
+    description?: string | null
+    price: number
+    durationMinutes?: number | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LabPackageUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    price?: FloatFieldUpdateOperationsInput | number
+    durationMinutes?: NullableIntFieldUpdateOperationsInput | number | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LabPackageUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    price?: FloatFieldUpdateOperationsInput | number
+    durationMinutes?: NullableIntFieldUpdateOperationsInput | number | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ReferringProviderCreateInput = {
+    id?: string
+    tenantId: string
+    name: string
+    phone?: string | null
+    email?: string | null
+    clinicName?: string | null
+    address?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    commissionRules?: CommissionRuleCreateNestedManyWithoutReferringProviderInput
+    referrals?: ReferralCreateNestedManyWithoutReferringProviderInput
+  }
+
+  export type ReferringProviderUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    name: string
+    phone?: string | null
+    email?: string | null
+    clinicName?: string | null
+    address?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    commissionRules?: CommissionRuleUncheckedCreateNestedManyWithoutReferringProviderInput
+    referrals?: ReferralUncheckedCreateNestedManyWithoutReferringProviderInput
+  }
+
+  export type ReferringProviderUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    clinicName?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    commissionRules?: CommissionRuleUpdateManyWithoutReferringProviderNestedInput
+    referrals?: ReferralUpdateManyWithoutReferringProviderNestedInput
+  }
+
+  export type ReferringProviderUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    clinicName?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    commissionRules?: CommissionRuleUncheckedUpdateManyWithoutReferringProviderNestedInput
+    referrals?: ReferralUncheckedUpdateManyWithoutReferringProviderNestedInput
+  }
+
+  export type ReferringProviderCreateManyInput = {
+    id?: string
+    tenantId: string
+    name: string
+    phone?: string | null
+    email?: string | null
+    clinicName?: string | null
+    address?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ReferringProviderUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    clinicName?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ReferringProviderUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    clinicName?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommissionRuleCreateInput = {
+    id?: string
+    tenantId: string
+    testId?: string | null
+    packageId?: string | null
+    type: string
+    value: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    referringProvider?: ReferringProviderCreateNestedOneWithoutCommissionRulesInput
+  }
+
+  export type CommissionRuleUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    referringProviderId?: string | null
+    testId?: string | null
+    packageId?: string | null
+    type: string
+    value: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CommissionRuleUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    testId?: NullableStringFieldUpdateOperationsInput | string | null
+    packageId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    value?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    referringProvider?: ReferringProviderUpdateOneWithoutCommissionRulesNestedInput
+  }
+
+  export type CommissionRuleUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    referringProviderId?: NullableStringFieldUpdateOperationsInput | string | null
+    testId?: NullableStringFieldUpdateOperationsInput | string | null
+    packageId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    value?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommissionRuleCreateManyInput = {
+    id?: string
+    tenantId: string
+    referringProviderId?: string | null
+    testId?: string | null
+    packageId?: string | null
+    type: string
+    value: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CommissionRuleUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    testId?: NullableStringFieldUpdateOperationsInput | string | null
+    packageId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    value?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommissionRuleUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    referringProviderId?: NullableStringFieldUpdateOperationsInput | string | null
+    testId?: NullableStringFieldUpdateOperationsInput | string | null
+    packageId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    value?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommissionLedgerCreateInput = {
+    id?: string
+    tenantId: string
+    referringProviderId: string
+    invoiceId?: string | null
+    amount: number
+    status: string
+    paidAt?: Date | string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CommissionLedgerUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    referringProviderId: string
+    invoiceId?: string | null
+    amount: number
+    status: string
+    paidAt?: Date | string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CommissionLedgerUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    referringProviderId?: StringFieldUpdateOperationsInput | string
+    invoiceId?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommissionLedgerUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    referringProviderId?: StringFieldUpdateOperationsInput | string
+    invoiceId?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommissionLedgerCreateManyInput = {
+    id?: string
+    tenantId: string
+    referringProviderId: string
+    invoiceId?: string | null
+    amount: number
+    status: string
+    paidAt?: Date | string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CommissionLedgerUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    referringProviderId?: StringFieldUpdateOperationsInput | string
+    invoiceId?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommissionLedgerUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    referringProviderId?: StringFieldUpdateOperationsInput | string
+    invoiceId?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: FloatFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChatSessionCreateInput = {
+    id?: string
+    tenantId: string
+    userPhone: string
+    channel: string
+    state: string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    lastActive?: Date | string
+  }
+
+  export type ChatSessionUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    userPhone: string
+    channel: string
+    state: string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    lastActive?: Date | string
+  }
+
+  export type ChatSessionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    userPhone?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChatSessionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    userPhone?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChatSessionCreateManyInput = {
+    id?: string
+    tenantId: string
+    userPhone: string
+    channel: string
+    state: string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    lastActive?: Date | string
+  }
+
+  export type ChatSessionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    userPhone?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChatSessionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    userPhone?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    lastActive?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LabOrderCreateInput = {
@@ -80190,6 +86919,7 @@ export namespace Prisma {
     status: string
     items: JsonNullValueInput | InputJsonValue
     notes?: string | null
+    paymentMode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     payments?: PaymentCreateNestedManyWithoutInvoiceInput
@@ -80208,6 +86938,7 @@ export namespace Prisma {
     status: string
     items: JsonNullValueInput | InputJsonValue
     notes?: string | null
+    paymentMode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     payments?: PaymentUncheckedCreateNestedManyWithoutInvoiceInput
@@ -80224,6 +86955,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     items?: JsonNullValueInput | InputJsonValue
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     payments?: PaymentUpdateManyWithoutInvoiceNestedInput
@@ -80242,6 +86974,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     items?: JsonNullValueInput | InputJsonValue
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     payments?: PaymentUncheckedUpdateManyWithoutInvoiceNestedInput
@@ -80259,6 +86992,7 @@ export namespace Prisma {
     status: string
     items: JsonNullValueInput | InputJsonValue
     notes?: string | null
+    paymentMode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -80274,6 +87008,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     items?: JsonNullValueInput | InputJsonValue
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -80290,6 +87025,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     items?: JsonNullValueInput | InputJsonValue
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -81248,10 +87984,14 @@ export namespace Prisma {
     notes?: string | null
     specialistNotes?: string | null
     attachments?: ReferralCreateattachmentsInput | string[]
+    commissionAmount?: number | null
+    commissionStatus?: string | null
+    commissionPaidDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     patient: PatientCreateNestedOneWithoutReferralsInput
-    referringDoctor: UserCreateNestedOneWithoutReferralsInput
+    referringDoctor?: UserCreateNestedOneWithoutReferralsInput
+    referringProvider?: ReferringProviderCreateNestedOneWithoutReferralsInput
     specialist?: UserCreateNestedOneWithoutSpecialistReferralsInput
   }
 
@@ -81259,7 +87999,8 @@ export namespace Prisma {
     id?: string
     tenantId: string
     patientId: string
-    referringDoctorId: string
+    referringDoctorId?: string | null
+    referringProviderId?: string | null
     specialistId?: string | null
     specialtyRequired: string
     reason: string
@@ -81270,6 +88011,9 @@ export namespace Prisma {
     notes?: string | null
     specialistNotes?: string | null
     attachments?: ReferralCreateattachmentsInput | string[]
+    commissionAmount?: number | null
+    commissionStatus?: string | null
+    commissionPaidDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -81286,10 +88030,14 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
     attachments?: ReferralUpdateattachmentsInput | string[]
+    commissionAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    commissionPaidDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     patient?: PatientUpdateOneRequiredWithoutReferralsNestedInput
-    referringDoctor?: UserUpdateOneRequiredWithoutReferralsNestedInput
+    referringDoctor?: UserUpdateOneWithoutReferralsNestedInput
+    referringProvider?: ReferringProviderUpdateOneWithoutReferralsNestedInput
     specialist?: UserUpdateOneWithoutSpecialistReferralsNestedInput
   }
 
@@ -81297,7 +88045,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     patientId?: StringFieldUpdateOperationsInput | string
-    referringDoctorId?: StringFieldUpdateOperationsInput | string
+    referringDoctorId?: NullableStringFieldUpdateOperationsInput | string | null
+    referringProviderId?: NullableStringFieldUpdateOperationsInput | string | null
     specialistId?: NullableStringFieldUpdateOperationsInput | string | null
     specialtyRequired?: StringFieldUpdateOperationsInput | string
     reason?: StringFieldUpdateOperationsInput | string
@@ -81308,6 +88057,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
     attachments?: ReferralUpdateattachmentsInput | string[]
+    commissionAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    commissionPaidDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -81316,7 +88068,8 @@ export namespace Prisma {
     id?: string
     tenantId: string
     patientId: string
-    referringDoctorId: string
+    referringDoctorId?: string | null
+    referringProviderId?: string | null
     specialistId?: string | null
     specialtyRequired: string
     reason: string
@@ -81327,6 +88080,9 @@ export namespace Prisma {
     notes?: string | null
     specialistNotes?: string | null
     attachments?: ReferralCreateattachmentsInput | string[]
+    commissionAmount?: number | null
+    commissionStatus?: string | null
+    commissionPaidDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -81343,6 +88099,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
     attachments?: ReferralUpdateattachmentsInput | string[]
+    commissionAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    commissionPaidDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -81351,7 +88110,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     patientId?: StringFieldUpdateOperationsInput | string
-    referringDoctorId?: StringFieldUpdateOperationsInput | string
+    referringDoctorId?: NullableStringFieldUpdateOperationsInput | string | null
+    referringProviderId?: NullableStringFieldUpdateOperationsInput | string | null
     specialistId?: NullableStringFieldUpdateOperationsInput | string | null
     specialtyRequired?: StringFieldUpdateOperationsInput | string
     reason?: StringFieldUpdateOperationsInput | string
@@ -81362,6 +88122,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
     attachments?: ReferralUpdateattachmentsInput | string[]
+    commissionAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    commissionPaidDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -83514,6 +90277,9 @@ export namespace Prisma {
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
     appointmentDuration?: SortOrder
+    currency?: SortOrder
+    dateFormat?: SortOrder
+    systemOfMeasurement?: SortOrder
     cachedLicenses?: SortOrder
     cachedIntegrations?: SortOrder
     lastLicenseSync?: SortOrder
@@ -83538,6 +90304,9 @@ export namespace Prisma {
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
     appointmentDuration?: SortOrder
+    currency?: SortOrder
+    dateFormat?: SortOrder
+    systemOfMeasurement?: SortOrder
     lastLicenseSync?: SortOrder
     lastIntegrationSync?: SortOrder
     createdAt?: SortOrder
@@ -83556,6 +90325,9 @@ export namespace Prisma {
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
     appointmentDuration?: SortOrder
+    currency?: SortOrder
+    dateFormat?: SortOrder
+    systemOfMeasurement?: SortOrder
     lastLicenseSync?: SortOrder
     lastIntegrationSync?: SortOrder
     createdAt?: SortOrder
@@ -85068,6 +91840,16 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
+  export type LabPackageListRelationFilter = {
+    every?: LabPackageWhereInput
+    some?: LabPackageWhereInput
+    none?: LabPackageWhereInput
+  }
+
+  export type LabPackageOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type LabTestCountOrderByAggregateInput = {
     id?: SortOrder
     tenantId?: SortOrder
@@ -85082,6 +91864,7 @@ export namespace Prisma {
     unit?: SortOrder
     requiresFasting?: SortOrder
     instructions?: SortOrder
+    durationMinutes?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -85089,6 +91872,7 @@ export namespace Prisma {
   export type LabTestAvgOrderByAggregateInput = {
     price?: SortOrder
     turnaround?: SortOrder
+    durationMinutes?: SortOrder
   }
 
   export type LabTestMaxOrderByAggregateInput = {
@@ -85105,6 +91889,7 @@ export namespace Prisma {
     unit?: SortOrder
     requiresFasting?: SortOrder
     instructions?: SortOrder
+    durationMinutes?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -85123,6 +91908,7 @@ export namespace Prisma {
     unit?: SortOrder
     requiresFasting?: SortOrder
     instructions?: SortOrder
+    durationMinutes?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -85130,6 +91916,269 @@ export namespace Prisma {
   export type LabTestSumOrderByAggregateInput = {
     price?: SortOrder
     turnaround?: SortOrder
+    durationMinutes?: SortOrder
+  }
+
+  export type IntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type LabTestListRelationFilter = {
+    every?: LabTestWhereInput
+    some?: LabTestWhereInput
+    none?: LabTestWhereInput
+  }
+
+  export type LabTestOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type LabPackageCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    price?: SortOrder
+    durationMinutes?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LabPackageAvgOrderByAggregateInput = {
+    price?: SortOrder
+    durationMinutes?: SortOrder
+  }
+
+  export type LabPackageMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    price?: SortOrder
+    durationMinutes?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LabPackageMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    price?: SortOrder
+    durationMinutes?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LabPackageSumOrderByAggregateInput = {
+    price?: SortOrder
+    durationMinutes?: SortOrder
+  }
+
+  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type CommissionRuleListRelationFilter = {
+    every?: CommissionRuleWhereInput
+    some?: CommissionRuleWhereInput
+    none?: CommissionRuleWhereInput
+  }
+
+  export type CommissionRuleOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ReferringProviderCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    phone?: SortOrder
+    email?: SortOrder
+    clinicName?: SortOrder
+    address?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ReferringProviderMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    phone?: SortOrder
+    email?: SortOrder
+    clinicName?: SortOrder
+    address?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ReferringProviderMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    phone?: SortOrder
+    email?: SortOrder
+    clinicName?: SortOrder
+    address?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ReferringProviderNullableRelationFilter = {
+    is?: ReferringProviderWhereInput | null
+    isNot?: ReferringProviderWhereInput | null
+  }
+
+  export type CommissionRuleCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    referringProviderId?: SortOrder
+    testId?: SortOrder
+    packageId?: SortOrder
+    type?: SortOrder
+    value?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CommissionRuleAvgOrderByAggregateInput = {
+    value?: SortOrder
+  }
+
+  export type CommissionRuleMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    referringProviderId?: SortOrder
+    testId?: SortOrder
+    packageId?: SortOrder
+    type?: SortOrder
+    value?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CommissionRuleMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    referringProviderId?: SortOrder
+    testId?: SortOrder
+    packageId?: SortOrder
+    type?: SortOrder
+    value?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CommissionRuleSumOrderByAggregateInput = {
+    value?: SortOrder
+  }
+
+  export type CommissionLedgerCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    referringProviderId?: SortOrder
+    invoiceId?: SortOrder
+    amount?: SortOrder
+    status?: SortOrder
+    paidAt?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CommissionLedgerAvgOrderByAggregateInput = {
+    amount?: SortOrder
+  }
+
+  export type CommissionLedgerMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    referringProviderId?: SortOrder
+    invoiceId?: SortOrder
+    amount?: SortOrder
+    status?: SortOrder
+    paidAt?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CommissionLedgerMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    referringProviderId?: SortOrder
+    invoiceId?: SortOrder
+    amount?: SortOrder
+    status?: SortOrder
+    paidAt?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CommissionLedgerSumOrderByAggregateInput = {
+    amount?: SortOrder
+  }
+
+  export type ChatSessionTenantIdUserPhoneChannelCompoundUniqueInput = {
+    tenantId: string
+    userPhone: string
+    channel: string
+  }
+
+  export type ChatSessionCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    userPhone?: SortOrder
+    channel?: SortOrder
+    state?: SortOrder
+    metadata?: SortOrder
+    lastActive?: SortOrder
+  }
+
+  export type ChatSessionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    userPhone?: SortOrder
+    channel?: SortOrder
+    state?: SortOrder
+    lastActive?: SortOrder
+  }
+
+  export type ChatSessionMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    userPhone?: SortOrder
+    channel?: SortOrder
+    state?: SortOrder
+    lastActive?: SortOrder
   }
 
   export type LabSampleListRelationFilter = {
@@ -85670,6 +92719,7 @@ export namespace Prisma {
     status?: SortOrder
     items?: SortOrder
     notes?: SortOrder
+    paymentMode?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -85690,6 +92740,7 @@ export namespace Prisma {
     paidAmount?: SortOrder
     status?: SortOrder
     notes?: SortOrder
+    paymentMode?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -85705,6 +92756,7 @@ export namespace Prisma {
     paidAmount?: SortOrder
     status?: SortOrder
     notes?: SortOrder
+    paymentMode?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -86224,6 +93276,7 @@ export namespace Prisma {
     tenantId?: SortOrder
     patientId?: SortOrder
     referringDoctorId?: SortOrder
+    referringProviderId?: SortOrder
     specialistId?: SortOrder
     specialtyRequired?: SortOrder
     reason?: SortOrder
@@ -86234,8 +93287,15 @@ export namespace Prisma {
     notes?: SortOrder
     specialistNotes?: SortOrder
     attachments?: SortOrder
+    commissionAmount?: SortOrder
+    commissionStatus?: SortOrder
+    commissionPaidDate?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type ReferralAvgOrderByAggregateInput = {
+    commissionAmount?: SortOrder
   }
 
   export type ReferralMaxOrderByAggregateInput = {
@@ -86243,6 +93303,7 @@ export namespace Prisma {
     tenantId?: SortOrder
     patientId?: SortOrder
     referringDoctorId?: SortOrder
+    referringProviderId?: SortOrder
     specialistId?: SortOrder
     specialtyRequired?: SortOrder
     reason?: SortOrder
@@ -86252,6 +93313,9 @@ export namespace Prisma {
     appointmentDate?: SortOrder
     notes?: SortOrder
     specialistNotes?: SortOrder
+    commissionAmount?: SortOrder
+    commissionStatus?: SortOrder
+    commissionPaidDate?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -86261,6 +93325,7 @@ export namespace Prisma {
     tenantId?: SortOrder
     patientId?: SortOrder
     referringDoctorId?: SortOrder
+    referringProviderId?: SortOrder
     specialistId?: SortOrder
     specialtyRequired?: SortOrder
     reason?: SortOrder
@@ -86270,8 +93335,15 @@ export namespace Prisma {
     appointmentDate?: SortOrder
     notes?: SortOrder
     specialistNotes?: SortOrder
+    commissionAmount?: SortOrder
+    commissionStatus?: SortOrder
+    commissionPaidDate?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type ReferralSumOrderByAggregateInput = {
+    commissionAmount?: SortOrder
   }
 
   export type MessageCountOrderByAggregateInput = {
@@ -86487,17 +93559,6 @@ export namespace Prisma {
     answer?: SortOrder
   }
 
-  export type IntNullableFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
-  }
-
   export type OperationTheaterNullableRelationFilter = {
     is?: OperationTheaterWhereInput | null
     isNot?: OperationTheaterWhereInput | null
@@ -86580,22 +93641,6 @@ export namespace Prisma {
   export type SurgerySumOrderByAggregateInput = {
     estimatedDuration?: SortOrder
     actualDuration?: SortOrder
-  }
-
-  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedIntNullableFilter<$PrismaModel>
-    _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
   export type OperationTheaterCountOrderByAggregateInput = {
@@ -89732,6 +96777,190 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutTreatmentPlansInput, UserUpdateWithoutTreatmentPlansInput>, UserUncheckedUpdateWithoutTreatmentPlansInput>
   }
 
+  export type LabPackageCreateNestedManyWithoutTestsInput = {
+    create?: XOR<LabPackageCreateWithoutTestsInput, LabPackageUncheckedCreateWithoutTestsInput> | LabPackageCreateWithoutTestsInput[] | LabPackageUncheckedCreateWithoutTestsInput[]
+    connectOrCreate?: LabPackageCreateOrConnectWithoutTestsInput | LabPackageCreateOrConnectWithoutTestsInput[]
+    connect?: LabPackageWhereUniqueInput | LabPackageWhereUniqueInput[]
+  }
+
+  export type LabPackageUncheckedCreateNestedManyWithoutTestsInput = {
+    create?: XOR<LabPackageCreateWithoutTestsInput, LabPackageUncheckedCreateWithoutTestsInput> | LabPackageCreateWithoutTestsInput[] | LabPackageUncheckedCreateWithoutTestsInput[]
+    connectOrCreate?: LabPackageCreateOrConnectWithoutTestsInput | LabPackageCreateOrConnectWithoutTestsInput[]
+    connect?: LabPackageWhereUniqueInput | LabPackageWhereUniqueInput[]
+  }
+
+  export type LabPackageUpdateManyWithoutTestsNestedInput = {
+    create?: XOR<LabPackageCreateWithoutTestsInput, LabPackageUncheckedCreateWithoutTestsInput> | LabPackageCreateWithoutTestsInput[] | LabPackageUncheckedCreateWithoutTestsInput[]
+    connectOrCreate?: LabPackageCreateOrConnectWithoutTestsInput | LabPackageCreateOrConnectWithoutTestsInput[]
+    upsert?: LabPackageUpsertWithWhereUniqueWithoutTestsInput | LabPackageUpsertWithWhereUniqueWithoutTestsInput[]
+    set?: LabPackageWhereUniqueInput | LabPackageWhereUniqueInput[]
+    disconnect?: LabPackageWhereUniqueInput | LabPackageWhereUniqueInput[]
+    delete?: LabPackageWhereUniqueInput | LabPackageWhereUniqueInput[]
+    connect?: LabPackageWhereUniqueInput | LabPackageWhereUniqueInput[]
+    update?: LabPackageUpdateWithWhereUniqueWithoutTestsInput | LabPackageUpdateWithWhereUniqueWithoutTestsInput[]
+    updateMany?: LabPackageUpdateManyWithWhereWithoutTestsInput | LabPackageUpdateManyWithWhereWithoutTestsInput[]
+    deleteMany?: LabPackageScalarWhereInput | LabPackageScalarWhereInput[]
+  }
+
+  export type LabPackageUncheckedUpdateManyWithoutTestsNestedInput = {
+    create?: XOR<LabPackageCreateWithoutTestsInput, LabPackageUncheckedCreateWithoutTestsInput> | LabPackageCreateWithoutTestsInput[] | LabPackageUncheckedCreateWithoutTestsInput[]
+    connectOrCreate?: LabPackageCreateOrConnectWithoutTestsInput | LabPackageCreateOrConnectWithoutTestsInput[]
+    upsert?: LabPackageUpsertWithWhereUniqueWithoutTestsInput | LabPackageUpsertWithWhereUniqueWithoutTestsInput[]
+    set?: LabPackageWhereUniqueInput | LabPackageWhereUniqueInput[]
+    disconnect?: LabPackageWhereUniqueInput | LabPackageWhereUniqueInput[]
+    delete?: LabPackageWhereUniqueInput | LabPackageWhereUniqueInput[]
+    connect?: LabPackageWhereUniqueInput | LabPackageWhereUniqueInput[]
+    update?: LabPackageUpdateWithWhereUniqueWithoutTestsInput | LabPackageUpdateWithWhereUniqueWithoutTestsInput[]
+    updateMany?: LabPackageUpdateManyWithWhereWithoutTestsInput | LabPackageUpdateManyWithWhereWithoutTestsInput[]
+    deleteMany?: LabPackageScalarWhereInput | LabPackageScalarWhereInput[]
+  }
+
+  export type LabTestCreateNestedManyWithoutPackagesInput = {
+    create?: XOR<LabTestCreateWithoutPackagesInput, LabTestUncheckedCreateWithoutPackagesInput> | LabTestCreateWithoutPackagesInput[] | LabTestUncheckedCreateWithoutPackagesInput[]
+    connectOrCreate?: LabTestCreateOrConnectWithoutPackagesInput | LabTestCreateOrConnectWithoutPackagesInput[]
+    connect?: LabTestWhereUniqueInput | LabTestWhereUniqueInput[]
+  }
+
+  export type LabTestUncheckedCreateNestedManyWithoutPackagesInput = {
+    create?: XOR<LabTestCreateWithoutPackagesInput, LabTestUncheckedCreateWithoutPackagesInput> | LabTestCreateWithoutPackagesInput[] | LabTestUncheckedCreateWithoutPackagesInput[]
+    connectOrCreate?: LabTestCreateOrConnectWithoutPackagesInput | LabTestCreateOrConnectWithoutPackagesInput[]
+    connect?: LabTestWhereUniqueInput | LabTestWhereUniqueInput[]
+  }
+
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type LabTestUpdateManyWithoutPackagesNestedInput = {
+    create?: XOR<LabTestCreateWithoutPackagesInput, LabTestUncheckedCreateWithoutPackagesInput> | LabTestCreateWithoutPackagesInput[] | LabTestUncheckedCreateWithoutPackagesInput[]
+    connectOrCreate?: LabTestCreateOrConnectWithoutPackagesInput | LabTestCreateOrConnectWithoutPackagesInput[]
+    upsert?: LabTestUpsertWithWhereUniqueWithoutPackagesInput | LabTestUpsertWithWhereUniqueWithoutPackagesInput[]
+    set?: LabTestWhereUniqueInput | LabTestWhereUniqueInput[]
+    disconnect?: LabTestWhereUniqueInput | LabTestWhereUniqueInput[]
+    delete?: LabTestWhereUniqueInput | LabTestWhereUniqueInput[]
+    connect?: LabTestWhereUniqueInput | LabTestWhereUniqueInput[]
+    update?: LabTestUpdateWithWhereUniqueWithoutPackagesInput | LabTestUpdateWithWhereUniqueWithoutPackagesInput[]
+    updateMany?: LabTestUpdateManyWithWhereWithoutPackagesInput | LabTestUpdateManyWithWhereWithoutPackagesInput[]
+    deleteMany?: LabTestScalarWhereInput | LabTestScalarWhereInput[]
+  }
+
+  export type LabTestUncheckedUpdateManyWithoutPackagesNestedInput = {
+    create?: XOR<LabTestCreateWithoutPackagesInput, LabTestUncheckedCreateWithoutPackagesInput> | LabTestCreateWithoutPackagesInput[] | LabTestUncheckedCreateWithoutPackagesInput[]
+    connectOrCreate?: LabTestCreateOrConnectWithoutPackagesInput | LabTestCreateOrConnectWithoutPackagesInput[]
+    upsert?: LabTestUpsertWithWhereUniqueWithoutPackagesInput | LabTestUpsertWithWhereUniqueWithoutPackagesInput[]
+    set?: LabTestWhereUniqueInput | LabTestWhereUniqueInput[]
+    disconnect?: LabTestWhereUniqueInput | LabTestWhereUniqueInput[]
+    delete?: LabTestWhereUniqueInput | LabTestWhereUniqueInput[]
+    connect?: LabTestWhereUniqueInput | LabTestWhereUniqueInput[]
+    update?: LabTestUpdateWithWhereUniqueWithoutPackagesInput | LabTestUpdateWithWhereUniqueWithoutPackagesInput[]
+    updateMany?: LabTestUpdateManyWithWhereWithoutPackagesInput | LabTestUpdateManyWithWhereWithoutPackagesInput[]
+    deleteMany?: LabTestScalarWhereInput | LabTestScalarWhereInput[]
+  }
+
+  export type CommissionRuleCreateNestedManyWithoutReferringProviderInput = {
+    create?: XOR<CommissionRuleCreateWithoutReferringProviderInput, CommissionRuleUncheckedCreateWithoutReferringProviderInput> | CommissionRuleCreateWithoutReferringProviderInput[] | CommissionRuleUncheckedCreateWithoutReferringProviderInput[]
+    connectOrCreate?: CommissionRuleCreateOrConnectWithoutReferringProviderInput | CommissionRuleCreateOrConnectWithoutReferringProviderInput[]
+    createMany?: CommissionRuleCreateManyReferringProviderInputEnvelope
+    connect?: CommissionRuleWhereUniqueInput | CommissionRuleWhereUniqueInput[]
+  }
+
+  export type ReferralCreateNestedManyWithoutReferringProviderInput = {
+    create?: XOR<ReferralCreateWithoutReferringProviderInput, ReferralUncheckedCreateWithoutReferringProviderInput> | ReferralCreateWithoutReferringProviderInput[] | ReferralUncheckedCreateWithoutReferringProviderInput[]
+    connectOrCreate?: ReferralCreateOrConnectWithoutReferringProviderInput | ReferralCreateOrConnectWithoutReferringProviderInput[]
+    createMany?: ReferralCreateManyReferringProviderInputEnvelope
+    connect?: ReferralWhereUniqueInput | ReferralWhereUniqueInput[]
+  }
+
+  export type CommissionRuleUncheckedCreateNestedManyWithoutReferringProviderInput = {
+    create?: XOR<CommissionRuleCreateWithoutReferringProviderInput, CommissionRuleUncheckedCreateWithoutReferringProviderInput> | CommissionRuleCreateWithoutReferringProviderInput[] | CommissionRuleUncheckedCreateWithoutReferringProviderInput[]
+    connectOrCreate?: CommissionRuleCreateOrConnectWithoutReferringProviderInput | CommissionRuleCreateOrConnectWithoutReferringProviderInput[]
+    createMany?: CommissionRuleCreateManyReferringProviderInputEnvelope
+    connect?: CommissionRuleWhereUniqueInput | CommissionRuleWhereUniqueInput[]
+  }
+
+  export type ReferralUncheckedCreateNestedManyWithoutReferringProviderInput = {
+    create?: XOR<ReferralCreateWithoutReferringProviderInput, ReferralUncheckedCreateWithoutReferringProviderInput> | ReferralCreateWithoutReferringProviderInput[] | ReferralUncheckedCreateWithoutReferringProviderInput[]
+    connectOrCreate?: ReferralCreateOrConnectWithoutReferringProviderInput | ReferralCreateOrConnectWithoutReferringProviderInput[]
+    createMany?: ReferralCreateManyReferringProviderInputEnvelope
+    connect?: ReferralWhereUniqueInput | ReferralWhereUniqueInput[]
+  }
+
+  export type CommissionRuleUpdateManyWithoutReferringProviderNestedInput = {
+    create?: XOR<CommissionRuleCreateWithoutReferringProviderInput, CommissionRuleUncheckedCreateWithoutReferringProviderInput> | CommissionRuleCreateWithoutReferringProviderInput[] | CommissionRuleUncheckedCreateWithoutReferringProviderInput[]
+    connectOrCreate?: CommissionRuleCreateOrConnectWithoutReferringProviderInput | CommissionRuleCreateOrConnectWithoutReferringProviderInput[]
+    upsert?: CommissionRuleUpsertWithWhereUniqueWithoutReferringProviderInput | CommissionRuleUpsertWithWhereUniqueWithoutReferringProviderInput[]
+    createMany?: CommissionRuleCreateManyReferringProviderInputEnvelope
+    set?: CommissionRuleWhereUniqueInput | CommissionRuleWhereUniqueInput[]
+    disconnect?: CommissionRuleWhereUniqueInput | CommissionRuleWhereUniqueInput[]
+    delete?: CommissionRuleWhereUniqueInput | CommissionRuleWhereUniqueInput[]
+    connect?: CommissionRuleWhereUniqueInput | CommissionRuleWhereUniqueInput[]
+    update?: CommissionRuleUpdateWithWhereUniqueWithoutReferringProviderInput | CommissionRuleUpdateWithWhereUniqueWithoutReferringProviderInput[]
+    updateMany?: CommissionRuleUpdateManyWithWhereWithoutReferringProviderInput | CommissionRuleUpdateManyWithWhereWithoutReferringProviderInput[]
+    deleteMany?: CommissionRuleScalarWhereInput | CommissionRuleScalarWhereInput[]
+  }
+
+  export type ReferralUpdateManyWithoutReferringProviderNestedInput = {
+    create?: XOR<ReferralCreateWithoutReferringProviderInput, ReferralUncheckedCreateWithoutReferringProviderInput> | ReferralCreateWithoutReferringProviderInput[] | ReferralUncheckedCreateWithoutReferringProviderInput[]
+    connectOrCreate?: ReferralCreateOrConnectWithoutReferringProviderInput | ReferralCreateOrConnectWithoutReferringProviderInput[]
+    upsert?: ReferralUpsertWithWhereUniqueWithoutReferringProviderInput | ReferralUpsertWithWhereUniqueWithoutReferringProviderInput[]
+    createMany?: ReferralCreateManyReferringProviderInputEnvelope
+    set?: ReferralWhereUniqueInput | ReferralWhereUniqueInput[]
+    disconnect?: ReferralWhereUniqueInput | ReferralWhereUniqueInput[]
+    delete?: ReferralWhereUniqueInput | ReferralWhereUniqueInput[]
+    connect?: ReferralWhereUniqueInput | ReferralWhereUniqueInput[]
+    update?: ReferralUpdateWithWhereUniqueWithoutReferringProviderInput | ReferralUpdateWithWhereUniqueWithoutReferringProviderInput[]
+    updateMany?: ReferralUpdateManyWithWhereWithoutReferringProviderInput | ReferralUpdateManyWithWhereWithoutReferringProviderInput[]
+    deleteMany?: ReferralScalarWhereInput | ReferralScalarWhereInput[]
+  }
+
+  export type CommissionRuleUncheckedUpdateManyWithoutReferringProviderNestedInput = {
+    create?: XOR<CommissionRuleCreateWithoutReferringProviderInput, CommissionRuleUncheckedCreateWithoutReferringProviderInput> | CommissionRuleCreateWithoutReferringProviderInput[] | CommissionRuleUncheckedCreateWithoutReferringProviderInput[]
+    connectOrCreate?: CommissionRuleCreateOrConnectWithoutReferringProviderInput | CommissionRuleCreateOrConnectWithoutReferringProviderInput[]
+    upsert?: CommissionRuleUpsertWithWhereUniqueWithoutReferringProviderInput | CommissionRuleUpsertWithWhereUniqueWithoutReferringProviderInput[]
+    createMany?: CommissionRuleCreateManyReferringProviderInputEnvelope
+    set?: CommissionRuleWhereUniqueInput | CommissionRuleWhereUniqueInput[]
+    disconnect?: CommissionRuleWhereUniqueInput | CommissionRuleWhereUniqueInput[]
+    delete?: CommissionRuleWhereUniqueInput | CommissionRuleWhereUniqueInput[]
+    connect?: CommissionRuleWhereUniqueInput | CommissionRuleWhereUniqueInput[]
+    update?: CommissionRuleUpdateWithWhereUniqueWithoutReferringProviderInput | CommissionRuleUpdateWithWhereUniqueWithoutReferringProviderInput[]
+    updateMany?: CommissionRuleUpdateManyWithWhereWithoutReferringProviderInput | CommissionRuleUpdateManyWithWhereWithoutReferringProviderInput[]
+    deleteMany?: CommissionRuleScalarWhereInput | CommissionRuleScalarWhereInput[]
+  }
+
+  export type ReferralUncheckedUpdateManyWithoutReferringProviderNestedInput = {
+    create?: XOR<ReferralCreateWithoutReferringProviderInput, ReferralUncheckedCreateWithoutReferringProviderInput> | ReferralCreateWithoutReferringProviderInput[] | ReferralUncheckedCreateWithoutReferringProviderInput[]
+    connectOrCreate?: ReferralCreateOrConnectWithoutReferringProviderInput | ReferralCreateOrConnectWithoutReferringProviderInput[]
+    upsert?: ReferralUpsertWithWhereUniqueWithoutReferringProviderInput | ReferralUpsertWithWhereUniqueWithoutReferringProviderInput[]
+    createMany?: ReferralCreateManyReferringProviderInputEnvelope
+    set?: ReferralWhereUniqueInput | ReferralWhereUniqueInput[]
+    disconnect?: ReferralWhereUniqueInput | ReferralWhereUniqueInput[]
+    delete?: ReferralWhereUniqueInput | ReferralWhereUniqueInput[]
+    connect?: ReferralWhereUniqueInput | ReferralWhereUniqueInput[]
+    update?: ReferralUpdateWithWhereUniqueWithoutReferringProviderInput | ReferralUpdateWithWhereUniqueWithoutReferringProviderInput[]
+    updateMany?: ReferralUpdateManyWithWhereWithoutReferringProviderInput | ReferralUpdateManyWithWhereWithoutReferringProviderInput[]
+    deleteMany?: ReferralScalarWhereInput | ReferralScalarWhereInput[]
+  }
+
+  export type ReferringProviderCreateNestedOneWithoutCommissionRulesInput = {
+    create?: XOR<ReferringProviderCreateWithoutCommissionRulesInput, ReferringProviderUncheckedCreateWithoutCommissionRulesInput>
+    connectOrCreate?: ReferringProviderCreateOrConnectWithoutCommissionRulesInput
+    connect?: ReferringProviderWhereUniqueInput
+  }
+
+  export type ReferringProviderUpdateOneWithoutCommissionRulesNestedInput = {
+    create?: XOR<ReferringProviderCreateWithoutCommissionRulesInput, ReferringProviderUncheckedCreateWithoutCommissionRulesInput>
+    connectOrCreate?: ReferringProviderCreateOrConnectWithoutCommissionRulesInput
+    upsert?: ReferringProviderUpsertWithoutCommissionRulesInput
+    disconnect?: ReferringProviderWhereInput | boolean
+    delete?: ReferringProviderWhereInput | boolean
+    connect?: ReferringProviderWhereUniqueInput
+    update?: XOR<XOR<ReferringProviderUpdateToOneWithWhereWithoutCommissionRulesInput, ReferringProviderUpdateWithoutCommissionRulesInput>, ReferringProviderUncheckedUpdateWithoutCommissionRulesInput>
+  }
+
   export type PatientCreateNestedOneWithoutLabOrdersInput = {
     create?: XOR<PatientCreateWithoutLabOrdersInput, PatientUncheckedCreateWithoutLabOrdersInput>
     connectOrCreate?: PatientCreateOrConnectWithoutLabOrdersInput
@@ -90551,6 +97780,12 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
+  export type ReferringProviderCreateNestedOneWithoutReferralsInput = {
+    create?: XOR<ReferringProviderCreateWithoutReferralsInput, ReferringProviderUncheckedCreateWithoutReferralsInput>
+    connectOrCreate?: ReferringProviderCreateOrConnectWithoutReferralsInput
+    connect?: ReferringProviderWhereUniqueInput
+  }
+
   export type UserCreateNestedOneWithoutSpecialistReferralsInput = {
     create?: XOR<UserCreateWithoutSpecialistReferralsInput, UserUncheckedCreateWithoutSpecialistReferralsInput>
     connectOrCreate?: UserCreateOrConnectWithoutSpecialistReferralsInput
@@ -90570,12 +97805,24 @@ export namespace Prisma {
     update?: XOR<XOR<PatientUpdateToOneWithWhereWithoutReferralsInput, PatientUpdateWithoutReferralsInput>, PatientUncheckedUpdateWithoutReferralsInput>
   }
 
-  export type UserUpdateOneRequiredWithoutReferralsNestedInput = {
+  export type UserUpdateOneWithoutReferralsNestedInput = {
     create?: XOR<UserCreateWithoutReferralsInput, UserUncheckedCreateWithoutReferralsInput>
     connectOrCreate?: UserCreateOrConnectWithoutReferralsInput
     upsert?: UserUpsertWithoutReferralsInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutReferralsInput, UserUpdateWithoutReferralsInput>, UserUncheckedUpdateWithoutReferralsInput>
+  }
+
+  export type ReferringProviderUpdateOneWithoutReferralsNestedInput = {
+    create?: XOR<ReferringProviderCreateWithoutReferralsInput, ReferringProviderUncheckedCreateWithoutReferralsInput>
+    connectOrCreate?: ReferringProviderCreateOrConnectWithoutReferralsInput
+    upsert?: ReferringProviderUpsertWithoutReferralsInput
+    disconnect?: ReferringProviderWhereInput | boolean
+    delete?: ReferringProviderWhereInput | boolean
+    connect?: ReferringProviderWhereUniqueInput
+    update?: XOR<XOR<ReferringProviderUpdateToOneWithWhereWithoutReferralsInput, ReferringProviderUpdateWithoutReferralsInput>, ReferringProviderUncheckedUpdateWithoutReferralsInput>
   }
 
   export type UserUpdateOneWithoutSpecialistReferralsNestedInput = {
@@ -90879,14 +98126,6 @@ export namespace Prisma {
     connectOrCreate?: SurgeryTeamMemberCreateOrConnectWithoutSurgeryInput | SurgeryTeamMemberCreateOrConnectWithoutSurgeryInput[]
     createMany?: SurgeryTeamMemberCreateManySurgeryInputEnvelope
     connect?: SurgeryTeamMemberWhereUniqueInput | SurgeryTeamMemberWhereUniqueInput[]
-  }
-
-  export type NullableIntFieldUpdateOperationsInput = {
-    set?: number | null
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
   }
 
   export type PatientUpdateOneRequiredWithoutSurgeriesNestedInput = {
@@ -91416,6 +98655,22 @@ export namespace Prisma {
     _min?: NestedFloatFilter<$PrismaModel>
     _max?: NestedFloatFilter<$PrismaModel>
   }
+
+  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
   export type NestedJsonFilter<$PrismaModel = never> = 
     | PatchUndefined<
         Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
@@ -91437,22 +98692,6 @@ export namespace Prisma {
     gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-  }
-
-  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedIntNullableFilter<$PrismaModel>
-    _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
   export type PatientCreateWithoutUserInput = {
@@ -91916,9 +99155,13 @@ export namespace Prisma {
     notes?: string | null
     specialistNotes?: string | null
     attachments?: ReferralCreateattachmentsInput | string[]
+    commissionAmount?: number | null
+    commissionStatus?: string | null
+    commissionPaidDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     patient: PatientCreateNestedOneWithoutReferralsInput
+    referringProvider?: ReferringProviderCreateNestedOneWithoutReferralsInput
     specialist?: UserCreateNestedOneWithoutSpecialistReferralsInput
   }
 
@@ -91926,6 +99169,7 @@ export namespace Prisma {
     id?: string
     tenantId: string
     patientId: string
+    referringProviderId?: string | null
     specialistId?: string | null
     specialtyRequired: string
     reason: string
@@ -91936,6 +99180,9 @@ export namespace Prisma {
     notes?: string | null
     specialistNotes?: string | null
     attachments?: ReferralCreateattachmentsInput | string[]
+    commissionAmount?: number | null
+    commissionStatus?: string | null
+    commissionPaidDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -91962,17 +99209,22 @@ export namespace Prisma {
     notes?: string | null
     specialistNotes?: string | null
     attachments?: ReferralCreateattachmentsInput | string[]
+    commissionAmount?: number | null
+    commissionStatus?: string | null
+    commissionPaidDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     patient: PatientCreateNestedOneWithoutReferralsInput
-    referringDoctor: UserCreateNestedOneWithoutReferralsInput
+    referringDoctor?: UserCreateNestedOneWithoutReferralsInput
+    referringProvider?: ReferringProviderCreateNestedOneWithoutReferralsInput
   }
 
   export type ReferralUncheckedCreateWithoutSpecialistInput = {
     id?: string
     tenantId: string
     patientId: string
-    referringDoctorId: string
+    referringDoctorId?: string | null
+    referringProviderId?: string | null
     specialtyRequired: string
     reason: string
     urgency: string
@@ -91982,6 +99234,9 @@ export namespace Prisma {
     notes?: string | null
     specialistNotes?: string | null
     attachments?: ReferralCreateattachmentsInput | string[]
+    commissionAmount?: number | null
+    commissionStatus?: string | null
+    commissionPaidDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -92623,7 +99878,8 @@ export namespace Prisma {
     id?: StringFilter<"Referral"> | string
     tenantId?: StringFilter<"Referral"> | string
     patientId?: StringFilter<"Referral"> | string
-    referringDoctorId?: StringFilter<"Referral"> | string
+    referringDoctorId?: StringNullableFilter<"Referral"> | string | null
+    referringProviderId?: StringNullableFilter<"Referral"> | string | null
     specialistId?: StringNullableFilter<"Referral"> | string | null
     specialtyRequired?: StringFilter<"Referral"> | string
     reason?: StringFilter<"Referral"> | string
@@ -92634,6 +99890,9 @@ export namespace Prisma {
     notes?: StringNullableFilter<"Referral"> | string | null
     specialistNotes?: StringNullableFilter<"Referral"> | string | null
     attachments?: StringNullableListFilter<"Referral">
+    commissionAmount?: FloatNullableFilter<"Referral"> | number | null
+    commissionStatus?: StringNullableFilter<"Referral"> | string | null
+    commissionPaidDate?: DateTimeNullableFilter<"Referral"> | Date | string | null
     createdAt?: DateTimeFilter<"Referral"> | Date | string
     updatedAt?: DateTimeFilter<"Referral"> | Date | string
   }
@@ -93597,6 +100856,7 @@ export namespace Prisma {
     status: string
     items: JsonNullValueInput | InputJsonValue
     notes?: string | null
+    paymentMode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     payments?: PaymentCreateNestedManyWithoutInvoiceInput
@@ -93613,6 +100873,7 @@ export namespace Prisma {
     status: string
     items: JsonNullValueInput | InputJsonValue
     notes?: string | null
+    paymentMode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     payments?: PaymentUncheckedCreateNestedManyWithoutInvoiceInput
@@ -93724,16 +100985,21 @@ export namespace Prisma {
     notes?: string | null
     specialistNotes?: string | null
     attachments?: ReferralCreateattachmentsInput | string[]
+    commissionAmount?: number | null
+    commissionStatus?: string | null
+    commissionPaidDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    referringDoctor: UserCreateNestedOneWithoutReferralsInput
+    referringDoctor?: UserCreateNestedOneWithoutReferralsInput
+    referringProvider?: ReferringProviderCreateNestedOneWithoutReferralsInput
     specialist?: UserCreateNestedOneWithoutSpecialistReferralsInput
   }
 
   export type ReferralUncheckedCreateWithoutPatientInput = {
     id?: string
     tenantId: string
-    referringDoctorId: string
+    referringDoctorId?: string | null
+    referringProviderId?: string | null
     specialistId?: string | null
     specialtyRequired: string
     reason: string
@@ -93744,6 +101010,9 @@ export namespace Prisma {
     notes?: string | null
     specialistNotes?: string | null
     attachments?: ReferralCreateattachmentsInput | string[]
+    commissionAmount?: number | null
+    commissionStatus?: string | null
+    commissionPaidDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -94754,6 +102023,7 @@ export namespace Prisma {
     status?: StringFilter<"Invoice"> | string
     items?: JsonFilter<"Invoice">
     notes?: StringNullableFilter<"Invoice"> | string | null
+    paymentMode?: StringNullableFilter<"Invoice"> | string | null
     createdAt?: DateTimeFilter<"Invoice"> | Date | string
     updatedAt?: DateTimeFilter<"Invoice"> | Date | string
   }
@@ -99147,6 +106417,352 @@ export namespace Prisma {
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
   }
 
+  export type LabPackageCreateWithoutTestsInput = {
+    id?: string
+    tenantId: string
+    name: string
+    description?: string | null
+    price: number
+    durationMinutes?: number | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LabPackageUncheckedCreateWithoutTestsInput = {
+    id?: string
+    tenantId: string
+    name: string
+    description?: string | null
+    price: number
+    durationMinutes?: number | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LabPackageCreateOrConnectWithoutTestsInput = {
+    where: LabPackageWhereUniqueInput
+    create: XOR<LabPackageCreateWithoutTestsInput, LabPackageUncheckedCreateWithoutTestsInput>
+  }
+
+  export type LabPackageUpsertWithWhereUniqueWithoutTestsInput = {
+    where: LabPackageWhereUniqueInput
+    update: XOR<LabPackageUpdateWithoutTestsInput, LabPackageUncheckedUpdateWithoutTestsInput>
+    create: XOR<LabPackageCreateWithoutTestsInput, LabPackageUncheckedCreateWithoutTestsInput>
+  }
+
+  export type LabPackageUpdateWithWhereUniqueWithoutTestsInput = {
+    where: LabPackageWhereUniqueInput
+    data: XOR<LabPackageUpdateWithoutTestsInput, LabPackageUncheckedUpdateWithoutTestsInput>
+  }
+
+  export type LabPackageUpdateManyWithWhereWithoutTestsInput = {
+    where: LabPackageScalarWhereInput
+    data: XOR<LabPackageUpdateManyMutationInput, LabPackageUncheckedUpdateManyWithoutTestsInput>
+  }
+
+  export type LabPackageScalarWhereInput = {
+    AND?: LabPackageScalarWhereInput | LabPackageScalarWhereInput[]
+    OR?: LabPackageScalarWhereInput[]
+    NOT?: LabPackageScalarWhereInput | LabPackageScalarWhereInput[]
+    id?: StringFilter<"LabPackage"> | string
+    tenantId?: StringFilter<"LabPackage"> | string
+    name?: StringFilter<"LabPackage"> | string
+    description?: StringNullableFilter<"LabPackage"> | string | null
+    price?: FloatFilter<"LabPackage"> | number
+    durationMinutes?: IntNullableFilter<"LabPackage"> | number | null
+    isActive?: BoolFilter<"LabPackage"> | boolean
+    createdAt?: DateTimeFilter<"LabPackage"> | Date | string
+    updatedAt?: DateTimeFilter<"LabPackage"> | Date | string
+  }
+
+  export type LabTestCreateWithoutPackagesInput = {
+    id?: string
+    tenantId: string
+    code: string
+    name: string
+    category: string
+    description: string
+    price: number
+    turnaround: number
+    sampleType?: string | null
+    normalRange?: string | null
+    unit?: string | null
+    requiresFasting?: boolean
+    instructions?: string | null
+    durationMinutes?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LabTestUncheckedCreateWithoutPackagesInput = {
+    id?: string
+    tenantId: string
+    code: string
+    name: string
+    category: string
+    description: string
+    price: number
+    turnaround: number
+    sampleType?: string | null
+    normalRange?: string | null
+    unit?: string | null
+    requiresFasting?: boolean
+    instructions?: string | null
+    durationMinutes?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type LabTestCreateOrConnectWithoutPackagesInput = {
+    where: LabTestWhereUniqueInput
+    create: XOR<LabTestCreateWithoutPackagesInput, LabTestUncheckedCreateWithoutPackagesInput>
+  }
+
+  export type LabTestUpsertWithWhereUniqueWithoutPackagesInput = {
+    where: LabTestWhereUniqueInput
+    update: XOR<LabTestUpdateWithoutPackagesInput, LabTestUncheckedUpdateWithoutPackagesInput>
+    create: XOR<LabTestCreateWithoutPackagesInput, LabTestUncheckedCreateWithoutPackagesInput>
+  }
+
+  export type LabTestUpdateWithWhereUniqueWithoutPackagesInput = {
+    where: LabTestWhereUniqueInput
+    data: XOR<LabTestUpdateWithoutPackagesInput, LabTestUncheckedUpdateWithoutPackagesInput>
+  }
+
+  export type LabTestUpdateManyWithWhereWithoutPackagesInput = {
+    where: LabTestScalarWhereInput
+    data: XOR<LabTestUpdateManyMutationInput, LabTestUncheckedUpdateManyWithoutPackagesInput>
+  }
+
+  export type LabTestScalarWhereInput = {
+    AND?: LabTestScalarWhereInput | LabTestScalarWhereInput[]
+    OR?: LabTestScalarWhereInput[]
+    NOT?: LabTestScalarWhereInput | LabTestScalarWhereInput[]
+    id?: StringFilter<"LabTest"> | string
+    tenantId?: StringFilter<"LabTest"> | string
+    code?: StringFilter<"LabTest"> | string
+    name?: StringFilter<"LabTest"> | string
+    category?: StringFilter<"LabTest"> | string
+    description?: StringFilter<"LabTest"> | string
+    price?: FloatFilter<"LabTest"> | number
+    turnaround?: IntFilter<"LabTest"> | number
+    sampleType?: StringNullableFilter<"LabTest"> | string | null
+    normalRange?: StringNullableFilter<"LabTest"> | string | null
+    unit?: StringNullableFilter<"LabTest"> | string | null
+    requiresFasting?: BoolFilter<"LabTest"> | boolean
+    instructions?: StringNullableFilter<"LabTest"> | string | null
+    durationMinutes?: IntFilter<"LabTest"> | number
+    createdAt?: DateTimeFilter<"LabTest"> | Date | string
+    updatedAt?: DateTimeFilter<"LabTest"> | Date | string
+  }
+
+  export type CommissionRuleCreateWithoutReferringProviderInput = {
+    id?: string
+    tenantId: string
+    testId?: string | null
+    packageId?: string | null
+    type: string
+    value: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CommissionRuleUncheckedCreateWithoutReferringProviderInput = {
+    id?: string
+    tenantId: string
+    testId?: string | null
+    packageId?: string | null
+    type: string
+    value: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CommissionRuleCreateOrConnectWithoutReferringProviderInput = {
+    where: CommissionRuleWhereUniqueInput
+    create: XOR<CommissionRuleCreateWithoutReferringProviderInput, CommissionRuleUncheckedCreateWithoutReferringProviderInput>
+  }
+
+  export type CommissionRuleCreateManyReferringProviderInputEnvelope = {
+    data: CommissionRuleCreateManyReferringProviderInput | CommissionRuleCreateManyReferringProviderInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ReferralCreateWithoutReferringProviderInput = {
+    id?: string
+    tenantId: string
+    specialtyRequired: string
+    reason: string
+    urgency: string
+    status: string
+    referralDate: Date | string
+    appointmentDate?: Date | string | null
+    notes?: string | null
+    specialistNotes?: string | null
+    attachments?: ReferralCreateattachmentsInput | string[]
+    commissionAmount?: number | null
+    commissionStatus?: string | null
+    commissionPaidDate?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    patient: PatientCreateNestedOneWithoutReferralsInput
+    referringDoctor?: UserCreateNestedOneWithoutReferralsInput
+    specialist?: UserCreateNestedOneWithoutSpecialistReferralsInput
+  }
+
+  export type ReferralUncheckedCreateWithoutReferringProviderInput = {
+    id?: string
+    tenantId: string
+    patientId: string
+    referringDoctorId?: string | null
+    specialistId?: string | null
+    specialtyRequired: string
+    reason: string
+    urgency: string
+    status: string
+    referralDate: Date | string
+    appointmentDate?: Date | string | null
+    notes?: string | null
+    specialistNotes?: string | null
+    attachments?: ReferralCreateattachmentsInput | string[]
+    commissionAmount?: number | null
+    commissionStatus?: string | null
+    commissionPaidDate?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ReferralCreateOrConnectWithoutReferringProviderInput = {
+    where: ReferralWhereUniqueInput
+    create: XOR<ReferralCreateWithoutReferringProviderInput, ReferralUncheckedCreateWithoutReferringProviderInput>
+  }
+
+  export type ReferralCreateManyReferringProviderInputEnvelope = {
+    data: ReferralCreateManyReferringProviderInput | ReferralCreateManyReferringProviderInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CommissionRuleUpsertWithWhereUniqueWithoutReferringProviderInput = {
+    where: CommissionRuleWhereUniqueInput
+    update: XOR<CommissionRuleUpdateWithoutReferringProviderInput, CommissionRuleUncheckedUpdateWithoutReferringProviderInput>
+    create: XOR<CommissionRuleCreateWithoutReferringProviderInput, CommissionRuleUncheckedCreateWithoutReferringProviderInput>
+  }
+
+  export type CommissionRuleUpdateWithWhereUniqueWithoutReferringProviderInput = {
+    where: CommissionRuleWhereUniqueInput
+    data: XOR<CommissionRuleUpdateWithoutReferringProviderInput, CommissionRuleUncheckedUpdateWithoutReferringProviderInput>
+  }
+
+  export type CommissionRuleUpdateManyWithWhereWithoutReferringProviderInput = {
+    where: CommissionRuleScalarWhereInput
+    data: XOR<CommissionRuleUpdateManyMutationInput, CommissionRuleUncheckedUpdateManyWithoutReferringProviderInput>
+  }
+
+  export type CommissionRuleScalarWhereInput = {
+    AND?: CommissionRuleScalarWhereInput | CommissionRuleScalarWhereInput[]
+    OR?: CommissionRuleScalarWhereInput[]
+    NOT?: CommissionRuleScalarWhereInput | CommissionRuleScalarWhereInput[]
+    id?: StringFilter<"CommissionRule"> | string
+    tenantId?: StringFilter<"CommissionRule"> | string
+    referringProviderId?: StringNullableFilter<"CommissionRule"> | string | null
+    testId?: StringNullableFilter<"CommissionRule"> | string | null
+    packageId?: StringNullableFilter<"CommissionRule"> | string | null
+    type?: StringFilter<"CommissionRule"> | string
+    value?: FloatFilter<"CommissionRule"> | number
+    createdAt?: DateTimeFilter<"CommissionRule"> | Date | string
+    updatedAt?: DateTimeFilter<"CommissionRule"> | Date | string
+  }
+
+  export type ReferralUpsertWithWhereUniqueWithoutReferringProviderInput = {
+    where: ReferralWhereUniqueInput
+    update: XOR<ReferralUpdateWithoutReferringProviderInput, ReferralUncheckedUpdateWithoutReferringProviderInput>
+    create: XOR<ReferralCreateWithoutReferringProviderInput, ReferralUncheckedCreateWithoutReferringProviderInput>
+  }
+
+  export type ReferralUpdateWithWhereUniqueWithoutReferringProviderInput = {
+    where: ReferralWhereUniqueInput
+    data: XOR<ReferralUpdateWithoutReferringProviderInput, ReferralUncheckedUpdateWithoutReferringProviderInput>
+  }
+
+  export type ReferralUpdateManyWithWhereWithoutReferringProviderInput = {
+    where: ReferralScalarWhereInput
+    data: XOR<ReferralUpdateManyMutationInput, ReferralUncheckedUpdateManyWithoutReferringProviderInput>
+  }
+
+  export type ReferringProviderCreateWithoutCommissionRulesInput = {
+    id?: string
+    tenantId: string
+    name: string
+    phone?: string | null
+    email?: string | null
+    clinicName?: string | null
+    address?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    referrals?: ReferralCreateNestedManyWithoutReferringProviderInput
+  }
+
+  export type ReferringProviderUncheckedCreateWithoutCommissionRulesInput = {
+    id?: string
+    tenantId: string
+    name: string
+    phone?: string | null
+    email?: string | null
+    clinicName?: string | null
+    address?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    referrals?: ReferralUncheckedCreateNestedManyWithoutReferringProviderInput
+  }
+
+  export type ReferringProviderCreateOrConnectWithoutCommissionRulesInput = {
+    where: ReferringProviderWhereUniqueInput
+    create: XOR<ReferringProviderCreateWithoutCommissionRulesInput, ReferringProviderUncheckedCreateWithoutCommissionRulesInput>
+  }
+
+  export type ReferringProviderUpsertWithoutCommissionRulesInput = {
+    update: XOR<ReferringProviderUpdateWithoutCommissionRulesInput, ReferringProviderUncheckedUpdateWithoutCommissionRulesInput>
+    create: XOR<ReferringProviderCreateWithoutCommissionRulesInput, ReferringProviderUncheckedCreateWithoutCommissionRulesInput>
+    where?: ReferringProviderWhereInput
+  }
+
+  export type ReferringProviderUpdateToOneWithWhereWithoutCommissionRulesInput = {
+    where?: ReferringProviderWhereInput
+    data: XOR<ReferringProviderUpdateWithoutCommissionRulesInput, ReferringProviderUncheckedUpdateWithoutCommissionRulesInput>
+  }
+
+  export type ReferringProviderUpdateWithoutCommissionRulesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    clinicName?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    referrals?: ReferralUpdateManyWithoutReferringProviderNestedInput
+  }
+
+  export type ReferringProviderUncheckedUpdateWithoutCommissionRulesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    clinicName?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    referrals?: ReferralUncheckedUpdateManyWithoutReferringProviderNestedInput
+  }
+
   export type PatientCreateWithoutLabOrdersInput = {
     id?: string
     tenantId: string
@@ -101900,6 +109516,7 @@ export namespace Prisma {
     status: string
     items: JsonNullValueInput | InputJsonValue
     notes?: string | null
+    paymentMode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     patient: PatientCreateNestedOneWithoutInvoicesInput
@@ -101917,6 +109534,7 @@ export namespace Prisma {
     status: string
     items: JsonNullValueInput | InputJsonValue
     notes?: string | null
+    paymentMode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -102087,6 +109705,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     items?: JsonNullValueInput | InputJsonValue
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     patient?: PatientUpdateOneRequiredWithoutInvoicesNestedInput
@@ -102104,6 +109723,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     items?: JsonNullValueInput | InputJsonValue
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -103813,6 +111433,39 @@ export namespace Prisma {
     create: XOR<UserCreateWithoutReferralsInput, UserUncheckedCreateWithoutReferralsInput>
   }
 
+  export type ReferringProviderCreateWithoutReferralsInput = {
+    id?: string
+    tenantId: string
+    name: string
+    phone?: string | null
+    email?: string | null
+    clinicName?: string | null
+    address?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    commissionRules?: CommissionRuleCreateNestedManyWithoutReferringProviderInput
+  }
+
+  export type ReferringProviderUncheckedCreateWithoutReferralsInput = {
+    id?: string
+    tenantId: string
+    name: string
+    phone?: string | null
+    email?: string | null
+    clinicName?: string | null
+    address?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    commissionRules?: CommissionRuleUncheckedCreateNestedManyWithoutReferringProviderInput
+  }
+
+  export type ReferringProviderCreateOrConnectWithoutReferralsInput = {
+    where: ReferringProviderWhereUniqueInput
+    create: XOR<ReferringProviderCreateWithoutReferralsInput, ReferringProviderUncheckedCreateWithoutReferralsInput>
+  }
+
   export type UserCreateWithoutSpecialistReferralsInput = {
     id?: string
     tenantId: string
@@ -104078,6 +111731,45 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
+  }
+
+  export type ReferringProviderUpsertWithoutReferralsInput = {
+    update: XOR<ReferringProviderUpdateWithoutReferralsInput, ReferringProviderUncheckedUpdateWithoutReferralsInput>
+    create: XOR<ReferringProviderCreateWithoutReferralsInput, ReferringProviderUncheckedCreateWithoutReferralsInput>
+    where?: ReferringProviderWhereInput
+  }
+
+  export type ReferringProviderUpdateToOneWithWhereWithoutReferralsInput = {
+    where?: ReferringProviderWhereInput
+    data: XOR<ReferringProviderUpdateWithoutReferralsInput, ReferringProviderUncheckedUpdateWithoutReferralsInput>
+  }
+
+  export type ReferringProviderUpdateWithoutReferralsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    clinicName?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    commissionRules?: CommissionRuleUpdateManyWithoutReferringProviderNestedInput
+  }
+
+  export type ReferringProviderUncheckedUpdateWithoutReferralsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    clinicName?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    commissionRules?: CommissionRuleUncheckedUpdateManyWithoutReferringProviderNestedInput
   }
 
   export type UserUpsertWithoutSpecialistReferralsInput = {
@@ -108908,6 +116600,7 @@ export namespace Prisma {
     id?: string
     tenantId: string
     patientId: string
+    referringProviderId?: string | null
     specialistId?: string | null
     specialtyRequired: string
     reason: string
@@ -108918,6 +116611,9 @@ export namespace Prisma {
     notes?: string | null
     specialistNotes?: string | null
     attachments?: ReferralCreateattachmentsInput | string[]
+    commissionAmount?: number | null
+    commissionStatus?: string | null
+    commissionPaidDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -108926,7 +116622,8 @@ export namespace Prisma {
     id?: string
     tenantId: string
     patientId: string
-    referringDoctorId: string
+    referringDoctorId?: string | null
+    referringProviderId?: string | null
     specialtyRequired: string
     reason: string
     urgency: string
@@ -108936,6 +116633,9 @@ export namespace Prisma {
     notes?: string | null
     specialistNotes?: string | null
     attachments?: ReferralCreateattachmentsInput | string[]
+    commissionAmount?: number | null
+    commissionStatus?: string | null
+    commissionPaidDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -109366,9 +117066,13 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
     attachments?: ReferralUpdateattachmentsInput | string[]
+    commissionAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    commissionPaidDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     patient?: PatientUpdateOneRequiredWithoutReferralsNestedInput
+    referringProvider?: ReferringProviderUpdateOneWithoutReferralsNestedInput
     specialist?: UserUpdateOneWithoutSpecialistReferralsNestedInput
   }
 
@@ -109376,6 +117080,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     patientId?: StringFieldUpdateOperationsInput | string
+    referringProviderId?: NullableStringFieldUpdateOperationsInput | string | null
     specialistId?: NullableStringFieldUpdateOperationsInput | string | null
     specialtyRequired?: StringFieldUpdateOperationsInput | string
     reason?: StringFieldUpdateOperationsInput | string
@@ -109386,6 +117091,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
     attachments?: ReferralUpdateattachmentsInput | string[]
+    commissionAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    commissionPaidDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -109394,6 +117102,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     patientId?: StringFieldUpdateOperationsInput | string
+    referringProviderId?: NullableStringFieldUpdateOperationsInput | string | null
     specialistId?: NullableStringFieldUpdateOperationsInput | string | null
     specialtyRequired?: StringFieldUpdateOperationsInput | string
     reason?: StringFieldUpdateOperationsInput | string
@@ -109404,6 +117113,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
     attachments?: ReferralUpdateattachmentsInput | string[]
+    commissionAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    commissionPaidDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -109420,17 +117132,22 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
     attachments?: ReferralUpdateattachmentsInput | string[]
+    commissionAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    commissionPaidDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     patient?: PatientUpdateOneRequiredWithoutReferralsNestedInput
-    referringDoctor?: UserUpdateOneRequiredWithoutReferralsNestedInput
+    referringDoctor?: UserUpdateOneWithoutReferralsNestedInput
+    referringProvider?: ReferringProviderUpdateOneWithoutReferralsNestedInput
   }
 
   export type ReferralUncheckedUpdateWithoutSpecialistInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     patientId?: StringFieldUpdateOperationsInput | string
-    referringDoctorId?: StringFieldUpdateOperationsInput | string
+    referringDoctorId?: NullableStringFieldUpdateOperationsInput | string | null
+    referringProviderId?: NullableStringFieldUpdateOperationsInput | string | null
     specialtyRequired?: StringFieldUpdateOperationsInput | string
     reason?: StringFieldUpdateOperationsInput | string
     urgency?: StringFieldUpdateOperationsInput | string
@@ -109440,6 +117157,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
     attachments?: ReferralUpdateattachmentsInput | string[]
+    commissionAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    commissionPaidDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -109448,7 +117168,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     patientId?: StringFieldUpdateOperationsInput | string
-    referringDoctorId?: StringFieldUpdateOperationsInput | string
+    referringDoctorId?: NullableStringFieldUpdateOperationsInput | string | null
+    referringProviderId?: NullableStringFieldUpdateOperationsInput | string | null
     specialtyRequired?: StringFieldUpdateOperationsInput | string
     reason?: StringFieldUpdateOperationsInput | string
     urgency?: StringFieldUpdateOperationsInput | string
@@ -109458,6 +117179,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
     attachments?: ReferralUpdateattachmentsInput | string[]
+    commissionAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    commissionPaidDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -109829,6 +117553,7 @@ export namespace Prisma {
     status: string
     items: JsonNullValueInput | InputJsonValue
     notes?: string | null
+    paymentMode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -109868,7 +117593,8 @@ export namespace Prisma {
   export type ReferralCreateManyPatientInput = {
     id?: string
     tenantId: string
-    referringDoctorId: string
+    referringDoctorId?: string | null
+    referringProviderId?: string | null
     specialistId?: string | null
     specialtyRequired: string
     reason: string
@@ -109879,6 +117605,9 @@ export namespace Prisma {
     notes?: string | null
     specialistNotes?: string | null
     attachments?: ReferralCreateattachmentsInput | string[]
+    commissionAmount?: number | null
+    commissionStatus?: string | null
+    commissionPaidDate?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -110724,6 +118453,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     items?: JsonNullValueInput | InputJsonValue
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     payments?: PaymentUpdateManyWithoutInvoiceNestedInput
@@ -110740,6 +118470,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     items?: JsonNullValueInput | InputJsonValue
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     payments?: PaymentUncheckedUpdateManyWithoutInvoiceNestedInput
@@ -110756,6 +118487,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     items?: JsonNullValueInput | InputJsonValue
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentMode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -110868,16 +118600,21 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
     attachments?: ReferralUpdateattachmentsInput | string[]
+    commissionAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    commissionPaidDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    referringDoctor?: UserUpdateOneRequiredWithoutReferralsNestedInput
+    referringDoctor?: UserUpdateOneWithoutReferralsNestedInput
+    referringProvider?: ReferringProviderUpdateOneWithoutReferralsNestedInput
     specialist?: UserUpdateOneWithoutSpecialistReferralsNestedInput
   }
 
   export type ReferralUncheckedUpdateWithoutPatientInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
-    referringDoctorId?: StringFieldUpdateOperationsInput | string
+    referringDoctorId?: NullableStringFieldUpdateOperationsInput | string | null
+    referringProviderId?: NullableStringFieldUpdateOperationsInput | string | null
     specialistId?: NullableStringFieldUpdateOperationsInput | string | null
     specialtyRequired?: StringFieldUpdateOperationsInput | string
     reason?: StringFieldUpdateOperationsInput | string
@@ -110888,6 +118625,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
     attachments?: ReferralUpdateattachmentsInput | string[]
+    commissionAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    commissionPaidDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -110895,7 +118635,8 @@ export namespace Prisma {
   export type ReferralUncheckedUpdateManyWithoutPatientInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
-    referringDoctorId?: StringFieldUpdateOperationsInput | string
+    referringDoctorId?: NullableStringFieldUpdateOperationsInput | string | null
+    referringProviderId?: NullableStringFieldUpdateOperationsInput | string | null
     specialistId?: NullableStringFieldUpdateOperationsInput | string | null
     specialtyRequired?: StringFieldUpdateOperationsInput | string
     reason?: StringFieldUpdateOperationsInput | string
@@ -110906,6 +118647,9 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
     attachments?: ReferralUpdateattachmentsInput | string[]
+    commissionAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    commissionPaidDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -111642,6 +119386,231 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     changedBy?: StringFieldUpdateOperationsInput | string
     changedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LabPackageUpdateWithoutTestsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    price?: FloatFieldUpdateOperationsInput | number
+    durationMinutes?: NullableIntFieldUpdateOperationsInput | number | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LabPackageUncheckedUpdateWithoutTestsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    price?: FloatFieldUpdateOperationsInput | number
+    durationMinutes?: NullableIntFieldUpdateOperationsInput | number | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LabPackageUncheckedUpdateManyWithoutTestsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    price?: FloatFieldUpdateOperationsInput | number
+    durationMinutes?: NullableIntFieldUpdateOperationsInput | number | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LabTestUpdateWithoutPackagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    price?: FloatFieldUpdateOperationsInput | number
+    turnaround?: IntFieldUpdateOperationsInput | number
+    sampleType?: NullableStringFieldUpdateOperationsInput | string | null
+    normalRange?: NullableStringFieldUpdateOperationsInput | string | null
+    unit?: NullableStringFieldUpdateOperationsInput | string | null
+    requiresFasting?: BoolFieldUpdateOperationsInput | boolean
+    instructions?: NullableStringFieldUpdateOperationsInput | string | null
+    durationMinutes?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LabTestUncheckedUpdateWithoutPackagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    price?: FloatFieldUpdateOperationsInput | number
+    turnaround?: IntFieldUpdateOperationsInput | number
+    sampleType?: NullableStringFieldUpdateOperationsInput | string | null
+    normalRange?: NullableStringFieldUpdateOperationsInput | string | null
+    unit?: NullableStringFieldUpdateOperationsInput | string | null
+    requiresFasting?: BoolFieldUpdateOperationsInput | boolean
+    instructions?: NullableStringFieldUpdateOperationsInput | string | null
+    durationMinutes?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LabTestUncheckedUpdateManyWithoutPackagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    price?: FloatFieldUpdateOperationsInput | number
+    turnaround?: IntFieldUpdateOperationsInput | number
+    sampleType?: NullableStringFieldUpdateOperationsInput | string | null
+    normalRange?: NullableStringFieldUpdateOperationsInput | string | null
+    unit?: NullableStringFieldUpdateOperationsInput | string | null
+    requiresFasting?: BoolFieldUpdateOperationsInput | boolean
+    instructions?: NullableStringFieldUpdateOperationsInput | string | null
+    durationMinutes?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommissionRuleCreateManyReferringProviderInput = {
+    id?: string
+    tenantId: string
+    testId?: string | null
+    packageId?: string | null
+    type: string
+    value: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ReferralCreateManyReferringProviderInput = {
+    id?: string
+    tenantId: string
+    patientId: string
+    referringDoctorId?: string | null
+    specialistId?: string | null
+    specialtyRequired: string
+    reason: string
+    urgency: string
+    status: string
+    referralDate: Date | string
+    appointmentDate?: Date | string | null
+    notes?: string | null
+    specialistNotes?: string | null
+    attachments?: ReferralCreateattachmentsInput | string[]
+    commissionAmount?: number | null
+    commissionStatus?: string | null
+    commissionPaidDate?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CommissionRuleUpdateWithoutReferringProviderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    testId?: NullableStringFieldUpdateOperationsInput | string | null
+    packageId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    value?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommissionRuleUncheckedUpdateWithoutReferringProviderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    testId?: NullableStringFieldUpdateOperationsInput | string | null
+    packageId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    value?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommissionRuleUncheckedUpdateManyWithoutReferringProviderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    testId?: NullableStringFieldUpdateOperationsInput | string | null
+    packageId?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    value?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ReferralUpdateWithoutReferringProviderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    specialtyRequired?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    urgency?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    referralDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    appointmentDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    attachments?: ReferralUpdateattachmentsInput | string[]
+    commissionAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    commissionPaidDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    patient?: PatientUpdateOneRequiredWithoutReferralsNestedInput
+    referringDoctor?: UserUpdateOneWithoutReferralsNestedInput
+    specialist?: UserUpdateOneWithoutSpecialistReferralsNestedInput
+  }
+
+  export type ReferralUncheckedUpdateWithoutReferringProviderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    patientId?: StringFieldUpdateOperationsInput | string
+    referringDoctorId?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistId?: NullableStringFieldUpdateOperationsInput | string | null
+    specialtyRequired?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    urgency?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    referralDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    appointmentDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    attachments?: ReferralUpdateattachmentsInput | string[]
+    commissionAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    commissionPaidDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ReferralUncheckedUpdateManyWithoutReferringProviderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    patientId?: StringFieldUpdateOperationsInput | string
+    referringDoctorId?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistId?: NullableStringFieldUpdateOperationsInput | string | null
+    specialtyRequired?: StringFieldUpdateOperationsInput | string
+    reason?: StringFieldUpdateOperationsInput | string
+    urgency?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    referralDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    appointmentDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    attachments?: ReferralUpdateattachmentsInput | string[]
+    commissionAmount?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    commissionPaidDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LabSampleCreateManyLabOrderInput = {
@@ -112606,6 +120575,18 @@ export namespace Prisma {
      */
     export type AdmissionCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = AdmissionCountOutputTypeDefaultArgs<ExtArgs>
     /**
+     * @deprecated Use LabTestCountOutputTypeDefaultArgs instead
+     */
+    export type LabTestCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = LabTestCountOutputTypeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use LabPackageCountOutputTypeDefaultArgs instead
+     */
+    export type LabPackageCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = LabPackageCountOutputTypeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use ReferringProviderCountOutputTypeDefaultArgs instead
+     */
+    export type ReferringProviderCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ReferringProviderCountOutputTypeDefaultArgs<ExtArgs>
+    /**
      * @deprecated Use LabOrderCountOutputTypeDefaultArgs instead
      */
     export type LabOrderCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = LabOrderCountOutputTypeDefaultArgs<ExtArgs>
@@ -112729,6 +120710,26 @@ export namespace Prisma {
      * @deprecated Use LabTestDefaultArgs instead
      */
     export type LabTestArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = LabTestDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use LabPackageDefaultArgs instead
+     */
+    export type LabPackageArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = LabPackageDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use ReferringProviderDefaultArgs instead
+     */
+    export type ReferringProviderArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ReferringProviderDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use CommissionRuleDefaultArgs instead
+     */
+    export type CommissionRuleArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = CommissionRuleDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use CommissionLedgerDefaultArgs instead
+     */
+    export type CommissionLedgerArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = CommissionLedgerDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use ChatSessionDefaultArgs instead
+     */
+    export type ChatSessionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ChatSessionDefaultArgs<ExtArgs>
     /**
      * @deprecated Use LabOrderDefaultArgs instead
      */

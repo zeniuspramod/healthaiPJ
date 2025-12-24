@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { withSuperAdmin } from '@/lib/super-admin-auth'
-import { DatabaseConfigurationService } from '@/lib/services/database-configuration-service'
+import { DatabaseConfigurationService } from '@healthai/services'
 import { prisma } from '@/lib/db'
 
 /**
@@ -44,7 +44,7 @@ export const POST = withSuperAdmin(async (request: NextRequest, context: any) =>
 
     // Set headers for file download
     const filename = `database-config-${tenant.name}-${new Date().toISOString().split('T')[0]}.json`
-    
+
     return new NextResponse(JSON.stringify(exportData, null, 2), {
       status: 200,
       headers: {

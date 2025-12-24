@@ -1,8 +1,8 @@
-"use client"
+﻿"use client"
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
 import { FileSignature, CheckCircle, XCircle } from "lucide-react"
 import { formatDate } from "@/lib/utils/date-utils"
 
@@ -70,3 +70,4 @@ export function ConsentsList({ consents }: ConsentsListProps) {
         </div>
     )
 }
+

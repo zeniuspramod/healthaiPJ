@@ -1,5 +1,5 @@
-import { Patient } from "@/lib/types"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+﻿import { Patient } from "@/lib/types"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { Map, CheckCircle, Circle, ArrowRight, Flag } from "lucide-react"
 import { formatDate } from "@/lib/utils/date-utils"
 
@@ -73,3 +73,4 @@ export function PatientJourneyMap({ patient }: PatientJourneyMapProps) {
         </Card>
     )
 }
+

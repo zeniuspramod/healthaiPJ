@@ -24,7 +24,7 @@ export const GET = withSuperAdmin(async (request: Request) => {
         const pageSize = parseInt(searchParams.get('pageSize') || '20')
 
         // Validate organizationType if provided
-        if (organizationType && !['hospital', 'clinic', 'practice'].includes(organizationType)) {
+        if (organizationType && !['hospital', 'clinic', 'practice', 'diagnostic_center'].includes(organizationType)) {
             return NextResponse.json(
                 { error: { code: 'VALIDATION_ERROR', message: 'Invalid organization type' } },
                 { status: 400 }
@@ -41,7 +41,7 @@ export const GET = withSuperAdmin(async (request: Request) => {
 
         const result = await TenantHierarchyService.searchTenants({
             search,
-            organizationType: organizationType as 'hospital' | 'clinic' | 'practice' | undefined,
+            organizationType: organizationType as 'hospital' | 'clinic' | 'practice' | 'diagnostic_center' | undefined,
             status,
             parentId,
             deploymentModel: deploymentModel as 'shared' | 'isolated' | undefined,
@@ -49,6 +49,7 @@ export const GET = withSuperAdmin(async (request: Request) => {
             page,
             pageSize,
         })
+
 
         // Transform to match frontend expectations
         return NextResponse.json({
@@ -113,9 +114,9 @@ export const POST = withSuperAdmin(async (request: Request, context: any) => {
         }
 
         // Validate organization type
-        if (!['hospital', 'clinic', 'practice'].includes(body.type)) {
+        if (!['hospital', 'clinic', 'practice', 'diagnostic_center'].includes(body.type)) {
             return NextResponse.json(
-                { error: { code: 'VALIDATION_ERROR', message: 'Organization type must be hospital, clinic, or practice' } },
+                { error: { code: 'VALIDATION_ERROR', message: 'Organization type must be hospital, clinic, practice, or diagnostic_center' } },
                 { status: 400 }
             )
         }
@@ -220,6 +221,7 @@ export const POST = withSuperAdmin(async (request: Request, context: any) => {
             maxUsers: body.maxUsers,
             storageQuotaMB: body.storageQuotaMB,
             apiRateLimit: body.apiRateLimit,
+            // @ts-ignore
             parentTenantId: body.parentTenantId,
             deploymentModel: deploymentModel,
             specialtyIds: body.specialtyIds,

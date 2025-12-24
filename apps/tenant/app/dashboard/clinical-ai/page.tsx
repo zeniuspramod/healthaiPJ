@@ -1,15 +1,15 @@
-"use client"
+﻿"use client"
 
 import { ProtectedRoute } from "@/components/protected-route"
 import { DashboardLayout } from "@/components/dashboard-layout"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
+import { Input } from "@healthai/ui"
+import { Label } from "@healthai/ui"
+import { Textarea } from "@healthai/ui"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@healthai/ui"
 import {
   Brain,
   Activity,
@@ -570,3 +570,4 @@ export default function ClinicalAIPage() {
     </ProtectedRoute>
   )
 }
+

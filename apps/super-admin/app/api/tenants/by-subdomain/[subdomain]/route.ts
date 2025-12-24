@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
+import { DatabaseEncryptionService } from '@healthai/services'
 
 export async function GET(
   request: NextRequest,
@@ -45,7 +46,7 @@ export async function GET(
       console.log(`[SuperAdmin API] Decrypting database Config for tenant ${tenant.id}`)
       try {
         // Decrypt the database URL
-        const { DatabaseEncryptionService } = await import('@/lib/services/database-encryption-service')
+        // const { DatabaseEncryptionService } = await import('@/lib/services/database-encryption-service')
         const encryptedData = DatabaseEncryptionService.deserialize(tenant.dedicatedDatabaseUrl)
         console.log(`[SuperAdmin API] Deserialized data:`, JSON.stringify(encryptedData))
 

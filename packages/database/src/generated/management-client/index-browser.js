@@ -134,6 +134,9 @@ exports.Prisma.TenantConfigScalarFieldEnum = {
   workingHoursStart: 'workingHoursStart',
   workingHoursEnd: 'workingHoursEnd',
   appointmentDuration: 'appointmentDuration',
+  currency: 'currency',
+  dateFormat: 'dateFormat',
+  systemOfMeasurement: 'systemOfMeasurement',
   cachedLicenses: 'cachedLicenses',
   cachedIntegrations: 'cachedIntegrations',
   lastLicenseSync: 'lastLicenseSync',
@@ -479,6 +482,17 @@ exports.Prisma.EmailProviderConfigScalarFieldEnum = {
   lastTestResult: 'lastTestResult'
 };
 
+exports.Prisma.MessagingProviderConfigScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  channels: 'channels',
+  preferredChannel: 'preferredChannel',
+  providers: 'providers',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -533,7 +547,8 @@ exports.Prisma.ModelName = {
   APIKeyUsageLog: 'APIKeyUsageLog',
   DatabaseConfigHistory: 'DatabaseConfigHistory',
   TenantAdminTemporaryPassword: 'TenantAdminTemporaryPassword',
-  EmailProviderConfig: 'EmailProviderConfig'
+  EmailProviderConfig: 'EmailProviderConfig',
+  MessagingProviderConfig: 'MessagingProviderConfig'
 };
 
 /**

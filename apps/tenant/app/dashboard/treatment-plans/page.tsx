@@ -1,13 +1,13 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import { ProtectedRoute } from "@/components/protected-route"
 import { DashboardLayout } from "@/components/dashboard-layout"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Input } from "@/components/ui/input"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
+import { Input } from "@healthai/ui"
 import {
   ClipboardList,
   User,
@@ -29,9 +29,57 @@ export default function TreatmentPlansPage() {
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null)
 
+  interface TreatmentPlan {
+    id: string
+    diagnosis: string
+    status: string
+    startDate: Date
+    endDate?: Date
+    reviewDate?: Date
+    patient: {
+      id: string
+      firstName: string
+      lastName: string
+      mrn: string
+    }
+    doctor: {
+      firstName: string
+      lastName: string
+    }
+    milestones: {
+      id: string
+      status: string
+    }[]
+    goals: string[]
+    interventions: {
+      id: string
+      type: string
+      status: string
+    }[]
+  }
+
+  interface ClinicalPathway {
+    id: string
+    name: string
+    specialty: string
+    status: string
+    description: string
+    version: string
+    updatedAt: Date
+    steps: {
+      id: string
+      order: number
+      title: string
+      required: boolean
+      description: string
+      duration: number
+    }[]
+    outcomes: string[]
+  }
+
   // Placeholder empty arrays since mock data doesn't exist
-  const mockTreatmentPlans: any[] = []
-  const mockClinicalPathways: any[] = []
+  const mockTreatmentPlans: TreatmentPlan[] = []
+  const mockClinicalPathways: ClinicalPathway[] = []
 
   const filteredPlans = mockTreatmentPlans.filter((plan) => {
     const patient = plan.patient
@@ -418,3 +466,4 @@ export default function TreatmentPlansPage() {
     </ProtectedRoute>
   )
 }
+

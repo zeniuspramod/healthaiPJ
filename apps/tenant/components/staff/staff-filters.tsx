@@ -1,15 +1,15 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
-import { Button } from "@/components/ui/button"
-import { Label } from "@/components/ui/label"
+import { Button } from "@healthai/ui"
+import { Label } from "@healthai/ui"
 import {
     Select,
     SelectContent,
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from "@/components/ui/select"
+} from "@healthai/ui"
 import { cn } from "@/lib/utils"
 
 export interface StaffFiltersState {
@@ -128,3 +128,4 @@ export function StaffFilters({
         </div>
     )
 }
+

@@ -8,8 +8,11 @@ interface AuthUser {
   id: string
   email: string
   name: string
+  firstName: string
+  lastName: string
   role: string
   tenantId: string
+  tenantType?: 'hospital' | 'clinic' | 'practice' | 'diagnostic_center'
   capabilities: Record<string, boolean | number>
 }
 
@@ -38,8 +41,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         id: session.user.id as string,
         email: session.user.email as string,
         name: session.user.name as string,
+        firstName: (session.user as any).firstName as string,
+        lastName: (session.user as any).lastName as string,
         role: (session.user as any).role as string,
         tenantId: (session.user as any).tenantId as string,
+        tenantType: (session.user as any).tenantType as any,
         capabilities: (session.user as any).capabilities || {},
       })
     } else {

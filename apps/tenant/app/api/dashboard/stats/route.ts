@@ -2,8 +2,8 @@ import { NextRequest } from 'next/server'
 import { getDbClient } from '@/lib/db-client'
 import { successResponse, errorResponse, handleApiError } from '@/lib/api-utils'
 import { auth } from '@/auth'
-import { LicenseValidationService } from '@/lib/services/license-validation-service'
-import { IntegrationConfigService } from '@/lib/services/integration-config-service'
+import { LicenseValidationService } from '@healthai/services'
+
 
 /**
  * GET /api/dashboard/stats
@@ -117,7 +117,7 @@ export async function GET(request: NextRequest) {
         const activeLicenses = licenseResult.licenses
 
         // Get tenant configuration for user limits
-        const { TenantConfigService } = await import('@/lib/services/tenant-config-service')
+        const { TenantConfigService } = await import('@healthai/services')
         const tenantConfig = await TenantConfigService.getConfig(tenantId)
 
         // Default user limits if not configured

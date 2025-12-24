@@ -11,6 +11,7 @@
  */
 
 import prisma from '@/lib/db'
+import { managementDb } from '@healthai/database'
 
 export interface JobResult {
     success: boolean
@@ -37,7 +38,7 @@ export async function runTenantMetricsUpdateJob(): Promise<JobResult> {
 
     try {
         // Get all active tenants
-        const tenants = await prisma.tenant.findMany({
+        const tenants = await managementDb.tenant.findMany({
             where: {
                 status: {
                     in: ['active', 'trial']
@@ -120,7 +121,7 @@ async function updateTenantMetrics(tenantId: string): Promise<void> {
     })
 
     const recentMedicalRecord = await prisma.medicalRecord.findFirst({
-        where: { 
+        where: {
             patient: {
                 tenantId
             }
@@ -153,18 +154,18 @@ async function updateTenantMetrics(tenantId: string): Promise<void> {
     // API calls today - this would typically be tracked by middleware
     // For now, we'll reset it to 0 at the start of each day
     const now = new Date()
-    const existingMetrics = await prisma.tenantMetrics.findUnique({
+    const existingMetrics = await managementDb.tenantMetrics.findUnique({
         where: { tenantId },
         select: { updatedAt: true, apiCallsToday: true }
     })
 
     // Reset API calls if it's a new day
-    const isNewDay = !existingMetrics || 
+    const isNewDay = !existingMetrics ||
         existingMetrics.updatedAt.toDateString() !== now.toDateString()
     const apiCallsToday = isNewDay ? 0 : (existingMetrics?.apiCallsToday || 0)
 
     // Upsert tenant metrics
-    await prisma.tenantMetrics.upsert({
+    await managementDb.tenantMetrics.upsert({
         where: { tenantId },
         create: {
             tenantId,
@@ -185,7 +186,7 @@ async function updateTenantMetrics(tenantId: string): Promise<void> {
     })
 
     // Also update the tenant's currentUserCount field
-    await prisma.tenant.update({
+    await managementDb.tenant.update({
         where: { id: tenantId },
         data: {
             currentUserCount: totalUsersCount,
@@ -215,7 +216,7 @@ async function estimateStorageUsage(tenantId: string): Promise<number> {
     ] = await Promise.all([
         prisma.patient.count({ where: { tenantId } }),
         prisma.appointment.count({ where: { tenantId } }),
-        prisma.medicalRecord.count({ 
+        prisma.medicalRecord.count({
             where: { patient: { tenantId } }
         }),
         prisma.patientDocument.count({ where: { tenantId } }),
@@ -226,7 +227,7 @@ async function estimateStorageUsage(tenantId: string): Promise<number> {
     // - Each appointment: ~5KB
     // - Each medical record: ~20KB
     // - Each document: ~500KB (average)
-    const estimatedKB = 
+    const estimatedKB =
         (patientCount * 10) +
         (appointmentCount * 5) +
         (medicalRecordCount * 20) +

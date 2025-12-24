@@ -1,11 +1,11 @@
-'use client'
+﻿'use client'
 
 import { Invoice } from '@/lib/types'
 import { PatientBillingService } from '@/lib/services/patient-billing-service'
 import { formatDate } from '@/lib/utils/date-utils'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Button } from "@healthai/ui"
 import { 
   Calendar, 
   DollarSign, 
@@ -220,7 +220,7 @@ export function InvoiceCard({
                 <div key={index} className="flex justify-between text-sm">
                   <span className="text-gray-600 truncate">
                     {item.description}
-                    {item.quantity > 1 && ` (×${item.quantity})`}
+                    {item.quantity > 1 && ` (Ã—${item.quantity})`}
                   </span>
                   <span className="font-medium ml-2">
                     {PatientBillingService.formatCurrency(item.total)}

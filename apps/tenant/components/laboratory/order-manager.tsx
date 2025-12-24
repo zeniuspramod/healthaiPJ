@@ -1,19 +1,19 @@
-"use client"
+﻿"use client"
 
 import { useEffect, useState } from "react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Input } from "@healthai/ui"
+import { Label } from "@healthai/ui"
+import { Textarea } from "@healthai/ui"
 import {
     Select,
     SelectContent,
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from "@/components/ui/select"
+} from "@healthai/ui"
 import {
     Dialog,
     DialogContent,
@@ -22,7 +22,7 @@ import {
     DialogHeader,
     DialogTitle,
     DialogTrigger,
-} from "@/components/ui/dialog"
+} from "@healthai/ui"
 import { FlaskConical, Plus, Search, AlertCircle, CheckCircle, Lock } from "lucide-react"
 import { useLicenseValidation } from "@/lib/hooks/use-license-validation"
 
@@ -263,7 +263,7 @@ export function LabOrderManager() {
                                                 <div>
                                                     <div className="font-medium">{test.name}</div>
                                                     <div className="text-sm text-muted-foreground">
-                                                        {test.code} • {test.category} • ${test.price}
+                                                        {test.code} â€¢ {test.category} â€¢ ${test.price}
                                                     </div>
                                                 </div>
                                                 {newOrder.tests.includes(test.id) && <CheckCircle className="h-5 w-5 text-primary" />}
@@ -323,3 +323,4 @@ export function LabOrderManager() {
         </div>
     )
 }
+

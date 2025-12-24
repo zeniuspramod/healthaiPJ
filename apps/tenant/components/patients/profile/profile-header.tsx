@@ -1,11 +1,11 @@
-import { Patient } from "@/lib/types"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
+﻿import { Patient } from "@/lib/types"
+import { Avatar, AvatarFallback, AvatarImage } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
 import { MapPin, Phone, Mail, Calendar, Edit, MoreHorizontal, MessageSquare } from "lucide-react"
 import { calculateAge, formatDate } from "@/lib/utils/date-utils"
 import { getInitials, formatPhoneNumber } from "@/lib/utils/format-utils"
-import { Card, CardContent } from "@/components/ui/card"
+import { Card, CardContent } from "@healthai/ui"
 
 interface ProfileHeaderProps {
     patient: Patient
@@ -42,17 +42,17 @@ export function ProfileHeader({ patient, onEdit }: ProfileHeaderProps) {
                                 </div>
                                 <p className="text-muted-foreground mt-1 flex items-center gap-2">
                                     <span>{calculateAge(new Date(patient.dateOfBirth))} years old</span>
-                                    <span>•</span>
+                                    <span>â€¢</span>
                                     <span className="capitalize">{patient.gender}</span>
                                     {patient.bloodType && (
                                         <>
-                                            <span>•</span>
+                                            <span>â€¢</span>
                                             <span>Blood Type: {patient.bloodType}</span>
                                         </>
                                     )}
                                     {patient.primaryLanguage && (
                                         <>
-                                            <span>•</span>
+                                            <span>â€¢</span>
                                             <span>{patient.primaryLanguage}</span>
                                         </>
                                     )}
@@ -122,3 +122,4 @@ export function ProfileHeader({ patient, onEdit }: ProfileHeaderProps) {
         </Card>
     )
 }
+

@@ -1,8 +1,8 @@
-import type { Metadata } from 'next'
+﻿import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
 import { AuthProvider } from '@/lib/auth-context'
-import { Toaster } from '@/components/ui/toaster'
+import { Toaster } from "@healthai/ui"
 
 const inter = Inter({ subsets: ['latin'] })
 

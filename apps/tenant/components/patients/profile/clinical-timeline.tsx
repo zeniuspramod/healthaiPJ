@@ -1,8 +1,8 @@
-import { Patient } from "@/lib/types"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+﻿import { Patient } from "@/lib/types"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { Activity, Calendar, FileText, Stethoscope, Syringe, AlertCircle } from "lucide-react"
 import { formatDate } from "@/lib/utils/date-utils"
-import { Badge } from "@/components/ui/badge"
+import { Badge } from "@healthai/ui"
 
 interface ClinicalTimelineProps {
     patient: Patient
@@ -90,3 +90,4 @@ export function ClinicalTimeline({ patient }: ClinicalTimelineProps) {
         </Card>
     )
 }
+

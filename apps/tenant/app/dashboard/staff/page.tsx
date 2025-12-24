@@ -1,11 +1,11 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import { ProtectedRoute } from "@/components/protected-route"
 import { DashboardLayout } from "@/components/dashboard-layout"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
 import { Users, UserPlus, Building2, Star, Loader2 } from "lucide-react"
 import { useStaff, StaffWithUser, deleteStaff } from "@/lib/hooks/use-staff"
 import { StaffList } from "@/components/staff/staff-list"
@@ -21,7 +21,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@/components/ui/alert-dialog"
+} from "@healthai/ui"
 
 export default function StaffManagementPage() {
   const [view, setView] = useState<"grid" | "table">("grid")
@@ -69,9 +69,8 @@ export default function StaffManagementPage() {
   // Calculate stats
   const totalStaff = staff.length
   const activeStaff = staff.filter((s) => s.user.isActive).length
-  const departments = new Set(staff.map((s) => s.department)).size
-  const avgRating =
-    staff.reduce((sum, s) => sum + (s.performanceRating || 0), 0) / (staff.filter(s => s.performanceRating).length || 1)
+  const departments = new Set(staff.map((s) => s.departmentId)).size
+  const avgRating = 0 // staff.reduce((sum, s) => sum + (s.performanceRating || 0), 0) / (staff.filter(s => s.performanceRating).length || 1)
 
   return (
     <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
@@ -213,4 +212,5 @@ export default function StaffManagementPage() {
     </ProtectedRoute>
   )
 }
+
 

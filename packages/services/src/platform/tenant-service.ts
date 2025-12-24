@@ -36,15 +36,70 @@ export class TenantService {
         try {
             console.log(`[TENANT SERVICE] Creating new tenant: ${data.name}`)
 
-            // 1. Create the tenant record
+            // 0. Extract auxiliary fields that are not part of the Tenant model
+            const {
+                specialtyIds,
+                subscriptionPlanId,
+                integrationTemplateIds,
+                administrators,
+                ...tenantData
+            } = data as any
+
+            // 0.1 Fetch subscription plan if provided to derive tenant properties
+            let subscriptionPlan: any = null
+            let derivedStatus = tenantData.status || 'trial'  // Default to trial
+            let derivedMaxUsers = tenantData.maxUsers || 10   // Default limit
+            let derivedStorageQuota = tenantData.storageQuotaMB || 1024  // Default 1GB
+
+            if (subscriptionPlanId) {
+                try {
+                    subscriptionPlan = await managementDb.subscriptionPlan.findUnique({
+                        where: { id: subscriptionPlanId },
+                        include: {
+                            licenseTypes: {
+                                include: {
+                                    licenseType: true
+                                }
+                            }
+                        }
+                    })
+
+                    if (subscriptionPlan) {
+                        console.log(`[TENANT SERVICE] Using subscription plan: ${subscriptionPlan.name}`)
+                        // Derive status from plan type (free plans → trial, paid plans → active)
+                        derivedStatus = subscriptionPlan.planType === 'free' ? 'trial' : 'active'
+                        // Set limits based on plan type
+                        derivedMaxUsers = this.getPlanUserLimit(subscriptionPlan.planType)
+                        derivedStorageQuota = this.getPlanStorageLimit(subscriptionPlan.planType)
+                    }
+                } catch (planError) {
+                    console.error(`[TENANT SERVICE] Failed to fetch subscription plan:`, planError)
+                    // Continue with defaults
+                }
+            }
+
+            // 1. Create the tenant record with derived properties and relations
             const tenant = await managementDb.tenant.create({
                 data: {
-                    ...data,
-                    status: data.status || 'active',
+                    ...tenantData,
+                    status: derivedStatus,
+                    maxUsers: derivedMaxUsers,
+                    storageQuotaMB: derivedStorageQuota,
+                    specialties: specialtyIds && specialtyIds.length > 0 ? {
+                        create: specialtyIds.map((id: string) => ({
+                            specialty: { connect: { id } }
+                        }))
+                    } : undefined,
+                    integrationAssignments: integrationTemplateIds && integrationTemplateIds.length > 0 ? {
+                        create: integrationTemplateIds.map((id: string) => ({
+                            template: { connect: { id } },
+                            assignedBy: performedBy
+                        }))
+                    } : undefined
                 }
             })
 
-            console.log(`[TENANT SERVICE] Created tenant record: ${tenant.id}`)
+            console.log(`[TENANT SERVICE] Created tenant record: ${tenant.id} (status: ${derivedStatus}, maxUsers: ${derivedMaxUsers})`)
 
             // Audit log for tenant creation
             await AuditService.logAction(
@@ -53,9 +108,26 @@ export class TenantService {
                 'tenant',
                 tenant.id,
                 {
-                    afterState: { name: tenant.name, type: tenant.type }
+                    afterState: {
+                        name: tenant.name,
+                        type: tenant.type,
+                        status: derivedStatus,
+                        subscriptionPlan: subscriptionPlan?.name
+                    }
                 }
             )
+
+            // 1.5. Create subscription if plan was selected
+            if (subscriptionPlan) {
+                console.log(`[TENANT SERVICE] Creating subscription for tenant: ${tenant.id}`)
+                try {
+                    await this.createSubscriptionForTenant(tenant.id, subscriptionPlan)
+                    console.log(`[TENANT SERVICE] Subscription created successfully`)
+                } catch (subError) {
+                    console.error(`[TENANT SERVICE] Failed to create subscription:`, subError)
+                    // Log error but don't fail tenant creation
+                }
+            }
 
             // 2. Provision Database (if isolated)
             if (tenant.deploymentModel === 'isolated') {
@@ -91,14 +163,16 @@ export class TenantService {
                 }
             }
 
-            // 3. Create Initial Administrator (if provided)
-            if (initialAdmin) {
-                console.log(`[TENANT SERVICE] Creating initial administrator: ${initialAdmin.email}`)
+            // 3. Create Initial Administrator (if provided or found in data)
+            const adminToCreate = initialAdmin || (administrators && administrators.length > 0 ? administrators[0] : undefined)
+
+            if (adminToCreate) {
+                console.log(`[TENANT SERVICE] Creating initial administrator: ${adminToCreate.email}`)
                 try {
                     await AdministratorProvisioningService.createAdministrator(tenant.id, {
-                        firstName: initialAdmin.firstName,
-                        lastName: initialAdmin.lastName,
-                        email: initialAdmin.email,
+                        firstName: adminToCreate.firstName,
+                        lastName: adminToCreate.lastName,
+                        email: adminToCreate.email,
                         role: 'admin',
                         passwordMethod: 'generate'
                     })
@@ -108,6 +182,70 @@ export class TenantService {
                     console.error(`[TENANT SERVICE] Failed to create initial administrator:`, adminError)
                     // Log error but don't fail the whole process
                 }
+            }
+
+            // 4. Seed Tenant Configuration (Localization)
+            try {
+                console.log(`[TENANT SERVICE] Seeding tenant configuration for: ${tenant.id}`)
+
+                // Determine localization defaults based on country
+                let currency = 'USD'
+                let dateFormat = 'MM/DD/YYYY'
+                let systemOfMeasurement = 'metric'
+                let timezone = tenant.timezone || 'UTC'
+
+                // Simple mapping (expand as needed)
+                const countryUpper = tenant.country?.toUpperCase() || 'USA'
+
+                if (countryUpper === 'INDIA' || countryUpper === 'IN') {
+                    currency = 'INR'
+                    dateFormat = 'DD/MM/YYYY'
+                    systemOfMeasurement = 'metric'
+                    if (!tenant.timezone) timezone = 'Asia/Kolkata'
+                } else if (countryUpper === 'UK' || countryUpper === 'UNITED KINGDOM' || countryUpper === 'GB') {
+                    currency = 'GBP'
+                    dateFormat = 'DD/MM/YYYY'
+                    systemOfMeasurement = 'metric'
+                    if (!tenant.timezone) timezone = 'Europe/London'
+                } else if (countryUpper === 'AUSTRALIA' || countryUpper === 'AU') {
+                    currency = 'AUD'
+                    dateFormat = 'DD/MM/YYYY'
+                    systemOfMeasurement = 'metric'
+                } else if (countryUpper === 'CANADA' || countryUpper === 'CA') {
+                    currency = 'CAD'
+                    dateFormat = 'YYYY-MM-DD'
+                    systemOfMeasurement = 'metric'
+                }
+
+                // Connect to the Application DB (shared or isolated)
+                // We use getTenantContext which handles the connection logic
+                const context = await getTenantContext(tenant.id)
+
+                // Check if config already asks
+                const existingConfig = await context.db.tenantConfig.findUnique({
+                    where: { tenantId: tenant.id }
+                })
+
+                if (!existingConfig) {
+                    await context.db.tenantConfig.create({
+                        data: {
+                            tenantId: tenant.id,
+                            tenantName: tenant.name,
+                            deploymentModel: tenant.deploymentModel,
+                            superAdminApiUrl: process.env.SUPER_ADMIN_API_BASE_URL || 'http://localhost:3000/api',
+                            superAdminApiKey: 'encrypted_placeholder', // Should be properly handled
+                            currency,
+                            dateFormat,
+                            systemOfMeasurement,
+                            timezone,
+                            appointmentDuration: tenant.appointmentDuration
+                        }
+                    })
+                    console.log(`[TENANT SERVICE] Tenant configuration seeded with currency: ${currency}`)
+                }
+            } catch (configError) {
+                console.error(`[TENANT SERVICE] Failed to seed tenant configuration:`, configError)
+                // This is not critical for creation, but important for app function
             }
 
             return tenant
@@ -346,6 +484,87 @@ export class TenantService {
 
         if (Object.keys(updateData).length > 0) {
             await this.updateTenant(tenantId, updateData, performedBy)
+        }
+    }
+
+    /**
+     * Get user limit based on subscription plan type
+     */
+    private static getPlanUserLimit(planType: string): number {
+        const limits: Record<string, number> = {
+            'free': 5,
+            'basic': 25,
+            'professional': 100,
+            'enterprise': 500
+        }
+        return limits[planType] || 10
+    }
+
+    /**
+     * Get storage limit (in MB) based on subscription plan type
+     */
+    private static getPlanStorageLimit(planType: string): number {
+        const limits: Record<string, number> = {
+            'free': 1024,      // 1GB
+            'basic': 10240,    // 10GB
+            'professional': 51200,  // 50GB
+            'enterprise': 512000    // 500GB
+        }
+        return limits[planType] || 1024
+    }
+
+    /**
+     * Create subscription and license assignments for a tenant based on plan
+     */
+    private static async createSubscriptionForTenant(
+        tenantId: string,
+        plan: any
+    ): Promise<void> {
+        const startDate = new Date()
+        const endDate = new Date()
+
+        // Set end date based on billing cycle
+        if (plan.billingCycle === 'monthly') {
+            endDate.setMonth(endDate.getMonth() + 1)
+        } else if (plan.billingCycle === 'quarterly') {
+            endDate.setMonth(endDate.getMonth() + 3)
+        } else if (plan.billingCycle === 'annual' || plan.billingCycle === 'annually') {
+            endDate.setFullYear(endDate.getFullYear() + 1)
+        }
+
+        // Create subscription
+        const subscription = await managementDb.subscription.create({
+            data: {
+                tenantId,
+                planId: plan.id,
+                planName: plan.name,
+                planType: plan.planType,
+                status: 'active',
+                billingCycle: plan.billingCycle,
+                price: plan.price,
+                currency: plan.currency,
+                startDate,
+                endDate,
+                autoRenew: true,
+            }
+        })
+
+        console.log(`[TENANT SERVICE] Created subscription: ${subscription.id}`)
+
+        // Create license assignments from plan
+        if (plan.licenseTypes && plan.licenseTypes.length > 0) {
+            for (const planLicense of plan.licenseTypes) {
+                await managementDb.subscriptionLicense.create({
+                    data: {
+                        subscriptionId: subscription.id,
+                        licenseTypeId: planLicense.licenseTypeId,
+                        quantity: planLicense.quantity || 1,
+                        isActive: true,
+                        activatedAt: new Date(),
+                    }
+                })
+            }
+            console.log(`[TENANT SERVICE] Created ${plan.licenseTypes.length} license assignments`)
         }
     }
 }

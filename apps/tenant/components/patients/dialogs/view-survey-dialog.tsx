@@ -1,7 +1,7 @@
-"use client"
+﻿"use client"
 
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { Badge } from "@/components/ui/badge"
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
 import { formatDate } from "@/lib/utils/date-utils"
 import { ClipboardList } from "lucide-react"
 
@@ -92,3 +92,4 @@ export function ViewSurveyDialog({ open, onOpenChange, surveyResponse }: ViewSur
         </Dialog>
     )
 }
+

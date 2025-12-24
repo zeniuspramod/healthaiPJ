@@ -8,8 +8,12 @@ import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
   useToast,
   Pagination,
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
 } from "@healthai/ui"
-import { Plus, Loader2, Stethoscope, Users, Edit, XCircle, Search } from "lucide-react"
+import { Plus, Loader2, Stethoscope, Users, Eye, Trash2, Search } from "lucide-react"
 import { useState, useEffect, Suspense } from "react"
 import { withSuperAdminPage } from "@/lib/with-super-admin-page"
 import { useSpecialties, type Specialty } from "@/lib/hooks"
@@ -114,7 +118,7 @@ function SpecialtiesPage() {
           </div>
           <Button
             onClick={() => setIsCreateDialogOpen(true)}
-            className="bg-secondary hover:bg-secondary/90"
+            className="bg-[#FF6B35] hover:bg-[#FF6B35]/90"
           >
             <Plus className="h-4 w-4 mr-2 flex-shrink-0" />
             <span className="truncate">Create Specialty</span>
@@ -214,25 +218,52 @@ function SpecialtiesPage() {
                           </TableCell>
                           <TableCell className="text-right">
                             <div className="flex items-center justify-end gap-2">
-                              <Button
-                                variant="ghost"
-                                size="sm"
-                                onClick={() => setEditingSpecialty(specialty)}
-                              >
-                                <Edit className="h-4 w-4 mr-1" />
-                                Edit
-                              </Button>
-                              {specialty.isActive && (
-                                <Button
-                                  variant="ghost"
-                                  size="sm"
-                                  onClick={() => setDeactivatingSpecialty(specialty)}
-                                  className="text-red-600 hover:text-red-700 hover:bg-red-50"
-                                >
-                                  <XCircle className="h-4 w-4 mr-1" />
-                                  Deactivate
-                                </Button>
-                              )}
+                              <TooltipProvider>
+                                <Tooltip>
+                                  <TooltipTrigger asChild>
+                                    <Button
+                                      variant="ghost"
+                                      size="sm"
+                                      className="h-8 w-8 p-0 hover:bg-blue-50"
+                                      onClick={() => setEditingSpecialty(specialty)}
+                                    >
+                                      <Eye className="h-4 w-4 text-blue-600" />
+                                    </Button>
+                                  </TooltipTrigger>
+                                  <TooltipContent>
+                                    <p>View Details</p>
+                                  </TooltipContent>
+                                </Tooltip>
+                              </TooltipProvider>
+
+                              <TooltipProvider>
+                                <Tooltip>
+                                  <TooltipTrigger asChild>
+                                    {specialty.isActive ? (
+                                      <Button
+                                        variant="ghost"
+                                        size="sm"
+                                        className="h-8 w-8 p-0 hover:bg-red-50"
+                                        onClick={() => setDeactivatingSpecialty(specialty)}
+                                      >
+                                        <Trash2 className="h-4 w-4 text-red-600" />
+                                      </Button>
+                                    ) : (
+                                      <Button
+                                        variant="ghost"
+                                        size="sm"
+                                        className="h-8 w-8 p-0 hover:bg-gray-50 opacity-50 cursor-not-allowed"
+                                        disabled
+                                      >
+                                        <Trash2 className="h-4 w-4 text-gray-400" />
+                                      </Button>
+                                    )}
+                                  </TooltipTrigger>
+                                  <TooltipContent>
+                                    <p>{specialty.isActive ? "Deactivate Specialty" : "Already Inactive"}</p>
+                                  </TooltipContent>
+                                </Tooltip>
+                              </TooltipProvider>
                             </div>
                           </TableCell>
                         </TableRow>

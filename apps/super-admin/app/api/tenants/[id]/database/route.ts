@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { withSuperAdmin } from '@/lib/super-admin-auth'
-import { DatabaseConfigurationService } from '@/lib/services/database-configuration-service'
+import { DatabaseConfigurationService } from '@healthai/services'
 import { prisma } from '@/lib/db'
 
 /**
@@ -115,12 +115,12 @@ export const PATCH = withSuperAdmin(async (request: NextRequest, context: any) =
     const connectionTest = await DatabaseConfigurationService.testConnection(body)
     if (!connectionTest.success) {
       return NextResponse.json(
-        { 
-          error: { 
-            code: 'CONNECTION_FAILED', 
+        {
+          error: {
+            code: 'CONNECTION_FAILED',
             message: 'Database connection test failed',
             details: connectionTest.error || connectionTest.message
-          } 
+          }
         },
         { status: 400 }
       )

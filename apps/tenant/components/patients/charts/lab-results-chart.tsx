@@ -1,10 +1,10 @@
-"use client"
+﻿"use client"
 
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts'
 import { format } from 'date-fns'
 import { useState, useMemo } from 'react'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@healthai/ui"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 
 interface LabResult {
     id: string
@@ -138,3 +138,4 @@ export function LabResultsChart({ labOrders }: LabResultsChartProps) {
         </Card>
     )
 }
+

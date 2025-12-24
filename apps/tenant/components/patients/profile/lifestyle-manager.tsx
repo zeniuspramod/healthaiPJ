@@ -1,7 +1,7 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
 import { LifestyleCard } from "./lifestyle-card"
 import { LifestyleTrendsCard } from "./lifestyle-trends-card"
 
@@ -45,3 +45,4 @@ export function LifestyleManager({ patientId, data, onRefresh }: LifestyleManage
         </div>
     )
 }
+

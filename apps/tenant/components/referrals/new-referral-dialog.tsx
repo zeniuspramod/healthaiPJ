@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState, useEffect } from "react"
 import { useForm } from "react-hook-form"
@@ -6,7 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { createReferralSchema, type CreateReferralInput } from "@/lib/validations/referral"
 import { Loader2 } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { Button } from "@healthai/ui"
 import {
     Dialog,
     DialogContent,
@@ -15,7 +15,7 @@ import {
     DialogHeader,
     DialogTitle,
     DialogTrigger,
-} from "@/components/ui/dialog"
+} from "@healthai/ui"
 import {
     Form,
     FormControl,
@@ -23,15 +23,15 @@ import {
     FormItem,
     FormLabel,
     FormMessage,
-} from "@/components/ui/form"
+} from "@healthai/ui"
 import {
     Select,
     SelectContent,
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from "@/components/ui/select"
-import { Textarea } from "@/components/ui/textarea"
+} from "@healthai/ui"
+import { Textarea } from "@healthai/ui"
 import { toast } from "sonner"
 
 interface Patient {
@@ -254,3 +254,4 @@ export function NewReferralDialog({ onSuccess }: NewReferralDialogProps) {
         </Dialog>
     )
 }
+

@@ -33,6 +33,11 @@ model TenantConfig {
   workingHoursStart    String   @default("09:00")
   workingHoursEnd      String   @default("17:00")
   appointmentDuration  Int      @default(30)
+
+  // Localization settings
+  currency             String   @default("USD")
+  dateFormat           String   @default("MM/DD/YYYY")
+  systemOfMeasurement  String   @default("metric")
   
   // Cached License Data (refreshed periodically)
   cachedLicenses       Json?    // LicenseType[]
@@ -151,6 +156,7 @@ model Tenant {
   specialties            TenantSpecialty[]
   databaseConfigHistory  DatabaseConfigHistory[]
   temporaryPasswords     TenantAdminTemporaryPassword[]
+  messagingConfig        MessagingProviderConfig?
   
   parentTenant           Tenant?                 @relation("TenantHierarchy", fields: [parentTenantId], references: [id])
   childTenants           Tenant[]                @relation("TenantHierarchy")
@@ -547,4 +553,21 @@ model EmailProviderConfig {
   @@index([isActive])
   @@index([createdBy])
   @@map("email_provider_configs")
+}
+
+
+model MessagingProviderConfig {
+  id                  String    @id @default(cuid())
+  tenantId            String    @unique
+  channels            String[]  // ['WHATSAPP', 'RCS', 'SMS']
+  preferredChannel    String    @default("WHATSAPP") 
+  providers           Json      // Store specific config { whatsapp: { apiKey: ... }, rcs: { ... } }
+  isActive            Boolean   @default(true)
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  
+  tenant              Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@map("messaging_provider_configs")
 }

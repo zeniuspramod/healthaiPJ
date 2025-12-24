@@ -19,10 +19,11 @@ import {
   AlertDialogTitle,
   useToast,
 } from "@healthai/ui"
-import { Loader2, Calendar, CreditCard, Edit, XCircle } from "lucide-react"
+import { Loader2, Calendar, CreditCard, Edit, XCircle, Plus } from "lucide-react"
 import useSWR from "swr"
 import { format } from "date-fns"
 import { ModifySubscriptionDialog } from "./modify-subscription-dialog"
+import { AssignSubscriptionDialog } from "./assign-subscription-dialog"
 
 const fetcher = (url: string) => fetch(url).then((res) => res.json())
 
@@ -34,6 +35,7 @@ export function TenantSubscriptionInfo({ tenantId }: TenantSubscriptionInfoProps
   const { toast } = useToast()
   const [modifyingSubscription, setModifyingSubscription] = useState<any>(null)
   const [deactivatingSubscription, setDeactivatingSubscription] = useState<any>(null)
+  const [isAssignDialogOpen, setIsAssignDialogOpen] = useState(false)
   const [isDeactivating, setIsDeactivating] = useState(false)
   const { data: subscriptions, isLoading, error, mutate } = useSWR(
     `/api/subscriptions?tenantId=${tenantId}`,
@@ -164,7 +166,14 @@ export function TenantSubscriptionInfo({ tenantId }: TenantSubscriptionInfoProps
           <div className="text-center py-8">
             <CreditCard className="h-12 w-12 text-muted-foreground mx-auto mb-3" />
             <p className="text-sm text-muted-foreground">No subscriptions found</p>
-            <p className="text-xs text-muted-foreground mt-1">Create a subscription to get started</p>
+            <p className="text-xs text-muted-foreground mt-1 mb-4">Create a subscription to get started</p>
+            <Button
+              onClick={() => setIsAssignDialogOpen(true)}
+              className="bg-[#FF6B35] hover:bg-[#FF6B35]/90"
+            >
+              <Plus className="h-4 w-4 mr-2" />
+              Add Subscription
+            </Button>
           </div>
         )}
       </CardContent>
@@ -176,6 +185,16 @@ export function TenantSubscriptionInfo({ tenantId }: TenantSubscriptionInfoProps
         onSuccess={() => {
           mutate()
           setModifyingSubscription(null)
+        }}
+      />
+
+      <AssignSubscriptionDialog
+        open={isAssignDialogOpen}
+        onOpenChange={setIsAssignDialogOpen}
+        tenantId={tenantId}
+        onSuccess={() => {
+          mutate()
+          setIsAssignDialogOpen(false)
         }}
       />
 

@@ -1,8 +1,8 @@
-"use client"
+﻿"use client"
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { TrendingUp, TrendingDown, Activity, Calendar } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
+import { Badge } from "@healthai/ui"
 import { useEffect, useState } from "react"
 import { format, formatDistanceToNow } from "date-fns"
 
@@ -87,18 +87,18 @@ export function LifestyleTrendsCard({ patientId, refreshTrigger }: LifestyleTren
         // Check for smoking cessation
         if (prev.smokingStatus === 'Current' && entry.smokingStatus !== 'Current') {
             const timeAgo = formatDistanceToNow(new Date(entry.recordedAt))
-            messages.push(`🎉 Quit smoking ${timeAgo} ago`)
+            messages.push(`ðŸŽ‰ Quit smoking ${timeAgo} ago`)
         }
 
         // Check for exercise improvement
         if (prev.exerciseFrequency === 'Sedentary' && entry.exerciseFrequency !== 'Sedentary') {
-            messages.push(`💪 Started exercising`)
+            messages.push(`ðŸ’ª Started exercising`)
         }
 
         // Check for stress reduction
         if (prev.stressLevel === 'High' || prev.stressLevel === 'Severe') {
             if (entry.stressLevel === 'Low' || entry.stressLevel === 'Moderate') {
-                messages.push(`🧘 Stress levels improved`)
+                messages.push(`ðŸ§˜ Stress levels improved`)
             }
         }
 
@@ -226,3 +226,4 @@ export function LifestyleTrendsCard({ patientId, refreshTrigger }: LifestyleTren
         </Card>
     )
 }
+

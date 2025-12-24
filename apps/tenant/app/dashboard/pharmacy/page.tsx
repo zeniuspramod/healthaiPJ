@@ -1,37 +1,105 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import { ProtectedRoute } from "@/components/protected-route"
 import { DashboardLayout } from "@/components/dashboard-layout"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Badge } from "@/components/ui/badge"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Alert, AlertDescription } from "@/components/ui/alert"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Input } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
+import { Alert, AlertDescription } from "@healthai/ui"
 import { Pill, Search, Package, AlertTriangle, CheckCircle, TrendingDown, FileText, Activity, Shield, Loader2 } from "lucide-react"
 import { formatDate } from "@/lib/utils/date-utils"
-import { formatCurrency } from "@/lib/utils/format-utils"
+import { getInitials } from "@/lib/utils/format-utils" // Renamed to avoid conflict
 import { useLicenseValidation } from "@/lib/hooks/use-license-validation"
 import Link from "next/link"
 
+import { useTenantConfig } from "@/lib/hooks/use-tenant-config"
+
 export default function PharmacyPage() {
+  const { formatCurrency } = useTenantConfig()
   const [searchQuery, setSearchQuery] = useState("")
+  const [activeTab, setActiveTab] = useState("dispense")
   const [selectedCategory, setSelectedCategory] = useState<string>("all")
   const [selectedStatus, setSelectedStatus] = useState<string>("all")
 
   // License validation for pharmacy feature
-  const { 
-    hasFeature: hasPharmacyLicense, 
-    isLoading: licenseLoading, 
+  const {
+    hasFeature: hasPharmacyLicense,
+    isLoading: licenseLoading,
     error: licenseError,
-    warningMessage 
+    warningMessage
   } = useLicenseValidation('pharmacy')
 
+  interface Medication {
+    id: string
+    name: string
+    genericName: string
+    batchNumber: string
+    category: string
+    status: string
+    strength: string
+    dosageForm: string
+    manufacturer: string
+    expiryDate: Date
+    stockQuantity: number
+    reorderLevel: number
+    unitPrice: number
+  }
+
+  interface PrescriptionOrder {
+    id: string
+    status: string
+    prescriptionDate: Date
+    dispensedDate?: Date
+    dispensedBy?: string
+    notes?: string
+    patient: {
+      id: string
+      firstName: string
+      lastName: string
+      mrn: string
+    }
+    doctor: {
+      firstName: string
+      lastName: string
+    }
+    medications: {
+      medicationName: string
+      quantity: number
+      dosage: string
+      frequency: string
+      duration: string
+      instructions: string
+      dispensedQuantity?: number
+    }[]
+  }
+
+  interface PharmacyTransaction {
+    id: string
+    transactionDate: Date
+    paymentStatus: string
+    paymentMethod: string
+    subtotal: number
+    tax: number
+    total: number
+    patient: {
+      firstName: string
+      lastName: string
+      mrn: string
+    }
+    items: {
+      medicationName: string
+      quantity: number
+      total: number
+    }[]
+  }
+
   // Placeholder empty arrays since mock data doesn't exist
-  const mockMedications: any[] = []
-  const mockPrescriptionOrders: any[] = []
-  const mockPharmacyTransactions: any[] = []
+  const mockMedications: Medication[] = []
+  const mockPrescriptionOrders: PrescriptionOrder[] = []
+  const mockPharmacyTransactions: PharmacyTransaction[] = []
 
   const filteredMedications = mockMedications.filter((med) => {
     const matchesSearch =
@@ -105,12 +173,12 @@ export default function PharmacyPage() {
               <h1 className="text-3xl font-bold text-foreground">Pharmacy Management</h1>
               <p className="text-muted-foreground">Manage medications, prescriptions, and inventory</p>
             </div>
-            
+
             <Alert className="border-red-200 bg-red-50">
               <Shield className="h-4 w-4 text-red-600" />
               <AlertDescription className="text-red-800">
-                {licenseError 
-                  ? `License validation failed: ${licenseError}` 
+                {licenseError
+                  ? `License validation failed: ${licenseError}`
                   : "Your organization does not have access to the Pharmacy Management feature. Please contact your administrator to upgrade your subscription."
                 }
               </AlertDescription>
@@ -285,11 +353,11 @@ export default function PharmacyPage() {
                               <span className="font-medium">Generic:</span> {medication.genericName}
                             </div>
                             <div className="text-sm text-muted-foreground">
-                              <span className="font-medium">Form:</span> {medication.dosageForm} •{" "}
+                              <span className="font-medium">Form:</span> {medication.dosageForm} â€¢{" "}
                               <span className="font-medium">Manufacturer:</span> {medication.manufacturer}
                             </div>
                             <div className="text-xs text-muted-foreground">
-                              Batch: {medication.batchNumber} • Expiry: {formatDate(medication.expiryDate)}
+                              Batch: {medication.batchNumber} â€¢ Expiry: {formatDate(medication.expiryDate)}
                             </div>
                           </div>
                           <div className="text-right">
@@ -398,7 +466,7 @@ export default function PharmacyPage() {
                                   <span className="text-sm">Qty: {med.quantity}</span>
                                 </div>
                                 <div className="text-sm text-muted-foreground">
-                                  {med.dosage} • {med.frequency} • {med.duration}
+                                  {med.dosage} â€¢ {med.frequency} â€¢ {med.duration}
                                 </div>
                                 <div className="text-xs text-muted-foreground italic">{med.instructions}</div>
                                 {med.dispensedQuantity && (
@@ -526,3 +594,4 @@ export default function PharmacyPage() {
     </ProtectedRoute>
   )
 }
+

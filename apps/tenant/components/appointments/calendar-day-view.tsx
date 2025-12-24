@@ -1,7 +1,7 @@
-"use client"
+﻿"use client"
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
 import { Plus } from "lucide-react"
 import { formatTime } from "@/lib/utils/date-utils"
 import { NewAppointmentDialog } from "./new-appointment-dialog"
@@ -123,7 +123,7 @@ export function CalendarDayView({ date, appointments, onAppointmentClick, onAppo
                                                                         {apt.reason || 'No reason specified'}
                                                                     </div>
                                                                     <div className="text-xs text-muted-foreground mt-1">
-                                                                        {formatTime(apt.appointmentDate)} • {apt.duration}min
+                                                                        {formatTime(apt.appointmentDate)} â€¢ {apt.duration}min
                                                                     </div>
                                                                 </div>
                                                                 <div className="flex-shrink-0">
@@ -163,3 +163,4 @@ export function CalendarDayView({ date, appointments, onAppointmentClick, onAppo
         </>
     )
 }
+

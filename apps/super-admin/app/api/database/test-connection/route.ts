@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { DatabaseConfigurationService } from '@/lib/services/database-configuration-service'
+import { DatabaseConfigurationService } from '@healthai/services'
 
 export async function POST(request: NextRequest) {
   try {

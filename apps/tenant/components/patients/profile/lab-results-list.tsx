@@ -1,11 +1,11 @@
-"use client"
+﻿"use client"
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
 import { FileText, Download, Upload, Plus, LineChart as ChartIcon, List } from "lucide-react"
 import { formatDateTime } from "@/lib/utils/date-utils"
-import { Badge } from "@/components/ui/badge"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Badge } from "@healthai/ui"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
 import { LabResultsChart } from "@/components/patients/charts/lab-results-chart"
 
 interface LabResult {
@@ -120,3 +120,4 @@ export function LabResultsList({ labOrders }: LabResultsListProps) {
         </Card>
     )
 }
+

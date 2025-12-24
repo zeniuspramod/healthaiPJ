@@ -1,4 +1,4 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+﻿import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { Users, Home, Wallet, GraduationCap, Bus, Utensils } from "lucide-react"
 import { EditSDOHDialog } from "../patient-forms/edit-sdoh-dialog"
 
@@ -46,3 +46,4 @@ export function SocialDeterminantsCard({ patientId, data }: SocialDeterminantsCa
         </Card>
     )
 }
+

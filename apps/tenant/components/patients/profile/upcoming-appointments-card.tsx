@@ -1,11 +1,11 @@
-"use client"
+﻿"use client"
 
 import { useState, useEffect } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { Calendar, Clock, MapPin, Video } from "lucide-react"
 import { formatDateTime } from "@/lib/utils/date-utils"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { Badge } from "@healthai/ui"
+import { Button } from "@healthai/ui"
 import { Appointment } from "@/lib/types"
 
 interface UpcomingAppointmentsCardProps {
@@ -126,3 +126,4 @@ export function UpcomingAppointmentsCard({ patientId }: UpcomingAppointmentsCard
         </Card>
     )
 }
+

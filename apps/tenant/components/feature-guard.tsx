@@ -1,7 +1,7 @@
-"use client";
+﻿"use client";
 
 import { useAuth } from "@/lib/auth-context";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@healthai/ui";
 import { Lock } from "lucide-react";
 
 interface FeatureGuardProps {
@@ -41,3 +41,4 @@ export function FeatureGuard({ license, children, fallback, showLock = false }: 
 
     return <>{fallback || null}</>;
 }
+

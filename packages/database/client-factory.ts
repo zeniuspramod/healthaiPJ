@@ -14,7 +14,7 @@ export const managementDb = new ManagementClient({
 // Global Shared Application Client (Data Plane)
 // Connects to "Middle/Shared" Database
 // Used for "Shared" tenants
-const sharedApplicationDb = new ApplicationClient({
+export const sharedApplicationDb = new ApplicationClient({
     datasources: {
         db: {
             url: process.env.DATABASE_URL

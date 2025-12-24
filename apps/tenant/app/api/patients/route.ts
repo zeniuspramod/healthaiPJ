@@ -58,10 +58,44 @@ export async function POST(request: NextRequest) {
         const patientService = new PatientService(prisma, tenantId)
 
         const body = await request.json()
-        const validatedData = createPatientSchema.parse(body)
+
+        let validatedData;
+
+        // Handle Fast Track / Walk-in Registration
+        if (body.isFastTrack) {
+            // For fast track, we manually construct the full payload with defaults
+            // to satisfy the strict schema and database constraints
+            const fastTrackPayload = {
+                ...body,
+                // Defaults for missing required fields
+                email: body.email || `walkin-${Date.now()}@temp.healthai.com`, // Unique dummy email
+                address: body.address || "Walk-in Patient (Address Not Provided)",
+                city: body.city || "Local",
+                state: body.state || "Unknown",
+                zipCode: body.zipCode || "00000",
+                country: body.country || "USA",
+
+                // Emergency Contact Defaults
+                emergencyContactName: body.emergencyContactName || "Self",
+                emergencyContactRelationship: body.emergencyContactRelationship || "Self",
+                emergencyContactPhone: body.emergencyContactPhone || body.phone, // Use patient phone as fallback
+
+                // Ensure defaults
+                allergies: [],
+                familyHistory: [],
+                conditions: [],
+                insurancePolicies: [],
+                consents: []
+            }
+
+            validatedData = createPatientSchema.parse(fastTrackPayload)
+        } else {
+            // Regular strict validation
+            validatedData = createPatientSchema.parse(body)
+        }
 
         // Get tenant configuration for MRN generation (passed to service)
-        const { TenantConfigService } = await import('@/lib/services/tenant-config-service')
+        const { TenantConfigService } = await import('@healthai/services')
         const tenantConfig = await TenantConfigService.getConfig(tenantId)
 
         if (!tenantConfig) {

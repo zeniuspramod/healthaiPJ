@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import {
@@ -8,9 +8,9 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
+} from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
 import { Video, ArrowUpDown } from "lucide-react"
 import { formatDate, formatTime } from "@/lib/utils/date-utils"
 import { getStatusColor } from "@/lib/utils/format-utils"
@@ -161,3 +161,4 @@ export function AppointmentsTable({ appointments, onViewDetails }: AppointmentsT
     </div>
   )
 }
+

@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import { RecordViewer } from "@/components/clinical/record-viewer"
@@ -8,9 +8,9 @@ import {
     CardDescription,
     CardHeader,
     CardTitle,
-} from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Button } from "@/components/ui/button"
+} from "@healthai/ui"
+import { Input } from "@healthai/ui"
+import { Button } from "@healthai/ui"
 import { Search } from "lucide-react"
 
 export default function RecordsPage() {
@@ -73,3 +73,4 @@ export default function RecordsPage() {
         </div>
     )
 }
+

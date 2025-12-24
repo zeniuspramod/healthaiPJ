@@ -1,12 +1,12 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
 import { Activity, Plus, List, LineChart as ChartIcon, Edit, Trash2 } from "lucide-react"
 import { formatDateTime } from "@/lib/utils/date-utils"
-import { Badge } from "@/components/ui/badge"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Badge } from "@healthai/ui"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
 import { SymptomAnalysisChart } from "@/components/patients/charts/symptom-analysis-chart"
 import { LogSymptomDialog } from "@/components/patients/dialogs/log-symptom-dialog"
 import { EditSymptomDialog } from "@/components/patients/dialogs/edit-symptom-dialog"
@@ -19,7 +19,7 @@ import {
     AlertDialogFooter,
     AlertDialogHeader,
     AlertDialogTitle,
-} from "@/components/ui/alert-dialog"
+} from "@healthai/ui"
 import { toast } from "sonner"
 
 interface SymptomLog {
@@ -217,3 +217,4 @@ export function SymptomsList({ symptomLogs, patientId, onRefresh }: SymptomsList
         </>
     )
 }
+

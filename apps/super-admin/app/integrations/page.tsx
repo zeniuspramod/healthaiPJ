@@ -20,15 +20,30 @@ import {
   SelectTrigger,
   SelectValue,
   Pagination,
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+  useToast,
 } from "@healthai/ui"
-import { Plus, Package, Loader2, Star } from 'lucide-react'
+import { Plus, Package, Loader2, Star, Eye, Trash2 } from 'lucide-react'
 import { useState, useEffect, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useIntegrations } from '@/lib/hooks/use-integrations'
+import { IntegrationTemplateFormDialog } from '@/components/super-admin/integration-template-form-dialog'
 
 const IntegrationsContent = () => {
   const router = useRouter()
   const searchParams = useSearchParams()
+  const { toast } = useToast()
 
   // Get URL parameters
   const categoryFromUrl = searchParams.get('category') || 'all'
@@ -39,6 +54,15 @@ const IntegrationsContent = () => {
   const [categoryFilter, setCategoryFilter] = useState<string>(categoryFromUrl)
   const [page, setPage] = useState<number>(pageFromUrl)
   const [pageSize, setPageSize] = useState<number>(pageSizeFromUrl)
+
+  // Dialog states
+  const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const [selectedTemplate, setSelectedTemplate] = useState<any | null>(null)
+
+  // Delete states
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false)
+  const [templateToDelete, setTemplateToDelete] = useState<any | null>(null)
+  const [isDeleting, setIsDeleting] = useState(false)
 
   // Use the hook to fetch data
   const {
@@ -87,6 +111,56 @@ const IntegrationsContent = () => {
     updateUrl(categoryFilter, 1, newPageSize)
   }
 
+  const handleCreate = () => {
+    setSelectedTemplate(null)
+    setIsDialogOpen(true)
+  }
+
+  const handleEdit = (template: any) => {
+    setSelectedTemplate(template)
+    setIsDialogOpen(true)
+  }
+
+  const handleDeleteClick = (template: any) => {
+    setTemplateToDelete(template)
+    setIsDeleteDialogOpen(true)
+  }
+
+  const handleDeleteConfirm = async () => {
+    if (!templateToDelete) return
+
+    setIsDeleting(true)
+    try {
+      const response = await fetch(`/api/integration-templates/${templateToDelete.id}?reason=Deleted by user`, {
+        method: 'DELETE',
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.error?.message || 'Failed to delete template')
+      }
+
+      toast({
+        title: "Template Deleted",
+        description: "The integration template has been successfully deleted.",
+      })
+
+      // Refresh the list
+      mutate()
+      setIsDeleteDialogOpen(false)
+      setTemplateToDelete(null)
+    } catch (error) {
+      toast({
+        title: "Delete Failed",
+        description: error instanceof Error ? error.message : "Failed to delete template",
+        variant: "destructive",
+      })
+    } finally {
+      setIsDeleting(false)
+    }
+  }
+
   const getCategoryBadge = (category: string) => {
     const colors: Record<string, string> = {
       llm: 'bg-purple-100 text-purple-800',
@@ -112,7 +186,10 @@ const IntegrationsContent = () => {
             Manage third-party integration templates
           </p>
         </div>
-        <Button className="bg-secondary hover:bg-secondary/90">
+        <Button
+          className="bg-[#FF6B35] hover:bg-[#FF6B35]/90"
+          onClick={handleCreate}
+        >
           <Plus className="h-4 w-4 mr-2 flex-shrink-0" />
           <span className="truncate">Create Template</span>
         </Button>
@@ -219,9 +296,48 @@ const IntegrationsContent = () => {
                           </span>
                         </TableCell>
                         <TableCell className="text-right">
-                          <Button variant="ghost" size="sm">
-                            Manage
-                          </Button>
+                          <div className="flex items-center justify-end gap-2">
+                            <TooltipProvider>
+                              <Tooltip>
+                                <TooltipTrigger asChild>
+                                  <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    className="h-8 w-8 p-0 hover:bg-blue-50"
+                                    onClick={() => handleEdit(template)}
+                                  >
+                                    <Eye className="h-4 w-4 text-blue-600" />
+                                  </Button>
+                                </TooltipTrigger>
+                                <TooltipContent>
+                                  <p>View Details</p>
+                                </TooltipContent>
+                              </Tooltip>
+                            </TooltipProvider>
+
+                            <TooltipProvider>
+                              <Tooltip>
+                                <TooltipTrigger asChild>
+                                  <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    className="h-8 w-8 p-0 hover:bg-red-50"
+                                    onClick={() => handleDeleteClick(template)}
+                                    disabled={isDeleting && templateToDelete?.id === template.id}
+                                  >
+                                    {isDeleting && templateToDelete?.id === template.id ? (
+                                      <Loader2 className="h-4 w-4 animate-spin text-red-600" />
+                                    ) : (
+                                      <Trash2 className="h-4 w-4 text-red-600" />
+                                    )}
+                                  </Button>
+                                </TooltipTrigger>
+                                <TooltipContent>
+                                  <p>Delete Template</p>
+                                </TooltipContent>
+                              </Tooltip>
+                            </TooltipProvider>
+                          </div>
                         </TableCell>
                       </TableRow>
                     ))}
@@ -258,6 +374,48 @@ const IntegrationsContent = () => {
           )}
         </CardContent>
       </Card>
+
+      {/* Create/Edit Template Dialog */}
+      <IntegrationTemplateFormDialog
+        open={isDialogOpen}
+        onOpenChange={setIsDialogOpen}
+        template={selectedTemplate}
+        onSuccess={() => {
+          setIsDialogOpen(false)
+          mutate()
+          setSelectedTemplate(null)
+        }}
+      />
+
+      {/* Delete Confirmation Dialog */}
+      <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete Integration Template?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Are you sure you want to delete "{templateToDelete?.name}"?
+              This will deprecate the template. Existing assignments will continue to work, but new ones cannot be created.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={isDeleting}>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={handleDeleteConfirm}
+              disabled={isDeleting}
+              className="bg-red-600 hover:bg-red-700"
+            >
+              {isDeleting ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Deleting...
+                </>
+              ) : (
+                'Delete'
+              )}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   )
 }
@@ -275,4 +433,3 @@ export default function IntegrationsPage() {
     </SuperAdminLayout>
   )
 }
-

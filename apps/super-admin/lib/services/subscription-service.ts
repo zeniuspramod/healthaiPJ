@@ -11,7 +11,7 @@ export interface CreateSubscriptionData {
     endDate: Date
     autoRenew?: boolean
     billingCycle: 'monthly' | 'yearly'
-    licenseTypeIds?: string[] // Optional: assign licenses during creation
+    licenses?: { licenseTypeId: string; quantity: number }[] // Changed from licenseTypeIds
 }
 
 export interface UpdateSubscriptionData {
@@ -24,7 +24,7 @@ export interface UpdateSubscriptionData {
     autoRenew?: boolean
     billingCycle?: string
     status?: 'active' | 'expired' | 'cancelled' | 'trial'
-    licenseTypeIds?: string[] // Optional: update licenses when plan changes
+    licenses?: { licenseTypeId: string; quantity: number }[] // Changed from licenseTypeIds
 }
 
 export class SubscriptionService {
@@ -76,13 +76,14 @@ export class SubscriptionService {
         })
 
         // Assign licenses if provided
-        if (data.licenseTypeIds && data.licenseTypeIds.length > 0) {
+        if (data.licenses && data.licenses.length > 0) {
             await Promise.all(
-                data.licenseTypeIds.map((licenseTypeId) =>
+                data.licenses.map((license) =>
                     prisma.subscriptionLicense.create({
                         data: {
                             subscriptionId: subscription.id,
-                            licenseTypeId,
+                            licenseTypeId: license.licenseTypeId,
+                            quantity: license.quantity,
                         },
                     })
                 )
@@ -119,34 +120,44 @@ export class SubscriptionService {
             }
         }
 
-        // Extract licenseTypeIds before updating subscription
-        const { licenseTypeIds, ...subscriptionData } = data
+        // Extract licenses before updating subscription
+        const { licenses, ...subscriptionData } = data
 
         const updatedSubscription = await prisma.subscription.update({
             where: { id: subscriptionId },
             data: subscriptionData,
         })
 
-        // Update licenses if licenseTypeIds are provided
-        if (licenseTypeIds !== undefined) {
+        // Update licenses if provided
+        if (licenses !== undefined) {
             // Delete existing licenses
             await prisma.subscriptionLicense.deleteMany({
                 where: { subscriptionId },
             })
 
             // Create new licenses
-            if (licenseTypeIds.length > 0) {
+            if (licenses.length > 0) {
                 await Promise.all(
-                    licenseTypeIds.map((licenseTypeId) =>
+                    licenses.map((license) =>
                         prisma.subscriptionLicense.create({
                             data: {
                                 subscriptionId,
-                                licenseTypeId,
+                                licenseTypeId: license.licenseTypeId,
+                                quantity: license.quantity,
                             },
                         })
                     )
                 )
             }
+        }
+
+        // Sync tenant limits
+        const subscription = await prisma.subscription.findUnique({
+            where: { id: subscriptionId }
+        })
+
+        if (subscription) {
+            await this.syncTenantLimits(subscription.tenantId)
         }
 
         // Return subscription with updated licenses
@@ -365,5 +376,54 @@ export class SubscriptionService {
         }
 
         return results
+    }
+
+    /**
+     * Sync tenant limits (maxUsers, storageQuotaMB) from active subscription licenses
+     */
+    static async syncTenantLimits(tenantId: string) {
+        try {
+            const subscription = await this.getActiveSubscription(tenantId)
+
+            // If no active subscription, we might revert to trial defaults or keep as is.
+            // For now, we only sync if there IS an active subscription.
+            if (!subscription) return
+
+            let maxUsers: number | undefined
+            let storageQuotaMB: number | undefined
+
+            for (const license of subscription.licenses) {
+                if (!license.isActive) continue
+
+                const key = license.licenseType.key
+                const quantity = license.quantity
+
+                if (quantity === null || quantity === undefined) continue
+
+                // Check for Users license (case-insensitive match for safety, though user specified 'Users')
+                if (key === 'Users' || key === 'users') {
+                    maxUsers = quantity
+                }
+
+                // Check for Storage license
+                if (key === 'STORAGE_QUOTA') {
+                    storageQuotaMB = quantity
+                }
+            }
+
+            // Only update if we found values to sync
+            if (maxUsers !== undefined || storageQuotaMB !== undefined) {
+                await prisma.tenant.update({
+                    where: { id: tenantId },
+                    data: {
+                        ...(maxUsers !== undefined && { maxUsers }),
+                        ...(storageQuotaMB !== undefined && { storageQuotaMB }),
+                    }
+                })
+            }
+        } catch (error) {
+            console.error(`Failed to sync tenant limits for ${tenantId}:`, error)
+            // Don't throw, just log error so we don't block the main operation
+        }
     }
 }

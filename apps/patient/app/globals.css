@@ -1,221 +1,117 @@
-@import "tailwindcss";
-@import "tw-animate-css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@custom-variant dark (&:is(.dark *));
+@layer base {
+  :root {
+    /* Brand: Orange #FF6B35, Dark Blue #1E3A5F, Teal #4ECDC4 */
+    --background: oklch(0.97 0 0);
+    --foreground: oklch(0.35 0.08 260);
 
-:root {
-  /* Brand: Orange #FF6B35, Dark Blue #1E3A5F, Teal #4ECDC4 */
-  --background: oklch(0.97 0 0);
-  /* #F8FAFB */
-  --foreground: oklch(0.35 0.08 260);
-  /* #1E3A5F (Dark Blue) */
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.35 0.08 260);
 
-  --card: oklch(1 0 0);
-  /* White */
-  --card-foreground: oklch(0.35 0.08 260);
-  /* #1E3A5F */
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.35 0.08 260);
 
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.35 0.08 260);
+    --primary: oklch(0.64 0.18 45);
+    --primary-foreground: oklch(1 0 0);
 
-  --primary: oklch(0.64 0.18 45);
-  /* #FF6B35 (Orange) */
-  --primary-foreground: oklch(1 0 0);
-  /* White */
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.35 0.08 260);
 
-  --secondary: oklch(0.97 0 0);
-  /* Very light grey/blue */
-  --secondary-foreground: oklch(0.35 0.08 260);
+    --muted: oklch(0.96 0.01 260);
+    --muted-foreground: oklch(0.55 0.05 260);
 
-  --muted: oklch(0.96 0.01 260);
-  /* Light blue-grey */
-  --muted-foreground: oklch(0.55 0.05 260);
+    --accent: oklch(0.88 0.1 170);
+    --accent-foreground: oklch(0.35 0.08 260);
 
-  --accent: oklch(0.88 0.1 170);
-  /* #4ECDC4 (Teal light variation) or just Light Blue */
-  --accent-foreground: oklch(0.35 0.08 260);
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-foreground: oklch(1 0 0);
 
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(1 0 0);
+    --border: oklch(0.92 0.02 260);
+    --input: oklch(0.92 0.02 260);
+    --ring: oklch(0.64 0.18 45);
 
-  --border: oklch(0.92 0.02 260);
-  --input: oklch(0.92 0.02 260);
-  --ring: oklch(0.64 0.18 45);
-  /* Orange ring */
+    --radius: 0.625rem;
 
-  --radius: 0.625rem;
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+  }
 
-  --sidebar: oklch(0.35 0.08 260);
-  /* #1E3A5F (Dark Blue Sidebar) */
-  --sidebar-foreground: oklch(1 0 0);
-  /* White text */
-  --sidebar-primary: oklch(0.64 0.18 45);
-  /* Orange active state */
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.40 0.08 260);
-  /* Slightly lighter blue for hover */
-  --sidebar-accent-foreground: oklch(1 0 0);
-  --sidebar-border: oklch(0.40 0.08 260);
-  --sidebar-ring: oklch(0.64 0.18 45);
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.145 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.145 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: oklch(0.439 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.269 0 0);
-  --sidebar-ring: oklch(0.439 0 0);
-}
-
-@theme inline {
-  --font-sans: "Geist", "Geist Fallback";
-  --font-mono: "Geist Mono", "Geist Mono Fallback";
-
-  /* Patient-Friendly Healthcare Theme Colors */
-  --color-primary: #ff6b35;
-  /* Warm orange for primary actions (Matches Tenant Portal) */
-  --color-primary-foreground: #ffffff;
-
-  --color-secondary: #1e3a5f;
-  /* Professional dark blue */
-  --color-secondary-foreground: #ffffff;
-
-  --color-accent: #4ecdc4;
-  /* Calming teal for highlights */
-  --color-accent-foreground: #1e3a5f;
-
-  --color-background: #f8fafb;
-  /* Very light background for comfort */
-  --color-foreground: #1e3a5f;
-
-  --color-card: #ffffff;
-  --color-card-foreground: #1e3a5f;
-
-  --color-muted: #e8edf2;
-  --color-muted-foreground: #64748b;
-
-  --color-border: #e2e8f0;
-  --color-input: #e2e8f0;
-  --color-ring: #ff6b35;
-  /* Orange for focus rings */
-
-  --color-success: #10b981;
-  /* Green for positive actions */
-  --color-success-foreground: #ffffff;
-
-  --color-warning: #f59e0b;
-  /* Amber for warnings */
-  --color-warning-foreground: #ffffff;
-
-  --color-destructive: #ef4444;
-  /* Red for critical actions */
-  --color-destructive-foreground: #ffffff;
-
-  --radius: 0.75rem;
-  /* Slightly more rounded for friendlier feel */
-
-  /* Map to CSS variables */
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  .dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.145 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.145 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.985 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.396 0.141 25.723);
+    --destructive-foreground: oklch(0.637 0.237 25.331);
+    --border: oklch(0.269 0 0);
+    --input: oklch(0.269 0 0);
+    --ring: oklch(0.439 0 0);
+    --chart-1: oklch(0.488 0.243 264.376);
+    --chart-2: oklch(0.696 0.17 162.48);
+    --chart-3: oklch(0.769 0.188 70.08);
+    --chart-4: oklch(0.627 0.265 303.9);
+    --chart-5: oklch(0.645 0.246 16.439);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(0.269 0 0);
+    --sidebar-ring: oklch(0.439 0 0);
+  }
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
 
   body {
     @apply bg-background text-foreground;
     font-size: 16px;
-    /* Larger base font size for better readability */
     line-height: 1.6;
-    /* Better line spacing for readability */
   }
+}
 
-  /* Patient-friendly typography */
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    @apply font-medium;
-    /* Less bold headings for softer appearance */
-  }
+/* Fix z-index for Radix UI portals */
+[data-slot="dialog-overlay"],
+[data-radix-dialog-overlay] {
+  z-index: 9998 !important;
+}
 
-  /* Larger touch targets for mobile accessibility */
-  button,
-  a,
-  input,
-  select,
-  textarea {
-    min-height: 44px;
-    /* WCAG recommended minimum touch target size */
-  }
+[data-slot="dialog-content"],
+[data-radix-dialog-content] {
+  z-index: 9999 !important;
+}
 
-  /* Better focus indicators for accessibility */
-  :focus-visible {
-    @apply outline-2 outline-offset-2 outline-primary;
-  }
+[data-radix-popper-content-wrapper] {
+  z-index: 9999 !important;
+}
+
+[data-radix-select-viewport] {
+  z-index: 9999 !important;
+}
+
+[data-radix-dropdown-menu-content] {
+  z-index: 9999 !important;
 }

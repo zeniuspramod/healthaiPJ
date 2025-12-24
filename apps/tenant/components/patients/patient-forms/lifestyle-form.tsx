@@ -1,8 +1,8 @@
-import { Label } from "@/components/ui/label"
-import { Input } from "@/components/ui/input"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Textarea } from "@/components/ui/textarea"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+﻿import { Label } from "@healthai/ui"
+import { Input } from "@healthai/ui"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@healthai/ui"
+import { Textarea } from "@healthai/ui"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { Activity, Users } from "lucide-react"
 
 export function LifestyleForm({ formData, setFormData }: any) {
@@ -197,3 +197,4 @@ export function LifestyleForm({ formData, setFormData }: any) {
         </div>
     )
 }
+

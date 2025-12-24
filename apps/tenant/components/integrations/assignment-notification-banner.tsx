@@ -1,12 +1,12 @@
-"use client"
+﻿"use client"
 
 import { useState, useEffect } from "react"
-import { Alert, AlertDescription } from "@/components/ui/alert"
-import { Button } from "@/components/ui/button"
+import { Alert, AlertDescription } from "@healthai/ui"
+import { Button } from "@healthai/ui"
 import { X, Info, ExternalLink, AlertCircle } from "lucide-react"
 import Link from "next/link"
 import { useSession } from "next-auth/react"
-import { IntegrationConfigService } from "@/lib/services/integration-config-service"
+
 
 interface AssignmentNotification {
   id: string
@@ -27,20 +27,23 @@ export function AssignmentNotificationBanner() {
 
     const checkForNewAssignments = async () => {
       try {
+        const { getIntegrationStatus } = await import('@/app/actions/integrations')
+        const status = await getIntegrationStatus()
+
         // Check if integration cache is stale and show warning
-        const isStale = IntegrationConfigService.isCacheStale(session.user.tenantId)
-        const cacheAge = IntegrationConfigService.getCacheAge(session.user.tenantId)
-        
-        if (isStale && cacheAge && cacheAge > 5) {
-          const minutes = Math.floor(cacheAge / 1000 / 60)
+        // Note: Server action currently returns isStale: false placeholder
+        // future improvement: enhance server action to return actual age
+
+        if (status.isStale && status.cacheAge && status.cacheAge > 5 * 60 * 1000) {
+          const minutes = Math.floor(status.cacheAge / 1000 / 60)
           setCacheWarning(`Integration data is ${minutes} minutes old. Some features may not reflect recent changes.`)
         } else {
           setCacheWarning(null)
         }
 
-        // Get cached integrations to check for recent assignments
-        const cachedIntegrations = IntegrationConfigService.getCachedIntegrations(session.user.tenantId)
-        
+        // Get cached integrations from server action
+        const cachedIntegrations = status.cachedIntegrations
+
         // For now, we'll still check localStorage for recent assignments
         // In a real implementation, this would be replaced with API calls
         const recentAssignments = localStorage.getItem("recentIntegrationAssignments")
@@ -58,16 +61,16 @@ export function AssignmentNotificationBanner() {
     }
 
     checkForNewAssignments()
-    
+
     // Check periodically for new assignments
     const interval = setInterval(checkForNewAssignments, 30000) // Every 30 seconds
-    
+
     return () => clearInterval(interval)
   }, [session?.user?.tenantId])
 
   const handleDismiss = (notificationId: string) => {
     setDismissed(prev => new Set(prev).add(notificationId))
-    
+
     // Mark as read in localStorage
     const recentAssignments = localStorage.getItem("recentIntegrationAssignments")
     if (recentAssignments) {
@@ -110,7 +113,7 @@ export function AssignmentNotificationBanner() {
           </AlertDescription>
         </Alert>
       )}
-      
+
       {/* Integration assignment notifications */}
       {visibleNotifications.map((notification) => (
         <Alert key={notification.id} className="bg-blue-50 border-blue-200">

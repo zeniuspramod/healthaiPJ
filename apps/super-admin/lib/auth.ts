@@ -18,33 +18,46 @@ export const authConfig: NextAuthConfig = {
         }
 
         // Check if it's a super admin login
-        const superAdmin = await prisma.superAdmin.findUnique({
-          where: { email: credentials.email as string },
-        })
+        console.log(`[Auth] Attempting login for: ${credentials.email}`)
 
-        if (!superAdmin) {
+        try {
+          const superAdmin = await prisma.superAdmin.findUnique({
+            where: { email: credentials.email as string },
+          })
+
+          console.log(`[Auth] User lookup result: ${superAdmin ? 'Found' : 'Not Found'}`)
+
+          if (!superAdmin) {
+            console.log('[Auth] User not found returning null')
+            return null
+          }
+
+          if (!superAdmin.isActive) {
+            console.log('[Auth] User inactive')
+            throw new Error('Your account has been deactivated. Please contact support.')
+          }
+
+          const isPasswordValid = await bcrypt.compare(
+            credentials.password as string,
+            superAdmin.password
+          )
+
+          console.log(`[Auth] Password valid: ${isPasswordValid}`)
+
+          if (!isPasswordValid) {
+            return null
+          }
+
+          return {
+            id: superAdmin.id,
+            email: superAdmin.email,
+            name: `${superAdmin.firstName} ${superAdmin.lastName}`,
+            role: superAdmin.role,
+            portal: 'super-admin', // Portal-specific claim
+          }
+        } catch (error) {
+          console.error('[Auth] Error in authorize:', error)
           return null
-        }
-
-        if (!superAdmin.isActive) {
-          throw new Error('Your account has been deactivated. Please contact support.')
-        }
-
-        const isPasswordValid = await bcrypt.compare(
-          credentials.password as string,
-          superAdmin.password
-        )
-
-        if (!isPasswordValid) {
-          return null
-        }
-
-        return {
-          id: superAdmin.id,
-          email: superAdmin.email,
-          name: `${superAdmin.firstName} ${superAdmin.lastName}`,
-          role: superAdmin.role,
-          portal: 'super-admin', // Portal-specific claim
         }
       },
     }),

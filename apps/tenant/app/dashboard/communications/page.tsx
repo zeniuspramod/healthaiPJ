@@ -1,12 +1,12 @@
-"use client"
+﻿"use client"
 
 import { ProtectedRoute } from "@/components/protected-route"
 import { DashboardLayout } from "@/components/dashboard-layout"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Badge } from "@/components/ui/badge"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Input } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
 import { MessageSquare, Send, Search, TrendingUp, CheckCircle2, Clock, AlertCircle } from "lucide-react"
 import { mockMessages, getPatientById } from "@/lib/mock-data"
 import { getRelativeTime } from "@/lib/utils/date-utils"
@@ -173,3 +173,4 @@ function getStatusBadgeColor(status: string): string {
   }
   return colors[status] || "bg-gray-100 text-gray-700"
 }
+

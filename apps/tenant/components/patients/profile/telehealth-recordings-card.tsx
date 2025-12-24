@@ -1,9 +1,9 @@
-"use client"
+﻿"use client"
 
 import { useEffect, useState } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
 import { Video, Play, Calendar, Clock, User, Loader2 } from "lucide-react"
 import { formatDate, formatTime } from "@/lib/utils/date-utils"
 
@@ -185,3 +185,4 @@ export function TelehealthRecordingsCard({ patientId }: TelehealthRecordingsCard
         </Card>
     )
 }
+

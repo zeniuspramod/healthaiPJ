@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { TenantConfigService } from '@/lib/services/tenant-config-service'
+import { TenantConfigService } from '@healthai/services'
 
 export async function POST(request: Request) {
     try {

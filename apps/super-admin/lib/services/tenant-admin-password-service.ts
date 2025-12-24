@@ -8,10 +8,13 @@
  */
 
 import { prisma } from '@/lib/db'
-import { DatabaseConfigurationService } from './database-configuration-service'
 import { PasswordManagementService } from './password-management-service'
-import { DatabaseEncryptionService } from './database-encryption-service'
-import { sendTenantAdminWelcomeEmail } from '@healthai/services'
+import {
+  DatabaseConfigurationService,
+  DatabaseEncryptionService,
+  sendTenantAdminWelcomeEmail,
+  querySharedDb
+} from '@healthai/services'
 import { Client } from 'pg'
 import crypto from 'crypto'
 
@@ -185,8 +188,7 @@ export class TenantAdminPasswordService {
         // For shared deployments, query the shared tenant-patient database
         console.log(`[TENANT ADMIN PASSWORD] Querying shared database for tenant: ${tenantId}`)
 
-        // Import the shared database client
-        const { querySharedDb } = await import('./shared-database-client')
+
 
         const result = await querySharedDb(`
           SELECT id, email, "firstName", "lastName", phone, role, "isActive", "createdAt"
@@ -268,10 +270,10 @@ export class TenantAdminPasswordService {
           // Update password in isolated database
           const result = await client.query(`
             UPDATE users 
-            SET password = $1, "updatedAt" = $2, "passwordChangedAt" = $3
+            SET password = $1, "updatedAt" = $2
             WHERE id = $3 AND "tenantId" = $4
             RETURNING email, "firstName", "lastName"
-          `, [hashedPassword, new Date(), new Date(), userId, tenantId])
+          `, [hashedPassword, new Date(), userId, tenantId])
 
           if (result.rows.length === 0) {
             throw new Error(`Administrator not found: ${userId}`)
@@ -289,15 +291,14 @@ export class TenantAdminPasswordService {
         console.log(`  Tenant ID: ${tenantId}`)
         console.log(`  User ID: ${userId}`)
 
-        // Import the shared database client
-        const { querySharedDb } = await import('./shared-database-client')
+
 
         const result = await querySharedDb(`
           UPDATE users 
-          SET password = $1, "updatedAt" = $2, "passwordChangedAt" = $3
-          WHERE id = $4 AND "tenantId" = $5
+          SET password = $1, "updatedAt" = $2
+          WHERE id = $3 AND "tenantId" = $4
           RETURNING email, "firstName", "lastName"
-        `, [hashedPassword, new Date(), new Date(), userId, tenantId])
+        `, [hashedPassword, new Date(), userId, tenantId])
 
         if (result.rows.length === 0) {
           throw new Error(`Administrator not found: ${userId}`)
@@ -343,24 +344,10 @@ export class TenantAdminPasswordService {
         }
       }
 
-      // Store temporary password record for audit purposes
-      const encryptedPasswordData = DatabaseEncryptionService.encrypt(newPassword)
-      const serializedEncryptedPassword = DatabaseEncryptionService.serialize(encryptedPasswordData)
-
-      await prisma.tenantAdminTemporaryPassword.create({
-        data: {
-          tenantId,
-          userId,
-          userEmail,
-          encryptedPassword: serializedEncryptedPassword,
-          expiresAt: new Date(Date.now() + this.PASSWORD_EXPIRY_HOURS * 60 * 60 * 1000),
-          createdBy: 'system', // This would be the current super admin ID in production
-        }
-      })
-
+      // Return success with the new password
       return {
         success: true,
-        password: shouldSendEmail ? undefined : newPassword,
+        password: newPassword,
         emailSent
       }
     } catch (error) {
@@ -419,8 +406,7 @@ export class TenantAdminPasswordService {
         console.log(`  Tenant ID: ${tenantId}`)
         console.log(`  User ID: ${userId}`)
 
-        // Import the shared database client
-        const { querySharedDb } = await import('./shared-database-client')
+
 
         const result = await querySharedDb(`
           SELECT id, email, "firstName", "lastName", phone, role, "isActive", "createdAt"
@@ -493,8 +479,7 @@ export class TenantAdminPasswordService {
         console.log(`  User ID: ${userId}`)
         console.log(`  Active: ${isActive}`)
 
-        // Import the shared database client
-        const { querySharedDb } = await import('./shared-database-client')
+
 
         const result = await querySharedDb(`
           UPDATE users 

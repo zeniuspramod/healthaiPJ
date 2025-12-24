@@ -1,10 +1,10 @@
-"use client"
+﻿"use client"
 
 import { useState, useEffect } from "react"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@healthai/ui"
 import { ChevronDown, AlertTriangle, CheckCircle, Clock } from "lucide-react"
 import { DeferModal } from "./defer-modal"
 
@@ -57,7 +57,7 @@ export function DischargePlanCard({ patientId }: DischargePlanCardProps) {
                 <div className="flex justify-between items-start">
                     <div>
                         <CardTitle className="flex items-center gap-2">
-                            🤖 AI Discharge Recommendation
+                            ðŸ¤– AI Discharge Recommendation
                             {status === "DEFERRED" && <Badge variant="secondary">Paused</Badge>}
                         </CardTitle>
                         <CardDescription>
@@ -98,7 +98,7 @@ export function DischargePlanCard({ patientId }: DischargePlanCardProps) {
                         <Collapsible>
                             <CollapsibleTrigger asChild>
                                 <Button variant="ghost" size="sm" className="w-full flex justify-between">
-                                    <span>💡 View Clinical Rationale & Factors</span>
+                                    <span>ðŸ’¡ View Clinical Rationale & Factors</span>
                                     <ChevronDown className="h-4 w-4" />
                                 </Button>
                             </CollapsibleTrigger>
@@ -130,8 +130,8 @@ export function DischargePlanCard({ patientId }: DischargePlanCardProps) {
             {status !== "DEFERRED" && (
                 <CardFooter className="flex justify-between gap-2 border-t pt-4">
                     <div className="flex gap-2">
-                        <Button variant="default" size="sm">✓ Accept Plan</Button>
-                        <Button variant="outline" size="sm">✏️ Modify</Button>
+                        <Button variant="default" size="sm">âœ“ Accept Plan</Button>
+                        <Button variant="outline" size="sm">âœï¸ Modify</Button>
                     </div>
                     <div className="flex gap-2">
                         <Button
@@ -140,10 +140,10 @@ export function DischargePlanCard({ patientId }: DischargePlanCardProps) {
                             className="text-yellow-700 bg-yellow-100 hover:bg-yellow-200"
                             onClick={() => setIsDeferOpen(true)}
                         >
-                            ⏸️ Defer
+                            â¸ï¸ Defer
                         </Button>
                         <Button variant="ghost" size="sm" className="text-red-600 hover:text-red-700 hover:bg-red-50">
-                            ❌ Decline
+                            âŒ Decline
                         </Button>
                     </div>
                 </CardFooter>
@@ -157,3 +157,4 @@ export function DischargePlanCard({ patientId }: DischargePlanCardProps) {
         </Card>
     )
 }
+

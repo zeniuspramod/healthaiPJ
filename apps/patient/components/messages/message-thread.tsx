@@ -1,9 +1,9 @@
-'use client'
+﻿'use client'
 
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Avatar, AvatarFallback, AvatarImage } from "@healthai/ui"
 import { 
   MessageSquare, 
   Calendar, 
@@ -177,7 +177,7 @@ export default function MessageThread({
                           <div>
                             <div className="text-sm font-medium">{attachment.name}</div>
                             <div className="text-xs text-gray-500">
-                              {attachment.type} • {attachment.size}
+                              {attachment.type} â€¢ {attachment.size}
                             </div>
                           </div>
                         </div>

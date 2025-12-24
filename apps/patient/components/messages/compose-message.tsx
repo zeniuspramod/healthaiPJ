@@ -1,16 +1,16 @@
-'use client'
+﻿'use client'
 
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
-import { Input } from '@/components/ui/input'
-import { Textarea } from '@/components/ui/textarea'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Badge } from '@/components/ui/badge'
+import { Button } from "@healthai/ui"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@healthai/ui"
+import { Input } from "@healthai/ui"
+import { Textarea } from "@healthai/ui"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
 import { 
   Send, 
   Paperclip, 
@@ -167,7 +167,7 @@ export default function ComposeMessage({
                             <div>
                               <div className="font-medium">{provider.name}</div>
                               <div className="text-sm text-gray-500">
-                                {provider.specialty && `${provider.specialty} • `}
+                                {provider.specialty && `${provider.specialty} â€¢ `}
                                 {provider.department}
                               </div>
                             </div>
@@ -315,7 +315,7 @@ export default function ComposeMessage({
                         <div>
                           <div className="text-sm font-medium">{attachment.name}</div>
                           <div className="text-xs text-gray-500">
-                            {attachment.type} • {attachment.size}
+                            {attachment.type} â€¢ {attachment.size}
                           </div>
                         </div>
                       </div>

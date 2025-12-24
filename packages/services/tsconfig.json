@@ -1,8 +1,9 @@
 {
-    "extends": "@healthai/typescript-config/base.json",
+    "extends": "@healthai/tsconfig/base.json",
     "compilerOptions": {
         "outDir": "dist",
-        "rootDir": "src"
+        "rootDir": "src",
+        "esModuleInterop": true
     },
     "include": [
         "src"

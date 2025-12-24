@@ -1,11 +1,11 @@
-"use client"
+﻿"use client"
 
 import { ProtectedRoute } from "@/components/protected-route"
 import { DashboardLayout } from "@/components/dashboard-layout"
-import { Card, CardContent } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Card, CardContent } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
 import { Calendar, Clock, Plus, Bot, Filter, Video, MapPin, Loader2 } from "lucide-react"
 import { formatDate, formatTime } from "@/lib/utils/date-utils"
 import { getStatusColor } from "@/lib/utils/format-utils"
@@ -17,8 +17,9 @@ import { useAppointments, AppointmentWithRelations } from "@/lib/hooks/use-appoi
 import { AppointmentDetailsDialog } from "@/components/appointments/appointment-details-dialog"
 import { AppointmentFilters, type AppointmentFiltersState } from "@/components/appointments/appointment-filters"
 import { AppointmentsTable } from "@/components/appointments/appointments-table"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { Popover, PopoverContent, PopoverTrigger } from "@healthai/ui"
 import { useAISchedulerStats } from "@/lib/hooks/use-ai-scheduler-stats"
+import { FeatureGuard } from "@/components/feature-guard"
 
 export default function AppointmentsPage() {
   const [view, setView] = useState<"list" | "calendar" | "table">("list")
@@ -72,10 +73,6 @@ export default function AppointmentsPage() {
               <h1 className="text-3xl font-bold text-[#1E3A5F]">Appointments</h1>
               <p className="text-muted-foreground">Manage and schedule patient appointments</p>
             </div>
-            import {FeatureGuard} from "@/components/feature-guard"
-
-            // ... imports
-
             <div className="flex gap-2">
               <FeatureGuard
                 license="FEATURE_AI_SCHEDULER"
@@ -367,3 +364,4 @@ function AppointmentCard({
     </Card>
   )
 }
+

@@ -1,14 +1,14 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Calendar } from "@/components/ui/calendar"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Input } from "@healthai/ui"
+import { Label } from "@healthai/ui"
+import { Textarea } from "@healthai/ui"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@healthai/ui"
+import { Calendar } from "@healthai/ui"
+import { Popover, PopoverContent, PopoverTrigger } from "@healthai/ui"
 import { CalendarIcon, Loader2, AlertCircle } from "lucide-react"
 import { format } from "date-fns"
 import { toast } from "sonner"
@@ -318,3 +318,4 @@ export function NewAdmissionDialog({
         </Dialog>
     )
 }
+

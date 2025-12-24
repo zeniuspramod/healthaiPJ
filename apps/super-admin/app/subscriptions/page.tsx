@@ -28,8 +28,12 @@ import {
   AlertDialogTitle,
   useToast,
   Pagination,
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
 } from "@healthai/ui"
-import { Plus, CreditCard, Loader2, MoreVertical, Pencil, Trash2 } from 'lucide-react'
+import { Plus, CreditCard, Loader2, MoreVertical, Pencil, Trash2, Eye } from 'lucide-react'
 import { useState, useEffect, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useSubscriptionPlans } from '@/lib/hooks'
@@ -148,7 +152,7 @@ const SubscriptionsContent = () => {
             <p className="text-muted-foreground">Manage subscription plan templates</p>
           </div>
           <Button
-            className="bg-secondary hover:bg-secondary/90"
+            className="bg-[#FF6B35] hover:bg-[#FF6B35]/90"
             onClick={() => setIsCreateDialogOpen(true)}
           >
             <Plus className="h-4 w-4 mr-2 flex-shrink-0" />
@@ -235,26 +239,48 @@ const SubscriptionsContent = () => {
                             </div>
                           </TableCell>
                           <TableCell className="text-right">
-                            <DropdownMenu>
-                              <DropdownMenuTrigger asChild>
-                                <Button variant="ghost" size="sm">
-                                  <MoreVertical className="h-4 w-4" />
-                                </Button>
-                              </DropdownMenuTrigger>
-                              <DropdownMenuContent align="end">
-                                <DropdownMenuItem onClick={() => handleEditPlan(plan)}>
-                                  <Pencil className="h-4 w-4 mr-2" />
-                                  Edit
-                                </DropdownMenuItem>
-                                <DropdownMenuItem
-                                  onClick={() => handleDeleteClick(plan)}
-                                  className="text-red-600"
-                                >
-                                  <Trash2 className="h-4 w-4 mr-2" />
-                                  Delete
-                                </DropdownMenuItem>
-                              </DropdownMenuContent>
-                            </DropdownMenu>
+                            <div className="flex items-center justify-end gap-2">
+                              <TooltipProvider>
+                                <Tooltip>
+                                  <TooltipTrigger asChild>
+                                    <Button
+                                      variant="ghost"
+                                      size="sm"
+                                      className="h-8 w-8 p-0 hover:bg-blue-50"
+                                      onClick={() => handleEditPlan(plan)}
+                                    >
+                                      <Eye className="h-4 w-4 text-blue-600" />
+                                    </Button>
+                                  </TooltipTrigger>
+                                  <TooltipContent>
+                                    <p>View Details</p>
+                                  </TooltipContent>
+                                </Tooltip>
+                              </TooltipProvider>
+
+                              <TooltipProvider>
+                                <Tooltip>
+                                  <TooltipTrigger asChild>
+                                    <Button
+                                      variant="ghost"
+                                      size="sm"
+                                      className="h-8 w-8 p-0 hover:bg-red-50"
+                                      onClick={() => handleDeleteClick(plan)}
+                                      disabled={isDeleting && planToDelete?.id === plan.id}
+                                    >
+                                      {isDeleting && planToDelete?.id === plan.id ? (
+                                        <Loader2 className="h-4 w-4 animate-spin text-red-600" />
+                                      ) : (
+                                        <Trash2 className="h-4 w-4 text-red-600" />
+                                      )}
+                                    </Button>
+                                  </TooltipTrigger>
+                                  <TooltipContent>
+                                    <p>Delete Plan</p>
+                                  </TooltipContent>
+                                </Tooltip>
+                              </TooltipProvider>
+                            </div>
                           </TableCell>
                         </TableRow>
                       ))}

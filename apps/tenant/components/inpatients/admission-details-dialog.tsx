@@ -1,10 +1,10 @@
-"use client"
+﻿"use client"
 
 import { useState, useEffect } from "react"
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@healthai/ui"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
 import { Loader2, Activity, Bed, LogIn, LogOut, ArrowRightLeft, Clock, User, Stethoscope, FileText } from "lucide-react"
 import { formatDate } from "@/lib/utils/date-utils"
 import { BedManagementCard } from "@/components/ai/bed-management-card"
@@ -326,3 +326,4 @@ export function AdmissionDetailsDialog({
         </Dialog>
     )
 }
+

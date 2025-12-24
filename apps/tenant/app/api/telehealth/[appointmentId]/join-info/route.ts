@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
-import { getJoinInfo } from '@/lib/services/telehealth-service'
+import { getJoinInfo } from '@healthai/services'
 import { withLicense } from '@/lib/middleware/license-validation'
 
 export const GET = withLicense('telehealth', async (

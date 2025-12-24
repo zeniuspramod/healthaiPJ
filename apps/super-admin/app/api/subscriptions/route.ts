@@ -112,7 +112,7 @@ export const POST = withSuperAdmin(async (request: NextRequest, context: any) =>
             endDate: new Date(body.endDate),
             autoRenew: body.autoRenew || false,
             billingCycle: body.billingCycle,
-            licenseTypeIds: body.licenseTypeIds,
+            licenses: body.licenses, // Pass full license objects with quantities
         })
 
         // Log the action

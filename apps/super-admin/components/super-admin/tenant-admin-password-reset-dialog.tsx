@@ -67,6 +67,11 @@ export function TenantAdminPasswordResetDialog({
   const [passwordStrength, setPasswordStrength] = useState<PasswordStrengthResult | null>(null)
   const [emailConfig, setEmailConfig] = useState<any>(null)
   const [isLoadingConfig, setIsLoadingConfig] = useState(false)
+  const [resetResult, setResetResult] = useState<{
+    success: boolean
+    emailSent: boolean
+    password?: string
+  } | null>(null)
 
   // Reset form when dialog opens/closes
   useEffect(() => {
@@ -81,6 +86,7 @@ export function TenantAdminPasswordResetDialog({
       setPasswordStrength(null)
       loadEmailConfig()
       generateNewPassword()
+      setResetResult(null)
     }
   }, [open])
 
@@ -114,12 +120,14 @@ export function TenantAdminPasswordResetDialog({
       const response = await fetch('/api/settings/generate-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'tenant_admin' })
+        body: JSON.stringify({ type: 'tenant-admin' })
       })
 
       if (response.ok) {
         const data = await response.json()
-        setGeneratedPassword(data.password)
+        if (data.passwords && data.passwords.length > 0) {
+          setGeneratedPassword(data.passwords[0].password)
+        }
       }
     } catch (error) {
       console.error('Failed to generate password:', error)
@@ -136,7 +144,7 @@ export function TenantAdminPasswordResetDialog({
       const response = await fetch('/api/settings/validate-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password, type: 'tenant_admin' })
+        body: JSON.stringify({ password, type: 'tenant-admin' })
       })
 
       if (response.ok) {
@@ -190,8 +198,8 @@ export function TenantAdminPasswordResetDialog({
           method: "POST",
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            generatePassword: activeTab === "generate",
-            customPassword: activeTab === "custom" ? password : undefined,
+            generatePassword: false, // We always use the password from the UI (whether generated or custom)
+            customPassword: password,
             sendEmail
           })
         }
@@ -204,20 +212,11 @@ export function TenantAdminPasswordResetDialog({
 
       const result = await response.json()
 
-      if (sendEmail) {
-        toast({
-          title: "Success",
-          description: `Password reset email sent to ${admin.email}`,
-        })
-      } else {
-        toast({
-          title: "Success",
-          description: "Password has been reset successfully. Please share the new password securely with the administrator.",
-        })
-      }
+      // Set result state to show the success view
+      setResetResult(result)
 
-      onSuccess?.()
-      onOpenChange(false)
+      // We don't close the dialog or call onSuccess yet
+      // User will close manually after copying password
     } catch (error) {
       console.error("Error resetting password:", error)
       toast({
@@ -228,6 +227,101 @@ export function TenantAdminPasswordResetDialog({
     } finally {
       setIsLoading(false)
     }
+  }
+
+  // --- RENDER SUCCESS VIEW ---
+  if (resetResult) {
+    return (
+      <Dialog open={open} onOpenChange={(open) => {
+        if (!open) {
+          setResetResult(null) // Reset local state
+          onSuccess?.() // Notify parent only on final close
+          onOpenChange(false)
+        }
+      }}>
+        <DialogContent className="sm:max-w-[500px]">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-green-600">
+              <CheckCircle className="h-5 w-5" />
+              Password Reset Successful
+            </DialogTitle>
+            <DialogDescription>
+              The password for {admin?.name} has been reset.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-4 py-4">
+            {resetResult.emailSent && (
+              <div className="bg-blue-50 text-blue-800 p-3 rounded-md text-sm flex gap-2">
+                <Mail className="h-4 w-4 mt-0.5" />
+                <span>An email has been sent to the user with the new password.</span>
+              </div>
+            )}
+
+            {resetResult.password && (
+              <div className="space-y-2">
+                <Label>New Password</Label>
+                <div className="flex items-center gap-2">
+                  <Input
+                    readOnly
+                    value={resetResult.password}
+                    className="font-mono bg-muted"
+                  />
+                  <Button
+                    size="icon"
+                    variant="outline"
+                    onClick={() => {
+                      if (resetResult.password) {
+                        navigator.clipboard.writeText(resetResult.password)
+                        toast({ title: "Copied", description: "Password copied to clipboard" })
+                      }
+                    }}
+                  >
+                    <RefreshCw className="h-4 w-4 rotate-0 transition-all opacity-0 absolute" />
+                    {/* Using RefreshCw as placeholder icon, actually want Copy but library usage unknown. 
+                        Let's check imports: 23: import { Loader2, RefreshCw ... } 
+                        Copy icon is NOT imported. I should use CheckCircle or just text? 
+                        Or just rely on users right-click? 
+                        Let's just show the password clearly. 
+                        I'll use a standard 'Copy' label button if icon missing.
+                    */}
+                    <span className="sr-only">Copy</span>
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 15 15"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="h-4 w-4"
+                    >
+                      <path
+                        d="M1 9.50006C1 10.3285 1.67157 11.0001 2.5 11.0001H4L4 10.0001H2.5C2.22386 10.0001 2 9.7762 2 9.50006V2.50006C2 2.22392 2.22386 2.00006 2.5 2.00006L9.5 2.00006C9.77614 2.00006 10 2.22392 10 2.50006V4.00006H11V2.50006C11 1.67163 10.3284 1.00006 9.5 1.00006L2.5 1.00006C1.67157 1.00006 1 1.67163 1 2.50006V9.50006ZM5 5.50006C5 4.67163 5.67157 4.00006 6.5 4.00006H12.5C13.3284 4.00006 14 4.67163 14 5.50006V12.5001C14 13.3285 13.3284 14.0001 12.5 14.0001H6.5C5.67157 14.0001 5 13.3285 5 12.5001V5.50006ZM6.5 5.00006H12.5C12.7761 5.00006 13 5.22392 13 5.50006V12.5001C13 12.7762 12.7761 13.0001 12.5 13.0001H6.5C6.22386 13.0001 6 12.7762 6 12.5001V5.50006C6 5.22392 6.22386 5.00006 6.5 5.00006Z"
+                        fill="currentColor"
+                        fillRule="evenodd"
+                        clipRule="evenodd"
+                      ></path>
+                    </svg>
+                  </Button>
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  Please copy and save this password. It will not be shown again.
+                </p>
+              </div>
+            )}
+          </div>
+
+          <DialogFooter>
+            <Button onClick={() => {
+              setResetResult(null)
+              onSuccess?.()
+              onOpenChange(false)
+            }}>
+              Close
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    )
   }
 
   const getPasswordStrengthColor = (score: number) => {

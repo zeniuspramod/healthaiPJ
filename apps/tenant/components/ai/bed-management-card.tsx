@@ -1,10 +1,10 @@
-"use client"
+﻿"use client"
 
 import { useState, useEffect } from "react"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@healthai/ui"
 import { ChevronDown, Bed, ShieldCheck, AlertTriangle } from "lucide-react"
 
 interface BedManagementCardProps {
@@ -53,7 +53,7 @@ export function BedManagementCard({ patientId, targetBedId, patientTags, onAssig
                 <div className="flex justify-between items-start">
                     <div>
                         <CardTitle className="flex items-center gap-2 text-base">
-                            🛏️ AI Bed Assignment Check
+                            ðŸ›ï¸ AI Bed Assignment Check
                         </CardTitle>
                     </div>
                     <Badge variant={isAllowed ? "outline" : "destructive"}>
@@ -88,3 +88,4 @@ export function BedManagementCard({ patientId, targetBedId, patientTags, onAssig
         </Card>
     )
 }
+

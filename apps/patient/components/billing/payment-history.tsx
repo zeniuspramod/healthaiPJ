@@ -1,10 +1,10 @@
-'use client'
+﻿'use client'
 
 import { Payment } from '@/lib/types'
 import { PatientBillingService } from '@/lib/services/patient-billing-service'
 import { formatDate } from '@/lib/utils/date-utils'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
 import { 
   CreditCard, 
   DollarSign, 

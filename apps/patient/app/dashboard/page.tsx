@@ -1,10 +1,10 @@
-'use client'
+﻿'use client'
 
 import { useEffect, useState } from 'react'
 import { useAuth } from '@/lib/auth-context'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
 import {
   Calendar,
   FileText,
@@ -298,7 +298,7 @@ export default function DashboardPage() {
                   {latestVitals[0].temperature && (
                     <div className="flex justify-between">
                       <span className="text-sm">Temperature</span>
-                      <span className="font-medium">{latestVitals[0].temperature}°F</span>
+                      <span className="font-medium">{latestVitals[0].temperature}Â°F</span>
                     </div>
                   )}
                   {latestVitals[0].weight && (

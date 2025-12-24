@@ -1,9 +1,9 @@
-"use client";
+﻿"use client";
 
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Switch } from "@/components/ui/switch";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@healthai/ui";
+import { Badge } from "@healthai/ui";
+import { Button } from "@healthai/ui";
+import { Switch } from "@healthai/ui";
 import { Trash2, Edit } from "lucide-react";
 import { useState } from "react";
 import { IntegrationDialog } from "./integration-dialog";
@@ -89,3 +89,4 @@ export function IntegrationList({ integrations, onUpdate }: { integrations: any[
         </div>
     );
 }
+

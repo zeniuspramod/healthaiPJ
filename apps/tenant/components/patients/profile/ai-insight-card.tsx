@@ -1,7 +1,7 @@
-import { Patient } from "@/lib/types"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+﻿import { Patient } from "@/lib/types"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { Sparkles, AlertTriangle, TrendingUp, CheckCircle, Brain } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
+import { Badge } from "@healthai/ui"
 import { formatDate } from "@/lib/utils/date-utils"
 
 interface AIInsightCardProps {
@@ -86,3 +86,4 @@ export function AIInsightCard({ patient }: AIInsightCardProps) {
         </Card>
     )
 }
+

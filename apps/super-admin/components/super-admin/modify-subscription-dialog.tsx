@@ -58,7 +58,7 @@ export function ModifySubscriptionDialog({
 
   // Fetch available subscription plans
   const { data: plansData, isLoading: plansLoading } = useSWR(
-    open ? '/api/subscription-plans?available=true' : null,
+    open ? '/api/subscription-plans' : null,
     fetcher
   )
 
@@ -122,8 +122,11 @@ export function ModifySubscriptionDialog({
           endDate: endDateTime.toISOString(),
           billingCycle,
           autoRenew,
-          // Include license type IDs from the selected plan
-          licenseTypeIds: selectedPlan.licenseTypes?.map((lt: any) => lt.id) || [],
+          // Include license type quantities from the selected plan
+          licenses: selectedPlan.licenseTypes?.map((lt: any) => ({
+            licenseTypeId: lt.id,
+            quantity: lt.quantity || 1
+          })) || [],
         }),
       })
 
@@ -168,7 +171,7 @@ export function ModifySubscriptionDialog({
         </DialogHeader>
 
         <form onSubmit={handleSubmit}>
-          <div className="space-y-4 py-4">
+          <div className="space-y-4 py-4 max-h-[60vh] overflow-y-auto px-1">
             <div className="space-y-2">
               <Label htmlFor="subscriptionPlan">Subscription Plan</Label>
               {plansLoading ? (

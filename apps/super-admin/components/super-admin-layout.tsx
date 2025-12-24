@@ -126,7 +126,7 @@ export function SuperAdminLayout({ children }: SuperAdminLayoutProps) {
         {/* Mobile Sidebar */}
         {isMobileMenuOpen && (
           <div className="lg:hidden fixed inset-0 z-40 bg-black/50" onClick={() => setIsMobileMenuOpen(false)}>
-            <aside className="w-64 bg-white h-full overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            <aside className="w-64 bg-sidebar text-sidebar-foreground h-full overflow-y-auto" onClick={(e) => e.stopPropagation()}>
               <nav className="p-4 space-y-2">
                 {navigation.map((item) => {
                   const isActive = pathname === item.href
@@ -138,8 +138,8 @@ export function SuperAdminLayout({ children }: SuperAdminLayoutProps) {
                       className={cn(
                         'flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors',
                         isActive
-                          ? 'bg-secondary text-white'
-                          : 'text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#1E3A5F]'
+                          ? 'bg-sidebar-primary text-sidebar-primary-foreground'
+                          : 'text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
                       )}
                     >
                       <item.icon className="h-5 w-5" />
@@ -155,7 +155,7 @@ export function SuperAdminLayout({ children }: SuperAdminLayoutProps) {
 
       <div className="flex">
         {/* Sidebar - Desktop */}
-        <aside className="hidden lg:block bg-white border-r border-[#E2E8F0] w-64 min-h-[calc(100vh-57px)]">
+        <aside className="hidden lg:block bg-sidebar text-sidebar-foreground border-r border-sidebar-border w-64 min-h-[calc(100vh-57px)]">
           <nav className="p-4 space-y-2">
             {navigation.map((item) => {
               const isActive = pathname === item.href
@@ -166,8 +166,8 @@ export function SuperAdminLayout({ children }: SuperAdminLayoutProps) {
                   className={cn(
                     'flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors',
                     isActive
-                      ? 'bg-secondary text-white'
-                      : 'text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#1E3A5F]'
+                      ? 'bg-sidebar-primary text-sidebar-primary-foreground'
+                      : 'text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
                   )}
                 >
                   <item.icon className="h-5 w-5" />

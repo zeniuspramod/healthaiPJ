@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { withSuperAdmin } from '@/lib/super-admin-auth'
 import { TenantAdminPasswordService } from '@/lib/services/tenant-admin-password-service'
 import { prisma } from '@/lib/db'
-import { DatabaseEncryptionService } from '@/lib/services/database-encryption-service'
+import { DatabaseEncryptionService } from '@healthai/services'
 
 /**
  * GET /api/tenants/[id]/admins/[userId]/password
@@ -29,7 +29,7 @@ export const GET = withSuperAdmin(async (request: NextRequest, context: any) => 
 
     // Get administrator information
     const admin = await TenantAdminPasswordService.getTenantAdminById(tenantId, userId)
-    
+
     if (!admin) {
       return NextResponse.json(
         {
@@ -70,9 +70,9 @@ export const GET = withSuperAdmin(async (request: NextRequest, context: any) => 
         // Decrypt the temporary password
         const encryptedData = DatabaseEncryptionService.deserialize(tempPassword.encryptedPassword)
         const decryptedPassword = DatabaseEncryptionService.decrypt(encryptedData)
-        
+
         const isExpired = new Date() > tempPassword.expiresAt
-        
+
         passwordInfo = {
           ...passwordInfo,
           hasTemporaryPassword: true,

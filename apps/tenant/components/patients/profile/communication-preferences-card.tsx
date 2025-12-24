@@ -1,9 +1,9 @@
-"use client"
+﻿"use client"
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { MessageSquare, Phone, Mail, Globe, Clock, Edit } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
+import { Button } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
 
 import { useState } from "react"
 import { EditCommunicationDialog } from "@/components/patients/patient-forms/edit-communication-dialog"
@@ -89,3 +89,4 @@ export function CommunicationPreferencesCard({ patient, onRefresh }: Communicati
         </>
     )
 }
+

@@ -1,10 +1,10 @@
-import { useState } from "react"
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
-import { Button } from "@/components/ui/button"
+﻿import { useState } from "react"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@healthai/ui"
+import { Button } from "@healthai/ui"
 import { UserPlus, Loader2 } from "lucide-react"
 import { createPatient } from "@/lib/hooks/use-patients"
 import { toast } from "sonner"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
 import { PersonalInfoForm } from "./patient-forms/personal-info-form"
 import { MedicalHistoryForm } from "./patient-forms/medical-history-form"
 import { InsuranceForm } from "./patient-forms/insurance-form"
@@ -182,3 +182,4 @@ export function AddPatientDialog({ onSuccess }: { onSuccess?: () => void }) {
     </Dialog>
   )
 }
+

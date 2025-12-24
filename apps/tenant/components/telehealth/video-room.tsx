@@ -1,8 +1,8 @@
-'use client'
+﻿'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
+import { Button } from "@healthai/ui"
+import { Card, CardContent } from "@healthai/ui"
 import { Loader2, Video, VideoOff, AlertCircle, Lock } from 'lucide-react'
 import { toast } from 'sonner'
 import { useLicenseValidation } from '@/lib/hooks/use-license-validation'
@@ -123,7 +123,7 @@ export function VideoRoom({ appointmentId, accessToken, onLeave }: VideoRoomProp
 
             // Event listeners
             jitsiAPI.addEventListener('videoConferenceJoined', async () => {
-                console.log('✅ Joined video conference')
+                console.log('âœ… Joined video conference')
                 setLoading(false)
                 setJoined(true)
                 toast.success('Connected to video call')
@@ -139,7 +139,7 @@ export function VideoRoom({ appointmentId, accessToken, onLeave }: VideoRoomProp
             })
 
             jitsiAPI.addEventListener('videoConferenceLeft', async () => {
-                console.log('👋 Left video conference')
+                console.log('ðŸ‘‹ Left video conference')
                 setJoined(false)
 
                 // Mark session as ended
@@ -161,7 +161,7 @@ export function VideoRoom({ appointmentId, accessToken, onLeave }: VideoRoomProp
             })
 
             jitsiAPI.addEventListener('readyToClose', () => {
-                console.log('🚪 Ready to close')
+                console.log('ðŸšª Ready to close')
                 jitsiAPI.dispose()
                 if (onLeave) {
                     onLeave()
@@ -169,18 +169,18 @@ export function VideoRoom({ appointmentId, accessToken, onLeave }: VideoRoomProp
             })
 
             jitsiAPI.addEventListener('participantJoined', (participant: any) => {
-                console.log('👤 Participant joined:', participant.displayName)
+                console.log('ðŸ‘¤ Participant joined:', participant.displayName)
                 toast.success(`${participant.displayName} joined the call`)
             })
 
             jitsiAPI.addEventListener('participantLeft', (participant: any) => {
-                console.log('👤 Participant left:', participant.displayName)
+                console.log('ðŸ‘¤ Participant left:', participant.displayName)
                 toast.info(`${participant.displayName} left the call`)
             })
 
             setApi(jitsiAPI)
         } catch (err: any) {
-            console.error('❌ Error initializing Jitsi:', err)
+            console.error('âŒ Error initializing Jitsi:', err)
             setError(err.message || 'Failed to initialize video room')
             setLoading(false)
             toast.error(err.message || 'Failed to start video call')
@@ -290,3 +290,4 @@ export function VideoRoom({ appointmentId, accessToken, onLeave }: VideoRoomProp
         </div>
     )
 }
+

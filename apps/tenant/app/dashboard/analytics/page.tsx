@@ -1,13 +1,13 @@
-"use client"
+﻿"use client"
 
 import { ProtectedRoute } from "@/components/protected-route"
 import { DashboardLayout } from "@/components/dashboard-layout"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@healthai/ui"
 import { TrendingUp, TrendingDown, DollarSign, Clock, AlertCircle, Activity, Download, Filter } from "lucide-react"
-import { formatCurrency } from "@/lib/utils/format-utils"
+import { formatDate } from "@/lib/utils/date-utils"
 import {
   LineChart,
   Line,
@@ -24,7 +24,10 @@ import {
   ResponsiveContainer,
 } from "recharts"
 
+import { useTenantConfig } from "@/lib/hooks/use-tenant-config"
+
 export default function AnalyticsPage() {
+  const { formatCurrency } = useTenantConfig()
   // Placeholder data - will be replaced with real API calls
   const latestMetrics = {
     revenue: 25000,
@@ -454,3 +457,4 @@ export default function AnalyticsPage() {
     </ProtectedRoute>
   )
 }
+

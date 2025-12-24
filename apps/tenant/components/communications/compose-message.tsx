@@ -1,8 +1,8 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Textarea } from "@/components/ui/textarea"
+import { Button } from "@healthai/ui"
+import { Textarea } from "@healthai/ui"
 import { Send, Paperclip } from "lucide-react"
 import { toast } from "sonner"
 
@@ -73,3 +73,4 @@ export function ComposeMessage({ receiverId, onSend }: ComposeMessageProps) {
         </div>
     )
 }
+

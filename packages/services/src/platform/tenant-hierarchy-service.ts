@@ -31,7 +31,7 @@ export interface UpdateSpecialtyData {
 
 export interface TenantSearchCriteria {
     search?: string
-    organizationType?: 'hospital' | 'clinic' | 'practice'
+    organizationType?: 'hospital' | 'clinic' | 'practice' | 'diagnostic_center'
     specialtyIds?: string[]
     parentId?: string
     deploymentModel?: 'shared' | 'isolated'

@@ -30,7 +30,7 @@ export async function GET(request: NextRequest) {
         }
 
         if (department) {
-            staffWhere.department = department
+            staffWhere.departmentId = department
         }
 
         if (employmentType) {

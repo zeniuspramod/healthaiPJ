@@ -1,11 +1,18 @@
 import { NextRequest, NextResponse } from "next/server"
 import { auth } from "@/auth"
 import prisma from "@/lib/db"
-import { decryptConfig } from "@/lib/integrations/encryption"
-import { createOpenAIProvider } from "@/lib/integrations/providers/openai"
-import { createTwilioProvider } from "@/lib/integrations/providers/twilio"
-import { createSendGridProvider } from "@/lib/integrations/providers/sendgrid"
-import { IntegrationConfigService } from "@/lib/services/integration-config-service"
+import { decryptConfig, IntegrationConfigurationService } from "@healthai/services"
+import {
+    createOpenAIProvider,
+    createTwilioProvider,
+    createSendGridProvider,
+    createAnthropicProvider,
+    createGeminiProvider,
+    createWhatsAppProvider,
+    createTelegramProvider,
+    createDailyProvider,
+    createResendProvider
+} from "@healthai/services"
 
 export async function POST(
     req: NextRequest,
@@ -48,13 +55,11 @@ export async function POST(
                 break
 
             case "anthropic":
-                const { createAnthropicProvider } = await import("@/lib/integrations/providers/anthropic")
                 const anthropic = createAnthropicProvider(config as any)
                 result = await anthropic.testConnection()
                 break
 
             case "gemini":
-                const { createGeminiProvider } = await import("@/lib/integrations/providers/gemini")
                 const gemini = createGeminiProvider(config as any)
                 result = await gemini.testConnection()
                 break
@@ -65,19 +70,16 @@ export async function POST(
                 break
 
             case "whatsapp":
-                const { createWhatsAppProvider } = await import("@/lib/integrations/providers/whatsapp")
                 const whatsapp = createWhatsAppProvider(config as any)
                 result = await whatsapp.testConnection()
                 break
 
             case "telegram":
-                const { createTelegramProvider } = await import("@/lib/integrations/providers/telegram")
                 const telegram = createTelegramProvider(config as any)
                 result = await telegram.testConnection()
                 break
 
             case "daily":
-                const { createDailyProvider } = await import("@/lib/integrations/providers/daily")
                 const daily = createDailyProvider(config as any)
                 result = await daily.testConnection()
                 break
@@ -88,7 +90,6 @@ export async function POST(
                 break
 
             case "resend":
-                const { createResendProvider } = await import("@/lib/integrations/providers/resend")
                 const resend = createResendProvider(config as any)
                 result = await resend.testConnection()
                 break

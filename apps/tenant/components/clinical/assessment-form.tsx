@@ -1,11 +1,11 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import * as z from "zod"
 import { triageAssessmentSchema, TriageAssessmentFormValues } from "@/lib/validations/triage"
-import { Button } from "@/components/ui/button"
+import { Button } from "@healthai/ui"
 import {
     Form,
     FormControl,
@@ -13,17 +13,17 @@ import {
     FormItem,
     FormLabel,
     FormMessage,
-} from "@/components/ui/form"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
+} from "@healthai/ui"
+import { Input } from "@healthai/ui"
+import { Textarea } from "@healthai/ui"
 import {
     Select,
     SelectContent,
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from "@/components/ui/select"
-import { useToast } from "@/components/ui/use-toast"
+} from "@healthai/ui"
+import { useToast } from "@healthai/ui"
 
 interface AssessmentFormProps {
     patientId?: string
@@ -189,7 +189,7 @@ export function AssessmentForm({ patientId, onSuccess }: AssessmentFormProps) {
                         name="temperature"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel>Temperature (°C)</FormLabel>
+                                <FormLabel>Temperature (Â°C)</FormLabel>
                                 <FormControl>
                                     <Input type="number" step="0.1" {...field} />
                                 </FormControl>
@@ -259,3 +259,4 @@ export function AssessmentForm({ patientId, onSuccess }: AssessmentFormProps) {
         </Form>
     )
 }
+

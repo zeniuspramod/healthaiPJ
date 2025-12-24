@@ -7,11 +7,13 @@ import { z } from 'zod'
 export const createAppointmentSchema = z.object({
     patientId: z.string().cuid('Invalid patient ID'),
     doctorId: z.string().cuid('Invalid doctor ID'),
-    type: z.enum(['consultation', 'follow-up', 'procedure', 'surgery', 'telehealth']),
+    type: z.enum(['consultation', 'follow-up', 'procedure', 'surgery', 'telehealth', 'diagnostic']),
     appointmentDate: z.string().or(z.date()),
-    duration: z.number().min(15).max(240).default(30),
+    duration: z.number().min(15).max(480).default(30),
     reasonForVisit: z.string().min(1, 'Reason for visit is required'),
     notes: z.string().optional(),
+    labTestId: z.string().optional(),
+    labPackageId: z.string().optional(),
 })
 
 export const updateAppointmentSchema = z.object({

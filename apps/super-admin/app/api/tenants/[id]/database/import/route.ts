@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { withSuperAdmin } from '@/lib/super-admin-auth'
-import { DatabaseConfigurationService } from '@/lib/services/database-configuration-service'
+import { DatabaseConfigurationService } from '@healthai/services'
 import { prisma } from '@/lib/db'
 
 /**
@@ -65,14 +65,14 @@ export const POST = withSuperAdmin(async (request: NextRequest, context: any) =>
     })
   } catch (error) {
     console.error('Error importing database configuration:', error)
-    
+
     // Provide specific error messages for common issues
     let errorMessage = 'Failed to import database configuration'
     let errorCode = 'INTERNAL_ERROR'
-    
+
     if (error instanceof Error) {
       const errMsg = error.message.toLowerCase()
-      
+
       if (errMsg.includes('connection test failed')) {
         errorCode = 'CONNECTION_FAILED'
         errorMessage = 'Connection test failed with imported configuration'

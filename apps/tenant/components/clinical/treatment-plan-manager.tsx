@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useEffect, useState } from "react"
 import {
@@ -7,10 +7,10 @@ import {
     CardDescription,
     CardHeader,
     CardTitle,
-} from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Progress } from "@/components/ui/progress"
+} from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Progress } from "@healthai/ui"
 import { CheckCircle2, Circle, Plus } from "lucide-react"
 
 interface TreatmentGoal {
@@ -114,3 +114,4 @@ export function TreatmentPlanManager({ patientId }: TreatmentPlanManagerProps) {
         </div>
     )
 }
+

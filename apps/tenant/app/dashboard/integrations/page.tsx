@@ -1,19 +1,19 @@
-"use client"
+﻿"use client"
 
 import { useState, useEffect } from "react"
 import { ProtectedRoute } from "@/components/protected-route"
 import { DashboardLayout } from "@/components/dashboard-layout"
-import { IntegrationConfigService } from "@/lib/services/integration-config-service"
+
 import { useSession } from "next-auth/react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Input } from "@/components/ui/input"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog"
-import { Label } from "@/components/ui/label"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Alert, AlertDescription } from "@/components/ui/alert"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Input } from "@healthai/ui"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogFooter } from "@healthai/ui"
+import { Label } from "@healthai/ui"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@healthai/ui"
+import { Alert, AlertDescription } from "@healthai/ui"
 import {
   MessageSquare,
   Brain,
@@ -101,29 +101,20 @@ function IntegrationsPage() {
         throw new Error("No tenant ID found")
       }
 
-      // Fetch integrations using the integration config service
-      const activeIntegrations = await IntegrationConfigService.getActiveIntegrations(tenantId)
-      setIntegrations(activeIntegrations || [])
-
-      // Fetch available integrations from API (these are templates from Super Admin)
+      // Fetch integrations from API
+      // We removed direct service access as this is a client component
       const res = await fetch("/api/integrations?includeAvailable=true")
       if (res.ok) {
         const data = await res.json()
+        setIntegrations(data.integrations || []) // API returns all integrations, we'll filter client-side if needed or API should return active
         setAvailableIntegrations(data.available || [])
+        // Note: The previous code expected getActiveIntegrations to return active ones.
+        // The API /api/integrations GET returns all integrations.
+        // We might need to filter manually if the API doesn't distinguish, but the UI filters by status anyway.
       }
     } catch (error) {
       console.error("Failed to load integrations:", error)
-      // Fallback to API call if service fails
-      try {
-        const res = await fetch("/api/integrations?includeAvailable=true")
-        if (res.ok) {
-          const data = await res.json()
-          setIntegrations(data.integrations || [])
-          setAvailableIntegrations(data.available || [])
-        }
-      } catch (fallbackError) {
-        console.error("Fallback integration fetch failed:", fallbackError)
-      }
+      toast.error("Failed to load integrations")
     } finally {
       setLoading(false)
     }
@@ -1154,7 +1145,7 @@ function IntegrationsPage() {
                           ))}
                         </div>
                         <p className="text-xs text-muted-foreground">
-                          💡 Leave fields empty to keep existing values
+                          ðŸ’¡ Leave fields empty to keep existing values
                         </p>
                       </div>
                     )
@@ -1198,3 +1189,4 @@ function IntegrationsPage() {
 }
 
 export default IntegrationsPage
+

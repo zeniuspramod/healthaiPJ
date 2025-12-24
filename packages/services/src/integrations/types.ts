@@ -10,10 +10,37 @@ export interface IntegrationConfig {
     [key: string]: string | number | boolean | null
 }
 
+export interface Integration {
+    id: string
+    tenantId: string
+    name: string
+    provider: string
+    category: IntegrationCategory
+    status: IntegrationStatus
+    isPrimary: boolean
+    priority: number
+    config: IntegrationConfig
+    metadata?: Record<string, any>
+    healthStatus?: HealthStatus
+    lastHealthCheck?: Date
+    usageStats?: UsageStats
+    createdAt: Date
+    updatedAt: Date
+}
+
+export interface UsageStats {
+    requestsToday: number
+    requestsThisMonth: number
+    lastRequestAt?: Date
+    errorCount?: number
+    averageLatency?: number
+}
+
 export interface TestConnectionResult {
     success: boolean
     message: string
     latency?: number
+    timestamp?: Date
     details?: Record<string, any>
 }
 
@@ -42,6 +69,7 @@ export interface OpenAIConfig {
 export interface GeminiConfig {
     apiKey: string
     model?: string
+    projectId?: string
     temperature?: number
     maxTokens?: number
 }
@@ -88,6 +116,12 @@ export interface ResendConfig {
     fromName: string
 }
 
+export interface DailyConfig {
+    apiKey: string
+    domain: string
+    defaultRoomProperties?: Record<string, any>
+}
+
 // Email sending interface
 export interface EmailOptions {
     to: string | string[]
@@ -98,6 +132,11 @@ export interface EmailOptions {
     bcc?: string[]
     replyTo?: string
     tags?: { name: string; value: string }[]
+    attachments?: {
+        filename: string
+        content: string
+        contentType?: string
+    }[]
 }
 
 export interface EmailResult {
@@ -115,6 +154,11 @@ export interface ConfigField {
     description?: string
     required: boolean
     options?: { label: string; value: string }[]
+    validation?: {
+        pattern?: string
+        min?: number
+        max?: number
+    }
 }
 
 export interface IntegrationTemplate {
@@ -125,4 +169,5 @@ export interface IntegrationTemplate {
     description: string
     isPopular?: boolean
     configFields: ConfigField[]
+    documentation?: string
 }

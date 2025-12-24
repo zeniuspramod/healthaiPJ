@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState, useEffect } from "react"
 import { useForm } from "react-hook-form"
@@ -7,7 +7,7 @@ import { Loader2, Plus } from "lucide-react"
 import { toast } from "sonner"
 import * as z from "zod"
 
-import { Button } from "@/components/ui/button"
+import { Button } from "@healthai/ui"
 import {
     Dialog,
     DialogContent,
@@ -16,17 +16,17 @@ import {
     DialogHeader,
     DialogTitle,
     DialogTrigger,
-} from "@/components/ui/dialog"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+} from "@healthai/ui"
+import { Input } from "@healthai/ui"
+import { Label } from "@healthai/ui"
 import {
     Select,
     SelectContent,
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from "@/components/ui/select"
-import { Textarea } from "@/components/ui/textarea"
+} from "@healthai/ui"
+import { Textarea } from "@healthai/ui"
 
 import { createAppointmentSchema, type CreateAppointmentInput } from "@/lib/validations/appointment"
 import { useAppointments, createAppointment } from "@/lib/hooks/use-appointments"
@@ -261,3 +261,4 @@ export function NewAppointmentDialog({ open: controlledOpen, onOpenChange, defau
         </Dialog>
     )
 }
+

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { withSuperAdmin } from "@/lib/super-admin-auth"
-import { AdministratorProvisioningServiceFixed } from "@/lib/services/administrator-provisioning-service-fixed"
+import { AdministratorProvisioningService } from "@healthai/services"
 
 /**
  * GET /api/tenants/[id]/admins/[userId]
@@ -26,7 +26,7 @@ export const GET = withSuperAdmin(async (
       )
     }
 
-    const adminDetails = await AdministratorProvisioningServiceFixed.getAdministratorDetails(tenantId, userId)
+    const adminDetails = await AdministratorProvisioningService.getAdministratorDetails(tenantId, userId)
 
     if (!adminDetails) {
       return NextResponse.json(
@@ -80,7 +80,7 @@ export const DELETE = withSuperAdmin(async (
     }
 
     // Verify admin exists before deletion
-    const adminDetails = await AdministratorProvisioningServiceFixed.getAdministratorDetails(tenantId, userId)
+    const adminDetails = await AdministratorProvisioningService.getAdministratorDetails(tenantId, userId)
 
     if (!adminDetails) {
       return NextResponse.json(
@@ -95,7 +95,7 @@ export const DELETE = withSuperAdmin(async (
     }
 
     // Delete the administrator
-    await AdministratorProvisioningServiceFixed.deleteAdministrator(tenantId, userId)
+    await AdministratorProvisioningService.deleteAdministrator(tenantId, userId)
 
     return NextResponse.json({
       success: true,

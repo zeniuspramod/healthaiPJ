@@ -1,7 +1,7 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
-import { Button } from "@/components/ui/button"
+import { Button } from "@healthai/ui"
 import {
     Dialog,
     DialogContent,
@@ -10,18 +10,18 @@ import {
     DialogHeader,
     DialogTitle,
     DialogTrigger,
-} from "@/components/ui/dialog"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+} from "@healthai/ui"
+import { Input } from "@healthai/ui"
+import { Label } from "@healthai/ui"
 import {
     Select,
     SelectContent,
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from "@/components/ui/select"
-import { Textarea } from "@/components/ui/textarea"
-import { useToast } from "@/components/ui/use-toast"
+} from "@healthai/ui"
+import { Textarea } from "@healthai/ui"
+import { useToast } from "@healthai/ui"
 import { PackagePlus, Lock } from "lucide-react"
 import { useLicenseValidation } from "@/lib/hooks/use-license-validation"
 
@@ -175,3 +175,4 @@ export function StockManager({
         </Dialog>
     )
 }
+

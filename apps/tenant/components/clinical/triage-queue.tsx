@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useEffect, useState } from "react"
 import {
@@ -8,10 +8,10 @@ import {
     TableHead,
     TableHeader,
     TableRow,
-} from "@/components/ui/table"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+} from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { formatDistanceToNow } from "date-fns"
 
 interface TriageAssessment {
@@ -130,3 +130,4 @@ export function TriageQueue() {
         </Card>
     )
 }
+

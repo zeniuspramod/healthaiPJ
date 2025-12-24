@@ -1,7 +1,6 @@
 
-import { TenantService } from '../lib/services/tenant-service'
+import { TenantService } from '@healthai/services'
 import { prisma } from '../lib/db'
-import { Prisma } from '@healthai/database'
 import crypto from 'crypto'
 
 async function main() {

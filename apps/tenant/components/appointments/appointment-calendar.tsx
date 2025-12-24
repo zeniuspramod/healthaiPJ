@@ -1,7 +1,7 @@
-"use client"
+﻿"use client"
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
 import { ChevronLeft, ChevronRight, CalendarDays, Plus } from "lucide-react"
 import { useState } from "react"
 import { formatTime } from "@/lib/utils/date-utils"
@@ -140,3 +140,4 @@ export function AppointmentCalendar({ appointments, onDateClick, currentDate: pr
     </>
   )
 }
+

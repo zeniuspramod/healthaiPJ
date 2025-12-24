@@ -1,4 +1,4 @@
-import { Metadata } from "next"
+﻿import { Metadata } from "next"
 import { TriageQueue } from "@/components/clinical/triage-queue"
 import { AssessmentForm } from "@/components/clinical/assessment-form"
 import {
@@ -7,8 +7,8 @@ import {
     CardDescription,
     CardHeader,
     CardTitle,
-} from "@/components/ui/card"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+} from "@healthai/ui"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
 
 export const metadata: Metadata = {
     title: "Triage Dashboard",
@@ -46,3 +46,4 @@ export default function TriagePage() {
         </div>
     )
 }
+

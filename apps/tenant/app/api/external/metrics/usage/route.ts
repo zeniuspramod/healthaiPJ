@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { protectExternalApiRoute, requireCaller, rateLimit, combineExternalMiddleware } from '@/lib/middleware/external-api-auth'
 import { MetricsReporterService } from '@/lib/services/metrics-reporter-service'
-import { UsageMetrics } from '@/lib/api-clients/super-admin-client'
+import { UsageMetrics } from '@healthai/services'
 
 /**
  * GET /api/external/metrics/usage
@@ -53,7 +53,7 @@ export const GET = protectExternalApiRoute(
 
     } catch (error) {
       console.error('Error retrieving usage metrics:', error)
-      
+
       return NextResponse.json({
         success: false,
         error: {

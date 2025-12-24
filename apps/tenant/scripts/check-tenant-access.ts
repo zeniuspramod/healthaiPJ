@@ -1,7 +1,7 @@
 
-import { PrismaClient } from '@healthai/database'
+import { ManagementClient } from '@healthai/database'
 
-const prisma = new PrismaClient()
+const prisma = new ManagementClient()
 
 async function main() {
     console.log('Checking access to Tenant model from Tenant App...')

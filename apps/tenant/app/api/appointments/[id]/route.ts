@@ -126,38 +126,19 @@ export async function PUT(
 
         // Send notification for appointment update
         try {
-            const { sendAppointmentNotification } = await import('@/lib/services/appointment-notification-service')
-
-            // Track changes for notification
-            const changes: any[] = []
-            if (validatedData.appointmentDate) {
-                const oldDate = new Date(existingAppointment.appointmentDate).toLocaleString()
-                const newDate = new Date(validatedData.appointmentDate).toLocaleString()
-                if (oldDate !== newDate) {
-                    changes.push({ field: 'Date/Time', oldValue: oldDate, newValue: newDate })
-                }
-            }
-            if (validatedData.status && existingAppointment.status !== validatedData.status) {
-                changes.push({ field: 'Status', oldValue: existingAppointment.status, newValue: validatedData.status })
-            }
-            if (validatedData.duration && existingAppointment.duration !== validatedData.duration) {
-                changes.push({ field: 'Duration', oldValue: `${existingAppointment.duration} min`, newValue: `${validatedData.duration} min` })
-            }
+            const { AppointmentNotificationService } = await import('@healthai/services')
 
             // Determine notification type
-            let notificationType: 'updated' | 'confirmed' | 'cancelled' = 'updated'
             if (validatedData.status === 'confirmed' && existingAppointment.status !== 'confirmed') {
-                notificationType = 'confirmed'
+                await AppointmentNotificationService.sendAppointmentConfirmationEmail(id, session.user.tenantId)
             } else if (validatedData.status === 'cancelled') {
-                notificationType = 'cancelled'
+                await AppointmentNotificationService.sendAppointmentCancellationEmail(id, session.user.tenantId) // Reason could be added if available
+            } else {
+                // Assume update if date/time changed or just general update
+                if (validatedData.appointmentDate) {
+                    await AppointmentNotificationService.sendAppointmentUpdateEmail(id, session.user.tenantId)
+                }
             }
-
-            await sendAppointmentNotification(
-                id,
-                session.user.tenantId,
-                notificationType,
-                changes.length > 0 ? changes : undefined
-            )
         } catch (error) {
             console.error('Failed to send appointment notification:', error)
             // Continue even if notification fails

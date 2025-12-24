@@ -171,7 +171,7 @@ export function BasicDetailsStep({ data, onChange }: StepProps) {
           </Label>
           <Select
             value={data.type}
-            onValueChange={(value: string) => onChange({ type: value as 'hospital' | 'clinic' | 'practice' })}
+            onValueChange={(value: string) => onChange({ type: value as 'hospital' | 'clinic' | 'practice' | 'diagnostic_center' })}
           >
             <SelectTrigger>
               <SelectValue placeholder="Select organization type" />
@@ -180,6 +180,7 @@ export function BasicDetailsStep({ data, onChange }: StepProps) {
               <SelectItem value="hospital">Hospital</SelectItem>
               <SelectItem value="clinic">Clinic</SelectItem>
               <SelectItem value="practice">Practice</SelectItem>
+              <SelectItem value="diagnostic_center">Diagnostic Center</SelectItem>
             </SelectContent>
           </Select>
         </div>

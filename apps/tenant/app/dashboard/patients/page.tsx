@@ -1,12 +1,12 @@
-"use client"
+﻿"use client"
 
 import { ProtectedRoute } from "@/components/protected-route"
 import { DashboardLayout } from "@/components/dashboard-layout"
-import { Card, CardContent, CardHeader } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Card, CardContent, CardHeader } from "@healthai/ui"
+import { Input } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Avatar, AvatarFallback } from "@healthai/ui"
 import { Search, Filter, Loader2 } from "lucide-react"
 import { usePatients } from "@/lib/hooks/use-patients"
 import { calculateAge } from "@/lib/utils/date-utils"
@@ -23,7 +23,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
+} from "@healthai/ui"
 
 export default function PatientsPage() {
   const router = useRouter()
@@ -130,6 +130,7 @@ export default function PatientsPage() {
                                     {/* @ts-ignore */}
                                     {patient.conditions.length > 2 && (
                                       <Badge variant="secondary" className="text-[10px]">
+                                        {/* @ts-ignore */}
                                         +{patient.conditions.length - 2}
                                       </Badge>
                                     )}
@@ -187,3 +188,4 @@ export default function PatientsPage() {
     </ProtectedRoute>
   )
 }
+

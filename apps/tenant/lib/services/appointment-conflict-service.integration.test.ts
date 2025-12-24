@@ -8,6 +8,7 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest'
 import { checkAppointmentConflict, getAvailableTimeSlots } from './appointment-conflict-service'
 import prisma from '@/lib/db'
+import { managementDb } from '@healthai/database'
 
 describe('Appointment Conflict Detection - Integration Tests', () => {
   let testTenantId: string
@@ -17,11 +18,11 @@ describe('Appointment Conflict Detection - Integration Tests', () => {
   // Setup: Create test tenant, doctor, and patient
   beforeAll(async () => {
     // Create test tenant
-    const tenant = await prisma.tenant.create({
+    const tenant = await managementDb.tenant.create({
       data: {
         name: 'Test Hospital',
         type: 'hospital',
-        address: '123 Test St',
+        street: '123 Test St',
         phone: '+1234567890',
         email: `test-${Date.now()}@hospital.com`,
       },
@@ -74,10 +75,11 @@ describe('Appointment Conflict Detection - Integration Tests', () => {
     await prisma.user.deleteMany({
       where: { tenantId: testTenantId },
     })
-    await prisma.tenant.delete({
+    await managementDb.tenant.delete({
       where: { id: testTenantId },
     })
     await prisma.$disconnect()
+    await managementDb.$disconnect()
   })
 
   // Clean up appointments before each test
@@ -360,7 +362,7 @@ describe('Appointment Conflict Detection - Integration Tests', () => {
 
       // 09:00, 09:30, 10:00, 10:30, 11:00, 11:30 = 6 slots
       expect(slots.length).toBe(6)
-      
+
       // Verify first and last slots (using UTC since dates are stored in UTC)
       expect(slots[0].getUTCHours()).toBe(9)
       expect(slots[0].getUTCMinutes()).toBe(0)

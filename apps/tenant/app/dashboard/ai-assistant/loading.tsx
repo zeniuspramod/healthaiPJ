@@ -1,4 +1,4 @@
-import { Skeleton } from "@/components/ui/skeleton"
+﻿import { Skeleton } from "@healthai/ui"
 
 export default function Loading() {
   return (
@@ -8,3 +8,4 @@ export default function Loading() {
     </div>
   )
 }
+

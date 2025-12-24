@@ -1,24 +1,24 @@
-"use client"
+﻿"use client"
 
 import * as React from "react"
 import { format } from "date-fns"
 import { Calendar as CalendarIcon, X } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
-import { Calendar } from "@/components/ui/calendar"
+import { Button } from "@healthai/ui"
+import { Calendar } from "@healthai/ui"
 import {
     Popover,
     PopoverContent,
     PopoverTrigger,
-} from "@/components/ui/popover"
+} from "@healthai/ui"
 import {
     Select,
     SelectContent,
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from "@/components/ui/select"
-import { Label } from "@/components/ui/label"
+} from "@healthai/ui"
+import { Label } from "@healthai/ui"
 import { cn } from "@/lib/utils"
 import { useDoctors } from "@/lib/hooks/use-doctors"
 
@@ -159,3 +159,4 @@ export function AppointmentFilters({
         </div>
     )
 }
+

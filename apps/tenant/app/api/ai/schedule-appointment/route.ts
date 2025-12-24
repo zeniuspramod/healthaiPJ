@@ -93,8 +93,9 @@ export async function POST(request: NextRequest) {
 
             // Send notification
             try {
-                const { sendAppointmentNotification } = await import('@/lib/services/appointment-notification-service')
-                await sendAppointmentNotification(appointment.id, session.user.tenantId, 'created')
+                // Shared service import handled at top level or here if dynamic is preferred, but cleaner to just call the static method
+                const { AppointmentNotificationService } = await import('@healthai/services')
+                await AppointmentNotificationService.sendAppointmentConfirmationEmail(appointment.id, session.user.tenantId)
             } catch (error) {
                 console.error('Failed to send appointment notification:', error)
             }

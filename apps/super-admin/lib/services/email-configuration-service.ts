@@ -1,6 +1,6 @@
 import { ManagementClient } from '@healthai/database'
 import { prisma as defaultPrisma } from '@/lib/db'
-import { DatabaseEncryptionService } from './database-encryption-service'
+import { DatabaseEncryptionService } from '@healthai/services'
 
 /**
  * Email Configuration Service

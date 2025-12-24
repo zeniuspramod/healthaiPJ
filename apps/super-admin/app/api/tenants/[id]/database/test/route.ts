@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { withSuperAdmin } from '@/lib/super-admin-auth'
-import { DatabaseConfigurationService } from '@/lib/services/database-configuration-service'
+import { DatabaseConfigurationService } from '@healthai/services'
 import { prisma } from '@/lib/db'
 
 /**
@@ -81,13 +81,13 @@ export const POST = withSuperAdmin(async (request: NextRequest, context: any) =>
   } catch (error) {
     console.error('Error testing database connection:', error)
     return NextResponse.json(
-      { 
+      {
         success: false,
-        error: { 
-          code: 'INTERNAL_ERROR', 
+        error: {
+          code: 'INTERNAL_ERROR',
           message: 'Failed to test database connection',
           details: error instanceof Error ? error.message : 'Unknown error'
-        } 
+        }
       },
       { status: 500 }
     )

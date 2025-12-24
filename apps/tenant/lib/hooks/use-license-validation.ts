@@ -1,6 +1,12 @@
 import { useEffect, useState } from 'react'
 import { useSession } from 'next-auth/react'
-import { LicenseValidationService, LicenseValidationResult } from '@/lib/services/license-validation-service'
+import { LicenseType } from '@healthai/services'
+import {
+  getActiveLicensesWithMetadataAction,
+  forceRefreshLicensesAction,
+  getStaleWarningMessageAction,
+  LicenseValidationResult
+} from '@/app/actions/license-actions'
 
 interface UseLicenseValidationResult {
   hasFeature: boolean
@@ -22,6 +28,7 @@ export function useLicenseValidation(featureKey: string): UseLicenseValidationRe
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [validationResult, setValidationResult] = useState<LicenseValidationResult | null>(null)
+  const [warningMessage, setWarningMessage] = useState<string | null>(null)
 
   const checkLicense = async () => {
     if (!session?.user?.tenantId) {
@@ -34,17 +41,21 @@ export function useLicenseValidation(featureKey: string): UseLicenseValidationRe
       setIsLoading(true)
       setError(null)
 
-      const result = await LicenseValidationService.getActiveLicensesWithMetadata(session.user.tenantId)
+      const result = await getActiveLicensesWithMetadataAction(session.user.tenantId)
       setValidationResult(result)
-      
-      const hasAccess = result.licenses.some(license => 
+
+      // Also fetch warning message
+      const warning = await getStaleWarningMessageAction(session.user.tenantId)
+      setWarningMessage(warning)
+
+      const hasAccess = result.licenses.some(license =>
         license.isActive && (
           license.key === featureKey ||
           license.key.includes(featureKey) ||
           featureKey.startsWith(license.key)
         )
       )
-      
+
       setHasFeature(hasAccess)
     } catch (err) {
       console.error(`License validation failed for feature ${featureKey}:`, err)
@@ -57,9 +68,9 @@ export function useLicenseValidation(featureKey: string): UseLicenseValidationRe
 
   const refresh = async () => {
     if (!session?.user?.tenantId) return
-    
+
     try {
-      await LicenseValidationService.forceRefreshLicenses(session.user.tenantId)
+      await forceRefreshLicensesAction(session.user.tenantId)
       await checkLicense()
     } catch (err) {
       console.error('Failed to refresh licenses:', err)
@@ -71,10 +82,6 @@ export function useLicenseValidation(featureKey: string): UseLicenseValidationRe
       checkLicense()
     }
   }, [session?.user?.tenantId, featureKey])
-
-  const warningMessage = session?.user?.tenantId 
-    ? LicenseValidationService.getStaleWarningMessage(session.user.tenantId)
-    : null
 
   return {
     hasFeature,
@@ -97,6 +104,7 @@ export function useActiveLicenses() {
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [validationResult, setValidationResult] = useState<LicenseValidationResult | null>(null)
+  const [warningMessage, setWarningMessage] = useState<string | null>(null)
 
   const fetchLicenses = async () => {
     if (!session?.user?.tenantId) {
@@ -109,9 +117,12 @@ export function useActiveLicenses() {
       setIsLoading(true)
       setError(null)
 
-      const result = await LicenseValidationService.getActiveLicensesWithMetadata(session.user.tenantId)
+      const result = await getActiveLicensesWithMetadataAction(session.user.tenantId)
       setValidationResult(result)
       setLicenses(result.licenses)
+
+      const warning = await getStaleWarningMessageAction(session.user.tenantId)
+      setWarningMessage(warning)
     } catch (err) {
       console.error('Failed to fetch licenses:', err)
       setError(err instanceof Error ? err.message : 'Failed to fetch licenses')
@@ -123,9 +134,9 @@ export function useActiveLicenses() {
 
   const refresh = async () => {
     if (!session?.user?.tenantId) return
-    
+
     try {
-      await LicenseValidationService.forceRefreshLicenses(session.user.tenantId)
+      await forceRefreshLicensesAction(session.user.tenantId)
       await fetchLicenses()
     } catch (err) {
       console.error('Failed to refresh licenses:', err)
@@ -137,10 +148,6 @@ export function useActiveLicenses() {
       fetchLicenses()
     }
   }, [session?.user?.tenantId])
-
-  const warningMessage = session?.user?.tenantId 
-    ? LicenseValidationService.getStaleWarningMessage(session.user.tenantId)
-    : null
 
   return {
     licenses,

@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
@@ -7,7 +7,7 @@ import { Button } from '@healthai/ui'
 import { Input } from '@healthai/ui'
 import { Label } from '@healthai/ui'
 import { useAuth } from '@/lib/auth-context'
-import { useToast } from '@/components/ui/use-toast'
+import { useToast } from "@healthai/ui"
 import { Heart, Shield, Clock, Users, ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 
@@ -121,7 +121,7 @@ export default function LoginPage() {
               </div>
             </Link>
             <div className="text-sm text-white/60">
-              Secure • Private • Always Available
+              Secure â€¢ Private â€¢ Always Available
             </div>
           </div>
         </div>
@@ -257,7 +257,7 @@ export default function LoginPage() {
       <footer className="border-t border-white/10 mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="text-center text-sm text-white/50">
-            <p>© 2025 HealthAI Patient Portal. Your privacy and security are our top priorities.</p>
+            <p>Â© 2025 HealthAI Patient Portal. Your privacy and security are our top priorities.</p>
           </div>
         </div>
       </footer>

@@ -1,15 +1,15 @@
-"use client"
+﻿"use client"
 
 import { useState, useEffect } from "react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { Button } from "@healthai/ui"
+import { Input } from "@healthai/ui"
 import {
     Card,
     CardContent,
     CardFooter,
     CardHeader,
     CardTitle,
-} from "@/components/ui/card"
+} from "@healthai/ui"
 import {
     Table,
     TableBody,
@@ -17,15 +17,15 @@ import {
     TableHead,
     TableHeader,
     TableRow,
-} from "@/components/ui/table"
+} from "@healthai/ui"
 import {
     Select,
     SelectContent,
     SelectItem,
     SelectTrigger,
     SelectValue,
-} from "@/components/ui/select"
-import { useToast } from "@/components/ui/use-toast"
+} from "@healthai/ui"
+import { useToast } from "@healthai/ui"
 import { Search, ShoppingCart, Trash2, Lock, AlertCircle } from "lucide-react"
 import { useLicenseValidation } from "@/lib/hooks/use-license-validation"
 
@@ -280,3 +280,4 @@ export function POSInterface() {
         </div>
     )
 }
+

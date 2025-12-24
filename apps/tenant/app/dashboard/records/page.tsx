@@ -1,11 +1,11 @@
-"use client"
+﻿"use client"
 
 import { ProtectedRoute } from "@/components/protected-route"
 import { DashboardLayout } from "@/components/dashboard-layout"
-import { Card, CardContent, CardHeader } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
+import { Card, CardContent, CardHeader } from "@healthai/ui"
+import { Input } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
 import { Search, FileText, Download, Filter, Calendar } from "lucide-react"
 import { formatDateTime } from "@/lib/utils/date-utils"
 import { useState } from "react"
@@ -13,8 +13,34 @@ import { useState } from "react"
 export default function MedicalRecordsPage() {
   const [searchQuery, setSearchQuery] = useState("")
 
+  interface MedicalRecord {
+    id: string
+    chiefComplaint: string
+    diagnosis: string
+    symptoms?: string
+    date: Date
+    patient: {
+      id: string
+      firstName: string
+      lastName: string
+      mrn: string
+    }
+    vitalSigns?: {
+      temperature?: number
+      bloodPressure?: string
+      heartRate?: number
+      oxygenSaturation?: number
+    }
+    prescriptions: {
+      id: string
+      medication: string
+      dosage: string
+      frequency: string
+    }[]
+  }
+
   // Placeholder empty array since mockMedicalRecords doesn't exist
-  const mockMedicalRecords: any[] = []
+  const mockMedicalRecords: MedicalRecord[] = []
 
   const filteredRecords = mockMedicalRecords.filter((record) => {
     const patient = record.patient
@@ -121,7 +147,7 @@ export default function MedicalRecordsPage() {
                             {record.vitalSigns.temperature && (
                               <div className="text-sm">
                                 <span className="text-muted-foreground">Temp:</span>{" "}
-                                <span className="font-medium">{record.vitalSigns.temperature}°F</span>
+                                <span className="font-medium">{record.vitalSigns.temperature}Â°F</span>
                               </div>
                             )}
                             {record.vitalSigns.bloodPressure && (
@@ -176,3 +202,4 @@ export default function MedicalRecordsPage() {
     </ProtectedRoute>
   )
 }
+

@@ -1,11 +1,11 @@
-"use client"
+﻿"use client"
 
 import { ProtectedRoute } from "@/components/protected-route"
 import { DashboardLayout } from "@/components/dashboard-layout"
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
-import { Badge } from "@/components/ui/badge"
-import { Progress } from "@/components/ui/progress"
-import { Alert, AlertDescription } from "@/components/ui/alert"
+import { Badge } from "@healthai/ui"
+import { Progress } from "@healthai/ui"
+import { Alert, AlertDescription } from "@healthai/ui"
 import { Users, Calendar, Activity, TrendingUp, Clock, AlertCircle, Loader2, Shield, UserCheck, CalendarClock, AlertTriangle } from "lucide-react"
 import { useDashboardStats } from "@/lib/hooks/use-dashboard"
 import { useActiveLicenses } from "@/lib/hooks/use-license-validation"
@@ -322,3 +322,4 @@ export default function DashboardPage() {
     </ProtectedRoute>
   )
 }
+

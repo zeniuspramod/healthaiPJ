@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import {
     Dialog,
@@ -6,9 +6,9 @@ import {
     DialogDescription,
     DialogHeader,
     DialogTitle,
-} from "@/components/ui/dialog"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+} from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Button } from "@healthai/ui"
 import { formatDate, formatDateTime } from "@/lib/utils/date-utils"
 import { ReferralStatus } from "@/lib/types"
 import { Calendar, Clock, User, FileText, AlertCircle, CheckCircle2, XCircle } from "lucide-react"
@@ -161,3 +161,4 @@ export function ViewReferralDialog({
         </Dialog>
     )
 }
+

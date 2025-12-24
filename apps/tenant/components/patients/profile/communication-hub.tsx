@@ -1,11 +1,11 @@
-import { useState, useEffect } from "react"
+﻿import { useState, useEffect } from "react"
 import { Patient } from "@/lib/types"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { MessageSquare, Mail, Phone, Send, Inbox } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { Button } from "@healthai/ui"
+import { Input } from "@healthai/ui"
 import { formatDate, formatDateTime } from "@/lib/utils/date-utils"
-import { Badge } from "@/components/ui/badge"
+import { Badge } from "@healthai/ui"
 import { toast } from "sonner"
 
 interface CommunicationHubProps {
@@ -126,3 +126,4 @@ export function CommunicationHub({ patient }: CommunicationHubProps) {
         </Card>
     )
 }
+

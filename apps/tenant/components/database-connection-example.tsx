@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Example component demonstrating proper database connection usage
  * in the new tenant portal architecture.
  * 
@@ -14,8 +14,8 @@
 import { useState, useEffect } from 'react'
 import { useSession } from 'next-auth/react'
 import { dbConnectionManager } from '@/lib/services/database-connection-manager'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
 import { AlertCircle, Database, Loader2 } from 'lucide-react'
 
 interface DatabaseConnectionExampleProps {

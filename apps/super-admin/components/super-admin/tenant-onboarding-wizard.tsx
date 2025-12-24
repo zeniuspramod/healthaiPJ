@@ -723,7 +723,7 @@ export function TenantOnboardingWizard({
       {/* Custom Modal Implementation */}
       <div
         className="fixed inset-0 bg-black/50 flex items-center justify-center p-4"
-        style={{ zIndex: 9998 }}
+        style={{ zIndex: 100 }}
         onClick={() => !isSubmitting && onOpenChange(false)}
       >
         <div
@@ -756,10 +756,10 @@ export function TenantOnboardingWizard({
                   onClick={() => handleJumpToStep(index)}
                   disabled={index > currentStepIndex}
                   className={`flex items-center gap-1 px-3 py-1 rounded-full text-xs transition-colors ${index === currentStepIndex
-                      ? 'bg-secondary text-white'
-                      : index < currentStepIndex
-                        ? 'bg-green-100 text-green-700 hover:bg-green-200 cursor-pointer'
-                        : 'bg-muted text-muted-foreground cursor-not-allowed'
+                    ? 'bg-secondary text-white'
+                    : index < currentStepIndex
+                      ? 'bg-green-100 text-green-700 hover:bg-green-200 cursor-pointer'
+                      : 'bg-muted text-muted-foreground cursor-not-allowed'
                     }`}
                 >
                   {index < currentStepIndex && <Check className="h-3 w-3" />}
@@ -807,7 +807,7 @@ export function TenantOnboardingWizard({
                       <div className="h-5 w-5 rounded-full border-2 border-gray-300" />
                     )}
                     <span className={`text-sm ${creationState.progress.tenantCreated ? 'text-green-700' :
-                        creationState.status === 'creating-tenant' ? 'text-blue-700' : 'text-gray-500'
+                      creationState.status === 'creating-tenant' ? 'text-blue-700' : 'text-gray-500'
                       }`}>
                       Create tenant record
                     </span>
@@ -824,7 +824,7 @@ export function TenantOnboardingWizard({
                         <div className="h-5 w-5 rounded-full border-2 border-gray-300" />
                       )}
                       <span className={`text-sm ${creationState.progress.databaseProvisioned ? 'text-green-700' :
-                          creationState.status === 'provisioning-database' ? 'text-blue-700' : 'text-gray-500'
+                        creationState.status === 'provisioning-database' ? 'text-blue-700' : 'text-gray-500'
                         }`}>
                         Provision isolated database
                       </span>
@@ -842,7 +842,7 @@ export function TenantOnboardingWizard({
                         <div className="h-5 w-5 rounded-full border-2 border-gray-300" />
                       )}
                       <span className={`text-sm ${creationState.progress.administratorsCreated ? 'text-green-700' :
-                          creationState.status === 'creating-administrators' ? 'text-blue-700' : 'text-gray-500'
+                        creationState.status === 'creating-administrators' ? 'text-blue-700' : 'text-gray-500'
                         }`}>
                         Create administrators ({creationState.administratorProgress?.completed || 0}/{creationState.administratorProgress?.total || 0})
                       </span>

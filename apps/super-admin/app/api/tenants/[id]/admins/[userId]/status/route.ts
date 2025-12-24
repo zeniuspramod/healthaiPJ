@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { withSuperAdmin } from '@/lib/super-admin-auth'
-import { AdministratorProvisioningServiceFixed } from "@/lib/services/administrator-provisioning-service-fixed"
-import { AuditService } from '@healthai/services'
+import { AdministratorProvisioningService, AuditService } from '@healthai/services'
 
 /**
  * PATCH /api/tenants/[id]/admins/[userId]/status
@@ -41,9 +40,9 @@ export const PATCH = withSuperAdmin(async (request: NextRequest, context: any) =
 
     // Update status in correct database based on deployment model
     if (status === "inactive") {
-      await AdministratorProvisioningServiceFixed.deactivateAdministrator(tenantId, userId)
+      await AdministratorProvisioningService.deactivateAdministrator(tenantId, userId)
     } else {
-      await AdministratorProvisioningServiceFixed.reactivateAdministrator(tenantId, userId)
+      await AdministratorProvisioningService.reactivateAdministrator(tenantId, userId)
     }
 
     // Log the action

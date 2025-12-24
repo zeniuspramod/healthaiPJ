@@ -1,9 +1,9 @@
-"use client"
+﻿"use client"
 
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import { useAuth } from "@/lib/auth-context"
-import { Button } from "@/components/ui/button"
+import { Button } from "@healthai/ui"
 import { Activity, ArrowRight, Brain, Calendar, Shield, Users, Zap, CheckCircle2 } from "lucide-react"
 import Link from "next/link"
 
@@ -224,7 +224,7 @@ export default function Home() {
               <span className="text-lg font-bold text-white">Zenius HealthAI - Tenant Portal</span>
             </div>
             <div className="flex flex-col md:flex-row items-center gap-4">
-              <p className="text-white/50 text-sm">© 2025 Zenius HealthAI. All rights reserved.</p>
+              <p className="text-white/50 text-sm">Â© 2025 Zenius HealthAI. All rights reserved.</p>
             </div>
           </div>
         </div>
@@ -232,3 +232,4 @@ export default function Home() {
     </div>
   )
 }
+

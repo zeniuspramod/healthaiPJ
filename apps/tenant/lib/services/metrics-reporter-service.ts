@@ -1,5 +1,4 @@
-import { getSuperAdminApiClient, UsageMetrics } from '@/lib/api-clients/super-admin-client'
-import { dbConnectionManager } from '@/lib/services/database-connection-manager'
+import { getSuperAdminApiClient, UsageMetrics, getApplicationClient, getTenantClient } from '@healthai/services'
 
 // ============================================
 // TYPE DEFINITIONS
@@ -41,17 +40,17 @@ export class MetricsReporterService {
     try {
       // Calculate current usage metrics
       const metrics = await this.calculateUsage(tenantId)
-      
+
       // Get Super Admin API client
       const client = await getSuperAdminApiClient(tenantId)
-      
+
       // Report metrics to Super Admin Portal
       await client.reportMetrics(tenantId, metrics)
-      
+
       console.info(`Successfully reported metrics for tenant ${tenantId}`)
     } catch (error) {
       console.error(`Failed to report metrics for tenant ${tenantId}:`, error)
-      
+
       // Don't throw error - metrics reporting should not break the application
       // The Super Admin API client already handles retries and graceful degradation
     }
@@ -64,8 +63,7 @@ export class MetricsReporterService {
   static async calculateAggregatedUsage(): Promise<UsageMetrics> {
     try {
       // Use shared database connection for aggregated metrics
-      const connection = await dbConnectionManager.getConnection('shared')
-      const prisma = connection.client
+      const prisma = getApplicationClient()
 
       // Calculate aggregated metrics across all tenants
       const [
@@ -76,7 +74,7 @@ export class MetricsReporterService {
       ] = await Promise.all([
         // Total users across all tenants
         prisma.user.count(),
-        
+
         // Active users (users with activity in last 24 hours)
         prisma.user.count({
           where: {
@@ -85,7 +83,7 @@ export class MetricsReporterService {
             }
           }
         }),
-        
+
         // Total API calls today (if we have an API log table)
         // For now, we'll estimate based on user activity
         prisma.user.count({
@@ -95,7 +93,7 @@ export class MetricsReporterService {
             }
           }
         }),
-        
+
         // Last activity timestamp
         prisma.user.findFirst({
           orderBy: { updatedAt: 'desc' },
@@ -124,7 +122,7 @@ export class MetricsReporterService {
 
     } catch (error) {
       console.error('Error calculating aggregated usage metrics:', error)
-      
+
       // Return default metrics on error
       return {
         activeUsers: 0,
@@ -142,39 +140,34 @@ export class MetricsReporterService {
    */
   static async calculateUsage(tenantId: string): Promise<UsageMetrics> {
     try {
-      // Get database connection for this tenant
-      const connection = await dbConnectionManager.getConnection(tenantId)
-      const prisma = connection.client
+      // Get database connection for this tenant (handles isolation)
+      const prisma = await getTenantClient(tenantId)
 
       // Calculate metrics with tenant filtering
       const [
         totalUsers,
         activeUsers,
         recentActivity,
-        // Note: Storage calculation would need to be implemented based on actual file storage
-        // For now, we'll use a placeholder or get from tenant metrics table
       ] = await Promise.all([
         // Total users for this tenant
         prisma.user.count({
           where: {
-            tenantId, // REQUIRED: Tenant isolation
+            tenantId,
           },
         }),
-        
+
         // Active users (users with activity in last 24 hours)
         prisma.user.count({
           where: {
-            tenantId, // REQUIRED: Tenant isolation
+            tenantId,
             isActive: true,
-            // Note: We'd need a lastActivityAt field to properly calculate this
-            // For now, we'll use isActive as a proxy
           },
         }),
-        
+
         // Get most recent activity timestamp
         prisma.user.findFirst({
           where: {
-            tenantId, // REQUIRED: Tenant isolation
+            tenantId,
             updatedAt: {
               gte: new Date(Date.now() - 24 * 60 * 60 * 1000), // Last 24 hours
             },
@@ -206,7 +199,7 @@ export class MetricsReporterService {
       }
     } catch (error) {
       console.error(`Failed to calculate usage metrics for tenant ${tenantId}:`, error)
-      
+
       // Return default metrics on error
       return {
         activeUsers: 0,
@@ -222,11 +215,11 @@ export class MetricsReporterService {
    * Schedule periodic metrics reporting for a tenant
    */
   static scheduleReporting(
-    tenantId: string, 
+    tenantId: string,
     config: Partial<MetricsReportingConfig> = {}
   ): void {
     const finalConfig = { ...this.defaultConfig, ...config }
-    
+
     if (!finalConfig.enabled) {
       console.info(`Metrics reporting disabled for tenant ${tenantId}`)
       return
@@ -241,7 +234,7 @@ export class MetricsReporterService {
     }, finalConfig.interval)
 
     this.reportingIntervals.set(tenantId, intervalId)
-    
+
     console.info(
       `Scheduled metrics reporting for tenant ${tenantId} every ${finalConfig.interval / 1000} seconds`
     )
@@ -252,7 +245,7 @@ export class MetricsReporterService {
    */
   static stopReporting(tenantId: string): void {
     const intervalId = this.reportingIntervals.get(tenantId)
-    
+
     if (intervalId) {
       clearInterval(intervalId)
       this.reportingIntervals.delete(tenantId)
@@ -264,11 +257,12 @@ export class MetricsReporterService {
    * Stop all scheduled metrics reporting
    */
   static stopAllReporting(): void {
-    for (const [tenantId, intervalId] of this.reportingIntervals.entries()) {
+    const intervals = Array.from(this.reportingIntervals.entries())
+    for (const [tenantId, intervalId] of intervals) {
       clearInterval(intervalId)
       console.info(`Stopped metrics reporting for tenant ${tenantId}`)
     }
-    
+
     this.reportingIntervals.clear()
   }
 
@@ -277,7 +271,7 @@ export class MetricsReporterService {
    */
   static getReportingStatus(): { tenantId: string; isActive: boolean }[] {
     const allTenants = Array.from(this.reportingIntervals.keys())
-    
+
     return allTenants.map(tenantId => ({
       tenantId,
       isActive: this.reportingIntervals.has(tenantId),
@@ -300,13 +294,13 @@ export class MetricsReporterService {
         return // Success
       } catch (error) {
         lastError = error as Error
-        
+
         if (attempt < maxRetries) {
           console.warn(
             `Metrics reporting failed for tenant ${tenantId} (attempt ${attempt + 1}/${maxRetries + 1}), retrying in ${retryDelay}ms:`,
             error
           )
-          
+
           // Wait before retrying
           await new Promise(resolve => setTimeout(resolve, retryDelay))
         }
@@ -333,20 +327,20 @@ export class MetricsReporterService {
    */
   static async batchReport(tenantIds: string[]): Promise<void> {
     console.info(`Batch reporting metrics for ${tenantIds.length} tenants`)
-    
+
     // Process in parallel with concurrency limit
     const concurrency = 5
     const chunks = []
-    
+
     for (let i = 0; i < tenantIds.length; i += concurrency) {
       chunks.push(tenantIds.slice(i, i + concurrency))
     }
-    
+
     for (const chunk of chunks) {
       const promises = chunk.map(tenantId => this.reportMetrics(tenantId))
       await Promise.all(promises)
     }
-    
+
     console.info(`Completed batch metrics reporting for ${tenantIds.length} tenants`)
   }
 
@@ -360,12 +354,10 @@ export class MetricsReporterService {
   }> {
     const calculated = await this.calculateUsage(tenantId)
     const reportingActive = this.reportingIntervals.has(tenantId)
-    
+
     return {
       calculated,
       reportingActive,
-      // Note: We don't track last reported time in this implementation
-      // This could be added to tenant config if needed
     }
   }
 }

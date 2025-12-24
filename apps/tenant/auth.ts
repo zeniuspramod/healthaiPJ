@@ -11,6 +11,7 @@ interface TenantConfig {
   deploymentModel: 'shared' | 'isolated'
   databaseUrl?: string
   subdomain?: string
+  type: 'hospital' | 'clinic' | 'practice' | 'diagnostic_center'
 }
 
 // Cache for tenant configurations (5 minute TTL)
@@ -272,9 +273,12 @@ export const authOptions: NextAuthOptions = {
             id: user.id,
             email: user.email,
             name: `${user.firstName} ${user.lastName}`,
+            firstName: user.firstName,
+            lastName: user.lastName,
             role: user.role,
             tenantId: tenantConfig ? tenantConfig.tenantId : user.tenantId,
             subdomain: subdomain,
+            tenantType: tenantConfig ? tenantConfig.type : undefined,
             licenses: licenseKeys,
           }
         } catch (error) {
@@ -288,9 +292,12 @@ export const authOptions: NextAuthOptions = {
     async jwt({ token, user }) {
       if (user) {
         token.id = user.id
+        token.firstName = (user as any).firstName
+        token.lastName = (user as any).lastName
         token.role = (user as any).role
         token.tenantId = (user as any).tenantId
         token.subdomain = (user as any).subdomain
+        token.tenantType = (user as any).tenantType
         token.capabilities = (user as any).capabilities
         // Add portal-specific claim
         token.portal = 'tenant'
@@ -300,9 +307,12 @@ export const authOptions: NextAuthOptions = {
     async session({ session, token }) {
       if (session.user) {
         (session.user as any).id = token.id as string
+          ; (session.user as any).firstName = token.firstName as string
+          ; (session.user as any).lastName = token.lastName as string
           ; (session.user as any).role = token.role as string
           ; (session.user as any).tenantId = token.tenantId as string
           ; (session.user as any).subdomain = token.subdomain as string
+          ; (session.user as any).tenantType = token.tenantType as string
           ; (session.user as any).capabilities = token.capabilities as Record<string, boolean | number>
           // Add portal-specific claim to session
           ; (session.user as any).portal = token.portal as string
@@ -325,3 +335,8 @@ export default handler
 
 // For compatibility with other parts of the app that need auth functions
 export const auth = () => getServerSession(authOptions)
+
+export const getCurrentUser = async () => {
+  const session = await getServerSession(authOptions)
+  return session?.user
+}

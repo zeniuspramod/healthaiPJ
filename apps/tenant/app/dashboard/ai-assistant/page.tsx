@@ -1,12 +1,12 @@
-"use client"
+﻿"use client"
 
 import { ProtectedRoute } from "@/components/protected-route"
 import { DashboardLayout } from "@/components/dashboard-layout"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Badge } from "@/components/ui/badge"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Input } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Avatar, AvatarFallback } from "@healthai/ui"
 import { Bot, Send, Sparkles, FileText, Calendar, Users, Activity } from "lucide-react"
 import { useState } from "react"
 
@@ -174,3 +174,4 @@ export default function AIAssistantPage() {
     </ProtectedRoute>
   )
 }
+

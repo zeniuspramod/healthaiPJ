@@ -1,8 +1,8 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
-import { Card, CardContent, CardHeader } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader } from "@healthai/ui"
+import { Button } from "@healthai/ui"
 import { ChevronLeft, ChevronRight, CalendarDays } from "lucide-react"
 import { CalendarDayView } from "./calendar-day-view"
 import { CalendarWeekView } from "./calendar-week-view"
@@ -142,3 +142,4 @@ export function EnhancedCalendar({ appointments, onAppointmentClick, onAppointme
         </div>
     )
 }
+

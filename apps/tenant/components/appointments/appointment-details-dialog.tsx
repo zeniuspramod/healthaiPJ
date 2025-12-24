@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import { format } from "date-fns"
@@ -6,7 +6,7 @@ import { Calendar, Clock, User, FileText, CheckCircle2, XCircle, AlertCircle, Ed
 import { toast } from "sonner"
 import { useRouter } from "next/navigation"
 
-import { Button } from "@/components/ui/button"
+import { Button } from "@healthai/ui"
 import {
     Dialog,
     DialogContent,
@@ -14,9 +14,9 @@ import {
     DialogFooter,
     DialogHeader,
     DialogTitle,
-} from "@/components/ui/dialog"
-import { Badge } from "@/components/ui/badge"
-import { Separator } from "@/components/ui/separator"
+} from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Separator } from "@healthai/ui"
 import {
     AlertDialog,
     AlertDialogAction,
@@ -27,7 +27,7 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
     AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
+} from "@healthai/ui"
 
 import { useAppointment, updateAppointment } from "@/lib/hooks/use-appointments"
 import { cn } from "@/lib/utils"
@@ -329,3 +329,4 @@ export function AppointmentDetailsDialog({
         </Dialog>
     )
 }
+

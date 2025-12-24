@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import type React from "react"
 import {
@@ -20,8 +20,8 @@ import {
 } from "lucide-react"
 
 import { useAuth } from "@/lib/auth-context"
-import { Button } from "@/components/ui/button"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Button } from "@healthai/ui"
+import { Avatar, AvatarFallback } from "@healthai/ui"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -29,7 +29,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+} from "@healthai/ui"
 import {
   Activity,
   Calendar,
@@ -67,6 +67,7 @@ interface NavSection {
     href: string
     icon: any
     roles: string[]
+    license?: string
   }>
 }
 
@@ -188,10 +189,42 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   ]
 
   const filteredSections = navigationSections
-    .map((section) => ({
-      ...section,
-      items: section.items.filter((item) => hasRole(item.roles as any)),
-    }))
+    .map((section) => {
+      // Clone items to avoid mutating original
+      let items = section.items.filter((item) => hasRole(item.roles as any))
+
+      // Apply tenant type filtering
+      if (user?.tenantType === 'diagnostic_center') {
+        // Diagnostic Center Restrictions
+        // Remove Clinical Operations except Medical Records? Actually remove all clinical ops as they are for hospitals/clinics
+        // Remove Triage from Patient Care
+        // Remove Telehealth
+        // Remove Medical Devices
+
+        switch (section.name) {
+          case "Patient Care":
+            items = items.filter(item => !["Triage"].includes(item.name))
+            break
+          case "Clinical Operations":
+            // Diagnostic centers don't need Inpatient, Surgery, Treatment Plans, etc.
+            // Maybe they keep Medical Records, but for now let's hide the whole section to be clean, 
+            // unless they specifically have a 'records' license/need.
+            items = []
+            break
+          case "Telehealth & Communication":
+            items = items.filter(item => !["Telehealth"].includes(item.name))
+            break
+          case "Medical Devices":
+            items = []
+            break
+        }
+      }
+
+      return {
+        ...section,
+        items
+      }
+    })
     .filter((section) => section.items.length > 0)
 
   const toggleSection = (sectionName: string) => {
@@ -388,3 +421,4 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
     </div>
   )
 }
+

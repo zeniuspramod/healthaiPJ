@@ -1,11 +1,11 @@
-"use client"
+﻿"use client"
 
 import { useState, useEffect } from "react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Badge } from "@/components/ui/badge"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Input } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
 import { UserPlus, Search, Clock, Activity, CheckCircle, Users, Stethoscope } from "lucide-react"
 import { formatTime, formatDateTime } from "@/lib/utils/date-utils"
 import Link from "next/link"
@@ -256,7 +256,7 @@ export default function OutpatientPage() {
                               {visit.vitalSigns && (
                                 <div className="flex items-center gap-3 text-xs">
                                   <span>BP: {visit.vitalSigns.bloodPressure}</span>
-                                  <span>Temp: {visit.vitalSigns.temperature}°F</span>
+                                  <span>Temp: {visit.vitalSigns.temperature}Â°F</span>
                                   <span>HR: {visit.vitalSigns.heartRate} bpm</span>
                                   <span>SpO2: {visit.vitalSigns.oxygenSaturation}%</span>
                                 </div>
@@ -398,3 +398,4 @@ export default function OutpatientPage() {
     </ProtectedRoute>
   )
 }
+

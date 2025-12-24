@@ -1,12 +1,12 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
 import { Pill, Plus, Calendar as CalendarIcon, List } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
+import { Badge } from "@healthai/ui"
 import { formatDateTime } from "@/lib/utils/date-utils"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
 import { MedicationAdherenceChart } from "@/components/patients/charts/medication-adherence-chart"
 import { subDays } from "date-fns"
 import { NewPrescriptionDialog } from "@/components/patients/dialogs/new-prescription-dialog"
@@ -182,3 +182,4 @@ export function PrescriptionsList({ prescriptions, patientId, onRefresh }: Presc
         </>
     )
 }
+

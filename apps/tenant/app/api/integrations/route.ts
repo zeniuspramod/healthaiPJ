@@ -33,17 +33,13 @@ export async function POST(req: Request) {
 
     try {
         const body = await req.json();
-        const { name, type, provider, config, priority, isEnabled } = body;
+        const { name, provider, config, priority, isEnabled } = body;
 
         // VERIFICATION: Check if this tenant has an assignment for this provider
-        const assignment = await prisma.integrationAssignment.findFirst({
-            where: {
-                tenantId: session.user.tenantId,
-                template: {
-                    provider: provider
-                }
-            }
-        });
+        const { IntegrationConfigurationService } = await import('@healthai/services');
+        const availableIntegrations = await IntegrationConfigurationService.getAvailableIntegrations(session.user.tenantId);
+
+        const assignment = availableIntegrations.find(i => i.template.provider === provider);
 
         if (!assignment) {
             console.error(`[INTEGRATIONS_POST] Blocked: Tenant ${session.user.tenantId} attempted to add unassigned provider ${provider}`);
@@ -54,11 +50,11 @@ export async function POST(req: Request) {
             data: {
                 tenantId: session.user.tenantId,
                 name,
-                type,
+                category: assignment?.template?.category || 'other',
                 provider,
                 config,
                 priority: parseInt(priority) || 0,
-                isEnabled,
+                status: isEnabled ? 'active' : 'inactive',
             },
         });
 

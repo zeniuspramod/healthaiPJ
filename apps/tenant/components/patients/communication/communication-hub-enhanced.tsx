@@ -1,8 +1,8 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import { Patient } from "@/lib/types"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
 import { Mail, MessageSquare, MessageCircle, Inbox } from "lucide-react"
 import { EmailEditor } from "./email-editor"
 import { SMSEditor } from "./sms-editor"
@@ -99,3 +99,4 @@ export function CommunicationHubEnhanced({ patient }: CommunicationHubEnhancedPr
         </div>
     )
 }
+

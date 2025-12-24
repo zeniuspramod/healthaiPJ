@@ -18,7 +18,7 @@ export async function GET(request: NextRequest) {
 
         const tenantId = session.user.tenantId
         const prisma = await getDbClient()
-        
+
         // Verify tenant isolation is enforced
         // All queries below include tenantId filter for data isolation
 
@@ -82,19 +82,43 @@ export async function POST(request: NextRequest) {
 
         const tenantId = session.user.tenantId
         const prisma = await getDbClient()
-        
+
         // Verify tenant isolation is enforced
         // All queries below include tenantId filter for data isolation
 
         const body = await request.json()
         const validatedData = createAppointmentSchema.parse(body)
 
+        // Calculate dynamic duration if lab test or package is selected
+        let duration = validatedData.duration || 30
+
+        if (validatedData.labTestId) {
+            const labTest = await prisma.labTest.findUnique({
+                where: { id: validatedData.labTestId },
+                select: { durationMinutes: true }
+            })
+            if (labTest) duration = labTest.durationMinutes
+        } else if (validatedData.labPackageId) {
+            const labPackage = await prisma.labPackage.findUnique({
+                where: { id: validatedData.labPackageId },
+                select: { durationMinutes: true, tests: { select: { durationMinutes: true } } }
+            })
+            if (labPackage) {
+                // Use package duration override if set, otherwise sum of tests
+                if (labPackage.durationMinutes) {
+                    duration = labPackage.durationMinutes
+                } else if (labPackage.tests && labPackage.tests.length > 0) {
+                    duration = labPackage.tests.reduce((sum: number, t: any) => sum + (t.durationMinutes || 0), 0)
+                }
+            }
+        }
+
         // Check for appointment conflicts using the conflict detection service
         const conflictCheck = await checkAppointmentConflict({
             tenantId,
             doctorId: validatedData.doctorId,
             appointmentDate: new Date(validatedData.appointmentDate),
-            duration: validatedData.duration || 30,
+            duration: duration,
         })
 
         if (conflictCheck.hasConflict) {
@@ -113,7 +137,12 @@ export async function POST(request: NextRequest) {
                 ...validatedData,
                 tenantId,
                 appointmentDate: new Date(validatedData.appointmentDate),
+                duration: duration,
                 status: 'scheduled',
+                metadata: (validatedData.labTestId || validatedData.labPackageId) ? {
+                    labTestId: validatedData.labTestId,
+                    labPackageId: validatedData.labPackageId
+                } : undefined,
             },
             include: {
                 patient: true,
@@ -126,8 +155,10 @@ export async function POST(request: NextRequest) {
         // Send appointment confirmation email for ALL appointments
         try {
             console.log('📧 Sending appointment confirmation email...')
-            const { sendAppointmentConfirmation } = await import('@/lib/services/appointment-notification-service')
-            await sendAppointmentConfirmation(appointment.id, tenantId)
+
+
+            const { AppointmentNotificationService } = await import('@healthai/services')
+            await AppointmentNotificationService.sendAppointmentConfirmationEmail(appointment.id, tenantId)
             console.log('✅ Appointment confirmation email sent')
         } catch (emailError: any) {
             console.error('❌ Error sending appointment confirmation:', emailError.message)
@@ -135,10 +166,11 @@ export async function POST(request: NextRequest) {
         }
 
         // If telehealth appointment, create session and send invitation
+        // If telehealth appointment, create session and send invitation
         if (validatedData.type === 'telehealth') {
             console.log('📹 Creating telehealth session for appointment:', appointment.id)
             try {
-                const { createTelehealthSession, sendTelehealthInvitation } = await import('@/lib/services/telehealth-service')
+                const { createTelehealthSession, sendTelehealthInvitation } = await import('@healthai/services')
 
                 // Create telehealth session with Daily.co
                 console.log('📹 Step 1: Creating Daily.co room...')

@@ -1,13 +1,13 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
+﻿import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
 import { Activity, Heart, Thermometer, Weight, Wind, Plus, LineChart as ChartIcon } from "lucide-react"
 import { formatDateTime } from "@/lib/utils/date-utils"
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@healthai/ui"
 import { VitalSignsInput } from "./vital-signs-input"
 import { useState } from "react"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
 import { VitalSignsChart } from "@/components/patients/charts/vital-signs-chart"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@healthai/ui"
 
 interface VitalSign {
     id: string
@@ -105,7 +105,7 @@ export function VitalSignsCard({ patient, onRefresh }: VitalSignsCardProps) {
                                     </span>
                                     <span className="font-semibold text-xl">
                                         {latestVitals.temperature?.toFixed(2)}
-                                        <span className="text-xs font-normal text-muted-foreground ml-1">°C</span>
+                                        <span className="text-xs font-normal text-muted-foreground ml-1">Â°C</span>
                                     </span>
                                 </div>
 
@@ -210,3 +210,4 @@ export function VitalSignsCard({ patient, onRefresh }: VitalSignsCardProps) {
         </Card>
     )
 }
+

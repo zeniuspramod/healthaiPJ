@@ -1,7 +1,7 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@healthai/ui";
 import { Plus } from "lucide-react";
 import { IntegrationDialog } from "@/components/integrations/integration-dialog";
 import { IntegrationList } from "@/components/integrations/integration-list";
@@ -54,3 +54,4 @@ export default function IntegrationsPage() {
         </div>
     );
 }
+

@@ -35,6 +35,11 @@ model TenantConfig {
   workingHoursEnd      String   @default("17:00")
   appointmentDuration  Int      @default(30)
   
+  // Localization settings
+  currency             String   @default("USD")
+  dateFormat           String   @default("MM/DD/YYYY")
+  systemOfMeasurement  String   @default("metric")
+  
   // Cached License Data (refreshed periodically)
   cachedLicenses       Json?    // LicenseType[]
   cachedIntegrations   Json?    // IntegrationConfig[]
@@ -556,11 +561,106 @@ model LabTest {
   unit        String?
   requiresFasting Boolean  @default(false)
   instructions String?     @db.Text
+  durationMinutes Int      @default(15)
+  
+  packages    LabPackage[]
+
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
-
+  
   @@index([tenantId])
   @@map("lab_tests")
+}
+
+model LabPackage {
+  id              String    @id @default(cuid())
+  tenantId        String
+  name            String
+  description     String?   @db.Text
+  price           Float
+  durationMinutes Int?      // Optional override. If null, sum of tests.
+  isActive        Boolean   @default(true)
+  
+  tests           LabTest[]
+
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([tenantId])
+  @@map("lab_packages")
+}
+
+model ReferringProvider {
+  id              String           @id @default(cuid())
+  tenantId        String
+  name            String
+  phone           String?
+  email           String?
+  clinicName      String?
+  address         String?
+  isActive        Boolean          @default(true)
+  
+  commissionRules CommissionRule[]
+  referrals       Referral[]       // Link to existing Referral model if needed, or we use a new relation
+  
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  @@index([tenantId])
+  @@index([phone])
+  @@map("referring_providers")
+}
+
+model CommissionRule {
+  id                  String             @id @default(cuid())
+  tenantId            String
+  referringProviderId String?            // If null, this is a Global/Tenant level rule
+  testId              String?            // If null, applies to all tests
+  packageId           String?            // If null, applies to all packages
+  
+  type                String             // 'PERCENTAGE' or 'FIXED'
+  value               Float              // e.g. 10.0 or 50.0
+  
+  referringProvider   ReferringProvider? @relation(fields: [referringProviderId], references: [id], onDelete: Cascade)
+  
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+
+  @@index([tenantId])
+  @@index([referringProviderId])
+  @@map("commission_rules")
+}
+
+model CommissionLedger {
+  id                  String    @id @default(cuid())
+  tenantId            String
+  referringProviderId String
+  invoiceId           String?
+  amount              Float
+  status              String    // 'PENDING', 'PAID', 'VOID'
+  paidAt              DateTime?
+  notes               String?
+  
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  @@index([tenantId])
+  @@index([referringProviderId])
+  @@index([status])
+  @@map("commission_ledgers")
+}
+
+model ChatSession {
+  id          String   @id @default(cuid())
+  tenantId    String
+  userPhone   String
+  channel     String   // 'WHATSAPP', 'RCS'
+  state       String   // e.g. 'MENU', 'SELECTING_TEST'
+  metadata    Json?    // Store temp selections
+  lastActive  DateTime @updatedAt
+  
+  @@unique([tenantId, userPhone, channel])
+  @@map("chat_sessions")
 }
 
 model LabOrder {
@@ -786,6 +886,7 @@ model Invoice {
   status        String
   items         Json
   notes         String?  @db.Text
+  paymentMode   String?  // 'CASH', 'CARD', 'UPI', 'INSURANCE', 'SPLIT'
   payments      Payment[]
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
@@ -1000,7 +1101,8 @@ model Referral {
   id                String    @id @default(cuid())
   tenantId          String
   patientId         String
-  referringDoctorId String
+  referringDoctorId String?
+  referringProviderId String?
   specialistId      String?
   specialtyRequired String
   reason            String    @db.Text
@@ -1011,18 +1113,27 @@ model Referral {
   notes             String?   @db.Text
   specialistNotes   String?   @db.Text
   attachments       String[]  @default([])
+  
+  // Commission Tracking
+  commissionAmount   Float?
+  commissionStatus   String?    @default("PENDING") // PENDING, PAID, VOID
+  commissionPaidDate DateTime?
+
   createdAt         DateTime  @default(now())
   updatedAt         DateTime  @updatedAt
 
-  patient         Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
-  referringDoctor User    @relation("ReferringDoctor", fields: [referringDoctorId], references: [id])
-  specialist      User?   @relation("Specialist", fields: [specialistId], references: [id])
+  patient           Patient            @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  referringDoctor   User?              @relation("ReferringDoctor", fields: [referringDoctorId], references: [id])
+  referringProvider ReferringProvider? @relation(fields: [referringProviderId], references: [id])
+  specialist        User?              @relation("Specialist", fields: [specialistId], references: [id])
 
   @@index([tenantId])
   @@index([patientId])
   @@index([referringDoctorId])
+  @@index([referringProviderId])
   @@index([specialistId])
   @@index([status])
+  @@index([commissionStatus])
   @@map("referrals")
 }
 

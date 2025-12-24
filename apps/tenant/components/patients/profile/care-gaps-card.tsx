@@ -1,10 +1,10 @@
-import { Patient } from "@/lib/types"
+﻿import { Patient } from "@/lib/types"
 import { ReminderList } from "@/components/reminders/reminder-list"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { AlertCircle, CheckCircle, Clock, Bell } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
+import { Badge } from "@healthai/ui"
 import { formatDate } from "@/lib/utils/date-utils"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
 
 interface CareGapsCardProps {
     patient: Patient
@@ -58,3 +58,4 @@ export function CareGapsCard({ patient }: CareGapsCardProps) {
         </Card>
     )
 }
+

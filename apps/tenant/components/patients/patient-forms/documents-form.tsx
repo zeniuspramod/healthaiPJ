@@ -1,7 +1,7 @@
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+﻿import { Button } from "@healthai/ui"
+import { Input } from "@healthai/ui"
+import { Label } from "@healthai/ui"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@healthai/ui"
 import { Plus, Trash2, Upload } from "lucide-react"
 
 interface DocumentsFormProps {
@@ -149,3 +149,4 @@ export function DocumentsForm({ formData, setFormData }: DocumentsFormProps) {
         </div>
     )
 }
+

@@ -134,6 +134,9 @@ exports.Prisma.TenantConfigScalarFieldEnum = {
   workingHoursStart: 'workingHoursStart',
   workingHoursEnd: 'workingHoursEnd',
   appointmentDuration: 'appointmentDuration',
+  currency: 'currency',
+  dateFormat: 'dateFormat',
+  systemOfMeasurement: 'systemOfMeasurement',
   cachedLicenses: 'cachedLicenses',
   cachedIntegrations: 'cachedIntegrations',
   lastLicenseSync: 'lastLicenseSync',
@@ -451,8 +454,69 @@ exports.Prisma.LabTestScalarFieldEnum = {
   unit: 'unit',
   requiresFasting: 'requiresFasting',
   instructions: 'instructions',
+  durationMinutes: 'durationMinutes',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.LabPackageScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  name: 'name',
+  description: 'description',
+  price: 'price',
+  durationMinutes: 'durationMinutes',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ReferringProviderScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  name: 'name',
+  phone: 'phone',
+  email: 'email',
+  clinicName: 'clinicName',
+  address: 'address',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.CommissionRuleScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  referringProviderId: 'referringProviderId',
+  testId: 'testId',
+  packageId: 'packageId',
+  type: 'type',
+  value: 'value',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.CommissionLedgerScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  referringProviderId: 'referringProviderId',
+  invoiceId: 'invoiceId',
+  amount: 'amount',
+  status: 'status',
+  paidAt: 'paidAt',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ChatSessionScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  userPhone: 'userPhone',
+  channel: 'channel',
+  state: 'state',
+  metadata: 'metadata',
+  lastActive: 'lastActive'
 };
 
 exports.Prisma.LabOrderScalarFieldEnum = {
@@ -607,6 +671,7 @@ exports.Prisma.InvoiceScalarFieldEnum = {
   status: 'status',
   items: 'items',
   notes: 'notes',
+  paymentMode: 'paymentMode',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -749,6 +814,7 @@ exports.Prisma.ReferralScalarFieldEnum = {
   tenantId: 'tenantId',
   patientId: 'patientId',
   referringDoctorId: 'referringDoctorId',
+  referringProviderId: 'referringProviderId',
   specialistId: 'specialistId',
   specialtyRequired: 'specialtyRequired',
   reason: 'reason',
@@ -759,6 +825,9 @@ exports.Prisma.ReferralScalarFieldEnum = {
   notes: 'notes',
   specialistNotes: 'specialistNotes',
   attachments: 'attachments',
+  commissionAmount: 'commissionAmount',
+  commissionStatus: 'commissionStatus',
+  commissionPaidDate: 'commissionPaidDate',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -1107,6 +1176,11 @@ exports.Prisma.ModelName = {
   MedicalRecord: 'MedicalRecord',
   TreatmentPlan: 'TreatmentPlan',
   LabTest: 'LabTest',
+  LabPackage: 'LabPackage',
+  ReferringProvider: 'ReferringProvider',
+  CommissionRule: 'CommissionRule',
+  CommissionLedger: 'CommissionLedger',
+  ChatSession: 'ChatSession',
   LabOrder: 'LabOrder',
   LabResult: 'LabResult',
   LabResultItem: 'LabResultItem',

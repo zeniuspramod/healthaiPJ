@@ -1,9 +1,9 @@
-"use client"
+﻿"use client"
 
 import { useState, useEffect } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Textarea } from "@/components/ui/textarea"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Textarea } from "@healthai/ui"
 import { MessageCircle, Send, Image, FileText, Smile } from "lucide-react"
 import { Patient } from "@/lib/types"
 import { toast } from "sonner"
@@ -70,7 +70,7 @@ export function WhatsAppEditor({ patient, initialContent = "", onSend }: WhatsAp
         setMessage(message + emoji)
     }
 
-    const commonEmojis = ["👋", "😊", "👍", "❤️", "🎉", "💊", "🏥", "📅", "✅", "⚠️"]
+    const commonEmojis = ["ðŸ‘‹", "ðŸ˜Š", "ðŸ‘", "â¤ï¸", "ðŸŽ‰", "ðŸ’Š", "ðŸ¥", "ðŸ“…", "âœ…", "âš ï¸"]
 
     return (
         <Card className="h-full flex flex-col">
@@ -124,7 +124,7 @@ export function WhatsAppEditor({ patient, initialContent = "", onSend }: WhatsAp
                         {attachments.length > 0 && (
                             <div className="mt-2 pt-2 border-t">
                                 <p className="text-xs text-muted-foreground">
-                                    📎 {attachments.length} attachment(s)
+                                    ðŸ“Ž {attachments.length} attachment(s)
                                 </p>
                             </div>
                         )}
@@ -164,3 +164,4 @@ export function WhatsAppEditor({ patient, initialContent = "", onSend }: WhatsAp
         </Card>
     )
 }
+

@@ -1,7 +1,7 @@
-"use client"
+﻿"use client"
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@healthai/ui"
 import { ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, Legend, Tooltip } from 'recharts'
 import { useState, useMemo } from "react"
 import { format } from "date-fns"
@@ -109,3 +109,4 @@ export function SymptomAnalysisChart({ symptomLogs }: SymptomAnalysisChartProps)
         </Card>
     )
 }
+

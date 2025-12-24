@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { withSuperAdmin } from '@/lib/super-admin-auth'
-import { AdministratorProvisioningServiceFixed } from '@/lib/services/administrator-provisioning-service-fixed'
-import { AuditService } from '@healthai/services'
+import { AdministratorProvisioningService, AuditService } from '@healthai/services'
 
 // POST /api/super-admin/tenants/[id]/admin - Create tenant admin
 export const POST = withSuperAdmin(async (request: NextRequest, context: any) => {
@@ -21,7 +20,7 @@ export const POST = withSuperAdmin(async (request: NextRequest, context: any) =>
             }
         }
 
-        const result = await AdministratorProvisioningServiceFixed.createAdministrator(tenantId, {
+        const result = await AdministratorProvisioningService.createAdministrator(tenantId, {
             firstName: body.firstName,
             lastName: body.lastName,
             email: body.email,

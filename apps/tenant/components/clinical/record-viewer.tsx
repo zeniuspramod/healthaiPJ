@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useEffect, useState } from "react"
 import {
@@ -7,10 +7,10 @@ import {
     CardDescription,
     CardHeader,
     CardTitle,
-} from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { ScrollArea } from "@/components/ui/scroll-area"
+} from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { ScrollArea } from "@healthai/ui"
 import { FileText, Calendar, User } from "lucide-react"
 import { format } from "date-fns"
 
@@ -109,3 +109,4 @@ export function RecordViewer({ patientId }: RecordViewerProps) {
         </ScrollArea>
     )
 }
+

@@ -1,12 +1,12 @@
-"use client"
+﻿"use client"
 
 import { useState, useEffect } from "react"
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
-import { Slider } from "@/components/ui/slider"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Input } from "@healthai/ui"
+import { Label } from "@healthai/ui"
+import { Textarea } from "@healthai/ui"
+import { Slider } from "@healthai/ui"
 import { toast } from "sonner"
 
 interface EditSymptomDialogProps {
@@ -163,3 +163,4 @@ export function EditSymptomDialog({ open, onOpenChange, symptom, onSuccess }: Ed
         </Dialog>
     )
 }
+

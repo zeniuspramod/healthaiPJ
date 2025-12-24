@@ -15,7 +15,7 @@ vi.mock('@/lib/db-client', () => ({
 }))
 
 // Mock the database isolation service
-vi.mock('@/lib/services/database-isolation-service', () => ({
+vi.mock('@healthai/services', () => ({
   DatabaseIsolationService: {
     getTenantDatabaseConnection: vi.fn(),
   },
@@ -33,9 +33,9 @@ describe('Tenant Isolation Middleware', () => {
 
       const tenantId = 'tenant-123'
       const where = { status: 'active' }
-      
+
       const result = await addTenantFilter(tenantId, where)
-      
+
       expect(result).toEqual({
         status: 'active',
         tenantId: 'tenant-123',
@@ -48,9 +48,9 @@ describe('Tenant Isolation Middleware', () => {
 
       const tenantId = 'tenant-123'
       const where = { status: 'active' }
-      
+
       const result = await addTenantFilter(tenantId, where)
-      
+
       expect(result).toEqual({
         status: 'active',
         tenantId: 'tenant-123',
@@ -62,9 +62,9 @@ describe('Tenant Isolation Middleware', () => {
       vi.mocked(requiresTenantFilter).mockResolvedValue(true)
 
       const tenantId = 'tenant-123'
-      
+
       const result = await addTenantFilter(tenantId, {})
-      
+
       expect(result).toEqual({
         tenantId: 'tenant-123',
       })
@@ -75,30 +75,30 @@ describe('Tenant Isolation Middleware', () => {
     it('should return true when tenant IDs match', async () => {
       const tenantId = 'tenant-123'
       const resourceTenantId = 'tenant-123'
-      
+
       const result = await validateResourceAccess(
         tenantId,
         resourceTenantId,
         'patient',
         'patient-456'
       )
-      
+
       expect(result).toBe(true)
     })
 
     it('should return false when tenant IDs do not match', async () => {
       const tenantId = 'tenant-123'
       const resourceTenantId = 'tenant-456'
-      
-      const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
-      
+
+      const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => { })
+
       const result = await validateResourceAccess(
         tenantId,
         resourceTenantId,
         'patient',
         'patient-456'
       )
-      
+
       expect(result).toBe(false)
       expect(consoleSpy).toHaveBeenCalledWith(
         'SECURITY VIOLATION: Cross-tenant resource access attempt',
@@ -109,7 +109,7 @@ describe('Tenant Isolation Middleware', () => {
           resourceId: 'patient-456',
         })
       )
-      
+
       consoleSpy.mockRestore()
     })
   })
@@ -120,7 +120,7 @@ describe('Tenant Isolation Middleware', () => {
       vi.mocked(auth).mockResolvedValue(null)
 
       const result = await getTenantContext()
-      
+
       expect(result).toBeNull()
     })
 
@@ -135,14 +135,14 @@ describe('Tenant Isolation Middleware', () => {
       } as any)
 
       const result = await getTenantContext()
-      
+
       expect(result).toBeNull()
     })
 
     it('should return tenant context for valid tenant user', async () => {
       const { auth } = await import('@/auth')
       const { requiresTenantFilter } = await import('@/lib/db-client')
-      const { DatabaseIsolationService } = await import('@/lib/services/database-isolation-service')
+      const { DatabaseIsolationService } = await import('@healthai/services')
 
       vi.mocked(auth).mockResolvedValue({
         user: {
@@ -162,7 +162,7 @@ describe('Tenant Isolation Middleware', () => {
       })
 
       const result = await getTenantContext()
-      
+
       expect(result).toEqual({
         tenantId: 'tenant-123',
         userId: 'user-123',

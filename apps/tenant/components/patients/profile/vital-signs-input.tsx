@@ -1,11 +1,11 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Input } from "@healthai/ui"
+import { Label } from "@healthai/ui"
+import { Textarea } from "@healthai/ui"
 import { Activity, Plus } from "lucide-react"
 import { toast } from "sonner"
 
@@ -118,7 +118,7 @@ export function VitalSignsInput({ patientId, onSuccess }: VitalSignsInputProps) 
 
                         {/* Temperature */}
                         <div className="space-y-2">
-                            <Label htmlFor="temperature">Temperature (°C)</Label>
+                            <Label htmlFor="temperature">Temperature (Â°C)</Label>
                             <Input
                                 id="temperature"
                                 type="number"
@@ -217,3 +217,4 @@ export function VitalSignsInput({ patientId, onSuccess }: VitalSignsInputProps) 
         </Card>
     )
 }
+

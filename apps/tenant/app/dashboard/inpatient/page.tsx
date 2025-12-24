@@ -1,12 +1,12 @@
-"use client"
+﻿"use client"
 
 import { useState, useEffect } from "react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Badge } from "@/components/ui/badge"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Alert, AlertDescription } from "@/components/ui/alert"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Input } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
+import { Alert, AlertDescription } from "@healthai/ui"
 import { Building2, Bed, UserPlus, Search, Activity, Clock, AlertCircle, CheckCircle, Users, Shield, Loader2, AlertTriangle } from "lucide-react"
 import { formatDate } from "@/lib/utils/date-utils"
 import { useLicenseValidation } from "@/lib/hooks/use-license-validation"
@@ -606,3 +606,4 @@ export default function InpatientPage() {
     </ProtectedRoute>
   )
 }
+

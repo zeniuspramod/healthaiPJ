@@ -1,12 +1,12 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
-import { Button } from "@/components/ui/button"
-import { Label } from "@/components/ui/label"
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
-import { Textarea } from "@/components/ui/textarea"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Label } from "@healthai/ui"
+import { RadioGroup, RadioGroupItem } from "@healthai/ui"
+import { Textarea } from "@healthai/ui"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@healthai/ui"
 
 interface DeferModalProps {
     isOpen: boolean
@@ -28,7 +28,7 @@ export function DeferModal({ isOpen, onClose, onConfirm }: DeferModalProps) {
         <Dialog open={isOpen} onOpenChange={onClose}>
             <DialogContent className="sm:max-w-[500px]">
                 <DialogHeader>
-                    <DialogTitle>⏸️ Defer Discharge Planning</DialogTitle>
+                    <DialogTitle>â¸ï¸ Defer Discharge Planning</DialogTitle>
                     <DialogDescription>
                         Pause AI recommendations for this patient. Monitoring will continue.
                     </DialogDescription>
@@ -90,3 +90,4 @@ export function DeferModal({ isOpen, onClose, onConfirm }: DeferModalProps) {
         </Dialog>
     )
 }
+

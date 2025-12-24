@@ -128,6 +128,11 @@ export type TenantAdminTemporaryPassword = $Result.DefaultSelection<Prisma.$Tena
  * 
  */
 export type EmailProviderConfig = $Result.DefaultSelection<Prisma.$EmailProviderConfigPayload>
+/**
+ * Model MessagingProviderConfig
+ * 
+ */
+export type MessagingProviderConfig = $Result.DefaultSelection<Prisma.$MessagingProviderConfigPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -481,6 +486,16 @@ export class PrismaClient<
     * ```
     */
   get emailProviderConfig(): Prisma.EmailProviderConfigDelegate<ExtArgs>;
+
+  /**
+   * `prisma.messagingProviderConfig`: Exposes CRUD operations for the **MessagingProviderConfig** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more MessagingProviderConfigs
+    * const messagingProviderConfigs = await prisma.messagingProviderConfig.findMany()
+    * ```
+    */
+  get messagingProviderConfig(): Prisma.MessagingProviderConfigDelegate<ExtArgs>;
 }
 
 export namespace Prisma {
@@ -944,7 +959,8 @@ export namespace Prisma {
     APIKeyUsageLog: 'APIKeyUsageLog',
     DatabaseConfigHistory: 'DatabaseConfigHistory',
     TenantAdminTemporaryPassword: 'TenantAdminTemporaryPassword',
-    EmailProviderConfig: 'EmailProviderConfig'
+    EmailProviderConfig: 'EmailProviderConfig',
+    MessagingProviderConfig: 'MessagingProviderConfig'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -960,7 +976,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "tenantConfig" | "superAdmin" | "tenant" | "subscriptionPlan" | "subscription" | "licenseType" | "subscriptionPlanLicense" | "subscriptionLicense" | "licenseUsageLog" | "integrationTemplate" | "integrationAssignment" | "specialty" | "tenantSpecialty" | "auditLog" | "tenantMetrics" | "tenantActivityLog" | "databaseInstance" | "databaseBackupSchedule" | "superAdminAPIKey" | "aPIKeyUsageLog" | "databaseConfigHistory" | "tenantAdminTemporaryPassword" | "emailProviderConfig"
+      modelProps: "tenantConfig" | "superAdmin" | "tenant" | "subscriptionPlan" | "subscription" | "licenseType" | "subscriptionPlanLicense" | "subscriptionLicense" | "licenseUsageLog" | "integrationTemplate" | "integrationAssignment" | "specialty" | "tenantSpecialty" | "auditLog" | "tenantMetrics" | "tenantActivityLog" | "databaseInstance" | "databaseBackupSchedule" | "superAdminAPIKey" | "aPIKeyUsageLog" | "databaseConfigHistory" | "tenantAdminTemporaryPassword" | "emailProviderConfig" | "messagingProviderConfig"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2574,6 +2590,76 @@ export namespace Prisma {
           }
         }
       }
+      MessagingProviderConfig: {
+        payload: Prisma.$MessagingProviderConfigPayload<ExtArgs>
+        fields: Prisma.MessagingProviderConfigFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.MessagingProviderConfigFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MessagingProviderConfigPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.MessagingProviderConfigFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MessagingProviderConfigPayload>
+          }
+          findFirst: {
+            args: Prisma.MessagingProviderConfigFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MessagingProviderConfigPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.MessagingProviderConfigFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MessagingProviderConfigPayload>
+          }
+          findMany: {
+            args: Prisma.MessagingProviderConfigFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MessagingProviderConfigPayload>[]
+          }
+          create: {
+            args: Prisma.MessagingProviderConfigCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MessagingProviderConfigPayload>
+          }
+          createMany: {
+            args: Prisma.MessagingProviderConfigCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.MessagingProviderConfigCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MessagingProviderConfigPayload>[]
+          }
+          delete: {
+            args: Prisma.MessagingProviderConfigDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MessagingProviderConfigPayload>
+          }
+          update: {
+            args: Prisma.MessagingProviderConfigUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MessagingProviderConfigPayload>
+          }
+          deleteMany: {
+            args: Prisma.MessagingProviderConfigDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.MessagingProviderConfigUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.MessagingProviderConfigUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MessagingProviderConfigPayload>
+          }
+          aggregate: {
+            args: Prisma.MessagingProviderConfigAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMessagingProviderConfig>
+          }
+          groupBy: {
+            args: Prisma.MessagingProviderConfigGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MessagingProviderConfigGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.MessagingProviderConfigCountArgs<ExtArgs>
+            result: $Utils.Optional<MessagingProviderConfigCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -3140,6 +3226,9 @@ export namespace Prisma {
     workingHoursStart: string | null
     workingHoursEnd: string | null
     appointmentDuration: number | null
+    currency: string | null
+    dateFormat: string | null
+    systemOfMeasurement: string | null
     lastLicenseSync: Date | null
     lastIntegrationSync: Date | null
     createdAt: Date | null
@@ -3158,6 +3247,9 @@ export namespace Prisma {
     workingHoursStart: string | null
     workingHoursEnd: string | null
     appointmentDuration: number | null
+    currency: string | null
+    dateFormat: string | null
+    systemOfMeasurement: string | null
     lastLicenseSync: Date | null
     lastIntegrationSync: Date | null
     createdAt: Date | null
@@ -3176,6 +3268,9 @@ export namespace Prisma {
     workingHoursStart: number
     workingHoursEnd: number
     appointmentDuration: number
+    currency: number
+    dateFormat: number
+    systemOfMeasurement: number
     cachedLicenses: number
     cachedIntegrations: number
     lastLicenseSync: number
@@ -3206,6 +3301,9 @@ export namespace Prisma {
     workingHoursStart?: true
     workingHoursEnd?: true
     appointmentDuration?: true
+    currency?: true
+    dateFormat?: true
+    systemOfMeasurement?: true
     lastLicenseSync?: true
     lastIntegrationSync?: true
     createdAt?: true
@@ -3224,6 +3322,9 @@ export namespace Prisma {
     workingHoursStart?: true
     workingHoursEnd?: true
     appointmentDuration?: true
+    currency?: true
+    dateFormat?: true
+    systemOfMeasurement?: true
     lastLicenseSync?: true
     lastIntegrationSync?: true
     createdAt?: true
@@ -3242,6 +3343,9 @@ export namespace Prisma {
     workingHoursStart?: true
     workingHoursEnd?: true
     appointmentDuration?: true
+    currency?: true
+    dateFormat?: true
+    systemOfMeasurement?: true
     cachedLicenses?: true
     cachedIntegrations?: true
     lastLicenseSync?: true
@@ -3349,6 +3453,9 @@ export namespace Prisma {
     workingHoursStart: string
     workingHoursEnd: string
     appointmentDuration: number
+    currency: string
+    dateFormat: string
+    systemOfMeasurement: string
     cachedLicenses: JsonValue | null
     cachedIntegrations: JsonValue | null
     lastLicenseSync: Date | null
@@ -3388,6 +3495,9 @@ export namespace Prisma {
     workingHoursStart?: boolean
     workingHoursEnd?: boolean
     appointmentDuration?: boolean
+    currency?: boolean
+    dateFormat?: boolean
+    systemOfMeasurement?: boolean
     cachedLicenses?: boolean
     cachedIntegrations?: boolean
     lastLicenseSync?: boolean
@@ -3408,6 +3518,9 @@ export namespace Prisma {
     workingHoursStart?: boolean
     workingHoursEnd?: boolean
     appointmentDuration?: boolean
+    currency?: boolean
+    dateFormat?: boolean
+    systemOfMeasurement?: boolean
     cachedLicenses?: boolean
     cachedIntegrations?: boolean
     lastLicenseSync?: boolean
@@ -3428,6 +3541,9 @@ export namespace Prisma {
     workingHoursStart?: boolean
     workingHoursEnd?: boolean
     appointmentDuration?: boolean
+    currency?: boolean
+    dateFormat?: boolean
+    systemOfMeasurement?: boolean
     cachedLicenses?: boolean
     cachedIntegrations?: boolean
     lastLicenseSync?: boolean
@@ -3452,6 +3568,9 @@ export namespace Prisma {
       workingHoursStart: string
       workingHoursEnd: string
       appointmentDuration: number
+      currency: string
+      dateFormat: string
+      systemOfMeasurement: string
       cachedLicenses: Prisma.JsonValue | null
       cachedIntegrations: Prisma.JsonValue | null
       lastLicenseSync: Date | null
@@ -3862,6 +3981,9 @@ export namespace Prisma {
     readonly workingHoursStart: FieldRef<"TenantConfig", 'String'>
     readonly workingHoursEnd: FieldRef<"TenantConfig", 'String'>
     readonly appointmentDuration: FieldRef<"TenantConfig", 'Int'>
+    readonly currency: FieldRef<"TenantConfig", 'String'>
+    readonly dateFormat: FieldRef<"TenantConfig", 'String'>
+    readonly systemOfMeasurement: FieldRef<"TenantConfig", 'String'>
     readonly cachedLicenses: FieldRef<"TenantConfig", 'Json'>
     readonly cachedIntegrations: FieldRef<"TenantConfig", 'Json'>
     readonly lastLicenseSync: FieldRef<"TenantConfig", 'DateTime'>
@@ -5977,6 +6099,7 @@ export namespace Prisma {
     specialties?: boolean | Tenant$specialtiesArgs<ExtArgs>
     databaseConfigHistory?: boolean | Tenant$databaseConfigHistoryArgs<ExtArgs>
     temporaryPasswords?: boolean | Tenant$temporaryPasswordsArgs<ExtArgs>
+    messagingConfig?: boolean | Tenant$messagingConfigArgs<ExtArgs>
     parentTenant?: boolean | Tenant$parentTenantArgs<ExtArgs>
     childTenants?: boolean | Tenant$childTenantsArgs<ExtArgs>
     _count?: boolean | TenantCountOutputTypeDefaultArgs<ExtArgs>
@@ -6107,6 +6230,7 @@ export namespace Prisma {
     specialties?: boolean | Tenant$specialtiesArgs<ExtArgs>
     databaseConfigHistory?: boolean | Tenant$databaseConfigHistoryArgs<ExtArgs>
     temporaryPasswords?: boolean | Tenant$temporaryPasswordsArgs<ExtArgs>
+    messagingConfig?: boolean | Tenant$messagingConfigArgs<ExtArgs>
     parentTenant?: boolean | Tenant$parentTenantArgs<ExtArgs>
     childTenants?: boolean | Tenant$childTenantsArgs<ExtArgs>
     _count?: boolean | TenantCountOutputTypeDefaultArgs<ExtArgs>
@@ -6127,6 +6251,7 @@ export namespace Prisma {
       specialties: Prisma.$TenantSpecialtyPayload<ExtArgs>[]
       databaseConfigHistory: Prisma.$DatabaseConfigHistoryPayload<ExtArgs>[]
       temporaryPasswords: Prisma.$TenantAdminTemporaryPasswordPayload<ExtArgs>[]
+      messagingConfig: Prisma.$MessagingProviderConfigPayload<ExtArgs> | null
       parentTenant: Prisma.$TenantPayload<ExtArgs> | null
       childTenants: Prisma.$TenantPayload<ExtArgs>[]
     }
@@ -6558,6 +6683,7 @@ export namespace Prisma {
     specialties<T extends Tenant$specialtiesArgs<ExtArgs> = {}>(args?: Subset<T, Tenant$specialtiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantSpecialtyPayload<ExtArgs>, T, "findMany"> | Null>
     databaseConfigHistory<T extends Tenant$databaseConfigHistoryArgs<ExtArgs> = {}>(args?: Subset<T, Tenant$databaseConfigHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DatabaseConfigHistoryPayload<ExtArgs>, T, "findMany"> | Null>
     temporaryPasswords<T extends Tenant$temporaryPasswordsArgs<ExtArgs> = {}>(args?: Subset<T, Tenant$temporaryPasswordsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantAdminTemporaryPasswordPayload<ExtArgs>, T, "findMany"> | Null>
+    messagingConfig<T extends Tenant$messagingConfigArgs<ExtArgs> = {}>(args?: Subset<T, Tenant$messagingConfigArgs<ExtArgs>>): Prisma__MessagingProviderConfigClient<$Result.GetResult<Prisma.$MessagingProviderConfigPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     parentTenant<T extends Tenant$parentTenantArgs<ExtArgs> = {}>(args?: Subset<T, Tenant$parentTenantArgs<ExtArgs>>): Prisma__TenantClient<$Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     childTenants<T extends Tenant$childTenantsArgs<ExtArgs> = {}>(args?: Subset<T, Tenant$childTenantsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findMany"> | Null>
     /**
@@ -7123,6 +7249,21 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: TenantAdminTemporaryPasswordScalarFieldEnum | TenantAdminTemporaryPasswordScalarFieldEnum[]
+  }
+
+  /**
+   * Tenant.messagingConfig
+   */
+  export type Tenant$messagingConfigArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MessagingProviderConfig
+     */
+    select?: MessagingProviderConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessagingProviderConfigInclude<ExtArgs> | null
+    where?: MessagingProviderConfigWhereInput
   }
 
   /**
@@ -27683,6 +27824,967 @@ export namespace Prisma {
 
 
   /**
+   * Model MessagingProviderConfig
+   */
+
+  export type AggregateMessagingProviderConfig = {
+    _count: MessagingProviderConfigCountAggregateOutputType | null
+    _min: MessagingProviderConfigMinAggregateOutputType | null
+    _max: MessagingProviderConfigMaxAggregateOutputType | null
+  }
+
+  export type MessagingProviderConfigMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    preferredChannel: string | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MessagingProviderConfigMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    preferredChannel: string | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MessagingProviderConfigCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    channels: number
+    preferredChannel: number
+    providers: number
+    isActive: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type MessagingProviderConfigMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    preferredChannel?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MessagingProviderConfigMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    preferredChannel?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MessagingProviderConfigCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    channels?: true
+    preferredChannel?: true
+    providers?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type MessagingProviderConfigAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MessagingProviderConfig to aggregate.
+     */
+    where?: MessagingProviderConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MessagingProviderConfigs to fetch.
+     */
+    orderBy?: MessagingProviderConfigOrderByWithRelationInput | MessagingProviderConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: MessagingProviderConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MessagingProviderConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MessagingProviderConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned MessagingProviderConfigs
+    **/
+    _count?: true | MessagingProviderConfigCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MessagingProviderConfigMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MessagingProviderConfigMaxAggregateInputType
+  }
+
+  export type GetMessagingProviderConfigAggregateType<T extends MessagingProviderConfigAggregateArgs> = {
+        [P in keyof T & keyof AggregateMessagingProviderConfig]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMessagingProviderConfig[P]>
+      : GetScalarType<T[P], AggregateMessagingProviderConfig[P]>
+  }
+
+
+
+
+  export type MessagingProviderConfigGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MessagingProviderConfigWhereInput
+    orderBy?: MessagingProviderConfigOrderByWithAggregationInput | MessagingProviderConfigOrderByWithAggregationInput[]
+    by: MessagingProviderConfigScalarFieldEnum[] | MessagingProviderConfigScalarFieldEnum
+    having?: MessagingProviderConfigScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MessagingProviderConfigCountAggregateInputType | true
+    _min?: MessagingProviderConfigMinAggregateInputType
+    _max?: MessagingProviderConfigMaxAggregateInputType
+  }
+
+  export type MessagingProviderConfigGroupByOutputType = {
+    id: string
+    tenantId: string
+    channels: string[]
+    preferredChannel: string
+    providers: JsonValue
+    isActive: boolean
+    createdAt: Date
+    updatedAt: Date
+    _count: MessagingProviderConfigCountAggregateOutputType | null
+    _min: MessagingProviderConfigMinAggregateOutputType | null
+    _max: MessagingProviderConfigMaxAggregateOutputType | null
+  }
+
+  type GetMessagingProviderConfigGroupByPayload<T extends MessagingProviderConfigGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MessagingProviderConfigGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MessagingProviderConfigGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MessagingProviderConfigGroupByOutputType[P]>
+            : GetScalarType<T[P], MessagingProviderConfigGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type MessagingProviderConfigSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    channels?: boolean
+    preferredChannel?: boolean
+    providers?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["messagingProviderConfig"]>
+
+  export type MessagingProviderConfigSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    channels?: boolean
+    preferredChannel?: boolean
+    providers?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["messagingProviderConfig"]>
+
+  export type MessagingProviderConfigSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    channels?: boolean
+    preferredChannel?: boolean
+    providers?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type MessagingProviderConfigInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+  }
+  export type MessagingProviderConfigIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | TenantDefaultArgs<ExtArgs>
+  }
+
+  export type $MessagingProviderConfigPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "MessagingProviderConfig"
+    objects: {
+      tenant: Prisma.$TenantPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      channels: string[]
+      preferredChannel: string
+      providers: Prisma.JsonValue
+      isActive: boolean
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["messagingProviderConfig"]>
+    composites: {}
+  }
+
+  type MessagingProviderConfigGetPayload<S extends boolean | null | undefined | MessagingProviderConfigDefaultArgs> = $Result.GetResult<Prisma.$MessagingProviderConfigPayload, S>
+
+  type MessagingProviderConfigCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<MessagingProviderConfigFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: MessagingProviderConfigCountAggregateInputType | true
+    }
+
+  export interface MessagingProviderConfigDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['MessagingProviderConfig'], meta: { name: 'MessagingProviderConfig' } }
+    /**
+     * Find zero or one MessagingProviderConfig that matches the filter.
+     * @param {MessagingProviderConfigFindUniqueArgs} args - Arguments to find a MessagingProviderConfig
+     * @example
+     * // Get one MessagingProviderConfig
+     * const messagingProviderConfig = await prisma.messagingProviderConfig.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends MessagingProviderConfigFindUniqueArgs>(args: SelectSubset<T, MessagingProviderConfigFindUniqueArgs<ExtArgs>>): Prisma__MessagingProviderConfigClient<$Result.GetResult<Prisma.$MessagingProviderConfigPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one MessagingProviderConfig that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {MessagingProviderConfigFindUniqueOrThrowArgs} args - Arguments to find a MessagingProviderConfig
+     * @example
+     * // Get one MessagingProviderConfig
+     * const messagingProviderConfig = await prisma.messagingProviderConfig.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends MessagingProviderConfigFindUniqueOrThrowArgs>(args: SelectSubset<T, MessagingProviderConfigFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MessagingProviderConfigClient<$Result.GetResult<Prisma.$MessagingProviderConfigPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first MessagingProviderConfig that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MessagingProviderConfigFindFirstArgs} args - Arguments to find a MessagingProviderConfig
+     * @example
+     * // Get one MessagingProviderConfig
+     * const messagingProviderConfig = await prisma.messagingProviderConfig.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends MessagingProviderConfigFindFirstArgs>(args?: SelectSubset<T, MessagingProviderConfigFindFirstArgs<ExtArgs>>): Prisma__MessagingProviderConfigClient<$Result.GetResult<Prisma.$MessagingProviderConfigPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first MessagingProviderConfig that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MessagingProviderConfigFindFirstOrThrowArgs} args - Arguments to find a MessagingProviderConfig
+     * @example
+     * // Get one MessagingProviderConfig
+     * const messagingProviderConfig = await prisma.messagingProviderConfig.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends MessagingProviderConfigFindFirstOrThrowArgs>(args?: SelectSubset<T, MessagingProviderConfigFindFirstOrThrowArgs<ExtArgs>>): Prisma__MessagingProviderConfigClient<$Result.GetResult<Prisma.$MessagingProviderConfigPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more MessagingProviderConfigs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MessagingProviderConfigFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all MessagingProviderConfigs
+     * const messagingProviderConfigs = await prisma.messagingProviderConfig.findMany()
+     * 
+     * // Get first 10 MessagingProviderConfigs
+     * const messagingProviderConfigs = await prisma.messagingProviderConfig.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const messagingProviderConfigWithIdOnly = await prisma.messagingProviderConfig.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends MessagingProviderConfigFindManyArgs>(args?: SelectSubset<T, MessagingProviderConfigFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MessagingProviderConfigPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a MessagingProviderConfig.
+     * @param {MessagingProviderConfigCreateArgs} args - Arguments to create a MessagingProviderConfig.
+     * @example
+     * // Create one MessagingProviderConfig
+     * const MessagingProviderConfig = await prisma.messagingProviderConfig.create({
+     *   data: {
+     *     // ... data to create a MessagingProviderConfig
+     *   }
+     * })
+     * 
+     */
+    create<T extends MessagingProviderConfigCreateArgs>(args: SelectSubset<T, MessagingProviderConfigCreateArgs<ExtArgs>>): Prisma__MessagingProviderConfigClient<$Result.GetResult<Prisma.$MessagingProviderConfigPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many MessagingProviderConfigs.
+     * @param {MessagingProviderConfigCreateManyArgs} args - Arguments to create many MessagingProviderConfigs.
+     * @example
+     * // Create many MessagingProviderConfigs
+     * const messagingProviderConfig = await prisma.messagingProviderConfig.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends MessagingProviderConfigCreateManyArgs>(args?: SelectSubset<T, MessagingProviderConfigCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many MessagingProviderConfigs and returns the data saved in the database.
+     * @param {MessagingProviderConfigCreateManyAndReturnArgs} args - Arguments to create many MessagingProviderConfigs.
+     * @example
+     * // Create many MessagingProviderConfigs
+     * const messagingProviderConfig = await prisma.messagingProviderConfig.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many MessagingProviderConfigs and only return the `id`
+     * const messagingProviderConfigWithIdOnly = await prisma.messagingProviderConfig.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends MessagingProviderConfigCreateManyAndReturnArgs>(args?: SelectSubset<T, MessagingProviderConfigCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MessagingProviderConfigPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a MessagingProviderConfig.
+     * @param {MessagingProviderConfigDeleteArgs} args - Arguments to delete one MessagingProviderConfig.
+     * @example
+     * // Delete one MessagingProviderConfig
+     * const MessagingProviderConfig = await prisma.messagingProviderConfig.delete({
+     *   where: {
+     *     // ... filter to delete one MessagingProviderConfig
+     *   }
+     * })
+     * 
+     */
+    delete<T extends MessagingProviderConfigDeleteArgs>(args: SelectSubset<T, MessagingProviderConfigDeleteArgs<ExtArgs>>): Prisma__MessagingProviderConfigClient<$Result.GetResult<Prisma.$MessagingProviderConfigPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one MessagingProviderConfig.
+     * @param {MessagingProviderConfigUpdateArgs} args - Arguments to update one MessagingProviderConfig.
+     * @example
+     * // Update one MessagingProviderConfig
+     * const messagingProviderConfig = await prisma.messagingProviderConfig.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends MessagingProviderConfigUpdateArgs>(args: SelectSubset<T, MessagingProviderConfigUpdateArgs<ExtArgs>>): Prisma__MessagingProviderConfigClient<$Result.GetResult<Prisma.$MessagingProviderConfigPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more MessagingProviderConfigs.
+     * @param {MessagingProviderConfigDeleteManyArgs} args - Arguments to filter MessagingProviderConfigs to delete.
+     * @example
+     * // Delete a few MessagingProviderConfigs
+     * const { count } = await prisma.messagingProviderConfig.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends MessagingProviderConfigDeleteManyArgs>(args?: SelectSubset<T, MessagingProviderConfigDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MessagingProviderConfigs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MessagingProviderConfigUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many MessagingProviderConfigs
+     * const messagingProviderConfig = await prisma.messagingProviderConfig.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends MessagingProviderConfigUpdateManyArgs>(args: SelectSubset<T, MessagingProviderConfigUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one MessagingProviderConfig.
+     * @param {MessagingProviderConfigUpsertArgs} args - Arguments to update or create a MessagingProviderConfig.
+     * @example
+     * // Update or create a MessagingProviderConfig
+     * const messagingProviderConfig = await prisma.messagingProviderConfig.upsert({
+     *   create: {
+     *     // ... data to create a MessagingProviderConfig
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the MessagingProviderConfig we want to update
+     *   }
+     * })
+     */
+    upsert<T extends MessagingProviderConfigUpsertArgs>(args: SelectSubset<T, MessagingProviderConfigUpsertArgs<ExtArgs>>): Prisma__MessagingProviderConfigClient<$Result.GetResult<Prisma.$MessagingProviderConfigPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of MessagingProviderConfigs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MessagingProviderConfigCountArgs} args - Arguments to filter MessagingProviderConfigs to count.
+     * @example
+     * // Count the number of MessagingProviderConfigs
+     * const count = await prisma.messagingProviderConfig.count({
+     *   where: {
+     *     // ... the filter for the MessagingProviderConfigs we want to count
+     *   }
+     * })
+    **/
+    count<T extends MessagingProviderConfigCountArgs>(
+      args?: Subset<T, MessagingProviderConfigCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MessagingProviderConfigCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a MessagingProviderConfig.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MessagingProviderConfigAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MessagingProviderConfigAggregateArgs>(args: Subset<T, MessagingProviderConfigAggregateArgs>): Prisma.PrismaPromise<GetMessagingProviderConfigAggregateType<T>>
+
+    /**
+     * Group by MessagingProviderConfig.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MessagingProviderConfigGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends MessagingProviderConfigGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: MessagingProviderConfigGroupByArgs['orderBy'] }
+        : { orderBy?: MessagingProviderConfigGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, MessagingProviderConfigGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMessagingProviderConfigGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the MessagingProviderConfig model
+   */
+  readonly fields: MessagingProviderConfigFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for MessagingProviderConfig.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__MessagingProviderConfigClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    tenant<T extends TenantDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TenantDefaultArgs<ExtArgs>>): Prisma__TenantClient<$Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the MessagingProviderConfig model
+   */ 
+  interface MessagingProviderConfigFieldRefs {
+    readonly id: FieldRef<"MessagingProviderConfig", 'String'>
+    readonly tenantId: FieldRef<"MessagingProviderConfig", 'String'>
+    readonly channels: FieldRef<"MessagingProviderConfig", 'String[]'>
+    readonly preferredChannel: FieldRef<"MessagingProviderConfig", 'String'>
+    readonly providers: FieldRef<"MessagingProviderConfig", 'Json'>
+    readonly isActive: FieldRef<"MessagingProviderConfig", 'Boolean'>
+    readonly createdAt: FieldRef<"MessagingProviderConfig", 'DateTime'>
+    readonly updatedAt: FieldRef<"MessagingProviderConfig", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * MessagingProviderConfig findUnique
+   */
+  export type MessagingProviderConfigFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MessagingProviderConfig
+     */
+    select?: MessagingProviderConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessagingProviderConfigInclude<ExtArgs> | null
+    /**
+     * Filter, which MessagingProviderConfig to fetch.
+     */
+    where: MessagingProviderConfigWhereUniqueInput
+  }
+
+  /**
+   * MessagingProviderConfig findUniqueOrThrow
+   */
+  export type MessagingProviderConfigFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MessagingProviderConfig
+     */
+    select?: MessagingProviderConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessagingProviderConfigInclude<ExtArgs> | null
+    /**
+     * Filter, which MessagingProviderConfig to fetch.
+     */
+    where: MessagingProviderConfigWhereUniqueInput
+  }
+
+  /**
+   * MessagingProviderConfig findFirst
+   */
+  export type MessagingProviderConfigFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MessagingProviderConfig
+     */
+    select?: MessagingProviderConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessagingProviderConfigInclude<ExtArgs> | null
+    /**
+     * Filter, which MessagingProviderConfig to fetch.
+     */
+    where?: MessagingProviderConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MessagingProviderConfigs to fetch.
+     */
+    orderBy?: MessagingProviderConfigOrderByWithRelationInput | MessagingProviderConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MessagingProviderConfigs.
+     */
+    cursor?: MessagingProviderConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MessagingProviderConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MessagingProviderConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MessagingProviderConfigs.
+     */
+    distinct?: MessagingProviderConfigScalarFieldEnum | MessagingProviderConfigScalarFieldEnum[]
+  }
+
+  /**
+   * MessagingProviderConfig findFirstOrThrow
+   */
+  export type MessagingProviderConfigFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MessagingProviderConfig
+     */
+    select?: MessagingProviderConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessagingProviderConfigInclude<ExtArgs> | null
+    /**
+     * Filter, which MessagingProviderConfig to fetch.
+     */
+    where?: MessagingProviderConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MessagingProviderConfigs to fetch.
+     */
+    orderBy?: MessagingProviderConfigOrderByWithRelationInput | MessagingProviderConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MessagingProviderConfigs.
+     */
+    cursor?: MessagingProviderConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MessagingProviderConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MessagingProviderConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MessagingProviderConfigs.
+     */
+    distinct?: MessagingProviderConfigScalarFieldEnum | MessagingProviderConfigScalarFieldEnum[]
+  }
+
+  /**
+   * MessagingProviderConfig findMany
+   */
+  export type MessagingProviderConfigFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MessagingProviderConfig
+     */
+    select?: MessagingProviderConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessagingProviderConfigInclude<ExtArgs> | null
+    /**
+     * Filter, which MessagingProviderConfigs to fetch.
+     */
+    where?: MessagingProviderConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MessagingProviderConfigs to fetch.
+     */
+    orderBy?: MessagingProviderConfigOrderByWithRelationInput | MessagingProviderConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing MessagingProviderConfigs.
+     */
+    cursor?: MessagingProviderConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MessagingProviderConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MessagingProviderConfigs.
+     */
+    skip?: number
+    distinct?: MessagingProviderConfigScalarFieldEnum | MessagingProviderConfigScalarFieldEnum[]
+  }
+
+  /**
+   * MessagingProviderConfig create
+   */
+  export type MessagingProviderConfigCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MessagingProviderConfig
+     */
+    select?: MessagingProviderConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessagingProviderConfigInclude<ExtArgs> | null
+    /**
+     * The data needed to create a MessagingProviderConfig.
+     */
+    data: XOR<MessagingProviderConfigCreateInput, MessagingProviderConfigUncheckedCreateInput>
+  }
+
+  /**
+   * MessagingProviderConfig createMany
+   */
+  export type MessagingProviderConfigCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many MessagingProviderConfigs.
+     */
+    data: MessagingProviderConfigCreateManyInput | MessagingProviderConfigCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * MessagingProviderConfig createManyAndReturn
+   */
+  export type MessagingProviderConfigCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MessagingProviderConfig
+     */
+    select?: MessagingProviderConfigSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many MessagingProviderConfigs.
+     */
+    data: MessagingProviderConfigCreateManyInput | MessagingProviderConfigCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessagingProviderConfigIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MessagingProviderConfig update
+   */
+  export type MessagingProviderConfigUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MessagingProviderConfig
+     */
+    select?: MessagingProviderConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessagingProviderConfigInclude<ExtArgs> | null
+    /**
+     * The data needed to update a MessagingProviderConfig.
+     */
+    data: XOR<MessagingProviderConfigUpdateInput, MessagingProviderConfigUncheckedUpdateInput>
+    /**
+     * Choose, which MessagingProviderConfig to update.
+     */
+    where: MessagingProviderConfigWhereUniqueInput
+  }
+
+  /**
+   * MessagingProviderConfig updateMany
+   */
+  export type MessagingProviderConfigUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update MessagingProviderConfigs.
+     */
+    data: XOR<MessagingProviderConfigUpdateManyMutationInput, MessagingProviderConfigUncheckedUpdateManyInput>
+    /**
+     * Filter which MessagingProviderConfigs to update
+     */
+    where?: MessagingProviderConfigWhereInput
+  }
+
+  /**
+   * MessagingProviderConfig upsert
+   */
+  export type MessagingProviderConfigUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MessagingProviderConfig
+     */
+    select?: MessagingProviderConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessagingProviderConfigInclude<ExtArgs> | null
+    /**
+     * The filter to search for the MessagingProviderConfig to update in case it exists.
+     */
+    where: MessagingProviderConfigWhereUniqueInput
+    /**
+     * In case the MessagingProviderConfig found by the `where` argument doesn't exist, create a new MessagingProviderConfig with this data.
+     */
+    create: XOR<MessagingProviderConfigCreateInput, MessagingProviderConfigUncheckedCreateInput>
+    /**
+     * In case the MessagingProviderConfig was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<MessagingProviderConfigUpdateInput, MessagingProviderConfigUncheckedUpdateInput>
+  }
+
+  /**
+   * MessagingProviderConfig delete
+   */
+  export type MessagingProviderConfigDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MessagingProviderConfig
+     */
+    select?: MessagingProviderConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessagingProviderConfigInclude<ExtArgs> | null
+    /**
+     * Filter which MessagingProviderConfig to delete.
+     */
+    where: MessagingProviderConfigWhereUniqueInput
+  }
+
+  /**
+   * MessagingProviderConfig deleteMany
+   */
+  export type MessagingProviderConfigDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MessagingProviderConfigs to delete
+     */
+    where?: MessagingProviderConfigWhereInput
+  }
+
+  /**
+   * MessagingProviderConfig without action
+   */
+  export type MessagingProviderConfigDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MessagingProviderConfig
+     */
+    select?: MessagingProviderConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessagingProviderConfigInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -27708,6 +28810,9 @@ export namespace Prisma {
     workingHoursStart: 'workingHoursStart',
     workingHoursEnd: 'workingHoursEnd',
     appointmentDuration: 'appointmentDuration',
+    currency: 'currency',
+    dateFormat: 'dateFormat',
+    systemOfMeasurement: 'systemOfMeasurement',
     cachedLicenses: 'cachedLicenses',
     cachedIntegrations: 'cachedIntegrations',
     lastLicenseSync: 'lastLicenseSync',
@@ -28122,6 +29227,20 @@ export namespace Prisma {
   export type EmailProviderConfigScalarFieldEnum = (typeof EmailProviderConfigScalarFieldEnum)[keyof typeof EmailProviderConfigScalarFieldEnum]
 
 
+  export const MessagingProviderConfigScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    channels: 'channels',
+    preferredChannel: 'preferredChannel',
+    providers: 'providers',
+    isActive: 'isActive',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type MessagingProviderConfigScalarFieldEnum = (typeof MessagingProviderConfigScalarFieldEnum)[keyof typeof MessagingProviderConfigScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -28263,6 +29382,9 @@ export namespace Prisma {
     workingHoursStart?: StringFilter<"TenantConfig"> | string
     workingHoursEnd?: StringFilter<"TenantConfig"> | string
     appointmentDuration?: IntFilter<"TenantConfig"> | number
+    currency?: StringFilter<"TenantConfig"> | string
+    dateFormat?: StringFilter<"TenantConfig"> | string
+    systemOfMeasurement?: StringFilter<"TenantConfig"> | string
     cachedLicenses?: JsonNullableFilter<"TenantConfig">
     cachedIntegrations?: JsonNullableFilter<"TenantConfig">
     lastLicenseSync?: DateTimeNullableFilter<"TenantConfig"> | Date | string | null
@@ -28283,6 +29405,9 @@ export namespace Prisma {
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
     appointmentDuration?: SortOrder
+    currency?: SortOrder
+    dateFormat?: SortOrder
+    systemOfMeasurement?: SortOrder
     cachedLicenses?: SortOrderInput | SortOrder
     cachedIntegrations?: SortOrderInput | SortOrder
     lastLicenseSync?: SortOrderInput | SortOrder
@@ -28306,6 +29431,9 @@ export namespace Prisma {
     workingHoursStart?: StringFilter<"TenantConfig"> | string
     workingHoursEnd?: StringFilter<"TenantConfig"> | string
     appointmentDuration?: IntFilter<"TenantConfig"> | number
+    currency?: StringFilter<"TenantConfig"> | string
+    dateFormat?: StringFilter<"TenantConfig"> | string
+    systemOfMeasurement?: StringFilter<"TenantConfig"> | string
     cachedLicenses?: JsonNullableFilter<"TenantConfig">
     cachedIntegrations?: JsonNullableFilter<"TenantConfig">
     lastLicenseSync?: DateTimeNullableFilter<"TenantConfig"> | Date | string | null
@@ -28326,6 +29454,9 @@ export namespace Prisma {
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
     appointmentDuration?: SortOrder
+    currency?: SortOrder
+    dateFormat?: SortOrder
+    systemOfMeasurement?: SortOrder
     cachedLicenses?: SortOrderInput | SortOrder
     cachedIntegrations?: SortOrderInput | SortOrder
     lastLicenseSync?: SortOrderInput | SortOrder
@@ -28354,6 +29485,9 @@ export namespace Prisma {
     workingHoursStart?: StringWithAggregatesFilter<"TenantConfig"> | string
     workingHoursEnd?: StringWithAggregatesFilter<"TenantConfig"> | string
     appointmentDuration?: IntWithAggregatesFilter<"TenantConfig"> | number
+    currency?: StringWithAggregatesFilter<"TenantConfig"> | string
+    dateFormat?: StringWithAggregatesFilter<"TenantConfig"> | string
+    systemOfMeasurement?: StringWithAggregatesFilter<"TenantConfig"> | string
     cachedLicenses?: JsonNullableWithAggregatesFilter<"TenantConfig">
     cachedIntegrations?: JsonNullableWithAggregatesFilter<"TenantConfig">
     lastLicenseSync?: DateTimeNullableWithAggregatesFilter<"TenantConfig"> | Date | string | null
@@ -28547,6 +29681,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyListRelationFilter
     databaseConfigHistory?: DatabaseConfigHistoryListRelationFilter
     temporaryPasswords?: TenantAdminTemporaryPasswordListRelationFilter
+    messagingConfig?: XOR<MessagingProviderConfigNullableRelationFilter, MessagingProviderConfigWhereInput> | null
     parentTenant?: XOR<TenantNullableRelationFilter, TenantWhereInput> | null
     childTenants?: TenantListRelationFilter
   }
@@ -28615,6 +29750,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyOrderByRelationAggregateInput
     databaseConfigHistory?: DatabaseConfigHistoryOrderByRelationAggregateInput
     temporaryPasswords?: TenantAdminTemporaryPasswordOrderByRelationAggregateInput
+    messagingConfig?: MessagingProviderConfigOrderByWithRelationInput
     parentTenant?: TenantOrderByWithRelationInput
     childTenants?: TenantOrderByRelationAggregateInput
   }
@@ -28686,6 +29822,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyListRelationFilter
     databaseConfigHistory?: DatabaseConfigHistoryListRelationFilter
     temporaryPasswords?: TenantAdminTemporaryPasswordListRelationFilter
+    messagingConfig?: XOR<MessagingProviderConfigNullableRelationFilter, MessagingProviderConfigWhereInput> | null
     parentTenant?: XOR<TenantNullableRelationFilter, TenantWhereInput> | null
     childTenants?: TenantListRelationFilter
   }, "id" | "email" | "subdomain">
@@ -30491,6 +31628,76 @@ export namespace Prisma {
     lastTestResult?: JsonNullableWithAggregatesFilter<"EmailProviderConfig">
   }
 
+  export type MessagingProviderConfigWhereInput = {
+    AND?: MessagingProviderConfigWhereInput | MessagingProviderConfigWhereInput[]
+    OR?: MessagingProviderConfigWhereInput[]
+    NOT?: MessagingProviderConfigWhereInput | MessagingProviderConfigWhereInput[]
+    id?: StringFilter<"MessagingProviderConfig"> | string
+    tenantId?: StringFilter<"MessagingProviderConfig"> | string
+    channels?: StringNullableListFilter<"MessagingProviderConfig">
+    preferredChannel?: StringFilter<"MessagingProviderConfig"> | string
+    providers?: JsonFilter<"MessagingProviderConfig">
+    isActive?: BoolFilter<"MessagingProviderConfig"> | boolean
+    createdAt?: DateTimeFilter<"MessagingProviderConfig"> | Date | string
+    updatedAt?: DateTimeFilter<"MessagingProviderConfig"> | Date | string
+    tenant?: XOR<TenantRelationFilter, TenantWhereInput>
+  }
+
+  export type MessagingProviderConfigOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    channels?: SortOrder
+    preferredChannel?: SortOrder
+    providers?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    tenant?: TenantOrderByWithRelationInput
+  }
+
+  export type MessagingProviderConfigWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenantId?: string
+    AND?: MessagingProviderConfigWhereInput | MessagingProviderConfigWhereInput[]
+    OR?: MessagingProviderConfigWhereInput[]
+    NOT?: MessagingProviderConfigWhereInput | MessagingProviderConfigWhereInput[]
+    channels?: StringNullableListFilter<"MessagingProviderConfig">
+    preferredChannel?: StringFilter<"MessagingProviderConfig"> | string
+    providers?: JsonFilter<"MessagingProviderConfig">
+    isActive?: BoolFilter<"MessagingProviderConfig"> | boolean
+    createdAt?: DateTimeFilter<"MessagingProviderConfig"> | Date | string
+    updatedAt?: DateTimeFilter<"MessagingProviderConfig"> | Date | string
+    tenant?: XOR<TenantRelationFilter, TenantWhereInput>
+  }, "id" | "tenantId">
+
+  export type MessagingProviderConfigOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    channels?: SortOrder
+    preferredChannel?: SortOrder
+    providers?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: MessagingProviderConfigCountOrderByAggregateInput
+    _max?: MessagingProviderConfigMaxOrderByAggregateInput
+    _min?: MessagingProviderConfigMinOrderByAggregateInput
+  }
+
+  export type MessagingProviderConfigScalarWhereWithAggregatesInput = {
+    AND?: MessagingProviderConfigScalarWhereWithAggregatesInput | MessagingProviderConfigScalarWhereWithAggregatesInput[]
+    OR?: MessagingProviderConfigScalarWhereWithAggregatesInput[]
+    NOT?: MessagingProviderConfigScalarWhereWithAggregatesInput | MessagingProviderConfigScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"MessagingProviderConfig"> | string
+    tenantId?: StringWithAggregatesFilter<"MessagingProviderConfig"> | string
+    channels?: StringNullableListFilter<"MessagingProviderConfig">
+    preferredChannel?: StringWithAggregatesFilter<"MessagingProviderConfig"> | string
+    providers?: JsonWithAggregatesFilter<"MessagingProviderConfig">
+    isActive?: BoolWithAggregatesFilter<"MessagingProviderConfig"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"MessagingProviderConfig"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"MessagingProviderConfig"> | Date | string
+  }
+
   export type TenantConfigCreateInput = {
     id?: string
     tenantId: string
@@ -30503,6 +31710,9 @@ export namespace Prisma {
     workingHoursStart?: string
     workingHoursEnd?: string
     appointmentDuration?: number
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: Date | string | null
@@ -30523,6 +31733,9 @@ export namespace Prisma {
     workingHoursStart?: string
     workingHoursEnd?: string
     appointmentDuration?: number
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: Date | string | null
@@ -30543,6 +31756,9 @@ export namespace Prisma {
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
     appointmentDuration?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -30563,6 +31779,9 @@ export namespace Prisma {
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
     appointmentDuration?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -30583,6 +31802,9 @@ export namespace Prisma {
     workingHoursStart?: string
     workingHoursEnd?: string
     appointmentDuration?: number
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: Date | string | null
@@ -30603,6 +31825,9 @@ export namespace Prisma {
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
     appointmentDuration?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -30623,6 +31848,9 @@ export namespace Prisma {
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
     appointmentDuration?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -30836,6 +32064,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryCreateNestedManyWithoutTenantInput
     temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutTenantInput
+    messagingConfig?: MessagingProviderConfigCreateNestedOneWithoutTenantInput
     parentTenant?: TenantCreateNestedOneWithoutChildTenantsInput
     childTenants?: TenantCreateNestedManyWithoutParentTenantInput
   }
@@ -30904,6 +32133,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyUncheckedCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutTenantInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutTenantInput
+    messagingConfig?: MessagingProviderConfigUncheckedCreateNestedOneWithoutTenantInput
     childTenants?: TenantUncheckedCreateNestedManyWithoutParentTenantInput
   }
 
@@ -30970,6 +32200,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUpdateManyWithoutTenantNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutTenantNestedInput
+    messagingConfig?: MessagingProviderConfigUpdateOneWithoutTenantNestedInput
     parentTenant?: TenantUpdateOneWithoutChildTenantsNestedInput
     childTenants?: TenantUpdateManyWithoutParentTenantNestedInput
   }
@@ -31038,6 +32269,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyUncheckedUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedUpdateManyWithoutTenantNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutTenantNestedInput
+    messagingConfig?: MessagingProviderConfigUncheckedUpdateOneWithoutTenantNestedInput
     childTenants?: TenantUncheckedUpdateManyWithoutParentTenantNestedInput
   }
 
@@ -33065,6 +34297,82 @@ export namespace Prisma {
     lastTestResult?: NullableJsonNullValueInput | InputJsonValue
   }
 
+  export type MessagingProviderConfigCreateInput = {
+    id?: string
+    channels?: MessagingProviderConfigCreatechannelsInput | string[]
+    preferredChannel?: string
+    providers: JsonNullValueInput | InputJsonValue
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    tenant: TenantCreateNestedOneWithoutMessagingConfigInput
+  }
+
+  export type MessagingProviderConfigUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    channels?: MessagingProviderConfigCreatechannelsInput | string[]
+    preferredChannel?: string
+    providers: JsonNullValueInput | InputJsonValue
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MessagingProviderConfigUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    channels?: MessagingProviderConfigUpdatechannelsInput | string[]
+    preferredChannel?: StringFieldUpdateOperationsInput | string
+    providers?: JsonNullValueInput | InputJsonValue
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tenant?: TenantUpdateOneRequiredWithoutMessagingConfigNestedInput
+  }
+
+  export type MessagingProviderConfigUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    channels?: MessagingProviderConfigUpdatechannelsInput | string[]
+    preferredChannel?: StringFieldUpdateOperationsInput | string
+    providers?: JsonNullValueInput | InputJsonValue
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MessagingProviderConfigCreateManyInput = {
+    id?: string
+    tenantId: string
+    channels?: MessagingProviderConfigCreatechannelsInput | string[]
+    preferredChannel?: string
+    providers: JsonNullValueInput | InputJsonValue
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MessagingProviderConfigUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    channels?: MessagingProviderConfigUpdatechannelsInput | string[]
+    preferredChannel?: StringFieldUpdateOperationsInput | string
+    providers?: JsonNullValueInput | InputJsonValue
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MessagingProviderConfigUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    channels?: MessagingProviderConfigUpdatechannelsInput | string[]
+    preferredChannel?: StringFieldUpdateOperationsInput | string
+    providers?: JsonNullValueInput | InputJsonValue
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -33167,6 +34475,9 @@ export namespace Prisma {
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
     appointmentDuration?: SortOrder
+    currency?: SortOrder
+    dateFormat?: SortOrder
+    systemOfMeasurement?: SortOrder
     cachedLicenses?: SortOrder
     cachedIntegrations?: SortOrder
     lastLicenseSync?: SortOrder
@@ -33191,6 +34502,9 @@ export namespace Prisma {
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
     appointmentDuration?: SortOrder
+    currency?: SortOrder
+    dateFormat?: SortOrder
+    systemOfMeasurement?: SortOrder
     lastLicenseSync?: SortOrder
     lastIntegrationSync?: SortOrder
     createdAt?: SortOrder
@@ -33209,6 +34523,9 @@ export namespace Prisma {
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
     appointmentDuration?: SortOrder
+    currency?: SortOrder
+    dateFormat?: SortOrder
+    systemOfMeasurement?: SortOrder
     lastLicenseSync?: SortOrder
     lastIntegrationSync?: SortOrder
     createdAt?: SortOrder
@@ -33512,6 +34829,11 @@ export namespace Prisma {
     every?: TenantSpecialtyWhereInput
     some?: TenantSpecialtyWhereInput
     none?: TenantSpecialtyWhereInput
+  }
+
+  export type MessagingProviderConfigNullableRelationFilter = {
+    is?: MessagingProviderConfigWhereInput | null
+    isNot?: MessagingProviderConfigWhereInput | null
   }
 
   export type TenantNullableRelationFilter = {
@@ -34803,6 +36125,43 @@ export namespace Prisma {
     lastTestedAt?: SortOrder
   }
 
+  export type StringNullableListFilter<$PrismaModel = never> = {
+    equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    has?: string | StringFieldRefInput<$PrismaModel> | null
+    hasEvery?: string[] | ListStringFieldRefInput<$PrismaModel>
+    hasSome?: string[] | ListStringFieldRefInput<$PrismaModel>
+    isEmpty?: boolean
+  }
+
+  export type MessagingProviderConfigCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    channels?: SortOrder
+    preferredChannel?: SortOrder
+    providers?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MessagingProviderConfigMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    preferredChannel?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MessagingProviderConfigMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    preferredChannel?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
   export type StringFieldUpdateOperationsInput = {
     set?: string
   }
@@ -35159,6 +36518,12 @@ export namespace Prisma {
     connect?: TenantAdminTemporaryPasswordWhereUniqueInput | TenantAdminTemporaryPasswordWhereUniqueInput[]
   }
 
+  export type MessagingProviderConfigCreateNestedOneWithoutTenantInput = {
+    create?: XOR<MessagingProviderConfigCreateWithoutTenantInput, MessagingProviderConfigUncheckedCreateWithoutTenantInput>
+    connectOrCreate?: MessagingProviderConfigCreateOrConnectWithoutTenantInput
+    connect?: MessagingProviderConfigWhereUniqueInput
+  }
+
   export type TenantCreateNestedOneWithoutChildTenantsInput = {
     create?: XOR<TenantCreateWithoutChildTenantsInput, TenantUncheckedCreateWithoutChildTenantsInput>
     connectOrCreate?: TenantCreateOrConnectWithoutChildTenantsInput
@@ -35230,6 +36595,12 @@ export namespace Prisma {
     connectOrCreate?: TenantAdminTemporaryPasswordCreateOrConnectWithoutTenantInput | TenantAdminTemporaryPasswordCreateOrConnectWithoutTenantInput[]
     createMany?: TenantAdminTemporaryPasswordCreateManyTenantInputEnvelope
     connect?: TenantAdminTemporaryPasswordWhereUniqueInput | TenantAdminTemporaryPasswordWhereUniqueInput[]
+  }
+
+  export type MessagingProviderConfigUncheckedCreateNestedOneWithoutTenantInput = {
+    create?: XOR<MessagingProviderConfigCreateWithoutTenantInput, MessagingProviderConfigUncheckedCreateWithoutTenantInput>
+    connectOrCreate?: MessagingProviderConfigCreateOrConnectWithoutTenantInput
+    connect?: MessagingProviderConfigWhereUniqueInput
   }
 
   export type TenantUncheckedCreateNestedManyWithoutParentTenantInput = {
@@ -35369,6 +36740,16 @@ export namespace Prisma {
     deleteMany?: TenantAdminTemporaryPasswordScalarWhereInput | TenantAdminTemporaryPasswordScalarWhereInput[]
   }
 
+  export type MessagingProviderConfigUpdateOneWithoutTenantNestedInput = {
+    create?: XOR<MessagingProviderConfigCreateWithoutTenantInput, MessagingProviderConfigUncheckedCreateWithoutTenantInput>
+    connectOrCreate?: MessagingProviderConfigCreateOrConnectWithoutTenantInput
+    upsert?: MessagingProviderConfigUpsertWithoutTenantInput
+    disconnect?: MessagingProviderConfigWhereInput | boolean
+    delete?: MessagingProviderConfigWhereInput | boolean
+    connect?: MessagingProviderConfigWhereUniqueInput
+    update?: XOR<XOR<MessagingProviderConfigUpdateToOneWithWhereWithoutTenantInput, MessagingProviderConfigUpdateWithoutTenantInput>, MessagingProviderConfigUncheckedUpdateWithoutTenantInput>
+  }
+
   export type TenantUpdateOneWithoutChildTenantsNestedInput = {
     create?: XOR<TenantCreateWithoutChildTenantsInput, TenantUncheckedCreateWithoutChildTenantsInput>
     connectOrCreate?: TenantCreateOrConnectWithoutChildTenantsInput
@@ -35505,6 +36886,16 @@ export namespace Prisma {
     update?: TenantAdminTemporaryPasswordUpdateWithWhereUniqueWithoutTenantInput | TenantAdminTemporaryPasswordUpdateWithWhereUniqueWithoutTenantInput[]
     updateMany?: TenantAdminTemporaryPasswordUpdateManyWithWhereWithoutTenantInput | TenantAdminTemporaryPasswordUpdateManyWithWhereWithoutTenantInput[]
     deleteMany?: TenantAdminTemporaryPasswordScalarWhereInput | TenantAdminTemporaryPasswordScalarWhereInput[]
+  }
+
+  export type MessagingProviderConfigUncheckedUpdateOneWithoutTenantNestedInput = {
+    create?: XOR<MessagingProviderConfigCreateWithoutTenantInput, MessagingProviderConfigUncheckedCreateWithoutTenantInput>
+    connectOrCreate?: MessagingProviderConfigCreateOrConnectWithoutTenantInput
+    upsert?: MessagingProviderConfigUpsertWithoutTenantInput
+    disconnect?: MessagingProviderConfigWhereInput | boolean
+    delete?: MessagingProviderConfigWhereInput | boolean
+    connect?: MessagingProviderConfigWhereUniqueInput
+    update?: XOR<XOR<MessagingProviderConfigUpdateToOneWithWhereWithoutTenantInput, MessagingProviderConfigUpdateWithoutTenantInput>, MessagingProviderConfigUncheckedUpdateWithoutTenantInput>
   }
 
   export type TenantUncheckedUpdateManyWithoutParentTenantNestedInput = {
@@ -36221,6 +37612,29 @@ export namespace Prisma {
     upsert?: SuperAdminUpsertWithoutEmailConfigsInput
     connect?: SuperAdminWhereUniqueInput
     update?: XOR<XOR<SuperAdminUpdateToOneWithWhereWithoutEmailConfigsInput, SuperAdminUpdateWithoutEmailConfigsInput>, SuperAdminUncheckedUpdateWithoutEmailConfigsInput>
+  }
+
+  export type MessagingProviderConfigCreatechannelsInput = {
+    set: string[]
+  }
+
+  export type TenantCreateNestedOneWithoutMessagingConfigInput = {
+    create?: XOR<TenantCreateWithoutMessagingConfigInput, TenantUncheckedCreateWithoutMessagingConfigInput>
+    connectOrCreate?: TenantCreateOrConnectWithoutMessagingConfigInput
+    connect?: TenantWhereUniqueInput
+  }
+
+  export type MessagingProviderConfigUpdatechannelsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type TenantUpdateOneRequiredWithoutMessagingConfigNestedInput = {
+    create?: XOR<TenantCreateWithoutMessagingConfigInput, TenantUncheckedCreateWithoutMessagingConfigInput>
+    connectOrCreate?: TenantCreateOrConnectWithoutMessagingConfigInput
+    upsert?: TenantUpsertWithoutMessagingConfigInput
+    connect?: TenantWhereUniqueInput
+    update?: XOR<XOR<TenantUpdateToOneWithWhereWithoutMessagingConfigInput, TenantUpdateWithoutMessagingConfigInput>, TenantUncheckedUpdateWithoutMessagingConfigInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -37328,6 +38742,31 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type MessagingProviderConfigCreateWithoutTenantInput = {
+    id?: string
+    channels?: MessagingProviderConfigCreatechannelsInput | string[]
+    preferredChannel?: string
+    providers: JsonNullValueInput | InputJsonValue
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MessagingProviderConfigUncheckedCreateWithoutTenantInput = {
+    id?: string
+    channels?: MessagingProviderConfigCreatechannelsInput | string[]
+    preferredChannel?: string
+    providers: JsonNullValueInput | InputJsonValue
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MessagingProviderConfigCreateOrConnectWithoutTenantInput = {
+    where: MessagingProviderConfigWhereUniqueInput
+    create: XOR<MessagingProviderConfigCreateWithoutTenantInput, MessagingProviderConfigUncheckedCreateWithoutTenantInput>
+  }
+
   export type TenantCreateWithoutChildTenantsInput = {
     id?: string
     name: string
@@ -37391,6 +38830,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryCreateNestedManyWithoutTenantInput
     temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutTenantInput
+    messagingConfig?: MessagingProviderConfigCreateNestedOneWithoutTenantInput
     parentTenant?: TenantCreateNestedOneWithoutChildTenantsInput
   }
 
@@ -37458,6 +38898,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyUncheckedCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutTenantInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutTenantInput
+    messagingConfig?: MessagingProviderConfigUncheckedCreateNestedOneWithoutTenantInput
   }
 
   export type TenantCreateOrConnectWithoutChildTenantsInput = {
@@ -37528,6 +38969,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryCreateNestedManyWithoutTenantInput
     temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutTenantInput
+    messagingConfig?: MessagingProviderConfigCreateNestedOneWithoutTenantInput
     childTenants?: TenantCreateNestedManyWithoutParentTenantInput
   }
 
@@ -37594,6 +39036,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyUncheckedCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutTenantInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutTenantInput
+    messagingConfig?: MessagingProviderConfigUncheckedCreateNestedOneWithoutTenantInput
     childTenants?: TenantUncheckedCreateNestedManyWithoutParentTenantInput
   }
 
@@ -37891,6 +39334,37 @@ export namespace Prisma {
     data: XOR<TenantAdminTemporaryPasswordUpdateManyMutationInput, TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutTenantInput>
   }
 
+  export type MessagingProviderConfigUpsertWithoutTenantInput = {
+    update: XOR<MessagingProviderConfigUpdateWithoutTenantInput, MessagingProviderConfigUncheckedUpdateWithoutTenantInput>
+    create: XOR<MessagingProviderConfigCreateWithoutTenantInput, MessagingProviderConfigUncheckedCreateWithoutTenantInput>
+    where?: MessagingProviderConfigWhereInput
+  }
+
+  export type MessagingProviderConfigUpdateToOneWithWhereWithoutTenantInput = {
+    where?: MessagingProviderConfigWhereInput
+    data: XOR<MessagingProviderConfigUpdateWithoutTenantInput, MessagingProviderConfigUncheckedUpdateWithoutTenantInput>
+  }
+
+  export type MessagingProviderConfigUpdateWithoutTenantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    channels?: MessagingProviderConfigUpdatechannelsInput | string[]
+    preferredChannel?: StringFieldUpdateOperationsInput | string
+    providers?: JsonNullValueInput | InputJsonValue
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MessagingProviderConfigUncheckedUpdateWithoutTenantInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    channels?: MessagingProviderConfigUpdatechannelsInput | string[]
+    preferredChannel?: StringFieldUpdateOperationsInput | string
+    providers?: JsonNullValueInput | InputJsonValue
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type TenantUpsertWithoutChildTenantsInput = {
     update: XOR<TenantUpdateWithoutChildTenantsInput, TenantUncheckedUpdateWithoutChildTenantsInput>
     create: XOR<TenantCreateWithoutChildTenantsInput, TenantUncheckedCreateWithoutChildTenantsInput>
@@ -37965,6 +39439,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUpdateManyWithoutTenantNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutTenantNestedInput
+    messagingConfig?: MessagingProviderConfigUpdateOneWithoutTenantNestedInput
     parentTenant?: TenantUpdateOneWithoutChildTenantsNestedInput
   }
 
@@ -38032,6 +39507,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyUncheckedUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedUpdateManyWithoutTenantNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutTenantNestedInput
+    messagingConfig?: MessagingProviderConfigUncheckedUpdateOneWithoutTenantNestedInput
   }
 
   export type TenantUpsertWithWhereUniqueWithoutParentTenantInput = {
@@ -38324,6 +39800,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryCreateNestedManyWithoutTenantInput
     temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutTenantInput
+    messagingConfig?: MessagingProviderConfigCreateNestedOneWithoutTenantInput
     parentTenant?: TenantCreateNestedOneWithoutChildTenantsInput
     childTenants?: TenantCreateNestedManyWithoutParentTenantInput
   }
@@ -38391,6 +39868,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyUncheckedCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutTenantInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutTenantInput
+    messagingConfig?: MessagingProviderConfigUncheckedCreateNestedOneWithoutTenantInput
     childTenants?: TenantUncheckedCreateNestedManyWithoutParentTenantInput
   }
 
@@ -38534,6 +40012,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUpdateManyWithoutTenantNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutTenantNestedInput
+    messagingConfig?: MessagingProviderConfigUpdateOneWithoutTenantNestedInput
     parentTenant?: TenantUpdateOneWithoutChildTenantsNestedInput
     childTenants?: TenantUpdateManyWithoutParentTenantNestedInput
   }
@@ -38601,6 +40080,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyUncheckedUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedUpdateManyWithoutTenantNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutTenantNestedInput
+    messagingConfig?: MessagingProviderConfigUncheckedUpdateOneWithoutTenantNestedInput
     childTenants?: TenantUncheckedUpdateManyWithoutParentTenantNestedInput
   }
 
@@ -39334,6 +40814,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryCreateNestedManyWithoutTenantInput
     temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutTenantInput
+    messagingConfig?: MessagingProviderConfigCreateNestedOneWithoutTenantInput
     parentTenant?: TenantCreateNestedOneWithoutChildTenantsInput
     childTenants?: TenantCreateNestedManyWithoutParentTenantInput
   }
@@ -39401,6 +40882,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyUncheckedCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutTenantInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutTenantInput
+    messagingConfig?: MessagingProviderConfigUncheckedCreateNestedOneWithoutTenantInput
     childTenants?: TenantUncheckedCreateNestedManyWithoutParentTenantInput
   }
 
@@ -39531,6 +41013,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUpdateManyWithoutTenantNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutTenantNestedInput
+    messagingConfig?: MessagingProviderConfigUpdateOneWithoutTenantNestedInput
     parentTenant?: TenantUpdateOneWithoutChildTenantsNestedInput
     childTenants?: TenantUpdateManyWithoutParentTenantNestedInput
   }
@@ -39598,6 +41081,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyUncheckedUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedUpdateManyWithoutTenantNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutTenantNestedInput
+    messagingConfig?: MessagingProviderConfigUncheckedUpdateOneWithoutTenantNestedInput
     childTenants?: TenantUncheckedUpdateManyWithoutParentTenantNestedInput
   }
 
@@ -39726,6 +41210,7 @@ export namespace Prisma {
     metrics?: TenantMetricsCreateNestedOneWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryCreateNestedManyWithoutTenantInput
     temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutTenantInput
+    messagingConfig?: MessagingProviderConfigCreateNestedOneWithoutTenantInput
     parentTenant?: TenantCreateNestedOneWithoutChildTenantsInput
     childTenants?: TenantCreateNestedManyWithoutParentTenantInput
   }
@@ -39793,6 +41278,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUncheckedCreateNestedOneWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutTenantInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutTenantInput
+    messagingConfig?: MessagingProviderConfigUncheckedCreateNestedOneWithoutTenantInput
     childTenants?: TenantUncheckedCreateNestedManyWithoutParentTenantInput
   }
 
@@ -39905,6 +41391,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUpdateOneWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUpdateManyWithoutTenantNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutTenantNestedInput
+    messagingConfig?: MessagingProviderConfigUpdateOneWithoutTenantNestedInput
     parentTenant?: TenantUpdateOneWithoutChildTenantsNestedInput
     childTenants?: TenantUpdateManyWithoutParentTenantNestedInput
   }
@@ -39972,6 +41459,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUncheckedUpdateOneWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedUpdateManyWithoutTenantNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutTenantNestedInput
+    messagingConfig?: MessagingProviderConfigUncheckedUpdateOneWithoutTenantNestedInput
     childTenants?: TenantUncheckedUpdateManyWithoutParentTenantNestedInput
   }
 
@@ -40141,6 +41629,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryCreateNestedManyWithoutTenantInput
     temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutTenantInput
+    messagingConfig?: MessagingProviderConfigCreateNestedOneWithoutTenantInput
     parentTenant?: TenantCreateNestedOneWithoutChildTenantsInput
     childTenants?: TenantCreateNestedManyWithoutParentTenantInput
   }
@@ -40208,6 +41697,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyUncheckedCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutTenantInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutTenantInput
+    messagingConfig?: MessagingProviderConfigUncheckedCreateNestedOneWithoutTenantInput
     childTenants?: TenantUncheckedCreateNestedManyWithoutParentTenantInput
   }
 
@@ -40289,6 +41779,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUpdateManyWithoutTenantNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutTenantNestedInput
+    messagingConfig?: MessagingProviderConfigUpdateOneWithoutTenantNestedInput
     parentTenant?: TenantUpdateOneWithoutChildTenantsNestedInput
     childTenants?: TenantUpdateManyWithoutParentTenantNestedInput
   }
@@ -40356,6 +41847,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyUncheckedUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedUpdateManyWithoutTenantNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutTenantNestedInput
+    messagingConfig?: MessagingProviderConfigUncheckedUpdateOneWithoutTenantNestedInput
     childTenants?: TenantUncheckedUpdateManyWithoutParentTenantNestedInput
   }
 
@@ -40421,6 +41913,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryCreateNestedManyWithoutTenantInput
     temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutTenantInput
+    messagingConfig?: MessagingProviderConfigCreateNestedOneWithoutTenantInput
     parentTenant?: TenantCreateNestedOneWithoutChildTenantsInput
     childTenants?: TenantCreateNestedManyWithoutParentTenantInput
   }
@@ -40488,6 +41981,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyUncheckedCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutTenantInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutTenantInput
+    messagingConfig?: MessagingProviderConfigUncheckedCreateNestedOneWithoutTenantInput
     childTenants?: TenantUncheckedCreateNestedManyWithoutParentTenantInput
   }
 
@@ -40569,6 +42063,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUpdateManyWithoutTenantNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutTenantNestedInput
+    messagingConfig?: MessagingProviderConfigUpdateOneWithoutTenantNestedInput
     parentTenant?: TenantUpdateOneWithoutChildTenantsNestedInput
     childTenants?: TenantUpdateManyWithoutParentTenantNestedInput
   }
@@ -40636,6 +42131,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyUncheckedUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedUpdateManyWithoutTenantNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutTenantNestedInput
+    messagingConfig?: MessagingProviderConfigUncheckedUpdateOneWithoutTenantNestedInput
     childTenants?: TenantUncheckedUpdateManyWithoutParentTenantNestedInput
   }
 
@@ -40701,6 +42197,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryCreateNestedManyWithoutTenantInput
     temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutTenantInput
+    messagingConfig?: MessagingProviderConfigCreateNestedOneWithoutTenantInput
     parentTenant?: TenantCreateNestedOneWithoutChildTenantsInput
     childTenants?: TenantCreateNestedManyWithoutParentTenantInput
   }
@@ -40768,6 +42265,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyUncheckedCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutTenantInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutTenantInput
+    messagingConfig?: MessagingProviderConfigUncheckedCreateNestedOneWithoutTenantInput
     childTenants?: TenantUncheckedCreateNestedManyWithoutParentTenantInput
   }
 
@@ -40849,6 +42347,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUpdateManyWithoutTenantNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutTenantNestedInput
+    messagingConfig?: MessagingProviderConfigUpdateOneWithoutTenantNestedInput
     parentTenant?: TenantUpdateOneWithoutChildTenantsNestedInput
     childTenants?: TenantUpdateManyWithoutParentTenantNestedInput
   }
@@ -40916,6 +42415,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyUncheckedUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedUpdateManyWithoutTenantNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutTenantNestedInput
+    messagingConfig?: MessagingProviderConfigUncheckedUpdateOneWithoutTenantNestedInput
     childTenants?: TenantUncheckedUpdateManyWithoutParentTenantNestedInput
   }
 
@@ -40981,6 +42481,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryCreateNestedManyWithoutTenantInput
     temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutTenantInput
+    messagingConfig?: MessagingProviderConfigCreateNestedOneWithoutTenantInput
     parentTenant?: TenantCreateNestedOneWithoutChildTenantsInput
     childTenants?: TenantCreateNestedManyWithoutParentTenantInput
   }
@@ -41048,6 +42549,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyUncheckedCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutTenantInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutTenantInput
+    messagingConfig?: MessagingProviderConfigUncheckedCreateNestedOneWithoutTenantInput
     childTenants?: TenantUncheckedCreateNestedManyWithoutParentTenantInput
   }
 
@@ -41129,6 +42631,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUpdateManyWithoutTenantNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutTenantNestedInput
+    messagingConfig?: MessagingProviderConfigUpdateOneWithoutTenantNestedInput
     parentTenant?: TenantUpdateOneWithoutChildTenantsNestedInput
     childTenants?: TenantUpdateManyWithoutParentTenantNestedInput
   }
@@ -41196,6 +42699,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyUncheckedUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedUpdateManyWithoutTenantNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutTenantNestedInput
+    messagingConfig?: MessagingProviderConfigUncheckedUpdateOneWithoutTenantNestedInput
     childTenants?: TenantUncheckedUpdateManyWithoutParentTenantNestedInput
   }
 
@@ -41489,6 +42993,7 @@ export namespace Prisma {
     metrics?: TenantMetricsCreateNestedOneWithoutTenantInput
     specialties?: TenantSpecialtyCreateNestedManyWithoutTenantInput
     temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutTenantInput
+    messagingConfig?: MessagingProviderConfigCreateNestedOneWithoutTenantInput
     parentTenant?: TenantCreateNestedOneWithoutChildTenantsInput
     childTenants?: TenantCreateNestedManyWithoutParentTenantInput
   }
@@ -41556,6 +43061,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUncheckedCreateNestedOneWithoutTenantInput
     specialties?: TenantSpecialtyUncheckedCreateNestedManyWithoutTenantInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutTenantInput
+    messagingConfig?: MessagingProviderConfigUncheckedCreateNestedOneWithoutTenantInput
     childTenants?: TenantUncheckedCreateNestedManyWithoutParentTenantInput
   }
 
@@ -41686,6 +43192,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUpdateOneWithoutTenantNestedInput
     specialties?: TenantSpecialtyUpdateManyWithoutTenantNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutTenantNestedInput
+    messagingConfig?: MessagingProviderConfigUpdateOneWithoutTenantNestedInput
     parentTenant?: TenantUpdateOneWithoutChildTenantsNestedInput
     childTenants?: TenantUpdateManyWithoutParentTenantNestedInput
   }
@@ -41753,6 +43260,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUncheckedUpdateOneWithoutTenantNestedInput
     specialties?: TenantSpecialtyUncheckedUpdateManyWithoutTenantNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutTenantNestedInput
+    messagingConfig?: MessagingProviderConfigUncheckedUpdateOneWithoutTenantNestedInput
     childTenants?: TenantUncheckedUpdateManyWithoutParentTenantNestedInput
   }
 
@@ -41873,6 +43381,7 @@ export namespace Prisma {
     metrics?: TenantMetricsCreateNestedOneWithoutTenantInput
     specialties?: TenantSpecialtyCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryCreateNestedManyWithoutTenantInput
+    messagingConfig?: MessagingProviderConfigCreateNestedOneWithoutTenantInput
     parentTenant?: TenantCreateNestedOneWithoutChildTenantsInput
     childTenants?: TenantCreateNestedManyWithoutParentTenantInput
   }
@@ -41940,6 +43449,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUncheckedCreateNestedOneWithoutTenantInput
     specialties?: TenantSpecialtyUncheckedCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutTenantInput
+    messagingConfig?: MessagingProviderConfigUncheckedCreateNestedOneWithoutTenantInput
     childTenants?: TenantUncheckedCreateNestedManyWithoutParentTenantInput
   }
 
@@ -42070,6 +43580,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUpdateOneWithoutTenantNestedInput
     specialties?: TenantSpecialtyUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUpdateManyWithoutTenantNestedInput
+    messagingConfig?: MessagingProviderConfigUpdateOneWithoutTenantNestedInput
     parentTenant?: TenantUpdateOneWithoutChildTenantsNestedInput
     childTenants?: TenantUpdateManyWithoutParentTenantNestedInput
   }
@@ -42137,6 +43648,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUncheckedUpdateOneWithoutTenantNestedInput
     specialties?: TenantSpecialtyUncheckedUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedUpdateManyWithoutTenantNestedInput
+    messagingConfig?: MessagingProviderConfigUncheckedUpdateOneWithoutTenantNestedInput
     childTenants?: TenantUncheckedUpdateManyWithoutParentTenantNestedInput
   }
 
@@ -42297,6 +43809,290 @@ export namespace Prisma {
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutCreatorNestedInput
     createdAdmins?: SuperAdminUncheckedUpdateManyWithoutCreatedByAdminNestedInput
+  }
+
+  export type TenantCreateWithoutMessagingConfigInput = {
+    id?: string
+    name: string
+    type: string
+    status?: string
+    email: string
+    phone: string
+    primaryContactName?: string | null
+    primaryContactEmail?: string | null
+    primaryContactPhone?: string | null
+    primaryContactTitle?: string | null
+    adminContactName?: string | null
+    adminContactEmail?: string | null
+    adminContactPhone?: string | null
+    adminContactTitle?: string | null
+    billingContactName?: string | null
+    billingContactEmail?: string | null
+    billingContactPhone?: string | null
+    billingContactTitle?: string | null
+    street?: string | null
+    city?: string | null
+    state?: string | null
+    zipCode?: string | null
+    country?: string | null
+    timezone?: string
+    workingHoursStart?: string
+    workingHoursEnd?: string
+    appointmentDuration?: number
+    maxUsers?: number
+    currentUserCount?: number
+    storageQuotaMB?: number
+    apiRateLimit?: number
+    trialEndsAt?: Date | string | null
+    deploymentModel?: string
+    dedicatedDatabaseUrl?: string | null
+    tenantPortalUrl?: string | null
+    patientPortalUrl?: string | null
+    tenantApiUrl?: string | null
+    tenantApiKey?: string | null
+    subdomain?: string | null
+    subdomainStatus?: string | null
+    subdomainReservedAt?: Date | string | null
+    databaseHost?: string | null
+    databasePort?: number | null
+    databaseName?: string | null
+    databaseUsername?: string | null
+    databasePassword?: string | null
+    databaseSSL?: boolean
+    tenantApiKeyHash?: string | null
+    tenantApiKeyLabel?: string | null
+    tenantApiKeyCreatedAt?: Date | string | null
+    tenantApiKeyLastUsedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    backupSchedule?: DatabaseBackupScheduleCreateNestedOneWithoutTenantInput
+    databaseInstance?: DatabaseInstanceCreateNestedOneWithoutTenantInput
+    integrationAssignments?: IntegrationAssignmentCreateNestedManyWithoutTenantInput
+    subscriptions?: SubscriptionCreateNestedManyWithoutTenantInput
+    activityLogs?: TenantActivityLogCreateNestedManyWithoutTenantInput
+    metrics?: TenantMetricsCreateNestedOneWithoutTenantInput
+    specialties?: TenantSpecialtyCreateNestedManyWithoutTenantInput
+    databaseConfigHistory?: DatabaseConfigHistoryCreateNestedManyWithoutTenantInput
+    temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutTenantInput
+    parentTenant?: TenantCreateNestedOneWithoutChildTenantsInput
+    childTenants?: TenantCreateNestedManyWithoutParentTenantInput
+  }
+
+  export type TenantUncheckedCreateWithoutMessagingConfigInput = {
+    id?: string
+    name: string
+    type: string
+    status?: string
+    email: string
+    phone: string
+    primaryContactName?: string | null
+    primaryContactEmail?: string | null
+    primaryContactPhone?: string | null
+    primaryContactTitle?: string | null
+    adminContactName?: string | null
+    adminContactEmail?: string | null
+    adminContactPhone?: string | null
+    adminContactTitle?: string | null
+    billingContactName?: string | null
+    billingContactEmail?: string | null
+    billingContactPhone?: string | null
+    billingContactTitle?: string | null
+    street?: string | null
+    city?: string | null
+    state?: string | null
+    zipCode?: string | null
+    country?: string | null
+    timezone?: string
+    workingHoursStart?: string
+    workingHoursEnd?: string
+    appointmentDuration?: number
+    maxUsers?: number
+    currentUserCount?: number
+    storageQuotaMB?: number
+    apiRateLimit?: number
+    trialEndsAt?: Date | string | null
+    parentTenantId?: string | null
+    deploymentModel?: string
+    dedicatedDatabaseUrl?: string | null
+    tenantPortalUrl?: string | null
+    patientPortalUrl?: string | null
+    tenantApiUrl?: string | null
+    tenantApiKey?: string | null
+    subdomain?: string | null
+    subdomainStatus?: string | null
+    subdomainReservedAt?: Date | string | null
+    databaseHost?: string | null
+    databasePort?: number | null
+    databaseName?: string | null
+    databaseUsername?: string | null
+    databasePassword?: string | null
+    databaseSSL?: boolean
+    tenantApiKeyHash?: string | null
+    tenantApiKeyLabel?: string | null
+    tenantApiKeyCreatedAt?: Date | string | null
+    tenantApiKeyLastUsedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    backupSchedule?: DatabaseBackupScheduleUncheckedCreateNestedOneWithoutTenantInput
+    databaseInstance?: DatabaseInstanceUncheckedCreateNestedOneWithoutTenantInput
+    integrationAssignments?: IntegrationAssignmentUncheckedCreateNestedManyWithoutTenantInput
+    subscriptions?: SubscriptionUncheckedCreateNestedManyWithoutTenantInput
+    activityLogs?: TenantActivityLogUncheckedCreateNestedManyWithoutTenantInput
+    metrics?: TenantMetricsUncheckedCreateNestedOneWithoutTenantInput
+    specialties?: TenantSpecialtyUncheckedCreateNestedManyWithoutTenantInput
+    databaseConfigHistory?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutTenantInput
+    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutTenantInput
+    childTenants?: TenantUncheckedCreateNestedManyWithoutParentTenantInput
+  }
+
+  export type TenantCreateOrConnectWithoutMessagingConfigInput = {
+    where: TenantWhereUniqueInput
+    create: XOR<TenantCreateWithoutMessagingConfigInput, TenantUncheckedCreateWithoutMessagingConfigInput>
+  }
+
+  export type TenantUpsertWithoutMessagingConfigInput = {
+    update: XOR<TenantUpdateWithoutMessagingConfigInput, TenantUncheckedUpdateWithoutMessagingConfigInput>
+    create: XOR<TenantCreateWithoutMessagingConfigInput, TenantUncheckedCreateWithoutMessagingConfigInput>
+    where?: TenantWhereInput
+  }
+
+  export type TenantUpdateToOneWithWhereWithoutMessagingConfigInput = {
+    where?: TenantWhereInput
+    data: XOR<TenantUpdateWithoutMessagingConfigInput, TenantUncheckedUpdateWithoutMessagingConfigInput>
+  }
+
+  export type TenantUpdateWithoutMessagingConfigInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    primaryContactName?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryContactEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryContactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryContactTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    adminContactName?: NullableStringFieldUpdateOperationsInput | string | null
+    adminContactEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    adminContactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    adminContactTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    billingContactName?: NullableStringFieldUpdateOperationsInput | string | null
+    billingContactEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    billingContactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    billingContactTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    street?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    zipCode?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    timezone?: StringFieldUpdateOperationsInput | string
+    workingHoursStart?: StringFieldUpdateOperationsInput | string
+    workingHoursEnd?: StringFieldUpdateOperationsInput | string
+    appointmentDuration?: IntFieldUpdateOperationsInput | number
+    maxUsers?: IntFieldUpdateOperationsInput | number
+    currentUserCount?: IntFieldUpdateOperationsInput | number
+    storageQuotaMB?: FloatFieldUpdateOperationsInput | number
+    apiRateLimit?: IntFieldUpdateOperationsInput | number
+    trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deploymentModel?: StringFieldUpdateOperationsInput | string
+    dedicatedDatabaseUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantPortalUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    patientPortalUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantApiUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantApiKey?: NullableStringFieldUpdateOperationsInput | string | null
+    subdomain?: NullableStringFieldUpdateOperationsInput | string | null
+    subdomainStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    subdomainReservedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    databaseHost?: NullableStringFieldUpdateOperationsInput | string | null
+    databasePort?: NullableIntFieldUpdateOperationsInput | number | null
+    databaseName?: NullableStringFieldUpdateOperationsInput | string | null
+    databaseUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    databasePassword?: NullableStringFieldUpdateOperationsInput | string | null
+    databaseSSL?: BoolFieldUpdateOperationsInput | boolean
+    tenantApiKeyHash?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantApiKeyLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantApiKeyCreatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tenantApiKeyLastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    backupSchedule?: DatabaseBackupScheduleUpdateOneWithoutTenantNestedInput
+    databaseInstance?: DatabaseInstanceUpdateOneWithoutTenantNestedInput
+    integrationAssignments?: IntegrationAssignmentUpdateManyWithoutTenantNestedInput
+    subscriptions?: SubscriptionUpdateManyWithoutTenantNestedInput
+    activityLogs?: TenantActivityLogUpdateManyWithoutTenantNestedInput
+    metrics?: TenantMetricsUpdateOneWithoutTenantNestedInput
+    specialties?: TenantSpecialtyUpdateManyWithoutTenantNestedInput
+    databaseConfigHistory?: DatabaseConfigHistoryUpdateManyWithoutTenantNestedInput
+    temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutTenantNestedInput
+    parentTenant?: TenantUpdateOneWithoutChildTenantsNestedInput
+    childTenants?: TenantUpdateManyWithoutParentTenantNestedInput
+  }
+
+  export type TenantUncheckedUpdateWithoutMessagingConfigInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    primaryContactName?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryContactEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryContactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryContactTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    adminContactName?: NullableStringFieldUpdateOperationsInput | string | null
+    adminContactEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    adminContactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    adminContactTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    billingContactName?: NullableStringFieldUpdateOperationsInput | string | null
+    billingContactEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    billingContactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    billingContactTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    street?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    zipCode?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    timezone?: StringFieldUpdateOperationsInput | string
+    workingHoursStart?: StringFieldUpdateOperationsInput | string
+    workingHoursEnd?: StringFieldUpdateOperationsInput | string
+    appointmentDuration?: IntFieldUpdateOperationsInput | number
+    maxUsers?: IntFieldUpdateOperationsInput | number
+    currentUserCount?: IntFieldUpdateOperationsInput | number
+    storageQuotaMB?: FloatFieldUpdateOperationsInput | number
+    apiRateLimit?: IntFieldUpdateOperationsInput | number
+    trialEndsAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    parentTenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    deploymentModel?: StringFieldUpdateOperationsInput | string
+    dedicatedDatabaseUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantPortalUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    patientPortalUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantApiUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantApiKey?: NullableStringFieldUpdateOperationsInput | string | null
+    subdomain?: NullableStringFieldUpdateOperationsInput | string | null
+    subdomainStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    subdomainReservedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    databaseHost?: NullableStringFieldUpdateOperationsInput | string | null
+    databasePort?: NullableIntFieldUpdateOperationsInput | number | null
+    databaseName?: NullableStringFieldUpdateOperationsInput | string | null
+    databaseUsername?: NullableStringFieldUpdateOperationsInput | string | null
+    databasePassword?: NullableStringFieldUpdateOperationsInput | string | null
+    databaseSSL?: BoolFieldUpdateOperationsInput | boolean
+    tenantApiKeyHash?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantApiKeyLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantApiKeyCreatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tenantApiKeyLastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    backupSchedule?: DatabaseBackupScheduleUncheckedUpdateOneWithoutTenantNestedInput
+    databaseInstance?: DatabaseInstanceUncheckedUpdateOneWithoutTenantNestedInput
+    integrationAssignments?: IntegrationAssignmentUncheckedUpdateManyWithoutTenantNestedInput
+    subscriptions?: SubscriptionUncheckedUpdateManyWithoutTenantNestedInput
+    activityLogs?: TenantActivityLogUncheckedUpdateManyWithoutTenantNestedInput
+    metrics?: TenantMetricsUncheckedUpdateOneWithoutTenantNestedInput
+    specialties?: TenantSpecialtyUncheckedUpdateManyWithoutTenantNestedInput
+    databaseConfigHistory?: DatabaseConfigHistoryUncheckedUpdateManyWithoutTenantNestedInput
+    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutTenantNestedInput
+    childTenants?: TenantUncheckedUpdateManyWithoutParentTenantNestedInput
   }
 
   export type AuditLogCreateManyAdminInput = {
@@ -43054,6 +44850,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUpdateManyWithoutTenantNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutTenantNestedInput
+    messagingConfig?: MessagingProviderConfigUpdateOneWithoutTenantNestedInput
     childTenants?: TenantUpdateManyWithoutParentTenantNestedInput
   }
 
@@ -43120,6 +44917,7 @@ export namespace Prisma {
     specialties?: TenantSpecialtyUncheckedUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedUpdateManyWithoutTenantNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutTenantNestedInput
+    messagingConfig?: MessagingProviderConfigUncheckedUpdateOneWithoutTenantNestedInput
     childTenants?: TenantUncheckedUpdateManyWithoutParentTenantNestedInput
   }
 
@@ -43690,6 +45488,10 @@ export namespace Prisma {
      * @deprecated Use EmailProviderConfigDefaultArgs instead
      */
     export type EmailProviderConfigArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = EmailProviderConfigDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use MessagingProviderConfigDefaultArgs instead
+     */
+    export type MessagingProviderConfigArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = MessagingProviderConfigDefaultArgs<ExtArgs>
 
   /**
    * Batch Payload for updateMany & deleteMany & createMany

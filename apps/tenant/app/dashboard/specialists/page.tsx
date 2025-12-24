@@ -1,13 +1,13 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import { ProtectedRoute } from "@/components/protected-route"
 import { DashboardLayout } from "@/components/dashboard-layout"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Badge } from "@/components/ui/badge"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Input } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
 import { Users, Search, Phone, Mail, Award, Clock, Calendar, AlertCircle, CheckCircle, UserPlus } from "lucide-react"
 import { mockStaffMembers } from "@/lib/mock-data"
 import { formatTime } from "@/lib/utils/date-utils"
@@ -60,8 +60,21 @@ export default function SpecialistsPage() {
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedSpecialty, setSelectedSpecialty] = useState<string>("all")
 
+  interface StaffMember {
+    id: string
+    firstName: string
+    lastName: string
+    role: string
+    specialization?: string
+    employeeId: string
+    email: string
+    phone: string
+    isActive: boolean
+    experience: number
+  }
+
   // Get all doctors with specializations
-  const specialists = mockStaffMembers.filter((staff) => staff.role === "doctor" && staff.specialization)
+  const specialists = (mockStaffMembers as unknown as StaffMember[]).filter((staff) => staff.role === "doctor" && staff.specialization)
 
   // Get unique specializations
   const specializations = Array.from(new Set(specialists.map((s) => s.specialization).filter(Boolean)))
@@ -83,7 +96,7 @@ export default function SpecialistsPage() {
       acc[specialty!] = specialists.filter((s) => s.specialization === specialty)
       return acc
     },
-    {} as Record<string, typeof specialists>,
+    {} as Record<string, StaffMember[]>,
   )
 
   const activeOnCall = mockOnCallSchedule.filter((schedule) => schedule.status === "active")
@@ -404,3 +417,4 @@ export default function SpecialistsPage() {
     </ProtectedRoute>
   )
 }
+

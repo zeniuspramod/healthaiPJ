@@ -1,5 +1,6 @@
 "use client"
 
+import { useState } from "react"
 import {
   Card,
   CardContent,
@@ -8,8 +9,12 @@ import {
   CardDescription,
   Alert,
   AlertDescription,
+  Button,
+  Input,
+  Badge,
+  useToast,
 } from "@healthai/ui"
-import { Loader2, Shield, Info } from "lucide-react"
+import { Loader2, Shield, Info, Edit, Check, X } from "lucide-react"
 import useSWR from "swr"
 
 const fetcher = (url: string) => fetch(url).then((res) => res.json())
@@ -19,8 +24,13 @@ interface TenantLicenseInfoProps {
 }
 
 export function TenantLicenseInfo({ tenantId }: TenantLicenseInfoProps) {
+  const { toast } = useToast()
+  const [editingLicense, setEditingLicense] = useState<any>(null)
+  const [quantity, setQuantity] = useState<number>(1)
+  const [isSaving, setIsSaving] = useState(false)
+
   // Fetch active subscription with licenses for this tenant
-  const { data: subscriptionsData, isLoading, error } = useSWR(
+  const { data: subscriptionsData, isLoading, error, mutate } = useSWR(
     `/api/subscriptions?tenantId=${tenantId}&status=active`,
     fetcher
   )
@@ -28,6 +38,56 @@ export function TenantLicenseInfo({ tenantId }: TenantLicenseInfoProps) {
   // Get the active subscription (should only be one active at a time)
   const activeSubscription = subscriptionsData?.subscriptions?.[0]
   const licenses = activeSubscription?.licenses || []
+
+  // Handler to start editing a license quantity
+  const handleEditQuantity = (license: any) => {
+    setEditingLicense(license)
+    setQuantity(license.quantity || 1)
+  }
+
+  // Handler to save the updated quantity
+  const handleSaveQuantity = async () => {
+    if (!editingLicense || !activeSubscription) return
+
+    setIsSaving(true)
+    try {
+      const response = await fetch(
+        `/api/subscriptions/${activeSubscription.id}/licenses/${editingLicense.id}`,
+        {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ quantity })
+        }
+      )
+
+      if (!response.ok) {
+        const errorData = await response.json()
+        throw new Error(errorData.error?.message || 'Failed to update license quantity')
+      }
+
+      toast({
+        title: 'Success',
+        description: 'License quantity updated successfully'
+      })
+
+      mutate() // Refresh data
+      setEditingLicense(null)
+    } catch (error) {
+      toast({
+        title: 'Error',
+        description: error instanceof Error ? error.message : 'Failed to update quantity',
+        variant: 'destructive'
+      })
+    } finally {
+      setIsSaving(false)
+    }
+  }
+
+  // Handler to cancel editing
+  const handleCancelEdit = () => {
+    setEditingLicense(null)
+    setQuantity(1)
+  }
 
   return (
     <Card>
@@ -54,7 +114,8 @@ export function TenantLicenseInfo({ tenantId }: TenantLicenseInfoProps) {
         ) : licenses.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {licenses.map((license: any) => {
-              const hasQuantity = license.quantity !== null && license.quantity !== undefined
+              // Show quantity editing if license type supports it (metadata) OR if quantity value exists
+              const hasQuantity = license.licenseType.hasQuantity || (license.quantity !== null && license.quantity !== undefined)
 
               return (
                 <div
@@ -87,15 +148,59 @@ export function TenantLicenseInfo({ tenantId }: TenantLicenseInfoProps) {
                     </p>
                   )}
 
-                  {/* Display quantity as read-only */}
+                  {/* Quantity display and editing */}
                   {hasQuantity && (
                     <div className="mt-2 flex items-center gap-2">
                       <span className="text-xs font-medium text-green-900">
                         Quantity:
                       </span>
-                      <span className="text-xs text-green-800 bg-green-100 px-2 py-1 rounded">
-                        {license.quantity}
-                      </span>
+                      {editingLicense?.id === license.id ? (
+                        <>
+                          <Input
+                            type="number"
+                            min="1"
+                            value={quantity}
+                            onChange={(e) => setQuantity(parseInt(e.target.value) || 1)}
+                            className="w-20 h-7 text-xs"
+                            disabled={isSaving}
+                          />
+                          <Button
+                            size="sm"
+                            onClick={handleSaveQuantity}
+                            disabled={isSaving}
+                            className="h-7 w-7 p-0 bg-green-600 hover:bg-green-700"
+                          >
+                            {isSaving ? (
+                              <Loader2 className="h-3 w-3 animate-spin" />
+                            ) : (
+                              <Check className="h-3 w-3" />
+                            )}
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={handleCancelEdit}
+                            disabled={isSaving}
+                            className="h-7 w-7 p-0"
+                          >
+                            <X className="h-3 w-3" />
+                          </Button>
+                        </>
+                      ) : (
+                        <>
+                          <Badge variant="outline" className="bg-green-100 text-green-800">
+                            {license.quantity}
+                          </Badge>
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => handleEditQuantity(license)}
+                            className="h-7 w-7 p-0 hover:bg-green-200"
+                          >
+                            <Edit className="h-3 w-3" />
+                          </Button>
+                        </>
+                      )}
                     </div>
                   )}
 

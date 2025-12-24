@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { withSuperAdmin } from '@/lib/super-admin-auth'
-import { AdministratorProvisioningServiceFixed } from '@/lib/services/administrator-provisioning-service-fixed'
 import { TenantAdminPasswordService } from '@/lib/services/tenant-admin-password-service'
 import { AuditService } from '@healthai/services'
 
@@ -94,15 +93,12 @@ export const POST = withSuperAdmin(async (request: NextRequest, context: any) =>
     // Prepare response based on email sending
     const response: any = {
       success: true,
-      emailSent: result.emailSent
-    }
-
-    if (result.emailSent) {
-      response.message = 'Password reset successfully. New password sent via email.'
-    } else {
-      response.message = 'Password reset successfully.'
-      response.password = result.password
-      response.note = 'Please share this password securely with the administrator.'
+      emailSent: result.emailSent,
+      password: result.password,
+      message: result.emailSent
+        ? 'Password reset successfully. New password sent via email.'
+        : 'Password reset successfully.',
+      note: 'You can copy the new password below.'
     }
 
     return NextResponse.json(response)

@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import {
     Card,
@@ -6,9 +6,9 @@ import {
     CardDescription,
     CardHeader,
     CardTitle,
-} from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { ScrollArea } from "@/components/ui/scroll-area"
+} from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { ScrollArea } from "@healthai/ui"
 import { Activity, AlertCircle, CheckCircle2, Clock } from "lucide-react"
 
 interface OperationTheater {
@@ -141,3 +141,4 @@ export function OTStatusBoard({ theaters }: OTStatusBoardProps) {
         </Card>
     )
 }
+

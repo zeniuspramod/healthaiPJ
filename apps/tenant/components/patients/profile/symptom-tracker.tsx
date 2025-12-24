@@ -1,8 +1,8 @@
-import { Patient } from "@/lib/types"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+﻿import { Patient } from "@/lib/types"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { Activity, TrendingUp, AlertCircle, Calendar } from "lucide-react"
 import { formatDate } from "@/lib/utils/date-utils"
-import { Badge } from "@/components/ui/badge"
+import { Badge } from "@healthai/ui"
 
 interface SymptomTrackerProps {
     patient: Patient
@@ -59,3 +59,4 @@ export function SymptomTracker({ patient }: SymptomTrackerProps) {
         </Card>
     )
 }
+

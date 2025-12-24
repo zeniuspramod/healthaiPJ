@@ -1,9 +1,9 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import { Plus, Loader2 } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Button } from "@healthai/ui"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
 import { SurgeryCalendar } from "@/components/surgery/surgery-calendar"
 import { ScheduleSurgeryDialog } from "@/components/surgery/schedule-surgery-dialog"
 import { OTStatusBoard } from "@/components/surgery/ot-status-board"
@@ -149,3 +149,4 @@ export default function SurgeryPage() {
     </ProtectedRoute>
   )
 }
+

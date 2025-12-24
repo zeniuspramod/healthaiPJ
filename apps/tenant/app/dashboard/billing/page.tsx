@@ -1,13 +1,13 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import { ProtectedRoute } from "@/components/protected-route"
 import { DashboardLayout } from "@/components/dashboard-layout"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Badge } from "@/components/ui/badge"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Input } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
 import { DollarSign, FileText, Search, CreditCard, AlertCircle, Clock, Receipt, Shield } from "lucide-react"
 import { mockInvoices, mockPayments, mockInsuranceClaims, getPatientById } from "@/lib/mock-data"
 import { formatDate } from "@/lib/utils/date-utils"
@@ -198,11 +198,11 @@ export default function BillingPage() {
                                 <Link href={`/dashboard/patients/${patient?.id}`} className="hover:underline">
                                   {patient?.firstName} {patient?.lastName}
                                 </Link>
-                                {" • "}
+                                {" â€¢ "}
                                 <span>MRN: {patient?.mrn}</span>
                               </div>
                               <div className="text-xs text-muted-foreground">
-                                Invoice Date: {formatDate(invoice.invoiceDate)} • Due: {formatDate(invoice.dueDate)}
+                                Invoice Date: {formatDate(invoice.invoiceDate)} â€¢ Due: {formatDate(invoice.dueDate)}
                               </div>
                             </div>
                             <div className="text-right">
@@ -297,7 +297,7 @@ export default function BillingPage() {
                             </div>
                             <div className="text-sm text-muted-foreground">
                               Payment Method: <span className="capitalize font-medium">{payment.method}</span>
-                              {payment.transactionId && <span> • Transaction ID: {payment.transactionId}</span>}
+                              {payment.transactionId && <span> â€¢ Transaction ID: {payment.transactionId}</span>}
                             </div>
                             <div className="text-xs text-muted-foreground">
                               Payment Date: {formatDate(payment.paymentDate)}
@@ -412,3 +412,4 @@ export default function BillingPage() {
     </ProtectedRoute>
   )
 }
+

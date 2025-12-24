@@ -1,10 +1,10 @@
-"use client"
+﻿"use client"
 
 import { useState, useEffect } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Badge } from "@/components/ui/badge"
-import { ScrollArea } from "@/components/ui/scroll-area"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Input } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { ScrollArea } from "@healthai/ui"
 import { Mail, MessageSquare, MessageCircle, Phone, Search, Inbox as InboxIcon } from "lucide-react"
 import { Patient } from "@/lib/types"
 import { formatDateTime } from "@/lib/utils/date-utils"
@@ -197,3 +197,4 @@ export function MessageInbox({ patient, onSelectMessage }: MessageInboxProps) {
         </Card>
     )
 }
+

@@ -1,10 +1,10 @@
-"use client"
+﻿"use client"
 
 import { useState, useEffect } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@healthai/ui"
 import { Sparkles, Copy, Check } from "lucide-react"
 import { Patient } from "@/lib/types"
 import { toast } from "sonner"
@@ -61,9 +61,9 @@ export function AISuggestions({ patient, channel, onSelectSuggestion }: AISugges
                     `${firstName}, your prescription is ready for pickup at the pharmacy.`
                 ],
                 whatsapp: [
-                    `Hello ${firstName}! 👋 Your appointment is confirmed for tomorrow. See you then!`,
+                    `Hello ${firstName}! ðŸ‘‹ Your appointment is confirmed for tomorrow. See you then!`,
                     `Hi ${firstName}, just checking in on how you're feeling after your last visit.`,
-                    `${firstName}, your lab results are in. Everything looks good! 🎉`
+                    `${firstName}, your lab results are in. Everything looks good! ðŸŽ‰`
                 ]
             },
             friendly: {
@@ -73,14 +73,14 @@ export function AISuggestions({ patient, channel, onSelectSuggestion }: AISugges
                     `Hello ${firstName}!\n\nGreat news - your test results came back and everything looks fantastic! Keep up the good work!\n\nBest`
                 ],
                 sms: [
-                    `Hey ${firstName}! Hope you're feeling better. Let me know if you need anything! 😊`,
+                    `Hey ${firstName}! Hope you're feeling better. Let me know if you need anything! ðŸ˜Š`,
                     `Hi ${firstName}! Your appointment is all set for next week. Can't wait to catch up!`,
-                    `${firstName}, just a friendly reminder to take your medication as prescribed. You've got this! 💪`
+                    `${firstName}, just a friendly reminder to take your medication as prescribed. You've got this! ðŸ’ª`
                 ],
                 whatsapp: [
-                    `Hi ${firstName}! 🌟 How are you feeling today? Let me know if you have any questions!`,
-                    `Hey ${firstName}! Your prescription refill is ready. Swing by whenever you can! 😊`,
-                    `${firstName}, great job on following your treatment plan! Keep it up! 🎯`
+                    `Hi ${firstName}! ðŸŒŸ How are you feeling today? Let me know if you have any questions!`,
+                    `Hey ${firstName}! Your prescription refill is ready. Swing by whenever you can! ðŸ˜Š`,
+                    `${firstName}, great job on following your treatment plan! Keep it up! ðŸŽ¯`
                 ]
             },
             urgent: {
@@ -95,9 +95,9 @@ export function AISuggestions({ patient, channel, onSelectSuggestion }: AISugges
                     `ALERT ${firstName}: Medication interaction detected. Stop taking [medication] and call us now.`
                 ],
                 whatsapp: [
-                    `⚠️ URGENT ${firstName}: Please call the office immediately. Important update on your care.`,
-                    `🚨 ${firstName}, we need to see you today. Please respond or call (555) 123-4567.`,
-                    `⚠️ IMPORTANT ${firstName}: Your test results require immediate follow-up. Call us now.`
+                    `âš ï¸ URGENT ${firstName}: Please call the office immediately. Important update on your care.`,
+                    `ðŸš¨ ${firstName}, we need to see you today. Please respond or call (555) 123-4567.`,
+                    `âš ï¸ IMPORTANT ${firstName}: Your test results require immediate follow-up. Call us now.`
                 ]
             },
             empathetic: {
@@ -109,12 +109,12 @@ export function AISuggestions({ patient, channel, onSelectSuggestion }: AISugges
                 sms: [
                     `${firstName}, I know this is tough. We're here for you. Please call if you need to talk.`,
                     `Thinking of you ${firstName}. Remember to take things one day at a time. We're in this together.`,
-                    `${firstName}, your strength is inspiring. Don't hesitate to reach out if you need support. 💙`
+                    `${firstName}, your strength is inspiring. Don't hesitate to reach out if you need support. ðŸ’™`
                 ],
                 whatsapp: [
-                    `${firstName}, sending you positive thoughts today. 💙 Remember, we're here to help you through this.`,
-                    `Hi ${firstName}, just wanted to let you know I'm thinking of you. You're doing great! 🌟`,
-                    `${firstName}, please know that you have our full support. We're here whenever you need us. 💛`
+                    `${firstName}, sending you positive thoughts today. ðŸ’™ Remember, we're here to help you through this.`,
+                    `Hi ${firstName}, just wanted to let you know I'm thinking of you. You're doing great! ðŸŒŸ`,
+                    `${firstName}, please know that you have our full support. We're here whenever you need us. ðŸ’›`
                 ]
             }
         }
@@ -212,3 +212,4 @@ export function AISuggestions({ patient, channel, onSelectSuggestion }: AISugges
         </Card>
     )
 }
+

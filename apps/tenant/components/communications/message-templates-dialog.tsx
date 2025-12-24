@@ -1,10 +1,10 @@
-"use client"
+﻿"use client"
 
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Badge } from "@/components/ui/badge"
-import { Card, CardContent } from "@/components/ui/card"
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Input } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Card, CardContent } from "@healthai/ui"
 import { Search, Plus, Calendar, Bell, Heart, FileText } from "lucide-react"
 import { useState } from "react"
 
@@ -145,3 +145,4 @@ export function MessageTemplatesDialog({ open, onOpenChange }: MessageTemplatesD
     </Dialog>
   )
 }
+

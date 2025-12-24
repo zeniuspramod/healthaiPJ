@@ -15,21 +15,43 @@ import {
   TableRow,
   Badge,
   Pagination,
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+  useToast,
 } from "@healthai/ui"
-import { Plus, Shield, Loader2, TrendingUp } from 'lucide-react'
+import { Plus, Shield, Loader2, TrendingUp, Eye, Trash2 } from 'lucide-react'
 import { useState, useEffect, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useLicenses, useLicenseStats } from '@/lib/hooks'
-import { CreateLicenseTypeDialog } from '@/components/super-admin/create-license-type-dialog'
+import { LicenseTypeDialog } from '@/components/super-admin/license-type-dialog'
 
 const LicensesContent = () => {
   const router = useRouter()
   const searchParams = useSearchParams()
+  const { toast } = useToast()
 
   // Initialize state from URL parameters
   const [currentPage, setCurrentPage] = useState(parseInt(searchParams.get('page') || '1'))
   const [pageSize, setPageSize] = useState(parseInt(searchParams.get('pageSize') || '20'))
-  const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false)
+
+  // Dialog states
+  const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const [selectedLicense, setSelectedLicense] = useState<any | null>(null)
+
+  // Delete states
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false)
+  const [licenseToDelete, setLicenseToDelete] = useState<any | null>(null)
+  const [isDeleting, setIsDeleting] = useState(false)
 
   const { licenses, total, page, totalPages, isLoading, isError, error, mutate } = useLicenses({
     page: currentPage,
@@ -60,6 +82,56 @@ const LicensesContent = () => {
     setCurrentPage(1) // Reset to first page when page size changes
   }
 
+  const handleCreate = () => {
+    setSelectedLicense(null)
+    setIsDialogOpen(true)
+  }
+
+  const handleEdit = (license: any) => {
+    setSelectedLicense(license)
+    setIsDialogOpen(true)
+  }
+
+  const handleDeleteClick = (license: any) => {
+    setLicenseToDelete(license)
+    setIsDeleteDialogOpen(true)
+  }
+
+  const handleDeleteConfirm = async () => {
+    if (!licenseToDelete) return
+
+    setIsDeleting(true)
+    try {
+      const response = await fetch(`/api/licenses/catalog/${licenseToDelete.id}`, {
+        method: 'DELETE',
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.error?.message || 'Failed to delete license type')
+      }
+
+      toast({
+        title: "License Deleted",
+        description: "The license type has been successfully deleted.",
+      })
+
+      // Refresh the list
+      mutate()
+      setIsDeleteDialogOpen(false)
+      setLicenseToDelete(null)
+    } catch (error) {
+      toast({
+        title: "Delete Failed",
+        description: error instanceof Error ? error.message : "Failed to delete license type",
+        variant: "destructive",
+      })
+    } finally {
+      setIsDeleting(false)
+    }
+  }
+
   const getCategoryBadge = (category: string) => {
     const colors: Record<string, string> = {
       module: 'bg-blue-100 text-blue-800',
@@ -82,8 +154,8 @@ const LicensesContent = () => {
           <p className="text-muted-foreground">Manage license types and assignments</p>
         </div>
         <Button
-          className="bg-secondary hover:bg-secondary/90"
-          onClick={() => setIsCreateDialogOpen(true)}
+          className="bg-[#FF6B35] hover:bg-[#FF6B35]/90"
+          onClick={handleCreate}
         >
           <Plus className="h-4 w-4 mr-2 flex-shrink-0" />
           <span className="truncate">Create License</span>
@@ -169,9 +241,48 @@ const LicensesContent = () => {
                           </Badge>
                         </TableCell>
                         <TableCell className="text-right">
-                          <Button variant="ghost" size="sm">
-                            Edit
-                          </Button>
+                          <div className="flex items-center justify-end gap-2">
+                            <TooltipProvider>
+                              <Tooltip>
+                                <TooltipTrigger asChild>
+                                  <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    className="h-8 w-8 p-0 hover:bg-blue-50"
+                                    onClick={() => handleEdit(license)}
+                                  >
+                                    <Eye className="h-4 w-4 text-blue-600" />
+                                  </Button>
+                                </TooltipTrigger>
+                                <TooltipContent>
+                                  <p>View Details</p>
+                                </TooltipContent>
+                              </Tooltip>
+                            </TooltipProvider>
+
+                            <TooltipProvider>
+                              <Tooltip>
+                                <TooltipTrigger asChild>
+                                  <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    className="h-8 w-8 p-0 hover:bg-red-50"
+                                    onClick={() => handleDeleteClick(license)}
+                                    disabled={isDeleting && licenseToDelete?.id === license.id}
+                                  >
+                                    {isDeleting && licenseToDelete?.id === license.id ? (
+                                      <Loader2 className="h-4 w-4 animate-spin text-red-600" />
+                                    ) : (
+                                      <Trash2 className="h-4 w-4 text-red-600" />
+                                    )}
+                                  </Button>
+                                </TooltipTrigger>
+                                <TooltipContent>
+                                  <p>Delete License</p>
+                                </TooltipContent>
+                              </Tooltip>
+                            </TooltipProvider>
+                          </div>
                         </TableCell>
                       </TableRow>
                     ))}
@@ -205,15 +316,47 @@ const LicensesContent = () => {
         </CardContent>
       </Card>
 
-      {/* Create License Dialog */}
-      <CreateLicenseTypeDialog
-        open={isCreateDialogOpen}
-        onOpenChange={setIsCreateDialogOpen}
+      {/* Create/Edit License Dialog */}
+      <LicenseTypeDialog
+        open={isDialogOpen}
+        onOpenChange={setIsDialogOpen}
+        license={selectedLicense}
         onSuccess={() => {
-          setIsCreateDialogOpen(false)
+          setIsDialogOpen(false)
           mutate() // Refresh the licenses list
+          setSelectedLicense(null)
         }}
       />
+
+      {/* Delete Confirmation Dialog */}
+      <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete License Type?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Are you sure you want to delete "{licenseToDelete?.name}"?
+              This action cannot be undone. License types with active assignments cannot be deleted.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={isDeleting}>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={handleDeleteConfirm}
+              disabled={isDeleting}
+              className="bg-red-600 hover:bg-red-700"
+            >
+              {isDeleting ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Deleting...
+                </>
+              ) : (
+                'Delete'
+              )}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   )
 }

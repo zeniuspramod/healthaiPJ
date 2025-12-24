@@ -14,7 +14,7 @@ export const createPatientSchema = z.object({
     dateOfBirth: z.string().or(z.date()),
     gender: z.enum(["male", "female", "other"]),
     email: z.string().email("Invalid email address"),
-    phone: z.string().regex(/^\+?[1-9]\d{1,14}$/, "Invalid phone number format"),
+    phone: z.string().regex(/^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/, "Invalid phone number format"),
     address: z.string().min(5, "Address must be at least 5 characters"),
     city: z.string().optional(),
     state: z.string().optional(),

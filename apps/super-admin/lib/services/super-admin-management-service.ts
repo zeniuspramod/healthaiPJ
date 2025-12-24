@@ -1,5 +1,5 @@
 import { PasswordManagementService } from './password-management-service'
-import { AuditService } from './audit-service'
+import { AuditService } from '@healthai/services'
 import { prisma as defaultPrisma } from '@/lib/db'
 
 /**

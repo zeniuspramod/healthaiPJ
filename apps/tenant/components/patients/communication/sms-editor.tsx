@@ -1,9 +1,9 @@
-"use client"
+﻿"use client"
 
 import { useState, useEffect } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Textarea } from "@/components/ui/textarea"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Textarea } from "@healthai/ui"
 import { MessageSquare, Send } from "lucide-react"
 import { Patient } from "@/lib/types"
 import { toast } from "sonner"
@@ -127,7 +127,7 @@ export function SMSEditor({ patient, initialContent = "", onSend }: SMSEditorPro
 
                 <div className="flex items-center gap-2 pt-2 border-t">
                     <div className="flex-1 text-xs text-muted-foreground">
-                        💡 Keep messages concise for better delivery rates
+                        ðŸ’¡ Keep messages concise for better delivery rates
                     </div>
                     <Button
                         onClick={handleSend}
@@ -142,3 +142,4 @@ export function SMSEditor({ patient, initialContent = "", onSend }: SMSEditorPro
         </Card>
     )
 }
+

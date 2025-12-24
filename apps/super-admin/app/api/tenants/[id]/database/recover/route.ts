@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { withSuperAdmin } from '@/lib/super-admin-auth'
-import { DatabaseConfigurationService } from '@/lib/services/database-configuration-service'
+import { DatabaseConfigurationService } from '@healthai/services'
 import { Client } from 'pg'
 
 interface DatabaseRecoveryRequest {
@@ -200,7 +200,7 @@ async function diagnosePartialProvisioning(
   connectionConfig: any
 ): Promise<PartialProvisioningState> {
   const configurationSaved = !!(tenant.databaseHost || tenant.dedicatedDatabaseUrl)
-  
+
   let postgresqlResourcesExist = false
   let canRecover = false
   let canCleanup = false

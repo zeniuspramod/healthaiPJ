@@ -1,9 +1,9 @@
-"use client"
+﻿"use client"
 
 import { StaffWithUser } from "@/lib/hooks/use-staff"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Button } from "@healthai/ui"
 import {
     Briefcase,
     Building2,
@@ -25,7 +25,7 @@ import {
     DropdownMenuLabel,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+} from "@healthai/ui"
 
 interface StaffListProps {
     staff: StaffWithUser[]
@@ -80,7 +80,7 @@ export function StaffList({ staff, view, onEdit, onDelete }: StaffListProps) {
                             </div>
                             <div className="flex items-center gap-2 text-sm">
                                 <Building2 className="h-4 w-4 text-muted-foreground" />
-                                <span>{member.department}</span>
+                                <span>{member.departmentId}</span>
                             </div>
                             {member.specialization && (
                                 <div className="flex items-center gap-2 text-sm">
@@ -173,7 +173,7 @@ export function StaffList({ staff, view, onEdit, onDelete }: StaffListProps) {
                                         <div className="text-sm">{member.position}</div>
                                     </td>
                                     <td className="px-4 py-3">
-                                        <div className="text-sm">{member.department}</div>
+                                        <div className="text-sm">{member.departmentId}</div>
                                     </td>
                                     <td className="px-4 py-3">
                                         <div className="text-sm">{member.user.email}</div>
@@ -211,3 +211,4 @@ export function StaffList({ staff, view, onEdit, onDelete }: StaffListProps) {
         </Card>
     )
 }
+

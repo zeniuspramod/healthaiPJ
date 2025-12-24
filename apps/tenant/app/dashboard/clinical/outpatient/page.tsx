@@ -1,4 +1,4 @@
-import { Metadata } from "next"
+﻿import { Metadata } from "next"
 import { OutpatientQueue } from "@/components/clinical/outpatient-queue"
 import {
     Card,
@@ -6,8 +6,8 @@ import {
     CardDescription,
     CardHeader,
     CardTitle,
-} from "@/components/ui/card"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+} from "@healthai/ui"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
 
 export const metadata: Metadata = {
     title: "Outpatient Management",
@@ -47,3 +47,4 @@ export default function OutpatientPage() {
         </div>
     )
 }
+

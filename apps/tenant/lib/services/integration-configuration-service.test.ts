@@ -16,7 +16,7 @@ vi.mock('@/lib/db', () => ({
 }))
 
 // Mock the audit service
-vi.mock('./audit-service', () => ({
+vi.mock('@healthai/services', () => ({
   AuditService: {
     logAction: vi.fn(),
   },
@@ -182,7 +182,7 @@ describe('IntegrationConfigurationService - testIntegration', () => {
 
     expect(result.success).toBe(true)
     // Audit log should not be called when no admin ID provided
-    const { AuditService } = await import('./audit-service')
+    const { AuditService } = await import('@healthai/services')
     expect(AuditService.logAction).not.toHaveBeenCalled()
   })
 

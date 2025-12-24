@@ -858,7 +858,13 @@ export class CleanupOrchestrationService {
                 ssl: false // simplified
             }
 
-            return await PostgresCleanupService.cleanupPostgreSQLResources(tenantId, adminConfig)
+            const result = await PostgresCleanupService.cleanupPostgreSQLResources(tenantId, adminConfig)
+            return {
+                success: result.success,
+                message: result.message,
+                details: { ...result.resourcesAffected },
+                resourcesAffected: result.resourcesAffected.databaseName ? [result.resourcesAffected.databaseName] : []
+            }
         } catch (error) {
             return {
                 success: false,

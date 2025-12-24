@@ -1,9 +1,9 @@
-import { useState, useEffect } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
+﻿import { useState, useEffect } from "react"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import { Input } from "@healthai/ui"
+import { Label } from "@healthai/ui"
+import { Textarea } from "@healthai/ui"
 import { Mail, Send, Paperclip, Calendar } from "lucide-react"
 import { Patient } from "@/lib/types"
 import { toast } from "sonner"
@@ -219,3 +219,4 @@ export function EmailEditor({ patient, initialContent = "", onSend }: EmailEdito
         </Card>
     )
 }
+

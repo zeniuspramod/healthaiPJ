@@ -1,9 +1,9 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Badge } from "@healthai/ui"
+import { Button } from "@healthai/ui"
 import { ClipboardList, CheckCircle2, Eye } from "lucide-react"
 import { formatDate } from "@/lib/utils/date-utils"
 import { ViewSurveyDialog } from "@/components/patients/dialogs/view-survey-dialog"
@@ -82,3 +82,4 @@ export function OutcomesList({ surveyResponses }: OutcomesListProps) {
         </>
     )
 }
+
