@@ -78,7 +78,7 @@ export function PaymentDialog({
                     <div className="border-t pt-4">
                         <div className="flex justify-between items-center mb-2">
                             <span className="text-sm text-muted-foreground">Total Amount</span>
-                            <span className="text-lg font-bold">₹{appointment.totalAmount.toLocaleString()}</span>
+                            <span className="text-lg font-bold">₹{appointment.totalAmount?.toLocaleString() || '0'}</span>
                         </div>
                     </div>
 

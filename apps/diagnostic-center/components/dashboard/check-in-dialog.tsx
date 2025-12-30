@@ -72,17 +72,10 @@ export function CheckInDialog({
 
                     <div>
                         <div className="text-sm text-muted-foreground mb-1">Appointment Time</div>
-                        <div className="font-semibold">{appointment.slot.startTime}</div>
+                        <div className="font-semibold">{appointment.appointmentTime}</div>
                     </div>
 
-                    <div>
-                        <div className="text-sm text-muted-foreground mb-1">Tests</div>
-                        <div className="space-y-1">
-                            {appointment.tests.map((test: any, idx: number) => (
-                                <div key={idx} className="text-sm">• {test.name}</div>
-                            ))}
-                        </div>
-                    </div>
+
                 </div>
 
                 <DialogFooter>

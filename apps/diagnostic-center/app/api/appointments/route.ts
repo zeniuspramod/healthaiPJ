@@ -23,17 +23,31 @@ export async function GET(req: NextRequest) {
         }
 
         if (date) {
-            const targetDate = new Date(date)
-            const nextDay = new Date(targetDate)
-            nextDay.setDate(nextDay.getDate() + 1)
+            // User selects a date in their local timezone (e.g., Dec 31 in India)
+            // We need to find all appointments for that LOCAL calendar date
+            // The database stores dates in UTC, so we create local dates and Prisma converts them
+
+            const [year, month, day] = date.split('-').map(Number)
+
+            // Create start and end of day in LOCAL timezone
+            const localStart = new Date(year, month - 1, day, 0, 0, 0, 0)
+            const localEnd = new Date(year, month - 1, day, 23, 59, 59, 999)
+
+            // These will automatically be converted to UTC when sent to the database
+
             where.appointmentDate = {
-                gte: targetDate,
-                lt: nextDay
+                gte: localStart,
+                lte: localEnd
             }
         }
 
         if (status) {
             where.status = status
+        } else {
+            // By default, show scheduled and confirmed appointments
+            where.status = {
+                in: ['scheduled', 'confirmed']
+            }
         }
 
         const appointments = await db.appointment.findMany({
@@ -115,7 +129,15 @@ export async function POST(req: NextRequest) {
 
         // 2. Create Appointment (without lab order - that happens at check-in)
         const appointmentNumber = `APT-${Date.now()}`
-        const appointmentDate = new Date(slot.date)
+
+        // Parse slot date and store in UTC to avoid timezone issues
+        const slotDate = new Date(slot.date)
+        const appointmentDate = new Date(Date.UTC(
+            slotDate.getFullYear(),
+            slotDate.getMonth(),
+            slotDate.getDate(),
+            0, 0, 0, 0
+        ))
 
         const appointment = await db.appointment.create({
             data: {

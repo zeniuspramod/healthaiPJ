@@ -3,15 +3,20 @@
 import { useState, useEffect } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { Button, Badge } from "@healthai/ui"
-import { Calendar, Clock, User, DollarSign, CheckCircle } from "lucide-react"
+import { Calendar, Clock, User, DollarSign, CheckCircle, CalendarIcon } from "lucide-react"
 import { format } from "date-fns"
 import { toast } from "sonner"
+import { Popover, PopoverContent, PopoverTrigger } from "@healthai/ui"
+import { Calendar as CalendarComponent } from "@healthai/ui"
+import { cn } from "@/lib/utils"
 import { CheckInDialog } from "./check-in-dialog"
 import { PaymentDialog } from "./payment-dialog"
 
 interface ScheduledAppointment {
     id: string
     appointmentNumber: string
+    appointmentDate: Date
+    appointmentTime: string
     patient: {
         id: string
         firstName: string
@@ -19,16 +24,7 @@ interface ScheduledAppointment {
         phone: string
         mrn: string
     }
-    slot: {
-        date: Date
-        startTime: string
-        endTime: string
-    }
-    tests: Array<{
-        name: string
-        price: number
-    }>
-    totalAmount: number
+    totalAmount?: number
     status: string
     createdAt: Date
 }
@@ -39,15 +35,18 @@ export function ScheduledAppointmentsWidget() {
     const [checkInDialogOpen, setCheckInDialogOpen] = useState(false)
     const [paymentDialogOpen, setPaymentDialogOpen] = useState(false)
     const [selectedAppointment, setSelectedAppointment] = useState<ScheduledAppointment | null>(null)
+    const [selectedDate, setSelectedDate] = useState<Date>(new Date())
 
     useEffect(() => {
         fetchScheduledAppointments()
-    }, [])
+    }, [selectedDate])
 
     const fetchScheduledAppointments = async () => {
         setLoading(true)
         try {
-            const res = await fetch('/api/appointments?status=scheduled&limit=10')
+            const dateParam = format(selectedDate, 'yyyy-MM-dd')
+            // Fetch both scheduled and confirmed appointments
+            const res = await fetch(`/api/appointments?date=${dateParam}&limit=10`)
             if (res.ok) {
                 const data = await res.json()
                 setAppointments(data)
@@ -91,7 +90,32 @@ export function ScheduledAppointmentsWidget() {
                             <Calendar className="h-5 w-5" />
                             Scheduled Appointments
                         </CardTitle>
-                        <Badge variant="secondary">{appointments.length} Today</Badge>
+                        <div className="flex items-center gap-2">
+                            <Popover>
+                                <PopoverTrigger asChild>
+                                    <Button
+                                        variant="outline"
+                                        size="sm"
+                                        className={cn(
+                                            "justify-start text-left font-normal",
+                                            !selectedDate && "text-muted-foreground"
+                                        )}
+                                    >
+                                        <CalendarIcon className="mr-2 h-4 w-4" />
+                                        {selectedDate ? format(selectedDate, "PPP") : <span>Pick a date</span>}
+                                    </Button>
+                                </PopoverTrigger>
+                                <PopoverContent className="w-auto p-0" align="end">
+                                    <CalendarComponent
+                                        mode="single"
+                                        selected={selectedDate}
+                                        onSelect={(date) => date && setSelectedDate(date)}
+                                        initialFocus
+                                    />
+                                </PopoverContent>
+                            </Popover>
+                            <Badge variant="secondary">{appointments.length}</Badge>
+                        </div>
                     </div>
                 </CardHeader>
                 <CardContent>
@@ -125,7 +149,7 @@ export function ScheduledAppointmentsWidget() {
                                             <div className="flex items-center gap-4 text-sm text-muted-foreground">
                                                 <span className="flex items-center gap-1">
                                                     <Clock className="h-3 w-3" />
-                                                    {appointment.slot.startTime}
+                                                    {appointment.appointmentTime}
                                                 </span>
                                                 <span className="flex items-center gap-1">
                                                     <User className="h-3 w-3" />
@@ -135,7 +159,7 @@ export function ScheduledAppointmentsWidget() {
                                         </div>
                                         <div className="text-right">
                                             <div className="text-sm font-semibold">
-                                                ₹{appointment.totalAmount.toLocaleString()}
+                                                ₹{appointment.totalAmount?.toLocaleString() || '0'}
                                             </div>
                                             <Badge variant="secondary" className="mt-1">
                                                 {appointment.status}
