@@ -108,6 +108,15 @@ export async function POST(request: NextRequest) {
         // Delegate creation to PatientService
         const patient = await patientService.createPatient(validatedData, tenantName)
 
+        // Send Welcome Message (Async, don't block response)
+        try {
+            const { PatientCommsService } = await import("@healthai/services")
+            // Fire and forget
+            PatientCommsService.sendRegistrationWelcome(tenantId, patient).catch(console.error)
+        } catch (e) {
+            console.error("Failed to init comms", e)
+        }
+
         return successResponse(patient, undefined)
     } catch (error) {
         return handleApiError(error)

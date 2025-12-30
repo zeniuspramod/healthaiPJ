@@ -59,7 +59,7 @@ export const POST = withLicense('laboratory', async (request: NextRequest) => {
     } catch (error: any) {
         console.error("Error creating commission rule:", error)
         if (error instanceof z.ZodError) {
-            return NextResponse.json({ error: "Validation failed", details: error.errors }, { status: 400 })
+            return NextResponse.json({ error: "Validation failed", details: (error as any).errors }, { status: 400 })
         }
         return NextResponse.json({ error: "Failed to create rule" }, { status: 500 })
     }

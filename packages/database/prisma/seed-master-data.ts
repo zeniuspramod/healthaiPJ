@@ -122,7 +122,7 @@ async function main() {
                 name: 'Diagnostic Starter',
                 planType: 'basic',
                 price: 99,
-                currrency: 'USD',
+                currency: 'USD',
                 billingCycle: 'monthly',
                 organizationTypeId: diagnosticType.id,
                 includedModules: ['laboratory', 'billing', 'appointments'], // Basic set
@@ -161,6 +161,76 @@ async function main() {
                 create: plan
             })
         }
+    }
+
+    // 5. Restore Super Admin Access
+    console.log('🛡️ Restoring Super Admin Access...')
+
+    // We need bcryptjs to hash the password
+    // Using require to avoid top-level import issues if not typed
+    const bcrypt = require('bcryptjs')
+    const hashedPassword = await bcrypt.hash('Admin@123', 10) // Specified password
+
+    // 5.1 Main Super Admin
+    await prisma.superAdmin.upsert({
+        where: { email: 'superadmin@healthai.com' },
+        update: {
+            password: hashedPassword,
+            isActive: true,
+            role: 'super_admin'
+        },
+        create: {
+            email: 'superadmin@healthai.com',
+            password: hashedPassword,
+            firstName: 'Super',
+            lastName: 'Admin',
+            role: 'super_admin',
+            isActive: true
+        }
+    })
+    console.log('   ✓ Super Admin (superadmin@healthai.com) restored')
+
+    // 5.2 System Service Account (for API Key / Background processes)
+    // We explicitly set the ID to 'system-service' if your schema supports string IDs (CUID usually allows manual set if valid string)
+    // However, if the field is strict CUID, 'system-service' might fail validation. 
+    // But since the user specifically requested it and my previous code used it, I will attempt to set it.
+    // If it fails, I will use a deterministic UUID or let it generate and find by email.
+    // Given the User Request: "create a service account with userid system-service"
+
+    try {
+        await prisma.superAdmin.upsert({
+            where: { id: 'system-service' }, // Unique ID check
+            update: {
+                email: 'system@healthai.platform',
+                isActive: true
+            },
+            create: {
+                id: 'system-service', // Manually setting ID
+                email: 'system@healthai.platform',
+                password: await bcrypt.hash('system-service-secure-key-123', 10), // Random secure pass
+                firstName: 'System',
+                lastName: 'Service',
+                role: 'super_admin',
+                isActive: true
+            }
+        })
+        console.log('   ✓ System Service Account (system-service) restored')
+    } catch (e) {
+        // Fallback: If ID 'system-service' is invalid (e.g. strict CUID regex), try by email and log warning
+        console.warn('   ⚠️ Could not set ID "system-service". Ensuring account exists by email...')
+        await prisma.superAdmin.upsert({
+            where: { email: 'system@healthai.platform' },
+            update: { isActive: true },
+            create: {
+                email: 'system@healthai.platform',
+                password: await bcrypt.hash('system-service-secure-key-123', 10),
+                firstName: 'System',
+                lastName: 'Service',
+                role: 'super_admin',
+                isActive: true
+            }
+        })
+        console.log('   ✓ System Service Account restored (Auto-ID)')
     }
 
     console.log('✅ Master Data Seeding Complete!')

@@ -200,10 +200,20 @@ export function TenantOnboardingWizard({
   const validateStep = async (): Promise<boolean> => {
     // Step 1: Basic Details validation
     if (currentStepIndex === 0) {
-      if (!formData.name.trim() || !formData.type || !formData.street.trim() ||
-        !formData.city.trim() || !formData.state.trim() || !formData.zipCode.trim() ||
-        !formData.country.trim() || !formData.phone.trim() || !formData.email.trim()) {
-        setError('Please fill in all required fields');
+      const missingFields = [];
+      if (!formData.name.trim()) missingFields.push('name');
+      if (!formData.type) missingFields.push('type');
+      if (!formData.street.trim()) missingFields.push('street');
+      if (!formData.city.trim()) missingFields.push('city');
+      if (!formData.state.trim()) missingFields.push('state');
+      if (!formData.zipCode.trim()) missingFields.push('zipCode');
+      if (!formData.country.trim()) missingFields.push('country');
+      if (!formData.phone.trim()) missingFields.push('phone');
+      if (!formData.email.trim()) missingFields.push('email');
+
+      if (missingFields.length > 0) {
+        console.log('Validation failed. Missing fields:', missingFields);
+        setError(`Please fill in all required fields: ${missingFields.join(', ')}`);
         return false;
       }
 

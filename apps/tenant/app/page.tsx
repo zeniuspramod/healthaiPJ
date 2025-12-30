@@ -11,9 +11,22 @@ export default function Home() {
   const router = useRouter()
   const { isAuthenticated } = useAuth()
   const [mounted, setMounted] = useState(false)
+  const [isSubdomain, setIsSubdomain] = useState(false)
 
   useEffect(() => {
     setMounted(true)
+
+    // Detect if we're on a subdomain
+    const host = window.location.host
+    const parts = host.split('.')
+
+    // localhost:3001 → no subdomain (parts = ['localhost:3001'])
+    // myclinic.localhost:3001 → has subdomain (parts = ['myclinic', 'localhost:3001'])
+    // healthai.platform → no subdomain
+    // myclinic.healthai.platform → has subdomain
+
+    const hasSubdomain = parts.length > 2 || (parts.length === 2 && !parts[0].includes('localhost'))
+    setIsSubdomain(hasSubdomain)
   }, [])
 
   useEffect(() => {
@@ -43,9 +56,11 @@ export default function Home() {
               <span className="text-xl font-bold text-white">Zenius HealthAI - Tenant Portal</span>
             </div>
             <div className="flex gap-3">
-              <Link href="/signup">
-                <Button variant="ghost" className="text-white hover:text-white/80 hover:bg-white/10 font-medium">Sign Up</Button>
-              </Link>
+              {!isSubdomain && (
+                <Link href="/signup">
+                  <Button variant="ghost" className="text-white hover:text-white/80 hover:bg-white/10 font-medium">Sign Up</Button>
+                </Link>
+              )}
               <Link href="/login">
                 <Button className="bg-white text-[#1E3A5F] hover:bg-white/90 font-medium">Sign In</Button>
               </Link>
@@ -75,15 +90,17 @@ export default function Home() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/signup">
-              <Button
-                size="lg"
-                className="bg-[#FF6B35] hover:bg-[#FF6B35]/90 text-white font-medium px-8 py-6 text-lg group"
-              >
-                Get Started
-                <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-              </Button>
-            </Link>
+            {!isSubdomain && (
+              <Link href="/signup">
+                <Button
+                  size="lg"
+                  className="bg-[#FF6B35] hover:bg-[#FF6B35]/90 text-white font-medium px-8 py-6 text-lg group"
+                >
+                  Get Started
+                  <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                </Button>
+              </Link>
+            )}
             <Button
               size="lg"
               variant="outline"

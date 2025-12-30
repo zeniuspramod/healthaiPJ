@@ -11,6 +11,7 @@ const managementDb = new ManagementClient({
 });
 
 export type HydratedConfig = {
+    tenantName: string;
     localization: {
         currency: string;
         dateFormat: string;
@@ -50,12 +51,19 @@ export class TenantConfigurationService {
                 const tenant = await managementDb.tenant.findUnique({
                     where: { id: id },
                     include: {
-                        config: true,
                         subscriptions: {
                             where: { status: 'active' },
                             include: {
                                 plan: {
-                                    include: { organizationType: true }
+                                    include: {
+                                        organizationType: true
+                                    }
+                                },
+                                licenses: {
+                                    where: { isActive: true },
+                                    include: {
+                                        licenseType: true
+                                    }
                                 }
                             }
                         }
@@ -70,11 +78,15 @@ export class TenantConfigurationService {
                 const plan = activeSub?.plan;
                 const orgType = plan?.organizationType;
 
-                // 3. Merge Logic
+                // 3. Extract module keys from subscription licenses
+                const licenseKeys = activeSub?.licenses
+                    .filter(license => license.isActive)
+                    .map(license => license.licenseType.key) || [];
+
+                // 4. Merge Logic
                 const defaultModules = (orgType?.defaultModules as string[]) || [];
-                const planModules = (plan?.includedModules as string[]) || [];
-                // Union of modules (OrgType defaults + Plan extras)
-                const mergedModules = Array.from(new Set([...defaultModules, ...planModules]));
+                // Union of modules (OrgType defaults + License keys)
+                const mergedModules = Array.from(new Set([...defaultModules, ...licenseKeys]));
 
                 const defaultSettings = (orgType?.defaultSettings as Record<string, boolean>) || {};
                 const planFlags = (plan?.featureFlags as Record<string, boolean>) || {};
@@ -82,11 +94,12 @@ export class TenantConfigurationService {
                 const mergedFlags = { ...defaultSettings, ...planFlags };
 
                 return {
+                    tenantName: tenant.name,
                     localization: {
-                        currency: tenant.config?.currency || "USD",
-                        dateFormat: tenant.config?.dateFormat || "MM/DD/YYYY",
-                        systemOfMeasurement: tenant.config?.systemOfMeasurement || "metric",
-                        timezone: tenant.config?.timezone || "UTC",
+                        currency: tenant.currency || "USD",
+                        dateFormat: tenant.dateFormat || "MM/DD/YYYY",
+                        systemOfMeasurement: tenant.systemOfMeasurement || "metric",
+                        timezone: tenant.timezone || "UTC",
                     },
                     modules: mergedModules,
                     flags: mergedFlags,

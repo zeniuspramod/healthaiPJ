@@ -66,6 +66,7 @@ export interface PasswordResetResult {
 export interface DatabaseTarget {
     type: 'shared' | 'isolated'
     connectionString?: string // For isolated deployments
+    organizationType?: string // Organization type (diagnostic_center, hospital, clinic, practice)
 }
 
 export interface BulkAdministratorData {
@@ -93,14 +94,14 @@ export class AdministratorProvisioningService {
     private static readonly BULK_CHUNK_SIZE = 100
 
     /**
-     * Determine target database based on tenant deployment model
+     * Determine target database based on tenant deployment model AND organization type
      * Requirements: 7.1, 7.2
      */
-    static async determineTargetDatabase(tenantId: string): Promise<DatabaseTarget> {
+    static async determineTargetDatabase(tenantId: string): Promise<DatabaseTarget & { organizationType?: string }> {
         // Use raw query to avoid Prisma client schema mismatch
         // Super Admin Prisma client can't handle tenant portal schema fields
         const result = await managementDb.$queryRaw`
-      SELECT "deploymentModel", "databasePassword"
+      SELECT "deploymentModel", "databasePassword", "type"
       FROM tenants 
       WHERE id = ${tenantId}
     ` as any[]
@@ -123,12 +124,15 @@ export class AdministratorProvisioningService {
 
             return {
                 type: 'isolated',
-                connectionString
+                connectionString,
+                organizationType: tenant.type
             }
         } else {
-            // For shared deployments, use the shared Tenant-Patient database
+            // For shared deployments, check organization type
+            // Diagnostic centers use healthai_diagnostic, others use healthai_shared
             return {
-                type: 'shared'
+                type: 'shared',
+                organizationType: tenant.type
             }
         }
     }
@@ -272,10 +276,6 @@ export class AdministratorProvisioningService {
      * Create administrator account in the correct database
      * Requirements: 7.1, 7.2, 7.3, 7.4
      */
-    /**
-     * Create administrator account in the correct database
-     * Requirements: 7.1, 7.2, 7.3, 7.4
-     */
     static async createAdministrator(
         tenantId: string,
         adminData: CreateAdministratorDto
@@ -298,51 +298,111 @@ export class AdministratorProvisioningService {
         const hashedPassword = await bcrypt.hash(temporaryPassword, 12)
 
         try {
-            // Use getTenantContext to automatically handle shared/isolated DB resolution
-            const { db } = await getTenantContext(tenantId)
-
-            console.log(`[ADMIN PROVISIONING] Creating admin user for tenant: ${tenantId}`)
-
-            // Check if user already exists
-            const existingUser = await db.user.findUnique({
-                where: { email: adminData.email }
+            // Get tenant type to determine which database to use
+            const tenant = await managementDb.tenant.findUnique({
+                where: { id: tenantId },
+                select: { type: true }
             })
 
-            if (existingUser) {
-                throw new Error(`User with email ${adminData.email} already exists`)
+            if (!tenant) {
+                throw new Error(`Tenant not found: ${tenantId}`)
             }
 
-            // Create user using Prisma Client
-            const user = await db.user.create({
-                data: {
-                    tenantId,
-                    email: adminData.email,
-                    password: hashedPassword,
-                    firstName: adminData.firstName,
-                    lastName: adminData.lastName,
-                    phone: adminData.phone || '',
-                    role: adminData.role || 'admin',
-                    isActive: true,
+            console.log(`[ADMIN PROVISIONING] Creating admin user for tenant: ${tenantId} (type: ${tenant.type})`)
+
+            // Check if this is a diagnostic center
+            if (tenant.type === 'diagnostic_center') {
+                // Use diagnostic database
+                const { getDiagnosticTenantContext } = await import('@healthai/database')
+                const { db } = await getDiagnosticTenantContext(tenantId)
+
+                // Check if user already exists
+                const existingUser = await db.user.findUnique({
+                    where: { email: adminData.email }
+                })
+
+                if (existingUser) {
+                    throw new Error(`User with email ${adminData.email} already exists`)
                 }
-            })
 
-            console.log(`  ✅ Successfully created user with ID: ${user.id}`)
+                // Create user in diagnostic database
+                const user = await db.user.create({
+                    data: {
+                        tenantId,
+                        email: adminData.email,
+                        password: hashedPassword,
+                        firstName: adminData.firstName,
+                        lastName: adminData.lastName,
+                        phone: adminData.phone || '',
+                        role: adminData.role || 'admin',
+                        staffType: 'admin', // Diagnostic centers use staffType
+                        isActive: true,
+                    }
+                })
 
-            // Send welcome email
-            await this.sendWelcomeEmail(tenantId, adminData.email, temporaryPassword, adminData.firstName, adminData.lastName)
+                console.log(`  ✅ Successfully created diagnostic center admin with ID: ${user.id}`)
 
-            // Store temporary password in super admin database for later retrieval
-            await this.storeTemporaryPassword(tenantId, user.id, adminData.email, temporaryPassword, passwordExpiresAt)
+                // Send welcome email
+                await this.sendWelcomeEmail(tenantId, adminData.email, temporaryPassword, adminData.firstName, adminData.lastName)
 
-            return {
-                user: {
-                    id: user.id,
-                    name: `${adminData.firstName} ${adminData.lastName}`,
-                    email: adminData.email,
-                    role: adminData.role || 'admin'
-                },
-                temporaryPassword,
-                passwordExpiresAt
+                // Store temporary password in super admin database for later retrieval
+                await this.storeTemporaryPassword(tenantId, user.id, adminData.email, temporaryPassword, passwordExpiresAt)
+
+                return {
+                    user: {
+                        id: user.id,
+                        name: `${adminData.firstName} ${adminData.lastName}`,
+                        email: adminData.email,
+                        role: adminData.role || 'admin'
+                    },
+                    temporaryPassword,
+                    passwordExpiresAt
+                }
+            } else {
+                // Hospital/Clinic - use Application DB
+                const { db } = await getTenantContext(tenantId)
+
+                // Check if user already exists
+                const existingUser = await db.user.findUnique({
+                    where: { email: adminData.email }
+                })
+
+                if (existingUser) {
+                    throw new Error(`User with email ${adminData.email} already exists`)
+                }
+
+                // Create user using Prisma Client
+                const user = await db.user.create({
+                    data: {
+                        tenantId,
+                        email: adminData.email,
+                        password: hashedPassword,
+                        firstName: adminData.firstName,
+                        lastName: adminData.lastName,
+                        phone: adminData.phone || '',
+                        role: adminData.role || 'admin',
+                        isActive: true,
+                    }
+                })
+
+                console.log(`  ✅ Successfully created user with ID: ${user.id}`)
+
+                // Send welcome email
+                await this.sendWelcomeEmail(tenantId, adminData.email, temporaryPassword, adminData.firstName, adminData.lastName)
+
+                // Store temporary password in super admin database for later retrieval
+                await this.storeTemporaryPassword(tenantId, user.id, adminData.email, temporaryPassword, passwordExpiresAt)
+
+                return {
+                    user: {
+                        id: user.id,
+                        name: `${adminData.firstName} ${adminData.lastName}`,
+                        email: adminData.email,
+                        role: adminData.role || 'admin'
+                    },
+                    temporaryPassword,
+                    passwordExpiresAt
+                }
             }
         } catch (error) {
             throw new Error(
@@ -375,18 +435,30 @@ export class AdministratorProvisioningService {
           WHERE id = $2
         `, [new Date(), userId])
             } else {
-                // Deactivate user in shared Tenant-Patient database
-                console.log(`[ADMIN PROVISIONING] Deactivating admin in shared database`)
-                console.log(`  Tenant ID: ${tenantId}`)
-                console.log(`  User ID: ${userId}`)
+                // Shared deployment - check organization type
+                if (databaseTarget.organizationType === 'diagnostic_center') {
+                    console.log(`[ADMIN PROVISIONING] Deactivating admin in DIAGNOSTIC database`)
+                    const { getDiagnosticTenantContext } = await import('@healthai/database')
+                    const { db } = await getDiagnosticTenantContext(tenantId)
 
-                await querySharedDb(`
+                    await db.user.update({
+                        where: { id: userId },
+                        data: { isActive: false }
+                    })
+                } else {
+                    // Deactivate user in shared Application database
+                    console.log(`[ADMIN PROVISIONING] Deactivating admin in shared database`)
+                    console.log(`  Tenant ID: ${tenantId}`)
+                    console.log(`  User ID: ${userId}`)
+
+                    await querySharedDb(`
           UPDATE users 
           SET "isActive" = false, "updatedAt" = $1
           WHERE id = $2 AND "tenantId" = $3
         `, [new Date(), userId, tenantId])
 
-                console.log(`  ✅ Successfully deactivated user`)
+                    console.log(`  ✅ Successfully deactivated user`)
+                }
             }
         } catch (error) {
             throw new Error(
@@ -423,18 +495,30 @@ export class AdministratorProvisioningService {
           WHERE id = $2
         `, [new Date(), userId])
             } else {
-                // Reactivate user in shared Tenant-Patient database
-                console.log(`[ADMIN PROVISIONING] Reactivating admin in shared database`)
-                console.log(`  Tenant ID: ${tenantId}`)
-                console.log(`  User ID: ${userId}`)
+                // Shared deployment - check organization type
+                if (databaseTarget.organizationType === 'diagnostic_center') {
+                    console.log(`[ADMIN PROVISIONING] Reactivating admin in DIAGNOSTIC database`)
+                    const { getDiagnosticTenantContext } = await import('@healthai/database')
+                    const { db } = await getDiagnosticTenantContext(tenantId)
 
-                await querySharedDb(`
+                    await db.user.update({
+                        where: { id: userId },
+                        data: { isActive: true }
+                    })
+                } else {
+                    // Reactivate user in shared Application database
+                    console.log(`[ADMIN PROVISIONING] Reactivating admin in shared database`)
+                    console.log(`  Tenant ID: ${tenantId}`)
+                    console.log(`  User ID: ${userId}`)
+
+                    await querySharedDb(`
           UPDATE users 
           SET "isActive" = true, "updatedAt" = $1
           WHERE id = $2 AND "tenantId" = $3
         `, [new Date(), userId, tenantId])
 
-                console.log(`  ✅ Successfully reactivated user`)
+                    console.log(`  ✅ Successfully reactivated user`)
+                }
             }
         } catch (error) {
             throw new Error(
@@ -489,34 +573,65 @@ export class AdministratorProvisioningService {
                 // Store temporary password for later retrieval
                 await this.storeTemporaryPassword(tenantId, userId, user.email, temporaryPassword, passwordExpiresAt)
             } else {
-                // Reset password in shared Tenant-Patient database
-                console.log(`[ADMIN PROVISIONING] Resetting password in shared database`)
-                console.log(`  Tenant ID: ${tenantId}`)
-                console.log(`  User ID: ${userId}`)
+                // Shared deployment - check organization type
+                if (databaseTarget.organizationType === 'diagnostic_center') {
+                    console.log(`[ADMIN PROVISIONING] Resetting password in DIAGNOSTIC database`)
+                    console.log(`  Tenant ID: ${tenantId}`)
+                    console.log(`  User ID: ${userId}`)
 
-                // Hash the temporary password using bcrypt
-                const hashedPassword = await bcrypt.hash(temporaryPassword, 12)
+                    const { getDiagnosticTenantContext } = await import('@healthai/database')
+                    const { db } = await getDiagnosticTenantContext(tenantId)
 
-                const userResult = await querySharedDb(`
+                    // Hash the temporary password using bcrypt
+                    const hashedPassword = await bcrypt.hash(temporaryPassword, 12)
+
+                    const user = await db.user.update({
+                        where: { id: userId },
+                        data: { password: hashedPassword },
+                        select: {
+                            email: true,
+                            firstName: true,
+                            lastName: true
+                        }
+                    })
+
+                    // Send password reset email
+                    await this.sendPasswordResetEmail(tenantId, user.email, temporaryPassword, user.firstName, user.lastName, passwordExpiresAt)
+
+                    console.log(`  ✅ Successfully reset password for user: ${user.email}`)
+
+                    // Store temporary password for later retrieval
+                    await this.storeTemporaryPassword(tenantId, userId, user.email, temporaryPassword, passwordExpiresAt)
+                } else {
+                    // Reset password in shared Application database
+                    console.log(`[ADMIN PROVISIONING] Resetting password in shared database`)
+                    console.log(`  Tenant ID: ${tenantId}`)
+                    console.log(`  User ID: ${userId}`)
+
+                    // Hash the temporary password using bcrypt
+                    const hashedPassword = await bcrypt.hash(temporaryPassword, 12)
+
+                    const userResult = await querySharedDb(`
           UPDATE users 
           SET password = $1, "updatedAt" = $2
           WHERE id = $3 AND "tenantId" = $4
           RETURNING email, "firstName", "lastName"
         `, [hashedPassword, new Date(), userId, tenantId])
 
-                if (userResult.rows.length === 0) {
-                    throw new Error(`Administrator not found: ${userId}`)
+                    if (userResult.rows.length === 0) {
+                        throw new Error(`Administrator not found: ${userId}`)
+                    }
+
+                    const user = userResult.rows[0]
+
+                    // Send password reset email
+                    await this.sendPasswordResetEmail(tenantId, user.email, temporaryPassword, user.firstName, user.lastName, passwordExpiresAt)
+
+                    console.log(`  ✅ Successfully reset password for user: ${user.email}`)
+
+                    // Store temporary password for later retrieval
+                    await this.storeTemporaryPassword(tenantId, userId, user.email, temporaryPassword, passwordExpiresAt)
                 }
-
-                const user = userResult.rows[0]
-
-                // Send password reset email
-                await this.sendPasswordResetEmail(tenantId, user.email, temporaryPassword, user.firstName, user.lastName, passwordExpiresAt)
-
-                console.log(`  ✅ Successfully reset password for user: ${user.email}`)
-
-                // Store temporary password for later retrieval
-                await this.storeTemporaryPassword(tenantId, userId, user.email, temporaryPassword, passwordExpiresAt)
             }
 
             return {
@@ -570,28 +685,62 @@ export class AdministratorProvisioningService {
                     lastLoginAt: undefined // Note: lastLoginAt not tracked in current schema
                 }))
             } else {
-                // Query administrators from shared Tenant-Patient database
-                console.log(`[ADMIN PROVISIONING] Listing admins from shared database for tenant: ${tenantId}`)
+                // Shared deployment - check organization type
+                if (databaseTarget.organizationType === 'diagnostic_center') {
+                    // Query from diagnostic database
+                    console.log(`[ADMIN PROVISIONING] Listing admins from DIAGNOSTIC database for tenant: ${tenantId}`)
 
-                const result = await querySharedDb(`
+                    const { getDiagnosticTenantContext } = await import('@healthai/database')
+                    const { db } = await getDiagnosticTenantContext(tenantId)
+
+                    const users = await db.user.findMany({
+                        where: {
+                            tenantId,
+                            role: {
+                                in: ['admin', 'super_admin', 'owner', 'tenant_admin']
+                            }
+                        },
+                        orderBy: {
+                            createdAt: 'desc'
+                        }
+                    })
+
+                    console.log(`  Found ${users.length} administrators in diagnostic DB`)
+
+                    return users.map(user => ({
+                        id: user.id,
+                        name: `${user.firstName} ${user.lastName}`,
+                        email: user.email,
+                        phone: user.phone || undefined,
+                        role: user.role,
+                        isActive: user.isActive,
+                        createdAt: user.createdAt,
+                        lastLoginAt: undefined
+                    }))
+                } else {
+                    // Query administrators from shared Application database (hospital/clinic/practice)
+                    console.log(`[ADMIN PROVISIONING] Listing admins from SHARED database for tenant: ${tenantId}`)
+
+                    const result = await querySharedDb(`
           SELECT id, email, "firstName", "lastName", phone, role, "isActive", "createdAt"
           FROM users
           WHERE "tenantId" = $1 AND role IN ('admin', 'super_admin', 'owner', 'tenant_admin')
           ORDER BY "createdAt" DESC
         `, [tenantId])
 
-                console.log(`  Found ${result.rows.length} administrators`)
+                    console.log(`  Found ${result.rows.length} administrators`)
 
-                return result.rows.map((user: any) => ({
-                    id: user.id,
-                    name: `${user.firstName} ${user.lastName}`,
-                    email: user.email,
-                    phone: user.phone,
-                    role: user.role,
-                    isActive: user.isActive,
-                    createdAt: user.createdAt,
-                    lastLoginAt: undefined // Note: lastLoginAt not tracked in current schema
-                }))
+                    return result.rows.map((user: any) => ({
+                        id: user.id,
+                        name: `${user.firstName} ${user.lastName}`,
+                        email: user.email,
+                        phone: user.phone,
+                        role: user.role,
+                        isActive: user.isActive,
+                        createdAt: user.createdAt,
+                        lastLoginAt: undefined // Note: lastLoginAt not tracked in current schema
+                    }))
+                }
             }
         } catch (error) {
             throw new Error(
@@ -648,34 +797,75 @@ export class AdministratorProvisioningService {
                     activityHistory: [] // Mock activity history
                 }
             } else {
-                // Query administrator details from shared Tenant-Patient database
-                console.log(`[ADMIN PROVISIONING] Getting admin details from shared database`)
-                console.log(`  Tenant ID: ${tenantId}`)
-                console.log(`  User ID: ${userId}`)
+                // Shared deployment - check organization type
+                if (databaseTarget.organizationType === 'diagnostic_center') {
+                    console.log(`[ADMIN PROVISIONING] Getting admin details from DIAGNOSTIC database`)
+                    console.log(`  Tenant ID: ${tenantId}`)
+                    console.log(`  User ID: ${userId}`)
 
-                const result = await querySharedDb(`
+                    const { getDiagnosticTenantContext } = await import('@healthai/database')
+                    const { db } = await getDiagnosticTenantContext(tenantId)
+
+                    const user = await db.user.findUnique({
+                        where: { id: userId },
+                        select: {
+                            id: true,
+                            email: true,
+                            firstName: true,
+                            lastName: true,
+                            phone: true,
+                            role: true,
+                            isActive: true,
+                            createdAt: true
+                        }
+                    })
+
+                    if (!user) {
+                        throw new Error(`Administrator not found: ${userId}`)
+                    }
+
+                    return {
+                        id: user.id,
+                        name: `${user.firstName} ${user.lastName}`,
+                        email: user.email,
+                        phone: user.phone || undefined,
+                        role: user.role,
+                        isActive: user.isActive,
+                        createdAt: user.createdAt,
+                        lastLoginAt: undefined,
+                        permissions: ['admin'], // Mock permissions
+                        activityHistory: [] // Mock activity history
+                    }
+                } else {
+                    // Query administrator details from shared Application database
+                    console.log(`[ADMIN PROVISIONING] Getting admin details from shared database`)
+                    console.log(`  Tenant ID: ${tenantId}`)
+                    console.log(`  User ID: ${userId}`)
+
+                    const result = await querySharedDb(`
           SELECT id, email, "firstName", "lastName", phone, role, "isActive", "createdAt"
           FROM users
           WHERE id = $1 AND "tenantId" = $2
         `, [userId, tenantId])
 
-                if (result.rows.length === 0) {
-                    throw new Error(`Administrator not found: ${userId}`)
-                }
+                    if (result.rows.length === 0) {
+                        throw new Error(`Administrator not found: ${userId}`)
+                    }
 
-                const user = result.rows[0]
+                    const user = result.rows[0]
 
-                return {
-                    id: user.id,
-                    name: `${user.firstName} ${user.lastName}`,
-                    email: user.email,
-                    phone: user.phone,
-                    role: user.role,
-                    isActive: user.isActive,
-                    createdAt: user.createdAt,
-                    lastLoginAt: undefined, // Note: lastLoginAt not tracked in current schema
-                    permissions: ['admin'], // Mock permissions
-                    activityHistory: [] // Mock activity history
+                    return {
+                        id: user.id,
+                        name: `${user.firstName} ${user.lastName}`,
+                        email: user.email,
+                        phone: user.phone,
+                        role: user.role,
+                        isActive: user.isActive,
+                        createdAt: user.createdAt,
+                        lastLoginAt: undefined, // Note: lastLoginAt not tracked in current schema
+                        permissions: ['admin'], // Mock permissions
+                        activityHistory: [] // Mock activity history
+                    }
                 }
             }
         } catch (error) {

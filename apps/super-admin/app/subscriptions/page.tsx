@@ -32,6 +32,7 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
+  formatCurrency
 } from "@healthai/ui"
 import { Plus, CreditCard, Loader2, MoreVertical, Pencil, Trash2, Eye } from 'lucide-react'
 import { useState, useEffect, Suspense } from 'react'
@@ -210,11 +211,9 @@ const SubscriptionsContent = () => {
                             </div>
                           </TableCell>
                           <TableCell>{getPlanBadge(plan.planType)}</TableCell>
-                          <TableCell>
-                            <span className="font-medium">
-                              ${plan.price.toFixed(2)} {plan.currency}
-                            </span>
-                          </TableCell>
+                          <span className="font-medium">
+                            {formatCurrency(plan.price, plan.currency)}
+                          </span>
                           <TableCell>
                             <Badge variant="outline">
                               {plan.billingCycle.charAt(0).toUpperCase() + plan.billingCycle.slice(1)}

@@ -60,7 +60,7 @@ export function handleApiError(error: unknown): NextResponse<ApiResponse> {
 
     // Zod validation errors
     if (error instanceof ZodError) {
-        return errorResponse('Validation error', 400, 'VALIDATION_ERROR', error.errors)
+        return errorResponse('Validation error', 400, 'VALIDATION_ERROR', (error as any).errors)
     }
 
     // Prisma errors

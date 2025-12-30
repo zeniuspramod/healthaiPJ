@@ -1,16 +1,10 @@
-
-import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/auth"
+import { NextResponse } from "next/server"
+import { withSuperAdmin } from "@/lib/super-admin-auth"
 import { PlatformBillingService } from "@healthai/services"
 import { z } from "zod"
 
-export async function GET(req: NextRequest) {
+async function listInvoices(req: Request) {
     try {
-        const session = await auth()
-        if (!session?.user || session.user.role !== "super_admin") {
-            return new NextResponse("Unauthorized", { status: 401 })
-        }
-
         const { searchParams } = new URL(req.url)
         const country = searchParams.get('country') || undefined
 
@@ -22,13 +16,8 @@ export async function GET(req: NextRequest) {
     }
 }
 
-export async function POST(req: NextRequest) {
+async function createInvoice(req: Request) {
     try {
-        const session = await auth()
-        if (!session?.user || session.user.role !== "super_admin") {
-            return new NextResponse("Unauthorized", { status: 401 })
-        }
-
         const body = await req.json()
 
         // Validate Input
@@ -60,3 +49,6 @@ export async function POST(req: NextRequest) {
         return new NextResponse("Internal Error", { status: 500 })
     }
 }
+
+export const GET = withSuperAdmin(listInvoices)
+export const POST = withSuperAdmin(createInvoice)

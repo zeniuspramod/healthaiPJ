@@ -126,7 +126,6 @@ export function SuperAdminLayout({ children }: SuperAdminLayoutProps) {
           </div>
         </div>
 
-        {/* Mobile Sidebar */}
         {isMobileMenuOpen && (
           <div className="lg:hidden fixed inset-0 z-40 bg-black/50" onClick={() => setIsMobileMenuOpen(false)}>
             <aside className="w-64 bg-sidebar text-sidebar-foreground h-full overflow-y-auto" onClick={(e) => e.stopPropagation()}>
@@ -184,7 +183,7 @@ export function SuperAdminLayout({ children }: SuperAdminLayoutProps) {
         {/* Main Content */}
         <main className="flex-1 p-4 lg:p-6">{children}</main>
       </div>
-      <Toaster />
+
     </div>
   )
 }

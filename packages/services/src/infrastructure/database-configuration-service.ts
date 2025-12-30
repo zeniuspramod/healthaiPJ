@@ -98,16 +98,19 @@ export class DatabaseConfigurationService {
         let client: Client | null = null
 
         try {
-            // Build connection string
-            const connectionString = DatabaseEncryptionService.buildConnectionString({
-                ...config,
-                connectionTimeout: this.CONNECTION_TIMEOUT,
-            })
+            // CRITICAL FIX: For localhost, we must set ssl=false in the config BEFORE building the connection string
+            // Otherwise, buildConnectionString will add "sslmode=require" to the URL, which overrides Client ssl options
+            const isLocalhost = config.host === 'localhost' || config.host === '127.0.0.1'
+            const connectionConfig = isLocalhost ? { ...config, ssl: false } : config
 
-            // Create client with timeout
+            // Build connection string
+            const connectionString = DatabaseEncryptionService.buildConnectionString(connectionConfig)
+
+            // Create client with timeout and SSL configuration
             client = new Client({
                 connectionString,
                 connectionTimeoutMillis: this.CONNECTION_TIMEOUT,
+                ssl: isLocalhost ? false : { rejectUnauthorized: false }
             })
 
             // Attempt connection
@@ -285,10 +288,17 @@ export class DatabaseConfigurationService {
         const warnings: string[] = []
 
         try {
-            const connectionString = DatabaseEncryptionService.buildConnectionString(config)
+            // CRITICAL FIX: For localhost, we must set ssl=false in the config BEFORE building the connection string
+            // Otherwise, buildConnectionString will add "sslmode=require" to the URL, which overrides Client ssl options
+            const isLocalhost = config.host === 'localhost' || config.host === '127.0.0.1'
+            const connectionConfig = isLocalhost ? { ...config, ssl: false } : config
+
+            const connectionString = DatabaseEncryptionService.buildConnectionString(connectionConfig)
+
             client = new Client({
                 connectionString,
                 connectionTimeoutMillis: this.HEALTH_CHECK_TIMEOUT,
+                ssl: isLocalhost ? false : { rejectUnauthorized: false }
             })
 
             await client.connect()
@@ -311,16 +321,23 @@ export class DatabaseConfigurationService {
             const activeConnections = parseInt(connResult.rows[0]?.active_connections || '0')
             const maxConnections = parseInt(connResult.rows[0]?.max_connections || '100')
 
-            // Get query performance stats
-            const perfResult = await client.query(`
-        SELECT 
-          COALESCE(AVG(mean_exec_time), 0) as avg_time,
-          COUNT(*) FILTER (WHERE mean_exec_time > 1000) as slow_queries
-        FROM pg_stat_statements
-        WHERE dbid = (SELECT oid FROM pg_database WHERE datname = current_database())
-      `)
-            const avgQueryTimeMs = Math.round(parseFloat(perfResult.rows[0]?.avg_time || '0') * 100) / 100
-            const slowQueries = parseInt(perfResult.rows[0]?.slow_queries || '0')
+            // Get query performance stats (optional - requires pg_stat_statements extension)
+            let avgQueryTimeMs = 0
+            let slowQueries = 0
+            try {
+                const perfResult = await client.query(`
+          SELECT 
+            COALESCE(AVG(mean_exec_time), 0) as avg_time,
+            COUNT(*) FILTER (WHERE mean_exec_time > 1000) as slow_queries
+          FROM pg_stat_statements
+          WHERE dbid = (SELECT oid FROM pg_database WHERE datname = current_database())
+        `)
+                avgQueryTimeMs = Math.round(parseFloat(perfResult.rows[0]?.avg_time || '0') * 100) / 100
+                slowQueries = parseInt(perfResult.rows[0]?.slow_queries || '0')
+            } catch (perfError) {
+                // pg_stat_statements extension not installed - skip performance metrics
+                console.log('[DatabaseConfigurationService] pg_stat_statements extension not available, skipping performance metrics')
+            }
 
             await client.end()
             client = null

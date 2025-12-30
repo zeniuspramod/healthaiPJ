@@ -1,22 +1,47 @@
 import { prisma } from '@/lib/db'
+import { LicenseValidationService } from '@healthai/services'
+
+export interface PlanPricingInput {
+    countryCode: string | null // null for global
+    currency: string
+    price: number
+}
+
+export interface PlanLicenseInput {
+    licenseTypeId: string
+    quantity: number
+}
 
 export interface CreateSubscriptionPlanData {
     name: string
     description?: string
     planType: 'free' | 'basic' | 'professional' | 'enterprise'
-    price: number
-    currency?: string
     billingCycle: 'monthly' | 'quarterly' | 'annual'
-    licenseTypeIds: string[] // Licenses to include in this plan
+
+    // New Pricing Structure
+    pricing?: PlanPricingInput[]
+
+    // New License Structure
+    licenses?: PlanLicenseInput[]
+
+    // Legacy/Fallback (Optional)
+    price?: number
+    currency?: string
+    licenseTypeIds?: string[] // Backwards compatibility
 }
 
 export interface UpdateSubscriptionPlanData {
     name?: string
     description?: string
     planType?: 'free' | 'basic' | 'professional' | 'enterprise'
+    billingCycle?: 'monthly' | 'quarterly' | 'annual'
+
+    pricing?: PlanPricingInput[]
+    licenses?: PlanLicenseInput[]
+
+    // Legacy
     price?: number
     currency?: string
-    billingCycle?: 'monthly' | 'quarterly' | 'annual'
     licenseTypeIds?: string[]
 }
 
@@ -39,8 +64,29 @@ export class SubscriptionPlanService {
             throw new Error('Plan name is required')
         }
 
-        if (data.price < 0) {
-            throw new Error('Price cannot be negative')
+        // Normalize Pricing
+        let pricingData: PlanPricingInput[] = data.pricing || [];
+        if (pricingData.length === 0 && data.price !== undefined) {
+            // Fallback: Create global pricing from legacy fields
+            pricingData.push({
+                countryCode: null,
+                currency: data.currency || 'USD',
+                price: data.price
+            });
+        }
+
+        if (pricingData.length === 0) {
+            throw new Error('At least one pricing configuration is required');
+        }
+
+        // Normalize Licenses
+        let licenseData: PlanLicenseInput[] = data.licenses || [];
+        if (licenseData.length === 0 && data.licenseTypeIds) {
+            // Fallback: Convert legacy IDs to Quantity 1
+            licenseData = data.licenseTypeIds.map(id => ({
+                licenseTypeId: id,
+                quantity: 1
+            }));
         }
 
         // Check if plan name already exists
@@ -53,46 +99,73 @@ export class SubscriptionPlanService {
         }
 
         // Validate license types exist
-        if (data.licenseTypeIds && data.licenseTypeIds.length > 0) {
+        if (licenseData.length > 0) {
+            const ids = licenseData.map(l => l.licenseTypeId);
             const licenseTypes = await prisma.licenseType.findMany({
                 where: {
-                    id: { in: data.licenseTypeIds },
+                    id: { in: ids },
                     isActive: true,
                 },
             })
 
-            if (licenseTypes.length !== data.licenseTypeIds.length) {
-                throw new Error('One or more license types not found or inactive')
+            if (licenseTypes.length !== new Set(ids).size) {
+                // Note: logic slightly strict, ensures all passed IDs exist. 
+                // If duplicates in input, Set size handles it.
+                // We should match found count with unique requested IDs.
+                const foundIds = new Set(licenseTypes.map(l => l.id));
+                const missing = ids.filter(id => !foundIds.has(id));
+                if (missing.length > 0) {
+                    throw new Error(`License types not found or inactive: ${missing.join(', ')}`);
+                }
             }
         }
 
         // Create the subscription plan
+        // We still populate legacy price/currency for now if available, or take first global pricing
+        const defaultPricing = pricingData.find(p => p.countryCode === null) || pricingData[0];
+
         const plan = await prisma.subscriptionPlan.create({
             data: {
                 name: data.name,
                 description: data.description,
                 planType: data.planType,
-                price: data.price,
-                currency: data.currency || 'USD',
                 billingCycle: data.billingCycle,
+                // Legacy fields population for safety
+                price: defaultPricing.price,
+                currency: defaultPricing.currency,
+
+                pricing: {
+                    create: pricingData.map(p => ({
+                        countryCode: p.countryCode,
+                        currency: p.currency,
+                        price: p.price
+                    }))
+                },
+
+                licenseTypes: {
+                    create: licenseData.map(l => ({
+                        licenseTypeId: l.licenseTypeId,
+                        quantity: l.quantity
+                    }))
+                }
             },
+            include: {
+                pricing: true,
+                licenseTypes: {
+                    include: {
+                        licenseType: true
+                    }
+                }
+            }
         })
 
-        // Create license associations
-        if (data.licenseTypeIds && data.licenseTypeIds.length > 0) {
-            await prisma.subscriptionPlanLicense.createMany({
-                data: data.licenseTypeIds.map((licenseTypeId) => ({
-                    planId: plan.id,
-                    licenseTypeId,
-                    quantity: 1, // Default quantity
-                })),
-            })
-        }
-
-        // Return plan with license types
-        return await this.getById(plan.id)
+        return plan
     }
 
+    /**
+     * Get all subscription plans with optional filtering
+     * Requirements: 4.2, 7.1, 9.1
+     */
     /**
      * Get all subscription plans with optional filtering
      * Requirements: 4.2, 7.1, 9.1
@@ -131,6 +204,7 @@ export class SubscriptionPlanService {
         const plans = await prisma.subscriptionPlan.findMany({
             where,
             include: {
+                pricing: true,
                 licenseTypes: {
                     include: {
                         licenseType: true,
@@ -158,6 +232,7 @@ export class SubscriptionPlanService {
         const plan = await prisma.subscriptionPlan.findUnique({
             where: { id: planId },
             include: {
+                pricing: true,
                 licenseTypes: {
                     include: {
                         licenseType: true,
@@ -178,6 +253,10 @@ export class SubscriptionPlanService {
         return plan
     }
 
+    /**
+     * Update an existing subscription plan
+     * Requirements: 4.2, 9.1
+     */
     /**
      * Update an existing subscription plan
      * Requirements: 4.2, 9.1
@@ -203,57 +282,114 @@ export class SubscriptionPlanService {
             }
         }
 
-        // Validate price if provided
-        if (data.price !== undefined && data.price < 0) {
-            throw new Error('Price cannot be negative')
+        // Normalize Pricing
+        // If data.pricing is provided, we replace all pricing.
+        // If data.price is provided but not pricing, we update Global pricing.
+
+        let newPricing = data.pricing;
+        if (!newPricing && data.price !== undefined) {
+            // Backward compat: Treat as update to Global Pricing
+            newPricing = [{
+                countryCode: null,
+                currency: data.currency || existingPlan.currency || 'USD',
+                price: data.price
+            }];
         }
 
-        // Validate license types if provided
-        if (data.licenseTypeIds && data.licenseTypeIds.length > 0) {
+        // Normalize Licenses
+        // If data.licenses provided, replace. 
+        // If data.licenseTypeIds provided, replace with quantity 1.
+        let newLicenses = data.licenses;
+        if (!newLicenses && data.licenseTypeIds) {
+            newLicenses = data.licenseTypeIds.map(id => ({
+                licenseTypeId: id,
+                quantity: 1
+            }));
+        }
+
+        // Validate license types
+        if (newLicenses && newLicenses.length > 0) {
+            const ids = newLicenses.map(l => l.licenseTypeId);
             const licenseTypes = await prisma.licenseType.findMany({
                 where: {
-                    id: { in: data.licenseTypeIds },
+                    id: { in: ids },
                     isActive: true,
                 },
             })
 
-            if (licenseTypes.length !== data.licenseTypeIds.length) {
-                throw new Error('One or more license types not found or inactive')
+            if (licenseTypes.length !== new Set(ids).size) {
+                const foundIds = new Set(licenseTypes.map(l => l.id));
+                const missing = ids.filter(id => !foundIds.has(id));
+                if (missing.length > 0) {
+                    throw new Error(`License types not found or inactive: ${missing.join(', ')}`);
+                }
             }
         }
 
-        // Extract license type IDs for separate handling
-        const { licenseTypeIds, ...planData } = data
+        // Extract specialized fields
+        const { licenseTypeIds, pricing, licenses, ...planData } = data
 
-        // Update the plan
-        const updatedPlan = await prisma.subscriptionPlan.update({
-            where: { id: planId },
-            data: planData,
-        })
-
-        // Update license associations if provided
-        if (licenseTypeIds !== undefined) {
-            // Remove existing license associations
-            await prisma.subscriptionPlanLicense.deleteMany({
-                where: { planId },
+        // Update basic fields
+        if (Object.keys(planData).length > 0) {
+            await prisma.subscriptionPlan.update({
+                where: { id: planId },
+                data: planData,
             })
-
-            // Add new license associations
-            if (licenseTypeIds.length > 0) {
-                await prisma.subscriptionPlanLicense.createMany({
-                    data: licenseTypeIds.map((licenseTypeId) => ({
-                        planId,
-                        licenseTypeId,
-                        quantity: 1,
-                    })),
-                })
-            }
-
-            // Propagate license changes to all active subscriptions using this plan
-            await this.syncLicensesToSubscriptions(planId, licenseTypeIds)
         }
 
-        // Return updated plan with license types
+        // Update Pricing (Replace All strategy for simplicity, or upsert?)
+        // Replace strategy: Delete all for this plan, insert new.
+        if (newPricing) {
+            // Transactional update recommended
+            await prisma.$transaction(async (tx) => {
+                await tx.subscriptionPlanPricing.deleteMany({ where: { planId } });
+                await tx.subscriptionPlanPricing.createMany({
+                    data: newPricing!.map(p => ({
+                        planId,
+                        countryCode: p.countryCode,
+                        currency: p.currency,
+                        price: p.price
+                    }))
+                });
+
+                // Update legacy fields if global pricing is present
+                const global = newPricing!.find(p => p.countryCode === null);
+                if (global) {
+                    await tx.subscriptionPlan.update({
+                        where: { id: planId },
+                        data: { price: global.price, currency: global.currency }
+                    });
+                }
+            });
+        }
+
+        // Update Licenses
+        if (newLicenses) {
+            await prisma.$transaction(async (tx) => {
+                // Remove existing
+                await tx.subscriptionPlanLicense.deleteMany({ where: { planId } });
+
+                // Add new
+                if (newLicenses!.length > 0) {
+                    await tx.subscriptionPlanLicense.createMany({
+                        data: newLicenses!.map(l => ({
+                            planId,
+                            licenseTypeId: l.licenseTypeId,
+                            quantity: l.quantity
+                        }))
+                    });
+                }
+            });
+
+            // Propagate license changes
+            // Note: This only adds/removes licenses. It doesn't update quantity if we don't implement that logic in sync.
+            // But existing syncLicensesToSubscriptions logic handles list of IDs.
+            // We need to update syncLicensesToSubscriptions to handle Quantities too?
+            // Currently it just takes IDs.
+            // We should improve it.
+            await this.syncLicensesToSubscriptions(planId, newLicenses.map(l => ({ id: l.licenseTypeId, quantity: l.quantity })));
+        }
+
         return await this.getById(planId)
     }
 
@@ -261,7 +397,11 @@ export class SubscriptionPlanService {
      * Sync plan licenses to all active subscriptions using this plan
      * This ensures that when a plan's licenses are updated, all tenants using that plan get the updated licenses
      */
-    static async syncLicensesToSubscriptions(planId: string, licenseTypeIds: string[]) {
+    /**
+     * Sync plan licenses to all active subscriptions using this plan
+     * This ensures that when a plan's licenses are updated, all tenants using that plan get the updated licenses
+     */
+    static async syncLicensesToSubscriptions(planId: string, licenses: { id: string, quantity: number }[]) {
         // Find all active subscriptions using this plan
         const subscriptions = await prisma.subscription.findMany({
             where: {
@@ -286,12 +426,12 @@ export class SubscriptionPlanService {
             })
 
             // Create new subscription licenses based on the plan
-            if (licenseTypeIds.length > 0) {
+            if (licenses.length > 0) {
                 await prisma.subscriptionLicense.createMany({
-                    data: licenseTypeIds.map((licenseTypeId) => ({
+                    data: licenses.map((l) => ({
                         subscriptionId: subscription.id,
-                        licenseTypeId,
-                        quantity: 1,
+                        licenseTypeId: l.id,
+                        quantity: l.quantity,
                         isActive: true,
                         activatedAt: new Date(),
                     })),
@@ -360,8 +500,8 @@ export class SubscriptionPlanService {
                 planType: plan.planType,
                 status: 'active',
                 billingCycle: plan.billingCycle,
-                price: plan.price,
-                currency: plan.currency,
+                price: plan.price ?? 0,
+                currency: plan.currency ?? 'USD',
                 startDate,
                 endDate,
                 autoRenew: data.autoRenew !== undefined ? data.autoRenew : true,
@@ -390,12 +530,23 @@ export class SubscriptionPlanService {
             }
         }
 
+
+
+        // ... existing imports
+
         // Update tenant status to active if it was trial
         if (tenant.status === 'trial') {
             await prisma.tenant.update({
                 where: { id: data.tenantId },
                 data: { status: 'active' },
             })
+        }
+
+        // Force refresh license cache
+        try {
+            await LicenseValidationService.forceRefreshLicenses(data.tenantId)
+        } catch (error) {
+            console.error(`Failed to refresh license cache for tenant ${data.tenantId}:`, error)
         }
 
         return {
@@ -412,6 +563,8 @@ export class SubscriptionPlanService {
     static async delete(planId: string) {
         // Check if plan exists
         const plan = await prisma.subscriptionPlan.findUnique({
+            // ... existing code
+
             where: { id: planId },
             include: {
                 subscriptions: {

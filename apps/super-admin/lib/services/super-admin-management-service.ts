@@ -1,5 +1,5 @@
 import { PasswordManagementService } from './password-management-service'
-import { AuditService } from '@healthai/services'
+import { AuditService, sendSuperAdminWelcomeEmail } from '@healthai/services'
 import { prisma as defaultPrisma } from '@/lib/db'
 
 /**
@@ -173,6 +173,21 @@ export class SuperAdminManagementService {
             phone: newAdmin.phone,
             isActive: newAdmin.isActive
           }
+        }
+      )
+
+      // Send welcome email
+      const loginUrl = process.env.NEXT_PUBLIC_APP_URL || process.env.NEXTAUTH_URL || 'http://localhost:3000'
+      const loginLink = `${loginUrl}/login`
+
+      await sendSuperAdminWelcomeEmail(
+        {
+          firstName: newAdmin.firstName,
+          email: newAdmin.email
+        },
+        {
+          password: password,
+          loginUrl: loginLink
         }
       )
 

@@ -4,6 +4,8 @@ import useSWR from "swr";
 import { fetcher } from "@/lib/utils";
 
 export interface TenantConfig {
+    // Tenant Info
+    tenantName: string;
     // Localization (Flattened)
     currency: string;
     dateFormat: string;
@@ -18,6 +20,7 @@ export interface TenantConfig {
 
 // Raw response from API
 interface HydratedApiResponse {
+    tenantName: string;
     localization: {
         currency: string;
         dateFormat: string;
@@ -42,6 +45,7 @@ export function useTenantConfig() {
 
     // Flatten the response for backward compatibility
     const data: TenantConfig | undefined = rawData ? {
+        tenantName: rawData.tenantName,
         ...rawData.localization,
         modules: rawData.modules,
         flags: rawData.flags,

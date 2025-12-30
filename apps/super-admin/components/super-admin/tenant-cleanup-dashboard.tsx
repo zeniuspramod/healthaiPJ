@@ -138,6 +138,7 @@ export function TenantCleanupDashboard({
   const [stateFilter, setStateFilter] = useState<string>('all')
   const [priorityFilter, setPriorityFilter] = useState<string>('all')
   const [isRefreshing, setIsRefreshing] = useState(false)
+  const [processingTenantId, setProcessingTenantId] = useState<string | null>(null)
   const [bulkOperationInProgress, setBulkOperationInProgress] = useState(false)
   const [operationProgress, setOperationProgress] = useState<{
     current: number
@@ -166,6 +167,7 @@ export function TenantCleanupDashboard({
       duration?: number
     }>
   } | null>(null)
+
 
   const { toast } = useToast()
 
@@ -252,6 +254,24 @@ export function TenantCleanupDashboard({
     } finally {
       setIsRefreshing(false)
     }
+  }
+
+  // ============================================
+  // Helper Functions
+  // ============================================
+
+  const calculatePriority = (issues: any[], lastChecked: Date): 'low' | 'medium' | 'high' | 'critical' => {
+    const criticalIssues = issues.filter(i => i.severity === 'critical')
+    const errorIssues = issues.filter(i => i.severity === 'error')
+
+    if (criticalIssues.length > 0) return 'critical'
+    if (errorIssues.length > 0) return 'high'
+
+    const hoursSinceCheck = (lastChecked ? (Date.now() - lastChecked.getTime()) / (1000 * 60 * 60) : 0)
+    if (hoursSinceCheck > 24) return 'high'
+    if (hoursSinceCheck > 4) return 'medium'
+
+    return 'low'
   }
 
   // ============================================
@@ -429,6 +449,7 @@ export function TenantCleanupDashboard({
   // ============================================
 
   const handleIndividualOperation = async (tenantId: string, operationType: CleanupOperation['type']) => {
+    setProcessingTenantId(tenantId)
     try {
       const operation: CleanupOperation = {
         type: operationType,
@@ -442,7 +463,10 @@ export function TenantCleanupDashboard({
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ operation })
+        body: JSON.stringify({
+          type: operation.type,
+          requiresConfirmation: operation.requiresConfirmation
+        })
       })
 
       if (!response.ok) {
@@ -463,26 +487,11 @@ export function TenantCleanupDashboard({
         description: `Failed to complete ${operationType} operation`,
         variant: "destructive"
       })
+    } finally {
+      setProcessingTenantId(null)
     }
   }
 
-  // ============================================
-  // Helper Functions
-  // ============================================
-
-  const calculatePriority = (issues: any[], lastChecked: Date): 'low' | 'medium' | 'high' | 'critical' => {
-    const criticalIssues = issues.filter(i => i.severity === 'critical')
-    const errorIssues = issues.filter(i => i.severity === 'error')
-
-    if (criticalIssues.length > 0) return 'critical'
-    if (errorIssues.length > 0) return 'high'
-
-    const hoursSinceCheck = (Date.now() - lastChecked.getTime()) / (1000 * 60 * 60)
-    if (hoursSinceCheck > 24) return 'high'
-    if (hoursSinceCheck > 4) return 'medium'
-
-    return 'low'
-  }
 
   const getStateBadge = (state: string) => {
     const variants: Record<string, { className: string; icon: any }> = {
@@ -521,6 +530,7 @@ export function TenantCleanupDashboard({
 
   const getRecommendedActionButton = (tenant: TenantWithCleanupStatus) => {
     const { recommendedAction } = tenant.cleanupStatus
+    const isProcessing = processingTenantId === tenant.id
 
     const actionConfig: Record<string, { label: string; variant: any; icon: any }> = {
       recover: { label: 'Recover', variant: 'default', icon: RefreshCw },
@@ -540,10 +550,11 @@ export function TenantCleanupDashboard({
               variant={config.variant}
               size="sm"
               onClick={() => handleIndividualOperation(tenant.id, recommendedAction as CleanupOperation['type'])}
-              disabled={recommendedAction === 'none'}
+              disabled={recommendedAction === 'none' || isProcessing}
             >
-              <Icon className="h-4 w-4 mr-1" />
-              {config.label}
+              <RefreshCw className={`h-4 w-4 mr-1 ${isProcessing ? 'animate-spin' : 'hidden'}`} />
+              <Icon className={`h-4 w-4 mr-1 ${isProcessing ? 'hidden' : ''}`} />
+              {isProcessing ? 'Processing...' : config.label}
             </Button>
           </TooltipTrigger>
           <TooltipContent>

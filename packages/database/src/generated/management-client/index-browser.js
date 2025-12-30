@@ -275,6 +275,16 @@ exports.Prisma.SubscriptionPlanScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.SubscriptionPlanPricingScalarFieldEnum = {
+  id: 'id',
+  planId: 'planId',
+  countryCode: 'countryCode',
+  currency: 'currency',
+  price: 'price',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SubscriptionScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -526,6 +536,24 @@ exports.Prisma.EmailProviderConfigScalarFieldEnum = {
   lastTestResult: 'lastTestResult'
 };
 
+exports.Prisma.PlatformIntegrationScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  provider: 'provider',
+  category: 'category',
+  status: 'status',
+  isPrimary: 'isPrimary',
+  priority: 'priority',
+  config: 'config',
+  metadata: 'metadata',
+  healthStatus: 'healthStatus',
+  lastHealthCheck: 'lastHealthCheck',
+  usageStats: 'usageStats',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  createdBy: 'createdBy'
+};
+
 exports.Prisma.MessagingProviderConfigScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -645,6 +673,7 @@ exports.Prisma.ModelName = {
   SuperAdmin: 'SuperAdmin',
   Tenant: 'Tenant',
   SubscriptionPlan: 'SubscriptionPlan',
+  SubscriptionPlanPricing: 'SubscriptionPlanPricing',
   Subscription: 'Subscription',
   LicenseType: 'LicenseType',
   SubscriptionPlanLicense: 'SubscriptionPlanLicense',
@@ -664,6 +693,7 @@ exports.Prisma.ModelName = {
   DatabaseConfigHistory: 'DatabaseConfigHistory',
   TenantAdminTemporaryPassword: 'TenantAdminTemporaryPassword',
   EmailProviderConfig: 'EmailProviderConfig',
+  PlatformIntegration: 'PlatformIntegration',
   MessagingProviderConfig: 'MessagingProviderConfig',
   BillingProfile: 'BillingProfile',
   PlatformInvoice: 'PlatformInvoice',

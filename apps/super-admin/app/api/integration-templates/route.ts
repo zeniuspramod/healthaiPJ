@@ -30,8 +30,8 @@ export async function GET(request: NextRequest) {
 
     const result = await IntegrationTemplateService.listTemplates(filters)
 
-    return NextResponse.json({ 
-      templates: result.templates, 
+    return NextResponse.json({
+      templates: result.templates,
       total: result.pagination.total,
       pagination: result.pagination
     })
@@ -97,7 +97,7 @@ export async function POST(request: NextRequest) {
         provider: body.provider,
         category: body.category,
         description: body.description,
-        configSchema: body.configSchema,
+        configSchema: body.configFields, // Use configFields from request body
         isPopular: body.isPopular,
         documentation: body.documentation,
       },
@@ -107,7 +107,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(template, { status: 201 })
   } catch (error) {
     console.error('Error creating integration template:', error)
-    
+
     if (error instanceof Error && error.message.includes('already exists')) {
       return NextResponse.json(
         {

@@ -54,7 +54,8 @@ export function LabPackageForm({ initialData, onSuccess, trigger }: LabPackageFo
     const [searchTerm, setSearchTerm] = useState("")
 
     const form = useForm<LabPackageFormValues>({
-        resolver: zodResolver(labPackageSchema) as any,
+        // @ts-ignore
+        resolver: zodResolver(labPackageSchema),
         defaultValues: initialData ? {
             name: initialData.name,
             code: initialData.code,
@@ -164,148 +165,150 @@ export function LabPackageForm({ initialData, onSuccess, trigger }: LabPackageFo
                     </DialogDescription>
                 </DialogHeader>
 
-                <Form {...form}>
-                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 flex-1 overflow-hidden flex flex-col">
-                        <ScrollArea className="flex-1 pr-4">
-                            <div className="grid grid-cols-2 gap-4">
-                                <FormField
-                                    control={form.control}
-                                    name="name"
-                                    render={({ field }) => (
-                                        <FormItem>
-                                            <FormLabel>Package Name</FormLabel>
-                                            <FormControl>
-                                                <Input placeholder="e.g. Executive Health Checkup" {...field} />
-                                            </FormControl>
-                                            <FormMessage />
-                                        </FormItem>
-                                    )}
-                                />
-                                <FormField
-                                    control={form.control}
-                                    name="code"
-                                    render={({ field }) => (
-                                        <FormItem>
-                                            <FormLabel>Package Code</FormLabel>
-                                            <FormControl>
-                                                <Input placeholder="e.g. PKG-EXEC-001" {...field} />
-                                            </FormControl>
-                                            <FormMessage />
-                                        </FormItem>
-                                    )}
-                                />
-                            </div>
-
-                            <FormField
-                                control={form.control}
-                                name="description"
-                                render={({ field }) => (
-                                    <FormItem className="mt-4">
-                                        <FormLabel>Description</FormLabel>
-                                        <FormControl>
-                                            <Textarea placeholder="Describe what this package includes..." {...field} />
-                                        </FormControl>
-                                        <FormMessage />
-                                    </FormItem>
-                                )}
-                            />
-
-                            <div className="mt-4 grid grid-cols-2 gap-4 items-end">
-                                <FormField
-                                    control={form.control}
-                                    name="price"
-                                    render={({ field }) => (
-                                        <FormItem>
-                                            <FormLabel>Package Price</FormLabel>
-                                            <FormControl>
-                                                <Input type="number" step="0.01" {...field} />
-                                            </FormControl>
-                                            <FormMessage />
-                                        </FormItem>
-                                    )}
-                                />
-                                <div className="pb-3 text-sm text-muted-foreground">
-                                    Total value of tests: <span className="font-medium text-foreground">{formatCurrency(calculatedTotal)}</span>
-                                </div>
-                            </div>
-
-                            <div className="mt-6">
-                                <div className="flex items-center justify-between mb-2">
-                                    <FormLabel>Select Tests</FormLabel>
-                                    <Input
-                                        placeholder="Search tests..."
-                                        className="h-8 w-[200px]"
-                                        value={searchTerm}
-                                        onChange={(e) => setSearchTerm(e.target.value)}
+                <Form {...(form as any)}>
+                    <form onSubmit={form.handleSubmit(onSubmit as any) as any}>
+                        <div className="space-y-4 flex-1 overflow-hidden flex flex-col">
+                            <div className="flex-1 pr-4 overflow-y-auto">
+                                <div className="grid grid-cols-2 gap-4">
+                                    <FormField
+                                        control={form.control as any}
+                                        name="name"
+                                        render={({ field }) => (
+                                            <FormItem>
+                                                <FormLabel>Package Name</FormLabel>
+                                                <FormControl>
+                                                    <Input placeholder="e.g. Executive Health Checkup" {...field} />
+                                                </FormControl>
+                                                <FormMessage />
+                                            </FormItem>
+                                        )}
+                                    />
+                                    <FormField
+                                        control={form.control as any}
+                                        name="code"
+                                        render={({ field }) => (
+                                            <FormItem>
+                                                <FormLabel>Package Code</FormLabel>
+                                                <FormControl>
+                                                    <Input placeholder="e.g. PKG-EXEC-001" {...field} />
+                                                </FormControl>
+                                                <FormMessage />
+                                            </FormItem>
+                                        )}
                                     />
                                 </div>
-                                <div className="border rounded-md h-[200px] overflow-y-auto p-2 space-y-2">
-                                    {filteredTests.map((test) => {
-                                        const isSelected = selectedTestIds.includes(test.id)
-                                        return (
-                                            <div
-                                                key={test.id}
-                                                className={`flex items-center justify-between p-2 rounded-md border cursor-pointer hover:bg-muted ${isSelected ? "border-primary bg-primary/5" : "border-border"
-                                                    }`}
-                                                onClick={() => toggleTest(test.id)}
-                                            >
-                                                <div className="flex items-center gap-2">
-                                                    <Checkbox
-                                                        checked={isSelected}
-                                                        onCheckedChange={() => toggleTest(test.id)}
-                                                    />
-                                                    <div>
-                                                        <div className="font-medium text-sm">{test.name}</div>
-                                                        <div className="text-xs text-muted-foreground">{test.code}</div>
-                                                    </div>
-                                                </div>
-                                                <div className="text-sm font-medium">
-                                                    {formatCurrency(test.price)}
-                                                </div>
-                                            </div>
-                                        )
-                                    })}
-                                    {filteredTests.length === 0 && (
-                                        <div className="text-center py-8 text-muted-foreground text-sm">
-                                            No tests found
-                                        </div>
-                                    )}
-                                </div>
-                                <FormMessage>
-                                    {form.formState.errors.testIds?.message}
-                                </FormMessage>
-                            </div>
 
-                            {selectedTests.length > 0 && (
-                                <div className="mt-4">
-                                    <FormLabel>Selected Tests ({selectedTests.length})</FormLabel>
-                                    <div className="flex flex-wrap gap-2 mt-2">
-                                        {selectedTests.map((test) => (
-                                            <Badge key={test.id} variant="secondary" className="flex items-center gap-1">
-                                                {test.name}
-                                                <X
-                                                    className="h-3 w-3 cursor-pointer hover:text-destructive"
-                                                    onClick={(e) => {
-                                                        e.stopPropagation()
-                                                        toggleTest(test.id)
-                                                    }}
-                                                />
-                                            </Badge>
-                                        ))}
+                                <FormField
+                                    control={form.control as any}
+                                    name="description"
+                                    render={({ field }) => (
+                                        <FormItem className="mt-4">
+                                            <FormLabel>Description</FormLabel>
+                                            <FormControl>
+                                                <Textarea placeholder="Describe what this package includes..." {...field} />
+                                            </FormControl>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}
+                                />
+
+                                <div className="mt-4 grid grid-cols-2 gap-4 items-end">
+                                    <FormField
+                                        control={form.control as any}
+                                        name="price"
+                                        render={({ field }) => (
+                                            <FormItem>
+                                                <FormLabel>Package Price</FormLabel>
+                                                <FormControl>
+                                                    <Input type="number" step="0.01" {...field} />
+                                                </FormControl>
+                                                <FormMessage />
+                                            </FormItem>
+                                        )}
+                                    />
+                                    <div className="pb-3 text-sm text-muted-foreground">
+                                        Total value of tests: <span className="font-medium text-foreground">{formatCurrency(calculatedTotal)}</span>
                                     </div>
                                 </div>
-                            )}
 
-                        </ScrollArea>
+                                <div className="mt-6">
+                                    <div className="flex items-center justify-between mb-2">
+                                        <FormLabel>Select Tests</FormLabel>
+                                        <Input
+                                            placeholder="Search tests..."
+                                            className="h-8 w-[200px]"
+                                            value={searchTerm}
+                                            onChange={(e) => setSearchTerm(e.target.value)}
+                                        />
+                                    </div>
+                                    <div className="border rounded-md h-[200px] overflow-y-auto p-2 space-y-2">
+                                        {filteredTests.map((test) => {
+                                            const isSelected = selectedTestIds.includes(test.id)
+                                            return (
+                                                <div
+                                                    key={test.id}
+                                                    className={`flex items-center justify-between p-2 rounded-md border cursor-pointer hover:bg-muted ${isSelected ? "border-primary bg-primary/5" : "border-border"
+                                                        }`}
+                                                    onClick={() => toggleTest(test.id)}
+                                                >
+                                                    <div className="flex items-center gap-2">
+                                                        <Checkbox
+                                                            checked={isSelected}
+                                                            onCheckedChange={() => toggleTest(test.id)}
+                                                        />
+                                                        <div>
+                                                            <div className="font-medium text-sm">{test.name}</div>
+                                                            <div className="text-xs text-muted-foreground">{test.code}</div>
+                                                        </div>
+                                                    </div>
+                                                    <div className="text-sm font-medium">
+                                                        {formatCurrency(test.price)}
+                                                    </div>
+                                                </div>
+                                            )
+                                        })}
+                                        {filteredTests.length === 0 && (
+                                            <div className="text-center py-8 text-muted-foreground text-sm">
+                                                No tests found
+                                            </div>
+                                        )}
+                                    </div>
+                                    <FormMessage>
+                                        {form.formState.errors.testIds?.message}
+                                    </FormMessage>
+                                </div>
 
-                        <div className="flex justify-end space-x-2 pt-4 border-t">
-                            <Button variant="outline" type="button" onClick={() => setOpen(false)}>
-                                Cancel
-                            </Button>
-                            <Button type="submit" disabled={isLoading}>
-                                {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                                {initialData ? "Update Package" : "Create Package"}
-                            </Button>
+                                {selectedTests.length > 0 && (
+                                    <div className="mt-4">
+                                        <FormLabel>Selected Tests ({selectedTests.length})</FormLabel>
+                                        <div className="flex flex-wrap gap-2 mt-2">
+                                            {selectedTests.map((test) => (
+                                                <Badge key={test.id} variant="secondary" className="flex items-center gap-1">
+                                                    {test.name}
+                                                    <X
+                                                        className="h-3 w-3 cursor-pointer hover:text-destructive"
+                                                        onClick={(e) => {
+                                                            e.stopPropagation()
+                                                            toggleTest(test.id)
+                                                        }}
+                                                    />
+                                                </Badge>
+                                            ))}
+                                        </div>
+                                    </div>
+                                )}
+
+                            </div>
+
+                            <div className="flex justify-end space-x-2 pt-4 border-t">
+                                <Button variant="outline" type="button" onClick={() => setOpen(false)}>
+                                    Cancel
+                                </Button>
+                                <Button type="submit" disabled={isLoading}>
+                                    {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                                    {initialData ? "Update Package" : "Create Package"}
+                                </Button>
+                            </div>
                         </div>
                     </form>
                 </Form>

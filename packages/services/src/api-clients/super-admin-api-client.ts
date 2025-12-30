@@ -131,8 +131,12 @@ export class SuperAdminApiClient {
 
     /**
      * Get integrations for a tenant
+     * @deprecated This method is deprecated. Integration assignments are now fetched directly from the database.
+     * Use IntegrationConfigurationService.getAvailableIntegrations() instead.
+     * This method is kept for backward compatibility but will be removed in a future version.
      */
     async getIntegrations(tenantId: string): Promise<TenantIntegration[]> {
+        console.warn('[DEPRECATED] SuperAdminApiClient.getIntegrations() is deprecated. Use IntegrationConfigurationService.getAvailableIntegrations() instead.')
         const cacheKey = `integrations:${tenantId}`
 
         // Check cache first

@@ -39,10 +39,12 @@ const fastTrackSchema = z.object({
     gender: z.string().min(1, "Gender is required"),
     referringDoctorName: z.string().optional(),
     referringDoctorPhone: z.string().optional(),
+    abhaId: z.string().optional(),
+    abhaAddress: z.string().optional(),
 });
 
 interface FastTrackRegistrationFormProps {
-    onSuccess?: (patientId: string) => void;
+    onSuccess?: (patientId: string, patientData?: any) => void;
 }
 
 export function FastTrackRegistrationForm({ onSuccess }: FastTrackRegistrationFormProps) {
@@ -50,15 +52,43 @@ export function FastTrackRegistrationForm({ onSuccess }: FastTrackRegistrationFo
     const [isLoading, setIsLoading] = useState(false);
     const router = useRouter();
 
+    const [existingPatient, setExistingPatient] = useState<any>(null);
+
     const form = useForm<z.infer<typeof fastTrackSchema>>({
+        // @ts-ignore
         resolver: zodResolver(fastTrackSchema),
         defaultValues: {
             firstName: "",
             lastName: "",
             phone: "",
             gender: "",
+            abhaId: "",
+            abhaAddress: "",
         },
     });
+
+    const checkExistingPatient = async (phone: string) => {
+        if (phone.length < 10) return;
+        try {
+            const res = await fetch(`/api/patients?search=${phone}`);
+            if (res.ok) {
+                const data = await res.json();
+                if (data.patients && data.patients.length > 0) {
+                    setExistingPatient(data.patients[0]);
+                } else {
+                    setExistingPatient(null);
+                }
+            }
+        } catch (e) { console.error(e) }
+    };
+
+    const confirmExisting = () => {
+        if (existingPatient && onSuccess) {
+            onSuccess(existingPatient.id, existingPatient);
+            setIsOpen(false);
+            form.reset();
+        }
+    };
 
     const onSubmit = async (values: z.infer<typeof fastTrackSchema>) => {
         setIsLoading(true);
@@ -110,7 +140,7 @@ export function FastTrackRegistrationForm({ onSuccess }: FastTrackRegistrationFo
             router.refresh();
 
             if (onSuccess) {
-                onSuccess(result.id);
+                onSuccess(result.id, result);
             }
         } catch (error) {
             console.error(error);
@@ -141,6 +171,15 @@ export function FastTrackRegistrationForm({ onSuccess }: FastTrackRegistrationFo
                 </DialogHeader>
 
                 <Form {...form}>
+                    {existingPatient && (
+                        <div className="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-md flex justify-between items-center">
+                            <div>
+                                <div className="font-semibold text-blue-900">Found: {existingPatient.firstName} {existingPatient.lastName}</div>
+                                <div className="text-xs text-blue-700">MRN: {existingPatient.mrn} | {existingPatient.gender}</div>
+                            </div>
+                            <Button size="sm" onClick={confirmExisting}>Use This Patient</Button>
+                        </div>
+                    )}
                     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
                         <div className="grid grid-cols-2 gap-4">
                             <FormField
@@ -179,7 +218,11 @@ export function FastTrackRegistrationForm({ onSuccess }: FastTrackRegistrationFo
                                     <FormItem>
                                         <FormLabel>Phone Number</FormLabel>
                                         <FormControl>
-                                            <Input placeholder="+1234567890" {...field} />
+                                            <Input
+                                                placeholder="+1234567890"
+                                                {...field}
+                                                onBlur={() => checkExistingPatient(field.value)}
+                                            />
                                         </FormControl>
                                         <FormMessage />
                                     </FormItem>
@@ -241,6 +284,36 @@ export function FastTrackRegistrationForm({ onSuccess }: FastTrackRegistrationFo
                                 </FormItem>
                             )}
                         />
+
+                        {/* ABHA Integration Fields */}
+                        <div className="grid grid-cols-2 gap-4 pt-2 border-t">
+                            <FormField
+                                control={form.control}
+                                name="abhaId"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>ABHA ID (Optional)</FormLabel>
+                                        <FormControl>
+                                            <Input placeholder="12-3456-7890-1234" {...field} />
+                                        </FormControl>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                            <FormField
+                                control={form.control}
+                                name="abhaAddress"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>ABHA Address</FormLabel>
+                                        <FormControl>
+                                            <Input placeholder="name@abdm" {...field} />
+                                        </FormControl>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                        </div>
 
                         <div className="border-t pt-4 mt-4">
                             <h4 className="text-sm font-medium mb-3">Referral Details (Optional)</h4>

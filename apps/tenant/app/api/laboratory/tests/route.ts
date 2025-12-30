@@ -36,6 +36,21 @@ export const GET = withLicense('laboratory', async (request: NextRequest) => {
             orderBy: [{ category: "asc" }, { name: "asc" }],
         })
 
+        // Apply Pricing Overrides if rateListId is provided
+        const rateListId = searchParams.get("rateListId")
+        if (rateListId) {
+            const { RateListService } = await import("@healthai/services")
+            const service = new RateListService(db, session.user.tenantId)
+            const priceMap = await service.getEffectivePrices(rateListId)
+
+            const overriddenTests = tests.map(test => ({
+                ...test,
+                price: priceMap.has(test.id) ? priceMap.get(test.id)! : test.price,
+                originalPrice: priceMap.has(test.id) ? test.price : undefined // Optional: show strikethrough logic?
+            }))
+            return NextResponse.json(overriddenTests)
+        }
+
         return NextResponse.json(tests)
     } catch (error) {
         console.error("Error fetching lab tests:", error)

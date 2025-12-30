@@ -31,12 +31,18 @@ export async function GET(request: Request) {
 
         console.log(`[Internal/Admins] Fetching admins for tenant: ${tenantId}`)
 
-        // 3. Fetch Admins
+        // 3. Fetch Admins using getTenantContext to support both shared and isolated databases
         try {
             // Log before DB call
-            console.log('[Internal/Admins] execute prisma.user.findMany...')
+            console.log('[Internal/Admins] Getting tenant context...')
 
-            const admins = await prisma.user.findMany({
+            // Import getTenantContext dynamically
+            const { getTenantContext } = await import('@healthai/database')
+            const { db } = await getTenantContext(tenantId)
+
+            console.log('[Internal/Admins] execute db.user.findMany...')
+
+            const admins = await db.user.findMany({
                 where: {
                     tenantId: tenantId,
                     role: 'admin',

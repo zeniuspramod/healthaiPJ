@@ -18,14 +18,28 @@ import {
   SelectValue,
   Checkbox,
   useToast,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
 } from "@healthai/ui"
-import { Loader2 } from "lucide-react"
+import { Loader2, Plus, Trash2, Globe } from "lucide-react"
 
 interface EditSubscriptionPlanDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
   onSuccess: () => void
   plan: any | null
+}
+
+interface PricingRow {
+  countryCode: string | null // null = Global
+  currency: string
+  price: number
+}
+
+interface LicenseQuantity {
+  [licenseTypeId: string]: number
 }
 
 export function EditSubscriptionPlanDialog({
@@ -36,89 +50,188 @@ export function EditSubscriptionPlanDialog({
 }: EditSubscriptionPlanDialogProps) {
   const { toast } = useToast()
   const [isSubmitting, setIsSubmitting] = useState(false)
+
+  // Data Sources
   const [licenseTypes, setLicenseTypes] = useState<any[]>([])
+  const [countries, setCountries] = useState<any[]>([])
+
+  // Selection State
   const [selectedLicenses, setSelectedLicenses] = useState<string[]>([])
+  const [licenseQuantities, setLicenseQuantities] = useState<LicenseQuantity>({})
+
+  // Loading State
   const [isLoadingLicenses, setIsLoadingLicenses] = useState(false)
+  const [isLoadingCountries, setIsLoadingCountries] = useState(false)
   const [licenseError, setLicenseError] = useState<string | null>(null)
+
+  // Form Data
   const [formData, setFormData] = useState({
     name: "",
     description: "",
     planType: "basic",
-    price: 0,
-    currency: "USD",
     billingCycle: "monthly",
   })
 
-  // Load plan data when dialog opens
+  // Pricing State
+  const [pricing, setPricing] = useState<PricingRow[]>([])
+
+  // Load Data
+  useEffect(() => {
+    if (open) {
+      loadLicenses();
+      loadCountries();
+    }
+  }, [open])
+
+  // Initialize Form from Plan
   useEffect(() => {
     if (open && plan) {
       setFormData({
         name: plan.name || "",
         description: plan.description || "",
         planType: plan.planType || "basic",
-        price: plan.price || 0,
-        currency: plan.currency || "USD",
         billingCycle: plan.billingCycle || "monthly",
-      })
+      });
 
-      // Set selected licenses
-      const licenseIds = plan.licenseTypes?.map((lt: any) => lt.id) || []
-      setSelectedLicenses(licenseIds)
-    }
-  }, [open, plan])
+      // Initialize Pricing
+      if (plan.pricing && plan.pricing.length > 0) {
+        setPricing(plan.pricing.map((p: any) => ({
+          countryCode: p.countryCode,
+          currency: p.currency,
+          price: p.price
+        })));
+      } else {
+        // Fallback to legacy
+        setPricing([{
+          countryCode: null,
+          currency: plan.currency || 'USD',
+          price: plan.price || 0
+        }]);
+      }
 
-  // Load license types
-  useEffect(() => {
-    if (open) {
-      setIsLoadingLicenses(true)
-      setLicenseError(null)
-      fetch("/api/licenses/catalog")
-        .then(res => res.json())
-        .then(data => {
-          if (data.error) {
-            throw new Error(data.error.message || "Failed to load license types")
+      // Initialize Licenses
+      const ids: string[] = [];
+      const qtys: LicenseQuantity = {};
+
+      if (plan.licenseTypes) {
+        plan.licenseTypes.forEach((pl: any) => {
+          ids.push(pl.id);
+          if (pl.quantity > 1) {
+            qtys[pl.id] = pl.quantity;
           }
-          setLicenseTypes(data.licenseTypes || [])
-        })
-        .catch(err => {
-          console.error("Failed to load license types:", err)
-          const errorMessage = err instanceof Error ? err.message : "Failed to load license types"
-          setLicenseError(errorMessage)
-          toast({
-            title: "Error",
-            description: errorMessage,
-            variant: "destructive",
-          })
-        })
-        .finally(() => {
-          setIsLoadingLicenses(false)
-        })
+        });
+      }
+      setSelectedLicenses(ids);
+      setLicenseQuantities(qtys);
     }
-  }, [open, toast])
+  }, [open, plan]);
 
-  const handleLicenseToggle = (licenseTypeId: string) => {
-    setSelectedLicenses(prev =>
-      prev.includes(licenseTypeId)
-        ? prev.filter(id => id !== licenseTypeId)
-        : [...prev, licenseTypeId]
-    )
+  const loadLicenses = () => {
+    setIsLoadingLicenses(true)
+    setLicenseError(null)
+    fetch("/api/licenses/catalog")
+      .then(res => res.json())
+      .then(data => {
+        if (data.error) throw new Error(data.error.message)
+        setLicenseTypes(data.licenseTypes || [])
+      })
+      .catch(err => {
+        console.error("Failed to load license types:", err)
+        setLicenseError(err.message)
+      })
+      .finally(() => setIsLoadingLicenses(false))
+  }
+
+  const loadCountries = () => {
+    setIsLoadingCountries(true)
+    fetch("/api/master/geography/countries")
+      .then(res => res.json())
+      .then(data => {
+        if (Array.isArray(data)) {
+          setCountries(data);
+        } else {
+          setCountries(data.countries || []);
+        }
+      })
+      .catch(err => console.error("Failed to load countries:", err))
+      .finally(() => setIsLoadingCountries(false))
+  }
+
+  const handleLicenseToggle = (licenseTypeId: string, hasQuantity: boolean) => {
+    setSelectedLicenses(prev => {
+      const isSelected = prev.includes(licenseTypeId);
+      if (isSelected) {
+        // Remove
+        const newQuantities = { ...licenseQuantities };
+        delete newQuantities[licenseTypeId];
+        setLicenseQuantities(newQuantities);
+        return prev.filter(id => id !== licenseTypeId);
+      } else {
+        // Add
+        if (hasQuantity) {
+          setLicenseQuantities(prevQ => ({ ...prevQ, [licenseTypeId]: 1 }));
+        }
+        return [...prev, licenseTypeId];
+      }
+    })
+  }
+
+  const handleQuantityChange = (licenseTypeId: string, qty: number) => {
+    if (qty < 1) return;
+    setLicenseQuantities(prev => ({ ...prev, [licenseTypeId]: qty }));
+  }
+
+  const handleAddPricing = () => {
+    setPricing([...pricing, { countryCode: '', currency: 'USD', price: 0 }]);
+  }
+
+  const handleRemovePricing = (index: number) => {
+    setPricing(pricing.filter((_, i) => i !== index));
+  }
+
+  const updatePricing = (index: number, field: keyof PricingRow, value: any) => {
+    const newPricing = [...pricing];
+    newPricing[index] = { ...newPricing[index], [field]: value };
+    if (field === 'countryCode') {
+      const country = countries.find(c => c.code === value);
+      if (country) {
+        newPricing[index].currency = country.currency;
+      }
+    }
+    setPricing(newPricing);
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-
     if (!plan) return
 
     setIsSubmitting(true)
 
     try {
+      if (pricing.some(p => p.price < 0)) {
+        throw new Error("Price cannot be negative");
+      }
+
+      const payload = {
+        ...formData,
+        pricing: pricing.map(p => ({
+          countryCode: p.countryCode === '' ? null : p.countryCode,
+          currency: p.currency,
+          price: p.price
+        })),
+        licenses: selectedLicenses.map(id => ({
+          licenseTypeId: id,
+          quantity: licenseQuantities[id] || 1
+        })),
+        // Legacy Fallback
+        price: pricing[0]?.price || 0,
+        currency: pricing[0]?.currency || 'USD'
+      };
+
       const response = await fetch(`/api/subscription-plans/${plan.id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...formData,
-          licenseTypeIds: selectedLicenses,
-        }),
+        body: JSON.stringify(payload),
       })
 
       if (!response.ok) {
@@ -143,55 +256,57 @@ export function EditSubscriptionPlanDialog({
     }
   }
 
+  // Group Licenses
+  const modules = licenseTypes.filter(l => l.category === 'module');
+  const features = licenseTypes.filter(l => l.category === 'feature');
+  const capacity = licenseTypes.filter(l => l.category === 'capacity' || l.hasQuantity);
+
   if (!plan) return null
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Edit Subscription Plan</DialogTitle>
           <DialogDescription>
-            Update the subscription plan details
+            Update the subscription plan details and capabilities.
           </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleSubmit}>
-          <div className="space-y-4 py-4">
-            {/* Basic Information */}
-            <div className="space-y-4">
-              <h3 className="text-sm font-semibold text-[#1E3A5F]">Plan Details</h3>
+          <Tabs defaultValue="details" className="w-full py-4">
+            <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="details">Details & Pricing</TabsTrigger>
+              <TabsTrigger value="licenses">Capabilities & Licenses</TabsTrigger>
+            </TabsList>
 
-              <div className="space-y-2">
-                <Label htmlFor="name">Plan Name *</Label>
-                <Input
-                  id="name"
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  placeholder="e.g., Professional Plan, Enterprise Plan"
-                  required
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="description">Description</Label>
-                <Input
-                  id="description"
-                  value={formData.description}
-                  onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  placeholder="Brief description of the plan"
-                />
-              </div>
-
-              <div className="grid gap-4 md:grid-cols-3">
+            <TabsContent value="details" className="space-y-4 mt-4">
+              {/* Basic Details */}
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2 col-span-2">
+                  <Label htmlFor="name">Plan Name *</Label>
+                  <Input
+                    id="name"
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    required
+                  />
+                </div>
+                <div className="space-y-2 col-span-2">
+                  <Label htmlFor="description">Description</Label>
+                  <Input
+                    id="description"
+                    value={formData.description}
+                    onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                  />
+                </div>
                 <div className="space-y-2">
-                  <Label htmlFor="planType">Plan Type *</Label>
+                  <Label htmlFor="planType">Plan Type</Label>
                   <Select
                     value={formData.planType}
-                    onValueChange={(value: string) => setFormData({ ...formData, planType: value })}
+                    onValueChange={(value) => setFormData({ ...formData, planType: value })}
                   >
-                    <SelectTrigger id="planType">
-                      <SelectValue />
-                    </SelectTrigger>
+                    <SelectTrigger><SelectValue /></SelectTrigger>
                     <SelectContent>
                       <SelectItem value="free">Free</SelectItem>
                       <SelectItem value="basic">Basic</SelectItem>
@@ -200,132 +315,172 @@ export function EditSubscriptionPlanDialog({
                     </SelectContent>
                   </Select>
                 </div>
-
                 <div className="space-y-2">
-                  <Label htmlFor="price">Price *</Label>
-                  <Input
-                    id="price"
-                    type="number"
-                    min="0"
-                    step="0.01"
-                    value={formData.price}
-                    onChange={(e) => setFormData({ ...formData, price: parseFloat(e.target.value) || 0 })}
-                    placeholder="0.00"
-                    required
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="currency">Currency *</Label>
+                  <Label htmlFor="billingCycle">Billing Cycle</Label>
                   <Select
-                    value={formData.currency}
-                    onValueChange={(value: string) => setFormData({ ...formData, currency: value })}
+                    value={formData.billingCycle}
+                    onValueChange={(value) => setFormData({ ...formData, billingCycle: value })}
                   >
-                    <SelectTrigger id="currency">
-                      <SelectValue />
-                    </SelectTrigger>
+                    <SelectTrigger><SelectValue /></SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="USD">USD</SelectItem>
-                      <SelectItem value="EUR">EUR</SelectItem>
-                      <SelectItem value="GBP">GBP</SelectItem>
-                      <SelectItem value="CAD">CAD</SelectItem>
-                      <SelectItem value="AUD">AUD</SelectItem>
+                      <SelectItem value="monthly">Monthly</SelectItem>
+                      <SelectItem value="quarterly">Quarterly</SelectItem>
+                      <SelectItem value="annual">Annual</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
               </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="billingCycle">Billing Cycle *</Label>
-                <Select
-                  value={formData.billingCycle}
-                  onValueChange={(value: string) => setFormData({ ...formData, billingCycle: value })}
-                >
-                  <SelectTrigger id="billingCycle">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="monthly">Monthly</SelectItem>
-                    <SelectItem value="quarterly">Quarterly</SelectItem>
-                    <SelectItem value="annual">Annual</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-
-            {/* License Selection */}
-            <div className="space-y-4 pt-4 border-t">
-              <h3 className="text-sm font-semibold text-[#1E3A5F]">Included Licenses</h3>
-              <p className="text-sm text-muted-foreground">
-                Select the licenses to include in this subscription
-              </p>
-
-              {isLoadingLicenses ? (
-                <div className="flex items-center justify-center py-8">
-                  <Loader2 className="h-6 w-6 animate-spin text-secondary" />
-                  <span className="ml-2 text-sm text-muted-foreground">Loading licenses...</span>
-                </div>
-              ) : licenseError ? (
-                <div className="text-center py-8">
-                  <p className="text-sm text-red-600 mb-2">{licenseError}</p>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={() => {
-                      setIsLoadingLicenses(true)
-                      setLicenseError(null)
-                      fetch("/api/licenses/catalog")
-                        .then(res => res.json())
-                        .then(data => {
-                          if (data.error) {
-                            throw new Error(data.error.message || "Failed to load license types")
-                          }
-                          setLicenseTypes(data.licenseTypes || [])
-                        })
-                        .catch(err => {
-                          console.error("Failed to load license types:", err)
-                          setLicenseError(err instanceof Error ? err.message : "Failed to load license types")
-                        })
-                        .finally(() => {
-                          setIsLoadingLicenses(false)
-                        })
-                    }}
-                  >
-                    Retry
+              {/* Regional Pricing */}
+              <div className="border rounded-lg p-4 bg-gray-50/50">
+                <div className="flex items-center justify-between mb-2">
+                  <Label className="text-base font-medium flex items-center gap-2">
+                    <Globe className="w-4 h-4" /> Regional Pricing
+                  </Label>
+                  <Button type="button" variant="outline" size="sm" onClick={handleAddPricing}>
+                    <Plus className="w-4 h-4 mr-2" /> Add Region
                   </Button>
                 </div>
-              ) : licenseTypes.length === 0 ? (
-                <div className="text-center py-8">
-                  <p className="text-sm text-muted-foreground">No licenses available</p>
-                </div>
-              ) : (
-                <div className="grid gap-3 md:grid-cols-2">
-                  {licenseTypes.map((license) => (
-                    <div key={license.id} className="flex items-start space-x-2 p-3 border rounded-lg">
-                      <Checkbox
-                        id={license.id}
-                        checked={selectedLicenses.includes(license.id)}
-                        onCheckedChange={() => handleLicenseToggle(license.id)}
-                      />
+
+                <div className="space-y-3">
+                  {pricing.map((row, index) => (
+                    <div key={index} className="flex items-center gap-3">
                       <div className="flex-1">
-                        <Label htmlFor={license.id} className="cursor-pointer font-medium">
-                          {license.name}
-                        </Label>
-                        {license.description && (
-                          <p className="text-xs text-muted-foreground mt-1">
-                            {license.description}
-                          </p>
-                        )}
+                        <Select
+                          value={row.countryCode || 'global'}
+                          onValueChange={(val) => updatePricing(index, 'countryCode', val === 'global' ? null : val)}
+                        >
+                          <SelectTrigger className="bg-white">
+                            <SelectValue placeholder="Region" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="global">Global (Default)</SelectItem>
+                            {countries.map(c => (
+                              <SelectItem key={c.code} value={c.code}>{c.name}</SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
                       </div>
+                      <div className="w-24">
+                        <Input
+                          value={row.currency}
+                          readOnly
+                          className="bg-gray-100"
+                          placeholder="Currency"
+                        />
+                      </div>
+                      <div className="w-32">
+                        <Input
+                          type="number"
+                          min="0"
+                          step="0.01"
+                          value={row.price}
+                          onChange={(e) => updatePricing(index, 'price', parseFloat(e.target.value))}
+                          placeholder="Price"
+                          className="bg-white"
+                        />
+                      </div>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="text-destructive hover:bg-destructive/10"
+                        onClick={() => handleRemovePricing(index)}
+                        disabled={pricing.length === 1}
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </Button>
                     </div>
                   ))}
                 </div>
-              )}
-            </div>
-          </div>
+              </div>
+            </TabsContent>
 
-          <DialogFooter>
+            <TabsContent value="licenses" className="space-y-6 mt-4">
+              {isLoadingLicenses && (
+                <div className="flex justify-center p-8"><Loader2 className="animate-spin" /></div>
+              )}
+
+              {/* Modules */}
+              {!isLoadingLicenses && modules.length > 0 && (
+                <div className="space-y-3">
+                  <Label className="text-base font-semibold">Modules</Label>
+                  <div className="grid grid-cols-2 gap-3">
+                    {modules.map(l => (
+                      <div key={l.id} className="flex items-center space-x-2 border p-3 rounded bg-white">
+                        <Checkbox
+                          id={l.id}
+                          checked={selectedLicenses.includes(l.id)}
+                          onCheckedChange={() => handleLicenseToggle(l.id, false)}
+                        />
+                        <Label htmlFor={l.id} className="cursor-pointer">{l.name}</Label>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Features */}
+              {!isLoadingLicenses && features.length > 0 && (
+                <div className="space-y-3">
+                  <Label className="text-base font-semibold">Features</Label>
+                  <div className="grid grid-cols-2 gap-3">
+                    {features.map(l => (
+                      <div key={l.id} className="flex items-center space-x-2 border p-3 rounded bg-white">
+                        <Checkbox
+                          id={l.id}
+                          checked={selectedLicenses.includes(l.id)}
+                          onCheckedChange={() => handleLicenseToggle(l.id, false)}
+                        />
+                        <Label htmlFor={l.id} className="cursor-pointer">{l.name}</Label>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Capacity */}
+              {!isLoadingLicenses && capacity.length > 0 && (
+                <div className="space-y-3">
+                  <Label className="text-base font-semibold">Capacity & Limits</Label>
+                  <div className="space-y-3">
+                    {capacity.map(l => {
+                      const isSelected = selectedLicenses.includes(l.id);
+                      return (
+                        <div key={l.id} className="flex items-center gap-4 border p-3 rounded bg-white">
+                          <Checkbox
+                            id={l.id}
+                            checked={isSelected}
+                            onCheckedChange={() => handleLicenseToggle(l.id, true)}
+                          />
+                          <div className="flex-1">
+                            <Label htmlFor={l.id} className="cursor-pointer font-medium">{l.name}</Label>
+                            <p className="text-xs text-muted-foreground">{l.description}</p>
+                          </div>
+                          {isSelected && (
+                            <div className="flex items-center gap-2">
+                              <Label className="text-xs whitespace-nowrap">Limit:</Label>
+                              <Input
+                                type="number"
+                                className="w-24 h-8"
+                                min="1"
+                                value={licenseQuantities[l.id] ||
+                                  (plan.licenseTypes?.find((p: any) => p.id === l.id)?.quantity) || 1
+                                }
+                                onChange={(e) => handleQuantityChange(l.id, parseInt(e.target.value))}
+                              />
+                            </div>
+                          )}
+                        </div>
+                      )
+                    })}
+                  </div>
+                </div>
+              )}
+            </TabsContent>
+          </Tabs>
+
+          <DialogFooter className="mt-6">
             <Button
               type="button"
               variant="outline"
@@ -342,11 +497,9 @@ export function EditSubscriptionPlanDialog({
               {isSubmitting ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin flex-shrink-0" />
-                  <span className="truncate">Updating...</span>
+                  Updating...
                 </>
-              ) : (
-                <span className="truncate">Update Plan</span>
-              )}
+              ) : "Update Plan"}
             </Button>
           </DialogFooter>
         </form>

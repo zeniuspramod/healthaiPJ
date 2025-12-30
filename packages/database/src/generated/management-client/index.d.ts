@@ -54,6 +54,11 @@ export type Tenant = $Result.DefaultSelection<Prisma.$TenantPayload>
  */
 export type SubscriptionPlan = $Result.DefaultSelection<Prisma.$SubscriptionPlanPayload>
 /**
+ * Model SubscriptionPlanPricing
+ * 
+ */
+export type SubscriptionPlanPricing = $Result.DefaultSelection<Prisma.$SubscriptionPlanPricingPayload>
+/**
  * Model Subscription
  * 
  */
@@ -148,6 +153,11 @@ export type TenantAdminTemporaryPassword = $Result.DefaultSelection<Prisma.$Tena
  * 
  */
 export type EmailProviderConfig = $Result.DefaultSelection<Prisma.$EmailProviderConfigPayload>
+/**
+ * Model PlatformIntegration
+ * 
+ */
+export type PlatformIntegration = $Result.DefaultSelection<Prisma.$PlatformIntegrationPayload>
 /**
  * Model MessagingProviderConfig
  * 
@@ -383,6 +393,16 @@ export class PrismaClient<
   get subscriptionPlan(): Prisma.SubscriptionPlanDelegate<ExtArgs>;
 
   /**
+   * `prisma.subscriptionPlanPricing`: Exposes CRUD operations for the **SubscriptionPlanPricing** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SubscriptionPlanPricings
+    * const subscriptionPlanPricings = await prisma.subscriptionPlanPricing.findMany()
+    * ```
+    */
+  get subscriptionPlanPricing(): Prisma.SubscriptionPlanPricingDelegate<ExtArgs>;
+
+  /**
    * `prisma.subscription`: Exposes CRUD operations for the **Subscription** model.
     * Example usage:
     * ```ts
@@ -571,6 +591,16 @@ export class PrismaClient<
     * ```
     */
   get emailProviderConfig(): Prisma.EmailProviderConfigDelegate<ExtArgs>;
+
+  /**
+   * `prisma.platformIntegration`: Exposes CRUD operations for the **PlatformIntegration** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PlatformIntegrations
+    * const platformIntegrations = await prisma.platformIntegration.findMany()
+    * ```
+    */
+  get platformIntegration(): Prisma.PlatformIntegrationDelegate<ExtArgs>;
 
   /**
    * `prisma.messagingProviderConfig`: Exposes CRUD operations for the **MessagingProviderConfig** model.
@@ -1080,6 +1110,7 @@ export namespace Prisma {
     SuperAdmin: 'SuperAdmin',
     Tenant: 'Tenant',
     SubscriptionPlan: 'SubscriptionPlan',
+    SubscriptionPlanPricing: 'SubscriptionPlanPricing',
     Subscription: 'Subscription',
     LicenseType: 'LicenseType',
     SubscriptionPlanLicense: 'SubscriptionPlanLicense',
@@ -1099,6 +1130,7 @@ export namespace Prisma {
     DatabaseConfigHistory: 'DatabaseConfigHistory',
     TenantAdminTemporaryPassword: 'TenantAdminTemporaryPassword',
     EmailProviderConfig: 'EmailProviderConfig',
+    PlatformIntegration: 'PlatformIntegration',
     MessagingProviderConfig: 'MessagingProviderConfig',
     BillingProfile: 'BillingProfile',
     PlatformInvoice: 'PlatformInvoice',
@@ -1120,7 +1152,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "organizationType" | "timezone" | "country" | "state" | "tenantConfig" | "superAdmin" | "tenant" | "subscriptionPlan" | "subscription" | "licenseType" | "subscriptionPlanLicense" | "subscriptionLicense" | "licenseUsageLog" | "integrationTemplate" | "integrationAssignment" | "specialty" | "tenantSpecialty" | "auditLog" | "tenantMetrics" | "tenantActivityLog" | "databaseInstance" | "databaseBackupSchedule" | "superAdminAPIKey" | "aPIKeyUsageLog" | "databaseConfigHistory" | "tenantAdminTemporaryPassword" | "emailProviderConfig" | "messagingProviderConfig" | "billingProfile" | "platformInvoice" | "platformInvoiceItem" | "platformSettings" | "platformBankingDetail"
+      modelProps: "organizationType" | "timezone" | "country" | "state" | "tenantConfig" | "superAdmin" | "tenant" | "subscriptionPlan" | "subscriptionPlanPricing" | "subscription" | "licenseType" | "subscriptionPlanLicense" | "subscriptionLicense" | "licenseUsageLog" | "integrationTemplate" | "integrationAssignment" | "specialty" | "tenantSpecialty" | "auditLog" | "tenantMetrics" | "tenantActivityLog" | "databaseInstance" | "databaseBackupSchedule" | "superAdminAPIKey" | "aPIKeyUsageLog" | "databaseConfigHistory" | "tenantAdminTemporaryPassword" | "emailProviderConfig" | "platformIntegration" | "messagingProviderConfig" | "billingProfile" | "platformInvoice" | "platformInvoiceItem" | "platformSettings" | "platformBankingDetail"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1681,6 +1713,76 @@ export namespace Prisma {
           count: {
             args: Prisma.SubscriptionPlanCountArgs<ExtArgs>
             result: $Utils.Optional<SubscriptionPlanCountAggregateOutputType> | number
+          }
+        }
+      }
+      SubscriptionPlanPricing: {
+        payload: Prisma.$SubscriptionPlanPricingPayload<ExtArgs>
+        fields: Prisma.SubscriptionPlanPricingFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SubscriptionPlanPricingFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SubscriptionPlanPricingPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SubscriptionPlanPricingFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SubscriptionPlanPricingPayload>
+          }
+          findFirst: {
+            args: Prisma.SubscriptionPlanPricingFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SubscriptionPlanPricingPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SubscriptionPlanPricingFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SubscriptionPlanPricingPayload>
+          }
+          findMany: {
+            args: Prisma.SubscriptionPlanPricingFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SubscriptionPlanPricingPayload>[]
+          }
+          create: {
+            args: Prisma.SubscriptionPlanPricingCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SubscriptionPlanPricingPayload>
+          }
+          createMany: {
+            args: Prisma.SubscriptionPlanPricingCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SubscriptionPlanPricingCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SubscriptionPlanPricingPayload>[]
+          }
+          delete: {
+            args: Prisma.SubscriptionPlanPricingDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SubscriptionPlanPricingPayload>
+          }
+          update: {
+            args: Prisma.SubscriptionPlanPricingUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SubscriptionPlanPricingPayload>
+          }
+          deleteMany: {
+            args: Prisma.SubscriptionPlanPricingDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SubscriptionPlanPricingUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.SubscriptionPlanPricingUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SubscriptionPlanPricingPayload>
+          }
+          aggregate: {
+            args: Prisma.SubscriptionPlanPricingAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSubscriptionPlanPricing>
+          }
+          groupBy: {
+            args: Prisma.SubscriptionPlanPricingGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SubscriptionPlanPricingGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SubscriptionPlanPricingCountArgs<ExtArgs>
+            result: $Utils.Optional<SubscriptionPlanPricingCountAggregateOutputType> | number
           }
         }
       }
@@ -3014,6 +3116,76 @@ export namespace Prisma {
           }
         }
       }
+      PlatformIntegration: {
+        payload: Prisma.$PlatformIntegrationPayload<ExtArgs>
+        fields: Prisma.PlatformIntegrationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PlatformIntegrationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformIntegrationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PlatformIntegrationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformIntegrationPayload>
+          }
+          findFirst: {
+            args: Prisma.PlatformIntegrationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformIntegrationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PlatformIntegrationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformIntegrationPayload>
+          }
+          findMany: {
+            args: Prisma.PlatformIntegrationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformIntegrationPayload>[]
+          }
+          create: {
+            args: Prisma.PlatformIntegrationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformIntegrationPayload>
+          }
+          createMany: {
+            args: Prisma.PlatformIntegrationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PlatformIntegrationCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformIntegrationPayload>[]
+          }
+          delete: {
+            args: Prisma.PlatformIntegrationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformIntegrationPayload>
+          }
+          update: {
+            args: Prisma.PlatformIntegrationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformIntegrationPayload>
+          }
+          deleteMany: {
+            args: Prisma.PlatformIntegrationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PlatformIntegrationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PlatformIntegrationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformIntegrationPayload>
+          }
+          aggregate: {
+            args: Prisma.PlatformIntegrationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePlatformIntegration>
+          }
+          groupBy: {
+            args: Prisma.PlatformIntegrationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PlatformIntegrationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PlatformIntegrationCountArgs<ExtArgs>
+            result: $Utils.Optional<PlatformIntegrationCountAggregateOutputType> | number
+          }
+        }
+      }
       MessagingProviderConfig: {
         payload: Prisma.$MessagingProviderConfigPayload<ExtArgs>
         fields: Prisma.MessagingProviderConfigFieldRefs
@@ -3662,6 +3834,7 @@ export namespace Prisma {
     databaseConfigChanges: number
     temporaryPasswords: number
     emailConfigs: number
+    platformIntegrations: number
     createdAdmins: number
   }
 
@@ -3671,6 +3844,7 @@ export namespace Prisma {
     databaseConfigChanges?: boolean | SuperAdminCountOutputTypeCountDatabaseConfigChangesArgs
     temporaryPasswords?: boolean | SuperAdminCountOutputTypeCountTemporaryPasswordsArgs
     emailConfigs?: boolean | SuperAdminCountOutputTypeCountEmailConfigsArgs
+    platformIntegrations?: boolean | SuperAdminCountOutputTypeCountPlatformIntegrationsArgs
     createdAdmins?: boolean | SuperAdminCountOutputTypeCountCreatedAdminsArgs
   }
 
@@ -3718,6 +3892,13 @@ export namespace Prisma {
    */
   export type SuperAdminCountOutputTypeCountEmailConfigsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: EmailProviderConfigWhereInput
+  }
+
+  /**
+   * SuperAdminCountOutputType without action
+   */
+  export type SuperAdminCountOutputTypeCountPlatformIntegrationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PlatformIntegrationWhereInput
   }
 
   /**
@@ -3827,11 +4008,13 @@ export namespace Prisma {
    */
 
   export type SubscriptionPlanCountOutputType = {
+    pricing: number
     licenseTypes: number
     subscriptions: number
   }
 
   export type SubscriptionPlanCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    pricing?: boolean | SubscriptionPlanCountOutputTypeCountPricingArgs
     licenseTypes?: boolean | SubscriptionPlanCountOutputTypeCountLicenseTypesArgs
     subscriptions?: boolean | SubscriptionPlanCountOutputTypeCountSubscriptionsArgs
   }
@@ -3845,6 +4028,13 @@ export namespace Prisma {
      * Select specific fields to fetch from the SubscriptionPlanCountOutputType
      */
     select?: SubscriptionPlanCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * SubscriptionPlanCountOutputType without action
+   */
+  export type SubscriptionPlanCountOutputTypeCountPricingArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SubscriptionPlanPricingWhereInput
   }
 
   /**
@@ -9217,6 +9407,7 @@ export namespace Prisma {
     databaseConfigChanges?: boolean | SuperAdmin$databaseConfigChangesArgs<ExtArgs>
     temporaryPasswords?: boolean | SuperAdmin$temporaryPasswordsArgs<ExtArgs>
     emailConfigs?: boolean | SuperAdmin$emailConfigsArgs<ExtArgs>
+    platformIntegrations?: boolean | SuperAdmin$platformIntegrationsArgs<ExtArgs>
     createdByAdmin?: boolean | SuperAdmin$createdByAdminArgs<ExtArgs>
     createdAdmins?: boolean | SuperAdmin$createdAdminsArgs<ExtArgs>
     _count?: boolean | SuperAdminCountOutputTypeDefaultArgs<ExtArgs>
@@ -9263,6 +9454,7 @@ export namespace Prisma {
     databaseConfigChanges?: boolean | SuperAdmin$databaseConfigChangesArgs<ExtArgs>
     temporaryPasswords?: boolean | SuperAdmin$temporaryPasswordsArgs<ExtArgs>
     emailConfigs?: boolean | SuperAdmin$emailConfigsArgs<ExtArgs>
+    platformIntegrations?: boolean | SuperAdmin$platformIntegrationsArgs<ExtArgs>
     createdByAdmin?: boolean | SuperAdmin$createdByAdminArgs<ExtArgs>
     createdAdmins?: boolean | SuperAdmin$createdAdminsArgs<ExtArgs>
     _count?: boolean | SuperAdminCountOutputTypeDefaultArgs<ExtArgs>
@@ -9279,6 +9471,7 @@ export namespace Prisma {
       databaseConfigChanges: Prisma.$DatabaseConfigHistoryPayload<ExtArgs>[]
       temporaryPasswords: Prisma.$TenantAdminTemporaryPasswordPayload<ExtArgs>[]
       emailConfigs: Prisma.$EmailProviderConfigPayload<ExtArgs>[]
+      platformIntegrations: Prisma.$PlatformIntegrationPayload<ExtArgs>[]
       createdByAdmin: Prisma.$SuperAdminPayload<ExtArgs> | null
       createdAdmins: Prisma.$SuperAdminPayload<ExtArgs>[]
     }
@@ -9666,6 +9859,7 @@ export namespace Prisma {
     databaseConfigChanges<T extends SuperAdmin$databaseConfigChangesArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdmin$databaseConfigChangesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DatabaseConfigHistoryPayload<ExtArgs>, T, "findMany"> | Null>
     temporaryPasswords<T extends SuperAdmin$temporaryPasswordsArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdmin$temporaryPasswordsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantAdminTemporaryPasswordPayload<ExtArgs>, T, "findMany"> | Null>
     emailConfigs<T extends SuperAdmin$emailConfigsArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdmin$emailConfigsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailProviderConfigPayload<ExtArgs>, T, "findMany"> | Null>
+    platformIntegrations<T extends SuperAdmin$platformIntegrationsArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdmin$platformIntegrationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlatformIntegrationPayload<ExtArgs>, T, "findMany"> | Null>
     createdByAdmin<T extends SuperAdmin$createdByAdminArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdmin$createdByAdminArgs<ExtArgs>>): Prisma__SuperAdminClient<$Result.GetResult<Prisma.$SuperAdminPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     createdAdmins<T extends SuperAdmin$createdAdminsArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdmin$createdAdminsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SuperAdminPayload<ExtArgs>, T, "findMany"> | Null>
     /**
@@ -10126,6 +10320,26 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: EmailProviderConfigScalarFieldEnum | EmailProviderConfigScalarFieldEnum[]
+  }
+
+  /**
+   * SuperAdmin.platformIntegrations
+   */
+  export type SuperAdmin$platformIntegrationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformIntegration
+     */
+    select?: PlatformIntegrationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformIntegrationInclude<ExtArgs> | null
+    where?: PlatformIntegrationWhereInput
+    orderBy?: PlatformIntegrationOrderByWithRelationInput | PlatformIntegrationOrderByWithRelationInput[]
+    cursor?: PlatformIntegrationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PlatformIntegrationScalarFieldEnum | PlatformIntegrationScalarFieldEnum[]
   }
 
   /**
@@ -12273,8 +12487,8 @@ export namespace Prisma {
     name: string
     description: string | null
     planType: string
-    price: number
-    currency: string
+    price: number | null
+    currency: string | null
     billingCycle: string
     organizationTypeId: string | null
     includedModules: JsonValue | null
@@ -12316,6 +12530,7 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     organizationType?: boolean | SubscriptionPlan$organizationTypeArgs<ExtArgs>
+    pricing?: boolean | SubscriptionPlan$pricingArgs<ExtArgs>
     licenseTypes?: boolean | SubscriptionPlan$licenseTypesArgs<ExtArgs>
     subscriptions?: boolean | SubscriptionPlan$subscriptionsArgs<ExtArgs>
     _count?: boolean | SubscriptionPlanCountOutputTypeDefaultArgs<ExtArgs>
@@ -12354,6 +12569,7 @@ export namespace Prisma {
 
   export type SubscriptionPlanInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     organizationType?: boolean | SubscriptionPlan$organizationTypeArgs<ExtArgs>
+    pricing?: boolean | SubscriptionPlan$pricingArgs<ExtArgs>
     licenseTypes?: boolean | SubscriptionPlan$licenseTypesArgs<ExtArgs>
     subscriptions?: boolean | SubscriptionPlan$subscriptionsArgs<ExtArgs>
     _count?: boolean | SubscriptionPlanCountOutputTypeDefaultArgs<ExtArgs>
@@ -12366,6 +12582,7 @@ export namespace Prisma {
     name: "SubscriptionPlan"
     objects: {
       organizationType: Prisma.$OrganizationTypePayload<ExtArgs> | null
+      pricing: Prisma.$SubscriptionPlanPricingPayload<ExtArgs>[]
       licenseTypes: Prisma.$SubscriptionPlanLicensePayload<ExtArgs>[]
       subscriptions: Prisma.$SubscriptionPayload<ExtArgs>[]
     }
@@ -12374,8 +12591,8 @@ export namespace Prisma {
       name: string
       description: string | null
       planType: string
-      price: number
-      currency: string
+      price: number | null
+      currency: string | null
       billingCycle: string
       organizationTypeId: string | null
       includedModules: Prisma.JsonValue | null
@@ -12747,6 +12964,7 @@ export namespace Prisma {
   export interface Prisma__SubscriptionPlanClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     organizationType<T extends SubscriptionPlan$organizationTypeArgs<ExtArgs> = {}>(args?: Subset<T, SubscriptionPlan$organizationTypeArgs<ExtArgs>>): Prisma__OrganizationTypeClient<$Result.GetResult<Prisma.$OrganizationTypePayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    pricing<T extends SubscriptionPlan$pricingArgs<ExtArgs> = {}>(args?: Subset<T, SubscriptionPlan$pricingArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SubscriptionPlanPricingPayload<ExtArgs>, T, "findMany"> | Null>
     licenseTypes<T extends SubscriptionPlan$licenseTypesArgs<ExtArgs> = {}>(args?: Subset<T, SubscriptionPlan$licenseTypesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SubscriptionPlanLicensePayload<ExtArgs>, T, "findMany"> | Null>
     subscriptions<T extends SubscriptionPlan$subscriptionsArgs<ExtArgs> = {}>(args?: Subset<T, SubscriptionPlan$subscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SubscriptionPayload<ExtArgs>, T, "findMany"> | Null>
     /**
@@ -13123,6 +13341,26 @@ export namespace Prisma {
   }
 
   /**
+   * SubscriptionPlan.pricing
+   */
+  export type SubscriptionPlan$pricingArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SubscriptionPlanPricing
+     */
+    select?: SubscriptionPlanPricingSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SubscriptionPlanPricingInclude<ExtArgs> | null
+    where?: SubscriptionPlanPricingWhereInput
+    orderBy?: SubscriptionPlanPricingOrderByWithRelationInput | SubscriptionPlanPricingOrderByWithRelationInput[]
+    cursor?: SubscriptionPlanPricingWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SubscriptionPlanPricingScalarFieldEnum | SubscriptionPlanPricingScalarFieldEnum[]
+  }
+
+  /**
    * SubscriptionPlan.licenseTypes
    */
   export type SubscriptionPlan$licenseTypesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -13174,6 +13412,997 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: SubscriptionPlanInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SubscriptionPlanPricing
+   */
+
+  export type AggregateSubscriptionPlanPricing = {
+    _count: SubscriptionPlanPricingCountAggregateOutputType | null
+    _avg: SubscriptionPlanPricingAvgAggregateOutputType | null
+    _sum: SubscriptionPlanPricingSumAggregateOutputType | null
+    _min: SubscriptionPlanPricingMinAggregateOutputType | null
+    _max: SubscriptionPlanPricingMaxAggregateOutputType | null
+  }
+
+  export type SubscriptionPlanPricingAvgAggregateOutputType = {
+    price: number | null
+  }
+
+  export type SubscriptionPlanPricingSumAggregateOutputType = {
+    price: number | null
+  }
+
+  export type SubscriptionPlanPricingMinAggregateOutputType = {
+    id: string | null
+    planId: string | null
+    countryCode: string | null
+    currency: string | null
+    price: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SubscriptionPlanPricingMaxAggregateOutputType = {
+    id: string | null
+    planId: string | null
+    countryCode: string | null
+    currency: string | null
+    price: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SubscriptionPlanPricingCountAggregateOutputType = {
+    id: number
+    planId: number
+    countryCode: number
+    currency: number
+    price: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type SubscriptionPlanPricingAvgAggregateInputType = {
+    price?: true
+  }
+
+  export type SubscriptionPlanPricingSumAggregateInputType = {
+    price?: true
+  }
+
+  export type SubscriptionPlanPricingMinAggregateInputType = {
+    id?: true
+    planId?: true
+    countryCode?: true
+    currency?: true
+    price?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SubscriptionPlanPricingMaxAggregateInputType = {
+    id?: true
+    planId?: true
+    countryCode?: true
+    currency?: true
+    price?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SubscriptionPlanPricingCountAggregateInputType = {
+    id?: true
+    planId?: true
+    countryCode?: true
+    currency?: true
+    price?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type SubscriptionPlanPricingAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SubscriptionPlanPricing to aggregate.
+     */
+    where?: SubscriptionPlanPricingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SubscriptionPlanPricings to fetch.
+     */
+    orderBy?: SubscriptionPlanPricingOrderByWithRelationInput | SubscriptionPlanPricingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SubscriptionPlanPricingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SubscriptionPlanPricings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SubscriptionPlanPricings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SubscriptionPlanPricings
+    **/
+    _count?: true | SubscriptionPlanPricingCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SubscriptionPlanPricingAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SubscriptionPlanPricingSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SubscriptionPlanPricingMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SubscriptionPlanPricingMaxAggregateInputType
+  }
+
+  export type GetSubscriptionPlanPricingAggregateType<T extends SubscriptionPlanPricingAggregateArgs> = {
+        [P in keyof T & keyof AggregateSubscriptionPlanPricing]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSubscriptionPlanPricing[P]>
+      : GetScalarType<T[P], AggregateSubscriptionPlanPricing[P]>
+  }
+
+
+
+
+  export type SubscriptionPlanPricingGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SubscriptionPlanPricingWhereInput
+    orderBy?: SubscriptionPlanPricingOrderByWithAggregationInput | SubscriptionPlanPricingOrderByWithAggregationInput[]
+    by: SubscriptionPlanPricingScalarFieldEnum[] | SubscriptionPlanPricingScalarFieldEnum
+    having?: SubscriptionPlanPricingScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SubscriptionPlanPricingCountAggregateInputType | true
+    _avg?: SubscriptionPlanPricingAvgAggregateInputType
+    _sum?: SubscriptionPlanPricingSumAggregateInputType
+    _min?: SubscriptionPlanPricingMinAggregateInputType
+    _max?: SubscriptionPlanPricingMaxAggregateInputType
+  }
+
+  export type SubscriptionPlanPricingGroupByOutputType = {
+    id: string
+    planId: string
+    countryCode: string | null
+    currency: string
+    price: number
+    createdAt: Date
+    updatedAt: Date
+    _count: SubscriptionPlanPricingCountAggregateOutputType | null
+    _avg: SubscriptionPlanPricingAvgAggregateOutputType | null
+    _sum: SubscriptionPlanPricingSumAggregateOutputType | null
+    _min: SubscriptionPlanPricingMinAggregateOutputType | null
+    _max: SubscriptionPlanPricingMaxAggregateOutputType | null
+  }
+
+  type GetSubscriptionPlanPricingGroupByPayload<T extends SubscriptionPlanPricingGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SubscriptionPlanPricingGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SubscriptionPlanPricingGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SubscriptionPlanPricingGroupByOutputType[P]>
+            : GetScalarType<T[P], SubscriptionPlanPricingGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SubscriptionPlanPricingSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    planId?: boolean
+    countryCode?: boolean
+    currency?: boolean
+    price?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    plan?: boolean | SubscriptionPlanDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["subscriptionPlanPricing"]>
+
+  export type SubscriptionPlanPricingSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    planId?: boolean
+    countryCode?: boolean
+    currency?: boolean
+    price?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    plan?: boolean | SubscriptionPlanDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["subscriptionPlanPricing"]>
+
+  export type SubscriptionPlanPricingSelectScalar = {
+    id?: boolean
+    planId?: boolean
+    countryCode?: boolean
+    currency?: boolean
+    price?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type SubscriptionPlanPricingInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    plan?: boolean | SubscriptionPlanDefaultArgs<ExtArgs>
+  }
+  export type SubscriptionPlanPricingIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    plan?: boolean | SubscriptionPlanDefaultArgs<ExtArgs>
+  }
+
+  export type $SubscriptionPlanPricingPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SubscriptionPlanPricing"
+    objects: {
+      plan: Prisma.$SubscriptionPlanPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      planId: string
+      countryCode: string | null
+      currency: string
+      price: number
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["subscriptionPlanPricing"]>
+    composites: {}
+  }
+
+  type SubscriptionPlanPricingGetPayload<S extends boolean | null | undefined | SubscriptionPlanPricingDefaultArgs> = $Result.GetResult<Prisma.$SubscriptionPlanPricingPayload, S>
+
+  type SubscriptionPlanPricingCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<SubscriptionPlanPricingFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: SubscriptionPlanPricingCountAggregateInputType | true
+    }
+
+  export interface SubscriptionPlanPricingDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SubscriptionPlanPricing'], meta: { name: 'SubscriptionPlanPricing' } }
+    /**
+     * Find zero or one SubscriptionPlanPricing that matches the filter.
+     * @param {SubscriptionPlanPricingFindUniqueArgs} args - Arguments to find a SubscriptionPlanPricing
+     * @example
+     * // Get one SubscriptionPlanPricing
+     * const subscriptionPlanPricing = await prisma.subscriptionPlanPricing.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SubscriptionPlanPricingFindUniqueArgs>(args: SelectSubset<T, SubscriptionPlanPricingFindUniqueArgs<ExtArgs>>): Prisma__SubscriptionPlanPricingClient<$Result.GetResult<Prisma.$SubscriptionPlanPricingPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one SubscriptionPlanPricing that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {SubscriptionPlanPricingFindUniqueOrThrowArgs} args - Arguments to find a SubscriptionPlanPricing
+     * @example
+     * // Get one SubscriptionPlanPricing
+     * const subscriptionPlanPricing = await prisma.subscriptionPlanPricing.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SubscriptionPlanPricingFindUniqueOrThrowArgs>(args: SelectSubset<T, SubscriptionPlanPricingFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SubscriptionPlanPricingClient<$Result.GetResult<Prisma.$SubscriptionPlanPricingPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first SubscriptionPlanPricing that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SubscriptionPlanPricingFindFirstArgs} args - Arguments to find a SubscriptionPlanPricing
+     * @example
+     * // Get one SubscriptionPlanPricing
+     * const subscriptionPlanPricing = await prisma.subscriptionPlanPricing.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SubscriptionPlanPricingFindFirstArgs>(args?: SelectSubset<T, SubscriptionPlanPricingFindFirstArgs<ExtArgs>>): Prisma__SubscriptionPlanPricingClient<$Result.GetResult<Prisma.$SubscriptionPlanPricingPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first SubscriptionPlanPricing that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SubscriptionPlanPricingFindFirstOrThrowArgs} args - Arguments to find a SubscriptionPlanPricing
+     * @example
+     * // Get one SubscriptionPlanPricing
+     * const subscriptionPlanPricing = await prisma.subscriptionPlanPricing.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SubscriptionPlanPricingFindFirstOrThrowArgs>(args?: SelectSubset<T, SubscriptionPlanPricingFindFirstOrThrowArgs<ExtArgs>>): Prisma__SubscriptionPlanPricingClient<$Result.GetResult<Prisma.$SubscriptionPlanPricingPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more SubscriptionPlanPricings that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SubscriptionPlanPricingFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SubscriptionPlanPricings
+     * const subscriptionPlanPricings = await prisma.subscriptionPlanPricing.findMany()
+     * 
+     * // Get first 10 SubscriptionPlanPricings
+     * const subscriptionPlanPricings = await prisma.subscriptionPlanPricing.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const subscriptionPlanPricingWithIdOnly = await prisma.subscriptionPlanPricing.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SubscriptionPlanPricingFindManyArgs>(args?: SelectSubset<T, SubscriptionPlanPricingFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SubscriptionPlanPricingPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a SubscriptionPlanPricing.
+     * @param {SubscriptionPlanPricingCreateArgs} args - Arguments to create a SubscriptionPlanPricing.
+     * @example
+     * // Create one SubscriptionPlanPricing
+     * const SubscriptionPlanPricing = await prisma.subscriptionPlanPricing.create({
+     *   data: {
+     *     // ... data to create a SubscriptionPlanPricing
+     *   }
+     * })
+     * 
+     */
+    create<T extends SubscriptionPlanPricingCreateArgs>(args: SelectSubset<T, SubscriptionPlanPricingCreateArgs<ExtArgs>>): Prisma__SubscriptionPlanPricingClient<$Result.GetResult<Prisma.$SubscriptionPlanPricingPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many SubscriptionPlanPricings.
+     * @param {SubscriptionPlanPricingCreateManyArgs} args - Arguments to create many SubscriptionPlanPricings.
+     * @example
+     * // Create many SubscriptionPlanPricings
+     * const subscriptionPlanPricing = await prisma.subscriptionPlanPricing.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SubscriptionPlanPricingCreateManyArgs>(args?: SelectSubset<T, SubscriptionPlanPricingCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SubscriptionPlanPricings and returns the data saved in the database.
+     * @param {SubscriptionPlanPricingCreateManyAndReturnArgs} args - Arguments to create many SubscriptionPlanPricings.
+     * @example
+     * // Create many SubscriptionPlanPricings
+     * const subscriptionPlanPricing = await prisma.subscriptionPlanPricing.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SubscriptionPlanPricings and only return the `id`
+     * const subscriptionPlanPricingWithIdOnly = await prisma.subscriptionPlanPricing.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SubscriptionPlanPricingCreateManyAndReturnArgs>(args?: SelectSubset<T, SubscriptionPlanPricingCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SubscriptionPlanPricingPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a SubscriptionPlanPricing.
+     * @param {SubscriptionPlanPricingDeleteArgs} args - Arguments to delete one SubscriptionPlanPricing.
+     * @example
+     * // Delete one SubscriptionPlanPricing
+     * const SubscriptionPlanPricing = await prisma.subscriptionPlanPricing.delete({
+     *   where: {
+     *     // ... filter to delete one SubscriptionPlanPricing
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SubscriptionPlanPricingDeleteArgs>(args: SelectSubset<T, SubscriptionPlanPricingDeleteArgs<ExtArgs>>): Prisma__SubscriptionPlanPricingClient<$Result.GetResult<Prisma.$SubscriptionPlanPricingPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one SubscriptionPlanPricing.
+     * @param {SubscriptionPlanPricingUpdateArgs} args - Arguments to update one SubscriptionPlanPricing.
+     * @example
+     * // Update one SubscriptionPlanPricing
+     * const subscriptionPlanPricing = await prisma.subscriptionPlanPricing.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SubscriptionPlanPricingUpdateArgs>(args: SelectSubset<T, SubscriptionPlanPricingUpdateArgs<ExtArgs>>): Prisma__SubscriptionPlanPricingClient<$Result.GetResult<Prisma.$SubscriptionPlanPricingPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more SubscriptionPlanPricings.
+     * @param {SubscriptionPlanPricingDeleteManyArgs} args - Arguments to filter SubscriptionPlanPricings to delete.
+     * @example
+     * // Delete a few SubscriptionPlanPricings
+     * const { count } = await prisma.subscriptionPlanPricing.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SubscriptionPlanPricingDeleteManyArgs>(args?: SelectSubset<T, SubscriptionPlanPricingDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SubscriptionPlanPricings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SubscriptionPlanPricingUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SubscriptionPlanPricings
+     * const subscriptionPlanPricing = await prisma.subscriptionPlanPricing.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SubscriptionPlanPricingUpdateManyArgs>(args: SelectSubset<T, SubscriptionPlanPricingUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one SubscriptionPlanPricing.
+     * @param {SubscriptionPlanPricingUpsertArgs} args - Arguments to update or create a SubscriptionPlanPricing.
+     * @example
+     * // Update or create a SubscriptionPlanPricing
+     * const subscriptionPlanPricing = await prisma.subscriptionPlanPricing.upsert({
+     *   create: {
+     *     // ... data to create a SubscriptionPlanPricing
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SubscriptionPlanPricing we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SubscriptionPlanPricingUpsertArgs>(args: SelectSubset<T, SubscriptionPlanPricingUpsertArgs<ExtArgs>>): Prisma__SubscriptionPlanPricingClient<$Result.GetResult<Prisma.$SubscriptionPlanPricingPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of SubscriptionPlanPricings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SubscriptionPlanPricingCountArgs} args - Arguments to filter SubscriptionPlanPricings to count.
+     * @example
+     * // Count the number of SubscriptionPlanPricings
+     * const count = await prisma.subscriptionPlanPricing.count({
+     *   where: {
+     *     // ... the filter for the SubscriptionPlanPricings we want to count
+     *   }
+     * })
+    **/
+    count<T extends SubscriptionPlanPricingCountArgs>(
+      args?: Subset<T, SubscriptionPlanPricingCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SubscriptionPlanPricingCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SubscriptionPlanPricing.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SubscriptionPlanPricingAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SubscriptionPlanPricingAggregateArgs>(args: Subset<T, SubscriptionPlanPricingAggregateArgs>): Prisma.PrismaPromise<GetSubscriptionPlanPricingAggregateType<T>>
+
+    /**
+     * Group by SubscriptionPlanPricing.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SubscriptionPlanPricingGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SubscriptionPlanPricingGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SubscriptionPlanPricingGroupByArgs['orderBy'] }
+        : { orderBy?: SubscriptionPlanPricingGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SubscriptionPlanPricingGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSubscriptionPlanPricingGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SubscriptionPlanPricing model
+   */
+  readonly fields: SubscriptionPlanPricingFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SubscriptionPlanPricing.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SubscriptionPlanPricingClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    plan<T extends SubscriptionPlanDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SubscriptionPlanDefaultArgs<ExtArgs>>): Prisma__SubscriptionPlanClient<$Result.GetResult<Prisma.$SubscriptionPlanPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SubscriptionPlanPricing model
+   */ 
+  interface SubscriptionPlanPricingFieldRefs {
+    readonly id: FieldRef<"SubscriptionPlanPricing", 'String'>
+    readonly planId: FieldRef<"SubscriptionPlanPricing", 'String'>
+    readonly countryCode: FieldRef<"SubscriptionPlanPricing", 'String'>
+    readonly currency: FieldRef<"SubscriptionPlanPricing", 'String'>
+    readonly price: FieldRef<"SubscriptionPlanPricing", 'Float'>
+    readonly createdAt: FieldRef<"SubscriptionPlanPricing", 'DateTime'>
+    readonly updatedAt: FieldRef<"SubscriptionPlanPricing", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SubscriptionPlanPricing findUnique
+   */
+  export type SubscriptionPlanPricingFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SubscriptionPlanPricing
+     */
+    select?: SubscriptionPlanPricingSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SubscriptionPlanPricingInclude<ExtArgs> | null
+    /**
+     * Filter, which SubscriptionPlanPricing to fetch.
+     */
+    where: SubscriptionPlanPricingWhereUniqueInput
+  }
+
+  /**
+   * SubscriptionPlanPricing findUniqueOrThrow
+   */
+  export type SubscriptionPlanPricingFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SubscriptionPlanPricing
+     */
+    select?: SubscriptionPlanPricingSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SubscriptionPlanPricingInclude<ExtArgs> | null
+    /**
+     * Filter, which SubscriptionPlanPricing to fetch.
+     */
+    where: SubscriptionPlanPricingWhereUniqueInput
+  }
+
+  /**
+   * SubscriptionPlanPricing findFirst
+   */
+  export type SubscriptionPlanPricingFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SubscriptionPlanPricing
+     */
+    select?: SubscriptionPlanPricingSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SubscriptionPlanPricingInclude<ExtArgs> | null
+    /**
+     * Filter, which SubscriptionPlanPricing to fetch.
+     */
+    where?: SubscriptionPlanPricingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SubscriptionPlanPricings to fetch.
+     */
+    orderBy?: SubscriptionPlanPricingOrderByWithRelationInput | SubscriptionPlanPricingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SubscriptionPlanPricings.
+     */
+    cursor?: SubscriptionPlanPricingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SubscriptionPlanPricings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SubscriptionPlanPricings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SubscriptionPlanPricings.
+     */
+    distinct?: SubscriptionPlanPricingScalarFieldEnum | SubscriptionPlanPricingScalarFieldEnum[]
+  }
+
+  /**
+   * SubscriptionPlanPricing findFirstOrThrow
+   */
+  export type SubscriptionPlanPricingFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SubscriptionPlanPricing
+     */
+    select?: SubscriptionPlanPricingSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SubscriptionPlanPricingInclude<ExtArgs> | null
+    /**
+     * Filter, which SubscriptionPlanPricing to fetch.
+     */
+    where?: SubscriptionPlanPricingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SubscriptionPlanPricings to fetch.
+     */
+    orderBy?: SubscriptionPlanPricingOrderByWithRelationInput | SubscriptionPlanPricingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SubscriptionPlanPricings.
+     */
+    cursor?: SubscriptionPlanPricingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SubscriptionPlanPricings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SubscriptionPlanPricings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SubscriptionPlanPricings.
+     */
+    distinct?: SubscriptionPlanPricingScalarFieldEnum | SubscriptionPlanPricingScalarFieldEnum[]
+  }
+
+  /**
+   * SubscriptionPlanPricing findMany
+   */
+  export type SubscriptionPlanPricingFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SubscriptionPlanPricing
+     */
+    select?: SubscriptionPlanPricingSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SubscriptionPlanPricingInclude<ExtArgs> | null
+    /**
+     * Filter, which SubscriptionPlanPricings to fetch.
+     */
+    where?: SubscriptionPlanPricingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SubscriptionPlanPricings to fetch.
+     */
+    orderBy?: SubscriptionPlanPricingOrderByWithRelationInput | SubscriptionPlanPricingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SubscriptionPlanPricings.
+     */
+    cursor?: SubscriptionPlanPricingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SubscriptionPlanPricings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SubscriptionPlanPricings.
+     */
+    skip?: number
+    distinct?: SubscriptionPlanPricingScalarFieldEnum | SubscriptionPlanPricingScalarFieldEnum[]
+  }
+
+  /**
+   * SubscriptionPlanPricing create
+   */
+  export type SubscriptionPlanPricingCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SubscriptionPlanPricing
+     */
+    select?: SubscriptionPlanPricingSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SubscriptionPlanPricingInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SubscriptionPlanPricing.
+     */
+    data: XOR<SubscriptionPlanPricingCreateInput, SubscriptionPlanPricingUncheckedCreateInput>
+  }
+
+  /**
+   * SubscriptionPlanPricing createMany
+   */
+  export type SubscriptionPlanPricingCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SubscriptionPlanPricings.
+     */
+    data: SubscriptionPlanPricingCreateManyInput | SubscriptionPlanPricingCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SubscriptionPlanPricing createManyAndReturn
+   */
+  export type SubscriptionPlanPricingCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SubscriptionPlanPricing
+     */
+    select?: SubscriptionPlanPricingSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many SubscriptionPlanPricings.
+     */
+    data: SubscriptionPlanPricingCreateManyInput | SubscriptionPlanPricingCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SubscriptionPlanPricingIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SubscriptionPlanPricing update
+   */
+  export type SubscriptionPlanPricingUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SubscriptionPlanPricing
+     */
+    select?: SubscriptionPlanPricingSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SubscriptionPlanPricingInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SubscriptionPlanPricing.
+     */
+    data: XOR<SubscriptionPlanPricingUpdateInput, SubscriptionPlanPricingUncheckedUpdateInput>
+    /**
+     * Choose, which SubscriptionPlanPricing to update.
+     */
+    where: SubscriptionPlanPricingWhereUniqueInput
+  }
+
+  /**
+   * SubscriptionPlanPricing updateMany
+   */
+  export type SubscriptionPlanPricingUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SubscriptionPlanPricings.
+     */
+    data: XOR<SubscriptionPlanPricingUpdateManyMutationInput, SubscriptionPlanPricingUncheckedUpdateManyInput>
+    /**
+     * Filter which SubscriptionPlanPricings to update
+     */
+    where?: SubscriptionPlanPricingWhereInput
+  }
+
+  /**
+   * SubscriptionPlanPricing upsert
+   */
+  export type SubscriptionPlanPricingUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SubscriptionPlanPricing
+     */
+    select?: SubscriptionPlanPricingSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SubscriptionPlanPricingInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SubscriptionPlanPricing to update in case it exists.
+     */
+    where: SubscriptionPlanPricingWhereUniqueInput
+    /**
+     * In case the SubscriptionPlanPricing found by the `where` argument doesn't exist, create a new SubscriptionPlanPricing with this data.
+     */
+    create: XOR<SubscriptionPlanPricingCreateInput, SubscriptionPlanPricingUncheckedCreateInput>
+    /**
+     * In case the SubscriptionPlanPricing was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SubscriptionPlanPricingUpdateInput, SubscriptionPlanPricingUncheckedUpdateInput>
+  }
+
+  /**
+   * SubscriptionPlanPricing delete
+   */
+  export type SubscriptionPlanPricingDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SubscriptionPlanPricing
+     */
+    select?: SubscriptionPlanPricingSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SubscriptionPlanPricingInclude<ExtArgs> | null
+    /**
+     * Filter which SubscriptionPlanPricing to delete.
+     */
+    where: SubscriptionPlanPricingWhereUniqueInput
+  }
+
+  /**
+   * SubscriptionPlanPricing deleteMany
+   */
+  export type SubscriptionPlanPricingDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SubscriptionPlanPricings to delete
+     */
+    where?: SubscriptionPlanPricingWhereInput
+  }
+
+  /**
+   * SubscriptionPlanPricing without action
+   */
+  export type SubscriptionPlanPricingDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SubscriptionPlanPricing
+     */
+    select?: SubscriptionPlanPricingSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SubscriptionPlanPricingInclude<ExtArgs> | null
   }
 
 
@@ -32631,6 +33860,1081 @@ export namespace Prisma {
 
 
   /**
+   * Model PlatformIntegration
+   */
+
+  export type AggregatePlatformIntegration = {
+    _count: PlatformIntegrationCountAggregateOutputType | null
+    _avg: PlatformIntegrationAvgAggregateOutputType | null
+    _sum: PlatformIntegrationSumAggregateOutputType | null
+    _min: PlatformIntegrationMinAggregateOutputType | null
+    _max: PlatformIntegrationMaxAggregateOutputType | null
+  }
+
+  export type PlatformIntegrationAvgAggregateOutputType = {
+    priority: number | null
+  }
+
+  export type PlatformIntegrationSumAggregateOutputType = {
+    priority: number | null
+  }
+
+  export type PlatformIntegrationMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    provider: string | null
+    category: string | null
+    status: string | null
+    isPrimary: boolean | null
+    priority: number | null
+    healthStatus: string | null
+    lastHealthCheck: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    createdBy: string | null
+  }
+
+  export type PlatformIntegrationMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    provider: string | null
+    category: string | null
+    status: string | null
+    isPrimary: boolean | null
+    priority: number | null
+    healthStatus: string | null
+    lastHealthCheck: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    createdBy: string | null
+  }
+
+  export type PlatformIntegrationCountAggregateOutputType = {
+    id: number
+    name: number
+    provider: number
+    category: number
+    status: number
+    isPrimary: number
+    priority: number
+    config: number
+    metadata: number
+    healthStatus: number
+    lastHealthCheck: number
+    usageStats: number
+    createdAt: number
+    updatedAt: number
+    createdBy: number
+    _all: number
+  }
+
+
+  export type PlatformIntegrationAvgAggregateInputType = {
+    priority?: true
+  }
+
+  export type PlatformIntegrationSumAggregateInputType = {
+    priority?: true
+  }
+
+  export type PlatformIntegrationMinAggregateInputType = {
+    id?: true
+    name?: true
+    provider?: true
+    category?: true
+    status?: true
+    isPrimary?: true
+    priority?: true
+    healthStatus?: true
+    lastHealthCheck?: true
+    createdAt?: true
+    updatedAt?: true
+    createdBy?: true
+  }
+
+  export type PlatformIntegrationMaxAggregateInputType = {
+    id?: true
+    name?: true
+    provider?: true
+    category?: true
+    status?: true
+    isPrimary?: true
+    priority?: true
+    healthStatus?: true
+    lastHealthCheck?: true
+    createdAt?: true
+    updatedAt?: true
+    createdBy?: true
+  }
+
+  export type PlatformIntegrationCountAggregateInputType = {
+    id?: true
+    name?: true
+    provider?: true
+    category?: true
+    status?: true
+    isPrimary?: true
+    priority?: true
+    config?: true
+    metadata?: true
+    healthStatus?: true
+    lastHealthCheck?: true
+    usageStats?: true
+    createdAt?: true
+    updatedAt?: true
+    createdBy?: true
+    _all?: true
+  }
+
+  export type PlatformIntegrationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PlatformIntegration to aggregate.
+     */
+    where?: PlatformIntegrationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformIntegrations to fetch.
+     */
+    orderBy?: PlatformIntegrationOrderByWithRelationInput | PlatformIntegrationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PlatformIntegrationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformIntegrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformIntegrations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PlatformIntegrations
+    **/
+    _count?: true | PlatformIntegrationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PlatformIntegrationAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PlatformIntegrationSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PlatformIntegrationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PlatformIntegrationMaxAggregateInputType
+  }
+
+  export type GetPlatformIntegrationAggregateType<T extends PlatformIntegrationAggregateArgs> = {
+        [P in keyof T & keyof AggregatePlatformIntegration]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePlatformIntegration[P]>
+      : GetScalarType<T[P], AggregatePlatformIntegration[P]>
+  }
+
+
+
+
+  export type PlatformIntegrationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PlatformIntegrationWhereInput
+    orderBy?: PlatformIntegrationOrderByWithAggregationInput | PlatformIntegrationOrderByWithAggregationInput[]
+    by: PlatformIntegrationScalarFieldEnum[] | PlatformIntegrationScalarFieldEnum
+    having?: PlatformIntegrationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PlatformIntegrationCountAggregateInputType | true
+    _avg?: PlatformIntegrationAvgAggregateInputType
+    _sum?: PlatformIntegrationSumAggregateInputType
+    _min?: PlatformIntegrationMinAggregateInputType
+    _max?: PlatformIntegrationMaxAggregateInputType
+  }
+
+  export type PlatformIntegrationGroupByOutputType = {
+    id: string
+    name: string
+    provider: string
+    category: string
+    status: string
+    isPrimary: boolean
+    priority: number
+    config: JsonValue
+    metadata: JsonValue | null
+    healthStatus: string | null
+    lastHealthCheck: Date | null
+    usageStats: JsonValue | null
+    createdAt: Date
+    updatedAt: Date
+    createdBy: string
+    _count: PlatformIntegrationCountAggregateOutputType | null
+    _avg: PlatformIntegrationAvgAggregateOutputType | null
+    _sum: PlatformIntegrationSumAggregateOutputType | null
+    _min: PlatformIntegrationMinAggregateOutputType | null
+    _max: PlatformIntegrationMaxAggregateOutputType | null
+  }
+
+  type GetPlatformIntegrationGroupByPayload<T extends PlatformIntegrationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PlatformIntegrationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PlatformIntegrationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PlatformIntegrationGroupByOutputType[P]>
+            : GetScalarType<T[P], PlatformIntegrationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PlatformIntegrationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    provider?: boolean
+    category?: boolean
+    status?: boolean
+    isPrimary?: boolean
+    priority?: boolean
+    config?: boolean
+    metadata?: boolean
+    healthStatus?: boolean
+    lastHealthCheck?: boolean
+    usageStats?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    createdBy?: boolean
+    creator?: boolean | SuperAdminDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["platformIntegration"]>
+
+  export type PlatformIntegrationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    provider?: boolean
+    category?: boolean
+    status?: boolean
+    isPrimary?: boolean
+    priority?: boolean
+    config?: boolean
+    metadata?: boolean
+    healthStatus?: boolean
+    lastHealthCheck?: boolean
+    usageStats?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    createdBy?: boolean
+    creator?: boolean | SuperAdminDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["platformIntegration"]>
+
+  export type PlatformIntegrationSelectScalar = {
+    id?: boolean
+    name?: boolean
+    provider?: boolean
+    category?: boolean
+    status?: boolean
+    isPrimary?: boolean
+    priority?: boolean
+    config?: boolean
+    metadata?: boolean
+    healthStatus?: boolean
+    lastHealthCheck?: boolean
+    usageStats?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    createdBy?: boolean
+  }
+
+  export type PlatformIntegrationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    creator?: boolean | SuperAdminDefaultArgs<ExtArgs>
+  }
+  export type PlatformIntegrationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    creator?: boolean | SuperAdminDefaultArgs<ExtArgs>
+  }
+
+  export type $PlatformIntegrationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PlatformIntegration"
+    objects: {
+      creator: Prisma.$SuperAdminPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      provider: string
+      category: string
+      status: string
+      isPrimary: boolean
+      priority: number
+      config: Prisma.JsonValue
+      metadata: Prisma.JsonValue | null
+      healthStatus: string | null
+      lastHealthCheck: Date | null
+      usageStats: Prisma.JsonValue | null
+      createdAt: Date
+      updatedAt: Date
+      createdBy: string
+    }, ExtArgs["result"]["platformIntegration"]>
+    composites: {}
+  }
+
+  type PlatformIntegrationGetPayload<S extends boolean | null | undefined | PlatformIntegrationDefaultArgs> = $Result.GetResult<Prisma.$PlatformIntegrationPayload, S>
+
+  type PlatformIntegrationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<PlatformIntegrationFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: PlatformIntegrationCountAggregateInputType | true
+    }
+
+  export interface PlatformIntegrationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PlatformIntegration'], meta: { name: 'PlatformIntegration' } }
+    /**
+     * Find zero or one PlatformIntegration that matches the filter.
+     * @param {PlatformIntegrationFindUniqueArgs} args - Arguments to find a PlatformIntegration
+     * @example
+     * // Get one PlatformIntegration
+     * const platformIntegration = await prisma.platformIntegration.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PlatformIntegrationFindUniqueArgs>(args: SelectSubset<T, PlatformIntegrationFindUniqueArgs<ExtArgs>>): Prisma__PlatformIntegrationClient<$Result.GetResult<Prisma.$PlatformIntegrationPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one PlatformIntegration that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {PlatformIntegrationFindUniqueOrThrowArgs} args - Arguments to find a PlatformIntegration
+     * @example
+     * // Get one PlatformIntegration
+     * const platformIntegration = await prisma.platformIntegration.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PlatformIntegrationFindUniqueOrThrowArgs>(args: SelectSubset<T, PlatformIntegrationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PlatformIntegrationClient<$Result.GetResult<Prisma.$PlatformIntegrationPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first PlatformIntegration that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformIntegrationFindFirstArgs} args - Arguments to find a PlatformIntegration
+     * @example
+     * // Get one PlatformIntegration
+     * const platformIntegration = await prisma.platformIntegration.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PlatformIntegrationFindFirstArgs>(args?: SelectSubset<T, PlatformIntegrationFindFirstArgs<ExtArgs>>): Prisma__PlatformIntegrationClient<$Result.GetResult<Prisma.$PlatformIntegrationPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first PlatformIntegration that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformIntegrationFindFirstOrThrowArgs} args - Arguments to find a PlatformIntegration
+     * @example
+     * // Get one PlatformIntegration
+     * const platformIntegration = await prisma.platformIntegration.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PlatformIntegrationFindFirstOrThrowArgs>(args?: SelectSubset<T, PlatformIntegrationFindFirstOrThrowArgs<ExtArgs>>): Prisma__PlatformIntegrationClient<$Result.GetResult<Prisma.$PlatformIntegrationPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more PlatformIntegrations that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformIntegrationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PlatformIntegrations
+     * const platformIntegrations = await prisma.platformIntegration.findMany()
+     * 
+     * // Get first 10 PlatformIntegrations
+     * const platformIntegrations = await prisma.platformIntegration.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const platformIntegrationWithIdOnly = await prisma.platformIntegration.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PlatformIntegrationFindManyArgs>(args?: SelectSubset<T, PlatformIntegrationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlatformIntegrationPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a PlatformIntegration.
+     * @param {PlatformIntegrationCreateArgs} args - Arguments to create a PlatformIntegration.
+     * @example
+     * // Create one PlatformIntegration
+     * const PlatformIntegration = await prisma.platformIntegration.create({
+     *   data: {
+     *     // ... data to create a PlatformIntegration
+     *   }
+     * })
+     * 
+     */
+    create<T extends PlatformIntegrationCreateArgs>(args: SelectSubset<T, PlatformIntegrationCreateArgs<ExtArgs>>): Prisma__PlatformIntegrationClient<$Result.GetResult<Prisma.$PlatformIntegrationPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many PlatformIntegrations.
+     * @param {PlatformIntegrationCreateManyArgs} args - Arguments to create many PlatformIntegrations.
+     * @example
+     * // Create many PlatformIntegrations
+     * const platformIntegration = await prisma.platformIntegration.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PlatformIntegrationCreateManyArgs>(args?: SelectSubset<T, PlatformIntegrationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PlatformIntegrations and returns the data saved in the database.
+     * @param {PlatformIntegrationCreateManyAndReturnArgs} args - Arguments to create many PlatformIntegrations.
+     * @example
+     * // Create many PlatformIntegrations
+     * const platformIntegration = await prisma.platformIntegration.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PlatformIntegrations and only return the `id`
+     * const platformIntegrationWithIdOnly = await prisma.platformIntegration.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PlatformIntegrationCreateManyAndReturnArgs>(args?: SelectSubset<T, PlatformIntegrationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlatformIntegrationPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a PlatformIntegration.
+     * @param {PlatformIntegrationDeleteArgs} args - Arguments to delete one PlatformIntegration.
+     * @example
+     * // Delete one PlatformIntegration
+     * const PlatformIntegration = await prisma.platformIntegration.delete({
+     *   where: {
+     *     // ... filter to delete one PlatformIntegration
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PlatformIntegrationDeleteArgs>(args: SelectSubset<T, PlatformIntegrationDeleteArgs<ExtArgs>>): Prisma__PlatformIntegrationClient<$Result.GetResult<Prisma.$PlatformIntegrationPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one PlatformIntegration.
+     * @param {PlatformIntegrationUpdateArgs} args - Arguments to update one PlatformIntegration.
+     * @example
+     * // Update one PlatformIntegration
+     * const platformIntegration = await prisma.platformIntegration.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PlatformIntegrationUpdateArgs>(args: SelectSubset<T, PlatformIntegrationUpdateArgs<ExtArgs>>): Prisma__PlatformIntegrationClient<$Result.GetResult<Prisma.$PlatformIntegrationPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more PlatformIntegrations.
+     * @param {PlatformIntegrationDeleteManyArgs} args - Arguments to filter PlatformIntegrations to delete.
+     * @example
+     * // Delete a few PlatformIntegrations
+     * const { count } = await prisma.platformIntegration.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PlatformIntegrationDeleteManyArgs>(args?: SelectSubset<T, PlatformIntegrationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PlatformIntegrations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformIntegrationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PlatformIntegrations
+     * const platformIntegration = await prisma.platformIntegration.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PlatformIntegrationUpdateManyArgs>(args: SelectSubset<T, PlatformIntegrationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PlatformIntegration.
+     * @param {PlatformIntegrationUpsertArgs} args - Arguments to update or create a PlatformIntegration.
+     * @example
+     * // Update or create a PlatformIntegration
+     * const platformIntegration = await prisma.platformIntegration.upsert({
+     *   create: {
+     *     // ... data to create a PlatformIntegration
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PlatformIntegration we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PlatformIntegrationUpsertArgs>(args: SelectSubset<T, PlatformIntegrationUpsertArgs<ExtArgs>>): Prisma__PlatformIntegrationClient<$Result.GetResult<Prisma.$PlatformIntegrationPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of PlatformIntegrations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformIntegrationCountArgs} args - Arguments to filter PlatformIntegrations to count.
+     * @example
+     * // Count the number of PlatformIntegrations
+     * const count = await prisma.platformIntegration.count({
+     *   where: {
+     *     // ... the filter for the PlatformIntegrations we want to count
+     *   }
+     * })
+    **/
+    count<T extends PlatformIntegrationCountArgs>(
+      args?: Subset<T, PlatformIntegrationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PlatformIntegrationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PlatformIntegration.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformIntegrationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PlatformIntegrationAggregateArgs>(args: Subset<T, PlatformIntegrationAggregateArgs>): Prisma.PrismaPromise<GetPlatformIntegrationAggregateType<T>>
+
+    /**
+     * Group by PlatformIntegration.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformIntegrationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PlatformIntegrationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PlatformIntegrationGroupByArgs['orderBy'] }
+        : { orderBy?: PlatformIntegrationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PlatformIntegrationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPlatformIntegrationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PlatformIntegration model
+   */
+  readonly fields: PlatformIntegrationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PlatformIntegration.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PlatformIntegrationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    creator<T extends SuperAdminDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdminDefaultArgs<ExtArgs>>): Prisma__SuperAdminClient<$Result.GetResult<Prisma.$SuperAdminPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PlatformIntegration model
+   */ 
+  interface PlatformIntegrationFieldRefs {
+    readonly id: FieldRef<"PlatformIntegration", 'String'>
+    readonly name: FieldRef<"PlatformIntegration", 'String'>
+    readonly provider: FieldRef<"PlatformIntegration", 'String'>
+    readonly category: FieldRef<"PlatformIntegration", 'String'>
+    readonly status: FieldRef<"PlatformIntegration", 'String'>
+    readonly isPrimary: FieldRef<"PlatformIntegration", 'Boolean'>
+    readonly priority: FieldRef<"PlatformIntegration", 'Int'>
+    readonly config: FieldRef<"PlatformIntegration", 'Json'>
+    readonly metadata: FieldRef<"PlatformIntegration", 'Json'>
+    readonly healthStatus: FieldRef<"PlatformIntegration", 'String'>
+    readonly lastHealthCheck: FieldRef<"PlatformIntegration", 'DateTime'>
+    readonly usageStats: FieldRef<"PlatformIntegration", 'Json'>
+    readonly createdAt: FieldRef<"PlatformIntegration", 'DateTime'>
+    readonly updatedAt: FieldRef<"PlatformIntegration", 'DateTime'>
+    readonly createdBy: FieldRef<"PlatformIntegration", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PlatformIntegration findUnique
+   */
+  export type PlatformIntegrationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformIntegration
+     */
+    select?: PlatformIntegrationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformIntegrationInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformIntegration to fetch.
+     */
+    where: PlatformIntegrationWhereUniqueInput
+  }
+
+  /**
+   * PlatformIntegration findUniqueOrThrow
+   */
+  export type PlatformIntegrationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformIntegration
+     */
+    select?: PlatformIntegrationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformIntegrationInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformIntegration to fetch.
+     */
+    where: PlatformIntegrationWhereUniqueInput
+  }
+
+  /**
+   * PlatformIntegration findFirst
+   */
+  export type PlatformIntegrationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformIntegration
+     */
+    select?: PlatformIntegrationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformIntegrationInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformIntegration to fetch.
+     */
+    where?: PlatformIntegrationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformIntegrations to fetch.
+     */
+    orderBy?: PlatformIntegrationOrderByWithRelationInput | PlatformIntegrationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PlatformIntegrations.
+     */
+    cursor?: PlatformIntegrationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformIntegrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformIntegrations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PlatformIntegrations.
+     */
+    distinct?: PlatformIntegrationScalarFieldEnum | PlatformIntegrationScalarFieldEnum[]
+  }
+
+  /**
+   * PlatformIntegration findFirstOrThrow
+   */
+  export type PlatformIntegrationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformIntegration
+     */
+    select?: PlatformIntegrationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformIntegrationInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformIntegration to fetch.
+     */
+    where?: PlatformIntegrationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformIntegrations to fetch.
+     */
+    orderBy?: PlatformIntegrationOrderByWithRelationInput | PlatformIntegrationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PlatformIntegrations.
+     */
+    cursor?: PlatformIntegrationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformIntegrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformIntegrations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PlatformIntegrations.
+     */
+    distinct?: PlatformIntegrationScalarFieldEnum | PlatformIntegrationScalarFieldEnum[]
+  }
+
+  /**
+   * PlatformIntegration findMany
+   */
+  export type PlatformIntegrationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformIntegration
+     */
+    select?: PlatformIntegrationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformIntegrationInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformIntegrations to fetch.
+     */
+    where?: PlatformIntegrationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformIntegrations to fetch.
+     */
+    orderBy?: PlatformIntegrationOrderByWithRelationInput | PlatformIntegrationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PlatformIntegrations.
+     */
+    cursor?: PlatformIntegrationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformIntegrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformIntegrations.
+     */
+    skip?: number
+    distinct?: PlatformIntegrationScalarFieldEnum | PlatformIntegrationScalarFieldEnum[]
+  }
+
+  /**
+   * PlatformIntegration create
+   */
+  export type PlatformIntegrationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformIntegration
+     */
+    select?: PlatformIntegrationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformIntegrationInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PlatformIntegration.
+     */
+    data: XOR<PlatformIntegrationCreateInput, PlatformIntegrationUncheckedCreateInput>
+  }
+
+  /**
+   * PlatformIntegration createMany
+   */
+  export type PlatformIntegrationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PlatformIntegrations.
+     */
+    data: PlatformIntegrationCreateManyInput | PlatformIntegrationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PlatformIntegration createManyAndReturn
+   */
+  export type PlatformIntegrationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformIntegration
+     */
+    select?: PlatformIntegrationSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many PlatformIntegrations.
+     */
+    data: PlatformIntegrationCreateManyInput | PlatformIntegrationCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformIntegrationIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PlatformIntegration update
+   */
+  export type PlatformIntegrationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformIntegration
+     */
+    select?: PlatformIntegrationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformIntegrationInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PlatformIntegration.
+     */
+    data: XOR<PlatformIntegrationUpdateInput, PlatformIntegrationUncheckedUpdateInput>
+    /**
+     * Choose, which PlatformIntegration to update.
+     */
+    where: PlatformIntegrationWhereUniqueInput
+  }
+
+  /**
+   * PlatformIntegration updateMany
+   */
+  export type PlatformIntegrationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PlatformIntegrations.
+     */
+    data: XOR<PlatformIntegrationUpdateManyMutationInput, PlatformIntegrationUncheckedUpdateManyInput>
+    /**
+     * Filter which PlatformIntegrations to update
+     */
+    where?: PlatformIntegrationWhereInput
+  }
+
+  /**
+   * PlatformIntegration upsert
+   */
+  export type PlatformIntegrationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformIntegration
+     */
+    select?: PlatformIntegrationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformIntegrationInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PlatformIntegration to update in case it exists.
+     */
+    where: PlatformIntegrationWhereUniqueInput
+    /**
+     * In case the PlatformIntegration found by the `where` argument doesn't exist, create a new PlatformIntegration with this data.
+     */
+    create: XOR<PlatformIntegrationCreateInput, PlatformIntegrationUncheckedCreateInput>
+    /**
+     * In case the PlatformIntegration was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PlatformIntegrationUpdateInput, PlatformIntegrationUncheckedUpdateInput>
+  }
+
+  /**
+   * PlatformIntegration delete
+   */
+  export type PlatformIntegrationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformIntegration
+     */
+    select?: PlatformIntegrationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformIntegrationInclude<ExtArgs> | null
+    /**
+     * Filter which PlatformIntegration to delete.
+     */
+    where: PlatformIntegrationWhereUniqueInput
+  }
+
+  /**
+   * PlatformIntegration deleteMany
+   */
+  export type PlatformIntegrationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PlatformIntegrations to delete
+     */
+    where?: PlatformIntegrationWhereInput
+  }
+
+  /**
+   * PlatformIntegration without action
+   */
+  export type PlatformIntegrationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformIntegration
+     */
+    select?: PlatformIntegrationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformIntegrationInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model MessagingProviderConfig
    */
 
@@ -38908,6 +41212,19 @@ export namespace Prisma {
   export type SubscriptionPlanScalarFieldEnum = (typeof SubscriptionPlanScalarFieldEnum)[keyof typeof SubscriptionPlanScalarFieldEnum]
 
 
+  export const SubscriptionPlanPricingScalarFieldEnum: {
+    id: 'id',
+    planId: 'planId',
+    countryCode: 'countryCode',
+    currency: 'currency',
+    price: 'price',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type SubscriptionPlanPricingScalarFieldEnum = (typeof SubscriptionPlanPricingScalarFieldEnum)[keyof typeof SubscriptionPlanPricingScalarFieldEnum]
+
+
   export const SubscriptionScalarFieldEnum: {
     id: 'id',
     tenantId: 'tenantId',
@@ -39214,6 +41531,27 @@ export namespace Prisma {
   };
 
   export type EmailProviderConfigScalarFieldEnum = (typeof EmailProviderConfigScalarFieldEnum)[keyof typeof EmailProviderConfigScalarFieldEnum]
+
+
+  export const PlatformIntegrationScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    provider: 'provider',
+    category: 'category',
+    status: 'status',
+    isPrimary: 'isPrimary',
+    priority: 'priority',
+    config: 'config',
+    metadata: 'metadata',
+    healthStatus: 'healthStatus',
+    lastHealthCheck: 'lastHealthCheck',
+    usageStats: 'usageStats',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    createdBy: 'createdBy'
+  };
+
+  export type PlatformIntegrationScalarFieldEnum = (typeof PlatformIntegrationScalarFieldEnum)[keyof typeof PlatformIntegrationScalarFieldEnum]
 
 
   export const MessagingProviderConfigScalarFieldEnum: {
@@ -39849,6 +42187,7 @@ export namespace Prisma {
     databaseConfigChanges?: DatabaseConfigHistoryListRelationFilter
     temporaryPasswords?: TenantAdminTemporaryPasswordListRelationFilter
     emailConfigs?: EmailProviderConfigListRelationFilter
+    platformIntegrations?: PlatformIntegrationListRelationFilter
     createdByAdmin?: XOR<SuperAdminNullableRelationFilter, SuperAdminWhereInput> | null
     createdAdmins?: SuperAdminListRelationFilter
   }
@@ -39873,6 +42212,7 @@ export namespace Prisma {
     databaseConfigChanges?: DatabaseConfigHistoryOrderByRelationAggregateInput
     temporaryPasswords?: TenantAdminTemporaryPasswordOrderByRelationAggregateInput
     emailConfigs?: EmailProviderConfigOrderByRelationAggregateInput
+    platformIntegrations?: PlatformIntegrationOrderByRelationAggregateInput
     createdByAdmin?: SuperAdminOrderByWithRelationInput
     createdAdmins?: SuperAdminOrderByRelationAggregateInput
   }
@@ -39900,6 +42240,7 @@ export namespace Prisma {
     databaseConfigChanges?: DatabaseConfigHistoryListRelationFilter
     temporaryPasswords?: TenantAdminTemporaryPasswordListRelationFilter
     emailConfigs?: EmailProviderConfigListRelationFilter
+    platformIntegrations?: PlatformIntegrationListRelationFilter
     createdByAdmin?: XOR<SuperAdminNullableRelationFilter, SuperAdminWhereInput> | null
     createdAdmins?: SuperAdminListRelationFilter
   }, "id" | "email">
@@ -40298,8 +42639,8 @@ export namespace Prisma {
     name?: StringFilter<"SubscriptionPlan"> | string
     description?: StringNullableFilter<"SubscriptionPlan"> | string | null
     planType?: StringFilter<"SubscriptionPlan"> | string
-    price?: FloatFilter<"SubscriptionPlan"> | number
-    currency?: StringFilter<"SubscriptionPlan"> | string
+    price?: FloatNullableFilter<"SubscriptionPlan"> | number | null
+    currency?: StringNullableFilter<"SubscriptionPlan"> | string | null
     billingCycle?: StringFilter<"SubscriptionPlan"> | string
     organizationTypeId?: StringNullableFilter<"SubscriptionPlan"> | string | null
     includedModules?: JsonNullableFilter<"SubscriptionPlan">
@@ -40307,6 +42648,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"SubscriptionPlan"> | Date | string
     updatedAt?: DateTimeFilter<"SubscriptionPlan"> | Date | string
     organizationType?: XOR<OrganizationTypeNullableRelationFilter, OrganizationTypeWhereInput> | null
+    pricing?: SubscriptionPlanPricingListRelationFilter
     licenseTypes?: SubscriptionPlanLicenseListRelationFilter
     subscriptions?: SubscriptionListRelationFilter
   }
@@ -40316,8 +42658,8 @@ export namespace Prisma {
     name?: SortOrder
     description?: SortOrderInput | SortOrder
     planType?: SortOrder
-    price?: SortOrder
-    currency?: SortOrder
+    price?: SortOrderInput | SortOrder
+    currency?: SortOrderInput | SortOrder
     billingCycle?: SortOrder
     organizationTypeId?: SortOrderInput | SortOrder
     includedModules?: SortOrderInput | SortOrder
@@ -40325,6 +42667,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     organizationType?: OrganizationTypeOrderByWithRelationInput
+    pricing?: SubscriptionPlanPricingOrderByRelationAggregateInput
     licenseTypes?: SubscriptionPlanLicenseOrderByRelationAggregateInput
     subscriptions?: SubscriptionOrderByRelationAggregateInput
   }
@@ -40337,8 +42680,8 @@ export namespace Prisma {
     NOT?: SubscriptionPlanWhereInput | SubscriptionPlanWhereInput[]
     description?: StringNullableFilter<"SubscriptionPlan"> | string | null
     planType?: StringFilter<"SubscriptionPlan"> | string
-    price?: FloatFilter<"SubscriptionPlan"> | number
-    currency?: StringFilter<"SubscriptionPlan"> | string
+    price?: FloatNullableFilter<"SubscriptionPlan"> | number | null
+    currency?: StringNullableFilter<"SubscriptionPlan"> | string | null
     billingCycle?: StringFilter<"SubscriptionPlan"> | string
     organizationTypeId?: StringNullableFilter<"SubscriptionPlan"> | string | null
     includedModules?: JsonNullableFilter<"SubscriptionPlan">
@@ -40346,6 +42689,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"SubscriptionPlan"> | Date | string
     updatedAt?: DateTimeFilter<"SubscriptionPlan"> | Date | string
     organizationType?: XOR<OrganizationTypeNullableRelationFilter, OrganizationTypeWhereInput> | null
+    pricing?: SubscriptionPlanPricingListRelationFilter
     licenseTypes?: SubscriptionPlanLicenseListRelationFilter
     subscriptions?: SubscriptionListRelationFilter
   }, "id" | "name">
@@ -40355,8 +42699,8 @@ export namespace Prisma {
     name?: SortOrder
     description?: SortOrderInput | SortOrder
     planType?: SortOrder
-    price?: SortOrder
-    currency?: SortOrder
+    price?: SortOrderInput | SortOrder
+    currency?: SortOrderInput | SortOrder
     billingCycle?: SortOrder
     organizationTypeId?: SortOrderInput | SortOrder
     includedModules?: SortOrderInput | SortOrder
@@ -40378,14 +42722,82 @@ export namespace Prisma {
     name?: StringWithAggregatesFilter<"SubscriptionPlan"> | string
     description?: StringNullableWithAggregatesFilter<"SubscriptionPlan"> | string | null
     planType?: StringWithAggregatesFilter<"SubscriptionPlan"> | string
-    price?: FloatWithAggregatesFilter<"SubscriptionPlan"> | number
-    currency?: StringWithAggregatesFilter<"SubscriptionPlan"> | string
+    price?: FloatNullableWithAggregatesFilter<"SubscriptionPlan"> | number | null
+    currency?: StringNullableWithAggregatesFilter<"SubscriptionPlan"> | string | null
     billingCycle?: StringWithAggregatesFilter<"SubscriptionPlan"> | string
     organizationTypeId?: StringNullableWithAggregatesFilter<"SubscriptionPlan"> | string | null
     includedModules?: JsonNullableWithAggregatesFilter<"SubscriptionPlan">
     featureFlags?: JsonNullableWithAggregatesFilter<"SubscriptionPlan">
     createdAt?: DateTimeWithAggregatesFilter<"SubscriptionPlan"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"SubscriptionPlan"> | Date | string
+  }
+
+  export type SubscriptionPlanPricingWhereInput = {
+    AND?: SubscriptionPlanPricingWhereInput | SubscriptionPlanPricingWhereInput[]
+    OR?: SubscriptionPlanPricingWhereInput[]
+    NOT?: SubscriptionPlanPricingWhereInput | SubscriptionPlanPricingWhereInput[]
+    id?: StringFilter<"SubscriptionPlanPricing"> | string
+    planId?: StringFilter<"SubscriptionPlanPricing"> | string
+    countryCode?: StringNullableFilter<"SubscriptionPlanPricing"> | string | null
+    currency?: StringFilter<"SubscriptionPlanPricing"> | string
+    price?: FloatFilter<"SubscriptionPlanPricing"> | number
+    createdAt?: DateTimeFilter<"SubscriptionPlanPricing"> | Date | string
+    updatedAt?: DateTimeFilter<"SubscriptionPlanPricing"> | Date | string
+    plan?: XOR<SubscriptionPlanRelationFilter, SubscriptionPlanWhereInput>
+  }
+
+  export type SubscriptionPlanPricingOrderByWithRelationInput = {
+    id?: SortOrder
+    planId?: SortOrder
+    countryCode?: SortOrderInput | SortOrder
+    currency?: SortOrder
+    price?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    plan?: SubscriptionPlanOrderByWithRelationInput
+  }
+
+  export type SubscriptionPlanPricingWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    planId_countryCode_currency?: SubscriptionPlanPricingPlanIdCountryCodeCurrencyCompoundUniqueInput
+    AND?: SubscriptionPlanPricingWhereInput | SubscriptionPlanPricingWhereInput[]
+    OR?: SubscriptionPlanPricingWhereInput[]
+    NOT?: SubscriptionPlanPricingWhereInput | SubscriptionPlanPricingWhereInput[]
+    planId?: StringFilter<"SubscriptionPlanPricing"> | string
+    countryCode?: StringNullableFilter<"SubscriptionPlanPricing"> | string | null
+    currency?: StringFilter<"SubscriptionPlanPricing"> | string
+    price?: FloatFilter<"SubscriptionPlanPricing"> | number
+    createdAt?: DateTimeFilter<"SubscriptionPlanPricing"> | Date | string
+    updatedAt?: DateTimeFilter<"SubscriptionPlanPricing"> | Date | string
+    plan?: XOR<SubscriptionPlanRelationFilter, SubscriptionPlanWhereInput>
+  }, "id" | "planId_countryCode_currency">
+
+  export type SubscriptionPlanPricingOrderByWithAggregationInput = {
+    id?: SortOrder
+    planId?: SortOrder
+    countryCode?: SortOrderInput | SortOrder
+    currency?: SortOrder
+    price?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: SubscriptionPlanPricingCountOrderByAggregateInput
+    _avg?: SubscriptionPlanPricingAvgOrderByAggregateInput
+    _max?: SubscriptionPlanPricingMaxOrderByAggregateInput
+    _min?: SubscriptionPlanPricingMinOrderByAggregateInput
+    _sum?: SubscriptionPlanPricingSumOrderByAggregateInput
+  }
+
+  export type SubscriptionPlanPricingScalarWhereWithAggregatesInput = {
+    AND?: SubscriptionPlanPricingScalarWhereWithAggregatesInput | SubscriptionPlanPricingScalarWhereWithAggregatesInput[]
+    OR?: SubscriptionPlanPricingScalarWhereWithAggregatesInput[]
+    NOT?: SubscriptionPlanPricingScalarWhereWithAggregatesInput | SubscriptionPlanPricingScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SubscriptionPlanPricing"> | string
+    planId?: StringWithAggregatesFilter<"SubscriptionPlanPricing"> | string
+    countryCode?: StringNullableWithAggregatesFilter<"SubscriptionPlanPricing"> | string | null
+    currency?: StringWithAggregatesFilter<"SubscriptionPlanPricing"> | string
+    price?: FloatWithAggregatesFilter<"SubscriptionPlanPricing"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"SubscriptionPlanPricing"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"SubscriptionPlanPricing"> | Date | string
   }
 
   export type SubscriptionWhereInput = {
@@ -41987,6 +44399,114 @@ export namespace Prisma {
     lastTestResult?: JsonNullableWithAggregatesFilter<"EmailProviderConfig">
   }
 
+  export type PlatformIntegrationWhereInput = {
+    AND?: PlatformIntegrationWhereInput | PlatformIntegrationWhereInput[]
+    OR?: PlatformIntegrationWhereInput[]
+    NOT?: PlatformIntegrationWhereInput | PlatformIntegrationWhereInput[]
+    id?: StringFilter<"PlatformIntegration"> | string
+    name?: StringFilter<"PlatformIntegration"> | string
+    provider?: StringFilter<"PlatformIntegration"> | string
+    category?: StringFilter<"PlatformIntegration"> | string
+    status?: StringFilter<"PlatformIntegration"> | string
+    isPrimary?: BoolFilter<"PlatformIntegration"> | boolean
+    priority?: IntFilter<"PlatformIntegration"> | number
+    config?: JsonFilter<"PlatformIntegration">
+    metadata?: JsonNullableFilter<"PlatformIntegration">
+    healthStatus?: StringNullableFilter<"PlatformIntegration"> | string | null
+    lastHealthCheck?: DateTimeNullableFilter<"PlatformIntegration"> | Date | string | null
+    usageStats?: JsonNullableFilter<"PlatformIntegration">
+    createdAt?: DateTimeFilter<"PlatformIntegration"> | Date | string
+    updatedAt?: DateTimeFilter<"PlatformIntegration"> | Date | string
+    createdBy?: StringFilter<"PlatformIntegration"> | string
+    creator?: XOR<SuperAdminRelationFilter, SuperAdminWhereInput>
+  }
+
+  export type PlatformIntegrationOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    provider?: SortOrder
+    category?: SortOrder
+    status?: SortOrder
+    isPrimary?: SortOrder
+    priority?: SortOrder
+    config?: SortOrder
+    metadata?: SortOrderInput | SortOrder
+    healthStatus?: SortOrderInput | SortOrder
+    lastHealthCheck?: SortOrderInput | SortOrder
+    usageStats?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    createdBy?: SortOrder
+    creator?: SuperAdminOrderByWithRelationInput
+  }
+
+  export type PlatformIntegrationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    provider_name?: PlatformIntegrationProviderNameCompoundUniqueInput
+    AND?: PlatformIntegrationWhereInput | PlatformIntegrationWhereInput[]
+    OR?: PlatformIntegrationWhereInput[]
+    NOT?: PlatformIntegrationWhereInput | PlatformIntegrationWhereInput[]
+    name?: StringFilter<"PlatformIntegration"> | string
+    provider?: StringFilter<"PlatformIntegration"> | string
+    category?: StringFilter<"PlatformIntegration"> | string
+    status?: StringFilter<"PlatformIntegration"> | string
+    isPrimary?: BoolFilter<"PlatformIntegration"> | boolean
+    priority?: IntFilter<"PlatformIntegration"> | number
+    config?: JsonFilter<"PlatformIntegration">
+    metadata?: JsonNullableFilter<"PlatformIntegration">
+    healthStatus?: StringNullableFilter<"PlatformIntegration"> | string | null
+    lastHealthCheck?: DateTimeNullableFilter<"PlatformIntegration"> | Date | string | null
+    usageStats?: JsonNullableFilter<"PlatformIntegration">
+    createdAt?: DateTimeFilter<"PlatformIntegration"> | Date | string
+    updatedAt?: DateTimeFilter<"PlatformIntegration"> | Date | string
+    createdBy?: StringFilter<"PlatformIntegration"> | string
+    creator?: XOR<SuperAdminRelationFilter, SuperAdminWhereInput>
+  }, "id" | "provider_name">
+
+  export type PlatformIntegrationOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    provider?: SortOrder
+    category?: SortOrder
+    status?: SortOrder
+    isPrimary?: SortOrder
+    priority?: SortOrder
+    config?: SortOrder
+    metadata?: SortOrderInput | SortOrder
+    healthStatus?: SortOrderInput | SortOrder
+    lastHealthCheck?: SortOrderInput | SortOrder
+    usageStats?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    createdBy?: SortOrder
+    _count?: PlatformIntegrationCountOrderByAggregateInput
+    _avg?: PlatformIntegrationAvgOrderByAggregateInput
+    _max?: PlatformIntegrationMaxOrderByAggregateInput
+    _min?: PlatformIntegrationMinOrderByAggregateInput
+    _sum?: PlatformIntegrationSumOrderByAggregateInput
+  }
+
+  export type PlatformIntegrationScalarWhereWithAggregatesInput = {
+    AND?: PlatformIntegrationScalarWhereWithAggregatesInput | PlatformIntegrationScalarWhereWithAggregatesInput[]
+    OR?: PlatformIntegrationScalarWhereWithAggregatesInput[]
+    NOT?: PlatformIntegrationScalarWhereWithAggregatesInput | PlatformIntegrationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PlatformIntegration"> | string
+    name?: StringWithAggregatesFilter<"PlatformIntegration"> | string
+    provider?: StringWithAggregatesFilter<"PlatformIntegration"> | string
+    category?: StringWithAggregatesFilter<"PlatformIntegration"> | string
+    status?: StringWithAggregatesFilter<"PlatformIntegration"> | string
+    isPrimary?: BoolWithAggregatesFilter<"PlatformIntegration"> | boolean
+    priority?: IntWithAggregatesFilter<"PlatformIntegration"> | number
+    config?: JsonWithAggregatesFilter<"PlatformIntegration">
+    metadata?: JsonNullableWithAggregatesFilter<"PlatformIntegration">
+    healthStatus?: StringNullableWithAggregatesFilter<"PlatformIntegration"> | string | null
+    lastHealthCheck?: DateTimeNullableWithAggregatesFilter<"PlatformIntegration"> | Date | string | null
+    usageStats?: JsonNullableWithAggregatesFilter<"PlatformIntegration">
+    createdAt?: DateTimeWithAggregatesFilter<"PlatformIntegration"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"PlatformIntegration"> | Date | string
+    createdBy?: StringWithAggregatesFilter<"PlatformIntegration"> | string
+  }
+
   export type MessagingProviderConfigWhereInput = {
     AND?: MessagingProviderConfigWhereInput | MessagingProviderConfigWhereInput[]
     OR?: MessagingProviderConfigWhereInput[]
@@ -42947,6 +45467,7 @@ export namespace Prisma {
     databaseConfigChanges?: DatabaseConfigHistoryCreateNestedManyWithoutChangedByUserInput
     temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutCreatorInput
     emailConfigs?: EmailProviderConfigCreateNestedManyWithoutCreatorInput
+    platformIntegrations?: PlatformIntegrationCreateNestedManyWithoutCreatorInput
     createdByAdmin?: SuperAdminCreateNestedOneWithoutCreatedAdminsInput
     createdAdmins?: SuperAdminCreateNestedManyWithoutCreatedByAdminInput
   }
@@ -42971,6 +45492,7 @@ export namespace Prisma {
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutCreatorInput
     emailConfigs?: EmailProviderConfigUncheckedCreateNestedManyWithoutCreatorInput
+    platformIntegrations?: PlatformIntegrationUncheckedCreateNestedManyWithoutCreatorInput
     createdAdmins?: SuperAdminUncheckedCreateNestedManyWithoutCreatedByAdminInput
   }
 
@@ -42993,6 +45515,7 @@ export namespace Prisma {
     databaseConfigChanges?: DatabaseConfigHistoryUpdateManyWithoutChangedByUserNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutCreatorNestedInput
     emailConfigs?: EmailProviderConfigUpdateManyWithoutCreatorNestedInput
+    platformIntegrations?: PlatformIntegrationUpdateManyWithoutCreatorNestedInput
     createdByAdmin?: SuperAdminUpdateOneWithoutCreatedAdminsNestedInput
     createdAdmins?: SuperAdminUpdateManyWithoutCreatedByAdminNestedInput
   }
@@ -43017,6 +45540,7 @@ export namespace Prisma {
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutCreatorNestedInput
     emailConfigs?: EmailProviderConfigUncheckedUpdateManyWithoutCreatorNestedInput
+    platformIntegrations?: PlatformIntegrationUncheckedUpdateManyWithoutCreatorNestedInput
     createdAdmins?: SuperAdminUncheckedUpdateManyWithoutCreatedByAdminNestedInput
   }
 
@@ -43532,14 +46056,15 @@ export namespace Prisma {
     name: string
     description?: string | null
     planType: string
-    price: number
-    currency?: string
+    price?: number | null
+    currency?: string | null
     billingCycle: string
     includedModules?: NullableJsonNullValueInput | InputJsonValue
     featureFlags?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     organizationType?: OrganizationTypeCreateNestedOneWithoutSubscriptionPlansInput
+    pricing?: SubscriptionPlanPricingCreateNestedManyWithoutPlanInput
     licenseTypes?: SubscriptionPlanLicenseCreateNestedManyWithoutPlanInput
     subscriptions?: SubscriptionCreateNestedManyWithoutPlanInput
   }
@@ -43549,14 +46074,15 @@ export namespace Prisma {
     name: string
     description?: string | null
     planType: string
-    price: number
-    currency?: string
+    price?: number | null
+    currency?: string | null
     billingCycle: string
     organizationTypeId?: string | null
     includedModules?: NullableJsonNullValueInput | InputJsonValue
     featureFlags?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
+    pricing?: SubscriptionPlanPricingUncheckedCreateNestedManyWithoutPlanInput
     licenseTypes?: SubscriptionPlanLicenseUncheckedCreateNestedManyWithoutPlanInput
     subscriptions?: SubscriptionUncheckedCreateNestedManyWithoutPlanInput
   }
@@ -43566,14 +46092,15 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     planType?: StringFieldUpdateOperationsInput | string
-    price?: FloatFieldUpdateOperationsInput | number
-    currency?: StringFieldUpdateOperationsInput | string
+    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    currency?: NullableStringFieldUpdateOperationsInput | string | null
     billingCycle?: StringFieldUpdateOperationsInput | string
     includedModules?: NullableJsonNullValueInput | InputJsonValue
     featureFlags?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     organizationType?: OrganizationTypeUpdateOneWithoutSubscriptionPlansNestedInput
+    pricing?: SubscriptionPlanPricingUpdateManyWithoutPlanNestedInput
     licenseTypes?: SubscriptionPlanLicenseUpdateManyWithoutPlanNestedInput
     subscriptions?: SubscriptionUpdateManyWithoutPlanNestedInput
   }
@@ -43583,14 +46110,15 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     planType?: StringFieldUpdateOperationsInput | string
-    price?: FloatFieldUpdateOperationsInput | number
-    currency?: StringFieldUpdateOperationsInput | string
+    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    currency?: NullableStringFieldUpdateOperationsInput | string | null
     billingCycle?: StringFieldUpdateOperationsInput | string
     organizationTypeId?: NullableStringFieldUpdateOperationsInput | string | null
     includedModules?: NullableJsonNullValueInput | InputJsonValue
     featureFlags?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    pricing?: SubscriptionPlanPricingUncheckedUpdateManyWithoutPlanNestedInput
     licenseTypes?: SubscriptionPlanLicenseUncheckedUpdateManyWithoutPlanNestedInput
     subscriptions?: SubscriptionUncheckedUpdateManyWithoutPlanNestedInput
   }
@@ -43600,8 +46128,8 @@ export namespace Prisma {
     name: string
     description?: string | null
     planType: string
-    price: number
-    currency?: string
+    price?: number | null
+    currency?: string | null
     billingCycle: string
     organizationTypeId?: string | null
     includedModules?: NullableJsonNullValueInput | InputJsonValue
@@ -43615,8 +46143,8 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     planType?: StringFieldUpdateOperationsInput | string
-    price?: FloatFieldUpdateOperationsInput | number
-    currency?: StringFieldUpdateOperationsInput | string
+    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    currency?: NullableStringFieldUpdateOperationsInput | string | null
     billingCycle?: StringFieldUpdateOperationsInput | string
     includedModules?: NullableJsonNullValueInput | InputJsonValue
     featureFlags?: NullableJsonNullValueInput | InputJsonValue
@@ -43629,12 +46157,81 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     planType?: StringFieldUpdateOperationsInput | string
-    price?: FloatFieldUpdateOperationsInput | number
-    currency?: StringFieldUpdateOperationsInput | string
+    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    currency?: NullableStringFieldUpdateOperationsInput | string | null
     billingCycle?: StringFieldUpdateOperationsInput | string
     organizationTypeId?: NullableStringFieldUpdateOperationsInput | string | null
     includedModules?: NullableJsonNullValueInput | InputJsonValue
     featureFlags?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SubscriptionPlanPricingCreateInput = {
+    id?: string
+    countryCode?: string | null
+    currency: string
+    price: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    plan: SubscriptionPlanCreateNestedOneWithoutPricingInput
+  }
+
+  export type SubscriptionPlanPricingUncheckedCreateInput = {
+    id?: string
+    planId: string
+    countryCode?: string | null
+    currency: string
+    price: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SubscriptionPlanPricingUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    countryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    price?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    plan?: SubscriptionPlanUpdateOneRequiredWithoutPricingNestedInput
+  }
+
+  export type SubscriptionPlanPricingUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    planId?: StringFieldUpdateOperationsInput | string
+    countryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    price?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SubscriptionPlanPricingCreateManyInput = {
+    id?: string
+    planId: string
+    countryCode?: string | null
+    currency: string
+    price: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SubscriptionPlanPricingUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    countryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    price?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SubscriptionPlanPricingUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    planId?: StringFieldUpdateOperationsInput | string
+    countryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    price?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -45401,6 +47998,131 @@ export namespace Prisma {
     lastTestResult?: NullableJsonNullValueInput | InputJsonValue
   }
 
+  export type PlatformIntegrationCreateInput = {
+    id?: string
+    name: string
+    provider: string
+    category: string
+    status?: string
+    isPrimary?: boolean
+    priority?: number
+    config: JsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    healthStatus?: string | null
+    lastHealthCheck?: Date | string | null
+    usageStats?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    creator: SuperAdminCreateNestedOneWithoutPlatformIntegrationsInput
+  }
+
+  export type PlatformIntegrationUncheckedCreateInput = {
+    id?: string
+    name: string
+    provider: string
+    category: string
+    status?: string
+    isPrimary?: boolean
+    priority?: number
+    config: JsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    healthStatus?: string | null
+    lastHealthCheck?: Date | string | null
+    usageStats?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdBy: string
+  }
+
+  export type PlatformIntegrationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    provider?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    config?: JsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    healthStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    lastHealthCheck?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    usageStats?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    creator?: SuperAdminUpdateOneRequiredWithoutPlatformIntegrationsNestedInput
+  }
+
+  export type PlatformIntegrationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    provider?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    config?: JsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    healthStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    lastHealthCheck?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    usageStats?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type PlatformIntegrationCreateManyInput = {
+    id?: string
+    name: string
+    provider: string
+    category: string
+    status?: string
+    isPrimary?: boolean
+    priority?: number
+    config: JsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    healthStatus?: string | null
+    lastHealthCheck?: Date | string | null
+    usageStats?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdBy: string
+  }
+
+  export type PlatformIntegrationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    provider?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    config?: JsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    healthStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    lastHealthCheck?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    usageStats?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformIntegrationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    provider?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    config?: JsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    healthStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    lastHealthCheck?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    usageStats?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: StringFieldUpdateOperationsInput | string
+  }
+
   export type MessagingProviderConfigCreateInput = {
     id?: string
     channels?: MessagingProviderConfigCreatechannelsInput | string[]
@@ -46451,6 +49173,12 @@ export namespace Prisma {
     none?: EmailProviderConfigWhereInput
   }
 
+  export type PlatformIntegrationListRelationFilter = {
+    every?: PlatformIntegrationWhereInput
+    some?: PlatformIntegrationWhereInput
+    none?: PlatformIntegrationWhereInput
+  }
+
   export type SuperAdminNullableRelationFilter = {
     is?: SuperAdminWhereInput | null
     isNot?: SuperAdminWhereInput | null
@@ -46479,6 +49207,10 @@ export namespace Prisma {
   }
 
   export type EmailProviderConfigOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PlatformIntegrationOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -46881,15 +49613,36 @@ export namespace Prisma {
     _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
+  export type FloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
   export type OrganizationTypeNullableRelationFilter = {
     is?: OrganizationTypeWhereInput | null
     isNot?: OrganizationTypeWhereInput | null
+  }
+
+  export type SubscriptionPlanPricingListRelationFilter = {
+    every?: SubscriptionPlanPricingWhereInput
+    some?: SubscriptionPlanPricingWhereInput
+    none?: SubscriptionPlanPricingWhereInput
   }
 
   export type SubscriptionPlanLicenseListRelationFilter = {
     every?: SubscriptionPlanLicenseWhereInput
     some?: SubscriptionPlanLicenseWhereInput
     none?: SubscriptionPlanLicenseWhereInput
+  }
+
+  export type SubscriptionPlanPricingOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type SubscriptionPlanLicenseOrderByRelationAggregateInput = {
@@ -46942,6 +49695,71 @@ export namespace Prisma {
   }
 
   export type SubscriptionPlanSumOrderByAggregateInput = {
+    price?: SortOrder
+  }
+
+  export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedFloatNullableFilter<$PrismaModel>
+    _min?: NestedFloatNullableFilter<$PrismaModel>
+    _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+
+  export type SubscriptionPlanRelationFilter = {
+    is?: SubscriptionPlanWhereInput
+    isNot?: SubscriptionPlanWhereInput
+  }
+
+  export type SubscriptionPlanPricingPlanIdCountryCodeCurrencyCompoundUniqueInput = {
+    planId: string
+    countryCode: string
+    currency: string
+  }
+
+  export type SubscriptionPlanPricingCountOrderByAggregateInput = {
+    id?: SortOrder
+    planId?: SortOrder
+    countryCode?: SortOrder
+    currency?: SortOrder
+    price?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SubscriptionPlanPricingAvgOrderByAggregateInput = {
+    price?: SortOrder
+  }
+
+  export type SubscriptionPlanPricingMaxOrderByAggregateInput = {
+    id?: SortOrder
+    planId?: SortOrder
+    countryCode?: SortOrder
+    currency?: SortOrder
+    price?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SubscriptionPlanPricingMinOrderByAggregateInput = {
+    id?: SortOrder
+    planId?: SortOrder
+    countryCode?: SortOrder
+    currency?: SortOrder
+    price?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SubscriptionPlanPricingSumOrderByAggregateInput = {
     price?: SortOrder
   }
 
@@ -47086,11 +49904,6 @@ export namespace Prisma {
     isActive?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-  }
-
-  export type SubscriptionPlanRelationFilter = {
-    is?: SubscriptionPlanWhereInput
-    isNot?: SubscriptionPlanWhereInput
   }
 
   export type LicenseTypeRelationFilter = {
@@ -47881,6 +50694,67 @@ export namespace Prisma {
     lastTestedAt?: SortOrder
   }
 
+  export type PlatformIntegrationProviderNameCompoundUniqueInput = {
+    provider: string
+    name: string
+  }
+
+  export type PlatformIntegrationCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    provider?: SortOrder
+    category?: SortOrder
+    status?: SortOrder
+    isPrimary?: SortOrder
+    priority?: SortOrder
+    config?: SortOrder
+    metadata?: SortOrder
+    healthStatus?: SortOrder
+    lastHealthCheck?: SortOrder
+    usageStats?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    createdBy?: SortOrder
+  }
+
+  export type PlatformIntegrationAvgOrderByAggregateInput = {
+    priority?: SortOrder
+  }
+
+  export type PlatformIntegrationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    provider?: SortOrder
+    category?: SortOrder
+    status?: SortOrder
+    isPrimary?: SortOrder
+    priority?: SortOrder
+    healthStatus?: SortOrder
+    lastHealthCheck?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    createdBy?: SortOrder
+  }
+
+  export type PlatformIntegrationMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    provider?: SortOrder
+    category?: SortOrder
+    status?: SortOrder
+    isPrimary?: SortOrder
+    priority?: SortOrder
+    healthStatus?: SortOrder
+    lastHealthCheck?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    createdBy?: SortOrder
+  }
+
+  export type PlatformIntegrationSumOrderByAggregateInput = {
+    priority?: SortOrder
+  }
+
   export type StringNullableListFilter<$PrismaModel = never> = {
     equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
     has?: string | StringFieldRefInput<$PrismaModel> | null
@@ -48338,6 +51212,13 @@ export namespace Prisma {
     connect?: EmailProviderConfigWhereUniqueInput | EmailProviderConfigWhereUniqueInput[]
   }
 
+  export type PlatformIntegrationCreateNestedManyWithoutCreatorInput = {
+    create?: XOR<PlatformIntegrationCreateWithoutCreatorInput, PlatformIntegrationUncheckedCreateWithoutCreatorInput> | PlatformIntegrationCreateWithoutCreatorInput[] | PlatformIntegrationUncheckedCreateWithoutCreatorInput[]
+    connectOrCreate?: PlatformIntegrationCreateOrConnectWithoutCreatorInput | PlatformIntegrationCreateOrConnectWithoutCreatorInput[]
+    createMany?: PlatformIntegrationCreateManyCreatorInputEnvelope
+    connect?: PlatformIntegrationWhereUniqueInput | PlatformIntegrationWhereUniqueInput[]
+  }
+
   export type SuperAdminCreateNestedOneWithoutCreatedAdminsInput = {
     create?: XOR<SuperAdminCreateWithoutCreatedAdminsInput, SuperAdminUncheckedCreateWithoutCreatedAdminsInput>
     connectOrCreate?: SuperAdminCreateOrConnectWithoutCreatedAdminsInput
@@ -48384,6 +51265,13 @@ export namespace Prisma {
     connectOrCreate?: EmailProviderConfigCreateOrConnectWithoutCreatorInput | EmailProviderConfigCreateOrConnectWithoutCreatorInput[]
     createMany?: EmailProviderConfigCreateManyCreatorInputEnvelope
     connect?: EmailProviderConfigWhereUniqueInput | EmailProviderConfigWhereUniqueInput[]
+  }
+
+  export type PlatformIntegrationUncheckedCreateNestedManyWithoutCreatorInput = {
+    create?: XOR<PlatformIntegrationCreateWithoutCreatorInput, PlatformIntegrationUncheckedCreateWithoutCreatorInput> | PlatformIntegrationCreateWithoutCreatorInput[] | PlatformIntegrationUncheckedCreateWithoutCreatorInput[]
+    connectOrCreate?: PlatformIntegrationCreateOrConnectWithoutCreatorInput | PlatformIntegrationCreateOrConnectWithoutCreatorInput[]
+    createMany?: PlatformIntegrationCreateManyCreatorInputEnvelope
+    connect?: PlatformIntegrationWhereUniqueInput | PlatformIntegrationWhereUniqueInput[]
   }
 
   export type SuperAdminUncheckedCreateNestedManyWithoutCreatedByAdminInput = {
@@ -48465,6 +51353,20 @@ export namespace Prisma {
     update?: EmailProviderConfigUpdateWithWhereUniqueWithoutCreatorInput | EmailProviderConfigUpdateWithWhereUniqueWithoutCreatorInput[]
     updateMany?: EmailProviderConfigUpdateManyWithWhereWithoutCreatorInput | EmailProviderConfigUpdateManyWithWhereWithoutCreatorInput[]
     deleteMany?: EmailProviderConfigScalarWhereInput | EmailProviderConfigScalarWhereInput[]
+  }
+
+  export type PlatformIntegrationUpdateManyWithoutCreatorNestedInput = {
+    create?: XOR<PlatformIntegrationCreateWithoutCreatorInput, PlatformIntegrationUncheckedCreateWithoutCreatorInput> | PlatformIntegrationCreateWithoutCreatorInput[] | PlatformIntegrationUncheckedCreateWithoutCreatorInput[]
+    connectOrCreate?: PlatformIntegrationCreateOrConnectWithoutCreatorInput | PlatformIntegrationCreateOrConnectWithoutCreatorInput[]
+    upsert?: PlatformIntegrationUpsertWithWhereUniqueWithoutCreatorInput | PlatformIntegrationUpsertWithWhereUniqueWithoutCreatorInput[]
+    createMany?: PlatformIntegrationCreateManyCreatorInputEnvelope
+    set?: PlatformIntegrationWhereUniqueInput | PlatformIntegrationWhereUniqueInput[]
+    disconnect?: PlatformIntegrationWhereUniqueInput | PlatformIntegrationWhereUniqueInput[]
+    delete?: PlatformIntegrationWhereUniqueInput | PlatformIntegrationWhereUniqueInput[]
+    connect?: PlatformIntegrationWhereUniqueInput | PlatformIntegrationWhereUniqueInput[]
+    update?: PlatformIntegrationUpdateWithWhereUniqueWithoutCreatorInput | PlatformIntegrationUpdateWithWhereUniqueWithoutCreatorInput[]
+    updateMany?: PlatformIntegrationUpdateManyWithWhereWithoutCreatorInput | PlatformIntegrationUpdateManyWithWhereWithoutCreatorInput[]
+    deleteMany?: PlatformIntegrationScalarWhereInput | PlatformIntegrationScalarWhereInput[]
   }
 
   export type SuperAdminUpdateOneWithoutCreatedAdminsNestedInput = {
@@ -48559,6 +51461,20 @@ export namespace Prisma {
     update?: EmailProviderConfigUpdateWithWhereUniqueWithoutCreatorInput | EmailProviderConfigUpdateWithWhereUniqueWithoutCreatorInput[]
     updateMany?: EmailProviderConfigUpdateManyWithWhereWithoutCreatorInput | EmailProviderConfigUpdateManyWithWhereWithoutCreatorInput[]
     deleteMany?: EmailProviderConfigScalarWhereInput | EmailProviderConfigScalarWhereInput[]
+  }
+
+  export type PlatformIntegrationUncheckedUpdateManyWithoutCreatorNestedInput = {
+    create?: XOR<PlatformIntegrationCreateWithoutCreatorInput, PlatformIntegrationUncheckedCreateWithoutCreatorInput> | PlatformIntegrationCreateWithoutCreatorInput[] | PlatformIntegrationUncheckedCreateWithoutCreatorInput[]
+    connectOrCreate?: PlatformIntegrationCreateOrConnectWithoutCreatorInput | PlatformIntegrationCreateOrConnectWithoutCreatorInput[]
+    upsert?: PlatformIntegrationUpsertWithWhereUniqueWithoutCreatorInput | PlatformIntegrationUpsertWithWhereUniqueWithoutCreatorInput[]
+    createMany?: PlatformIntegrationCreateManyCreatorInputEnvelope
+    set?: PlatformIntegrationWhereUniqueInput | PlatformIntegrationWhereUniqueInput[]
+    disconnect?: PlatformIntegrationWhereUniqueInput | PlatformIntegrationWhereUniqueInput[]
+    delete?: PlatformIntegrationWhereUniqueInput | PlatformIntegrationWhereUniqueInput[]
+    connect?: PlatformIntegrationWhereUniqueInput | PlatformIntegrationWhereUniqueInput[]
+    update?: PlatformIntegrationUpdateWithWhereUniqueWithoutCreatorInput | PlatformIntegrationUpdateWithWhereUniqueWithoutCreatorInput[]
+    updateMany?: PlatformIntegrationUpdateManyWithWhereWithoutCreatorInput | PlatformIntegrationUpdateManyWithWhereWithoutCreatorInput[]
+    deleteMany?: PlatformIntegrationScalarWhereInput | PlatformIntegrationScalarWhereInput[]
   }
 
   export type SuperAdminUncheckedUpdateManyWithoutCreatedByAdminNestedInput = {
@@ -49109,6 +52025,13 @@ export namespace Prisma {
     connect?: OrganizationTypeWhereUniqueInput
   }
 
+  export type SubscriptionPlanPricingCreateNestedManyWithoutPlanInput = {
+    create?: XOR<SubscriptionPlanPricingCreateWithoutPlanInput, SubscriptionPlanPricingUncheckedCreateWithoutPlanInput> | SubscriptionPlanPricingCreateWithoutPlanInput[] | SubscriptionPlanPricingUncheckedCreateWithoutPlanInput[]
+    connectOrCreate?: SubscriptionPlanPricingCreateOrConnectWithoutPlanInput | SubscriptionPlanPricingCreateOrConnectWithoutPlanInput[]
+    createMany?: SubscriptionPlanPricingCreateManyPlanInputEnvelope
+    connect?: SubscriptionPlanPricingWhereUniqueInput | SubscriptionPlanPricingWhereUniqueInput[]
+  }
+
   export type SubscriptionPlanLicenseCreateNestedManyWithoutPlanInput = {
     create?: XOR<SubscriptionPlanLicenseCreateWithoutPlanInput, SubscriptionPlanLicenseUncheckedCreateWithoutPlanInput> | SubscriptionPlanLicenseCreateWithoutPlanInput[] | SubscriptionPlanLicenseUncheckedCreateWithoutPlanInput[]
     connectOrCreate?: SubscriptionPlanLicenseCreateOrConnectWithoutPlanInput | SubscriptionPlanLicenseCreateOrConnectWithoutPlanInput[]
@@ -49121,6 +52044,13 @@ export namespace Prisma {
     connectOrCreate?: SubscriptionCreateOrConnectWithoutPlanInput | SubscriptionCreateOrConnectWithoutPlanInput[]
     createMany?: SubscriptionCreateManyPlanInputEnvelope
     connect?: SubscriptionWhereUniqueInput | SubscriptionWhereUniqueInput[]
+  }
+
+  export type SubscriptionPlanPricingUncheckedCreateNestedManyWithoutPlanInput = {
+    create?: XOR<SubscriptionPlanPricingCreateWithoutPlanInput, SubscriptionPlanPricingUncheckedCreateWithoutPlanInput> | SubscriptionPlanPricingCreateWithoutPlanInput[] | SubscriptionPlanPricingUncheckedCreateWithoutPlanInput[]
+    connectOrCreate?: SubscriptionPlanPricingCreateOrConnectWithoutPlanInput | SubscriptionPlanPricingCreateOrConnectWithoutPlanInput[]
+    createMany?: SubscriptionPlanPricingCreateManyPlanInputEnvelope
+    connect?: SubscriptionPlanPricingWhereUniqueInput | SubscriptionPlanPricingWhereUniqueInput[]
   }
 
   export type SubscriptionPlanLicenseUncheckedCreateNestedManyWithoutPlanInput = {
@@ -49137,6 +52067,14 @@ export namespace Prisma {
     connect?: SubscriptionWhereUniqueInput | SubscriptionWhereUniqueInput[]
   }
 
+  export type NullableFloatFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
   export type OrganizationTypeUpdateOneWithoutSubscriptionPlansNestedInput = {
     create?: XOR<OrganizationTypeCreateWithoutSubscriptionPlansInput, OrganizationTypeUncheckedCreateWithoutSubscriptionPlansInput>
     connectOrCreate?: OrganizationTypeCreateOrConnectWithoutSubscriptionPlansInput
@@ -49145,6 +52083,20 @@ export namespace Prisma {
     delete?: OrganizationTypeWhereInput | boolean
     connect?: OrganizationTypeWhereUniqueInput
     update?: XOR<XOR<OrganizationTypeUpdateToOneWithWhereWithoutSubscriptionPlansInput, OrganizationTypeUpdateWithoutSubscriptionPlansInput>, OrganizationTypeUncheckedUpdateWithoutSubscriptionPlansInput>
+  }
+
+  export type SubscriptionPlanPricingUpdateManyWithoutPlanNestedInput = {
+    create?: XOR<SubscriptionPlanPricingCreateWithoutPlanInput, SubscriptionPlanPricingUncheckedCreateWithoutPlanInput> | SubscriptionPlanPricingCreateWithoutPlanInput[] | SubscriptionPlanPricingUncheckedCreateWithoutPlanInput[]
+    connectOrCreate?: SubscriptionPlanPricingCreateOrConnectWithoutPlanInput | SubscriptionPlanPricingCreateOrConnectWithoutPlanInput[]
+    upsert?: SubscriptionPlanPricingUpsertWithWhereUniqueWithoutPlanInput | SubscriptionPlanPricingUpsertWithWhereUniqueWithoutPlanInput[]
+    createMany?: SubscriptionPlanPricingCreateManyPlanInputEnvelope
+    set?: SubscriptionPlanPricingWhereUniqueInput | SubscriptionPlanPricingWhereUniqueInput[]
+    disconnect?: SubscriptionPlanPricingWhereUniqueInput | SubscriptionPlanPricingWhereUniqueInput[]
+    delete?: SubscriptionPlanPricingWhereUniqueInput | SubscriptionPlanPricingWhereUniqueInput[]
+    connect?: SubscriptionPlanPricingWhereUniqueInput | SubscriptionPlanPricingWhereUniqueInput[]
+    update?: SubscriptionPlanPricingUpdateWithWhereUniqueWithoutPlanInput | SubscriptionPlanPricingUpdateWithWhereUniqueWithoutPlanInput[]
+    updateMany?: SubscriptionPlanPricingUpdateManyWithWhereWithoutPlanInput | SubscriptionPlanPricingUpdateManyWithWhereWithoutPlanInput[]
+    deleteMany?: SubscriptionPlanPricingScalarWhereInput | SubscriptionPlanPricingScalarWhereInput[]
   }
 
   export type SubscriptionPlanLicenseUpdateManyWithoutPlanNestedInput = {
@@ -49175,6 +52127,20 @@ export namespace Prisma {
     deleteMany?: SubscriptionScalarWhereInput | SubscriptionScalarWhereInput[]
   }
 
+  export type SubscriptionPlanPricingUncheckedUpdateManyWithoutPlanNestedInput = {
+    create?: XOR<SubscriptionPlanPricingCreateWithoutPlanInput, SubscriptionPlanPricingUncheckedCreateWithoutPlanInput> | SubscriptionPlanPricingCreateWithoutPlanInput[] | SubscriptionPlanPricingUncheckedCreateWithoutPlanInput[]
+    connectOrCreate?: SubscriptionPlanPricingCreateOrConnectWithoutPlanInput | SubscriptionPlanPricingCreateOrConnectWithoutPlanInput[]
+    upsert?: SubscriptionPlanPricingUpsertWithWhereUniqueWithoutPlanInput | SubscriptionPlanPricingUpsertWithWhereUniqueWithoutPlanInput[]
+    createMany?: SubscriptionPlanPricingCreateManyPlanInputEnvelope
+    set?: SubscriptionPlanPricingWhereUniqueInput | SubscriptionPlanPricingWhereUniqueInput[]
+    disconnect?: SubscriptionPlanPricingWhereUniqueInput | SubscriptionPlanPricingWhereUniqueInput[]
+    delete?: SubscriptionPlanPricingWhereUniqueInput | SubscriptionPlanPricingWhereUniqueInput[]
+    connect?: SubscriptionPlanPricingWhereUniqueInput | SubscriptionPlanPricingWhereUniqueInput[]
+    update?: SubscriptionPlanPricingUpdateWithWhereUniqueWithoutPlanInput | SubscriptionPlanPricingUpdateWithWhereUniqueWithoutPlanInput[]
+    updateMany?: SubscriptionPlanPricingUpdateManyWithWhereWithoutPlanInput | SubscriptionPlanPricingUpdateManyWithWhereWithoutPlanInput[]
+    deleteMany?: SubscriptionPlanPricingScalarWhereInput | SubscriptionPlanPricingScalarWhereInput[]
+  }
+
   export type SubscriptionPlanLicenseUncheckedUpdateManyWithoutPlanNestedInput = {
     create?: XOR<SubscriptionPlanLicenseCreateWithoutPlanInput, SubscriptionPlanLicenseUncheckedCreateWithoutPlanInput> | SubscriptionPlanLicenseCreateWithoutPlanInput[] | SubscriptionPlanLicenseUncheckedCreateWithoutPlanInput[]
     connectOrCreate?: SubscriptionPlanLicenseCreateOrConnectWithoutPlanInput | SubscriptionPlanLicenseCreateOrConnectWithoutPlanInput[]
@@ -49201,6 +52167,20 @@ export namespace Prisma {
     update?: SubscriptionUpdateWithWhereUniqueWithoutPlanInput | SubscriptionUpdateWithWhereUniqueWithoutPlanInput[]
     updateMany?: SubscriptionUpdateManyWithWhereWithoutPlanInput | SubscriptionUpdateManyWithWhereWithoutPlanInput[]
     deleteMany?: SubscriptionScalarWhereInput | SubscriptionScalarWhereInput[]
+  }
+
+  export type SubscriptionPlanCreateNestedOneWithoutPricingInput = {
+    create?: XOR<SubscriptionPlanCreateWithoutPricingInput, SubscriptionPlanUncheckedCreateWithoutPricingInput>
+    connectOrCreate?: SubscriptionPlanCreateOrConnectWithoutPricingInput
+    connect?: SubscriptionPlanWhereUniqueInput
+  }
+
+  export type SubscriptionPlanUpdateOneRequiredWithoutPricingNestedInput = {
+    create?: XOR<SubscriptionPlanCreateWithoutPricingInput, SubscriptionPlanUncheckedCreateWithoutPricingInput>
+    connectOrCreate?: SubscriptionPlanCreateOrConnectWithoutPricingInput
+    upsert?: SubscriptionPlanUpsertWithoutPricingInput
+    connect?: SubscriptionPlanWhereUniqueInput
+    update?: XOR<XOR<SubscriptionPlanUpdateToOneWithWhereWithoutPricingInput, SubscriptionPlanUpdateWithoutPricingInput>, SubscriptionPlanUncheckedUpdateWithoutPricingInput>
   }
 
   export type SubscriptionLicenseCreateNestedManyWithoutSubscriptionInput = {
@@ -49821,6 +52801,20 @@ export namespace Prisma {
     update?: XOR<XOR<SuperAdminUpdateToOneWithWhereWithoutEmailConfigsInput, SuperAdminUpdateWithoutEmailConfigsInput>, SuperAdminUncheckedUpdateWithoutEmailConfigsInput>
   }
 
+  export type SuperAdminCreateNestedOneWithoutPlatformIntegrationsInput = {
+    create?: XOR<SuperAdminCreateWithoutPlatformIntegrationsInput, SuperAdminUncheckedCreateWithoutPlatformIntegrationsInput>
+    connectOrCreate?: SuperAdminCreateOrConnectWithoutPlatformIntegrationsInput
+    connect?: SuperAdminWhereUniqueInput
+  }
+
+  export type SuperAdminUpdateOneRequiredWithoutPlatformIntegrationsNestedInput = {
+    create?: XOR<SuperAdminCreateWithoutPlatformIntegrationsInput, SuperAdminUncheckedCreateWithoutPlatformIntegrationsInput>
+    connectOrCreate?: SuperAdminCreateOrConnectWithoutPlatformIntegrationsInput
+    upsert?: SuperAdminUpsertWithoutPlatformIntegrationsInput
+    connect?: SuperAdminWhereUniqueInput
+    update?: XOR<XOR<SuperAdminUpdateToOneWithWhereWithoutPlatformIntegrationsInput, SuperAdminUpdateWithoutPlatformIntegrationsInput>, SuperAdminUncheckedUpdateWithoutPlatformIntegrationsInput>
+  }
+
   export type MessagingProviderConfigCreatechannelsInput = {
     set: string[]
   }
@@ -50245,18 +53239,35 @@ export namespace Prisma {
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
 
+  export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedFloatNullableFilter<$PrismaModel>
+    _min?: NestedFloatNullableFilter<$PrismaModel>
+    _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+
   export type SubscriptionPlanCreateWithoutOrganizationTypeInput = {
     id?: string
     name: string
     description?: string | null
     planType: string
-    price: number
-    currency?: string
+    price?: number | null
+    currency?: string | null
     billingCycle: string
     includedModules?: NullableJsonNullValueInput | InputJsonValue
     featureFlags?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
+    pricing?: SubscriptionPlanPricingCreateNestedManyWithoutPlanInput
     licenseTypes?: SubscriptionPlanLicenseCreateNestedManyWithoutPlanInput
     subscriptions?: SubscriptionCreateNestedManyWithoutPlanInput
   }
@@ -50266,13 +53277,14 @@ export namespace Prisma {
     name: string
     description?: string | null
     planType: string
-    price: number
-    currency?: string
+    price?: number | null
+    currency?: string | null
     billingCycle: string
     includedModules?: NullableJsonNullValueInput | InputJsonValue
     featureFlags?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
+    pricing?: SubscriptionPlanPricingUncheckedCreateNestedManyWithoutPlanInput
     licenseTypes?: SubscriptionPlanLicenseUncheckedCreateNestedManyWithoutPlanInput
     subscriptions?: SubscriptionUncheckedCreateNestedManyWithoutPlanInput
   }
@@ -50311,8 +53323,8 @@ export namespace Prisma {
     name?: StringFilter<"SubscriptionPlan"> | string
     description?: StringNullableFilter<"SubscriptionPlan"> | string | null
     planType?: StringFilter<"SubscriptionPlan"> | string
-    price?: FloatFilter<"SubscriptionPlan"> | number
-    currency?: StringFilter<"SubscriptionPlan"> | string
+    price?: FloatNullableFilter<"SubscriptionPlan"> | number | null
+    currency?: StringNullableFilter<"SubscriptionPlan"> | string | null
     billingCycle?: StringFilter<"SubscriptionPlan"> | string
     organizationTypeId?: StringNullableFilter<"SubscriptionPlan"> | string | null
     includedModules?: JsonNullableFilter<"SubscriptionPlan">
@@ -50605,6 +53617,50 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type PlatformIntegrationCreateWithoutCreatorInput = {
+    id?: string
+    name: string
+    provider: string
+    category: string
+    status?: string
+    isPrimary?: boolean
+    priority?: number
+    config: JsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    healthStatus?: string | null
+    lastHealthCheck?: Date | string | null
+    usageStats?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PlatformIntegrationUncheckedCreateWithoutCreatorInput = {
+    id?: string
+    name: string
+    provider: string
+    category: string
+    status?: string
+    isPrimary?: boolean
+    priority?: number
+    config: JsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    healthStatus?: string | null
+    lastHealthCheck?: Date | string | null
+    usageStats?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PlatformIntegrationCreateOrConnectWithoutCreatorInput = {
+    where: PlatformIntegrationWhereUniqueInput
+    create: XOR<PlatformIntegrationCreateWithoutCreatorInput, PlatformIntegrationUncheckedCreateWithoutCreatorInput>
+  }
+
+  export type PlatformIntegrationCreateManyCreatorInputEnvelope = {
+    data: PlatformIntegrationCreateManyCreatorInput | PlatformIntegrationCreateManyCreatorInput[]
+    skipDuplicates?: boolean
+  }
+
   export type SuperAdminCreateWithoutCreatedAdminsInput = {
     id?: string
     email: string
@@ -50624,6 +53680,7 @@ export namespace Prisma {
     databaseConfigChanges?: DatabaseConfigHistoryCreateNestedManyWithoutChangedByUserInput
     temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutCreatorInput
     emailConfigs?: EmailProviderConfigCreateNestedManyWithoutCreatorInput
+    platformIntegrations?: PlatformIntegrationCreateNestedManyWithoutCreatorInput
     createdByAdmin?: SuperAdminCreateNestedOneWithoutCreatedAdminsInput
   }
 
@@ -50647,6 +53704,7 @@ export namespace Prisma {
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutCreatorInput
     emailConfigs?: EmailProviderConfigUncheckedCreateNestedManyWithoutCreatorInput
+    platformIntegrations?: PlatformIntegrationUncheckedCreateNestedManyWithoutCreatorInput
   }
 
   export type SuperAdminCreateOrConnectWithoutCreatedAdminsInput = {
@@ -50673,6 +53731,7 @@ export namespace Prisma {
     databaseConfigChanges?: DatabaseConfigHistoryCreateNestedManyWithoutChangedByUserInput
     temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutCreatorInput
     emailConfigs?: EmailProviderConfigCreateNestedManyWithoutCreatorInput
+    platformIntegrations?: PlatformIntegrationCreateNestedManyWithoutCreatorInput
     createdAdmins?: SuperAdminCreateNestedManyWithoutCreatedByAdminInput
   }
 
@@ -50695,6 +53754,7 @@ export namespace Prisma {
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutCreatorInput
     emailConfigs?: EmailProviderConfigUncheckedCreateNestedManyWithoutCreatorInput
+    platformIntegrations?: PlatformIntegrationUncheckedCreateNestedManyWithoutCreatorInput
     createdAdmins?: SuperAdminUncheckedCreateNestedManyWithoutCreatedByAdminInput
   }
 
@@ -50869,6 +53929,43 @@ export namespace Prisma {
     lastTestResult?: JsonNullableFilter<"EmailProviderConfig">
   }
 
+  export type PlatformIntegrationUpsertWithWhereUniqueWithoutCreatorInput = {
+    where: PlatformIntegrationWhereUniqueInput
+    update: XOR<PlatformIntegrationUpdateWithoutCreatorInput, PlatformIntegrationUncheckedUpdateWithoutCreatorInput>
+    create: XOR<PlatformIntegrationCreateWithoutCreatorInput, PlatformIntegrationUncheckedCreateWithoutCreatorInput>
+  }
+
+  export type PlatformIntegrationUpdateWithWhereUniqueWithoutCreatorInput = {
+    where: PlatformIntegrationWhereUniqueInput
+    data: XOR<PlatformIntegrationUpdateWithoutCreatorInput, PlatformIntegrationUncheckedUpdateWithoutCreatorInput>
+  }
+
+  export type PlatformIntegrationUpdateManyWithWhereWithoutCreatorInput = {
+    where: PlatformIntegrationScalarWhereInput
+    data: XOR<PlatformIntegrationUpdateManyMutationInput, PlatformIntegrationUncheckedUpdateManyWithoutCreatorInput>
+  }
+
+  export type PlatformIntegrationScalarWhereInput = {
+    AND?: PlatformIntegrationScalarWhereInput | PlatformIntegrationScalarWhereInput[]
+    OR?: PlatformIntegrationScalarWhereInput[]
+    NOT?: PlatformIntegrationScalarWhereInput | PlatformIntegrationScalarWhereInput[]
+    id?: StringFilter<"PlatformIntegration"> | string
+    name?: StringFilter<"PlatformIntegration"> | string
+    provider?: StringFilter<"PlatformIntegration"> | string
+    category?: StringFilter<"PlatformIntegration"> | string
+    status?: StringFilter<"PlatformIntegration"> | string
+    isPrimary?: BoolFilter<"PlatformIntegration"> | boolean
+    priority?: IntFilter<"PlatformIntegration"> | number
+    config?: JsonFilter<"PlatformIntegration">
+    metadata?: JsonNullableFilter<"PlatformIntegration">
+    healthStatus?: StringNullableFilter<"PlatformIntegration"> | string | null
+    lastHealthCheck?: DateTimeNullableFilter<"PlatformIntegration"> | Date | string | null
+    usageStats?: JsonNullableFilter<"PlatformIntegration">
+    createdAt?: DateTimeFilter<"PlatformIntegration"> | Date | string
+    updatedAt?: DateTimeFilter<"PlatformIntegration"> | Date | string
+    createdBy?: StringFilter<"PlatformIntegration"> | string
+  }
+
   export type SuperAdminUpsertWithoutCreatedAdminsInput = {
     update: XOR<SuperAdminUpdateWithoutCreatedAdminsInput, SuperAdminUncheckedUpdateWithoutCreatedAdminsInput>
     create: XOR<SuperAdminCreateWithoutCreatedAdminsInput, SuperAdminUncheckedCreateWithoutCreatedAdminsInput>
@@ -50899,6 +53996,7 @@ export namespace Prisma {
     databaseConfigChanges?: DatabaseConfigHistoryUpdateManyWithoutChangedByUserNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutCreatorNestedInput
     emailConfigs?: EmailProviderConfigUpdateManyWithoutCreatorNestedInput
+    platformIntegrations?: PlatformIntegrationUpdateManyWithoutCreatorNestedInput
     createdByAdmin?: SuperAdminUpdateOneWithoutCreatedAdminsNestedInput
   }
 
@@ -50922,6 +54020,7 @@ export namespace Prisma {
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutCreatorNestedInput
     emailConfigs?: EmailProviderConfigUncheckedUpdateManyWithoutCreatorNestedInput
+    platformIntegrations?: PlatformIntegrationUncheckedUpdateManyWithoutCreatorNestedInput
   }
 
   export type SuperAdminUpsertWithWhereUniqueWithoutCreatedByAdminInput = {
@@ -52320,6 +55419,34 @@ export namespace Prisma {
     create: XOR<OrganizationTypeCreateWithoutSubscriptionPlansInput, OrganizationTypeUncheckedCreateWithoutSubscriptionPlansInput>
   }
 
+  export type SubscriptionPlanPricingCreateWithoutPlanInput = {
+    id?: string
+    countryCode?: string | null
+    currency: string
+    price: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SubscriptionPlanPricingUncheckedCreateWithoutPlanInput = {
+    id?: string
+    countryCode?: string | null
+    currency: string
+    price: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SubscriptionPlanPricingCreateOrConnectWithoutPlanInput = {
+    where: SubscriptionPlanPricingWhereUniqueInput
+    create: XOR<SubscriptionPlanPricingCreateWithoutPlanInput, SubscriptionPlanPricingUncheckedCreateWithoutPlanInput>
+  }
+
+  export type SubscriptionPlanPricingCreateManyPlanInputEnvelope = {
+    data: SubscriptionPlanPricingCreateManyPlanInput | SubscriptionPlanPricingCreateManyPlanInput[]
+    skipDuplicates?: boolean
+  }
+
   export type SubscriptionPlanLicenseCreateWithoutPlanInput = {
     id?: string
     quantity?: number
@@ -52431,6 +55558,35 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type SubscriptionPlanPricingUpsertWithWhereUniqueWithoutPlanInput = {
+    where: SubscriptionPlanPricingWhereUniqueInput
+    update: XOR<SubscriptionPlanPricingUpdateWithoutPlanInput, SubscriptionPlanPricingUncheckedUpdateWithoutPlanInput>
+    create: XOR<SubscriptionPlanPricingCreateWithoutPlanInput, SubscriptionPlanPricingUncheckedCreateWithoutPlanInput>
+  }
+
+  export type SubscriptionPlanPricingUpdateWithWhereUniqueWithoutPlanInput = {
+    where: SubscriptionPlanPricingWhereUniqueInput
+    data: XOR<SubscriptionPlanPricingUpdateWithoutPlanInput, SubscriptionPlanPricingUncheckedUpdateWithoutPlanInput>
+  }
+
+  export type SubscriptionPlanPricingUpdateManyWithWhereWithoutPlanInput = {
+    where: SubscriptionPlanPricingScalarWhereInput
+    data: XOR<SubscriptionPlanPricingUpdateManyMutationInput, SubscriptionPlanPricingUncheckedUpdateManyWithoutPlanInput>
+  }
+
+  export type SubscriptionPlanPricingScalarWhereInput = {
+    AND?: SubscriptionPlanPricingScalarWhereInput | SubscriptionPlanPricingScalarWhereInput[]
+    OR?: SubscriptionPlanPricingScalarWhereInput[]
+    NOT?: SubscriptionPlanPricingScalarWhereInput | SubscriptionPlanPricingScalarWhereInput[]
+    id?: StringFilter<"SubscriptionPlanPricing"> | string
+    planId?: StringFilter<"SubscriptionPlanPricing"> | string
+    countryCode?: StringNullableFilter<"SubscriptionPlanPricing"> | string | null
+    currency?: StringFilter<"SubscriptionPlanPricing"> | string
+    price?: FloatFilter<"SubscriptionPlanPricing"> | number
+    createdAt?: DateTimeFilter<"SubscriptionPlanPricing"> | Date | string
+    updatedAt?: DateTimeFilter<"SubscriptionPlanPricing"> | Date | string
+  }
+
   export type SubscriptionPlanLicenseUpsertWithWhereUniqueWithoutPlanInput = {
     where: SubscriptionPlanLicenseWhereUniqueInput
     update: XOR<SubscriptionPlanLicenseUpdateWithoutPlanInput, SubscriptionPlanLicenseUncheckedUpdateWithoutPlanInput>
@@ -52471,6 +55627,90 @@ export namespace Prisma {
   export type SubscriptionUpdateManyWithWhereWithoutPlanInput = {
     where: SubscriptionScalarWhereInput
     data: XOR<SubscriptionUpdateManyMutationInput, SubscriptionUncheckedUpdateManyWithoutPlanInput>
+  }
+
+  export type SubscriptionPlanCreateWithoutPricingInput = {
+    id?: string
+    name: string
+    description?: string | null
+    planType: string
+    price?: number | null
+    currency?: string | null
+    billingCycle: string
+    includedModules?: NullableJsonNullValueInput | InputJsonValue
+    featureFlags?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    organizationType?: OrganizationTypeCreateNestedOneWithoutSubscriptionPlansInput
+    licenseTypes?: SubscriptionPlanLicenseCreateNestedManyWithoutPlanInput
+    subscriptions?: SubscriptionCreateNestedManyWithoutPlanInput
+  }
+
+  export type SubscriptionPlanUncheckedCreateWithoutPricingInput = {
+    id?: string
+    name: string
+    description?: string | null
+    planType: string
+    price?: number | null
+    currency?: string | null
+    billingCycle: string
+    organizationTypeId?: string | null
+    includedModules?: NullableJsonNullValueInput | InputJsonValue
+    featureFlags?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    licenseTypes?: SubscriptionPlanLicenseUncheckedCreateNestedManyWithoutPlanInput
+    subscriptions?: SubscriptionUncheckedCreateNestedManyWithoutPlanInput
+  }
+
+  export type SubscriptionPlanCreateOrConnectWithoutPricingInput = {
+    where: SubscriptionPlanWhereUniqueInput
+    create: XOR<SubscriptionPlanCreateWithoutPricingInput, SubscriptionPlanUncheckedCreateWithoutPricingInput>
+  }
+
+  export type SubscriptionPlanUpsertWithoutPricingInput = {
+    update: XOR<SubscriptionPlanUpdateWithoutPricingInput, SubscriptionPlanUncheckedUpdateWithoutPricingInput>
+    create: XOR<SubscriptionPlanCreateWithoutPricingInput, SubscriptionPlanUncheckedCreateWithoutPricingInput>
+    where?: SubscriptionPlanWhereInput
+  }
+
+  export type SubscriptionPlanUpdateToOneWithWhereWithoutPricingInput = {
+    where?: SubscriptionPlanWhereInput
+    data: XOR<SubscriptionPlanUpdateWithoutPricingInput, SubscriptionPlanUncheckedUpdateWithoutPricingInput>
+  }
+
+  export type SubscriptionPlanUpdateWithoutPricingInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    planType?: StringFieldUpdateOperationsInput | string
+    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    currency?: NullableStringFieldUpdateOperationsInput | string | null
+    billingCycle?: StringFieldUpdateOperationsInput | string
+    includedModules?: NullableJsonNullValueInput | InputJsonValue
+    featureFlags?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    organizationType?: OrganizationTypeUpdateOneWithoutSubscriptionPlansNestedInput
+    licenseTypes?: SubscriptionPlanLicenseUpdateManyWithoutPlanNestedInput
+    subscriptions?: SubscriptionUpdateManyWithoutPlanNestedInput
+  }
+
+  export type SubscriptionPlanUncheckedUpdateWithoutPricingInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    planType?: StringFieldUpdateOperationsInput | string
+    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    currency?: NullableStringFieldUpdateOperationsInput | string | null
+    billingCycle?: StringFieldUpdateOperationsInput | string
+    organizationTypeId?: NullableStringFieldUpdateOperationsInput | string | null
+    includedModules?: NullableJsonNullValueInput | InputJsonValue
+    featureFlags?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    licenseTypes?: SubscriptionPlanLicenseUncheckedUpdateManyWithoutPlanNestedInput
+    subscriptions?: SubscriptionUncheckedUpdateManyWithoutPlanNestedInput
   }
 
   export type SubscriptionLicenseCreateWithoutSubscriptionInput = {
@@ -52655,14 +55895,15 @@ export namespace Prisma {
     name: string
     description?: string | null
     planType: string
-    price: number
-    currency?: string
+    price?: number | null
+    currency?: string | null
     billingCycle: string
     includedModules?: NullableJsonNullValueInput | InputJsonValue
     featureFlags?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     organizationType?: OrganizationTypeCreateNestedOneWithoutSubscriptionPlansInput
+    pricing?: SubscriptionPlanPricingCreateNestedManyWithoutPlanInput
     licenseTypes?: SubscriptionPlanLicenseCreateNestedManyWithoutPlanInput
   }
 
@@ -52671,14 +55912,15 @@ export namespace Prisma {
     name: string
     description?: string | null
     planType: string
-    price: number
-    currency?: string
+    price?: number | null
+    currency?: string | null
     billingCycle: string
     organizationTypeId?: string | null
     includedModules?: NullableJsonNullValueInput | InputJsonValue
     featureFlags?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
+    pricing?: SubscriptionPlanPricingUncheckedCreateNestedManyWithoutPlanInput
     licenseTypes?: SubscriptionPlanLicenseUncheckedCreateNestedManyWithoutPlanInput
   }
 
@@ -52885,14 +56127,15 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     planType?: StringFieldUpdateOperationsInput | string
-    price?: FloatFieldUpdateOperationsInput | number
-    currency?: StringFieldUpdateOperationsInput | string
+    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    currency?: NullableStringFieldUpdateOperationsInput | string | null
     billingCycle?: StringFieldUpdateOperationsInput | string
     includedModules?: NullableJsonNullValueInput | InputJsonValue
     featureFlags?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     organizationType?: OrganizationTypeUpdateOneWithoutSubscriptionPlansNestedInput
+    pricing?: SubscriptionPlanPricingUpdateManyWithoutPlanNestedInput
     licenseTypes?: SubscriptionPlanLicenseUpdateManyWithoutPlanNestedInput
   }
 
@@ -52901,14 +56144,15 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     planType?: StringFieldUpdateOperationsInput | string
-    price?: FloatFieldUpdateOperationsInput | number
-    currency?: StringFieldUpdateOperationsInput | string
+    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    currency?: NullableStringFieldUpdateOperationsInput | string | null
     billingCycle?: StringFieldUpdateOperationsInput | string
     organizationTypeId?: NullableStringFieldUpdateOperationsInput | string | null
     includedModules?: NullableJsonNullValueInput | InputJsonValue
     featureFlags?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    pricing?: SubscriptionPlanPricingUncheckedUpdateManyWithoutPlanNestedInput
     licenseTypes?: SubscriptionPlanLicenseUncheckedUpdateManyWithoutPlanNestedInput
   }
 
@@ -53057,14 +56301,15 @@ export namespace Prisma {
     name: string
     description?: string | null
     planType: string
-    price: number
-    currency?: string
+    price?: number | null
+    currency?: string | null
     billingCycle: string
     includedModules?: NullableJsonNullValueInput | InputJsonValue
     featureFlags?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     organizationType?: OrganizationTypeCreateNestedOneWithoutSubscriptionPlansInput
+    pricing?: SubscriptionPlanPricingCreateNestedManyWithoutPlanInput
     subscriptions?: SubscriptionCreateNestedManyWithoutPlanInput
   }
 
@@ -53073,14 +56318,15 @@ export namespace Prisma {
     name: string
     description?: string | null
     planType: string
-    price: number
-    currency?: string
+    price?: number | null
+    currency?: string | null
     billingCycle: string
     organizationTypeId?: string | null
     includedModules?: NullableJsonNullValueInput | InputJsonValue
     featureFlags?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
+    pricing?: SubscriptionPlanPricingUncheckedCreateNestedManyWithoutPlanInput
     subscriptions?: SubscriptionUncheckedCreateNestedManyWithoutPlanInput
   }
 
@@ -53138,14 +56384,15 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     planType?: StringFieldUpdateOperationsInput | string
-    price?: FloatFieldUpdateOperationsInput | number
-    currency?: StringFieldUpdateOperationsInput | string
+    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    currency?: NullableStringFieldUpdateOperationsInput | string | null
     billingCycle?: StringFieldUpdateOperationsInput | string
     includedModules?: NullableJsonNullValueInput | InputJsonValue
     featureFlags?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     organizationType?: OrganizationTypeUpdateOneWithoutSubscriptionPlansNestedInput
+    pricing?: SubscriptionPlanPricingUpdateManyWithoutPlanNestedInput
     subscriptions?: SubscriptionUpdateManyWithoutPlanNestedInput
   }
 
@@ -53154,14 +56401,15 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     planType?: StringFieldUpdateOperationsInput | string
-    price?: FloatFieldUpdateOperationsInput | number
-    currency?: StringFieldUpdateOperationsInput | string
+    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    currency?: NullableStringFieldUpdateOperationsInput | string | null
     billingCycle?: StringFieldUpdateOperationsInput | string
     organizationTypeId?: NullableStringFieldUpdateOperationsInput | string | null
     includedModules?: NullableJsonNullValueInput | InputJsonValue
     featureFlags?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    pricing?: SubscriptionPlanPricingUncheckedUpdateManyWithoutPlanNestedInput
     subscriptions?: SubscriptionUncheckedUpdateManyWithoutPlanNestedInput
   }
 
@@ -54308,6 +57556,7 @@ export namespace Prisma {
     databaseConfigChanges?: DatabaseConfigHistoryCreateNestedManyWithoutChangedByUserInput
     temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutCreatorInput
     emailConfigs?: EmailProviderConfigCreateNestedManyWithoutCreatorInput
+    platformIntegrations?: PlatformIntegrationCreateNestedManyWithoutCreatorInput
     createdByAdmin?: SuperAdminCreateNestedOneWithoutCreatedAdminsInput
     createdAdmins?: SuperAdminCreateNestedManyWithoutCreatedByAdminInput
   }
@@ -54331,6 +57580,7 @@ export namespace Prisma {
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutCreatorInput
     emailConfigs?: EmailProviderConfigUncheckedCreateNestedManyWithoutCreatorInput
+    platformIntegrations?: PlatformIntegrationUncheckedCreateNestedManyWithoutCreatorInput
     createdAdmins?: SuperAdminUncheckedCreateNestedManyWithoutCreatedByAdminInput
   }
 
@@ -54368,6 +57618,7 @@ export namespace Prisma {
     databaseConfigChanges?: DatabaseConfigHistoryUpdateManyWithoutChangedByUserNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutCreatorNestedInput
     emailConfigs?: EmailProviderConfigUpdateManyWithoutCreatorNestedInput
+    platformIntegrations?: PlatformIntegrationUpdateManyWithoutCreatorNestedInput
     createdByAdmin?: SuperAdminUpdateOneWithoutCreatedAdminsNestedInput
     createdAdmins?: SuperAdminUpdateManyWithoutCreatedByAdminNestedInput
   }
@@ -54391,6 +57642,7 @@ export namespace Prisma {
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutCreatorNestedInput
     emailConfigs?: EmailProviderConfigUncheckedUpdateManyWithoutCreatorNestedInput
+    platformIntegrations?: PlatformIntegrationUncheckedUpdateManyWithoutCreatorNestedInput
     createdAdmins?: SuperAdminUncheckedUpdateManyWithoutCreatedByAdminNestedInput
   }
 
@@ -55596,6 +58848,7 @@ export namespace Prisma {
     databaseConfigChanges?: DatabaseConfigHistoryCreateNestedManyWithoutChangedByUserInput
     temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutCreatorInput
     emailConfigs?: EmailProviderConfigCreateNestedManyWithoutCreatorInput
+    platformIntegrations?: PlatformIntegrationCreateNestedManyWithoutCreatorInput
     createdByAdmin?: SuperAdminCreateNestedOneWithoutCreatedAdminsInput
     createdAdmins?: SuperAdminCreateNestedManyWithoutCreatedByAdminInput
   }
@@ -55619,6 +58872,7 @@ export namespace Prisma {
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutCreatorInput
     emailConfigs?: EmailProviderConfigUncheckedCreateNestedManyWithoutCreatorInput
+    platformIntegrations?: PlatformIntegrationUncheckedCreateNestedManyWithoutCreatorInput
     createdAdmins?: SuperAdminUncheckedCreateNestedManyWithoutCreatedByAdminInput
   }
 
@@ -55686,6 +58940,7 @@ export namespace Prisma {
     databaseConfigChanges?: DatabaseConfigHistoryUpdateManyWithoutChangedByUserNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutCreatorNestedInput
     emailConfigs?: EmailProviderConfigUpdateManyWithoutCreatorNestedInput
+    platformIntegrations?: PlatformIntegrationUpdateManyWithoutCreatorNestedInput
     createdByAdmin?: SuperAdminUpdateOneWithoutCreatedAdminsNestedInput
     createdAdmins?: SuperAdminUpdateManyWithoutCreatedByAdminNestedInput
   }
@@ -55709,6 +58964,7 @@ export namespace Prisma {
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutCreatorNestedInput
     emailConfigs?: EmailProviderConfigUncheckedUpdateManyWithoutCreatorNestedInput
+    platformIntegrations?: PlatformIntegrationUncheckedUpdateManyWithoutCreatorNestedInput
     createdAdmins?: SuperAdminUncheckedUpdateManyWithoutCreatedByAdminNestedInput
   }
 
@@ -55969,6 +59225,7 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyCreateNestedManyWithoutCreatorInput
     temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutCreatorInput
     emailConfigs?: EmailProviderConfigCreateNestedManyWithoutCreatorInput
+    platformIntegrations?: PlatformIntegrationCreateNestedManyWithoutCreatorInput
     createdByAdmin?: SuperAdminCreateNestedOneWithoutCreatedAdminsInput
     createdAdmins?: SuperAdminCreateNestedManyWithoutCreatedByAdminInput
   }
@@ -55992,6 +59249,7 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyUncheckedCreateNestedManyWithoutCreatorInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutCreatorInput
     emailConfigs?: EmailProviderConfigUncheckedCreateNestedManyWithoutCreatorInput
+    platformIntegrations?: PlatformIntegrationUncheckedCreateNestedManyWithoutCreatorInput
     createdAdmins?: SuperAdminUncheckedCreateNestedManyWithoutCreatedByAdminInput
   }
 
@@ -56180,6 +59438,7 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyUpdateManyWithoutCreatorNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutCreatorNestedInput
     emailConfigs?: EmailProviderConfigUpdateManyWithoutCreatorNestedInput
+    platformIntegrations?: PlatformIntegrationUpdateManyWithoutCreatorNestedInput
     createdByAdmin?: SuperAdminUpdateOneWithoutCreatedAdminsNestedInput
     createdAdmins?: SuperAdminUpdateManyWithoutCreatedByAdminNestedInput
   }
@@ -56203,6 +59462,7 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyUncheckedUpdateManyWithoutCreatorNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutCreatorNestedInput
     emailConfigs?: EmailProviderConfigUncheckedUpdateManyWithoutCreatorNestedInput
+    platformIntegrations?: PlatformIntegrationUncheckedUpdateManyWithoutCreatorNestedInput
     createdAdmins?: SuperAdminUncheckedUpdateManyWithoutCreatedByAdminNestedInput
   }
 
@@ -56369,6 +59629,7 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyCreateNestedManyWithoutCreatorInput
     databaseConfigChanges?: DatabaseConfigHistoryCreateNestedManyWithoutChangedByUserInput
     emailConfigs?: EmailProviderConfigCreateNestedManyWithoutCreatorInput
+    platformIntegrations?: PlatformIntegrationCreateNestedManyWithoutCreatorInput
     createdByAdmin?: SuperAdminCreateNestedOneWithoutCreatedAdminsInput
     createdAdmins?: SuperAdminCreateNestedManyWithoutCreatedByAdminInput
   }
@@ -56392,6 +59653,7 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyUncheckedCreateNestedManyWithoutCreatorInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
     emailConfigs?: EmailProviderConfigUncheckedCreateNestedManyWithoutCreatorInput
+    platformIntegrations?: PlatformIntegrationUncheckedCreateNestedManyWithoutCreatorInput
     createdAdmins?: SuperAdminUncheckedCreateNestedManyWithoutCreatedByAdminInput
   }
 
@@ -56580,6 +59842,7 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyUpdateManyWithoutCreatorNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUpdateManyWithoutChangedByUserNestedInput
     emailConfigs?: EmailProviderConfigUpdateManyWithoutCreatorNestedInput
+    platformIntegrations?: PlatformIntegrationUpdateManyWithoutCreatorNestedInput
     createdByAdmin?: SuperAdminUpdateOneWithoutCreatedAdminsNestedInput
     createdAdmins?: SuperAdminUpdateManyWithoutCreatedByAdminNestedInput
   }
@@ -56603,6 +59866,7 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyUncheckedUpdateManyWithoutCreatorNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
     emailConfigs?: EmailProviderConfigUncheckedUpdateManyWithoutCreatorNestedInput
+    platformIntegrations?: PlatformIntegrationUncheckedUpdateManyWithoutCreatorNestedInput
     createdAdmins?: SuperAdminUncheckedUpdateManyWithoutCreatedByAdminNestedInput
   }
 
@@ -56624,6 +59888,7 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyCreateNestedManyWithoutCreatorInput
     databaseConfigChanges?: DatabaseConfigHistoryCreateNestedManyWithoutChangedByUserInput
     temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutCreatorInput
+    platformIntegrations?: PlatformIntegrationCreateNestedManyWithoutCreatorInput
     createdByAdmin?: SuperAdminCreateNestedOneWithoutCreatedAdminsInput
     createdAdmins?: SuperAdminCreateNestedManyWithoutCreatedByAdminInput
   }
@@ -56647,6 +59912,7 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyUncheckedCreateNestedManyWithoutCreatorInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutCreatorInput
+    platformIntegrations?: PlatformIntegrationUncheckedCreateNestedManyWithoutCreatorInput
     createdAdmins?: SuperAdminUncheckedCreateNestedManyWithoutCreatedByAdminInput
   }
 
@@ -56684,6 +59950,7 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyUpdateManyWithoutCreatorNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUpdateManyWithoutChangedByUserNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutCreatorNestedInput
+    platformIntegrations?: PlatformIntegrationUpdateManyWithoutCreatorNestedInput
     createdByAdmin?: SuperAdminUpdateOneWithoutCreatedAdminsNestedInput
     createdAdmins?: SuperAdminUpdateManyWithoutCreatedByAdminNestedInput
   }
@@ -56707,6 +59974,115 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyUncheckedUpdateManyWithoutCreatorNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutCreatorNestedInput
+    platformIntegrations?: PlatformIntegrationUncheckedUpdateManyWithoutCreatorNestedInput
+    createdAdmins?: SuperAdminUncheckedUpdateManyWithoutCreatedByAdminNestedInput
+  }
+
+  export type SuperAdminCreateWithoutPlatformIntegrationsInput = {
+    id?: string
+    email: string
+    password: string
+    firstName: string
+    lastName: string
+    role?: string
+    phone?: string | null
+    avatar?: string | null
+    isActive?: boolean
+    lastLoginAt?: Date | string | null
+    passwordChangedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    auditLogs?: AuditLogCreateNestedManyWithoutAdminInput
+    apiKeys?: SuperAdminAPIKeyCreateNestedManyWithoutCreatorInput
+    databaseConfigChanges?: DatabaseConfigHistoryCreateNestedManyWithoutChangedByUserInput
+    temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutCreatorInput
+    emailConfigs?: EmailProviderConfigCreateNestedManyWithoutCreatorInput
+    createdByAdmin?: SuperAdminCreateNestedOneWithoutCreatedAdminsInput
+    createdAdmins?: SuperAdminCreateNestedManyWithoutCreatedByAdminInput
+  }
+
+  export type SuperAdminUncheckedCreateWithoutPlatformIntegrationsInput = {
+    id?: string
+    email: string
+    password: string
+    firstName: string
+    lastName: string
+    role?: string
+    phone?: string | null
+    avatar?: string | null
+    isActive?: boolean
+    lastLoginAt?: Date | string | null
+    passwordChangedAt?: Date | string | null
+    createdBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutAdminInput
+    apiKeys?: SuperAdminAPIKeyUncheckedCreateNestedManyWithoutCreatorInput
+    databaseConfigChanges?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutCreatorInput
+    emailConfigs?: EmailProviderConfigUncheckedCreateNestedManyWithoutCreatorInput
+    createdAdmins?: SuperAdminUncheckedCreateNestedManyWithoutCreatedByAdminInput
+  }
+
+  export type SuperAdminCreateOrConnectWithoutPlatformIntegrationsInput = {
+    where: SuperAdminWhereUniqueInput
+    create: XOR<SuperAdminCreateWithoutPlatformIntegrationsInput, SuperAdminUncheckedCreateWithoutPlatformIntegrationsInput>
+  }
+
+  export type SuperAdminUpsertWithoutPlatformIntegrationsInput = {
+    update: XOR<SuperAdminUpdateWithoutPlatformIntegrationsInput, SuperAdminUncheckedUpdateWithoutPlatformIntegrationsInput>
+    create: XOR<SuperAdminCreateWithoutPlatformIntegrationsInput, SuperAdminUncheckedCreateWithoutPlatformIntegrationsInput>
+    where?: SuperAdminWhereInput
+  }
+
+  export type SuperAdminUpdateToOneWithWhereWithoutPlatformIntegrationsInput = {
+    where?: SuperAdminWhereInput
+    data: XOR<SuperAdminUpdateWithoutPlatformIntegrationsInput, SuperAdminUncheckedUpdateWithoutPlatformIntegrationsInput>
+  }
+
+  export type SuperAdminUpdateWithoutPlatformIntegrationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    auditLogs?: AuditLogUpdateManyWithoutAdminNestedInput
+    apiKeys?: SuperAdminAPIKeyUpdateManyWithoutCreatorNestedInput
+    databaseConfigChanges?: DatabaseConfigHistoryUpdateManyWithoutChangedByUserNestedInput
+    temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutCreatorNestedInput
+    emailConfigs?: EmailProviderConfigUpdateManyWithoutCreatorNestedInput
+    createdByAdmin?: SuperAdminUpdateOneWithoutCreatedAdminsNestedInput
+    createdAdmins?: SuperAdminUpdateManyWithoutCreatedByAdminNestedInput
+  }
+
+  export type SuperAdminUncheckedUpdateWithoutPlatformIntegrationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    apiKeys?: SuperAdminAPIKeyUncheckedUpdateManyWithoutCreatorNestedInput
+    databaseConfigChanges?: DatabaseConfigHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutCreatorNestedInput
+    emailConfigs?: EmailProviderConfigUncheckedUpdateManyWithoutCreatorNestedInput
     createdAdmins?: SuperAdminUncheckedUpdateManyWithoutCreatedByAdminNestedInput
   }
 
@@ -57878,8 +61254,8 @@ export namespace Prisma {
     name: string
     description?: string | null
     planType: string
-    price: number
-    currency?: string
+    price?: number | null
+    currency?: string | null
     billingCycle: string
     includedModules?: NullableJsonNullValueInput | InputJsonValue
     featureFlags?: NullableJsonNullValueInput | InputJsonValue
@@ -57892,13 +61268,14 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     planType?: StringFieldUpdateOperationsInput | string
-    price?: FloatFieldUpdateOperationsInput | number
-    currency?: StringFieldUpdateOperationsInput | string
+    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    currency?: NullableStringFieldUpdateOperationsInput | string | null
     billingCycle?: StringFieldUpdateOperationsInput | string
     includedModules?: NullableJsonNullValueInput | InputJsonValue
     featureFlags?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    pricing?: SubscriptionPlanPricingUpdateManyWithoutPlanNestedInput
     licenseTypes?: SubscriptionPlanLicenseUpdateManyWithoutPlanNestedInput
     subscriptions?: SubscriptionUpdateManyWithoutPlanNestedInput
   }
@@ -57908,13 +61285,14 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     planType?: StringFieldUpdateOperationsInput | string
-    price?: FloatFieldUpdateOperationsInput | number
-    currency?: StringFieldUpdateOperationsInput | string
+    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    currency?: NullableStringFieldUpdateOperationsInput | string | null
     billingCycle?: StringFieldUpdateOperationsInput | string
     includedModules?: NullableJsonNullValueInput | InputJsonValue
     featureFlags?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    pricing?: SubscriptionPlanPricingUncheckedUpdateManyWithoutPlanNestedInput
     licenseTypes?: SubscriptionPlanLicenseUncheckedUpdateManyWithoutPlanNestedInput
     subscriptions?: SubscriptionUncheckedUpdateManyWithoutPlanNestedInput
   }
@@ -57924,8 +61302,8 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     planType?: StringFieldUpdateOperationsInput | string
-    price?: FloatFieldUpdateOperationsInput | number
-    currency?: StringFieldUpdateOperationsInput | string
+    price?: NullableFloatFieldUpdateOperationsInput | number | null
+    currency?: NullableStringFieldUpdateOperationsInput | string | null
     billingCycle?: StringFieldUpdateOperationsInput | string
     includedModules?: NullableJsonNullValueInput | InputJsonValue
     featureFlags?: NullableJsonNullValueInput | InputJsonValue
@@ -58024,6 +61402,23 @@ export namespace Prisma {
     updatedAt?: Date | string
     lastTestedAt?: Date | string | null
     lastTestResult?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type PlatformIntegrationCreateManyCreatorInput = {
+    id?: string
+    name: string
+    provider: string
+    category: string
+    status?: string
+    isPrimary?: boolean
+    priority?: number
+    config: JsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    healthStatus?: string | null
+    lastHealthCheck?: Date | string | null
+    usageStats?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type SuperAdminCreateManyCreatedByAdminInput = {
@@ -58227,6 +61622,57 @@ export namespace Prisma {
     lastTestResult?: NullableJsonNullValueInput | InputJsonValue
   }
 
+  export type PlatformIntegrationUpdateWithoutCreatorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    provider?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    config?: JsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    healthStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    lastHealthCheck?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    usageStats?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformIntegrationUncheckedUpdateWithoutCreatorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    provider?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    config?: JsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    healthStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    lastHealthCheck?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    usageStats?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformIntegrationUncheckedUpdateManyWithoutCreatorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    provider?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    config?: JsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    healthStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    lastHealthCheck?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    usageStats?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type SuperAdminUpdateWithoutCreatedByAdminInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
@@ -58246,6 +61692,7 @@ export namespace Prisma {
     databaseConfigChanges?: DatabaseConfigHistoryUpdateManyWithoutChangedByUserNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutCreatorNestedInput
     emailConfigs?: EmailProviderConfigUpdateManyWithoutCreatorNestedInput
+    platformIntegrations?: PlatformIntegrationUpdateManyWithoutCreatorNestedInput
     createdAdmins?: SuperAdminUpdateManyWithoutCreatedByAdminNestedInput
   }
 
@@ -58268,6 +61715,7 @@ export namespace Prisma {
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutCreatorNestedInput
     emailConfigs?: EmailProviderConfigUncheckedUpdateManyWithoutCreatorNestedInput
+    platformIntegrations?: PlatformIntegrationUncheckedUpdateManyWithoutCreatorNestedInput
     createdAdmins?: SuperAdminUncheckedUpdateManyWithoutCreatedByAdminNestedInput
   }
 
@@ -58925,6 +62373,15 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type SubscriptionPlanPricingCreateManyPlanInput = {
+    id?: string
+    countryCode?: string | null
+    currency: string
+    price: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type SubscriptionPlanLicenseCreateManyPlanInput = {
     id?: string
     licenseTypeId: string
@@ -58951,6 +62408,33 @@ export namespace Prisma {
     cancellationReason?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type SubscriptionPlanPricingUpdateWithoutPlanInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    countryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    price?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SubscriptionPlanPricingUncheckedUpdateWithoutPlanInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    countryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    price?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SubscriptionPlanPricingUncheckedUpdateManyWithoutPlanInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    countryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    price?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SubscriptionPlanLicenseUpdateWithoutPlanInput = {
@@ -59477,6 +62961,10 @@ export namespace Prisma {
      */
     export type SubscriptionPlanArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = SubscriptionPlanDefaultArgs<ExtArgs>
     /**
+     * @deprecated Use SubscriptionPlanPricingDefaultArgs instead
+     */
+    export type SubscriptionPlanPricingArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = SubscriptionPlanPricingDefaultArgs<ExtArgs>
+    /**
      * @deprecated Use SubscriptionDefaultArgs instead
      */
     export type SubscriptionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = SubscriptionDefaultArgs<ExtArgs>
@@ -59552,6 +63040,10 @@ export namespace Prisma {
      * @deprecated Use EmailProviderConfigDefaultArgs instead
      */
     export type EmailProviderConfigArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = EmailProviderConfigDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use PlatformIntegrationDefaultArgs instead
+     */
+    export type PlatformIntegrationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PlatformIntegrationDefaultArgs<ExtArgs>
     /**
      * @deprecated Use MessagingProviderConfigDefaultArgs instead
      */

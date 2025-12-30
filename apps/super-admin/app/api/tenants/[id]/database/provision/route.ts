@@ -60,11 +60,35 @@ export const POST = withSuperAdmin(async (request: Request, context: any) => {
       )
     }
 
-    if (tenant.databaseInstance) {
-      return NextResponse.json(
-        { error: { code: 'CONFLICT', message: 'Tenant already has a database instance provisioned' } },
-        { status: 409 }
-      )
+    // Idempotency: If database instance exists, we verify it instead of erroring immediately.
+    // This allows retrying failed provisioning steps.
+    if (tenant.databaseInstance && body.mode === 'new') {
+      console.log(`[ProvisionAPI] Tenant ${tenantId} already has a database instance. Triggering repair/recovery...`)
+
+      try {
+        // Use the service method to repair (run migrations, save config)
+        const repairedInstance = await DatabaseIsolationService.repairProvisioning(tenantId)
+
+        return NextResponse.json({
+          success: true,
+          message: 'Database instance recovered and provisioned successfully',
+          databaseInstance: repairedInstance
+        }, { status: 200 })
+      } catch (error) {
+        console.error('[ProvisionAPI] Failed to repair provisioning:', error)
+        return NextResponse.json(
+          { error: { code: 'PROVISIONING_ERROR', message: `Database recovery failed: ${error instanceof Error ? error.message : 'Unknown'}` } },
+          { status: 500 }
+        )
+      }
+    }
+
+    if (tenant.databaseInstance && body.mode !== 'new' && body.mode !== 'existing') {
+      // if we are trying to connect 'existing' but one is already linked... maybe we update it?
+      // For now, let's keep the conflict check purely for "Safety" if switching modes?
+      // But user says "Tenant already has ...".
+      // If mode is 'existing', the user is trying to overwrite.
+      console.log('[ProvisionAPI] Overwriting existing DB config?')
     }
 
     let result

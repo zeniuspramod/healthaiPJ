@@ -294,11 +294,14 @@ export class TenantConfigService {
 
     /**
      * Update cached integrations
+     * @deprecated This method is deprecated. Integration assignments are now fetched directly from the database.
+     * This method is kept for backward compatibility but will be removed in a future version.
      */
     static async updateCachedIntegrations(
         tenantId: string,
         integrations: any
     ): Promise<void> {
+        console.warn('[DEPRECATED] TenantConfigService.updateCachedIntegrations() is deprecated. Integration assignments are now fetched directly from the database.')
         // @ts-ignore
         await managementDb.tenantConfig.update({
             where: { tenantId },
@@ -337,8 +340,11 @@ export class TenantConfigService {
 
     /**
      * Get cached integrations
+     * @deprecated This method is deprecated. Integration assignments are now fetched directly from the database.
+     * This method is kept for backward compatibility but will be removed in a future version.
      */
     static async getCachedIntegrations(tenantId: string): Promise<any | null> {
+        console.warn('[DEPRECATED] TenantConfigService.getCachedIntegrations() is deprecated. Integration assignments are now fetched directly from the database.')
         // @ts-ignore
         const config = await managementDb.tenantConfig.findUnique({
             where: { tenantId },

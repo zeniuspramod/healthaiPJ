@@ -1,5 +1,5 @@
 import useSWR from 'swr'
-import type { Appointment, Patient, User } from '@prisma/client'
+import type { Appointment, Patient, User } from '@/lib/types'
 
 // Extended Appointment type to include relations
 export type AppointmentWithRelations = Appointment & {

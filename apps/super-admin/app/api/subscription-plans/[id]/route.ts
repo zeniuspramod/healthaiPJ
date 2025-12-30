@@ -104,7 +104,10 @@ async function updateSubscriptionPlan(
       price: body.price,
       currency: body.currency,
       billingCycle: body.billingCycle,
-      licenseTypeIds: body.licenseTypeIds || []
+      licenseTypeIds: body.licenseTypeIds || [],
+      // Pass the new structures
+      pricing: body.pricing,
+      licenses: body.licenses
     })
 
     // Transform response

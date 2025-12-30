@@ -2,10 +2,9 @@ import { ApplicationClient } from '@healthai/database'
 import { getApplicationClient } from './infrastructure/shared-database-client'
 import { LicenseValidationService } from './platform/license-validation-service'
 import { IntegrationConfigurationService } from './integrations/integration-configuration-service'
-import { createDailyProvider } from './integrations/adapters'
-import { createResendProvider, createSendGridProvider } from './integrations/adapters'
+import { createDailyProvider, createResendProvider, createSendGridProvider } from '@healthai/integrations'
 import { decryptConfig } from './integrations/encryption'
-import type { DailyConfig, ResendConfig, SendGridConfig } from './integrations/types'
+import type { DailyConfig, ResendConfig, SendGridConfig } from '@healthai/integrations'
 import { generateIcs } from './utils/calendar'
 
 /**

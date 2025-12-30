@@ -1,8 +1,8 @@
-
+import { ApplicationClient } from '@healthai/database'
 import { getApplicationClient } from '../infrastructure/shared-database-client'
 import { IntegrationConfigurationService } from '../integrations/integration-configuration-service'
-import { createResendProvider, createSendGridProvider } from '../integrations/adapters'
-import type { ResendConfig, SendGridConfig } from '../integrations/types'
+import { createResendProvider, createSendGridProvider } from '@healthai/integrations'
+import type { ResendConfig, SendGridConfig } from '@healthai/integrations'
 import { generateIcs } from '../utils/calendar'
 
 export class AppointmentNotificationService {

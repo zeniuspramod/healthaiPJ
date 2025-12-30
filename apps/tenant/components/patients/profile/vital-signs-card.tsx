@@ -9,21 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
 import { VitalSignsChart } from "@/components/patients/charts/vital-signs-chart"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@healthai/ui"
 
-interface VitalSign {
-    id: string
-    bloodPressureSystolic?: number
-    bloodPressureDiastolic?: number
-    heartRate?: number
-    temperature?: number
-    weight?: number
-    height?: number
-    bmi?: number
-    oxygenSaturation?: number
-    painLevel?: number
-    respiratoryRate?: number
-    recordedAt: Date | string
-    notes?: string
-}
+import { VitalSign } from "@/lib/types"
 
 interface VitalSignsCardProps {
     patient: {

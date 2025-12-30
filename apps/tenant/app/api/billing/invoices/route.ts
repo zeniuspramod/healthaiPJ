@@ -82,12 +82,33 @@ export const POST = withLicense('laboratory', async (request: NextRequest) => {
             )
         }
 
-        return NextResponse.json(invoice)
+        // 5. Generate Queue Token
+        let queueToken = null
+        try {
+            // For diagnostic center, default to P (Pathology) series for now
+            const { TokenService } = await import("@healthai/services")
+            const tokenService = new TokenService(db, tenantId)
+            queueToken = await tokenService.generateToken('P', validatedData.patientId, invoice.id)
+
+            // Send Queue Alert
+            const { PatientCommsService } = await import("@healthai/services")
+            const patient = await db.patient.findUnique({
+                where: { id: validatedData.patientId },
+                select: { phone: true, firstName: true }
+            })
+            if (patient && queueToken) {
+                PatientCommsService.sendQueueToken(tenantId, patient as any, queueToken as any).catch(console.error)
+            }
+        } catch (e) {
+            console.error("Failed to generate token", e)
+        }
+
+        return NextResponse.json({ ...invoice, queueToken })
 
     } catch (error: any) {
         console.error("Error creating invoice:", error)
         if (error instanceof z.ZodError) {
-            return NextResponse.json({ error: "Validation failed", details: error.errors }, { status: 400 })
+            return NextResponse.json({ error: "Validation failed", details: (error as any).errors }, { status: 400 })
         }
         return NextResponse.json({ error: "Failed to create invoice" }, { status: 500 })
     }

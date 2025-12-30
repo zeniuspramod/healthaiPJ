@@ -43,7 +43,7 @@ export function SymptomTracker({ patient }: SymptomTrackerProps) {
                                     <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{log.notes || "No notes provided."}</p>
                                     {log.triggers && (
                                         <div className="flex gap-1 mt-2 flex-wrap">
-                                            {log.triggers.split(',').map((trigger, i) => (
+                                            {log.triggers.split(',').map((trigger: string, i: number) => (
                                                 <Badge key={i} variant="outline" className="text-[10px] h-5 px-1.5 bg-slate-50">
                                                     {trigger.trim()}
                                                 </Badge>

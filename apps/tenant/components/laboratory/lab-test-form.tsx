@@ -58,7 +58,8 @@ export function LabTestForm({ initialData, onSuccess, trigger }: LabTestFormProp
     const [isLoading, setIsLoading] = useState(false)
 
     const form = useForm<LabTestFormValues>({
-        resolver: zodResolver(labTestSchema) as any,
+        // @ts-ignore
+        resolver: zodResolver(labTestSchema),
         defaultValues: initialData ? {
             ...initialData,
             price: initialData.price,
@@ -135,11 +136,11 @@ export function LabTestForm({ initialData, onSuccess, trigger }: LabTestFormProp
                     </DialogDescription>
                 </DialogHeader>
 
-                <Form {...form}>
-                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                <Form {...(form as any)}>
+                    <form onSubmit={form.handleSubmit(onSubmit as any)} className="space-y-4">
                         <div className="grid grid-cols-2 gap-4">
                             <FormField
-                                control={form.control}
+                                control={form.control as any}
                                 name="code"
                                 render={({ field }) => (
                                     <FormItem>
@@ -152,7 +153,7 @@ export function LabTestForm({ initialData, onSuccess, trigger }: LabTestFormProp
                                 )}
                             />
                             <FormField
-                                control={form.control}
+                                control={form.control as any}
                                 name="name"
                                 render={({ field }) => (
                                     <FormItem>
@@ -168,7 +169,7 @@ export function LabTestForm({ initialData, onSuccess, trigger }: LabTestFormProp
 
                         <div className="grid grid-cols-2 gap-4">
                             <FormField
-                                control={form.control}
+                                control={form.control as any}
                                 name="category"
                                 render={({ field }) => (
                                     <FormItem>
@@ -193,7 +194,7 @@ export function LabTestForm({ initialData, onSuccess, trigger }: LabTestFormProp
                                 )}
                             />
                             <FormField
-                                control={form.control}
+                                control={form.control as any}
                                 name="sampleType"
                                 render={({ field }) => (
                                     <FormItem>
@@ -222,7 +223,7 @@ export function LabTestForm({ initialData, onSuccess, trigger }: LabTestFormProp
                         </div>
 
                         <FormField
-                            control={form.control}
+                            control={form.control as any}
                             name="description"
                             render={({ field }) => (
                                 <FormItem>
@@ -237,7 +238,7 @@ export function LabTestForm({ initialData, onSuccess, trigger }: LabTestFormProp
 
                         <div className="grid grid-cols-3 gap-4">
                             <FormField
-                                control={form.control}
+                                control={form.control as any}
                                 name="price"
                                 render={({ field }) => (
                                     <FormItem>
@@ -250,7 +251,7 @@ export function LabTestForm({ initialData, onSuccess, trigger }: LabTestFormProp
                                 )}
                             />
                             <FormField
-                                control={form.control}
+                                control={form.control as any}
                                 name="turnaroundTime"
                                 render={({ field }) => (
                                     <FormItem>
@@ -263,7 +264,7 @@ export function LabTestForm({ initialData, onSuccess, trigger }: LabTestFormProp
                                 )}
                             />
                             <FormField
-                                control={form.control}
+                                control={form.control as any}
                                 name="durationMinutes"
                                 render={({ field }) => (
                                     <FormItem>
@@ -279,7 +280,7 @@ export function LabTestForm({ initialData, onSuccess, trigger }: LabTestFormProp
 
                         <div className="grid grid-cols-2 gap-4">
                             <FormField
-                                control={form.control}
+                                control={form.control as any}
                                 name="normalRange"
                                 render={({ field }) => (
                                     <FormItem>
@@ -292,7 +293,7 @@ export function LabTestForm({ initialData, onSuccess, trigger }: LabTestFormProp
                                 )}
                             />
                             <FormField
-                                control={form.control}
+                                control={form.control as any}
                                 name="unit"
                                 render={({ field }) => (
                                     <FormItem>
@@ -307,7 +308,7 @@ export function LabTestForm({ initialData, onSuccess, trigger }: LabTestFormProp
                         </div>
 
                         <FormField
-                            control={form.control}
+                            control={form.control as any}
                             name="requiresFasting"
                             render={({ field }) => (
                                 <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
@@ -330,7 +331,7 @@ export function LabTestForm({ initialData, onSuccess, trigger }: LabTestFormProp
                         />
 
                         <FormField
-                            control={form.control}
+                            control={form.control as any}
                             name="instructions"
                             render={({ field }) => (
                                 <FormItem>

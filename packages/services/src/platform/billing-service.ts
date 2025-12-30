@@ -94,8 +94,22 @@ export class PlatformBillingService {
         swiftCode?: string
         beneficiaryName: string
     }) {
-        const settings = await this.getPlatformSettings()
-        if (!settings) throw new Error("Platform Settings not initialized")
+        let settings = await this.getPlatformSettings()
+
+        // Auto-initialize if not exists
+        if (!settings) {
+            settings = await this.upsertPlatformSettings({
+                companyName: "My Organization", // Default name
+                country: "US", // Default country
+                taxId: "",
+                addressLine1: "",
+                city: "",
+                state: "",
+                postalCode: ""
+            }) as any
+        }
+
+        if (!settings) throw new Error("Failed to initialize Platform Settings")
 
         return this.client.platformBankingDetail.upsert({
             where: {
@@ -377,5 +391,36 @@ export class PlatformBillingService {
             operatingState,
             tenants: billableTenants
         }
+    }
+    /**
+     * Calculate Proration Amount
+     * Returns the amount to charge (positive) or credit (negative)
+     */
+    static calculateProration(
+        oldPrice: number,
+        newPrice: number,
+        billingCycle: 'monthly' | 'quarterly' | 'annual',
+        daysRemaning: number,
+        totalDaysInCycle?: number
+    ): number {
+        // Defaults
+        if (!totalDaysInCycle) {
+            switch (billingCycle) {
+                case 'monthly': totalDaysInCycle = 30; break;
+                case 'quarterly': totalDaysInCycle = 90; break;
+                case 'annual': totalDaysInCycle = 365; break;
+                default: totalDaysInCycle = 30;
+            }
+        }
+
+        // Avoid division by zero
+        if (totalDaysInCycle === 0) return 0
+
+        const dailyRateOld = oldPrice / totalDaysInCycle
+        const dailyRateNew = newPrice / totalDaysInCycle
+
+        const proration = (dailyRateNew - dailyRateOld) * daysRemaning
+
+        return parseFloat(proration.toFixed(2))
     }
 }

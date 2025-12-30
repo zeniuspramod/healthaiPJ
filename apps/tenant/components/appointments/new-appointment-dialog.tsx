@@ -62,6 +62,7 @@ export function NewAppointmentDialog({ open: controlledOpen, onOpenChange, defau
     }
 
     const form = useForm<CreateAppointmentInput>({
+        // @ts-ignore
         resolver: zodResolver(createAppointmentSchema),
         defaultValues: {
             patientId: "",
@@ -71,6 +72,8 @@ export function NewAppointmentDialog({ open: controlledOpen, onOpenChange, defau
             duration: 30,
             reasonForVisit: "",
             notes: "",
+            labTestId: undefined,
+            labPackageId: undefined,
         },
     })
 

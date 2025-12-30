@@ -14,9 +14,60 @@ const GET = withSuperAdmin(async (request: NextRequest, context: any) => {
   try {
     console.log('🔍 API: Getting cleanup candidates...')
 
-    // For now, return empty candidates to allow the navigation to work
-    // This will be replaced with actual cleanup detection logic in tasks 9-10
+    const { prisma } = await import('@/lib/db')
+
+    // Find tenants with potential provisioning issues
     const candidates: any[] = []
+
+    // 1. Find isolated tenants effectively stuck in provisioning
+    // (Has databaseInstance but Tenant.dedicatedDatabaseUrl is missing OR instance status is 'provisioning' for > 15 mins)
+    const stuckProvisioning = await prisma.tenant.findMany({
+      where: {
+        deploymentModel: 'isolated',
+        databaseInstance: {
+          isNot: null
+        },
+        OR: [
+          { dedicatedDatabaseUrl: null },
+          {
+            databaseInstance: {
+              status: 'provisioning',
+              createdAt: { // Changed from provisionedAt to createdAt
+                lt: new Date(Date.now() - 15 * 60 * 1000) // Older than 15 mins
+              }
+            }
+          }
+        ]
+      },
+      include: {
+        databaseInstance: true
+      }
+    })
+
+    // Map stuck tenants to candidate format
+    for (const tenant of stuckProvisioning) {
+      if (!tenant.databaseInstance) continue;
+
+      candidates.push({
+        tenantId: tenant.id,
+        tenantName: tenant.name,
+        detectedAt: new Date().toISOString(),
+        state: 'stuck', // stuck in provisioning
+        issues: [{
+          type: 'PROVISIONING_STUCK',
+          severity: 'high',
+          description: !tenant.dedicatedDatabaseUrl
+            ? 'Database instance exists but tenant configuration is missing (Connection failed)'
+            : 'Database provisioning has been running for too long',
+          detectedAt: new Date().toISOString(),
+          autoFixable: true
+        }],
+        priority: 'high',
+        recommendedAction: {
+          type: 'recover' // This triggers the repairProvisioning we added
+        }
+      })
+    }
 
     console.log(`✅ API: Found ${candidates.length} cleanup candidates`)
 
@@ -29,12 +80,12 @@ const GET = withSuperAdmin(async (request: NextRequest, context: any) => {
           partial: 0,
           orphaned: 0,
           failed: 0,
-          stuck: 0,
+          stuck: candidates.length,
         },
         byPriority: {
           low: 0,
           medium: 0,
-          high: 0,
+          high: candidates.length,
           critical: 0,
         },
         lastScan: new Date().toISOString(),

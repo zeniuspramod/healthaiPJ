@@ -1,81 +1,30 @@
 /**
  * Tenant Notification Service
- * Sends email notifications for tenant management events
+ * Sends notifications to tenant administrators
  */
 
-import { createResendProvider } from '../integrations/email/resend'
-import { createSendGridProvider } from '../integrations/email/sendgrid'
-import type { ResendConfig, SendGridConfig, EmailOptions } from '../integrations/types'
+import { getManagementClient } from '../infrastructure/shared-database-client'
+import { ManagementTypes } from '@healthai/database'
+import { createResendProvider, createSendGridProvider } from '@healthai/integrations'
+import type { ResendConfig, SendGridConfig, EmailOptions } from '@healthai/integrations'
 
 /**
  * Email configuration for Super Admin Portal
  */
-interface SuperAdminEmailConfig {
-    provider: 'resend' | 'sendgrid'
-    config: ResendConfig | SendGridConfig
-}
-
-/**
- * Get email configuration from environment variables
- */
-function getEmailConfig(): SuperAdminEmailConfig | null {
-    // Try Resend first
-    if (process.env.RESEND_API_KEY && process.env.RESEND_FROM_EMAIL) {
-        return {
-            provider: 'resend',
-            config: {
-                apiKey: process.env.RESEND_API_KEY,
-                fromEmail: process.env.RESEND_FROM_EMAIL,
-                fromName: process.env.RESEND_FROM_NAME || 'HealthAI Super Admin',
-            } as ResendConfig
-        }
-    }
-
-    // Try SendGrid
-    if (process.env.SENDGRID_API_KEY && process.env.SENDGRID_FROM_EMAIL) {
-        return {
-            provider: 'sendgrid',
-            config: {
-                apiKey: process.env.SENDGRID_API_KEY,
-                fromEmail: process.env.SENDGRID_FROM_EMAIL,
-                fromName: process.env.SENDGRID_FROM_NAME || 'HealthAI Super Admin',
-                replyTo: process.env.SENDGRID_REPLY_TO,
-            } as SendGridConfig
-        }
-    }
-
-    return null
-}
+import { PlatformIntegrationService } from './platform-integration-service'
 
 /**
  * Send email using configured provider
  */
 async function sendEmail(options: EmailOptions): Promise<{ success: boolean; error?: string }> {
-    const emailConfig = getEmailConfig()
-
-    if (!emailConfig) {
-        console.warn('[EMAIL] No email provider configured. Email functionality disabled.')
-        return { success: false, error: 'No email provider configured' }
-    }
-
     try {
-        let emailProvider: any
-
-        if (emailConfig.provider === 'resend') {
-            emailProvider = createResendProvider(emailConfig.config as ResendConfig)
-        } else if (emailConfig.provider === 'sendgrid') {
-            emailProvider = createSendGridProvider(emailConfig.config as SendGridConfig)
-        } else {
-            throw new Error(`Unsupported email provider: ${emailConfig.provider}`)
-        }
-
-        const result = await emailProvider.sendEmail(options)
+        const result = await PlatformIntegrationService.sendEmail(options)
 
         if (result.success) {
-            console.log(`[EMAIL] Successfully sent email to ${options.to} via ${emailConfig.provider}`)
+            console.log(`[EMAIL] Successfully sent email to ${options.to}`)
             return { success: true }
         } else {
-            console.error(`[EMAIL] Failed to send email via ${emailConfig.provider}:`, result.error)
+            console.error(`[EMAIL] Failed to send email:`, result.error)
             return { success: false, error: result.error }
         }
     } catch (error) {
@@ -244,6 +193,112 @@ function createTenantAdminWelcomeTemplate(credentials: {
 }
 
 /**
+ * Create HTML template for Super Admin welcome email
+ */
+function createSuperAdminWelcomeTemplate(credentials: {
+    firstName: string
+    email: string
+    password: string
+    loginUrl: string
+}): string {
+    return `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to HealthAI Super Admin</title>
+</head>
+<body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
+    <div style="background: linear-gradient(135deg, #1E3A5F 0%, #0F172A 100%); padding: 30px; text-align: center; border-radius: 10px 10px 0 0;">
+        <h1 style="color: white; margin: 0; font-size: 28px;">Welcome to HealthAI</h1>
+        <p style="color: #94A3B8; margin: 10px 0 0 0; font-size: 16px;">Super Admin Access</p>
+    </div>
+    
+    <div style="background: #f9f9f9; padding: 30px; border-radius: 0 0 10px 10px; border: 1px solid #e0e0e0;">
+        <p style="font-size: 16px; margin-bottom: 20px;">Dear ${credentials.firstName},</p>
+        
+        <p style="font-size: 16px; margin-bottom: 20px;">
+            Your <strong>HealthAI Super Admin</strong> account has been created successfully.
+        </p>
+        
+        <div style="background: white; padding: 25px; border-radius: 8px; margin: 25px 0; border-left: 4px solid #FF6B35;">
+            <h2 style="color: #1E3A5F; margin-top: 0; font-size: 20px;">Your Login Credentials</h2>
+            <p style="margin: 10px 0;"><strong>Email:</strong> ${credentials.email}</p>
+            <p style="margin: 10px 0;"><strong>Password:</strong> <code style="background: #f0f0f0; padding: 5px 10px; border-radius: 4px; font-size: 14px;">${credentials.password}</code></p>
+            <p style="margin: 10px 0;"><strong>Login URL:</strong> <a href="${credentials.loginUrl}" style="color: #FF6B35;">${credentials.loginUrl}</a></p>
+        </div>
+        
+        <div style="background: #fff3cd; border: 1px solid #ffc107; padding: 15px; border-radius: 5px; margin: 25px 0;">
+            <p style="color: #856404; margin: 0;">
+                <strong>⚠️ Security Notice</strong><br>
+                For security reasons, we recommend changing your password after logging in.
+            </p>
+        </div>
+        
+        <div style="text-align: center; margin: 30px 0;">
+            <a href="${credentials.loginUrl}" style="display: inline-block; background: #FF6B35; color: white; padding: 15px 40px; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 16px;">Login to Portal</a>
+        </div>
+        
+        <p style="font-size: 14px; color: #666; margin-top: 30px;">
+            Best regards,<br>
+            <strong>The HealthAI Team</strong>
+        </p>
+    </div>
+    
+    <div style="text-align: center; padding: 20px; color: #999; font-size: 12px;">
+        <p>This is a system generated message. Please do not reply.</p>
+        <p>© ${new Date().getFullYear()} HealthAI. All rights reserved.</p>
+    </div>
+</body>
+</html>
+    `
+}
+
+/**
+ * Send welcome email to new Super Admin
+ */
+export async function sendSuperAdminWelcomeEmail(
+    admin: {
+        firstName: string
+        email: string
+    },
+    credentials: {
+        password: string
+        loginUrl: string
+    }
+) {
+    try {
+        console.log(`[NOTIFICATION] Sending welcome email to new Super Admin: ${admin.email}`)
+
+        const subject = 'Welcome to HealthAI Super Admin Portal'
+        const html = createSuperAdminWelcomeTemplate({
+            firstName: admin.firstName,
+            email: admin.email,
+            password: credentials.password,
+            loginUrl: credentials.loginUrl
+        })
+
+        const result = await sendEmail({
+            to: admin.email,
+            subject,
+            html,
+        })
+
+        if (result.success) {
+            console.log(`[NOTIFICATION] Super Admin welcome email sent successfully to ${admin.email}`)
+        } else {
+            console.error(`[NOTIFICATION] Failed to send Super Admin welcome email to ${admin.email}:`, result.error)
+        }
+
+        return result
+    } catch (error) {
+        console.error('Error sending Super Admin welcome email:', error)
+        return { success: false, error: error instanceof Error ? error.message : 'Unknown error' }
+    }
+}
+
+/**
  * Create HTML template for password reset email
  */
 function createPasswordResetTemplate(resetDetails: {
@@ -356,11 +411,11 @@ export async function sendSubscriptionExpirationWarning(
     }
 ) {
     try {
-        console.log(`[NOTIFICATION] Subscription expiration warning: ${tenantEmail}`)
-        console.log(`  Tenant: ${details.tenantName}`)
-        console.log(`  Plan: ${details.planName}`)
-        console.log(`  Days Remaining: ${details.daysRemaining}`)
-        console.log(`  Expiration Date: ${details.expirationDate.toISOString()}`)
+        console.log(`[NOTIFICATION] Subscription expiration warning: ${tenantEmail} `)
+        console.log(`  Tenant: ${details.tenantName} `)
+        console.log(`  Plan: ${details.planName} `)
+        console.log(`  Days Remaining: ${details.daysRemaining} `)
+        console.log(`  Expiration Date: ${details.expirationDate.toISOString()} `)
 
         // In production, this would send actual email
 
@@ -385,11 +440,11 @@ export async function sendTenantStatusChangeEmail(
     }
 ) {
     try {
-        console.log(`[NOTIFICATION] Tenant status change: ${tenantEmail}`)
-        console.log(`  Tenant: ${details.tenantName}`)
-        console.log(`  Status: ${details.oldStatus} → ${details.newStatus}`)
+        console.log(`[NOTIFICATION] Tenant status change: ${tenantEmail} `)
+        console.log(`  Tenant: ${details.tenantName} `)
+        console.log(`  Status: ${details.oldStatus} → ${details.newStatus} `)
         if (details.reason) {
-            console.log(`  Reason: ${details.reason}`)
+            console.log(`  Reason: ${details.reason} `)
         }
 
         // In production, this would send actual email
@@ -414,9 +469,9 @@ export async function sendLicenseAssignmentEmail(
     }
 ) {
     try {
-        console.log(`[NOTIFICATION] License ${details.action}: ${tenantEmail}`)
-        console.log(`  Tenant: ${details.tenantName}`)
-        console.log(`  License: ${details.licenseName}`)
+        console.log(`[NOTIFICATION] License ${details.action}: ${tenantEmail} `)
+        console.log(`  Tenant: ${details.tenantName} `)
+        console.log(`  License: ${details.licenseName} `)
 
         // In production, this would send actual email
 
@@ -440,9 +495,9 @@ export async function sendIntegrationAssignmentEmail(
     }
 ) {
     try {
-        console.log(`[NOTIFICATION] Integration ${details.action}: ${tenantEmail}`)
-        console.log(`  Tenant: ${details.tenantName}`)
-        console.log(`  Integration: ${details.integrationName}`)
+        console.log(`[NOTIFICATION] Integration ${details.action}: ${tenantEmail} `)
+        console.log(`  Tenant: ${details.tenantName} `)
+        console.log(`  Integration: ${details.integrationName} `)
 
         // In production, this would send actual email
 

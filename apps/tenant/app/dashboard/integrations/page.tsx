@@ -811,25 +811,27 @@ function IntegrationsPage() {
 
                           <Button
                             className="w-full"
-                            onClick={async () => {
-                              // Fetch template details
-                              try {
-                                const res = await fetch(`/api/super-admin/integration-templates/${available.templateId}`)
-                                if (res.ok) {
-                                  const data = await res.json()
-                                  setSelectedTemplate({
-                                    ...data.template,
-                                    assignmentId: available.assignmentId,
-                                  })
-                                  setFormData({})
-                                  setAddDialogOpen(true)
-                                } else {
-                                  toast.error("Failed to load integration details")
-                                }
-                              } catch (error) {
-                                console.error(error)
-                                toast.error("Failed to load integration details")
-                              }
+                            onClick={() => {
+                              // Use the template data that's already available
+                              // Transform configFields from object to array format
+                              const configFieldsArray = available.configFields
+                                ? Object.entries(available.configFields).map(([key, field]: [string, any]) => ({
+                                  key,
+                                  ...field,
+                                }))
+                                : []
+
+                              setSelectedTemplate({
+                                id: available.templateId,
+                                name: available.templateName,
+                                provider: available.templateProvider,
+                                category: available.templateCategory,
+                                description: available.templateDescription,
+                                configFields: configFieldsArray,
+                                assignmentId: available.assignmentId,
+                              })
+                              setFormData({})
+                              setAddDialogOpen(true)
                             }}
                           >
                             <Plus className="h-4 w-4 mr-1" />

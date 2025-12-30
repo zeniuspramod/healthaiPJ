@@ -67,6 +67,37 @@ export class LicenseValidationService {
     }
 
     /**
+     * Check if usage is within limits for a capacity-based feature
+     */
+    static async checkLimit(tenantId: string, featureKey: string, currentUsage: number): Promise<boolean> {
+        try {
+            const result = await this.getActiveLicensesWithMetadata(tenantId)
+
+            // Find the license for this feature
+            const license = result.licenses.find(l =>
+                l.isActive && (l.key === featureKey || l.key.startsWith(featureKey))
+            );
+
+            if (!license) {
+                // Feature not licensed at all
+                return false;
+            }
+
+            // If unlimited (no quantity specified or hasQuantity is false)
+            if (!license.hasQuantity || license.quantity === undefined || license.quantity === null) {
+                return true;
+            }
+
+            // Check usage against limit
+            return currentUsage < license.quantity;
+        } catch (error) {
+            console.error(`Failed to check limit for ${featureKey} for tenant ${tenantId}:`, error);
+            // Default to false (deny) on error for safety
+            return false;
+        }
+    }
+
+    /**
      * Get active licenses for a tenant
      */
     static async getActiveLicenses(tenantId: string): Promise<LicenseType[]> {
@@ -506,4 +537,11 @@ export function getStaleWarningMessage(tenantId: string): string | null {
  */
 export async function refreshLicenses(tenantId: string): Promise<LicenseType[]> {
     return LicenseValidationService.refreshLicenses(tenantId)
+}
+
+/**
+ * Check if usage is within limits for the current tenant
+ */
+export async function checkLimit(tenantId: string, featureKey: string, currentUsage: number): Promise<boolean> {
+    return LicenseValidationService.checkLimit(tenantId, featureKey, currentUsage)
 }

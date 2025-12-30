@@ -132,6 +132,7 @@ model SuperAdmin {
   databaseConfigChanges DatabaseConfigHistory[]
   temporaryPasswords    TenantAdminTemporaryPassword[]
   emailConfigs          EmailProviderConfig[]
+  platformIntegrations  PlatformIntegration[]
   createdByAdmin        SuperAdmin?            @relation("SuperAdminCreatedBy", fields: [createdBy], references: [id])
   createdAdmins         SuperAdmin[]           @relation("SuperAdminCreatedBy")
 
@@ -230,23 +231,28 @@ model Tenant {
   @@map("tenants")
 }
 
+
 model SubscriptionPlan {
   id            String                    @id @default(cuid())
   name          String                    @unique
   description   String?
   planType      String                    // 'free', 'basic', 'professional', 'enterprise'
-  price         Float
-  currency      String                    @default("USD")
+  
+  // Deprecated: Moving to SubscriptionPlanPricing
+  price         Float?                    @default(0)
+  currency      String?                   @default("USD")
+  
   billingCycle       String                    // 'monthly', 'quarterly', 'annual'
   
   // Vertical Specificity
   organizationTypeId String?
   organizationType   OrganizationType?         @relation(fields: [organizationTypeId], references: [id])
   
-  // Feature Configuration
-  includedModules    Json?                     // Overrides OrgType defaults
-  featureFlags       Json?                     // Granular toggles { "has_whatsapp": true }
+  // Deprecated: Moving to SubscriptionPlanLicense
+  includedModules    Json?                     
+  featureFlags       Json?                     
   
+  pricing            SubscriptionPlanPricing[]
   licenseTypes       SubscriptionPlanLicense[]
   subscriptions      Subscription[]
   createdAt          DateTime                  @default(now())
@@ -257,6 +263,22 @@ model SubscriptionPlan {
   @@index([planType])
   @@map("subscription_plans")
 }
+
+model SubscriptionPlanPricing {
+  id          String           @id @default(cuid())
+  planId      String
+  plan        SubscriptionPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+  
+  countryCode String?          // ISO-2 (e.g., "IN"). Null = Global/Default for this currency
+  currency    String           // e.g., "USD", "INR"
+  price       Float
+  
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  @@unique([planId, countryCode, currency])
+}
+
 
 model Subscription {
   id                 String                @id @default(cuid())
@@ -626,6 +648,33 @@ model EmailProviderConfig {
   @@index([isActive])
   @@index([createdBy])
   @@map("email_provider_configs")
+}
+
+model PlatformIntegration {
+  id              String     @id @default(cuid())
+  name            String
+  provider        String     // "resend", "sendgrid", "twilio", "stripe", etc.
+  category        String     // "email", "sms", "payment", "analytics"
+  status          String     @default("inactive") // "active", "inactive"
+  isPrimary       Boolean    @default(false)
+  priority        Int        @default(0)
+  config          Json       // Encrypted configuration
+  metadata        Json?      // Additional metadata (migration info, etc.)
+  healthStatus    String?    // "healthy", "degraded", "down"
+  lastHealthCheck DateTime?
+  usageStats      Json?      // Usage statistics
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+  createdBy       String
+  
+  creator         SuperAdmin @relation(fields: [createdBy], references: [id])
+  
+  @@unique([provider, name])
+  @@index([category])
+  @@index([status])
+  @@index([isPrimary])
+  @@index([createdBy])
+  @@map("platform_integrations")
 }
 
 

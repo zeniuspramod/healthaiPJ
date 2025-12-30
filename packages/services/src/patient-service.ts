@@ -110,6 +110,7 @@ export class PatientService {
                 { lastName: { contains: search, mode: 'insensitive' } },
                 { mrn: { contains: search, mode: 'insensitive' } },
                 { email: { contains: search, mode: 'insensitive' } },
+                { phone: { contains: search, mode: 'insensitive' } },
             ]
         }
         if (gender) where.gender = gender

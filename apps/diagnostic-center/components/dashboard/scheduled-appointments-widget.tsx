@@ -1,0 +1,190 @@
+"use client"
+
+import { useState, useEffect } from "react"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Button, Badge } from "@healthai/ui"
+import { Calendar, Clock, User, DollarSign, CheckCircle } from "lucide-react"
+import { format } from "date-fns"
+import { toast } from "sonner"
+import { CheckInDialog } from "./check-in-dialog"
+import { PaymentDialog } from "./payment-dialog"
+
+interface ScheduledAppointment {
+    id: string
+    appointmentNumber: string
+    patient: {
+        id: string
+        firstName: string
+        lastName: string
+        phone: string
+        mrn: string
+    }
+    slot: {
+        date: Date
+        startTime: string
+        endTime: string
+    }
+    tests: Array<{
+        name: string
+        price: number
+    }>
+    totalAmount: number
+    status: string
+    createdAt: Date
+}
+
+export function ScheduledAppointmentsWidget() {
+    const [appointments, setAppointments] = useState<ScheduledAppointment[]>([])
+    const [loading, setLoading] = useState(true)
+    const [checkInDialogOpen, setCheckInDialogOpen] = useState(false)
+    const [paymentDialogOpen, setPaymentDialogOpen] = useState(false)
+    const [selectedAppointment, setSelectedAppointment] = useState<ScheduledAppointment | null>(null)
+
+    useEffect(() => {
+        fetchScheduledAppointments()
+    }, [])
+
+    const fetchScheduledAppointments = async () => {
+        setLoading(true)
+        try {
+            const res = await fetch('/api/appointments?status=scheduled&limit=10')
+            if (res.ok) {
+                const data = await res.json()
+                setAppointments(data)
+            }
+        } catch (error) {
+            console.error('Error fetching scheduled appointments:', error)
+            toast.error('Failed to load scheduled appointments')
+        } finally {
+            setLoading(false)
+        }
+    }
+
+    const handleCheckIn = (appointment: ScheduledAppointment) => {
+        setSelectedAppointment(appointment)
+        setCheckInDialogOpen(true)
+    }
+
+    const handlePayment = (appointment: ScheduledAppointment) => {
+        setSelectedAppointment(appointment)
+        setPaymentDialogOpen(true)
+    }
+
+    const handleCheckInSuccess = () => {
+        setCheckInDialogOpen(false)
+        fetchScheduledAppointments()
+        toast.success('Patient checked in successfully')
+    }
+
+    const handlePaymentSuccess = () => {
+        setPaymentDialogOpen(false)
+        fetchScheduledAppointments()
+        toast.success('Payment collected successfully')
+    }
+
+    return (
+        <>
+            <Card>
+                <CardHeader>
+                    <div className="flex items-center justify-between">
+                        <CardTitle className="flex items-center gap-2">
+                            <Calendar className="h-5 w-5" />
+                            Scheduled Appointments
+                        </CardTitle>
+                        <Badge variant="secondary">{appointments.length} Today</Badge>
+                    </div>
+                </CardHeader>
+                <CardContent>
+                    {loading ? (
+                        <div className="space-y-3">
+                            {[1, 2, 3].map((i) => (
+                                <div key={i} className="h-20 bg-muted rounded animate-pulse" />
+                            ))}
+                        </div>
+                    ) : appointments.length === 0 ? (
+                        <div className="text-center py-8 text-muted-foreground">
+                            No scheduled appointments for today
+                        </div>
+                    ) : (
+                        <div className="space-y-3">
+                            {appointments.map((appointment) => (
+                                <div
+                                    key={appointment.id}
+                                    className="border rounded-lg p-4 hover:bg-muted/50 transition-colors"
+                                >
+                                    <div className="flex items-start justify-between mb-3">
+                                        <div className="flex-1">
+                                            <div className="flex items-center gap-2 mb-1">
+                                                <h4 className="font-semibold">
+                                                    {appointment.patient.firstName} {appointment.patient.lastName}
+                                                </h4>
+                                                <Badge variant="outline" className="text-xs">
+                                                    {appointment.patient.mrn}
+                                                </Badge>
+                                            </div>
+                                            <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                                                <span className="flex items-center gap-1">
+                                                    <Clock className="h-3 w-3" />
+                                                    {appointment.slot.startTime}
+                                                </span>
+                                                <span className="flex items-center gap-1">
+                                                    <User className="h-3 w-3" />
+                                                    {appointment.patient.phone}
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div className="text-right">
+                                            <div className="text-sm font-semibold">
+                                                ₹{appointment.totalAmount.toLocaleString()}
+                                            </div>
+                                            <Badge variant="secondary" className="mt-1">
+                                                {appointment.status}
+                                            </Badge>
+                                        </div>
+                                    </div>
+
+                                    <div className="flex items-center gap-2 pt-3 border-t">
+                                        <Button
+                                            size="sm"
+                                            variant="outline"
+                                            onClick={() => handleCheckIn(appointment)}
+                                            className="flex-1"
+                                        >
+                                            <CheckCircle className="mr-2 h-4 w-4" />
+                                            Check In
+                                        </Button>
+                                        <Button
+                                            size="sm"
+                                            onClick={() => handlePayment(appointment)}
+                                            className="flex-1"
+                                        >
+                                            <DollarSign className="mr-2 h-4 w-4" />
+                                            Collect Payment
+                                        </Button>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                </CardContent>
+            </Card>
+
+            {selectedAppointment && (
+                <>
+                    <CheckInDialog
+                        open={checkInDialogOpen}
+                        onOpenChange={setCheckInDialogOpen}
+                        appointment={selectedAppointment}
+                        onSuccess={handleCheckInSuccess}
+                    />
+                    <PaymentDialog
+                        open={paymentDialogOpen}
+                        onOpenChange={setPaymentDialogOpen}
+                        appointment={selectedAppointment}
+                        onSuccess={handlePaymentSuccess}
+                    />
+                </>
+            )}
+        </>
+    )
+}

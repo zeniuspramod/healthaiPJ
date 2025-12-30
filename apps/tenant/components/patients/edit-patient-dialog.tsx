@@ -10,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Edit, Loader2 } from "lucide-react"
 import { updatePatient } from "@/lib/hooks/use-patients"
 import { toast } from "sonner"
-import type { Patient } from "@prisma/client"
+import type { Patient } from "@/lib/types"
 
 interface EditPatientDialogProps {
     patient: Patient

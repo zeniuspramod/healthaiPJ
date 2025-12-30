@@ -50,12 +50,7 @@ export interface EmailSendResult {
   details?: any
 }
 
-export interface TestConnectionResult {
-  success: boolean
-  responseTime: number
-  error?: string
-  details?: any
-}
+import { TestConnectionResult } from '@healthai/services'
 
 export interface SaveConfigResult {
   success: boolean
@@ -468,8 +463,8 @@ export class EmailConfigurationService {
         if (!storedConfig) {
           return {
             success: false,
-            responseTime: Date.now() - startTime,
-            error: 'No email configuration found',
+            latency: Date.now() - startTime,
+            message: 'No email configuration found',
           }
         }
 
@@ -480,8 +475,8 @@ export class EmailConfigurationService {
       if (!apiKey) {
         return {
           success: false,
-          responseTime: Date.now() - startTime,
-          error: 'API key not found',
+          latency: Date.now() - startTime,
+          message: 'API key not found',
         }
       }
 
@@ -493,8 +488,8 @@ export class EmailConfigurationService {
       } else {
         result = {
           success: false,
-          responseTime: Date.now() - startTime,
-          error: `Unsupported email provider: ${testConfig.provider}`,
+          latency: Date.now() - startTime,
+          message: `Unsupported email provider: ${testConfig.provider}`,
         }
       }
 
@@ -503,8 +498,8 @@ export class EmailConfigurationService {
         await this.updateTestResult(testConfig.provider, {
           success: result.success,
           timestamp: new Date(),
-          responseTime: result.responseTime,
-          error: result.error,
+          responseTime: result.latency || 0,
+          error: result.message,
           details: result.details,
         })
       }
@@ -513,8 +508,8 @@ export class EmailConfigurationService {
     } catch (error) {
       const result = {
         success: false,
-        responseTime: Date.now() - startTime,
-        error: error instanceof Error ? error.message : 'Unknown error',
+        latency: Date.now() - startTime,
+        message: error instanceof Error ? error.message : 'Unknown error',
       }
 
       // Update test result in database if using stored config
@@ -523,8 +518,8 @@ export class EmailConfigurationService {
           await this.updateTestResult('resend', {
             success: false,
             timestamp: new Date(),
-            responseTime: result.responseTime,
-            error: result.error,
+            responseTime: result.latency,
+            error: result.message,
           })
         } catch (updateError) {
           // Ignore update errors during error handling
@@ -560,7 +555,8 @@ export class EmailConfigurationService {
         const data = await response.json()
         return {
           success: true,
-          responseTime,
+          latency: responseTime,
+          message: 'Connection successful',
           details: {
             status: response.status,
             domains: data?.data?.length || 0,
@@ -570,16 +566,16 @@ export class EmailConfigurationService {
         const errorData = await response.json().catch(() => ({}))
         return {
           success: false,
-          responseTime,
-          error: `API request failed: ${response.status} ${response.statusText}`,
+          latency: responseTime,
+          message: `API request failed: ${response.status} ${response.statusText}`,
           details: errorData,
         }
       }
     } catch (error) {
       return {
         success: false,
-        responseTime: Date.now() - startTime,
-        error: error instanceof Error ? error.message : 'Network error',
+        latency: Date.now() - startTime,
+        message: error instanceof Error ? error.message : 'Network error',
       }
     }
   }

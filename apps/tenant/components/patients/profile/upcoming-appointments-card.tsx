@@ -23,8 +23,8 @@ export function UpcomingAppointmentsCard({ patientId }: UpcomingAppointmentsCard
                 const data = await response.json()
                 // Filter for future dates and sort by date
                 const upcoming = data
-                    .filter((app: Appointment) => new Date(app.appointmentDate) > new Date())
-                    .sort((a: Appointment, b: Appointment) => new Date(a.appointmentDate).getTime() - new Date(b.appointmentDate).getTime())
+                    .filter((app: Appointment) => new Date(app.scheduledDate) > new Date())
+                    .sort((a: Appointment, b: Appointment) => new Date(a.scheduledDate).getTime() - new Date(b.scheduledDate).getTime())
                     .slice(0, 3) // Show only top 3
                 setAppointments(upcoming)
             }
@@ -77,10 +77,10 @@ export function UpcomingAppointmentsCard({ patientId }: UpcomingAppointmentsCard
                             <div key={appointment.id} className="flex items-start gap-3 p-3 rounded-lg border bg-slate-50">
                                 <div className="bg-white p-2 rounded border text-center min-w-[50px]">
                                     <div className="text-xs font-bold text-red-500 uppercase">
-                                        {new Date(appointment.appointmentDate).toLocaleString('default', { month: 'short' })}
+                                        {new Date(appointment.scheduledDate).toLocaleString('default', { month: 'short' })}
                                     </div>
                                     <div className="text-lg font-bold text-slate-700">
-                                        {new Date(appointment.appointmentDate).getDate()}
+                                        {new Date(appointment.scheduledDate).getDate()}
                                     </div>
                                 </div>
                                 <div className="flex-1">
@@ -92,7 +92,7 @@ export function UpcomingAppointmentsCard({ patientId }: UpcomingAppointmentsCard
                                     </div>
                                     <div className="flex items-center gap-2 text-xs text-muted-foreground mt-1">
                                         <Clock className="h-3 w-3" />
-                                        {new Date(appointment.appointmentDate).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                                        {new Date(appointment.scheduledDate).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                                         <span className="text-slate-300">|</span>
                                         {appointment.duration} min
                                     </div>

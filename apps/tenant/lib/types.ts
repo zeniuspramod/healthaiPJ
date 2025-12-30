@@ -69,6 +69,23 @@ export interface Patient {
   vitalSigns?: VitalSign[]
   careGaps?: CareGap[]
   reminders?: Reminder[]
+  aiInsights?: any[]
+  journeyStages?: any[]
+  appointments?: Appointment[]
+  medicalRecords?: MedicalRecord[]
+  treatmentPlans?: TreatmentPlan[]
+  invoices?: Invoice[]
+  prescriptionOrders?: PrescriptionOrder[]
+  labOrders?: LabOrder[]
+  symptomLogs?: any[]
+  consents?: any[]
+  surveyResponses?: any[]
+  conditions?: any[]
+  insurancePolicies?: any[]
+  surgeries?: any[]
+  lifestyle?: any
+  socialDeterminants?: any
+  mentalHealthAssessments?: any[]
 }
 
 export interface CareGap {

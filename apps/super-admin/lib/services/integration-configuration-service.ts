@@ -41,13 +41,7 @@ export interface AvailableIntegration {
   source: 'assigned' | 'inherited'
 }
 
-export interface TestConnectionResult {
-  success: boolean
-  latency?: number
-  error?: string
-  timestamp: Date
-  details?: Record<string, any>
-}
+import { TestConnectionResult } from '@healthai/services'
 
 export interface HealthCheckResult {
   status: 'healthy' | 'degraded' | 'down'
@@ -103,7 +97,7 @@ export class IntegrationConfigurationService {
     // Placeholder - would call Tenant Portal API
     return {
       success: false,
-      error: 'Integration testing must be done through the Tenant Portal',
+      message: 'Integration testing must be done through the Tenant Portal',
       timestamp: new Date(),
     }
   }

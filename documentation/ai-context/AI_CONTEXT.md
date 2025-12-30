@@ -1606,6 +1606,96 @@ export async function POST(req: NextRequest) {
 
 ---
 
+## 💳 PATTERN 16: PLATFORM BILLING (Super-Admin → Tenant)
+
+### Proration & Invoice Generation:
+
+```typescript
+// File: services/src/platform/billing-service.ts
+
+// Proration Logic (Upgrading/Downgrading mid-cycle)
+static calculateProration(
+    oldPrice: number,
+    newPrice: number,
+    billingCycle: 'monthly' | 'quarterly' | 'annual',
+    daysRemaining: number
+): number {
+    const totalDays = getDaysInCycle(billingCycle) // e.g., 30, 90, 365
+    const dailyRateOld = oldPrice / totalDays
+    const dailyRateNew = newPrice / totalDays
+    
+    // Calculate difference for remaining days
+    return (dailyRateNew - dailyRateOld) * daysRemaining
+}
+
+// Generate Tenant Invoice
+static async generateInvoice(tenantId: string, period: string) {
+    const subscription = await getActiveSubscription(tenantId)
+    const billingProfile = await getBillingProfile(tenantId)
+    
+    // Regional Pricing Check
+    const currency = billingProfile.country === 'IN' ? 'INR' : 'USD'
+    
+    // Calculate Taxes (e.g., GST for India)
+    const tax = calculateTax(subscription.price, billingProfile.state, currency)
+    
+    // Create Invoice
+    return managementClient.platformInvoice.create({
+        data: {
+            tenantId,
+            amount: subscription.price,
+            tax: tax.total,
+            currency,
+            status: 'sent'
+        }
+    })
+}
+```
+
+---
+
+## 🛡️ PATTERN 17: LICENSE ENFORCEMENT & LIMITS
+
+### Checking Capacity Limits:
+
+```typescript
+// File: services/src/platform/license-validation-service.ts
+
+static async checkLimit(tenantId: string, licenseKey: string, currentCount: number): Promise<boolean> {
+    // 1. Get cached licenses (fast)
+    const licenses = await this.getTenantLicenses(tenantId)
+    const license = licenses.find(l => l.key === licenseKey)
+    
+    // 2. Check if infinite or within limit
+    if (!license || !license.limit) return false // No license = strict
+    if (license.limit === -1) return true // Unlimited
+    
+    return currentCount < license.limit
+}
+```
+
+### Force Refreshing Cache (Critical Update):
+
+When a subscription changes (Plan Assigned), we MUST refresh the cache immediately to avoid stale data.
+
+```typescript
+// File: services/src/platform/tenant-service.ts
+
+async createSubscriptionForTenant(tenantId: string, planId: string) {
+    // 1. Create Subscription in DB
+    const sub = await managementClient.subscription.create({ ... })
+    
+    // 2. CRITICAL: Force Refresh License Cache
+    // This allows the tenant to access new features IMMEDIATELY
+    await LicenseValidationService.forceRefreshLicenses(tenantId)
+    
+    return sub
+}
+```
+
+---
+
+
 ## 🚨 COMMON MISTAKES TO AVOID
 
 ### 1. Mixing Database Clients

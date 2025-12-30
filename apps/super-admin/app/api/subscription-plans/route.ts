@@ -18,15 +18,20 @@ async function getSubscriptionPlans(request: Request, context: any) {
       organizationTypeId: organizationTypeId || undefined
     })
 
-    // Transform the response to flatten license types
+    // Transform the response to include pricing and details
     const transformedPlans = plans.map((plan: any) => ({
       id: plan.id,
       name: plan.name,
       description: plan.description,
       planType: plan.planType,
+      // Legacy Fields
       price: plan.price,
       currency: plan.currency,
+
       billingCycle: plan.billingCycle,
+      // New Fields
+      pricing: plan.pricing, // [{ countryCode, currency, price }, ...]
+
       licenseTypes: plan.licenseTypes.map((pl: any) => ({
         id: pl.licenseType.id,
         key: pl.licenseType.key,
@@ -68,21 +73,20 @@ async function createSubscriptionPlan(request: Request, context: any) {
     const body = await request.json()
 
     // Validate required fields
-    const requiredFields = ['name', 'planType', 'price', 'currency', 'billingCycle']
-    for (const field of requiredFields) {
-      if (body[field] === undefined || body[field] === null) {
-        return NextResponse.json(
-          { error: { code: 'VALIDATION_ERROR', message: `Missing required field: ${field}`, field } },
-          { status: 400 }
-        )
-      }
+    if (!body.name) {
+      return NextResponse.json({ error: { code: 'VALIDATION_ERROR', message: 'Name is required' } }, { status: 400 });
+    }
+
+    // Validate pricing
+    if (!body.pricing && body.price === undefined) {
+      return NextResponse.json({ error: { code: 'VALIDATION_ERROR', message: 'Price or Pricing configuration is required' } }, { status: 400 });
     }
 
     // Validate planType
     const validPlanTypes = ['free', 'basic', 'professional', 'enterprise']
     if (!validPlanTypes.includes(body.planType)) {
       return NextResponse.json(
-        { error: { code: 'VALIDATION_ERROR', message: 'Invalid plan type. Must be one of: free, basic, professional, enterprise', field: 'planType' } },
+        { error: { code: 'VALIDATION_ERROR', message: 'Invalid plan type', field: 'planType' } },
         { status: 400 }
       )
     }
@@ -91,28 +95,27 @@ async function createSubscriptionPlan(request: Request, context: any) {
     const validBillingCycles = ['monthly', 'quarterly', 'annual']
     if (!validBillingCycles.includes(body.billingCycle)) {
       return NextResponse.json(
-        { error: { code: 'VALIDATION_ERROR', message: 'Invalid billing cycle. Must be one of: monthly, quarterly, annual', field: 'billingCycle' } },
-        { status: 400 }
-      )
-    }
-
-    // Validate price is a number
-    if (typeof body.price !== 'number' || body.price < 0) {
-      return NextResponse.json(
-        { error: { code: 'VALIDATION_ERROR', message: 'Price must be a non-negative number', field: 'price' } },
+        { error: { code: 'VALIDATION_ERROR', message: 'Invalid billing cycle', field: 'billingCycle' } },
         { status: 400 }
       )
     }
 
     // Use service layer to create plan
+    // Service handles mapping of legacy fields and validation of pricing array
     const plan = await SubscriptionPlanService.create({
       name: body.name,
       description: body.description,
       planType: body.planType,
+      billingCycle: body.billingCycle,
+
+      // New Structures
+      pricing: body.pricing,
+      licenses: body.licenses, // [{ licenseTypeId, quantity }]
+
+      // Legacy/Fallback
       price: body.price,
       currency: body.currency,
-      billingCycle: body.billingCycle,
-      licenseTypeIds: body.licenseTypeIds || []
+      licenseTypeIds: body.licenseTypeIds
     })
 
     // Transform response
@@ -124,6 +127,7 @@ async function createSubscriptionPlan(request: Request, context: any) {
       price: plan.price,
       currency: plan.currency,
       billingCycle: plan.billingCycle,
+      pricing: plan.pricing,
       licenseTypes: plan.licenseTypes.map((pl: any) => ({
         id: pl.licenseType.id,
         key: pl.licenseType.key,

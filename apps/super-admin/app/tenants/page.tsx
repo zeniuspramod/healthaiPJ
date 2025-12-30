@@ -606,6 +606,7 @@ const TenantsContent = () => {
                   <SelectItem value="hospital">Hospital</SelectItem>
                   <SelectItem value="clinic">Clinic</SelectItem>
                   <SelectItem value="practice">Practice</SelectItem>
+                  <SelectItem value="diagnostic_center">Diagnostic Center</SelectItem>
                 </SelectContent>
               </Select>
               <Select value={statusFilter} onValueChange={setStatusFilter}>

@@ -164,6 +164,11 @@ export type LabSample = $Result.DefaultSelection<Prisma.$LabSamplePayload>
  */
 export type ImagingOrder = $Result.DefaultSelection<Prisma.$ImagingOrderPayload>
 /**
+ * Model QueueToken
+ * 
+ */
+export type QueueToken = $Result.DefaultSelection<Prisma.$QueueTokenPayload>
+/**
  * Model Medication
  * 
  */
@@ -178,6 +183,16 @@ export type PrescriptionOrder = $Result.DefaultSelection<Prisma.$PrescriptionOrd
  * 
  */
 export type StockMovement = $Result.DefaultSelection<Prisma.$StockMovementPayload>
+/**
+ * Model RateList
+ * 
+ */
+export type RateList = $Result.DefaultSelection<Prisma.$RateListPayload>
+/**
+ * Model RateListItem
+ * 
+ */
+export type RateListItem = $Result.DefaultSelection<Prisma.$RateListItemPayload>
 /**
  * Model Invoice
  * 
@@ -758,6 +773,16 @@ export class PrismaClient<
   get imagingOrder(): Prisma.ImagingOrderDelegate<ExtArgs>;
 
   /**
+   * `prisma.queueToken`: Exposes CRUD operations for the **QueueToken** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more QueueTokens
+    * const queueTokens = await prisma.queueToken.findMany()
+    * ```
+    */
+  get queueToken(): Prisma.QueueTokenDelegate<ExtArgs>;
+
+  /**
    * `prisma.medication`: Exposes CRUD operations for the **Medication** model.
     * Example usage:
     * ```ts
@@ -786,6 +811,26 @@ export class PrismaClient<
     * ```
     */
   get stockMovement(): Prisma.StockMovementDelegate<ExtArgs>;
+
+  /**
+   * `prisma.rateList`: Exposes CRUD operations for the **RateList** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more RateLists
+    * const rateLists = await prisma.rateList.findMany()
+    * ```
+    */
+  get rateList(): Prisma.RateListDelegate<ExtArgs>;
+
+  /**
+   * `prisma.rateListItem`: Exposes CRUD operations for the **RateListItem** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more RateListItems
+    * const rateListItems = await prisma.rateListItem.findMany()
+    * ```
+    */
+  get rateListItem(): Prisma.RateListItemDelegate<ExtArgs>;
 
   /**
    * `prisma.invoice`: Exposes CRUD operations for the **Invoice** model.
@@ -1567,9 +1612,12 @@ export namespace Prisma {
     LabResultItem: 'LabResultItem',
     LabSample: 'LabSample',
     ImagingOrder: 'ImagingOrder',
+    QueueToken: 'QueueToken',
     Medication: 'Medication',
     PrescriptionOrder: 'PrescriptionOrder',
     StockMovement: 'StockMovement',
+    RateList: 'RateList',
+    RateListItem: 'RateListItem',
     Invoice: 'Invoice',
     Payment: 'Payment',
     Department: 'Department',
@@ -1616,7 +1664,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "tenantConfig" | "user" | "session" | "patient" | "condition" | "insurancePolicy" | "lifestyleHistory" | "consent" | "patientDocument" | "ward" | "bed" | "admission" | "admissionStatusHistory" | "bedAssignment" | "outpatientVisit" | "appointment" | "telehealthSession" | "medicalRecord" | "treatmentPlan" | "labTest" | "labPackage" | "referringProvider" | "commissionRule" | "commissionLedger" | "chatSession" | "labOrder" | "labResult" | "labResultItem" | "labSample" | "imagingOrder" | "medication" | "prescriptionOrder" | "stockMovement" | "invoice" | "payment" | "department" | "staffMember" | "certification" | "leaveRequest" | "attendance" | "shift" | "triageAssessment" | "referral" | "message" | "survey" | "surveyQuestion" | "surveyResponse" | "surveyAnswer" | "surgery" | "operationTheater" | "surgeryTeamMember" | "patientLifestyle" | "socialDeterminant" | "mentalHealthAssessment" | "aIInsight" | "careGap" | "patientJourney" | "symptomLog" | "reminder" | "vitalSign" | "clinicalDecision" | "agentSystem" | "integration" | "integrationLog"
+      modelProps: "tenantConfig" | "user" | "session" | "patient" | "condition" | "insurancePolicy" | "lifestyleHistory" | "consent" | "patientDocument" | "ward" | "bed" | "admission" | "admissionStatusHistory" | "bedAssignment" | "outpatientVisit" | "appointment" | "telehealthSession" | "medicalRecord" | "treatmentPlan" | "labTest" | "labPackage" | "referringProvider" | "commissionRule" | "commissionLedger" | "chatSession" | "labOrder" | "labResult" | "labResultItem" | "labSample" | "imagingOrder" | "queueToken" | "medication" | "prescriptionOrder" | "stockMovement" | "rateList" | "rateListItem" | "invoice" | "payment" | "department" | "staffMember" | "certification" | "leaveRequest" | "attendance" | "shift" | "triageAssessment" | "referral" | "message" | "survey" | "surveyQuestion" | "surveyResponse" | "surveyAnswer" | "surgery" | "operationTheater" | "surgeryTeamMember" | "patientLifestyle" | "socialDeterminant" | "mentalHealthAssessment" | "aIInsight" | "careGap" | "patientJourney" | "symptomLog" | "reminder" | "vitalSign" | "clinicalDecision" | "agentSystem" | "integration" | "integrationLog"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3720,6 +3768,76 @@ export namespace Prisma {
           }
         }
       }
+      QueueToken: {
+        payload: Prisma.$QueueTokenPayload<ExtArgs>
+        fields: Prisma.QueueTokenFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.QueueTokenFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$QueueTokenPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.QueueTokenFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$QueueTokenPayload>
+          }
+          findFirst: {
+            args: Prisma.QueueTokenFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$QueueTokenPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.QueueTokenFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$QueueTokenPayload>
+          }
+          findMany: {
+            args: Prisma.QueueTokenFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$QueueTokenPayload>[]
+          }
+          create: {
+            args: Prisma.QueueTokenCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$QueueTokenPayload>
+          }
+          createMany: {
+            args: Prisma.QueueTokenCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.QueueTokenCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$QueueTokenPayload>[]
+          }
+          delete: {
+            args: Prisma.QueueTokenDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$QueueTokenPayload>
+          }
+          update: {
+            args: Prisma.QueueTokenUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$QueueTokenPayload>
+          }
+          deleteMany: {
+            args: Prisma.QueueTokenDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.QueueTokenUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.QueueTokenUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$QueueTokenPayload>
+          }
+          aggregate: {
+            args: Prisma.QueueTokenAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateQueueToken>
+          }
+          groupBy: {
+            args: Prisma.QueueTokenGroupByArgs<ExtArgs>
+            result: $Utils.Optional<QueueTokenGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.QueueTokenCountArgs<ExtArgs>
+            result: $Utils.Optional<QueueTokenCountAggregateOutputType> | number
+          }
+        }
+      }
       Medication: {
         payload: Prisma.$MedicationPayload<ExtArgs>
         fields: Prisma.MedicationFieldRefs
@@ -3927,6 +4045,146 @@ export namespace Prisma {
           count: {
             args: Prisma.StockMovementCountArgs<ExtArgs>
             result: $Utils.Optional<StockMovementCountAggregateOutputType> | number
+          }
+        }
+      }
+      RateList: {
+        payload: Prisma.$RateListPayload<ExtArgs>
+        fields: Prisma.RateListFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.RateListFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RateListPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.RateListFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RateListPayload>
+          }
+          findFirst: {
+            args: Prisma.RateListFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RateListPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.RateListFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RateListPayload>
+          }
+          findMany: {
+            args: Prisma.RateListFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RateListPayload>[]
+          }
+          create: {
+            args: Prisma.RateListCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RateListPayload>
+          }
+          createMany: {
+            args: Prisma.RateListCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.RateListCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RateListPayload>[]
+          }
+          delete: {
+            args: Prisma.RateListDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RateListPayload>
+          }
+          update: {
+            args: Prisma.RateListUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RateListPayload>
+          }
+          deleteMany: {
+            args: Prisma.RateListDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.RateListUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.RateListUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RateListPayload>
+          }
+          aggregate: {
+            args: Prisma.RateListAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRateList>
+          }
+          groupBy: {
+            args: Prisma.RateListGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RateListGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.RateListCountArgs<ExtArgs>
+            result: $Utils.Optional<RateListCountAggregateOutputType> | number
+          }
+        }
+      }
+      RateListItem: {
+        payload: Prisma.$RateListItemPayload<ExtArgs>
+        fields: Prisma.RateListItemFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.RateListItemFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RateListItemPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.RateListItemFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RateListItemPayload>
+          }
+          findFirst: {
+            args: Prisma.RateListItemFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RateListItemPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.RateListItemFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RateListItemPayload>
+          }
+          findMany: {
+            args: Prisma.RateListItemFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RateListItemPayload>[]
+          }
+          create: {
+            args: Prisma.RateListItemCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RateListItemPayload>
+          }
+          createMany: {
+            args: Prisma.RateListItemCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.RateListItemCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RateListItemPayload>[]
+          }
+          delete: {
+            args: Prisma.RateListItemDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RateListItemPayload>
+          }
+          update: {
+            args: Prisma.RateListItemUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RateListItemPayload>
+          }
+          deleteMany: {
+            args: Prisma.RateListItemDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.RateListItemUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.RateListItemUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RateListItemPayload>
+          }
+          aggregate: {
+            args: Prisma.RateListItemAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRateListItem>
+          }
+          groupBy: {
+            args: Prisma.RateListItemGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RateListItemGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.RateListItemCountArgs<ExtArgs>
+            result: $Utils.Optional<RateListItemCountAggregateOutputType> | number
           }
         }
       }
@@ -6420,6 +6678,7 @@ export namespace Prisma {
     lifestyleHistory: number
     clinicalDecisions: number
     payments: number
+    queueTokens: number
   }
 
   export type PatientCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6452,6 +6711,7 @@ export namespace Prisma {
     lifestyleHistory?: boolean | PatientCountOutputTypeCountLifestyleHistoryArgs
     clinicalDecisions?: boolean | PatientCountOutputTypeCountClinicalDecisionsArgs
     payments?: boolean | PatientCountOutputTypeCountPaymentsArgs
+    queueTokens?: boolean | PatientCountOutputTypeCountQueueTokensArgs
   }
 
   // Custom InputTypes
@@ -6666,6 +6926,13 @@ export namespace Prisma {
    */
   export type PatientCountOutputTypeCountPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PaymentWhereInput
+  }
+
+  /**
+   * PatientCountOutputType without action
+   */
+  export type PatientCountOutputTypeCountQueueTokensArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: QueueTokenWhereInput
   }
 
 
@@ -6981,6 +7248,37 @@ export namespace Prisma {
    */
   export type MedicationCountOutputTypeCountStockMovementsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: StockMovementWhereInput
+  }
+
+
+  /**
+   * Count Type RateListCountOutputType
+   */
+
+  export type RateListCountOutputType = {
+    items: number
+  }
+
+  export type RateListCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    items?: boolean | RateListCountOutputTypeCountItemsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * RateListCountOutputType without action
+   */
+  export type RateListCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RateListCountOutputType
+     */
+    select?: RateListCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * RateListCountOutputType without action
+   */
+  export type RateListCountOutputTypeCountItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RateListItemWhereInput
   }
 
 
@@ -10691,6 +10989,8 @@ export namespace Prisma {
     advanceDirectives: string | null
     preferredCommunicationMethod: string | null
     communicationChannel: string | null
+    abhaId: string | null
+    abhaAddress: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -10722,6 +11022,8 @@ export namespace Prisma {
     advanceDirectives: string | null
     preferredCommunicationMethod: string | null
     communicationChannel: string | null
+    abhaId: string | null
+    abhaAddress: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -10755,6 +11057,8 @@ export namespace Prisma {
     advanceDirectives: number
     preferredCommunicationMethod: number
     communicationChannel: number
+    abhaId: number
+    abhaAddress: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -10788,6 +11092,8 @@ export namespace Prisma {
     advanceDirectives?: true
     preferredCommunicationMethod?: true
     communicationChannel?: true
+    abhaId?: true
+    abhaAddress?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -10819,6 +11125,8 @@ export namespace Prisma {
     advanceDirectives?: true
     preferredCommunicationMethod?: true
     communicationChannel?: true
+    abhaId?: true
+    abhaAddress?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -10852,6 +11160,8 @@ export namespace Prisma {
     advanceDirectives?: true
     preferredCommunicationMethod?: true
     communicationChannel?: true
+    abhaId?: true
+    abhaAddress?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -10958,6 +11268,8 @@ export namespace Prisma {
     advanceDirectives: string | null
     preferredCommunicationMethod: string | null
     communicationChannel: string | null
+    abhaId: string | null
+    abhaAddress: string | null
     createdAt: Date
     updatedAt: Date
     _count: PatientCountAggregateOutputType | null
@@ -11008,6 +11320,8 @@ export namespace Prisma {
     advanceDirectives?: boolean
     preferredCommunicationMethod?: boolean
     communicationChannel?: boolean
+    abhaId?: boolean
+    abhaAddress?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | Patient$userArgs<ExtArgs>
@@ -11042,6 +11356,7 @@ export namespace Prisma {
     lifestyleHistory?: boolean | Patient$lifestyleHistoryArgs<ExtArgs>
     clinicalDecisions?: boolean | Patient$clinicalDecisionsArgs<ExtArgs>
     payments?: boolean | Patient$paymentsArgs<ExtArgs>
+    queueTokens?: boolean | Patient$queueTokensArgs<ExtArgs>
     _count?: boolean | PatientCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["patient"]>
 
@@ -11074,6 +11389,8 @@ export namespace Prisma {
     advanceDirectives?: boolean
     preferredCommunicationMethod?: boolean
     communicationChannel?: boolean
+    abhaId?: boolean
+    abhaAddress?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["patient"]>
@@ -11107,6 +11424,8 @@ export namespace Prisma {
     advanceDirectives?: boolean
     preferredCommunicationMethod?: boolean
     communicationChannel?: boolean
+    abhaId?: boolean
+    abhaAddress?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
@@ -11144,6 +11463,7 @@ export namespace Prisma {
     lifestyleHistory?: boolean | Patient$lifestyleHistoryArgs<ExtArgs>
     clinicalDecisions?: boolean | Patient$clinicalDecisionsArgs<ExtArgs>
     payments?: boolean | Patient$paymentsArgs<ExtArgs>
+    queueTokens?: boolean | Patient$queueTokensArgs<ExtArgs>
     _count?: boolean | PatientCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type PatientIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -11183,6 +11503,7 @@ export namespace Prisma {
       lifestyleHistory: Prisma.$LifestyleHistoryPayload<ExtArgs>[]
       clinicalDecisions: Prisma.$ClinicalDecisionPayload<ExtArgs>[]
       payments: Prisma.$PaymentPayload<ExtArgs>[]
+      queueTokens: Prisma.$QueueTokenPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -11213,6 +11534,8 @@ export namespace Prisma {
       advanceDirectives: string | null
       preferredCommunicationMethod: string | null
       communicationChannel: string | null
+      abhaId: string | null
+      abhaAddress: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["patient"]>
@@ -11611,6 +11934,7 @@ export namespace Prisma {
     lifestyleHistory<T extends Patient$lifestyleHistoryArgs<ExtArgs> = {}>(args?: Subset<T, Patient$lifestyleHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LifestyleHistoryPayload<ExtArgs>, T, "findMany"> | Null>
     clinicalDecisions<T extends Patient$clinicalDecisionsArgs<ExtArgs> = {}>(args?: Subset<T, Patient$clinicalDecisionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClinicalDecisionPayload<ExtArgs>, T, "findMany"> | Null>
     payments<T extends Patient$paymentsArgs<ExtArgs> = {}>(args?: Subset<T, Patient$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany"> | Null>
+    queueTokens<T extends Patient$queueTokensArgs<ExtArgs> = {}>(args?: Subset<T, Patient$queueTokensArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$QueueTokenPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -11668,6 +11992,8 @@ export namespace Prisma {
     readonly advanceDirectives: FieldRef<"Patient", 'String'>
     readonly preferredCommunicationMethod: FieldRef<"Patient", 'String'>
     readonly communicationChannel: FieldRef<"Patient", 'String'>
+    readonly abhaId: FieldRef<"Patient", 'String'>
+    readonly abhaAddress: FieldRef<"Patient", 'String'>
     readonly createdAt: FieldRef<"Patient", 'DateTime'>
     readonly updatedAt: FieldRef<"Patient", 'DateTime'>
   }
@@ -12606,6 +12932,26 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
+  }
+
+  /**
+   * Patient.queueTokens
+   */
+  export type Patient$queueTokensArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the QueueToken
+     */
+    select?: QueueTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: QueueTokenInclude<ExtArgs> | null
+    where?: QueueTokenWhereInput
+    orderBy?: QueueTokenOrderByWithRelationInput | QueueTokenOrderByWithRelationInput[]
+    cursor?: QueueTokenWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: QueueTokenScalarFieldEnum | QueueTokenScalarFieldEnum[]
   }
 
   /**
@@ -39754,6 +40100,1069 @@ export namespace Prisma {
 
 
   /**
+   * Model QueueToken
+   */
+
+  export type AggregateQueueToken = {
+    _count: QueueTokenCountAggregateOutputType | null
+    _avg: QueueTokenAvgAggregateOutputType | null
+    _sum: QueueTokenSumAggregateOutputType | null
+    _min: QueueTokenMinAggregateOutputType | null
+    _max: QueueTokenMaxAggregateOutputType | null
+  }
+
+  export type QueueTokenAvgAggregateOutputType = {
+    sequence: number | null
+  }
+
+  export type QueueTokenSumAggregateOutputType = {
+    sequence: number | null
+  }
+
+  export type QueueTokenMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    patientId: string | null
+    visitId: string | null
+    invoiceId: string | null
+    tokenNumber: string | null
+    series: string | null
+    sequence: number | null
+    status: string | null
+    station: string | null
+    generatedAt: Date | null
+    calledAt: Date | null
+    completedAt: Date | null
+  }
+
+  export type QueueTokenMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    patientId: string | null
+    visitId: string | null
+    invoiceId: string | null
+    tokenNumber: string | null
+    series: string | null
+    sequence: number | null
+    status: string | null
+    station: string | null
+    generatedAt: Date | null
+    calledAt: Date | null
+    completedAt: Date | null
+  }
+
+  export type QueueTokenCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    patientId: number
+    visitId: number
+    invoiceId: number
+    tokenNumber: number
+    series: number
+    sequence: number
+    status: number
+    station: number
+    generatedAt: number
+    calledAt: number
+    completedAt: number
+    _all: number
+  }
+
+
+  export type QueueTokenAvgAggregateInputType = {
+    sequence?: true
+  }
+
+  export type QueueTokenSumAggregateInputType = {
+    sequence?: true
+  }
+
+  export type QueueTokenMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    patientId?: true
+    visitId?: true
+    invoiceId?: true
+    tokenNumber?: true
+    series?: true
+    sequence?: true
+    status?: true
+    station?: true
+    generatedAt?: true
+    calledAt?: true
+    completedAt?: true
+  }
+
+  export type QueueTokenMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    patientId?: true
+    visitId?: true
+    invoiceId?: true
+    tokenNumber?: true
+    series?: true
+    sequence?: true
+    status?: true
+    station?: true
+    generatedAt?: true
+    calledAt?: true
+    completedAt?: true
+  }
+
+  export type QueueTokenCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    patientId?: true
+    visitId?: true
+    invoiceId?: true
+    tokenNumber?: true
+    series?: true
+    sequence?: true
+    status?: true
+    station?: true
+    generatedAt?: true
+    calledAt?: true
+    completedAt?: true
+    _all?: true
+  }
+
+  export type QueueTokenAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which QueueToken to aggregate.
+     */
+    where?: QueueTokenWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of QueueTokens to fetch.
+     */
+    orderBy?: QueueTokenOrderByWithRelationInput | QueueTokenOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: QueueTokenWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` QueueTokens from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` QueueTokens.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned QueueTokens
+    **/
+    _count?: true | QueueTokenCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: QueueTokenAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: QueueTokenSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: QueueTokenMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: QueueTokenMaxAggregateInputType
+  }
+
+  export type GetQueueTokenAggregateType<T extends QueueTokenAggregateArgs> = {
+        [P in keyof T & keyof AggregateQueueToken]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateQueueToken[P]>
+      : GetScalarType<T[P], AggregateQueueToken[P]>
+  }
+
+
+
+
+  export type QueueTokenGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: QueueTokenWhereInput
+    orderBy?: QueueTokenOrderByWithAggregationInput | QueueTokenOrderByWithAggregationInput[]
+    by: QueueTokenScalarFieldEnum[] | QueueTokenScalarFieldEnum
+    having?: QueueTokenScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: QueueTokenCountAggregateInputType | true
+    _avg?: QueueTokenAvgAggregateInputType
+    _sum?: QueueTokenSumAggregateInputType
+    _min?: QueueTokenMinAggregateInputType
+    _max?: QueueTokenMaxAggregateInputType
+  }
+
+  export type QueueTokenGroupByOutputType = {
+    id: string
+    tenantId: string
+    patientId: string
+    visitId: string | null
+    invoiceId: string | null
+    tokenNumber: string
+    series: string
+    sequence: number
+    status: string
+    station: string | null
+    generatedAt: Date
+    calledAt: Date | null
+    completedAt: Date | null
+    _count: QueueTokenCountAggregateOutputType | null
+    _avg: QueueTokenAvgAggregateOutputType | null
+    _sum: QueueTokenSumAggregateOutputType | null
+    _min: QueueTokenMinAggregateOutputType | null
+    _max: QueueTokenMaxAggregateOutputType | null
+  }
+
+  type GetQueueTokenGroupByPayload<T extends QueueTokenGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<QueueTokenGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof QueueTokenGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], QueueTokenGroupByOutputType[P]>
+            : GetScalarType<T[P], QueueTokenGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type QueueTokenSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    patientId?: boolean
+    visitId?: boolean
+    invoiceId?: boolean
+    tokenNumber?: boolean
+    series?: boolean
+    sequence?: boolean
+    status?: boolean
+    station?: boolean
+    generatedAt?: boolean
+    calledAt?: boolean
+    completedAt?: boolean
+    patient?: boolean | PatientDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["queueToken"]>
+
+  export type QueueTokenSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    patientId?: boolean
+    visitId?: boolean
+    invoiceId?: boolean
+    tokenNumber?: boolean
+    series?: boolean
+    sequence?: boolean
+    status?: boolean
+    station?: boolean
+    generatedAt?: boolean
+    calledAt?: boolean
+    completedAt?: boolean
+    patient?: boolean | PatientDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["queueToken"]>
+
+  export type QueueTokenSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    patientId?: boolean
+    visitId?: boolean
+    invoiceId?: boolean
+    tokenNumber?: boolean
+    series?: boolean
+    sequence?: boolean
+    status?: boolean
+    station?: boolean
+    generatedAt?: boolean
+    calledAt?: boolean
+    completedAt?: boolean
+  }
+
+  export type QueueTokenInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    patient?: boolean | PatientDefaultArgs<ExtArgs>
+  }
+  export type QueueTokenIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    patient?: boolean | PatientDefaultArgs<ExtArgs>
+  }
+
+  export type $QueueTokenPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "QueueToken"
+    objects: {
+      patient: Prisma.$PatientPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      patientId: string
+      visitId: string | null
+      invoiceId: string | null
+      tokenNumber: string
+      series: string
+      sequence: number
+      status: string
+      station: string | null
+      generatedAt: Date
+      calledAt: Date | null
+      completedAt: Date | null
+    }, ExtArgs["result"]["queueToken"]>
+    composites: {}
+  }
+
+  type QueueTokenGetPayload<S extends boolean | null | undefined | QueueTokenDefaultArgs> = $Result.GetResult<Prisma.$QueueTokenPayload, S>
+
+  type QueueTokenCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<QueueTokenFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: QueueTokenCountAggregateInputType | true
+    }
+
+  export interface QueueTokenDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['QueueToken'], meta: { name: 'QueueToken' } }
+    /**
+     * Find zero or one QueueToken that matches the filter.
+     * @param {QueueTokenFindUniqueArgs} args - Arguments to find a QueueToken
+     * @example
+     * // Get one QueueToken
+     * const queueToken = await prisma.queueToken.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends QueueTokenFindUniqueArgs>(args: SelectSubset<T, QueueTokenFindUniqueArgs<ExtArgs>>): Prisma__QueueTokenClient<$Result.GetResult<Prisma.$QueueTokenPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one QueueToken that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {QueueTokenFindUniqueOrThrowArgs} args - Arguments to find a QueueToken
+     * @example
+     * // Get one QueueToken
+     * const queueToken = await prisma.queueToken.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends QueueTokenFindUniqueOrThrowArgs>(args: SelectSubset<T, QueueTokenFindUniqueOrThrowArgs<ExtArgs>>): Prisma__QueueTokenClient<$Result.GetResult<Prisma.$QueueTokenPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first QueueToken that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {QueueTokenFindFirstArgs} args - Arguments to find a QueueToken
+     * @example
+     * // Get one QueueToken
+     * const queueToken = await prisma.queueToken.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends QueueTokenFindFirstArgs>(args?: SelectSubset<T, QueueTokenFindFirstArgs<ExtArgs>>): Prisma__QueueTokenClient<$Result.GetResult<Prisma.$QueueTokenPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first QueueToken that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {QueueTokenFindFirstOrThrowArgs} args - Arguments to find a QueueToken
+     * @example
+     * // Get one QueueToken
+     * const queueToken = await prisma.queueToken.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends QueueTokenFindFirstOrThrowArgs>(args?: SelectSubset<T, QueueTokenFindFirstOrThrowArgs<ExtArgs>>): Prisma__QueueTokenClient<$Result.GetResult<Prisma.$QueueTokenPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more QueueTokens that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {QueueTokenFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all QueueTokens
+     * const queueTokens = await prisma.queueToken.findMany()
+     * 
+     * // Get first 10 QueueTokens
+     * const queueTokens = await prisma.queueToken.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const queueTokenWithIdOnly = await prisma.queueToken.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends QueueTokenFindManyArgs>(args?: SelectSubset<T, QueueTokenFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$QueueTokenPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a QueueToken.
+     * @param {QueueTokenCreateArgs} args - Arguments to create a QueueToken.
+     * @example
+     * // Create one QueueToken
+     * const QueueToken = await prisma.queueToken.create({
+     *   data: {
+     *     // ... data to create a QueueToken
+     *   }
+     * })
+     * 
+     */
+    create<T extends QueueTokenCreateArgs>(args: SelectSubset<T, QueueTokenCreateArgs<ExtArgs>>): Prisma__QueueTokenClient<$Result.GetResult<Prisma.$QueueTokenPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many QueueTokens.
+     * @param {QueueTokenCreateManyArgs} args - Arguments to create many QueueTokens.
+     * @example
+     * // Create many QueueTokens
+     * const queueToken = await prisma.queueToken.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends QueueTokenCreateManyArgs>(args?: SelectSubset<T, QueueTokenCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many QueueTokens and returns the data saved in the database.
+     * @param {QueueTokenCreateManyAndReturnArgs} args - Arguments to create many QueueTokens.
+     * @example
+     * // Create many QueueTokens
+     * const queueToken = await prisma.queueToken.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many QueueTokens and only return the `id`
+     * const queueTokenWithIdOnly = await prisma.queueToken.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends QueueTokenCreateManyAndReturnArgs>(args?: SelectSubset<T, QueueTokenCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$QueueTokenPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a QueueToken.
+     * @param {QueueTokenDeleteArgs} args - Arguments to delete one QueueToken.
+     * @example
+     * // Delete one QueueToken
+     * const QueueToken = await prisma.queueToken.delete({
+     *   where: {
+     *     // ... filter to delete one QueueToken
+     *   }
+     * })
+     * 
+     */
+    delete<T extends QueueTokenDeleteArgs>(args: SelectSubset<T, QueueTokenDeleteArgs<ExtArgs>>): Prisma__QueueTokenClient<$Result.GetResult<Prisma.$QueueTokenPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one QueueToken.
+     * @param {QueueTokenUpdateArgs} args - Arguments to update one QueueToken.
+     * @example
+     * // Update one QueueToken
+     * const queueToken = await prisma.queueToken.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends QueueTokenUpdateArgs>(args: SelectSubset<T, QueueTokenUpdateArgs<ExtArgs>>): Prisma__QueueTokenClient<$Result.GetResult<Prisma.$QueueTokenPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more QueueTokens.
+     * @param {QueueTokenDeleteManyArgs} args - Arguments to filter QueueTokens to delete.
+     * @example
+     * // Delete a few QueueTokens
+     * const { count } = await prisma.queueToken.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends QueueTokenDeleteManyArgs>(args?: SelectSubset<T, QueueTokenDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more QueueTokens.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {QueueTokenUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many QueueTokens
+     * const queueToken = await prisma.queueToken.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends QueueTokenUpdateManyArgs>(args: SelectSubset<T, QueueTokenUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one QueueToken.
+     * @param {QueueTokenUpsertArgs} args - Arguments to update or create a QueueToken.
+     * @example
+     * // Update or create a QueueToken
+     * const queueToken = await prisma.queueToken.upsert({
+     *   create: {
+     *     // ... data to create a QueueToken
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the QueueToken we want to update
+     *   }
+     * })
+     */
+    upsert<T extends QueueTokenUpsertArgs>(args: SelectSubset<T, QueueTokenUpsertArgs<ExtArgs>>): Prisma__QueueTokenClient<$Result.GetResult<Prisma.$QueueTokenPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of QueueTokens.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {QueueTokenCountArgs} args - Arguments to filter QueueTokens to count.
+     * @example
+     * // Count the number of QueueTokens
+     * const count = await prisma.queueToken.count({
+     *   where: {
+     *     // ... the filter for the QueueTokens we want to count
+     *   }
+     * })
+    **/
+    count<T extends QueueTokenCountArgs>(
+      args?: Subset<T, QueueTokenCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], QueueTokenCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a QueueToken.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {QueueTokenAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends QueueTokenAggregateArgs>(args: Subset<T, QueueTokenAggregateArgs>): Prisma.PrismaPromise<GetQueueTokenAggregateType<T>>
+
+    /**
+     * Group by QueueToken.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {QueueTokenGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends QueueTokenGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: QueueTokenGroupByArgs['orderBy'] }
+        : { orderBy?: QueueTokenGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, QueueTokenGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetQueueTokenGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the QueueToken model
+   */
+  readonly fields: QueueTokenFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for QueueToken.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__QueueTokenClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    patient<T extends PatientDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PatientDefaultArgs<ExtArgs>>): Prisma__PatientClient<$Result.GetResult<Prisma.$PatientPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the QueueToken model
+   */ 
+  interface QueueTokenFieldRefs {
+    readonly id: FieldRef<"QueueToken", 'String'>
+    readonly tenantId: FieldRef<"QueueToken", 'String'>
+    readonly patientId: FieldRef<"QueueToken", 'String'>
+    readonly visitId: FieldRef<"QueueToken", 'String'>
+    readonly invoiceId: FieldRef<"QueueToken", 'String'>
+    readonly tokenNumber: FieldRef<"QueueToken", 'String'>
+    readonly series: FieldRef<"QueueToken", 'String'>
+    readonly sequence: FieldRef<"QueueToken", 'Int'>
+    readonly status: FieldRef<"QueueToken", 'String'>
+    readonly station: FieldRef<"QueueToken", 'String'>
+    readonly generatedAt: FieldRef<"QueueToken", 'DateTime'>
+    readonly calledAt: FieldRef<"QueueToken", 'DateTime'>
+    readonly completedAt: FieldRef<"QueueToken", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * QueueToken findUnique
+   */
+  export type QueueTokenFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the QueueToken
+     */
+    select?: QueueTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: QueueTokenInclude<ExtArgs> | null
+    /**
+     * Filter, which QueueToken to fetch.
+     */
+    where: QueueTokenWhereUniqueInput
+  }
+
+  /**
+   * QueueToken findUniqueOrThrow
+   */
+  export type QueueTokenFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the QueueToken
+     */
+    select?: QueueTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: QueueTokenInclude<ExtArgs> | null
+    /**
+     * Filter, which QueueToken to fetch.
+     */
+    where: QueueTokenWhereUniqueInput
+  }
+
+  /**
+   * QueueToken findFirst
+   */
+  export type QueueTokenFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the QueueToken
+     */
+    select?: QueueTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: QueueTokenInclude<ExtArgs> | null
+    /**
+     * Filter, which QueueToken to fetch.
+     */
+    where?: QueueTokenWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of QueueTokens to fetch.
+     */
+    orderBy?: QueueTokenOrderByWithRelationInput | QueueTokenOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for QueueTokens.
+     */
+    cursor?: QueueTokenWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` QueueTokens from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` QueueTokens.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of QueueTokens.
+     */
+    distinct?: QueueTokenScalarFieldEnum | QueueTokenScalarFieldEnum[]
+  }
+
+  /**
+   * QueueToken findFirstOrThrow
+   */
+  export type QueueTokenFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the QueueToken
+     */
+    select?: QueueTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: QueueTokenInclude<ExtArgs> | null
+    /**
+     * Filter, which QueueToken to fetch.
+     */
+    where?: QueueTokenWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of QueueTokens to fetch.
+     */
+    orderBy?: QueueTokenOrderByWithRelationInput | QueueTokenOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for QueueTokens.
+     */
+    cursor?: QueueTokenWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` QueueTokens from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` QueueTokens.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of QueueTokens.
+     */
+    distinct?: QueueTokenScalarFieldEnum | QueueTokenScalarFieldEnum[]
+  }
+
+  /**
+   * QueueToken findMany
+   */
+  export type QueueTokenFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the QueueToken
+     */
+    select?: QueueTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: QueueTokenInclude<ExtArgs> | null
+    /**
+     * Filter, which QueueTokens to fetch.
+     */
+    where?: QueueTokenWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of QueueTokens to fetch.
+     */
+    orderBy?: QueueTokenOrderByWithRelationInput | QueueTokenOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing QueueTokens.
+     */
+    cursor?: QueueTokenWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` QueueTokens from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` QueueTokens.
+     */
+    skip?: number
+    distinct?: QueueTokenScalarFieldEnum | QueueTokenScalarFieldEnum[]
+  }
+
+  /**
+   * QueueToken create
+   */
+  export type QueueTokenCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the QueueToken
+     */
+    select?: QueueTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: QueueTokenInclude<ExtArgs> | null
+    /**
+     * The data needed to create a QueueToken.
+     */
+    data: XOR<QueueTokenCreateInput, QueueTokenUncheckedCreateInput>
+  }
+
+  /**
+   * QueueToken createMany
+   */
+  export type QueueTokenCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many QueueTokens.
+     */
+    data: QueueTokenCreateManyInput | QueueTokenCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * QueueToken createManyAndReturn
+   */
+  export type QueueTokenCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the QueueToken
+     */
+    select?: QueueTokenSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many QueueTokens.
+     */
+    data: QueueTokenCreateManyInput | QueueTokenCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: QueueTokenIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * QueueToken update
+   */
+  export type QueueTokenUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the QueueToken
+     */
+    select?: QueueTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: QueueTokenInclude<ExtArgs> | null
+    /**
+     * The data needed to update a QueueToken.
+     */
+    data: XOR<QueueTokenUpdateInput, QueueTokenUncheckedUpdateInput>
+    /**
+     * Choose, which QueueToken to update.
+     */
+    where: QueueTokenWhereUniqueInput
+  }
+
+  /**
+   * QueueToken updateMany
+   */
+  export type QueueTokenUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update QueueTokens.
+     */
+    data: XOR<QueueTokenUpdateManyMutationInput, QueueTokenUncheckedUpdateManyInput>
+    /**
+     * Filter which QueueTokens to update
+     */
+    where?: QueueTokenWhereInput
+  }
+
+  /**
+   * QueueToken upsert
+   */
+  export type QueueTokenUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the QueueToken
+     */
+    select?: QueueTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: QueueTokenInclude<ExtArgs> | null
+    /**
+     * The filter to search for the QueueToken to update in case it exists.
+     */
+    where: QueueTokenWhereUniqueInput
+    /**
+     * In case the QueueToken found by the `where` argument doesn't exist, create a new QueueToken with this data.
+     */
+    create: XOR<QueueTokenCreateInput, QueueTokenUncheckedCreateInput>
+    /**
+     * In case the QueueToken was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<QueueTokenUpdateInput, QueueTokenUncheckedUpdateInput>
+  }
+
+  /**
+   * QueueToken delete
+   */
+  export type QueueTokenDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the QueueToken
+     */
+    select?: QueueTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: QueueTokenInclude<ExtArgs> | null
+    /**
+     * Filter which QueueToken to delete.
+     */
+    where: QueueTokenWhereUniqueInput
+  }
+
+  /**
+   * QueueToken deleteMany
+   */
+  export type QueueTokenDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which QueueTokens to delete
+     */
+    where?: QueueTokenWhereInput
+  }
+
+  /**
+   * QueueToken without action
+   */
+  export type QueueTokenDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the QueueToken
+     */
+    select?: QueueTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: QueueTokenInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model Medication
    */
 
@@ -43061,6 +44470,1973 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: StockMovementInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model RateList
+   */
+
+  export type AggregateRateList = {
+    _count: RateListCountAggregateOutputType | null
+    _min: RateListMinAggregateOutputType | null
+    _max: RateListMaxAggregateOutputType | null
+  }
+
+  export type RateListMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    name: string | null
+    type: string | null
+    isDefault: boolean | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type RateListMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    name: string | null
+    type: string | null
+    isDefault: boolean | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type RateListCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    name: number
+    type: number
+    isDefault: number
+    isActive: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type RateListMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    name?: true
+    type?: true
+    isDefault?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type RateListMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    name?: true
+    type?: true
+    isDefault?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type RateListCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    name?: true
+    type?: true
+    isDefault?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type RateListAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RateList to aggregate.
+     */
+    where?: RateListWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RateLists to fetch.
+     */
+    orderBy?: RateListOrderByWithRelationInput | RateListOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: RateListWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RateLists from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RateLists.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned RateLists
+    **/
+    _count?: true | RateListCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RateListMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RateListMaxAggregateInputType
+  }
+
+  export type GetRateListAggregateType<T extends RateListAggregateArgs> = {
+        [P in keyof T & keyof AggregateRateList]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRateList[P]>
+      : GetScalarType<T[P], AggregateRateList[P]>
+  }
+
+
+
+
+  export type RateListGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RateListWhereInput
+    orderBy?: RateListOrderByWithAggregationInput | RateListOrderByWithAggregationInput[]
+    by: RateListScalarFieldEnum[] | RateListScalarFieldEnum
+    having?: RateListScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RateListCountAggregateInputType | true
+    _min?: RateListMinAggregateInputType
+    _max?: RateListMaxAggregateInputType
+  }
+
+  export type RateListGroupByOutputType = {
+    id: string
+    tenantId: string
+    name: string
+    type: string
+    isDefault: boolean
+    isActive: boolean
+    createdAt: Date
+    updatedAt: Date
+    _count: RateListCountAggregateOutputType | null
+    _min: RateListMinAggregateOutputType | null
+    _max: RateListMaxAggregateOutputType | null
+  }
+
+  type GetRateListGroupByPayload<T extends RateListGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RateListGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RateListGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RateListGroupByOutputType[P]>
+            : GetScalarType<T[P], RateListGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type RateListSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    name?: boolean
+    type?: boolean
+    isDefault?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    items?: boolean | RateList$itemsArgs<ExtArgs>
+    _count?: boolean | RateListCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["rateList"]>
+
+  export type RateListSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    name?: boolean
+    type?: boolean
+    isDefault?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["rateList"]>
+
+  export type RateListSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    name?: boolean
+    type?: boolean
+    isDefault?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type RateListInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    items?: boolean | RateList$itemsArgs<ExtArgs>
+    _count?: boolean | RateListCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type RateListIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $RateListPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "RateList"
+    objects: {
+      items: Prisma.$RateListItemPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      name: string
+      type: string
+      isDefault: boolean
+      isActive: boolean
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["rateList"]>
+    composites: {}
+  }
+
+  type RateListGetPayload<S extends boolean | null | undefined | RateListDefaultArgs> = $Result.GetResult<Prisma.$RateListPayload, S>
+
+  type RateListCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<RateListFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: RateListCountAggregateInputType | true
+    }
+
+  export interface RateListDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['RateList'], meta: { name: 'RateList' } }
+    /**
+     * Find zero or one RateList that matches the filter.
+     * @param {RateListFindUniqueArgs} args - Arguments to find a RateList
+     * @example
+     * // Get one RateList
+     * const rateList = await prisma.rateList.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends RateListFindUniqueArgs>(args: SelectSubset<T, RateListFindUniqueArgs<ExtArgs>>): Prisma__RateListClient<$Result.GetResult<Prisma.$RateListPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one RateList that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {RateListFindUniqueOrThrowArgs} args - Arguments to find a RateList
+     * @example
+     * // Get one RateList
+     * const rateList = await prisma.rateList.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends RateListFindUniqueOrThrowArgs>(args: SelectSubset<T, RateListFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RateListClient<$Result.GetResult<Prisma.$RateListPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first RateList that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RateListFindFirstArgs} args - Arguments to find a RateList
+     * @example
+     * // Get one RateList
+     * const rateList = await prisma.rateList.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends RateListFindFirstArgs>(args?: SelectSubset<T, RateListFindFirstArgs<ExtArgs>>): Prisma__RateListClient<$Result.GetResult<Prisma.$RateListPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first RateList that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RateListFindFirstOrThrowArgs} args - Arguments to find a RateList
+     * @example
+     * // Get one RateList
+     * const rateList = await prisma.rateList.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends RateListFindFirstOrThrowArgs>(args?: SelectSubset<T, RateListFindFirstOrThrowArgs<ExtArgs>>): Prisma__RateListClient<$Result.GetResult<Prisma.$RateListPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more RateLists that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RateListFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all RateLists
+     * const rateLists = await prisma.rateList.findMany()
+     * 
+     * // Get first 10 RateLists
+     * const rateLists = await prisma.rateList.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const rateListWithIdOnly = await prisma.rateList.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends RateListFindManyArgs>(args?: SelectSubset<T, RateListFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RateListPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a RateList.
+     * @param {RateListCreateArgs} args - Arguments to create a RateList.
+     * @example
+     * // Create one RateList
+     * const RateList = await prisma.rateList.create({
+     *   data: {
+     *     // ... data to create a RateList
+     *   }
+     * })
+     * 
+     */
+    create<T extends RateListCreateArgs>(args: SelectSubset<T, RateListCreateArgs<ExtArgs>>): Prisma__RateListClient<$Result.GetResult<Prisma.$RateListPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many RateLists.
+     * @param {RateListCreateManyArgs} args - Arguments to create many RateLists.
+     * @example
+     * // Create many RateLists
+     * const rateList = await prisma.rateList.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends RateListCreateManyArgs>(args?: SelectSubset<T, RateListCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many RateLists and returns the data saved in the database.
+     * @param {RateListCreateManyAndReturnArgs} args - Arguments to create many RateLists.
+     * @example
+     * // Create many RateLists
+     * const rateList = await prisma.rateList.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many RateLists and only return the `id`
+     * const rateListWithIdOnly = await prisma.rateList.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends RateListCreateManyAndReturnArgs>(args?: SelectSubset<T, RateListCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RateListPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a RateList.
+     * @param {RateListDeleteArgs} args - Arguments to delete one RateList.
+     * @example
+     * // Delete one RateList
+     * const RateList = await prisma.rateList.delete({
+     *   where: {
+     *     // ... filter to delete one RateList
+     *   }
+     * })
+     * 
+     */
+    delete<T extends RateListDeleteArgs>(args: SelectSubset<T, RateListDeleteArgs<ExtArgs>>): Prisma__RateListClient<$Result.GetResult<Prisma.$RateListPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one RateList.
+     * @param {RateListUpdateArgs} args - Arguments to update one RateList.
+     * @example
+     * // Update one RateList
+     * const rateList = await prisma.rateList.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends RateListUpdateArgs>(args: SelectSubset<T, RateListUpdateArgs<ExtArgs>>): Prisma__RateListClient<$Result.GetResult<Prisma.$RateListPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more RateLists.
+     * @param {RateListDeleteManyArgs} args - Arguments to filter RateLists to delete.
+     * @example
+     * // Delete a few RateLists
+     * const { count } = await prisma.rateList.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends RateListDeleteManyArgs>(args?: SelectSubset<T, RateListDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RateLists.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RateListUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many RateLists
+     * const rateList = await prisma.rateList.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends RateListUpdateManyArgs>(args: SelectSubset<T, RateListUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one RateList.
+     * @param {RateListUpsertArgs} args - Arguments to update or create a RateList.
+     * @example
+     * // Update or create a RateList
+     * const rateList = await prisma.rateList.upsert({
+     *   create: {
+     *     // ... data to create a RateList
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the RateList we want to update
+     *   }
+     * })
+     */
+    upsert<T extends RateListUpsertArgs>(args: SelectSubset<T, RateListUpsertArgs<ExtArgs>>): Prisma__RateListClient<$Result.GetResult<Prisma.$RateListPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of RateLists.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RateListCountArgs} args - Arguments to filter RateLists to count.
+     * @example
+     * // Count the number of RateLists
+     * const count = await prisma.rateList.count({
+     *   where: {
+     *     // ... the filter for the RateLists we want to count
+     *   }
+     * })
+    **/
+    count<T extends RateListCountArgs>(
+      args?: Subset<T, RateListCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RateListCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a RateList.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RateListAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RateListAggregateArgs>(args: Subset<T, RateListAggregateArgs>): Prisma.PrismaPromise<GetRateListAggregateType<T>>
+
+    /**
+     * Group by RateList.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RateListGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends RateListGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: RateListGroupByArgs['orderBy'] }
+        : { orderBy?: RateListGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, RateListGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRateListGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the RateList model
+   */
+  readonly fields: RateListFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for RateList.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__RateListClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    items<T extends RateList$itemsArgs<ExtArgs> = {}>(args?: Subset<T, RateList$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RateListItemPayload<ExtArgs>, T, "findMany"> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the RateList model
+   */ 
+  interface RateListFieldRefs {
+    readonly id: FieldRef<"RateList", 'String'>
+    readonly tenantId: FieldRef<"RateList", 'String'>
+    readonly name: FieldRef<"RateList", 'String'>
+    readonly type: FieldRef<"RateList", 'String'>
+    readonly isDefault: FieldRef<"RateList", 'Boolean'>
+    readonly isActive: FieldRef<"RateList", 'Boolean'>
+    readonly createdAt: FieldRef<"RateList", 'DateTime'>
+    readonly updatedAt: FieldRef<"RateList", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * RateList findUnique
+   */
+  export type RateListFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RateList
+     */
+    select?: RateListSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RateListInclude<ExtArgs> | null
+    /**
+     * Filter, which RateList to fetch.
+     */
+    where: RateListWhereUniqueInput
+  }
+
+  /**
+   * RateList findUniqueOrThrow
+   */
+  export type RateListFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RateList
+     */
+    select?: RateListSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RateListInclude<ExtArgs> | null
+    /**
+     * Filter, which RateList to fetch.
+     */
+    where: RateListWhereUniqueInput
+  }
+
+  /**
+   * RateList findFirst
+   */
+  export type RateListFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RateList
+     */
+    select?: RateListSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RateListInclude<ExtArgs> | null
+    /**
+     * Filter, which RateList to fetch.
+     */
+    where?: RateListWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RateLists to fetch.
+     */
+    orderBy?: RateListOrderByWithRelationInput | RateListOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RateLists.
+     */
+    cursor?: RateListWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RateLists from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RateLists.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RateLists.
+     */
+    distinct?: RateListScalarFieldEnum | RateListScalarFieldEnum[]
+  }
+
+  /**
+   * RateList findFirstOrThrow
+   */
+  export type RateListFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RateList
+     */
+    select?: RateListSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RateListInclude<ExtArgs> | null
+    /**
+     * Filter, which RateList to fetch.
+     */
+    where?: RateListWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RateLists to fetch.
+     */
+    orderBy?: RateListOrderByWithRelationInput | RateListOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RateLists.
+     */
+    cursor?: RateListWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RateLists from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RateLists.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RateLists.
+     */
+    distinct?: RateListScalarFieldEnum | RateListScalarFieldEnum[]
+  }
+
+  /**
+   * RateList findMany
+   */
+  export type RateListFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RateList
+     */
+    select?: RateListSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RateListInclude<ExtArgs> | null
+    /**
+     * Filter, which RateLists to fetch.
+     */
+    where?: RateListWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RateLists to fetch.
+     */
+    orderBy?: RateListOrderByWithRelationInput | RateListOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing RateLists.
+     */
+    cursor?: RateListWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RateLists from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RateLists.
+     */
+    skip?: number
+    distinct?: RateListScalarFieldEnum | RateListScalarFieldEnum[]
+  }
+
+  /**
+   * RateList create
+   */
+  export type RateListCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RateList
+     */
+    select?: RateListSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RateListInclude<ExtArgs> | null
+    /**
+     * The data needed to create a RateList.
+     */
+    data: XOR<RateListCreateInput, RateListUncheckedCreateInput>
+  }
+
+  /**
+   * RateList createMany
+   */
+  export type RateListCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many RateLists.
+     */
+    data: RateListCreateManyInput | RateListCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RateList createManyAndReturn
+   */
+  export type RateListCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RateList
+     */
+    select?: RateListSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many RateLists.
+     */
+    data: RateListCreateManyInput | RateListCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RateList update
+   */
+  export type RateListUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RateList
+     */
+    select?: RateListSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RateListInclude<ExtArgs> | null
+    /**
+     * The data needed to update a RateList.
+     */
+    data: XOR<RateListUpdateInput, RateListUncheckedUpdateInput>
+    /**
+     * Choose, which RateList to update.
+     */
+    where: RateListWhereUniqueInput
+  }
+
+  /**
+   * RateList updateMany
+   */
+  export type RateListUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update RateLists.
+     */
+    data: XOR<RateListUpdateManyMutationInput, RateListUncheckedUpdateManyInput>
+    /**
+     * Filter which RateLists to update
+     */
+    where?: RateListWhereInput
+  }
+
+  /**
+   * RateList upsert
+   */
+  export type RateListUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RateList
+     */
+    select?: RateListSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RateListInclude<ExtArgs> | null
+    /**
+     * The filter to search for the RateList to update in case it exists.
+     */
+    where: RateListWhereUniqueInput
+    /**
+     * In case the RateList found by the `where` argument doesn't exist, create a new RateList with this data.
+     */
+    create: XOR<RateListCreateInput, RateListUncheckedCreateInput>
+    /**
+     * In case the RateList was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<RateListUpdateInput, RateListUncheckedUpdateInput>
+  }
+
+  /**
+   * RateList delete
+   */
+  export type RateListDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RateList
+     */
+    select?: RateListSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RateListInclude<ExtArgs> | null
+    /**
+     * Filter which RateList to delete.
+     */
+    where: RateListWhereUniqueInput
+  }
+
+  /**
+   * RateList deleteMany
+   */
+  export type RateListDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RateLists to delete
+     */
+    where?: RateListWhereInput
+  }
+
+  /**
+   * RateList.items
+   */
+  export type RateList$itemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RateListItem
+     */
+    select?: RateListItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RateListItemInclude<ExtArgs> | null
+    where?: RateListItemWhereInput
+    orderBy?: RateListItemOrderByWithRelationInput | RateListItemOrderByWithRelationInput[]
+    cursor?: RateListItemWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: RateListItemScalarFieldEnum | RateListItemScalarFieldEnum[]
+  }
+
+  /**
+   * RateList without action
+   */
+  export type RateListDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RateList
+     */
+    select?: RateListSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RateListInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model RateListItem
+   */
+
+  export type AggregateRateListItem = {
+    _count: RateListItemCountAggregateOutputType | null
+    _avg: RateListItemAvgAggregateOutputType | null
+    _sum: RateListItemSumAggregateOutputType | null
+    _min: RateListItemMinAggregateOutputType | null
+    _max: RateListItemMaxAggregateOutputType | null
+  }
+
+  export type RateListItemAvgAggregateOutputType = {
+    price: number | null
+    discount: number | null
+  }
+
+  export type RateListItemSumAggregateOutputType = {
+    price: number | null
+    discount: number | null
+  }
+
+  export type RateListItemMinAggregateOutputType = {
+    id: string | null
+    rateListId: string | null
+    itemId: string | null
+    itemType: string | null
+    price: number | null
+    discount: number | null
+  }
+
+  export type RateListItemMaxAggregateOutputType = {
+    id: string | null
+    rateListId: string | null
+    itemId: string | null
+    itemType: string | null
+    price: number | null
+    discount: number | null
+  }
+
+  export type RateListItemCountAggregateOutputType = {
+    id: number
+    rateListId: number
+    itemId: number
+    itemType: number
+    price: number
+    discount: number
+    _all: number
+  }
+
+
+  export type RateListItemAvgAggregateInputType = {
+    price?: true
+    discount?: true
+  }
+
+  export type RateListItemSumAggregateInputType = {
+    price?: true
+    discount?: true
+  }
+
+  export type RateListItemMinAggregateInputType = {
+    id?: true
+    rateListId?: true
+    itemId?: true
+    itemType?: true
+    price?: true
+    discount?: true
+  }
+
+  export type RateListItemMaxAggregateInputType = {
+    id?: true
+    rateListId?: true
+    itemId?: true
+    itemType?: true
+    price?: true
+    discount?: true
+  }
+
+  export type RateListItemCountAggregateInputType = {
+    id?: true
+    rateListId?: true
+    itemId?: true
+    itemType?: true
+    price?: true
+    discount?: true
+    _all?: true
+  }
+
+  export type RateListItemAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RateListItem to aggregate.
+     */
+    where?: RateListItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RateListItems to fetch.
+     */
+    orderBy?: RateListItemOrderByWithRelationInput | RateListItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: RateListItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RateListItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RateListItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned RateListItems
+    **/
+    _count?: true | RateListItemCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: RateListItemAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: RateListItemSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RateListItemMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RateListItemMaxAggregateInputType
+  }
+
+  export type GetRateListItemAggregateType<T extends RateListItemAggregateArgs> = {
+        [P in keyof T & keyof AggregateRateListItem]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRateListItem[P]>
+      : GetScalarType<T[P], AggregateRateListItem[P]>
+  }
+
+
+
+
+  export type RateListItemGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RateListItemWhereInput
+    orderBy?: RateListItemOrderByWithAggregationInput | RateListItemOrderByWithAggregationInput[]
+    by: RateListItemScalarFieldEnum[] | RateListItemScalarFieldEnum
+    having?: RateListItemScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RateListItemCountAggregateInputType | true
+    _avg?: RateListItemAvgAggregateInputType
+    _sum?: RateListItemSumAggregateInputType
+    _min?: RateListItemMinAggregateInputType
+    _max?: RateListItemMaxAggregateInputType
+  }
+
+  export type RateListItemGroupByOutputType = {
+    id: string
+    rateListId: string
+    itemId: string
+    itemType: string
+    price: number
+    discount: number | null
+    _count: RateListItemCountAggregateOutputType | null
+    _avg: RateListItemAvgAggregateOutputType | null
+    _sum: RateListItemSumAggregateOutputType | null
+    _min: RateListItemMinAggregateOutputType | null
+    _max: RateListItemMaxAggregateOutputType | null
+  }
+
+  type GetRateListItemGroupByPayload<T extends RateListItemGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RateListItemGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RateListItemGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RateListItemGroupByOutputType[P]>
+            : GetScalarType<T[P], RateListItemGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type RateListItemSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    rateListId?: boolean
+    itemId?: boolean
+    itemType?: boolean
+    price?: boolean
+    discount?: boolean
+    rateList?: boolean | RateListDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["rateListItem"]>
+
+  export type RateListItemSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    rateListId?: boolean
+    itemId?: boolean
+    itemType?: boolean
+    price?: boolean
+    discount?: boolean
+    rateList?: boolean | RateListDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["rateListItem"]>
+
+  export type RateListItemSelectScalar = {
+    id?: boolean
+    rateListId?: boolean
+    itemId?: boolean
+    itemType?: boolean
+    price?: boolean
+    discount?: boolean
+  }
+
+  export type RateListItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    rateList?: boolean | RateListDefaultArgs<ExtArgs>
+  }
+  export type RateListItemIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    rateList?: boolean | RateListDefaultArgs<ExtArgs>
+  }
+
+  export type $RateListItemPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "RateListItem"
+    objects: {
+      rateList: Prisma.$RateListPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      rateListId: string
+      itemId: string
+      itemType: string
+      price: number
+      discount: number | null
+    }, ExtArgs["result"]["rateListItem"]>
+    composites: {}
+  }
+
+  type RateListItemGetPayload<S extends boolean | null | undefined | RateListItemDefaultArgs> = $Result.GetResult<Prisma.$RateListItemPayload, S>
+
+  type RateListItemCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<RateListItemFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: RateListItemCountAggregateInputType | true
+    }
+
+  export interface RateListItemDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['RateListItem'], meta: { name: 'RateListItem' } }
+    /**
+     * Find zero or one RateListItem that matches the filter.
+     * @param {RateListItemFindUniqueArgs} args - Arguments to find a RateListItem
+     * @example
+     * // Get one RateListItem
+     * const rateListItem = await prisma.rateListItem.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends RateListItemFindUniqueArgs>(args: SelectSubset<T, RateListItemFindUniqueArgs<ExtArgs>>): Prisma__RateListItemClient<$Result.GetResult<Prisma.$RateListItemPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one RateListItem that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {RateListItemFindUniqueOrThrowArgs} args - Arguments to find a RateListItem
+     * @example
+     * // Get one RateListItem
+     * const rateListItem = await prisma.rateListItem.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends RateListItemFindUniqueOrThrowArgs>(args: SelectSubset<T, RateListItemFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RateListItemClient<$Result.GetResult<Prisma.$RateListItemPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first RateListItem that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RateListItemFindFirstArgs} args - Arguments to find a RateListItem
+     * @example
+     * // Get one RateListItem
+     * const rateListItem = await prisma.rateListItem.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends RateListItemFindFirstArgs>(args?: SelectSubset<T, RateListItemFindFirstArgs<ExtArgs>>): Prisma__RateListItemClient<$Result.GetResult<Prisma.$RateListItemPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first RateListItem that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RateListItemFindFirstOrThrowArgs} args - Arguments to find a RateListItem
+     * @example
+     * // Get one RateListItem
+     * const rateListItem = await prisma.rateListItem.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends RateListItemFindFirstOrThrowArgs>(args?: SelectSubset<T, RateListItemFindFirstOrThrowArgs<ExtArgs>>): Prisma__RateListItemClient<$Result.GetResult<Prisma.$RateListItemPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more RateListItems that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RateListItemFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all RateListItems
+     * const rateListItems = await prisma.rateListItem.findMany()
+     * 
+     * // Get first 10 RateListItems
+     * const rateListItems = await prisma.rateListItem.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const rateListItemWithIdOnly = await prisma.rateListItem.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends RateListItemFindManyArgs>(args?: SelectSubset<T, RateListItemFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RateListItemPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a RateListItem.
+     * @param {RateListItemCreateArgs} args - Arguments to create a RateListItem.
+     * @example
+     * // Create one RateListItem
+     * const RateListItem = await prisma.rateListItem.create({
+     *   data: {
+     *     // ... data to create a RateListItem
+     *   }
+     * })
+     * 
+     */
+    create<T extends RateListItemCreateArgs>(args: SelectSubset<T, RateListItemCreateArgs<ExtArgs>>): Prisma__RateListItemClient<$Result.GetResult<Prisma.$RateListItemPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many RateListItems.
+     * @param {RateListItemCreateManyArgs} args - Arguments to create many RateListItems.
+     * @example
+     * // Create many RateListItems
+     * const rateListItem = await prisma.rateListItem.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends RateListItemCreateManyArgs>(args?: SelectSubset<T, RateListItemCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many RateListItems and returns the data saved in the database.
+     * @param {RateListItemCreateManyAndReturnArgs} args - Arguments to create many RateListItems.
+     * @example
+     * // Create many RateListItems
+     * const rateListItem = await prisma.rateListItem.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many RateListItems and only return the `id`
+     * const rateListItemWithIdOnly = await prisma.rateListItem.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends RateListItemCreateManyAndReturnArgs>(args?: SelectSubset<T, RateListItemCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RateListItemPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a RateListItem.
+     * @param {RateListItemDeleteArgs} args - Arguments to delete one RateListItem.
+     * @example
+     * // Delete one RateListItem
+     * const RateListItem = await prisma.rateListItem.delete({
+     *   where: {
+     *     // ... filter to delete one RateListItem
+     *   }
+     * })
+     * 
+     */
+    delete<T extends RateListItemDeleteArgs>(args: SelectSubset<T, RateListItemDeleteArgs<ExtArgs>>): Prisma__RateListItemClient<$Result.GetResult<Prisma.$RateListItemPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one RateListItem.
+     * @param {RateListItemUpdateArgs} args - Arguments to update one RateListItem.
+     * @example
+     * // Update one RateListItem
+     * const rateListItem = await prisma.rateListItem.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends RateListItemUpdateArgs>(args: SelectSubset<T, RateListItemUpdateArgs<ExtArgs>>): Prisma__RateListItemClient<$Result.GetResult<Prisma.$RateListItemPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more RateListItems.
+     * @param {RateListItemDeleteManyArgs} args - Arguments to filter RateListItems to delete.
+     * @example
+     * // Delete a few RateListItems
+     * const { count } = await prisma.rateListItem.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends RateListItemDeleteManyArgs>(args?: SelectSubset<T, RateListItemDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RateListItems.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RateListItemUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many RateListItems
+     * const rateListItem = await prisma.rateListItem.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends RateListItemUpdateManyArgs>(args: SelectSubset<T, RateListItemUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one RateListItem.
+     * @param {RateListItemUpsertArgs} args - Arguments to update or create a RateListItem.
+     * @example
+     * // Update or create a RateListItem
+     * const rateListItem = await prisma.rateListItem.upsert({
+     *   create: {
+     *     // ... data to create a RateListItem
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the RateListItem we want to update
+     *   }
+     * })
+     */
+    upsert<T extends RateListItemUpsertArgs>(args: SelectSubset<T, RateListItemUpsertArgs<ExtArgs>>): Prisma__RateListItemClient<$Result.GetResult<Prisma.$RateListItemPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of RateListItems.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RateListItemCountArgs} args - Arguments to filter RateListItems to count.
+     * @example
+     * // Count the number of RateListItems
+     * const count = await prisma.rateListItem.count({
+     *   where: {
+     *     // ... the filter for the RateListItems we want to count
+     *   }
+     * })
+    **/
+    count<T extends RateListItemCountArgs>(
+      args?: Subset<T, RateListItemCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RateListItemCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a RateListItem.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RateListItemAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RateListItemAggregateArgs>(args: Subset<T, RateListItemAggregateArgs>): Prisma.PrismaPromise<GetRateListItemAggregateType<T>>
+
+    /**
+     * Group by RateListItem.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RateListItemGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends RateListItemGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: RateListItemGroupByArgs['orderBy'] }
+        : { orderBy?: RateListItemGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, RateListItemGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRateListItemGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the RateListItem model
+   */
+  readonly fields: RateListItemFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for RateListItem.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__RateListItemClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    rateList<T extends RateListDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RateListDefaultArgs<ExtArgs>>): Prisma__RateListClient<$Result.GetResult<Prisma.$RateListPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the RateListItem model
+   */ 
+  interface RateListItemFieldRefs {
+    readonly id: FieldRef<"RateListItem", 'String'>
+    readonly rateListId: FieldRef<"RateListItem", 'String'>
+    readonly itemId: FieldRef<"RateListItem", 'String'>
+    readonly itemType: FieldRef<"RateListItem", 'String'>
+    readonly price: FieldRef<"RateListItem", 'Float'>
+    readonly discount: FieldRef<"RateListItem", 'Float'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * RateListItem findUnique
+   */
+  export type RateListItemFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RateListItem
+     */
+    select?: RateListItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RateListItemInclude<ExtArgs> | null
+    /**
+     * Filter, which RateListItem to fetch.
+     */
+    where: RateListItemWhereUniqueInput
+  }
+
+  /**
+   * RateListItem findUniqueOrThrow
+   */
+  export type RateListItemFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RateListItem
+     */
+    select?: RateListItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RateListItemInclude<ExtArgs> | null
+    /**
+     * Filter, which RateListItem to fetch.
+     */
+    where: RateListItemWhereUniqueInput
+  }
+
+  /**
+   * RateListItem findFirst
+   */
+  export type RateListItemFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RateListItem
+     */
+    select?: RateListItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RateListItemInclude<ExtArgs> | null
+    /**
+     * Filter, which RateListItem to fetch.
+     */
+    where?: RateListItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RateListItems to fetch.
+     */
+    orderBy?: RateListItemOrderByWithRelationInput | RateListItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RateListItems.
+     */
+    cursor?: RateListItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RateListItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RateListItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RateListItems.
+     */
+    distinct?: RateListItemScalarFieldEnum | RateListItemScalarFieldEnum[]
+  }
+
+  /**
+   * RateListItem findFirstOrThrow
+   */
+  export type RateListItemFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RateListItem
+     */
+    select?: RateListItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RateListItemInclude<ExtArgs> | null
+    /**
+     * Filter, which RateListItem to fetch.
+     */
+    where?: RateListItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RateListItems to fetch.
+     */
+    orderBy?: RateListItemOrderByWithRelationInput | RateListItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RateListItems.
+     */
+    cursor?: RateListItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RateListItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RateListItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RateListItems.
+     */
+    distinct?: RateListItemScalarFieldEnum | RateListItemScalarFieldEnum[]
+  }
+
+  /**
+   * RateListItem findMany
+   */
+  export type RateListItemFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RateListItem
+     */
+    select?: RateListItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RateListItemInclude<ExtArgs> | null
+    /**
+     * Filter, which RateListItems to fetch.
+     */
+    where?: RateListItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RateListItems to fetch.
+     */
+    orderBy?: RateListItemOrderByWithRelationInput | RateListItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing RateListItems.
+     */
+    cursor?: RateListItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RateListItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RateListItems.
+     */
+    skip?: number
+    distinct?: RateListItemScalarFieldEnum | RateListItemScalarFieldEnum[]
+  }
+
+  /**
+   * RateListItem create
+   */
+  export type RateListItemCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RateListItem
+     */
+    select?: RateListItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RateListItemInclude<ExtArgs> | null
+    /**
+     * The data needed to create a RateListItem.
+     */
+    data: XOR<RateListItemCreateInput, RateListItemUncheckedCreateInput>
+  }
+
+  /**
+   * RateListItem createMany
+   */
+  export type RateListItemCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many RateListItems.
+     */
+    data: RateListItemCreateManyInput | RateListItemCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RateListItem createManyAndReturn
+   */
+  export type RateListItemCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RateListItem
+     */
+    select?: RateListItemSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many RateListItems.
+     */
+    data: RateListItemCreateManyInput | RateListItemCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RateListItemIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RateListItem update
+   */
+  export type RateListItemUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RateListItem
+     */
+    select?: RateListItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RateListItemInclude<ExtArgs> | null
+    /**
+     * The data needed to update a RateListItem.
+     */
+    data: XOR<RateListItemUpdateInput, RateListItemUncheckedUpdateInput>
+    /**
+     * Choose, which RateListItem to update.
+     */
+    where: RateListItemWhereUniqueInput
+  }
+
+  /**
+   * RateListItem updateMany
+   */
+  export type RateListItemUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update RateListItems.
+     */
+    data: XOR<RateListItemUpdateManyMutationInput, RateListItemUncheckedUpdateManyInput>
+    /**
+     * Filter which RateListItems to update
+     */
+    where?: RateListItemWhereInput
+  }
+
+  /**
+   * RateListItem upsert
+   */
+  export type RateListItemUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RateListItem
+     */
+    select?: RateListItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RateListItemInclude<ExtArgs> | null
+    /**
+     * The filter to search for the RateListItem to update in case it exists.
+     */
+    where: RateListItemWhereUniqueInput
+    /**
+     * In case the RateListItem found by the `where` argument doesn't exist, create a new RateListItem with this data.
+     */
+    create: XOR<RateListItemCreateInput, RateListItemUncheckedCreateInput>
+    /**
+     * In case the RateListItem was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<RateListItemUpdateInput, RateListItemUncheckedUpdateInput>
+  }
+
+  /**
+   * RateListItem delete
+   */
+  export type RateListItemDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RateListItem
+     */
+    select?: RateListItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RateListItemInclude<ExtArgs> | null
+    /**
+     * Filter which RateListItem to delete.
+     */
+    where: RateListItemWhereUniqueInput
+  }
+
+  /**
+   * RateListItem deleteMany
+   */
+  export type RateListItemDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RateListItems to delete
+     */
+    where?: RateListItemWhereInput
+  }
+
+  /**
+   * RateListItem without action
+   */
+  export type RateListItemDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RateListItem
+     */
+    select?: RateListItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RateListItemInclude<ExtArgs> | null
   }
 
 
@@ -75454,6 +78830,8 @@ export namespace Prisma {
     advanceDirectives: 'advanceDirectives',
     preferredCommunicationMethod: 'preferredCommunicationMethod',
     communicationChannel: 'communicationChannel',
+    abhaId: 'abhaId',
+    abhaAddress: 'abhaAddress',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -75944,6 +79322,25 @@ export namespace Prisma {
   export type ImagingOrderScalarFieldEnum = (typeof ImagingOrderScalarFieldEnum)[keyof typeof ImagingOrderScalarFieldEnum]
 
 
+  export const QueueTokenScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    patientId: 'patientId',
+    visitId: 'visitId',
+    invoiceId: 'invoiceId',
+    tokenNumber: 'tokenNumber',
+    series: 'series',
+    sequence: 'sequence',
+    status: 'status',
+    station: 'station',
+    generatedAt: 'generatedAt',
+    calledAt: 'calledAt',
+    completedAt: 'completedAt'
+  };
+
+  export type QueueTokenScalarFieldEnum = (typeof QueueTokenScalarFieldEnum)[keyof typeof QueueTokenScalarFieldEnum]
+
+
   export const MedicationScalarFieldEnum: {
     id: 'id',
     tenantId: 'tenantId',
@@ -76002,6 +79399,32 @@ export namespace Prisma {
   };
 
   export type StockMovementScalarFieldEnum = (typeof StockMovementScalarFieldEnum)[keyof typeof StockMovementScalarFieldEnum]
+
+
+  export const RateListScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    name: 'name',
+    type: 'type',
+    isDefault: 'isDefault',
+    isActive: 'isActive',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type RateListScalarFieldEnum = (typeof RateListScalarFieldEnum)[keyof typeof RateListScalarFieldEnum]
+
+
+  export const RateListItemScalarFieldEnum: {
+    id: 'id',
+    rateListId: 'rateListId',
+    itemId: 'itemId',
+    itemType: 'itemType',
+    price: 'price',
+    discount: 'discount'
+  };
+
+  export type RateListItemScalarFieldEnum = (typeof RateListItemScalarFieldEnum)[keyof typeof RateListItemScalarFieldEnum]
 
 
   export const InvoiceScalarFieldEnum: {
@@ -77043,6 +80466,8 @@ export namespace Prisma {
     advanceDirectives?: StringNullableFilter<"Patient"> | string | null
     preferredCommunicationMethod?: StringNullableFilter<"Patient"> | string | null
     communicationChannel?: StringNullableFilter<"Patient"> | string | null
+    abhaId?: StringNullableFilter<"Patient"> | string | null
+    abhaAddress?: StringNullableFilter<"Patient"> | string | null
     createdAt?: DateTimeFilter<"Patient"> | Date | string
     updatedAt?: DateTimeFilter<"Patient"> | Date | string
     user?: XOR<UserNullableRelationFilter, UserWhereInput> | null
@@ -77077,6 +80502,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryListRelationFilter
     clinicalDecisions?: ClinicalDecisionListRelationFilter
     payments?: PaymentListRelationFilter
+    queueTokens?: QueueTokenListRelationFilter
   }
 
   export type PatientOrderByWithRelationInput = {
@@ -77108,6 +80534,8 @@ export namespace Prisma {
     advanceDirectives?: SortOrderInput | SortOrder
     preferredCommunicationMethod?: SortOrderInput | SortOrder
     communicationChannel?: SortOrderInput | SortOrder
+    abhaId?: SortOrderInput | SortOrder
+    abhaAddress?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     user?: UserOrderByWithRelationInput
@@ -77142,11 +80570,13 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryOrderByRelationAggregateInput
     clinicalDecisions?: ClinicalDecisionOrderByRelationAggregateInput
     payments?: PaymentOrderByRelationAggregateInput
+    queueTokens?: QueueTokenOrderByRelationAggregateInput
   }
 
   export type PatientWhereUniqueInput = Prisma.AtLeast<{
     id?: string
     mrn?: string
+    abhaId?: string
     AND?: PatientWhereInput | PatientWhereInput[]
     OR?: PatientWhereInput[]
     NOT?: PatientWhereInput | PatientWhereInput[]
@@ -77176,6 +80606,7 @@ export namespace Prisma {
     advanceDirectives?: StringNullableFilter<"Patient"> | string | null
     preferredCommunicationMethod?: StringNullableFilter<"Patient"> | string | null
     communicationChannel?: StringNullableFilter<"Patient"> | string | null
+    abhaAddress?: StringNullableFilter<"Patient"> | string | null
     createdAt?: DateTimeFilter<"Patient"> | Date | string
     updatedAt?: DateTimeFilter<"Patient"> | Date | string
     user?: XOR<UserNullableRelationFilter, UserWhereInput> | null
@@ -77210,7 +80641,8 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryListRelationFilter
     clinicalDecisions?: ClinicalDecisionListRelationFilter
     payments?: PaymentListRelationFilter
-  }, "id" | "mrn">
+    queueTokens?: QueueTokenListRelationFilter
+  }, "id" | "mrn" | "abhaId">
 
   export type PatientOrderByWithAggregationInput = {
     id?: SortOrder
@@ -77241,6 +80673,8 @@ export namespace Prisma {
     advanceDirectives?: SortOrderInput | SortOrder
     preferredCommunicationMethod?: SortOrderInput | SortOrder
     communicationChannel?: SortOrderInput | SortOrder
+    abhaId?: SortOrderInput | SortOrder
+    abhaAddress?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: PatientCountOrderByAggregateInput
@@ -77280,6 +80714,8 @@ export namespace Prisma {
     advanceDirectives?: StringNullableWithAggregatesFilter<"Patient"> | string | null
     preferredCommunicationMethod?: StringNullableWithAggregatesFilter<"Patient"> | string | null
     communicationChannel?: StringNullableWithAggregatesFilter<"Patient"> | string | null
+    abhaId?: StringNullableWithAggregatesFilter<"Patient"> | string | null
+    abhaAddress?: StringNullableWithAggregatesFilter<"Patient"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Patient"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Patient"> | Date | string
   }
@@ -79758,6 +83194,103 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"ImagingOrder"> | Date | string
   }
 
+  export type QueueTokenWhereInput = {
+    AND?: QueueTokenWhereInput | QueueTokenWhereInput[]
+    OR?: QueueTokenWhereInput[]
+    NOT?: QueueTokenWhereInput | QueueTokenWhereInput[]
+    id?: StringFilter<"QueueToken"> | string
+    tenantId?: StringFilter<"QueueToken"> | string
+    patientId?: StringFilter<"QueueToken"> | string
+    visitId?: StringNullableFilter<"QueueToken"> | string | null
+    invoiceId?: StringNullableFilter<"QueueToken"> | string | null
+    tokenNumber?: StringFilter<"QueueToken"> | string
+    series?: StringFilter<"QueueToken"> | string
+    sequence?: IntFilter<"QueueToken"> | number
+    status?: StringFilter<"QueueToken"> | string
+    station?: StringNullableFilter<"QueueToken"> | string | null
+    generatedAt?: DateTimeFilter<"QueueToken"> | Date | string
+    calledAt?: DateTimeNullableFilter<"QueueToken"> | Date | string | null
+    completedAt?: DateTimeNullableFilter<"QueueToken"> | Date | string | null
+    patient?: XOR<PatientRelationFilter, PatientWhereInput>
+  }
+
+  export type QueueTokenOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    patientId?: SortOrder
+    visitId?: SortOrderInput | SortOrder
+    invoiceId?: SortOrderInput | SortOrder
+    tokenNumber?: SortOrder
+    series?: SortOrder
+    sequence?: SortOrder
+    status?: SortOrder
+    station?: SortOrderInput | SortOrder
+    generatedAt?: SortOrder
+    calledAt?: SortOrderInput | SortOrder
+    completedAt?: SortOrderInput | SortOrder
+    patient?: PatientOrderByWithRelationInput
+  }
+
+  export type QueueTokenWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: QueueTokenWhereInput | QueueTokenWhereInput[]
+    OR?: QueueTokenWhereInput[]
+    NOT?: QueueTokenWhereInput | QueueTokenWhereInput[]
+    tenantId?: StringFilter<"QueueToken"> | string
+    patientId?: StringFilter<"QueueToken"> | string
+    visitId?: StringNullableFilter<"QueueToken"> | string | null
+    invoiceId?: StringNullableFilter<"QueueToken"> | string | null
+    tokenNumber?: StringFilter<"QueueToken"> | string
+    series?: StringFilter<"QueueToken"> | string
+    sequence?: IntFilter<"QueueToken"> | number
+    status?: StringFilter<"QueueToken"> | string
+    station?: StringNullableFilter<"QueueToken"> | string | null
+    generatedAt?: DateTimeFilter<"QueueToken"> | Date | string
+    calledAt?: DateTimeNullableFilter<"QueueToken"> | Date | string | null
+    completedAt?: DateTimeNullableFilter<"QueueToken"> | Date | string | null
+    patient?: XOR<PatientRelationFilter, PatientWhereInput>
+  }, "id">
+
+  export type QueueTokenOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    patientId?: SortOrder
+    visitId?: SortOrderInput | SortOrder
+    invoiceId?: SortOrderInput | SortOrder
+    tokenNumber?: SortOrder
+    series?: SortOrder
+    sequence?: SortOrder
+    status?: SortOrder
+    station?: SortOrderInput | SortOrder
+    generatedAt?: SortOrder
+    calledAt?: SortOrderInput | SortOrder
+    completedAt?: SortOrderInput | SortOrder
+    _count?: QueueTokenCountOrderByAggregateInput
+    _avg?: QueueTokenAvgOrderByAggregateInput
+    _max?: QueueTokenMaxOrderByAggregateInput
+    _min?: QueueTokenMinOrderByAggregateInput
+    _sum?: QueueTokenSumOrderByAggregateInput
+  }
+
+  export type QueueTokenScalarWhereWithAggregatesInput = {
+    AND?: QueueTokenScalarWhereWithAggregatesInput | QueueTokenScalarWhereWithAggregatesInput[]
+    OR?: QueueTokenScalarWhereWithAggregatesInput[]
+    NOT?: QueueTokenScalarWhereWithAggregatesInput | QueueTokenScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"QueueToken"> | string
+    tenantId?: StringWithAggregatesFilter<"QueueToken"> | string
+    patientId?: StringWithAggregatesFilter<"QueueToken"> | string
+    visitId?: StringNullableWithAggregatesFilter<"QueueToken"> | string | null
+    invoiceId?: StringNullableWithAggregatesFilter<"QueueToken"> | string | null
+    tokenNumber?: StringWithAggregatesFilter<"QueueToken"> | string
+    series?: StringWithAggregatesFilter<"QueueToken"> | string
+    sequence?: IntWithAggregatesFilter<"QueueToken"> | number
+    status?: StringWithAggregatesFilter<"QueueToken"> | string
+    station?: StringNullableWithAggregatesFilter<"QueueToken"> | string | null
+    generatedAt?: DateTimeWithAggregatesFilter<"QueueToken"> | Date | string
+    calledAt?: DateTimeNullableWithAggregatesFilter<"QueueToken"> | Date | string | null
+    completedAt?: DateTimeNullableWithAggregatesFilter<"QueueToken"> | Date | string | null
+  }
+
   export type MedicationWhereInput = {
     AND?: MedicationWhereInput | MedicationWhereInput[]
     OR?: MedicationWhereInput[]
@@ -80071,6 +83604,138 @@ export namespace Prisma {
     newStock?: IntWithAggregatesFilter<"StockMovement"> | number
     notes?: StringNullableWithAggregatesFilter<"StockMovement"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"StockMovement"> | Date | string
+  }
+
+  export type RateListWhereInput = {
+    AND?: RateListWhereInput | RateListWhereInput[]
+    OR?: RateListWhereInput[]
+    NOT?: RateListWhereInput | RateListWhereInput[]
+    id?: StringFilter<"RateList"> | string
+    tenantId?: StringFilter<"RateList"> | string
+    name?: StringFilter<"RateList"> | string
+    type?: StringFilter<"RateList"> | string
+    isDefault?: BoolFilter<"RateList"> | boolean
+    isActive?: BoolFilter<"RateList"> | boolean
+    createdAt?: DateTimeFilter<"RateList"> | Date | string
+    updatedAt?: DateTimeFilter<"RateList"> | Date | string
+    items?: RateListItemListRelationFilter
+  }
+
+  export type RateListOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    type?: SortOrder
+    isDefault?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    items?: RateListItemOrderByRelationAggregateInput
+  }
+
+  export type RateListWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: RateListWhereInput | RateListWhereInput[]
+    OR?: RateListWhereInput[]
+    NOT?: RateListWhereInput | RateListWhereInput[]
+    tenantId?: StringFilter<"RateList"> | string
+    name?: StringFilter<"RateList"> | string
+    type?: StringFilter<"RateList"> | string
+    isDefault?: BoolFilter<"RateList"> | boolean
+    isActive?: BoolFilter<"RateList"> | boolean
+    createdAt?: DateTimeFilter<"RateList"> | Date | string
+    updatedAt?: DateTimeFilter<"RateList"> | Date | string
+    items?: RateListItemListRelationFilter
+  }, "id">
+
+  export type RateListOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    type?: SortOrder
+    isDefault?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: RateListCountOrderByAggregateInput
+    _max?: RateListMaxOrderByAggregateInput
+    _min?: RateListMinOrderByAggregateInput
+  }
+
+  export type RateListScalarWhereWithAggregatesInput = {
+    AND?: RateListScalarWhereWithAggregatesInput | RateListScalarWhereWithAggregatesInput[]
+    OR?: RateListScalarWhereWithAggregatesInput[]
+    NOT?: RateListScalarWhereWithAggregatesInput | RateListScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"RateList"> | string
+    tenantId?: StringWithAggregatesFilter<"RateList"> | string
+    name?: StringWithAggregatesFilter<"RateList"> | string
+    type?: StringWithAggregatesFilter<"RateList"> | string
+    isDefault?: BoolWithAggregatesFilter<"RateList"> | boolean
+    isActive?: BoolWithAggregatesFilter<"RateList"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"RateList"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"RateList"> | Date | string
+  }
+
+  export type RateListItemWhereInput = {
+    AND?: RateListItemWhereInput | RateListItemWhereInput[]
+    OR?: RateListItemWhereInput[]
+    NOT?: RateListItemWhereInput | RateListItemWhereInput[]
+    id?: StringFilter<"RateListItem"> | string
+    rateListId?: StringFilter<"RateListItem"> | string
+    itemId?: StringFilter<"RateListItem"> | string
+    itemType?: StringFilter<"RateListItem"> | string
+    price?: FloatFilter<"RateListItem"> | number
+    discount?: FloatNullableFilter<"RateListItem"> | number | null
+    rateList?: XOR<RateListRelationFilter, RateListWhereInput>
+  }
+
+  export type RateListItemOrderByWithRelationInput = {
+    id?: SortOrder
+    rateListId?: SortOrder
+    itemId?: SortOrder
+    itemType?: SortOrder
+    price?: SortOrder
+    discount?: SortOrderInput | SortOrder
+    rateList?: RateListOrderByWithRelationInput
+  }
+
+  export type RateListItemWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: RateListItemWhereInput | RateListItemWhereInput[]
+    OR?: RateListItemWhereInput[]
+    NOT?: RateListItemWhereInput | RateListItemWhereInput[]
+    rateListId?: StringFilter<"RateListItem"> | string
+    itemId?: StringFilter<"RateListItem"> | string
+    itemType?: StringFilter<"RateListItem"> | string
+    price?: FloatFilter<"RateListItem"> | number
+    discount?: FloatNullableFilter<"RateListItem"> | number | null
+    rateList?: XOR<RateListRelationFilter, RateListWhereInput>
+  }, "id">
+
+  export type RateListItemOrderByWithAggregationInput = {
+    id?: SortOrder
+    rateListId?: SortOrder
+    itemId?: SortOrder
+    itemType?: SortOrder
+    price?: SortOrder
+    discount?: SortOrderInput | SortOrder
+    _count?: RateListItemCountOrderByAggregateInput
+    _avg?: RateListItemAvgOrderByAggregateInput
+    _max?: RateListItemMaxOrderByAggregateInput
+    _min?: RateListItemMinOrderByAggregateInput
+    _sum?: RateListItemSumOrderByAggregateInput
+  }
+
+  export type RateListItemScalarWhereWithAggregatesInput = {
+    AND?: RateListItemScalarWhereWithAggregatesInput | RateListItemScalarWhereWithAggregatesInput[]
+    OR?: RateListItemScalarWhereWithAggregatesInput[]
+    NOT?: RateListItemScalarWhereWithAggregatesInput | RateListItemScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"RateListItem"> | string
+    rateListId?: StringWithAggregatesFilter<"RateListItem"> | string
+    itemId?: StringWithAggregatesFilter<"RateListItem"> | string
+    itemType?: StringWithAggregatesFilter<"RateListItem"> | string
+    price?: FloatWithAggregatesFilter<"RateListItem"> | number
+    discount?: FloatNullableWithAggregatesFilter<"RateListItem"> | number | null
   }
 
   export type InvoiceWhereInput = {
@@ -83361,6 +87026,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -83395,6 +87062,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateInput = {
@@ -83426,6 +87094,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -83460,6 +87130,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUpdateInput = {
@@ -83491,6 +87162,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -83525,6 +87198,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateInput = {
@@ -83556,6 +87230,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -83590,6 +87266,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientCreateManyInput = {
@@ -83621,6 +87298,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -83654,6 +87333,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -83687,6 +87368,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -86547,6 +90230,117 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type QueueTokenCreateInput = {
+    id?: string
+    tenantId: string
+    visitId?: string | null
+    invoiceId?: string | null
+    tokenNumber: string
+    series: string
+    sequence: number
+    status: string
+    station?: string | null
+    generatedAt?: Date | string
+    calledAt?: Date | string | null
+    completedAt?: Date | string | null
+    patient: PatientCreateNestedOneWithoutQueueTokensInput
+  }
+
+  export type QueueTokenUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    patientId: string
+    visitId?: string | null
+    invoiceId?: string | null
+    tokenNumber: string
+    series: string
+    sequence: number
+    status: string
+    station?: string | null
+    generatedAt?: Date | string
+    calledAt?: Date | string | null
+    completedAt?: Date | string | null
+  }
+
+  export type QueueTokenUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    visitId?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceId?: NullableStringFieldUpdateOperationsInput | string | null
+    tokenNumber?: StringFieldUpdateOperationsInput | string
+    series?: StringFieldUpdateOperationsInput | string
+    sequence?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    station?: NullableStringFieldUpdateOperationsInput | string | null
+    generatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    calledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    patient?: PatientUpdateOneRequiredWithoutQueueTokensNestedInput
+  }
+
+  export type QueueTokenUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    patientId?: StringFieldUpdateOperationsInput | string
+    visitId?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceId?: NullableStringFieldUpdateOperationsInput | string | null
+    tokenNumber?: StringFieldUpdateOperationsInput | string
+    series?: StringFieldUpdateOperationsInput | string
+    sequence?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    station?: NullableStringFieldUpdateOperationsInput | string | null
+    generatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    calledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type QueueTokenCreateManyInput = {
+    id?: string
+    tenantId: string
+    patientId: string
+    visitId?: string | null
+    invoiceId?: string | null
+    tokenNumber: string
+    series: string
+    sequence: number
+    status: string
+    station?: string | null
+    generatedAt?: Date | string
+    calledAt?: Date | string | null
+    completedAt?: Date | string | null
+  }
+
+  export type QueueTokenUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    visitId?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceId?: NullableStringFieldUpdateOperationsInput | string | null
+    tokenNumber?: StringFieldUpdateOperationsInput | string
+    series?: StringFieldUpdateOperationsInput | string
+    sequence?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    station?: NullableStringFieldUpdateOperationsInput | string | null
+    generatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    calledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type QueueTokenUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    patientId?: StringFieldUpdateOperationsInput | string
+    visitId?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceId?: NullableStringFieldUpdateOperationsInput | string | null
+    tokenNumber?: StringFieldUpdateOperationsInput | string
+    series?: StringFieldUpdateOperationsInput | string
+    sequence?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    station?: NullableStringFieldUpdateOperationsInput | string | null
+    generatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    calledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
   export type MedicationCreateInput = {
     id?: string
     tenantId: string
@@ -86906,6 +90700,149 @@ export namespace Prisma {
     newStock?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RateListCreateInput = {
+    id?: string
+    tenantId: string
+    name: string
+    type: string
+    isDefault?: boolean
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: RateListItemCreateNestedManyWithoutRateListInput
+  }
+
+  export type RateListUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    name: string
+    type: string
+    isDefault?: boolean
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: RateListItemUncheckedCreateNestedManyWithoutRateListInput
+  }
+
+  export type RateListUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    isDefault?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: RateListItemUpdateManyWithoutRateListNestedInput
+  }
+
+  export type RateListUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    isDefault?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: RateListItemUncheckedUpdateManyWithoutRateListNestedInput
+  }
+
+  export type RateListCreateManyInput = {
+    id?: string
+    tenantId: string
+    name: string
+    type: string
+    isDefault?: boolean
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RateListUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    isDefault?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RateListUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    isDefault?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RateListItemCreateInput = {
+    id?: string
+    itemId: string
+    itemType: string
+    price: number
+    discount?: number | null
+    rateList: RateListCreateNestedOneWithoutItemsInput
+  }
+
+  export type RateListItemUncheckedCreateInput = {
+    id?: string
+    rateListId: string
+    itemId: string
+    itemType: string
+    price: number
+    discount?: number | null
+  }
+
+  export type RateListItemUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    itemId?: StringFieldUpdateOperationsInput | string
+    itemType?: StringFieldUpdateOperationsInput | string
+    price?: FloatFieldUpdateOperationsInput | number
+    discount?: NullableFloatFieldUpdateOperationsInput | number | null
+    rateList?: RateListUpdateOneRequiredWithoutItemsNestedInput
+  }
+
+  export type RateListItemUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    rateListId?: StringFieldUpdateOperationsInput | string
+    itemId?: StringFieldUpdateOperationsInput | string
+    itemType?: StringFieldUpdateOperationsInput | string
+    price?: FloatFieldUpdateOperationsInput | number
+    discount?: NullableFloatFieldUpdateOperationsInput | number | null
+  }
+
+  export type RateListItemCreateManyInput = {
+    id?: string
+    rateListId: string
+    itemId: string
+    itemType: string
+    price: number
+    discount?: number | null
+  }
+
+  export type RateListItemUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    itemId?: StringFieldUpdateOperationsInput | string
+    itemType?: StringFieldUpdateOperationsInput | string
+    price?: FloatFieldUpdateOperationsInput | number
+    discount?: NullableFloatFieldUpdateOperationsInput | number | null
+  }
+
+  export type RateListItemUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    rateListId?: StringFieldUpdateOperationsInput | string
+    itemId?: StringFieldUpdateOperationsInput | string
+    itemType?: StringFieldUpdateOperationsInput | string
+    price?: FloatFieldUpdateOperationsInput | number
+    discount?: NullableFloatFieldUpdateOperationsInput | number | null
   }
 
   export type InvoiceCreateInput = {
@@ -90799,6 +94736,12 @@ export namespace Prisma {
     none?: PaymentWhereInput
   }
 
+  export type QueueTokenListRelationFilter = {
+    every?: QueueTokenWhereInput
+    some?: QueueTokenWhereInput
+    none?: QueueTokenWhereInput
+  }
+
   export type ConditionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -90879,6 +94822,10 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type QueueTokenOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type PatientCountOrderByAggregateInput = {
     id?: SortOrder
     tenantId?: SortOrder
@@ -90908,6 +94855,8 @@ export namespace Prisma {
     advanceDirectives?: SortOrder
     preferredCommunicationMethod?: SortOrder
     communicationChannel?: SortOrder
+    abhaId?: SortOrder
+    abhaAddress?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -90939,6 +94888,8 @@ export namespace Prisma {
     advanceDirectives?: SortOrder
     preferredCommunicationMethod?: SortOrder
     communicationChannel?: SortOrder
+    abhaId?: SortOrder
+    abhaAddress?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -90970,6 +94921,8 @@ export namespace Prisma {
     advanceDirectives?: SortOrder
     preferredCommunicationMethod?: SortOrder
     communicationChannel?: SortOrder
+    abhaId?: SortOrder
+    abhaAddress?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -92478,6 +96431,62 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
+  export type QueueTokenCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    patientId?: SortOrder
+    visitId?: SortOrder
+    invoiceId?: SortOrder
+    tokenNumber?: SortOrder
+    series?: SortOrder
+    sequence?: SortOrder
+    status?: SortOrder
+    station?: SortOrder
+    generatedAt?: SortOrder
+    calledAt?: SortOrder
+    completedAt?: SortOrder
+  }
+
+  export type QueueTokenAvgOrderByAggregateInput = {
+    sequence?: SortOrder
+  }
+
+  export type QueueTokenMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    patientId?: SortOrder
+    visitId?: SortOrder
+    invoiceId?: SortOrder
+    tokenNumber?: SortOrder
+    series?: SortOrder
+    sequence?: SortOrder
+    status?: SortOrder
+    station?: SortOrder
+    generatedAt?: SortOrder
+    calledAt?: SortOrder
+    completedAt?: SortOrder
+  }
+
+  export type QueueTokenMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    patientId?: SortOrder
+    visitId?: SortOrder
+    invoiceId?: SortOrder
+    tokenNumber?: SortOrder
+    series?: SortOrder
+    sequence?: SortOrder
+    status?: SortOrder
+    station?: SortOrder
+    generatedAt?: SortOrder
+    calledAt?: SortOrder
+    completedAt?: SortOrder
+  }
+
+  export type QueueTokenSumOrderByAggregateInput = {
+    sequence?: SortOrder
+  }
+
   export type StockMovementListRelationFilter = {
     every?: StockMovementWhereInput
     some?: StockMovementWhereInput
@@ -92683,6 +96692,91 @@ export namespace Prisma {
     quantity?: SortOrder
     previousStock?: SortOrder
     newStock?: SortOrder
+  }
+
+  export type RateListItemListRelationFilter = {
+    every?: RateListItemWhereInput
+    some?: RateListItemWhereInput
+    none?: RateListItemWhereInput
+  }
+
+  export type RateListItemOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type RateListCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    type?: SortOrder
+    isDefault?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RateListMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    type?: SortOrder
+    isDefault?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RateListMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    type?: SortOrder
+    isDefault?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RateListRelationFilter = {
+    is?: RateListWhereInput
+    isNot?: RateListWhereInput
+  }
+
+  export type RateListItemCountOrderByAggregateInput = {
+    id?: SortOrder
+    rateListId?: SortOrder
+    itemId?: SortOrder
+    itemType?: SortOrder
+    price?: SortOrder
+    discount?: SortOrder
+  }
+
+  export type RateListItemAvgOrderByAggregateInput = {
+    price?: SortOrder
+    discount?: SortOrder
+  }
+
+  export type RateListItemMaxOrderByAggregateInput = {
+    id?: SortOrder
+    rateListId?: SortOrder
+    itemId?: SortOrder
+    itemType?: SortOrder
+    price?: SortOrder
+    discount?: SortOrder
+  }
+
+  export type RateListItemMinOrderByAggregateInput = {
+    id?: SortOrder
+    rateListId?: SortOrder
+    itemId?: SortOrder
+    itemType?: SortOrder
+    price?: SortOrder
+    discount?: SortOrder
+  }
+
+  export type RateListItemSumOrderByAggregateInput = {
+    price?: SortOrder
+    discount?: SortOrder
   }
   export type JsonFilter<$PrismaModel = never> = 
     | PatchUndefined<
@@ -95175,6 +99269,13 @@ export namespace Prisma {
     connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
   }
 
+  export type QueueTokenCreateNestedManyWithoutPatientInput = {
+    create?: XOR<QueueTokenCreateWithoutPatientInput, QueueTokenUncheckedCreateWithoutPatientInput> | QueueTokenCreateWithoutPatientInput[] | QueueTokenUncheckedCreateWithoutPatientInput[]
+    connectOrCreate?: QueueTokenCreateOrConnectWithoutPatientInput | QueueTokenCreateOrConnectWithoutPatientInput[]
+    createMany?: QueueTokenCreateManyPatientInputEnvelope
+    connect?: QueueTokenWhereUniqueInput | QueueTokenWhereUniqueInput[]
+  }
+
   export type UserUncheckedCreateNestedOneWithoutPatientInput = {
     create?: XOR<UserCreateWithoutPatientInput, UserUncheckedCreateWithoutPatientInput>
     connectOrCreate?: UserCreateOrConnectWithoutPatientInput
@@ -95394,6 +99495,13 @@ export namespace Prisma {
     connectOrCreate?: PaymentCreateOrConnectWithoutPatientInput | PaymentCreateOrConnectWithoutPatientInput[]
     createMany?: PaymentCreateManyPatientInputEnvelope
     connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+  }
+
+  export type QueueTokenUncheckedCreateNestedManyWithoutPatientInput = {
+    create?: XOR<QueueTokenCreateWithoutPatientInput, QueueTokenUncheckedCreateWithoutPatientInput> | QueueTokenCreateWithoutPatientInput[] | QueueTokenUncheckedCreateWithoutPatientInput[]
+    connectOrCreate?: QueueTokenCreateOrConnectWithoutPatientInput | QueueTokenCreateOrConnectWithoutPatientInput[]
+    createMany?: QueueTokenCreateManyPatientInputEnvelope
+    connect?: QueueTokenWhereUniqueInput | QueueTokenWhereUniqueInput[]
   }
 
   export type PatientUpdateallergiesInput = {
@@ -95837,6 +99945,20 @@ export namespace Prisma {
     deleteMany?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
   }
 
+  export type QueueTokenUpdateManyWithoutPatientNestedInput = {
+    create?: XOR<QueueTokenCreateWithoutPatientInput, QueueTokenUncheckedCreateWithoutPatientInput> | QueueTokenCreateWithoutPatientInput[] | QueueTokenUncheckedCreateWithoutPatientInput[]
+    connectOrCreate?: QueueTokenCreateOrConnectWithoutPatientInput | QueueTokenCreateOrConnectWithoutPatientInput[]
+    upsert?: QueueTokenUpsertWithWhereUniqueWithoutPatientInput | QueueTokenUpsertWithWhereUniqueWithoutPatientInput[]
+    createMany?: QueueTokenCreateManyPatientInputEnvelope
+    set?: QueueTokenWhereUniqueInput | QueueTokenWhereUniqueInput[]
+    disconnect?: QueueTokenWhereUniqueInput | QueueTokenWhereUniqueInput[]
+    delete?: QueueTokenWhereUniqueInput | QueueTokenWhereUniqueInput[]
+    connect?: QueueTokenWhereUniqueInput | QueueTokenWhereUniqueInput[]
+    update?: QueueTokenUpdateWithWhereUniqueWithoutPatientInput | QueueTokenUpdateWithWhereUniqueWithoutPatientInput[]
+    updateMany?: QueueTokenUpdateManyWithWhereWithoutPatientInput | QueueTokenUpdateManyWithWhereWithoutPatientInput[]
+    deleteMany?: QueueTokenScalarWhereInput | QueueTokenScalarWhereInput[]
+  }
+
   export type UserUncheckedUpdateOneWithoutPatientNestedInput = {
     create?: XOR<UserCreateWithoutPatientInput, UserUncheckedCreateWithoutPatientInput>
     connectOrCreate?: UserCreateOrConnectWithoutPatientInput
@@ -96271,6 +100393,20 @@ export namespace Prisma {
     update?: PaymentUpdateWithWhereUniqueWithoutPatientInput | PaymentUpdateWithWhereUniqueWithoutPatientInput[]
     updateMany?: PaymentUpdateManyWithWhereWithoutPatientInput | PaymentUpdateManyWithWhereWithoutPatientInput[]
     deleteMany?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
+  }
+
+  export type QueueTokenUncheckedUpdateManyWithoutPatientNestedInput = {
+    create?: XOR<QueueTokenCreateWithoutPatientInput, QueueTokenUncheckedCreateWithoutPatientInput> | QueueTokenCreateWithoutPatientInput[] | QueueTokenUncheckedCreateWithoutPatientInput[]
+    connectOrCreate?: QueueTokenCreateOrConnectWithoutPatientInput | QueueTokenCreateOrConnectWithoutPatientInput[]
+    upsert?: QueueTokenUpsertWithWhereUniqueWithoutPatientInput | QueueTokenUpsertWithWhereUniqueWithoutPatientInput[]
+    createMany?: QueueTokenCreateManyPatientInputEnvelope
+    set?: QueueTokenWhereUniqueInput | QueueTokenWhereUniqueInput[]
+    disconnect?: QueueTokenWhereUniqueInput | QueueTokenWhereUniqueInput[]
+    delete?: QueueTokenWhereUniqueInput | QueueTokenWhereUniqueInput[]
+    connect?: QueueTokenWhereUniqueInput | QueueTokenWhereUniqueInput[]
+    update?: QueueTokenUpdateWithWhereUniqueWithoutPatientInput | QueueTokenUpdateWithWhereUniqueWithoutPatientInput[]
+    updateMany?: QueueTokenUpdateManyWithWhereWithoutPatientInput | QueueTokenUpdateManyWithWhereWithoutPatientInput[]
+    deleteMany?: QueueTokenScalarWhereInput | QueueTokenScalarWhereInput[]
   }
 
   export type PatientCreateNestedOneWithoutConditionsInput = {
@@ -97199,6 +101335,20 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutImagingOrdersInput, UserUpdateWithoutImagingOrdersInput>, UserUncheckedUpdateWithoutImagingOrdersInput>
   }
 
+  export type PatientCreateNestedOneWithoutQueueTokensInput = {
+    create?: XOR<PatientCreateWithoutQueueTokensInput, PatientUncheckedCreateWithoutQueueTokensInput>
+    connectOrCreate?: PatientCreateOrConnectWithoutQueueTokensInput
+    connect?: PatientWhereUniqueInput
+  }
+
+  export type PatientUpdateOneRequiredWithoutQueueTokensNestedInput = {
+    create?: XOR<PatientCreateWithoutQueueTokensInput, PatientUncheckedCreateWithoutQueueTokensInput>
+    connectOrCreate?: PatientCreateOrConnectWithoutQueueTokensInput
+    upsert?: PatientUpsertWithoutQueueTokensInput
+    connect?: PatientWhereUniqueInput
+    update?: XOR<XOR<PatientUpdateToOneWithWhereWithoutQueueTokensInput, PatientUpdateWithoutQueueTokensInput>, PatientUncheckedUpdateWithoutQueueTokensInput>
+  }
+
   export type PrescriptionOrderCreateNestedManyWithoutMedicationInput = {
     create?: XOR<PrescriptionOrderCreateWithoutMedicationInput, PrescriptionOrderUncheckedCreateWithoutMedicationInput> | PrescriptionOrderCreateWithoutMedicationInput[] | PrescriptionOrderUncheckedCreateWithoutMedicationInput[]
     connectOrCreate?: PrescriptionOrderCreateOrConnectWithoutMedicationInput | PrescriptionOrderCreateOrConnectWithoutMedicationInput[]
@@ -97339,6 +101489,62 @@ export namespace Prisma {
     upsert?: MedicationUpsertWithoutStockMovementsInput
     connect?: MedicationWhereUniqueInput
     update?: XOR<XOR<MedicationUpdateToOneWithWhereWithoutStockMovementsInput, MedicationUpdateWithoutStockMovementsInput>, MedicationUncheckedUpdateWithoutStockMovementsInput>
+  }
+
+  export type RateListItemCreateNestedManyWithoutRateListInput = {
+    create?: XOR<RateListItemCreateWithoutRateListInput, RateListItemUncheckedCreateWithoutRateListInput> | RateListItemCreateWithoutRateListInput[] | RateListItemUncheckedCreateWithoutRateListInput[]
+    connectOrCreate?: RateListItemCreateOrConnectWithoutRateListInput | RateListItemCreateOrConnectWithoutRateListInput[]
+    createMany?: RateListItemCreateManyRateListInputEnvelope
+    connect?: RateListItemWhereUniqueInput | RateListItemWhereUniqueInput[]
+  }
+
+  export type RateListItemUncheckedCreateNestedManyWithoutRateListInput = {
+    create?: XOR<RateListItemCreateWithoutRateListInput, RateListItemUncheckedCreateWithoutRateListInput> | RateListItemCreateWithoutRateListInput[] | RateListItemUncheckedCreateWithoutRateListInput[]
+    connectOrCreate?: RateListItemCreateOrConnectWithoutRateListInput | RateListItemCreateOrConnectWithoutRateListInput[]
+    createMany?: RateListItemCreateManyRateListInputEnvelope
+    connect?: RateListItemWhereUniqueInput | RateListItemWhereUniqueInput[]
+  }
+
+  export type RateListItemUpdateManyWithoutRateListNestedInput = {
+    create?: XOR<RateListItemCreateWithoutRateListInput, RateListItemUncheckedCreateWithoutRateListInput> | RateListItemCreateWithoutRateListInput[] | RateListItemUncheckedCreateWithoutRateListInput[]
+    connectOrCreate?: RateListItemCreateOrConnectWithoutRateListInput | RateListItemCreateOrConnectWithoutRateListInput[]
+    upsert?: RateListItemUpsertWithWhereUniqueWithoutRateListInput | RateListItemUpsertWithWhereUniqueWithoutRateListInput[]
+    createMany?: RateListItemCreateManyRateListInputEnvelope
+    set?: RateListItemWhereUniqueInput | RateListItemWhereUniqueInput[]
+    disconnect?: RateListItemWhereUniqueInput | RateListItemWhereUniqueInput[]
+    delete?: RateListItemWhereUniqueInput | RateListItemWhereUniqueInput[]
+    connect?: RateListItemWhereUniqueInput | RateListItemWhereUniqueInput[]
+    update?: RateListItemUpdateWithWhereUniqueWithoutRateListInput | RateListItemUpdateWithWhereUniqueWithoutRateListInput[]
+    updateMany?: RateListItemUpdateManyWithWhereWithoutRateListInput | RateListItemUpdateManyWithWhereWithoutRateListInput[]
+    deleteMany?: RateListItemScalarWhereInput | RateListItemScalarWhereInput[]
+  }
+
+  export type RateListItemUncheckedUpdateManyWithoutRateListNestedInput = {
+    create?: XOR<RateListItemCreateWithoutRateListInput, RateListItemUncheckedCreateWithoutRateListInput> | RateListItemCreateWithoutRateListInput[] | RateListItemUncheckedCreateWithoutRateListInput[]
+    connectOrCreate?: RateListItemCreateOrConnectWithoutRateListInput | RateListItemCreateOrConnectWithoutRateListInput[]
+    upsert?: RateListItemUpsertWithWhereUniqueWithoutRateListInput | RateListItemUpsertWithWhereUniqueWithoutRateListInput[]
+    createMany?: RateListItemCreateManyRateListInputEnvelope
+    set?: RateListItemWhereUniqueInput | RateListItemWhereUniqueInput[]
+    disconnect?: RateListItemWhereUniqueInput | RateListItemWhereUniqueInput[]
+    delete?: RateListItemWhereUniqueInput | RateListItemWhereUniqueInput[]
+    connect?: RateListItemWhereUniqueInput | RateListItemWhereUniqueInput[]
+    update?: RateListItemUpdateWithWhereUniqueWithoutRateListInput | RateListItemUpdateWithWhereUniqueWithoutRateListInput[]
+    updateMany?: RateListItemUpdateManyWithWhereWithoutRateListInput | RateListItemUpdateManyWithWhereWithoutRateListInput[]
+    deleteMany?: RateListItemScalarWhereInput | RateListItemScalarWhereInput[]
+  }
+
+  export type RateListCreateNestedOneWithoutItemsInput = {
+    create?: XOR<RateListCreateWithoutItemsInput, RateListUncheckedCreateWithoutItemsInput>
+    connectOrCreate?: RateListCreateOrConnectWithoutItemsInput
+    connect?: RateListWhereUniqueInput
+  }
+
+  export type RateListUpdateOneRequiredWithoutItemsNestedInput = {
+    create?: XOR<RateListCreateWithoutItemsInput, RateListUncheckedCreateWithoutItemsInput>
+    connectOrCreate?: RateListCreateOrConnectWithoutItemsInput
+    upsert?: RateListUpsertWithoutItemsInput
+    connect?: RateListWhereUniqueInput
+    update?: XOR<XOR<RateListUpdateToOneWithWhereWithoutItemsInput, RateListUpdateWithoutItemsInput>, RateListUncheckedUpdateWithoutItemsInput>
   }
 
   export type PaymentCreateNestedManyWithoutInvoiceInput = {
@@ -98723,6 +102929,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     conditions?: ConditionCreateNestedManyWithoutPatientInput
@@ -98756,6 +102964,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutUserInput = {
@@ -98787,6 +102996,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     conditions?: ConditionUncheckedCreateNestedManyWithoutPatientInput
@@ -98820,6 +103031,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutUserInput = {
@@ -99496,6 +103708,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     conditions?: ConditionUpdateManyWithoutPatientNestedInput
@@ -99529,6 +103743,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutUserInput = {
@@ -99560,6 +103775,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     conditions?: ConditionUncheckedUpdateManyWithoutPatientNestedInput
@@ -99593,6 +103810,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type AppointmentUpsertWithWhereUniqueWithoutDoctorInput = {
@@ -101591,6 +105809,46 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type QueueTokenCreateWithoutPatientInput = {
+    id?: string
+    tenantId: string
+    visitId?: string | null
+    invoiceId?: string | null
+    tokenNumber: string
+    series: string
+    sequence: number
+    status: string
+    station?: string | null
+    generatedAt?: Date | string
+    calledAt?: Date | string | null
+    completedAt?: Date | string | null
+  }
+
+  export type QueueTokenUncheckedCreateWithoutPatientInput = {
+    id?: string
+    tenantId: string
+    visitId?: string | null
+    invoiceId?: string | null
+    tokenNumber: string
+    series: string
+    sequence: number
+    status: string
+    station?: string | null
+    generatedAt?: Date | string
+    calledAt?: Date | string | null
+    completedAt?: Date | string | null
+  }
+
+  export type QueueTokenCreateOrConnectWithoutPatientInput = {
+    where: QueueTokenWhereUniqueInput
+    create: XOR<QueueTokenCreateWithoutPatientInput, QueueTokenUncheckedCreateWithoutPatientInput>
+  }
+
+  export type QueueTokenCreateManyPatientInputEnvelope = {
+    data: QueueTokenCreateManyPatientInput | QueueTokenCreateManyPatientInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserUpsertWithoutPatientInput = {
     update: XOR<UserUpdateWithoutPatientInput, UserUncheckedUpdateWithoutPatientInput>
     create: XOR<UserCreateWithoutPatientInput, UserUncheckedCreateWithoutPatientInput>
@@ -102561,6 +106819,41 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Payment"> | Date | string
   }
 
+  export type QueueTokenUpsertWithWhereUniqueWithoutPatientInput = {
+    where: QueueTokenWhereUniqueInput
+    update: XOR<QueueTokenUpdateWithoutPatientInput, QueueTokenUncheckedUpdateWithoutPatientInput>
+    create: XOR<QueueTokenCreateWithoutPatientInput, QueueTokenUncheckedCreateWithoutPatientInput>
+  }
+
+  export type QueueTokenUpdateWithWhereUniqueWithoutPatientInput = {
+    where: QueueTokenWhereUniqueInput
+    data: XOR<QueueTokenUpdateWithoutPatientInput, QueueTokenUncheckedUpdateWithoutPatientInput>
+  }
+
+  export type QueueTokenUpdateManyWithWhereWithoutPatientInput = {
+    where: QueueTokenScalarWhereInput
+    data: XOR<QueueTokenUpdateManyMutationInput, QueueTokenUncheckedUpdateManyWithoutPatientInput>
+  }
+
+  export type QueueTokenScalarWhereInput = {
+    AND?: QueueTokenScalarWhereInput | QueueTokenScalarWhereInput[]
+    OR?: QueueTokenScalarWhereInput[]
+    NOT?: QueueTokenScalarWhereInput | QueueTokenScalarWhereInput[]
+    id?: StringFilter<"QueueToken"> | string
+    tenantId?: StringFilter<"QueueToken"> | string
+    patientId?: StringFilter<"QueueToken"> | string
+    visitId?: StringNullableFilter<"QueueToken"> | string | null
+    invoiceId?: StringNullableFilter<"QueueToken"> | string | null
+    tokenNumber?: StringFilter<"QueueToken"> | string
+    series?: StringFilter<"QueueToken"> | string
+    sequence?: IntFilter<"QueueToken"> | number
+    status?: StringFilter<"QueueToken"> | string
+    station?: StringNullableFilter<"QueueToken"> | string | null
+    generatedAt?: DateTimeFilter<"QueueToken"> | Date | string
+    calledAt?: DateTimeNullableFilter<"QueueToken"> | Date | string | null
+    completedAt?: DateTimeNullableFilter<"QueueToken"> | Date | string | null
+  }
+
   export type PatientCreateWithoutConditionsInput = {
     id?: string
     tenantId: string
@@ -102590,6 +106883,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -102623,6 +106918,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutConditionsInput = {
@@ -102654,6 +106950,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -102687,6 +106985,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutConditionsInput = {
@@ -102734,6 +107033,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -102767,6 +107068,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutConditionsInput = {
@@ -102798,6 +107100,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -102831,6 +107135,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientCreateWithoutInsurancePoliciesInput = {
@@ -102862,6 +107167,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -102895,6 +107202,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutInsurancePoliciesInput = {
@@ -102926,6 +107234,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -102959,6 +107269,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutInsurancePoliciesInput = {
@@ -103006,6 +107317,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -103039,6 +107352,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutInsurancePoliciesInput = {
@@ -103070,6 +107384,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -103103,6 +107419,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientCreateWithoutLifestyleHistoryInput = {
@@ -103134,6 +107451,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -103167,6 +107486,7 @@ export namespace Prisma {
     vitalSigns?: VitalSignCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutLifestyleHistoryInput = {
@@ -103198,6 +107518,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -103231,6 +107553,7 @@ export namespace Prisma {
     vitalSigns?: VitalSignUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutLifestyleHistoryInput = {
@@ -103278,6 +107601,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -103311,6 +107636,7 @@ export namespace Prisma {
     vitalSigns?: VitalSignUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutLifestyleHistoryInput = {
@@ -103342,6 +107668,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -103375,6 +107703,7 @@ export namespace Prisma {
     vitalSigns?: VitalSignUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientCreateWithoutConsentsInput = {
@@ -103406,6 +107735,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -103439,6 +107770,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutConsentsInput = {
@@ -103470,6 +107802,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -103503,6 +107837,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutConsentsInput = {
@@ -103550,6 +107885,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -103583,6 +107920,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutConsentsInput = {
@@ -103614,6 +107952,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -103647,6 +107987,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientCreateWithoutDocumentsInput = {
@@ -103678,6 +108019,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -103711,6 +108054,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutDocumentsInput = {
@@ -103742,6 +108086,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -103775,6 +108121,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutDocumentsInput = {
@@ -103822,6 +108169,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -103855,6 +108204,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutDocumentsInput = {
@@ -103886,6 +108236,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -103919,6 +108271,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type BedCreateWithoutWardInput = {
@@ -104161,6 +108514,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -104194,6 +108549,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutAdmissionsInput = {
@@ -104225,6 +108581,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -104258,6 +108616,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutAdmissionsInput = {
@@ -104361,6 +108720,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -104394,6 +108755,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutAdmissionsInput = {
@@ -104425,6 +108787,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -104458,6 +108822,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type BedAssignmentUpsertWithWhereUniqueWithoutAdmissionInput = {
@@ -104802,6 +109167,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -104835,6 +109202,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutOutpatientVisitsInput = {
@@ -104866,6 +109234,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -104899,6 +109269,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutOutpatientVisitsInput = {
@@ -104946,6 +109317,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -104979,6 +109352,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutOutpatientVisitsInput = {
@@ -105010,6 +109384,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -105043,6 +109419,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientCreateWithoutAppointmentsInput = {
@@ -105074,6 +109451,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -105107,6 +109486,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutAppointmentsInput = {
@@ -105138,6 +109518,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -105171,6 +109553,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutAppointmentsInput = {
@@ -105310,6 +109693,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -105343,6 +109728,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutAppointmentsInput = {
@@ -105374,6 +109760,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -105407,6 +109795,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type UserUpsertWithoutAppointmentsInput = {
@@ -105646,6 +110035,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -105679,6 +110070,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutMedicalRecordsInput = {
@@ -105710,6 +110102,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -105743,6 +110137,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutMedicalRecordsInput = {
@@ -105851,6 +110246,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -105884,6 +110281,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutMedicalRecordsInput = {
@@ -105915,6 +110313,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -105948,6 +110348,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type UserUpsertWithoutMedicalRecordsInput = {
@@ -106046,6 +110447,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -106079,6 +110482,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutTreatmentPlansInput = {
@@ -106110,6 +110514,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -106143,6 +110549,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutTreatmentPlansInput = {
@@ -106251,6 +110658,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -106284,6 +110693,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutTreatmentPlansInput = {
@@ -106315,6 +110725,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -106348,6 +110760,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type UserUpsertWithoutTreatmentPlansInput = {
@@ -106792,6 +111205,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -106825,6 +111240,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutLabOrdersInput = {
@@ -106856,6 +111272,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -106889,6 +111307,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutLabOrdersInput = {
@@ -107087,6 +111506,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -107120,6 +111541,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutLabOrdersInput = {
@@ -107151,6 +111573,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -107184,6 +111608,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type UserUpsertWithoutLabOrdersInput = {
@@ -107383,6 +111808,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -107416,6 +111843,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutLabResultsInput = {
@@ -107447,6 +111875,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -107480,6 +111910,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutLabResultsInput = {
@@ -107612,6 +112043,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -107645,6 +112078,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutLabResultsInput = {
@@ -107676,6 +112110,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -107709,6 +112145,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type LabResultItemUpsertWithWhereUniqueWithoutLabResultInput = {
@@ -107966,6 +112403,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -107999,6 +112438,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutImagingOrdersInput = {
@@ -108030,6 +112470,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -108063,6 +112505,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutImagingOrdersInput = {
@@ -108171,6 +112614,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -108204,6 +112649,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutImagingOrdersInput = {
@@ -108235,6 +112681,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -108268,6 +112716,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type UserUpsertWithoutImagingOrdersInput = {
@@ -108335,6 +112784,290 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
+  }
+
+  export type PatientCreateWithoutQueueTokensInput = {
+    id?: string
+    tenantId: string
+    mrn: string
+    firstName: string
+    lastName: string
+    dateOfBirth: Date | string
+    gender: string
+    email: string
+    phone: string
+    address: string
+    city?: string | null
+    state?: string | null
+    country?: string | null
+    zipCode?: string | null
+    emergencyContactName: string
+    emergencyContactRelationship: string
+    emergencyContactPhone: string
+    insuranceProvider?: string | null
+    insurancePolicyNumber?: string | null
+    insuranceGroupNumber?: string | null
+    bloodType?: string | null
+    allergies?: PatientCreateallergiesInput | string[]
+    familyHistory?: NullableJsonNullValueInput | InputJsonValue
+    primaryLanguage?: string | null
+    photoUrl?: string | null
+    advanceDirectives?: string | null
+    preferredCommunicationMethod?: string | null
+    communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user?: UserCreateNestedOneWithoutPatientInput
+    conditions?: ConditionCreateNestedManyWithoutPatientInput
+    insurancePolicies?: InsurancePolicyCreateNestedManyWithoutPatientInput
+    consents?: ConsentCreateNestedManyWithoutPatientInput
+    documents?: PatientDocumentCreateNestedManyWithoutPatientInput
+    appointments?: AppointmentCreateNestedManyWithoutPatientInput
+    medicalRecords?: MedicalRecordCreateNestedManyWithoutPatientInput
+    admissions?: AdmissionCreateNestedManyWithoutPatientInput
+    outpatientVisits?: OutpatientVisitCreateNestedManyWithoutPatientInput
+    labOrders?: LabOrderCreateNestedManyWithoutPatientInput
+    labResults?: LabResultCreateNestedManyWithoutPatientInput
+    imagingOrders?: ImagingOrderCreateNestedManyWithoutPatientInput
+    prescriptionOrders?: PrescriptionOrderCreateNestedManyWithoutPatientInput
+    invoices?: InvoiceCreateNestedManyWithoutPatientInput
+    treatmentPlans?: TreatmentPlanCreateNestedManyWithoutPatientInput
+    triageAssessments?: TriageAssessmentCreateNestedManyWithoutPatientInput
+    referrals?: ReferralCreateNestedManyWithoutPatientInput
+    messages?: MessageCreateNestedManyWithoutPatientInput
+    surveyResponses?: SurveyResponseCreateNestedManyWithoutPatientInput
+    surgeries?: SurgeryCreateNestedManyWithoutPatientInput
+    lifestyle?: PatientLifestyleCreateNestedOneWithoutPatientInput
+    socialDeterminants?: SocialDeterminantCreateNestedOneWithoutPatientInput
+    mentalHealthAssessments?: MentalHealthAssessmentCreateNestedManyWithoutPatientInput
+    aiInsights?: AIInsightCreateNestedManyWithoutPatientInput
+    careGaps?: CareGapCreateNestedManyWithoutPatientInput
+    journeyStages?: PatientJourneyCreateNestedManyWithoutPatientInput
+    symptomLogs?: SymptomLogCreateNestedManyWithoutPatientInput
+    reminders?: ReminderCreateNestedManyWithoutPatientInput
+    vitalSigns?: VitalSignCreateNestedManyWithoutPatientInput
+    lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
+    clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
+    payments?: PaymentCreateNestedManyWithoutPatientInput
+  }
+
+  export type PatientUncheckedCreateWithoutQueueTokensInput = {
+    id?: string
+    tenantId: string
+    mrn: string
+    firstName: string
+    lastName: string
+    dateOfBirth: Date | string
+    gender: string
+    email: string
+    phone: string
+    address: string
+    city?: string | null
+    state?: string | null
+    country?: string | null
+    zipCode?: string | null
+    emergencyContactName: string
+    emergencyContactRelationship: string
+    emergencyContactPhone: string
+    insuranceProvider?: string | null
+    insurancePolicyNumber?: string | null
+    insuranceGroupNumber?: string | null
+    bloodType?: string | null
+    allergies?: PatientCreateallergiesInput | string[]
+    familyHistory?: NullableJsonNullValueInput | InputJsonValue
+    primaryLanguage?: string | null
+    photoUrl?: string | null
+    advanceDirectives?: string | null
+    preferredCommunicationMethod?: string | null
+    communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user?: UserUncheckedCreateNestedOneWithoutPatientInput
+    conditions?: ConditionUncheckedCreateNestedManyWithoutPatientInput
+    insurancePolicies?: InsurancePolicyUncheckedCreateNestedManyWithoutPatientInput
+    consents?: ConsentUncheckedCreateNestedManyWithoutPatientInput
+    documents?: PatientDocumentUncheckedCreateNestedManyWithoutPatientInput
+    appointments?: AppointmentUncheckedCreateNestedManyWithoutPatientInput
+    medicalRecords?: MedicalRecordUncheckedCreateNestedManyWithoutPatientInput
+    admissions?: AdmissionUncheckedCreateNestedManyWithoutPatientInput
+    outpatientVisits?: OutpatientVisitUncheckedCreateNestedManyWithoutPatientInput
+    labOrders?: LabOrderUncheckedCreateNestedManyWithoutPatientInput
+    labResults?: LabResultUncheckedCreateNestedManyWithoutPatientInput
+    imagingOrders?: ImagingOrderUncheckedCreateNestedManyWithoutPatientInput
+    prescriptionOrders?: PrescriptionOrderUncheckedCreateNestedManyWithoutPatientInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutPatientInput
+    treatmentPlans?: TreatmentPlanUncheckedCreateNestedManyWithoutPatientInput
+    triageAssessments?: TriageAssessmentUncheckedCreateNestedManyWithoutPatientInput
+    referrals?: ReferralUncheckedCreateNestedManyWithoutPatientInput
+    messages?: MessageUncheckedCreateNestedManyWithoutPatientInput
+    surveyResponses?: SurveyResponseUncheckedCreateNestedManyWithoutPatientInput
+    surgeries?: SurgeryUncheckedCreateNestedManyWithoutPatientInput
+    lifestyle?: PatientLifestyleUncheckedCreateNestedOneWithoutPatientInput
+    socialDeterminants?: SocialDeterminantUncheckedCreateNestedOneWithoutPatientInput
+    mentalHealthAssessments?: MentalHealthAssessmentUncheckedCreateNestedManyWithoutPatientInput
+    aiInsights?: AIInsightUncheckedCreateNestedManyWithoutPatientInput
+    careGaps?: CareGapUncheckedCreateNestedManyWithoutPatientInput
+    journeyStages?: PatientJourneyUncheckedCreateNestedManyWithoutPatientInput
+    symptomLogs?: SymptomLogUncheckedCreateNestedManyWithoutPatientInput
+    reminders?: ReminderUncheckedCreateNestedManyWithoutPatientInput
+    vitalSigns?: VitalSignUncheckedCreateNestedManyWithoutPatientInput
+    lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
+    clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
+    payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+  }
+
+  export type PatientCreateOrConnectWithoutQueueTokensInput = {
+    where: PatientWhereUniqueInput
+    create: XOR<PatientCreateWithoutQueueTokensInput, PatientUncheckedCreateWithoutQueueTokensInput>
+  }
+
+  export type PatientUpsertWithoutQueueTokensInput = {
+    update: XOR<PatientUpdateWithoutQueueTokensInput, PatientUncheckedUpdateWithoutQueueTokensInput>
+    create: XOR<PatientCreateWithoutQueueTokensInput, PatientUncheckedCreateWithoutQueueTokensInput>
+    where?: PatientWhereInput
+  }
+
+  export type PatientUpdateToOneWithWhereWithoutQueueTokensInput = {
+    where?: PatientWhereInput
+    data: XOR<PatientUpdateWithoutQueueTokensInput, PatientUncheckedUpdateWithoutQueueTokensInput>
+  }
+
+  export type PatientUpdateWithoutQueueTokensInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    mrn?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    dateOfBirth?: DateTimeFieldUpdateOperationsInput | Date | string
+    gender?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    zipCode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContactName?: StringFieldUpdateOperationsInput | string
+    emergencyContactRelationship?: StringFieldUpdateOperationsInput | string
+    emergencyContactPhone?: StringFieldUpdateOperationsInput | string
+    insuranceProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    insurancePolicyNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    insuranceGroupNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    bloodType?: NullableStringFieldUpdateOperationsInput | string | null
+    allergies?: PatientUpdateallergiesInput | string[]
+    familyHistory?: NullableJsonNullValueInput | InputJsonValue
+    primaryLanguage?: NullableStringFieldUpdateOperationsInput | string | null
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
+    preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneWithoutPatientNestedInput
+    conditions?: ConditionUpdateManyWithoutPatientNestedInput
+    insurancePolicies?: InsurancePolicyUpdateManyWithoutPatientNestedInput
+    consents?: ConsentUpdateManyWithoutPatientNestedInput
+    documents?: PatientDocumentUpdateManyWithoutPatientNestedInput
+    appointments?: AppointmentUpdateManyWithoutPatientNestedInput
+    medicalRecords?: MedicalRecordUpdateManyWithoutPatientNestedInput
+    admissions?: AdmissionUpdateManyWithoutPatientNestedInput
+    outpatientVisits?: OutpatientVisitUpdateManyWithoutPatientNestedInput
+    labOrders?: LabOrderUpdateManyWithoutPatientNestedInput
+    labResults?: LabResultUpdateManyWithoutPatientNestedInput
+    imagingOrders?: ImagingOrderUpdateManyWithoutPatientNestedInput
+    prescriptionOrders?: PrescriptionOrderUpdateManyWithoutPatientNestedInput
+    invoices?: InvoiceUpdateManyWithoutPatientNestedInput
+    treatmentPlans?: TreatmentPlanUpdateManyWithoutPatientNestedInput
+    triageAssessments?: TriageAssessmentUpdateManyWithoutPatientNestedInput
+    referrals?: ReferralUpdateManyWithoutPatientNestedInput
+    messages?: MessageUpdateManyWithoutPatientNestedInput
+    surveyResponses?: SurveyResponseUpdateManyWithoutPatientNestedInput
+    surgeries?: SurgeryUpdateManyWithoutPatientNestedInput
+    lifestyle?: PatientLifestyleUpdateOneWithoutPatientNestedInput
+    socialDeterminants?: SocialDeterminantUpdateOneWithoutPatientNestedInput
+    mentalHealthAssessments?: MentalHealthAssessmentUpdateManyWithoutPatientNestedInput
+    aiInsights?: AIInsightUpdateManyWithoutPatientNestedInput
+    careGaps?: CareGapUpdateManyWithoutPatientNestedInput
+    journeyStages?: PatientJourneyUpdateManyWithoutPatientNestedInput
+    symptomLogs?: SymptomLogUpdateManyWithoutPatientNestedInput
+    reminders?: ReminderUpdateManyWithoutPatientNestedInput
+    vitalSigns?: VitalSignUpdateManyWithoutPatientNestedInput
+    lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
+    clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
+    payments?: PaymentUpdateManyWithoutPatientNestedInput
+  }
+
+  export type PatientUncheckedUpdateWithoutQueueTokensInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    mrn?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    dateOfBirth?: DateTimeFieldUpdateOperationsInput | Date | string
+    gender?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    zipCode?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyContactName?: StringFieldUpdateOperationsInput | string
+    emergencyContactRelationship?: StringFieldUpdateOperationsInput | string
+    emergencyContactPhone?: StringFieldUpdateOperationsInput | string
+    insuranceProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    insurancePolicyNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    insuranceGroupNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    bloodType?: NullableStringFieldUpdateOperationsInput | string | null
+    allergies?: PatientUpdateallergiesInput | string[]
+    familyHistory?: NullableJsonNullValueInput | InputJsonValue
+    primaryLanguage?: NullableStringFieldUpdateOperationsInput | string | null
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
+    preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUncheckedUpdateOneWithoutPatientNestedInput
+    conditions?: ConditionUncheckedUpdateManyWithoutPatientNestedInput
+    insurancePolicies?: InsurancePolicyUncheckedUpdateManyWithoutPatientNestedInput
+    consents?: ConsentUncheckedUpdateManyWithoutPatientNestedInput
+    documents?: PatientDocumentUncheckedUpdateManyWithoutPatientNestedInput
+    appointments?: AppointmentUncheckedUpdateManyWithoutPatientNestedInput
+    medicalRecords?: MedicalRecordUncheckedUpdateManyWithoutPatientNestedInput
+    admissions?: AdmissionUncheckedUpdateManyWithoutPatientNestedInput
+    outpatientVisits?: OutpatientVisitUncheckedUpdateManyWithoutPatientNestedInput
+    labOrders?: LabOrderUncheckedUpdateManyWithoutPatientNestedInput
+    labResults?: LabResultUncheckedUpdateManyWithoutPatientNestedInput
+    imagingOrders?: ImagingOrderUncheckedUpdateManyWithoutPatientNestedInput
+    prescriptionOrders?: PrescriptionOrderUncheckedUpdateManyWithoutPatientNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutPatientNestedInput
+    treatmentPlans?: TreatmentPlanUncheckedUpdateManyWithoutPatientNestedInput
+    triageAssessments?: TriageAssessmentUncheckedUpdateManyWithoutPatientNestedInput
+    referrals?: ReferralUncheckedUpdateManyWithoutPatientNestedInput
+    messages?: MessageUncheckedUpdateManyWithoutPatientNestedInput
+    surveyResponses?: SurveyResponseUncheckedUpdateManyWithoutPatientNestedInput
+    surgeries?: SurgeryUncheckedUpdateManyWithoutPatientNestedInput
+    lifestyle?: PatientLifestyleUncheckedUpdateOneWithoutPatientNestedInput
+    socialDeterminants?: SocialDeterminantUncheckedUpdateOneWithoutPatientNestedInput
+    mentalHealthAssessments?: MentalHealthAssessmentUncheckedUpdateManyWithoutPatientNestedInput
+    aiInsights?: AIInsightUncheckedUpdateManyWithoutPatientNestedInput
+    careGaps?: CareGapUncheckedUpdateManyWithoutPatientNestedInput
+    journeyStages?: PatientJourneyUncheckedUpdateManyWithoutPatientNestedInput
+    symptomLogs?: SymptomLogUncheckedUpdateManyWithoutPatientNestedInput
+    reminders?: ReminderUncheckedUpdateManyWithoutPatientNestedInput
+    vitalSigns?: VitalSignUncheckedUpdateManyWithoutPatientNestedInput
+    lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
+    clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
+    payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type PrescriptionOrderCreateWithoutMedicationInput = {
@@ -108497,6 +113230,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -108530,6 +113265,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutPrescriptionOrdersInput = {
@@ -108561,6 +113297,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -108594,6 +113332,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutPrescriptionOrdersInput = {
@@ -108743,6 +113482,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -108776,6 +113517,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutPrescriptionOrdersInput = {
@@ -108807,6 +113549,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -108840,6 +113584,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type UserUpsertWithoutPrescriptionOrdersInput = {
@@ -109044,6 +113789,120 @@ export namespace Prisma {
     prescriptionOrders?: PrescriptionOrderUncheckedUpdateManyWithoutMedicationNestedInput
   }
 
+  export type RateListItemCreateWithoutRateListInput = {
+    id?: string
+    itemId: string
+    itemType: string
+    price: number
+    discount?: number | null
+  }
+
+  export type RateListItemUncheckedCreateWithoutRateListInput = {
+    id?: string
+    itemId: string
+    itemType: string
+    price: number
+    discount?: number | null
+  }
+
+  export type RateListItemCreateOrConnectWithoutRateListInput = {
+    where: RateListItemWhereUniqueInput
+    create: XOR<RateListItemCreateWithoutRateListInput, RateListItemUncheckedCreateWithoutRateListInput>
+  }
+
+  export type RateListItemCreateManyRateListInputEnvelope = {
+    data: RateListItemCreateManyRateListInput | RateListItemCreateManyRateListInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type RateListItemUpsertWithWhereUniqueWithoutRateListInput = {
+    where: RateListItemWhereUniqueInput
+    update: XOR<RateListItemUpdateWithoutRateListInput, RateListItemUncheckedUpdateWithoutRateListInput>
+    create: XOR<RateListItemCreateWithoutRateListInput, RateListItemUncheckedCreateWithoutRateListInput>
+  }
+
+  export type RateListItemUpdateWithWhereUniqueWithoutRateListInput = {
+    where: RateListItemWhereUniqueInput
+    data: XOR<RateListItemUpdateWithoutRateListInput, RateListItemUncheckedUpdateWithoutRateListInput>
+  }
+
+  export type RateListItemUpdateManyWithWhereWithoutRateListInput = {
+    where: RateListItemScalarWhereInput
+    data: XOR<RateListItemUpdateManyMutationInput, RateListItemUncheckedUpdateManyWithoutRateListInput>
+  }
+
+  export type RateListItemScalarWhereInput = {
+    AND?: RateListItemScalarWhereInput | RateListItemScalarWhereInput[]
+    OR?: RateListItemScalarWhereInput[]
+    NOT?: RateListItemScalarWhereInput | RateListItemScalarWhereInput[]
+    id?: StringFilter<"RateListItem"> | string
+    rateListId?: StringFilter<"RateListItem"> | string
+    itemId?: StringFilter<"RateListItem"> | string
+    itemType?: StringFilter<"RateListItem"> | string
+    price?: FloatFilter<"RateListItem"> | number
+    discount?: FloatNullableFilter<"RateListItem"> | number | null
+  }
+
+  export type RateListCreateWithoutItemsInput = {
+    id?: string
+    tenantId: string
+    name: string
+    type: string
+    isDefault?: boolean
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RateListUncheckedCreateWithoutItemsInput = {
+    id?: string
+    tenantId: string
+    name: string
+    type: string
+    isDefault?: boolean
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type RateListCreateOrConnectWithoutItemsInput = {
+    where: RateListWhereUniqueInput
+    create: XOR<RateListCreateWithoutItemsInput, RateListUncheckedCreateWithoutItemsInput>
+  }
+
+  export type RateListUpsertWithoutItemsInput = {
+    update: XOR<RateListUpdateWithoutItemsInput, RateListUncheckedUpdateWithoutItemsInput>
+    create: XOR<RateListCreateWithoutItemsInput, RateListUncheckedCreateWithoutItemsInput>
+    where?: RateListWhereInput
+  }
+
+  export type RateListUpdateToOneWithWhereWithoutItemsInput = {
+    where?: RateListWhereInput
+    data: XOR<RateListUpdateWithoutItemsInput, RateListUncheckedUpdateWithoutItemsInput>
+  }
+
+  export type RateListUpdateWithoutItemsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    isDefault?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RateListUncheckedUpdateWithoutItemsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    isDefault?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type PaymentCreateWithoutInvoiceInput = {
     id?: string
     tenantId: string
@@ -109113,6 +113972,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -109146,6 +114007,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutInvoicesInput = {
@@ -109177,6 +114039,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -109210,6 +114074,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutInvoicesInput = {
@@ -109273,6 +114138,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -109306,6 +114173,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutInvoicesInput = {
@@ -109337,6 +114205,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -109370,6 +114240,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientCreateWithoutPaymentsInput = {
@@ -109401,6 +114272,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -109434,6 +114307,7 @@ export namespace Prisma {
     vitalSigns?: VitalSignCreateNestedManyWithoutPatientInput
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutPaymentsInput = {
@@ -109465,6 +114339,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -109498,6 +114374,7 @@ export namespace Prisma {
     vitalSigns?: VitalSignUncheckedCreateNestedManyWithoutPatientInput
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutPaymentsInput = {
@@ -109584,6 +114461,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -109617,6 +114496,7 @@ export namespace Prisma {
     vitalSigns?: VitalSignUpdateManyWithoutPatientNestedInput
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutPaymentsInput = {
@@ -109648,6 +114528,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -109681,6 +114563,7 @@ export namespace Prisma {
     vitalSigns?: VitalSignUncheckedUpdateManyWithoutPatientNestedInput
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type InvoiceUpsertWithoutPaymentsInput = {
@@ -110996,6 +115879,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -111029,6 +115914,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutTriageAssessmentsInput = {
@@ -111060,6 +115946,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -111093,6 +115981,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutTriageAssessmentsInput = {
@@ -111140,6 +116029,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -111173,6 +116064,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutTriageAssessmentsInput = {
@@ -111204,6 +116096,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -111237,6 +116131,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientCreateWithoutReferralsInput = {
@@ -111268,6 +116163,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -111301,6 +116198,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutReferralsInput = {
@@ -111332,6 +116230,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -111365,6 +116265,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutReferralsInput = {
@@ -111567,6 +116468,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -111600,6 +116503,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutReferralsInput = {
@@ -111631,6 +116535,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -111664,6 +116570,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type UserUpsertWithoutReferralsInput = {
@@ -111868,6 +116775,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -111901,6 +116810,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutMessagesInput = {
@@ -111932,6 +116842,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -111965,6 +116877,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutMessagesInput = {
@@ -112012,6 +116925,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -112045,6 +116960,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutMessagesInput = {
@@ -112076,6 +116992,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -112109,6 +117027,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type SurveyQuestionCreateWithoutSurveyInput = {
@@ -112392,6 +117311,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -112425,6 +117346,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutSurveyResponsesInput = {
@@ -112456,6 +117378,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -112489,6 +117413,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutSurveyResponsesInput = {
@@ -112597,6 +117522,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -112630,6 +117557,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutSurveyResponsesInput = {
@@ -112661,6 +117589,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -112694,6 +117624,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type SurveyAnswerUpsertWithWhereUniqueWithoutResponseInput = {
@@ -112841,6 +117772,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -112874,6 +117807,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutSurgeriesInput = {
@@ -112905,6 +117839,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -112938,6 +117874,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutSurgeriesInput = {
@@ -113101,6 +118038,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -113134,6 +118073,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutSurgeriesInput = {
@@ -113165,6 +118105,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -113198,6 +118140,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type UserUpsertWithoutSurgeriesInput = {
@@ -113657,6 +118600,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -113690,6 +118635,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutLifestyleInput = {
@@ -113721,6 +118667,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -113754,6 +118702,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutLifestyleInput = {
@@ -113801,6 +118750,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -113834,6 +118785,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutLifestyleInput = {
@@ -113865,6 +118817,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -113898,6 +118852,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientCreateWithoutSocialDeterminantsInput = {
@@ -113929,6 +118884,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -113962,6 +118919,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutSocialDeterminantsInput = {
@@ -113993,6 +118951,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -114026,6 +118986,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutSocialDeterminantsInput = {
@@ -114073,6 +119034,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -114106,6 +119069,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutSocialDeterminantsInput = {
@@ -114137,6 +119101,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -114170,6 +119136,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientCreateWithoutMentalHealthAssessmentsInput = {
@@ -114201,6 +119168,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -114234,6 +119203,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutMentalHealthAssessmentsInput = {
@@ -114265,6 +119235,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -114298,6 +119270,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutMentalHealthAssessmentsInput = {
@@ -114345,6 +119318,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -114378,6 +119353,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutMentalHealthAssessmentsInput = {
@@ -114409,6 +119385,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -114442,6 +119420,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientCreateWithoutAiInsightsInput = {
@@ -114473,6 +119452,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -114506,6 +119487,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutAiInsightsInput = {
@@ -114537,6 +119519,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -114570,6 +119554,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutAiInsightsInput = {
@@ -114617,6 +119602,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -114650,6 +119637,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutAiInsightsInput = {
@@ -114681,6 +119669,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -114714,6 +119704,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientCreateWithoutCareGapsInput = {
@@ -114745,6 +119736,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -114778,6 +119771,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutCareGapsInput = {
@@ -114809,6 +119803,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -114842,6 +119838,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutCareGapsInput = {
@@ -114889,6 +119886,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -114922,6 +119921,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutCareGapsInput = {
@@ -114953,6 +119953,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -114986,6 +119988,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientCreateWithoutJourneyStagesInput = {
@@ -115017,6 +120020,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -115050,6 +120055,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutJourneyStagesInput = {
@@ -115081,6 +120087,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -115114,6 +120122,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutJourneyStagesInput = {
@@ -115161,6 +120170,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -115194,6 +120205,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutJourneyStagesInput = {
@@ -115225,6 +120237,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -115258,6 +120272,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientCreateWithoutSymptomLogsInput = {
@@ -115289,6 +120304,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -115322,6 +120339,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutSymptomLogsInput = {
@@ -115353,6 +120371,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -115386,6 +120406,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutSymptomLogsInput = {
@@ -115433,6 +120454,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -115466,6 +120489,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutSymptomLogsInput = {
@@ -115497,6 +120521,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -115530,6 +120556,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientCreateWithoutRemindersInput = {
@@ -115561,6 +120588,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -115594,6 +120623,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutRemindersInput = {
@@ -115625,6 +120655,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -115658,6 +120690,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutRemindersInput = {
@@ -115705,6 +120738,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -115738,6 +120773,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutRemindersInput = {
@@ -115769,6 +120805,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -115802,6 +120840,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientCreateWithoutVitalSignsInput = {
@@ -115833,6 +120872,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -115866,6 +120907,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutVitalSignsInput = {
@@ -115897,6 +120939,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -115930,6 +120974,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutVitalSignsInput = {
@@ -115977,6 +121022,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -116010,6 +121057,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutVitalSignsInput = {
@@ -116041,6 +121089,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -116074,6 +121124,7 @@ export namespace Prisma {
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientCreateWithoutClinicalDecisionsInput = {
@@ -116105,6 +121156,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserCreateNestedOneWithoutPatientInput
@@ -116138,6 +121191,7 @@ export namespace Prisma {
     vitalSigns?: VitalSignCreateNestedManyWithoutPatientInput
     lifestyleHistory?: LifestyleHistoryCreateNestedManyWithoutPatientInput
     payments?: PaymentCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutClinicalDecisionsInput = {
@@ -116169,6 +121223,8 @@ export namespace Prisma {
     advanceDirectives?: string | null
     preferredCommunicationMethod?: string | null
     communicationChannel?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     user?: UserUncheckedCreateNestedOneWithoutPatientInput
@@ -116202,6 +121258,7 @@ export namespace Prisma {
     vitalSigns?: VitalSignUncheckedCreateNestedManyWithoutPatientInput
     lifestyleHistory?: LifestyleHistoryUncheckedCreateNestedManyWithoutPatientInput
     payments?: PaymentUncheckedCreateNestedManyWithoutPatientInput
+    queueTokens?: QueueTokenUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutClinicalDecisionsInput = {
@@ -116310,6 +121367,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneWithoutPatientNestedInput
@@ -116343,6 +121402,7 @@ export namespace Prisma {
     vitalSigns?: VitalSignUpdateManyWithoutPatientNestedInput
     lifestyleHistory?: LifestyleHistoryUpdateManyWithoutPatientNestedInput
     payments?: PaymentUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutClinicalDecisionsInput = {
@@ -116374,6 +121434,8 @@ export namespace Prisma {
     advanceDirectives?: NullableStringFieldUpdateOperationsInput | string | null
     preferredCommunicationMethod?: NullableStringFieldUpdateOperationsInput | string | null
     communicationChannel?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUncheckedUpdateOneWithoutPatientNestedInput
@@ -116407,6 +121469,7 @@ export namespace Prisma {
     vitalSigns?: VitalSignUncheckedUpdateManyWithoutPatientNestedInput
     lifestyleHistory?: LifestyleHistoryUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
+    queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type UserUpsertWithoutClinicalDecisionsInput = {
@@ -117798,6 +122861,21 @@ export namespace Prisma {
     notes?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type QueueTokenCreateManyPatientInput = {
+    id?: string
+    tenantId: string
+    visitId?: string | null
+    invoiceId?: string | null
+    tokenNumber: string
+    series: string
+    sequence: number
+    status: string
+    station?: string | null
+    generatedAt?: Date | string
+    calledAt?: Date | string | null
+    completedAt?: Date | string | null
   }
 
   export type ConditionUpdateWithoutPatientInput = {
@@ -119222,6 +124300,51 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type QueueTokenUpdateWithoutPatientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    visitId?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceId?: NullableStringFieldUpdateOperationsInput | string | null
+    tokenNumber?: StringFieldUpdateOperationsInput | string
+    series?: StringFieldUpdateOperationsInput | string
+    sequence?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    station?: NullableStringFieldUpdateOperationsInput | string | null
+    generatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    calledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type QueueTokenUncheckedUpdateWithoutPatientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    visitId?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceId?: NullableStringFieldUpdateOperationsInput | string | null
+    tokenNumber?: StringFieldUpdateOperationsInput | string
+    series?: StringFieldUpdateOperationsInput | string
+    sequence?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    station?: NullableStringFieldUpdateOperationsInput | string | null
+    generatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    calledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type QueueTokenUncheckedUpdateManyWithoutPatientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    visitId?: NullableStringFieldUpdateOperationsInput | string | null
+    invoiceId?: NullableStringFieldUpdateOperationsInput | string | null
+    tokenNumber?: StringFieldUpdateOperationsInput | string
+    series?: StringFieldUpdateOperationsInput | string
+    sequence?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    station?: NullableStringFieldUpdateOperationsInput | string | null
+    generatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    calledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
   export type BedCreateManyWardInput = {
     id?: string
     tenantId: string
@@ -119919,6 +125042,38 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type RateListItemCreateManyRateListInput = {
+    id?: string
+    itemId: string
+    itemType: string
+    price: number
+    discount?: number | null
+  }
+
+  export type RateListItemUpdateWithoutRateListInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    itemId?: StringFieldUpdateOperationsInput | string
+    itemType?: StringFieldUpdateOperationsInput | string
+    price?: FloatFieldUpdateOperationsInput | number
+    discount?: NullableFloatFieldUpdateOperationsInput | number | null
+  }
+
+  export type RateListItemUncheckedUpdateWithoutRateListInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    itemId?: StringFieldUpdateOperationsInput | string
+    itemType?: StringFieldUpdateOperationsInput | string
+    price?: FloatFieldUpdateOperationsInput | number
+    discount?: NullableFloatFieldUpdateOperationsInput | number | null
+  }
+
+  export type RateListItemUncheckedUpdateManyWithoutRateListInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    itemId?: StringFieldUpdateOperationsInput | string
+    itemType?: StringFieldUpdateOperationsInput | string
+    price?: FloatFieldUpdateOperationsInput | number
+    discount?: NullableFloatFieldUpdateOperationsInput | number | null
+  }
+
   export type PaymentCreateManyInvoiceInput = {
     id?: string
     tenantId: string
@@ -120599,6 +125754,10 @@ export namespace Prisma {
      */
     export type MedicationCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = MedicationCountOutputTypeDefaultArgs<ExtArgs>
     /**
+     * @deprecated Use RateListCountOutputTypeDefaultArgs instead
+     */
+    export type RateListCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = RateListCountOutputTypeDefaultArgs<ExtArgs>
+    /**
      * @deprecated Use InvoiceCountOutputTypeDefaultArgs instead
      */
     export type InvoiceCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = InvoiceCountOutputTypeDefaultArgs<ExtArgs>
@@ -120751,6 +125910,10 @@ export namespace Prisma {
      */
     export type ImagingOrderArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ImagingOrderDefaultArgs<ExtArgs>
     /**
+     * @deprecated Use QueueTokenDefaultArgs instead
+     */
+    export type QueueTokenArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = QueueTokenDefaultArgs<ExtArgs>
+    /**
      * @deprecated Use MedicationDefaultArgs instead
      */
     export type MedicationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = MedicationDefaultArgs<ExtArgs>
@@ -120762,6 +125925,14 @@ export namespace Prisma {
      * @deprecated Use StockMovementDefaultArgs instead
      */
     export type StockMovementArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = StockMovementDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use RateListDefaultArgs instead
+     */
+    export type RateListArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = RateListDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use RateListItemDefaultArgs instead
+     */
+    export type RateListItemArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = RateListItemDefaultArgs<ExtArgs>
     /**
      * @deprecated Use InvoiceDefaultArgs instead
      */

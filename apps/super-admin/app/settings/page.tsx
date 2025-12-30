@@ -7,9 +7,10 @@ import { SuperAdminAPIKeysSection } from '@/components/super-admin/super-admin-a
 import { SuperAdministratorsTab } from '@/components/super-admin/tabs/super-administrators-tab'
 import { PasswordManagementTab } from '@/components/super-admin/tabs/password-management-tab'
 import { EmailConfigurationTab } from '@/components/super-admin/tabs/email-configuration-tab'
-import { Tabs, TabsContent, TabsList, TabsTrigger, Card, CardContent, Separator } from "@healthai/ui"
+import { PlatformIntegrationsTab } from '@/components/super-admin/tabs/platform-integrations-tab'
+import { Tabs, TabsContent, TabsList, TabsTrigger, Card, CardContent, Separator, Badge } from "@healthai/ui"
 import { OrganizationSettingsTab } from '@/components/super-admin/tabs/organization-settings-tab'
-import { Settings, Key, Users, Lock, Mail, Building2 } from 'lucide-react'
+import { Settings, Key, Users, Lock, Mail, Building2, Package } from 'lucide-react'
 
 
 const SettingsContent = () => {
@@ -44,7 +45,7 @@ const SettingsContent = () => {
 
       {/* Tabbed Interface */}
       <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-4">
-        <TabsList className="grid w-full grid-cols-5">
+        <TabsList className="grid w-full grid-cols-6">
           <TabsTrigger value="organization" className="flex items-center gap-2">
             <Building2 className="h-4 w-4" />
             Organization Profile
@@ -60,6 +61,12 @@ const SettingsContent = () => {
           <TabsTrigger value="email" className="flex items-center gap-2">
             <Mail className="h-4 w-4" />
             Email Configuration
+            <Badge variant="outline" className="ml-1 text-xs">Legacy</Badge>
+          </TabsTrigger>
+          <TabsTrigger value="platform-integrations" className="flex items-center gap-2">
+            <Package className="h-4 w-4" />
+            Platform Integrations
+            <Badge className="ml-1 text-xs bg-green-500">New</Badge>
           </TabsTrigger>
           <TabsTrigger value="api-keys" className="flex items-center gap-2">
             <Key className="h-4 w-4" />
@@ -81,6 +88,10 @@ const SettingsContent = () => {
 
         <TabsContent value="email">
           <EmailConfigurationTab />
+        </TabsContent>
+
+        <TabsContent value="platform-integrations">
+          <PlatformIntegrationsTab />
         </TabsContent>
 
         <TabsContent value="api-keys">

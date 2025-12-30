@@ -137,6 +137,11 @@ model Patient {
   advanceDirectives            String? @db.Text
   preferredCommunicationMethod String?
   communicationChannel         String?
+  
+  // Indian Healthcare Standards
+  abhaId                       String?  @unique
+  abhaAddress                  String?
+  
   createdAt                    DateTime @default(now())
   updatedAt                    DateTime @updatedAt
 
@@ -173,6 +178,7 @@ model Patient {
   lifestyleHistory    LifestyleHistory[]
   clinicalDecisions   ClinicalDecision[]
   payments            Payment[]
+  queueTokens         QueueToken[]
 
   @@index([tenantId])
   @@index([mrn])
@@ -797,6 +803,36 @@ model ImagingOrder {
 // PHARMACY
 // ============================================
 
+// ============================================
+// QUEUE MANAGEMENT (QMS)
+// ============================================
+
+model QueueToken {
+  id          String    @id @default(cuid())
+  tenantId    String
+  patientId   String
+  visitId     String?   // Link to OutpatientVisit or LabOrder
+  invoiceId   String?   // Link to Billing
+  
+  tokenNumber String    // e.g. "P-101"
+  series      String    // "P", "R", "C"
+  sequence    Int       // 101
+  
+  status      String    // WAITING, CALLED, IN_PROGRESS, COMPLETED, SKIPPED
+  station     String?   // "Counter 1", "Room 3"
+  
+  generatedAt DateTime  @default(now())
+  calledAt    DateTime?
+  completedAt DateTime?
+  
+  patient     Patient   @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  
+  @@index([tenantId])
+  @@index([status])
+  @@index([generatedAt])
+  @@map("queue_tokens")
+}
+
 model Medication {
   id           String   @id @default(cuid())
   tenantId     String
@@ -873,6 +909,40 @@ model StockMovement {
 // ============================================
 // BILLING & INVOICING
 // ============================================
+
+model RateList {
+  id          String   @id @default(cuid())
+  tenantId    String
+  name        String   // e.g. "Standard", "Corporate A", "Insurance X"
+  type        String   // "STANDARD", "CORPORATE", "INSURANCE"
+  isDefault   Boolean  @default(false)
+  isActive    Boolean  @default(true)
+  
+  items       RateListItem[]
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  @@index([tenantId])
+  @@map("rate_lists")
+}
+
+model RateListItem {
+  id          String   @id @default(cuid())
+  rateListId  String
+  
+  itemId      String   // Links to LabTest.id or LabPackage.id (or generic service)
+  itemType    String   // "TEST", "PACKAGE", "SERVICE"
+  
+  price       Float    // The overridden price
+  discount    Float?   // Optional discount percentage off standard
+  
+  rateList    RateList @relation(fields: [rateListId], references: [id], onDelete: Cascade)
+  
+  @@index([rateListId])
+  @@index([itemId])
+  @@map("rate_list_items")
+}
 
 model Invoice {
   id            String   @id @default(cuid())

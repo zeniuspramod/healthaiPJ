@@ -64,7 +64,7 @@ export function LicensesStep({ data, onChange }: StepProps) {
 
     try {
       const queryParams = new URLSearchParams();
-      queryParams.set('available', 'true');
+      // Don't filter by 'available' - show all plans for tenant creation
       if (data.organizationTypeId) {
         queryParams.set('organizationTypeId', data.organizationTypeId);
       }

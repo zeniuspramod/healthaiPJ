@@ -26,6 +26,11 @@ export function CheckInWizard({ onComplete }: CheckInWizardProps) {
     const [availableTests, setAvailableTests] = useState<any[]>([])
     const [availablePackages, setAvailablePackages] = useState<any[]>([])
 
+    // Search State
+    const [searchQuery, setSearchQuery] = useState("")
+    const [searchResults, setSearchResults] = useState<any[]>([])
+    const [isSearching, setIsSearching] = useState(false)
+
     // Referral State
     const [providers, setProviders] = useState<any[]>([])
     const [selectedProviderId, setSelectedProviderId] = useState<string>("")
@@ -35,28 +40,66 @@ export function CheckInWizard({ onComplete }: CheckInWizardProps) {
     const [paymentMode, setPaymentMode] = useState("CASH")
     const [isSubmitting, setIsSubmitting] = useState(false)
 
-    // Fetch initial data
+    // Rate List State
+    const [rateLists, setRateLists] = useState<any[]>([])
+    const [selectedRateList, setSelectedRateList] = useState<string>("")
+
+    // Initial Data Fetch
     useEffect(() => {
-        fetchTestsAndPackages()
-        fetchProviders()
+        const init = async () => {
+            // Fetch Providers
+            try {
+                const res = await fetch("/api/referrals/providers?active=true")
+                if (res.ok) setProviders(await res.json())
+            } catch (e) { console.error(e) }
+
+            // Fetch Rate Lists
+            try {
+                const res = await fetch("/api/billing/rate-lists")
+                if (res.ok) {
+                    const data = await res.json()
+                    setRateLists(data)
+                    // Set default if exists? Or empty for Standard
+                    const def = data.find((r: any) => r.isDefault)
+                    if (def) setSelectedRateList(def.id)
+                }
+            } catch (e) { console.error(e) }
+
+            // Fetch packages (assuming packages don't depend on rate list for now)
+            try {
+                const pkgRes = await fetch("/api/laboratory/packages")
+                if (pkgRes.ok) setAvailablePackages(await pkgRes.json())
+            } catch (e) { console.error(e) }
+        }
+        init()
     }, [])
 
-    const fetchTestsAndPackages = async () => {
-        try {
-            const [testsRes, pkgRes] = await Promise.all([
-                fetch("/api/laboratory/tests"),
-                fetch("/api/laboratory/packages")
-            ])
-            if (testsRes.ok) setAvailableTests(await testsRes.json())
-            if (pkgRes.ok) setAvailablePackages(await pkgRes.json())
-        } catch (e) { console.error(e) }
-    }
+    // Fetch Tests when Rate List changes
+    useEffect(() => {
+        const fetchTests = async () => {
+            try {
+                let url = "/api/laboratory/tests?active=true"
+                if (selectedRateList) url += `&rateListId=${selectedRateList}`
 
-    const fetchProviders = async () => {
+                const res = await fetch(url)
+                if (res.ok) setAvailableTests(await res.json())
+
+            } catch (e) { console.error(e) }
+        }
+        fetchTests()
+    }, [selectedRateList])
+
+    const handleSearch = async () => {
+        if (!searchQuery) return
+        setIsSearching(true)
         try {
-            const res = await fetch("/api/referrals/providers?active=true")
-            if (res.ok) setProviders(await res.json())
-        } catch (e) { console.error(e) }
+            const res = await fetch(`/api/patients?search=${searchQuery}`)
+            if (res.ok) {
+                const data = await res.json()
+                setSearchResults(data.patients || [])
+            }
+        } catch (e) { toast({ title: "Search failed", variant: "destructive" }) }
+        finally { setIsSearching(false) }
     }
 
     const addToCart = (item: any, type: 'TEST' | 'PACKAGE') => {
@@ -158,16 +201,35 @@ export function CheckInWizard({ onComplete }: CheckInWizardProps) {
                                             <TabsTrigger value="new" className="flex-1">New Patient</TabsTrigger>
                                         </TabsList>
                                         <TabsContent value="new" className="mt-4">
-                                            <FastTrackRegistrationForm onSuccess={(p) => setPatient(p)} />
+                                            <FastTrackRegistrationForm onSuccess={(id, data) => setPatient(data)} />
                                         </TabsContent>
                                         <TabsContent value="search" className="mt-4">
                                             <div className="flex gap-2">
-                                                <Input placeholder="Search by Name, Phone or MRN..." />
-                                                <Button size="icon"><Search className="h-4 w-4" /></Button>
+                                                <Input
+                                                    placeholder="Search by Name, Phone or MRN..."
+                                                    value={searchQuery}
+                                                    onChange={(e) => setSearchQuery(e.target.value)}
+                                                    onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
+                                                />
+                                                <Button size="icon" onClick={handleSearch} disabled={isSearching}>
+                                                    {isSearching ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}
+                                                </Button>
                                             </div>
-                                            {/* Search results placeholder or functionality */}
-                                            <div className="mt-4 text-center text-sm text-muted-foreground">
-                                                Simple Search: Type phone number to find.
+
+                                            <div className="mt-4 space-y-2 max-h-[250px] overflow-y-auto">
+                                                {searchResults.length > 0 ? (
+                                                    searchResults.map(p => (
+                                                        <div key={p.id} className="flex items-center justify-between p-3 border rounded hover:bg-muted cursor-pointer" onClick={() => setPatient(p)}>
+                                                            <div>
+                                                                <div className="font-medium">{p.firstName} {p.lastName}</div>
+                                                                <div className="text-xs text-muted-foreground">{p.phone} | {p.mrn}</div>
+                                                            </div>
+                                                            <Button size="sm" variant="ghost">Select</Button>
+                                                        </div>
+                                                    ))
+                                                ) : (
+                                                    searchQuery && !isSearching && <div className="text-center text-sm text-muted-foreground">No patients found.</div>
+                                                )}
                                             </div>
                                         </TabsContent>
                                     </Tabs>
@@ -176,33 +238,57 @@ export function CheckInWizard({ onComplete }: CheckInWizardProps) {
                         )}
 
                         {step === 2 && (
-                            <div className="grid grid-cols-2 gap-4">
-                                <div>
-                                    <h4 className="mb-2 font-medium">Packages</h4>
-                                    <div className="space-y-2">
-                                        {availablePackages.map(pkg => (
-                                            <div key={pkg.id} className="flex justify-between items-center p-2 border rounded hover:bg-muted cursor-pointer" onClick={() => addToCart(pkg, 'PACKAGE')}>
-                                                <div>
-                                                    <div className="font-medium">{pkg.name}</div>
-                                                    <div className="text-xs text-muted-foreground">{pkg.code}</div>
-                                                </div>
-                                                <Badge variant="outline">{formatCurrency(pkg.price)}</Badge>
-                                            </div>
-                                        ))}
+                            <div className="space-y-4">
+                                <div className="flex gap-4">
+                                    <div className="flex-1 relative">
+                                        <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                                        <Input
+                                            placeholder="Search tests..."
+                                            className="pl-9"
+                                        />
+                                    </div>
+                                    <div className="w-[200px]">
+                                        <Select value={selectedRateList} onValueChange={setSelectedRateList}>
+                                            <SelectTrigger>
+                                                <SelectValue placeholder="Price List" />
+                                            </SelectTrigger>
+                                            <SelectContent>
+                                                <SelectItem value="">Standard Rates</SelectItem>
+                                                {rateLists.map(rl => (
+                                                    <SelectItem key={rl.id} value={rl.id}>{rl.name}</SelectItem>
+                                                ))}
+                                            </SelectContent>
+                                        </Select>
                                     </div>
                                 </div>
-                                <div>
-                                    <h4 className="mb-2 font-medium">Individual Tests</h4>
-                                    <div className="space-y-2 h-[350px] overflow-y-auto">
-                                        {availableTests.map(test => (
-                                            <div key={test.id} className="flex justify-between items-center p-2 border rounded hover:bg-muted cursor-pointer" onClick={() => addToCart(test, 'TEST')}>
-                                                <div>
-                                                    <div className="font-medium">{test.name}</div>
-                                                    <div className="text-xs text-muted-foreground">{test.code}</div>
+                                <div className="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <h4 className="mb-2 font-medium">Packages</h4>
+                                        <div className="space-y-2">
+                                            {availablePackages.map(pkg => (
+                                                <div key={pkg.id} className="flex justify-between items-center p-2 border rounded hover:bg-muted cursor-pointer" onClick={() => addToCart(pkg, 'PACKAGE')}>
+                                                    <div>
+                                                        <div className="font-medium">{pkg.name}</div>
+                                                        <div className="text-xs text-muted-foreground">{pkg.code}</div>
+                                                    </div>
+                                                    <Badge variant="outline">{formatCurrency(pkg.price)}</Badge>
                                                 </div>
-                                                <span className="text-sm font-medium">{formatCurrency(test.price)}</span>
-                                            </div>
-                                        ))}
+                                            ))}
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <h4 className="mb-2 font-medium">Individual Tests</h4>
+                                        <div className="space-y-2 h-[350px] overflow-y-auto">
+                                            {availableTests.map(test => (
+                                                <div key={test.id} className="flex justify-between items-center p-2 border rounded hover:bg-muted cursor-pointer" onClick={() => addToCart(test, 'TEST')}>
+                                                    <div>
+                                                        <div className="font-medium">{test.name}</div>
+                                                        <div className="text-xs text-muted-foreground">{test.code}</div>
+                                                    </div>
+                                                    <span className="text-sm font-medium">{formatCurrency(test.price)}</span>
+                                                </div>
+                                            ))}
+                                        </div>
                                     </div>
                                 </div>
                             </div>

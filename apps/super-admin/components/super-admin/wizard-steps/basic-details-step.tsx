@@ -12,34 +12,45 @@ import {
   SelectValue,
 } from "@healthai/ui"
 
+// For simplicity, we keep the keys as they were but map from ISO code
+const ORG_TYPES_STATIC = [
+  { id: 'hospital', name: 'Hospital' },
+  { id: 'clinic', name: 'Clinic' },
+  { id: 'practice', name: 'Practice' },
+  { id: 'diagnostic_center', name: 'Diagnostic Center' }
+];
+
 // Country-specific states/provinces
+// Mapping ISO-2/Names to State Lists
+// For simplicity, we keep the keys as they were but map from ISO code
 const COUNTRY_STATES: Record<string, string[]> = {
-  USA: ['Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut', 'Delaware', 'Florida', 'Georgia', 'Hawaii', 'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kansas', 'Kentucky', 'Louisiana', 'Maine', 'Maryland', 'Massachusetts', 'Michigan', 'Minnesota', 'Mississippi', 'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire', 'New Jersey', 'New Mexico', 'New York', 'North Carolina', 'North Dakota', 'Ohio', 'Oklahoma', 'Oregon', 'Pennsylvania', 'Rhode Island', 'South Carolina', 'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont', 'Virginia', 'Washington', 'West Virginia', 'Wisconsin', 'Wyoming'],
-  Canada: ['Alberta', 'British Columbia', 'Manitoba', 'New Brunswick', 'Newfoundland and Labrador', 'Northwest Territories', 'Nova Scotia', 'Nunavut', 'Ontario', 'Prince Edward Island', 'Quebec', 'Saskatchewan', 'Yukon'],
-  UK: ['England', 'Scotland', 'Wales', 'Northern Ireland'],
-  Australia: ['Australian Capital Territory', 'New South Wales', 'Northern Territory', 'Queensland', 'South Australia', 'Tasmania', 'Victoria', 'Western Australia'],
-  India: ['Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal'],
+  US: ['Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut', 'Delaware', 'Florida', 'Georgia', 'Hawaii', 'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kansas', 'Kentucky', 'Louisiana', 'Maine', 'Maryland', 'Massachusetts', 'Michigan', 'Minnesota', 'Mississippi', 'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire', 'New Jersey', 'New Mexico', 'New York', 'North Carolina', 'North Dakota', 'Ohio', 'Oklahoma', 'Oregon', 'Pennsylvania', 'Rhode Island', 'South Carolina', 'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont', 'Virginia', 'Washington', 'West Virginia', 'Wisconsin', 'Wyoming'],
+  CA: ['Alberta', 'British Columbia', 'Manitoba', 'New Brunswick', 'Newfoundland and Labrador', 'Northwest Territories', 'Nova Scotia', 'Nunavut', 'Ontario', 'Prince Edward Island', 'Quebec', 'Saskatchewan', 'Yukon'],
+  UK: ['England', 'Scotland', 'Wales', 'Northern Ireland'], // Note: UK ISO is usually GB
+  GB: ['England', 'Scotland', 'Wales', 'Northern Ireland'],
+  AU: ['Australian Capital Territory', 'New South Wales', 'Northern Territory', 'Queensland', 'South Australia', 'Tasmania', 'Victoria', 'Western Australia'],
+  IN: ['Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal'],
 };
 
-// Country-specific validation patterns
+// Country-specific validation patterns (Keys updated to ISO-2)
 const COUNTRY_VALIDATION = {
-  USA: {
+  US: {
     zipCode: { pattern: /^\d{5}(-\d{4})?$/, placeholder: 'e.g., 10001 or 10001-1234', label: 'ZIP Code' },
     phone: { pattern: /^(\+1\s?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}$/, placeholder: 'e.g., +1 (555) 123-4567' }
   },
-  Canada: {
+  CA: {
     zipCode: { pattern: /^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/, placeholder: 'e.g., K1A 0B1', label: 'Postal Code' },
     phone: { pattern: /^(\+1\s?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}$/, placeholder: 'e.g., +1 (555) 123-4567' }
   },
-  UK: {
+  GB: {
     zipCode: { pattern: /^[A-Z]{1,2}\d{1,2}[A-Z]?\s?\d[A-Z]{2}$/i, placeholder: 'e.g., SW1A 1AA', label: 'Postcode' },
     phone: { pattern: /^(\+44\s?)?(\(0\)\s?)?(\d{4}\s?\d{6}|\d{3}\s?\d{3}\s?\d{4})$/, placeholder: 'e.g., +44 20 7946 0958' }
   },
-  Australia: {
+  AU: {
     zipCode: { pattern: /^\d{4}$/, placeholder: 'e.g., 2000', label: 'Postcode' },
     phone: { pattern: /^(\+61\s?)?(\(0\)\s?)?\d{1}\s?\d{4}\s?\d{4}$/, placeholder: 'e.g., +61 2 1234 5678' }
   },
-  India: {
+  IN: {
     zipCode: { pattern: /^\d{6}$/, placeholder: 'e.g., 110001', label: 'PIN Code' },
     phone: { pattern: /^(\+91\s?)?\d{10}$/, placeholder: 'e.g., +91 9876543210' }
   },
@@ -67,10 +78,16 @@ interface Timezone {
   label: string;
 }
 
+interface Country {
+  code: string;
+  name: string;
+}
+
 export function BasicDetailsStep({ data, onChange }: StepProps) {
   const [tenants, setTenants] = useState<Tenant[]>([]);
   const [orgTypes, setOrgTypes] = useState<OrganizationType[]>([]);
   const [timezones, setTimezones] = useState<Timezone[]>([]);
+  const [countries, setCountries] = useState<Country[]>([]);
   const [isLoadingTenants, setIsLoadingTenants] = useState(false);
   const [isLoadingMasterData, setIsLoadingMasterData] = useState(false);
   const [phoneError, setPhoneError] = useState<string>('');
@@ -84,9 +101,10 @@ export function BasicDetailsStep({ data, onChange }: StepProps) {
   const fetchMasterData = async () => {
     setIsLoadingMasterData(true);
     try {
-      const [orgTypesRes, timezonesRes] = await Promise.all([
+      const [orgTypesRes, timezonesRes, countriesRes] = await Promise.all([
         fetch('/api/master/organization-types'),
-        fetch('/api/master/timezones')
+        fetch('/api/master/timezones'),
+        fetch('/api/master/geography/countries')
       ]);
 
       if (orgTypesRes.ok) {
@@ -94,6 +112,14 @@ export function BasicDetailsStep({ data, onChange }: StepProps) {
       }
       if (timezonesRes.ok) {
         setTimezones(await timezonesRes.json());
+      }
+      if (countriesRes.ok) {
+        const data = await countriesRes.json();
+        if (Array.isArray(data)) {
+          setCountries(data);
+        } else {
+          setCountries(data.countries || []);
+        }
       }
     } catch (error) {
       console.error('Error fetching master data:', error);
@@ -141,7 +167,7 @@ export function BasicDetailsStep({ data, onChange }: StepProps) {
       return;
     }
     if (!countryValidation.phone.pattern.test(phone)) {
-      setPhoneError(`Invalid phone format for ${data.country}. ${countryValidation.phone.placeholder}`);
+      setPhoneError(`Invalid phone format. ${countryValidation.phone.placeholder}`);
     } else {
       setPhoneError('');
     }
@@ -154,7 +180,7 @@ export function BasicDetailsStep({ data, onChange }: StepProps) {
       return;
     }
     if (!countryValidation.zipCode.pattern.test(zipCode)) {
-      setZipError(`Invalid ${countryValidation.zipCode.label.toLowerCase()} format for ${data.country}. ${countryValidation.zipCode.placeholder}`);
+      setZipError(`Invalid ${countryValidation.zipCode.label.toLowerCase()} format. ${countryValidation.zipCode.placeholder}`);
     } else {
       setZipError('');
     }
@@ -306,17 +332,19 @@ export function BasicDetailsStep({ data, onChange }: StepProps) {
             <Select
               value={data.country}
               onValueChange={handleCountryChange}
+              disabled={isLoadingMasterData}
             >
               <SelectTrigger>
                 <SelectValue placeholder="Select country" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="USA">United States</SelectItem>
-                <SelectItem value="Canada">Canada</SelectItem>
-                <SelectItem value="UK">United Kingdom</SelectItem>
-                <SelectItem value="Australia">Australia</SelectItem>
-                <SelectItem value="India">India</SelectItem>
-                <SelectItem value="Other">Other</SelectItem>
+                {countries.length > 0 ? (
+                  countries.map(c => (
+                    <SelectItem key={c.code} value={c.code}>{c.name}</SelectItem>
+                  ))
+                ) : (
+                  <SelectItem value="Other">Other</SelectItem>
+                )}
               </SelectContent>
             </Select>
           </div>

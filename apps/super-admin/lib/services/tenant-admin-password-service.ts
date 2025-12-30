@@ -244,6 +244,16 @@ export class TenantAdminPasswordService {
         }
       }
 
+      // Get tenant type to determine database
+      const tenant = await prisma.tenant.findUnique({
+        where: { id: tenantId },
+        select: { type: true, deploymentModel: true }
+      })
+
+      if (!tenant) {
+        throw new Error(`Tenant not found: ${tenantId}`)
+      }
+
       // Get database connection
       const connection = await this.getTenantDatabaseConnection(tenantId)
 
@@ -286,27 +296,48 @@ export class TenantAdminPasswordService {
           await client.end()
         }
       } else {
-        // Update password in shared tenant-patient database
-        console.log(`[TENANT ADMIN PASSWORD] Updating password in shared database`)
-        console.log(`  Tenant ID: ${tenantId}`)
-        console.log(`  User ID: ${userId}`)
+        // Shared deployment - check organization type
+        if (tenant.type === 'diagnostic_center') {
+          console.log(`[TENANT ADMIN PASSWORD] Updating password in DIAGNOSTIC database`)
+          console.log(`  Tenant ID: ${tenantId}`)
+          console.log(`  User ID: ${userId}`)
 
+          const { getDiagnosticTenantContext } = await import('@healthai/database')
+          const { db } = await getDiagnosticTenantContext(tenantId)
 
+          const user = await db.user.update({
+            where: { id: userId },
+            data: { password: hashedPassword },
+            select: {
+              email: true,
+              firstName: true,
+              lastName: true
+            }
+          })
 
-        const result = await querySharedDb(`
+          userEmail = user.email
+          userName = `${user.firstName} ${user.lastName}`
+        } else {
+          // Update password in shared Application database
+          console.log(`[TENANT ADMIN PASSWORD] Updating password in shared database`)
+          console.log(`  Tenant ID: ${tenantId}`)
+          console.log(`  User ID: ${userId}`)
+
+          const result = await querySharedDb(`
           UPDATE users 
           SET password = $1, "updatedAt" = $2
           WHERE id = $3 AND "tenantId" = $4
           RETURNING email, "firstName", "lastName"
         `, [hashedPassword, new Date(), userId, tenantId])
 
-        if (result.rows.length === 0) {
-          throw new Error(`Administrator not found: ${userId}`)
-        }
+          if (result.rows.length === 0) {
+            throw new Error(`Administrator not found: ${userId}`)
+          }
 
-        const user = result.rows[0]
-        userEmail = user.email
-        userName = `${user.firstName} ${user.lastName}`
+          const user = result.rows[0]
+          userEmail = user.email
+          userName = `${user.firstName} ${user.lastName}`
+        }
       }
 
       // Check email sending configuration
@@ -322,18 +353,18 @@ export class TenantAdminPasswordService {
       if (shouldSendEmail) {
         try {
           // Get tenant information for email
-          const tenant = await prisma.tenant.findUnique({
+          const tenantInfo = await prisma.tenant.findUnique({
             where: { id: tenantId },
             select: { name: true, tenantPortalUrl: true }
           })
 
-          if (tenant) {
-            const loginUrl = tenant.tenantPortalUrl || process.env.TENANT_PORTAL_URL || 'http://localhost:3001'
+          if (tenantInfo) {
+            const loginUrl = tenantInfo.tenantPortalUrl || process.env.TENANT_PORTAL_URL || 'http://localhost:3001'
 
             await sendTenantAdminWelcomeEmail(tenantId, userEmail, {
               email: userEmail,
               password: newPassword,
-              tenantName: tenant.name,
+              tenantName: tenantInfo.name,
               loginUrl
             })
             emailSent = true

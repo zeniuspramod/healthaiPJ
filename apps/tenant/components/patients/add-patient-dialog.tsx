@@ -48,7 +48,7 @@ export function AddPatientDialog({ onSuccess }: { onSuccess?: () => void }) {
     setIsSubmitting(true)
 
     try {
-      await createPatient(formData)
+      await createPatient(formData as any)
 
       toast.success("Patient added successfully!")
       setOpen(false)

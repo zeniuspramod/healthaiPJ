@@ -123,6 +123,38 @@ export async function GET(request: NextRequest) {
         // Default user limits if not configured
         const maxUsers = (tenantConfig as any)?.settings?.maxUsers || 10
 
+        // Get active subscription from management database
+        const { managementDb } = await import('@healthai/database')
+
+        const activeSubscription = await managementDb.subscription.findFirst({
+            where: {
+                tenantId,
+                status: 'active',
+                endDate: { gte: new Date() }
+            },
+            include: {
+                plan: true
+            },
+            orderBy: {
+                endDate: 'desc'
+            }
+        })
+
+        // Calculate subscription data with days remaining
+        let subscriptionData = null
+        if (activeSubscription) {
+            const now = new Date()
+            const endDate = new Date(activeSubscription.endDate)
+            const daysRemaining = Math.ceil((endDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24))
+
+            subscriptionData = {
+                planName: activeSubscription.plan.name,
+                status: activeSubscription.status,
+                endDate: activeSubscription.endDate.toISOString(),
+                daysRemaining
+            }
+        }
+
         return successResponse({
             stats: {
                 totalPatients,
@@ -149,7 +181,7 @@ export async function GET(request: NextRequest) {
                     used: userCount,
                     total: maxUsers,
                 },
-                subscription: null, // Subscription info now comes from Super Admin API
+                subscription: subscriptionData, // Subscription info now comes from Super Admin API
                 cacheStatus: {
                     isStale: licenseResult.isStale,
                     cacheAge: licenseResult.cacheAge,

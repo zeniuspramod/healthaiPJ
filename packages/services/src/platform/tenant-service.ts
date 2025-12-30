@@ -5,6 +5,7 @@ import { DatabaseConfigurationService } from '../infrastructure/database-configu
 import { DatabaseEncryptionService } from '../infrastructure/database-encryption-service'
 import { AdministratorProvisioningService } from './administrator-provisioning-service'
 import { sendTenantAdminWelcomeEmail, sendTenantAdminPasswordResetEmail, sendTenantStatusChangeEmail } from './tenant-notification-service'
+import { LicenseValidationService } from './license-validation-service'
 
 // Types
 type Tenant = ManagementTypes.Tenant
@@ -217,31 +218,61 @@ export class TenantService {
                     systemOfMeasurement = 'metric'
                 }
 
-                // Connect to the Application DB (shared or isolated)
-                // We use getTenantContext which handles the connection logic
-                const context = await getTenantContext(tenant.id)
+                // Check if this is a diagnostic center - use diagnostic DB
+                if (tenant.type === 'diagnostic_center') {
+                    console.log(`[TENANT SERVICE] Provisioning diagnostic center configuration`)
+                    const { getDiagnosticTenantContext } = await import('@healthai/database')
 
-                // Check if config already asks
-                const existingConfig = await context.db.tenantConfig.findUnique({
-                    where: { tenantId: tenant.id }
-                })
+                    // Connect to diagnostic DB
+                    const diagnosticContext = await getDiagnosticTenantContext(tenant.id)
 
-                if (!existingConfig) {
-                    await context.db.tenantConfig.create({
-                        data: {
-                            tenantId: tenant.id,
-                            tenantName: tenant.name,
-                            deploymentModel: tenant.deploymentModel,
-                            superAdminApiUrl: process.env.SUPER_ADMIN_API_BASE_URL || 'http://localhost:3000/api',
-                            superAdminApiKey: 'encrypted_placeholder', // Should be properly handled
-                            currency,
-                            dateFormat,
-                            systemOfMeasurement,
-                            timezone,
-                            appointmentDuration: tenant.appointmentDuration
-                        }
+                    // Check if config already exists
+                    const existingConfig = await diagnosticContext.db.tenantConfig.findUnique({
+                        where: { tenantId: tenant.id }
                     })
-                    console.log(`[TENANT SERVICE] Tenant configuration seeded with currency: ${currency}`)
+
+                    if (!existingConfig) {
+                        await diagnosticContext.db.tenantConfig.create({
+                            data: {
+                                tenantId: tenant.id,
+                                tenantName: tenant.name,
+                                deploymentModel: tenant.deploymentModel,
+                                superAdminApiUrl: process.env.SUPER_ADMIN_API_BASE_URL || 'http://localhost:3000/api',
+                                superAdminApiKey: 'encrypted_placeholder', // Should be properly handled
+                                currency,
+                                dateFormat,
+                                systemOfMeasurement,
+                                timezone
+                            }
+                        })
+                        console.log(`[TENANT SERVICE] Diagnostic center configuration seeded with currency: ${currency}`)
+                    }
+                } else {
+                    // Hospital/Clinic - use Application DB
+                    const context = await getTenantContext(tenant.id)
+
+                    // Check if config already exists
+                    const existingConfig = await context.db.tenantConfig.findUnique({
+                        where: { tenantId: tenant.id }
+                    })
+
+                    if (!existingConfig) {
+                        await context.db.tenantConfig.create({
+                            data: {
+                                tenantId: tenant.id,
+                                tenantName: tenant.name,
+                                deploymentModel: tenant.deploymentModel,
+                                superAdminApiUrl: process.env.SUPER_ADMIN_API_BASE_URL || 'http://localhost:3000/api',
+                                superAdminApiKey: 'encrypted_placeholder', // Should be properly handled
+                                currency,
+                                dateFormat,
+                                systemOfMeasurement,
+                                timezone,
+                                appointmentDuration: tenant.appointmentDuration
+                            }
+                        })
+                        console.log(`[TENANT SERVICE] Tenant configuration seeded with currency: ${currency}`)
+                    }
                 }
             } catch (configError) {
                 console.error(`[TENANT SERVICE] Failed to seed tenant configuration:`, configError)
@@ -513,6 +544,10 @@ export class TenantService {
         return limits[planType] || 1024
     }
 
+
+
+    // ... existing imports
+
     /**
      * Create subscription and license assignments for a tenant based on plan
      */
@@ -565,6 +600,14 @@ export class TenantService {
                 })
             }
             console.log(`[TENANT SERVICE] Created ${plan.licenseTypes.length} license assignments`)
+        }
+
+        // Force refresh license cache
+        try {
+            await LicenseValidationService.forceRefreshLicenses(tenantId)
+            console.log(`[TENANT SERVICE] Refreshed license cache for tenant: ${tenantId}`)
+        } catch (error) {
+            console.error(`[TENANT SERVICE] Failed to refresh license cache:`, error)
         }
     }
 }

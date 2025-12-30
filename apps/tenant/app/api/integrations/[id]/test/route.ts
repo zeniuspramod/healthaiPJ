@@ -11,8 +11,23 @@ import {
     createWhatsAppProvider,
     createTelegramProvider,
     createDailyProvider,
-    createResendProvider
-} from "@healthai/services"
+    createResendProvider,
+    createGupshupProvider,
+    createRazorpayProvider,
+    createStripeProvider,
+    createAWSSESProvider,
+    createZoomProvider,
+    createExotelProvider,
+    createAzureOpenAIProvider,
+    createAWSS3Provider,
+    createGoogleAnalyticsProvider,
+    createGoogleMeetProvider,
+    createPayPalProvider,
+    createGCPStorageProvider,
+    createMixpanelProvider,
+    createAvailityProvider,
+    createNPCIProvider,
+} from "@healthai/integrations"
 
 export async function POST(
     req: NextRequest,
@@ -69,6 +84,7 @@ export async function POST(
                 result = await twilio.testConnection()
                 break
 
+            case "meta":
             case "whatsapp":
                 const whatsapp = createWhatsAppProvider(config as any)
                 result = await whatsapp.testConnection()
@@ -92,6 +108,81 @@ export async function POST(
             case "resend":
                 const resend = createResendProvider(config as any)
                 result = await resend.testConnection()
+                break
+
+            case "gupshup":
+                const gupshup = createGupshupProvider(config as any)
+                result = await gupshup.testConnection()
+                break
+
+            case "razorpay":
+                const razorpay = createRazorpayProvider(config as any)
+                result = await razorpay.testConnection()
+                break
+
+            case "stripe":
+                const stripe = createStripeProvider(config as any)
+                result = await stripe.testConnection()
+                break
+
+            case "aws-ses":
+                const awsSes = createAWSSESProvider(config as any)
+                result = await awsSes.testConnection()
+                break
+
+            case "zoom":
+                const zoom = createZoomProvider(config as any)
+                result = await zoom.testConnection()
+                break
+
+            case "exotel":
+                const exotel = createExotelProvider(config as any)
+                result = await exotel.testConnection()
+                break
+
+            case "azure-openai":
+                const azureOpenAI = createAzureOpenAIProvider(config as any)
+                result = await azureOpenAI.testConnection()
+                break
+
+            case "aws-s3":
+                const awsS3 = createAWSS3Provider(config as any)
+                result = await awsS3.testConnection()
+                break
+
+            case "google-analytics":
+                const googleAnalytics = createGoogleAnalyticsProvider(config as any)
+                result = await googleAnalytics.testConnection()
+                break
+
+            case "google-meet":
+                const googleMeet = createGoogleMeetProvider(config as any)
+                result = await googleMeet.testConnection()
+                break
+
+            case "paypal":
+                const paypal = createPayPalProvider(config as any)
+                result = await paypal.testConnection()
+                break
+
+            case "gcp-storage":
+                const gcpStorage = createGCPStorageProvider(config as any)
+                result = await gcpStorage.testConnection()
+                break
+
+            case "mixpanel":
+                const mixpanel = createMixpanelProvider(config as any)
+                result = await mixpanel.testConnection()
+                break
+
+            case "availity":
+                const availity = createAvailityProvider(config as any)
+                result = await availity.testConnection()
+                break
+
+            case "npci":
+                const npci = createNPCIProvider(config as any)
+                result = await npci.testConnection()
                 break
 
             default:

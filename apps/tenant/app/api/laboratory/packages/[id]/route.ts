@@ -20,11 +20,7 @@ export const GET = withLicense('laboratory', async (
                 tenantId: session.user.tenantId
             },
             include: {
-                tests: {
-                    include: {
-                        labTest: true
-                    }
-                }
+                tests: true
             }
         })
 
@@ -88,7 +84,6 @@ export const PUT = withLicense('laboratory', async (
             where: { id: params.id },
             data: {
                 name,
-                code,
                 description,
                 price: price !== undefined ? parseFloat(price) : undefined,
                 durationMinutes: totalDuration,
@@ -101,11 +96,7 @@ export const PUT = withLicense('laboratory', async (
                 } : {})
             },
             include: {
-                tests: {
-                    include: {
-                        labTest: true
-                    }
-                }
+                tests: true
             }
         })
 

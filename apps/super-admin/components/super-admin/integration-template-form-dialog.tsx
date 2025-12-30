@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import {
   Button,
   Dialog,
@@ -83,6 +83,42 @@ export function IntegrationTemplateFormDialog({
     options: [],
   })
   const [newOption, setNewOption] = useState({ label: "", value: "" })
+
+  // Reset form when template changes or dialog opens
+  useEffect(() => {
+    if (open) {
+      setName(template?.name || "")
+      setProvider(template?.provider || "")
+      setCategory(template?.category || "")
+      setDescription(template?.description || "")
+      setDocumentation(template?.documentation || "")
+      setIsPopular(template?.isPopular || false)
+
+      // Convert configSchema from object to array format if needed
+      let fields: ConfigField[] = []
+      if (template?.configSchema) {
+        if (Array.isArray(template.configSchema)) {
+          fields = template.configSchema
+        } else {
+          // Convert object-based schema to array format
+          fields = Object.entries(template.configSchema as Record<string, any>).map(([key, config]: [string, any]) => ({
+            key,
+            label: config.label || key,
+            type: config.type === 'secret' ? 'password' :
+              config.type === 'select' ? 'select' :
+                config.type === 'number' ? 'number' :
+                  config.type === 'url' ? 'url' : 'text',
+            placeholder: config.helpText || '',
+            description: config.helpText || '',
+            required: config.required || false,
+            options: config.options?.map((opt: string) => ({ label: opt, value: opt })) || []
+          }))
+        }
+      }
+      setConfigFields(fields)
+      setShowNewField(false)
+    }
+  }, [template, open])
 
   const categories = [
     { value: "llm", label: "LLM" },

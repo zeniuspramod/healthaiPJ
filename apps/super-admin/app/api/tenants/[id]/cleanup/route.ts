@@ -69,15 +69,46 @@ const POST = withSuperAdmin(async (request: NextRequest, context: any) => {
       requiresConfirmation: validatedData.requiresConfirmation,
     }
 
-    // Execute the cleanup operation
-    // TODO: Implement actual cleanup operations in tasks 9-10
-    const result = {
-      success: true,
-      message: `${validatedData.type} operation completed successfully (simulated)`,
-      data: {
-        operationType: validatedData.type,
-        tenantId: tenantId,
-        timestamp: new Date().toISOString()
+    // Execute the cleanup/recovery operation
+    let result;
+
+    if (validatedData.type === 'recover') {
+      const { DatabaseIsolationService } = await import('@healthai/services')
+      console.log(`[CleanupAPI] Attempting recovery for tenant ${tenantId} via DatabaseIsolationService.repairProvisioning...`)
+
+      try {
+        const repairedInstance = await DatabaseIsolationService.repairProvisioning(tenantId)
+        result = {
+          success: true,
+          message: 'Database provisioning repaired successfully. Connection restored and migrations applied.',
+          data: {
+            operationType: 'recover',
+            tenantId: tenantId,
+            timestamp: new Date().toISOString(),
+            instanceStatus: repairedInstance.status
+          }
+        }
+      } catch (error) {
+        console.error(`[CleanupAPI] Recovery failed:`, error)
+        result = {
+          success: false,
+          message: `Recovery failed: ${error instanceof Error ? error.message : 'Unknown error'}`,
+          data: {
+            operationType: 'recover',
+            timestamp: new Date().toISOString()
+          }
+        }
+      }
+    } else {
+      // TODO: Implement other cleanup operations in tasks 9-10
+      result = {
+        success: true,
+        message: `${validatedData.type} operation completed successfully (simulated)`,
+        data: {
+          operationType: validatedData.type,
+          tenantId: tenantId,
+          timestamp: new Date().toISOString()
+        }
       }
     }
 

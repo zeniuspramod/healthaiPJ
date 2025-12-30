@@ -32,3 +32,11 @@ export * from './components/form'
 export * from './components/pagination'
 export * from './components/use-toast'
 export * from './lib/utils'
+
+// Utils
+export function formatCurrency(amount: number, currency: string = "USD", locale: string = "en-US") {
+    return new Intl.NumberFormat(locale, {
+        style: "currency",
+        currency: currency,
+    }).format(amount)
+}

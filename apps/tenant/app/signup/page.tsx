@@ -13,31 +13,31 @@ import { debounce } from "lodash"
 import Link from "next/link"
 
 const COUNTRY_STATES: Record<string, string[]> = {
-    USA: ['Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut', 'Delaware', 'Florida', 'Georgia', 'Hawaii', 'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kansas', 'Kentucky', 'Louisiana', 'Maine', 'Maryland', 'Massachusetts', 'Michigan', 'Minnesota', 'Mississippi', 'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire', 'New Jersey', 'New Mexico', 'New York', 'North Carolina', 'North Dakota', 'Ohio', 'Oklahoma', 'Oregon', 'Pennsylvania', 'Rhode Island', 'South Carolina', 'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont', 'Virginia', 'Washington', 'West Virginia', 'Wisconsin', 'Wyoming'],
-    Canada: ['Alberta', 'British Columbia', 'Manitoba', 'New Brunswick', 'Newfoundland and Labrador', 'Northwest Territories', 'Nova Scotia', 'Nunavut', 'Ontario', 'Prince Edward Island', 'Quebec', 'Saskatchewan', 'Yukon'],
-    UK: ['England', 'Scotland', 'Wales', 'Northern Ireland'],
-    Australia: ['Australian Capital Territory', 'New South Wales', 'Northern Territory', 'Queensland', 'South Australia', 'Tasmania', 'Victoria', 'Western Australia'],
-    India: ['Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal'],
+    US: ['Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut', 'Delaware', 'Florida', 'Georgia', 'Hawaii', 'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kansas', 'Kentucky', 'Louisiana', 'Maine', 'Maryland', 'Massachusetts', 'Michigan', 'Minnesota', 'Mississippi', 'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire', 'New Jersey', 'New Mexico', 'New York', 'North Carolina', 'North Dakota', 'Ohio', 'Oklahoma', 'Oregon', 'Pennsylvania', 'Rhode Island', 'South Carolina', 'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont', 'Virginia', 'Washington', 'West Virginia', 'Wisconsin', 'Wyoming'],
+    CA: ['Alberta', 'British Columbia', 'Manitoba', 'New Brunswick', 'Newfoundland and Labrador', 'Northwest Territories', 'Nova Scotia', 'Nunavut', 'Ontario', 'Prince Edward Island', 'Quebec', 'Saskatchewan', 'Yukon'],
+    GB: ['England', 'Scotland', 'Wales', 'Northern Ireland'],
+    AU: ['Australian Capital Territory', 'New South Wales', 'Northern Territory', 'Queensland', 'South Australia', 'Tasmania', 'Victoria', 'Western Australia'],
+    IN: ['Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal'],
 };
 
 const COUNTRY_VALIDATION: Record<string, { zipCode: { pattern: RegExp, placeholder: string, label: string }, phone: { pattern: RegExp, placeholder: string } }> = {
-    USA: {
+    US: {
         zipCode: { pattern: /^\d{5}(-\d{4})?$/, placeholder: 'e.g., 10001 or 10001-1234', label: 'ZIP Code' },
         phone: { pattern: /^(\+1\s?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}$/, placeholder: 'e.g., +1 (555) 123-4567' }
     },
-    Canada: {
+    CA: {
         zipCode: { pattern: /^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/, placeholder: 'e.g., K1A 0B1', label: 'Postal Code' },
         phone: { pattern: /^(\+1\s?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}$/, placeholder: 'e.g., +1 (555) 123-4567' }
     },
-    UK: {
+    GB: {
         zipCode: { pattern: /^[A-Z]{1,2}\d{1,2}[A-Z]?\s?\d[A-Z]{2}$/i, placeholder: 'e.g., SW1A 1AA', label: 'Postcode' },
         phone: { pattern: /^(\+44\s?)?(\(0\)\s?)?(\d{4}\s?\d{6}|\d{3}\s?\d{3}\s?\d{4})$/, placeholder: 'e.g., +44 20 7946 0958' }
     },
-    Australia: {
+    AU: {
         zipCode: { pattern: /^\d{4}$/, placeholder: 'e.g., 2000', label: 'Postcode' },
         phone: { pattern: /^(\+61\s?)?(\(0\)\s?)?\d{1}\s?\d{4}\s?\d{4}$/, placeholder: 'e.g., +61 2 1234 5678' }
     },
-    India: {
+    IN: {
         zipCode: { pattern: /^\d{6}$/, placeholder: 'e.g., 110001', label: 'PIN Code' },
         phone: { pattern: /^(\+91\s?)?\d{10}$/, placeholder: 'e.g., +91 9876543210' }
     },
@@ -84,6 +84,13 @@ export default function SignupPage() {
     const [loadingPlans, setLoadingPlans] = useState(false)
     const [plansError, setPlansError] = useState(false)
 
+    // Master data state
+    const [countries, setCountries] = useState<any[]>([])
+    const [states, setStates] = useState<any[]>([])
+    const [orgTypes, setOrgTypes] = useState<any[]>([])
+    const [timezones, setTimezones] = useState<any[]>([])
+    const [loadingMasterData, setLoadingMasterData] = useState(false)
+
     useEffect(() => {
         const fetchPlans = async () => {
             setLoadingPlans(true)
@@ -112,6 +119,48 @@ export default function SignupPage() {
         }
     }, [step])
 
+    // Fetch master data on mount
+    // TODO: Re-enable when API endpoints are properly configured
+    /*
+    useEffect(() => {
+        const fetchMasterData = async () => {
+            setLoadingMasterData(true)
+            try {
+                const [countriesRes, orgTypesRes, timezonesRes] = await Promise.all([
+                    fetch('/api/master/geography/countries'),
+                    fetch('/api/master/organization-types'),
+                    fetch('/api/master/timezones')
+                ])
+
+                if (countriesRes.ok) {
+                    const data = await countriesRes.json()
+                    setCountries(Array.isArray(data) ? data : data.countries || [])
+                } else {
+                    console.error('Failed to fetch countries:', countriesRes.status, countriesRes.statusText)
+                }
+                if (orgTypesRes.ok) {
+                    setOrgTypes(await orgTypesRes.json())
+                } else {
+                    console.error('Failed to fetch org types:', orgTypesRes.status, orgTypesRes.statusText)
+                }
+                if (timezonesRes.ok) {
+                    setTimezones(await timezonesRes.json())
+                } else {
+                    console.error('Failed to fetch timezones:', timezonesRes.status, timezonesRes.statusText)
+                }
+            } catch (error) {
+                console.error('Error fetching master data:', error)
+                // Set error message for user
+                setError('Failed to load form data. Please refresh the page.')
+            } finally {
+                setLoadingMasterData(false)
+            }
+        }
+
+        fetchMasterData()
+    }, [])
+    */
+
     const [formData, setFormData] = useState({
         organization: {
             name: "",
@@ -122,7 +171,7 @@ export default function SignupPage() {
             city: "",
             state: "",
             zipCode: "",
-            country: "USA",
+            country: "US",
             timezone: "UTC"
         },
         admin: {
@@ -185,6 +234,33 @@ export default function SignupPage() {
             checkSubdomain(value)
         }
     }
+
+    // Fetch states when country changes
+    // TODO: Re-enable when API endpoints are properly configured
+    /*
+    useEffect(() => {
+        const fetchStates = async () => {
+            if (!formData.organization.country) {
+                setStates([])
+                return
+            }
+
+            try {
+                const res = await fetch(`/api/master/geography/states?countryCode=${formData.organization.country}`)
+                if (res.ok) {
+                    setStates(await res.json())
+                } else {
+                    setStates([])
+                }
+            } catch (error) {
+                console.error('Error fetching states:', error)
+                setStates([])
+            }
+        }
+
+        fetchStates()
+    }, [formData.organization.country])
+    */
 
     // Debounced subdomain check
     const checkSubdomain = useCallback(debounce(async (subdomain: string) => {
@@ -323,6 +399,20 @@ export default function SignupPage() {
         }
     }
 
+    // Get price for selected country (regional pricing support)
+    const getPlanPrice = (plan: any) => {
+        // 1. Regional Price
+        const regional = plan.pricing?.find((p: any) => p.countryCode === formData.organization.country);
+        if (regional) return { price: regional.price, currency: regional.currency };
+
+        // 2. Global Price
+        const global = plan.pricing?.find((p: any) => !p.countryCode);
+        if (global) return { price: global.price, currency: global.currency };
+
+        // 3. Legacy Fallback
+        return { price: plan.price, currency: plan.currency };
+    }
+
     const countryValidation = COUNTRY_VALIDATION[formData.organization.country] || COUNTRY_VALIDATION.Other
     const availableStates = COUNTRY_STATES[formData.organization.country] || []
 
@@ -332,7 +422,7 @@ export default function SignupPage() {
             return
         }
         if (!countryValidation.phone.pattern.test(phone)) {
-            setPhoneError(`Invalid phone format for ${formData.organization.country}. ${countryValidation.phone.placeholder}`)
+            setPhoneError(`Invalid phone format for ${formData.organization.country}.${countryValidation.phone.placeholder}`)
         } else {
             setPhoneError('')
         }
@@ -344,7 +434,7 @@ export default function SignupPage() {
             return
         }
         if (!countryValidation.zipCode.pattern.test(zipCode)) {
-            setZipError(`Invalid ${countryValidation.zipCode.label.toLowerCase()} format for ${formData.organization.country}. ${countryValidation.zipCode.placeholder}`)
+            setZipError(`Invalid ${countryValidation.zipCode.label.toLowerCase()} format for ${formData.organization.country}.${countryValidation.zipCode.placeholder}`)
         } else {
             setZipError('')
         }
@@ -370,7 +460,7 @@ export default function SignupPage() {
                         {/* Step Indicators */}
                         <div className="flex gap-2">
                             {[1, 2, 3, 4, 5].map(i => (
-                                <div key={i} className={`h-2 w-12 rounded-full transition-colors ${i <= step ? 'bg-[#FF6B35]' : 'bg-white/20'}`} />
+                                <div key={i} className={`h - 2 w - 12 rounded - full transition - colors ${i <= step ? 'bg-[#FF6B35]' : 'bg-white/20'} `} />
                             ))}
                         </div>
                     </div>
@@ -429,12 +519,11 @@ export default function SignupPage() {
                                     <Select value={formData.organization.country} onValueChange={(val: string) => updateOrg('country', val)}>
                                         <SelectTrigger><SelectValue /></SelectTrigger>
                                         <SelectContent>
-                                            <SelectItem value="USA">United States</SelectItem>
-                                            <SelectItem value="Canada">Canada</SelectItem>
-                                            <SelectItem value="UK">United Kingdom</SelectItem>
-                                            <SelectItem value="Australia">Australia</SelectItem>
-                                            <SelectItem value="India">India</SelectItem>
-                                            <SelectItem value="Other">Other</SelectItem>
+                                            <SelectItem value="US">United States</SelectItem>
+                                            <SelectItem value="CA">Canada</SelectItem>
+                                            <SelectItem value="GB">United Kingdom</SelectItem>
+                                            <SelectItem value="AU">Australia</SelectItem>
+                                            <SelectItem value="IN">India</SelectItem>
                                         </SelectContent>
                                     </Select>
                                 </div>
@@ -570,7 +659,7 @@ export default function SignupPage() {
                                             {subscriptionPlans.slice(currentPlanIndex, currentPlanIndex + PLANS_PER_PAGE).map(plan => (
                                                 <div
                                                     key={plan.id}
-                                                    className={`p-6 border-2 rounded-xl cursor-pointer transition-all ${formData.deployment.subscriptionPlanId === plan.id ? 'border-blue-600 bg-blue-50' : 'border-slate-200 hover:border-blue-300'}`}
+                                                    className={`p - 6 border - 2 rounded - xl cursor - pointer transition - all ${formData.deployment.subscriptionPlanId === plan.id ? 'border-blue-600 bg-blue-50' : 'border-slate-200 hover:border-blue-300'} `}
                                                     onClick={() => updateDeploy('subscriptionPlanId', plan.id)}
                                                 >
                                                     <div className="flex justify-between items-start mb-2">
@@ -578,8 +667,11 @@ export default function SignupPage() {
                                                         {formData.deployment.subscriptionPlanId === plan.id && <CheckCircle className="h-5 w-5 text-blue-600" />}
                                                     </div>
                                                     <div className="text-2xl font-bold mb-2">
-                                                        {plan.currency === 'USD' ? '$' : plan.currency}
-                                                        {plan.price}
+                                                        {(() => {
+                                                            const { price, currency } = getPlanPrice(plan);
+                                                            const symbol = currency === 'USD' ? '$' : currency === 'INR' ? '₹' : currency === 'GBP' ? '£' : currency === 'EUR' ? '€' : currency;
+                                                            return `${symbol}${price}`;
+                                                        })()}
                                                         <span className="text-sm font-normal text-slate-500">/{plan.billingCycle}</span>
                                                     </div>
                                                     <p className="text-sm text-slate-600 mb-4">{plan.description}</p>
@@ -656,7 +748,7 @@ export default function SignupPage() {
 
                             <div className="grid md:grid-cols-2 gap-6">
                                 <div
-                                    className={`p-6 border-2 rounded-xl cursor-pointer transition-all ${formData.deployment.model === 'shared' ? 'border-blue-600 bg-blue-50' : 'border-slate-200 hover:border-blue-300'}`}
+                                    className={`p - 6 border - 2 rounded - xl cursor - pointer transition - all ${formData.deployment.model === 'shared' ? 'border-blue-600 bg-blue-50' : 'border-slate-200 hover:border-blue-300'} `}
                                     onClick={() => updateDeploy('model', 'shared')}
                                 >
                                     <div className="flex items-start justify-between mb-4">
@@ -670,7 +762,7 @@ export default function SignupPage() {
                                 </div>
 
                                 <div
-                                    className={`p-6 border-2 rounded-xl cursor-pointer transition-all ${formData.deployment.model === 'isolated' ? 'border-purple-600 bg-purple-50' : 'border-slate-200 hover:border-purple-300'}`}
+                                    className={`p - 6 border - 2 rounded - xl cursor - pointer transition - all ${formData.deployment.model === 'isolated' ? 'border-purple-600 bg-purple-50' : 'border-slate-200 hover:border-purple-300'} `}
                                     onClick={() => updateDeploy('model', 'isolated')}
                                 >
                                     <div className="flex items-start justify-between mb-4">
@@ -754,22 +846,22 @@ export default function SignupPage() {
                             <div className="space-y-6 max-w-md mx-auto">
                                 {/* Tenant Record */}
                                 <div className="flex items-center gap-4">
-                                    <div className={`h-8 w-8 rounded-full flex items-center justify-center transition-colors ${provisioningStep > 1 ? 'bg-green-100 text-green-600' : provisioningStep === 1 ? 'bg-blue-100 text-blue-600' : 'bg-slate-100 text-slate-400'}`}>
+                                    <div className={`h - 8 w - 8 rounded - full flex items - center justify - center transition - colors ${provisioningStep > 1 ? 'bg-green-100 text-green-600' : provisioningStep === 1 ? 'bg-blue-100 text-blue-600' : 'bg-slate-100 text-slate-400'} `}>
                                         {provisioningStep > 1 ? <CheckCircle className="h-5 w-5" /> : provisioningStep === 1 ? <Loader2 className="h-5 w-5 animate-spin" /> : <Building2 className="h-5 w-5" />}
                                     </div>
                                     <div className="flex-1">
-                                        <h4 className={`font-medium ${provisioningStep >= 1 ? 'text-slate-900' : 'text-slate-400'}`}>Creating Organization Record</h4>
+                                        <h4 className={`font - medium ${provisioningStep >= 1 ? 'text-slate-900' : 'text-slate-400'} `}>Creating Organization Record</h4>
                                         {provisioningStep === 1 && <p className="text-xs text-blue-600 animate-pulse">Processing...</p>}
                                     </div>
                                 </div>
 
                                 {/* Database */}
                                 <div className="flex items-center gap-4">
-                                    <div className={`h-8 w-8 rounded-full flex items-center justify-center transition-colors ${provisioningStep > 2 ? 'bg-green-100 text-green-600' : provisioningStep === 2 ? 'bg-purple-100 text-purple-600' : 'bg-slate-100 text-slate-400'}`}>
+                                    <div className={`h - 8 w - 8 rounded - full flex items - center justify - center transition - colors ${provisioningStep > 2 ? 'bg-green-100 text-green-600' : provisioningStep === 2 ? 'bg-purple-100 text-purple-600' : 'bg-slate-100 text-slate-400'} `}>
                                         {provisioningStep > 2 ? <CheckCircle className="h-5 w-5" /> : provisioningStep === 2 ? <Loader2 className="h-5 w-5 animate-spin" /> : <Database className="h-5 w-5" />}
                                     </div>
                                     <div className="flex-1">
-                                        <h4 className={`font-medium ${provisioningStep >= 2 ? 'text-slate-900' : 'text-slate-400'}`}>
+                                        <h4 className={`font - medium ${provisioningStep >= 2 ? 'text-slate-900' : 'text-slate-400'} `}>
                                             {formData.deployment.model === 'isolated' ? 'Provisioning Isolated Database' : 'Configuring Shared Schema'}
                                         </h4>
                                         {provisioningStep === 2 && <p className="text-xs text-purple-600 animate-pulse">Deploying resources...</p>}
@@ -778,11 +870,11 @@ export default function SignupPage() {
 
                                 {/* Admin */}
                                 <div className="flex items-center gap-4">
-                                    <div className={`h-8 w-8 rounded-full flex items-center justify-center transition-colors ${provisioningStep > 3 ? 'bg-green-100 text-green-600' : provisioningStep === 3 ? 'bg-orange-100 text-orange-600' : 'bg-slate-100 text-slate-400'}`}>
+                                    <div className={`h - 8 w - 8 rounded - full flex items - center justify - center transition - colors ${provisioningStep > 3 ? 'bg-green-100 text-green-600' : provisioningStep === 3 ? 'bg-orange-100 text-orange-600' : 'bg-slate-100 text-slate-400'} `}>
                                         {provisioningStep > 3 ? <CheckCircle className="h-5 w-5" /> : provisioningStep === 3 ? <Loader2 className="h-5 w-5 animate-spin" /> : <User className="h-5 w-5" />}
                                     </div>
                                     <div className="flex-1">
-                                        <h4 className={`font-medium ${provisioningStep >= 3 ? 'text-slate-900' : 'text-slate-400'}`}>Creating Administrator Account</h4>
+                                        <h4 className={`font - medium ${provisioningStep >= 3 ? 'text-slate-900' : 'text-slate-400'} `}>Creating Administrator Account</h4>
                                         {provisioningStep === 3 && <p className="text-xs text-orange-600 animate-pulse">Setting up permissions...</p>}
                                     </div>
                                 </div>

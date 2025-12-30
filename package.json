@@ -18,5 +18,8 @@
     "apps/*",
     "packages/*"
   ],
-  "packageManager": "npm@10.2.4"
+  "packageManager": "npm@10.2.4",
+  "prisma": {
+    "seed": "node seed-master-data.js"
+  }
 }

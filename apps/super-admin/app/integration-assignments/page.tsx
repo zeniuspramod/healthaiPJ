@@ -405,7 +405,7 @@ const IntegrationAssignmentsContent = () => {
                                 View Tenant
                               </DropdownMenuItem>
                               <DropdownMenuItem
-                                onClick={() => router.push(`/super-admin/integration-templates/${assignment.templateId}`)}
+                                onClick={() => router.push(`/integrations`)}
                               >
                                 <Package className="h-4 w-4 mr-2" />
                                 View Template

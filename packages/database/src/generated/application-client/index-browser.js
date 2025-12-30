@@ -199,6 +199,8 @@ exports.Prisma.PatientScalarFieldEnum = {
   advanceDirectives: 'advanceDirectives',
   preferredCommunicationMethod: 'preferredCommunicationMethod',
   communicationChannel: 'communicationChannel',
+  abhaId: 'abhaId',
+  abhaAddress: 'abhaAddress',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -608,6 +610,22 @@ exports.Prisma.ImagingOrderScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.QueueTokenScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  patientId: 'patientId',
+  visitId: 'visitId',
+  invoiceId: 'invoiceId',
+  tokenNumber: 'tokenNumber',
+  series: 'series',
+  sequence: 'sequence',
+  status: 'status',
+  station: 'station',
+  generatedAt: 'generatedAt',
+  calledAt: 'calledAt',
+  completedAt: 'completedAt'
+};
+
 exports.Prisma.MedicationScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -657,6 +675,26 @@ exports.Prisma.StockMovementScalarFieldEnum = {
   newStock: 'newStock',
   notes: 'notes',
   createdAt: 'createdAt'
+};
+
+exports.Prisma.RateListScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  name: 'name',
+  type: 'type',
+  isDefault: 'isDefault',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.RateListItemScalarFieldEnum = {
+  id: 'id',
+  rateListId: 'rateListId',
+  itemId: 'itemId',
+  itemType: 'itemType',
+  price: 'price',
+  discount: 'discount'
 };
 
 exports.Prisma.InvoiceScalarFieldEnum = {
@@ -1186,9 +1224,12 @@ exports.Prisma.ModelName = {
   LabResultItem: 'LabResultItem',
   LabSample: 'LabSample',
   ImagingOrder: 'ImagingOrder',
+  QueueToken: 'QueueToken',
   Medication: 'Medication',
   PrescriptionOrder: 'PrescriptionOrder',
   StockMovement: 'StockMovement',
+  RateList: 'RateList',
+  RateListItem: 'RateListItem',
   Invoice: 'Invoice',
   Payment: 'Payment',
   Department: 'Department',

@@ -100,7 +100,7 @@ export async function PATCH(
       {
         name: body.name,
         description: body.description,
-        configSchema: body.configSchema,
+        configSchema: body.configFields, // Use configFields from request body
         isPopular: body.isPopular,
         documentation: body.documentation,
       },

@@ -18,7 +18,7 @@ export const POST = withLicense('laboratory', async (request: NextRequest) => {
         const body = await request.json()
         const { name, code, description, price, testIds, active } = body
 
-        if (!name || !code || !price || !testIds || testIds.length === 0) {
+        if (!name || !price || !testIds || testIds.length === 0) {
             return NextResponse.json({ error: "Missing required fields" }, { status: 400 })
         }
 
@@ -37,11 +37,10 @@ export const POST = withLicense('laboratory', async (request: NextRequest) => {
         const labPackage = await db.labPackage.create({
             data: {
                 name,
-                code,
                 description,
                 price: parseFloat(price),
                 tenantId: session.user.tenantId!,
-                active: active ?? true,
+                isActive: active ?? true,
                 durationMinutes: totalDuration, // Store aggregated duration
                 tests: {
                     connect: testIds.map((testId: string) => ({ id: testId }))
@@ -77,7 +76,7 @@ export const GET = withLicense('laboratory', async (request: NextRequest) => {
         const packages = await db.labPackage.findMany({
             where: {
                 tenantId: session.user.tenantId,
-                ...(activeOnly ? { active: true } : {})
+                ...(activeOnly ? { isActive: true } : {})
             },
             include: {
                 tests: true

@@ -63,10 +63,10 @@ export class DatabaseIsolationService {
      * Get provisioning configuration from environment
      */
     private static getProvisioningConfig(): DatabaseProvisioningConfig {
-        const mode = (process.env.DB_PROVISIONING_MODE || 'schema') as 'schema' | 'database'
-
+        // Enforce 'database' mode as we only support Shared (Column-based) or Isolated (Separate DB)
+        // Schema isolation is deprecated/removed.
         return {
-            mode,
+            mode: 'database',
             host: process.env.DEDICATED_DB_HOST || process.env.DATABASE_HOST || 'localhost',
             port: parseInt(process.env.DEDICATED_DB_PORT || process.env.DATABASE_PORT || '5432'),
             adminUser: process.env.DB_ADMIN_USER || 'postgres',
@@ -76,9 +76,8 @@ export class DatabaseIsolationService {
 
     /**
      * Provision a dedicated database for a tenant
-     * Supports two modes:
-     * 1. 'schema' mode: Creates a PostgreSQL schema within the same database (default)
-     * 2. 'database' mode: Creates a completely separate PostgreSQL database
+     * Supports only:
+     * 1. 'database' mode: Creates a completely separate PostgreSQL database
      * 
      * Requirements: 6.4, 21.2, 21.3
      */
@@ -97,126 +96,29 @@ export class DatabaseIsolationService {
 
         // Check if tenant already has a dedicated database
         if (tenant.databaseInstance) {
-            throw new Error('Tenant already has a dedicated database')
+            console.log(`[DatabaseIsolationService] Tenant ${tenantId} already has a database instance. Returning existing instance.`)
+            return tenant.databaseInstance
         }
 
         const config = this.getProvisioningConfig()
 
-        if (config.mode === 'database') {
-            return this.provisionSeparateDatabase(tenantId, config)
-        } else {
-            return this.provisionDatabaseSchema(tenantId, config)
-        }
-    }
-
-    /**
-     * Cleanup (delete) a dedicated database or schema for a tenant
-     * Requirements: 6.5, 21.4
-     */
-    static async cleanupDedicatedDatabase(tenantId: string): Promise<void> {
-        const tenant = await prisma.tenant.findUnique({
-            where: { id: tenantId },
-            include: {
-                databaseInstance: true,
-            },
-        })
-
-        if (!tenant || !tenant.databaseInstance) {
-            // Nothing to clean up
-            return
-        }
-
-        const dbInstance = tenant.databaseInstance
-        const config = this.getProvisioningConfig()
-        const adminUser = config.adminUser || 'postgres'
-
-        try {
-            // Determine if it's schema mode or separate database mode based on username
-            // Schema mode uses the admin user (postgres)
-            // Separate database mode uses a generated user (user_...)
-            const isSchemaMode = dbInstance.username === adminUser
-
-            if (isSchemaMode) {
-                // Schema mode: Connect to postgres db and drop schema
-                const password = this.decryptPassword(dbInstance.password)
-
-                const adminClient = new Client({
-                    host: dbInstance.host,
-                    port: dbInstance.port,
-                    user: dbInstance.username,
-                    password: password,
-                    database: 'postgres',
-                })
-
-                await adminClient.connect()
-                await adminClient.query(`DROP SCHEMA IF EXISTS "${dbInstance.database}" CASCADE`)
-                await adminClient.end()
-            } else {
-                // Separate DB mode: Connect as admin to drop db and user
-                if (!config.adminPassword) {
-                    throw new Error('Admin password required for database cleanup')
-                }
-
-                const adminClient = new Client({
-                    host: dbInstance.host,
-                    port: dbInstance.port,
-                    user: adminUser,
-                    password: config.adminPassword,
-                    database: 'postgres',
-                })
-
-                await adminClient.connect()
-                // Drop database (must be done before dropping user)
-                // Force close connections to the database first
-                await adminClient.query(`
-                    SELECT pg_terminate_backend(pid)
-                    FROM pg_stat_activity
-                    WHERE datname = '${dbInstance.database}'
-                `)
-                await adminClient.query(`DROP DATABASE IF EXISTS "${dbInstance.database}"`)
-                // Drop user
-                await adminClient.query(`DROP USER IF EXISTS "${dbInstance.username}"`)
-                await adminClient.end()
-            }
-
-            // Cleanup databaseInstance record
-            await prisma.databaseInstance.delete({
-                where: { id: dbInstance.id },
-            })
-
-            // Cleanup tenant fields
-            await prisma.tenant.update({
-                where: { id: tenantId },
-                data: {
-                    databaseHost: null,
-                    databasePort: null,
-                    databaseName: null,
-                    databaseUsername: null,
-                    databasePassword: null,
-                    databaseSSL: false,
-                    dedicatedDatabaseUrl: null,
-                    deploymentModel: 'shared', // Revert to shared model
-                },
-            })
-
-            console.log(`✓ Cleanup completed for tenant ${tenantId}`)
-        } catch (error) {
-            console.error('Cleanup failed:', error)
-            throw new Error(`Failed to cleanup dedicated database: ${error instanceof Error ? error.message : 'Unknown error'}`)
-        }
+        // Always usage provisionSeparateDatabase since schema mode is removed
+        return this.provisionSeparateDatabase(tenantId, config)
     }
 
     /**
      * Provision a separate PostgreSQL database for a tenant
      * This provides true physical isolation
+     * 
+     * CRITICAL FIX: Removed trailing spaces from databaseName and username template literals
      */
     private static async provisionSeparateDatabase(
         tenantId: string,
         config: DatabaseProvisioningConfig
     ): Promise<ManagementTypes.DatabaseInstance> {
-        // Generate unique database name
-        const databaseName = `tenant_${tenantId.toLowerCase().replace(/-/g, '_')} `
-        const username = `user_${tenantId.substring(0, 8)} `
+        // Generate unique database name - FIXED: removed trailing space
+        const databaseName = `tenant_${tenantId.toLowerCase().replace(/-/g, '_')}`
+        const username = `user_${tenantId.substring(0, 8)}`
         const password = this.generateSecurePassword()
         const encryptedPassword = this.encryptPassword(password)
 
@@ -231,7 +133,7 @@ export class DatabaseIsolationService {
             // Ensure port is an integer
             const port = parseInt(String(config.port), 10)
             if (isNaN(port) || port <= 0 || port > 65535) {
-                throw new Error(`Invalid port number: ${config.port} `)
+                throw new Error(`Invalid port number: ${config.port}`)
             }
 
             // Connect as admin user to create database and user
@@ -241,10 +143,12 @@ export class DatabaseIsolationService {
                 user: config.adminUser,
                 password: config.adminPassword,
                 database: 'postgres', // Connect to default database
+                // Disable SSL for localhost
+                ssl: config.host === 'localhost' || config.host === '127.0.0.1' ? false : { rejectUnauthorized: false }
             })
 
             await adminClient.connect()
-            console.log(`Creating database user: ${username} `)
+            console.log(`Creating database user: ${username}`)
 
             // Create database user (escape single quotes in password)
             const escapedPassword = password.replace(/'/g, "''")
@@ -252,7 +156,7 @@ export class DatabaseIsolationService {
             console.log(`✓ User created`)
 
             // Create database
-            console.log(`Creating database: ${databaseName} `)
+            console.log(`Creating database: ${databaseName}`)
             await adminClient.query(`CREATE DATABASE "${databaseName}" OWNER "${username}"`)
             console.log(`✓ Database created`)
 
@@ -291,7 +195,7 @@ export class DatabaseIsolationService {
             this.validateConnectionString(connectionString)
 
             // Run migrations to create tables in the new database
-            await this.runMigrationsOnDatabase(connectionString)
+            await this.runMigrationsOnDatabase(connectionString, false)
 
             // Update tenant with encrypted connection string using DatabaseEncryptionService
             const { DatabaseEncryptionService } = await import('./database-encryption-service')
@@ -338,217 +242,363 @@ export class DatabaseIsolationService {
                 }
             }
 
-            throw new Error(`Failed to provision dedicated database: ${error instanceof Error ? error.message : 'Unknown error'} `)
+            throw new Error(`Failed to provision dedicated database: ${error instanceof Error ? error.message : 'Unknown error'}`)
         }
     }
 
+
+
     /**
-     * Provision a PostgreSQL schema within the shared database
-     * This provides logical isolation but shares the same database instance
+     * Repair provisioning for a tenant
+     * Used when the database instance exists but the tenant configuration or schema is missing.
+     * Re-runs migrations and ensures TenantConfig is saved.
      */
-    private static async provisionDatabaseSchema(
-        tenantId: string,
-        config: DatabaseProvisioningConfig
-    ): Promise<any> {
-        // Generate unique schema name (PostgreSQL schema, not database)
-        const schemaName = `tenant_${tenantId.toLowerCase().replace(/-/g, '_')}`
+    static async repairProvisioning(tenantId: string): Promise<ManagementTypes.DatabaseInstance> {
+        console.log(`[DatabaseIsolationService] Repairing provisioning for tenant ${tenantId}`)
 
-        // For schema mode, use the admin credentials (no separate user needed)
-        const username = config.adminUser || 'postgres'
-        const password = config.adminPassword || 'postgres'
-        const encryptedPassword = this.encryptPassword(password)
+        const tenant = await prisma.tenant.findUnique({
+            where: { id: tenantId },
+            include: { databaseInstance: true }
+        })
 
-        // Validate configuration
-        if (!config.host || !config.port || !username || !password) {
-            throw new Error('Invalid database configuration: missing required fields')
+        if (!tenant || !tenant.databaseInstance) {
+            throw new Error('Cannot repair: Tenant or Database Instance not found')
         }
 
-        // Ensure port is an integer
-        const port = parseInt(String(config.port), 10)
-        if (isNaN(port) || port <= 0 || port > 65535) {
-            throw new Error(`Invalid port number: ${config.port}`)
+        const instance = tenant.databaseInstance
+        // Decrypt password
+        const password = this.decryptPassword(instance.password)
+
+        // Build connection string
+        const connectionString = this.buildConnectionString({
+            host: instance.host,
+            port: instance.port,
+            database: instance.database,
+            username: instance.username,
+            password: password
+        })
+
+        // Run migrations
+        console.log(`[DatabaseIsolationService] Re-running migrations...`)
+        // Pass attemptRepair=false to allow hard reset to trigger on first P1014 error
+        // The recursive call inside runMigrationsOnDatabase will pass true to prevent infinite loops
+        await this.runMigrationsOnDatabase(connectionString, false)
+
+        // Note: TenantConfig is already saved during initial provisioning
+        // No need to save it again here, which would cause FK constraint errors
+        // with the 'system-repair' user ID that doesn't exist
+
+        // Update Instance status
+        const updatedInstance = await prisma.databaseInstance.update({
+            where: { id: instance.id },
+            data: { status: 'active' }
+        })
+
+        console.log(`[DatabaseIsolationService] Repair successful. Instance active.`)
+        return updatedInstance
+    }
+
+    /**
+     * Cleanup (delete) a dedicated database for a tenant
+     * Requirements: 6.5, 21.4
+     */
+    static async cleanupDedicatedDatabase(tenantId: string): Promise<void> {
+        const tenant = await prisma.tenant.findUnique({
+            where: { id: tenantId },
+            include: {
+                databaseInstance: true,
+            },
+        })
+
+        if (!tenant || !tenant.databaseInstance) {
+            // Nothing to clean up
+            return
         }
+
+        const dbInstance = tenant.databaseInstance
+        const config = this.getProvisioningConfig()
+        const adminUser = config.adminUser || 'postgres'
 
         try {
-            // Create the PostgreSQL schema using direct connection
+            // We only support separate database mode now
+            if (!config.adminPassword) {
+                throw new Error('Admin password required for database cleanup')
+            }
+
             const adminClient = new Client({
-                host: config.host,
-                port: port,
-                user: username,
-                password,
-                database: 'postgres', // Connect to postgres database to create schema
+                host: dbInstance.host,
+                port: dbInstance.port,
+                user: adminUser,
+                password: config.adminPassword,
+                database: 'postgres',
             })
 
             await adminClient.connect()
-            await adminClient.query(`CREATE SCHEMA IF NOT EXISTS "${schemaName}"`)
+
+            // Kill active connections first
+            await adminClient.query(`
+                SELECT pg_terminate_backend(pid)
+                FROM pg_stat_activity
+                WHERE datname = '${dbInstance.database}'
+            `)
+
+            // Drop database (must be done before dropping user)
+            await adminClient.query(`DROP DATABASE IF EXISTS "${dbInstance.database}"`)
+
+            // Drop user if it's a dedicated user (starts with user_)
+            if (dbInstance.username.startsWith('user_')) {
+                await adminClient.query(`DROP USER IF EXISTS "${dbInstance.username}"`)
+            }
+
             await adminClient.end()
 
-            // Create database instance record
-            const dbInstance = await prisma.databaseInstance.create({
-                data: {
-                    tenantId,
-                    host: config.host,
-                    port: port,
-                    database: schemaName, // Store schema name
-                    username,
-                    password: encryptedPassword,
-                    status: 'provisioning',
-                    version: '15.0', // Default PostgreSQL version
-                },
+            // Cleanup databaseInstance record
+            await prisma.databaseInstance.delete({
+                where: { id: dbInstance.id },
             })
 
-            // Build connection string for the schema
-            // IMPORTANT: The ?schema= parameter tells Prisma to use this schema
-            const connectionString = this.buildConnectionString({
-                host: config.host,
-                port: port,
-                database: 'postgres',
-                username,
-                password,
-            }) + `?schema=${encodeURIComponent(schemaName)}`
-
-            // Run migrations to create tables in the new schema using Prisma db push
-            // This ensures the schema matches schema.application.prisma exactly
-            await this.runMigrationsOnDatabase(connectionString)
-
-            // Encrypt and store connection string in tenant record using DatabaseEncryptionService
-            const { DatabaseEncryptionService } = await import('./database-encryption-service')
-            const dbConfig = {
-                host: config.host,
-                port: port,
-                database: 'postgres', // Connect to main postgres database for schema mode
-                username,
-                password,
-                ssl: false, // Disable SSL for localhost
-            }
-            const encryptedData = DatabaseEncryptionService.encryptConfig(dbConfig)
-            const serializedEncrypted = DatabaseEncryptionService.serialize(encryptedData)
-
+            // Cleanup tenant fields
             await prisma.tenant.update({
                 where: { id: tenantId },
                 data: {
-                    databaseHost: config.host,
-                    databasePort: port,
-                    databaseName: schemaName,
-                    databaseUsername: username,
-                    databasePassword: serializedEncrypted,
+                    databaseHost: null,
+                    databasePort: null,
+                    databaseName: null,
+                    databaseUsername: null,
+                    databasePassword: null,
                     databaseSSL: false,
-                    dedicatedDatabaseUrl: serializedEncrypted,
+                    dedicatedDatabaseUrl: null,
+                    deploymentModel: 'shared', // Revert to shared model
                 },
             })
 
-            // Update status to active after successful migration
-            const updatedInstance = await prisma.databaseInstance.update({
-                where: { id: dbInstance.id },
-                data: { status: 'active' },
+            console.log(`✓ Cleanup completed for tenant ${tenantId}`)
+        } catch (error) {
+            console.error('Cleanup failed:', error)
+            throw new Error(`Failed to cleanup dedicated database: ${error instanceof Error ? error.message : 'Unknown error'}`)
+        }
+    }
+
+    // ... (provisionSeparateDatabase stays)
+
+    // REMOVED provisionDatabaseSchema
+
+
+    /**
+     * Perform a hard reset of the database by dropping and recreating the DATABASE.
+     * ONLY valid for Isolated Tenants (separate DB).
+     * 
+     * Security: Requires Admin credentials to connect to 'postgres' and DROP DATABASE.
+     * Returns: Admin connection string to use for the retry migration
+     */
+    private static async hardResetDatabase(connectionString: string): Promise<string> {
+        console.log(`[DatabaseIsolationService] ⚠️  HARD RESET TRIGGERED - Performing DROP/CREATE DATABASE...`)
+
+        // 1. Identify if this is a safe-to-reset isolated database
+        // We parse the connection string to find the DB name and User
+        const url = new URL(connectionString)
+        // URL-decode the values to handle special characters (e.g., %20 for space)
+        const targetDbName = decodeURIComponent(url.pathname.slice(1)) // Remove leading slash and decode
+        const targetDbUser = decodeURIComponent(url.username)
+        const targetDbHost = url.hostname
+        const targetDbPort = parseInt(url.port || '5432')
+        const targetDbPassword = decodeURIComponent(url.password)
+
+        console.log(`[DatabaseIsolationService] Target: ${targetDbName} (user: ${targetDbUser}, host: ${targetDbHost}:${targetDbPort})`)
+
+        // SAFETY: Only allow resetting databases that start with 'tenant_' and user starting with 'user_'
+        if (!targetDbName.startsWith('tenant_') || !targetDbUser.startsWith('user_')) {
+            throw new Error(`[DatabaseIsolationService] ❌ SAFETY BLOCK: Attempted to hard reset what appears to be a shared or system database (${targetDbName}). Reset allowed only for 'tenant_*' databases with 'user_*' owners.`)
+        }
+
+        const config = this.getProvisioningConfig()
+        if (!config.adminPassword) {
+            throw new Error('[DatabaseIsolationService] ❌ Admin password required for hard reset (DROP DATABASE).')
+        }
+
+        // 2. Connect to maintenance DB (postgres) as Admin
+        const adminClient = new Client({
+            host: targetDbHost,
+            port: targetDbPort,
+            user: config.adminUser,
+            password: config.adminPassword,
+            database: 'postgres',
+            // Disable SSL for localhost, enable for remote hosts
+            ssl: targetDbHost === 'localhost' || targetDbHost === '127.0.0.1' ? false : { rejectUnauthorized: false }
+        })
+
+        try {
+            await adminClient.connect()
+            console.log(`[DatabaseIsolationService] ✓ Connected to postgres as admin`)
+
+            console.log(`[DatabaseIsolationService] Terminating active connections to ${targetDbName}...`)
+            const terminateResult = await adminClient.query(`
+                SELECT pg_terminate_backend(pid)
+                FROM pg_stat_activity
+                WHERE datname = $1 AND pid <> pg_backend_pid()
+            `, [targetDbName])
+            console.log(`[DatabaseIsolationService] ✓ Terminated ${terminateResult.rowCount} connections`)
+
+            console.log(`[DatabaseIsolationService] Dropping database "${targetDbName}"...`)
+            await adminClient.query(`DROP DATABASE IF EXISTS "${targetDbName}"`)
+            console.log(`[DatabaseIsolationService] ✓ Database dropped`)
+
+            console.log(`[DatabaseIsolationService] Recreating database "${targetDbName}" with owner "${targetDbUser}"...`)
+            await adminClient.query(`CREATE DATABASE "${targetDbName}" OWNER "${targetDbUser}"`)
+            console.log(`[DatabaseIsolationService] ✓ Database created`)
+
+            console.log(`[DatabaseIsolationService] Granting privileges...`)
+            await adminClient.query(`GRANT ALL PRIVILEGES ON DATABASE "${targetDbName}" TO "${targetDbUser}"`)
+            console.log(`[DatabaseIsolationService] ✓ Privileges granted`)
+
+            await adminClient.end()
+
+            // 3. Connect to the NEW database to create required extensions
+            console.log(`[DatabaseIsolationService] Creating required PostgreSQL extensions...`)
+            const newDbClient = new Client({
+                host: targetDbHost,
+                port: targetDbPort,
+                user: targetDbUser,
+                password: targetDbPassword,
+                database: targetDbName,
+                // Disable SSL for localhost, enable for remote hosts
+                ssl: targetDbHost === 'localhost' || targetDbHost === '127.0.0.1' ? false : { rejectUnauthorized: false }
             })
 
-            return updatedInstance
-        } catch (error) {
-            // Clean up schema if creation failed
-            try {
-                await prisma.$executeRawUnsafe(`DROP SCHEMA IF EXISTS "${schemaName}" CASCADE`)
-            } catch (cleanupError) {
-                console.error('Failed to clean up schema after error:', cleanupError)
-            }
+            await newDbClient.connect()
 
-            throw new Error(`Failed to provision dedicated database: ${error instanceof Error ? error.message : 'Unknown error'}`)
+            // Grant ownership of public schema to the tenant user
+            console.log(`[DatabaseIsolationService] Granting schema ownership...`)
+            await newDbClient.query(`ALTER SCHEMA public OWNER TO "${targetDbUser}"`)
+            console.log(`[DatabaseIsolationService] ✓ Schema ownership granted`)
+
+            // Create extensions that Prisma schema likely needs
+            await newDbClient.query('CREATE EXTENSION IF NOT EXISTS "uuid-ossp"')
+            console.log(`[DatabaseIsolationService] ✓ Created uuid-ossp extension`)
+
+            await newDbClient.query('CREATE EXTENSION IF NOT EXISTS "pgcrypto"')
+            console.log(`[DatabaseIsolationService] ✓ Created pgcrypto extension`)
+
+            await newDbClient.end()
+
+            console.log(`[DatabaseIsolationService] ✅ Hard reset completed successfully`)
+
+            // Build and return admin connection string for the retry migration
+            const config = this.getProvisioningConfig()
+            const adminConnectionString = this.buildConnectionString({
+                host: targetDbHost,
+                port: targetDbPort,
+                database: targetDbName,
+                username: config.adminUser || 'postgres',
+                password: config.adminPassword || ''
+            })
+
+            return adminConnectionString
+        } catch (error) {
+            console.error(`[DatabaseIsolationService] ❌ Hard reset failed:`, error)
+            throw error
         }
     }
 
     /**
      * Run migrations on a separate database using a connection string
      * Used for 'database' mode provisioning
-     * 
-     * Uses Prisma CLI to apply the tenant portal schema
      */
-    public static async runMigrationsOnDatabase(connectionString: string): Promise<void> {
+    public static async runMigrationsOnDatabase(connectionString: string, attemptRepair: boolean = false): Promise<void> {
         const execAsync = promisify(exec)
 
         try {
-            // Path to application schema (Data Plane)
-            // Navigating from packages/services/src/infrastructure to packages/database/prisma
-            // src/infrastructure -> services -> packages -> (root) -> packages -> database -> prisma
-            const schemaPath = path.join(process.cwd(), 'packages', 'database', 'prisma', 'schema.application.prisma')
-
-            // Normalize paths for cross-platform compatibility
-            // const normalizedTenantPortalPath = path.resolve(tenantPortalPath) // No longer needed as we run from CWD
-            const normalizedSchemaPath = path.resolve(schemaPath)
-
-            // Verify schema file exists
-            if (!fs.existsSync(normalizedSchemaPath)) {
-                // Fallback for different CWDs
-                const relativePath = path.join(__dirname, '..', '..', '..', 'database', 'prisma', 'schema.application.prisma')
-                if (fs.existsSync(path.resolve(relativePath))) {
-                    // Use resolved relative path if CWD path fails
-                    // throw new Error(`Schema file not found: ${normalizedSchemaPath} `)
+            // ... (Schema Path Resolution Logic - Unchanged)
+            // RESOLVE SCHEMA PATH
+            let schemaPath = ''
+            if (process.env.PRISMA_SCHEMA_PATH && fs.existsSync(process.env.PRISMA_SCHEMA_PATH)) {
+                schemaPath = process.env.PRISMA_SCHEMA_PATH
+            } else {
+                const relativePath = path.resolve(__dirname, '..', '..', '..', 'database', 'prisma', 'schema.application.prisma')
+                if (fs.existsSync(relativePath)) {
+                    schemaPath = relativePath
+                } else {
+                    const cwdPath = path.join(process.cwd(), 'packages', 'database', 'prisma', 'schema.application.prisma')
+                    if (fs.existsSync(cwdPath)) {
+                        schemaPath = cwdPath
+                    } else {
+                        const appRelativePath = path.join(process.cwd(), '..', '..', 'packages', 'database', 'prisma', 'schema.application.prisma')
+                        if (fs.existsSync(appRelativePath)) {
+                            schemaPath = appRelativePath
+                        }
+                    }
                 }
-                // We rely on standard repo structure assuming CWD is root or app root
             }
+            if (!schemaPath) throw new Error('Schema file not found')
 
-            // Escape schema path for command line with proper Windows handling
-            const escapedSchemaPath = this.escapeCommandLineArgumentEnhanced(normalizedSchemaPath)
 
-            // Validate connection string before using it
+            // RESOLVE PRISMA EXECUTABLE
+            let prismaExecutable = 'npx prisma'
+            const localBinPath = path.resolve(__dirname, '..', '..', '..', '..', 'node_modules', '.bin', process.platform === 'win32' ? 'prisma.cmd' : 'prisma')
+            const cwdBinPath = path.join(process.cwd(), 'node_modules', '.bin', process.platform === 'win32' ? 'prisma.cmd' : 'prisma')
+            const appRelativeBinPath = path.join(process.cwd(), '..', '..', 'node_modules', '.bin', process.platform === 'win32' ? 'prisma.cmd' : 'prisma')
+
+            if (fs.existsSync(localBinPath)) prismaExecutable = `"${localBinPath}"`
+            else if (fs.existsSync(cwdBinPath)) prismaExecutable = `"${cwdBinPath}"`
+            else if (fs.existsSync(appRelativeBinPath)) prismaExecutable = `"${appRelativeBinPath}"`
+
+            const escapedSchemaPath = this.escapeCommandLineArgumentEnhanced(schemaPath)
             this.validateConnectionString(connectionString)
 
-            // Use Prisma's db push to apply schema to the new database
-            // This is faster than migrations and works for new databases
             const env = {
                 ...process.env,
                 DATABASE_URL: connectionString,
-                // Suppress Prisma update notifications to prevent migration failures
                 PRISMA_HIDE_UPDATE_MESSAGE: 'true',
             }
 
-            console.log(`   Applying tenant portal schema from: ${normalizedSchemaPath} `)
-
-            // Build command with proper escaping and cross-platform compatibility
-            const command = this.buildPrismaCommand(escapedSchemaPath)
-
-            console.log(`   Executing command: ${command} `)
-            // console.log(`   Working directory: ${ normalizedTenantPortalPath } `)
+            console.log(`   Applying tenant portal schema...`)
+            const command = this.buildPrismaCommand(escapedSchemaPath, prismaExecutable) // Note: buildPrismaCommand needs to be cleaner now too?
 
             const { stdout, stderr } = await execAsync(command, {
                 env,
-                // cwd: normalizedTenantPortalPath, 
-                // Better to run from the directory containing the schema to avoid context issues, 
-                // or just use process.cwd() if paths are absolute.
-                // schema.application.prisma generates to ../../node_modules, so we should run from packages/database
-                cwd: path.dirname(normalizedSchemaPath),
-                timeout: 60000, // 60 second timeout
-                windowsHide: true, // Hide command window on Windows
+                cwd: path.dirname(schemaPath),
+                timeout: 120000,
+                windowsHide: true,
             })
 
-            // Parse and filter Prisma CLI output
             const { hasErrors, filteredStderr, actualErrors } = this.parsePrismaOutput(stderr)
 
             if (hasErrors) {
                 console.error('Prisma migration errors:', actualErrors)
                 throw new Error(`Prisma command failed: ${actualErrors.join('; ')} `)
             }
-
             console.log(`   ✓ Schema applied successfully`)
-            if (stdout) {
-                console.log(`   Prisma output: ${stdout} `)
-            }
-            if (filteredStderr) {
-                console.log(`   Prisma warnings: ${filteredStderr} `)
-            }
+
         } catch (error) {
             console.error('Failed to run migrations:', error)
-
-            // Provide more specific error messages based on common issues
             let errorMessage = error instanceof Error ? error.message : 'Unknown error'
 
-            if (errorMessage.includes('ENOENT')) {
-                errorMessage = 'Prisma CLI not found. Please ensure Prisma is installed.'
-            } else if (errorMessage.includes('connection refused')) {
-                errorMessage = 'Database connection refused. Please check database configuration.'
-            } else if (errorMessage.includes('authentication failed')) {
-                errorMessage = 'Database authentication failed. Please check credentials.'
-            } else if (errorMessage.includes('timeout')) {
-                errorMessage = 'Migration timeout. Database may be slow or unreachable.'
+            // Check if we should attempt repair
+            if (!attemptRepair && (
+                errorMessage.includes('P1014') || // Missing table
+                errorMessage.includes('P3016') || // Reset failed
+                errorMessage.includes('permission denied') || // Permission errors
+                errorMessage.includes('drift detected') ||
+                errorMessage.includes('migration failed')
+            )) {
+                // Determine if this is an ISOLATED database candidate for hard reset
+                // We check basic characteristics of the connection string to avoid touching shared DB
+                const isIsolatedCandidate = connectionString.includes('tenant_') && connectionString.includes('user_')
+
+                if (isIsolatedCandidate) {
+                    console.log(`[DatabaseIsolationService] Migration failed with corruption error. Detected ISOLATED database. Attempting HARD RESET (DROP DB)...`)
+                    try {
+                        // Hard reset returns the admin connection string to use for the retry
+                        const adminConnectionString = await this.hardResetDatabase(connectionString)
+                        console.log(`[DatabaseIsolationService] Hard reset successful. Retrying migration with admin credentials...`)
+                        // Use admin connection string for the retry to avoid permission issues
+                        return this.runMigrationsOnDatabase(adminConnectionString, true)
+                    } catch (resetError) {
+                        console.error(`[DatabaseIsolationService] Hard reset failed:`, resetError)
+                    }
+                } else {
+                    console.log(`[DatabaseIsolationService] Migration failed but NOT an isolated database candidate. Skipping hard reset for safety.`)
+                }
             }
 
             throw new Error(`Migration failed: ${errorMessage} `)
@@ -574,16 +624,17 @@ export class DatabaseIsolationService {
     /**
      * Build Prisma command with proper cross-platform handling
      */
-    private static buildPrismaCommand(escapedSchemaPath: string): string {
-        const baseCommand = 'npx prisma db push'
+    private static buildPrismaCommand(escapedSchemaPath: string, prismaExecutable: string): string {
+        // baseCommand is now provided dynamically
         const flags = [
+            'db push',
             `--schema=${escapedSchemaPath}`,
             '--skip-generate',
-            '--accept-data-loss',
-            '--force-reset'
+            '--accept-data-loss', // We still allow data loss for development velocity, but we don't force a full wipe
+            // '--force-reset' // Removed to prevents errors on corrupted/empty DBs (P3016)
         ]
 
-        return `${baseCommand} ${flags.join(' ')}`
+        return `${prismaExecutable} ${flags.join(' ')}`
     }
 
     /**

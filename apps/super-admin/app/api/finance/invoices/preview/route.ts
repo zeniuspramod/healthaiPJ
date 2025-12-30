@@ -1,19 +1,21 @@
-
-import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/auth"
+import { NextResponse } from "next/server"
+import { withSuperAdmin } from "@/lib/super-admin-auth"
 import { PlatformBillingService } from "@healthai/services"
 
-export async function GET(req: NextRequest) {
-    try {
-        const session = await auth()
-        if (!session?.user || session.user.role !== "super_admin") {
-            return new NextResponse("Unauthorized", { status: 401 })
-        }
+export const dynamic = 'force-dynamic'
 
+async function getInvoicePreview(request: Request) {
+    try {
         const data = await PlatformBillingService.getBillableTenants()
+
         return NextResponse.json(data)
     } catch (error) {
         console.error("[INVOICE_PREVIEW_ERROR]", error)
-        return new NextResponse("Internal Error", { status: 500 })
+        return NextResponse.json(
+            { error: "Failed to fetch invoice preview" },
+            { status: 500 }
+        )
     }
 }
+
+export const GET = withSuperAdmin(getInvoicePreview)

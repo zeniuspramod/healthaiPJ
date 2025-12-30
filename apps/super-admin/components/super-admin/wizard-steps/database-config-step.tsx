@@ -29,6 +29,7 @@ interface SubscriptionPlan {
   currency: string;
   billingCycle: string;
   licenseTypes: any[];
+  pricing: any[];
 }
 
 export function DatabaseConfigStep({ data, onChange }: StepProps) {
@@ -52,7 +53,8 @@ export function DatabaseConfigStep({ data, onChange }: StepProps) {
       setPlansError(null);
       try {
         const queryParams = new URLSearchParams();
-        queryParams.set('available', 'true');
+        // Don't filter by 'available' - show all plans for tenant creation
+        // Multiple tenants can use the same plan
         // If we want to filter by org type, we can:
         // if (data.organizationTypeId) queryParams.set('organizationTypeId', data.organizationTypeId);
 
@@ -167,6 +169,38 @@ export function DatabaseConfigStep({ data, onChange }: StepProps) {
     onChange({ subdomain: suggestion })
   }
 
+  // Calculate price for selected country
+  const getPlanPrice = (plan: SubscriptionPlan) => {
+    // DEBUG: Log what we're working with
+    console.log('🔍 getPlanPrice DEBUG:', {
+      planName: plan.name,
+      selectedCountry: data.country,
+      hasPricingArray: !!plan.pricing,
+      pricingArrayLength: plan.pricing?.length,
+      pricingArray: plan.pricing,
+      legacyPrice: plan.price,
+      legacyCurrency: plan.currency
+    });
+
+    // 1. Regional Price
+    const regional = plan.pricing?.find((p: any) => p.countryCode === data.country);
+    if (regional) {
+      console.log('✅ Found regional pricing:', regional);
+      return { price: regional.price, currency: regional.currency };
+    }
+
+    // 2. Global Price
+    const global = plan.pricing?.find((p: any) => !p.countryCode);
+    if (global) {
+      console.log('⚠️ Using global pricing (no regional match):', global);
+      return { price: global.price, currency: global.currency };
+    }
+
+    // 3. Legacy Fallback
+    console.log('⚠️ Using legacy fallback pricing');
+    return { price: plan.price, currency: plan.currency };
+  }
+
   return (
     <div className="space-y-6">
       <div>
@@ -236,11 +270,14 @@ export function DatabaseConfigStep({ data, onChange }: StepProps) {
             <SelectValue placeholder={isLoadingPlans ? "Loading plans..." : "Select a subscription plan"} />
           </SelectTrigger>
           <SelectContent>
-            {plans.map((plan) => (
-              <SelectItem key={plan.id} value={plan.id}>
-                {plan.name} - {plan.currency} {plan.price}/{plan.billingCycle}
-              </SelectItem>
-            ))}
+            {plans.map((plan) => {
+              const { price, currency } = getPlanPrice(plan);
+              return (
+                <SelectItem key={plan.id} value={plan.id}>
+                  {plan.name} - {currency} {price}/{plan.billingCycle}
+                </SelectItem>
+              );
+            })}
           </SelectContent>
         </Select>
         {plansError && <p className="text-xs text-red-500">{plansError}</p>}

@@ -78,7 +78,7 @@ export function IntegrationList({ integrations, onUpdate }: { integrations: any[
             {editingIntegration && (
                 <IntegrationDialog
                     open={!!editingIntegration}
-                    onOpenChange={(open) => !open && setEditingIntegration(null)}
+                    onOpenChange={(open: boolean) => !open && setEditingIntegration(null)}
                     initialData={editingIntegration}
                     onSuccess={() => {
                         setEditingIntegration(null);

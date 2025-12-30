@@ -1,6 +1,7 @@
 import { ApplicationClient, ManagementClient, ApplicationTypes } from '@healthai/database'
 import { getApplicationClient, getManagementClient } from '../infrastructure/shared-database-client'
 import { TenantConfigService } from '../platform/tenant-config-service'
+import { encryptConfig } from './encryption'
 import {
     createDailyProvider,
     createResendProvider,
@@ -11,8 +12,8 @@ import {
     createTelegramProvider,
     createTwilioProvider,
     createWhatsAppProvider
-} from './adapters' // Will need to ensure index exports these or import individually
-import { IntegrationInheritanceService } from './integration-inheritance-service' // Will create this next
+} from '@healthai/integrations'
+import { IntegrationInheritanceService } from './integration-inheritance-service'
 import type {
     IntegrationConfig,
     TestConnectionResult,
@@ -26,7 +27,7 @@ import type {
     TelegramConfig,
     TwilioConfig,
     WhatsAppConfig
-} from './types'
+} from '@healthai/integrations'
 
 // ============================================
 // TYPE DEFINITIONS
@@ -65,19 +66,25 @@ export class IntegrationConfigurationService {
         const managementClient = getManagementClient()
         const applicationClient = getApplicationClient()
 
-        // Get cached integrations from TenantConfig
-        const tenantConfig = await managementClient.tenantConfig.findUnique({
-            where: { tenantId },
+        // Fetch assignment directly from management DB
+        const assignment = await managementClient.integrationAssignment.findUnique({
+            where: { id: assignmentId },
+            include: { template: true },
         })
 
-        const cachedIntegrations = (tenantConfig?.cachedIntegrations as any[]) || []
-        const assignment = cachedIntegrations.find((i: any) => i.id === assignmentId)
-
         if (!assignment) {
-            throw new Error('Integration assignment not found or not available for this tenant')
+            throw new Error('Integration assignment not found')
         }
 
-        // Validate configuration against template (cached in assignment)
+        if (assignment.tenantId !== tenantId) {
+            throw new Error('Integration assignment does not belong to this tenant')
+        }
+
+        if (assignment.revokedAt) {
+            throw new Error('Integration assignment has been revoked')
+        }
+
+        // Validate configuration against template
         if (assignment.template) {
             const validation = this.validateTemplateConfig(
                 assignment.template,
@@ -104,13 +111,16 @@ export class IntegrationConfigurationService {
             throw new Error('Integration is already configured for this assignment')
         }
 
+        // Encrypt the configuration before saving
+        const encryptedConfig = encryptConfig(config)
+
         // Create integration instance
         const integration = await applicationClient.integration.create({
             data: {
-                name: `${assignment.template?.name || assignment.provider} - ${tenantConfig?.tenantName || 'Tenant'}`,
-                provider: assignment.template?.provider || assignment.provider,
-                category: assignment.template?.category || assignment.category,
-                config,
+                name: `${assignment.template?.name || assignment.template.provider} - ${tenantId}`,
+                provider: assignment.template.provider,
+                category: assignment.template.category,
+                config: encryptedConfig,
                 status: 'inactive', // Start as inactive, needs testing
                 tenantId,
                 assignmentId,
@@ -142,13 +152,12 @@ export class IntegrationConfigurationService {
 
         // Validate configuration if template is available
         if (integration.assignmentId) {
-            const tenantConfig = await managementClient.tenantConfig.findUnique({
-                where: { tenantId: integration.tenantId },
+            const assignment = await managementClient.integrationAssignment.findUnique({
+                where: { id: integration.assignmentId },
+                include: { template: true },
             })
-            const cachedIntegrations = (tenantConfig?.cachedIntegrations as any[]) || []
-            const assignment = cachedIntegrations.find((i: any) => i.id === integration.assignmentId)
 
-            if (assignment && assignment.template) {
+            if (assignment?.template) {
                 const validation = this.validateTemplateConfig(
                     assignment.template,
                     config
@@ -162,11 +171,14 @@ export class IntegrationConfigurationService {
             }
         }
 
+        // Encrypt the configuration before saving
+        const encryptedConfig = encryptConfig(config)
+
         // Update integration
         const updated = await applicationClient.integration.update({
             where: { id: integrationId },
             data: {
-                config,
+                config: encryptedConfig,
                 status: 'inactive', // Reset to inactive, needs re-testing
             },
         })
@@ -331,38 +343,65 @@ export class IntegrationConfigurationService {
     /**
      * Get available integrations for a tenant
      */
+    /**
+     * Get available integrations for a tenant
+     * Fetches directly from management database (like licenses)
+     */
     static async getAvailableIntegrations(tenantId: string): Promise<AvailableIntegration[]> {
         const managementClient = getManagementClient()
         const applicationClient = getApplicationClient()
         const availableIntegrations: AvailableIntegration[] = []
 
-        const tenantConfig = await managementClient.tenantConfig.findUnique({
-            where: { tenantId },
-        })
+        try {
+            // Fetch integration assignments directly from management DB (like licenses)
+            const assignments = await managementClient.integrationAssignment.findMany({
+                where: {
+                    tenantId,
+                    revokedAt: null, // Only active assignments
+                },
+                include: {
+                    template: true,
+                },
+            })
 
-        if (!tenantConfig?.cachedIntegrations) {
+            // Get existing configured integrations
+            const existingIntegrations = await applicationClient.integration.findMany({
+                where: { tenantId }
+            })
+
+            // Map to AvailableIntegration format
+            for (const assignment of assignments) {
+                const existingInstance = existingIntegrations.find(
+                    i => i.assignmentId === assignment.id && !i.isOverride
+                )
+
+                availableIntegrations.push({
+                    assignment: {
+                        id: assignment.id,
+                        templateId: assignment.templateId,
+                        tenantId: assignment.tenantId,
+                        assignedBy: assignment.assignedBy,
+                        assignedAt: assignment.assignedAt,
+                        isShared: assignment.isShared,
+                        requestsPerDay: assignment.requestsPerDay,
+                        requestsPerMonth: assignment.requestsPerMonth,
+                        rateLimit: assignment.rateLimit,
+                        enforcementPolicy: assignment.enforcementPolicy,
+                        template: assignment.template,
+                    } as any,
+                    template: assignment.template as any,
+                    isConfigured: !!existingInstance,
+                    existingInstance: existingInstance || undefined,
+                    source: 'assigned'
+                })
+            }
+
+            return availableIntegrations
+        } catch (error) {
+            console.error('[IntegrationConfigurationService] Error fetching available integrations:', error)
+            // Graceful degradation - return empty array
             return []
         }
-
-        const cachedList = (tenantConfig.cachedIntegrations as any[]) || []
-
-        const existingIntegrations = await applicationClient.integration.findMany({
-            where: { tenantId }
-        })
-
-        for (const cached of cachedList) {
-            const existingInstance = existingIntegrations.find(i => i.assignmentId === cached.id && !i.isOverride)
-
-            availableIntegrations.push({
-                assignment: cached,
-                template: cached.template,
-                isConfigured: !!existingInstance,
-                existingInstance: existingInstance || undefined,
-                source: cached.source || 'assigned'
-            })
-        }
-
-        return availableIntegrations
     }
 
     /**
@@ -478,7 +517,7 @@ export class IntegrationConfigurationService {
     }
 
     /**
-     * Validate template configuration against a config object
+     * Validate configuration against template schema
      * (Simplified version of IntegrationTemplateService.validateTemplateConfig)
      */
     private static validateTemplateConfig(
@@ -486,7 +525,14 @@ export class IntegrationConfigurationService {
         config: Record<string, any>
     ): { valid: boolean; errors: Array<{ field: string; message: string }> } {
         const errors: Array<{ field: string; message: string }> = []
-        const configFields = template.configSchema as any[]
+
+        // Convert configSchema from object to array if needed
+        const configFields = Array.isArray(template.configSchema)
+            ? template.configSchema
+            : Object.entries(template.configSchema).map(([key, field]: [string, any]) => ({
+                key,
+                ...field,
+            }))
 
         for (const field of configFields) {
             if (field.required && !config[field.key]) {
@@ -546,23 +592,16 @@ export class IntegrationConfigurationService {
 
                     case 'text':
                     case 'password':
-                        if (typeof value !== 'string') {
-                            errors.push({
-                                field: field.key,
-                                message: `${field.label} must be a string`,
-                            })
-                        }
-                        if (field.validation?.pattern && typeof value === 'string') {
-                            try {
-                                const regex = new RegExp(field.validation.pattern)
-                                if (!regex.test(value)) {
-                                    errors.push({
-                                        field: field.key,
-                                        message: `${field.label} format is invalid`,
-                                    })
-                                }
-                            } catch (e) {
-                                // Ignore invalid regex
+                    case 'email':
+                    case 'phone':
+                    case 'secret':
+                        if (field.validation) {
+                            const regex = new RegExp(field.validation)
+                            if (!regex.test(value)) {
+                                errors.push({
+                                    field: field.key,
+                                    message: `${field.label} format is invalid`,
+                                })
                             }
                         }
                         break
