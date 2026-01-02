@@ -12,6 +12,7 @@ import { Button, Input, Label, Textarea, Switch, Select, SelectContent, SelectIt
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
 import { Loader2 } from "lucide-react"
 import { useToast } from "@healthai/ui"
+import { ParametersTab } from "./parameters-tab"
 
 interface TestFormDialogProps {
     open: boolean
@@ -204,7 +205,7 @@ export function TestFormDialog({ open, onOpenChange, test, onSave }: TestFormDia
                         <TabsTrigger value="basic">Basic</TabsTrigger>
                         <TabsTrigger value="pricing">Pricing</TabsTrigger>
                         <TabsTrigger value="technical">Technical</TabsTrigger>
-                        <TabsTrigger value="clinical">Clinical</TabsTrigger>
+                        <TabsTrigger value="parameters">Parameters</TabsTrigger>
                         <TabsTrigger value="compliance">Compliance</TabsTrigger>
                     </TabsList>
 
@@ -385,88 +386,8 @@ export function TestFormDialog({ open, onOpenChange, test, onSave }: TestFormDia
                         </div>
                     </TabsContent>
 
-                    <TabsContent value="clinical" className="space-y-4">
-                        <div className="grid grid-cols-3 gap-4">
-                            <div className="space-y-2">
-                                <Label>Normal Range (Male)</Label>
-                                <Input
-                                    placeholder="e.g., 13-17"
-                                    value={formData.normalRangeMale}
-                                    onChange={(e) => setFormData({ ...formData, normalRangeMale: e.target.value })}
-                                />
-                            </div>
-                            <div className="space-y-2">
-                                <Label>Normal Range (Female)</Label>
-                                <Input
-                                    placeholder="e.g., 12-15"
-                                    value={formData.normalRangeFemale}
-                                    onChange={(e) => setFormData({ ...formData, normalRangeFemale: e.target.value })}
-                                />
-                            </div>
-                            <div className="space-y-2">
-                                <Label>Normal Range (Child)</Label>
-                                <Input
-                                    placeholder="e.g., 11-14"
-                                    value={formData.normalRangeChild}
-                                    onChange={(e) => setFormData({ ...formData, normalRangeChild: e.target.value })}
-                                />
-                            </div>
-                        </div>
-
-                        <div className="grid grid-cols-3 gap-4">
-                            <div className="space-y-2">
-                                <Label>Unit</Label>
-                                <Input
-                                    placeholder="e.g., g/dL, mg/dL"
-                                    value={formData.unit}
-                                    onChange={(e) => setFormData({ ...formData, unit: e.target.value })}
-                                />
-                            </div>
-                            <div className="space-y-2">
-                                <Label>Critical Value Min</Label>
-                                <Input
-                                    type="number"
-                                    placeholder="e.g., 7"
-                                    value={formData.criticalValueMin}
-                                    onChange={(e) => setFormData({ ...formData, criticalValueMin: e.target.value })}
-                                />
-                            </div>
-                            <div className="space-y-2">
-                                <Label>Critical Value Max</Label>
-                                <Input
-                                    type="number"
-                                    placeholder="e.g., 20"
-                                    value={formData.criticalValueMax}
-                                    onChange={(e) => setFormData({ ...formData, criticalValueMax: e.target.value })}
-                                />
-                            </div>
-                        </div>
-
-                        <div className="space-y-2">
-                            <Label>Special Instructions</Label>
-                            <Textarea
-                                placeholder="Patient preparation, fasting requirements, etc."
-                                value={formData.instructions}
-                                onChange={(e) => setFormData({ ...formData, instructions: e.target.value })}
-                                rows={3}
-                            />
-                        </div>
-
-                        <div className="flex items-center justify-between">
-                            <Label>Requires Fasting</Label>
-                            <Switch
-                                checked={formData.requiresFasting}
-                                onCheckedChange={(checked) => setFormData({ ...formData, requiresFasting: checked })}
-                            />
-                        </div>
-
-                        <div className="flex items-center justify-between">
-                            <Label>Requires Consent</Label>
-                            <Switch
-                                checked={formData.requiresConsent}
-                                onCheckedChange={(checked) => setFormData({ ...formData, requiresConsent: checked })}
-                            />
-                        </div>
+                    <TabsContent value="parameters" className="space-y-4">
+                        <ParametersTab testId={test?.id} />
                     </TabsContent>
 
                     <TabsContent value="compliance" className="space-y-4">

@@ -31,6 +31,9 @@ import {
   Settings,
   Database,
   Banknote,
+  Megaphone,
+  UserCheck,
+  MessageSquare,
 } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -60,16 +63,35 @@ export function SuperAdminLayout({ children }: SuperAdminLayoutProps) {
     { name: 'Tenant Hierarchy', href: '/tenant-hierarchy', icon: Network },
     { name: 'DB Management', href: '/db-management', icon: Database },
     { name: 'Finance', href: '/finance', icon: Banknote },
+    { name: 'Campaigns', href: '/campaigns', icon: Megaphone },
+    { name: 'Leads', href: '/leads', icon: UserCheck },
     { name: 'Specialties', href: '/specialties', icon: Stethoscope },
     { name: 'Subscriptions', href: '/subscriptions', icon: CreditCard },
     { name: 'Licenses', href: '/licenses', icon: Shield },
     { name: 'Integrations', href: '/integrations', icon: Package },
-    { name: 'Analytics', href: '/analytics', icon: Activity },
+    { name: 'WhatsApp Templates', href: '/whatsapp-templates', icon: MessageSquare },
+    { name: 'Analytics', href: '/analytics/tenants', icon: Activity },
     { name: 'Audit Logs', href: '/audit-logs', icon: FileText },
     { name: 'Settings', href: '/settings', icon: Settings },
   ]
 
+  if (status === 'loading') {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#F8FAFB]">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#FF6B35]"></div>
+      </div>
+    )
+  }
+
   if (!session?.user) {
+    // Optional: Redirect programmatically if not handled by middleware
+    // window.location.href = '/login' 
+    // For now, we return null but better to have a redirection or link.
+    // However, usually middleware handles this. If we are here and no session, something is wrong.
+    // Let's redirect safely.
+    if (typeof window !== 'undefined') {
+      window.location.href = '/login'
+    }
     return null
   }
 
@@ -157,7 +179,7 @@ export function SuperAdminLayout({ children }: SuperAdminLayoutProps) {
 
       <div className="flex">
         {/* Sidebar - Desktop */}
-        <aside className="hidden lg:block bg-sidebar text-sidebar-foreground border-r border-sidebar-border w-64 min-h-[calc(100vh-57px)]">
+        <aside className="hidden lg:block bg-sidebar text-sidebar-foreground border-r border-sidebar-border w-64 h-[calc(100vh-57px)] overflow-y-auto">
           <nav className="p-4 space-y-2">
             {navigation.map((item) => {
               const isActive = pathname === item.href

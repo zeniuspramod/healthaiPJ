@@ -11,10 +11,10 @@ export function RevenueOverviewCard() {
     useEffect(() => {
         const fetchRevenue = async () => {
             try {
-                const res = await fetch('/api/dashboard/revenue')
+                const res = await fetch('/api/dashboard/stats')
                 if (res.ok) {
                     const data = await res.json()
-                    setRevenue(data.today || 0)
+                    setRevenue(data.revenue?.today || 0)
                 }
             } catch (error) {
                 console.error('Failed to fetch revenue:', error)

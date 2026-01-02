@@ -75,7 +75,7 @@ model User {
   labOrders           LabOrder[]
   imagingOrders       ImagingOrder[]
   prescriptionOrders  PrescriptionOrder[]
-  sessions            Session[]
+  sessions            UserSession[] // Updated for new session management
   referrals           Referral[]          @relation("ReferringDoctor")
   specialistReferrals Referral[]          @relation("Specialist")
   surgeries           Surgery[]           @relation("Surgeon")
@@ -90,18 +90,94 @@ model User {
   @@map("users")
 }
 
-model Session {
-  id           String   @id @default(cuid())
+// ============================================
+// SESSION MANAGEMENT
+// ============================================
+
+model UserSession {
+  id           String  @id @default(cuid())
+  tenantId     String // For multi-tenancy
   userId       String
-  sessionToken String   @unique
-  expires      DateTime
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  portal       String // 'tenant' | 'patient'
+  sessionToken String  @unique
+  refreshToken String? @unique
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // Metadata
+  ipAddress         String?
+  userAgent         String?
+  deviceFingerprint String?
 
+  // Status
+  isActive      Boolean   @default(true)
+  isRevoked     Boolean   @default(false)
+  revokedAt     DateTime?
+  revokedBy     String?
+  revokedReason String?
+
+  // Timestamps
+  createdAt      DateTime @default(now())
+  lastActivityAt DateTime @default(now())
+  expiresAt      DateTime
+
+  // Relations
+  user       User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  activities UserSessionActivity[]
+
+  @@index([tenantId])
   @@index([userId])
-  @@map("sessions")
+  @@index([sessionToken])
+  @@index([portal])
+  @@index([isActive, expiresAt])
+  @@map("user_sessions")
+}
+
+model UserSessionActivity {
+  id         String   @id @default(cuid())
+  sessionId  String
+  action     String // login, api_call, logout, token_refresh
+  endpoint   String?
+  method     String? // GET, POST, etc.
+  ipAddress  String?
+  userAgent  String?
+  statusCode Int?
+  timestamp  DateTime @default(now())
+
+  session UserSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId])
+  @@index([timestamp])
+  @@map("user_session_activities")
+}
+
+model SecurityEvent {
+  id       String  @id @default(cuid())
+  tenantId String
+  userId   String?
+  portal   String // 'tenant' | 'patient'
+
+  // Event details
+  eventType   String // failed_login, session_hijack, suspicious_activity
+  severity    String // low, medium, high, critical
+  description String
+  metadata    Json?
+
+  // Context
+  ipAddress String?
+  userAgent String?
+
+  // Resolution
+  resolved   Boolean   @default(false)
+  resolvedAt DateTime?
+  resolvedBy String?
+
+  timestamp DateTime @default(now())
+
+  @@index([tenantId])
+  @@index([userId])
+  @@index([portal])
+  @@index([eventType])
+  @@index([timestamp])
+  @@map("security_events")
 }
 
 // ============================================

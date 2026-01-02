@@ -5,12 +5,12 @@
     "types": "./index.ts",
     "scripts": {
         "db:generate": "npm run generate:management && npm run generate:application && npm run generate:diagnostic",
-        "generate:management": "prisma generate --schema=./prisma/schema.management.prisma",
-        "generate:application": "prisma generate --schema=./prisma/schema.application.prisma",
-        "generate:diagnostic": "prisma generate --schema=./prisma/schema.diagnostic.prisma",
-        "db:push:management": "prisma db push --schema=./prisma/schema.management.prisma",
-        "db:push:application": "prisma db push --schema=./prisma/schema.application.prisma",
-        "db:push:diagnostic": "prisma db push --schema=./prisma/schema.diagnostic.prisma",
+        "generate:management": "prisma generate --schema=./prisma/management/schema.prisma",
+        "generate:application": "prisma generate --schema=./prisma/application/schema.prisma",
+        "generate:diagnostic": "prisma generate --schema=./prisma/diagnostic/schema.prisma",
+        "db:push:management": "prisma db push --schema=./prisma/management/schema.prisma",
+        "db:push:application": "prisma db push --schema=./prisma/application/schema.prisma",
+        "db:push:diagnostic": "prisma db push --schema=./prisma/diagnostic/schema.prisma",
         "db:studio": "prisma studio"
     },
     "dependencies": {

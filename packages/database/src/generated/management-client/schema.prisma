@@ -135,12 +135,101 @@ model SuperAdmin {
   platformIntegrations  PlatformIntegration[]
   createdByAdmin        SuperAdmin?                    @relation("SuperAdminCreatedBy", fields: [createdBy], references: [id])
   createdAdmins         SuperAdmin[]                   @relation("SuperAdminCreatedBy")
+  sessions              SuperAdminSession[]
 
   @@index([email])
   @@index([isActive])
   @@index([createdBy])
   @@map("super_admins")
 }
+
+// ============================================
+// SESSION MANAGEMENT
+// ============================================
+
+model SuperAdminSession {
+  id           String  @id @default(cuid())
+  userId       String
+  sessionToken String  @unique
+  refreshToken String? @unique
+
+  // Metadata
+  ipAddress         String?
+  userAgent         String?
+  deviceFingerprint String?
+
+  // Status
+  isActive      Boolean   @default(true)
+  isRevoked     Boolean   @default(false)
+  revokedAt     DateTime?
+  revokedBy     String?
+  revokedReason String?
+
+  // Timestamps
+  createdAt      DateTime @default(now())
+  lastActivityAt DateTime @default(now())
+  expiresAt      DateTime
+
+  // Relations
+  user       SuperAdmin                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  activities SuperAdminSessionActivity[]
+
+  @@index([userId])
+  @@index([sessionToken])
+  @@index([isActive, expiresAt])
+  @@map("super_admin_sessions")
+}
+
+model SuperAdminSessionActivity {
+  id         String   @id @default(cuid())
+  sessionId  String
+  action     String // login, api_call, logout, token_refresh
+  endpoint   String?
+  method     String? // GET, POST, etc.
+  ipAddress  String?
+  userAgent  String?
+  statusCode Int?
+  timestamp  DateTime @default(now())
+
+  session SuperAdminSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId])
+  @@index([timestamp])
+  @@map("super_admin_session_activities")
+}
+
+model SecurityEvent {
+  id     String  @id @default(cuid())
+  userId String?
+  portal String // super_admin, tenant, patient, diagnostic_center
+
+  // Event details
+  eventType   String // failed_login, session_hijack, suspicious_activity
+  severity    String // low, medium, high, critical
+  description String
+  metadata    Json?
+
+  // Context
+  ipAddress String?
+  userAgent String?
+
+  // Resolution
+  resolved   Boolean   @default(false)
+  resolvedAt DateTime?
+  resolvedBy String?
+
+  timestamp DateTime @default(now())
+
+  @@index([userId])
+  @@index([portal])
+  @@index([eventType])
+  @@index([timestamp])
+  @@map("security_events")
+}
+
+// ============================================
+// TENANT MODELS (continued)
+// ============================================
 
 model Tenant {
   id                   String    @id @default(cuid())
@@ -788,4 +877,184 @@ model PlatformBankingDetail {
 
   @@unique([platformSettingsId, countryCode])
   @@map("platform_banking_details")
+}
+
+// ============================================
+// PLATFORM CAMPAIGNS & LEADS (Super Admin)
+// ============================================
+
+model PlatformCampaign {
+  id String @id @default(cuid())
+
+  name        String
+  description String? @db.Text
+  type        String // onboarding, renewal, upsell, feature_announcement
+  status      String // draft, scheduled, active, paused, completed
+
+  targetAudience Json // Segmentation criteria
+  channels       String[] // email, in_app
+
+  startDate DateTime
+  endDate   DateTime?
+
+  emailSubject String?
+  emailContent String? @db.Text
+  inAppMessage String? @db.Text
+  ctaText      String?
+  ctaUrl       String?
+
+  sentCount      Int @default(0)
+  openedCount    Int @default(0)
+  clickedCount   Int @default(0)
+  convertedCount Int @default(0)
+
+  createdBy String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  messages PlatformCampaignMessage[]
+
+  @@index([status])
+  @@index([type])
+  @@index([createdBy])
+  @@map("platform_campaigns")
+}
+
+model PlatformCampaignMessage {
+  id         String @id @default(cuid())
+  campaignId String
+
+  tenantId       String
+  recipientEmail String
+  recipientName  String
+
+  channel String
+  subject String?
+  content String  @db.Text
+
+  status String // queued, sent, delivered, opened, clicked, failed
+
+  sentAt       DateTime?
+  deliveredAt  DateTime?
+  openedAt     DateTime?
+  clickedAt    DateTime?
+  failedAt     DateTime?
+  errorMessage String?
+
+  createdAt DateTime @default(now())
+
+  campaign PlatformCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+
+  @@index([campaignId])
+  @@index([tenantId])
+  @@index([status])
+  @@map("platform_campaign_messages")
+}
+
+model PlatformLead {
+  id String @id @default(cuid())
+
+  organizationName String
+  contactName      String
+  email            String
+  phone            String
+
+  type    String // diagnostic_center, hospital, clinic
+  city    String?
+  state   String?
+  country String  @default("IN")
+
+  source        String // website_form, referral, cold_outreach, event
+  sourceDetails Json?
+  status        String // new, contacted, demo_scheduled, trial, converted, lost
+  score         Int    @default(0)
+
+  interestedPlan  String?
+  estimatedBudget String?
+  timeline        String?
+
+  assignedTo String?
+  assignedAt DateTime?
+
+  convertedToTenant Boolean   @default(false)
+  tenantId          String?   @unique
+  convertedAt       DateTime?
+
+  lastContactedAt DateTime?
+  nextFollowUpAt  DateTime?
+  notes           String?   @db.Text
+
+  // Import Tracking
+  importBatchId String?
+  importedAt    DateTime?
+  importedBy    String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  activities PlatformLeadActivity[]
+
+  @@index([status])
+  @@index([source])
+  @@index([score])
+  @@index([assignedTo])
+  @@index([importBatchId])
+  @@map("platform_leads")
+}
+
+model PlatformLeadActivity {
+  id     String @id @default(cuid())
+  leadId String
+
+  type        String // call, email, demo, meeting, note
+  outcome     String?
+  notes       String? @db.Text
+  performedBy String
+
+  createdAt DateTime @default(now())
+
+  lead PlatformLead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+
+  @@index([leadId])
+  @@index([performedBy])
+  @@map("platform_lead_activities")
+}
+
+model LeadImportBatch {
+  id             String   @id @default(cuid())
+  fileName       String
+  totalRows      Int
+  successCount   Int      @default(0)
+  errorCount     Int      @default(0)
+  duplicateCount Int      @default(0)
+  errors         Json? // Array of error details
+  importedBy     String
+  createdAt      DateTime @default(now())
+
+  @@map("lead_import_batches")
+}
+
+model GlobalWhatsAppTemplate {
+  id String @id @default(cuid())
+
+  name     String
+  category String // appointment_reminder, result_ready, welcome, birthday
+  language String @default("en")
+
+  defaultHeader  String?
+  defaultBody    String  @db.Text
+  defaultFooter  String?
+  defaultButtons Json?
+
+  variables String[]
+
+  description   String?
+  isRecommended Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([category])
+  @@index([isRecommended])
+  @@map("global_whatsapp_templates")
 }

@@ -14,6 +14,7 @@ declare module "next-auth" {
             tenantId: string
             subdomain: string
             tenantType?: string
+            tenantName?: string
             portal: string
             licenses?: string[]
         } & DefaultSession["user"]
@@ -27,6 +28,7 @@ declare module "next-auth" {
         tenantId: string
         subdomain: string
         tenantType?: string
+        tenantName?: string
         portal: string
         licenses?: string[]
     }
@@ -41,6 +43,7 @@ declare module "next-auth/jwt" {
         tenantId: string
         subdomain: string
         tenantType?: string
+        tenantName?: string
         portal: string
         licenses?: string[]
     }

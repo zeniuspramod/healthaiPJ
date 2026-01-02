@@ -1047,30 +1047,675 @@ const LAB_TESTS = [
     }
 ]
 
+// ==================== TEST PARAMETERS ====================
+// CBC Parameters with Reference Ranges
+const CBC_PARAMETERS = [
+    {
+        code: 'WBC', name: 'White Blood Cell Count', dataType: 'number', unit: 'x10^9/L',
+        minValue: 2.0, maxValue: 30.0, groupName: 'Complete Blood Count',
+        isMandatory: true, isCritical: true,
+        referenceRanges: [
+            { ageMin: 18, ageMax: null, gender: null, minValue: 4.0, maxValue: 11.0 },
+            { ageMin: 0, ageMax: 17, gender: null, minValue: 5.0, maxValue: 15.0 }
+        ]
+    },
+    {
+        code: 'RBC', name: 'Red Blood Cell Count', dataType: 'number', unit: 'x10^12/L',
+        minValue: 2.0, maxValue: 8.0, groupName: 'Complete Blood Count',
+        isMandatory: true, isCritical: true,
+        referenceRanges: [
+            { ageMin: 18, ageMax: null, gender: 'male', minValue: 4.5, maxValue: 5.5 },
+            { ageMin: 18, ageMax: null, gender: 'female', minValue: 4.0, maxValue: 5.0 },
+            { ageMin: 0, ageMax: 17, gender: null, minValue: 3.8, maxValue: 5.5 }
+        ]
+    },
+    {
+        code: 'HGB', name: 'Hemoglobin', dataType: 'number', unit: 'g/dL',
+        minValue: 5.0, maxValue: 20.0, groupName: 'Complete Blood Count',
+        isMandatory: true, isCritical: true,
+        referenceRanges: [
+            { ageMin: 18, ageMax: null, gender: 'male', minValue: 13.0, maxValue: 17.0 },
+            { ageMin: 18, ageMax: null, gender: 'female', minValue: 12.0, maxValue: 15.0 },
+            { ageMin: 0, ageMax: 17, gender: null, minValue: 11.0, maxValue: 16.0 }
+        ]
+    },
+    {
+        code: 'HCT', name: 'Hematocrit', dataType: 'number', unit: '%',
+        minValue: 15.0, maxValue: 60.0, groupName: 'Complete Blood Count',
+        isMandatory: true, isCritical: false,
+        referenceRanges: [
+            { ageMin: 18, ageMax: null, gender: 'male', minValue: 40.0, maxValue: 54.0 },
+            { ageMin: 18, ageMax: null, gender: 'female', minValue: 36.0, maxValue: 46.0 },
+            { ageMin: 0, ageMax: 17, gender: null, minValue: 32.0, maxValue: 48.0 }
+        ]
+    },
+    {
+        code: 'MCV', name: 'Mean Corpuscular Volume', dataType: 'number', unit: 'fL',
+        minValue: 50.0, maxValue: 120.0, groupName: 'Complete Blood Count',
+        isMandatory: true, isCritical: false,
+        referenceRanges: [{ ageMin: 0, ageMax: null, gender: null, minValue: 80.0, maxValue: 100.0 }]
+    },
+    {
+        code: 'MCH', name: 'Mean Corpuscular Hemoglobin', dataType: 'number', unit: 'pg',
+        minValue: 15.0, maxValue: 40.0, groupName: 'Complete Blood Count',
+        isMandatory: true, isCritical: false,
+        referenceRanges: [{ ageMin: 0, ageMax: null, gender: null, minValue: 27.0, maxValue: 32.0 }]
+    },
+    {
+        code: 'MCHC', name: 'Mean Corpuscular Hemoglobin Concentration', dataType: 'number', unit: 'g/dL',
+        minValue: 25.0, maxValue: 40.0, groupName: 'Complete Blood Count',
+        isMandatory: true, isCritical: false,
+        referenceRanges: [{ ageMin: 0, ageMax: null, gender: null, minValue: 32.0, maxValue: 36.0 }]
+    },
+    {
+        code: 'PLT', name: 'Platelet Count', dataType: 'number', unit: 'x10^9/L',
+        minValue: 20.0, maxValue: 1000.0, groupName: 'Complete Blood Count',
+        isMandatory: true, isCritical: true,
+        referenceRanges: [{ ageMin: 0, ageMax: null, gender: null, minValue: 150.0, maxValue: 450.0 }]
+    },
+    {
+        code: 'NEUT', name: 'Neutrophils', dataType: 'number', unit: '%',
+        minValue: 0.0, maxValue: 100.0, groupName: 'Differential Count',
+        isMandatory: true, isCritical: false,
+        referenceRanges: [{ ageMin: 0, ageMax: null, gender: null, minValue: 40.0, maxValue: 75.0 }]
+    },
+    {
+        code: 'LYMPH', name: 'Lymphocytes', dataType: 'number', unit: '%',
+        minValue: 0.0, maxValue: 100.0, groupName: 'Differential Count',
+        isMandatory: true, isCritical: false,
+        referenceRanges: [{ ageMin: 0, ageMax: null, gender: null, minValue: 20.0, maxValue: 45.0 }]
+    },
+    {
+        code: 'MONO', name: 'Monocytes', dataType: 'number', unit: '%',
+        minValue: 0.0, maxValue: 100.0, groupName: 'Differential Count',
+        isMandatory: true, isCritical: false,
+        referenceRanges: [{ ageMin: 0, ageMax: null, gender: null, minValue: 2.0, maxValue: 10.0 }]
+    },
+    {
+        code: 'EOS', name: 'Eosinophils', dataType: 'number', unit: '%',
+        minValue: 0.0, maxValue: 100.0, groupName: 'Differential Count',
+        isMandatory: true, isCritical: false,
+        referenceRanges: [{ ageMin: 0, ageMax: null, gender: null, minValue: 1.0, maxValue: 6.0 }]
+    },
+    {
+        code: 'BASO', name: 'Basophils', dataType: 'number', unit: '%',
+        minValue: 0.0, maxValue: 100.0, groupName: 'Differential Count',
+        isMandatory: true, isCritical: false,
+        referenceRanges: [{ ageMin: 0, ageMax: null, gender: null, minValue: 0.0, maxValue: 2.0 }]
+    }
+]
+
+// Lipid Profile Parameters with Reference Ranges
+const LIPID_PARAMETERS = [
+    {
+        code: 'CHOL', name: 'Total Cholesterol', dataType: 'number', unit: 'mg/dL',
+        minValue: 50.0, maxValue: 500.0, groupName: 'Lipid Profile',
+        isMandatory: true, isCritical: false,
+        referenceRanges: [
+            { ageMin: 18, ageMax: null, gender: null, minValue: null, maxValue: 200.0, textValue: 'Desirable: <200, Borderline: 200-239, High: ≥240' },
+            { ageMin: 0, ageMax: 17, gender: null, minValue: null, maxValue: 170.0 }
+        ]
+    },
+    {
+        code: 'TRIG', name: 'Triglycerides', dataType: 'number', unit: 'mg/dL',
+        minValue: 20.0, maxValue: 1000.0, groupName: 'Lipid Profile',
+        isMandatory: true, isCritical: false,
+        referenceRanges: [
+            { ageMin: 0, ageMax: null, gender: null, minValue: null, maxValue: 150.0, textValue: 'Normal: <150, Borderline: 150-199, High: 200-499, Very High: ≥500' }
+        ]
+    },
+    {
+        code: 'HDL', name: 'HDL Cholesterol', dataType: 'number', unit: 'mg/dL',
+        minValue: 10.0, maxValue: 150.0, groupName: 'Lipid Profile',
+        isMandatory: true, isCritical: false,
+        referenceRanges: [
+            { ageMin: 18, ageMax: null, gender: 'male', minValue: 40.0, maxValue: null, textValue: 'Low: <40, Normal: ≥40, High: ≥60' },
+            { ageMin: 18, ageMax: null, gender: 'female', minValue: 50.0, maxValue: null, textValue: 'Low: <50, Normal: ≥50, High: ≥60' },
+            { ageMin: 0, ageMax: 17, gender: null, minValue: 35.0, maxValue: null }
+        ]
+    },
+    {
+        code: 'LDL', name: 'LDL Cholesterol', dataType: 'number', unit: 'mg/dL',
+        minValue: 20.0, maxValue: 400.0, groupName: 'Lipid Profile',
+        isMandatory: true, isCritical: false,
+        referenceRanges: [
+            { ageMin: 18, ageMax: null, gender: null, minValue: null, maxValue: 100.0, textValue: 'Optimal: <100, Near Optimal: 100-129, Borderline: 130-159, High: 160-189, Very High: ≥190' },
+            { ageMin: 0, ageMax: 17, gender: null, minValue: null, maxValue: 110.0 }
+        ]
+    },
+    {
+        code: 'VLDL', name: 'VLDL Cholesterol', dataType: 'number', unit: 'mg/dL',
+        minValue: 5.0, maxValue: 200.0, groupName: 'Lipid Profile',
+        isMandatory: false, isCritical: false,
+        referenceRanges: [{ ageMin: 0, ageMax: null, gender: null, minValue: 5.0, maxValue: 40.0 }]
+    },
+    {
+        code: 'CHOL_HDL_RATIO', name: 'Total Cholesterol/HDL Ratio', dataType: 'number', unit: 'ratio',
+        minValue: 1.0, maxValue: 15.0, groupName: 'Lipid Profile',
+        isMandatory: false, isCritical: false,
+        referenceRanges: [
+            { ageMin: 18, ageMax: null, gender: 'male', minValue: null, maxValue: 5.0, textValue: 'Optimal: <3.5, Acceptable: 3.5-5.0, High Risk: >5.0' },
+            { ageMin: 18, ageMax: null, gender: 'female', minValue: null, maxValue: 4.5, textValue: 'Optimal: <3.0, Acceptable: 3.0-4.5, High Risk: >4.5' }
+        ]
+    },
+    {
+        code: 'NON_HDL', name: 'Non-HDL Cholesterol', dataType: 'number', unit: 'mg/dL',
+        minValue: 30.0, maxValue: 400.0, groupName: 'Lipid Profile',
+        isMandatory: false, isCritical: false,
+        referenceRanges: [
+            { ageMin: 0, ageMax: null, gender: null, minValue: null, maxValue: 130.0, textValue: 'Optimal: <130, Near Optimal: 130-159, Borderline: 160-189, High: 190-219, Very High: ≥220' }
+        ]
+    }
+]
+
+// LFT (Liver Function Test) Parameters
+const LFT_PARAMETERS = [
+    {
+        code: 'SGOT', name: 'SGOT (AST)', dataType: 'number', unit: 'U/L',
+        minValue: 0.0, maxValue: 500.0, groupName: 'Liver Enzymes',
+        isMandatory: true, isCritical: true,
+        referenceRanges: [
+            { ageMin: 18, ageMax: null, gender: 'male', minValue: 5.0, maxValue: 40.0 },
+            { ageMin: 18, ageMax: null, gender: 'female', minValue: 5.0, maxValue: 35.0 },
+            { ageMin: 0, ageMax: 17, gender: null, minValue: 15.0, maxValue: 60.0 }
+        ]
+    },
+    {
+        code: 'SGPT', name: 'SGPT (ALT)', dataType: 'number', unit: 'U/L',
+        minValue: 0.0, maxValue: 500.0, groupName: 'Liver Enzymes',
+        isMandatory: true, isCritical: true,
+        referenceRanges: [
+            { ageMin: 18, ageMax: null, gender: 'male', minValue: 7.0, maxValue: 56.0 },
+            { ageMin: 18, ageMax: null, gender: 'female', minValue: 7.0, maxValue: 45.0 },
+            { ageMin: 0, ageMax: 17, gender: null, minValue: 10.0, maxValue: 45.0 }
+        ]
+    },
+    {
+        code: 'ALP', name: 'Alkaline Phosphatase', dataType: 'number', unit: 'U/L',
+        minValue: 0.0, maxValue: 1000.0, groupName: 'Liver Enzymes',
+        isMandatory: true, isCritical: false,
+        referenceRanges: [
+            { ageMin: 18, ageMax: null, gender: 'male', minValue: 40.0, maxValue: 150.0 },
+            { ageMin: 18, ageMax: null, gender: 'female', minValue: 35.0, maxValue: 104.0 },
+            { ageMin: 0, ageMax: 17, gender: null, minValue: 100.0, maxValue: 320.0 }
+        ]
+    },
+    {
+        code: 'BILI_TOTAL', name: 'Bilirubin Total', dataType: 'number', unit: 'mg/dL',
+        minValue: 0.0, maxValue: 30.0, groupName: 'Bilirubin',
+        isMandatory: true, isCritical: true,
+        referenceRanges: [
+            { ageMin: 0, ageMax: null, gender: null, minValue: 0.3, maxValue: 1.2 }
+        ]
+    },
+    {
+        code: 'BILI_DIRECT', name: 'Bilirubin Direct', dataType: 'number', unit: 'mg/dL',
+        minValue: 0.0, maxValue: 20.0, groupName: 'Bilirubin',
+        isMandatory: true, isCritical: false,
+        referenceRanges: [
+            { ageMin: 0, ageMax: null, gender: null, minValue: 0.0, maxValue: 0.3 }
+        ]
+    },
+    {
+        code: 'BILI_INDIRECT', name: 'Bilirubin Indirect', dataType: 'number', unit: 'mg/dL',
+        minValue: 0.0, maxValue: 20.0, groupName: 'Bilirubin',
+        isMandatory: true, isCritical: false,
+        referenceRanges: [
+            { ageMin: 0, ageMax: null, gender: null, minValue: 0.1, maxValue: 0.9 }
+        ]
+    },
+    {
+        code: 'TOTAL_PROTEIN', name: 'Total Protein', dataType: 'number', unit: 'g/dL',
+        minValue: 3.0, maxValue: 12.0, groupName: 'Proteins',
+        isMandatory: true, isCritical: false,
+        referenceRanges: [
+            { ageMin: 0, ageMax: null, gender: null, minValue: 6.0, maxValue: 8.3 }
+        ]
+    },
+    {
+        code: 'ALBUMIN', name: 'Albumin', dataType: 'number', unit: 'g/dL',
+        minValue: 1.0, maxValue: 7.0, groupName: 'Proteins',
+        isMandatory: true, isCritical: false,
+        referenceRanges: [
+            { ageMin: 0, ageMax: null, gender: null, minValue: 3.5, maxValue: 5.5 }
+        ]
+    },
+    {
+        code: 'GLOBULIN', name: 'Globulin', dataType: 'number', unit: 'g/dL',
+        minValue: 1.0, maxValue: 6.0, groupName: 'Proteins',
+        isMandatory: false, isCritical: false,
+        referenceRanges: [
+            { ageMin: 0, ageMax: null, gender: null, minValue: 2.0, maxValue: 3.5 }
+        ]
+    },
+    {
+        code: 'AG_RATIO', name: 'A/G Ratio', dataType: 'number', unit: 'ratio',
+        minValue: 0.5, maxValue: 3.0, groupName: 'Proteins',
+        isMandatory: false, isCritical: false,
+        referenceRanges: [
+            { ageMin: 0, ageMax: null, gender: null, minValue: 1.0, maxValue: 2.5 }
+        ]
+    }
+]
+
+// KFT (Kidney Function Test) Parameters
+const KFT_PARAMETERS = [
+    {
+        code: 'UREA', name: 'Blood Urea', dataType: 'number', unit: 'mg/dL',
+        minValue: 5.0, maxValue: 200.0, groupName: 'Kidney Function',
+        isMandatory: true, isCritical: true,
+        referenceRanges: [
+            { ageMin: 18, ageMax: null, gender: null, minValue: 15.0, maxValue: 40.0 },
+            { ageMin: 0, ageMax: 17, gender: null, minValue: 10.0, maxValue: 40.0 }
+        ]
+    },
+    {
+        code: 'CREATININE', name: 'Serum Creatinine', dataType: 'number', unit: 'mg/dL',
+        minValue: 0.2, maxValue: 15.0, groupName: 'Kidney Function',
+        isMandatory: true, isCritical: true,
+        referenceRanges: [
+            { ageMin: 18, ageMax: null, gender: 'male', minValue: 0.7, maxValue: 1.3 },
+            { ageMin: 18, ageMax: null, gender: 'female', minValue: 0.6, maxValue: 1.1 },
+            { ageMin: 0, ageMax: 17, gender: null, minValue: 0.3, maxValue: 0.7 }
+        ]
+    },
+    {
+        code: 'URIC_ACID', name: 'Uric Acid', dataType: 'number', unit: 'mg/dL',
+        minValue: 1.0, maxValue: 15.0, groupName: 'Kidney Function',
+        isMandatory: true, isCritical: false,
+        referenceRanges: [
+            { ageMin: 18, ageMax: null, gender: 'male', minValue: 3.5, maxValue: 7.2 },
+            { ageMin: 18, ageMax: null, gender: 'female', minValue: 2.6, maxValue: 6.0 },
+            { ageMin: 0, ageMax: 17, gender: null, minValue: 2.0, maxValue: 5.5 }
+        ]
+    },
+    {
+        code: 'BUN', name: 'Blood Urea Nitrogen', dataType: 'number', unit: 'mg/dL',
+        minValue: 3.0, maxValue: 100.0, groupName: 'Kidney Function',
+        isMandatory: false, isCritical: false,
+        referenceRanges: [
+            { ageMin: 0, ageMax: null, gender: null, minValue: 7.0, maxValue: 20.0 }
+        ]
+    },
+    {
+        code: 'BUN_CREAT_RATIO', name: 'BUN/Creatinine Ratio', dataType: 'number', unit: 'ratio',
+        minValue: 5.0, maxValue: 50.0, groupName: 'Kidney Function',
+        isMandatory: false, isCritical: false,
+        referenceRanges: [
+            { ageMin: 0, ageMax: null, gender: null, minValue: 10.0, maxValue: 20.0 }
+        ]
+    }
+]
+
+// Thyroid Profile Parameters
+const THYROID_PARAMETERS = [
+    {
+        code: 'TSH_PARAM', name: 'TSH', dataType: 'number', unit: 'mIU/L',
+        minValue: 0.01, maxValue: 50.0, groupName: 'Thyroid Function',
+        isMandatory: true, isCritical: true,
+        referenceRanges: [
+            { ageMin: 18, ageMax: null, gender: null, minValue: 0.4, maxValue: 4.0 },
+            { ageMin: 0, ageMax: 17, gender: null, minValue: 0.7, maxValue: 6.4 }
+        ]
+    },
+    {
+        code: 'T3_PARAM', name: 'T3 Total', dataType: 'number', unit: 'ng/dL',
+        minValue: 20.0, maxValue: 500.0, groupName: 'Thyroid Function',
+        isMandatory: true, isCritical: false,
+        referenceRanges: [
+            { ageMin: 18, ageMax: null, gender: null, minValue: 80.0, maxValue: 200.0 },
+            { ageMin: 0, ageMax: 17, gender: null, minValue: 100.0, maxValue: 260.0 }
+        ]
+    },
+    {
+        code: 'T4_PARAM', name: 'T4 Total', dataType: 'number', unit: 'µg/dL',
+        minValue: 2.0, maxValue: 25.0, groupName: 'Thyroid Function',
+        isMandatory: true, isCritical: false,
+        referenceRanges: [
+            { ageMin: 18, ageMax: null, gender: null, minValue: 4.5, maxValue: 12.0 },
+            { ageMin: 0, ageMax: 17, gender: null, minValue: 6.0, maxValue: 13.5 }
+        ]
+    }
+]
+
+// Electrolytes Parameters
+const ELECTROLYTES_PARAMETERS = [
+    {
+        code: 'SODIUM', name: 'Sodium (Na+)', dataType: 'number', unit: 'mmol/L',
+        minValue: 100.0, maxValue: 180.0, groupName: 'Electrolytes',
+        isMandatory: true, isCritical: true,
+        referenceRanges: [
+            { ageMin: 0, ageMax: null, gender: null, minValue: 135.0, maxValue: 145.0 }
+        ]
+    },
+    {
+        code: 'POTASSIUM', name: 'Potassium (K+)', dataType: 'number', unit: 'mmol/L',
+        minValue: 2.0, maxValue: 8.0, groupName: 'Electrolytes',
+        isMandatory: true, isCritical: true,
+        referenceRanges: [
+            { ageMin: 0, ageMax: null, gender: null, minValue: 3.5, maxValue: 5.0 }
+        ]
+    },
+    {
+        code: 'CHLORIDE', name: 'Chloride (Cl-)', dataType: 'number', unit: 'mmol/L',
+        minValue: 80.0, maxValue: 130.0, groupName: 'Electrolytes',
+        isMandatory: true, isCritical: false,
+        referenceRanges: [
+            { ageMin: 0, ageMax: null, gender: null, minValue: 98.0, maxValue: 107.0 }
+        ]
+    },
+    {
+        code: 'BICARBONATE', name: 'Bicarbonate (HCO3-)', dataType: 'number', unit: 'mmol/L',
+        minValue: 10.0, maxValue: 50.0, groupName: 'Electrolytes',
+        isMandatory: false, isCritical: false,
+        referenceRanges: [
+            { ageMin: 0, ageMax: null, gender: null, minValue: 22.0, maxValue: 29.0 }
+        ]
+    }
+]
+
 async function seedLabTests(tenantId) {
     console.log(`🌱 Seeding lab tests for tenant: ${tenantId}`)
 
     const prisma = new PrismaClient()
 
-    for (const test of LAB_TESTS) {
-        try {
-            await prisma.labTest.upsert({
-                where: { code: test.code },
-                update: { ...test, tenantId },
-                create: { ...test, tenantId }
-            })
-            console.log(`✅ Seeded: ${test.code} - ${test.name}`)
-        } catch (error) {
-            console.error(`❌ Error seeding ${test.code}:`, error.message)
+    try {
+        // Seed lab tests
+        for (const test of LAB_TESTS) {
+            try {
+                await prisma.labTest.upsert({
+                    where: { code: test.code },
+                    update: { ...test, tenantId },
+                    create: { ...test, tenantId }
+                })
+                console.log(`✅ Seeded: ${test.code} - ${test.name}`)
+            } catch (error) {
+                console.error(`❌ Error seeding ${test.code}:`, error.message)
+            }
         }
-    }
 
-    console.log(`\n🎉 Successfully seeded ${LAB_TESTS.length} lab tests!`)
-    await prisma.$disconnect()
+        console.log(`\n🎉 Successfully seeded ${LAB_TESTS.length} lab tests!`)
+
+        // Seed test parameters for CBC
+        const cbcTest = await prisma.labTest.findFirst({
+            where: { code: 'CBC', tenantId }
+        })
+
+        if (cbcTest) {
+            console.log(`\n📊 Seeding CBC parameters...`)
+            for (const param of CBC_PARAMETERS) {
+                const ranges = param.referenceRanges
+                delete param.referenceRanges
+
+                const createdParam = await prisma.testParameter.upsert({
+                    where: {
+                        testId_code: {
+                            testId: cbcTest.id,
+                            code: param.code
+                        }
+                    },
+                    update: { ...param },
+                    create: {
+                        ...param,
+                        testId: cbcTest.id,
+                        tenantId
+                    }
+                })
+
+                // Delete existing ranges and create new ones
+                await prisma.testParameterReferenceRange.deleteMany({
+                    where: { parameterId: createdParam.id }
+                })
+
+                for (const range of ranges) {
+                    await prisma.testParameterReferenceRange.create({
+                        data: {
+                            parameterId: createdParam.id,
+                            ...range
+                        }
+                    })
+                }
+
+                console.log(`  ✅ ${param.code} - ${param.name} (${ranges.length} ranges)`)
+            }
+        }
+
+        // Seed test parameters for Lipid Profile
+        const lipidTest = await prisma.labTest.findFirst({
+            where: { code: 'LIPID', tenantId }
+        })
+
+        if (lipidTest) {
+            console.log(`\n💊 Seeding Lipid Profile parameters...`)
+            for (const param of LIPID_PARAMETERS) {
+                const ranges = param.referenceRanges
+                delete param.referenceRanges
+
+                const createdParam = await prisma.testParameter.upsert({
+                    where: {
+                        testId_code: {
+                            testId: lipidTest.id,
+                            code: param.code
+                        }
+                    },
+                    update: { ...param },
+                    create: {
+                        ...param,
+                        testId: lipidTest.id,
+                        tenantId
+                    }
+                })
+
+                // Delete existing ranges and create new ones
+                await prisma.testParameterReferenceRange.deleteMany({
+                    where: { parameterId: createdParam.id }
+                })
+
+                for (const range of ranges) {
+                    await prisma.testParameterReferenceRange.create({
+                        data: {
+                            parameterId: createdParam.id,
+                            ...range
+                        }
+                    })
+                }
+
+                console.log(`  ✅ ${param.code} - ${param.name} (${ranges.length} ranges)`)
+            }
+        }
+
+        // Seed test parameters for LFT
+        const lftTest = await prisma.labTest.findFirst({
+            where: { code: 'LFT', tenantId }
+        })
+
+        if (lftTest) {
+            console.log(`\n🫀 Seeding LFT parameters...`)
+            for (const param of LFT_PARAMETERS) {
+                const ranges = param.referenceRanges
+                delete param.referenceRanges
+
+                const createdParam = await prisma.testParameter.upsert({
+                    where: {
+                        testId_code: {
+                            testId: lftTest.id,
+                            code: param.code
+                        }
+                    },
+                    update: { ...param },
+                    create: {
+                        ...param,
+                        testId: lftTest.id,
+                        tenantId
+                    }
+                })
+
+                await prisma.testParameterReferenceRange.deleteMany({
+                    where: { parameterId: createdParam.id }
+                })
+
+                for (const range of ranges) {
+                    await prisma.testParameterReferenceRange.create({
+                        data: {
+                            parameterId: createdParam.id,
+                            ...range
+                        }
+                    })
+                }
+
+                console.log(`  ✅ ${param.code} - ${param.name} (${ranges.length} ranges)`)
+            }
+        }
+
+        // Seed test parameters for KFT
+        const kftTest = await prisma.labTest.findFirst({
+            where: { code: 'KFT', tenantId }
+        })
+
+        if (kftTest) {
+            console.log(`\n🫘 Seeding KFT parameters...`)
+            for (const param of KFT_PARAMETERS) {
+                const ranges = param.referenceRanges
+                delete param.referenceRanges
+
+                const createdParam = await prisma.testParameter.upsert({
+                    where: {
+                        testId_code: {
+                            testId: kftTest.id,
+                            code: param.code
+                        }
+                    },
+                    update: { ...param },
+                    create: {
+                        ...param,
+                        testId: kftTest.id,
+                        tenantId
+                    }
+                })
+
+                await prisma.testParameterReferenceRange.deleteMany({
+                    where: { parameterId: createdParam.id }
+                })
+
+                for (const range of ranges) {
+                    await prisma.testParameterReferenceRange.create({
+                        data: {
+                            parameterId: createdParam.id,
+                            ...range
+                        }
+                    })
+                }
+
+                console.log(`  ✅ ${param.code} - ${param.name} (${ranges.length} ranges)`)
+            }
+        }
+
+        // Seed test parameters for Thyroid Profile (using TSH test as base)
+        const tshTest = await prisma.labTest.findFirst({
+            where: { code: 'TSH', tenantId }
+        })
+
+        if (tshTest) {
+            console.log(`\n🦋 Seeding Thyroid Profile parameters...`)
+            for (const param of THYROID_PARAMETERS) {
+                const ranges = param.referenceRanges
+                delete param.referenceRanges
+
+                const createdParam = await prisma.testParameter.upsert({
+                    where: {
+                        testId_code: {
+                            testId: tshTest.id,
+                            code: param.code
+                        }
+                    },
+                    update: { ...param },
+                    create: {
+                        ...param,
+                        testId: tshTest.id,
+                        tenantId
+                    }
+                })
+
+                await prisma.testParameterReferenceRange.deleteMany({
+                    where: { parameterId: createdParam.id }
+                })
+
+                for (const range of ranges) {
+                    await prisma.testParameterReferenceRange.create({
+                        data: {
+                            parameterId: createdParam.id,
+                            ...range
+                        }
+                    })
+                }
+
+                console.log(`  ✅ ${param.code} - ${param.name} (${ranges.length} ranges)`)
+            }
+        }
+
+        // Seed test parameters for Electrolytes
+        const electroTest = await prisma.labTest.findFirst({
+            where: { code: 'ELECTROLYTES', tenantId }
+        })
+
+        if (electroTest) {
+            console.log(`\n⚡ Seeding Electrolytes parameters...`)
+            for (const param of ELECTROLYTES_PARAMETERS) {
+                const ranges = param.referenceRanges
+                delete param.referenceRanges
+
+                const createdParam = await prisma.testParameter.upsert({
+                    where: {
+                        testId_code: {
+                            testId: electroTest.id,
+                            code: param.code
+                        }
+                    },
+                    update: { ...param },
+                    create: {
+                        ...param,
+                        testId: electroTest.id,
+                        tenantId
+                    }
+                })
+
+                await prisma.testParameterReferenceRange.deleteMany({
+                    where: { parameterId: createdParam.id }
+                })
+
+                for (const range of ranges) {
+                    await prisma.testParameterReferenceRange.create({
+                        data: {
+                            parameterId: createdParam.id,
+                            ...range
+                        }
+                    })
+                }
+
+                console.log(`  ✅ ${param.code} - ${param.name} (${ranges.length} ranges)`)
+            }
+        }
+
+        console.log(`\n✨ Test parameters seeded successfully!`)
+    } catch (error) {
+        console.error('❌ Error in seed process:', error)
+        throw error
+    } finally {
+        await prisma.$disconnect()
+    }
 }
 
 // Export for use in scripts
-module.exports = { seedLabTests, LAB_TESTS }
+module.exports = {
+    seedLabTests,
+    LAB_TESTS,
+    CBC_PARAMETERS,
+    LIPID_PARAMETERS,
+    LFT_PARAMETERS,
+    KFT_PARAMETERS,
+    THYROID_PARAMETERS,
+    ELECTROLYTES_PARAMETERS
+}
 
 // Run if called directly
 if (require.main === module) {

@@ -27,8 +27,17 @@ function getInitials(name: string): string {
 }
 
 export function Header() {
-    const { data: session } = useSession()
+    const { data: session, status } = useSession()
     const { tenantName } = useDashboard()
+
+    if (status === "loading") {
+        return (
+            <header className="bg-white border-b border-border sticky top-0 z-50 h-16 flex items-center px-6">
+                <div className="h-6 w-48 bg-muted animate-pulse rounded" />
+                <div className="ml-auto h-8 w-8 bg-muted animate-pulse rounded-full" />
+            </header>
+        )
+    }
 
     if (!session?.user) return null
 
@@ -46,7 +55,7 @@ export function Header() {
                         </div>
                         <div className="hidden sm:block">
                             <h1 className="text-lg font-bold text-foreground">
-                                {tenantName || "Diagnostic Center"}
+                                {session.user.tenantName || tenantName || "Diagnostic Center"}
                             </h1>
                             <p className="text-xs text-muted-foreground">Zenius HealthAI Platform</p>
                         </div>
@@ -75,7 +84,7 @@ export function Header() {
                         <DropdownMenuContent align="end" className="w-56">
                             <DropdownMenuLabel>My Account</DropdownMenuLabel>
                             <DropdownMenuSeparator />
-                            <DropdownMenuItem onClick={() => signOut({ callbackUrl: '/login' })}>
+                            <DropdownMenuItem onClick={() => signOut({ callbackUrl: `${window.location.origin}/login` })}>
                                 <LogOut className="mr-2 h-4 w-4" />
                                 <span>Log out</span>
                             </DropdownMenuItem>

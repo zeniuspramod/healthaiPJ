@@ -211,9 +211,11 @@ const SubscriptionsContent = () => {
                             </div>
                           </TableCell>
                           <TableCell>{getPlanBadge(plan.planType)}</TableCell>
-                          <span className="font-medium">
-                            {formatCurrency(plan.price, plan.currency)}
-                          </span>
+                          <TableCell>
+                            <span className="font-medium">
+                              {formatCurrency(plan.price, plan.currency)}
+                            </span>
+                          </TableCell>
                           <TableCell>
                             <Badge variant="outline">
                               {plan.billingCycle.charAt(0).toUpperCase() + plan.billingCycle.slice(1)}

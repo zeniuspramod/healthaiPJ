@@ -65,8 +65,6 @@ export function TenantAdminPasswordResetDialog({
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
   const [passwordStrength, setPasswordStrength] = useState<PasswordStrengthResult | null>(null)
-  const [emailConfig, setEmailConfig] = useState<any>(null)
-  const [isLoadingConfig, setIsLoadingConfig] = useState(false)
   const [resetResult, setResetResult] = useState<{
     success: boolean
     emailSent: boolean
@@ -84,7 +82,6 @@ export function TenantAdminPasswordResetDialog({
       setShowPassword(false)
       setShowConfirmPassword(false)
       setPasswordStrength(null)
-      loadEmailConfig()
       generateNewPassword()
       setResetResult(null)
     }
@@ -98,22 +95,6 @@ export function TenantAdminPasswordResetDialog({
       setPasswordStrength(null)
     }
   }, [customPassword])
-
-  const loadEmailConfig = async () => {
-    setIsLoadingConfig(true)
-    try {
-      const response = await fetch('/api/settings/email-config')
-      if (response.ok) {
-        const config = await response.json()
-        setEmailConfig(config)
-        setSendEmail(config?.emailSendingEnabled || false)
-      }
-    } catch (error) {
-      console.error('Failed to load email config:', error)
-    } finally {
-      setIsLoadingConfig(false)
-    }
-  }
 
   const generateNewPassword = async () => {
     try {
@@ -492,30 +473,19 @@ export function TenantAdminPasswordResetDialog({
             <Switch
               checked={sendEmail}
               onCheckedChange={setSendEmail}
-              disabled={isLoadingConfig || !emailConfig?.emailSendingEnabled}
             />
           </div>
 
-          {!emailConfig?.emailSendingEnabled && (
-            <div className="flex items-start gap-2 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
-              <AlertCircle className="h-4 w-4 text-yellow-600 mt-0.5 flex-shrink-0" />
-              <div className="text-sm">
-                <p className="font-medium text-yellow-800">Email sending is disabled</p>
-                <p className="text-yellow-700">
-                  Configure email settings in the Settings page to enable email notifications.
-                  The password will be displayed for manual sharing.
-                </p>
-              </div>
-            </div>
-          )}
-
-          {sendEmail && emailConfig?.emailSendingEnabled && (
+          {sendEmail && (
             <div className="flex items-start gap-2 p-3 bg-blue-50 border border-blue-200 rounded-lg">
               <Mail className="h-4 w-4 text-blue-600 mt-0.5 flex-shrink-0" />
               <div className="text-sm">
                 <p className="font-medium text-blue-800">Email will be sent</p>
                 <p className="text-blue-700">
-                  A welcome email with login instructions will be sent to {admin.email}
+                  A password reset email with login instructions will be sent to {admin.email}
+                </p>
+                <p className="text-xs text-blue-600 mt-1">
+                  Note: Email will only be sent if Platform Integrations email is configured
                 </p>
               </div>
             </div>

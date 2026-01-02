@@ -88,7 +88,7 @@ export async function getTenantContext(tenantId: string): Promise<TenantContext>
 
             // Use DatabaseConfigurationService to get properly decrypted credentials
             // Import dynamically to avoid circular dependencies
-            const { DatabaseConfigurationService } = await import('@healthai/services/src/infrastructure/database-configuration-service');
+            const { DatabaseConfigurationService } = await import('@healthai/services');
 
             const config = await DatabaseConfigurationService.getConfiguration(tenantId);
 
@@ -156,7 +156,7 @@ export async function getDiagnosticTenantContext(tenantId: string): Promise<Diag
             console.log(`[DB Factory] Initializing Isolated Diagnostic Client for Tenant ${tenantId}`);
 
             // Use DatabaseConfigurationService to get properly decrypted credentials
-            const { DatabaseConfigurationService } = await import('@healthai/services/src/infrastructure/database-configuration-service');
+            const { DatabaseConfigurationService } = await import('@healthai/services');
 
             const config = await DatabaseConfigurationService.getConfiguration(tenantId);
 

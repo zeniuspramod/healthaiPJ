@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { auth } from "@/auth"
 import { getDiagnosticTenantContext } from "@healthai/database"
 
-export async function POST(req: NextRequest, { params }: { params: { id: string } }) {
+export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
     const session = await auth()
     if (!session || !session.user || !session.user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
@@ -12,7 +12,7 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
     try {
         const body = await req.json()
         const { sampleType, containerType, notes } = body
-        const orderId = params.id
+        const { id: orderId } = await params
         const tenantId = session.user.tenantId
         const { db } = await getDiagnosticTenantContext(tenantId)
 
@@ -66,8 +66,7 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
             where: { id: orderId },
             data: {
                 status: 'collected',
-                sampleCollectedAt: new Date(),
-                sampleCollectedBy: session.user.id
+                sampleCollectedAt: new Date()
             }
         })
 

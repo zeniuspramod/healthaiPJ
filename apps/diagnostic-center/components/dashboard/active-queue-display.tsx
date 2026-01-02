@@ -67,10 +67,10 @@ export function ActiveQueueDisplay() {
             <CardHeader className="pb-3 border-b">
                 <div className="flex items-center justify-between">
                     <CardTitle className="text-foreground flex items-center gap-2">
-                        <User className="h-5 w-5 text-primary" />
-                        Live Queue
+                        <User className="h-5 w-5 text-blue-600" />
+                        Lab Queue
                     </CardTitle>
-                    <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20">
+                    <Badge variant="outline" className="bg-blue-100 text-blue-700 border-blue-200">
                         {activeQueue?.length || 0} Total
                     </Badge>
                 </div>

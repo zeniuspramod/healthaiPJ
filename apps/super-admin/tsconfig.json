@@ -2,12 +2,16 @@
   "extends": "@healthai/tsconfig/nextjs.json",
   "compilerOptions": {
     "baseUrl": ".",
+    "moduleResolution": "bundler",
     "paths": {
       "@/*": [
         "./*"
       ],
       "@healthai/services": [
         "../../packages/services/src/index.ts"
+      ],
+      "@healthai/services/client": [
+        "../../packages/services/src/client.ts"
       ],
       "@healthai/database": [
         "../../packages/database/src/index.ts"

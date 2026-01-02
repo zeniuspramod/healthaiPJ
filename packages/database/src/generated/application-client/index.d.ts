@@ -24,10 +24,20 @@ export type TenantConfig = $Result.DefaultSelection<Prisma.$TenantConfigPayload>
  */
 export type User = $Result.DefaultSelection<Prisma.$UserPayload>
 /**
- * Model Session
+ * Model UserSession
  * 
  */
-export type Session = $Result.DefaultSelection<Prisma.$SessionPayload>
+export type UserSession = $Result.DefaultSelection<Prisma.$UserSessionPayload>
+/**
+ * Model UserSessionActivity
+ * 
+ */
+export type UserSessionActivity = $Result.DefaultSelection<Prisma.$UserSessionActivityPayload>
+/**
+ * Model SecurityEvent
+ * 
+ */
+export type SecurityEvent = $Result.DefaultSelection<Prisma.$SecurityEventPayload>
 /**
  * Model Patient
  * 
@@ -493,14 +503,34 @@ export class PrismaClient<
   get user(): Prisma.UserDelegate<ExtArgs>;
 
   /**
-   * `prisma.session`: Exposes CRUD operations for the **Session** model.
+   * `prisma.userSession`: Exposes CRUD operations for the **UserSession** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more Sessions
-    * const sessions = await prisma.session.findMany()
+    * // Fetch zero or more UserSessions
+    * const userSessions = await prisma.userSession.findMany()
     * ```
     */
-  get session(): Prisma.SessionDelegate<ExtArgs>;
+  get userSession(): Prisma.UserSessionDelegate<ExtArgs>;
+
+  /**
+   * `prisma.userSessionActivity`: Exposes CRUD operations for the **UserSessionActivity** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more UserSessionActivities
+    * const userSessionActivities = await prisma.userSessionActivity.findMany()
+    * ```
+    */
+  get userSessionActivity(): Prisma.UserSessionActivityDelegate<ExtArgs>;
+
+  /**
+   * `prisma.securityEvent`: Exposes CRUD operations for the **SecurityEvent** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SecurityEvents
+    * const securityEvents = await prisma.securityEvent.findMany()
+    * ```
+    */
+  get securityEvent(): Prisma.SecurityEventDelegate<ExtArgs>;
 
   /**
    * `prisma.patient`: Exposes CRUD operations for the **Patient** model.
@@ -1584,7 +1614,9 @@ export namespace Prisma {
   export const ModelName: {
     TenantConfig: 'TenantConfig',
     User: 'User',
-    Session: 'Session',
+    UserSession: 'UserSession',
+    UserSessionActivity: 'UserSessionActivity',
+    SecurityEvent: 'SecurityEvent',
     Patient: 'Patient',
     Condition: 'Condition',
     InsurancePolicy: 'InsurancePolicy',
@@ -1664,7 +1696,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "tenantConfig" | "user" | "session" | "patient" | "condition" | "insurancePolicy" | "lifestyleHistory" | "consent" | "patientDocument" | "ward" | "bed" | "admission" | "admissionStatusHistory" | "bedAssignment" | "outpatientVisit" | "appointment" | "telehealthSession" | "medicalRecord" | "treatmentPlan" | "labTest" | "labPackage" | "referringProvider" | "commissionRule" | "commissionLedger" | "chatSession" | "labOrder" | "labResult" | "labResultItem" | "labSample" | "imagingOrder" | "queueToken" | "medication" | "prescriptionOrder" | "stockMovement" | "rateList" | "rateListItem" | "invoice" | "payment" | "department" | "staffMember" | "certification" | "leaveRequest" | "attendance" | "shift" | "triageAssessment" | "referral" | "message" | "survey" | "surveyQuestion" | "surveyResponse" | "surveyAnswer" | "surgery" | "operationTheater" | "surgeryTeamMember" | "patientLifestyle" | "socialDeterminant" | "mentalHealthAssessment" | "aIInsight" | "careGap" | "patientJourney" | "symptomLog" | "reminder" | "vitalSign" | "clinicalDecision" | "agentSystem" | "integration" | "integrationLog"
+      modelProps: "tenantConfig" | "user" | "userSession" | "userSessionActivity" | "securityEvent" | "patient" | "condition" | "insurancePolicy" | "lifestyleHistory" | "consent" | "patientDocument" | "ward" | "bed" | "admission" | "admissionStatusHistory" | "bedAssignment" | "outpatientVisit" | "appointment" | "telehealthSession" | "medicalRecord" | "treatmentPlan" | "labTest" | "labPackage" | "referringProvider" | "commissionRule" | "commissionLedger" | "chatSession" | "labOrder" | "labResult" | "labResultItem" | "labSample" | "imagingOrder" | "queueToken" | "medication" | "prescriptionOrder" | "stockMovement" | "rateList" | "rateListItem" | "invoice" | "payment" | "department" | "staffMember" | "certification" | "leaveRequest" | "attendance" | "shift" | "triageAssessment" | "referral" | "message" | "survey" | "surveyQuestion" | "surveyResponse" | "surveyAnswer" | "surgery" | "operationTheater" | "surgeryTeamMember" | "patientLifestyle" | "socialDeterminant" | "mentalHealthAssessment" | "aIInsight" | "careGap" | "patientJourney" | "symptomLog" | "reminder" | "vitalSign" | "clinicalDecision" | "agentSystem" | "integration" | "integrationLog"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1808,73 +1840,213 @@ export namespace Prisma {
           }
         }
       }
-      Session: {
-        payload: Prisma.$SessionPayload<ExtArgs>
-        fields: Prisma.SessionFieldRefs
+      UserSession: {
+        payload: Prisma.$UserSessionPayload<ExtArgs>
+        fields: Prisma.UserSessionFieldRefs
         operations: {
           findUnique: {
-            args: Prisma.SessionFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$SessionPayload> | null
+            args: Prisma.UserSessionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserSessionPayload> | null
           }
           findUniqueOrThrow: {
-            args: Prisma.SessionFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$SessionPayload>
+            args: Prisma.UserSessionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserSessionPayload>
           }
           findFirst: {
-            args: Prisma.SessionFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$SessionPayload> | null
+            args: Prisma.UserSessionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserSessionPayload> | null
           }
           findFirstOrThrow: {
-            args: Prisma.SessionFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$SessionPayload>
+            args: Prisma.UserSessionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserSessionPayload>
           }
           findMany: {
-            args: Prisma.SessionFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$SessionPayload>[]
+            args: Prisma.UserSessionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserSessionPayload>[]
           }
           create: {
-            args: Prisma.SessionCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$SessionPayload>
+            args: Prisma.UserSessionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserSessionPayload>
           }
           createMany: {
-            args: Prisma.SessionCreateManyArgs<ExtArgs>
+            args: Prisma.UserSessionCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
           createManyAndReturn: {
-            args: Prisma.SessionCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$SessionPayload>[]
+            args: Prisma.UserSessionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserSessionPayload>[]
           }
           delete: {
-            args: Prisma.SessionDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$SessionPayload>
+            args: Prisma.UserSessionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserSessionPayload>
           }
           update: {
-            args: Prisma.SessionUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$SessionPayload>
+            args: Prisma.UserSessionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserSessionPayload>
           }
           deleteMany: {
-            args: Prisma.SessionDeleteManyArgs<ExtArgs>
+            args: Prisma.UserSessionDeleteManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateMany: {
-            args: Prisma.SessionUpdateManyArgs<ExtArgs>
+            args: Prisma.UserSessionUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
           upsert: {
-            args: Prisma.SessionUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$SessionPayload>
+            args: Prisma.UserSessionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserSessionPayload>
           }
           aggregate: {
-            args: Prisma.SessionAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateSession>
+            args: Prisma.UserSessionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateUserSession>
           }
           groupBy: {
-            args: Prisma.SessionGroupByArgs<ExtArgs>
-            result: $Utils.Optional<SessionGroupByOutputType>[]
+            args: Prisma.UserSessionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<UserSessionGroupByOutputType>[]
           }
           count: {
-            args: Prisma.SessionCountArgs<ExtArgs>
-            result: $Utils.Optional<SessionCountAggregateOutputType> | number
+            args: Prisma.UserSessionCountArgs<ExtArgs>
+            result: $Utils.Optional<UserSessionCountAggregateOutputType> | number
+          }
+        }
+      }
+      UserSessionActivity: {
+        payload: Prisma.$UserSessionActivityPayload<ExtArgs>
+        fields: Prisma.UserSessionActivityFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.UserSessionActivityFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserSessionActivityPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.UserSessionActivityFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserSessionActivityPayload>
+          }
+          findFirst: {
+            args: Prisma.UserSessionActivityFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserSessionActivityPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.UserSessionActivityFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserSessionActivityPayload>
+          }
+          findMany: {
+            args: Prisma.UserSessionActivityFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserSessionActivityPayload>[]
+          }
+          create: {
+            args: Prisma.UserSessionActivityCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserSessionActivityPayload>
+          }
+          createMany: {
+            args: Prisma.UserSessionActivityCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.UserSessionActivityCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserSessionActivityPayload>[]
+          }
+          delete: {
+            args: Prisma.UserSessionActivityDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserSessionActivityPayload>
+          }
+          update: {
+            args: Prisma.UserSessionActivityUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserSessionActivityPayload>
+          }
+          deleteMany: {
+            args: Prisma.UserSessionActivityDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.UserSessionActivityUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.UserSessionActivityUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserSessionActivityPayload>
+          }
+          aggregate: {
+            args: Prisma.UserSessionActivityAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateUserSessionActivity>
+          }
+          groupBy: {
+            args: Prisma.UserSessionActivityGroupByArgs<ExtArgs>
+            result: $Utils.Optional<UserSessionActivityGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.UserSessionActivityCountArgs<ExtArgs>
+            result: $Utils.Optional<UserSessionActivityCountAggregateOutputType> | number
+          }
+        }
+      }
+      SecurityEvent: {
+        payload: Prisma.$SecurityEventPayload<ExtArgs>
+        fields: Prisma.SecurityEventFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SecurityEventFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SecurityEventPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SecurityEventFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SecurityEventPayload>
+          }
+          findFirst: {
+            args: Prisma.SecurityEventFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SecurityEventPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SecurityEventFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SecurityEventPayload>
+          }
+          findMany: {
+            args: Prisma.SecurityEventFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SecurityEventPayload>[]
+          }
+          create: {
+            args: Prisma.SecurityEventCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SecurityEventPayload>
+          }
+          createMany: {
+            args: Prisma.SecurityEventCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SecurityEventCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SecurityEventPayload>[]
+          }
+          delete: {
+            args: Prisma.SecurityEventDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SecurityEventPayload>
+          }
+          update: {
+            args: Prisma.SecurityEventUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SecurityEventPayload>
+          }
+          deleteMany: {
+            args: Prisma.SecurityEventDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SecurityEventUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.SecurityEventUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SecurityEventPayload>
+          }
+          aggregate: {
+            args: Prisma.SecurityEventAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSecurityEvent>
+          }
+          groupBy: {
+            args: Prisma.SecurityEventGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SecurityEventGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SecurityEventCountArgs<ExtArgs>
+            result: $Utils.Optional<SecurityEventCountAggregateOutputType> | number
           }
         }
       }
@@ -6605,7 +6777,7 @@ export namespace Prisma {
    * UserCountOutputType without action
    */
   export type UserCountOutputTypeCountSessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: SessionWhereInput
+    where?: UserSessionWhereInput
   }
 
   /**
@@ -6641,6 +6813,37 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountClinicalDecisionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ClinicalDecisionWhereInput
+  }
+
+
+  /**
+   * Count Type UserSessionCountOutputType
+   */
+
+  export type UserSessionCountOutputType = {
+    activities: number
+  }
+
+  export type UserSessionCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    activities?: boolean | UserSessionCountOutputTypeCountActivitiesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * UserSessionCountOutputType without action
+   */
+  export type UserSessionCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserSessionCountOutputType
+     */
+    select?: UserSessionCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * UserSessionCountOutputType without action
+   */
+  export type UserSessionCountOutputTypeCountActivitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UserSessionActivityWhereInput
   }
 
 
@@ -8963,7 +9166,7 @@ export namespace Prisma {
       labOrders: Prisma.$LabOrderPayload<ExtArgs>[]
       imagingOrders: Prisma.$ImagingOrderPayload<ExtArgs>[]
       prescriptionOrders: Prisma.$PrescriptionOrderPayload<ExtArgs>[]
-      sessions: Prisma.$SessionPayload<ExtArgs>[]
+      sessions: Prisma.$UserSessionPayload<ExtArgs>[]
       referrals: Prisma.$ReferralPayload<ExtArgs>[]
       specialistReferrals: Prisma.$ReferralPayload<ExtArgs>[]
       surgeries: Prisma.$SurgeryPayload<ExtArgs>[]
@@ -9356,7 +9559,7 @@ export namespace Prisma {
     labOrders<T extends User$labOrdersArgs<ExtArgs> = {}>(args?: Subset<T, User$labOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LabOrderPayload<ExtArgs>, T, "findMany"> | Null>
     imagingOrders<T extends User$imagingOrdersArgs<ExtArgs> = {}>(args?: Subset<T, User$imagingOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ImagingOrderPayload<ExtArgs>, T, "findMany"> | Null>
     prescriptionOrders<T extends User$prescriptionOrdersArgs<ExtArgs> = {}>(args?: Subset<T, User$prescriptionOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PrescriptionOrderPayload<ExtArgs>, T, "findMany"> | Null>
-    sessions<T extends User$sessionsArgs<ExtArgs> = {}>(args?: Subset<T, User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany"> | Null>
+    sessions<T extends User$sessionsArgs<ExtArgs> = {}>(args?: Subset<T, User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserSessionPayload<ExtArgs>, T, "findMany"> | Null>
     referrals<T extends User$referralsArgs<ExtArgs> = {}>(args?: Subset<T, User$referralsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReferralPayload<ExtArgs>, T, "findMany"> | Null>
     specialistReferrals<T extends User$specialistReferralsArgs<ExtArgs> = {}>(args?: Subset<T, User$specialistReferralsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReferralPayload<ExtArgs>, T, "findMany"> | Null>
     surgeries<T extends User$surgeriesArgs<ExtArgs> = {}>(args?: Subset<T, User$surgeriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SurgeryPayload<ExtArgs>, T, "findMany"> | Null>
@@ -9862,19 +10065,19 @@ export namespace Prisma {
    */
   export type User$sessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Session
+     * Select specific fields to fetch from the UserSession
      */
-    select?: SessionSelect<ExtArgs> | null
+    select?: UserSessionSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: SessionInclude<ExtArgs> | null
-    where?: SessionWhereInput
-    orderBy?: SessionOrderByWithRelationInput | SessionOrderByWithRelationInput[]
-    cursor?: SessionWhereUniqueInput
+    include?: UserSessionInclude<ExtArgs> | null
+    where?: UserSessionWhereInput
+    orderBy?: UserSessionOrderByWithRelationInput | UserSessionOrderByWithRelationInput[]
+    cursor?: UserSessionWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: SessionScalarFieldEnum | SessionScalarFieldEnum[]
+    distinct?: UserSessionScalarFieldEnum | UserSessionScalarFieldEnum[]
   }
 
   /**
@@ -10008,348 +10211,474 @@ export namespace Prisma {
 
 
   /**
-   * Model Session
+   * Model UserSession
    */
 
-  export type AggregateSession = {
-    _count: SessionCountAggregateOutputType | null
-    _min: SessionMinAggregateOutputType | null
-    _max: SessionMaxAggregateOutputType | null
+  export type AggregateUserSession = {
+    _count: UserSessionCountAggregateOutputType | null
+    _min: UserSessionMinAggregateOutputType | null
+    _max: UserSessionMaxAggregateOutputType | null
   }
 
-  export type SessionMinAggregateOutputType = {
+  export type UserSessionMinAggregateOutputType = {
     id: string | null
+    tenantId: string | null
     userId: string | null
+    portal: string | null
     sessionToken: string | null
-    expires: Date | null
+    refreshToken: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    deviceFingerprint: string | null
+    isActive: boolean | null
+    isRevoked: boolean | null
+    revokedAt: Date | null
+    revokedBy: string | null
+    revokedReason: string | null
     createdAt: Date | null
-    updatedAt: Date | null
+    lastActivityAt: Date | null
+    expiresAt: Date | null
   }
 
-  export type SessionMaxAggregateOutputType = {
+  export type UserSessionMaxAggregateOutputType = {
     id: string | null
+    tenantId: string | null
     userId: string | null
+    portal: string | null
     sessionToken: string | null
-    expires: Date | null
+    refreshToken: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    deviceFingerprint: string | null
+    isActive: boolean | null
+    isRevoked: boolean | null
+    revokedAt: Date | null
+    revokedBy: string | null
+    revokedReason: string | null
     createdAt: Date | null
-    updatedAt: Date | null
+    lastActivityAt: Date | null
+    expiresAt: Date | null
   }
 
-  export type SessionCountAggregateOutputType = {
+  export type UserSessionCountAggregateOutputType = {
     id: number
+    tenantId: number
     userId: number
+    portal: number
     sessionToken: number
-    expires: number
+    refreshToken: number
+    ipAddress: number
+    userAgent: number
+    deviceFingerprint: number
+    isActive: number
+    isRevoked: number
+    revokedAt: number
+    revokedBy: number
+    revokedReason: number
     createdAt: number
-    updatedAt: number
+    lastActivityAt: number
+    expiresAt: number
     _all: number
   }
 
 
-  export type SessionMinAggregateInputType = {
+  export type UserSessionMinAggregateInputType = {
     id?: true
+    tenantId?: true
     userId?: true
+    portal?: true
     sessionToken?: true
-    expires?: true
+    refreshToken?: true
+    ipAddress?: true
+    userAgent?: true
+    deviceFingerprint?: true
+    isActive?: true
+    isRevoked?: true
+    revokedAt?: true
+    revokedBy?: true
+    revokedReason?: true
     createdAt?: true
-    updatedAt?: true
+    lastActivityAt?: true
+    expiresAt?: true
   }
 
-  export type SessionMaxAggregateInputType = {
+  export type UserSessionMaxAggregateInputType = {
     id?: true
+    tenantId?: true
     userId?: true
+    portal?: true
     sessionToken?: true
-    expires?: true
+    refreshToken?: true
+    ipAddress?: true
+    userAgent?: true
+    deviceFingerprint?: true
+    isActive?: true
+    isRevoked?: true
+    revokedAt?: true
+    revokedBy?: true
+    revokedReason?: true
     createdAt?: true
-    updatedAt?: true
+    lastActivityAt?: true
+    expiresAt?: true
   }
 
-  export type SessionCountAggregateInputType = {
+  export type UserSessionCountAggregateInputType = {
     id?: true
+    tenantId?: true
     userId?: true
+    portal?: true
     sessionToken?: true
-    expires?: true
+    refreshToken?: true
+    ipAddress?: true
+    userAgent?: true
+    deviceFingerprint?: true
+    isActive?: true
+    isRevoked?: true
+    revokedAt?: true
+    revokedBy?: true
+    revokedReason?: true
     createdAt?: true
-    updatedAt?: true
+    lastActivityAt?: true
+    expiresAt?: true
     _all?: true
   }
 
-  export type SessionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UserSessionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which Session to aggregate.
+     * Filter which UserSession to aggregate.
      */
-    where?: SessionWhereInput
+    where?: UserSessionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of Sessions to fetch.
+     * Determine the order of UserSessions to fetch.
      */
-    orderBy?: SessionOrderByWithRelationInput | SessionOrderByWithRelationInput[]
+    orderBy?: UserSessionOrderByWithRelationInput | UserSessionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
      * Sets the start position
      */
-    cursor?: SessionWhereUniqueInput
+    cursor?: UserSessionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` Sessions from the position of the cursor.
+     * Take `±n` UserSessions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` Sessions.
+     * Skip the first `n` UserSessions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
-     * Count returned Sessions
+     * Count returned UserSessions
     **/
-    _count?: true | SessionCountAggregateInputType
+    _count?: true | UserSessionCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the minimum value
     **/
-    _min?: SessionMinAggregateInputType
+    _min?: UserSessionMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the maximum value
     **/
-    _max?: SessionMaxAggregateInputType
+    _max?: UserSessionMaxAggregateInputType
   }
 
-  export type GetSessionAggregateType<T extends SessionAggregateArgs> = {
-        [P in keyof T & keyof AggregateSession]: P extends '_count' | 'count'
+  export type GetUserSessionAggregateType<T extends UserSessionAggregateArgs> = {
+        [P in keyof T & keyof AggregateUserSession]: P extends '_count' | 'count'
       ? T[P] extends true
         ? number
-        : GetScalarType<T[P], AggregateSession[P]>
-      : GetScalarType<T[P], AggregateSession[P]>
+        : GetScalarType<T[P], AggregateUserSession[P]>
+      : GetScalarType<T[P], AggregateUserSession[P]>
   }
 
 
 
 
-  export type SessionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: SessionWhereInput
-    orderBy?: SessionOrderByWithAggregationInput | SessionOrderByWithAggregationInput[]
-    by: SessionScalarFieldEnum[] | SessionScalarFieldEnum
-    having?: SessionScalarWhereWithAggregatesInput
+  export type UserSessionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UserSessionWhereInput
+    orderBy?: UserSessionOrderByWithAggregationInput | UserSessionOrderByWithAggregationInput[]
+    by: UserSessionScalarFieldEnum[] | UserSessionScalarFieldEnum
+    having?: UserSessionScalarWhereWithAggregatesInput
     take?: number
     skip?: number
-    _count?: SessionCountAggregateInputType | true
-    _min?: SessionMinAggregateInputType
-    _max?: SessionMaxAggregateInputType
+    _count?: UserSessionCountAggregateInputType | true
+    _min?: UserSessionMinAggregateInputType
+    _max?: UserSessionMaxAggregateInputType
   }
 
-  export type SessionGroupByOutputType = {
+  export type UserSessionGroupByOutputType = {
     id: string
+    tenantId: string
     userId: string
+    portal: string
     sessionToken: string
-    expires: Date
+    refreshToken: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    deviceFingerprint: string | null
+    isActive: boolean
+    isRevoked: boolean
+    revokedAt: Date | null
+    revokedBy: string | null
+    revokedReason: string | null
     createdAt: Date
-    updatedAt: Date
-    _count: SessionCountAggregateOutputType | null
-    _min: SessionMinAggregateOutputType | null
-    _max: SessionMaxAggregateOutputType | null
+    lastActivityAt: Date
+    expiresAt: Date
+    _count: UserSessionCountAggregateOutputType | null
+    _min: UserSessionMinAggregateOutputType | null
+    _max: UserSessionMaxAggregateOutputType | null
   }
 
-  type GetSessionGroupByPayload<T extends SessionGroupByArgs> = Prisma.PrismaPromise<
+  type GetUserSessionGroupByPayload<T extends UserSessionGroupByArgs> = Prisma.PrismaPromise<
     Array<
-      PickEnumerable<SessionGroupByOutputType, T['by']> &
+      PickEnumerable<UserSessionGroupByOutputType, T['by']> &
         {
-          [P in ((keyof T) & (keyof SessionGroupByOutputType))]: P extends '_count'
+          [P in ((keyof T) & (keyof UserSessionGroupByOutputType))]: P extends '_count'
             ? T[P] extends boolean
               ? number
-              : GetScalarType<T[P], SessionGroupByOutputType[P]>
-            : GetScalarType<T[P], SessionGroupByOutputType[P]>
+              : GetScalarType<T[P], UserSessionGroupByOutputType[P]>
+            : GetScalarType<T[P], UserSessionGroupByOutputType[P]>
         }
       >
     >
 
 
-  export type SessionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type UserSessionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenantId?: boolean
     userId?: boolean
+    portal?: boolean
     sessionToken?: boolean
-    expires?: boolean
+    refreshToken?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    deviceFingerprint?: boolean
+    isActive?: boolean
+    isRevoked?: boolean
+    revokedAt?: boolean
+    revokedBy?: boolean
+    revokedReason?: boolean
     createdAt?: boolean
-    updatedAt?: boolean
+    lastActivityAt?: boolean
+    expiresAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["session"]>
+    activities?: boolean | UserSession$activitiesArgs<ExtArgs>
+    _count?: boolean | UserSessionCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["userSession"]>
 
-  export type SessionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type UserSessionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    tenantId?: boolean
     userId?: boolean
+    portal?: boolean
     sessionToken?: boolean
-    expires?: boolean
+    refreshToken?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    deviceFingerprint?: boolean
+    isActive?: boolean
+    isRevoked?: boolean
+    revokedAt?: boolean
+    revokedBy?: boolean
+    revokedReason?: boolean
     createdAt?: boolean
-    updatedAt?: boolean
+    lastActivityAt?: boolean
+    expiresAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["session"]>
+  }, ExtArgs["result"]["userSession"]>
 
-  export type SessionSelectScalar = {
+  export type UserSessionSelectScalar = {
     id?: boolean
+    tenantId?: boolean
     userId?: boolean
+    portal?: boolean
     sessionToken?: boolean
-    expires?: boolean
+    refreshToken?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    deviceFingerprint?: boolean
+    isActive?: boolean
+    isRevoked?: boolean
+    revokedAt?: boolean
+    revokedBy?: boolean
+    revokedReason?: boolean
     createdAt?: boolean
-    updatedAt?: boolean
+    lastActivityAt?: boolean
+    expiresAt?: boolean
   }
 
-  export type SessionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UserSessionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
+    activities?: boolean | UserSession$activitiesArgs<ExtArgs>
+    _count?: boolean | UserSessionCountOutputTypeDefaultArgs<ExtArgs>
   }
-  export type SessionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UserSessionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
   }
 
-  export type $SessionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "Session"
+  export type $UserSessionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "UserSession"
     objects: {
       user: Prisma.$UserPayload<ExtArgs>
+      activities: Prisma.$UserSessionActivityPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
+      tenantId: string
       userId: string
+      portal: string
       sessionToken: string
-      expires: Date
+      refreshToken: string | null
+      ipAddress: string | null
+      userAgent: string | null
+      deviceFingerprint: string | null
+      isActive: boolean
+      isRevoked: boolean
+      revokedAt: Date | null
+      revokedBy: string | null
+      revokedReason: string | null
       createdAt: Date
-      updatedAt: Date
-    }, ExtArgs["result"]["session"]>
+      lastActivityAt: Date
+      expiresAt: Date
+    }, ExtArgs["result"]["userSession"]>
     composites: {}
   }
 
-  type SessionGetPayload<S extends boolean | null | undefined | SessionDefaultArgs> = $Result.GetResult<Prisma.$SessionPayload, S>
+  type UserSessionGetPayload<S extends boolean | null | undefined | UserSessionDefaultArgs> = $Result.GetResult<Prisma.$UserSessionPayload, S>
 
-  type SessionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<SessionFindManyArgs, 'select' | 'include' | 'distinct'> & {
-      select?: SessionCountAggregateInputType | true
+  type UserSessionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<UserSessionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: UserSessionCountAggregateInputType | true
     }
 
-  export interface SessionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Session'], meta: { name: 'Session' } }
+  export interface UserSessionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['UserSession'], meta: { name: 'UserSession' } }
     /**
-     * Find zero or one Session that matches the filter.
-     * @param {SessionFindUniqueArgs} args - Arguments to find a Session
+     * Find zero or one UserSession that matches the filter.
+     * @param {UserSessionFindUniqueArgs} args - Arguments to find a UserSession
      * @example
-     * // Get one Session
-     * const session = await prisma.session.findUnique({
+     * // Get one UserSession
+     * const userSession = await prisma.userSession.findUnique({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUnique<T extends SessionFindUniqueArgs>(args: SelectSubset<T, SessionFindUniqueArgs<ExtArgs>>): Prisma__SessionClient<$Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends UserSessionFindUniqueArgs>(args: SelectSubset<T, UserSessionFindUniqueArgs<ExtArgs>>): Prisma__UserSessionClient<$Result.GetResult<Prisma.$UserSessionPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
 
     /**
-     * Find one Session that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one UserSession that matches the filter or throw an error with `error.code='P2025'` 
      * if no matches were found.
-     * @param {SessionFindUniqueOrThrowArgs} args - Arguments to find a Session
+     * @param {UserSessionFindUniqueOrThrowArgs} args - Arguments to find a UserSession
      * @example
-     * // Get one Session
-     * const session = await prisma.session.findUniqueOrThrow({
+     * // Get one UserSession
+     * const userSession = await prisma.userSession.findUniqueOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUniqueOrThrow<T extends SessionFindUniqueOrThrowArgs>(args: SelectSubset<T, SessionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SessionClient<$Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends UserSessionFindUniqueOrThrowArgs>(args: SelectSubset<T, UserSessionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__UserSessionClient<$Result.GetResult<Prisma.$UserSessionPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
 
     /**
-     * Find the first Session that matches the filter.
+     * Find the first UserSession that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {SessionFindFirstArgs} args - Arguments to find a Session
+     * @param {UserSessionFindFirstArgs} args - Arguments to find a UserSession
      * @example
-     * // Get one Session
-     * const session = await prisma.session.findFirst({
+     * // Get one UserSession
+     * const userSession = await prisma.userSession.findFirst({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirst<T extends SessionFindFirstArgs>(args?: SelectSubset<T, SessionFindFirstArgs<ExtArgs>>): Prisma__SessionClient<$Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends UserSessionFindFirstArgs>(args?: SelectSubset<T, UserSessionFindFirstArgs<ExtArgs>>): Prisma__UserSessionClient<$Result.GetResult<Prisma.$UserSessionPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
 
     /**
-     * Find the first Session that matches the filter or
+     * Find the first UserSession that matches the filter or
      * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {SessionFindFirstOrThrowArgs} args - Arguments to find a Session
+     * @param {UserSessionFindFirstOrThrowArgs} args - Arguments to find a UserSession
      * @example
-     * // Get one Session
-     * const session = await prisma.session.findFirstOrThrow({
+     * // Get one UserSession
+     * const userSession = await prisma.userSession.findFirstOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirstOrThrow<T extends SessionFindFirstOrThrowArgs>(args?: SelectSubset<T, SessionFindFirstOrThrowArgs<ExtArgs>>): Prisma__SessionClient<$Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends UserSessionFindFirstOrThrowArgs>(args?: SelectSubset<T, UserSessionFindFirstOrThrowArgs<ExtArgs>>): Prisma__UserSessionClient<$Result.GetResult<Prisma.$UserSessionPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
 
     /**
-     * Find zero or more Sessions that matches the filter.
+     * Find zero or more UserSessions that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {SessionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @param {UserSessionFindManyArgs} args - Arguments to filter and select certain fields only.
      * @example
-     * // Get all Sessions
-     * const sessions = await prisma.session.findMany()
+     * // Get all UserSessions
+     * const userSessions = await prisma.userSession.findMany()
      * 
-     * // Get first 10 Sessions
-     * const sessions = await prisma.session.findMany({ take: 10 })
+     * // Get first 10 UserSessions
+     * const userSessions = await prisma.userSession.findMany({ take: 10 })
      * 
      * // Only select the `id`
-     * const sessionWithIdOnly = await prisma.session.findMany({ select: { id: true } })
+     * const userSessionWithIdOnly = await prisma.userSession.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends SessionFindManyArgs>(args?: SelectSubset<T, SessionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends UserSessionFindManyArgs>(args?: SelectSubset<T, UserSessionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserSessionPayload<ExtArgs>, T, "findMany">>
 
     /**
-     * Create a Session.
-     * @param {SessionCreateArgs} args - Arguments to create a Session.
+     * Create a UserSession.
+     * @param {UserSessionCreateArgs} args - Arguments to create a UserSession.
      * @example
-     * // Create one Session
-     * const Session = await prisma.session.create({
+     * // Create one UserSession
+     * const UserSession = await prisma.userSession.create({
      *   data: {
-     *     // ... data to create a Session
+     *     // ... data to create a UserSession
      *   }
      * })
      * 
      */
-    create<T extends SessionCreateArgs>(args: SelectSubset<T, SessionCreateArgs<ExtArgs>>): Prisma__SessionClient<$Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends UserSessionCreateArgs>(args: SelectSubset<T, UserSessionCreateArgs<ExtArgs>>): Prisma__UserSessionClient<$Result.GetResult<Prisma.$UserSessionPayload<ExtArgs>, T, "create">, never, ExtArgs>
 
     /**
-     * Create many Sessions.
-     * @param {SessionCreateManyArgs} args - Arguments to create many Sessions.
+     * Create many UserSessions.
+     * @param {UserSessionCreateManyArgs} args - Arguments to create many UserSessions.
      * @example
-     * // Create many Sessions
-     * const session = await prisma.session.createMany({
+     * // Create many UserSessions
+     * const userSession = await prisma.userSession.createMany({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      *     
      */
-    createMany<T extends SessionCreateManyArgs>(args?: SelectSubset<T, SessionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    createMany<T extends UserSessionCreateManyArgs>(args?: SelectSubset<T, UserSessionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many Sessions and returns the data saved in the database.
-     * @param {SessionCreateManyAndReturnArgs} args - Arguments to create many Sessions.
+     * Create many UserSessions and returns the data saved in the database.
+     * @param {UserSessionCreateManyAndReturnArgs} args - Arguments to create many UserSessions.
      * @example
-     * // Create many Sessions
-     * const session = await prisma.session.createManyAndReturn({
+     * // Create many UserSessions
+     * const userSession = await prisma.userSession.createManyAndReturn({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      * 
-     * // Create many Sessions and only return the `id`
-     * const sessionWithIdOnly = await prisma.session.createManyAndReturn({ 
+     * // Create many UserSessions and only return the `id`
+     * const userSessionWithIdOnly = await prisma.userSession.createManyAndReturn({ 
      *   select: { id: true },
      *   data: [
      *     // ... provide data here
@@ -10359,28 +10688,28 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    createManyAndReturn<T extends SessionCreateManyAndReturnArgs>(args?: SelectSubset<T, SessionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "createManyAndReturn">>
+    createManyAndReturn<T extends UserSessionCreateManyAndReturnArgs>(args?: SelectSubset<T, UserSessionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserSessionPayload<ExtArgs>, T, "createManyAndReturn">>
 
     /**
-     * Delete a Session.
-     * @param {SessionDeleteArgs} args - Arguments to delete one Session.
+     * Delete a UserSession.
+     * @param {UserSessionDeleteArgs} args - Arguments to delete one UserSession.
      * @example
-     * // Delete one Session
-     * const Session = await prisma.session.delete({
+     * // Delete one UserSession
+     * const UserSession = await prisma.userSession.delete({
      *   where: {
-     *     // ... filter to delete one Session
+     *     // ... filter to delete one UserSession
      *   }
      * })
      * 
      */
-    delete<T extends SessionDeleteArgs>(args: SelectSubset<T, SessionDeleteArgs<ExtArgs>>): Prisma__SessionClient<$Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends UserSessionDeleteArgs>(args: SelectSubset<T, UserSessionDeleteArgs<ExtArgs>>): Prisma__UserSessionClient<$Result.GetResult<Prisma.$UserSessionPayload<ExtArgs>, T, "delete">, never, ExtArgs>
 
     /**
-     * Update one Session.
-     * @param {SessionUpdateArgs} args - Arguments to update one Session.
+     * Update one UserSession.
+     * @param {UserSessionUpdateArgs} args - Arguments to update one UserSession.
      * @example
-     * // Update one Session
-     * const session = await prisma.session.update({
+     * // Update one UserSession
+     * const userSession = await prisma.userSession.update({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -10390,30 +10719,30 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends SessionUpdateArgs>(args: SelectSubset<T, SessionUpdateArgs<ExtArgs>>): Prisma__SessionClient<$Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends UserSessionUpdateArgs>(args: SelectSubset<T, UserSessionUpdateArgs<ExtArgs>>): Prisma__UserSessionClient<$Result.GetResult<Prisma.$UserSessionPayload<ExtArgs>, T, "update">, never, ExtArgs>
 
     /**
-     * Delete zero or more Sessions.
-     * @param {SessionDeleteManyArgs} args - Arguments to filter Sessions to delete.
+     * Delete zero or more UserSessions.
+     * @param {UserSessionDeleteManyArgs} args - Arguments to filter UserSessions to delete.
      * @example
-     * // Delete a few Sessions
-     * const { count } = await prisma.session.deleteMany({
+     * // Delete a few UserSessions
+     * const { count } = await prisma.userSession.deleteMany({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      * 
      */
-    deleteMany<T extends SessionDeleteManyArgs>(args?: SelectSubset<T, SessionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    deleteMany<T extends UserSessionDeleteManyArgs>(args?: SelectSubset<T, UserSessionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more Sessions.
+     * Update zero or more UserSessions.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {SessionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @param {UserSessionUpdateManyArgs} args - Arguments to update one or more rows.
      * @example
-     * // Update many Sessions
-     * const session = await prisma.session.updateMany({
+     * // Update many UserSessions
+     * const userSession = await prisma.userSession.updateMany({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -10423,56 +10752,56 @@ export namespace Prisma {
      * })
      * 
      */
-    updateMany<T extends SessionUpdateManyArgs>(args: SelectSubset<T, SessionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    updateMany<T extends UserSessionUpdateManyArgs>(args: SelectSubset<T, UserSessionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create or update one Session.
-     * @param {SessionUpsertArgs} args - Arguments to update or create a Session.
+     * Create or update one UserSession.
+     * @param {UserSessionUpsertArgs} args - Arguments to update or create a UserSession.
      * @example
-     * // Update or create a Session
-     * const session = await prisma.session.upsert({
+     * // Update or create a UserSession
+     * const userSession = await prisma.userSession.upsert({
      *   create: {
-     *     // ... data to create a Session
+     *     // ... data to create a UserSession
      *   },
      *   update: {
      *     // ... in case it already exists, update
      *   },
      *   where: {
-     *     // ... the filter for the Session we want to update
+     *     // ... the filter for the UserSession we want to update
      *   }
      * })
      */
-    upsert<T extends SessionUpsertArgs>(args: SelectSubset<T, SessionUpsertArgs<ExtArgs>>): Prisma__SessionClient<$Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends UserSessionUpsertArgs>(args: SelectSubset<T, UserSessionUpsertArgs<ExtArgs>>): Prisma__UserSessionClient<$Result.GetResult<Prisma.$UserSessionPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
 
 
     /**
-     * Count the number of Sessions.
+     * Count the number of UserSessions.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {SessionCountArgs} args - Arguments to filter Sessions to count.
+     * @param {UserSessionCountArgs} args - Arguments to filter UserSessions to count.
      * @example
-     * // Count the number of Sessions
-     * const count = await prisma.session.count({
+     * // Count the number of UserSessions
+     * const count = await prisma.userSession.count({
      *   where: {
-     *     // ... the filter for the Sessions we want to count
+     *     // ... the filter for the UserSessions we want to count
      *   }
      * })
     **/
-    count<T extends SessionCountArgs>(
-      args?: Subset<T, SessionCountArgs>,
+    count<T extends UserSessionCountArgs>(
+      args?: Subset<T, UserSessionCountArgs>,
     ): Prisma.PrismaPromise<
       T extends $Utils.Record<'select', any>
         ? T['select'] extends true
           ? number
-          : GetScalarType<T['select'], SessionCountAggregateOutputType>
+          : GetScalarType<T['select'], UserSessionCountAggregateOutputType>
         : number
     >
 
     /**
-     * Allows you to perform aggregations operations on a Session.
+     * Allows you to perform aggregations operations on a UserSession.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {SessionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @param {UserSessionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
      * @example
      * // Ordered by age ascending
      * // Where email contains prisma.io
@@ -10492,13 +10821,13 @@ export namespace Prisma {
      *   take: 10,
      * })
     **/
-    aggregate<T extends SessionAggregateArgs>(args: Subset<T, SessionAggregateArgs>): Prisma.PrismaPromise<GetSessionAggregateType<T>>
+    aggregate<T extends UserSessionAggregateArgs>(args: Subset<T, UserSessionAggregateArgs>): Prisma.PrismaPromise<GetUserSessionAggregateType<T>>
 
     /**
-     * Group by Session.
+     * Group by UserSession.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {SessionGroupByArgs} args - Group by arguments.
+     * @param {UserSessionGroupByArgs} args - Group by arguments.
      * @example
      * // Group by city, order by createdAt, get count
      * const result = await prisma.user.groupBy({
@@ -10513,14 +10842,14 @@ export namespace Prisma {
      * 
     **/
     groupBy<
-      T extends SessionGroupByArgs,
+      T extends UserSessionGroupByArgs,
       HasSelectOrTake extends Or<
         Extends<'skip', Keys<T>>,
         Extends<'take', Keys<T>>
       >,
       OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: SessionGroupByArgs['orderBy'] }
-        : { orderBy?: SessionGroupByArgs['orderBy'] },
+        ? { orderBy: UserSessionGroupByArgs['orderBy'] }
+        : { orderBy?: UserSessionGroupByArgs['orderBy'] },
       OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
       ByFields extends MaybeTupleToUnion<T['by']>,
       ByValid extends Has<ByFields, OrderFields>,
@@ -10569,22 +10898,23 @@ export namespace Prisma {
             ? never
             : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
         }[OrderFields]
-    >(args: SubsetIntersection<T, SessionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSessionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+    >(args: SubsetIntersection<T, UserSessionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetUserSessionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
   /**
-   * Fields of the Session model
+   * Fields of the UserSession model
    */
-  readonly fields: SessionFieldRefs;
+  readonly fields: UserSessionFieldRefs;
   }
 
   /**
-   * The delegate class that acts as a "Promise-like" for Session.
+   * The delegate class that acts as a "Promise-like" for UserSession.
    * Why is this prefixed with `Prisma__`?
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__SessionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__UserSessionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    activities<T extends UserSession$activitiesArgs<ExtArgs> = {}>(args?: Subset<T, UserSession$activitiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserSessionActivityPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -10611,344 +10941,2372 @@ export namespace Prisma {
 
 
   /**
-   * Fields of the Session model
+   * Fields of the UserSession model
    */ 
-  interface SessionFieldRefs {
-    readonly id: FieldRef<"Session", 'String'>
-    readonly userId: FieldRef<"Session", 'String'>
-    readonly sessionToken: FieldRef<"Session", 'String'>
-    readonly expires: FieldRef<"Session", 'DateTime'>
-    readonly createdAt: FieldRef<"Session", 'DateTime'>
-    readonly updatedAt: FieldRef<"Session", 'DateTime'>
+  interface UserSessionFieldRefs {
+    readonly id: FieldRef<"UserSession", 'String'>
+    readonly tenantId: FieldRef<"UserSession", 'String'>
+    readonly userId: FieldRef<"UserSession", 'String'>
+    readonly portal: FieldRef<"UserSession", 'String'>
+    readonly sessionToken: FieldRef<"UserSession", 'String'>
+    readonly refreshToken: FieldRef<"UserSession", 'String'>
+    readonly ipAddress: FieldRef<"UserSession", 'String'>
+    readonly userAgent: FieldRef<"UserSession", 'String'>
+    readonly deviceFingerprint: FieldRef<"UserSession", 'String'>
+    readonly isActive: FieldRef<"UserSession", 'Boolean'>
+    readonly isRevoked: FieldRef<"UserSession", 'Boolean'>
+    readonly revokedAt: FieldRef<"UserSession", 'DateTime'>
+    readonly revokedBy: FieldRef<"UserSession", 'String'>
+    readonly revokedReason: FieldRef<"UserSession", 'String'>
+    readonly createdAt: FieldRef<"UserSession", 'DateTime'>
+    readonly lastActivityAt: FieldRef<"UserSession", 'DateTime'>
+    readonly expiresAt: FieldRef<"UserSession", 'DateTime'>
   }
     
 
   // Custom InputTypes
   /**
-   * Session findUnique
+   * UserSession findUnique
    */
-  export type SessionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UserSessionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Session
+     * Select specific fields to fetch from the UserSession
      */
-    select?: SessionSelect<ExtArgs> | null
+    select?: UserSessionSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: SessionInclude<ExtArgs> | null
+    include?: UserSessionInclude<ExtArgs> | null
     /**
-     * Filter, which Session to fetch.
+     * Filter, which UserSession to fetch.
      */
-    where: SessionWhereUniqueInput
+    where: UserSessionWhereUniqueInput
   }
 
   /**
-   * Session findUniqueOrThrow
+   * UserSession findUniqueOrThrow
    */
-  export type SessionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UserSessionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Session
+     * Select specific fields to fetch from the UserSession
      */
-    select?: SessionSelect<ExtArgs> | null
+    select?: UserSessionSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: SessionInclude<ExtArgs> | null
+    include?: UserSessionInclude<ExtArgs> | null
     /**
-     * Filter, which Session to fetch.
+     * Filter, which UserSession to fetch.
      */
-    where: SessionWhereUniqueInput
+    where: UserSessionWhereUniqueInput
   }
 
   /**
-   * Session findFirst
+   * UserSession findFirst
    */
-  export type SessionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UserSessionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Session
+     * Select specific fields to fetch from the UserSession
      */
-    select?: SessionSelect<ExtArgs> | null
+    select?: UserSessionSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: SessionInclude<ExtArgs> | null
+    include?: UserSessionInclude<ExtArgs> | null
     /**
-     * Filter, which Session to fetch.
+     * Filter, which UserSession to fetch.
      */
-    where?: SessionWhereInput
+    where?: UserSessionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of Sessions to fetch.
+     * Determine the order of UserSessions to fetch.
      */
-    orderBy?: SessionOrderByWithRelationInput | SessionOrderByWithRelationInput[]
+    orderBy?: UserSessionOrderByWithRelationInput | UserSessionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for Sessions.
+     * Sets the position for searching for UserSessions.
      */
-    cursor?: SessionWhereUniqueInput
+    cursor?: UserSessionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` Sessions from the position of the cursor.
+     * Take `±n` UserSessions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` Sessions.
+     * Skip the first `n` UserSessions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of Sessions.
+     * Filter by unique combinations of UserSessions.
      */
-    distinct?: SessionScalarFieldEnum | SessionScalarFieldEnum[]
+    distinct?: UserSessionScalarFieldEnum | UserSessionScalarFieldEnum[]
   }
 
   /**
-   * Session findFirstOrThrow
+   * UserSession findFirstOrThrow
    */
-  export type SessionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UserSessionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Session
+     * Select specific fields to fetch from the UserSession
      */
-    select?: SessionSelect<ExtArgs> | null
+    select?: UserSessionSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: SessionInclude<ExtArgs> | null
+    include?: UserSessionInclude<ExtArgs> | null
     /**
-     * Filter, which Session to fetch.
+     * Filter, which UserSession to fetch.
      */
-    where?: SessionWhereInput
+    where?: UserSessionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of Sessions to fetch.
+     * Determine the order of UserSessions to fetch.
      */
-    orderBy?: SessionOrderByWithRelationInput | SessionOrderByWithRelationInput[]
+    orderBy?: UserSessionOrderByWithRelationInput | UserSessionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for Sessions.
+     * Sets the position for searching for UserSessions.
      */
-    cursor?: SessionWhereUniqueInput
+    cursor?: UserSessionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` Sessions from the position of the cursor.
+     * Take `±n` UserSessions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` Sessions.
+     * Skip the first `n` UserSessions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of Sessions.
+     * Filter by unique combinations of UserSessions.
      */
-    distinct?: SessionScalarFieldEnum | SessionScalarFieldEnum[]
+    distinct?: UserSessionScalarFieldEnum | UserSessionScalarFieldEnum[]
   }
 
   /**
-   * Session findMany
+   * UserSession findMany
    */
-  export type SessionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UserSessionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Session
+     * Select specific fields to fetch from the UserSession
      */
-    select?: SessionSelect<ExtArgs> | null
+    select?: UserSessionSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: SessionInclude<ExtArgs> | null
+    include?: UserSessionInclude<ExtArgs> | null
     /**
-     * Filter, which Sessions to fetch.
+     * Filter, which UserSessions to fetch.
      */
-    where?: SessionWhereInput
+    where?: UserSessionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of Sessions to fetch.
+     * Determine the order of UserSessions to fetch.
      */
-    orderBy?: SessionOrderByWithRelationInput | SessionOrderByWithRelationInput[]
+    orderBy?: UserSessionOrderByWithRelationInput | UserSessionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for listing Sessions.
+     * Sets the position for listing UserSessions.
      */
-    cursor?: SessionWhereUniqueInput
+    cursor?: UserSessionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` Sessions from the position of the cursor.
+     * Take `±n` UserSessions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` Sessions.
+     * Skip the first `n` UserSessions.
      */
     skip?: number
-    distinct?: SessionScalarFieldEnum | SessionScalarFieldEnum[]
+    distinct?: UserSessionScalarFieldEnum | UserSessionScalarFieldEnum[]
   }
 
   /**
-   * Session create
+   * UserSession create
    */
-  export type SessionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UserSessionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Session
+     * Select specific fields to fetch from the UserSession
      */
-    select?: SessionSelect<ExtArgs> | null
+    select?: UserSessionSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: SessionInclude<ExtArgs> | null
+    include?: UserSessionInclude<ExtArgs> | null
     /**
-     * The data needed to create a Session.
+     * The data needed to create a UserSession.
      */
-    data: XOR<SessionCreateInput, SessionUncheckedCreateInput>
+    data: XOR<UserSessionCreateInput, UserSessionUncheckedCreateInput>
   }
 
   /**
-   * Session createMany
+   * UserSession createMany
    */
-  export type SessionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UserSessionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to create many Sessions.
+     * The data used to create many UserSessions.
      */
-    data: SessionCreateManyInput | SessionCreateManyInput[]
+    data: UserSessionCreateManyInput | UserSessionCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * Session createManyAndReturn
+   * UserSession createManyAndReturn
    */
-  export type SessionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UserSessionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Session
+     * Select specific fields to fetch from the UserSession
      */
-    select?: SessionSelectCreateManyAndReturn<ExtArgs> | null
+    select?: UserSessionSelectCreateManyAndReturn<ExtArgs> | null
     /**
-     * The data used to create many Sessions.
+     * The data used to create many UserSessions.
      */
-    data: SessionCreateManyInput | SessionCreateManyInput[]
+    data: UserSessionCreateManyInput | UserSessionCreateManyInput[]
     skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: SessionIncludeCreateManyAndReturn<ExtArgs> | null
+    include?: UserSessionIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
-   * Session update
+   * UserSession update
    */
-  export type SessionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UserSessionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Session
+     * Select specific fields to fetch from the UserSession
      */
-    select?: SessionSelect<ExtArgs> | null
+    select?: UserSessionSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: SessionInclude<ExtArgs> | null
+    include?: UserSessionInclude<ExtArgs> | null
     /**
-     * The data needed to update a Session.
+     * The data needed to update a UserSession.
      */
-    data: XOR<SessionUpdateInput, SessionUncheckedUpdateInput>
+    data: XOR<UserSessionUpdateInput, UserSessionUncheckedUpdateInput>
     /**
-     * Choose, which Session to update.
+     * Choose, which UserSession to update.
      */
-    where: SessionWhereUniqueInput
+    where: UserSessionWhereUniqueInput
   }
 
   /**
-   * Session updateMany
+   * UserSession updateMany
    */
-  export type SessionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UserSessionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to update Sessions.
+     * The data used to update UserSessions.
      */
-    data: XOR<SessionUpdateManyMutationInput, SessionUncheckedUpdateManyInput>
+    data: XOR<UserSessionUpdateManyMutationInput, UserSessionUncheckedUpdateManyInput>
     /**
-     * Filter which Sessions to update
+     * Filter which UserSessions to update
      */
-    where?: SessionWhereInput
+    where?: UserSessionWhereInput
   }
 
   /**
-   * Session upsert
+   * UserSession upsert
    */
-  export type SessionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UserSessionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Session
+     * Select specific fields to fetch from the UserSession
      */
-    select?: SessionSelect<ExtArgs> | null
+    select?: UserSessionSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: SessionInclude<ExtArgs> | null
+    include?: UserSessionInclude<ExtArgs> | null
     /**
-     * The filter to search for the Session to update in case it exists.
+     * The filter to search for the UserSession to update in case it exists.
      */
-    where: SessionWhereUniqueInput
+    where: UserSessionWhereUniqueInput
     /**
-     * In case the Session found by the `where` argument doesn't exist, create a new Session with this data.
+     * In case the UserSession found by the `where` argument doesn't exist, create a new UserSession with this data.
      */
-    create: XOR<SessionCreateInput, SessionUncheckedCreateInput>
+    create: XOR<UserSessionCreateInput, UserSessionUncheckedCreateInput>
     /**
-     * In case the Session was found with the provided `where` argument, update it with this data.
+     * In case the UserSession was found with the provided `where` argument, update it with this data.
      */
-    update: XOR<SessionUpdateInput, SessionUncheckedUpdateInput>
+    update: XOR<UserSessionUpdateInput, UserSessionUncheckedUpdateInput>
   }
 
   /**
-   * Session delete
+   * UserSession delete
    */
-  export type SessionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UserSessionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Session
+     * Select specific fields to fetch from the UserSession
      */
-    select?: SessionSelect<ExtArgs> | null
+    select?: UserSessionSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: SessionInclude<ExtArgs> | null
+    include?: UserSessionInclude<ExtArgs> | null
     /**
-     * Filter which Session to delete.
+     * Filter which UserSession to delete.
      */
-    where: SessionWhereUniqueInput
+    where: UserSessionWhereUniqueInput
   }
 
   /**
-   * Session deleteMany
+   * UserSession deleteMany
    */
-  export type SessionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UserSessionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which Sessions to delete
+     * Filter which UserSessions to delete
      */
-    where?: SessionWhereInput
+    where?: UserSessionWhereInput
   }
 
   /**
-   * Session without action
+   * UserSession.activities
    */
-  export type SessionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UserSession$activitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Session
+     * Select specific fields to fetch from the UserSessionActivity
      */
-    select?: SessionSelect<ExtArgs> | null
+    select?: UserSessionActivitySelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: SessionInclude<ExtArgs> | null
+    include?: UserSessionActivityInclude<ExtArgs> | null
+    where?: UserSessionActivityWhereInput
+    orderBy?: UserSessionActivityOrderByWithRelationInput | UserSessionActivityOrderByWithRelationInput[]
+    cursor?: UserSessionActivityWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: UserSessionActivityScalarFieldEnum | UserSessionActivityScalarFieldEnum[]
+  }
+
+  /**
+   * UserSession without action
+   */
+  export type UserSessionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserSession
+     */
+    select?: UserSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserSessionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model UserSessionActivity
+   */
+
+  export type AggregateUserSessionActivity = {
+    _count: UserSessionActivityCountAggregateOutputType | null
+    _avg: UserSessionActivityAvgAggregateOutputType | null
+    _sum: UserSessionActivitySumAggregateOutputType | null
+    _min: UserSessionActivityMinAggregateOutputType | null
+    _max: UserSessionActivityMaxAggregateOutputType | null
+  }
+
+  export type UserSessionActivityAvgAggregateOutputType = {
+    statusCode: number | null
+  }
+
+  export type UserSessionActivitySumAggregateOutputType = {
+    statusCode: number | null
+  }
+
+  export type UserSessionActivityMinAggregateOutputType = {
+    id: string | null
+    sessionId: string | null
+    action: string | null
+    endpoint: string | null
+    method: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    statusCode: number | null
+    timestamp: Date | null
+  }
+
+  export type UserSessionActivityMaxAggregateOutputType = {
+    id: string | null
+    sessionId: string | null
+    action: string | null
+    endpoint: string | null
+    method: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    statusCode: number | null
+    timestamp: Date | null
+  }
+
+  export type UserSessionActivityCountAggregateOutputType = {
+    id: number
+    sessionId: number
+    action: number
+    endpoint: number
+    method: number
+    ipAddress: number
+    userAgent: number
+    statusCode: number
+    timestamp: number
+    _all: number
+  }
+
+
+  export type UserSessionActivityAvgAggregateInputType = {
+    statusCode?: true
+  }
+
+  export type UserSessionActivitySumAggregateInputType = {
+    statusCode?: true
+  }
+
+  export type UserSessionActivityMinAggregateInputType = {
+    id?: true
+    sessionId?: true
+    action?: true
+    endpoint?: true
+    method?: true
+    ipAddress?: true
+    userAgent?: true
+    statusCode?: true
+    timestamp?: true
+  }
+
+  export type UserSessionActivityMaxAggregateInputType = {
+    id?: true
+    sessionId?: true
+    action?: true
+    endpoint?: true
+    method?: true
+    ipAddress?: true
+    userAgent?: true
+    statusCode?: true
+    timestamp?: true
+  }
+
+  export type UserSessionActivityCountAggregateInputType = {
+    id?: true
+    sessionId?: true
+    action?: true
+    endpoint?: true
+    method?: true
+    ipAddress?: true
+    userAgent?: true
+    statusCode?: true
+    timestamp?: true
+    _all?: true
+  }
+
+  export type UserSessionActivityAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which UserSessionActivity to aggregate.
+     */
+    where?: UserSessionActivityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserSessionActivities to fetch.
+     */
+    orderBy?: UserSessionActivityOrderByWithRelationInput | UserSessionActivityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: UserSessionActivityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserSessionActivities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserSessionActivities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned UserSessionActivities
+    **/
+    _count?: true | UserSessionActivityCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: UserSessionActivityAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: UserSessionActivitySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: UserSessionActivityMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: UserSessionActivityMaxAggregateInputType
+  }
+
+  export type GetUserSessionActivityAggregateType<T extends UserSessionActivityAggregateArgs> = {
+        [P in keyof T & keyof AggregateUserSessionActivity]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateUserSessionActivity[P]>
+      : GetScalarType<T[P], AggregateUserSessionActivity[P]>
+  }
+
+
+
+
+  export type UserSessionActivityGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UserSessionActivityWhereInput
+    orderBy?: UserSessionActivityOrderByWithAggregationInput | UserSessionActivityOrderByWithAggregationInput[]
+    by: UserSessionActivityScalarFieldEnum[] | UserSessionActivityScalarFieldEnum
+    having?: UserSessionActivityScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: UserSessionActivityCountAggregateInputType | true
+    _avg?: UserSessionActivityAvgAggregateInputType
+    _sum?: UserSessionActivitySumAggregateInputType
+    _min?: UserSessionActivityMinAggregateInputType
+    _max?: UserSessionActivityMaxAggregateInputType
+  }
+
+  export type UserSessionActivityGroupByOutputType = {
+    id: string
+    sessionId: string
+    action: string
+    endpoint: string | null
+    method: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    statusCode: number | null
+    timestamp: Date
+    _count: UserSessionActivityCountAggregateOutputType | null
+    _avg: UserSessionActivityAvgAggregateOutputType | null
+    _sum: UserSessionActivitySumAggregateOutputType | null
+    _min: UserSessionActivityMinAggregateOutputType | null
+    _max: UserSessionActivityMaxAggregateOutputType | null
+  }
+
+  type GetUserSessionActivityGroupByPayload<T extends UserSessionActivityGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<UserSessionActivityGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof UserSessionActivityGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], UserSessionActivityGroupByOutputType[P]>
+            : GetScalarType<T[P], UserSessionActivityGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type UserSessionActivitySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    sessionId?: boolean
+    action?: boolean
+    endpoint?: boolean
+    method?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    statusCode?: boolean
+    timestamp?: boolean
+    session?: boolean | UserSessionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["userSessionActivity"]>
+
+  export type UserSessionActivitySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    sessionId?: boolean
+    action?: boolean
+    endpoint?: boolean
+    method?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    statusCode?: boolean
+    timestamp?: boolean
+    session?: boolean | UserSessionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["userSessionActivity"]>
+
+  export type UserSessionActivitySelectScalar = {
+    id?: boolean
+    sessionId?: boolean
+    action?: boolean
+    endpoint?: boolean
+    method?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    statusCode?: boolean
+    timestamp?: boolean
+  }
+
+  export type UserSessionActivityInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    session?: boolean | UserSessionDefaultArgs<ExtArgs>
+  }
+  export type UserSessionActivityIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    session?: boolean | UserSessionDefaultArgs<ExtArgs>
+  }
+
+  export type $UserSessionActivityPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "UserSessionActivity"
+    objects: {
+      session: Prisma.$UserSessionPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      sessionId: string
+      action: string
+      endpoint: string | null
+      method: string | null
+      ipAddress: string | null
+      userAgent: string | null
+      statusCode: number | null
+      timestamp: Date
+    }, ExtArgs["result"]["userSessionActivity"]>
+    composites: {}
+  }
+
+  type UserSessionActivityGetPayload<S extends boolean | null | undefined | UserSessionActivityDefaultArgs> = $Result.GetResult<Prisma.$UserSessionActivityPayload, S>
+
+  type UserSessionActivityCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<UserSessionActivityFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: UserSessionActivityCountAggregateInputType | true
+    }
+
+  export interface UserSessionActivityDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['UserSessionActivity'], meta: { name: 'UserSessionActivity' } }
+    /**
+     * Find zero or one UserSessionActivity that matches the filter.
+     * @param {UserSessionActivityFindUniqueArgs} args - Arguments to find a UserSessionActivity
+     * @example
+     * // Get one UserSessionActivity
+     * const userSessionActivity = await prisma.userSessionActivity.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends UserSessionActivityFindUniqueArgs>(args: SelectSubset<T, UserSessionActivityFindUniqueArgs<ExtArgs>>): Prisma__UserSessionActivityClient<$Result.GetResult<Prisma.$UserSessionActivityPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one UserSessionActivity that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {UserSessionActivityFindUniqueOrThrowArgs} args - Arguments to find a UserSessionActivity
+     * @example
+     * // Get one UserSessionActivity
+     * const userSessionActivity = await prisma.userSessionActivity.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends UserSessionActivityFindUniqueOrThrowArgs>(args: SelectSubset<T, UserSessionActivityFindUniqueOrThrowArgs<ExtArgs>>): Prisma__UserSessionActivityClient<$Result.GetResult<Prisma.$UserSessionActivityPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first UserSessionActivity that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserSessionActivityFindFirstArgs} args - Arguments to find a UserSessionActivity
+     * @example
+     * // Get one UserSessionActivity
+     * const userSessionActivity = await prisma.userSessionActivity.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends UserSessionActivityFindFirstArgs>(args?: SelectSubset<T, UserSessionActivityFindFirstArgs<ExtArgs>>): Prisma__UserSessionActivityClient<$Result.GetResult<Prisma.$UserSessionActivityPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first UserSessionActivity that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserSessionActivityFindFirstOrThrowArgs} args - Arguments to find a UserSessionActivity
+     * @example
+     * // Get one UserSessionActivity
+     * const userSessionActivity = await prisma.userSessionActivity.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends UserSessionActivityFindFirstOrThrowArgs>(args?: SelectSubset<T, UserSessionActivityFindFirstOrThrowArgs<ExtArgs>>): Prisma__UserSessionActivityClient<$Result.GetResult<Prisma.$UserSessionActivityPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more UserSessionActivities that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserSessionActivityFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all UserSessionActivities
+     * const userSessionActivities = await prisma.userSessionActivity.findMany()
+     * 
+     * // Get first 10 UserSessionActivities
+     * const userSessionActivities = await prisma.userSessionActivity.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const userSessionActivityWithIdOnly = await prisma.userSessionActivity.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends UserSessionActivityFindManyArgs>(args?: SelectSubset<T, UserSessionActivityFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserSessionActivityPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a UserSessionActivity.
+     * @param {UserSessionActivityCreateArgs} args - Arguments to create a UserSessionActivity.
+     * @example
+     * // Create one UserSessionActivity
+     * const UserSessionActivity = await prisma.userSessionActivity.create({
+     *   data: {
+     *     // ... data to create a UserSessionActivity
+     *   }
+     * })
+     * 
+     */
+    create<T extends UserSessionActivityCreateArgs>(args: SelectSubset<T, UserSessionActivityCreateArgs<ExtArgs>>): Prisma__UserSessionActivityClient<$Result.GetResult<Prisma.$UserSessionActivityPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many UserSessionActivities.
+     * @param {UserSessionActivityCreateManyArgs} args - Arguments to create many UserSessionActivities.
+     * @example
+     * // Create many UserSessionActivities
+     * const userSessionActivity = await prisma.userSessionActivity.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends UserSessionActivityCreateManyArgs>(args?: SelectSubset<T, UserSessionActivityCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many UserSessionActivities and returns the data saved in the database.
+     * @param {UserSessionActivityCreateManyAndReturnArgs} args - Arguments to create many UserSessionActivities.
+     * @example
+     * // Create many UserSessionActivities
+     * const userSessionActivity = await prisma.userSessionActivity.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many UserSessionActivities and only return the `id`
+     * const userSessionActivityWithIdOnly = await prisma.userSessionActivity.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends UserSessionActivityCreateManyAndReturnArgs>(args?: SelectSubset<T, UserSessionActivityCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserSessionActivityPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a UserSessionActivity.
+     * @param {UserSessionActivityDeleteArgs} args - Arguments to delete one UserSessionActivity.
+     * @example
+     * // Delete one UserSessionActivity
+     * const UserSessionActivity = await prisma.userSessionActivity.delete({
+     *   where: {
+     *     // ... filter to delete one UserSessionActivity
+     *   }
+     * })
+     * 
+     */
+    delete<T extends UserSessionActivityDeleteArgs>(args: SelectSubset<T, UserSessionActivityDeleteArgs<ExtArgs>>): Prisma__UserSessionActivityClient<$Result.GetResult<Prisma.$UserSessionActivityPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one UserSessionActivity.
+     * @param {UserSessionActivityUpdateArgs} args - Arguments to update one UserSessionActivity.
+     * @example
+     * // Update one UserSessionActivity
+     * const userSessionActivity = await prisma.userSessionActivity.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends UserSessionActivityUpdateArgs>(args: SelectSubset<T, UserSessionActivityUpdateArgs<ExtArgs>>): Prisma__UserSessionActivityClient<$Result.GetResult<Prisma.$UserSessionActivityPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more UserSessionActivities.
+     * @param {UserSessionActivityDeleteManyArgs} args - Arguments to filter UserSessionActivities to delete.
+     * @example
+     * // Delete a few UserSessionActivities
+     * const { count } = await prisma.userSessionActivity.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends UserSessionActivityDeleteManyArgs>(args?: SelectSubset<T, UserSessionActivityDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more UserSessionActivities.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserSessionActivityUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many UserSessionActivities
+     * const userSessionActivity = await prisma.userSessionActivity.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends UserSessionActivityUpdateManyArgs>(args: SelectSubset<T, UserSessionActivityUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one UserSessionActivity.
+     * @param {UserSessionActivityUpsertArgs} args - Arguments to update or create a UserSessionActivity.
+     * @example
+     * // Update or create a UserSessionActivity
+     * const userSessionActivity = await prisma.userSessionActivity.upsert({
+     *   create: {
+     *     // ... data to create a UserSessionActivity
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the UserSessionActivity we want to update
+     *   }
+     * })
+     */
+    upsert<T extends UserSessionActivityUpsertArgs>(args: SelectSubset<T, UserSessionActivityUpsertArgs<ExtArgs>>): Prisma__UserSessionActivityClient<$Result.GetResult<Prisma.$UserSessionActivityPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of UserSessionActivities.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserSessionActivityCountArgs} args - Arguments to filter UserSessionActivities to count.
+     * @example
+     * // Count the number of UserSessionActivities
+     * const count = await prisma.userSessionActivity.count({
+     *   where: {
+     *     // ... the filter for the UserSessionActivities we want to count
+     *   }
+     * })
+    **/
+    count<T extends UserSessionActivityCountArgs>(
+      args?: Subset<T, UserSessionActivityCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], UserSessionActivityCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a UserSessionActivity.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserSessionActivityAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends UserSessionActivityAggregateArgs>(args: Subset<T, UserSessionActivityAggregateArgs>): Prisma.PrismaPromise<GetUserSessionActivityAggregateType<T>>
+
+    /**
+     * Group by UserSessionActivity.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserSessionActivityGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends UserSessionActivityGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: UserSessionActivityGroupByArgs['orderBy'] }
+        : { orderBy?: UserSessionActivityGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, UserSessionActivityGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetUserSessionActivityGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the UserSessionActivity model
+   */
+  readonly fields: UserSessionActivityFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for UserSessionActivity.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__UserSessionActivityClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    session<T extends UserSessionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserSessionDefaultArgs<ExtArgs>>): Prisma__UserSessionClient<$Result.GetResult<Prisma.$UserSessionPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the UserSessionActivity model
+   */ 
+  interface UserSessionActivityFieldRefs {
+    readonly id: FieldRef<"UserSessionActivity", 'String'>
+    readonly sessionId: FieldRef<"UserSessionActivity", 'String'>
+    readonly action: FieldRef<"UserSessionActivity", 'String'>
+    readonly endpoint: FieldRef<"UserSessionActivity", 'String'>
+    readonly method: FieldRef<"UserSessionActivity", 'String'>
+    readonly ipAddress: FieldRef<"UserSessionActivity", 'String'>
+    readonly userAgent: FieldRef<"UserSessionActivity", 'String'>
+    readonly statusCode: FieldRef<"UserSessionActivity", 'Int'>
+    readonly timestamp: FieldRef<"UserSessionActivity", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * UserSessionActivity findUnique
+   */
+  export type UserSessionActivityFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserSessionActivity
+     */
+    select?: UserSessionActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserSessionActivityInclude<ExtArgs> | null
+    /**
+     * Filter, which UserSessionActivity to fetch.
+     */
+    where: UserSessionActivityWhereUniqueInput
+  }
+
+  /**
+   * UserSessionActivity findUniqueOrThrow
+   */
+  export type UserSessionActivityFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserSessionActivity
+     */
+    select?: UserSessionActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserSessionActivityInclude<ExtArgs> | null
+    /**
+     * Filter, which UserSessionActivity to fetch.
+     */
+    where: UserSessionActivityWhereUniqueInput
+  }
+
+  /**
+   * UserSessionActivity findFirst
+   */
+  export type UserSessionActivityFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserSessionActivity
+     */
+    select?: UserSessionActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserSessionActivityInclude<ExtArgs> | null
+    /**
+     * Filter, which UserSessionActivity to fetch.
+     */
+    where?: UserSessionActivityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserSessionActivities to fetch.
+     */
+    orderBy?: UserSessionActivityOrderByWithRelationInput | UserSessionActivityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for UserSessionActivities.
+     */
+    cursor?: UserSessionActivityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserSessionActivities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserSessionActivities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of UserSessionActivities.
+     */
+    distinct?: UserSessionActivityScalarFieldEnum | UserSessionActivityScalarFieldEnum[]
+  }
+
+  /**
+   * UserSessionActivity findFirstOrThrow
+   */
+  export type UserSessionActivityFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserSessionActivity
+     */
+    select?: UserSessionActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserSessionActivityInclude<ExtArgs> | null
+    /**
+     * Filter, which UserSessionActivity to fetch.
+     */
+    where?: UserSessionActivityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserSessionActivities to fetch.
+     */
+    orderBy?: UserSessionActivityOrderByWithRelationInput | UserSessionActivityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for UserSessionActivities.
+     */
+    cursor?: UserSessionActivityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserSessionActivities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserSessionActivities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of UserSessionActivities.
+     */
+    distinct?: UserSessionActivityScalarFieldEnum | UserSessionActivityScalarFieldEnum[]
+  }
+
+  /**
+   * UserSessionActivity findMany
+   */
+  export type UserSessionActivityFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserSessionActivity
+     */
+    select?: UserSessionActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserSessionActivityInclude<ExtArgs> | null
+    /**
+     * Filter, which UserSessionActivities to fetch.
+     */
+    where?: UserSessionActivityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserSessionActivities to fetch.
+     */
+    orderBy?: UserSessionActivityOrderByWithRelationInput | UserSessionActivityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing UserSessionActivities.
+     */
+    cursor?: UserSessionActivityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserSessionActivities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserSessionActivities.
+     */
+    skip?: number
+    distinct?: UserSessionActivityScalarFieldEnum | UserSessionActivityScalarFieldEnum[]
+  }
+
+  /**
+   * UserSessionActivity create
+   */
+  export type UserSessionActivityCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserSessionActivity
+     */
+    select?: UserSessionActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserSessionActivityInclude<ExtArgs> | null
+    /**
+     * The data needed to create a UserSessionActivity.
+     */
+    data: XOR<UserSessionActivityCreateInput, UserSessionActivityUncheckedCreateInput>
+  }
+
+  /**
+   * UserSessionActivity createMany
+   */
+  export type UserSessionActivityCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many UserSessionActivities.
+     */
+    data: UserSessionActivityCreateManyInput | UserSessionActivityCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * UserSessionActivity createManyAndReturn
+   */
+  export type UserSessionActivityCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserSessionActivity
+     */
+    select?: UserSessionActivitySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many UserSessionActivities.
+     */
+    data: UserSessionActivityCreateManyInput | UserSessionActivityCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserSessionActivityIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * UserSessionActivity update
+   */
+  export type UserSessionActivityUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserSessionActivity
+     */
+    select?: UserSessionActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserSessionActivityInclude<ExtArgs> | null
+    /**
+     * The data needed to update a UserSessionActivity.
+     */
+    data: XOR<UserSessionActivityUpdateInput, UserSessionActivityUncheckedUpdateInput>
+    /**
+     * Choose, which UserSessionActivity to update.
+     */
+    where: UserSessionActivityWhereUniqueInput
+  }
+
+  /**
+   * UserSessionActivity updateMany
+   */
+  export type UserSessionActivityUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update UserSessionActivities.
+     */
+    data: XOR<UserSessionActivityUpdateManyMutationInput, UserSessionActivityUncheckedUpdateManyInput>
+    /**
+     * Filter which UserSessionActivities to update
+     */
+    where?: UserSessionActivityWhereInput
+  }
+
+  /**
+   * UserSessionActivity upsert
+   */
+  export type UserSessionActivityUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserSessionActivity
+     */
+    select?: UserSessionActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserSessionActivityInclude<ExtArgs> | null
+    /**
+     * The filter to search for the UserSessionActivity to update in case it exists.
+     */
+    where: UserSessionActivityWhereUniqueInput
+    /**
+     * In case the UserSessionActivity found by the `where` argument doesn't exist, create a new UserSessionActivity with this data.
+     */
+    create: XOR<UserSessionActivityCreateInput, UserSessionActivityUncheckedCreateInput>
+    /**
+     * In case the UserSessionActivity was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<UserSessionActivityUpdateInput, UserSessionActivityUncheckedUpdateInput>
+  }
+
+  /**
+   * UserSessionActivity delete
+   */
+  export type UserSessionActivityDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserSessionActivity
+     */
+    select?: UserSessionActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserSessionActivityInclude<ExtArgs> | null
+    /**
+     * Filter which UserSessionActivity to delete.
+     */
+    where: UserSessionActivityWhereUniqueInput
+  }
+
+  /**
+   * UserSessionActivity deleteMany
+   */
+  export type UserSessionActivityDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which UserSessionActivities to delete
+     */
+    where?: UserSessionActivityWhereInput
+  }
+
+  /**
+   * UserSessionActivity without action
+   */
+  export type UserSessionActivityDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserSessionActivity
+     */
+    select?: UserSessionActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserSessionActivityInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SecurityEvent
+   */
+
+  export type AggregateSecurityEvent = {
+    _count: SecurityEventCountAggregateOutputType | null
+    _min: SecurityEventMinAggregateOutputType | null
+    _max: SecurityEventMaxAggregateOutputType | null
+  }
+
+  export type SecurityEventMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    userId: string | null
+    portal: string | null
+    eventType: string | null
+    severity: string | null
+    description: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    resolved: boolean | null
+    resolvedAt: Date | null
+    resolvedBy: string | null
+    timestamp: Date | null
+  }
+
+  export type SecurityEventMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    userId: string | null
+    portal: string | null
+    eventType: string | null
+    severity: string | null
+    description: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    resolved: boolean | null
+    resolvedAt: Date | null
+    resolvedBy: string | null
+    timestamp: Date | null
+  }
+
+  export type SecurityEventCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    userId: number
+    portal: number
+    eventType: number
+    severity: number
+    description: number
+    metadata: number
+    ipAddress: number
+    userAgent: number
+    resolved: number
+    resolvedAt: number
+    resolvedBy: number
+    timestamp: number
+    _all: number
+  }
+
+
+  export type SecurityEventMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    userId?: true
+    portal?: true
+    eventType?: true
+    severity?: true
+    description?: true
+    ipAddress?: true
+    userAgent?: true
+    resolved?: true
+    resolvedAt?: true
+    resolvedBy?: true
+    timestamp?: true
+  }
+
+  export type SecurityEventMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    userId?: true
+    portal?: true
+    eventType?: true
+    severity?: true
+    description?: true
+    ipAddress?: true
+    userAgent?: true
+    resolved?: true
+    resolvedAt?: true
+    resolvedBy?: true
+    timestamp?: true
+  }
+
+  export type SecurityEventCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    userId?: true
+    portal?: true
+    eventType?: true
+    severity?: true
+    description?: true
+    metadata?: true
+    ipAddress?: true
+    userAgent?: true
+    resolved?: true
+    resolvedAt?: true
+    resolvedBy?: true
+    timestamp?: true
+    _all?: true
+  }
+
+  export type SecurityEventAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SecurityEvent to aggregate.
+     */
+    where?: SecurityEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SecurityEvents to fetch.
+     */
+    orderBy?: SecurityEventOrderByWithRelationInput | SecurityEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SecurityEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SecurityEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SecurityEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SecurityEvents
+    **/
+    _count?: true | SecurityEventCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SecurityEventMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SecurityEventMaxAggregateInputType
+  }
+
+  export type GetSecurityEventAggregateType<T extends SecurityEventAggregateArgs> = {
+        [P in keyof T & keyof AggregateSecurityEvent]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSecurityEvent[P]>
+      : GetScalarType<T[P], AggregateSecurityEvent[P]>
+  }
+
+
+
+
+  export type SecurityEventGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SecurityEventWhereInput
+    orderBy?: SecurityEventOrderByWithAggregationInput | SecurityEventOrderByWithAggregationInput[]
+    by: SecurityEventScalarFieldEnum[] | SecurityEventScalarFieldEnum
+    having?: SecurityEventScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SecurityEventCountAggregateInputType | true
+    _min?: SecurityEventMinAggregateInputType
+    _max?: SecurityEventMaxAggregateInputType
+  }
+
+  export type SecurityEventGroupByOutputType = {
+    id: string
+    tenantId: string
+    userId: string | null
+    portal: string
+    eventType: string
+    severity: string
+    description: string
+    metadata: JsonValue | null
+    ipAddress: string | null
+    userAgent: string | null
+    resolved: boolean
+    resolvedAt: Date | null
+    resolvedBy: string | null
+    timestamp: Date
+    _count: SecurityEventCountAggregateOutputType | null
+    _min: SecurityEventMinAggregateOutputType | null
+    _max: SecurityEventMaxAggregateOutputType | null
+  }
+
+  type GetSecurityEventGroupByPayload<T extends SecurityEventGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SecurityEventGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SecurityEventGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SecurityEventGroupByOutputType[P]>
+            : GetScalarType<T[P], SecurityEventGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SecurityEventSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    userId?: boolean
+    portal?: boolean
+    eventType?: boolean
+    severity?: boolean
+    description?: boolean
+    metadata?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    resolved?: boolean
+    resolvedAt?: boolean
+    resolvedBy?: boolean
+    timestamp?: boolean
+  }, ExtArgs["result"]["securityEvent"]>
+
+  export type SecurityEventSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    userId?: boolean
+    portal?: boolean
+    eventType?: boolean
+    severity?: boolean
+    description?: boolean
+    metadata?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    resolved?: boolean
+    resolvedAt?: boolean
+    resolvedBy?: boolean
+    timestamp?: boolean
+  }, ExtArgs["result"]["securityEvent"]>
+
+  export type SecurityEventSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    userId?: boolean
+    portal?: boolean
+    eventType?: boolean
+    severity?: boolean
+    description?: boolean
+    metadata?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    resolved?: boolean
+    resolvedAt?: boolean
+    resolvedBy?: boolean
+    timestamp?: boolean
+  }
+
+
+  export type $SecurityEventPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SecurityEvent"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      userId: string | null
+      portal: string
+      eventType: string
+      severity: string
+      description: string
+      metadata: Prisma.JsonValue | null
+      ipAddress: string | null
+      userAgent: string | null
+      resolved: boolean
+      resolvedAt: Date | null
+      resolvedBy: string | null
+      timestamp: Date
+    }, ExtArgs["result"]["securityEvent"]>
+    composites: {}
+  }
+
+  type SecurityEventGetPayload<S extends boolean | null | undefined | SecurityEventDefaultArgs> = $Result.GetResult<Prisma.$SecurityEventPayload, S>
+
+  type SecurityEventCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<SecurityEventFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: SecurityEventCountAggregateInputType | true
+    }
+
+  export interface SecurityEventDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SecurityEvent'], meta: { name: 'SecurityEvent' } }
+    /**
+     * Find zero or one SecurityEvent that matches the filter.
+     * @param {SecurityEventFindUniqueArgs} args - Arguments to find a SecurityEvent
+     * @example
+     * // Get one SecurityEvent
+     * const securityEvent = await prisma.securityEvent.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SecurityEventFindUniqueArgs>(args: SelectSubset<T, SecurityEventFindUniqueArgs<ExtArgs>>): Prisma__SecurityEventClient<$Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one SecurityEvent that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {SecurityEventFindUniqueOrThrowArgs} args - Arguments to find a SecurityEvent
+     * @example
+     * // Get one SecurityEvent
+     * const securityEvent = await prisma.securityEvent.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SecurityEventFindUniqueOrThrowArgs>(args: SelectSubset<T, SecurityEventFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SecurityEventClient<$Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first SecurityEvent that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SecurityEventFindFirstArgs} args - Arguments to find a SecurityEvent
+     * @example
+     * // Get one SecurityEvent
+     * const securityEvent = await prisma.securityEvent.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SecurityEventFindFirstArgs>(args?: SelectSubset<T, SecurityEventFindFirstArgs<ExtArgs>>): Prisma__SecurityEventClient<$Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first SecurityEvent that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SecurityEventFindFirstOrThrowArgs} args - Arguments to find a SecurityEvent
+     * @example
+     * // Get one SecurityEvent
+     * const securityEvent = await prisma.securityEvent.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SecurityEventFindFirstOrThrowArgs>(args?: SelectSubset<T, SecurityEventFindFirstOrThrowArgs<ExtArgs>>): Prisma__SecurityEventClient<$Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more SecurityEvents that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SecurityEventFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SecurityEvents
+     * const securityEvents = await prisma.securityEvent.findMany()
+     * 
+     * // Get first 10 SecurityEvents
+     * const securityEvents = await prisma.securityEvent.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const securityEventWithIdOnly = await prisma.securityEvent.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SecurityEventFindManyArgs>(args?: SelectSubset<T, SecurityEventFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a SecurityEvent.
+     * @param {SecurityEventCreateArgs} args - Arguments to create a SecurityEvent.
+     * @example
+     * // Create one SecurityEvent
+     * const SecurityEvent = await prisma.securityEvent.create({
+     *   data: {
+     *     // ... data to create a SecurityEvent
+     *   }
+     * })
+     * 
+     */
+    create<T extends SecurityEventCreateArgs>(args: SelectSubset<T, SecurityEventCreateArgs<ExtArgs>>): Prisma__SecurityEventClient<$Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many SecurityEvents.
+     * @param {SecurityEventCreateManyArgs} args - Arguments to create many SecurityEvents.
+     * @example
+     * // Create many SecurityEvents
+     * const securityEvent = await prisma.securityEvent.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SecurityEventCreateManyArgs>(args?: SelectSubset<T, SecurityEventCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SecurityEvents and returns the data saved in the database.
+     * @param {SecurityEventCreateManyAndReturnArgs} args - Arguments to create many SecurityEvents.
+     * @example
+     * // Create many SecurityEvents
+     * const securityEvent = await prisma.securityEvent.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SecurityEvents and only return the `id`
+     * const securityEventWithIdOnly = await prisma.securityEvent.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SecurityEventCreateManyAndReturnArgs>(args?: SelectSubset<T, SecurityEventCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a SecurityEvent.
+     * @param {SecurityEventDeleteArgs} args - Arguments to delete one SecurityEvent.
+     * @example
+     * // Delete one SecurityEvent
+     * const SecurityEvent = await prisma.securityEvent.delete({
+     *   where: {
+     *     // ... filter to delete one SecurityEvent
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SecurityEventDeleteArgs>(args: SelectSubset<T, SecurityEventDeleteArgs<ExtArgs>>): Prisma__SecurityEventClient<$Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one SecurityEvent.
+     * @param {SecurityEventUpdateArgs} args - Arguments to update one SecurityEvent.
+     * @example
+     * // Update one SecurityEvent
+     * const securityEvent = await prisma.securityEvent.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SecurityEventUpdateArgs>(args: SelectSubset<T, SecurityEventUpdateArgs<ExtArgs>>): Prisma__SecurityEventClient<$Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more SecurityEvents.
+     * @param {SecurityEventDeleteManyArgs} args - Arguments to filter SecurityEvents to delete.
+     * @example
+     * // Delete a few SecurityEvents
+     * const { count } = await prisma.securityEvent.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SecurityEventDeleteManyArgs>(args?: SelectSubset<T, SecurityEventDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SecurityEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SecurityEventUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SecurityEvents
+     * const securityEvent = await prisma.securityEvent.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SecurityEventUpdateManyArgs>(args: SelectSubset<T, SecurityEventUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one SecurityEvent.
+     * @param {SecurityEventUpsertArgs} args - Arguments to update or create a SecurityEvent.
+     * @example
+     * // Update or create a SecurityEvent
+     * const securityEvent = await prisma.securityEvent.upsert({
+     *   create: {
+     *     // ... data to create a SecurityEvent
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SecurityEvent we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SecurityEventUpsertArgs>(args: SelectSubset<T, SecurityEventUpsertArgs<ExtArgs>>): Prisma__SecurityEventClient<$Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of SecurityEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SecurityEventCountArgs} args - Arguments to filter SecurityEvents to count.
+     * @example
+     * // Count the number of SecurityEvents
+     * const count = await prisma.securityEvent.count({
+     *   where: {
+     *     // ... the filter for the SecurityEvents we want to count
+     *   }
+     * })
+    **/
+    count<T extends SecurityEventCountArgs>(
+      args?: Subset<T, SecurityEventCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SecurityEventCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SecurityEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SecurityEventAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SecurityEventAggregateArgs>(args: Subset<T, SecurityEventAggregateArgs>): Prisma.PrismaPromise<GetSecurityEventAggregateType<T>>
+
+    /**
+     * Group by SecurityEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SecurityEventGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SecurityEventGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SecurityEventGroupByArgs['orderBy'] }
+        : { orderBy?: SecurityEventGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SecurityEventGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSecurityEventGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SecurityEvent model
+   */
+  readonly fields: SecurityEventFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SecurityEvent.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SecurityEventClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SecurityEvent model
+   */ 
+  interface SecurityEventFieldRefs {
+    readonly id: FieldRef<"SecurityEvent", 'String'>
+    readonly tenantId: FieldRef<"SecurityEvent", 'String'>
+    readonly userId: FieldRef<"SecurityEvent", 'String'>
+    readonly portal: FieldRef<"SecurityEvent", 'String'>
+    readonly eventType: FieldRef<"SecurityEvent", 'String'>
+    readonly severity: FieldRef<"SecurityEvent", 'String'>
+    readonly description: FieldRef<"SecurityEvent", 'String'>
+    readonly metadata: FieldRef<"SecurityEvent", 'Json'>
+    readonly ipAddress: FieldRef<"SecurityEvent", 'String'>
+    readonly userAgent: FieldRef<"SecurityEvent", 'String'>
+    readonly resolved: FieldRef<"SecurityEvent", 'Boolean'>
+    readonly resolvedAt: FieldRef<"SecurityEvent", 'DateTime'>
+    readonly resolvedBy: FieldRef<"SecurityEvent", 'String'>
+    readonly timestamp: FieldRef<"SecurityEvent", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SecurityEvent findUnique
+   */
+  export type SecurityEventFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelect<ExtArgs> | null
+    /**
+     * Filter, which SecurityEvent to fetch.
+     */
+    where: SecurityEventWhereUniqueInput
+  }
+
+  /**
+   * SecurityEvent findUniqueOrThrow
+   */
+  export type SecurityEventFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelect<ExtArgs> | null
+    /**
+     * Filter, which SecurityEvent to fetch.
+     */
+    where: SecurityEventWhereUniqueInput
+  }
+
+  /**
+   * SecurityEvent findFirst
+   */
+  export type SecurityEventFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelect<ExtArgs> | null
+    /**
+     * Filter, which SecurityEvent to fetch.
+     */
+    where?: SecurityEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SecurityEvents to fetch.
+     */
+    orderBy?: SecurityEventOrderByWithRelationInput | SecurityEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SecurityEvents.
+     */
+    cursor?: SecurityEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SecurityEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SecurityEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SecurityEvents.
+     */
+    distinct?: SecurityEventScalarFieldEnum | SecurityEventScalarFieldEnum[]
+  }
+
+  /**
+   * SecurityEvent findFirstOrThrow
+   */
+  export type SecurityEventFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelect<ExtArgs> | null
+    /**
+     * Filter, which SecurityEvent to fetch.
+     */
+    where?: SecurityEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SecurityEvents to fetch.
+     */
+    orderBy?: SecurityEventOrderByWithRelationInput | SecurityEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SecurityEvents.
+     */
+    cursor?: SecurityEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SecurityEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SecurityEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SecurityEvents.
+     */
+    distinct?: SecurityEventScalarFieldEnum | SecurityEventScalarFieldEnum[]
+  }
+
+  /**
+   * SecurityEvent findMany
+   */
+  export type SecurityEventFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelect<ExtArgs> | null
+    /**
+     * Filter, which SecurityEvents to fetch.
+     */
+    where?: SecurityEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SecurityEvents to fetch.
+     */
+    orderBy?: SecurityEventOrderByWithRelationInput | SecurityEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SecurityEvents.
+     */
+    cursor?: SecurityEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SecurityEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SecurityEvents.
+     */
+    skip?: number
+    distinct?: SecurityEventScalarFieldEnum | SecurityEventScalarFieldEnum[]
+  }
+
+  /**
+   * SecurityEvent create
+   */
+  export type SecurityEventCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelect<ExtArgs> | null
+    /**
+     * The data needed to create a SecurityEvent.
+     */
+    data: XOR<SecurityEventCreateInput, SecurityEventUncheckedCreateInput>
+  }
+
+  /**
+   * SecurityEvent createMany
+   */
+  export type SecurityEventCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SecurityEvents.
+     */
+    data: SecurityEventCreateManyInput | SecurityEventCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SecurityEvent createManyAndReturn
+   */
+  export type SecurityEventCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many SecurityEvents.
+     */
+    data: SecurityEventCreateManyInput | SecurityEventCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SecurityEvent update
+   */
+  export type SecurityEventUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelect<ExtArgs> | null
+    /**
+     * The data needed to update a SecurityEvent.
+     */
+    data: XOR<SecurityEventUpdateInput, SecurityEventUncheckedUpdateInput>
+    /**
+     * Choose, which SecurityEvent to update.
+     */
+    where: SecurityEventWhereUniqueInput
+  }
+
+  /**
+   * SecurityEvent updateMany
+   */
+  export type SecurityEventUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SecurityEvents.
+     */
+    data: XOR<SecurityEventUpdateManyMutationInput, SecurityEventUncheckedUpdateManyInput>
+    /**
+     * Filter which SecurityEvents to update
+     */
+    where?: SecurityEventWhereInput
+  }
+
+  /**
+   * SecurityEvent upsert
+   */
+  export type SecurityEventUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelect<ExtArgs> | null
+    /**
+     * The filter to search for the SecurityEvent to update in case it exists.
+     */
+    where: SecurityEventWhereUniqueInput
+    /**
+     * In case the SecurityEvent found by the `where` argument doesn't exist, create a new SecurityEvent with this data.
+     */
+    create: XOR<SecurityEventCreateInput, SecurityEventUncheckedCreateInput>
+    /**
+     * In case the SecurityEvent was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SecurityEventUpdateInput, SecurityEventUncheckedUpdateInput>
+  }
+
+  /**
+   * SecurityEvent delete
+   */
+  export type SecurityEventDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelect<ExtArgs> | null
+    /**
+     * Filter which SecurityEvent to delete.
+     */
+    where: SecurityEventWhereUniqueInput
+  }
+
+  /**
+   * SecurityEvent deleteMany
+   */
+  export type SecurityEventDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SecurityEvents to delete
+     */
+    where?: SecurityEventWhereInput
+  }
+
+  /**
+   * SecurityEvent without action
+   */
+  export type SecurityEventDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelect<ExtArgs> | null
   }
 
 
@@ -78789,16 +81147,62 @@ export namespace Prisma {
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
-  export const SessionScalarFieldEnum: {
+  export const UserSessionScalarFieldEnum: {
     id: 'id',
+    tenantId: 'tenantId',
     userId: 'userId',
+    portal: 'portal',
     sessionToken: 'sessionToken',
-    expires: 'expires',
+    refreshToken: 'refreshToken',
+    ipAddress: 'ipAddress',
+    userAgent: 'userAgent',
+    deviceFingerprint: 'deviceFingerprint',
+    isActive: 'isActive',
+    isRevoked: 'isRevoked',
+    revokedAt: 'revokedAt',
+    revokedBy: 'revokedBy',
+    revokedReason: 'revokedReason',
     createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    lastActivityAt: 'lastActivityAt',
+    expiresAt: 'expiresAt'
   };
 
-  export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
+  export type UserSessionScalarFieldEnum = (typeof UserSessionScalarFieldEnum)[keyof typeof UserSessionScalarFieldEnum]
+
+
+  export const UserSessionActivityScalarFieldEnum: {
+    id: 'id',
+    sessionId: 'sessionId',
+    action: 'action',
+    endpoint: 'endpoint',
+    method: 'method',
+    ipAddress: 'ipAddress',
+    userAgent: 'userAgent',
+    statusCode: 'statusCode',
+    timestamp: 'timestamp'
+  };
+
+  export type UserSessionActivityScalarFieldEnum = (typeof UserSessionActivityScalarFieldEnum)[keyof typeof UserSessionActivityScalarFieldEnum]
+
+
+  export const SecurityEventScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    userId: 'userId',
+    portal: 'portal',
+    eventType: 'eventType',
+    severity: 'severity',
+    description: 'description',
+    metadata: 'metadata',
+    ipAddress: 'ipAddress',
+    userAgent: 'userAgent',
+    resolved: 'resolved',
+    resolvedAt: 'resolvedAt',
+    resolvedBy: 'resolvedBy',
+    timestamp: 'timestamp'
+  };
+
+  export type SecurityEventScalarFieldEnum = (typeof SecurityEventScalarFieldEnum)[keyof typeof SecurityEventScalarFieldEnum]
 
 
   export const PatientScalarFieldEnum: {
@@ -80264,7 +82668,7 @@ export namespace Prisma {
     labOrders?: LabOrderListRelationFilter
     imagingOrders?: ImagingOrderListRelationFilter
     prescriptionOrders?: PrescriptionOrderListRelationFilter
-    sessions?: SessionListRelationFilter
+    sessions?: UserSessionListRelationFilter
     referrals?: ReferralListRelationFilter
     specialistReferrals?: ReferralListRelationFilter
     surgeries?: SurgeryListRelationFilter
@@ -80294,7 +82698,7 @@ export namespace Prisma {
     labOrders?: LabOrderOrderByRelationAggregateInput
     imagingOrders?: ImagingOrderOrderByRelationAggregateInput
     prescriptionOrders?: PrescriptionOrderOrderByRelationAggregateInput
-    sessions?: SessionOrderByRelationAggregateInput
+    sessions?: UserSessionOrderByRelationAggregateInput
     referrals?: ReferralOrderByRelationAggregateInput
     specialistReferrals?: ReferralOrderByRelationAggregateInput
     surgeries?: SurgeryOrderByRelationAggregateInput
@@ -80327,7 +82731,7 @@ export namespace Prisma {
     labOrders?: LabOrderListRelationFilter
     imagingOrders?: ImagingOrderListRelationFilter
     prescriptionOrders?: PrescriptionOrderListRelationFilter
-    sessions?: SessionListRelationFilter
+    sessions?: UserSessionListRelationFilter
     referrals?: ReferralListRelationFilter
     specialistReferrals?: ReferralListRelationFilter
     surgeries?: SurgeryListRelationFilter
@@ -80374,64 +82778,296 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
   }
 
-  export type SessionWhereInput = {
-    AND?: SessionWhereInput | SessionWhereInput[]
-    OR?: SessionWhereInput[]
-    NOT?: SessionWhereInput | SessionWhereInput[]
-    id?: StringFilter<"Session"> | string
-    userId?: StringFilter<"Session"> | string
-    sessionToken?: StringFilter<"Session"> | string
-    expires?: DateTimeFilter<"Session"> | Date | string
-    createdAt?: DateTimeFilter<"Session"> | Date | string
-    updatedAt?: DateTimeFilter<"Session"> | Date | string
+  export type UserSessionWhereInput = {
+    AND?: UserSessionWhereInput | UserSessionWhereInput[]
+    OR?: UserSessionWhereInput[]
+    NOT?: UserSessionWhereInput | UserSessionWhereInput[]
+    id?: StringFilter<"UserSession"> | string
+    tenantId?: StringFilter<"UserSession"> | string
+    userId?: StringFilter<"UserSession"> | string
+    portal?: StringFilter<"UserSession"> | string
+    sessionToken?: StringFilter<"UserSession"> | string
+    refreshToken?: StringNullableFilter<"UserSession"> | string | null
+    ipAddress?: StringNullableFilter<"UserSession"> | string | null
+    userAgent?: StringNullableFilter<"UserSession"> | string | null
+    deviceFingerprint?: StringNullableFilter<"UserSession"> | string | null
+    isActive?: BoolFilter<"UserSession"> | boolean
+    isRevoked?: BoolFilter<"UserSession"> | boolean
+    revokedAt?: DateTimeNullableFilter<"UserSession"> | Date | string | null
+    revokedBy?: StringNullableFilter<"UserSession"> | string | null
+    revokedReason?: StringNullableFilter<"UserSession"> | string | null
+    createdAt?: DateTimeFilter<"UserSession"> | Date | string
+    lastActivityAt?: DateTimeFilter<"UserSession"> | Date | string
+    expiresAt?: DateTimeFilter<"UserSession"> | Date | string
     user?: XOR<UserRelationFilter, UserWhereInput>
+    activities?: UserSessionActivityListRelationFilter
   }
 
-  export type SessionOrderByWithRelationInput = {
+  export type UserSessionOrderByWithRelationInput = {
     id?: SortOrder
+    tenantId?: SortOrder
     userId?: SortOrder
+    portal?: SortOrder
     sessionToken?: SortOrder
-    expires?: SortOrder
+    refreshToken?: SortOrderInput | SortOrder
+    ipAddress?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    deviceFingerprint?: SortOrderInput | SortOrder
+    isActive?: SortOrder
+    isRevoked?: SortOrder
+    revokedAt?: SortOrderInput | SortOrder
+    revokedBy?: SortOrderInput | SortOrder
+    revokedReason?: SortOrderInput | SortOrder
     createdAt?: SortOrder
-    updatedAt?: SortOrder
+    lastActivityAt?: SortOrder
+    expiresAt?: SortOrder
     user?: UserOrderByWithRelationInput
+    activities?: UserSessionActivityOrderByRelationAggregateInput
   }
 
-  export type SessionWhereUniqueInput = Prisma.AtLeast<{
+  export type UserSessionWhereUniqueInput = Prisma.AtLeast<{
     id?: string
     sessionToken?: string
-    AND?: SessionWhereInput | SessionWhereInput[]
-    OR?: SessionWhereInput[]
-    NOT?: SessionWhereInput | SessionWhereInput[]
-    userId?: StringFilter<"Session"> | string
-    expires?: DateTimeFilter<"Session"> | Date | string
-    createdAt?: DateTimeFilter<"Session"> | Date | string
-    updatedAt?: DateTimeFilter<"Session"> | Date | string
+    refreshToken?: string
+    AND?: UserSessionWhereInput | UserSessionWhereInput[]
+    OR?: UserSessionWhereInput[]
+    NOT?: UserSessionWhereInput | UserSessionWhereInput[]
+    tenantId?: StringFilter<"UserSession"> | string
+    userId?: StringFilter<"UserSession"> | string
+    portal?: StringFilter<"UserSession"> | string
+    ipAddress?: StringNullableFilter<"UserSession"> | string | null
+    userAgent?: StringNullableFilter<"UserSession"> | string | null
+    deviceFingerprint?: StringNullableFilter<"UserSession"> | string | null
+    isActive?: BoolFilter<"UserSession"> | boolean
+    isRevoked?: BoolFilter<"UserSession"> | boolean
+    revokedAt?: DateTimeNullableFilter<"UserSession"> | Date | string | null
+    revokedBy?: StringNullableFilter<"UserSession"> | string | null
+    revokedReason?: StringNullableFilter<"UserSession"> | string | null
+    createdAt?: DateTimeFilter<"UserSession"> | Date | string
+    lastActivityAt?: DateTimeFilter<"UserSession"> | Date | string
+    expiresAt?: DateTimeFilter<"UserSession"> | Date | string
     user?: XOR<UserRelationFilter, UserWhereInput>
-  }, "id" | "sessionToken">
+    activities?: UserSessionActivityListRelationFilter
+  }, "id" | "sessionToken" | "refreshToken">
 
-  export type SessionOrderByWithAggregationInput = {
+  export type UserSessionOrderByWithAggregationInput = {
     id?: SortOrder
+    tenantId?: SortOrder
     userId?: SortOrder
+    portal?: SortOrder
     sessionToken?: SortOrder
-    expires?: SortOrder
+    refreshToken?: SortOrderInput | SortOrder
+    ipAddress?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    deviceFingerprint?: SortOrderInput | SortOrder
+    isActive?: SortOrder
+    isRevoked?: SortOrder
+    revokedAt?: SortOrderInput | SortOrder
+    revokedBy?: SortOrderInput | SortOrder
+    revokedReason?: SortOrderInput | SortOrder
     createdAt?: SortOrder
-    updatedAt?: SortOrder
-    _count?: SessionCountOrderByAggregateInput
-    _max?: SessionMaxOrderByAggregateInput
-    _min?: SessionMinOrderByAggregateInput
+    lastActivityAt?: SortOrder
+    expiresAt?: SortOrder
+    _count?: UserSessionCountOrderByAggregateInput
+    _max?: UserSessionMaxOrderByAggregateInput
+    _min?: UserSessionMinOrderByAggregateInput
   }
 
-  export type SessionScalarWhereWithAggregatesInput = {
-    AND?: SessionScalarWhereWithAggregatesInput | SessionScalarWhereWithAggregatesInput[]
-    OR?: SessionScalarWhereWithAggregatesInput[]
-    NOT?: SessionScalarWhereWithAggregatesInput | SessionScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"Session"> | string
-    userId?: StringWithAggregatesFilter<"Session"> | string
-    sessionToken?: StringWithAggregatesFilter<"Session"> | string
-    expires?: DateTimeWithAggregatesFilter<"Session"> | Date | string
-    createdAt?: DateTimeWithAggregatesFilter<"Session"> | Date | string
-    updatedAt?: DateTimeWithAggregatesFilter<"Session"> | Date | string
+  export type UserSessionScalarWhereWithAggregatesInput = {
+    AND?: UserSessionScalarWhereWithAggregatesInput | UserSessionScalarWhereWithAggregatesInput[]
+    OR?: UserSessionScalarWhereWithAggregatesInput[]
+    NOT?: UserSessionScalarWhereWithAggregatesInput | UserSessionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"UserSession"> | string
+    tenantId?: StringWithAggregatesFilter<"UserSession"> | string
+    userId?: StringWithAggregatesFilter<"UserSession"> | string
+    portal?: StringWithAggregatesFilter<"UserSession"> | string
+    sessionToken?: StringWithAggregatesFilter<"UserSession"> | string
+    refreshToken?: StringNullableWithAggregatesFilter<"UserSession"> | string | null
+    ipAddress?: StringNullableWithAggregatesFilter<"UserSession"> | string | null
+    userAgent?: StringNullableWithAggregatesFilter<"UserSession"> | string | null
+    deviceFingerprint?: StringNullableWithAggregatesFilter<"UserSession"> | string | null
+    isActive?: BoolWithAggregatesFilter<"UserSession"> | boolean
+    isRevoked?: BoolWithAggregatesFilter<"UserSession"> | boolean
+    revokedAt?: DateTimeNullableWithAggregatesFilter<"UserSession"> | Date | string | null
+    revokedBy?: StringNullableWithAggregatesFilter<"UserSession"> | string | null
+    revokedReason?: StringNullableWithAggregatesFilter<"UserSession"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"UserSession"> | Date | string
+    lastActivityAt?: DateTimeWithAggregatesFilter<"UserSession"> | Date | string
+    expiresAt?: DateTimeWithAggregatesFilter<"UserSession"> | Date | string
+  }
+
+  export type UserSessionActivityWhereInput = {
+    AND?: UserSessionActivityWhereInput | UserSessionActivityWhereInput[]
+    OR?: UserSessionActivityWhereInput[]
+    NOT?: UserSessionActivityWhereInput | UserSessionActivityWhereInput[]
+    id?: StringFilter<"UserSessionActivity"> | string
+    sessionId?: StringFilter<"UserSessionActivity"> | string
+    action?: StringFilter<"UserSessionActivity"> | string
+    endpoint?: StringNullableFilter<"UserSessionActivity"> | string | null
+    method?: StringNullableFilter<"UserSessionActivity"> | string | null
+    ipAddress?: StringNullableFilter<"UserSessionActivity"> | string | null
+    userAgent?: StringNullableFilter<"UserSessionActivity"> | string | null
+    statusCode?: IntNullableFilter<"UserSessionActivity"> | number | null
+    timestamp?: DateTimeFilter<"UserSessionActivity"> | Date | string
+    session?: XOR<UserSessionRelationFilter, UserSessionWhereInput>
+  }
+
+  export type UserSessionActivityOrderByWithRelationInput = {
+    id?: SortOrder
+    sessionId?: SortOrder
+    action?: SortOrder
+    endpoint?: SortOrderInput | SortOrder
+    method?: SortOrderInput | SortOrder
+    ipAddress?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    statusCode?: SortOrderInput | SortOrder
+    timestamp?: SortOrder
+    session?: UserSessionOrderByWithRelationInput
+  }
+
+  export type UserSessionActivityWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: UserSessionActivityWhereInput | UserSessionActivityWhereInput[]
+    OR?: UserSessionActivityWhereInput[]
+    NOT?: UserSessionActivityWhereInput | UserSessionActivityWhereInput[]
+    sessionId?: StringFilter<"UserSessionActivity"> | string
+    action?: StringFilter<"UserSessionActivity"> | string
+    endpoint?: StringNullableFilter<"UserSessionActivity"> | string | null
+    method?: StringNullableFilter<"UserSessionActivity"> | string | null
+    ipAddress?: StringNullableFilter<"UserSessionActivity"> | string | null
+    userAgent?: StringNullableFilter<"UserSessionActivity"> | string | null
+    statusCode?: IntNullableFilter<"UserSessionActivity"> | number | null
+    timestamp?: DateTimeFilter<"UserSessionActivity"> | Date | string
+    session?: XOR<UserSessionRelationFilter, UserSessionWhereInput>
+  }, "id">
+
+  export type UserSessionActivityOrderByWithAggregationInput = {
+    id?: SortOrder
+    sessionId?: SortOrder
+    action?: SortOrder
+    endpoint?: SortOrderInput | SortOrder
+    method?: SortOrderInput | SortOrder
+    ipAddress?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    statusCode?: SortOrderInput | SortOrder
+    timestamp?: SortOrder
+    _count?: UserSessionActivityCountOrderByAggregateInput
+    _avg?: UserSessionActivityAvgOrderByAggregateInput
+    _max?: UserSessionActivityMaxOrderByAggregateInput
+    _min?: UserSessionActivityMinOrderByAggregateInput
+    _sum?: UserSessionActivitySumOrderByAggregateInput
+  }
+
+  export type UserSessionActivityScalarWhereWithAggregatesInput = {
+    AND?: UserSessionActivityScalarWhereWithAggregatesInput | UserSessionActivityScalarWhereWithAggregatesInput[]
+    OR?: UserSessionActivityScalarWhereWithAggregatesInput[]
+    NOT?: UserSessionActivityScalarWhereWithAggregatesInput | UserSessionActivityScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"UserSessionActivity"> | string
+    sessionId?: StringWithAggregatesFilter<"UserSessionActivity"> | string
+    action?: StringWithAggregatesFilter<"UserSessionActivity"> | string
+    endpoint?: StringNullableWithAggregatesFilter<"UserSessionActivity"> | string | null
+    method?: StringNullableWithAggregatesFilter<"UserSessionActivity"> | string | null
+    ipAddress?: StringNullableWithAggregatesFilter<"UserSessionActivity"> | string | null
+    userAgent?: StringNullableWithAggregatesFilter<"UserSessionActivity"> | string | null
+    statusCode?: IntNullableWithAggregatesFilter<"UserSessionActivity"> | number | null
+    timestamp?: DateTimeWithAggregatesFilter<"UserSessionActivity"> | Date | string
+  }
+
+  export type SecurityEventWhereInput = {
+    AND?: SecurityEventWhereInput | SecurityEventWhereInput[]
+    OR?: SecurityEventWhereInput[]
+    NOT?: SecurityEventWhereInput | SecurityEventWhereInput[]
+    id?: StringFilter<"SecurityEvent"> | string
+    tenantId?: StringFilter<"SecurityEvent"> | string
+    userId?: StringNullableFilter<"SecurityEvent"> | string | null
+    portal?: StringFilter<"SecurityEvent"> | string
+    eventType?: StringFilter<"SecurityEvent"> | string
+    severity?: StringFilter<"SecurityEvent"> | string
+    description?: StringFilter<"SecurityEvent"> | string
+    metadata?: JsonNullableFilter<"SecurityEvent">
+    ipAddress?: StringNullableFilter<"SecurityEvent"> | string | null
+    userAgent?: StringNullableFilter<"SecurityEvent"> | string | null
+    resolved?: BoolFilter<"SecurityEvent"> | boolean
+    resolvedAt?: DateTimeNullableFilter<"SecurityEvent"> | Date | string | null
+    resolvedBy?: StringNullableFilter<"SecurityEvent"> | string | null
+    timestamp?: DateTimeFilter<"SecurityEvent"> | Date | string
+  }
+
+  export type SecurityEventOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    userId?: SortOrderInput | SortOrder
+    portal?: SortOrder
+    eventType?: SortOrder
+    severity?: SortOrder
+    description?: SortOrder
+    metadata?: SortOrderInput | SortOrder
+    ipAddress?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    resolved?: SortOrder
+    resolvedAt?: SortOrderInput | SortOrder
+    resolvedBy?: SortOrderInput | SortOrder
+    timestamp?: SortOrder
+  }
+
+  export type SecurityEventWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: SecurityEventWhereInput | SecurityEventWhereInput[]
+    OR?: SecurityEventWhereInput[]
+    NOT?: SecurityEventWhereInput | SecurityEventWhereInput[]
+    tenantId?: StringFilter<"SecurityEvent"> | string
+    userId?: StringNullableFilter<"SecurityEvent"> | string | null
+    portal?: StringFilter<"SecurityEvent"> | string
+    eventType?: StringFilter<"SecurityEvent"> | string
+    severity?: StringFilter<"SecurityEvent"> | string
+    description?: StringFilter<"SecurityEvent"> | string
+    metadata?: JsonNullableFilter<"SecurityEvent">
+    ipAddress?: StringNullableFilter<"SecurityEvent"> | string | null
+    userAgent?: StringNullableFilter<"SecurityEvent"> | string | null
+    resolved?: BoolFilter<"SecurityEvent"> | boolean
+    resolvedAt?: DateTimeNullableFilter<"SecurityEvent"> | Date | string | null
+    resolvedBy?: StringNullableFilter<"SecurityEvent"> | string | null
+    timestamp?: DateTimeFilter<"SecurityEvent"> | Date | string
+  }, "id">
+
+  export type SecurityEventOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    userId?: SortOrderInput | SortOrder
+    portal?: SortOrder
+    eventType?: SortOrder
+    severity?: SortOrder
+    description?: SortOrder
+    metadata?: SortOrderInput | SortOrder
+    ipAddress?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    resolved?: SortOrder
+    resolvedAt?: SortOrderInput | SortOrder
+    resolvedBy?: SortOrderInput | SortOrder
+    timestamp?: SortOrder
+    _count?: SecurityEventCountOrderByAggregateInput
+    _max?: SecurityEventMaxOrderByAggregateInput
+    _min?: SecurityEventMinOrderByAggregateInput
+  }
+
+  export type SecurityEventScalarWhereWithAggregatesInput = {
+    AND?: SecurityEventScalarWhereWithAggregatesInput | SecurityEventScalarWhereWithAggregatesInput[]
+    OR?: SecurityEventScalarWhereWithAggregatesInput[]
+    NOT?: SecurityEventScalarWhereWithAggregatesInput | SecurityEventScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SecurityEvent"> | string
+    tenantId?: StringWithAggregatesFilter<"SecurityEvent"> | string
+    userId?: StringNullableWithAggregatesFilter<"SecurityEvent"> | string | null
+    portal?: StringWithAggregatesFilter<"SecurityEvent"> | string
+    eventType?: StringWithAggregatesFilter<"SecurityEvent"> | string
+    severity?: StringWithAggregatesFilter<"SecurityEvent"> | string
+    description?: StringWithAggregatesFilter<"SecurityEvent"> | string
+    metadata?: JsonNullableWithAggregatesFilter<"SecurityEvent">
+    ipAddress?: StringNullableWithAggregatesFilter<"SecurityEvent"> | string | null
+    userAgent?: StringNullableWithAggregatesFilter<"SecurityEvent"> | string | null
+    resolved?: BoolWithAggregatesFilter<"SecurityEvent"> | boolean
+    resolvedAt?: DateTimeNullableWithAggregatesFilter<"SecurityEvent"> | Date | string | null
+    resolvedBy?: StringNullableWithAggregatesFilter<"SecurityEvent"> | string | null
+    timestamp?: DateTimeWithAggregatesFilter<"SecurityEvent"> | Date | string
   }
 
   export type PatientWhereInput = {
@@ -86792,7 +89428,7 @@ export namespace Prisma {
     labOrders?: LabOrderCreateNestedManyWithoutDoctorInput
     imagingOrders?: ImagingOrderCreateNestedManyWithoutDoctorInput
     prescriptionOrders?: PrescriptionOrderCreateNestedManyWithoutDoctorInput
-    sessions?: SessionCreateNestedManyWithoutUserInput
+    sessions?: UserSessionCreateNestedManyWithoutUserInput
     referrals?: ReferralCreateNestedManyWithoutReferringDoctorInput
     specialistReferrals?: ReferralCreateNestedManyWithoutSpecialistInput
     surgeries?: SurgeryCreateNestedManyWithoutSurgeonInput
@@ -86821,7 +89457,7 @@ export namespace Prisma {
     labOrders?: LabOrderUncheckedCreateNestedManyWithoutDoctorInput
     imagingOrders?: ImagingOrderUncheckedCreateNestedManyWithoutDoctorInput
     prescriptionOrders?: PrescriptionOrderUncheckedCreateNestedManyWithoutDoctorInput
-    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     referrals?: ReferralUncheckedCreateNestedManyWithoutReferringDoctorInput
     specialistReferrals?: ReferralUncheckedCreateNestedManyWithoutSpecialistInput
     surgeries?: SurgeryUncheckedCreateNestedManyWithoutSurgeonInput
@@ -86850,7 +89486,7 @@ export namespace Prisma {
     labOrders?: LabOrderUpdateManyWithoutDoctorNestedInput
     imagingOrders?: ImagingOrderUpdateManyWithoutDoctorNestedInput
     prescriptionOrders?: PrescriptionOrderUpdateManyWithoutDoctorNestedInput
-    sessions?: SessionUpdateManyWithoutUserNestedInput
+    sessions?: UserSessionUpdateManyWithoutUserNestedInput
     referrals?: ReferralUpdateManyWithoutReferringDoctorNestedInput
     specialistReferrals?: ReferralUpdateManyWithoutSpecialistNestedInput
     surgeries?: SurgeryUpdateManyWithoutSurgeonNestedInput
@@ -86879,7 +89515,7 @@ export namespace Prisma {
     labOrders?: LabOrderUncheckedUpdateManyWithoutDoctorNestedInput
     imagingOrders?: ImagingOrderUncheckedUpdateManyWithoutDoctorNestedInput
     prescriptionOrders?: PrescriptionOrderUncheckedUpdateManyWithoutDoctorNestedInput
-    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     referrals?: ReferralUncheckedUpdateManyWithoutReferringDoctorNestedInput
     specialistReferrals?: ReferralUncheckedUpdateManyWithoutSpecialistNestedInput
     surgeries?: SurgeryUncheckedUpdateManyWithoutSurgeonNestedInput
@@ -86935,66 +89571,349 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type SessionCreateInput = {
+  export type UserSessionCreateInput = {
     id?: string
+    tenantId: string
+    portal: string
     sessionToken: string
-    expires: Date | string
+    refreshToken?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    deviceFingerprint?: string | null
+    isActive?: boolean
+    isRevoked?: boolean
+    revokedAt?: Date | string | null
+    revokedBy?: string | null
+    revokedReason?: string | null
     createdAt?: Date | string
-    updatedAt?: Date | string
+    lastActivityAt?: Date | string
+    expiresAt: Date | string
     user: UserCreateNestedOneWithoutSessionsInput
+    activities?: UserSessionActivityCreateNestedManyWithoutSessionInput
   }
 
-  export type SessionUncheckedCreateInput = {
+  export type UserSessionUncheckedCreateInput = {
     id?: string
+    tenantId: string
     userId: string
+    portal: string
     sessionToken: string
-    expires: Date | string
+    refreshToken?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    deviceFingerprint?: string | null
+    isActive?: boolean
+    isRevoked?: boolean
+    revokedAt?: Date | string | null
+    revokedBy?: string | null
+    revokedReason?: string | null
     createdAt?: Date | string
-    updatedAt?: Date | string
+    lastActivityAt?: Date | string
+    expiresAt: Date | string
+    activities?: UserSessionActivityUncheckedCreateNestedManyWithoutSessionInput
   }
 
-  export type SessionUpdateInput = {
+  export type UserSessionUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    portal?: StringFieldUpdateOperationsInput | string
     sessionToken?: StringFieldUpdateOperationsInput | string
-    expires?: DateTimeFieldUpdateOperationsInput | Date | string
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isRevoked?: BoolFieldUpdateOperationsInput | boolean
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutSessionsNestedInput
+    activities?: UserSessionActivityUpdateManyWithoutSessionNestedInput
   }
 
-  export type SessionUncheckedUpdateInput = {
+  export type UserSessionUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
+    portal?: StringFieldUpdateOperationsInput | string
     sessionToken?: StringFieldUpdateOperationsInput | string
-    expires?: DateTimeFieldUpdateOperationsInput | Date | string
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isRevoked?: BoolFieldUpdateOperationsInput | boolean
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    activities?: UserSessionActivityUncheckedUpdateManyWithoutSessionNestedInput
   }
 
-  export type SessionCreateManyInput = {
+  export type UserSessionCreateManyInput = {
     id?: string
+    tenantId: string
     userId: string
+    portal: string
     sessionToken: string
-    expires: Date | string
+    refreshToken?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    deviceFingerprint?: string | null
+    isActive?: boolean
+    isRevoked?: boolean
+    revokedAt?: Date | string | null
+    revokedBy?: string | null
+    revokedReason?: string | null
     createdAt?: Date | string
-    updatedAt?: Date | string
+    lastActivityAt?: Date | string
+    expiresAt: Date | string
   }
 
-  export type SessionUpdateManyMutationInput = {
+  export type UserSessionUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    portal?: StringFieldUpdateOperationsInput | string
     sessionToken?: StringFieldUpdateOperationsInput | string
-    expires?: DateTimeFieldUpdateOperationsInput | Date | string
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isRevoked?: BoolFieldUpdateOperationsInput | boolean
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type SessionUncheckedUpdateManyInput = {
+  export type UserSessionUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
+    portal?: StringFieldUpdateOperationsInput | string
     sessionToken?: StringFieldUpdateOperationsInput | string
-    expires?: DateTimeFieldUpdateOperationsInput | Date | string
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isRevoked?: BoolFieldUpdateOperationsInput | boolean
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserSessionActivityCreateInput = {
+    id?: string
+    action: string
+    endpoint?: string | null
+    method?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    statusCode?: number | null
+    timestamp?: Date | string
+    session: UserSessionCreateNestedOneWithoutActivitiesInput
+  }
+
+  export type UserSessionActivityUncheckedCreateInput = {
+    id?: string
+    sessionId: string
+    action: string
+    endpoint?: string | null
+    method?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    statusCode?: number | null
+    timestamp?: Date | string
+  }
+
+  export type UserSessionActivityUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    endpoint?: NullableStringFieldUpdateOperationsInput | string | null
+    method?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    statusCode?: NullableIntFieldUpdateOperationsInput | number | null
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    session?: UserSessionUpdateOneRequiredWithoutActivitiesNestedInput
+  }
+
+  export type UserSessionActivityUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sessionId?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    endpoint?: NullableStringFieldUpdateOperationsInput | string | null
+    method?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    statusCode?: NullableIntFieldUpdateOperationsInput | number | null
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserSessionActivityCreateManyInput = {
+    id?: string
+    sessionId: string
+    action: string
+    endpoint?: string | null
+    method?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    statusCode?: number | null
+    timestamp?: Date | string
+  }
+
+  export type UserSessionActivityUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    endpoint?: NullableStringFieldUpdateOperationsInput | string | null
+    method?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    statusCode?: NullableIntFieldUpdateOperationsInput | number | null
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserSessionActivityUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sessionId?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    endpoint?: NullableStringFieldUpdateOperationsInput | string | null
+    method?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    statusCode?: NullableIntFieldUpdateOperationsInput | number | null
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SecurityEventCreateInput = {
+    id?: string
+    tenantId: string
+    userId?: string | null
+    portal: string
+    eventType: string
+    severity: string
+    description: string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: string | null
+    userAgent?: string | null
+    resolved?: boolean
+    resolvedAt?: Date | string | null
+    resolvedBy?: string | null
+    timestamp?: Date | string
+  }
+
+  export type SecurityEventUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    userId?: string | null
+    portal: string
+    eventType: string
+    severity: string
+    description: string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: string | null
+    userAgent?: string | null
+    resolved?: boolean
+    resolvedAt?: Date | string | null
+    resolvedBy?: string | null
+    timestamp?: Date | string
+  }
+
+  export type SecurityEventUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    portal?: StringFieldUpdateOperationsInput | string
+    eventType?: StringFieldUpdateOperationsInput | string
+    severity?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    resolved?: BoolFieldUpdateOperationsInput | boolean
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SecurityEventUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    portal?: StringFieldUpdateOperationsInput | string
+    eventType?: StringFieldUpdateOperationsInput | string
+    severity?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    resolved?: BoolFieldUpdateOperationsInput | boolean
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SecurityEventCreateManyInput = {
+    id?: string
+    tenantId: string
+    userId?: string | null
+    portal: string
+    eventType: string
+    severity: string
+    description: string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: string | null
+    userAgent?: string | null
+    resolved?: boolean
+    resolvedAt?: Date | string | null
+    resolvedBy?: string | null
+    timestamp?: Date | string
+  }
+
+  export type SecurityEventUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    portal?: StringFieldUpdateOperationsInput | string
+    eventType?: StringFieldUpdateOperationsInput | string
+    severity?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    resolved?: BoolFieldUpdateOperationsInput | boolean
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SecurityEventUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    portal?: StringFieldUpdateOperationsInput | string
+    eventType?: StringFieldUpdateOperationsInput | string
+    severity?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    resolved?: BoolFieldUpdateOperationsInput | boolean
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PatientCreateInput = {
@@ -94426,10 +97345,10 @@ export namespace Prisma {
     none?: PrescriptionOrderWhereInput
   }
 
-  export type SessionListRelationFilter = {
-    every?: SessionWhereInput
-    some?: SessionWhereInput
-    none?: SessionWhereInput
+  export type UserSessionListRelationFilter = {
+    every?: UserSessionWhereInput
+    some?: UserSessionWhereInput
+    none?: UserSessionWhereInput
   }
 
   export type ReferralListRelationFilter = {
@@ -94485,7 +97404,7 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
-  export type SessionOrderByRelationAggregateInput = {
+  export type UserSessionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -94566,31 +97485,199 @@ export namespace Prisma {
     isNot?: UserWhereInput
   }
 
-  export type SessionCountOrderByAggregateInput = {
-    id?: SortOrder
-    userId?: SortOrder
-    sessionToken?: SortOrder
-    expires?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
+  export type UserSessionActivityListRelationFilter = {
+    every?: UserSessionActivityWhereInput
+    some?: UserSessionActivityWhereInput
+    none?: UserSessionActivityWhereInput
   }
 
-  export type SessionMaxOrderByAggregateInput = {
-    id?: SortOrder
-    userId?: SortOrder
-    sessionToken?: SortOrder
-    expires?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
+  export type UserSessionActivityOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
-  export type SessionMinOrderByAggregateInput = {
+  export type UserSessionCountOrderByAggregateInput = {
     id?: SortOrder
+    tenantId?: SortOrder
     userId?: SortOrder
+    portal?: SortOrder
     sessionToken?: SortOrder
-    expires?: SortOrder
+    refreshToken?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    deviceFingerprint?: SortOrder
+    isActive?: SortOrder
+    isRevoked?: SortOrder
+    revokedAt?: SortOrder
+    revokedBy?: SortOrder
+    revokedReason?: SortOrder
     createdAt?: SortOrder
-    updatedAt?: SortOrder
+    lastActivityAt?: SortOrder
+    expiresAt?: SortOrder
+  }
+
+  export type UserSessionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    userId?: SortOrder
+    portal?: SortOrder
+    sessionToken?: SortOrder
+    refreshToken?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    deviceFingerprint?: SortOrder
+    isActive?: SortOrder
+    isRevoked?: SortOrder
+    revokedAt?: SortOrder
+    revokedBy?: SortOrder
+    revokedReason?: SortOrder
+    createdAt?: SortOrder
+    lastActivityAt?: SortOrder
+    expiresAt?: SortOrder
+  }
+
+  export type UserSessionMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    userId?: SortOrder
+    portal?: SortOrder
+    sessionToken?: SortOrder
+    refreshToken?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    deviceFingerprint?: SortOrder
+    isActive?: SortOrder
+    isRevoked?: SortOrder
+    revokedAt?: SortOrder
+    revokedBy?: SortOrder
+    revokedReason?: SortOrder
+    createdAt?: SortOrder
+    lastActivityAt?: SortOrder
+    expiresAt?: SortOrder
+  }
+
+  export type IntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type UserSessionRelationFilter = {
+    is?: UserSessionWhereInput
+    isNot?: UserSessionWhereInput
+  }
+
+  export type UserSessionActivityCountOrderByAggregateInput = {
+    id?: SortOrder
+    sessionId?: SortOrder
+    action?: SortOrder
+    endpoint?: SortOrder
+    method?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    statusCode?: SortOrder
+    timestamp?: SortOrder
+  }
+
+  export type UserSessionActivityAvgOrderByAggregateInput = {
+    statusCode?: SortOrder
+  }
+
+  export type UserSessionActivityMaxOrderByAggregateInput = {
+    id?: SortOrder
+    sessionId?: SortOrder
+    action?: SortOrder
+    endpoint?: SortOrder
+    method?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    statusCode?: SortOrder
+    timestamp?: SortOrder
+  }
+
+  export type UserSessionActivityMinOrderByAggregateInput = {
+    id?: SortOrder
+    sessionId?: SortOrder
+    action?: SortOrder
+    endpoint?: SortOrder
+    method?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    statusCode?: SortOrder
+    timestamp?: SortOrder
+  }
+
+  export type UserSessionActivitySumOrderByAggregateInput = {
+    statusCode?: SortOrder
+  }
+
+  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type SecurityEventCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    userId?: SortOrder
+    portal?: SortOrder
+    eventType?: SortOrder
+    severity?: SortOrder
+    description?: SortOrder
+    metadata?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    resolved?: SortOrder
+    resolvedAt?: SortOrder
+    resolvedBy?: SortOrder
+    timestamp?: SortOrder
+  }
+
+  export type SecurityEventMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    userId?: SortOrder
+    portal?: SortOrder
+    eventType?: SortOrder
+    severity?: SortOrder
+    description?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    resolved?: SortOrder
+    resolvedAt?: SortOrder
+    resolvedBy?: SortOrder
+    timestamp?: SortOrder
+  }
+
+  export type SecurityEventMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    userId?: SortOrder
+    portal?: SortOrder
+    eventType?: SortOrder
+    severity?: SortOrder
+    description?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    resolved?: SortOrder
+    resolvedAt?: SortOrder
+    resolvedBy?: SortOrder
+    timestamp?: SortOrder
   }
 
   export type StringNullableListFilter<$PrismaModel = never> = {
@@ -95872,17 +98959,6 @@ export namespace Prisma {
     durationMinutes?: SortOrder
   }
 
-  export type IntNullableFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
-  }
-
   export type LabTestListRelationFilter = {
     every?: LabTestWhereInput
     some?: LabTestWhereInput
@@ -95937,22 +99013,6 @@ export namespace Prisma {
   export type LabPackageSumOrderByAggregateInput = {
     price?: SortOrder
     durationMinutes?: SortOrder
-  }
-
-  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedIntNullableFilter<$PrismaModel>
-    _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
   export type CommissionRuleListRelationFilter = {
@@ -98522,11 +101582,11 @@ export namespace Prisma {
     connect?: PrescriptionOrderWhereUniqueInput | PrescriptionOrderWhereUniqueInput[]
   }
 
-  export type SessionCreateNestedManyWithoutUserInput = {
-    create?: XOR<SessionCreateWithoutUserInput, SessionUncheckedCreateWithoutUserInput> | SessionCreateWithoutUserInput[] | SessionUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: SessionCreateOrConnectWithoutUserInput | SessionCreateOrConnectWithoutUserInput[]
-    createMany?: SessionCreateManyUserInputEnvelope
-    connect?: SessionWhereUniqueInput | SessionWhereUniqueInput[]
+  export type UserSessionCreateNestedManyWithoutUserInput = {
+    create?: XOR<UserSessionCreateWithoutUserInput, UserSessionUncheckedCreateWithoutUserInput> | UserSessionCreateWithoutUserInput[] | UserSessionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserSessionCreateOrConnectWithoutUserInput | UserSessionCreateOrConnectWithoutUserInput[]
+    createMany?: UserSessionCreateManyUserInputEnvelope
+    connect?: UserSessionWhereUniqueInput | UserSessionWhereUniqueInput[]
   }
 
   export type ReferralCreateNestedManyWithoutReferringDoctorInput = {
@@ -98612,11 +101672,11 @@ export namespace Prisma {
     connect?: PrescriptionOrderWhereUniqueInput | PrescriptionOrderWhereUniqueInput[]
   }
 
-  export type SessionUncheckedCreateNestedManyWithoutUserInput = {
-    create?: XOR<SessionCreateWithoutUserInput, SessionUncheckedCreateWithoutUserInput> | SessionCreateWithoutUserInput[] | SessionUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: SessionCreateOrConnectWithoutUserInput | SessionCreateOrConnectWithoutUserInput[]
-    createMany?: SessionCreateManyUserInputEnvelope
-    connect?: SessionWhereUniqueInput | SessionWhereUniqueInput[]
+  export type UserSessionUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<UserSessionCreateWithoutUserInput, UserSessionUncheckedCreateWithoutUserInput> | UserSessionCreateWithoutUserInput[] | UserSessionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserSessionCreateOrConnectWithoutUserInput | UserSessionCreateOrConnectWithoutUserInput[]
+    createMany?: UserSessionCreateManyUserInputEnvelope
+    connect?: UserSessionWhereUniqueInput | UserSessionWhereUniqueInput[]
   }
 
   export type ReferralUncheckedCreateNestedManyWithoutReferringDoctorInput = {
@@ -98758,18 +101818,18 @@ export namespace Prisma {
     deleteMany?: PrescriptionOrderScalarWhereInput | PrescriptionOrderScalarWhereInput[]
   }
 
-  export type SessionUpdateManyWithoutUserNestedInput = {
-    create?: XOR<SessionCreateWithoutUserInput, SessionUncheckedCreateWithoutUserInput> | SessionCreateWithoutUserInput[] | SessionUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: SessionCreateOrConnectWithoutUserInput | SessionCreateOrConnectWithoutUserInput[]
-    upsert?: SessionUpsertWithWhereUniqueWithoutUserInput | SessionUpsertWithWhereUniqueWithoutUserInput[]
-    createMany?: SessionCreateManyUserInputEnvelope
-    set?: SessionWhereUniqueInput | SessionWhereUniqueInput[]
-    disconnect?: SessionWhereUniqueInput | SessionWhereUniqueInput[]
-    delete?: SessionWhereUniqueInput | SessionWhereUniqueInput[]
-    connect?: SessionWhereUniqueInput | SessionWhereUniqueInput[]
-    update?: SessionUpdateWithWhereUniqueWithoutUserInput | SessionUpdateWithWhereUniqueWithoutUserInput[]
-    updateMany?: SessionUpdateManyWithWhereWithoutUserInput | SessionUpdateManyWithWhereWithoutUserInput[]
-    deleteMany?: SessionScalarWhereInput | SessionScalarWhereInput[]
+  export type UserSessionUpdateManyWithoutUserNestedInput = {
+    create?: XOR<UserSessionCreateWithoutUserInput, UserSessionUncheckedCreateWithoutUserInput> | UserSessionCreateWithoutUserInput[] | UserSessionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserSessionCreateOrConnectWithoutUserInput | UserSessionCreateOrConnectWithoutUserInput[]
+    upsert?: UserSessionUpsertWithWhereUniqueWithoutUserInput | UserSessionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: UserSessionCreateManyUserInputEnvelope
+    set?: UserSessionWhereUniqueInput | UserSessionWhereUniqueInput[]
+    disconnect?: UserSessionWhereUniqueInput | UserSessionWhereUniqueInput[]
+    delete?: UserSessionWhereUniqueInput | UserSessionWhereUniqueInput[]
+    connect?: UserSessionWhereUniqueInput | UserSessionWhereUniqueInput[]
+    update?: UserSessionUpdateWithWhereUniqueWithoutUserInput | UserSessionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: UserSessionUpdateManyWithWhereWithoutUserInput | UserSessionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: UserSessionScalarWhereInput | UserSessionScalarWhereInput[]
   }
 
   export type ReferralUpdateManyWithoutReferringDoctorNestedInput = {
@@ -98936,18 +101996,18 @@ export namespace Prisma {
     deleteMany?: PrescriptionOrderScalarWhereInput | PrescriptionOrderScalarWhereInput[]
   }
 
-  export type SessionUncheckedUpdateManyWithoutUserNestedInput = {
-    create?: XOR<SessionCreateWithoutUserInput, SessionUncheckedCreateWithoutUserInput> | SessionCreateWithoutUserInput[] | SessionUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: SessionCreateOrConnectWithoutUserInput | SessionCreateOrConnectWithoutUserInput[]
-    upsert?: SessionUpsertWithWhereUniqueWithoutUserInput | SessionUpsertWithWhereUniqueWithoutUserInput[]
-    createMany?: SessionCreateManyUserInputEnvelope
-    set?: SessionWhereUniqueInput | SessionWhereUniqueInput[]
-    disconnect?: SessionWhereUniqueInput | SessionWhereUniqueInput[]
-    delete?: SessionWhereUniqueInput | SessionWhereUniqueInput[]
-    connect?: SessionWhereUniqueInput | SessionWhereUniqueInput[]
-    update?: SessionUpdateWithWhereUniqueWithoutUserInput | SessionUpdateWithWhereUniqueWithoutUserInput[]
-    updateMany?: SessionUpdateManyWithWhereWithoutUserInput | SessionUpdateManyWithWhereWithoutUserInput[]
-    deleteMany?: SessionScalarWhereInput | SessionScalarWhereInput[]
+  export type UserSessionUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<UserSessionCreateWithoutUserInput, UserSessionUncheckedCreateWithoutUserInput> | UserSessionCreateWithoutUserInput[] | UserSessionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserSessionCreateOrConnectWithoutUserInput | UserSessionCreateOrConnectWithoutUserInput[]
+    upsert?: UserSessionUpsertWithWhereUniqueWithoutUserInput | UserSessionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: UserSessionCreateManyUserInputEnvelope
+    set?: UserSessionWhereUniqueInput | UserSessionWhereUniqueInput[]
+    disconnect?: UserSessionWhereUniqueInput | UserSessionWhereUniqueInput[]
+    delete?: UserSessionWhereUniqueInput | UserSessionWhereUniqueInput[]
+    connect?: UserSessionWhereUniqueInput | UserSessionWhereUniqueInput[]
+    update?: UserSessionUpdateWithWhereUniqueWithoutUserInput | UserSessionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: UserSessionUpdateManyWithWhereWithoutUserInput | UserSessionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: UserSessionScalarWhereInput | UserSessionScalarWhereInput[]
   }
 
   export type ReferralUncheckedUpdateManyWithoutReferringDoctorNestedInput = {
@@ -99036,12 +102096,76 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
+  export type UserSessionActivityCreateNestedManyWithoutSessionInput = {
+    create?: XOR<UserSessionActivityCreateWithoutSessionInput, UserSessionActivityUncheckedCreateWithoutSessionInput> | UserSessionActivityCreateWithoutSessionInput[] | UserSessionActivityUncheckedCreateWithoutSessionInput[]
+    connectOrCreate?: UserSessionActivityCreateOrConnectWithoutSessionInput | UserSessionActivityCreateOrConnectWithoutSessionInput[]
+    createMany?: UserSessionActivityCreateManySessionInputEnvelope
+    connect?: UserSessionActivityWhereUniqueInput | UserSessionActivityWhereUniqueInput[]
+  }
+
+  export type UserSessionActivityUncheckedCreateNestedManyWithoutSessionInput = {
+    create?: XOR<UserSessionActivityCreateWithoutSessionInput, UserSessionActivityUncheckedCreateWithoutSessionInput> | UserSessionActivityCreateWithoutSessionInput[] | UserSessionActivityUncheckedCreateWithoutSessionInput[]
+    connectOrCreate?: UserSessionActivityCreateOrConnectWithoutSessionInput | UserSessionActivityCreateOrConnectWithoutSessionInput[]
+    createMany?: UserSessionActivityCreateManySessionInputEnvelope
+    connect?: UserSessionActivityWhereUniqueInput | UserSessionActivityWhereUniqueInput[]
+  }
+
   export type UserUpdateOneRequiredWithoutSessionsNestedInput = {
     create?: XOR<UserCreateWithoutSessionsInput, UserUncheckedCreateWithoutSessionsInput>
     connectOrCreate?: UserCreateOrConnectWithoutSessionsInput
     upsert?: UserUpsertWithoutSessionsInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutSessionsInput, UserUpdateWithoutSessionsInput>, UserUncheckedUpdateWithoutSessionsInput>
+  }
+
+  export type UserSessionActivityUpdateManyWithoutSessionNestedInput = {
+    create?: XOR<UserSessionActivityCreateWithoutSessionInput, UserSessionActivityUncheckedCreateWithoutSessionInput> | UserSessionActivityCreateWithoutSessionInput[] | UserSessionActivityUncheckedCreateWithoutSessionInput[]
+    connectOrCreate?: UserSessionActivityCreateOrConnectWithoutSessionInput | UserSessionActivityCreateOrConnectWithoutSessionInput[]
+    upsert?: UserSessionActivityUpsertWithWhereUniqueWithoutSessionInput | UserSessionActivityUpsertWithWhereUniqueWithoutSessionInput[]
+    createMany?: UserSessionActivityCreateManySessionInputEnvelope
+    set?: UserSessionActivityWhereUniqueInput | UserSessionActivityWhereUniqueInput[]
+    disconnect?: UserSessionActivityWhereUniqueInput | UserSessionActivityWhereUniqueInput[]
+    delete?: UserSessionActivityWhereUniqueInput | UserSessionActivityWhereUniqueInput[]
+    connect?: UserSessionActivityWhereUniqueInput | UserSessionActivityWhereUniqueInput[]
+    update?: UserSessionActivityUpdateWithWhereUniqueWithoutSessionInput | UserSessionActivityUpdateWithWhereUniqueWithoutSessionInput[]
+    updateMany?: UserSessionActivityUpdateManyWithWhereWithoutSessionInput | UserSessionActivityUpdateManyWithWhereWithoutSessionInput[]
+    deleteMany?: UserSessionActivityScalarWhereInput | UserSessionActivityScalarWhereInput[]
+  }
+
+  export type UserSessionActivityUncheckedUpdateManyWithoutSessionNestedInput = {
+    create?: XOR<UserSessionActivityCreateWithoutSessionInput, UserSessionActivityUncheckedCreateWithoutSessionInput> | UserSessionActivityCreateWithoutSessionInput[] | UserSessionActivityUncheckedCreateWithoutSessionInput[]
+    connectOrCreate?: UserSessionActivityCreateOrConnectWithoutSessionInput | UserSessionActivityCreateOrConnectWithoutSessionInput[]
+    upsert?: UserSessionActivityUpsertWithWhereUniqueWithoutSessionInput | UserSessionActivityUpsertWithWhereUniqueWithoutSessionInput[]
+    createMany?: UserSessionActivityCreateManySessionInputEnvelope
+    set?: UserSessionActivityWhereUniqueInput | UserSessionActivityWhereUniqueInput[]
+    disconnect?: UserSessionActivityWhereUniqueInput | UserSessionActivityWhereUniqueInput[]
+    delete?: UserSessionActivityWhereUniqueInput | UserSessionActivityWhereUniqueInput[]
+    connect?: UserSessionActivityWhereUniqueInput | UserSessionActivityWhereUniqueInput[]
+    update?: UserSessionActivityUpdateWithWhereUniqueWithoutSessionInput | UserSessionActivityUpdateWithWhereUniqueWithoutSessionInput[]
+    updateMany?: UserSessionActivityUpdateManyWithWhereWithoutSessionInput | UserSessionActivityUpdateManyWithWhereWithoutSessionInput[]
+    deleteMany?: UserSessionActivityScalarWhereInput | UserSessionActivityScalarWhereInput[]
+  }
+
+  export type UserSessionCreateNestedOneWithoutActivitiesInput = {
+    create?: XOR<UserSessionCreateWithoutActivitiesInput, UserSessionUncheckedCreateWithoutActivitiesInput>
+    connectOrCreate?: UserSessionCreateOrConnectWithoutActivitiesInput
+    connect?: UserSessionWhereUniqueInput
+  }
+
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type UserSessionUpdateOneRequiredWithoutActivitiesNestedInput = {
+    create?: XOR<UserSessionCreateWithoutActivitiesInput, UserSessionUncheckedCreateWithoutActivitiesInput>
+    connectOrCreate?: UserSessionCreateOrConnectWithoutActivitiesInput
+    upsert?: UserSessionUpsertWithoutActivitiesInput
+    connect?: UserSessionWhereUniqueInput
+    update?: XOR<XOR<UserSessionUpdateToOneWithWhereWithoutActivitiesInput, UserSessionUpdateWithoutActivitiesInput>, UserSessionUncheckedUpdateWithoutActivitiesInput>
   }
 
   export type PatientCreateallergiesInput = {
@@ -100963,14 +104087,6 @@ export namespace Prisma {
     connect?: LabTestWhereUniqueInput | LabTestWhereUniqueInput[]
   }
 
-  export type NullableIntFieldUpdateOperationsInput = {
-    set?: number | null
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
-  }
-
   export type LabTestUpdateManyWithoutPackagesNestedInput = {
     create?: XOR<LabTestCreateWithoutPackagesInput, LabTestUncheckedCreateWithoutPackagesInput> | LabTestCreateWithoutPackagesInput[] | LabTestUncheckedCreateWithoutPackagesInput[]
     connectOrCreate?: LabTestCreateOrConnectWithoutPackagesInput | LabTestCreateOrConnectWithoutPackagesInput[]
@@ -102819,6 +105935,22 @@ export namespace Prisma {
     _max?: NestedBoolFilter<$PrismaModel>
   }
 
+  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
   export type NestedFloatNullableFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel> | null
     in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
@@ -102860,22 +105992,6 @@ export namespace Prisma {
     _sum?: NestedFloatFilter<$PrismaModel>
     _min?: NestedFloatFilter<$PrismaModel>
     _max?: NestedFloatFilter<$PrismaModel>
-  }
-
-  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedIntNullableFilter<$PrismaModel>
-    _max?: NestedIntNullableFilter<$PrismaModel>
   }
   export type NestedJsonFilter<$PrismaModel = never> = 
     | PatchUndefined<
@@ -103329,29 +106445,53 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type SessionCreateWithoutUserInput = {
+  export type UserSessionCreateWithoutUserInput = {
     id?: string
+    tenantId: string
+    portal: string
     sessionToken: string
-    expires: Date | string
+    refreshToken?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    deviceFingerprint?: string | null
+    isActive?: boolean
+    isRevoked?: boolean
+    revokedAt?: Date | string | null
+    revokedBy?: string | null
+    revokedReason?: string | null
     createdAt?: Date | string
-    updatedAt?: Date | string
+    lastActivityAt?: Date | string
+    expiresAt: Date | string
+    activities?: UserSessionActivityCreateNestedManyWithoutSessionInput
   }
 
-  export type SessionUncheckedCreateWithoutUserInput = {
+  export type UserSessionUncheckedCreateWithoutUserInput = {
     id?: string
+    tenantId: string
+    portal: string
     sessionToken: string
-    expires: Date | string
+    refreshToken?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    deviceFingerprint?: string | null
+    isActive?: boolean
+    isRevoked?: boolean
+    revokedAt?: Date | string | null
+    revokedBy?: string | null
+    revokedReason?: string | null
     createdAt?: Date | string
-    updatedAt?: Date | string
+    lastActivityAt?: Date | string
+    expiresAt: Date | string
+    activities?: UserSessionActivityUncheckedCreateNestedManyWithoutSessionInput
   }
 
-  export type SessionCreateOrConnectWithoutUserInput = {
-    where: SessionWhereUniqueInput
-    create: XOR<SessionCreateWithoutUserInput, SessionUncheckedCreateWithoutUserInput>
+  export type UserSessionCreateOrConnectWithoutUserInput = {
+    where: UserSessionWhereUniqueInput
+    create: XOR<UserSessionCreateWithoutUserInput, UserSessionUncheckedCreateWithoutUserInput>
   }
 
-  export type SessionCreateManyUserInputEnvelope = {
-    data: SessionCreateManyUserInput | SessionCreateManyUserInput[]
+  export type UserSessionCreateManyUserInputEnvelope = {
+    data: UserSessionCreateManyUserInput | UserSessionCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -104045,32 +107185,43 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"PrescriptionOrder"> | Date | string
   }
 
-  export type SessionUpsertWithWhereUniqueWithoutUserInput = {
-    where: SessionWhereUniqueInput
-    update: XOR<SessionUpdateWithoutUserInput, SessionUncheckedUpdateWithoutUserInput>
-    create: XOR<SessionCreateWithoutUserInput, SessionUncheckedCreateWithoutUserInput>
+  export type UserSessionUpsertWithWhereUniqueWithoutUserInput = {
+    where: UserSessionWhereUniqueInput
+    update: XOR<UserSessionUpdateWithoutUserInput, UserSessionUncheckedUpdateWithoutUserInput>
+    create: XOR<UserSessionCreateWithoutUserInput, UserSessionUncheckedCreateWithoutUserInput>
   }
 
-  export type SessionUpdateWithWhereUniqueWithoutUserInput = {
-    where: SessionWhereUniqueInput
-    data: XOR<SessionUpdateWithoutUserInput, SessionUncheckedUpdateWithoutUserInput>
+  export type UserSessionUpdateWithWhereUniqueWithoutUserInput = {
+    where: UserSessionWhereUniqueInput
+    data: XOR<UserSessionUpdateWithoutUserInput, UserSessionUncheckedUpdateWithoutUserInput>
   }
 
-  export type SessionUpdateManyWithWhereWithoutUserInput = {
-    where: SessionScalarWhereInput
-    data: XOR<SessionUpdateManyMutationInput, SessionUncheckedUpdateManyWithoutUserInput>
+  export type UserSessionUpdateManyWithWhereWithoutUserInput = {
+    where: UserSessionScalarWhereInput
+    data: XOR<UserSessionUpdateManyMutationInput, UserSessionUncheckedUpdateManyWithoutUserInput>
   }
 
-  export type SessionScalarWhereInput = {
-    AND?: SessionScalarWhereInput | SessionScalarWhereInput[]
-    OR?: SessionScalarWhereInput[]
-    NOT?: SessionScalarWhereInput | SessionScalarWhereInput[]
-    id?: StringFilter<"Session"> | string
-    userId?: StringFilter<"Session"> | string
-    sessionToken?: StringFilter<"Session"> | string
-    expires?: DateTimeFilter<"Session"> | Date | string
-    createdAt?: DateTimeFilter<"Session"> | Date | string
-    updatedAt?: DateTimeFilter<"Session"> | Date | string
+  export type UserSessionScalarWhereInput = {
+    AND?: UserSessionScalarWhereInput | UserSessionScalarWhereInput[]
+    OR?: UserSessionScalarWhereInput[]
+    NOT?: UserSessionScalarWhereInput | UserSessionScalarWhereInput[]
+    id?: StringFilter<"UserSession"> | string
+    tenantId?: StringFilter<"UserSession"> | string
+    userId?: StringFilter<"UserSession"> | string
+    portal?: StringFilter<"UserSession"> | string
+    sessionToken?: StringFilter<"UserSession"> | string
+    refreshToken?: StringNullableFilter<"UserSession"> | string | null
+    ipAddress?: StringNullableFilter<"UserSession"> | string | null
+    userAgent?: StringNullableFilter<"UserSession"> | string | null
+    deviceFingerprint?: StringNullableFilter<"UserSession"> | string | null
+    isActive?: BoolFilter<"UserSession"> | boolean
+    isRevoked?: BoolFilter<"UserSession"> | boolean
+    revokedAt?: DateTimeNullableFilter<"UserSession"> | Date | string | null
+    revokedBy?: StringNullableFilter<"UserSession"> | string | null
+    revokedReason?: StringNullableFilter<"UserSession"> | string | null
+    createdAt?: DateTimeFilter<"UserSession"> | Date | string
+    lastActivityAt?: DateTimeFilter<"UserSession"> | Date | string
+    expiresAt?: DateTimeFilter<"UserSession"> | Date | string
   }
 
   export type ReferralUpsertWithWhereUniqueWithoutReferringDoctorInput = {
@@ -104383,6 +107534,38 @@ export namespace Prisma {
     create: XOR<UserCreateWithoutSessionsInput, UserUncheckedCreateWithoutSessionsInput>
   }
 
+  export type UserSessionActivityCreateWithoutSessionInput = {
+    id?: string
+    action: string
+    endpoint?: string | null
+    method?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    statusCode?: number | null
+    timestamp?: Date | string
+  }
+
+  export type UserSessionActivityUncheckedCreateWithoutSessionInput = {
+    id?: string
+    action: string
+    endpoint?: string | null
+    method?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    statusCode?: number | null
+    timestamp?: Date | string
+  }
+
+  export type UserSessionActivityCreateOrConnectWithoutSessionInput = {
+    where: UserSessionActivityWhereUniqueInput
+    create: XOR<UserSessionActivityCreateWithoutSessionInput, UserSessionActivityUncheckedCreateWithoutSessionInput>
+  }
+
+  export type UserSessionActivityCreateManySessionInputEnvelope = {
+    data: UserSessionActivityCreateManySessionInput | UserSessionActivityCreateManySessionInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserUpsertWithoutSessionsInput = {
     update: XOR<UserUpdateWithoutSessionsInput, UserUncheckedUpdateWithoutSessionsInput>
     create: XOR<UserCreateWithoutSessionsInput, UserUncheckedCreateWithoutSessionsInput>
@@ -104450,6 +107633,133 @@ export namespace Prisma {
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
   }
 
+  export type UserSessionActivityUpsertWithWhereUniqueWithoutSessionInput = {
+    where: UserSessionActivityWhereUniqueInput
+    update: XOR<UserSessionActivityUpdateWithoutSessionInput, UserSessionActivityUncheckedUpdateWithoutSessionInput>
+    create: XOR<UserSessionActivityCreateWithoutSessionInput, UserSessionActivityUncheckedCreateWithoutSessionInput>
+  }
+
+  export type UserSessionActivityUpdateWithWhereUniqueWithoutSessionInput = {
+    where: UserSessionActivityWhereUniqueInput
+    data: XOR<UserSessionActivityUpdateWithoutSessionInput, UserSessionActivityUncheckedUpdateWithoutSessionInput>
+  }
+
+  export type UserSessionActivityUpdateManyWithWhereWithoutSessionInput = {
+    where: UserSessionActivityScalarWhereInput
+    data: XOR<UserSessionActivityUpdateManyMutationInput, UserSessionActivityUncheckedUpdateManyWithoutSessionInput>
+  }
+
+  export type UserSessionActivityScalarWhereInput = {
+    AND?: UserSessionActivityScalarWhereInput | UserSessionActivityScalarWhereInput[]
+    OR?: UserSessionActivityScalarWhereInput[]
+    NOT?: UserSessionActivityScalarWhereInput | UserSessionActivityScalarWhereInput[]
+    id?: StringFilter<"UserSessionActivity"> | string
+    sessionId?: StringFilter<"UserSessionActivity"> | string
+    action?: StringFilter<"UserSessionActivity"> | string
+    endpoint?: StringNullableFilter<"UserSessionActivity"> | string | null
+    method?: StringNullableFilter<"UserSessionActivity"> | string | null
+    ipAddress?: StringNullableFilter<"UserSessionActivity"> | string | null
+    userAgent?: StringNullableFilter<"UserSessionActivity"> | string | null
+    statusCode?: IntNullableFilter<"UserSessionActivity"> | number | null
+    timestamp?: DateTimeFilter<"UserSessionActivity"> | Date | string
+  }
+
+  export type UserSessionCreateWithoutActivitiesInput = {
+    id?: string
+    tenantId: string
+    portal: string
+    sessionToken: string
+    refreshToken?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    deviceFingerprint?: string | null
+    isActive?: boolean
+    isRevoked?: boolean
+    revokedAt?: Date | string | null
+    revokedBy?: string | null
+    revokedReason?: string | null
+    createdAt?: Date | string
+    lastActivityAt?: Date | string
+    expiresAt: Date | string
+    user: UserCreateNestedOneWithoutSessionsInput
+  }
+
+  export type UserSessionUncheckedCreateWithoutActivitiesInput = {
+    id?: string
+    tenantId: string
+    userId: string
+    portal: string
+    sessionToken: string
+    refreshToken?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    deviceFingerprint?: string | null
+    isActive?: boolean
+    isRevoked?: boolean
+    revokedAt?: Date | string | null
+    revokedBy?: string | null
+    revokedReason?: string | null
+    createdAt?: Date | string
+    lastActivityAt?: Date | string
+    expiresAt: Date | string
+  }
+
+  export type UserSessionCreateOrConnectWithoutActivitiesInput = {
+    where: UserSessionWhereUniqueInput
+    create: XOR<UserSessionCreateWithoutActivitiesInput, UserSessionUncheckedCreateWithoutActivitiesInput>
+  }
+
+  export type UserSessionUpsertWithoutActivitiesInput = {
+    update: XOR<UserSessionUpdateWithoutActivitiesInput, UserSessionUncheckedUpdateWithoutActivitiesInput>
+    create: XOR<UserSessionCreateWithoutActivitiesInput, UserSessionUncheckedCreateWithoutActivitiesInput>
+    where?: UserSessionWhereInput
+  }
+
+  export type UserSessionUpdateToOneWithWhereWithoutActivitiesInput = {
+    where?: UserSessionWhereInput
+    data: XOR<UserSessionUpdateWithoutActivitiesInput, UserSessionUncheckedUpdateWithoutActivitiesInput>
+  }
+
+  export type UserSessionUpdateWithoutActivitiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    portal?: StringFieldUpdateOperationsInput | string
+    sessionToken?: StringFieldUpdateOperationsInput | string
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isRevoked?: BoolFieldUpdateOperationsInput | boolean
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutSessionsNestedInput
+  }
+
+  export type UserSessionUncheckedUpdateWithoutActivitiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    portal?: StringFieldUpdateOperationsInput | string
+    sessionToken?: StringFieldUpdateOperationsInput | string
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isRevoked?: BoolFieldUpdateOperationsInput | boolean
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type UserCreateWithoutPatientInput = {
     id?: string
     tenantId: string
@@ -104469,7 +107779,7 @@ export namespace Prisma {
     labOrders?: LabOrderCreateNestedManyWithoutDoctorInput
     imagingOrders?: ImagingOrderCreateNestedManyWithoutDoctorInput
     prescriptionOrders?: PrescriptionOrderCreateNestedManyWithoutDoctorInput
-    sessions?: SessionCreateNestedManyWithoutUserInput
+    sessions?: UserSessionCreateNestedManyWithoutUserInput
     referrals?: ReferralCreateNestedManyWithoutReferringDoctorInput
     specialistReferrals?: ReferralCreateNestedManyWithoutSpecialistInput
     surgeries?: SurgeryCreateNestedManyWithoutSurgeonInput
@@ -104497,7 +107807,7 @@ export namespace Prisma {
     labOrders?: LabOrderUncheckedCreateNestedManyWithoutDoctorInput
     imagingOrders?: ImagingOrderUncheckedCreateNestedManyWithoutDoctorInput
     prescriptionOrders?: PrescriptionOrderUncheckedCreateNestedManyWithoutDoctorInput
-    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     referrals?: ReferralUncheckedCreateNestedManyWithoutReferringDoctorInput
     specialistReferrals?: ReferralUncheckedCreateNestedManyWithoutSpecialistInput
     surgeries?: SurgeryUncheckedCreateNestedManyWithoutSurgeonInput
@@ -105879,7 +109189,7 @@ export namespace Prisma {
     labOrders?: LabOrderUpdateManyWithoutDoctorNestedInput
     imagingOrders?: ImagingOrderUpdateManyWithoutDoctorNestedInput
     prescriptionOrders?: PrescriptionOrderUpdateManyWithoutDoctorNestedInput
-    sessions?: SessionUpdateManyWithoutUserNestedInput
+    sessions?: UserSessionUpdateManyWithoutUserNestedInput
     referrals?: ReferralUpdateManyWithoutReferringDoctorNestedInput
     specialistReferrals?: ReferralUpdateManyWithoutSpecialistNestedInput
     surgeries?: SurgeryUpdateManyWithoutSurgeonNestedInput
@@ -105907,7 +109217,7 @@ export namespace Prisma {
     labOrders?: LabOrderUncheckedUpdateManyWithoutDoctorNestedInput
     imagingOrders?: ImagingOrderUncheckedUpdateManyWithoutDoctorNestedInput
     prescriptionOrders?: PrescriptionOrderUncheckedUpdateManyWithoutDoctorNestedInput
-    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     referrals?: ReferralUncheckedUpdateManyWithoutReferringDoctorNestedInput
     specialistReferrals?: ReferralUncheckedUpdateManyWithoutSpecialistNestedInput
     surgeries?: SurgeryUncheckedUpdateManyWithoutSurgeonNestedInput
@@ -109580,7 +112890,7 @@ export namespace Prisma {
     labOrders?: LabOrderCreateNestedManyWithoutDoctorInput
     imagingOrders?: ImagingOrderCreateNestedManyWithoutDoctorInput
     prescriptionOrders?: PrescriptionOrderCreateNestedManyWithoutDoctorInput
-    sessions?: SessionCreateNestedManyWithoutUserInput
+    sessions?: UserSessionCreateNestedManyWithoutUserInput
     referrals?: ReferralCreateNestedManyWithoutReferringDoctorInput
     specialistReferrals?: ReferralCreateNestedManyWithoutSpecialistInput
     surgeries?: SurgeryCreateNestedManyWithoutSurgeonInput
@@ -109608,7 +112918,7 @@ export namespace Prisma {
     labOrders?: LabOrderUncheckedCreateNestedManyWithoutDoctorInput
     imagingOrders?: ImagingOrderUncheckedCreateNestedManyWithoutDoctorInput
     prescriptionOrders?: PrescriptionOrderUncheckedCreateNestedManyWithoutDoctorInput
-    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     referrals?: ReferralUncheckedCreateNestedManyWithoutReferringDoctorInput
     specialistReferrals?: ReferralUncheckedCreateNestedManyWithoutSpecialistInput
     surgeries?: SurgeryUncheckedCreateNestedManyWithoutSurgeonInput
@@ -109828,7 +113138,7 @@ export namespace Prisma {
     labOrders?: LabOrderUpdateManyWithoutDoctorNestedInput
     imagingOrders?: ImagingOrderUpdateManyWithoutDoctorNestedInput
     prescriptionOrders?: PrescriptionOrderUpdateManyWithoutDoctorNestedInput
-    sessions?: SessionUpdateManyWithoutUserNestedInput
+    sessions?: UserSessionUpdateManyWithoutUserNestedInput
     referrals?: ReferralUpdateManyWithoutReferringDoctorNestedInput
     specialistReferrals?: ReferralUpdateManyWithoutSpecialistNestedInput
     surgeries?: SurgeryUpdateManyWithoutSurgeonNestedInput
@@ -109856,7 +113166,7 @@ export namespace Prisma {
     labOrders?: LabOrderUncheckedUpdateManyWithoutDoctorNestedInput
     imagingOrders?: ImagingOrderUncheckedUpdateManyWithoutDoctorNestedInput
     prescriptionOrders?: PrescriptionOrderUncheckedUpdateManyWithoutDoctorNestedInput
-    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     referrals?: ReferralUncheckedUpdateManyWithoutReferringDoctorNestedInput
     specialistReferrals?: ReferralUncheckedUpdateManyWithoutSpecialistNestedInput
     surgeries?: SurgeryUncheckedUpdateManyWithoutSurgeonNestedInput
@@ -110164,7 +113474,7 @@ export namespace Prisma {
     labOrders?: LabOrderCreateNestedManyWithoutDoctorInput
     imagingOrders?: ImagingOrderCreateNestedManyWithoutDoctorInput
     prescriptionOrders?: PrescriptionOrderCreateNestedManyWithoutDoctorInput
-    sessions?: SessionCreateNestedManyWithoutUserInput
+    sessions?: UserSessionCreateNestedManyWithoutUserInput
     referrals?: ReferralCreateNestedManyWithoutReferringDoctorInput
     specialistReferrals?: ReferralCreateNestedManyWithoutSpecialistInput
     surgeries?: SurgeryCreateNestedManyWithoutSurgeonInput
@@ -110192,7 +113502,7 @@ export namespace Prisma {
     labOrders?: LabOrderUncheckedCreateNestedManyWithoutDoctorInput
     imagingOrders?: ImagingOrderUncheckedCreateNestedManyWithoutDoctorInput
     prescriptionOrders?: PrescriptionOrderUncheckedCreateNestedManyWithoutDoctorInput
-    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     referrals?: ReferralUncheckedCreateNestedManyWithoutReferringDoctorInput
     specialistReferrals?: ReferralUncheckedCreateNestedManyWithoutSpecialistInput
     surgeries?: SurgeryUncheckedCreateNestedManyWithoutSurgeonInput
@@ -110381,7 +113691,7 @@ export namespace Prisma {
     labOrders?: LabOrderUpdateManyWithoutDoctorNestedInput
     imagingOrders?: ImagingOrderUpdateManyWithoutDoctorNestedInput
     prescriptionOrders?: PrescriptionOrderUpdateManyWithoutDoctorNestedInput
-    sessions?: SessionUpdateManyWithoutUserNestedInput
+    sessions?: UserSessionUpdateManyWithoutUserNestedInput
     referrals?: ReferralUpdateManyWithoutReferringDoctorNestedInput
     specialistReferrals?: ReferralUpdateManyWithoutSpecialistNestedInput
     surgeries?: SurgeryUpdateManyWithoutSurgeonNestedInput
@@ -110409,7 +113719,7 @@ export namespace Prisma {
     labOrders?: LabOrderUncheckedUpdateManyWithoutDoctorNestedInput
     imagingOrders?: ImagingOrderUncheckedUpdateManyWithoutDoctorNestedInput
     prescriptionOrders?: PrescriptionOrderUncheckedUpdateManyWithoutDoctorNestedInput
-    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     referrals?: ReferralUncheckedUpdateManyWithoutReferringDoctorNestedInput
     specialistReferrals?: ReferralUncheckedUpdateManyWithoutSpecialistNestedInput
     surgeries?: SurgeryUncheckedUpdateManyWithoutSurgeonNestedInput
@@ -110576,7 +113886,7 @@ export namespace Prisma {
     labOrders?: LabOrderCreateNestedManyWithoutDoctorInput
     imagingOrders?: ImagingOrderCreateNestedManyWithoutDoctorInput
     prescriptionOrders?: PrescriptionOrderCreateNestedManyWithoutDoctorInput
-    sessions?: SessionCreateNestedManyWithoutUserInput
+    sessions?: UserSessionCreateNestedManyWithoutUserInput
     referrals?: ReferralCreateNestedManyWithoutReferringDoctorInput
     specialistReferrals?: ReferralCreateNestedManyWithoutSpecialistInput
     surgeries?: SurgeryCreateNestedManyWithoutSurgeonInput
@@ -110604,7 +113914,7 @@ export namespace Prisma {
     labOrders?: LabOrderUncheckedCreateNestedManyWithoutDoctorInput
     imagingOrders?: ImagingOrderUncheckedCreateNestedManyWithoutDoctorInput
     prescriptionOrders?: PrescriptionOrderUncheckedCreateNestedManyWithoutDoctorInput
-    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     referrals?: ReferralUncheckedCreateNestedManyWithoutReferringDoctorInput
     specialistReferrals?: ReferralUncheckedCreateNestedManyWithoutSpecialistInput
     surgeries?: SurgeryUncheckedCreateNestedManyWithoutSurgeonInput
@@ -110793,7 +114103,7 @@ export namespace Prisma {
     labOrders?: LabOrderUpdateManyWithoutDoctorNestedInput
     imagingOrders?: ImagingOrderUpdateManyWithoutDoctorNestedInput
     prescriptionOrders?: PrescriptionOrderUpdateManyWithoutDoctorNestedInput
-    sessions?: SessionUpdateManyWithoutUserNestedInput
+    sessions?: UserSessionUpdateManyWithoutUserNestedInput
     referrals?: ReferralUpdateManyWithoutReferringDoctorNestedInput
     specialistReferrals?: ReferralUpdateManyWithoutSpecialistNestedInput
     surgeries?: SurgeryUpdateManyWithoutSurgeonNestedInput
@@ -110821,7 +114131,7 @@ export namespace Prisma {
     labOrders?: LabOrderUncheckedUpdateManyWithoutDoctorNestedInput
     imagingOrders?: ImagingOrderUncheckedUpdateManyWithoutDoctorNestedInput
     prescriptionOrders?: PrescriptionOrderUncheckedUpdateManyWithoutDoctorNestedInput
-    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     referrals?: ReferralUncheckedUpdateManyWithoutReferringDoctorNestedInput
     specialistReferrals?: ReferralUncheckedUpdateManyWithoutSpecialistNestedInput
     surgeries?: SurgeryUncheckedUpdateManyWithoutSurgeonNestedInput
@@ -111334,7 +114644,7 @@ export namespace Prisma {
     treatmentPlans?: TreatmentPlanCreateNestedManyWithoutDoctorInput
     imagingOrders?: ImagingOrderCreateNestedManyWithoutDoctorInput
     prescriptionOrders?: PrescriptionOrderCreateNestedManyWithoutDoctorInput
-    sessions?: SessionCreateNestedManyWithoutUserInput
+    sessions?: UserSessionCreateNestedManyWithoutUserInput
     referrals?: ReferralCreateNestedManyWithoutReferringDoctorInput
     specialistReferrals?: ReferralCreateNestedManyWithoutSpecialistInput
     surgeries?: SurgeryCreateNestedManyWithoutSurgeonInput
@@ -111362,7 +114672,7 @@ export namespace Prisma {
     treatmentPlans?: TreatmentPlanUncheckedCreateNestedManyWithoutDoctorInput
     imagingOrders?: ImagingOrderUncheckedCreateNestedManyWithoutDoctorInput
     prescriptionOrders?: PrescriptionOrderUncheckedCreateNestedManyWithoutDoctorInput
-    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     referrals?: ReferralUncheckedCreateNestedManyWithoutReferringDoctorInput
     specialistReferrals?: ReferralUncheckedCreateNestedManyWithoutSpecialistInput
     surgeries?: SurgeryUncheckedCreateNestedManyWithoutSurgeonInput
@@ -111641,7 +114951,7 @@ export namespace Prisma {
     treatmentPlans?: TreatmentPlanUpdateManyWithoutDoctorNestedInput
     imagingOrders?: ImagingOrderUpdateManyWithoutDoctorNestedInput
     prescriptionOrders?: PrescriptionOrderUpdateManyWithoutDoctorNestedInput
-    sessions?: SessionUpdateManyWithoutUserNestedInput
+    sessions?: UserSessionUpdateManyWithoutUserNestedInput
     referrals?: ReferralUpdateManyWithoutReferringDoctorNestedInput
     specialistReferrals?: ReferralUpdateManyWithoutSpecialistNestedInput
     surgeries?: SurgeryUpdateManyWithoutSurgeonNestedInput
@@ -111669,7 +114979,7 @@ export namespace Prisma {
     treatmentPlans?: TreatmentPlanUncheckedUpdateManyWithoutDoctorNestedInput
     imagingOrders?: ImagingOrderUncheckedUpdateManyWithoutDoctorNestedInput
     prescriptionOrders?: PrescriptionOrderUncheckedUpdateManyWithoutDoctorNestedInput
-    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     referrals?: ReferralUncheckedUpdateManyWithoutReferringDoctorNestedInput
     specialistReferrals?: ReferralUncheckedUpdateManyWithoutSpecialistNestedInput
     surgeries?: SurgeryUncheckedUpdateManyWithoutSurgeonNestedInput
@@ -112532,7 +115842,7 @@ export namespace Prisma {
     treatmentPlans?: TreatmentPlanCreateNestedManyWithoutDoctorInput
     labOrders?: LabOrderCreateNestedManyWithoutDoctorInput
     prescriptionOrders?: PrescriptionOrderCreateNestedManyWithoutDoctorInput
-    sessions?: SessionCreateNestedManyWithoutUserInput
+    sessions?: UserSessionCreateNestedManyWithoutUserInput
     referrals?: ReferralCreateNestedManyWithoutReferringDoctorInput
     specialistReferrals?: ReferralCreateNestedManyWithoutSpecialistInput
     surgeries?: SurgeryCreateNestedManyWithoutSurgeonInput
@@ -112560,7 +115870,7 @@ export namespace Prisma {
     treatmentPlans?: TreatmentPlanUncheckedCreateNestedManyWithoutDoctorInput
     labOrders?: LabOrderUncheckedCreateNestedManyWithoutDoctorInput
     prescriptionOrders?: PrescriptionOrderUncheckedCreateNestedManyWithoutDoctorInput
-    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     referrals?: ReferralUncheckedCreateNestedManyWithoutReferringDoctorInput
     specialistReferrals?: ReferralUncheckedCreateNestedManyWithoutSpecialistInput
     surgeries?: SurgeryUncheckedCreateNestedManyWithoutSurgeonInput
@@ -112749,7 +116059,7 @@ export namespace Prisma {
     treatmentPlans?: TreatmentPlanUpdateManyWithoutDoctorNestedInput
     labOrders?: LabOrderUpdateManyWithoutDoctorNestedInput
     prescriptionOrders?: PrescriptionOrderUpdateManyWithoutDoctorNestedInput
-    sessions?: SessionUpdateManyWithoutUserNestedInput
+    sessions?: UserSessionUpdateManyWithoutUserNestedInput
     referrals?: ReferralUpdateManyWithoutReferringDoctorNestedInput
     specialistReferrals?: ReferralUpdateManyWithoutSpecialistNestedInput
     surgeries?: SurgeryUpdateManyWithoutSurgeonNestedInput
@@ -112777,7 +116087,7 @@ export namespace Prisma {
     treatmentPlans?: TreatmentPlanUncheckedUpdateManyWithoutDoctorNestedInput
     labOrders?: LabOrderUncheckedUpdateManyWithoutDoctorNestedInput
     prescriptionOrders?: PrescriptionOrderUncheckedUpdateManyWithoutDoctorNestedInput
-    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     referrals?: ReferralUncheckedUpdateManyWithoutReferringDoctorNestedInput
     specialistReferrals?: ReferralUncheckedUpdateManyWithoutSpecialistNestedInput
     surgeries?: SurgeryUncheckedUpdateManyWithoutSurgeonNestedInput
@@ -113359,7 +116669,7 @@ export namespace Prisma {
     treatmentPlans?: TreatmentPlanCreateNestedManyWithoutDoctorInput
     labOrders?: LabOrderCreateNestedManyWithoutDoctorInput
     imagingOrders?: ImagingOrderCreateNestedManyWithoutDoctorInput
-    sessions?: SessionCreateNestedManyWithoutUserInput
+    sessions?: UserSessionCreateNestedManyWithoutUserInput
     referrals?: ReferralCreateNestedManyWithoutReferringDoctorInput
     specialistReferrals?: ReferralCreateNestedManyWithoutSpecialistInput
     surgeries?: SurgeryCreateNestedManyWithoutSurgeonInput
@@ -113387,7 +116697,7 @@ export namespace Prisma {
     treatmentPlans?: TreatmentPlanUncheckedCreateNestedManyWithoutDoctorInput
     labOrders?: LabOrderUncheckedCreateNestedManyWithoutDoctorInput
     imagingOrders?: ImagingOrderUncheckedCreateNestedManyWithoutDoctorInput
-    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     referrals?: ReferralUncheckedCreateNestedManyWithoutReferringDoctorInput
     specialistReferrals?: ReferralUncheckedCreateNestedManyWithoutSpecialistInput
     surgeries?: SurgeryUncheckedCreateNestedManyWithoutSurgeonInput
@@ -113617,7 +116927,7 @@ export namespace Prisma {
     treatmentPlans?: TreatmentPlanUpdateManyWithoutDoctorNestedInput
     labOrders?: LabOrderUpdateManyWithoutDoctorNestedInput
     imagingOrders?: ImagingOrderUpdateManyWithoutDoctorNestedInput
-    sessions?: SessionUpdateManyWithoutUserNestedInput
+    sessions?: UserSessionUpdateManyWithoutUserNestedInput
     referrals?: ReferralUpdateManyWithoutReferringDoctorNestedInput
     specialistReferrals?: ReferralUpdateManyWithoutSpecialistNestedInput
     surgeries?: SurgeryUpdateManyWithoutSurgeonNestedInput
@@ -113645,7 +116955,7 @@ export namespace Prisma {
     treatmentPlans?: TreatmentPlanUncheckedUpdateManyWithoutDoctorNestedInput
     labOrders?: LabOrderUncheckedUpdateManyWithoutDoctorNestedInput
     imagingOrders?: ImagingOrderUncheckedUpdateManyWithoutDoctorNestedInput
-    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     referrals?: ReferralUncheckedUpdateManyWithoutReferringDoctorNestedInput
     specialistReferrals?: ReferralUncheckedUpdateManyWithoutSpecialistNestedInput
     surgeries?: SurgeryUncheckedUpdateManyWithoutSurgeonNestedInput
@@ -114794,7 +118104,7 @@ export namespace Prisma {
     labOrders?: LabOrderCreateNestedManyWithoutDoctorInput
     imagingOrders?: ImagingOrderCreateNestedManyWithoutDoctorInput
     prescriptionOrders?: PrescriptionOrderCreateNestedManyWithoutDoctorInput
-    sessions?: SessionCreateNestedManyWithoutUserInput
+    sessions?: UserSessionCreateNestedManyWithoutUserInput
     referrals?: ReferralCreateNestedManyWithoutReferringDoctorInput
     specialistReferrals?: ReferralCreateNestedManyWithoutSpecialistInput
     surgeries?: SurgeryCreateNestedManyWithoutSurgeonInput
@@ -114822,7 +118132,7 @@ export namespace Prisma {
     labOrders?: LabOrderUncheckedCreateNestedManyWithoutDoctorInput
     imagingOrders?: ImagingOrderUncheckedCreateNestedManyWithoutDoctorInput
     prescriptionOrders?: PrescriptionOrderUncheckedCreateNestedManyWithoutDoctorInput
-    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     referrals?: ReferralUncheckedCreateNestedManyWithoutReferringDoctorInput
     specialistReferrals?: ReferralUncheckedCreateNestedManyWithoutSpecialistInput
     surgeries?: SurgeryUncheckedCreateNestedManyWithoutSurgeonInput
@@ -115043,7 +118353,7 @@ export namespace Prisma {
     labOrders?: LabOrderUpdateManyWithoutDoctorNestedInput
     imagingOrders?: ImagingOrderUpdateManyWithoutDoctorNestedInput
     prescriptionOrders?: PrescriptionOrderUpdateManyWithoutDoctorNestedInput
-    sessions?: SessionUpdateManyWithoutUserNestedInput
+    sessions?: UserSessionUpdateManyWithoutUserNestedInput
     referrals?: ReferralUpdateManyWithoutReferringDoctorNestedInput
     specialistReferrals?: ReferralUpdateManyWithoutSpecialistNestedInput
     surgeries?: SurgeryUpdateManyWithoutSurgeonNestedInput
@@ -115071,7 +118381,7 @@ export namespace Prisma {
     labOrders?: LabOrderUncheckedUpdateManyWithoutDoctorNestedInput
     imagingOrders?: ImagingOrderUncheckedUpdateManyWithoutDoctorNestedInput
     prescriptionOrders?: PrescriptionOrderUncheckedUpdateManyWithoutDoctorNestedInput
-    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     referrals?: ReferralUncheckedUpdateManyWithoutReferringDoctorNestedInput
     specialistReferrals?: ReferralUncheckedUpdateManyWithoutSpecialistNestedInput
     surgeries?: SurgeryUncheckedUpdateManyWithoutSurgeonNestedInput
@@ -116293,7 +119603,7 @@ export namespace Prisma {
     labOrders?: LabOrderCreateNestedManyWithoutDoctorInput
     imagingOrders?: ImagingOrderCreateNestedManyWithoutDoctorInput
     prescriptionOrders?: PrescriptionOrderCreateNestedManyWithoutDoctorInput
-    sessions?: SessionCreateNestedManyWithoutUserInput
+    sessions?: UserSessionCreateNestedManyWithoutUserInput
     specialistReferrals?: ReferralCreateNestedManyWithoutSpecialistInput
     surgeries?: SurgeryCreateNestedManyWithoutSurgeonInput
     surgeryTeamMembers?: SurgeryTeamMemberCreateNestedManyWithoutUserInput
@@ -116321,7 +119631,7 @@ export namespace Prisma {
     labOrders?: LabOrderUncheckedCreateNestedManyWithoutDoctorInput
     imagingOrders?: ImagingOrderUncheckedCreateNestedManyWithoutDoctorInput
     prescriptionOrders?: PrescriptionOrderUncheckedCreateNestedManyWithoutDoctorInput
-    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     specialistReferrals?: ReferralUncheckedCreateNestedManyWithoutSpecialistInput
     surgeries?: SurgeryUncheckedCreateNestedManyWithoutSurgeonInput
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedCreateNestedManyWithoutUserInput
@@ -116387,7 +119697,7 @@ export namespace Prisma {
     labOrders?: LabOrderCreateNestedManyWithoutDoctorInput
     imagingOrders?: ImagingOrderCreateNestedManyWithoutDoctorInput
     prescriptionOrders?: PrescriptionOrderCreateNestedManyWithoutDoctorInput
-    sessions?: SessionCreateNestedManyWithoutUserInput
+    sessions?: UserSessionCreateNestedManyWithoutUserInput
     referrals?: ReferralCreateNestedManyWithoutReferringDoctorInput
     surgeries?: SurgeryCreateNestedManyWithoutSurgeonInput
     surgeryTeamMembers?: SurgeryTeamMemberCreateNestedManyWithoutUserInput
@@ -116415,7 +119725,7 @@ export namespace Prisma {
     labOrders?: LabOrderUncheckedCreateNestedManyWithoutDoctorInput
     imagingOrders?: ImagingOrderUncheckedCreateNestedManyWithoutDoctorInput
     prescriptionOrders?: PrescriptionOrderUncheckedCreateNestedManyWithoutDoctorInput
-    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     referrals?: ReferralUncheckedCreateNestedManyWithoutReferringDoctorInput
     surgeries?: SurgeryUncheckedCreateNestedManyWithoutSurgeonInput
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedCreateNestedManyWithoutUserInput
@@ -116604,7 +119914,7 @@ export namespace Prisma {
     labOrders?: LabOrderUpdateManyWithoutDoctorNestedInput
     imagingOrders?: ImagingOrderUpdateManyWithoutDoctorNestedInput
     prescriptionOrders?: PrescriptionOrderUpdateManyWithoutDoctorNestedInput
-    sessions?: SessionUpdateManyWithoutUserNestedInput
+    sessions?: UserSessionUpdateManyWithoutUserNestedInput
     specialistReferrals?: ReferralUpdateManyWithoutSpecialistNestedInput
     surgeries?: SurgeryUpdateManyWithoutSurgeonNestedInput
     surgeryTeamMembers?: SurgeryTeamMemberUpdateManyWithoutUserNestedInput
@@ -116632,7 +119942,7 @@ export namespace Prisma {
     labOrders?: LabOrderUncheckedUpdateManyWithoutDoctorNestedInput
     imagingOrders?: ImagingOrderUncheckedUpdateManyWithoutDoctorNestedInput
     prescriptionOrders?: PrescriptionOrderUncheckedUpdateManyWithoutDoctorNestedInput
-    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     specialistReferrals?: ReferralUncheckedUpdateManyWithoutSpecialistNestedInput
     surgeries?: SurgeryUncheckedUpdateManyWithoutSurgeonNestedInput
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -116710,7 +120020,7 @@ export namespace Prisma {
     labOrders?: LabOrderUpdateManyWithoutDoctorNestedInput
     imagingOrders?: ImagingOrderUpdateManyWithoutDoctorNestedInput
     prescriptionOrders?: PrescriptionOrderUpdateManyWithoutDoctorNestedInput
-    sessions?: SessionUpdateManyWithoutUserNestedInput
+    sessions?: UserSessionUpdateManyWithoutUserNestedInput
     referrals?: ReferralUpdateManyWithoutReferringDoctorNestedInput
     surgeries?: SurgeryUpdateManyWithoutSurgeonNestedInput
     surgeryTeamMembers?: SurgeryTeamMemberUpdateManyWithoutUserNestedInput
@@ -116738,7 +120048,7 @@ export namespace Prisma {
     labOrders?: LabOrderUncheckedUpdateManyWithoutDoctorNestedInput
     imagingOrders?: ImagingOrderUncheckedUpdateManyWithoutDoctorNestedInput
     prescriptionOrders?: PrescriptionOrderUncheckedUpdateManyWithoutDoctorNestedInput
-    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     referrals?: ReferralUncheckedUpdateManyWithoutReferringDoctorNestedInput
     surgeries?: SurgeryUncheckedUpdateManyWithoutSurgeonNestedInput
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -117902,7 +121212,7 @@ export namespace Prisma {
     labOrders?: LabOrderCreateNestedManyWithoutDoctorInput
     imagingOrders?: ImagingOrderCreateNestedManyWithoutDoctorInput
     prescriptionOrders?: PrescriptionOrderCreateNestedManyWithoutDoctorInput
-    sessions?: SessionCreateNestedManyWithoutUserInput
+    sessions?: UserSessionCreateNestedManyWithoutUserInput
     referrals?: ReferralCreateNestedManyWithoutReferringDoctorInput
     specialistReferrals?: ReferralCreateNestedManyWithoutSpecialistInput
     surgeryTeamMembers?: SurgeryTeamMemberCreateNestedManyWithoutUserInput
@@ -117930,7 +121240,7 @@ export namespace Prisma {
     labOrders?: LabOrderUncheckedCreateNestedManyWithoutDoctorInput
     imagingOrders?: ImagingOrderUncheckedCreateNestedManyWithoutDoctorInput
     prescriptionOrders?: PrescriptionOrderUncheckedCreateNestedManyWithoutDoctorInput
-    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     referrals?: ReferralUncheckedCreateNestedManyWithoutReferringDoctorInput
     specialistReferrals?: ReferralUncheckedCreateNestedManyWithoutSpecialistInput
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedCreateNestedManyWithoutUserInput
@@ -118174,7 +121484,7 @@ export namespace Prisma {
     labOrders?: LabOrderUpdateManyWithoutDoctorNestedInput
     imagingOrders?: ImagingOrderUpdateManyWithoutDoctorNestedInput
     prescriptionOrders?: PrescriptionOrderUpdateManyWithoutDoctorNestedInput
-    sessions?: SessionUpdateManyWithoutUserNestedInput
+    sessions?: UserSessionUpdateManyWithoutUserNestedInput
     referrals?: ReferralUpdateManyWithoutReferringDoctorNestedInput
     specialistReferrals?: ReferralUpdateManyWithoutSpecialistNestedInput
     surgeryTeamMembers?: SurgeryTeamMemberUpdateManyWithoutUserNestedInput
@@ -118202,7 +121512,7 @@ export namespace Prisma {
     labOrders?: LabOrderUncheckedUpdateManyWithoutDoctorNestedInput
     imagingOrders?: ImagingOrderUncheckedUpdateManyWithoutDoctorNestedInput
     prescriptionOrders?: PrescriptionOrderUncheckedUpdateManyWithoutDoctorNestedInput
-    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     referrals?: ReferralUncheckedUpdateManyWithoutReferringDoctorNestedInput
     specialistReferrals?: ReferralUncheckedUpdateManyWithoutSpecialistNestedInput
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedUpdateManyWithoutUserNestedInput
@@ -118406,7 +121716,7 @@ export namespace Prisma {
     labOrders?: LabOrderCreateNestedManyWithoutDoctorInput
     imagingOrders?: ImagingOrderCreateNestedManyWithoutDoctorInput
     prescriptionOrders?: PrescriptionOrderCreateNestedManyWithoutDoctorInput
-    sessions?: SessionCreateNestedManyWithoutUserInput
+    sessions?: UserSessionCreateNestedManyWithoutUserInput
     referrals?: ReferralCreateNestedManyWithoutReferringDoctorInput
     specialistReferrals?: ReferralCreateNestedManyWithoutSpecialistInput
     surgeries?: SurgeryCreateNestedManyWithoutSurgeonInput
@@ -118434,7 +121744,7 @@ export namespace Prisma {
     labOrders?: LabOrderUncheckedCreateNestedManyWithoutDoctorInput
     imagingOrders?: ImagingOrderUncheckedCreateNestedManyWithoutDoctorInput
     prescriptionOrders?: PrescriptionOrderUncheckedCreateNestedManyWithoutDoctorInput
-    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     referrals?: ReferralUncheckedCreateNestedManyWithoutReferringDoctorInput
     specialistReferrals?: ReferralUncheckedCreateNestedManyWithoutSpecialistInput
     surgeries?: SurgeryUncheckedCreateNestedManyWithoutSurgeonInput
@@ -118535,7 +121845,7 @@ export namespace Prisma {
     labOrders?: LabOrderUpdateManyWithoutDoctorNestedInput
     imagingOrders?: ImagingOrderUpdateManyWithoutDoctorNestedInput
     prescriptionOrders?: PrescriptionOrderUpdateManyWithoutDoctorNestedInput
-    sessions?: SessionUpdateManyWithoutUserNestedInput
+    sessions?: UserSessionUpdateManyWithoutUserNestedInput
     referrals?: ReferralUpdateManyWithoutReferringDoctorNestedInput
     specialistReferrals?: ReferralUpdateManyWithoutSpecialistNestedInput
     surgeries?: SurgeryUpdateManyWithoutSurgeonNestedInput
@@ -118563,7 +121873,7 @@ export namespace Prisma {
     labOrders?: LabOrderUncheckedUpdateManyWithoutDoctorNestedInput
     imagingOrders?: ImagingOrderUncheckedUpdateManyWithoutDoctorNestedInput
     prescriptionOrders?: PrescriptionOrderUncheckedUpdateManyWithoutDoctorNestedInput
-    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     referrals?: ReferralUncheckedUpdateManyWithoutReferringDoctorNestedInput
     specialistReferrals?: ReferralUncheckedUpdateManyWithoutSpecialistNestedInput
     surgeries?: SurgeryUncheckedUpdateManyWithoutSurgeonNestedInput
@@ -121286,7 +124596,7 @@ export namespace Prisma {
     labOrders?: LabOrderCreateNestedManyWithoutDoctorInput
     imagingOrders?: ImagingOrderCreateNestedManyWithoutDoctorInput
     prescriptionOrders?: PrescriptionOrderCreateNestedManyWithoutDoctorInput
-    sessions?: SessionCreateNestedManyWithoutUserInput
+    sessions?: UserSessionCreateNestedManyWithoutUserInput
     referrals?: ReferralCreateNestedManyWithoutReferringDoctorInput
     specialistReferrals?: ReferralCreateNestedManyWithoutSpecialistInput
     surgeries?: SurgeryCreateNestedManyWithoutSurgeonInput
@@ -121314,7 +124624,7 @@ export namespace Prisma {
     labOrders?: LabOrderUncheckedCreateNestedManyWithoutDoctorInput
     imagingOrders?: ImagingOrderUncheckedCreateNestedManyWithoutDoctorInput
     prescriptionOrders?: PrescriptionOrderUncheckedCreateNestedManyWithoutDoctorInput
-    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     referrals?: ReferralUncheckedCreateNestedManyWithoutReferringDoctorInput
     specialistReferrals?: ReferralUncheckedCreateNestedManyWithoutSpecialistInput
     surgeries?: SurgeryUncheckedCreateNestedManyWithoutSurgeonInput
@@ -121503,7 +124813,7 @@ export namespace Prisma {
     labOrders?: LabOrderUpdateManyWithoutDoctorNestedInput
     imagingOrders?: ImagingOrderUpdateManyWithoutDoctorNestedInput
     prescriptionOrders?: PrescriptionOrderUpdateManyWithoutDoctorNestedInput
-    sessions?: SessionUpdateManyWithoutUserNestedInput
+    sessions?: UserSessionUpdateManyWithoutUserNestedInput
     referrals?: ReferralUpdateManyWithoutReferringDoctorNestedInput
     specialistReferrals?: ReferralUpdateManyWithoutSpecialistNestedInput
     surgeries?: SurgeryUpdateManyWithoutSurgeonNestedInput
@@ -121531,7 +124841,7 @@ export namespace Prisma {
     labOrders?: LabOrderUncheckedUpdateManyWithoutDoctorNestedInput
     imagingOrders?: ImagingOrderUncheckedUpdateManyWithoutDoctorNestedInput
     prescriptionOrders?: PrescriptionOrderUncheckedUpdateManyWithoutDoctorNestedInput
-    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     referrals?: ReferralUncheckedUpdateManyWithoutReferringDoctorNestedInput
     specialistReferrals?: ReferralUncheckedUpdateManyWithoutSpecialistNestedInput
     surgeries?: SurgeryUncheckedUpdateManyWithoutSurgeonNestedInput
@@ -121651,12 +124961,23 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
-  export type SessionCreateManyUserInput = {
+  export type UserSessionCreateManyUserInput = {
     id?: string
+    tenantId: string
+    portal: string
     sessionToken: string
-    expires: Date | string
+    refreshToken?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    deviceFingerprint?: string | null
+    isActive?: boolean
+    isRevoked?: boolean
+    revokedAt?: Date | string | null
+    revokedBy?: string | null
+    revokedReason?: string | null
     createdAt?: Date | string
-    updatedAt?: Date | string
+    lastActivityAt?: Date | string
+    expiresAt: Date | string
   }
 
   export type ReferralCreateManyReferringDoctorInput = {
@@ -122093,28 +125414,63 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type SessionUpdateWithoutUserInput = {
+  export type UserSessionUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    portal?: StringFieldUpdateOperationsInput | string
     sessionToken?: StringFieldUpdateOperationsInput | string
-    expires?: DateTimeFieldUpdateOperationsInput | Date | string
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isRevoked?: BoolFieldUpdateOperationsInput | boolean
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    activities?: UserSessionActivityUpdateManyWithoutSessionNestedInput
   }
 
-  export type SessionUncheckedUpdateWithoutUserInput = {
+  export type UserSessionUncheckedUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    portal?: StringFieldUpdateOperationsInput | string
     sessionToken?: StringFieldUpdateOperationsInput | string
-    expires?: DateTimeFieldUpdateOperationsInput | Date | string
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isRevoked?: BoolFieldUpdateOperationsInput | boolean
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    activities?: UserSessionActivityUncheckedUpdateManyWithoutSessionNestedInput
   }
 
-  export type SessionUncheckedUpdateManyWithoutUserInput = {
+  export type UserSessionUncheckedUpdateManyWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    portal?: StringFieldUpdateOperationsInput | string
     sessionToken?: StringFieldUpdateOperationsInput | string
-    expires?: DateTimeFieldUpdateOperationsInput | Date | string
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isRevoked?: BoolFieldUpdateOperationsInput | boolean
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ReferralUpdateWithoutReferringDoctorInput = {
@@ -122393,6 +125749,50 @@ export namespace Prisma {
     modificationDetails?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     decisionMadeAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type UserSessionActivityCreateManySessionInput = {
+    id?: string
+    action: string
+    endpoint?: string | null
+    method?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    statusCode?: number | null
+    timestamp?: Date | string
+  }
+
+  export type UserSessionActivityUpdateWithoutSessionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    endpoint?: NullableStringFieldUpdateOperationsInput | string | null
+    method?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    statusCode?: NullableIntFieldUpdateOperationsInput | number | null
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserSessionActivityUncheckedUpdateWithoutSessionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    endpoint?: NullableStringFieldUpdateOperationsInput | string | null
+    method?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    statusCode?: NullableIntFieldUpdateOperationsInput | number | null
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserSessionActivityUncheckedUpdateManyWithoutSessionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    endpoint?: NullableStringFieldUpdateOperationsInput | string | null
+    method?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    statusCode?: NullableIntFieldUpdateOperationsInput | number | null
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ConditionCreateManyPatientInput = {
@@ -125714,6 +129114,10 @@ export namespace Prisma {
      */
     export type UserCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = UserCountOutputTypeDefaultArgs<ExtArgs>
     /**
+     * @deprecated Use UserSessionCountOutputTypeDefaultArgs instead
+     */
+    export type UserSessionCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = UserSessionCountOutputTypeDefaultArgs<ExtArgs>
+    /**
      * @deprecated Use PatientCountOutputTypeDefaultArgs instead
      */
     export type PatientCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PatientCountOutputTypeDefaultArgs<ExtArgs>
@@ -125798,9 +129202,17 @@ export namespace Prisma {
      */
     export type UserArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = UserDefaultArgs<ExtArgs>
     /**
-     * @deprecated Use SessionDefaultArgs instead
+     * @deprecated Use UserSessionDefaultArgs instead
      */
-    export type SessionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = SessionDefaultArgs<ExtArgs>
+    export type UserSessionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = UserSessionDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use UserSessionActivityDefaultArgs instead
+     */
+    export type UserSessionActivityArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = UserSessionActivityDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use SecurityEventDefaultArgs instead
+     */
+    export type SecurityEventArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = SecurityEventDefaultArgs<ExtArgs>
     /**
      * @deprecated Use PatientDefaultArgs instead
      */

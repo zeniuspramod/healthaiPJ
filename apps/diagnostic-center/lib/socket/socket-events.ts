@@ -150,6 +150,34 @@ export class SocketEvents {
         console.log(`📤 [Socket] results:entered → tenant:${tenantId} (${labOrderId})`)
     }
 
+    /**
+     * Emit when lab result is verified
+     */
+    static emitLabResultVerified(tenantId: string, data: { reportId: string, reportNumber: string, patientName: string }) {
+        const io = this.getIO()
+        if (!io) return
+
+        io.to(`tenant:${tenantId}`).emit('lab-result:verified', {
+            ...data,
+            timestamp: new Date().toISOString()
+        })
+        console.log(`📤 [Socket] lab-result:verified → tenant:${tenantId} (${data.reportNumber})`)
+    }
+
+    /**
+     * Emit when lab result is released
+     */
+    static emitLabResultReleased(tenantId: string, data: { reportId: string, reportNumber: string, orderId: string, orderNumber: string, patientName: string }) {
+        const io = this.getIO()
+        if (!io) return
+
+        io.to(`tenant:${tenantId}`).emit('lab-result:released', {
+            ...data,
+            timestamp: new Date().toISOString()
+        })
+        console.log(`📤 [Socket] lab-result:released → tenant:${tenantId} (${data.reportNumber})`)
+    }
+
     // ==================== Dashboard Events ====================
 
     /**
@@ -201,7 +229,7 @@ export class SocketEvents {
     /**
      * Emit when new appointment is created
      */
-    static emitAppointmentCreated(tenantId: string, appointment: any) {
+    /* static emitAppointmentCreated(tenantId: string, appointment: any) {
         const io = this.getIO()
         if (!io) return
 
@@ -210,7 +238,7 @@ export class SocketEvents {
             timestamp: new Date().toISOString()
         })
         console.log(`📤 [Socket] appointment:created → tenant:${tenantId}`)
-    }
+    } */
 
     /**
      * Emit when appointment status changes
@@ -270,6 +298,22 @@ export class SocketEvents {
             timestamp: new Date().toISOString()
         })
         console.log(`📤 [Socket] lab-order:results-entered → tenant:${tenantId} (${order.orderNumber})`)
+    }
+
+    /**
+     * Emit when new lab order is created
+     */
+    static emitLabOrderCreated(tenantId: string, order: any) {
+        const io = this.getIO()
+        if (!io) return
+
+        io.to(`tenant:${tenantId}`).emit('lab-order:created', {
+            orderId: order.id,
+            orderNumber: order.orderNumber,
+            patientName: order.patient ? `${order.patient.firstName} ${order.patient.lastName}` : 'Unknown',
+            timestamp: new Date().toISOString()
+        })
+        console.log(`📤 [Socket] lab-order:created → tenant:${tenantId} (${order.orderNumber})`)
     }
 
     // ==================== Schedule Events ====================

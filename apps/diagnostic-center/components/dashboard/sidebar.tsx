@@ -15,21 +15,33 @@ interface SidebarProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 export function Sidebar({ className }: SidebarProps) {
-    const { data: session } = useSession()
+    const { data: session, status } = useSession()
     const pathname = usePathname()
     const role = session?.user?.role
     const navItems = getNavItemsForRole(role)
 
+    if (status === "loading") {
+        return (
+            <div className={cn("pb-12 h-screen border-r bg-card hidden lg:block w-64", className)}>
+                <div className="space-y-4 py-4 h-full flex flex-col">
+                    <div className="px-3 py-2">
+                        <div className="h-4 w-24 bg-muted animate-pulse rounded mb-4 mx-4" />
+                        <div className="space-y-1">
+                            {[1, 2, 3, 4, 5].map((i) => (
+                                <div key={i} className="h-9 w-full bg-muted animate-pulse rounded" />
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        )
+    }
+
     return (
-        <div className={cn("pb-12 h-screen border-r bg-card hidden lg:block w-64", className)}>
+        <div className={cn("pb-12 h-screen border-r bg-card hidden lg:block w-64 overflow-y-auto", className)}>
             <div className="space-y-4 py-4 h-full flex flex-col">
-                <div className="px-3 py-2">
-                    <h2 className="mb-2 px-4 text-lg font-semibold tracking-tight text-primary">
-                        Diagnostic Center
-                    </h2>
-                    <p className="px-4 text-xs text-muted-foreground mb-4">
-                        {role ? role.charAt(0).toUpperCase() + role.slice(1) : 'Staff'} Portal
-                    </p>
+                <div className="px-3 py-2 flex-1 overflow-y-auto">
+
                     <div className="space-y-1">
                         {navItems.map((item) => (
                             <Button
@@ -78,6 +90,8 @@ export function MobileSidebar() {
                         <h2 className="mb-2 px-4 text-lg font-semibold tracking-tight">
                             Diagnostic Center
                         </h2>
+                    </div>
+                    <div className="px-3 py-2 flex-1 overflow-y-auto">
                         <div className="space-y-1">
                             {navItems.map((item) => (
                                 <Button
@@ -99,7 +113,7 @@ export function MobileSidebar() {
                         <Button
                             variant="ghost"
                             className="w-full justify-start"
-                            onClick={() => signOut({ callbackUrl: '/login' })}
+                            onClick={() => signOut({ callbackUrl: `${window.location.origin}/login` })}
                         >
                             <LogOut className="mr-2 h-4 w-4" />
                             Logout

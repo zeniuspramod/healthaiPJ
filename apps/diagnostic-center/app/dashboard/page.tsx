@@ -15,6 +15,7 @@ import { useDashboard } from "@/components/dashboard/dashboard-context"
 import { RegistrationModal } from "@/components/front-desk/registration-modal"
 import { AppointmentModal } from "@/components/front-desk/appointment-modal"
 import { ActiveQueueDisplay } from "@/components/dashboard/active-queue-display"
+import { ImagingQueueDisplay } from "@/components/dashboard/imaging-queue-display"
 import { ScheduledAppointmentsWidget } from "@/components/dashboard/scheduled-appointments-widget"
 import { RevenueOverviewCard } from "@/components/dashboard/revenue-overview-card"
 
@@ -146,11 +147,14 @@ function DashboardContent() {
                 <RevenueOverviewCard />
             </div>
 
-            {/* Middle Row: Scheduled Appointments + Live Queue */}
+            {/* Middle Row: Lab Queue + Imaging Queue */}
             <div className="grid gap-6 lg:grid-cols-2">
-                <ScheduledAppointmentsWidget />
                 <ActiveQueueDisplay />
+                <ImagingQueueDisplay />
             </div>
+
+            {/* Scheduled Appointments */}
+            <ScheduledAppointmentsWidget />
 
             {/* Recent Activity */}
             <Card>

@@ -12,6 +12,7 @@ import {
     DialogTrigger
 } from "@healthai/ui"
 import { useDebounce } from "@/lib/hooks/use-debounce"
+import { ReferringDoctorAutocomplete } from "./referring-doctor-autocomplete"
 
 interface Patient {
     id: string
@@ -20,6 +21,12 @@ interface Patient {
     phone: string
     gender: string
     age: number
+    dateOfBirth?: string
+    email?: string
+    address?: string
+    aadharNumber?: string
+    abhaId?: string
+    whatsappConsent?: boolean
     uhid?: string
 }
 
@@ -44,8 +51,11 @@ export function PatientLookup({ onSelect, selectedPatient }: PatientLookupProps)
         dateOfBirth: "",
         email: "",
         address: "",
+        aadharNumber: "",
+        abhaId: "",
         whatsappConsent: false
     })
+    const [referringProvider, setReferringProvider] = useState<any>(null)
 
     const debouncedQuery = useDebounce(query, 500)
 
@@ -67,6 +77,9 @@ export function PatientLookup({ onSelect, selectedPatient }: PatientLookupProps)
                     phone: p.phone,
                     gender: p.gender,
                     age: p.age || (p.dateOfBirth ? new Date().getFullYear() - new Date(p.dateOfBirth).getFullYear() : 0),
+                    dateOfBirth: p.dateOfBirth,
+                    email: p.email,
+                    address: p.addressLine1,
                     uhid: p.mrn
                 }))
                 setResults(patients)
@@ -87,6 +100,10 @@ export function PatientLookup({ onSelect, selectedPatient }: PatientLookupProps)
             phone: newPatient.phone,
             gender: newPatient.gender,
             age: parseInt(newPatient.age) || 0,
+            dateOfBirth: newPatient.dateOfBirth || undefined,
+            email: newPatient.email,
+            address: newPatient.address,
+            whatsappConsent: newPatient.whatsappConsent,
             uhid: undefined
         }
         onSelect(createdUser)
@@ -193,7 +210,7 @@ export function PatientLookup({ onSelect, selectedPatient }: PatientLookupProps)
 
                 <div className="grid grid-cols-3 gap-2">
                     <div className="space-y-2">
-                        <Label>Age *</Label>
+                        <Label>Age</Label>
                         <Input
                             type="number"
                             value={newPatient.age}
@@ -228,25 +245,57 @@ export function PatientLookup({ onSelect, selectedPatient }: PatientLookupProps)
                     <Input
                         value={newPatient.address}
                         onChange={e => setNewPatient({ ...newPatient, address: e.target.value })}
-                        placeholder="Street address"
+                        placeholder="Street, City, State"
+                    />
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                        <Label>Aadhar Number</Label>
+                        <Input
+                            value={newPatient.aadharNumber}
+                            onChange={e => setNewPatient({ ...newPatient, aadharNumber: e.target.value })}
+                            placeholder="1234 5678 9012"
+                            maxLength={12}
+                        />
+                    </div>
+                    <div className="space-y-2">
+                        <Label>ABHA ID</Label>
+                        <Input
+                            value={newPatient.abhaId}
+                            onChange={e => setNewPatient({ ...newPatient, abhaId: e.target.value })}
+                            placeholder="14-1234-5678-9012"
+                        />
+                    </div>
+                </div>
+
+                <div className="space-y-2">
+                    <Label>Referring Doctor (Optional)</Label>
+                    <ReferringDoctorAutocomplete
+                        onSelect={setReferringProvider}
+                        selectedProvider={referringProvider}
                     />
                 </div>
 
                 <div className="flex items-center space-x-2 p-3 bg-muted/30 rounded-lg">
                     <input
                         type="checkbox"
-                        id="whatsapp-consent"
+                        id="whatsapp"
                         checked={newPatient.whatsappConsent}
                         onChange={e => setNewPatient({ ...newPatient, whatsappConsent: e.target.checked })}
                         className="h-4 w-4 rounded border-gray-300"
                     />
-                    <label htmlFor="whatsapp-consent" className="text-sm cursor-pointer">
+                    <label htmlFor="whatsapp" className="text-sm cursor-pointer">
                         I consent to receive updates via WhatsApp
                     </label>
                 </div>
 
                 <div className="pt-2">
-                    <Button className="w-full" onClick={handleCreatePatient}>
+                    <Button
+                        onClick={handleCreatePatient}
+                        disabled={!newPatient.firstName || !newPatient.lastName || !newPatient.phone}
+                        className="w-full"
+                    >
                         <UserPlus className="mr-2 h-4 w-4" />
                         Create Patient
                     </Button>
@@ -298,6 +347,25 @@ export function PatientLookup({ onSelect, selectedPatient }: PatientLookupProps)
                             </Button>
                         </div>
                     ))}
+
+                    {/* Always allow creating a new patient (Family Member logic) */}
+                    <div className="pt-2 border-t mt-2">
+                        <Button
+                            variant="outline"
+                            className="w-full dashed border-primary/20 text-primary hover:text-primary hover:bg-primary/5"
+                            onClick={() => {
+                                // Pre-fill phone if it was the search query
+                                const isPhone = /^\d+$/.test(debouncedQuery)
+                                if (isPhone) {
+                                    setNewPatient(prev => ({ ...prev, phone: debouncedQuery }))
+                                }
+                                setIsCreateMode(true)
+                            }}
+                        >
+                            <UserPlus className="mr-2 h-4 w-4" />
+                            Register New Family Member
+                        </Button>
+                    </div>
                 </div>
             )}
 

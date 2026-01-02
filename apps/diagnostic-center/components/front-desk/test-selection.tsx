@@ -1,17 +1,18 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Search, Plus, X, Package, TestTube, CheckCircle2 } from "lucide-react"
+import { Search, Plus, X, Package, TestTube, CheckCircle2, Camera } from "lucide-react"
 import { Button, Input, Badge } from "@healthai/ui"
 import { ScrollArea } from "@healthai/ui"
 
 interface TestItem {
     id: string
-    type: "TEST" | "PACKAGE"
+    type: "TEST" | "PACKAGE" | "IMAGING"
     name: string
     code: string
     price: number
     tat: string // Turn around time
+    category?: string
 }
 
 interface TestSelectionProps {
@@ -89,7 +90,9 @@ export function TestSelection({ onSelectionChange }: TestSelectionProps) {
                                         <div className="flex items-center gap-2">
                                             {item.type === "PACKAGE" ?
                                                 <Package className="h-4 w-4 text-orange-500" /> :
-                                                <TestTube className="h-4 w-4 text-blue-500" />
+                                                item.type === "IMAGING" ?
+                                                    <Camera className="h-4 w-4 text-purple-500" /> :
+                                                    <TestTube className="h-4 w-4 text-blue-500" />
                                             }
                                             <div>
                                                 <p className="text-sm font-medium">{item.name}</p>

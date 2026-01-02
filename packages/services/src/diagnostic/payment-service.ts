@@ -15,6 +15,15 @@ export interface CreatePaymentInput {
     paymentMethod: 'CASH' | 'CARD' | 'UPI' | 'PARTIAL'
     collectedBy: string
 
+    // Itemization for combined payments
+    items?: Array<{
+        type: 'lab' | 'imaging'
+        orderId: string
+        orderNumber: string
+        amount: number
+        description?: string
+    }>
+
     // UPI specific
     upiTransactionId?: string
     upiId?: string

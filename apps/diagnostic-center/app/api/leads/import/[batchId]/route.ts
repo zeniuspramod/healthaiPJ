@@ -1,0 +1,29 @@
+import { NextRequest, NextResponse } from 'next/server'
+import { auth } from '@/auth'
+import { LeadService } from '@healthai/services'
+
+export async function GET(
+    req: NextRequest,
+    { params }: { params: { batchId: string } }
+) {
+    try {
+        const session = await auth()
+        if (!session?.user?.tenantId) {
+            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+        }
+
+        const batch = await LeadService.getImportBatch(session.user.tenantId, params.batchId)
+
+        if (!batch) {
+            return NextResponse.json({ error: 'Batch not found' }, { status: 404 })
+        }
+
+        return NextResponse.json({ batch })
+    } catch (error: any) {
+        console.error('[API] Get import batch error:', error)
+        return NextResponse.json(
+            { error: 'Failed to get import batch' },
+            { status: 500 }
+        )
+    }
+}

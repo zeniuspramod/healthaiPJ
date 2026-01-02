@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from "react"
 import { Card, CardContent, CardHeader, Button, Input, Badge } from "@healthai/ui"
-import { Search, MoreVertical, UserPlus, Phone, MapPin, Calendar, Edit } from "lucide-react"
+import { Search, MoreVertical, UserPlus, Phone, MapPin, Calendar, Edit, User } from "lucide-react"
 import { RegistrationModal } from "@/components/front-desk/registration-modal"
 import { differenceInYears } from "date-fns" // Assuming date-fns is available or use simple offset
 import {
@@ -17,7 +17,8 @@ interface Patient {
     id: string
     firstName: string
     lastName: string
-    dateOfBirth: string
+    dateOfBirth?: string
+    age?: number
     gender: string
     phone: string
     email?: string
@@ -25,6 +26,8 @@ interface Patient {
     city?: string
     mrn?: string
 }
+// ... skipped lines ...
+
 
 export default function PatientsPage() {
     const [patients, setPatients] = useState<Patient[]>([])
@@ -72,12 +75,16 @@ export default function PatientsPage() {
         }
     }, [])
 
-    const getAge = (dob: string) => {
-        try {
-            return new Date().getFullYear() - new Date(dob).getFullYear()
-        } catch {
-            return "?"
+    const getAge = (patient: Patient) => {
+        if (patient.age) return patient.age;
+        if (patient.dateOfBirth) {
+            try {
+                return new Date().getFullYear() - new Date(patient.dateOfBirth).getFullYear()
+            } catch {
+                return "?"
+            }
         }
+        return "?"
     }
 
     return (
@@ -159,26 +166,21 @@ export default function PatientsPage() {
                                                         {patient.gender}
                                                     </Badge>
                                                     <span className="text-xs text-muted-foreground flex items-center gap-1">
-                                                        <Calendar className="h-3 w-3" /> {getAge(patient.dateOfBirth)} yrs
+                                                        <Calendar className="h-3 w-3" /> {getAge(patient)} yrs
                                                     </span>
                                                 </div>
                                             </td>
                                             <td className="p-4 align-middle text-right">
-                                                <DropdownMenu>
-                                                    <DropdownMenuTrigger asChild>
-                                                        <Button variant="ghost" size="icon">
-                                                            <MoreVertical className="h-4 w-4" />
-                                                            <span className="sr-only">Open menu</span>
-                                                        </Button>
-                                                    </DropdownMenuTrigger>
-                                                    <DropdownMenuContent align="end">
-                                                        <DropdownMenuItem>
-                                                            <Edit className="mr-2 h-4 w-4" />
-                                                            Edit Details
-                                                        </DropdownMenuItem>
-                                                        {/* Add View History etc later */}
-                                                    </DropdownMenuContent>
-                                                </DropdownMenu>
+                                                <div className="flex items-center justify-end gap-2">
+                                                    <Button variant="ghost" size="icon" title="View Profile" asChild>
+                                                        <a href={`/dashboard/patients/${patient.id}`}>
+                                                            <User className="h-4 w-4 text-muted-foreground hover:text-primary" />
+                                                        </a>
+                                                    </Button>
+                                                    <Button variant="ghost" size="icon" title="Edit Details">
+                                                        <Edit className="h-4 w-4 text-muted-foreground hover:text-primary" />
+                                                    </Button>
+                                                </div>
                                             </td>
                                         </tr>
                                     ))

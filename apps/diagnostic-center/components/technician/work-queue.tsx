@@ -1,18 +1,22 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Card, CardContent, CardHeader, CardTitle, Badge, Button } from "@healthai/ui"
-import { TestTube, Play, FileText, CheckCircle, Clock } from "lucide-react"
+import {
+    Card, CardContent, CardHeader, CardTitle, Badge, Button,
+    Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
+    Select, SelectContent, SelectItem, SelectTrigger, SelectValue
+} from "@healthai/ui"
+import { TestTube, Play, FileText, CheckCircle, Clock, ChevronLeft, ChevronRight } from "lucide-react"
 import { SampleCollectionModal } from "./sample-collection-modal"
 import { ResultEntryModal } from "./result-entry-modal"
-import { useQueueUpdates } from "@/lib/socket/use-socket-events"
 
 interface QueueItem {
     id: string
     token: string
     patientName: string
+    mrn: string
     tests: string[]
-    status: 'pending_collection' | 'collected' | 'processing' | 'completed'
+    status: 'pending' | 'collected' | 'processing' | 'completed'
     priority: 'normal' | 'urgent'
     waitTime: string
 }
@@ -21,72 +25,49 @@ export function TechnicianWorkQueue() {
     const [activeTab, setActiveTab] = useState<'collection' | 'processing'>('collection')
     const [items, setItems] = useState<QueueItem[]>([])
     const [loading, setLoading] = useState(true)
+    const [statusFilter, setStatusFilter] = useState<string>('all')
+    const [currentPage, setCurrentPage] = useState(1)
+    const itemsPerPage = 10
 
-    // Initial data fetch
-    useEffect(() => {
-        const fetchQueue = async () => {
-            try {
-                // Fetch lab orders based on active tab
-                const status = activeTab === 'collection'
-                    ? 'pending_collection'
-                    : 'collected'
+    // Fetch lab orders
+    const fetchQueue = async () => {
+        try {
+            const status = activeTab === 'collection' ? 'pending' : 'collected'
+            const res = await fetch(`/api/lab-orders?status=${status}`)
 
-                const res = await fetch(`/api/lab-orders?status=${status}`)
-                if (res.ok) {
-                    const data = await res.json()
-                    const queueItems = (data || []).map((order: any) => ({
-                        id: order.id,
-                        token: order.orderNumber || 'N/A',
-                        patientName: order.patient
-                            ? `${order.patient.firstName} ${order.patient.lastName}`
-                            : 'Unknown',
-                        tests: order.items?.map((item: any) =>
-                            item.test?.name || item.package?.name || item.name
-                        ) || [],
-                        status: order.status,
-                        priority: order.priority || 'normal',
-                        waitTime: calculateWaitTime(order.createdAt)
-                    }))
-                    setItems(queueItems)
-                }
-            } catch (error) {
-                console.error('Error fetching lab orders:', error)
-            } finally {
-                setLoading(false)
+            if (res.ok) {
+                const data = await res.json()
+                const queueItems = (data || []).map((order: any) => ({
+                    id: order.id,
+                    token: order.orderNumber || 'N/A',
+                    mrn: order.patient?.mrn || 'N/A',
+                    patientName: order.patient
+                        ? `${order.patient.firstName} ${order.patient.lastName}`
+                        : 'Unknown',
+                    tests: order.items?.map((item: any) =>
+                        item.test?.name || item.package?.name || item.name
+                    ) || [],
+                    status: order.status,
+                    priority: order.priority || 'normal',
+                    waitTime: calculateWaitTime(order.createdAt)
+                }))
+                setItems(queueItems)
             }
+        } catch (error) {
+            console.error('Error fetching lab orders:', error)
+        } finally {
+            setLoading(false)
         }
+    }
 
+    useEffect(() => {
         fetchQueue()
+        setCurrentPage(1) // Reset to first page on tab change
     }, [activeTab])
 
-    // Socket.IO real-time updates for lab orders
+    // Socket.IO real-time updates
     useEffect(() => {
         const handleLabOrderUpdate = () => {
-            // Refetch when lab order status changes
-            const fetchQueue = async () => {
-                const status = activeTab === 'collection'
-                    ? 'pending_collection'
-                    : 'collected'
-
-                const res = await fetch(`/api/lab-orders?status=${status}`)
-                if (res.ok) {
-                    const data = await res.json()
-                    const queueItems = (data || []).map((order: any) => ({
-                        id: order.id,
-                        token: order.orderNumber || 'N/A',
-                        patientName: order.patient
-                            ? `${order.patient.firstName} ${order.patient.lastName}`
-                            : 'Unknown',
-                        tests: order.items?.map((item: any) =>
-                            item.test?.name || item.package?.name || item.name
-                        ) || [],
-                        status: order.status,
-                        priority: order.priority || 'normal',
-                        waitTime: calculateWaitTime(order.createdAt)
-                    }))
-                    setItems(queueItems)
-                }
-            }
             fetchQueue()
         }
 
@@ -95,7 +76,7 @@ export function TechnicianWorkQueue() {
             if (socket) {
                 socket.on('lab-order:collected', handleLabOrderUpdate)
                 socket.on('lab-order:results-entered', handleLabOrderUpdate)
-                socket.on('queue:item:added', handleLabOrderUpdate) // Also listen to new registrations
+                socket.on('queue:item:added', handleLabOrderUpdate)
 
                 return () => {
                     socket.off('lab-order:collected', handleLabOrderUpdate)
@@ -104,6 +85,10 @@ export function TechnicianWorkQueue() {
                 }
             }
         }
+
+        // Fallback polling
+        const interval = setInterval(fetchQueue, 30000)
+        return () => clearInterval(interval)
     }, [activeTab])
 
     const calculateWaitTime = (createdAt: string) => {
@@ -113,8 +98,17 @@ export function TechnicianWorkQueue() {
         return minutes < 60 ? `${minutes}m` : `${Math.floor(minutes / 60)}h`
     }
 
-    const filteredItems = items.filter(item =>
-        activeTab === 'collection' ? item.status === 'pending_collection' : item.status === 'collected'
+    // Filter and paginate
+    const filteredItems = items.filter(item => {
+        const tabMatch = activeTab === 'collection' ? item.status === 'pending' : item.status === 'collected'
+        const statusMatch = statusFilter === 'all' || item.priority === statusFilter
+        return tabMatch && statusMatch
+    })
+
+    const totalPages = Math.ceil(filteredItems.length / itemsPerPage)
+    const paginatedItems = filteredItems.slice(
+        (currentPage - 1) * itemsPerPage,
+        currentPage * itemsPerPage
     )
 
     return (
@@ -124,73 +118,149 @@ export function TechnicianWorkQueue() {
                     <TestTube className="h-5 w-5 text-primary" />
                     Technician Work Queue
                 </CardTitle>
-                <div className="flex p-1 bg-muted rounded-lg">
-                    <button
-                        className={`px-4 py-1.5 text-sm font-medium rounded-md transition-all ${activeTab === 'collection' ? 'bg-background shadow-sm text-foreground' : 'text-muted-foreground hover:text-foreground'}`}
-                        onClick={() => setActiveTab('collection')}
-                    >
-                        Sample Collection
-                    </button>
-                    <button
-                        className={`px-4 py-1.5 text-sm font-medium rounded-md transition-all ${activeTab === 'processing' ? 'bg-background shadow-sm text-foreground' : 'text-muted-foreground hover:text-foreground'}`}
-                        onClick={() => setActiveTab('processing')}
-                    >
-                        Processing / Results
-                    </button>
+                <div className="flex items-center gap-3">
+                    {/* Status Filter */}
+                    <Select value={statusFilter} onValueChange={setStatusFilter}>
+                        <SelectTrigger className="w-[140px]">
+                            <SelectValue placeholder="Filter" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="all">All Priority</SelectItem>
+                            <SelectItem value="urgent">Urgent Only</SelectItem>
+                            <SelectItem value="normal">Normal Only</SelectItem>
+                        </SelectContent>
+                    </Select>
+
+                    {/* Tab Switcher */}
+                    <div className="flex p-1 bg-muted rounded-lg">
+                        <button
+                            className={`px-4 py-1.5 text-sm font-medium rounded-md transition-all ${activeTab === 'collection' ? 'bg-background shadow-sm text-foreground' : 'text-muted-foreground hover:text-foreground'}`}
+                            onClick={() => setActiveTab('collection')}
+                        >
+                            Sample Collection
+                        </button>
+                        <button
+                            className={`px-4 py-1.5 text-sm font-medium rounded-md transition-all ${activeTab === 'processing' ? 'bg-background shadow-sm text-foreground' : 'text-muted-foreground hover:text-foreground'}`}
+                            onClick={() => setActiveTab('processing')}
+                        >
+                            Processing / Results
+                        </button>
+                    </div>
                 </div>
             </CardHeader>
             <CardContent>
-                {filteredItems.length === 0 ? (
+                {loading ? (
+                    <div className="flex items-center justify-center py-12">
+                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+                    </div>
+                ) : paginatedItems.length === 0 ? (
                     <div className="flex flex-col items-center justify-center py-12 text-muted-foreground">
                         <CheckCircle className="h-12 w-12 mb-2 opacity-20" />
                         <p>No pending items in {activeTab}</p>
                     </div>
                 ) : (
-                    <div className="space-y-4">
-                        {filteredItems.map(item => (
-                            <div key={item.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-muted/30 transition-colors group">
-                                <div className="flex items-center gap-4">
-                                    <div className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg border-2 ${item.priority === 'urgent' ? 'bg-red-50 text-red-600 border-red-200' : 'bg-blue-50 text-blue-600 border-blue-200'}`}>
-                                        {item.token}
-                                    </div>
-                                    <div>
-                                        <h4 className="font-semibold text-foreground flex items-center gap-2">
-                                            {item.patientName}
-                                            {item.priority === 'urgent' && <Badge variant="destructive" className="h-5 text-[10px]">URGENT</Badge>}
-                                        </h4>
-                                        <p className="text-sm text-muted-foreground">
-                                            {item.tests.join(', ')}
-                                        </p>
-                                    </div>
+                    <>
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead className="w-[100px]">Order #</TableHead>
+                                    <TableHead>Patient</TableHead>
+                                    <TableHead>MRN</TableHead>
+                                    <TableHead>Tests</TableHead>
+                                    <TableHead className="w-[100px]">Wait Time</TableHead>
+                                    <TableHead className="w-[100px]">Priority</TableHead>
+                                    <TableHead className="w-[180px] text-right">Actions</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {paginatedItems.map(item => (
+                                    <TableRow key={item.id}>
+                                        <TableCell className="font-medium">{item.token}</TableCell>
+                                        <TableCell>{item.patientName}</TableCell>
+                                        <TableCell className="text-muted-foreground">{item.mrn}</TableCell>
+                                        <TableCell className="max-w-[300px]">
+                                            <div className="truncate" title={item.tests.join(', ')}>
+                                                {item.tests.join(', ')}
+                                            </div>
+                                        </TableCell>
+                                        <TableCell>
+                                            <div className="flex items-center gap-1 text-muted-foreground">
+                                                <Clock className="h-3 w-3" />
+                                                {item.waitTime}
+                                            </div>
+                                        </TableCell>
+                                        <TableCell>
+                                            {item.priority === 'urgent' ? (
+                                                <Badge variant="destructive" className="text-xs">URGENT</Badge>
+                                            ) : (
+                                                <Badge variant="outline" className="text-xs">Normal</Badge>
+                                            )}
+                                        </TableCell>
+                                        <TableCell className="text-right">
+                                            {activeTab === 'collection' ? (
+                                                <SampleCollectionModal
+                                                    orderId={item.id}
+                                                    orderNumber={item.token}
+                                                    patientName={item.patientName}
+                                                    onSuccess={() => window.location.reload()}
+                                                    trigger={
+                                                        <Button size="sm" className="gap-2">
+                                                            Collect <Play className="h-3 w-3" />
+                                                        </Button>
+                                                    }
+                                                />
+                                            ) : (
+                                                <ResultEntryModal
+                                                    orderId={item.id}
+                                                    orderNumber={item.token}
+                                                    patientName={item.patientName}
+                                                    tests={item.tests}
+                                                    onSuccess={() => window.location.reload()}
+                                                    trigger={
+                                                        <Button size="sm" className="gap-2">
+                                                            Enter Result <FileText className="h-3 w-3" />
+                                                        </Button>
+                                                    }
+                                                />
+                                            )}
+                                        </TableCell>
+                                    </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+
+                        {/* Pagination */}
+                        {totalPages > 1 && (
+                            <div className="flex items-center justify-between mt-4 pt-4 border-t">
+                                <div className="text-sm text-muted-foreground">
+                                    Showing {((currentPage - 1) * itemsPerPage) + 1} to {Math.min(currentPage * itemsPerPage, filteredItems.length)} of {filteredItems.length} entries
                                 </div>
-                                <div className="flex items-center gap-4">
-                                    <div className="text-right text-xs text-muted-foreground hidden sm:block">
-                                        <p className="flex items-center gap-1 justify-end"><Clock className="h-3 w-3" /> {item.waitTime} waiting</p>
-                                        <p>ID: {item.id}</p>
+                                <div className="flex items-center gap-2">
+                                    <Button
+                                        variant="outline"
+                                        size="sm"
+                                        onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+                                        disabled={currentPage === 1}
+                                    >
+                                        <ChevronLeft className="h-4 w-4" />
+                                        Previous
+                                    </Button>
+                                    <div className="text-sm font-medium">
+                                        Page {currentPage} of {totalPages}
                                     </div>
-                                    <Button size="sm" className="gap-2" asChild>
-                                        {activeTab === 'collection' ? (
-                                            <SampleCollectionModal trigger={
-                                                <button className="flex items-center gap-2 bg-primary text-primary-foreground h-9 px-4 py-2 rounded-md hover:bg-primary/90 text-sm font-medium">
-                                                    Collect Sample <Play className="h-3 w-3" />
-                                                </button>
-                                            } />
-                                        ) : (
-                                            <ResultEntryModal
-                                                trigger={
-                                                    <button className="flex items-center gap-2 bg-primary text-primary-foreground h-9 px-4 py-2 rounded-md hover:bg-primary/90 text-sm font-medium">
-                                                        Enter Result <FileText className="h-3 w-3" />
-                                                    </button>
-                                                }
-                                                patientName={item.patientName}
-                                                tests={item.tests}
-                                            />
-                                        )}
+                                    <Button
+                                        variant="outline"
+                                        size="sm"
+                                        onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+                                        disabled={currentPage === totalPages}
+                                    >
+                                        Next
+                                        <ChevronRight className="h-4 w-4" />
                                     </Button>
                                 </div>
                             </div>
-                        ))}
-                    </div>
+                        )}
+                    </>
                 )}
             </CardContent>
         </Card>

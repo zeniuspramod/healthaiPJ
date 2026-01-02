@@ -194,8 +194,8 @@ export class DatabaseIsolationService {
             // Validate connection string before using it
             this.validateConnectionString(connectionString)
 
-            // Run migrations to create tables in the new database
-            await this.runMigrationsOnDatabase(connectionString, false)
+            // Run migrations to create tables in the new database with correct schema
+            await this.runMigrationsOnDatabase(connectionString, false, tenant.type)
 
             // Update tenant with encrypted connection string using DatabaseEncryptionService
             const { DatabaseEncryptionService } = await import('./database-encryption-service')
@@ -278,11 +278,11 @@ export class DatabaseIsolationService {
             password: password
         })
 
-        // Run migrations
+        // Run migrations with correct schema based on tenant type
         console.log(`[DatabaseIsolationService] Re-running migrations...`)
         // Pass attemptRepair=false to allow hard reset to trigger on first P1014 error
         // The recursive call inside runMigrationsOnDatabase will pass true to prevent infinite loops
-        await this.runMigrationsOnDatabase(connectionString, false)
+        await this.runMigrationsOnDatabase(connectionString, false, tenant.type)
 
         // Note: TenantConfig is already saved during initial provisioning
         // No need to save it again here, which would cause FK constraint errors
@@ -504,32 +504,37 @@ export class DatabaseIsolationService {
      * Run migrations on a separate database using a connection string
      * Used for 'database' mode provisioning
      */
-    public static async runMigrationsOnDatabase(connectionString: string, attemptRepair: boolean = false): Promise<void> {
+    public static async runMigrationsOnDatabase(connectionString: string, attemptRepair: boolean = false, organizationType?: string): Promise<void> {
         const execAsync = promisify(exec)
 
         try {
             // ... (Schema Path Resolution Logic - Unchanged)
             // RESOLVE SCHEMA PATH
+            // Determine which schema to use based on organization type
+            const schemaFileName = organizationType === 'diagnostic_center'
+                ? 'schema.diagnostic.prisma'
+                : 'schema.application.prisma'
+
             let schemaPath = ''
             if (process.env.PRISMA_SCHEMA_PATH && fs.existsSync(process.env.PRISMA_SCHEMA_PATH)) {
                 schemaPath = process.env.PRISMA_SCHEMA_PATH
             } else {
-                const relativePath = path.resolve(__dirname, '..', '..', '..', 'database', 'prisma', 'schema.application.prisma')
+                const relativePath = path.resolve(__dirname, '..', '..', '..', 'database', 'prisma', schemaFileName)
                 if (fs.existsSync(relativePath)) {
                     schemaPath = relativePath
                 } else {
-                    const cwdPath = path.join(process.cwd(), 'packages', 'database', 'prisma', 'schema.application.prisma')
+                    const cwdPath = path.join(process.cwd(), 'packages', 'database', 'prisma', schemaFileName)
                     if (fs.existsSync(cwdPath)) {
                         schemaPath = cwdPath
                     } else {
-                        const appRelativePath = path.join(process.cwd(), '..', '..', 'packages', 'database', 'prisma', 'schema.application.prisma')
+                        const appRelativePath = path.join(process.cwd(), '..', '..', 'packages', 'database', 'prisma', schemaFileName)
                         if (fs.existsSync(appRelativePath)) {
                             schemaPath = appRelativePath
                         }
                     }
                 }
             }
-            if (!schemaPath) throw new Error('Schema file not found')
+            if (!schemaPath) throw new Error(`Schema file not found: ${schemaFileName}`)
 
 
             // RESOLVE PRISMA EXECUTABLE
@@ -551,7 +556,8 @@ export class DatabaseIsolationService {
                 PRISMA_HIDE_UPDATE_MESSAGE: 'true',
             }
 
-            console.log(`   Applying tenant portal schema...`)
+            const schemaType = organizationType === 'diagnostic_center' ? 'diagnostic center' : 'tenant portal'
+            console.log(`   Applying ${schemaType} schema...`)
             const command = this.buildPrismaCommand(escapedSchemaPath, prismaExecutable) // Note: buildPrismaCommand needs to be cleaner now too?
 
             const { stdout, stderr } = await execAsync(command, {
@@ -592,7 +598,7 @@ export class DatabaseIsolationService {
                         const adminConnectionString = await this.hardResetDatabase(connectionString)
                         console.log(`[DatabaseIsolationService] Hard reset successful. Retrying migration with admin credentials...`)
                         // Use admin connection string for the retry to avoid permission issues
-                        return this.runMigrationsOnDatabase(adminConnectionString, true)
+                        return this.runMigrationsOnDatabase(adminConnectionString, true, organizationType)
                     } catch (resetError) {
                         console.error(`[DatabaseIsolationService] Hard reset failed:`, resetError)
                     }

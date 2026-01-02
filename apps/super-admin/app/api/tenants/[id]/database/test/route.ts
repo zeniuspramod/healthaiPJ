@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { withSuperAdmin } from '@/lib/super-admin-auth'
+import { managementDb } from '@healthai/database'
 import { DatabaseConfigurationService } from '@healthai/services'
 import { prisma } from '@/lib/db'
 

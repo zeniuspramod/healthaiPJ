@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { withSuperAdmin } from '@/lib/super-admin-auth'
+import { managementDb } from '@healthai/database'
 import { DatabaseConfigurationService } from '@healthai/services'
 import { prisma } from '@/lib/db'
 
@@ -105,7 +106,7 @@ export const PATCH = withSuperAdmin(async (request: NextRequest, context: any) =
     for (const field of requiredFields) {
       if (!body[field]) {
         return NextResponse.json(
-          { error: { code: 'VALIDATION_ERROR', message: `Missing required field: ${field}`, field } },
+          { error: { code: 'VALIDATION_ERROR', message: `Missing required field:${field}`, field } },
           { status: 400 }
         )
       }

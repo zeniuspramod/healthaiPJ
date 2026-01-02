@@ -44,6 +44,21 @@ export type TenantConfig = $Result.DefaultSelection<Prisma.$TenantConfigPayload>
  */
 export type SuperAdmin = $Result.DefaultSelection<Prisma.$SuperAdminPayload>
 /**
+ * Model SuperAdminSession
+ * 
+ */
+export type SuperAdminSession = $Result.DefaultSelection<Prisma.$SuperAdminSessionPayload>
+/**
+ * Model SuperAdminSessionActivity
+ * 
+ */
+export type SuperAdminSessionActivity = $Result.DefaultSelection<Prisma.$SuperAdminSessionActivityPayload>
+/**
+ * Model SecurityEvent
+ * 
+ */
+export type SecurityEvent = $Result.DefaultSelection<Prisma.$SecurityEventPayload>
+/**
  * Model Tenant
  * 
  */
@@ -149,11 +164,6 @@ export type DatabaseConfigHistory = $Result.DefaultSelection<Prisma.$DatabaseCon
  */
 export type TenantAdminTemporaryPassword = $Result.DefaultSelection<Prisma.$TenantAdminTemporaryPasswordPayload>
 /**
- * Model EmailProviderConfig
- * 
- */
-export type EmailProviderConfig = $Result.DefaultSelection<Prisma.$EmailProviderConfigPayload>
-/**
  * Model PlatformIntegration
  * 
  */
@@ -188,6 +198,36 @@ export type PlatformSettings = $Result.DefaultSelection<Prisma.$PlatformSettings
  * 
  */
 export type PlatformBankingDetail = $Result.DefaultSelection<Prisma.$PlatformBankingDetailPayload>
+/**
+ * Model PlatformCampaign
+ * 
+ */
+export type PlatformCampaign = $Result.DefaultSelection<Prisma.$PlatformCampaignPayload>
+/**
+ * Model PlatformCampaignMessage
+ * 
+ */
+export type PlatformCampaignMessage = $Result.DefaultSelection<Prisma.$PlatformCampaignMessagePayload>
+/**
+ * Model PlatformLead
+ * 
+ */
+export type PlatformLead = $Result.DefaultSelection<Prisma.$PlatformLeadPayload>
+/**
+ * Model PlatformLeadActivity
+ * 
+ */
+export type PlatformLeadActivity = $Result.DefaultSelection<Prisma.$PlatformLeadActivityPayload>
+/**
+ * Model LeadImportBatch
+ * 
+ */
+export type LeadImportBatch = $Result.DefaultSelection<Prisma.$LeadImportBatchPayload>
+/**
+ * Model GlobalWhatsAppTemplate
+ * 
+ */
+export type GlobalWhatsAppTemplate = $Result.DefaultSelection<Prisma.$GlobalWhatsAppTemplatePayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -371,6 +411,36 @@ export class PrismaClient<
     * ```
     */
   get superAdmin(): Prisma.SuperAdminDelegate<ExtArgs>;
+
+  /**
+   * `prisma.superAdminSession`: Exposes CRUD operations for the **SuperAdminSession** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SuperAdminSessions
+    * const superAdminSessions = await prisma.superAdminSession.findMany()
+    * ```
+    */
+  get superAdminSession(): Prisma.SuperAdminSessionDelegate<ExtArgs>;
+
+  /**
+   * `prisma.superAdminSessionActivity`: Exposes CRUD operations for the **SuperAdminSessionActivity** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SuperAdminSessionActivities
+    * const superAdminSessionActivities = await prisma.superAdminSessionActivity.findMany()
+    * ```
+    */
+  get superAdminSessionActivity(): Prisma.SuperAdminSessionActivityDelegate<ExtArgs>;
+
+  /**
+   * `prisma.securityEvent`: Exposes CRUD operations for the **SecurityEvent** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SecurityEvents
+    * const securityEvents = await prisma.securityEvent.findMany()
+    * ```
+    */
+  get securityEvent(): Prisma.SecurityEventDelegate<ExtArgs>;
 
   /**
    * `prisma.tenant`: Exposes CRUD operations for the **Tenant** model.
@@ -583,16 +653,6 @@ export class PrismaClient<
   get tenantAdminTemporaryPassword(): Prisma.TenantAdminTemporaryPasswordDelegate<ExtArgs>;
 
   /**
-   * `prisma.emailProviderConfig`: Exposes CRUD operations for the **EmailProviderConfig** model.
-    * Example usage:
-    * ```ts
-    * // Fetch zero or more EmailProviderConfigs
-    * const emailProviderConfigs = await prisma.emailProviderConfig.findMany()
-    * ```
-    */
-  get emailProviderConfig(): Prisma.EmailProviderConfigDelegate<ExtArgs>;
-
-  /**
    * `prisma.platformIntegration`: Exposes CRUD operations for the **PlatformIntegration** model.
     * Example usage:
     * ```ts
@@ -661,6 +721,66 @@ export class PrismaClient<
     * ```
     */
   get platformBankingDetail(): Prisma.PlatformBankingDetailDelegate<ExtArgs>;
+
+  /**
+   * `prisma.platformCampaign`: Exposes CRUD operations for the **PlatformCampaign** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PlatformCampaigns
+    * const platformCampaigns = await prisma.platformCampaign.findMany()
+    * ```
+    */
+  get platformCampaign(): Prisma.PlatformCampaignDelegate<ExtArgs>;
+
+  /**
+   * `prisma.platformCampaignMessage`: Exposes CRUD operations for the **PlatformCampaignMessage** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PlatformCampaignMessages
+    * const platformCampaignMessages = await prisma.platformCampaignMessage.findMany()
+    * ```
+    */
+  get platformCampaignMessage(): Prisma.PlatformCampaignMessageDelegate<ExtArgs>;
+
+  /**
+   * `prisma.platformLead`: Exposes CRUD operations for the **PlatformLead** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PlatformLeads
+    * const platformLeads = await prisma.platformLead.findMany()
+    * ```
+    */
+  get platformLead(): Prisma.PlatformLeadDelegate<ExtArgs>;
+
+  /**
+   * `prisma.platformLeadActivity`: Exposes CRUD operations for the **PlatformLeadActivity** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PlatformLeadActivities
+    * const platformLeadActivities = await prisma.platformLeadActivity.findMany()
+    * ```
+    */
+  get platformLeadActivity(): Prisma.PlatformLeadActivityDelegate<ExtArgs>;
+
+  /**
+   * `prisma.leadImportBatch`: Exposes CRUD operations for the **LeadImportBatch** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more LeadImportBatches
+    * const leadImportBatches = await prisma.leadImportBatch.findMany()
+    * ```
+    */
+  get leadImportBatch(): Prisma.LeadImportBatchDelegate<ExtArgs>;
+
+  /**
+   * `prisma.globalWhatsAppTemplate`: Exposes CRUD operations for the **GlobalWhatsAppTemplate** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more GlobalWhatsAppTemplates
+    * const globalWhatsAppTemplates = await prisma.globalWhatsAppTemplate.findMany()
+    * ```
+    */
+  get globalWhatsAppTemplate(): Prisma.GlobalWhatsAppTemplateDelegate<ExtArgs>;
 }
 
 export namespace Prisma {
@@ -1108,6 +1228,9 @@ export namespace Prisma {
     State: 'State',
     TenantConfig: 'TenantConfig',
     SuperAdmin: 'SuperAdmin',
+    SuperAdminSession: 'SuperAdminSession',
+    SuperAdminSessionActivity: 'SuperAdminSessionActivity',
+    SecurityEvent: 'SecurityEvent',
     Tenant: 'Tenant',
     SubscriptionPlan: 'SubscriptionPlan',
     SubscriptionPlanPricing: 'SubscriptionPlanPricing',
@@ -1129,14 +1252,19 @@ export namespace Prisma {
     APIKeyUsageLog: 'APIKeyUsageLog',
     DatabaseConfigHistory: 'DatabaseConfigHistory',
     TenantAdminTemporaryPassword: 'TenantAdminTemporaryPassword',
-    EmailProviderConfig: 'EmailProviderConfig',
     PlatformIntegration: 'PlatformIntegration',
     MessagingProviderConfig: 'MessagingProviderConfig',
     BillingProfile: 'BillingProfile',
     PlatformInvoice: 'PlatformInvoice',
     PlatformInvoiceItem: 'PlatformInvoiceItem',
     PlatformSettings: 'PlatformSettings',
-    PlatformBankingDetail: 'PlatformBankingDetail'
+    PlatformBankingDetail: 'PlatformBankingDetail',
+    PlatformCampaign: 'PlatformCampaign',
+    PlatformCampaignMessage: 'PlatformCampaignMessage',
+    PlatformLead: 'PlatformLead',
+    PlatformLeadActivity: 'PlatformLeadActivity',
+    LeadImportBatch: 'LeadImportBatch',
+    GlobalWhatsAppTemplate: 'GlobalWhatsAppTemplate'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1152,7 +1280,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "organizationType" | "timezone" | "country" | "state" | "tenantConfig" | "superAdmin" | "tenant" | "subscriptionPlan" | "subscriptionPlanPricing" | "subscription" | "licenseType" | "subscriptionPlanLicense" | "subscriptionLicense" | "licenseUsageLog" | "integrationTemplate" | "integrationAssignment" | "specialty" | "tenantSpecialty" | "auditLog" | "tenantMetrics" | "tenantActivityLog" | "databaseInstance" | "databaseBackupSchedule" | "superAdminAPIKey" | "aPIKeyUsageLog" | "databaseConfigHistory" | "tenantAdminTemporaryPassword" | "emailProviderConfig" | "platformIntegration" | "messagingProviderConfig" | "billingProfile" | "platformInvoice" | "platformInvoiceItem" | "platformSettings" | "platformBankingDetail"
+      modelProps: "organizationType" | "timezone" | "country" | "state" | "tenantConfig" | "superAdmin" | "superAdminSession" | "superAdminSessionActivity" | "securityEvent" | "tenant" | "subscriptionPlan" | "subscriptionPlanPricing" | "subscription" | "licenseType" | "subscriptionPlanLicense" | "subscriptionLicense" | "licenseUsageLog" | "integrationTemplate" | "integrationAssignment" | "specialty" | "tenantSpecialty" | "auditLog" | "tenantMetrics" | "tenantActivityLog" | "databaseInstance" | "databaseBackupSchedule" | "superAdminAPIKey" | "aPIKeyUsageLog" | "databaseConfigHistory" | "tenantAdminTemporaryPassword" | "platformIntegration" | "messagingProviderConfig" | "billingProfile" | "platformInvoice" | "platformInvoiceItem" | "platformSettings" | "platformBankingDetail" | "platformCampaign" | "platformCampaignMessage" | "platformLead" | "platformLeadActivity" | "leadImportBatch" | "globalWhatsAppTemplate"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1573,6 +1701,216 @@ export namespace Prisma {
           count: {
             args: Prisma.SuperAdminCountArgs<ExtArgs>
             result: $Utils.Optional<SuperAdminCountAggregateOutputType> | number
+          }
+        }
+      }
+      SuperAdminSession: {
+        payload: Prisma.$SuperAdminSessionPayload<ExtArgs>
+        fields: Prisma.SuperAdminSessionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SuperAdminSessionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SuperAdminSessionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SuperAdminSessionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SuperAdminSessionPayload>
+          }
+          findFirst: {
+            args: Prisma.SuperAdminSessionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SuperAdminSessionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SuperAdminSessionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SuperAdminSessionPayload>
+          }
+          findMany: {
+            args: Prisma.SuperAdminSessionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SuperAdminSessionPayload>[]
+          }
+          create: {
+            args: Prisma.SuperAdminSessionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SuperAdminSessionPayload>
+          }
+          createMany: {
+            args: Prisma.SuperAdminSessionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SuperAdminSessionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SuperAdminSessionPayload>[]
+          }
+          delete: {
+            args: Prisma.SuperAdminSessionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SuperAdminSessionPayload>
+          }
+          update: {
+            args: Prisma.SuperAdminSessionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SuperAdminSessionPayload>
+          }
+          deleteMany: {
+            args: Prisma.SuperAdminSessionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SuperAdminSessionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.SuperAdminSessionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SuperAdminSessionPayload>
+          }
+          aggregate: {
+            args: Prisma.SuperAdminSessionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSuperAdminSession>
+          }
+          groupBy: {
+            args: Prisma.SuperAdminSessionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SuperAdminSessionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SuperAdminSessionCountArgs<ExtArgs>
+            result: $Utils.Optional<SuperAdminSessionCountAggregateOutputType> | number
+          }
+        }
+      }
+      SuperAdminSessionActivity: {
+        payload: Prisma.$SuperAdminSessionActivityPayload<ExtArgs>
+        fields: Prisma.SuperAdminSessionActivityFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SuperAdminSessionActivityFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SuperAdminSessionActivityPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SuperAdminSessionActivityFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SuperAdminSessionActivityPayload>
+          }
+          findFirst: {
+            args: Prisma.SuperAdminSessionActivityFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SuperAdminSessionActivityPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SuperAdminSessionActivityFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SuperAdminSessionActivityPayload>
+          }
+          findMany: {
+            args: Prisma.SuperAdminSessionActivityFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SuperAdminSessionActivityPayload>[]
+          }
+          create: {
+            args: Prisma.SuperAdminSessionActivityCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SuperAdminSessionActivityPayload>
+          }
+          createMany: {
+            args: Prisma.SuperAdminSessionActivityCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SuperAdminSessionActivityCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SuperAdminSessionActivityPayload>[]
+          }
+          delete: {
+            args: Prisma.SuperAdminSessionActivityDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SuperAdminSessionActivityPayload>
+          }
+          update: {
+            args: Prisma.SuperAdminSessionActivityUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SuperAdminSessionActivityPayload>
+          }
+          deleteMany: {
+            args: Prisma.SuperAdminSessionActivityDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SuperAdminSessionActivityUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.SuperAdminSessionActivityUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SuperAdminSessionActivityPayload>
+          }
+          aggregate: {
+            args: Prisma.SuperAdminSessionActivityAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSuperAdminSessionActivity>
+          }
+          groupBy: {
+            args: Prisma.SuperAdminSessionActivityGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SuperAdminSessionActivityGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SuperAdminSessionActivityCountArgs<ExtArgs>
+            result: $Utils.Optional<SuperAdminSessionActivityCountAggregateOutputType> | number
+          }
+        }
+      }
+      SecurityEvent: {
+        payload: Prisma.$SecurityEventPayload<ExtArgs>
+        fields: Prisma.SecurityEventFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SecurityEventFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SecurityEventPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SecurityEventFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SecurityEventPayload>
+          }
+          findFirst: {
+            args: Prisma.SecurityEventFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SecurityEventPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SecurityEventFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SecurityEventPayload>
+          }
+          findMany: {
+            args: Prisma.SecurityEventFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SecurityEventPayload>[]
+          }
+          create: {
+            args: Prisma.SecurityEventCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SecurityEventPayload>
+          }
+          createMany: {
+            args: Prisma.SecurityEventCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SecurityEventCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SecurityEventPayload>[]
+          }
+          delete: {
+            args: Prisma.SecurityEventDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SecurityEventPayload>
+          }
+          update: {
+            args: Prisma.SecurityEventUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SecurityEventPayload>
+          }
+          deleteMany: {
+            args: Prisma.SecurityEventDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SecurityEventUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.SecurityEventUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SecurityEventPayload>
+          }
+          aggregate: {
+            args: Prisma.SecurityEventAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSecurityEvent>
+          }
+          groupBy: {
+            args: Prisma.SecurityEventGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SecurityEventGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SecurityEventCountArgs<ExtArgs>
+            result: $Utils.Optional<SecurityEventCountAggregateOutputType> | number
           }
         }
       }
@@ -3046,76 +3384,6 @@ export namespace Prisma {
           }
         }
       }
-      EmailProviderConfig: {
-        payload: Prisma.$EmailProviderConfigPayload<ExtArgs>
-        fields: Prisma.EmailProviderConfigFieldRefs
-        operations: {
-          findUnique: {
-            args: Prisma.EmailProviderConfigFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$EmailProviderConfigPayload> | null
-          }
-          findUniqueOrThrow: {
-            args: Prisma.EmailProviderConfigFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$EmailProviderConfigPayload>
-          }
-          findFirst: {
-            args: Prisma.EmailProviderConfigFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$EmailProviderConfigPayload> | null
-          }
-          findFirstOrThrow: {
-            args: Prisma.EmailProviderConfigFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$EmailProviderConfigPayload>
-          }
-          findMany: {
-            args: Prisma.EmailProviderConfigFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$EmailProviderConfigPayload>[]
-          }
-          create: {
-            args: Prisma.EmailProviderConfigCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$EmailProviderConfigPayload>
-          }
-          createMany: {
-            args: Prisma.EmailProviderConfigCreateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          createManyAndReturn: {
-            args: Prisma.EmailProviderConfigCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$EmailProviderConfigPayload>[]
-          }
-          delete: {
-            args: Prisma.EmailProviderConfigDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$EmailProviderConfigPayload>
-          }
-          update: {
-            args: Prisma.EmailProviderConfigUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$EmailProviderConfigPayload>
-          }
-          deleteMany: {
-            args: Prisma.EmailProviderConfigDeleteManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateMany: {
-            args: Prisma.EmailProviderConfigUpdateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          upsert: {
-            args: Prisma.EmailProviderConfigUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$EmailProviderConfigPayload>
-          }
-          aggregate: {
-            args: Prisma.EmailProviderConfigAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateEmailProviderConfig>
-          }
-          groupBy: {
-            args: Prisma.EmailProviderConfigGroupByArgs<ExtArgs>
-            result: $Utils.Optional<EmailProviderConfigGroupByOutputType>[]
-          }
-          count: {
-            args: Prisma.EmailProviderConfigCountArgs<ExtArgs>
-            result: $Utils.Optional<EmailProviderConfigCountAggregateOutputType> | number
-          }
-        }
-      }
       PlatformIntegration: {
         payload: Prisma.$PlatformIntegrationPayload<ExtArgs>
         fields: Prisma.PlatformIntegrationFieldRefs
@@ -3606,6 +3874,426 @@ export namespace Prisma {
           }
         }
       }
+      PlatformCampaign: {
+        payload: Prisma.$PlatformCampaignPayload<ExtArgs>
+        fields: Prisma.PlatformCampaignFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PlatformCampaignFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PlatformCampaignFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignPayload>
+          }
+          findFirst: {
+            args: Prisma.PlatformCampaignFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PlatformCampaignFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignPayload>
+          }
+          findMany: {
+            args: Prisma.PlatformCampaignFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignPayload>[]
+          }
+          create: {
+            args: Prisma.PlatformCampaignCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignPayload>
+          }
+          createMany: {
+            args: Prisma.PlatformCampaignCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PlatformCampaignCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignPayload>[]
+          }
+          delete: {
+            args: Prisma.PlatformCampaignDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignPayload>
+          }
+          update: {
+            args: Prisma.PlatformCampaignUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignPayload>
+          }
+          deleteMany: {
+            args: Prisma.PlatformCampaignDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PlatformCampaignUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PlatformCampaignUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignPayload>
+          }
+          aggregate: {
+            args: Prisma.PlatformCampaignAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePlatformCampaign>
+          }
+          groupBy: {
+            args: Prisma.PlatformCampaignGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PlatformCampaignGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PlatformCampaignCountArgs<ExtArgs>
+            result: $Utils.Optional<PlatformCampaignCountAggregateOutputType> | number
+          }
+        }
+      }
+      PlatformCampaignMessage: {
+        payload: Prisma.$PlatformCampaignMessagePayload<ExtArgs>
+        fields: Prisma.PlatformCampaignMessageFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PlatformCampaignMessageFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignMessagePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PlatformCampaignMessageFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignMessagePayload>
+          }
+          findFirst: {
+            args: Prisma.PlatformCampaignMessageFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignMessagePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PlatformCampaignMessageFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignMessagePayload>
+          }
+          findMany: {
+            args: Prisma.PlatformCampaignMessageFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignMessagePayload>[]
+          }
+          create: {
+            args: Prisma.PlatformCampaignMessageCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignMessagePayload>
+          }
+          createMany: {
+            args: Prisma.PlatformCampaignMessageCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PlatformCampaignMessageCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignMessagePayload>[]
+          }
+          delete: {
+            args: Prisma.PlatformCampaignMessageDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignMessagePayload>
+          }
+          update: {
+            args: Prisma.PlatformCampaignMessageUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignMessagePayload>
+          }
+          deleteMany: {
+            args: Prisma.PlatformCampaignMessageDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PlatformCampaignMessageUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PlatformCampaignMessageUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignMessagePayload>
+          }
+          aggregate: {
+            args: Prisma.PlatformCampaignMessageAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePlatformCampaignMessage>
+          }
+          groupBy: {
+            args: Prisma.PlatformCampaignMessageGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PlatformCampaignMessageGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PlatformCampaignMessageCountArgs<ExtArgs>
+            result: $Utils.Optional<PlatformCampaignMessageCountAggregateOutputType> | number
+          }
+        }
+      }
+      PlatformLead: {
+        payload: Prisma.$PlatformLeadPayload<ExtArgs>
+        fields: Prisma.PlatformLeadFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PlatformLeadFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformLeadPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PlatformLeadFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformLeadPayload>
+          }
+          findFirst: {
+            args: Prisma.PlatformLeadFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformLeadPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PlatformLeadFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformLeadPayload>
+          }
+          findMany: {
+            args: Prisma.PlatformLeadFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformLeadPayload>[]
+          }
+          create: {
+            args: Prisma.PlatformLeadCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformLeadPayload>
+          }
+          createMany: {
+            args: Prisma.PlatformLeadCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PlatformLeadCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformLeadPayload>[]
+          }
+          delete: {
+            args: Prisma.PlatformLeadDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformLeadPayload>
+          }
+          update: {
+            args: Prisma.PlatformLeadUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformLeadPayload>
+          }
+          deleteMany: {
+            args: Prisma.PlatformLeadDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PlatformLeadUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PlatformLeadUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformLeadPayload>
+          }
+          aggregate: {
+            args: Prisma.PlatformLeadAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePlatformLead>
+          }
+          groupBy: {
+            args: Prisma.PlatformLeadGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PlatformLeadGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PlatformLeadCountArgs<ExtArgs>
+            result: $Utils.Optional<PlatformLeadCountAggregateOutputType> | number
+          }
+        }
+      }
+      PlatformLeadActivity: {
+        payload: Prisma.$PlatformLeadActivityPayload<ExtArgs>
+        fields: Prisma.PlatformLeadActivityFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PlatformLeadActivityFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformLeadActivityPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PlatformLeadActivityFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformLeadActivityPayload>
+          }
+          findFirst: {
+            args: Prisma.PlatformLeadActivityFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformLeadActivityPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PlatformLeadActivityFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformLeadActivityPayload>
+          }
+          findMany: {
+            args: Prisma.PlatformLeadActivityFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformLeadActivityPayload>[]
+          }
+          create: {
+            args: Prisma.PlatformLeadActivityCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformLeadActivityPayload>
+          }
+          createMany: {
+            args: Prisma.PlatformLeadActivityCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PlatformLeadActivityCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformLeadActivityPayload>[]
+          }
+          delete: {
+            args: Prisma.PlatformLeadActivityDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformLeadActivityPayload>
+          }
+          update: {
+            args: Prisma.PlatformLeadActivityUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformLeadActivityPayload>
+          }
+          deleteMany: {
+            args: Prisma.PlatformLeadActivityDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PlatformLeadActivityUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PlatformLeadActivityUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformLeadActivityPayload>
+          }
+          aggregate: {
+            args: Prisma.PlatformLeadActivityAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePlatformLeadActivity>
+          }
+          groupBy: {
+            args: Prisma.PlatformLeadActivityGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PlatformLeadActivityGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PlatformLeadActivityCountArgs<ExtArgs>
+            result: $Utils.Optional<PlatformLeadActivityCountAggregateOutputType> | number
+          }
+        }
+      }
+      LeadImportBatch: {
+        payload: Prisma.$LeadImportBatchPayload<ExtArgs>
+        fields: Prisma.LeadImportBatchFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.LeadImportBatchFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadImportBatchPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.LeadImportBatchFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadImportBatchPayload>
+          }
+          findFirst: {
+            args: Prisma.LeadImportBatchFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadImportBatchPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.LeadImportBatchFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadImportBatchPayload>
+          }
+          findMany: {
+            args: Prisma.LeadImportBatchFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadImportBatchPayload>[]
+          }
+          create: {
+            args: Prisma.LeadImportBatchCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadImportBatchPayload>
+          }
+          createMany: {
+            args: Prisma.LeadImportBatchCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.LeadImportBatchCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadImportBatchPayload>[]
+          }
+          delete: {
+            args: Prisma.LeadImportBatchDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadImportBatchPayload>
+          }
+          update: {
+            args: Prisma.LeadImportBatchUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadImportBatchPayload>
+          }
+          deleteMany: {
+            args: Prisma.LeadImportBatchDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.LeadImportBatchUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.LeadImportBatchUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadImportBatchPayload>
+          }
+          aggregate: {
+            args: Prisma.LeadImportBatchAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLeadImportBatch>
+          }
+          groupBy: {
+            args: Prisma.LeadImportBatchGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LeadImportBatchGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.LeadImportBatchCountArgs<ExtArgs>
+            result: $Utils.Optional<LeadImportBatchCountAggregateOutputType> | number
+          }
+        }
+      }
+      GlobalWhatsAppTemplate: {
+        payload: Prisma.$GlobalWhatsAppTemplatePayload<ExtArgs>
+        fields: Prisma.GlobalWhatsAppTemplateFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.GlobalWhatsAppTemplateFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GlobalWhatsAppTemplatePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.GlobalWhatsAppTemplateFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GlobalWhatsAppTemplatePayload>
+          }
+          findFirst: {
+            args: Prisma.GlobalWhatsAppTemplateFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GlobalWhatsAppTemplatePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.GlobalWhatsAppTemplateFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GlobalWhatsAppTemplatePayload>
+          }
+          findMany: {
+            args: Prisma.GlobalWhatsAppTemplateFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GlobalWhatsAppTemplatePayload>[]
+          }
+          create: {
+            args: Prisma.GlobalWhatsAppTemplateCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GlobalWhatsAppTemplatePayload>
+          }
+          createMany: {
+            args: Prisma.GlobalWhatsAppTemplateCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.GlobalWhatsAppTemplateCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GlobalWhatsAppTemplatePayload>[]
+          }
+          delete: {
+            args: Prisma.GlobalWhatsAppTemplateDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GlobalWhatsAppTemplatePayload>
+          }
+          update: {
+            args: Prisma.GlobalWhatsAppTemplateUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GlobalWhatsAppTemplatePayload>
+          }
+          deleteMany: {
+            args: Prisma.GlobalWhatsAppTemplateDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.GlobalWhatsAppTemplateUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.GlobalWhatsAppTemplateUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GlobalWhatsAppTemplatePayload>
+          }
+          aggregate: {
+            args: Prisma.GlobalWhatsAppTemplateAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateGlobalWhatsAppTemplate>
+          }
+          groupBy: {
+            args: Prisma.GlobalWhatsAppTemplateGroupByArgs<ExtArgs>
+            result: $Utils.Optional<GlobalWhatsAppTemplateGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.GlobalWhatsAppTemplateCountArgs<ExtArgs>
+            result: $Utils.Optional<GlobalWhatsAppTemplateCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -3833,9 +4521,9 @@ export namespace Prisma {
     apiKeys: number
     databaseConfigChanges: number
     temporaryPasswords: number
-    emailConfigs: number
     platformIntegrations: number
     createdAdmins: number
+    sessions: number
   }
 
   export type SuperAdminCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3843,9 +4531,9 @@ export namespace Prisma {
     apiKeys?: boolean | SuperAdminCountOutputTypeCountApiKeysArgs
     databaseConfigChanges?: boolean | SuperAdminCountOutputTypeCountDatabaseConfigChangesArgs
     temporaryPasswords?: boolean | SuperAdminCountOutputTypeCountTemporaryPasswordsArgs
-    emailConfigs?: boolean | SuperAdminCountOutputTypeCountEmailConfigsArgs
     platformIntegrations?: boolean | SuperAdminCountOutputTypeCountPlatformIntegrationsArgs
     createdAdmins?: boolean | SuperAdminCountOutputTypeCountCreatedAdminsArgs
+    sessions?: boolean | SuperAdminCountOutputTypeCountSessionsArgs
   }
 
   // Custom InputTypes
@@ -3890,13 +4578,6 @@ export namespace Prisma {
   /**
    * SuperAdminCountOutputType without action
    */
-  export type SuperAdminCountOutputTypeCountEmailConfigsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: EmailProviderConfigWhereInput
-  }
-
-  /**
-   * SuperAdminCountOutputType without action
-   */
   export type SuperAdminCountOutputTypeCountPlatformIntegrationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PlatformIntegrationWhereInput
   }
@@ -3906,6 +4587,44 @@ export namespace Prisma {
    */
   export type SuperAdminCountOutputTypeCountCreatedAdminsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: SuperAdminWhereInput
+  }
+
+  /**
+   * SuperAdminCountOutputType without action
+   */
+  export type SuperAdminCountOutputTypeCountSessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SuperAdminSessionWhereInput
+  }
+
+
+  /**
+   * Count Type SuperAdminSessionCountOutputType
+   */
+
+  export type SuperAdminSessionCountOutputType = {
+    activities: number
+  }
+
+  export type SuperAdminSessionCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    activities?: boolean | SuperAdminSessionCountOutputTypeCountActivitiesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * SuperAdminSessionCountOutputType without action
+   */
+  export type SuperAdminSessionCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SuperAdminSessionCountOutputType
+     */
+    select?: SuperAdminSessionCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * SuperAdminSessionCountOutputType without action
+   */
+  export type SuperAdminSessionCountOutputTypeCountActivitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SuperAdminSessionActivityWhereInput
   }
 
 
@@ -4284,6 +5003,68 @@ export namespace Prisma {
    */
   export type PlatformSettingsCountOutputTypeCountBankingDetailsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PlatformBankingDetailWhereInput
+  }
+
+
+  /**
+   * Count Type PlatformCampaignCountOutputType
+   */
+
+  export type PlatformCampaignCountOutputType = {
+    messages: number
+  }
+
+  export type PlatformCampaignCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    messages?: boolean | PlatformCampaignCountOutputTypeCountMessagesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * PlatformCampaignCountOutputType without action
+   */
+  export type PlatformCampaignCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignCountOutputType
+     */
+    select?: PlatformCampaignCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * PlatformCampaignCountOutputType without action
+   */
+  export type PlatformCampaignCountOutputTypeCountMessagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PlatformCampaignMessageWhereInput
+  }
+
+
+  /**
+   * Count Type PlatformLeadCountOutputType
+   */
+
+  export type PlatformLeadCountOutputType = {
+    activities: number
+  }
+
+  export type PlatformLeadCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    activities?: boolean | PlatformLeadCountOutputTypeCountActivitiesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * PlatformLeadCountOutputType without action
+   */
+  export type PlatformLeadCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformLeadCountOutputType
+     */
+    select?: PlatformLeadCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * PlatformLeadCountOutputType without action
+   */
+  export type PlatformLeadCountOutputTypeCountActivitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PlatformLeadActivityWhereInput
   }
 
 
@@ -9406,10 +10187,10 @@ export namespace Prisma {
     apiKeys?: boolean | SuperAdmin$apiKeysArgs<ExtArgs>
     databaseConfigChanges?: boolean | SuperAdmin$databaseConfigChangesArgs<ExtArgs>
     temporaryPasswords?: boolean | SuperAdmin$temporaryPasswordsArgs<ExtArgs>
-    emailConfigs?: boolean | SuperAdmin$emailConfigsArgs<ExtArgs>
     platformIntegrations?: boolean | SuperAdmin$platformIntegrationsArgs<ExtArgs>
     createdByAdmin?: boolean | SuperAdmin$createdByAdminArgs<ExtArgs>
     createdAdmins?: boolean | SuperAdmin$createdAdminsArgs<ExtArgs>
+    sessions?: boolean | SuperAdmin$sessionsArgs<ExtArgs>
     _count?: boolean | SuperAdminCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["superAdmin"]>
 
@@ -9453,10 +10234,10 @@ export namespace Prisma {
     apiKeys?: boolean | SuperAdmin$apiKeysArgs<ExtArgs>
     databaseConfigChanges?: boolean | SuperAdmin$databaseConfigChangesArgs<ExtArgs>
     temporaryPasswords?: boolean | SuperAdmin$temporaryPasswordsArgs<ExtArgs>
-    emailConfigs?: boolean | SuperAdmin$emailConfigsArgs<ExtArgs>
     platformIntegrations?: boolean | SuperAdmin$platformIntegrationsArgs<ExtArgs>
     createdByAdmin?: boolean | SuperAdmin$createdByAdminArgs<ExtArgs>
     createdAdmins?: boolean | SuperAdmin$createdAdminsArgs<ExtArgs>
+    sessions?: boolean | SuperAdmin$sessionsArgs<ExtArgs>
     _count?: boolean | SuperAdminCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type SuperAdminIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -9470,10 +10251,10 @@ export namespace Prisma {
       apiKeys: Prisma.$SuperAdminAPIKeyPayload<ExtArgs>[]
       databaseConfigChanges: Prisma.$DatabaseConfigHistoryPayload<ExtArgs>[]
       temporaryPasswords: Prisma.$TenantAdminTemporaryPasswordPayload<ExtArgs>[]
-      emailConfigs: Prisma.$EmailProviderConfigPayload<ExtArgs>[]
       platformIntegrations: Prisma.$PlatformIntegrationPayload<ExtArgs>[]
       createdByAdmin: Prisma.$SuperAdminPayload<ExtArgs> | null
       createdAdmins: Prisma.$SuperAdminPayload<ExtArgs>[]
+      sessions: Prisma.$SuperAdminSessionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -9858,10 +10639,10 @@ export namespace Prisma {
     apiKeys<T extends SuperAdmin$apiKeysArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdmin$apiKeysArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SuperAdminAPIKeyPayload<ExtArgs>, T, "findMany"> | Null>
     databaseConfigChanges<T extends SuperAdmin$databaseConfigChangesArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdmin$databaseConfigChangesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DatabaseConfigHistoryPayload<ExtArgs>, T, "findMany"> | Null>
     temporaryPasswords<T extends SuperAdmin$temporaryPasswordsArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdmin$temporaryPasswordsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantAdminTemporaryPasswordPayload<ExtArgs>, T, "findMany"> | Null>
-    emailConfigs<T extends SuperAdmin$emailConfigsArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdmin$emailConfigsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailProviderConfigPayload<ExtArgs>, T, "findMany"> | Null>
     platformIntegrations<T extends SuperAdmin$platformIntegrationsArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdmin$platformIntegrationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlatformIntegrationPayload<ExtArgs>, T, "findMany"> | Null>
     createdByAdmin<T extends SuperAdmin$createdByAdminArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdmin$createdByAdminArgs<ExtArgs>>): Prisma__SuperAdminClient<$Result.GetResult<Prisma.$SuperAdminPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     createdAdmins<T extends SuperAdmin$createdAdminsArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdmin$createdAdminsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SuperAdminPayload<ExtArgs>, T, "findMany"> | Null>
+    sessions<T extends SuperAdmin$sessionsArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdmin$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SuperAdminSessionPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -10303,26 +11084,6 @@ export namespace Prisma {
   }
 
   /**
-   * SuperAdmin.emailConfigs
-   */
-  export type SuperAdmin$emailConfigsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the EmailProviderConfig
-     */
-    select?: EmailProviderConfigSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: EmailProviderConfigInclude<ExtArgs> | null
-    where?: EmailProviderConfigWhereInput
-    orderBy?: EmailProviderConfigOrderByWithRelationInput | EmailProviderConfigOrderByWithRelationInput[]
-    cursor?: EmailProviderConfigWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: EmailProviderConfigScalarFieldEnum | EmailProviderConfigScalarFieldEnum[]
-  }
-
-  /**
    * SuperAdmin.platformIntegrations
    */
   export type SuperAdmin$platformIntegrationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -10378,6 +11139,26 @@ export namespace Prisma {
   }
 
   /**
+   * SuperAdmin.sessions
+   */
+  export type SuperAdmin$sessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SuperAdminSession
+     */
+    select?: SuperAdminSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SuperAdminSessionInclude<ExtArgs> | null
+    where?: SuperAdminSessionWhereInput
+    orderBy?: SuperAdminSessionOrderByWithRelationInput | SuperAdminSessionOrderByWithRelationInput[]
+    cursor?: SuperAdminSessionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SuperAdminSessionScalarFieldEnum | SuperAdminSessionScalarFieldEnum[]
+  }
+
+  /**
    * SuperAdmin without action
    */
   export type SuperAdminDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -10389,6 +11170,3070 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: SuperAdminInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SuperAdminSession
+   */
+
+  export type AggregateSuperAdminSession = {
+    _count: SuperAdminSessionCountAggregateOutputType | null
+    _min: SuperAdminSessionMinAggregateOutputType | null
+    _max: SuperAdminSessionMaxAggregateOutputType | null
+  }
+
+  export type SuperAdminSessionMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    sessionToken: string | null
+    refreshToken: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    deviceFingerprint: string | null
+    isActive: boolean | null
+    isRevoked: boolean | null
+    revokedAt: Date | null
+    revokedBy: string | null
+    revokedReason: string | null
+    createdAt: Date | null
+    lastActivityAt: Date | null
+    expiresAt: Date | null
+  }
+
+  export type SuperAdminSessionMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    sessionToken: string | null
+    refreshToken: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    deviceFingerprint: string | null
+    isActive: boolean | null
+    isRevoked: boolean | null
+    revokedAt: Date | null
+    revokedBy: string | null
+    revokedReason: string | null
+    createdAt: Date | null
+    lastActivityAt: Date | null
+    expiresAt: Date | null
+  }
+
+  export type SuperAdminSessionCountAggregateOutputType = {
+    id: number
+    userId: number
+    sessionToken: number
+    refreshToken: number
+    ipAddress: number
+    userAgent: number
+    deviceFingerprint: number
+    isActive: number
+    isRevoked: number
+    revokedAt: number
+    revokedBy: number
+    revokedReason: number
+    createdAt: number
+    lastActivityAt: number
+    expiresAt: number
+    _all: number
+  }
+
+
+  export type SuperAdminSessionMinAggregateInputType = {
+    id?: true
+    userId?: true
+    sessionToken?: true
+    refreshToken?: true
+    ipAddress?: true
+    userAgent?: true
+    deviceFingerprint?: true
+    isActive?: true
+    isRevoked?: true
+    revokedAt?: true
+    revokedBy?: true
+    revokedReason?: true
+    createdAt?: true
+    lastActivityAt?: true
+    expiresAt?: true
+  }
+
+  export type SuperAdminSessionMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    sessionToken?: true
+    refreshToken?: true
+    ipAddress?: true
+    userAgent?: true
+    deviceFingerprint?: true
+    isActive?: true
+    isRevoked?: true
+    revokedAt?: true
+    revokedBy?: true
+    revokedReason?: true
+    createdAt?: true
+    lastActivityAt?: true
+    expiresAt?: true
+  }
+
+  export type SuperAdminSessionCountAggregateInputType = {
+    id?: true
+    userId?: true
+    sessionToken?: true
+    refreshToken?: true
+    ipAddress?: true
+    userAgent?: true
+    deviceFingerprint?: true
+    isActive?: true
+    isRevoked?: true
+    revokedAt?: true
+    revokedBy?: true
+    revokedReason?: true
+    createdAt?: true
+    lastActivityAt?: true
+    expiresAt?: true
+    _all?: true
+  }
+
+  export type SuperAdminSessionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SuperAdminSession to aggregate.
+     */
+    where?: SuperAdminSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SuperAdminSessions to fetch.
+     */
+    orderBy?: SuperAdminSessionOrderByWithRelationInput | SuperAdminSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SuperAdminSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SuperAdminSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SuperAdminSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SuperAdminSessions
+    **/
+    _count?: true | SuperAdminSessionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SuperAdminSessionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SuperAdminSessionMaxAggregateInputType
+  }
+
+  export type GetSuperAdminSessionAggregateType<T extends SuperAdminSessionAggregateArgs> = {
+        [P in keyof T & keyof AggregateSuperAdminSession]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSuperAdminSession[P]>
+      : GetScalarType<T[P], AggregateSuperAdminSession[P]>
+  }
+
+
+
+
+  export type SuperAdminSessionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SuperAdminSessionWhereInput
+    orderBy?: SuperAdminSessionOrderByWithAggregationInput | SuperAdminSessionOrderByWithAggregationInput[]
+    by: SuperAdminSessionScalarFieldEnum[] | SuperAdminSessionScalarFieldEnum
+    having?: SuperAdminSessionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SuperAdminSessionCountAggregateInputType | true
+    _min?: SuperAdminSessionMinAggregateInputType
+    _max?: SuperAdminSessionMaxAggregateInputType
+  }
+
+  export type SuperAdminSessionGroupByOutputType = {
+    id: string
+    userId: string
+    sessionToken: string
+    refreshToken: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    deviceFingerprint: string | null
+    isActive: boolean
+    isRevoked: boolean
+    revokedAt: Date | null
+    revokedBy: string | null
+    revokedReason: string | null
+    createdAt: Date
+    lastActivityAt: Date
+    expiresAt: Date
+    _count: SuperAdminSessionCountAggregateOutputType | null
+    _min: SuperAdminSessionMinAggregateOutputType | null
+    _max: SuperAdminSessionMaxAggregateOutputType | null
+  }
+
+  type GetSuperAdminSessionGroupByPayload<T extends SuperAdminSessionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SuperAdminSessionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SuperAdminSessionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SuperAdminSessionGroupByOutputType[P]>
+            : GetScalarType<T[P], SuperAdminSessionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SuperAdminSessionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    sessionToken?: boolean
+    refreshToken?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    deviceFingerprint?: boolean
+    isActive?: boolean
+    isRevoked?: boolean
+    revokedAt?: boolean
+    revokedBy?: boolean
+    revokedReason?: boolean
+    createdAt?: boolean
+    lastActivityAt?: boolean
+    expiresAt?: boolean
+    user?: boolean | SuperAdminDefaultArgs<ExtArgs>
+    activities?: boolean | SuperAdminSession$activitiesArgs<ExtArgs>
+    _count?: boolean | SuperAdminSessionCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["superAdminSession"]>
+
+  export type SuperAdminSessionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    sessionToken?: boolean
+    refreshToken?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    deviceFingerprint?: boolean
+    isActive?: boolean
+    isRevoked?: boolean
+    revokedAt?: boolean
+    revokedBy?: boolean
+    revokedReason?: boolean
+    createdAt?: boolean
+    lastActivityAt?: boolean
+    expiresAt?: boolean
+    user?: boolean | SuperAdminDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["superAdminSession"]>
+
+  export type SuperAdminSessionSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    sessionToken?: boolean
+    refreshToken?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    deviceFingerprint?: boolean
+    isActive?: boolean
+    isRevoked?: boolean
+    revokedAt?: boolean
+    revokedBy?: boolean
+    revokedReason?: boolean
+    createdAt?: boolean
+    lastActivityAt?: boolean
+    expiresAt?: boolean
+  }
+
+  export type SuperAdminSessionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | SuperAdminDefaultArgs<ExtArgs>
+    activities?: boolean | SuperAdminSession$activitiesArgs<ExtArgs>
+    _count?: boolean | SuperAdminSessionCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type SuperAdminSessionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | SuperAdminDefaultArgs<ExtArgs>
+  }
+
+  export type $SuperAdminSessionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SuperAdminSession"
+    objects: {
+      user: Prisma.$SuperAdminPayload<ExtArgs>
+      activities: Prisma.$SuperAdminSessionActivityPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      sessionToken: string
+      refreshToken: string | null
+      ipAddress: string | null
+      userAgent: string | null
+      deviceFingerprint: string | null
+      isActive: boolean
+      isRevoked: boolean
+      revokedAt: Date | null
+      revokedBy: string | null
+      revokedReason: string | null
+      createdAt: Date
+      lastActivityAt: Date
+      expiresAt: Date
+    }, ExtArgs["result"]["superAdminSession"]>
+    composites: {}
+  }
+
+  type SuperAdminSessionGetPayload<S extends boolean | null | undefined | SuperAdminSessionDefaultArgs> = $Result.GetResult<Prisma.$SuperAdminSessionPayload, S>
+
+  type SuperAdminSessionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<SuperAdminSessionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: SuperAdminSessionCountAggregateInputType | true
+    }
+
+  export interface SuperAdminSessionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SuperAdminSession'], meta: { name: 'SuperAdminSession' } }
+    /**
+     * Find zero or one SuperAdminSession that matches the filter.
+     * @param {SuperAdminSessionFindUniqueArgs} args - Arguments to find a SuperAdminSession
+     * @example
+     * // Get one SuperAdminSession
+     * const superAdminSession = await prisma.superAdminSession.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SuperAdminSessionFindUniqueArgs>(args: SelectSubset<T, SuperAdminSessionFindUniqueArgs<ExtArgs>>): Prisma__SuperAdminSessionClient<$Result.GetResult<Prisma.$SuperAdminSessionPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one SuperAdminSession that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {SuperAdminSessionFindUniqueOrThrowArgs} args - Arguments to find a SuperAdminSession
+     * @example
+     * // Get one SuperAdminSession
+     * const superAdminSession = await prisma.superAdminSession.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SuperAdminSessionFindUniqueOrThrowArgs>(args: SelectSubset<T, SuperAdminSessionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SuperAdminSessionClient<$Result.GetResult<Prisma.$SuperAdminSessionPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first SuperAdminSession that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SuperAdminSessionFindFirstArgs} args - Arguments to find a SuperAdminSession
+     * @example
+     * // Get one SuperAdminSession
+     * const superAdminSession = await prisma.superAdminSession.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SuperAdminSessionFindFirstArgs>(args?: SelectSubset<T, SuperAdminSessionFindFirstArgs<ExtArgs>>): Prisma__SuperAdminSessionClient<$Result.GetResult<Prisma.$SuperAdminSessionPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first SuperAdminSession that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SuperAdminSessionFindFirstOrThrowArgs} args - Arguments to find a SuperAdminSession
+     * @example
+     * // Get one SuperAdminSession
+     * const superAdminSession = await prisma.superAdminSession.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SuperAdminSessionFindFirstOrThrowArgs>(args?: SelectSubset<T, SuperAdminSessionFindFirstOrThrowArgs<ExtArgs>>): Prisma__SuperAdminSessionClient<$Result.GetResult<Prisma.$SuperAdminSessionPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more SuperAdminSessions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SuperAdminSessionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SuperAdminSessions
+     * const superAdminSessions = await prisma.superAdminSession.findMany()
+     * 
+     * // Get first 10 SuperAdminSessions
+     * const superAdminSessions = await prisma.superAdminSession.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const superAdminSessionWithIdOnly = await prisma.superAdminSession.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SuperAdminSessionFindManyArgs>(args?: SelectSubset<T, SuperAdminSessionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SuperAdminSessionPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a SuperAdminSession.
+     * @param {SuperAdminSessionCreateArgs} args - Arguments to create a SuperAdminSession.
+     * @example
+     * // Create one SuperAdminSession
+     * const SuperAdminSession = await prisma.superAdminSession.create({
+     *   data: {
+     *     // ... data to create a SuperAdminSession
+     *   }
+     * })
+     * 
+     */
+    create<T extends SuperAdminSessionCreateArgs>(args: SelectSubset<T, SuperAdminSessionCreateArgs<ExtArgs>>): Prisma__SuperAdminSessionClient<$Result.GetResult<Prisma.$SuperAdminSessionPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many SuperAdminSessions.
+     * @param {SuperAdminSessionCreateManyArgs} args - Arguments to create many SuperAdminSessions.
+     * @example
+     * // Create many SuperAdminSessions
+     * const superAdminSession = await prisma.superAdminSession.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SuperAdminSessionCreateManyArgs>(args?: SelectSubset<T, SuperAdminSessionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SuperAdminSessions and returns the data saved in the database.
+     * @param {SuperAdminSessionCreateManyAndReturnArgs} args - Arguments to create many SuperAdminSessions.
+     * @example
+     * // Create many SuperAdminSessions
+     * const superAdminSession = await prisma.superAdminSession.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SuperAdminSessions and only return the `id`
+     * const superAdminSessionWithIdOnly = await prisma.superAdminSession.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SuperAdminSessionCreateManyAndReturnArgs>(args?: SelectSubset<T, SuperAdminSessionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SuperAdminSessionPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a SuperAdminSession.
+     * @param {SuperAdminSessionDeleteArgs} args - Arguments to delete one SuperAdminSession.
+     * @example
+     * // Delete one SuperAdminSession
+     * const SuperAdminSession = await prisma.superAdminSession.delete({
+     *   where: {
+     *     // ... filter to delete one SuperAdminSession
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SuperAdminSessionDeleteArgs>(args: SelectSubset<T, SuperAdminSessionDeleteArgs<ExtArgs>>): Prisma__SuperAdminSessionClient<$Result.GetResult<Prisma.$SuperAdminSessionPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one SuperAdminSession.
+     * @param {SuperAdminSessionUpdateArgs} args - Arguments to update one SuperAdminSession.
+     * @example
+     * // Update one SuperAdminSession
+     * const superAdminSession = await prisma.superAdminSession.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SuperAdminSessionUpdateArgs>(args: SelectSubset<T, SuperAdminSessionUpdateArgs<ExtArgs>>): Prisma__SuperAdminSessionClient<$Result.GetResult<Prisma.$SuperAdminSessionPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more SuperAdminSessions.
+     * @param {SuperAdminSessionDeleteManyArgs} args - Arguments to filter SuperAdminSessions to delete.
+     * @example
+     * // Delete a few SuperAdminSessions
+     * const { count } = await prisma.superAdminSession.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SuperAdminSessionDeleteManyArgs>(args?: SelectSubset<T, SuperAdminSessionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SuperAdminSessions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SuperAdminSessionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SuperAdminSessions
+     * const superAdminSession = await prisma.superAdminSession.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SuperAdminSessionUpdateManyArgs>(args: SelectSubset<T, SuperAdminSessionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one SuperAdminSession.
+     * @param {SuperAdminSessionUpsertArgs} args - Arguments to update or create a SuperAdminSession.
+     * @example
+     * // Update or create a SuperAdminSession
+     * const superAdminSession = await prisma.superAdminSession.upsert({
+     *   create: {
+     *     // ... data to create a SuperAdminSession
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SuperAdminSession we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SuperAdminSessionUpsertArgs>(args: SelectSubset<T, SuperAdminSessionUpsertArgs<ExtArgs>>): Prisma__SuperAdminSessionClient<$Result.GetResult<Prisma.$SuperAdminSessionPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of SuperAdminSessions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SuperAdminSessionCountArgs} args - Arguments to filter SuperAdminSessions to count.
+     * @example
+     * // Count the number of SuperAdminSessions
+     * const count = await prisma.superAdminSession.count({
+     *   where: {
+     *     // ... the filter for the SuperAdminSessions we want to count
+     *   }
+     * })
+    **/
+    count<T extends SuperAdminSessionCountArgs>(
+      args?: Subset<T, SuperAdminSessionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SuperAdminSessionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SuperAdminSession.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SuperAdminSessionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SuperAdminSessionAggregateArgs>(args: Subset<T, SuperAdminSessionAggregateArgs>): Prisma.PrismaPromise<GetSuperAdminSessionAggregateType<T>>
+
+    /**
+     * Group by SuperAdminSession.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SuperAdminSessionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SuperAdminSessionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SuperAdminSessionGroupByArgs['orderBy'] }
+        : { orderBy?: SuperAdminSessionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SuperAdminSessionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSuperAdminSessionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SuperAdminSession model
+   */
+  readonly fields: SuperAdminSessionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SuperAdminSession.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SuperAdminSessionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends SuperAdminDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdminDefaultArgs<ExtArgs>>): Prisma__SuperAdminClient<$Result.GetResult<Prisma.$SuperAdminPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    activities<T extends SuperAdminSession$activitiesArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdminSession$activitiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SuperAdminSessionActivityPayload<ExtArgs>, T, "findMany"> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SuperAdminSession model
+   */ 
+  interface SuperAdminSessionFieldRefs {
+    readonly id: FieldRef<"SuperAdminSession", 'String'>
+    readonly userId: FieldRef<"SuperAdminSession", 'String'>
+    readonly sessionToken: FieldRef<"SuperAdminSession", 'String'>
+    readonly refreshToken: FieldRef<"SuperAdminSession", 'String'>
+    readonly ipAddress: FieldRef<"SuperAdminSession", 'String'>
+    readonly userAgent: FieldRef<"SuperAdminSession", 'String'>
+    readonly deviceFingerprint: FieldRef<"SuperAdminSession", 'String'>
+    readonly isActive: FieldRef<"SuperAdminSession", 'Boolean'>
+    readonly isRevoked: FieldRef<"SuperAdminSession", 'Boolean'>
+    readonly revokedAt: FieldRef<"SuperAdminSession", 'DateTime'>
+    readonly revokedBy: FieldRef<"SuperAdminSession", 'String'>
+    readonly revokedReason: FieldRef<"SuperAdminSession", 'String'>
+    readonly createdAt: FieldRef<"SuperAdminSession", 'DateTime'>
+    readonly lastActivityAt: FieldRef<"SuperAdminSession", 'DateTime'>
+    readonly expiresAt: FieldRef<"SuperAdminSession", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SuperAdminSession findUnique
+   */
+  export type SuperAdminSessionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SuperAdminSession
+     */
+    select?: SuperAdminSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SuperAdminSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which SuperAdminSession to fetch.
+     */
+    where: SuperAdminSessionWhereUniqueInput
+  }
+
+  /**
+   * SuperAdminSession findUniqueOrThrow
+   */
+  export type SuperAdminSessionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SuperAdminSession
+     */
+    select?: SuperAdminSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SuperAdminSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which SuperAdminSession to fetch.
+     */
+    where: SuperAdminSessionWhereUniqueInput
+  }
+
+  /**
+   * SuperAdminSession findFirst
+   */
+  export type SuperAdminSessionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SuperAdminSession
+     */
+    select?: SuperAdminSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SuperAdminSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which SuperAdminSession to fetch.
+     */
+    where?: SuperAdminSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SuperAdminSessions to fetch.
+     */
+    orderBy?: SuperAdminSessionOrderByWithRelationInput | SuperAdminSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SuperAdminSessions.
+     */
+    cursor?: SuperAdminSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SuperAdminSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SuperAdminSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SuperAdminSessions.
+     */
+    distinct?: SuperAdminSessionScalarFieldEnum | SuperAdminSessionScalarFieldEnum[]
+  }
+
+  /**
+   * SuperAdminSession findFirstOrThrow
+   */
+  export type SuperAdminSessionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SuperAdminSession
+     */
+    select?: SuperAdminSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SuperAdminSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which SuperAdminSession to fetch.
+     */
+    where?: SuperAdminSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SuperAdminSessions to fetch.
+     */
+    orderBy?: SuperAdminSessionOrderByWithRelationInput | SuperAdminSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SuperAdminSessions.
+     */
+    cursor?: SuperAdminSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SuperAdminSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SuperAdminSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SuperAdminSessions.
+     */
+    distinct?: SuperAdminSessionScalarFieldEnum | SuperAdminSessionScalarFieldEnum[]
+  }
+
+  /**
+   * SuperAdminSession findMany
+   */
+  export type SuperAdminSessionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SuperAdminSession
+     */
+    select?: SuperAdminSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SuperAdminSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which SuperAdminSessions to fetch.
+     */
+    where?: SuperAdminSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SuperAdminSessions to fetch.
+     */
+    orderBy?: SuperAdminSessionOrderByWithRelationInput | SuperAdminSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SuperAdminSessions.
+     */
+    cursor?: SuperAdminSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SuperAdminSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SuperAdminSessions.
+     */
+    skip?: number
+    distinct?: SuperAdminSessionScalarFieldEnum | SuperAdminSessionScalarFieldEnum[]
+  }
+
+  /**
+   * SuperAdminSession create
+   */
+  export type SuperAdminSessionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SuperAdminSession
+     */
+    select?: SuperAdminSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SuperAdminSessionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SuperAdminSession.
+     */
+    data: XOR<SuperAdminSessionCreateInput, SuperAdminSessionUncheckedCreateInput>
+  }
+
+  /**
+   * SuperAdminSession createMany
+   */
+  export type SuperAdminSessionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SuperAdminSessions.
+     */
+    data: SuperAdminSessionCreateManyInput | SuperAdminSessionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SuperAdminSession createManyAndReturn
+   */
+  export type SuperAdminSessionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SuperAdminSession
+     */
+    select?: SuperAdminSessionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many SuperAdminSessions.
+     */
+    data: SuperAdminSessionCreateManyInput | SuperAdminSessionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SuperAdminSessionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SuperAdminSession update
+   */
+  export type SuperAdminSessionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SuperAdminSession
+     */
+    select?: SuperAdminSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SuperAdminSessionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SuperAdminSession.
+     */
+    data: XOR<SuperAdminSessionUpdateInput, SuperAdminSessionUncheckedUpdateInput>
+    /**
+     * Choose, which SuperAdminSession to update.
+     */
+    where: SuperAdminSessionWhereUniqueInput
+  }
+
+  /**
+   * SuperAdminSession updateMany
+   */
+  export type SuperAdminSessionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SuperAdminSessions.
+     */
+    data: XOR<SuperAdminSessionUpdateManyMutationInput, SuperAdminSessionUncheckedUpdateManyInput>
+    /**
+     * Filter which SuperAdminSessions to update
+     */
+    where?: SuperAdminSessionWhereInput
+  }
+
+  /**
+   * SuperAdminSession upsert
+   */
+  export type SuperAdminSessionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SuperAdminSession
+     */
+    select?: SuperAdminSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SuperAdminSessionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SuperAdminSession to update in case it exists.
+     */
+    where: SuperAdminSessionWhereUniqueInput
+    /**
+     * In case the SuperAdminSession found by the `where` argument doesn't exist, create a new SuperAdminSession with this data.
+     */
+    create: XOR<SuperAdminSessionCreateInput, SuperAdminSessionUncheckedCreateInput>
+    /**
+     * In case the SuperAdminSession was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SuperAdminSessionUpdateInput, SuperAdminSessionUncheckedUpdateInput>
+  }
+
+  /**
+   * SuperAdminSession delete
+   */
+  export type SuperAdminSessionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SuperAdminSession
+     */
+    select?: SuperAdminSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SuperAdminSessionInclude<ExtArgs> | null
+    /**
+     * Filter which SuperAdminSession to delete.
+     */
+    where: SuperAdminSessionWhereUniqueInput
+  }
+
+  /**
+   * SuperAdminSession deleteMany
+   */
+  export type SuperAdminSessionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SuperAdminSessions to delete
+     */
+    where?: SuperAdminSessionWhereInput
+  }
+
+  /**
+   * SuperAdminSession.activities
+   */
+  export type SuperAdminSession$activitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SuperAdminSessionActivity
+     */
+    select?: SuperAdminSessionActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SuperAdminSessionActivityInclude<ExtArgs> | null
+    where?: SuperAdminSessionActivityWhereInput
+    orderBy?: SuperAdminSessionActivityOrderByWithRelationInput | SuperAdminSessionActivityOrderByWithRelationInput[]
+    cursor?: SuperAdminSessionActivityWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SuperAdminSessionActivityScalarFieldEnum | SuperAdminSessionActivityScalarFieldEnum[]
+  }
+
+  /**
+   * SuperAdminSession without action
+   */
+  export type SuperAdminSessionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SuperAdminSession
+     */
+    select?: SuperAdminSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SuperAdminSessionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SuperAdminSessionActivity
+   */
+
+  export type AggregateSuperAdminSessionActivity = {
+    _count: SuperAdminSessionActivityCountAggregateOutputType | null
+    _avg: SuperAdminSessionActivityAvgAggregateOutputType | null
+    _sum: SuperAdminSessionActivitySumAggregateOutputType | null
+    _min: SuperAdminSessionActivityMinAggregateOutputType | null
+    _max: SuperAdminSessionActivityMaxAggregateOutputType | null
+  }
+
+  export type SuperAdminSessionActivityAvgAggregateOutputType = {
+    statusCode: number | null
+  }
+
+  export type SuperAdminSessionActivitySumAggregateOutputType = {
+    statusCode: number | null
+  }
+
+  export type SuperAdminSessionActivityMinAggregateOutputType = {
+    id: string | null
+    sessionId: string | null
+    action: string | null
+    endpoint: string | null
+    method: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    statusCode: number | null
+    timestamp: Date | null
+  }
+
+  export type SuperAdminSessionActivityMaxAggregateOutputType = {
+    id: string | null
+    sessionId: string | null
+    action: string | null
+    endpoint: string | null
+    method: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    statusCode: number | null
+    timestamp: Date | null
+  }
+
+  export type SuperAdminSessionActivityCountAggregateOutputType = {
+    id: number
+    sessionId: number
+    action: number
+    endpoint: number
+    method: number
+    ipAddress: number
+    userAgent: number
+    statusCode: number
+    timestamp: number
+    _all: number
+  }
+
+
+  export type SuperAdminSessionActivityAvgAggregateInputType = {
+    statusCode?: true
+  }
+
+  export type SuperAdminSessionActivitySumAggregateInputType = {
+    statusCode?: true
+  }
+
+  export type SuperAdminSessionActivityMinAggregateInputType = {
+    id?: true
+    sessionId?: true
+    action?: true
+    endpoint?: true
+    method?: true
+    ipAddress?: true
+    userAgent?: true
+    statusCode?: true
+    timestamp?: true
+  }
+
+  export type SuperAdminSessionActivityMaxAggregateInputType = {
+    id?: true
+    sessionId?: true
+    action?: true
+    endpoint?: true
+    method?: true
+    ipAddress?: true
+    userAgent?: true
+    statusCode?: true
+    timestamp?: true
+  }
+
+  export type SuperAdminSessionActivityCountAggregateInputType = {
+    id?: true
+    sessionId?: true
+    action?: true
+    endpoint?: true
+    method?: true
+    ipAddress?: true
+    userAgent?: true
+    statusCode?: true
+    timestamp?: true
+    _all?: true
+  }
+
+  export type SuperAdminSessionActivityAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SuperAdminSessionActivity to aggregate.
+     */
+    where?: SuperAdminSessionActivityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SuperAdminSessionActivities to fetch.
+     */
+    orderBy?: SuperAdminSessionActivityOrderByWithRelationInput | SuperAdminSessionActivityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SuperAdminSessionActivityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SuperAdminSessionActivities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SuperAdminSessionActivities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SuperAdminSessionActivities
+    **/
+    _count?: true | SuperAdminSessionActivityCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SuperAdminSessionActivityAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SuperAdminSessionActivitySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SuperAdminSessionActivityMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SuperAdminSessionActivityMaxAggregateInputType
+  }
+
+  export type GetSuperAdminSessionActivityAggregateType<T extends SuperAdminSessionActivityAggregateArgs> = {
+        [P in keyof T & keyof AggregateSuperAdminSessionActivity]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSuperAdminSessionActivity[P]>
+      : GetScalarType<T[P], AggregateSuperAdminSessionActivity[P]>
+  }
+
+
+
+
+  export type SuperAdminSessionActivityGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SuperAdminSessionActivityWhereInput
+    orderBy?: SuperAdminSessionActivityOrderByWithAggregationInput | SuperAdminSessionActivityOrderByWithAggregationInput[]
+    by: SuperAdminSessionActivityScalarFieldEnum[] | SuperAdminSessionActivityScalarFieldEnum
+    having?: SuperAdminSessionActivityScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SuperAdminSessionActivityCountAggregateInputType | true
+    _avg?: SuperAdminSessionActivityAvgAggregateInputType
+    _sum?: SuperAdminSessionActivitySumAggregateInputType
+    _min?: SuperAdminSessionActivityMinAggregateInputType
+    _max?: SuperAdminSessionActivityMaxAggregateInputType
+  }
+
+  export type SuperAdminSessionActivityGroupByOutputType = {
+    id: string
+    sessionId: string
+    action: string
+    endpoint: string | null
+    method: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    statusCode: number | null
+    timestamp: Date
+    _count: SuperAdminSessionActivityCountAggregateOutputType | null
+    _avg: SuperAdminSessionActivityAvgAggregateOutputType | null
+    _sum: SuperAdminSessionActivitySumAggregateOutputType | null
+    _min: SuperAdminSessionActivityMinAggregateOutputType | null
+    _max: SuperAdminSessionActivityMaxAggregateOutputType | null
+  }
+
+  type GetSuperAdminSessionActivityGroupByPayload<T extends SuperAdminSessionActivityGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SuperAdminSessionActivityGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SuperAdminSessionActivityGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SuperAdminSessionActivityGroupByOutputType[P]>
+            : GetScalarType<T[P], SuperAdminSessionActivityGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SuperAdminSessionActivitySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    sessionId?: boolean
+    action?: boolean
+    endpoint?: boolean
+    method?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    statusCode?: boolean
+    timestamp?: boolean
+    session?: boolean | SuperAdminSessionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["superAdminSessionActivity"]>
+
+  export type SuperAdminSessionActivitySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    sessionId?: boolean
+    action?: boolean
+    endpoint?: boolean
+    method?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    statusCode?: boolean
+    timestamp?: boolean
+    session?: boolean | SuperAdminSessionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["superAdminSessionActivity"]>
+
+  export type SuperAdminSessionActivitySelectScalar = {
+    id?: boolean
+    sessionId?: boolean
+    action?: boolean
+    endpoint?: boolean
+    method?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    statusCode?: boolean
+    timestamp?: boolean
+  }
+
+  export type SuperAdminSessionActivityInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    session?: boolean | SuperAdminSessionDefaultArgs<ExtArgs>
+  }
+  export type SuperAdminSessionActivityIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    session?: boolean | SuperAdminSessionDefaultArgs<ExtArgs>
+  }
+
+  export type $SuperAdminSessionActivityPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SuperAdminSessionActivity"
+    objects: {
+      session: Prisma.$SuperAdminSessionPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      sessionId: string
+      action: string
+      endpoint: string | null
+      method: string | null
+      ipAddress: string | null
+      userAgent: string | null
+      statusCode: number | null
+      timestamp: Date
+    }, ExtArgs["result"]["superAdminSessionActivity"]>
+    composites: {}
+  }
+
+  type SuperAdminSessionActivityGetPayload<S extends boolean | null | undefined | SuperAdminSessionActivityDefaultArgs> = $Result.GetResult<Prisma.$SuperAdminSessionActivityPayload, S>
+
+  type SuperAdminSessionActivityCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<SuperAdminSessionActivityFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: SuperAdminSessionActivityCountAggregateInputType | true
+    }
+
+  export interface SuperAdminSessionActivityDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SuperAdminSessionActivity'], meta: { name: 'SuperAdminSessionActivity' } }
+    /**
+     * Find zero or one SuperAdminSessionActivity that matches the filter.
+     * @param {SuperAdminSessionActivityFindUniqueArgs} args - Arguments to find a SuperAdminSessionActivity
+     * @example
+     * // Get one SuperAdminSessionActivity
+     * const superAdminSessionActivity = await prisma.superAdminSessionActivity.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SuperAdminSessionActivityFindUniqueArgs>(args: SelectSubset<T, SuperAdminSessionActivityFindUniqueArgs<ExtArgs>>): Prisma__SuperAdminSessionActivityClient<$Result.GetResult<Prisma.$SuperAdminSessionActivityPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one SuperAdminSessionActivity that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {SuperAdminSessionActivityFindUniqueOrThrowArgs} args - Arguments to find a SuperAdminSessionActivity
+     * @example
+     * // Get one SuperAdminSessionActivity
+     * const superAdminSessionActivity = await prisma.superAdminSessionActivity.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SuperAdminSessionActivityFindUniqueOrThrowArgs>(args: SelectSubset<T, SuperAdminSessionActivityFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SuperAdminSessionActivityClient<$Result.GetResult<Prisma.$SuperAdminSessionActivityPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first SuperAdminSessionActivity that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SuperAdminSessionActivityFindFirstArgs} args - Arguments to find a SuperAdminSessionActivity
+     * @example
+     * // Get one SuperAdminSessionActivity
+     * const superAdminSessionActivity = await prisma.superAdminSessionActivity.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SuperAdminSessionActivityFindFirstArgs>(args?: SelectSubset<T, SuperAdminSessionActivityFindFirstArgs<ExtArgs>>): Prisma__SuperAdminSessionActivityClient<$Result.GetResult<Prisma.$SuperAdminSessionActivityPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first SuperAdminSessionActivity that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SuperAdminSessionActivityFindFirstOrThrowArgs} args - Arguments to find a SuperAdminSessionActivity
+     * @example
+     * // Get one SuperAdminSessionActivity
+     * const superAdminSessionActivity = await prisma.superAdminSessionActivity.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SuperAdminSessionActivityFindFirstOrThrowArgs>(args?: SelectSubset<T, SuperAdminSessionActivityFindFirstOrThrowArgs<ExtArgs>>): Prisma__SuperAdminSessionActivityClient<$Result.GetResult<Prisma.$SuperAdminSessionActivityPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more SuperAdminSessionActivities that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SuperAdminSessionActivityFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SuperAdminSessionActivities
+     * const superAdminSessionActivities = await prisma.superAdminSessionActivity.findMany()
+     * 
+     * // Get first 10 SuperAdminSessionActivities
+     * const superAdminSessionActivities = await prisma.superAdminSessionActivity.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const superAdminSessionActivityWithIdOnly = await prisma.superAdminSessionActivity.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SuperAdminSessionActivityFindManyArgs>(args?: SelectSubset<T, SuperAdminSessionActivityFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SuperAdminSessionActivityPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a SuperAdminSessionActivity.
+     * @param {SuperAdminSessionActivityCreateArgs} args - Arguments to create a SuperAdminSessionActivity.
+     * @example
+     * // Create one SuperAdminSessionActivity
+     * const SuperAdminSessionActivity = await prisma.superAdminSessionActivity.create({
+     *   data: {
+     *     // ... data to create a SuperAdminSessionActivity
+     *   }
+     * })
+     * 
+     */
+    create<T extends SuperAdminSessionActivityCreateArgs>(args: SelectSubset<T, SuperAdminSessionActivityCreateArgs<ExtArgs>>): Prisma__SuperAdminSessionActivityClient<$Result.GetResult<Prisma.$SuperAdminSessionActivityPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many SuperAdminSessionActivities.
+     * @param {SuperAdminSessionActivityCreateManyArgs} args - Arguments to create many SuperAdminSessionActivities.
+     * @example
+     * // Create many SuperAdminSessionActivities
+     * const superAdminSessionActivity = await prisma.superAdminSessionActivity.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SuperAdminSessionActivityCreateManyArgs>(args?: SelectSubset<T, SuperAdminSessionActivityCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SuperAdminSessionActivities and returns the data saved in the database.
+     * @param {SuperAdminSessionActivityCreateManyAndReturnArgs} args - Arguments to create many SuperAdminSessionActivities.
+     * @example
+     * // Create many SuperAdminSessionActivities
+     * const superAdminSessionActivity = await prisma.superAdminSessionActivity.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SuperAdminSessionActivities and only return the `id`
+     * const superAdminSessionActivityWithIdOnly = await prisma.superAdminSessionActivity.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SuperAdminSessionActivityCreateManyAndReturnArgs>(args?: SelectSubset<T, SuperAdminSessionActivityCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SuperAdminSessionActivityPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a SuperAdminSessionActivity.
+     * @param {SuperAdminSessionActivityDeleteArgs} args - Arguments to delete one SuperAdminSessionActivity.
+     * @example
+     * // Delete one SuperAdminSessionActivity
+     * const SuperAdminSessionActivity = await prisma.superAdminSessionActivity.delete({
+     *   where: {
+     *     // ... filter to delete one SuperAdminSessionActivity
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SuperAdminSessionActivityDeleteArgs>(args: SelectSubset<T, SuperAdminSessionActivityDeleteArgs<ExtArgs>>): Prisma__SuperAdminSessionActivityClient<$Result.GetResult<Prisma.$SuperAdminSessionActivityPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one SuperAdminSessionActivity.
+     * @param {SuperAdminSessionActivityUpdateArgs} args - Arguments to update one SuperAdminSessionActivity.
+     * @example
+     * // Update one SuperAdminSessionActivity
+     * const superAdminSessionActivity = await prisma.superAdminSessionActivity.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SuperAdminSessionActivityUpdateArgs>(args: SelectSubset<T, SuperAdminSessionActivityUpdateArgs<ExtArgs>>): Prisma__SuperAdminSessionActivityClient<$Result.GetResult<Prisma.$SuperAdminSessionActivityPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more SuperAdminSessionActivities.
+     * @param {SuperAdminSessionActivityDeleteManyArgs} args - Arguments to filter SuperAdminSessionActivities to delete.
+     * @example
+     * // Delete a few SuperAdminSessionActivities
+     * const { count } = await prisma.superAdminSessionActivity.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SuperAdminSessionActivityDeleteManyArgs>(args?: SelectSubset<T, SuperAdminSessionActivityDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SuperAdminSessionActivities.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SuperAdminSessionActivityUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SuperAdminSessionActivities
+     * const superAdminSessionActivity = await prisma.superAdminSessionActivity.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SuperAdminSessionActivityUpdateManyArgs>(args: SelectSubset<T, SuperAdminSessionActivityUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one SuperAdminSessionActivity.
+     * @param {SuperAdminSessionActivityUpsertArgs} args - Arguments to update or create a SuperAdminSessionActivity.
+     * @example
+     * // Update or create a SuperAdminSessionActivity
+     * const superAdminSessionActivity = await prisma.superAdminSessionActivity.upsert({
+     *   create: {
+     *     // ... data to create a SuperAdminSessionActivity
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SuperAdminSessionActivity we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SuperAdminSessionActivityUpsertArgs>(args: SelectSubset<T, SuperAdminSessionActivityUpsertArgs<ExtArgs>>): Prisma__SuperAdminSessionActivityClient<$Result.GetResult<Prisma.$SuperAdminSessionActivityPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of SuperAdminSessionActivities.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SuperAdminSessionActivityCountArgs} args - Arguments to filter SuperAdminSessionActivities to count.
+     * @example
+     * // Count the number of SuperAdminSessionActivities
+     * const count = await prisma.superAdminSessionActivity.count({
+     *   where: {
+     *     // ... the filter for the SuperAdminSessionActivities we want to count
+     *   }
+     * })
+    **/
+    count<T extends SuperAdminSessionActivityCountArgs>(
+      args?: Subset<T, SuperAdminSessionActivityCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SuperAdminSessionActivityCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SuperAdminSessionActivity.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SuperAdminSessionActivityAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SuperAdminSessionActivityAggregateArgs>(args: Subset<T, SuperAdminSessionActivityAggregateArgs>): Prisma.PrismaPromise<GetSuperAdminSessionActivityAggregateType<T>>
+
+    /**
+     * Group by SuperAdminSessionActivity.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SuperAdminSessionActivityGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SuperAdminSessionActivityGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SuperAdminSessionActivityGroupByArgs['orderBy'] }
+        : { orderBy?: SuperAdminSessionActivityGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SuperAdminSessionActivityGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSuperAdminSessionActivityGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SuperAdminSessionActivity model
+   */
+  readonly fields: SuperAdminSessionActivityFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SuperAdminSessionActivity.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SuperAdminSessionActivityClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    session<T extends SuperAdminSessionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdminSessionDefaultArgs<ExtArgs>>): Prisma__SuperAdminSessionClient<$Result.GetResult<Prisma.$SuperAdminSessionPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SuperAdminSessionActivity model
+   */ 
+  interface SuperAdminSessionActivityFieldRefs {
+    readonly id: FieldRef<"SuperAdminSessionActivity", 'String'>
+    readonly sessionId: FieldRef<"SuperAdminSessionActivity", 'String'>
+    readonly action: FieldRef<"SuperAdminSessionActivity", 'String'>
+    readonly endpoint: FieldRef<"SuperAdminSessionActivity", 'String'>
+    readonly method: FieldRef<"SuperAdminSessionActivity", 'String'>
+    readonly ipAddress: FieldRef<"SuperAdminSessionActivity", 'String'>
+    readonly userAgent: FieldRef<"SuperAdminSessionActivity", 'String'>
+    readonly statusCode: FieldRef<"SuperAdminSessionActivity", 'Int'>
+    readonly timestamp: FieldRef<"SuperAdminSessionActivity", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SuperAdminSessionActivity findUnique
+   */
+  export type SuperAdminSessionActivityFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SuperAdminSessionActivity
+     */
+    select?: SuperAdminSessionActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SuperAdminSessionActivityInclude<ExtArgs> | null
+    /**
+     * Filter, which SuperAdminSessionActivity to fetch.
+     */
+    where: SuperAdminSessionActivityWhereUniqueInput
+  }
+
+  /**
+   * SuperAdminSessionActivity findUniqueOrThrow
+   */
+  export type SuperAdminSessionActivityFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SuperAdminSessionActivity
+     */
+    select?: SuperAdminSessionActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SuperAdminSessionActivityInclude<ExtArgs> | null
+    /**
+     * Filter, which SuperAdminSessionActivity to fetch.
+     */
+    where: SuperAdminSessionActivityWhereUniqueInput
+  }
+
+  /**
+   * SuperAdminSessionActivity findFirst
+   */
+  export type SuperAdminSessionActivityFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SuperAdminSessionActivity
+     */
+    select?: SuperAdminSessionActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SuperAdminSessionActivityInclude<ExtArgs> | null
+    /**
+     * Filter, which SuperAdminSessionActivity to fetch.
+     */
+    where?: SuperAdminSessionActivityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SuperAdminSessionActivities to fetch.
+     */
+    orderBy?: SuperAdminSessionActivityOrderByWithRelationInput | SuperAdminSessionActivityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SuperAdminSessionActivities.
+     */
+    cursor?: SuperAdminSessionActivityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SuperAdminSessionActivities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SuperAdminSessionActivities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SuperAdminSessionActivities.
+     */
+    distinct?: SuperAdminSessionActivityScalarFieldEnum | SuperAdminSessionActivityScalarFieldEnum[]
+  }
+
+  /**
+   * SuperAdminSessionActivity findFirstOrThrow
+   */
+  export type SuperAdminSessionActivityFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SuperAdminSessionActivity
+     */
+    select?: SuperAdminSessionActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SuperAdminSessionActivityInclude<ExtArgs> | null
+    /**
+     * Filter, which SuperAdminSessionActivity to fetch.
+     */
+    where?: SuperAdminSessionActivityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SuperAdminSessionActivities to fetch.
+     */
+    orderBy?: SuperAdminSessionActivityOrderByWithRelationInput | SuperAdminSessionActivityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SuperAdminSessionActivities.
+     */
+    cursor?: SuperAdminSessionActivityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SuperAdminSessionActivities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SuperAdminSessionActivities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SuperAdminSessionActivities.
+     */
+    distinct?: SuperAdminSessionActivityScalarFieldEnum | SuperAdminSessionActivityScalarFieldEnum[]
+  }
+
+  /**
+   * SuperAdminSessionActivity findMany
+   */
+  export type SuperAdminSessionActivityFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SuperAdminSessionActivity
+     */
+    select?: SuperAdminSessionActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SuperAdminSessionActivityInclude<ExtArgs> | null
+    /**
+     * Filter, which SuperAdminSessionActivities to fetch.
+     */
+    where?: SuperAdminSessionActivityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SuperAdminSessionActivities to fetch.
+     */
+    orderBy?: SuperAdminSessionActivityOrderByWithRelationInput | SuperAdminSessionActivityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SuperAdminSessionActivities.
+     */
+    cursor?: SuperAdminSessionActivityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SuperAdminSessionActivities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SuperAdminSessionActivities.
+     */
+    skip?: number
+    distinct?: SuperAdminSessionActivityScalarFieldEnum | SuperAdminSessionActivityScalarFieldEnum[]
+  }
+
+  /**
+   * SuperAdminSessionActivity create
+   */
+  export type SuperAdminSessionActivityCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SuperAdminSessionActivity
+     */
+    select?: SuperAdminSessionActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SuperAdminSessionActivityInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SuperAdminSessionActivity.
+     */
+    data: XOR<SuperAdminSessionActivityCreateInput, SuperAdminSessionActivityUncheckedCreateInput>
+  }
+
+  /**
+   * SuperAdminSessionActivity createMany
+   */
+  export type SuperAdminSessionActivityCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SuperAdminSessionActivities.
+     */
+    data: SuperAdminSessionActivityCreateManyInput | SuperAdminSessionActivityCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SuperAdminSessionActivity createManyAndReturn
+   */
+  export type SuperAdminSessionActivityCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SuperAdminSessionActivity
+     */
+    select?: SuperAdminSessionActivitySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many SuperAdminSessionActivities.
+     */
+    data: SuperAdminSessionActivityCreateManyInput | SuperAdminSessionActivityCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SuperAdminSessionActivityIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SuperAdminSessionActivity update
+   */
+  export type SuperAdminSessionActivityUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SuperAdminSessionActivity
+     */
+    select?: SuperAdminSessionActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SuperAdminSessionActivityInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SuperAdminSessionActivity.
+     */
+    data: XOR<SuperAdminSessionActivityUpdateInput, SuperAdminSessionActivityUncheckedUpdateInput>
+    /**
+     * Choose, which SuperAdminSessionActivity to update.
+     */
+    where: SuperAdminSessionActivityWhereUniqueInput
+  }
+
+  /**
+   * SuperAdminSessionActivity updateMany
+   */
+  export type SuperAdminSessionActivityUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SuperAdminSessionActivities.
+     */
+    data: XOR<SuperAdminSessionActivityUpdateManyMutationInput, SuperAdminSessionActivityUncheckedUpdateManyInput>
+    /**
+     * Filter which SuperAdminSessionActivities to update
+     */
+    where?: SuperAdminSessionActivityWhereInput
+  }
+
+  /**
+   * SuperAdminSessionActivity upsert
+   */
+  export type SuperAdminSessionActivityUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SuperAdminSessionActivity
+     */
+    select?: SuperAdminSessionActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SuperAdminSessionActivityInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SuperAdminSessionActivity to update in case it exists.
+     */
+    where: SuperAdminSessionActivityWhereUniqueInput
+    /**
+     * In case the SuperAdminSessionActivity found by the `where` argument doesn't exist, create a new SuperAdminSessionActivity with this data.
+     */
+    create: XOR<SuperAdminSessionActivityCreateInput, SuperAdminSessionActivityUncheckedCreateInput>
+    /**
+     * In case the SuperAdminSessionActivity was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SuperAdminSessionActivityUpdateInput, SuperAdminSessionActivityUncheckedUpdateInput>
+  }
+
+  /**
+   * SuperAdminSessionActivity delete
+   */
+  export type SuperAdminSessionActivityDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SuperAdminSessionActivity
+     */
+    select?: SuperAdminSessionActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SuperAdminSessionActivityInclude<ExtArgs> | null
+    /**
+     * Filter which SuperAdminSessionActivity to delete.
+     */
+    where: SuperAdminSessionActivityWhereUniqueInput
+  }
+
+  /**
+   * SuperAdminSessionActivity deleteMany
+   */
+  export type SuperAdminSessionActivityDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SuperAdminSessionActivities to delete
+     */
+    where?: SuperAdminSessionActivityWhereInput
+  }
+
+  /**
+   * SuperAdminSessionActivity without action
+   */
+  export type SuperAdminSessionActivityDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SuperAdminSessionActivity
+     */
+    select?: SuperAdminSessionActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SuperAdminSessionActivityInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SecurityEvent
+   */
+
+  export type AggregateSecurityEvent = {
+    _count: SecurityEventCountAggregateOutputType | null
+    _min: SecurityEventMinAggregateOutputType | null
+    _max: SecurityEventMaxAggregateOutputType | null
+  }
+
+  export type SecurityEventMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    portal: string | null
+    eventType: string | null
+    severity: string | null
+    description: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    resolved: boolean | null
+    resolvedAt: Date | null
+    resolvedBy: string | null
+    timestamp: Date | null
+  }
+
+  export type SecurityEventMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    portal: string | null
+    eventType: string | null
+    severity: string | null
+    description: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    resolved: boolean | null
+    resolvedAt: Date | null
+    resolvedBy: string | null
+    timestamp: Date | null
+  }
+
+  export type SecurityEventCountAggregateOutputType = {
+    id: number
+    userId: number
+    portal: number
+    eventType: number
+    severity: number
+    description: number
+    metadata: number
+    ipAddress: number
+    userAgent: number
+    resolved: number
+    resolvedAt: number
+    resolvedBy: number
+    timestamp: number
+    _all: number
+  }
+
+
+  export type SecurityEventMinAggregateInputType = {
+    id?: true
+    userId?: true
+    portal?: true
+    eventType?: true
+    severity?: true
+    description?: true
+    ipAddress?: true
+    userAgent?: true
+    resolved?: true
+    resolvedAt?: true
+    resolvedBy?: true
+    timestamp?: true
+  }
+
+  export type SecurityEventMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    portal?: true
+    eventType?: true
+    severity?: true
+    description?: true
+    ipAddress?: true
+    userAgent?: true
+    resolved?: true
+    resolvedAt?: true
+    resolvedBy?: true
+    timestamp?: true
+  }
+
+  export type SecurityEventCountAggregateInputType = {
+    id?: true
+    userId?: true
+    portal?: true
+    eventType?: true
+    severity?: true
+    description?: true
+    metadata?: true
+    ipAddress?: true
+    userAgent?: true
+    resolved?: true
+    resolvedAt?: true
+    resolvedBy?: true
+    timestamp?: true
+    _all?: true
+  }
+
+  export type SecurityEventAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SecurityEvent to aggregate.
+     */
+    where?: SecurityEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SecurityEvents to fetch.
+     */
+    orderBy?: SecurityEventOrderByWithRelationInput | SecurityEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SecurityEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SecurityEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SecurityEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SecurityEvents
+    **/
+    _count?: true | SecurityEventCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SecurityEventMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SecurityEventMaxAggregateInputType
+  }
+
+  export type GetSecurityEventAggregateType<T extends SecurityEventAggregateArgs> = {
+        [P in keyof T & keyof AggregateSecurityEvent]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSecurityEvent[P]>
+      : GetScalarType<T[P], AggregateSecurityEvent[P]>
+  }
+
+
+
+
+  export type SecurityEventGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SecurityEventWhereInput
+    orderBy?: SecurityEventOrderByWithAggregationInput | SecurityEventOrderByWithAggregationInput[]
+    by: SecurityEventScalarFieldEnum[] | SecurityEventScalarFieldEnum
+    having?: SecurityEventScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SecurityEventCountAggregateInputType | true
+    _min?: SecurityEventMinAggregateInputType
+    _max?: SecurityEventMaxAggregateInputType
+  }
+
+  export type SecurityEventGroupByOutputType = {
+    id: string
+    userId: string | null
+    portal: string
+    eventType: string
+    severity: string
+    description: string
+    metadata: JsonValue | null
+    ipAddress: string | null
+    userAgent: string | null
+    resolved: boolean
+    resolvedAt: Date | null
+    resolvedBy: string | null
+    timestamp: Date
+    _count: SecurityEventCountAggregateOutputType | null
+    _min: SecurityEventMinAggregateOutputType | null
+    _max: SecurityEventMaxAggregateOutputType | null
+  }
+
+  type GetSecurityEventGroupByPayload<T extends SecurityEventGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SecurityEventGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SecurityEventGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SecurityEventGroupByOutputType[P]>
+            : GetScalarType<T[P], SecurityEventGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SecurityEventSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    portal?: boolean
+    eventType?: boolean
+    severity?: boolean
+    description?: boolean
+    metadata?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    resolved?: boolean
+    resolvedAt?: boolean
+    resolvedBy?: boolean
+    timestamp?: boolean
+  }, ExtArgs["result"]["securityEvent"]>
+
+  export type SecurityEventSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    portal?: boolean
+    eventType?: boolean
+    severity?: boolean
+    description?: boolean
+    metadata?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    resolved?: boolean
+    resolvedAt?: boolean
+    resolvedBy?: boolean
+    timestamp?: boolean
+  }, ExtArgs["result"]["securityEvent"]>
+
+  export type SecurityEventSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    portal?: boolean
+    eventType?: boolean
+    severity?: boolean
+    description?: boolean
+    metadata?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    resolved?: boolean
+    resolvedAt?: boolean
+    resolvedBy?: boolean
+    timestamp?: boolean
+  }
+
+
+  export type $SecurityEventPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SecurityEvent"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string | null
+      portal: string
+      eventType: string
+      severity: string
+      description: string
+      metadata: Prisma.JsonValue | null
+      ipAddress: string | null
+      userAgent: string | null
+      resolved: boolean
+      resolvedAt: Date | null
+      resolvedBy: string | null
+      timestamp: Date
+    }, ExtArgs["result"]["securityEvent"]>
+    composites: {}
+  }
+
+  type SecurityEventGetPayload<S extends boolean | null | undefined | SecurityEventDefaultArgs> = $Result.GetResult<Prisma.$SecurityEventPayload, S>
+
+  type SecurityEventCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<SecurityEventFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: SecurityEventCountAggregateInputType | true
+    }
+
+  export interface SecurityEventDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SecurityEvent'], meta: { name: 'SecurityEvent' } }
+    /**
+     * Find zero or one SecurityEvent that matches the filter.
+     * @param {SecurityEventFindUniqueArgs} args - Arguments to find a SecurityEvent
+     * @example
+     * // Get one SecurityEvent
+     * const securityEvent = await prisma.securityEvent.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SecurityEventFindUniqueArgs>(args: SelectSubset<T, SecurityEventFindUniqueArgs<ExtArgs>>): Prisma__SecurityEventClient<$Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one SecurityEvent that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {SecurityEventFindUniqueOrThrowArgs} args - Arguments to find a SecurityEvent
+     * @example
+     * // Get one SecurityEvent
+     * const securityEvent = await prisma.securityEvent.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SecurityEventFindUniqueOrThrowArgs>(args: SelectSubset<T, SecurityEventFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SecurityEventClient<$Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first SecurityEvent that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SecurityEventFindFirstArgs} args - Arguments to find a SecurityEvent
+     * @example
+     * // Get one SecurityEvent
+     * const securityEvent = await prisma.securityEvent.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SecurityEventFindFirstArgs>(args?: SelectSubset<T, SecurityEventFindFirstArgs<ExtArgs>>): Prisma__SecurityEventClient<$Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first SecurityEvent that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SecurityEventFindFirstOrThrowArgs} args - Arguments to find a SecurityEvent
+     * @example
+     * // Get one SecurityEvent
+     * const securityEvent = await prisma.securityEvent.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SecurityEventFindFirstOrThrowArgs>(args?: SelectSubset<T, SecurityEventFindFirstOrThrowArgs<ExtArgs>>): Prisma__SecurityEventClient<$Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more SecurityEvents that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SecurityEventFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SecurityEvents
+     * const securityEvents = await prisma.securityEvent.findMany()
+     * 
+     * // Get first 10 SecurityEvents
+     * const securityEvents = await prisma.securityEvent.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const securityEventWithIdOnly = await prisma.securityEvent.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SecurityEventFindManyArgs>(args?: SelectSubset<T, SecurityEventFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a SecurityEvent.
+     * @param {SecurityEventCreateArgs} args - Arguments to create a SecurityEvent.
+     * @example
+     * // Create one SecurityEvent
+     * const SecurityEvent = await prisma.securityEvent.create({
+     *   data: {
+     *     // ... data to create a SecurityEvent
+     *   }
+     * })
+     * 
+     */
+    create<T extends SecurityEventCreateArgs>(args: SelectSubset<T, SecurityEventCreateArgs<ExtArgs>>): Prisma__SecurityEventClient<$Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many SecurityEvents.
+     * @param {SecurityEventCreateManyArgs} args - Arguments to create many SecurityEvents.
+     * @example
+     * // Create many SecurityEvents
+     * const securityEvent = await prisma.securityEvent.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SecurityEventCreateManyArgs>(args?: SelectSubset<T, SecurityEventCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SecurityEvents and returns the data saved in the database.
+     * @param {SecurityEventCreateManyAndReturnArgs} args - Arguments to create many SecurityEvents.
+     * @example
+     * // Create many SecurityEvents
+     * const securityEvent = await prisma.securityEvent.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SecurityEvents and only return the `id`
+     * const securityEventWithIdOnly = await prisma.securityEvent.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SecurityEventCreateManyAndReturnArgs>(args?: SelectSubset<T, SecurityEventCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a SecurityEvent.
+     * @param {SecurityEventDeleteArgs} args - Arguments to delete one SecurityEvent.
+     * @example
+     * // Delete one SecurityEvent
+     * const SecurityEvent = await prisma.securityEvent.delete({
+     *   where: {
+     *     // ... filter to delete one SecurityEvent
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SecurityEventDeleteArgs>(args: SelectSubset<T, SecurityEventDeleteArgs<ExtArgs>>): Prisma__SecurityEventClient<$Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one SecurityEvent.
+     * @param {SecurityEventUpdateArgs} args - Arguments to update one SecurityEvent.
+     * @example
+     * // Update one SecurityEvent
+     * const securityEvent = await prisma.securityEvent.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SecurityEventUpdateArgs>(args: SelectSubset<T, SecurityEventUpdateArgs<ExtArgs>>): Prisma__SecurityEventClient<$Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more SecurityEvents.
+     * @param {SecurityEventDeleteManyArgs} args - Arguments to filter SecurityEvents to delete.
+     * @example
+     * // Delete a few SecurityEvents
+     * const { count } = await prisma.securityEvent.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SecurityEventDeleteManyArgs>(args?: SelectSubset<T, SecurityEventDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SecurityEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SecurityEventUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SecurityEvents
+     * const securityEvent = await prisma.securityEvent.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SecurityEventUpdateManyArgs>(args: SelectSubset<T, SecurityEventUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one SecurityEvent.
+     * @param {SecurityEventUpsertArgs} args - Arguments to update or create a SecurityEvent.
+     * @example
+     * // Update or create a SecurityEvent
+     * const securityEvent = await prisma.securityEvent.upsert({
+     *   create: {
+     *     // ... data to create a SecurityEvent
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SecurityEvent we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SecurityEventUpsertArgs>(args: SelectSubset<T, SecurityEventUpsertArgs<ExtArgs>>): Prisma__SecurityEventClient<$Result.GetResult<Prisma.$SecurityEventPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of SecurityEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SecurityEventCountArgs} args - Arguments to filter SecurityEvents to count.
+     * @example
+     * // Count the number of SecurityEvents
+     * const count = await prisma.securityEvent.count({
+     *   where: {
+     *     // ... the filter for the SecurityEvents we want to count
+     *   }
+     * })
+    **/
+    count<T extends SecurityEventCountArgs>(
+      args?: Subset<T, SecurityEventCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SecurityEventCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SecurityEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SecurityEventAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SecurityEventAggregateArgs>(args: Subset<T, SecurityEventAggregateArgs>): Prisma.PrismaPromise<GetSecurityEventAggregateType<T>>
+
+    /**
+     * Group by SecurityEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SecurityEventGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SecurityEventGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SecurityEventGroupByArgs['orderBy'] }
+        : { orderBy?: SecurityEventGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SecurityEventGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSecurityEventGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SecurityEvent model
+   */
+  readonly fields: SecurityEventFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SecurityEvent.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SecurityEventClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SecurityEvent model
+   */ 
+  interface SecurityEventFieldRefs {
+    readonly id: FieldRef<"SecurityEvent", 'String'>
+    readonly userId: FieldRef<"SecurityEvent", 'String'>
+    readonly portal: FieldRef<"SecurityEvent", 'String'>
+    readonly eventType: FieldRef<"SecurityEvent", 'String'>
+    readonly severity: FieldRef<"SecurityEvent", 'String'>
+    readonly description: FieldRef<"SecurityEvent", 'String'>
+    readonly metadata: FieldRef<"SecurityEvent", 'Json'>
+    readonly ipAddress: FieldRef<"SecurityEvent", 'String'>
+    readonly userAgent: FieldRef<"SecurityEvent", 'String'>
+    readonly resolved: FieldRef<"SecurityEvent", 'Boolean'>
+    readonly resolvedAt: FieldRef<"SecurityEvent", 'DateTime'>
+    readonly resolvedBy: FieldRef<"SecurityEvent", 'String'>
+    readonly timestamp: FieldRef<"SecurityEvent", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SecurityEvent findUnique
+   */
+  export type SecurityEventFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelect<ExtArgs> | null
+    /**
+     * Filter, which SecurityEvent to fetch.
+     */
+    where: SecurityEventWhereUniqueInput
+  }
+
+  /**
+   * SecurityEvent findUniqueOrThrow
+   */
+  export type SecurityEventFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelect<ExtArgs> | null
+    /**
+     * Filter, which SecurityEvent to fetch.
+     */
+    where: SecurityEventWhereUniqueInput
+  }
+
+  /**
+   * SecurityEvent findFirst
+   */
+  export type SecurityEventFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelect<ExtArgs> | null
+    /**
+     * Filter, which SecurityEvent to fetch.
+     */
+    where?: SecurityEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SecurityEvents to fetch.
+     */
+    orderBy?: SecurityEventOrderByWithRelationInput | SecurityEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SecurityEvents.
+     */
+    cursor?: SecurityEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SecurityEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SecurityEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SecurityEvents.
+     */
+    distinct?: SecurityEventScalarFieldEnum | SecurityEventScalarFieldEnum[]
+  }
+
+  /**
+   * SecurityEvent findFirstOrThrow
+   */
+  export type SecurityEventFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelect<ExtArgs> | null
+    /**
+     * Filter, which SecurityEvent to fetch.
+     */
+    where?: SecurityEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SecurityEvents to fetch.
+     */
+    orderBy?: SecurityEventOrderByWithRelationInput | SecurityEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SecurityEvents.
+     */
+    cursor?: SecurityEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SecurityEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SecurityEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SecurityEvents.
+     */
+    distinct?: SecurityEventScalarFieldEnum | SecurityEventScalarFieldEnum[]
+  }
+
+  /**
+   * SecurityEvent findMany
+   */
+  export type SecurityEventFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelect<ExtArgs> | null
+    /**
+     * Filter, which SecurityEvents to fetch.
+     */
+    where?: SecurityEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SecurityEvents to fetch.
+     */
+    orderBy?: SecurityEventOrderByWithRelationInput | SecurityEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SecurityEvents.
+     */
+    cursor?: SecurityEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SecurityEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SecurityEvents.
+     */
+    skip?: number
+    distinct?: SecurityEventScalarFieldEnum | SecurityEventScalarFieldEnum[]
+  }
+
+  /**
+   * SecurityEvent create
+   */
+  export type SecurityEventCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelect<ExtArgs> | null
+    /**
+     * The data needed to create a SecurityEvent.
+     */
+    data: XOR<SecurityEventCreateInput, SecurityEventUncheckedCreateInput>
+  }
+
+  /**
+   * SecurityEvent createMany
+   */
+  export type SecurityEventCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SecurityEvents.
+     */
+    data: SecurityEventCreateManyInput | SecurityEventCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SecurityEvent createManyAndReturn
+   */
+  export type SecurityEventCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many SecurityEvents.
+     */
+    data: SecurityEventCreateManyInput | SecurityEventCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SecurityEvent update
+   */
+  export type SecurityEventUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelect<ExtArgs> | null
+    /**
+     * The data needed to update a SecurityEvent.
+     */
+    data: XOR<SecurityEventUpdateInput, SecurityEventUncheckedUpdateInput>
+    /**
+     * Choose, which SecurityEvent to update.
+     */
+    where: SecurityEventWhereUniqueInput
+  }
+
+  /**
+   * SecurityEvent updateMany
+   */
+  export type SecurityEventUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SecurityEvents.
+     */
+    data: XOR<SecurityEventUpdateManyMutationInput, SecurityEventUncheckedUpdateManyInput>
+    /**
+     * Filter which SecurityEvents to update
+     */
+    where?: SecurityEventWhereInput
+  }
+
+  /**
+   * SecurityEvent upsert
+   */
+  export type SecurityEventUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelect<ExtArgs> | null
+    /**
+     * The filter to search for the SecurityEvent to update in case it exists.
+     */
+    where: SecurityEventWhereUniqueInput
+    /**
+     * In case the SecurityEvent found by the `where` argument doesn't exist, create a new SecurityEvent with this data.
+     */
+    create: XOR<SecurityEventCreateInput, SecurityEventUncheckedCreateInput>
+    /**
+     * In case the SecurityEvent was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SecurityEventUpdateInput, SecurityEventUncheckedUpdateInput>
+  }
+
+  /**
+   * SecurityEvent delete
+   */
+  export type SecurityEventDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelect<ExtArgs> | null
+    /**
+     * Filter which SecurityEvent to delete.
+     */
+    where: SecurityEventWhereUniqueInput
+  }
+
+  /**
+   * SecurityEvent deleteMany
+   */
+  export type SecurityEventDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SecurityEvents to delete
+     */
+    where?: SecurityEventWhereInput
+  }
+
+  /**
+   * SecurityEvent without action
+   */
+  export type SecurityEventDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SecurityEvent
+     */
+    select?: SecurityEventSelect<ExtArgs> | null
   }
 
 
@@ -32835,1031 +36680,6 @@ export namespace Prisma {
 
 
   /**
-   * Model EmailProviderConfig
-   */
-
-  export type AggregateEmailProviderConfig = {
-    _count: EmailProviderConfigCountAggregateOutputType | null
-    _min: EmailProviderConfigMinAggregateOutputType | null
-    _max: EmailProviderConfigMaxAggregateOutputType | null
-  }
-
-  export type EmailProviderConfigMinAggregateOutputType = {
-    id: string | null
-    provider: string | null
-    apiKeyEncrypted: string | null
-    fromEmail: string | null
-    fromName: string | null
-    replyToEmail: string | null
-    emailSendingEnabled: boolean | null
-    isActive: boolean | null
-    createdAt: Date | null
-    updatedAt: Date | null
-    createdBy: string | null
-    lastTestedAt: Date | null
-  }
-
-  export type EmailProviderConfigMaxAggregateOutputType = {
-    id: string | null
-    provider: string | null
-    apiKeyEncrypted: string | null
-    fromEmail: string | null
-    fromName: string | null
-    replyToEmail: string | null
-    emailSendingEnabled: boolean | null
-    isActive: boolean | null
-    createdAt: Date | null
-    updatedAt: Date | null
-    createdBy: string | null
-    lastTestedAt: Date | null
-  }
-
-  export type EmailProviderConfigCountAggregateOutputType = {
-    id: number
-    provider: number
-    apiKeyEncrypted: number
-    fromEmail: number
-    fromName: number
-    replyToEmail: number
-    emailSendingEnabled: number
-    isActive: number
-    createdAt: number
-    updatedAt: number
-    createdBy: number
-    lastTestedAt: number
-    lastTestResult: number
-    _all: number
-  }
-
-
-  export type EmailProviderConfigMinAggregateInputType = {
-    id?: true
-    provider?: true
-    apiKeyEncrypted?: true
-    fromEmail?: true
-    fromName?: true
-    replyToEmail?: true
-    emailSendingEnabled?: true
-    isActive?: true
-    createdAt?: true
-    updatedAt?: true
-    createdBy?: true
-    lastTestedAt?: true
-  }
-
-  export type EmailProviderConfigMaxAggregateInputType = {
-    id?: true
-    provider?: true
-    apiKeyEncrypted?: true
-    fromEmail?: true
-    fromName?: true
-    replyToEmail?: true
-    emailSendingEnabled?: true
-    isActive?: true
-    createdAt?: true
-    updatedAt?: true
-    createdBy?: true
-    lastTestedAt?: true
-  }
-
-  export type EmailProviderConfigCountAggregateInputType = {
-    id?: true
-    provider?: true
-    apiKeyEncrypted?: true
-    fromEmail?: true
-    fromName?: true
-    replyToEmail?: true
-    emailSendingEnabled?: true
-    isActive?: true
-    createdAt?: true
-    updatedAt?: true
-    createdBy?: true
-    lastTestedAt?: true
-    lastTestResult?: true
-    _all?: true
-  }
-
-  export type EmailProviderConfigAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which EmailProviderConfig to aggregate.
-     */
-    where?: EmailProviderConfigWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of EmailProviderConfigs to fetch.
-     */
-    orderBy?: EmailProviderConfigOrderByWithRelationInput | EmailProviderConfigOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the start position
-     */
-    cursor?: EmailProviderConfigWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` EmailProviderConfigs from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` EmailProviderConfigs.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Count returned EmailProviderConfigs
-    **/
-    _count?: true | EmailProviderConfigCountAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the minimum value
-    **/
-    _min?: EmailProviderConfigMinAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the maximum value
-    **/
-    _max?: EmailProviderConfigMaxAggregateInputType
-  }
-
-  export type GetEmailProviderConfigAggregateType<T extends EmailProviderConfigAggregateArgs> = {
-        [P in keyof T & keyof AggregateEmailProviderConfig]: P extends '_count' | 'count'
-      ? T[P] extends true
-        ? number
-        : GetScalarType<T[P], AggregateEmailProviderConfig[P]>
-      : GetScalarType<T[P], AggregateEmailProviderConfig[P]>
-  }
-
-
-
-
-  export type EmailProviderConfigGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: EmailProviderConfigWhereInput
-    orderBy?: EmailProviderConfigOrderByWithAggregationInput | EmailProviderConfigOrderByWithAggregationInput[]
-    by: EmailProviderConfigScalarFieldEnum[] | EmailProviderConfigScalarFieldEnum
-    having?: EmailProviderConfigScalarWhereWithAggregatesInput
-    take?: number
-    skip?: number
-    _count?: EmailProviderConfigCountAggregateInputType | true
-    _min?: EmailProviderConfigMinAggregateInputType
-    _max?: EmailProviderConfigMaxAggregateInputType
-  }
-
-  export type EmailProviderConfigGroupByOutputType = {
-    id: string
-    provider: string
-    apiKeyEncrypted: string
-    fromEmail: string
-    fromName: string
-    replyToEmail: string | null
-    emailSendingEnabled: boolean
-    isActive: boolean
-    createdAt: Date
-    updatedAt: Date
-    createdBy: string
-    lastTestedAt: Date | null
-    lastTestResult: JsonValue | null
-    _count: EmailProviderConfigCountAggregateOutputType | null
-    _min: EmailProviderConfigMinAggregateOutputType | null
-    _max: EmailProviderConfigMaxAggregateOutputType | null
-  }
-
-  type GetEmailProviderConfigGroupByPayload<T extends EmailProviderConfigGroupByArgs> = Prisma.PrismaPromise<
-    Array<
-      PickEnumerable<EmailProviderConfigGroupByOutputType, T['by']> &
-        {
-          [P in ((keyof T) & (keyof EmailProviderConfigGroupByOutputType))]: P extends '_count'
-            ? T[P] extends boolean
-              ? number
-              : GetScalarType<T[P], EmailProviderConfigGroupByOutputType[P]>
-            : GetScalarType<T[P], EmailProviderConfigGroupByOutputType[P]>
-        }
-      >
-    >
-
-
-  export type EmailProviderConfigSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    provider?: boolean
-    apiKeyEncrypted?: boolean
-    fromEmail?: boolean
-    fromName?: boolean
-    replyToEmail?: boolean
-    emailSendingEnabled?: boolean
-    isActive?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-    createdBy?: boolean
-    lastTestedAt?: boolean
-    lastTestResult?: boolean
-    creator?: boolean | SuperAdminDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["emailProviderConfig"]>
-
-  export type EmailProviderConfigSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    provider?: boolean
-    apiKeyEncrypted?: boolean
-    fromEmail?: boolean
-    fromName?: boolean
-    replyToEmail?: boolean
-    emailSendingEnabled?: boolean
-    isActive?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-    createdBy?: boolean
-    lastTestedAt?: boolean
-    lastTestResult?: boolean
-    creator?: boolean | SuperAdminDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["emailProviderConfig"]>
-
-  export type EmailProviderConfigSelectScalar = {
-    id?: boolean
-    provider?: boolean
-    apiKeyEncrypted?: boolean
-    fromEmail?: boolean
-    fromName?: boolean
-    replyToEmail?: boolean
-    emailSendingEnabled?: boolean
-    isActive?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-    createdBy?: boolean
-    lastTestedAt?: boolean
-    lastTestResult?: boolean
-  }
-
-  export type EmailProviderConfigInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    creator?: boolean | SuperAdminDefaultArgs<ExtArgs>
-  }
-  export type EmailProviderConfigIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    creator?: boolean | SuperAdminDefaultArgs<ExtArgs>
-  }
-
-  export type $EmailProviderConfigPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "EmailProviderConfig"
-    objects: {
-      creator: Prisma.$SuperAdminPayload<ExtArgs>
-    }
-    scalars: $Extensions.GetPayloadResult<{
-      id: string
-      provider: string
-      apiKeyEncrypted: string
-      fromEmail: string
-      fromName: string
-      replyToEmail: string | null
-      emailSendingEnabled: boolean
-      isActive: boolean
-      createdAt: Date
-      updatedAt: Date
-      createdBy: string
-      lastTestedAt: Date | null
-      lastTestResult: Prisma.JsonValue | null
-    }, ExtArgs["result"]["emailProviderConfig"]>
-    composites: {}
-  }
-
-  type EmailProviderConfigGetPayload<S extends boolean | null | undefined | EmailProviderConfigDefaultArgs> = $Result.GetResult<Prisma.$EmailProviderConfigPayload, S>
-
-  type EmailProviderConfigCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<EmailProviderConfigFindManyArgs, 'select' | 'include' | 'distinct'> & {
-      select?: EmailProviderConfigCountAggregateInputType | true
-    }
-
-  export interface EmailProviderConfigDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['EmailProviderConfig'], meta: { name: 'EmailProviderConfig' } }
-    /**
-     * Find zero or one EmailProviderConfig that matches the filter.
-     * @param {EmailProviderConfigFindUniqueArgs} args - Arguments to find a EmailProviderConfig
-     * @example
-     * // Get one EmailProviderConfig
-     * const emailProviderConfig = await prisma.emailProviderConfig.findUnique({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUnique<T extends EmailProviderConfigFindUniqueArgs>(args: SelectSubset<T, EmailProviderConfigFindUniqueArgs<ExtArgs>>): Prisma__EmailProviderConfigClient<$Result.GetResult<Prisma.$EmailProviderConfigPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
-
-    /**
-     * Find one EmailProviderConfig that matches the filter or throw an error with `error.code='P2025'` 
-     * if no matches were found.
-     * @param {EmailProviderConfigFindUniqueOrThrowArgs} args - Arguments to find a EmailProviderConfig
-     * @example
-     * // Get one EmailProviderConfig
-     * const emailProviderConfig = await prisma.emailProviderConfig.findUniqueOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUniqueOrThrow<T extends EmailProviderConfigFindUniqueOrThrowArgs>(args: SelectSubset<T, EmailProviderConfigFindUniqueOrThrowArgs<ExtArgs>>): Prisma__EmailProviderConfigClient<$Result.GetResult<Prisma.$EmailProviderConfigPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
-
-    /**
-     * Find the first EmailProviderConfig that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {EmailProviderConfigFindFirstArgs} args - Arguments to find a EmailProviderConfig
-     * @example
-     * // Get one EmailProviderConfig
-     * const emailProviderConfig = await prisma.emailProviderConfig.findFirst({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirst<T extends EmailProviderConfigFindFirstArgs>(args?: SelectSubset<T, EmailProviderConfigFindFirstArgs<ExtArgs>>): Prisma__EmailProviderConfigClient<$Result.GetResult<Prisma.$EmailProviderConfigPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
-
-    /**
-     * Find the first EmailProviderConfig that matches the filter or
-     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {EmailProviderConfigFindFirstOrThrowArgs} args - Arguments to find a EmailProviderConfig
-     * @example
-     * // Get one EmailProviderConfig
-     * const emailProviderConfig = await prisma.emailProviderConfig.findFirstOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirstOrThrow<T extends EmailProviderConfigFindFirstOrThrowArgs>(args?: SelectSubset<T, EmailProviderConfigFindFirstOrThrowArgs<ExtArgs>>): Prisma__EmailProviderConfigClient<$Result.GetResult<Prisma.$EmailProviderConfigPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
-
-    /**
-     * Find zero or more EmailProviderConfigs that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {EmailProviderConfigFindManyArgs} args - Arguments to filter and select certain fields only.
-     * @example
-     * // Get all EmailProviderConfigs
-     * const emailProviderConfigs = await prisma.emailProviderConfig.findMany()
-     * 
-     * // Get first 10 EmailProviderConfigs
-     * const emailProviderConfigs = await prisma.emailProviderConfig.findMany({ take: 10 })
-     * 
-     * // Only select the `id`
-     * const emailProviderConfigWithIdOnly = await prisma.emailProviderConfig.findMany({ select: { id: true } })
-     * 
-     */
-    findMany<T extends EmailProviderConfigFindManyArgs>(args?: SelectSubset<T, EmailProviderConfigFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailProviderConfigPayload<ExtArgs>, T, "findMany">>
-
-    /**
-     * Create a EmailProviderConfig.
-     * @param {EmailProviderConfigCreateArgs} args - Arguments to create a EmailProviderConfig.
-     * @example
-     * // Create one EmailProviderConfig
-     * const EmailProviderConfig = await prisma.emailProviderConfig.create({
-     *   data: {
-     *     // ... data to create a EmailProviderConfig
-     *   }
-     * })
-     * 
-     */
-    create<T extends EmailProviderConfigCreateArgs>(args: SelectSubset<T, EmailProviderConfigCreateArgs<ExtArgs>>): Prisma__EmailProviderConfigClient<$Result.GetResult<Prisma.$EmailProviderConfigPayload<ExtArgs>, T, "create">, never, ExtArgs>
-
-    /**
-     * Create many EmailProviderConfigs.
-     * @param {EmailProviderConfigCreateManyArgs} args - Arguments to create many EmailProviderConfigs.
-     * @example
-     * // Create many EmailProviderConfigs
-     * const emailProviderConfig = await prisma.emailProviderConfig.createMany({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *     
-     */
-    createMany<T extends EmailProviderConfigCreateManyArgs>(args?: SelectSubset<T, EmailProviderConfigCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create many EmailProviderConfigs and returns the data saved in the database.
-     * @param {EmailProviderConfigCreateManyAndReturnArgs} args - Arguments to create many EmailProviderConfigs.
-     * @example
-     * // Create many EmailProviderConfigs
-     * const emailProviderConfig = await prisma.emailProviderConfig.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many EmailProviderConfigs and only return the `id`
-     * const emailProviderConfigWithIdOnly = await prisma.emailProviderConfig.createManyAndReturn({ 
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends EmailProviderConfigCreateManyAndReturnArgs>(args?: SelectSubset<T, EmailProviderConfigCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailProviderConfigPayload<ExtArgs>, T, "createManyAndReturn">>
-
-    /**
-     * Delete a EmailProviderConfig.
-     * @param {EmailProviderConfigDeleteArgs} args - Arguments to delete one EmailProviderConfig.
-     * @example
-     * // Delete one EmailProviderConfig
-     * const EmailProviderConfig = await prisma.emailProviderConfig.delete({
-     *   where: {
-     *     // ... filter to delete one EmailProviderConfig
-     *   }
-     * })
-     * 
-     */
-    delete<T extends EmailProviderConfigDeleteArgs>(args: SelectSubset<T, EmailProviderConfigDeleteArgs<ExtArgs>>): Prisma__EmailProviderConfigClient<$Result.GetResult<Prisma.$EmailProviderConfigPayload<ExtArgs>, T, "delete">, never, ExtArgs>
-
-    /**
-     * Update one EmailProviderConfig.
-     * @param {EmailProviderConfigUpdateArgs} args - Arguments to update one EmailProviderConfig.
-     * @example
-     * // Update one EmailProviderConfig
-     * const emailProviderConfig = await prisma.emailProviderConfig.update({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    update<T extends EmailProviderConfigUpdateArgs>(args: SelectSubset<T, EmailProviderConfigUpdateArgs<ExtArgs>>): Prisma__EmailProviderConfigClient<$Result.GetResult<Prisma.$EmailProviderConfigPayload<ExtArgs>, T, "update">, never, ExtArgs>
-
-    /**
-     * Delete zero or more EmailProviderConfigs.
-     * @param {EmailProviderConfigDeleteManyArgs} args - Arguments to filter EmailProviderConfigs to delete.
-     * @example
-     * // Delete a few EmailProviderConfigs
-     * const { count } = await prisma.emailProviderConfig.deleteMany({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     * 
-     */
-    deleteMany<T extends EmailProviderConfigDeleteManyArgs>(args?: SelectSubset<T, EmailProviderConfigDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more EmailProviderConfigs.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {EmailProviderConfigUpdateManyArgs} args - Arguments to update one or more rows.
-     * @example
-     * // Update many EmailProviderConfigs
-     * const emailProviderConfig = await prisma.emailProviderConfig.updateMany({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    updateMany<T extends EmailProviderConfigUpdateManyArgs>(args: SelectSubset<T, EmailProviderConfigUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create or update one EmailProviderConfig.
-     * @param {EmailProviderConfigUpsertArgs} args - Arguments to update or create a EmailProviderConfig.
-     * @example
-     * // Update or create a EmailProviderConfig
-     * const emailProviderConfig = await prisma.emailProviderConfig.upsert({
-     *   create: {
-     *     // ... data to create a EmailProviderConfig
-     *   },
-     *   update: {
-     *     // ... in case it already exists, update
-     *   },
-     *   where: {
-     *     // ... the filter for the EmailProviderConfig we want to update
-     *   }
-     * })
-     */
-    upsert<T extends EmailProviderConfigUpsertArgs>(args: SelectSubset<T, EmailProviderConfigUpsertArgs<ExtArgs>>): Prisma__EmailProviderConfigClient<$Result.GetResult<Prisma.$EmailProviderConfigPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
-
-
-    /**
-     * Count the number of EmailProviderConfigs.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {EmailProviderConfigCountArgs} args - Arguments to filter EmailProviderConfigs to count.
-     * @example
-     * // Count the number of EmailProviderConfigs
-     * const count = await prisma.emailProviderConfig.count({
-     *   where: {
-     *     // ... the filter for the EmailProviderConfigs we want to count
-     *   }
-     * })
-    **/
-    count<T extends EmailProviderConfigCountArgs>(
-      args?: Subset<T, EmailProviderConfigCountArgs>,
-    ): Prisma.PrismaPromise<
-      T extends $Utils.Record<'select', any>
-        ? T['select'] extends true
-          ? number
-          : GetScalarType<T['select'], EmailProviderConfigCountAggregateOutputType>
-        : number
-    >
-
-    /**
-     * Allows you to perform aggregations operations on a EmailProviderConfig.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {EmailProviderConfigAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
-     * @example
-     * // Ordered by age ascending
-     * // Where email contains prisma.io
-     * // Limited to the 10 users
-     * const aggregations = await prisma.user.aggregate({
-     *   _avg: {
-     *     age: true,
-     *   },
-     *   where: {
-     *     email: {
-     *       contains: "prisma.io",
-     *     },
-     *   },
-     *   orderBy: {
-     *     age: "asc",
-     *   },
-     *   take: 10,
-     * })
-    **/
-    aggregate<T extends EmailProviderConfigAggregateArgs>(args: Subset<T, EmailProviderConfigAggregateArgs>): Prisma.PrismaPromise<GetEmailProviderConfigAggregateType<T>>
-
-    /**
-     * Group by EmailProviderConfig.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {EmailProviderConfigGroupByArgs} args - Group by arguments.
-     * @example
-     * // Group by city, order by createdAt, get count
-     * const result = await prisma.user.groupBy({
-     *   by: ['city', 'createdAt'],
-     *   orderBy: {
-     *     createdAt: true
-     *   },
-     *   _count: {
-     *     _all: true
-     *   },
-     * })
-     * 
-    **/
-    groupBy<
-      T extends EmailProviderConfigGroupByArgs,
-      HasSelectOrTake extends Or<
-        Extends<'skip', Keys<T>>,
-        Extends<'take', Keys<T>>
-      >,
-      OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: EmailProviderConfigGroupByArgs['orderBy'] }
-        : { orderBy?: EmailProviderConfigGroupByArgs['orderBy'] },
-      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
-      ByFields extends MaybeTupleToUnion<T['by']>,
-      ByValid extends Has<ByFields, OrderFields>,
-      HavingFields extends GetHavingFields<T['having']>,
-      HavingValid extends Has<ByFields, HavingFields>,
-      ByEmpty extends T['by'] extends never[] ? True : False,
-      InputErrors extends ByEmpty extends True
-      ? `Error: "by" must not be empty.`
-      : HavingValid extends False
-      ? {
-          [P in HavingFields]: P extends ByFields
-            ? never
-            : P extends string
-            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
-            : [
-                Error,
-                'Field ',
-                P,
-                ` in "having" needs to be provided in "by"`,
-              ]
-        }[HavingFields]
-      : 'take' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "take", you also need to provide "orderBy"'
-      : 'skip' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "skip", you also need to provide "orderBy"'
-      : ByValid extends True
-      ? {}
-      : {
-          [P in OrderFields]: P extends ByFields
-            ? never
-            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-        }[OrderFields]
-    >(args: SubsetIntersection<T, EmailProviderConfigGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetEmailProviderConfigGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
-  /**
-   * Fields of the EmailProviderConfig model
-   */
-  readonly fields: EmailProviderConfigFieldRefs;
-  }
-
-  /**
-   * The delegate class that acts as a "Promise-like" for EmailProviderConfig.
-   * Why is this prefixed with `Prisma__`?
-   * Because we want to prevent naming conflicts as mentioned in
-   * https://github.com/prisma/prisma-client-js/issues/707
-   */
-  export interface Prisma__EmailProviderConfigClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
-    readonly [Symbol.toStringTag]: "PrismaPromise"
-    creator<T extends SuperAdminDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdminDefaultArgs<ExtArgs>>): Prisma__SuperAdminClient<$Result.GetResult<Prisma.$SuperAdminPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
-    /**
-     * Attaches callbacks for the resolution and/or rejection of the Promise.
-     * @param onfulfilled The callback to execute when the Promise is resolved.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of which ever callback is executed.
-     */
-    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
-    /**
-     * Attaches a callback for only the rejection of the Promise.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of the callback.
-     */
-    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
-    /**
-     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
-     * resolved value cannot be modified from the callback.
-     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
-     * @returns A Promise for the completion of the callback.
-     */
-    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
-  }
-
-
-
-
-  /**
-   * Fields of the EmailProviderConfig model
-   */ 
-  interface EmailProviderConfigFieldRefs {
-    readonly id: FieldRef<"EmailProviderConfig", 'String'>
-    readonly provider: FieldRef<"EmailProviderConfig", 'String'>
-    readonly apiKeyEncrypted: FieldRef<"EmailProviderConfig", 'String'>
-    readonly fromEmail: FieldRef<"EmailProviderConfig", 'String'>
-    readonly fromName: FieldRef<"EmailProviderConfig", 'String'>
-    readonly replyToEmail: FieldRef<"EmailProviderConfig", 'String'>
-    readonly emailSendingEnabled: FieldRef<"EmailProviderConfig", 'Boolean'>
-    readonly isActive: FieldRef<"EmailProviderConfig", 'Boolean'>
-    readonly createdAt: FieldRef<"EmailProviderConfig", 'DateTime'>
-    readonly updatedAt: FieldRef<"EmailProviderConfig", 'DateTime'>
-    readonly createdBy: FieldRef<"EmailProviderConfig", 'String'>
-    readonly lastTestedAt: FieldRef<"EmailProviderConfig", 'DateTime'>
-    readonly lastTestResult: FieldRef<"EmailProviderConfig", 'Json'>
-  }
-    
-
-  // Custom InputTypes
-  /**
-   * EmailProviderConfig findUnique
-   */
-  export type EmailProviderConfigFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the EmailProviderConfig
-     */
-    select?: EmailProviderConfigSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: EmailProviderConfigInclude<ExtArgs> | null
-    /**
-     * Filter, which EmailProviderConfig to fetch.
-     */
-    where: EmailProviderConfigWhereUniqueInput
-  }
-
-  /**
-   * EmailProviderConfig findUniqueOrThrow
-   */
-  export type EmailProviderConfigFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the EmailProviderConfig
-     */
-    select?: EmailProviderConfigSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: EmailProviderConfigInclude<ExtArgs> | null
-    /**
-     * Filter, which EmailProviderConfig to fetch.
-     */
-    where: EmailProviderConfigWhereUniqueInput
-  }
-
-  /**
-   * EmailProviderConfig findFirst
-   */
-  export type EmailProviderConfigFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the EmailProviderConfig
-     */
-    select?: EmailProviderConfigSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: EmailProviderConfigInclude<ExtArgs> | null
-    /**
-     * Filter, which EmailProviderConfig to fetch.
-     */
-    where?: EmailProviderConfigWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of EmailProviderConfigs to fetch.
-     */
-    orderBy?: EmailProviderConfigOrderByWithRelationInput | EmailProviderConfigOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for EmailProviderConfigs.
-     */
-    cursor?: EmailProviderConfigWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` EmailProviderConfigs from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` EmailProviderConfigs.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of EmailProviderConfigs.
-     */
-    distinct?: EmailProviderConfigScalarFieldEnum | EmailProviderConfigScalarFieldEnum[]
-  }
-
-  /**
-   * EmailProviderConfig findFirstOrThrow
-   */
-  export type EmailProviderConfigFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the EmailProviderConfig
-     */
-    select?: EmailProviderConfigSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: EmailProviderConfigInclude<ExtArgs> | null
-    /**
-     * Filter, which EmailProviderConfig to fetch.
-     */
-    where?: EmailProviderConfigWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of EmailProviderConfigs to fetch.
-     */
-    orderBy?: EmailProviderConfigOrderByWithRelationInput | EmailProviderConfigOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for EmailProviderConfigs.
-     */
-    cursor?: EmailProviderConfigWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` EmailProviderConfigs from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` EmailProviderConfigs.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of EmailProviderConfigs.
-     */
-    distinct?: EmailProviderConfigScalarFieldEnum | EmailProviderConfigScalarFieldEnum[]
-  }
-
-  /**
-   * EmailProviderConfig findMany
-   */
-  export type EmailProviderConfigFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the EmailProviderConfig
-     */
-    select?: EmailProviderConfigSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: EmailProviderConfigInclude<ExtArgs> | null
-    /**
-     * Filter, which EmailProviderConfigs to fetch.
-     */
-    where?: EmailProviderConfigWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of EmailProviderConfigs to fetch.
-     */
-    orderBy?: EmailProviderConfigOrderByWithRelationInput | EmailProviderConfigOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for listing EmailProviderConfigs.
-     */
-    cursor?: EmailProviderConfigWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` EmailProviderConfigs from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` EmailProviderConfigs.
-     */
-    skip?: number
-    distinct?: EmailProviderConfigScalarFieldEnum | EmailProviderConfigScalarFieldEnum[]
-  }
-
-  /**
-   * EmailProviderConfig create
-   */
-  export type EmailProviderConfigCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the EmailProviderConfig
-     */
-    select?: EmailProviderConfigSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: EmailProviderConfigInclude<ExtArgs> | null
-    /**
-     * The data needed to create a EmailProviderConfig.
-     */
-    data: XOR<EmailProviderConfigCreateInput, EmailProviderConfigUncheckedCreateInput>
-  }
-
-  /**
-   * EmailProviderConfig createMany
-   */
-  export type EmailProviderConfigCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to create many EmailProviderConfigs.
-     */
-    data: EmailProviderConfigCreateManyInput | EmailProviderConfigCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * EmailProviderConfig createManyAndReturn
-   */
-  export type EmailProviderConfigCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the EmailProviderConfig
-     */
-    select?: EmailProviderConfigSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * The data used to create many EmailProviderConfigs.
-     */
-    data: EmailProviderConfigCreateManyInput | EmailProviderConfigCreateManyInput[]
-    skipDuplicates?: boolean
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: EmailProviderConfigIncludeCreateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * EmailProviderConfig update
-   */
-  export type EmailProviderConfigUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the EmailProviderConfig
-     */
-    select?: EmailProviderConfigSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: EmailProviderConfigInclude<ExtArgs> | null
-    /**
-     * The data needed to update a EmailProviderConfig.
-     */
-    data: XOR<EmailProviderConfigUpdateInput, EmailProviderConfigUncheckedUpdateInput>
-    /**
-     * Choose, which EmailProviderConfig to update.
-     */
-    where: EmailProviderConfigWhereUniqueInput
-  }
-
-  /**
-   * EmailProviderConfig updateMany
-   */
-  export type EmailProviderConfigUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to update EmailProviderConfigs.
-     */
-    data: XOR<EmailProviderConfigUpdateManyMutationInput, EmailProviderConfigUncheckedUpdateManyInput>
-    /**
-     * Filter which EmailProviderConfigs to update
-     */
-    where?: EmailProviderConfigWhereInput
-  }
-
-  /**
-   * EmailProviderConfig upsert
-   */
-  export type EmailProviderConfigUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the EmailProviderConfig
-     */
-    select?: EmailProviderConfigSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: EmailProviderConfigInclude<ExtArgs> | null
-    /**
-     * The filter to search for the EmailProviderConfig to update in case it exists.
-     */
-    where: EmailProviderConfigWhereUniqueInput
-    /**
-     * In case the EmailProviderConfig found by the `where` argument doesn't exist, create a new EmailProviderConfig with this data.
-     */
-    create: XOR<EmailProviderConfigCreateInput, EmailProviderConfigUncheckedCreateInput>
-    /**
-     * In case the EmailProviderConfig was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<EmailProviderConfigUpdateInput, EmailProviderConfigUncheckedUpdateInput>
-  }
-
-  /**
-   * EmailProviderConfig delete
-   */
-  export type EmailProviderConfigDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the EmailProviderConfig
-     */
-    select?: EmailProviderConfigSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: EmailProviderConfigInclude<ExtArgs> | null
-    /**
-     * Filter which EmailProviderConfig to delete.
-     */
-    where: EmailProviderConfigWhereUniqueInput
-  }
-
-  /**
-   * EmailProviderConfig deleteMany
-   */
-  export type EmailProviderConfigDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which EmailProviderConfigs to delete
-     */
-    where?: EmailProviderConfigWhereInput
-  }
-
-  /**
-   * EmailProviderConfig without action
-   */
-  export type EmailProviderConfigDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the EmailProviderConfig
-     */
-    select?: EmailProviderConfigSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: EmailProviderConfigInclude<ExtArgs> | null
-  }
-
-
-  /**
    * Model PlatformIntegration
    */
 
@@ -41022,6 +43842,6438 @@ export namespace Prisma {
 
 
   /**
+   * Model PlatformCampaign
+   */
+
+  export type AggregatePlatformCampaign = {
+    _count: PlatformCampaignCountAggregateOutputType | null
+    _avg: PlatformCampaignAvgAggregateOutputType | null
+    _sum: PlatformCampaignSumAggregateOutputType | null
+    _min: PlatformCampaignMinAggregateOutputType | null
+    _max: PlatformCampaignMaxAggregateOutputType | null
+  }
+
+  export type PlatformCampaignAvgAggregateOutputType = {
+    sentCount: number | null
+    openedCount: number | null
+    clickedCount: number | null
+    convertedCount: number | null
+  }
+
+  export type PlatformCampaignSumAggregateOutputType = {
+    sentCount: number | null
+    openedCount: number | null
+    clickedCount: number | null
+    convertedCount: number | null
+  }
+
+  export type PlatformCampaignMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    description: string | null
+    type: string | null
+    status: string | null
+    startDate: Date | null
+    endDate: Date | null
+    emailSubject: string | null
+    emailContent: string | null
+    inAppMessage: string | null
+    ctaText: string | null
+    ctaUrl: string | null
+    sentCount: number | null
+    openedCount: number | null
+    clickedCount: number | null
+    convertedCount: number | null
+    createdBy: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PlatformCampaignMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    description: string | null
+    type: string | null
+    status: string | null
+    startDate: Date | null
+    endDate: Date | null
+    emailSubject: string | null
+    emailContent: string | null
+    inAppMessage: string | null
+    ctaText: string | null
+    ctaUrl: string | null
+    sentCount: number | null
+    openedCount: number | null
+    clickedCount: number | null
+    convertedCount: number | null
+    createdBy: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PlatformCampaignCountAggregateOutputType = {
+    id: number
+    name: number
+    description: number
+    type: number
+    status: number
+    targetAudience: number
+    channels: number
+    startDate: number
+    endDate: number
+    emailSubject: number
+    emailContent: number
+    inAppMessage: number
+    ctaText: number
+    ctaUrl: number
+    sentCount: number
+    openedCount: number
+    clickedCount: number
+    convertedCount: number
+    createdBy: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type PlatformCampaignAvgAggregateInputType = {
+    sentCount?: true
+    openedCount?: true
+    clickedCount?: true
+    convertedCount?: true
+  }
+
+  export type PlatformCampaignSumAggregateInputType = {
+    sentCount?: true
+    openedCount?: true
+    clickedCount?: true
+    convertedCount?: true
+  }
+
+  export type PlatformCampaignMinAggregateInputType = {
+    id?: true
+    name?: true
+    description?: true
+    type?: true
+    status?: true
+    startDate?: true
+    endDate?: true
+    emailSubject?: true
+    emailContent?: true
+    inAppMessage?: true
+    ctaText?: true
+    ctaUrl?: true
+    sentCount?: true
+    openedCount?: true
+    clickedCount?: true
+    convertedCount?: true
+    createdBy?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PlatformCampaignMaxAggregateInputType = {
+    id?: true
+    name?: true
+    description?: true
+    type?: true
+    status?: true
+    startDate?: true
+    endDate?: true
+    emailSubject?: true
+    emailContent?: true
+    inAppMessage?: true
+    ctaText?: true
+    ctaUrl?: true
+    sentCount?: true
+    openedCount?: true
+    clickedCount?: true
+    convertedCount?: true
+    createdBy?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PlatformCampaignCountAggregateInputType = {
+    id?: true
+    name?: true
+    description?: true
+    type?: true
+    status?: true
+    targetAudience?: true
+    channels?: true
+    startDate?: true
+    endDate?: true
+    emailSubject?: true
+    emailContent?: true
+    inAppMessage?: true
+    ctaText?: true
+    ctaUrl?: true
+    sentCount?: true
+    openedCount?: true
+    clickedCount?: true
+    convertedCount?: true
+    createdBy?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type PlatformCampaignAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PlatformCampaign to aggregate.
+     */
+    where?: PlatformCampaignWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformCampaigns to fetch.
+     */
+    orderBy?: PlatformCampaignOrderByWithRelationInput | PlatformCampaignOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PlatformCampaignWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformCampaigns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformCampaigns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PlatformCampaigns
+    **/
+    _count?: true | PlatformCampaignCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PlatformCampaignAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PlatformCampaignSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PlatformCampaignMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PlatformCampaignMaxAggregateInputType
+  }
+
+  export type GetPlatformCampaignAggregateType<T extends PlatformCampaignAggregateArgs> = {
+        [P in keyof T & keyof AggregatePlatformCampaign]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePlatformCampaign[P]>
+      : GetScalarType<T[P], AggregatePlatformCampaign[P]>
+  }
+
+
+
+
+  export type PlatformCampaignGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PlatformCampaignWhereInput
+    orderBy?: PlatformCampaignOrderByWithAggregationInput | PlatformCampaignOrderByWithAggregationInput[]
+    by: PlatformCampaignScalarFieldEnum[] | PlatformCampaignScalarFieldEnum
+    having?: PlatformCampaignScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PlatformCampaignCountAggregateInputType | true
+    _avg?: PlatformCampaignAvgAggregateInputType
+    _sum?: PlatformCampaignSumAggregateInputType
+    _min?: PlatformCampaignMinAggregateInputType
+    _max?: PlatformCampaignMaxAggregateInputType
+  }
+
+  export type PlatformCampaignGroupByOutputType = {
+    id: string
+    name: string
+    description: string | null
+    type: string
+    status: string
+    targetAudience: JsonValue
+    channels: string[]
+    startDate: Date
+    endDate: Date | null
+    emailSubject: string | null
+    emailContent: string | null
+    inAppMessage: string | null
+    ctaText: string | null
+    ctaUrl: string | null
+    sentCount: number
+    openedCount: number
+    clickedCount: number
+    convertedCount: number
+    createdBy: string
+    createdAt: Date
+    updatedAt: Date
+    _count: PlatformCampaignCountAggregateOutputType | null
+    _avg: PlatformCampaignAvgAggregateOutputType | null
+    _sum: PlatformCampaignSumAggregateOutputType | null
+    _min: PlatformCampaignMinAggregateOutputType | null
+    _max: PlatformCampaignMaxAggregateOutputType | null
+  }
+
+  type GetPlatformCampaignGroupByPayload<T extends PlatformCampaignGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PlatformCampaignGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PlatformCampaignGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PlatformCampaignGroupByOutputType[P]>
+            : GetScalarType<T[P], PlatformCampaignGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PlatformCampaignSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    description?: boolean
+    type?: boolean
+    status?: boolean
+    targetAudience?: boolean
+    channels?: boolean
+    startDate?: boolean
+    endDate?: boolean
+    emailSubject?: boolean
+    emailContent?: boolean
+    inAppMessage?: boolean
+    ctaText?: boolean
+    ctaUrl?: boolean
+    sentCount?: boolean
+    openedCount?: boolean
+    clickedCount?: boolean
+    convertedCount?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    messages?: boolean | PlatformCampaign$messagesArgs<ExtArgs>
+    _count?: boolean | PlatformCampaignCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["platformCampaign"]>
+
+  export type PlatformCampaignSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    description?: boolean
+    type?: boolean
+    status?: boolean
+    targetAudience?: boolean
+    channels?: boolean
+    startDate?: boolean
+    endDate?: boolean
+    emailSubject?: boolean
+    emailContent?: boolean
+    inAppMessage?: boolean
+    ctaText?: boolean
+    ctaUrl?: boolean
+    sentCount?: boolean
+    openedCount?: boolean
+    clickedCount?: boolean
+    convertedCount?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["platformCampaign"]>
+
+  export type PlatformCampaignSelectScalar = {
+    id?: boolean
+    name?: boolean
+    description?: boolean
+    type?: boolean
+    status?: boolean
+    targetAudience?: boolean
+    channels?: boolean
+    startDate?: boolean
+    endDate?: boolean
+    emailSubject?: boolean
+    emailContent?: boolean
+    inAppMessage?: boolean
+    ctaText?: boolean
+    ctaUrl?: boolean
+    sentCount?: boolean
+    openedCount?: boolean
+    clickedCount?: boolean
+    convertedCount?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type PlatformCampaignInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    messages?: boolean | PlatformCampaign$messagesArgs<ExtArgs>
+    _count?: boolean | PlatformCampaignCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type PlatformCampaignIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $PlatformCampaignPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PlatformCampaign"
+    objects: {
+      messages: Prisma.$PlatformCampaignMessagePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      description: string | null
+      type: string
+      status: string
+      targetAudience: Prisma.JsonValue
+      channels: string[]
+      startDate: Date
+      endDate: Date | null
+      emailSubject: string | null
+      emailContent: string | null
+      inAppMessage: string | null
+      ctaText: string | null
+      ctaUrl: string | null
+      sentCount: number
+      openedCount: number
+      clickedCount: number
+      convertedCount: number
+      createdBy: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["platformCampaign"]>
+    composites: {}
+  }
+
+  type PlatformCampaignGetPayload<S extends boolean | null | undefined | PlatformCampaignDefaultArgs> = $Result.GetResult<Prisma.$PlatformCampaignPayload, S>
+
+  type PlatformCampaignCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<PlatformCampaignFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: PlatformCampaignCountAggregateInputType | true
+    }
+
+  export interface PlatformCampaignDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PlatformCampaign'], meta: { name: 'PlatformCampaign' } }
+    /**
+     * Find zero or one PlatformCampaign that matches the filter.
+     * @param {PlatformCampaignFindUniqueArgs} args - Arguments to find a PlatformCampaign
+     * @example
+     * // Get one PlatformCampaign
+     * const platformCampaign = await prisma.platformCampaign.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PlatformCampaignFindUniqueArgs>(args: SelectSubset<T, PlatformCampaignFindUniqueArgs<ExtArgs>>): Prisma__PlatformCampaignClient<$Result.GetResult<Prisma.$PlatformCampaignPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one PlatformCampaign that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {PlatformCampaignFindUniqueOrThrowArgs} args - Arguments to find a PlatformCampaign
+     * @example
+     * // Get one PlatformCampaign
+     * const platformCampaign = await prisma.platformCampaign.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PlatformCampaignFindUniqueOrThrowArgs>(args: SelectSubset<T, PlatformCampaignFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PlatformCampaignClient<$Result.GetResult<Prisma.$PlatformCampaignPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first PlatformCampaign that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformCampaignFindFirstArgs} args - Arguments to find a PlatformCampaign
+     * @example
+     * // Get one PlatformCampaign
+     * const platformCampaign = await prisma.platformCampaign.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PlatformCampaignFindFirstArgs>(args?: SelectSubset<T, PlatformCampaignFindFirstArgs<ExtArgs>>): Prisma__PlatformCampaignClient<$Result.GetResult<Prisma.$PlatformCampaignPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first PlatformCampaign that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformCampaignFindFirstOrThrowArgs} args - Arguments to find a PlatformCampaign
+     * @example
+     * // Get one PlatformCampaign
+     * const platformCampaign = await prisma.platformCampaign.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PlatformCampaignFindFirstOrThrowArgs>(args?: SelectSubset<T, PlatformCampaignFindFirstOrThrowArgs<ExtArgs>>): Prisma__PlatformCampaignClient<$Result.GetResult<Prisma.$PlatformCampaignPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more PlatformCampaigns that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformCampaignFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PlatformCampaigns
+     * const platformCampaigns = await prisma.platformCampaign.findMany()
+     * 
+     * // Get first 10 PlatformCampaigns
+     * const platformCampaigns = await prisma.platformCampaign.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const platformCampaignWithIdOnly = await prisma.platformCampaign.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PlatformCampaignFindManyArgs>(args?: SelectSubset<T, PlatformCampaignFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlatformCampaignPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a PlatformCampaign.
+     * @param {PlatformCampaignCreateArgs} args - Arguments to create a PlatformCampaign.
+     * @example
+     * // Create one PlatformCampaign
+     * const PlatformCampaign = await prisma.platformCampaign.create({
+     *   data: {
+     *     // ... data to create a PlatformCampaign
+     *   }
+     * })
+     * 
+     */
+    create<T extends PlatformCampaignCreateArgs>(args: SelectSubset<T, PlatformCampaignCreateArgs<ExtArgs>>): Prisma__PlatformCampaignClient<$Result.GetResult<Prisma.$PlatformCampaignPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many PlatformCampaigns.
+     * @param {PlatformCampaignCreateManyArgs} args - Arguments to create many PlatformCampaigns.
+     * @example
+     * // Create many PlatformCampaigns
+     * const platformCampaign = await prisma.platformCampaign.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PlatformCampaignCreateManyArgs>(args?: SelectSubset<T, PlatformCampaignCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PlatformCampaigns and returns the data saved in the database.
+     * @param {PlatformCampaignCreateManyAndReturnArgs} args - Arguments to create many PlatformCampaigns.
+     * @example
+     * // Create many PlatformCampaigns
+     * const platformCampaign = await prisma.platformCampaign.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PlatformCampaigns and only return the `id`
+     * const platformCampaignWithIdOnly = await prisma.platformCampaign.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PlatformCampaignCreateManyAndReturnArgs>(args?: SelectSubset<T, PlatformCampaignCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlatformCampaignPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a PlatformCampaign.
+     * @param {PlatformCampaignDeleteArgs} args - Arguments to delete one PlatformCampaign.
+     * @example
+     * // Delete one PlatformCampaign
+     * const PlatformCampaign = await prisma.platformCampaign.delete({
+     *   where: {
+     *     // ... filter to delete one PlatformCampaign
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PlatformCampaignDeleteArgs>(args: SelectSubset<T, PlatformCampaignDeleteArgs<ExtArgs>>): Prisma__PlatformCampaignClient<$Result.GetResult<Prisma.$PlatformCampaignPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one PlatformCampaign.
+     * @param {PlatformCampaignUpdateArgs} args - Arguments to update one PlatformCampaign.
+     * @example
+     * // Update one PlatformCampaign
+     * const platformCampaign = await prisma.platformCampaign.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PlatformCampaignUpdateArgs>(args: SelectSubset<T, PlatformCampaignUpdateArgs<ExtArgs>>): Prisma__PlatformCampaignClient<$Result.GetResult<Prisma.$PlatformCampaignPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more PlatformCampaigns.
+     * @param {PlatformCampaignDeleteManyArgs} args - Arguments to filter PlatformCampaigns to delete.
+     * @example
+     * // Delete a few PlatformCampaigns
+     * const { count } = await prisma.platformCampaign.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PlatformCampaignDeleteManyArgs>(args?: SelectSubset<T, PlatformCampaignDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PlatformCampaigns.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformCampaignUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PlatformCampaigns
+     * const platformCampaign = await prisma.platformCampaign.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PlatformCampaignUpdateManyArgs>(args: SelectSubset<T, PlatformCampaignUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PlatformCampaign.
+     * @param {PlatformCampaignUpsertArgs} args - Arguments to update or create a PlatformCampaign.
+     * @example
+     * // Update or create a PlatformCampaign
+     * const platformCampaign = await prisma.platformCampaign.upsert({
+     *   create: {
+     *     // ... data to create a PlatformCampaign
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PlatformCampaign we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PlatformCampaignUpsertArgs>(args: SelectSubset<T, PlatformCampaignUpsertArgs<ExtArgs>>): Prisma__PlatformCampaignClient<$Result.GetResult<Prisma.$PlatformCampaignPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of PlatformCampaigns.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformCampaignCountArgs} args - Arguments to filter PlatformCampaigns to count.
+     * @example
+     * // Count the number of PlatformCampaigns
+     * const count = await prisma.platformCampaign.count({
+     *   where: {
+     *     // ... the filter for the PlatformCampaigns we want to count
+     *   }
+     * })
+    **/
+    count<T extends PlatformCampaignCountArgs>(
+      args?: Subset<T, PlatformCampaignCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PlatformCampaignCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PlatformCampaign.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformCampaignAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PlatformCampaignAggregateArgs>(args: Subset<T, PlatformCampaignAggregateArgs>): Prisma.PrismaPromise<GetPlatformCampaignAggregateType<T>>
+
+    /**
+     * Group by PlatformCampaign.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformCampaignGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PlatformCampaignGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PlatformCampaignGroupByArgs['orderBy'] }
+        : { orderBy?: PlatformCampaignGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PlatformCampaignGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPlatformCampaignGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PlatformCampaign model
+   */
+  readonly fields: PlatformCampaignFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PlatformCampaign.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PlatformCampaignClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    messages<T extends PlatformCampaign$messagesArgs<ExtArgs> = {}>(args?: Subset<T, PlatformCampaign$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlatformCampaignMessagePayload<ExtArgs>, T, "findMany"> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PlatformCampaign model
+   */ 
+  interface PlatformCampaignFieldRefs {
+    readonly id: FieldRef<"PlatformCampaign", 'String'>
+    readonly name: FieldRef<"PlatformCampaign", 'String'>
+    readonly description: FieldRef<"PlatformCampaign", 'String'>
+    readonly type: FieldRef<"PlatformCampaign", 'String'>
+    readonly status: FieldRef<"PlatformCampaign", 'String'>
+    readonly targetAudience: FieldRef<"PlatformCampaign", 'Json'>
+    readonly channels: FieldRef<"PlatformCampaign", 'String[]'>
+    readonly startDate: FieldRef<"PlatformCampaign", 'DateTime'>
+    readonly endDate: FieldRef<"PlatformCampaign", 'DateTime'>
+    readonly emailSubject: FieldRef<"PlatformCampaign", 'String'>
+    readonly emailContent: FieldRef<"PlatformCampaign", 'String'>
+    readonly inAppMessage: FieldRef<"PlatformCampaign", 'String'>
+    readonly ctaText: FieldRef<"PlatformCampaign", 'String'>
+    readonly ctaUrl: FieldRef<"PlatformCampaign", 'String'>
+    readonly sentCount: FieldRef<"PlatformCampaign", 'Int'>
+    readonly openedCount: FieldRef<"PlatformCampaign", 'Int'>
+    readonly clickedCount: FieldRef<"PlatformCampaign", 'Int'>
+    readonly convertedCount: FieldRef<"PlatformCampaign", 'Int'>
+    readonly createdBy: FieldRef<"PlatformCampaign", 'String'>
+    readonly createdAt: FieldRef<"PlatformCampaign", 'DateTime'>
+    readonly updatedAt: FieldRef<"PlatformCampaign", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PlatformCampaign findUnique
+   */
+  export type PlatformCampaignFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaign
+     */
+    select?: PlatformCampaignSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformCampaign to fetch.
+     */
+    where: PlatformCampaignWhereUniqueInput
+  }
+
+  /**
+   * PlatformCampaign findUniqueOrThrow
+   */
+  export type PlatformCampaignFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaign
+     */
+    select?: PlatformCampaignSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformCampaign to fetch.
+     */
+    where: PlatformCampaignWhereUniqueInput
+  }
+
+  /**
+   * PlatformCampaign findFirst
+   */
+  export type PlatformCampaignFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaign
+     */
+    select?: PlatformCampaignSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformCampaign to fetch.
+     */
+    where?: PlatformCampaignWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformCampaigns to fetch.
+     */
+    orderBy?: PlatformCampaignOrderByWithRelationInput | PlatformCampaignOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PlatformCampaigns.
+     */
+    cursor?: PlatformCampaignWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformCampaigns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformCampaigns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PlatformCampaigns.
+     */
+    distinct?: PlatformCampaignScalarFieldEnum | PlatformCampaignScalarFieldEnum[]
+  }
+
+  /**
+   * PlatformCampaign findFirstOrThrow
+   */
+  export type PlatformCampaignFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaign
+     */
+    select?: PlatformCampaignSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformCampaign to fetch.
+     */
+    where?: PlatformCampaignWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformCampaigns to fetch.
+     */
+    orderBy?: PlatformCampaignOrderByWithRelationInput | PlatformCampaignOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PlatformCampaigns.
+     */
+    cursor?: PlatformCampaignWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformCampaigns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformCampaigns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PlatformCampaigns.
+     */
+    distinct?: PlatformCampaignScalarFieldEnum | PlatformCampaignScalarFieldEnum[]
+  }
+
+  /**
+   * PlatformCampaign findMany
+   */
+  export type PlatformCampaignFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaign
+     */
+    select?: PlatformCampaignSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformCampaigns to fetch.
+     */
+    where?: PlatformCampaignWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformCampaigns to fetch.
+     */
+    orderBy?: PlatformCampaignOrderByWithRelationInput | PlatformCampaignOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PlatformCampaigns.
+     */
+    cursor?: PlatformCampaignWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformCampaigns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformCampaigns.
+     */
+    skip?: number
+    distinct?: PlatformCampaignScalarFieldEnum | PlatformCampaignScalarFieldEnum[]
+  }
+
+  /**
+   * PlatformCampaign create
+   */
+  export type PlatformCampaignCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaign
+     */
+    select?: PlatformCampaignSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PlatformCampaign.
+     */
+    data: XOR<PlatformCampaignCreateInput, PlatformCampaignUncheckedCreateInput>
+  }
+
+  /**
+   * PlatformCampaign createMany
+   */
+  export type PlatformCampaignCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PlatformCampaigns.
+     */
+    data: PlatformCampaignCreateManyInput | PlatformCampaignCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PlatformCampaign createManyAndReturn
+   */
+  export type PlatformCampaignCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaign
+     */
+    select?: PlatformCampaignSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many PlatformCampaigns.
+     */
+    data: PlatformCampaignCreateManyInput | PlatformCampaignCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PlatformCampaign update
+   */
+  export type PlatformCampaignUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaign
+     */
+    select?: PlatformCampaignSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PlatformCampaign.
+     */
+    data: XOR<PlatformCampaignUpdateInput, PlatformCampaignUncheckedUpdateInput>
+    /**
+     * Choose, which PlatformCampaign to update.
+     */
+    where: PlatformCampaignWhereUniqueInput
+  }
+
+  /**
+   * PlatformCampaign updateMany
+   */
+  export type PlatformCampaignUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PlatformCampaigns.
+     */
+    data: XOR<PlatformCampaignUpdateManyMutationInput, PlatformCampaignUncheckedUpdateManyInput>
+    /**
+     * Filter which PlatformCampaigns to update
+     */
+    where?: PlatformCampaignWhereInput
+  }
+
+  /**
+   * PlatformCampaign upsert
+   */
+  export type PlatformCampaignUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaign
+     */
+    select?: PlatformCampaignSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PlatformCampaign to update in case it exists.
+     */
+    where: PlatformCampaignWhereUniqueInput
+    /**
+     * In case the PlatformCampaign found by the `where` argument doesn't exist, create a new PlatformCampaign with this data.
+     */
+    create: XOR<PlatformCampaignCreateInput, PlatformCampaignUncheckedCreateInput>
+    /**
+     * In case the PlatformCampaign was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PlatformCampaignUpdateInput, PlatformCampaignUncheckedUpdateInput>
+  }
+
+  /**
+   * PlatformCampaign delete
+   */
+  export type PlatformCampaignDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaign
+     */
+    select?: PlatformCampaignSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignInclude<ExtArgs> | null
+    /**
+     * Filter which PlatformCampaign to delete.
+     */
+    where: PlatformCampaignWhereUniqueInput
+  }
+
+  /**
+   * PlatformCampaign deleteMany
+   */
+  export type PlatformCampaignDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PlatformCampaigns to delete
+     */
+    where?: PlatformCampaignWhereInput
+  }
+
+  /**
+   * PlatformCampaign.messages
+   */
+  export type PlatformCampaign$messagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignMessage
+     */
+    select?: PlatformCampaignMessageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignMessageInclude<ExtArgs> | null
+    where?: PlatformCampaignMessageWhereInput
+    orderBy?: PlatformCampaignMessageOrderByWithRelationInput | PlatformCampaignMessageOrderByWithRelationInput[]
+    cursor?: PlatformCampaignMessageWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PlatformCampaignMessageScalarFieldEnum | PlatformCampaignMessageScalarFieldEnum[]
+  }
+
+  /**
+   * PlatformCampaign without action
+   */
+  export type PlatformCampaignDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaign
+     */
+    select?: PlatformCampaignSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PlatformCampaignMessage
+   */
+
+  export type AggregatePlatformCampaignMessage = {
+    _count: PlatformCampaignMessageCountAggregateOutputType | null
+    _min: PlatformCampaignMessageMinAggregateOutputType | null
+    _max: PlatformCampaignMessageMaxAggregateOutputType | null
+  }
+
+  export type PlatformCampaignMessageMinAggregateOutputType = {
+    id: string | null
+    campaignId: string | null
+    tenantId: string | null
+    recipientEmail: string | null
+    recipientName: string | null
+    channel: string | null
+    subject: string | null
+    content: string | null
+    status: string | null
+    sentAt: Date | null
+    deliveredAt: Date | null
+    openedAt: Date | null
+    clickedAt: Date | null
+    failedAt: Date | null
+    errorMessage: string | null
+    createdAt: Date | null
+  }
+
+  export type PlatformCampaignMessageMaxAggregateOutputType = {
+    id: string | null
+    campaignId: string | null
+    tenantId: string | null
+    recipientEmail: string | null
+    recipientName: string | null
+    channel: string | null
+    subject: string | null
+    content: string | null
+    status: string | null
+    sentAt: Date | null
+    deliveredAt: Date | null
+    openedAt: Date | null
+    clickedAt: Date | null
+    failedAt: Date | null
+    errorMessage: string | null
+    createdAt: Date | null
+  }
+
+  export type PlatformCampaignMessageCountAggregateOutputType = {
+    id: number
+    campaignId: number
+    tenantId: number
+    recipientEmail: number
+    recipientName: number
+    channel: number
+    subject: number
+    content: number
+    status: number
+    sentAt: number
+    deliveredAt: number
+    openedAt: number
+    clickedAt: number
+    failedAt: number
+    errorMessage: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type PlatformCampaignMessageMinAggregateInputType = {
+    id?: true
+    campaignId?: true
+    tenantId?: true
+    recipientEmail?: true
+    recipientName?: true
+    channel?: true
+    subject?: true
+    content?: true
+    status?: true
+    sentAt?: true
+    deliveredAt?: true
+    openedAt?: true
+    clickedAt?: true
+    failedAt?: true
+    errorMessage?: true
+    createdAt?: true
+  }
+
+  export type PlatformCampaignMessageMaxAggregateInputType = {
+    id?: true
+    campaignId?: true
+    tenantId?: true
+    recipientEmail?: true
+    recipientName?: true
+    channel?: true
+    subject?: true
+    content?: true
+    status?: true
+    sentAt?: true
+    deliveredAt?: true
+    openedAt?: true
+    clickedAt?: true
+    failedAt?: true
+    errorMessage?: true
+    createdAt?: true
+  }
+
+  export type PlatformCampaignMessageCountAggregateInputType = {
+    id?: true
+    campaignId?: true
+    tenantId?: true
+    recipientEmail?: true
+    recipientName?: true
+    channel?: true
+    subject?: true
+    content?: true
+    status?: true
+    sentAt?: true
+    deliveredAt?: true
+    openedAt?: true
+    clickedAt?: true
+    failedAt?: true
+    errorMessage?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type PlatformCampaignMessageAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PlatformCampaignMessage to aggregate.
+     */
+    where?: PlatformCampaignMessageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformCampaignMessages to fetch.
+     */
+    orderBy?: PlatformCampaignMessageOrderByWithRelationInput | PlatformCampaignMessageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PlatformCampaignMessageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformCampaignMessages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformCampaignMessages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PlatformCampaignMessages
+    **/
+    _count?: true | PlatformCampaignMessageCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PlatformCampaignMessageMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PlatformCampaignMessageMaxAggregateInputType
+  }
+
+  export type GetPlatformCampaignMessageAggregateType<T extends PlatformCampaignMessageAggregateArgs> = {
+        [P in keyof T & keyof AggregatePlatformCampaignMessage]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePlatformCampaignMessage[P]>
+      : GetScalarType<T[P], AggregatePlatformCampaignMessage[P]>
+  }
+
+
+
+
+  export type PlatformCampaignMessageGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PlatformCampaignMessageWhereInput
+    orderBy?: PlatformCampaignMessageOrderByWithAggregationInput | PlatformCampaignMessageOrderByWithAggregationInput[]
+    by: PlatformCampaignMessageScalarFieldEnum[] | PlatformCampaignMessageScalarFieldEnum
+    having?: PlatformCampaignMessageScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PlatformCampaignMessageCountAggregateInputType | true
+    _min?: PlatformCampaignMessageMinAggregateInputType
+    _max?: PlatformCampaignMessageMaxAggregateInputType
+  }
+
+  export type PlatformCampaignMessageGroupByOutputType = {
+    id: string
+    campaignId: string
+    tenantId: string
+    recipientEmail: string
+    recipientName: string
+    channel: string
+    subject: string | null
+    content: string
+    status: string
+    sentAt: Date | null
+    deliveredAt: Date | null
+    openedAt: Date | null
+    clickedAt: Date | null
+    failedAt: Date | null
+    errorMessage: string | null
+    createdAt: Date
+    _count: PlatformCampaignMessageCountAggregateOutputType | null
+    _min: PlatformCampaignMessageMinAggregateOutputType | null
+    _max: PlatformCampaignMessageMaxAggregateOutputType | null
+  }
+
+  type GetPlatformCampaignMessageGroupByPayload<T extends PlatformCampaignMessageGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PlatformCampaignMessageGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PlatformCampaignMessageGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PlatformCampaignMessageGroupByOutputType[P]>
+            : GetScalarType<T[P], PlatformCampaignMessageGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PlatformCampaignMessageSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    campaignId?: boolean
+    tenantId?: boolean
+    recipientEmail?: boolean
+    recipientName?: boolean
+    channel?: boolean
+    subject?: boolean
+    content?: boolean
+    status?: boolean
+    sentAt?: boolean
+    deliveredAt?: boolean
+    openedAt?: boolean
+    clickedAt?: boolean
+    failedAt?: boolean
+    errorMessage?: boolean
+    createdAt?: boolean
+    campaign?: boolean | PlatformCampaignDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["platformCampaignMessage"]>
+
+  export type PlatformCampaignMessageSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    campaignId?: boolean
+    tenantId?: boolean
+    recipientEmail?: boolean
+    recipientName?: boolean
+    channel?: boolean
+    subject?: boolean
+    content?: boolean
+    status?: boolean
+    sentAt?: boolean
+    deliveredAt?: boolean
+    openedAt?: boolean
+    clickedAt?: boolean
+    failedAt?: boolean
+    errorMessage?: boolean
+    createdAt?: boolean
+    campaign?: boolean | PlatformCampaignDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["platformCampaignMessage"]>
+
+  export type PlatformCampaignMessageSelectScalar = {
+    id?: boolean
+    campaignId?: boolean
+    tenantId?: boolean
+    recipientEmail?: boolean
+    recipientName?: boolean
+    channel?: boolean
+    subject?: boolean
+    content?: boolean
+    status?: boolean
+    sentAt?: boolean
+    deliveredAt?: boolean
+    openedAt?: boolean
+    clickedAt?: boolean
+    failedAt?: boolean
+    errorMessage?: boolean
+    createdAt?: boolean
+  }
+
+  export type PlatformCampaignMessageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    campaign?: boolean | PlatformCampaignDefaultArgs<ExtArgs>
+  }
+  export type PlatformCampaignMessageIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    campaign?: boolean | PlatformCampaignDefaultArgs<ExtArgs>
+  }
+
+  export type $PlatformCampaignMessagePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PlatformCampaignMessage"
+    objects: {
+      campaign: Prisma.$PlatformCampaignPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      campaignId: string
+      tenantId: string
+      recipientEmail: string
+      recipientName: string
+      channel: string
+      subject: string | null
+      content: string
+      status: string
+      sentAt: Date | null
+      deliveredAt: Date | null
+      openedAt: Date | null
+      clickedAt: Date | null
+      failedAt: Date | null
+      errorMessage: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["platformCampaignMessage"]>
+    composites: {}
+  }
+
+  type PlatformCampaignMessageGetPayload<S extends boolean | null | undefined | PlatformCampaignMessageDefaultArgs> = $Result.GetResult<Prisma.$PlatformCampaignMessagePayload, S>
+
+  type PlatformCampaignMessageCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<PlatformCampaignMessageFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: PlatformCampaignMessageCountAggregateInputType | true
+    }
+
+  export interface PlatformCampaignMessageDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PlatformCampaignMessage'], meta: { name: 'PlatformCampaignMessage' } }
+    /**
+     * Find zero or one PlatformCampaignMessage that matches the filter.
+     * @param {PlatformCampaignMessageFindUniqueArgs} args - Arguments to find a PlatformCampaignMessage
+     * @example
+     * // Get one PlatformCampaignMessage
+     * const platformCampaignMessage = await prisma.platformCampaignMessage.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PlatformCampaignMessageFindUniqueArgs>(args: SelectSubset<T, PlatformCampaignMessageFindUniqueArgs<ExtArgs>>): Prisma__PlatformCampaignMessageClient<$Result.GetResult<Prisma.$PlatformCampaignMessagePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one PlatformCampaignMessage that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {PlatformCampaignMessageFindUniqueOrThrowArgs} args - Arguments to find a PlatformCampaignMessage
+     * @example
+     * // Get one PlatformCampaignMessage
+     * const platformCampaignMessage = await prisma.platformCampaignMessage.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PlatformCampaignMessageFindUniqueOrThrowArgs>(args: SelectSubset<T, PlatformCampaignMessageFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PlatformCampaignMessageClient<$Result.GetResult<Prisma.$PlatformCampaignMessagePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first PlatformCampaignMessage that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformCampaignMessageFindFirstArgs} args - Arguments to find a PlatformCampaignMessage
+     * @example
+     * // Get one PlatformCampaignMessage
+     * const platformCampaignMessage = await prisma.platformCampaignMessage.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PlatformCampaignMessageFindFirstArgs>(args?: SelectSubset<T, PlatformCampaignMessageFindFirstArgs<ExtArgs>>): Prisma__PlatformCampaignMessageClient<$Result.GetResult<Prisma.$PlatformCampaignMessagePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first PlatformCampaignMessage that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformCampaignMessageFindFirstOrThrowArgs} args - Arguments to find a PlatformCampaignMessage
+     * @example
+     * // Get one PlatformCampaignMessage
+     * const platformCampaignMessage = await prisma.platformCampaignMessage.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PlatformCampaignMessageFindFirstOrThrowArgs>(args?: SelectSubset<T, PlatformCampaignMessageFindFirstOrThrowArgs<ExtArgs>>): Prisma__PlatformCampaignMessageClient<$Result.GetResult<Prisma.$PlatformCampaignMessagePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more PlatformCampaignMessages that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformCampaignMessageFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PlatformCampaignMessages
+     * const platformCampaignMessages = await prisma.platformCampaignMessage.findMany()
+     * 
+     * // Get first 10 PlatformCampaignMessages
+     * const platformCampaignMessages = await prisma.platformCampaignMessage.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const platformCampaignMessageWithIdOnly = await prisma.platformCampaignMessage.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PlatformCampaignMessageFindManyArgs>(args?: SelectSubset<T, PlatformCampaignMessageFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlatformCampaignMessagePayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a PlatformCampaignMessage.
+     * @param {PlatformCampaignMessageCreateArgs} args - Arguments to create a PlatformCampaignMessage.
+     * @example
+     * // Create one PlatformCampaignMessage
+     * const PlatformCampaignMessage = await prisma.platformCampaignMessage.create({
+     *   data: {
+     *     // ... data to create a PlatformCampaignMessage
+     *   }
+     * })
+     * 
+     */
+    create<T extends PlatformCampaignMessageCreateArgs>(args: SelectSubset<T, PlatformCampaignMessageCreateArgs<ExtArgs>>): Prisma__PlatformCampaignMessageClient<$Result.GetResult<Prisma.$PlatformCampaignMessagePayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many PlatformCampaignMessages.
+     * @param {PlatformCampaignMessageCreateManyArgs} args - Arguments to create many PlatformCampaignMessages.
+     * @example
+     * // Create many PlatformCampaignMessages
+     * const platformCampaignMessage = await prisma.platformCampaignMessage.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PlatformCampaignMessageCreateManyArgs>(args?: SelectSubset<T, PlatformCampaignMessageCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PlatformCampaignMessages and returns the data saved in the database.
+     * @param {PlatformCampaignMessageCreateManyAndReturnArgs} args - Arguments to create many PlatformCampaignMessages.
+     * @example
+     * // Create many PlatformCampaignMessages
+     * const platformCampaignMessage = await prisma.platformCampaignMessage.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PlatformCampaignMessages and only return the `id`
+     * const platformCampaignMessageWithIdOnly = await prisma.platformCampaignMessage.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PlatformCampaignMessageCreateManyAndReturnArgs>(args?: SelectSubset<T, PlatformCampaignMessageCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlatformCampaignMessagePayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a PlatformCampaignMessage.
+     * @param {PlatformCampaignMessageDeleteArgs} args - Arguments to delete one PlatformCampaignMessage.
+     * @example
+     * // Delete one PlatformCampaignMessage
+     * const PlatformCampaignMessage = await prisma.platformCampaignMessage.delete({
+     *   where: {
+     *     // ... filter to delete one PlatformCampaignMessage
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PlatformCampaignMessageDeleteArgs>(args: SelectSubset<T, PlatformCampaignMessageDeleteArgs<ExtArgs>>): Prisma__PlatformCampaignMessageClient<$Result.GetResult<Prisma.$PlatformCampaignMessagePayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one PlatformCampaignMessage.
+     * @param {PlatformCampaignMessageUpdateArgs} args - Arguments to update one PlatformCampaignMessage.
+     * @example
+     * // Update one PlatformCampaignMessage
+     * const platformCampaignMessage = await prisma.platformCampaignMessage.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PlatformCampaignMessageUpdateArgs>(args: SelectSubset<T, PlatformCampaignMessageUpdateArgs<ExtArgs>>): Prisma__PlatformCampaignMessageClient<$Result.GetResult<Prisma.$PlatformCampaignMessagePayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more PlatformCampaignMessages.
+     * @param {PlatformCampaignMessageDeleteManyArgs} args - Arguments to filter PlatformCampaignMessages to delete.
+     * @example
+     * // Delete a few PlatformCampaignMessages
+     * const { count } = await prisma.platformCampaignMessage.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PlatformCampaignMessageDeleteManyArgs>(args?: SelectSubset<T, PlatformCampaignMessageDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PlatformCampaignMessages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformCampaignMessageUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PlatformCampaignMessages
+     * const platformCampaignMessage = await prisma.platformCampaignMessage.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PlatformCampaignMessageUpdateManyArgs>(args: SelectSubset<T, PlatformCampaignMessageUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PlatformCampaignMessage.
+     * @param {PlatformCampaignMessageUpsertArgs} args - Arguments to update or create a PlatformCampaignMessage.
+     * @example
+     * // Update or create a PlatformCampaignMessage
+     * const platformCampaignMessage = await prisma.platformCampaignMessage.upsert({
+     *   create: {
+     *     // ... data to create a PlatformCampaignMessage
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PlatformCampaignMessage we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PlatformCampaignMessageUpsertArgs>(args: SelectSubset<T, PlatformCampaignMessageUpsertArgs<ExtArgs>>): Prisma__PlatformCampaignMessageClient<$Result.GetResult<Prisma.$PlatformCampaignMessagePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of PlatformCampaignMessages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformCampaignMessageCountArgs} args - Arguments to filter PlatformCampaignMessages to count.
+     * @example
+     * // Count the number of PlatformCampaignMessages
+     * const count = await prisma.platformCampaignMessage.count({
+     *   where: {
+     *     // ... the filter for the PlatformCampaignMessages we want to count
+     *   }
+     * })
+    **/
+    count<T extends PlatformCampaignMessageCountArgs>(
+      args?: Subset<T, PlatformCampaignMessageCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PlatformCampaignMessageCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PlatformCampaignMessage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformCampaignMessageAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PlatformCampaignMessageAggregateArgs>(args: Subset<T, PlatformCampaignMessageAggregateArgs>): Prisma.PrismaPromise<GetPlatformCampaignMessageAggregateType<T>>
+
+    /**
+     * Group by PlatformCampaignMessage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformCampaignMessageGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PlatformCampaignMessageGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PlatformCampaignMessageGroupByArgs['orderBy'] }
+        : { orderBy?: PlatformCampaignMessageGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PlatformCampaignMessageGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPlatformCampaignMessageGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PlatformCampaignMessage model
+   */
+  readonly fields: PlatformCampaignMessageFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PlatformCampaignMessage.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PlatformCampaignMessageClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    campaign<T extends PlatformCampaignDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PlatformCampaignDefaultArgs<ExtArgs>>): Prisma__PlatformCampaignClient<$Result.GetResult<Prisma.$PlatformCampaignPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PlatformCampaignMessage model
+   */ 
+  interface PlatformCampaignMessageFieldRefs {
+    readonly id: FieldRef<"PlatformCampaignMessage", 'String'>
+    readonly campaignId: FieldRef<"PlatformCampaignMessage", 'String'>
+    readonly tenantId: FieldRef<"PlatformCampaignMessage", 'String'>
+    readonly recipientEmail: FieldRef<"PlatformCampaignMessage", 'String'>
+    readonly recipientName: FieldRef<"PlatformCampaignMessage", 'String'>
+    readonly channel: FieldRef<"PlatformCampaignMessage", 'String'>
+    readonly subject: FieldRef<"PlatformCampaignMessage", 'String'>
+    readonly content: FieldRef<"PlatformCampaignMessage", 'String'>
+    readonly status: FieldRef<"PlatformCampaignMessage", 'String'>
+    readonly sentAt: FieldRef<"PlatformCampaignMessage", 'DateTime'>
+    readonly deliveredAt: FieldRef<"PlatformCampaignMessage", 'DateTime'>
+    readonly openedAt: FieldRef<"PlatformCampaignMessage", 'DateTime'>
+    readonly clickedAt: FieldRef<"PlatformCampaignMessage", 'DateTime'>
+    readonly failedAt: FieldRef<"PlatformCampaignMessage", 'DateTime'>
+    readonly errorMessage: FieldRef<"PlatformCampaignMessage", 'String'>
+    readonly createdAt: FieldRef<"PlatformCampaignMessage", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PlatformCampaignMessage findUnique
+   */
+  export type PlatformCampaignMessageFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignMessage
+     */
+    select?: PlatformCampaignMessageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignMessageInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformCampaignMessage to fetch.
+     */
+    where: PlatformCampaignMessageWhereUniqueInput
+  }
+
+  /**
+   * PlatformCampaignMessage findUniqueOrThrow
+   */
+  export type PlatformCampaignMessageFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignMessage
+     */
+    select?: PlatformCampaignMessageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignMessageInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformCampaignMessage to fetch.
+     */
+    where: PlatformCampaignMessageWhereUniqueInput
+  }
+
+  /**
+   * PlatformCampaignMessage findFirst
+   */
+  export type PlatformCampaignMessageFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignMessage
+     */
+    select?: PlatformCampaignMessageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignMessageInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformCampaignMessage to fetch.
+     */
+    where?: PlatformCampaignMessageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformCampaignMessages to fetch.
+     */
+    orderBy?: PlatformCampaignMessageOrderByWithRelationInput | PlatformCampaignMessageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PlatformCampaignMessages.
+     */
+    cursor?: PlatformCampaignMessageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformCampaignMessages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformCampaignMessages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PlatformCampaignMessages.
+     */
+    distinct?: PlatformCampaignMessageScalarFieldEnum | PlatformCampaignMessageScalarFieldEnum[]
+  }
+
+  /**
+   * PlatformCampaignMessage findFirstOrThrow
+   */
+  export type PlatformCampaignMessageFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignMessage
+     */
+    select?: PlatformCampaignMessageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignMessageInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformCampaignMessage to fetch.
+     */
+    where?: PlatformCampaignMessageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformCampaignMessages to fetch.
+     */
+    orderBy?: PlatformCampaignMessageOrderByWithRelationInput | PlatformCampaignMessageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PlatformCampaignMessages.
+     */
+    cursor?: PlatformCampaignMessageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformCampaignMessages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformCampaignMessages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PlatformCampaignMessages.
+     */
+    distinct?: PlatformCampaignMessageScalarFieldEnum | PlatformCampaignMessageScalarFieldEnum[]
+  }
+
+  /**
+   * PlatformCampaignMessage findMany
+   */
+  export type PlatformCampaignMessageFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignMessage
+     */
+    select?: PlatformCampaignMessageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignMessageInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformCampaignMessages to fetch.
+     */
+    where?: PlatformCampaignMessageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformCampaignMessages to fetch.
+     */
+    orderBy?: PlatformCampaignMessageOrderByWithRelationInput | PlatformCampaignMessageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PlatformCampaignMessages.
+     */
+    cursor?: PlatformCampaignMessageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformCampaignMessages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformCampaignMessages.
+     */
+    skip?: number
+    distinct?: PlatformCampaignMessageScalarFieldEnum | PlatformCampaignMessageScalarFieldEnum[]
+  }
+
+  /**
+   * PlatformCampaignMessage create
+   */
+  export type PlatformCampaignMessageCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignMessage
+     */
+    select?: PlatformCampaignMessageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignMessageInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PlatformCampaignMessage.
+     */
+    data: XOR<PlatformCampaignMessageCreateInput, PlatformCampaignMessageUncheckedCreateInput>
+  }
+
+  /**
+   * PlatformCampaignMessage createMany
+   */
+  export type PlatformCampaignMessageCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PlatformCampaignMessages.
+     */
+    data: PlatformCampaignMessageCreateManyInput | PlatformCampaignMessageCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PlatformCampaignMessage createManyAndReturn
+   */
+  export type PlatformCampaignMessageCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignMessage
+     */
+    select?: PlatformCampaignMessageSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many PlatformCampaignMessages.
+     */
+    data: PlatformCampaignMessageCreateManyInput | PlatformCampaignMessageCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignMessageIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PlatformCampaignMessage update
+   */
+  export type PlatformCampaignMessageUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignMessage
+     */
+    select?: PlatformCampaignMessageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignMessageInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PlatformCampaignMessage.
+     */
+    data: XOR<PlatformCampaignMessageUpdateInput, PlatformCampaignMessageUncheckedUpdateInput>
+    /**
+     * Choose, which PlatformCampaignMessage to update.
+     */
+    where: PlatformCampaignMessageWhereUniqueInput
+  }
+
+  /**
+   * PlatformCampaignMessage updateMany
+   */
+  export type PlatformCampaignMessageUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PlatformCampaignMessages.
+     */
+    data: XOR<PlatformCampaignMessageUpdateManyMutationInput, PlatformCampaignMessageUncheckedUpdateManyInput>
+    /**
+     * Filter which PlatformCampaignMessages to update
+     */
+    where?: PlatformCampaignMessageWhereInput
+  }
+
+  /**
+   * PlatformCampaignMessage upsert
+   */
+  export type PlatformCampaignMessageUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignMessage
+     */
+    select?: PlatformCampaignMessageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignMessageInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PlatformCampaignMessage to update in case it exists.
+     */
+    where: PlatformCampaignMessageWhereUniqueInput
+    /**
+     * In case the PlatformCampaignMessage found by the `where` argument doesn't exist, create a new PlatformCampaignMessage with this data.
+     */
+    create: XOR<PlatformCampaignMessageCreateInput, PlatformCampaignMessageUncheckedCreateInput>
+    /**
+     * In case the PlatformCampaignMessage was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PlatformCampaignMessageUpdateInput, PlatformCampaignMessageUncheckedUpdateInput>
+  }
+
+  /**
+   * PlatformCampaignMessage delete
+   */
+  export type PlatformCampaignMessageDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignMessage
+     */
+    select?: PlatformCampaignMessageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignMessageInclude<ExtArgs> | null
+    /**
+     * Filter which PlatformCampaignMessage to delete.
+     */
+    where: PlatformCampaignMessageWhereUniqueInput
+  }
+
+  /**
+   * PlatformCampaignMessage deleteMany
+   */
+  export type PlatformCampaignMessageDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PlatformCampaignMessages to delete
+     */
+    where?: PlatformCampaignMessageWhereInput
+  }
+
+  /**
+   * PlatformCampaignMessage without action
+   */
+  export type PlatformCampaignMessageDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignMessage
+     */
+    select?: PlatformCampaignMessageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignMessageInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PlatformLead
+   */
+
+  export type AggregatePlatformLead = {
+    _count: PlatformLeadCountAggregateOutputType | null
+    _avg: PlatformLeadAvgAggregateOutputType | null
+    _sum: PlatformLeadSumAggregateOutputType | null
+    _min: PlatformLeadMinAggregateOutputType | null
+    _max: PlatformLeadMaxAggregateOutputType | null
+  }
+
+  export type PlatformLeadAvgAggregateOutputType = {
+    score: number | null
+  }
+
+  export type PlatformLeadSumAggregateOutputType = {
+    score: number | null
+  }
+
+  export type PlatformLeadMinAggregateOutputType = {
+    id: string | null
+    organizationName: string | null
+    contactName: string | null
+    email: string | null
+    phone: string | null
+    type: string | null
+    city: string | null
+    state: string | null
+    country: string | null
+    source: string | null
+    status: string | null
+    score: number | null
+    interestedPlan: string | null
+    estimatedBudget: string | null
+    timeline: string | null
+    assignedTo: string | null
+    assignedAt: Date | null
+    convertedToTenant: boolean | null
+    tenantId: string | null
+    convertedAt: Date | null
+    lastContactedAt: Date | null
+    nextFollowUpAt: Date | null
+    notes: string | null
+    importBatchId: string | null
+    importedAt: Date | null
+    importedBy: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PlatformLeadMaxAggregateOutputType = {
+    id: string | null
+    organizationName: string | null
+    contactName: string | null
+    email: string | null
+    phone: string | null
+    type: string | null
+    city: string | null
+    state: string | null
+    country: string | null
+    source: string | null
+    status: string | null
+    score: number | null
+    interestedPlan: string | null
+    estimatedBudget: string | null
+    timeline: string | null
+    assignedTo: string | null
+    assignedAt: Date | null
+    convertedToTenant: boolean | null
+    tenantId: string | null
+    convertedAt: Date | null
+    lastContactedAt: Date | null
+    nextFollowUpAt: Date | null
+    notes: string | null
+    importBatchId: string | null
+    importedAt: Date | null
+    importedBy: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PlatformLeadCountAggregateOutputType = {
+    id: number
+    organizationName: number
+    contactName: number
+    email: number
+    phone: number
+    type: number
+    city: number
+    state: number
+    country: number
+    source: number
+    sourceDetails: number
+    status: number
+    score: number
+    interestedPlan: number
+    estimatedBudget: number
+    timeline: number
+    assignedTo: number
+    assignedAt: number
+    convertedToTenant: number
+    tenantId: number
+    convertedAt: number
+    lastContactedAt: number
+    nextFollowUpAt: number
+    notes: number
+    importBatchId: number
+    importedAt: number
+    importedBy: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type PlatformLeadAvgAggregateInputType = {
+    score?: true
+  }
+
+  export type PlatformLeadSumAggregateInputType = {
+    score?: true
+  }
+
+  export type PlatformLeadMinAggregateInputType = {
+    id?: true
+    organizationName?: true
+    contactName?: true
+    email?: true
+    phone?: true
+    type?: true
+    city?: true
+    state?: true
+    country?: true
+    source?: true
+    status?: true
+    score?: true
+    interestedPlan?: true
+    estimatedBudget?: true
+    timeline?: true
+    assignedTo?: true
+    assignedAt?: true
+    convertedToTenant?: true
+    tenantId?: true
+    convertedAt?: true
+    lastContactedAt?: true
+    nextFollowUpAt?: true
+    notes?: true
+    importBatchId?: true
+    importedAt?: true
+    importedBy?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PlatformLeadMaxAggregateInputType = {
+    id?: true
+    organizationName?: true
+    contactName?: true
+    email?: true
+    phone?: true
+    type?: true
+    city?: true
+    state?: true
+    country?: true
+    source?: true
+    status?: true
+    score?: true
+    interestedPlan?: true
+    estimatedBudget?: true
+    timeline?: true
+    assignedTo?: true
+    assignedAt?: true
+    convertedToTenant?: true
+    tenantId?: true
+    convertedAt?: true
+    lastContactedAt?: true
+    nextFollowUpAt?: true
+    notes?: true
+    importBatchId?: true
+    importedAt?: true
+    importedBy?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PlatformLeadCountAggregateInputType = {
+    id?: true
+    organizationName?: true
+    contactName?: true
+    email?: true
+    phone?: true
+    type?: true
+    city?: true
+    state?: true
+    country?: true
+    source?: true
+    sourceDetails?: true
+    status?: true
+    score?: true
+    interestedPlan?: true
+    estimatedBudget?: true
+    timeline?: true
+    assignedTo?: true
+    assignedAt?: true
+    convertedToTenant?: true
+    tenantId?: true
+    convertedAt?: true
+    lastContactedAt?: true
+    nextFollowUpAt?: true
+    notes?: true
+    importBatchId?: true
+    importedAt?: true
+    importedBy?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type PlatformLeadAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PlatformLead to aggregate.
+     */
+    where?: PlatformLeadWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformLeads to fetch.
+     */
+    orderBy?: PlatformLeadOrderByWithRelationInput | PlatformLeadOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PlatformLeadWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformLeads from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformLeads.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PlatformLeads
+    **/
+    _count?: true | PlatformLeadCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PlatformLeadAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PlatformLeadSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PlatformLeadMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PlatformLeadMaxAggregateInputType
+  }
+
+  export type GetPlatformLeadAggregateType<T extends PlatformLeadAggregateArgs> = {
+        [P in keyof T & keyof AggregatePlatformLead]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePlatformLead[P]>
+      : GetScalarType<T[P], AggregatePlatformLead[P]>
+  }
+
+
+
+
+  export type PlatformLeadGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PlatformLeadWhereInput
+    orderBy?: PlatformLeadOrderByWithAggregationInput | PlatformLeadOrderByWithAggregationInput[]
+    by: PlatformLeadScalarFieldEnum[] | PlatformLeadScalarFieldEnum
+    having?: PlatformLeadScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PlatformLeadCountAggregateInputType | true
+    _avg?: PlatformLeadAvgAggregateInputType
+    _sum?: PlatformLeadSumAggregateInputType
+    _min?: PlatformLeadMinAggregateInputType
+    _max?: PlatformLeadMaxAggregateInputType
+  }
+
+  export type PlatformLeadGroupByOutputType = {
+    id: string
+    organizationName: string
+    contactName: string
+    email: string
+    phone: string
+    type: string
+    city: string | null
+    state: string | null
+    country: string
+    source: string
+    sourceDetails: JsonValue | null
+    status: string
+    score: number
+    interestedPlan: string | null
+    estimatedBudget: string | null
+    timeline: string | null
+    assignedTo: string | null
+    assignedAt: Date | null
+    convertedToTenant: boolean
+    tenantId: string | null
+    convertedAt: Date | null
+    lastContactedAt: Date | null
+    nextFollowUpAt: Date | null
+    notes: string | null
+    importBatchId: string | null
+    importedAt: Date | null
+    importedBy: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: PlatformLeadCountAggregateOutputType | null
+    _avg: PlatformLeadAvgAggregateOutputType | null
+    _sum: PlatformLeadSumAggregateOutputType | null
+    _min: PlatformLeadMinAggregateOutputType | null
+    _max: PlatformLeadMaxAggregateOutputType | null
+  }
+
+  type GetPlatformLeadGroupByPayload<T extends PlatformLeadGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PlatformLeadGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PlatformLeadGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PlatformLeadGroupByOutputType[P]>
+            : GetScalarType<T[P], PlatformLeadGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PlatformLeadSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    organizationName?: boolean
+    contactName?: boolean
+    email?: boolean
+    phone?: boolean
+    type?: boolean
+    city?: boolean
+    state?: boolean
+    country?: boolean
+    source?: boolean
+    sourceDetails?: boolean
+    status?: boolean
+    score?: boolean
+    interestedPlan?: boolean
+    estimatedBudget?: boolean
+    timeline?: boolean
+    assignedTo?: boolean
+    assignedAt?: boolean
+    convertedToTenant?: boolean
+    tenantId?: boolean
+    convertedAt?: boolean
+    lastContactedAt?: boolean
+    nextFollowUpAt?: boolean
+    notes?: boolean
+    importBatchId?: boolean
+    importedAt?: boolean
+    importedBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    activities?: boolean | PlatformLead$activitiesArgs<ExtArgs>
+    _count?: boolean | PlatformLeadCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["platformLead"]>
+
+  export type PlatformLeadSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    organizationName?: boolean
+    contactName?: boolean
+    email?: boolean
+    phone?: boolean
+    type?: boolean
+    city?: boolean
+    state?: boolean
+    country?: boolean
+    source?: boolean
+    sourceDetails?: boolean
+    status?: boolean
+    score?: boolean
+    interestedPlan?: boolean
+    estimatedBudget?: boolean
+    timeline?: boolean
+    assignedTo?: boolean
+    assignedAt?: boolean
+    convertedToTenant?: boolean
+    tenantId?: boolean
+    convertedAt?: boolean
+    lastContactedAt?: boolean
+    nextFollowUpAt?: boolean
+    notes?: boolean
+    importBatchId?: boolean
+    importedAt?: boolean
+    importedBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["platformLead"]>
+
+  export type PlatformLeadSelectScalar = {
+    id?: boolean
+    organizationName?: boolean
+    contactName?: boolean
+    email?: boolean
+    phone?: boolean
+    type?: boolean
+    city?: boolean
+    state?: boolean
+    country?: boolean
+    source?: boolean
+    sourceDetails?: boolean
+    status?: boolean
+    score?: boolean
+    interestedPlan?: boolean
+    estimatedBudget?: boolean
+    timeline?: boolean
+    assignedTo?: boolean
+    assignedAt?: boolean
+    convertedToTenant?: boolean
+    tenantId?: boolean
+    convertedAt?: boolean
+    lastContactedAt?: boolean
+    nextFollowUpAt?: boolean
+    notes?: boolean
+    importBatchId?: boolean
+    importedAt?: boolean
+    importedBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type PlatformLeadInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    activities?: boolean | PlatformLead$activitiesArgs<ExtArgs>
+    _count?: boolean | PlatformLeadCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type PlatformLeadIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $PlatformLeadPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PlatformLead"
+    objects: {
+      activities: Prisma.$PlatformLeadActivityPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      organizationName: string
+      contactName: string
+      email: string
+      phone: string
+      type: string
+      city: string | null
+      state: string | null
+      country: string
+      source: string
+      sourceDetails: Prisma.JsonValue | null
+      status: string
+      score: number
+      interestedPlan: string | null
+      estimatedBudget: string | null
+      timeline: string | null
+      assignedTo: string | null
+      assignedAt: Date | null
+      convertedToTenant: boolean
+      tenantId: string | null
+      convertedAt: Date | null
+      lastContactedAt: Date | null
+      nextFollowUpAt: Date | null
+      notes: string | null
+      importBatchId: string | null
+      importedAt: Date | null
+      importedBy: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["platformLead"]>
+    composites: {}
+  }
+
+  type PlatformLeadGetPayload<S extends boolean | null | undefined | PlatformLeadDefaultArgs> = $Result.GetResult<Prisma.$PlatformLeadPayload, S>
+
+  type PlatformLeadCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<PlatformLeadFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: PlatformLeadCountAggregateInputType | true
+    }
+
+  export interface PlatformLeadDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PlatformLead'], meta: { name: 'PlatformLead' } }
+    /**
+     * Find zero or one PlatformLead that matches the filter.
+     * @param {PlatformLeadFindUniqueArgs} args - Arguments to find a PlatformLead
+     * @example
+     * // Get one PlatformLead
+     * const platformLead = await prisma.platformLead.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PlatformLeadFindUniqueArgs>(args: SelectSubset<T, PlatformLeadFindUniqueArgs<ExtArgs>>): Prisma__PlatformLeadClient<$Result.GetResult<Prisma.$PlatformLeadPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one PlatformLead that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {PlatformLeadFindUniqueOrThrowArgs} args - Arguments to find a PlatformLead
+     * @example
+     * // Get one PlatformLead
+     * const platformLead = await prisma.platformLead.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PlatformLeadFindUniqueOrThrowArgs>(args: SelectSubset<T, PlatformLeadFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PlatformLeadClient<$Result.GetResult<Prisma.$PlatformLeadPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first PlatformLead that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformLeadFindFirstArgs} args - Arguments to find a PlatformLead
+     * @example
+     * // Get one PlatformLead
+     * const platformLead = await prisma.platformLead.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PlatformLeadFindFirstArgs>(args?: SelectSubset<T, PlatformLeadFindFirstArgs<ExtArgs>>): Prisma__PlatformLeadClient<$Result.GetResult<Prisma.$PlatformLeadPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first PlatformLead that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformLeadFindFirstOrThrowArgs} args - Arguments to find a PlatformLead
+     * @example
+     * // Get one PlatformLead
+     * const platformLead = await prisma.platformLead.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PlatformLeadFindFirstOrThrowArgs>(args?: SelectSubset<T, PlatformLeadFindFirstOrThrowArgs<ExtArgs>>): Prisma__PlatformLeadClient<$Result.GetResult<Prisma.$PlatformLeadPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more PlatformLeads that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformLeadFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PlatformLeads
+     * const platformLeads = await prisma.platformLead.findMany()
+     * 
+     * // Get first 10 PlatformLeads
+     * const platformLeads = await prisma.platformLead.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const platformLeadWithIdOnly = await prisma.platformLead.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PlatformLeadFindManyArgs>(args?: SelectSubset<T, PlatformLeadFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlatformLeadPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a PlatformLead.
+     * @param {PlatformLeadCreateArgs} args - Arguments to create a PlatformLead.
+     * @example
+     * // Create one PlatformLead
+     * const PlatformLead = await prisma.platformLead.create({
+     *   data: {
+     *     // ... data to create a PlatformLead
+     *   }
+     * })
+     * 
+     */
+    create<T extends PlatformLeadCreateArgs>(args: SelectSubset<T, PlatformLeadCreateArgs<ExtArgs>>): Prisma__PlatformLeadClient<$Result.GetResult<Prisma.$PlatformLeadPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many PlatformLeads.
+     * @param {PlatformLeadCreateManyArgs} args - Arguments to create many PlatformLeads.
+     * @example
+     * // Create many PlatformLeads
+     * const platformLead = await prisma.platformLead.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PlatformLeadCreateManyArgs>(args?: SelectSubset<T, PlatformLeadCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PlatformLeads and returns the data saved in the database.
+     * @param {PlatformLeadCreateManyAndReturnArgs} args - Arguments to create many PlatformLeads.
+     * @example
+     * // Create many PlatformLeads
+     * const platformLead = await prisma.platformLead.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PlatformLeads and only return the `id`
+     * const platformLeadWithIdOnly = await prisma.platformLead.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PlatformLeadCreateManyAndReturnArgs>(args?: SelectSubset<T, PlatformLeadCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlatformLeadPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a PlatformLead.
+     * @param {PlatformLeadDeleteArgs} args - Arguments to delete one PlatformLead.
+     * @example
+     * // Delete one PlatformLead
+     * const PlatformLead = await prisma.platformLead.delete({
+     *   where: {
+     *     // ... filter to delete one PlatformLead
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PlatformLeadDeleteArgs>(args: SelectSubset<T, PlatformLeadDeleteArgs<ExtArgs>>): Prisma__PlatformLeadClient<$Result.GetResult<Prisma.$PlatformLeadPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one PlatformLead.
+     * @param {PlatformLeadUpdateArgs} args - Arguments to update one PlatformLead.
+     * @example
+     * // Update one PlatformLead
+     * const platformLead = await prisma.platformLead.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PlatformLeadUpdateArgs>(args: SelectSubset<T, PlatformLeadUpdateArgs<ExtArgs>>): Prisma__PlatformLeadClient<$Result.GetResult<Prisma.$PlatformLeadPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more PlatformLeads.
+     * @param {PlatformLeadDeleteManyArgs} args - Arguments to filter PlatformLeads to delete.
+     * @example
+     * // Delete a few PlatformLeads
+     * const { count } = await prisma.platformLead.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PlatformLeadDeleteManyArgs>(args?: SelectSubset<T, PlatformLeadDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PlatformLeads.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformLeadUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PlatformLeads
+     * const platformLead = await prisma.platformLead.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PlatformLeadUpdateManyArgs>(args: SelectSubset<T, PlatformLeadUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PlatformLead.
+     * @param {PlatformLeadUpsertArgs} args - Arguments to update or create a PlatformLead.
+     * @example
+     * // Update or create a PlatformLead
+     * const platformLead = await prisma.platformLead.upsert({
+     *   create: {
+     *     // ... data to create a PlatformLead
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PlatformLead we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PlatformLeadUpsertArgs>(args: SelectSubset<T, PlatformLeadUpsertArgs<ExtArgs>>): Prisma__PlatformLeadClient<$Result.GetResult<Prisma.$PlatformLeadPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of PlatformLeads.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformLeadCountArgs} args - Arguments to filter PlatformLeads to count.
+     * @example
+     * // Count the number of PlatformLeads
+     * const count = await prisma.platformLead.count({
+     *   where: {
+     *     // ... the filter for the PlatformLeads we want to count
+     *   }
+     * })
+    **/
+    count<T extends PlatformLeadCountArgs>(
+      args?: Subset<T, PlatformLeadCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PlatformLeadCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PlatformLead.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformLeadAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PlatformLeadAggregateArgs>(args: Subset<T, PlatformLeadAggregateArgs>): Prisma.PrismaPromise<GetPlatformLeadAggregateType<T>>
+
+    /**
+     * Group by PlatformLead.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformLeadGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PlatformLeadGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PlatformLeadGroupByArgs['orderBy'] }
+        : { orderBy?: PlatformLeadGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PlatformLeadGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPlatformLeadGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PlatformLead model
+   */
+  readonly fields: PlatformLeadFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PlatformLead.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PlatformLeadClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    activities<T extends PlatformLead$activitiesArgs<ExtArgs> = {}>(args?: Subset<T, PlatformLead$activitiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlatformLeadActivityPayload<ExtArgs>, T, "findMany"> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PlatformLead model
+   */ 
+  interface PlatformLeadFieldRefs {
+    readonly id: FieldRef<"PlatformLead", 'String'>
+    readonly organizationName: FieldRef<"PlatformLead", 'String'>
+    readonly contactName: FieldRef<"PlatformLead", 'String'>
+    readonly email: FieldRef<"PlatformLead", 'String'>
+    readonly phone: FieldRef<"PlatformLead", 'String'>
+    readonly type: FieldRef<"PlatformLead", 'String'>
+    readonly city: FieldRef<"PlatformLead", 'String'>
+    readonly state: FieldRef<"PlatformLead", 'String'>
+    readonly country: FieldRef<"PlatformLead", 'String'>
+    readonly source: FieldRef<"PlatformLead", 'String'>
+    readonly sourceDetails: FieldRef<"PlatformLead", 'Json'>
+    readonly status: FieldRef<"PlatformLead", 'String'>
+    readonly score: FieldRef<"PlatformLead", 'Int'>
+    readonly interestedPlan: FieldRef<"PlatformLead", 'String'>
+    readonly estimatedBudget: FieldRef<"PlatformLead", 'String'>
+    readonly timeline: FieldRef<"PlatformLead", 'String'>
+    readonly assignedTo: FieldRef<"PlatformLead", 'String'>
+    readonly assignedAt: FieldRef<"PlatformLead", 'DateTime'>
+    readonly convertedToTenant: FieldRef<"PlatformLead", 'Boolean'>
+    readonly tenantId: FieldRef<"PlatformLead", 'String'>
+    readonly convertedAt: FieldRef<"PlatformLead", 'DateTime'>
+    readonly lastContactedAt: FieldRef<"PlatformLead", 'DateTime'>
+    readonly nextFollowUpAt: FieldRef<"PlatformLead", 'DateTime'>
+    readonly notes: FieldRef<"PlatformLead", 'String'>
+    readonly importBatchId: FieldRef<"PlatformLead", 'String'>
+    readonly importedAt: FieldRef<"PlatformLead", 'DateTime'>
+    readonly importedBy: FieldRef<"PlatformLead", 'String'>
+    readonly createdAt: FieldRef<"PlatformLead", 'DateTime'>
+    readonly updatedAt: FieldRef<"PlatformLead", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PlatformLead findUnique
+   */
+  export type PlatformLeadFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformLead
+     */
+    select?: PlatformLeadSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformLeadInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformLead to fetch.
+     */
+    where: PlatformLeadWhereUniqueInput
+  }
+
+  /**
+   * PlatformLead findUniqueOrThrow
+   */
+  export type PlatformLeadFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformLead
+     */
+    select?: PlatformLeadSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformLeadInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformLead to fetch.
+     */
+    where: PlatformLeadWhereUniqueInput
+  }
+
+  /**
+   * PlatformLead findFirst
+   */
+  export type PlatformLeadFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformLead
+     */
+    select?: PlatformLeadSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformLeadInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformLead to fetch.
+     */
+    where?: PlatformLeadWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformLeads to fetch.
+     */
+    orderBy?: PlatformLeadOrderByWithRelationInput | PlatformLeadOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PlatformLeads.
+     */
+    cursor?: PlatformLeadWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformLeads from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformLeads.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PlatformLeads.
+     */
+    distinct?: PlatformLeadScalarFieldEnum | PlatformLeadScalarFieldEnum[]
+  }
+
+  /**
+   * PlatformLead findFirstOrThrow
+   */
+  export type PlatformLeadFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformLead
+     */
+    select?: PlatformLeadSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformLeadInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformLead to fetch.
+     */
+    where?: PlatformLeadWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformLeads to fetch.
+     */
+    orderBy?: PlatformLeadOrderByWithRelationInput | PlatformLeadOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PlatformLeads.
+     */
+    cursor?: PlatformLeadWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformLeads from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformLeads.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PlatformLeads.
+     */
+    distinct?: PlatformLeadScalarFieldEnum | PlatformLeadScalarFieldEnum[]
+  }
+
+  /**
+   * PlatformLead findMany
+   */
+  export type PlatformLeadFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformLead
+     */
+    select?: PlatformLeadSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformLeadInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformLeads to fetch.
+     */
+    where?: PlatformLeadWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformLeads to fetch.
+     */
+    orderBy?: PlatformLeadOrderByWithRelationInput | PlatformLeadOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PlatformLeads.
+     */
+    cursor?: PlatformLeadWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformLeads from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformLeads.
+     */
+    skip?: number
+    distinct?: PlatformLeadScalarFieldEnum | PlatformLeadScalarFieldEnum[]
+  }
+
+  /**
+   * PlatformLead create
+   */
+  export type PlatformLeadCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformLead
+     */
+    select?: PlatformLeadSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformLeadInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PlatformLead.
+     */
+    data: XOR<PlatformLeadCreateInput, PlatformLeadUncheckedCreateInput>
+  }
+
+  /**
+   * PlatformLead createMany
+   */
+  export type PlatformLeadCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PlatformLeads.
+     */
+    data: PlatformLeadCreateManyInput | PlatformLeadCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PlatformLead createManyAndReturn
+   */
+  export type PlatformLeadCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformLead
+     */
+    select?: PlatformLeadSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many PlatformLeads.
+     */
+    data: PlatformLeadCreateManyInput | PlatformLeadCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PlatformLead update
+   */
+  export type PlatformLeadUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformLead
+     */
+    select?: PlatformLeadSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformLeadInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PlatformLead.
+     */
+    data: XOR<PlatformLeadUpdateInput, PlatformLeadUncheckedUpdateInput>
+    /**
+     * Choose, which PlatformLead to update.
+     */
+    where: PlatformLeadWhereUniqueInput
+  }
+
+  /**
+   * PlatformLead updateMany
+   */
+  export type PlatformLeadUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PlatformLeads.
+     */
+    data: XOR<PlatformLeadUpdateManyMutationInput, PlatformLeadUncheckedUpdateManyInput>
+    /**
+     * Filter which PlatformLeads to update
+     */
+    where?: PlatformLeadWhereInput
+  }
+
+  /**
+   * PlatformLead upsert
+   */
+  export type PlatformLeadUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformLead
+     */
+    select?: PlatformLeadSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformLeadInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PlatformLead to update in case it exists.
+     */
+    where: PlatformLeadWhereUniqueInput
+    /**
+     * In case the PlatformLead found by the `where` argument doesn't exist, create a new PlatformLead with this data.
+     */
+    create: XOR<PlatformLeadCreateInput, PlatformLeadUncheckedCreateInput>
+    /**
+     * In case the PlatformLead was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PlatformLeadUpdateInput, PlatformLeadUncheckedUpdateInput>
+  }
+
+  /**
+   * PlatformLead delete
+   */
+  export type PlatformLeadDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformLead
+     */
+    select?: PlatformLeadSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformLeadInclude<ExtArgs> | null
+    /**
+     * Filter which PlatformLead to delete.
+     */
+    where: PlatformLeadWhereUniqueInput
+  }
+
+  /**
+   * PlatformLead deleteMany
+   */
+  export type PlatformLeadDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PlatformLeads to delete
+     */
+    where?: PlatformLeadWhereInput
+  }
+
+  /**
+   * PlatformLead.activities
+   */
+  export type PlatformLead$activitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformLeadActivity
+     */
+    select?: PlatformLeadActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformLeadActivityInclude<ExtArgs> | null
+    where?: PlatformLeadActivityWhereInput
+    orderBy?: PlatformLeadActivityOrderByWithRelationInput | PlatformLeadActivityOrderByWithRelationInput[]
+    cursor?: PlatformLeadActivityWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PlatformLeadActivityScalarFieldEnum | PlatformLeadActivityScalarFieldEnum[]
+  }
+
+  /**
+   * PlatformLead without action
+   */
+  export type PlatformLeadDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformLead
+     */
+    select?: PlatformLeadSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformLeadInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PlatformLeadActivity
+   */
+
+  export type AggregatePlatformLeadActivity = {
+    _count: PlatformLeadActivityCountAggregateOutputType | null
+    _min: PlatformLeadActivityMinAggregateOutputType | null
+    _max: PlatformLeadActivityMaxAggregateOutputType | null
+  }
+
+  export type PlatformLeadActivityMinAggregateOutputType = {
+    id: string | null
+    leadId: string | null
+    type: string | null
+    outcome: string | null
+    notes: string | null
+    performedBy: string | null
+    createdAt: Date | null
+  }
+
+  export type PlatformLeadActivityMaxAggregateOutputType = {
+    id: string | null
+    leadId: string | null
+    type: string | null
+    outcome: string | null
+    notes: string | null
+    performedBy: string | null
+    createdAt: Date | null
+  }
+
+  export type PlatformLeadActivityCountAggregateOutputType = {
+    id: number
+    leadId: number
+    type: number
+    outcome: number
+    notes: number
+    performedBy: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type PlatformLeadActivityMinAggregateInputType = {
+    id?: true
+    leadId?: true
+    type?: true
+    outcome?: true
+    notes?: true
+    performedBy?: true
+    createdAt?: true
+  }
+
+  export type PlatformLeadActivityMaxAggregateInputType = {
+    id?: true
+    leadId?: true
+    type?: true
+    outcome?: true
+    notes?: true
+    performedBy?: true
+    createdAt?: true
+  }
+
+  export type PlatformLeadActivityCountAggregateInputType = {
+    id?: true
+    leadId?: true
+    type?: true
+    outcome?: true
+    notes?: true
+    performedBy?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type PlatformLeadActivityAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PlatformLeadActivity to aggregate.
+     */
+    where?: PlatformLeadActivityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformLeadActivities to fetch.
+     */
+    orderBy?: PlatformLeadActivityOrderByWithRelationInput | PlatformLeadActivityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PlatformLeadActivityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformLeadActivities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformLeadActivities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PlatformLeadActivities
+    **/
+    _count?: true | PlatformLeadActivityCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PlatformLeadActivityMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PlatformLeadActivityMaxAggregateInputType
+  }
+
+  export type GetPlatformLeadActivityAggregateType<T extends PlatformLeadActivityAggregateArgs> = {
+        [P in keyof T & keyof AggregatePlatformLeadActivity]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePlatformLeadActivity[P]>
+      : GetScalarType<T[P], AggregatePlatformLeadActivity[P]>
+  }
+
+
+
+
+  export type PlatformLeadActivityGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PlatformLeadActivityWhereInput
+    orderBy?: PlatformLeadActivityOrderByWithAggregationInput | PlatformLeadActivityOrderByWithAggregationInput[]
+    by: PlatformLeadActivityScalarFieldEnum[] | PlatformLeadActivityScalarFieldEnum
+    having?: PlatformLeadActivityScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PlatformLeadActivityCountAggregateInputType | true
+    _min?: PlatformLeadActivityMinAggregateInputType
+    _max?: PlatformLeadActivityMaxAggregateInputType
+  }
+
+  export type PlatformLeadActivityGroupByOutputType = {
+    id: string
+    leadId: string
+    type: string
+    outcome: string | null
+    notes: string | null
+    performedBy: string
+    createdAt: Date
+    _count: PlatformLeadActivityCountAggregateOutputType | null
+    _min: PlatformLeadActivityMinAggregateOutputType | null
+    _max: PlatformLeadActivityMaxAggregateOutputType | null
+  }
+
+  type GetPlatformLeadActivityGroupByPayload<T extends PlatformLeadActivityGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PlatformLeadActivityGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PlatformLeadActivityGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PlatformLeadActivityGroupByOutputType[P]>
+            : GetScalarType<T[P], PlatformLeadActivityGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PlatformLeadActivitySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    leadId?: boolean
+    type?: boolean
+    outcome?: boolean
+    notes?: boolean
+    performedBy?: boolean
+    createdAt?: boolean
+    lead?: boolean | PlatformLeadDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["platformLeadActivity"]>
+
+  export type PlatformLeadActivitySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    leadId?: boolean
+    type?: boolean
+    outcome?: boolean
+    notes?: boolean
+    performedBy?: boolean
+    createdAt?: boolean
+    lead?: boolean | PlatformLeadDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["platformLeadActivity"]>
+
+  export type PlatformLeadActivitySelectScalar = {
+    id?: boolean
+    leadId?: boolean
+    type?: boolean
+    outcome?: boolean
+    notes?: boolean
+    performedBy?: boolean
+    createdAt?: boolean
+  }
+
+  export type PlatformLeadActivityInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    lead?: boolean | PlatformLeadDefaultArgs<ExtArgs>
+  }
+  export type PlatformLeadActivityIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    lead?: boolean | PlatformLeadDefaultArgs<ExtArgs>
+  }
+
+  export type $PlatformLeadActivityPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PlatformLeadActivity"
+    objects: {
+      lead: Prisma.$PlatformLeadPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      leadId: string
+      type: string
+      outcome: string | null
+      notes: string | null
+      performedBy: string
+      createdAt: Date
+    }, ExtArgs["result"]["platformLeadActivity"]>
+    composites: {}
+  }
+
+  type PlatformLeadActivityGetPayload<S extends boolean | null | undefined | PlatformLeadActivityDefaultArgs> = $Result.GetResult<Prisma.$PlatformLeadActivityPayload, S>
+
+  type PlatformLeadActivityCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<PlatformLeadActivityFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: PlatformLeadActivityCountAggregateInputType | true
+    }
+
+  export interface PlatformLeadActivityDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PlatformLeadActivity'], meta: { name: 'PlatformLeadActivity' } }
+    /**
+     * Find zero or one PlatformLeadActivity that matches the filter.
+     * @param {PlatformLeadActivityFindUniqueArgs} args - Arguments to find a PlatformLeadActivity
+     * @example
+     * // Get one PlatformLeadActivity
+     * const platformLeadActivity = await prisma.platformLeadActivity.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PlatformLeadActivityFindUniqueArgs>(args: SelectSubset<T, PlatformLeadActivityFindUniqueArgs<ExtArgs>>): Prisma__PlatformLeadActivityClient<$Result.GetResult<Prisma.$PlatformLeadActivityPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one PlatformLeadActivity that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {PlatformLeadActivityFindUniqueOrThrowArgs} args - Arguments to find a PlatformLeadActivity
+     * @example
+     * // Get one PlatformLeadActivity
+     * const platformLeadActivity = await prisma.platformLeadActivity.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PlatformLeadActivityFindUniqueOrThrowArgs>(args: SelectSubset<T, PlatformLeadActivityFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PlatformLeadActivityClient<$Result.GetResult<Prisma.$PlatformLeadActivityPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first PlatformLeadActivity that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformLeadActivityFindFirstArgs} args - Arguments to find a PlatformLeadActivity
+     * @example
+     * // Get one PlatformLeadActivity
+     * const platformLeadActivity = await prisma.platformLeadActivity.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PlatformLeadActivityFindFirstArgs>(args?: SelectSubset<T, PlatformLeadActivityFindFirstArgs<ExtArgs>>): Prisma__PlatformLeadActivityClient<$Result.GetResult<Prisma.$PlatformLeadActivityPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first PlatformLeadActivity that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformLeadActivityFindFirstOrThrowArgs} args - Arguments to find a PlatformLeadActivity
+     * @example
+     * // Get one PlatformLeadActivity
+     * const platformLeadActivity = await prisma.platformLeadActivity.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PlatformLeadActivityFindFirstOrThrowArgs>(args?: SelectSubset<T, PlatformLeadActivityFindFirstOrThrowArgs<ExtArgs>>): Prisma__PlatformLeadActivityClient<$Result.GetResult<Prisma.$PlatformLeadActivityPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more PlatformLeadActivities that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformLeadActivityFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PlatformLeadActivities
+     * const platformLeadActivities = await prisma.platformLeadActivity.findMany()
+     * 
+     * // Get first 10 PlatformLeadActivities
+     * const platformLeadActivities = await prisma.platformLeadActivity.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const platformLeadActivityWithIdOnly = await prisma.platformLeadActivity.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PlatformLeadActivityFindManyArgs>(args?: SelectSubset<T, PlatformLeadActivityFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlatformLeadActivityPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a PlatformLeadActivity.
+     * @param {PlatformLeadActivityCreateArgs} args - Arguments to create a PlatformLeadActivity.
+     * @example
+     * // Create one PlatformLeadActivity
+     * const PlatformLeadActivity = await prisma.platformLeadActivity.create({
+     *   data: {
+     *     // ... data to create a PlatformLeadActivity
+     *   }
+     * })
+     * 
+     */
+    create<T extends PlatformLeadActivityCreateArgs>(args: SelectSubset<T, PlatformLeadActivityCreateArgs<ExtArgs>>): Prisma__PlatformLeadActivityClient<$Result.GetResult<Prisma.$PlatformLeadActivityPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many PlatformLeadActivities.
+     * @param {PlatformLeadActivityCreateManyArgs} args - Arguments to create many PlatformLeadActivities.
+     * @example
+     * // Create many PlatformLeadActivities
+     * const platformLeadActivity = await prisma.platformLeadActivity.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PlatformLeadActivityCreateManyArgs>(args?: SelectSubset<T, PlatformLeadActivityCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PlatformLeadActivities and returns the data saved in the database.
+     * @param {PlatformLeadActivityCreateManyAndReturnArgs} args - Arguments to create many PlatformLeadActivities.
+     * @example
+     * // Create many PlatformLeadActivities
+     * const platformLeadActivity = await prisma.platformLeadActivity.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PlatformLeadActivities and only return the `id`
+     * const platformLeadActivityWithIdOnly = await prisma.platformLeadActivity.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PlatformLeadActivityCreateManyAndReturnArgs>(args?: SelectSubset<T, PlatformLeadActivityCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlatformLeadActivityPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a PlatformLeadActivity.
+     * @param {PlatformLeadActivityDeleteArgs} args - Arguments to delete one PlatformLeadActivity.
+     * @example
+     * // Delete one PlatformLeadActivity
+     * const PlatformLeadActivity = await prisma.platformLeadActivity.delete({
+     *   where: {
+     *     // ... filter to delete one PlatformLeadActivity
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PlatformLeadActivityDeleteArgs>(args: SelectSubset<T, PlatformLeadActivityDeleteArgs<ExtArgs>>): Prisma__PlatformLeadActivityClient<$Result.GetResult<Prisma.$PlatformLeadActivityPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one PlatformLeadActivity.
+     * @param {PlatformLeadActivityUpdateArgs} args - Arguments to update one PlatformLeadActivity.
+     * @example
+     * // Update one PlatformLeadActivity
+     * const platformLeadActivity = await prisma.platformLeadActivity.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PlatformLeadActivityUpdateArgs>(args: SelectSubset<T, PlatformLeadActivityUpdateArgs<ExtArgs>>): Prisma__PlatformLeadActivityClient<$Result.GetResult<Prisma.$PlatformLeadActivityPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more PlatformLeadActivities.
+     * @param {PlatformLeadActivityDeleteManyArgs} args - Arguments to filter PlatformLeadActivities to delete.
+     * @example
+     * // Delete a few PlatformLeadActivities
+     * const { count } = await prisma.platformLeadActivity.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PlatformLeadActivityDeleteManyArgs>(args?: SelectSubset<T, PlatformLeadActivityDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PlatformLeadActivities.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformLeadActivityUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PlatformLeadActivities
+     * const platformLeadActivity = await prisma.platformLeadActivity.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PlatformLeadActivityUpdateManyArgs>(args: SelectSubset<T, PlatformLeadActivityUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PlatformLeadActivity.
+     * @param {PlatformLeadActivityUpsertArgs} args - Arguments to update or create a PlatformLeadActivity.
+     * @example
+     * // Update or create a PlatformLeadActivity
+     * const platformLeadActivity = await prisma.platformLeadActivity.upsert({
+     *   create: {
+     *     // ... data to create a PlatformLeadActivity
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PlatformLeadActivity we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PlatformLeadActivityUpsertArgs>(args: SelectSubset<T, PlatformLeadActivityUpsertArgs<ExtArgs>>): Prisma__PlatformLeadActivityClient<$Result.GetResult<Prisma.$PlatformLeadActivityPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of PlatformLeadActivities.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformLeadActivityCountArgs} args - Arguments to filter PlatformLeadActivities to count.
+     * @example
+     * // Count the number of PlatformLeadActivities
+     * const count = await prisma.platformLeadActivity.count({
+     *   where: {
+     *     // ... the filter for the PlatformLeadActivities we want to count
+     *   }
+     * })
+    **/
+    count<T extends PlatformLeadActivityCountArgs>(
+      args?: Subset<T, PlatformLeadActivityCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PlatformLeadActivityCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PlatformLeadActivity.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformLeadActivityAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PlatformLeadActivityAggregateArgs>(args: Subset<T, PlatformLeadActivityAggregateArgs>): Prisma.PrismaPromise<GetPlatformLeadActivityAggregateType<T>>
+
+    /**
+     * Group by PlatformLeadActivity.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformLeadActivityGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PlatformLeadActivityGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PlatformLeadActivityGroupByArgs['orderBy'] }
+        : { orderBy?: PlatformLeadActivityGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PlatformLeadActivityGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPlatformLeadActivityGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PlatformLeadActivity model
+   */
+  readonly fields: PlatformLeadActivityFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PlatformLeadActivity.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PlatformLeadActivityClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    lead<T extends PlatformLeadDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PlatformLeadDefaultArgs<ExtArgs>>): Prisma__PlatformLeadClient<$Result.GetResult<Prisma.$PlatformLeadPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PlatformLeadActivity model
+   */ 
+  interface PlatformLeadActivityFieldRefs {
+    readonly id: FieldRef<"PlatformLeadActivity", 'String'>
+    readonly leadId: FieldRef<"PlatformLeadActivity", 'String'>
+    readonly type: FieldRef<"PlatformLeadActivity", 'String'>
+    readonly outcome: FieldRef<"PlatformLeadActivity", 'String'>
+    readonly notes: FieldRef<"PlatformLeadActivity", 'String'>
+    readonly performedBy: FieldRef<"PlatformLeadActivity", 'String'>
+    readonly createdAt: FieldRef<"PlatformLeadActivity", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PlatformLeadActivity findUnique
+   */
+  export type PlatformLeadActivityFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformLeadActivity
+     */
+    select?: PlatformLeadActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformLeadActivityInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformLeadActivity to fetch.
+     */
+    where: PlatformLeadActivityWhereUniqueInput
+  }
+
+  /**
+   * PlatformLeadActivity findUniqueOrThrow
+   */
+  export type PlatformLeadActivityFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformLeadActivity
+     */
+    select?: PlatformLeadActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformLeadActivityInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformLeadActivity to fetch.
+     */
+    where: PlatformLeadActivityWhereUniqueInput
+  }
+
+  /**
+   * PlatformLeadActivity findFirst
+   */
+  export type PlatformLeadActivityFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformLeadActivity
+     */
+    select?: PlatformLeadActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformLeadActivityInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformLeadActivity to fetch.
+     */
+    where?: PlatformLeadActivityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformLeadActivities to fetch.
+     */
+    orderBy?: PlatformLeadActivityOrderByWithRelationInput | PlatformLeadActivityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PlatformLeadActivities.
+     */
+    cursor?: PlatformLeadActivityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformLeadActivities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformLeadActivities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PlatformLeadActivities.
+     */
+    distinct?: PlatformLeadActivityScalarFieldEnum | PlatformLeadActivityScalarFieldEnum[]
+  }
+
+  /**
+   * PlatformLeadActivity findFirstOrThrow
+   */
+  export type PlatformLeadActivityFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformLeadActivity
+     */
+    select?: PlatformLeadActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformLeadActivityInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformLeadActivity to fetch.
+     */
+    where?: PlatformLeadActivityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformLeadActivities to fetch.
+     */
+    orderBy?: PlatformLeadActivityOrderByWithRelationInput | PlatformLeadActivityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PlatformLeadActivities.
+     */
+    cursor?: PlatformLeadActivityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformLeadActivities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformLeadActivities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PlatformLeadActivities.
+     */
+    distinct?: PlatformLeadActivityScalarFieldEnum | PlatformLeadActivityScalarFieldEnum[]
+  }
+
+  /**
+   * PlatformLeadActivity findMany
+   */
+  export type PlatformLeadActivityFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformLeadActivity
+     */
+    select?: PlatformLeadActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformLeadActivityInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformLeadActivities to fetch.
+     */
+    where?: PlatformLeadActivityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformLeadActivities to fetch.
+     */
+    orderBy?: PlatformLeadActivityOrderByWithRelationInput | PlatformLeadActivityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PlatformLeadActivities.
+     */
+    cursor?: PlatformLeadActivityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformLeadActivities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformLeadActivities.
+     */
+    skip?: number
+    distinct?: PlatformLeadActivityScalarFieldEnum | PlatformLeadActivityScalarFieldEnum[]
+  }
+
+  /**
+   * PlatformLeadActivity create
+   */
+  export type PlatformLeadActivityCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformLeadActivity
+     */
+    select?: PlatformLeadActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformLeadActivityInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PlatformLeadActivity.
+     */
+    data: XOR<PlatformLeadActivityCreateInput, PlatformLeadActivityUncheckedCreateInput>
+  }
+
+  /**
+   * PlatformLeadActivity createMany
+   */
+  export type PlatformLeadActivityCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PlatformLeadActivities.
+     */
+    data: PlatformLeadActivityCreateManyInput | PlatformLeadActivityCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PlatformLeadActivity createManyAndReturn
+   */
+  export type PlatformLeadActivityCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformLeadActivity
+     */
+    select?: PlatformLeadActivitySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many PlatformLeadActivities.
+     */
+    data: PlatformLeadActivityCreateManyInput | PlatformLeadActivityCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformLeadActivityIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PlatformLeadActivity update
+   */
+  export type PlatformLeadActivityUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformLeadActivity
+     */
+    select?: PlatformLeadActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformLeadActivityInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PlatformLeadActivity.
+     */
+    data: XOR<PlatformLeadActivityUpdateInput, PlatformLeadActivityUncheckedUpdateInput>
+    /**
+     * Choose, which PlatformLeadActivity to update.
+     */
+    where: PlatformLeadActivityWhereUniqueInput
+  }
+
+  /**
+   * PlatformLeadActivity updateMany
+   */
+  export type PlatformLeadActivityUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PlatformLeadActivities.
+     */
+    data: XOR<PlatformLeadActivityUpdateManyMutationInput, PlatformLeadActivityUncheckedUpdateManyInput>
+    /**
+     * Filter which PlatformLeadActivities to update
+     */
+    where?: PlatformLeadActivityWhereInput
+  }
+
+  /**
+   * PlatformLeadActivity upsert
+   */
+  export type PlatformLeadActivityUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformLeadActivity
+     */
+    select?: PlatformLeadActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformLeadActivityInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PlatformLeadActivity to update in case it exists.
+     */
+    where: PlatformLeadActivityWhereUniqueInput
+    /**
+     * In case the PlatformLeadActivity found by the `where` argument doesn't exist, create a new PlatformLeadActivity with this data.
+     */
+    create: XOR<PlatformLeadActivityCreateInput, PlatformLeadActivityUncheckedCreateInput>
+    /**
+     * In case the PlatformLeadActivity was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PlatformLeadActivityUpdateInput, PlatformLeadActivityUncheckedUpdateInput>
+  }
+
+  /**
+   * PlatformLeadActivity delete
+   */
+  export type PlatformLeadActivityDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformLeadActivity
+     */
+    select?: PlatformLeadActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformLeadActivityInclude<ExtArgs> | null
+    /**
+     * Filter which PlatformLeadActivity to delete.
+     */
+    where: PlatformLeadActivityWhereUniqueInput
+  }
+
+  /**
+   * PlatformLeadActivity deleteMany
+   */
+  export type PlatformLeadActivityDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PlatformLeadActivities to delete
+     */
+    where?: PlatformLeadActivityWhereInput
+  }
+
+  /**
+   * PlatformLeadActivity without action
+   */
+  export type PlatformLeadActivityDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformLeadActivity
+     */
+    select?: PlatformLeadActivitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformLeadActivityInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model LeadImportBatch
+   */
+
+  export type AggregateLeadImportBatch = {
+    _count: LeadImportBatchCountAggregateOutputType | null
+    _avg: LeadImportBatchAvgAggregateOutputType | null
+    _sum: LeadImportBatchSumAggregateOutputType | null
+    _min: LeadImportBatchMinAggregateOutputType | null
+    _max: LeadImportBatchMaxAggregateOutputType | null
+  }
+
+  export type LeadImportBatchAvgAggregateOutputType = {
+    totalRows: number | null
+    successCount: number | null
+    errorCount: number | null
+    duplicateCount: number | null
+  }
+
+  export type LeadImportBatchSumAggregateOutputType = {
+    totalRows: number | null
+    successCount: number | null
+    errorCount: number | null
+    duplicateCount: number | null
+  }
+
+  export type LeadImportBatchMinAggregateOutputType = {
+    id: string | null
+    fileName: string | null
+    totalRows: number | null
+    successCount: number | null
+    errorCount: number | null
+    duplicateCount: number | null
+    importedBy: string | null
+    createdAt: Date | null
+  }
+
+  export type LeadImportBatchMaxAggregateOutputType = {
+    id: string | null
+    fileName: string | null
+    totalRows: number | null
+    successCount: number | null
+    errorCount: number | null
+    duplicateCount: number | null
+    importedBy: string | null
+    createdAt: Date | null
+  }
+
+  export type LeadImportBatchCountAggregateOutputType = {
+    id: number
+    fileName: number
+    totalRows: number
+    successCount: number
+    errorCount: number
+    duplicateCount: number
+    errors: number
+    importedBy: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type LeadImportBatchAvgAggregateInputType = {
+    totalRows?: true
+    successCount?: true
+    errorCount?: true
+    duplicateCount?: true
+  }
+
+  export type LeadImportBatchSumAggregateInputType = {
+    totalRows?: true
+    successCount?: true
+    errorCount?: true
+    duplicateCount?: true
+  }
+
+  export type LeadImportBatchMinAggregateInputType = {
+    id?: true
+    fileName?: true
+    totalRows?: true
+    successCount?: true
+    errorCount?: true
+    duplicateCount?: true
+    importedBy?: true
+    createdAt?: true
+  }
+
+  export type LeadImportBatchMaxAggregateInputType = {
+    id?: true
+    fileName?: true
+    totalRows?: true
+    successCount?: true
+    errorCount?: true
+    duplicateCount?: true
+    importedBy?: true
+    createdAt?: true
+  }
+
+  export type LeadImportBatchCountAggregateInputType = {
+    id?: true
+    fileName?: true
+    totalRows?: true
+    successCount?: true
+    errorCount?: true
+    duplicateCount?: true
+    errors?: true
+    importedBy?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type LeadImportBatchAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeadImportBatch to aggregate.
+     */
+    where?: LeadImportBatchWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeadImportBatches to fetch.
+     */
+    orderBy?: LeadImportBatchOrderByWithRelationInput | LeadImportBatchOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: LeadImportBatchWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeadImportBatches from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeadImportBatches.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned LeadImportBatches
+    **/
+    _count?: true | LeadImportBatchCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: LeadImportBatchAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: LeadImportBatchSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: LeadImportBatchMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: LeadImportBatchMaxAggregateInputType
+  }
+
+  export type GetLeadImportBatchAggregateType<T extends LeadImportBatchAggregateArgs> = {
+        [P in keyof T & keyof AggregateLeadImportBatch]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLeadImportBatch[P]>
+      : GetScalarType<T[P], AggregateLeadImportBatch[P]>
+  }
+
+
+
+
+  export type LeadImportBatchGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeadImportBatchWhereInput
+    orderBy?: LeadImportBatchOrderByWithAggregationInput | LeadImportBatchOrderByWithAggregationInput[]
+    by: LeadImportBatchScalarFieldEnum[] | LeadImportBatchScalarFieldEnum
+    having?: LeadImportBatchScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LeadImportBatchCountAggregateInputType | true
+    _avg?: LeadImportBatchAvgAggregateInputType
+    _sum?: LeadImportBatchSumAggregateInputType
+    _min?: LeadImportBatchMinAggregateInputType
+    _max?: LeadImportBatchMaxAggregateInputType
+  }
+
+  export type LeadImportBatchGroupByOutputType = {
+    id: string
+    fileName: string
+    totalRows: number
+    successCount: number
+    errorCount: number
+    duplicateCount: number
+    errors: JsonValue | null
+    importedBy: string
+    createdAt: Date
+    _count: LeadImportBatchCountAggregateOutputType | null
+    _avg: LeadImportBatchAvgAggregateOutputType | null
+    _sum: LeadImportBatchSumAggregateOutputType | null
+    _min: LeadImportBatchMinAggregateOutputType | null
+    _max: LeadImportBatchMaxAggregateOutputType | null
+  }
+
+  type GetLeadImportBatchGroupByPayload<T extends LeadImportBatchGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LeadImportBatchGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LeadImportBatchGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LeadImportBatchGroupByOutputType[P]>
+            : GetScalarType<T[P], LeadImportBatchGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type LeadImportBatchSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    fileName?: boolean
+    totalRows?: boolean
+    successCount?: boolean
+    errorCount?: boolean
+    duplicateCount?: boolean
+    errors?: boolean
+    importedBy?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["leadImportBatch"]>
+
+  export type LeadImportBatchSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    fileName?: boolean
+    totalRows?: boolean
+    successCount?: boolean
+    errorCount?: boolean
+    duplicateCount?: boolean
+    errors?: boolean
+    importedBy?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["leadImportBatch"]>
+
+  export type LeadImportBatchSelectScalar = {
+    id?: boolean
+    fileName?: boolean
+    totalRows?: boolean
+    successCount?: boolean
+    errorCount?: boolean
+    duplicateCount?: boolean
+    errors?: boolean
+    importedBy?: boolean
+    createdAt?: boolean
+  }
+
+
+  export type $LeadImportBatchPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "LeadImportBatch"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      fileName: string
+      totalRows: number
+      successCount: number
+      errorCount: number
+      duplicateCount: number
+      errors: Prisma.JsonValue | null
+      importedBy: string
+      createdAt: Date
+    }, ExtArgs["result"]["leadImportBatch"]>
+    composites: {}
+  }
+
+  type LeadImportBatchGetPayload<S extends boolean | null | undefined | LeadImportBatchDefaultArgs> = $Result.GetResult<Prisma.$LeadImportBatchPayload, S>
+
+  type LeadImportBatchCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<LeadImportBatchFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: LeadImportBatchCountAggregateInputType | true
+    }
+
+  export interface LeadImportBatchDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['LeadImportBatch'], meta: { name: 'LeadImportBatch' } }
+    /**
+     * Find zero or one LeadImportBatch that matches the filter.
+     * @param {LeadImportBatchFindUniqueArgs} args - Arguments to find a LeadImportBatch
+     * @example
+     * // Get one LeadImportBatch
+     * const leadImportBatch = await prisma.leadImportBatch.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends LeadImportBatchFindUniqueArgs>(args: SelectSubset<T, LeadImportBatchFindUniqueArgs<ExtArgs>>): Prisma__LeadImportBatchClient<$Result.GetResult<Prisma.$LeadImportBatchPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one LeadImportBatch that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {LeadImportBatchFindUniqueOrThrowArgs} args - Arguments to find a LeadImportBatch
+     * @example
+     * // Get one LeadImportBatch
+     * const leadImportBatch = await prisma.leadImportBatch.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends LeadImportBatchFindUniqueOrThrowArgs>(args: SelectSubset<T, LeadImportBatchFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LeadImportBatchClient<$Result.GetResult<Prisma.$LeadImportBatchPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first LeadImportBatch that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadImportBatchFindFirstArgs} args - Arguments to find a LeadImportBatch
+     * @example
+     * // Get one LeadImportBatch
+     * const leadImportBatch = await prisma.leadImportBatch.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends LeadImportBatchFindFirstArgs>(args?: SelectSubset<T, LeadImportBatchFindFirstArgs<ExtArgs>>): Prisma__LeadImportBatchClient<$Result.GetResult<Prisma.$LeadImportBatchPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first LeadImportBatch that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadImportBatchFindFirstOrThrowArgs} args - Arguments to find a LeadImportBatch
+     * @example
+     * // Get one LeadImportBatch
+     * const leadImportBatch = await prisma.leadImportBatch.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends LeadImportBatchFindFirstOrThrowArgs>(args?: SelectSubset<T, LeadImportBatchFindFirstOrThrowArgs<ExtArgs>>): Prisma__LeadImportBatchClient<$Result.GetResult<Prisma.$LeadImportBatchPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more LeadImportBatches that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadImportBatchFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all LeadImportBatches
+     * const leadImportBatches = await prisma.leadImportBatch.findMany()
+     * 
+     * // Get first 10 LeadImportBatches
+     * const leadImportBatches = await prisma.leadImportBatch.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const leadImportBatchWithIdOnly = await prisma.leadImportBatch.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends LeadImportBatchFindManyArgs>(args?: SelectSubset<T, LeadImportBatchFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadImportBatchPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a LeadImportBatch.
+     * @param {LeadImportBatchCreateArgs} args - Arguments to create a LeadImportBatch.
+     * @example
+     * // Create one LeadImportBatch
+     * const LeadImportBatch = await prisma.leadImportBatch.create({
+     *   data: {
+     *     // ... data to create a LeadImportBatch
+     *   }
+     * })
+     * 
+     */
+    create<T extends LeadImportBatchCreateArgs>(args: SelectSubset<T, LeadImportBatchCreateArgs<ExtArgs>>): Prisma__LeadImportBatchClient<$Result.GetResult<Prisma.$LeadImportBatchPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many LeadImportBatches.
+     * @param {LeadImportBatchCreateManyArgs} args - Arguments to create many LeadImportBatches.
+     * @example
+     * // Create many LeadImportBatches
+     * const leadImportBatch = await prisma.leadImportBatch.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends LeadImportBatchCreateManyArgs>(args?: SelectSubset<T, LeadImportBatchCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many LeadImportBatches and returns the data saved in the database.
+     * @param {LeadImportBatchCreateManyAndReturnArgs} args - Arguments to create many LeadImportBatches.
+     * @example
+     * // Create many LeadImportBatches
+     * const leadImportBatch = await prisma.leadImportBatch.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many LeadImportBatches and only return the `id`
+     * const leadImportBatchWithIdOnly = await prisma.leadImportBatch.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends LeadImportBatchCreateManyAndReturnArgs>(args?: SelectSubset<T, LeadImportBatchCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadImportBatchPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a LeadImportBatch.
+     * @param {LeadImportBatchDeleteArgs} args - Arguments to delete one LeadImportBatch.
+     * @example
+     * // Delete one LeadImportBatch
+     * const LeadImportBatch = await prisma.leadImportBatch.delete({
+     *   where: {
+     *     // ... filter to delete one LeadImportBatch
+     *   }
+     * })
+     * 
+     */
+    delete<T extends LeadImportBatchDeleteArgs>(args: SelectSubset<T, LeadImportBatchDeleteArgs<ExtArgs>>): Prisma__LeadImportBatchClient<$Result.GetResult<Prisma.$LeadImportBatchPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one LeadImportBatch.
+     * @param {LeadImportBatchUpdateArgs} args - Arguments to update one LeadImportBatch.
+     * @example
+     * // Update one LeadImportBatch
+     * const leadImportBatch = await prisma.leadImportBatch.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends LeadImportBatchUpdateArgs>(args: SelectSubset<T, LeadImportBatchUpdateArgs<ExtArgs>>): Prisma__LeadImportBatchClient<$Result.GetResult<Prisma.$LeadImportBatchPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more LeadImportBatches.
+     * @param {LeadImportBatchDeleteManyArgs} args - Arguments to filter LeadImportBatches to delete.
+     * @example
+     * // Delete a few LeadImportBatches
+     * const { count } = await prisma.leadImportBatch.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends LeadImportBatchDeleteManyArgs>(args?: SelectSubset<T, LeadImportBatchDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LeadImportBatches.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadImportBatchUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many LeadImportBatches
+     * const leadImportBatch = await prisma.leadImportBatch.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends LeadImportBatchUpdateManyArgs>(args: SelectSubset<T, LeadImportBatchUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one LeadImportBatch.
+     * @param {LeadImportBatchUpsertArgs} args - Arguments to update or create a LeadImportBatch.
+     * @example
+     * // Update or create a LeadImportBatch
+     * const leadImportBatch = await prisma.leadImportBatch.upsert({
+     *   create: {
+     *     // ... data to create a LeadImportBatch
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the LeadImportBatch we want to update
+     *   }
+     * })
+     */
+    upsert<T extends LeadImportBatchUpsertArgs>(args: SelectSubset<T, LeadImportBatchUpsertArgs<ExtArgs>>): Prisma__LeadImportBatchClient<$Result.GetResult<Prisma.$LeadImportBatchPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of LeadImportBatches.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadImportBatchCountArgs} args - Arguments to filter LeadImportBatches to count.
+     * @example
+     * // Count the number of LeadImportBatches
+     * const count = await prisma.leadImportBatch.count({
+     *   where: {
+     *     // ... the filter for the LeadImportBatches we want to count
+     *   }
+     * })
+    **/
+    count<T extends LeadImportBatchCountArgs>(
+      args?: Subset<T, LeadImportBatchCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LeadImportBatchCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a LeadImportBatch.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadImportBatchAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LeadImportBatchAggregateArgs>(args: Subset<T, LeadImportBatchAggregateArgs>): Prisma.PrismaPromise<GetLeadImportBatchAggregateType<T>>
+
+    /**
+     * Group by LeadImportBatch.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadImportBatchGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends LeadImportBatchGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: LeadImportBatchGroupByArgs['orderBy'] }
+        : { orderBy?: LeadImportBatchGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, LeadImportBatchGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLeadImportBatchGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the LeadImportBatch model
+   */
+  readonly fields: LeadImportBatchFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for LeadImportBatch.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__LeadImportBatchClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the LeadImportBatch model
+   */ 
+  interface LeadImportBatchFieldRefs {
+    readonly id: FieldRef<"LeadImportBatch", 'String'>
+    readonly fileName: FieldRef<"LeadImportBatch", 'String'>
+    readonly totalRows: FieldRef<"LeadImportBatch", 'Int'>
+    readonly successCount: FieldRef<"LeadImportBatch", 'Int'>
+    readonly errorCount: FieldRef<"LeadImportBatch", 'Int'>
+    readonly duplicateCount: FieldRef<"LeadImportBatch", 'Int'>
+    readonly errors: FieldRef<"LeadImportBatch", 'Json'>
+    readonly importedBy: FieldRef<"LeadImportBatch", 'String'>
+    readonly createdAt: FieldRef<"LeadImportBatch", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * LeadImportBatch findUnique
+   */
+  export type LeadImportBatchFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadImportBatch
+     */
+    select?: LeadImportBatchSelect<ExtArgs> | null
+    /**
+     * Filter, which LeadImportBatch to fetch.
+     */
+    where: LeadImportBatchWhereUniqueInput
+  }
+
+  /**
+   * LeadImportBatch findUniqueOrThrow
+   */
+  export type LeadImportBatchFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadImportBatch
+     */
+    select?: LeadImportBatchSelect<ExtArgs> | null
+    /**
+     * Filter, which LeadImportBatch to fetch.
+     */
+    where: LeadImportBatchWhereUniqueInput
+  }
+
+  /**
+   * LeadImportBatch findFirst
+   */
+  export type LeadImportBatchFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadImportBatch
+     */
+    select?: LeadImportBatchSelect<ExtArgs> | null
+    /**
+     * Filter, which LeadImportBatch to fetch.
+     */
+    where?: LeadImportBatchWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeadImportBatches to fetch.
+     */
+    orderBy?: LeadImportBatchOrderByWithRelationInput | LeadImportBatchOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LeadImportBatches.
+     */
+    cursor?: LeadImportBatchWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeadImportBatches from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeadImportBatches.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeadImportBatches.
+     */
+    distinct?: LeadImportBatchScalarFieldEnum | LeadImportBatchScalarFieldEnum[]
+  }
+
+  /**
+   * LeadImportBatch findFirstOrThrow
+   */
+  export type LeadImportBatchFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadImportBatch
+     */
+    select?: LeadImportBatchSelect<ExtArgs> | null
+    /**
+     * Filter, which LeadImportBatch to fetch.
+     */
+    where?: LeadImportBatchWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeadImportBatches to fetch.
+     */
+    orderBy?: LeadImportBatchOrderByWithRelationInput | LeadImportBatchOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LeadImportBatches.
+     */
+    cursor?: LeadImportBatchWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeadImportBatches from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeadImportBatches.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeadImportBatches.
+     */
+    distinct?: LeadImportBatchScalarFieldEnum | LeadImportBatchScalarFieldEnum[]
+  }
+
+  /**
+   * LeadImportBatch findMany
+   */
+  export type LeadImportBatchFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadImportBatch
+     */
+    select?: LeadImportBatchSelect<ExtArgs> | null
+    /**
+     * Filter, which LeadImportBatches to fetch.
+     */
+    where?: LeadImportBatchWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeadImportBatches to fetch.
+     */
+    orderBy?: LeadImportBatchOrderByWithRelationInput | LeadImportBatchOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing LeadImportBatches.
+     */
+    cursor?: LeadImportBatchWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeadImportBatches from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeadImportBatches.
+     */
+    skip?: number
+    distinct?: LeadImportBatchScalarFieldEnum | LeadImportBatchScalarFieldEnum[]
+  }
+
+  /**
+   * LeadImportBatch create
+   */
+  export type LeadImportBatchCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadImportBatch
+     */
+    select?: LeadImportBatchSelect<ExtArgs> | null
+    /**
+     * The data needed to create a LeadImportBatch.
+     */
+    data: XOR<LeadImportBatchCreateInput, LeadImportBatchUncheckedCreateInput>
+  }
+
+  /**
+   * LeadImportBatch createMany
+   */
+  export type LeadImportBatchCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many LeadImportBatches.
+     */
+    data: LeadImportBatchCreateManyInput | LeadImportBatchCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LeadImportBatch createManyAndReturn
+   */
+  export type LeadImportBatchCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadImportBatch
+     */
+    select?: LeadImportBatchSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many LeadImportBatches.
+     */
+    data: LeadImportBatchCreateManyInput | LeadImportBatchCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LeadImportBatch update
+   */
+  export type LeadImportBatchUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadImportBatch
+     */
+    select?: LeadImportBatchSelect<ExtArgs> | null
+    /**
+     * The data needed to update a LeadImportBatch.
+     */
+    data: XOR<LeadImportBatchUpdateInput, LeadImportBatchUncheckedUpdateInput>
+    /**
+     * Choose, which LeadImportBatch to update.
+     */
+    where: LeadImportBatchWhereUniqueInput
+  }
+
+  /**
+   * LeadImportBatch updateMany
+   */
+  export type LeadImportBatchUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update LeadImportBatches.
+     */
+    data: XOR<LeadImportBatchUpdateManyMutationInput, LeadImportBatchUncheckedUpdateManyInput>
+    /**
+     * Filter which LeadImportBatches to update
+     */
+    where?: LeadImportBatchWhereInput
+  }
+
+  /**
+   * LeadImportBatch upsert
+   */
+  export type LeadImportBatchUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadImportBatch
+     */
+    select?: LeadImportBatchSelect<ExtArgs> | null
+    /**
+     * The filter to search for the LeadImportBatch to update in case it exists.
+     */
+    where: LeadImportBatchWhereUniqueInput
+    /**
+     * In case the LeadImportBatch found by the `where` argument doesn't exist, create a new LeadImportBatch with this data.
+     */
+    create: XOR<LeadImportBatchCreateInput, LeadImportBatchUncheckedCreateInput>
+    /**
+     * In case the LeadImportBatch was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<LeadImportBatchUpdateInput, LeadImportBatchUncheckedUpdateInput>
+  }
+
+  /**
+   * LeadImportBatch delete
+   */
+  export type LeadImportBatchDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadImportBatch
+     */
+    select?: LeadImportBatchSelect<ExtArgs> | null
+    /**
+     * Filter which LeadImportBatch to delete.
+     */
+    where: LeadImportBatchWhereUniqueInput
+  }
+
+  /**
+   * LeadImportBatch deleteMany
+   */
+  export type LeadImportBatchDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeadImportBatches to delete
+     */
+    where?: LeadImportBatchWhereInput
+  }
+
+  /**
+   * LeadImportBatch without action
+   */
+  export type LeadImportBatchDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadImportBatch
+     */
+    select?: LeadImportBatchSelect<ExtArgs> | null
+  }
+
+
+  /**
+   * Model GlobalWhatsAppTemplate
+   */
+
+  export type AggregateGlobalWhatsAppTemplate = {
+    _count: GlobalWhatsAppTemplateCountAggregateOutputType | null
+    _min: GlobalWhatsAppTemplateMinAggregateOutputType | null
+    _max: GlobalWhatsAppTemplateMaxAggregateOutputType | null
+  }
+
+  export type GlobalWhatsAppTemplateMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    category: string | null
+    language: string | null
+    defaultHeader: string | null
+    defaultBody: string | null
+    defaultFooter: string | null
+    buttonType: string | null
+    useRichFormatting: boolean | null
+    description: string | null
+    isRecommended: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type GlobalWhatsAppTemplateMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    category: string | null
+    language: string | null
+    defaultHeader: string | null
+    defaultBody: string | null
+    defaultFooter: string | null
+    buttonType: string | null
+    useRichFormatting: boolean | null
+    description: string | null
+    isRecommended: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type GlobalWhatsAppTemplateCountAggregateOutputType = {
+    id: number
+    name: number
+    category: number
+    language: number
+    defaultHeader: number
+    defaultBody: number
+    defaultFooter: number
+    defaultButtons: number
+    buttonType: number
+    buttons: number
+    useRichFormatting: number
+    variables: number
+    description: number
+    isRecommended: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type GlobalWhatsAppTemplateMinAggregateInputType = {
+    id?: true
+    name?: true
+    category?: true
+    language?: true
+    defaultHeader?: true
+    defaultBody?: true
+    defaultFooter?: true
+    buttonType?: true
+    useRichFormatting?: true
+    description?: true
+    isRecommended?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type GlobalWhatsAppTemplateMaxAggregateInputType = {
+    id?: true
+    name?: true
+    category?: true
+    language?: true
+    defaultHeader?: true
+    defaultBody?: true
+    defaultFooter?: true
+    buttonType?: true
+    useRichFormatting?: true
+    description?: true
+    isRecommended?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type GlobalWhatsAppTemplateCountAggregateInputType = {
+    id?: true
+    name?: true
+    category?: true
+    language?: true
+    defaultHeader?: true
+    defaultBody?: true
+    defaultFooter?: true
+    defaultButtons?: true
+    buttonType?: true
+    buttons?: true
+    useRichFormatting?: true
+    variables?: true
+    description?: true
+    isRecommended?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type GlobalWhatsAppTemplateAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which GlobalWhatsAppTemplate to aggregate.
+     */
+    where?: GlobalWhatsAppTemplateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GlobalWhatsAppTemplates to fetch.
+     */
+    orderBy?: GlobalWhatsAppTemplateOrderByWithRelationInput | GlobalWhatsAppTemplateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: GlobalWhatsAppTemplateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GlobalWhatsAppTemplates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GlobalWhatsAppTemplates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned GlobalWhatsAppTemplates
+    **/
+    _count?: true | GlobalWhatsAppTemplateCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: GlobalWhatsAppTemplateMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: GlobalWhatsAppTemplateMaxAggregateInputType
+  }
+
+  export type GetGlobalWhatsAppTemplateAggregateType<T extends GlobalWhatsAppTemplateAggregateArgs> = {
+        [P in keyof T & keyof AggregateGlobalWhatsAppTemplate]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateGlobalWhatsAppTemplate[P]>
+      : GetScalarType<T[P], AggregateGlobalWhatsAppTemplate[P]>
+  }
+
+
+
+
+  export type GlobalWhatsAppTemplateGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: GlobalWhatsAppTemplateWhereInput
+    orderBy?: GlobalWhatsAppTemplateOrderByWithAggregationInput | GlobalWhatsAppTemplateOrderByWithAggregationInput[]
+    by: GlobalWhatsAppTemplateScalarFieldEnum[] | GlobalWhatsAppTemplateScalarFieldEnum
+    having?: GlobalWhatsAppTemplateScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: GlobalWhatsAppTemplateCountAggregateInputType | true
+    _min?: GlobalWhatsAppTemplateMinAggregateInputType
+    _max?: GlobalWhatsAppTemplateMaxAggregateInputType
+  }
+
+  export type GlobalWhatsAppTemplateGroupByOutputType = {
+    id: string
+    name: string
+    category: string
+    language: string
+    defaultHeader: string | null
+    defaultBody: string
+    defaultFooter: string | null
+    defaultButtons: JsonValue | null
+    buttonType: string | null
+    buttons: JsonValue | null
+    useRichFormatting: boolean
+    variables: string[]
+    description: string | null
+    isRecommended: boolean
+    createdAt: Date
+    updatedAt: Date
+    _count: GlobalWhatsAppTemplateCountAggregateOutputType | null
+    _min: GlobalWhatsAppTemplateMinAggregateOutputType | null
+    _max: GlobalWhatsAppTemplateMaxAggregateOutputType | null
+  }
+
+  type GetGlobalWhatsAppTemplateGroupByPayload<T extends GlobalWhatsAppTemplateGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<GlobalWhatsAppTemplateGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof GlobalWhatsAppTemplateGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], GlobalWhatsAppTemplateGroupByOutputType[P]>
+            : GetScalarType<T[P], GlobalWhatsAppTemplateGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type GlobalWhatsAppTemplateSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    category?: boolean
+    language?: boolean
+    defaultHeader?: boolean
+    defaultBody?: boolean
+    defaultFooter?: boolean
+    defaultButtons?: boolean
+    buttonType?: boolean
+    buttons?: boolean
+    useRichFormatting?: boolean
+    variables?: boolean
+    description?: boolean
+    isRecommended?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["globalWhatsAppTemplate"]>
+
+  export type GlobalWhatsAppTemplateSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    category?: boolean
+    language?: boolean
+    defaultHeader?: boolean
+    defaultBody?: boolean
+    defaultFooter?: boolean
+    defaultButtons?: boolean
+    buttonType?: boolean
+    buttons?: boolean
+    useRichFormatting?: boolean
+    variables?: boolean
+    description?: boolean
+    isRecommended?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["globalWhatsAppTemplate"]>
+
+  export type GlobalWhatsAppTemplateSelectScalar = {
+    id?: boolean
+    name?: boolean
+    category?: boolean
+    language?: boolean
+    defaultHeader?: boolean
+    defaultBody?: boolean
+    defaultFooter?: boolean
+    defaultButtons?: boolean
+    buttonType?: boolean
+    buttons?: boolean
+    useRichFormatting?: boolean
+    variables?: boolean
+    description?: boolean
+    isRecommended?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+
+  export type $GlobalWhatsAppTemplatePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "GlobalWhatsAppTemplate"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      category: string
+      language: string
+      defaultHeader: string | null
+      defaultBody: string
+      defaultFooter: string | null
+      defaultButtons: Prisma.JsonValue | null
+      buttonType: string | null
+      buttons: Prisma.JsonValue | null
+      useRichFormatting: boolean
+      variables: string[]
+      description: string | null
+      isRecommended: boolean
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["globalWhatsAppTemplate"]>
+    composites: {}
+  }
+
+  type GlobalWhatsAppTemplateGetPayload<S extends boolean | null | undefined | GlobalWhatsAppTemplateDefaultArgs> = $Result.GetResult<Prisma.$GlobalWhatsAppTemplatePayload, S>
+
+  type GlobalWhatsAppTemplateCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<GlobalWhatsAppTemplateFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: GlobalWhatsAppTemplateCountAggregateInputType | true
+    }
+
+  export interface GlobalWhatsAppTemplateDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['GlobalWhatsAppTemplate'], meta: { name: 'GlobalWhatsAppTemplate' } }
+    /**
+     * Find zero or one GlobalWhatsAppTemplate that matches the filter.
+     * @param {GlobalWhatsAppTemplateFindUniqueArgs} args - Arguments to find a GlobalWhatsAppTemplate
+     * @example
+     * // Get one GlobalWhatsAppTemplate
+     * const globalWhatsAppTemplate = await prisma.globalWhatsAppTemplate.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends GlobalWhatsAppTemplateFindUniqueArgs>(args: SelectSubset<T, GlobalWhatsAppTemplateFindUniqueArgs<ExtArgs>>): Prisma__GlobalWhatsAppTemplateClient<$Result.GetResult<Prisma.$GlobalWhatsAppTemplatePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one GlobalWhatsAppTemplate that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {GlobalWhatsAppTemplateFindUniqueOrThrowArgs} args - Arguments to find a GlobalWhatsAppTemplate
+     * @example
+     * // Get one GlobalWhatsAppTemplate
+     * const globalWhatsAppTemplate = await prisma.globalWhatsAppTemplate.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends GlobalWhatsAppTemplateFindUniqueOrThrowArgs>(args: SelectSubset<T, GlobalWhatsAppTemplateFindUniqueOrThrowArgs<ExtArgs>>): Prisma__GlobalWhatsAppTemplateClient<$Result.GetResult<Prisma.$GlobalWhatsAppTemplatePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first GlobalWhatsAppTemplate that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GlobalWhatsAppTemplateFindFirstArgs} args - Arguments to find a GlobalWhatsAppTemplate
+     * @example
+     * // Get one GlobalWhatsAppTemplate
+     * const globalWhatsAppTemplate = await prisma.globalWhatsAppTemplate.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends GlobalWhatsAppTemplateFindFirstArgs>(args?: SelectSubset<T, GlobalWhatsAppTemplateFindFirstArgs<ExtArgs>>): Prisma__GlobalWhatsAppTemplateClient<$Result.GetResult<Prisma.$GlobalWhatsAppTemplatePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first GlobalWhatsAppTemplate that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GlobalWhatsAppTemplateFindFirstOrThrowArgs} args - Arguments to find a GlobalWhatsAppTemplate
+     * @example
+     * // Get one GlobalWhatsAppTemplate
+     * const globalWhatsAppTemplate = await prisma.globalWhatsAppTemplate.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends GlobalWhatsAppTemplateFindFirstOrThrowArgs>(args?: SelectSubset<T, GlobalWhatsAppTemplateFindFirstOrThrowArgs<ExtArgs>>): Prisma__GlobalWhatsAppTemplateClient<$Result.GetResult<Prisma.$GlobalWhatsAppTemplatePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more GlobalWhatsAppTemplates that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GlobalWhatsAppTemplateFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all GlobalWhatsAppTemplates
+     * const globalWhatsAppTemplates = await prisma.globalWhatsAppTemplate.findMany()
+     * 
+     * // Get first 10 GlobalWhatsAppTemplates
+     * const globalWhatsAppTemplates = await prisma.globalWhatsAppTemplate.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const globalWhatsAppTemplateWithIdOnly = await prisma.globalWhatsAppTemplate.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends GlobalWhatsAppTemplateFindManyArgs>(args?: SelectSubset<T, GlobalWhatsAppTemplateFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GlobalWhatsAppTemplatePayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a GlobalWhatsAppTemplate.
+     * @param {GlobalWhatsAppTemplateCreateArgs} args - Arguments to create a GlobalWhatsAppTemplate.
+     * @example
+     * // Create one GlobalWhatsAppTemplate
+     * const GlobalWhatsAppTemplate = await prisma.globalWhatsAppTemplate.create({
+     *   data: {
+     *     // ... data to create a GlobalWhatsAppTemplate
+     *   }
+     * })
+     * 
+     */
+    create<T extends GlobalWhatsAppTemplateCreateArgs>(args: SelectSubset<T, GlobalWhatsAppTemplateCreateArgs<ExtArgs>>): Prisma__GlobalWhatsAppTemplateClient<$Result.GetResult<Prisma.$GlobalWhatsAppTemplatePayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many GlobalWhatsAppTemplates.
+     * @param {GlobalWhatsAppTemplateCreateManyArgs} args - Arguments to create many GlobalWhatsAppTemplates.
+     * @example
+     * // Create many GlobalWhatsAppTemplates
+     * const globalWhatsAppTemplate = await prisma.globalWhatsAppTemplate.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends GlobalWhatsAppTemplateCreateManyArgs>(args?: SelectSubset<T, GlobalWhatsAppTemplateCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many GlobalWhatsAppTemplates and returns the data saved in the database.
+     * @param {GlobalWhatsAppTemplateCreateManyAndReturnArgs} args - Arguments to create many GlobalWhatsAppTemplates.
+     * @example
+     * // Create many GlobalWhatsAppTemplates
+     * const globalWhatsAppTemplate = await prisma.globalWhatsAppTemplate.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many GlobalWhatsAppTemplates and only return the `id`
+     * const globalWhatsAppTemplateWithIdOnly = await prisma.globalWhatsAppTemplate.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends GlobalWhatsAppTemplateCreateManyAndReturnArgs>(args?: SelectSubset<T, GlobalWhatsAppTemplateCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GlobalWhatsAppTemplatePayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a GlobalWhatsAppTemplate.
+     * @param {GlobalWhatsAppTemplateDeleteArgs} args - Arguments to delete one GlobalWhatsAppTemplate.
+     * @example
+     * // Delete one GlobalWhatsAppTemplate
+     * const GlobalWhatsAppTemplate = await prisma.globalWhatsAppTemplate.delete({
+     *   where: {
+     *     // ... filter to delete one GlobalWhatsAppTemplate
+     *   }
+     * })
+     * 
+     */
+    delete<T extends GlobalWhatsAppTemplateDeleteArgs>(args: SelectSubset<T, GlobalWhatsAppTemplateDeleteArgs<ExtArgs>>): Prisma__GlobalWhatsAppTemplateClient<$Result.GetResult<Prisma.$GlobalWhatsAppTemplatePayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one GlobalWhatsAppTemplate.
+     * @param {GlobalWhatsAppTemplateUpdateArgs} args - Arguments to update one GlobalWhatsAppTemplate.
+     * @example
+     * // Update one GlobalWhatsAppTemplate
+     * const globalWhatsAppTemplate = await prisma.globalWhatsAppTemplate.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends GlobalWhatsAppTemplateUpdateArgs>(args: SelectSubset<T, GlobalWhatsAppTemplateUpdateArgs<ExtArgs>>): Prisma__GlobalWhatsAppTemplateClient<$Result.GetResult<Prisma.$GlobalWhatsAppTemplatePayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more GlobalWhatsAppTemplates.
+     * @param {GlobalWhatsAppTemplateDeleteManyArgs} args - Arguments to filter GlobalWhatsAppTemplates to delete.
+     * @example
+     * // Delete a few GlobalWhatsAppTemplates
+     * const { count } = await prisma.globalWhatsAppTemplate.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends GlobalWhatsAppTemplateDeleteManyArgs>(args?: SelectSubset<T, GlobalWhatsAppTemplateDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more GlobalWhatsAppTemplates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GlobalWhatsAppTemplateUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many GlobalWhatsAppTemplates
+     * const globalWhatsAppTemplate = await prisma.globalWhatsAppTemplate.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends GlobalWhatsAppTemplateUpdateManyArgs>(args: SelectSubset<T, GlobalWhatsAppTemplateUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one GlobalWhatsAppTemplate.
+     * @param {GlobalWhatsAppTemplateUpsertArgs} args - Arguments to update or create a GlobalWhatsAppTemplate.
+     * @example
+     * // Update or create a GlobalWhatsAppTemplate
+     * const globalWhatsAppTemplate = await prisma.globalWhatsAppTemplate.upsert({
+     *   create: {
+     *     // ... data to create a GlobalWhatsAppTemplate
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the GlobalWhatsAppTemplate we want to update
+     *   }
+     * })
+     */
+    upsert<T extends GlobalWhatsAppTemplateUpsertArgs>(args: SelectSubset<T, GlobalWhatsAppTemplateUpsertArgs<ExtArgs>>): Prisma__GlobalWhatsAppTemplateClient<$Result.GetResult<Prisma.$GlobalWhatsAppTemplatePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of GlobalWhatsAppTemplates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GlobalWhatsAppTemplateCountArgs} args - Arguments to filter GlobalWhatsAppTemplates to count.
+     * @example
+     * // Count the number of GlobalWhatsAppTemplates
+     * const count = await prisma.globalWhatsAppTemplate.count({
+     *   where: {
+     *     // ... the filter for the GlobalWhatsAppTemplates we want to count
+     *   }
+     * })
+    **/
+    count<T extends GlobalWhatsAppTemplateCountArgs>(
+      args?: Subset<T, GlobalWhatsAppTemplateCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], GlobalWhatsAppTemplateCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a GlobalWhatsAppTemplate.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GlobalWhatsAppTemplateAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends GlobalWhatsAppTemplateAggregateArgs>(args: Subset<T, GlobalWhatsAppTemplateAggregateArgs>): Prisma.PrismaPromise<GetGlobalWhatsAppTemplateAggregateType<T>>
+
+    /**
+     * Group by GlobalWhatsAppTemplate.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GlobalWhatsAppTemplateGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends GlobalWhatsAppTemplateGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: GlobalWhatsAppTemplateGroupByArgs['orderBy'] }
+        : { orderBy?: GlobalWhatsAppTemplateGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, GlobalWhatsAppTemplateGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetGlobalWhatsAppTemplateGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the GlobalWhatsAppTemplate model
+   */
+  readonly fields: GlobalWhatsAppTemplateFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for GlobalWhatsAppTemplate.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__GlobalWhatsAppTemplateClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the GlobalWhatsAppTemplate model
+   */ 
+  interface GlobalWhatsAppTemplateFieldRefs {
+    readonly id: FieldRef<"GlobalWhatsAppTemplate", 'String'>
+    readonly name: FieldRef<"GlobalWhatsAppTemplate", 'String'>
+    readonly category: FieldRef<"GlobalWhatsAppTemplate", 'String'>
+    readonly language: FieldRef<"GlobalWhatsAppTemplate", 'String'>
+    readonly defaultHeader: FieldRef<"GlobalWhatsAppTemplate", 'String'>
+    readonly defaultBody: FieldRef<"GlobalWhatsAppTemplate", 'String'>
+    readonly defaultFooter: FieldRef<"GlobalWhatsAppTemplate", 'String'>
+    readonly defaultButtons: FieldRef<"GlobalWhatsAppTemplate", 'Json'>
+    readonly buttonType: FieldRef<"GlobalWhatsAppTemplate", 'String'>
+    readonly buttons: FieldRef<"GlobalWhatsAppTemplate", 'Json'>
+    readonly useRichFormatting: FieldRef<"GlobalWhatsAppTemplate", 'Boolean'>
+    readonly variables: FieldRef<"GlobalWhatsAppTemplate", 'String[]'>
+    readonly description: FieldRef<"GlobalWhatsAppTemplate", 'String'>
+    readonly isRecommended: FieldRef<"GlobalWhatsAppTemplate", 'Boolean'>
+    readonly createdAt: FieldRef<"GlobalWhatsAppTemplate", 'DateTime'>
+    readonly updatedAt: FieldRef<"GlobalWhatsAppTemplate", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * GlobalWhatsAppTemplate findUnique
+   */
+  export type GlobalWhatsAppTemplateFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GlobalWhatsAppTemplate
+     */
+    select?: GlobalWhatsAppTemplateSelect<ExtArgs> | null
+    /**
+     * Filter, which GlobalWhatsAppTemplate to fetch.
+     */
+    where: GlobalWhatsAppTemplateWhereUniqueInput
+  }
+
+  /**
+   * GlobalWhatsAppTemplate findUniqueOrThrow
+   */
+  export type GlobalWhatsAppTemplateFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GlobalWhatsAppTemplate
+     */
+    select?: GlobalWhatsAppTemplateSelect<ExtArgs> | null
+    /**
+     * Filter, which GlobalWhatsAppTemplate to fetch.
+     */
+    where: GlobalWhatsAppTemplateWhereUniqueInput
+  }
+
+  /**
+   * GlobalWhatsAppTemplate findFirst
+   */
+  export type GlobalWhatsAppTemplateFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GlobalWhatsAppTemplate
+     */
+    select?: GlobalWhatsAppTemplateSelect<ExtArgs> | null
+    /**
+     * Filter, which GlobalWhatsAppTemplate to fetch.
+     */
+    where?: GlobalWhatsAppTemplateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GlobalWhatsAppTemplates to fetch.
+     */
+    orderBy?: GlobalWhatsAppTemplateOrderByWithRelationInput | GlobalWhatsAppTemplateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for GlobalWhatsAppTemplates.
+     */
+    cursor?: GlobalWhatsAppTemplateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GlobalWhatsAppTemplates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GlobalWhatsAppTemplates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of GlobalWhatsAppTemplates.
+     */
+    distinct?: GlobalWhatsAppTemplateScalarFieldEnum | GlobalWhatsAppTemplateScalarFieldEnum[]
+  }
+
+  /**
+   * GlobalWhatsAppTemplate findFirstOrThrow
+   */
+  export type GlobalWhatsAppTemplateFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GlobalWhatsAppTemplate
+     */
+    select?: GlobalWhatsAppTemplateSelect<ExtArgs> | null
+    /**
+     * Filter, which GlobalWhatsAppTemplate to fetch.
+     */
+    where?: GlobalWhatsAppTemplateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GlobalWhatsAppTemplates to fetch.
+     */
+    orderBy?: GlobalWhatsAppTemplateOrderByWithRelationInput | GlobalWhatsAppTemplateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for GlobalWhatsAppTemplates.
+     */
+    cursor?: GlobalWhatsAppTemplateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GlobalWhatsAppTemplates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GlobalWhatsAppTemplates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of GlobalWhatsAppTemplates.
+     */
+    distinct?: GlobalWhatsAppTemplateScalarFieldEnum | GlobalWhatsAppTemplateScalarFieldEnum[]
+  }
+
+  /**
+   * GlobalWhatsAppTemplate findMany
+   */
+  export type GlobalWhatsAppTemplateFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GlobalWhatsAppTemplate
+     */
+    select?: GlobalWhatsAppTemplateSelect<ExtArgs> | null
+    /**
+     * Filter, which GlobalWhatsAppTemplates to fetch.
+     */
+    where?: GlobalWhatsAppTemplateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GlobalWhatsAppTemplates to fetch.
+     */
+    orderBy?: GlobalWhatsAppTemplateOrderByWithRelationInput | GlobalWhatsAppTemplateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing GlobalWhatsAppTemplates.
+     */
+    cursor?: GlobalWhatsAppTemplateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GlobalWhatsAppTemplates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GlobalWhatsAppTemplates.
+     */
+    skip?: number
+    distinct?: GlobalWhatsAppTemplateScalarFieldEnum | GlobalWhatsAppTemplateScalarFieldEnum[]
+  }
+
+  /**
+   * GlobalWhatsAppTemplate create
+   */
+  export type GlobalWhatsAppTemplateCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GlobalWhatsAppTemplate
+     */
+    select?: GlobalWhatsAppTemplateSelect<ExtArgs> | null
+    /**
+     * The data needed to create a GlobalWhatsAppTemplate.
+     */
+    data: XOR<GlobalWhatsAppTemplateCreateInput, GlobalWhatsAppTemplateUncheckedCreateInput>
+  }
+
+  /**
+   * GlobalWhatsAppTemplate createMany
+   */
+  export type GlobalWhatsAppTemplateCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many GlobalWhatsAppTemplates.
+     */
+    data: GlobalWhatsAppTemplateCreateManyInput | GlobalWhatsAppTemplateCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * GlobalWhatsAppTemplate createManyAndReturn
+   */
+  export type GlobalWhatsAppTemplateCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GlobalWhatsAppTemplate
+     */
+    select?: GlobalWhatsAppTemplateSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many GlobalWhatsAppTemplates.
+     */
+    data: GlobalWhatsAppTemplateCreateManyInput | GlobalWhatsAppTemplateCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * GlobalWhatsAppTemplate update
+   */
+  export type GlobalWhatsAppTemplateUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GlobalWhatsAppTemplate
+     */
+    select?: GlobalWhatsAppTemplateSelect<ExtArgs> | null
+    /**
+     * The data needed to update a GlobalWhatsAppTemplate.
+     */
+    data: XOR<GlobalWhatsAppTemplateUpdateInput, GlobalWhatsAppTemplateUncheckedUpdateInput>
+    /**
+     * Choose, which GlobalWhatsAppTemplate to update.
+     */
+    where: GlobalWhatsAppTemplateWhereUniqueInput
+  }
+
+  /**
+   * GlobalWhatsAppTemplate updateMany
+   */
+  export type GlobalWhatsAppTemplateUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update GlobalWhatsAppTemplates.
+     */
+    data: XOR<GlobalWhatsAppTemplateUpdateManyMutationInput, GlobalWhatsAppTemplateUncheckedUpdateManyInput>
+    /**
+     * Filter which GlobalWhatsAppTemplates to update
+     */
+    where?: GlobalWhatsAppTemplateWhereInput
+  }
+
+  /**
+   * GlobalWhatsAppTemplate upsert
+   */
+  export type GlobalWhatsAppTemplateUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GlobalWhatsAppTemplate
+     */
+    select?: GlobalWhatsAppTemplateSelect<ExtArgs> | null
+    /**
+     * The filter to search for the GlobalWhatsAppTemplate to update in case it exists.
+     */
+    where: GlobalWhatsAppTemplateWhereUniqueInput
+    /**
+     * In case the GlobalWhatsAppTemplate found by the `where` argument doesn't exist, create a new GlobalWhatsAppTemplate with this data.
+     */
+    create: XOR<GlobalWhatsAppTemplateCreateInput, GlobalWhatsAppTemplateUncheckedCreateInput>
+    /**
+     * In case the GlobalWhatsAppTemplate was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<GlobalWhatsAppTemplateUpdateInput, GlobalWhatsAppTemplateUncheckedUpdateInput>
+  }
+
+  /**
+   * GlobalWhatsAppTemplate delete
+   */
+  export type GlobalWhatsAppTemplateDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GlobalWhatsAppTemplate
+     */
+    select?: GlobalWhatsAppTemplateSelect<ExtArgs> | null
+    /**
+     * Filter which GlobalWhatsAppTemplate to delete.
+     */
+    where: GlobalWhatsAppTemplateWhereUniqueInput
+  }
+
+  /**
+   * GlobalWhatsAppTemplate deleteMany
+   */
+  export type GlobalWhatsAppTemplateDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which GlobalWhatsAppTemplates to delete
+     */
+    where?: GlobalWhatsAppTemplateWhereInput
+  }
+
+  /**
+   * GlobalWhatsAppTemplate without action
+   */
+  export type GlobalWhatsAppTemplateDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GlobalWhatsAppTemplate
+     */
+    select?: GlobalWhatsAppTemplateSelect<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -41131,6 +50383,61 @@ export namespace Prisma {
   };
 
   export type SuperAdminScalarFieldEnum = (typeof SuperAdminScalarFieldEnum)[keyof typeof SuperAdminScalarFieldEnum]
+
+
+  export const SuperAdminSessionScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    sessionToken: 'sessionToken',
+    refreshToken: 'refreshToken',
+    ipAddress: 'ipAddress',
+    userAgent: 'userAgent',
+    deviceFingerprint: 'deviceFingerprint',
+    isActive: 'isActive',
+    isRevoked: 'isRevoked',
+    revokedAt: 'revokedAt',
+    revokedBy: 'revokedBy',
+    revokedReason: 'revokedReason',
+    createdAt: 'createdAt',
+    lastActivityAt: 'lastActivityAt',
+    expiresAt: 'expiresAt'
+  };
+
+  export type SuperAdminSessionScalarFieldEnum = (typeof SuperAdminSessionScalarFieldEnum)[keyof typeof SuperAdminSessionScalarFieldEnum]
+
+
+  export const SuperAdminSessionActivityScalarFieldEnum: {
+    id: 'id',
+    sessionId: 'sessionId',
+    action: 'action',
+    endpoint: 'endpoint',
+    method: 'method',
+    ipAddress: 'ipAddress',
+    userAgent: 'userAgent',
+    statusCode: 'statusCode',
+    timestamp: 'timestamp'
+  };
+
+  export type SuperAdminSessionActivityScalarFieldEnum = (typeof SuperAdminSessionActivityScalarFieldEnum)[keyof typeof SuperAdminSessionActivityScalarFieldEnum]
+
+
+  export const SecurityEventScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    portal: 'portal',
+    eventType: 'eventType',
+    severity: 'severity',
+    description: 'description',
+    metadata: 'metadata',
+    ipAddress: 'ipAddress',
+    userAgent: 'userAgent',
+    resolved: 'resolved',
+    resolvedAt: 'resolvedAt',
+    resolvedBy: 'resolvedBy',
+    timestamp: 'timestamp'
+  };
+
+  export type SecurityEventScalarFieldEnum = (typeof SecurityEventScalarFieldEnum)[keyof typeof SecurityEventScalarFieldEnum]
 
 
   export const TenantScalarFieldEnum: {
@@ -41514,25 +50821,6 @@ export namespace Prisma {
   export type TenantAdminTemporaryPasswordScalarFieldEnum = (typeof TenantAdminTemporaryPasswordScalarFieldEnum)[keyof typeof TenantAdminTemporaryPasswordScalarFieldEnum]
 
 
-  export const EmailProviderConfigScalarFieldEnum: {
-    id: 'id',
-    provider: 'provider',
-    apiKeyEncrypted: 'apiKeyEncrypted',
-    fromEmail: 'fromEmail',
-    fromName: 'fromName',
-    replyToEmail: 'replyToEmail',
-    emailSendingEnabled: 'emailSendingEnabled',
-    isActive: 'isActive',
-    createdAt: 'createdAt',
-    updatedAt: 'updatedAt',
-    createdBy: 'createdBy',
-    lastTestedAt: 'lastTestedAt',
-    lastTestResult: 'lastTestResult'
-  };
-
-  export type EmailProviderConfigScalarFieldEnum = (typeof EmailProviderConfigScalarFieldEnum)[keyof typeof EmailProviderConfigScalarFieldEnum]
-
-
   export const PlatformIntegrationScalarFieldEnum: {
     id: 'id',
     name: 'name',
@@ -41649,6 +50937,140 @@ export namespace Prisma {
   };
 
   export type PlatformBankingDetailScalarFieldEnum = (typeof PlatformBankingDetailScalarFieldEnum)[keyof typeof PlatformBankingDetailScalarFieldEnum]
+
+
+  export const PlatformCampaignScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    description: 'description',
+    type: 'type',
+    status: 'status',
+    targetAudience: 'targetAudience',
+    channels: 'channels',
+    startDate: 'startDate',
+    endDate: 'endDate',
+    emailSubject: 'emailSubject',
+    emailContent: 'emailContent',
+    inAppMessage: 'inAppMessage',
+    ctaText: 'ctaText',
+    ctaUrl: 'ctaUrl',
+    sentCount: 'sentCount',
+    openedCount: 'openedCount',
+    clickedCount: 'clickedCount',
+    convertedCount: 'convertedCount',
+    createdBy: 'createdBy',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type PlatformCampaignScalarFieldEnum = (typeof PlatformCampaignScalarFieldEnum)[keyof typeof PlatformCampaignScalarFieldEnum]
+
+
+  export const PlatformCampaignMessageScalarFieldEnum: {
+    id: 'id',
+    campaignId: 'campaignId',
+    tenantId: 'tenantId',
+    recipientEmail: 'recipientEmail',
+    recipientName: 'recipientName',
+    channel: 'channel',
+    subject: 'subject',
+    content: 'content',
+    status: 'status',
+    sentAt: 'sentAt',
+    deliveredAt: 'deliveredAt',
+    openedAt: 'openedAt',
+    clickedAt: 'clickedAt',
+    failedAt: 'failedAt',
+    errorMessage: 'errorMessage',
+    createdAt: 'createdAt'
+  };
+
+  export type PlatformCampaignMessageScalarFieldEnum = (typeof PlatformCampaignMessageScalarFieldEnum)[keyof typeof PlatformCampaignMessageScalarFieldEnum]
+
+
+  export const PlatformLeadScalarFieldEnum: {
+    id: 'id',
+    organizationName: 'organizationName',
+    contactName: 'contactName',
+    email: 'email',
+    phone: 'phone',
+    type: 'type',
+    city: 'city',
+    state: 'state',
+    country: 'country',
+    source: 'source',
+    sourceDetails: 'sourceDetails',
+    status: 'status',
+    score: 'score',
+    interestedPlan: 'interestedPlan',
+    estimatedBudget: 'estimatedBudget',
+    timeline: 'timeline',
+    assignedTo: 'assignedTo',
+    assignedAt: 'assignedAt',
+    convertedToTenant: 'convertedToTenant',
+    tenantId: 'tenantId',
+    convertedAt: 'convertedAt',
+    lastContactedAt: 'lastContactedAt',
+    nextFollowUpAt: 'nextFollowUpAt',
+    notes: 'notes',
+    importBatchId: 'importBatchId',
+    importedAt: 'importedAt',
+    importedBy: 'importedBy',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type PlatformLeadScalarFieldEnum = (typeof PlatformLeadScalarFieldEnum)[keyof typeof PlatformLeadScalarFieldEnum]
+
+
+  export const PlatformLeadActivityScalarFieldEnum: {
+    id: 'id',
+    leadId: 'leadId',
+    type: 'type',
+    outcome: 'outcome',
+    notes: 'notes',
+    performedBy: 'performedBy',
+    createdAt: 'createdAt'
+  };
+
+  export type PlatformLeadActivityScalarFieldEnum = (typeof PlatformLeadActivityScalarFieldEnum)[keyof typeof PlatformLeadActivityScalarFieldEnum]
+
+
+  export const LeadImportBatchScalarFieldEnum: {
+    id: 'id',
+    fileName: 'fileName',
+    totalRows: 'totalRows',
+    successCount: 'successCount',
+    errorCount: 'errorCount',
+    duplicateCount: 'duplicateCount',
+    errors: 'errors',
+    importedBy: 'importedBy',
+    createdAt: 'createdAt'
+  };
+
+  export type LeadImportBatchScalarFieldEnum = (typeof LeadImportBatchScalarFieldEnum)[keyof typeof LeadImportBatchScalarFieldEnum]
+
+
+  export const GlobalWhatsAppTemplateScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    category: 'category',
+    language: 'language',
+    defaultHeader: 'defaultHeader',
+    defaultBody: 'defaultBody',
+    defaultFooter: 'defaultFooter',
+    defaultButtons: 'defaultButtons',
+    buttonType: 'buttonType',
+    buttons: 'buttons',
+    useRichFormatting: 'useRichFormatting',
+    variables: 'variables',
+    description: 'description',
+    isRecommended: 'isRecommended',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type GlobalWhatsAppTemplateScalarFieldEnum = (typeof GlobalWhatsAppTemplateScalarFieldEnum)[keyof typeof GlobalWhatsAppTemplateScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -42186,10 +51608,10 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyListRelationFilter
     databaseConfigChanges?: DatabaseConfigHistoryListRelationFilter
     temporaryPasswords?: TenantAdminTemporaryPasswordListRelationFilter
-    emailConfigs?: EmailProviderConfigListRelationFilter
     platformIntegrations?: PlatformIntegrationListRelationFilter
     createdByAdmin?: XOR<SuperAdminNullableRelationFilter, SuperAdminWhereInput> | null
     createdAdmins?: SuperAdminListRelationFilter
+    sessions?: SuperAdminSessionListRelationFilter
   }
 
   export type SuperAdminOrderByWithRelationInput = {
@@ -42211,10 +51633,10 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyOrderByRelationAggregateInput
     databaseConfigChanges?: DatabaseConfigHistoryOrderByRelationAggregateInput
     temporaryPasswords?: TenantAdminTemporaryPasswordOrderByRelationAggregateInput
-    emailConfigs?: EmailProviderConfigOrderByRelationAggregateInput
     platformIntegrations?: PlatformIntegrationOrderByRelationAggregateInput
     createdByAdmin?: SuperAdminOrderByWithRelationInput
     createdAdmins?: SuperAdminOrderByRelationAggregateInput
+    sessions?: SuperAdminSessionOrderByRelationAggregateInput
   }
 
   export type SuperAdminWhereUniqueInput = Prisma.AtLeast<{
@@ -42239,10 +51661,10 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyListRelationFilter
     databaseConfigChanges?: DatabaseConfigHistoryListRelationFilter
     temporaryPasswords?: TenantAdminTemporaryPasswordListRelationFilter
-    emailConfigs?: EmailProviderConfigListRelationFilter
     platformIntegrations?: PlatformIntegrationListRelationFilter
     createdByAdmin?: XOR<SuperAdminNullableRelationFilter, SuperAdminWhereInput> | null
     createdAdmins?: SuperAdminListRelationFilter
+    sessions?: SuperAdminSessionListRelationFilter
   }, "id" | "email">
 
   export type SuperAdminOrderByWithAggregationInput = {
@@ -42283,6 +51705,283 @@ export namespace Prisma {
     createdBy?: StringNullableWithAggregatesFilter<"SuperAdmin"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"SuperAdmin"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"SuperAdmin"> | Date | string
+  }
+
+  export type SuperAdminSessionWhereInput = {
+    AND?: SuperAdminSessionWhereInput | SuperAdminSessionWhereInput[]
+    OR?: SuperAdminSessionWhereInput[]
+    NOT?: SuperAdminSessionWhereInput | SuperAdminSessionWhereInput[]
+    id?: StringFilter<"SuperAdminSession"> | string
+    userId?: StringFilter<"SuperAdminSession"> | string
+    sessionToken?: StringFilter<"SuperAdminSession"> | string
+    refreshToken?: StringNullableFilter<"SuperAdminSession"> | string | null
+    ipAddress?: StringNullableFilter<"SuperAdminSession"> | string | null
+    userAgent?: StringNullableFilter<"SuperAdminSession"> | string | null
+    deviceFingerprint?: StringNullableFilter<"SuperAdminSession"> | string | null
+    isActive?: BoolFilter<"SuperAdminSession"> | boolean
+    isRevoked?: BoolFilter<"SuperAdminSession"> | boolean
+    revokedAt?: DateTimeNullableFilter<"SuperAdminSession"> | Date | string | null
+    revokedBy?: StringNullableFilter<"SuperAdminSession"> | string | null
+    revokedReason?: StringNullableFilter<"SuperAdminSession"> | string | null
+    createdAt?: DateTimeFilter<"SuperAdminSession"> | Date | string
+    lastActivityAt?: DateTimeFilter<"SuperAdminSession"> | Date | string
+    expiresAt?: DateTimeFilter<"SuperAdminSession"> | Date | string
+    user?: XOR<SuperAdminRelationFilter, SuperAdminWhereInput>
+    activities?: SuperAdminSessionActivityListRelationFilter
+  }
+
+  export type SuperAdminSessionOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    sessionToken?: SortOrder
+    refreshToken?: SortOrderInput | SortOrder
+    ipAddress?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    deviceFingerprint?: SortOrderInput | SortOrder
+    isActive?: SortOrder
+    isRevoked?: SortOrder
+    revokedAt?: SortOrderInput | SortOrder
+    revokedBy?: SortOrderInput | SortOrder
+    revokedReason?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    lastActivityAt?: SortOrder
+    expiresAt?: SortOrder
+    user?: SuperAdminOrderByWithRelationInput
+    activities?: SuperAdminSessionActivityOrderByRelationAggregateInput
+  }
+
+  export type SuperAdminSessionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    sessionToken?: string
+    refreshToken?: string
+    AND?: SuperAdminSessionWhereInput | SuperAdminSessionWhereInput[]
+    OR?: SuperAdminSessionWhereInput[]
+    NOT?: SuperAdminSessionWhereInput | SuperAdminSessionWhereInput[]
+    userId?: StringFilter<"SuperAdminSession"> | string
+    ipAddress?: StringNullableFilter<"SuperAdminSession"> | string | null
+    userAgent?: StringNullableFilter<"SuperAdminSession"> | string | null
+    deviceFingerprint?: StringNullableFilter<"SuperAdminSession"> | string | null
+    isActive?: BoolFilter<"SuperAdminSession"> | boolean
+    isRevoked?: BoolFilter<"SuperAdminSession"> | boolean
+    revokedAt?: DateTimeNullableFilter<"SuperAdminSession"> | Date | string | null
+    revokedBy?: StringNullableFilter<"SuperAdminSession"> | string | null
+    revokedReason?: StringNullableFilter<"SuperAdminSession"> | string | null
+    createdAt?: DateTimeFilter<"SuperAdminSession"> | Date | string
+    lastActivityAt?: DateTimeFilter<"SuperAdminSession"> | Date | string
+    expiresAt?: DateTimeFilter<"SuperAdminSession"> | Date | string
+    user?: XOR<SuperAdminRelationFilter, SuperAdminWhereInput>
+    activities?: SuperAdminSessionActivityListRelationFilter
+  }, "id" | "sessionToken" | "refreshToken">
+
+  export type SuperAdminSessionOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    sessionToken?: SortOrder
+    refreshToken?: SortOrderInput | SortOrder
+    ipAddress?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    deviceFingerprint?: SortOrderInput | SortOrder
+    isActive?: SortOrder
+    isRevoked?: SortOrder
+    revokedAt?: SortOrderInput | SortOrder
+    revokedBy?: SortOrderInput | SortOrder
+    revokedReason?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    lastActivityAt?: SortOrder
+    expiresAt?: SortOrder
+    _count?: SuperAdminSessionCountOrderByAggregateInput
+    _max?: SuperAdminSessionMaxOrderByAggregateInput
+    _min?: SuperAdminSessionMinOrderByAggregateInput
+  }
+
+  export type SuperAdminSessionScalarWhereWithAggregatesInput = {
+    AND?: SuperAdminSessionScalarWhereWithAggregatesInput | SuperAdminSessionScalarWhereWithAggregatesInput[]
+    OR?: SuperAdminSessionScalarWhereWithAggregatesInput[]
+    NOT?: SuperAdminSessionScalarWhereWithAggregatesInput | SuperAdminSessionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SuperAdminSession"> | string
+    userId?: StringWithAggregatesFilter<"SuperAdminSession"> | string
+    sessionToken?: StringWithAggregatesFilter<"SuperAdminSession"> | string
+    refreshToken?: StringNullableWithAggregatesFilter<"SuperAdminSession"> | string | null
+    ipAddress?: StringNullableWithAggregatesFilter<"SuperAdminSession"> | string | null
+    userAgent?: StringNullableWithAggregatesFilter<"SuperAdminSession"> | string | null
+    deviceFingerprint?: StringNullableWithAggregatesFilter<"SuperAdminSession"> | string | null
+    isActive?: BoolWithAggregatesFilter<"SuperAdminSession"> | boolean
+    isRevoked?: BoolWithAggregatesFilter<"SuperAdminSession"> | boolean
+    revokedAt?: DateTimeNullableWithAggregatesFilter<"SuperAdminSession"> | Date | string | null
+    revokedBy?: StringNullableWithAggregatesFilter<"SuperAdminSession"> | string | null
+    revokedReason?: StringNullableWithAggregatesFilter<"SuperAdminSession"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"SuperAdminSession"> | Date | string
+    lastActivityAt?: DateTimeWithAggregatesFilter<"SuperAdminSession"> | Date | string
+    expiresAt?: DateTimeWithAggregatesFilter<"SuperAdminSession"> | Date | string
+  }
+
+  export type SuperAdminSessionActivityWhereInput = {
+    AND?: SuperAdminSessionActivityWhereInput | SuperAdminSessionActivityWhereInput[]
+    OR?: SuperAdminSessionActivityWhereInput[]
+    NOT?: SuperAdminSessionActivityWhereInput | SuperAdminSessionActivityWhereInput[]
+    id?: StringFilter<"SuperAdminSessionActivity"> | string
+    sessionId?: StringFilter<"SuperAdminSessionActivity"> | string
+    action?: StringFilter<"SuperAdminSessionActivity"> | string
+    endpoint?: StringNullableFilter<"SuperAdminSessionActivity"> | string | null
+    method?: StringNullableFilter<"SuperAdminSessionActivity"> | string | null
+    ipAddress?: StringNullableFilter<"SuperAdminSessionActivity"> | string | null
+    userAgent?: StringNullableFilter<"SuperAdminSessionActivity"> | string | null
+    statusCode?: IntNullableFilter<"SuperAdminSessionActivity"> | number | null
+    timestamp?: DateTimeFilter<"SuperAdminSessionActivity"> | Date | string
+    session?: XOR<SuperAdminSessionRelationFilter, SuperAdminSessionWhereInput>
+  }
+
+  export type SuperAdminSessionActivityOrderByWithRelationInput = {
+    id?: SortOrder
+    sessionId?: SortOrder
+    action?: SortOrder
+    endpoint?: SortOrderInput | SortOrder
+    method?: SortOrderInput | SortOrder
+    ipAddress?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    statusCode?: SortOrderInput | SortOrder
+    timestamp?: SortOrder
+    session?: SuperAdminSessionOrderByWithRelationInput
+  }
+
+  export type SuperAdminSessionActivityWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: SuperAdminSessionActivityWhereInput | SuperAdminSessionActivityWhereInput[]
+    OR?: SuperAdminSessionActivityWhereInput[]
+    NOT?: SuperAdminSessionActivityWhereInput | SuperAdminSessionActivityWhereInput[]
+    sessionId?: StringFilter<"SuperAdminSessionActivity"> | string
+    action?: StringFilter<"SuperAdminSessionActivity"> | string
+    endpoint?: StringNullableFilter<"SuperAdminSessionActivity"> | string | null
+    method?: StringNullableFilter<"SuperAdminSessionActivity"> | string | null
+    ipAddress?: StringNullableFilter<"SuperAdminSessionActivity"> | string | null
+    userAgent?: StringNullableFilter<"SuperAdminSessionActivity"> | string | null
+    statusCode?: IntNullableFilter<"SuperAdminSessionActivity"> | number | null
+    timestamp?: DateTimeFilter<"SuperAdminSessionActivity"> | Date | string
+    session?: XOR<SuperAdminSessionRelationFilter, SuperAdminSessionWhereInput>
+  }, "id">
+
+  export type SuperAdminSessionActivityOrderByWithAggregationInput = {
+    id?: SortOrder
+    sessionId?: SortOrder
+    action?: SortOrder
+    endpoint?: SortOrderInput | SortOrder
+    method?: SortOrderInput | SortOrder
+    ipAddress?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    statusCode?: SortOrderInput | SortOrder
+    timestamp?: SortOrder
+    _count?: SuperAdminSessionActivityCountOrderByAggregateInput
+    _avg?: SuperAdminSessionActivityAvgOrderByAggregateInput
+    _max?: SuperAdminSessionActivityMaxOrderByAggregateInput
+    _min?: SuperAdminSessionActivityMinOrderByAggregateInput
+    _sum?: SuperAdminSessionActivitySumOrderByAggregateInput
+  }
+
+  export type SuperAdminSessionActivityScalarWhereWithAggregatesInput = {
+    AND?: SuperAdminSessionActivityScalarWhereWithAggregatesInput | SuperAdminSessionActivityScalarWhereWithAggregatesInput[]
+    OR?: SuperAdminSessionActivityScalarWhereWithAggregatesInput[]
+    NOT?: SuperAdminSessionActivityScalarWhereWithAggregatesInput | SuperAdminSessionActivityScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SuperAdminSessionActivity"> | string
+    sessionId?: StringWithAggregatesFilter<"SuperAdminSessionActivity"> | string
+    action?: StringWithAggregatesFilter<"SuperAdminSessionActivity"> | string
+    endpoint?: StringNullableWithAggregatesFilter<"SuperAdminSessionActivity"> | string | null
+    method?: StringNullableWithAggregatesFilter<"SuperAdminSessionActivity"> | string | null
+    ipAddress?: StringNullableWithAggregatesFilter<"SuperAdminSessionActivity"> | string | null
+    userAgent?: StringNullableWithAggregatesFilter<"SuperAdminSessionActivity"> | string | null
+    statusCode?: IntNullableWithAggregatesFilter<"SuperAdminSessionActivity"> | number | null
+    timestamp?: DateTimeWithAggregatesFilter<"SuperAdminSessionActivity"> | Date | string
+  }
+
+  export type SecurityEventWhereInput = {
+    AND?: SecurityEventWhereInput | SecurityEventWhereInput[]
+    OR?: SecurityEventWhereInput[]
+    NOT?: SecurityEventWhereInput | SecurityEventWhereInput[]
+    id?: StringFilter<"SecurityEvent"> | string
+    userId?: StringNullableFilter<"SecurityEvent"> | string | null
+    portal?: StringFilter<"SecurityEvent"> | string
+    eventType?: StringFilter<"SecurityEvent"> | string
+    severity?: StringFilter<"SecurityEvent"> | string
+    description?: StringFilter<"SecurityEvent"> | string
+    metadata?: JsonNullableFilter<"SecurityEvent">
+    ipAddress?: StringNullableFilter<"SecurityEvent"> | string | null
+    userAgent?: StringNullableFilter<"SecurityEvent"> | string | null
+    resolved?: BoolFilter<"SecurityEvent"> | boolean
+    resolvedAt?: DateTimeNullableFilter<"SecurityEvent"> | Date | string | null
+    resolvedBy?: StringNullableFilter<"SecurityEvent"> | string | null
+    timestamp?: DateTimeFilter<"SecurityEvent"> | Date | string
+  }
+
+  export type SecurityEventOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrderInput | SortOrder
+    portal?: SortOrder
+    eventType?: SortOrder
+    severity?: SortOrder
+    description?: SortOrder
+    metadata?: SortOrderInput | SortOrder
+    ipAddress?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    resolved?: SortOrder
+    resolvedAt?: SortOrderInput | SortOrder
+    resolvedBy?: SortOrderInput | SortOrder
+    timestamp?: SortOrder
+  }
+
+  export type SecurityEventWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: SecurityEventWhereInput | SecurityEventWhereInput[]
+    OR?: SecurityEventWhereInput[]
+    NOT?: SecurityEventWhereInput | SecurityEventWhereInput[]
+    userId?: StringNullableFilter<"SecurityEvent"> | string | null
+    portal?: StringFilter<"SecurityEvent"> | string
+    eventType?: StringFilter<"SecurityEvent"> | string
+    severity?: StringFilter<"SecurityEvent"> | string
+    description?: StringFilter<"SecurityEvent"> | string
+    metadata?: JsonNullableFilter<"SecurityEvent">
+    ipAddress?: StringNullableFilter<"SecurityEvent"> | string | null
+    userAgent?: StringNullableFilter<"SecurityEvent"> | string | null
+    resolved?: BoolFilter<"SecurityEvent"> | boolean
+    resolvedAt?: DateTimeNullableFilter<"SecurityEvent"> | Date | string | null
+    resolvedBy?: StringNullableFilter<"SecurityEvent"> | string | null
+    timestamp?: DateTimeFilter<"SecurityEvent"> | Date | string
+  }, "id">
+
+  export type SecurityEventOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrderInput | SortOrder
+    portal?: SortOrder
+    eventType?: SortOrder
+    severity?: SortOrder
+    description?: SortOrder
+    metadata?: SortOrderInput | SortOrder
+    ipAddress?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    resolved?: SortOrder
+    resolvedAt?: SortOrderInput | SortOrder
+    resolvedBy?: SortOrderInput | SortOrder
+    timestamp?: SortOrder
+    _count?: SecurityEventCountOrderByAggregateInput
+    _max?: SecurityEventMaxOrderByAggregateInput
+    _min?: SecurityEventMinOrderByAggregateInput
+  }
+
+  export type SecurityEventScalarWhereWithAggregatesInput = {
+    AND?: SecurityEventScalarWhereWithAggregatesInput | SecurityEventScalarWhereWithAggregatesInput[]
+    OR?: SecurityEventScalarWhereWithAggregatesInput[]
+    NOT?: SecurityEventScalarWhereWithAggregatesInput | SecurityEventScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SecurityEvent"> | string
+    userId?: StringNullableWithAggregatesFilter<"SecurityEvent"> | string | null
+    portal?: StringWithAggregatesFilter<"SecurityEvent"> | string
+    eventType?: StringWithAggregatesFilter<"SecurityEvent"> | string
+    severity?: StringWithAggregatesFilter<"SecurityEvent"> | string
+    description?: StringWithAggregatesFilter<"SecurityEvent"> | string
+    metadata?: JsonNullableWithAggregatesFilter<"SecurityEvent">
+    ipAddress?: StringNullableWithAggregatesFilter<"SecurityEvent"> | string | null
+    userAgent?: StringNullableWithAggregatesFilter<"SecurityEvent"> | string | null
+    resolved?: BoolWithAggregatesFilter<"SecurityEvent"> | boolean
+    resolvedAt?: DateTimeNullableWithAggregatesFilter<"SecurityEvent"> | Date | string | null
+    resolvedBy?: StringNullableWithAggregatesFilter<"SecurityEvent"> | string | null
+    timestamp?: DateTimeWithAggregatesFilter<"SecurityEvent"> | Date | string
   }
 
   export type TenantWhereInput = {
@@ -44304,101 +54003,6 @@ export namespace Prisma {
     createdBy?: StringWithAggregatesFilter<"TenantAdminTemporaryPassword"> | string
   }
 
-  export type EmailProviderConfigWhereInput = {
-    AND?: EmailProviderConfigWhereInput | EmailProviderConfigWhereInput[]
-    OR?: EmailProviderConfigWhereInput[]
-    NOT?: EmailProviderConfigWhereInput | EmailProviderConfigWhereInput[]
-    id?: StringFilter<"EmailProviderConfig"> | string
-    provider?: StringFilter<"EmailProviderConfig"> | string
-    apiKeyEncrypted?: StringFilter<"EmailProviderConfig"> | string
-    fromEmail?: StringFilter<"EmailProviderConfig"> | string
-    fromName?: StringFilter<"EmailProviderConfig"> | string
-    replyToEmail?: StringNullableFilter<"EmailProviderConfig"> | string | null
-    emailSendingEnabled?: BoolFilter<"EmailProviderConfig"> | boolean
-    isActive?: BoolFilter<"EmailProviderConfig"> | boolean
-    createdAt?: DateTimeFilter<"EmailProviderConfig"> | Date | string
-    updatedAt?: DateTimeFilter<"EmailProviderConfig"> | Date | string
-    createdBy?: StringFilter<"EmailProviderConfig"> | string
-    lastTestedAt?: DateTimeNullableFilter<"EmailProviderConfig"> | Date | string | null
-    lastTestResult?: JsonNullableFilter<"EmailProviderConfig">
-    creator?: XOR<SuperAdminRelationFilter, SuperAdminWhereInput>
-  }
-
-  export type EmailProviderConfigOrderByWithRelationInput = {
-    id?: SortOrder
-    provider?: SortOrder
-    apiKeyEncrypted?: SortOrder
-    fromEmail?: SortOrder
-    fromName?: SortOrder
-    replyToEmail?: SortOrderInput | SortOrder
-    emailSendingEnabled?: SortOrder
-    isActive?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-    createdBy?: SortOrder
-    lastTestedAt?: SortOrderInput | SortOrder
-    lastTestResult?: SortOrderInput | SortOrder
-    creator?: SuperAdminOrderByWithRelationInput
-  }
-
-  export type EmailProviderConfigWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
-    AND?: EmailProviderConfigWhereInput | EmailProviderConfigWhereInput[]
-    OR?: EmailProviderConfigWhereInput[]
-    NOT?: EmailProviderConfigWhereInput | EmailProviderConfigWhereInput[]
-    provider?: StringFilter<"EmailProviderConfig"> | string
-    apiKeyEncrypted?: StringFilter<"EmailProviderConfig"> | string
-    fromEmail?: StringFilter<"EmailProviderConfig"> | string
-    fromName?: StringFilter<"EmailProviderConfig"> | string
-    replyToEmail?: StringNullableFilter<"EmailProviderConfig"> | string | null
-    emailSendingEnabled?: BoolFilter<"EmailProviderConfig"> | boolean
-    isActive?: BoolFilter<"EmailProviderConfig"> | boolean
-    createdAt?: DateTimeFilter<"EmailProviderConfig"> | Date | string
-    updatedAt?: DateTimeFilter<"EmailProviderConfig"> | Date | string
-    createdBy?: StringFilter<"EmailProviderConfig"> | string
-    lastTestedAt?: DateTimeNullableFilter<"EmailProviderConfig"> | Date | string | null
-    lastTestResult?: JsonNullableFilter<"EmailProviderConfig">
-    creator?: XOR<SuperAdminRelationFilter, SuperAdminWhereInput>
-  }, "id">
-
-  export type EmailProviderConfigOrderByWithAggregationInput = {
-    id?: SortOrder
-    provider?: SortOrder
-    apiKeyEncrypted?: SortOrder
-    fromEmail?: SortOrder
-    fromName?: SortOrder
-    replyToEmail?: SortOrderInput | SortOrder
-    emailSendingEnabled?: SortOrder
-    isActive?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-    createdBy?: SortOrder
-    lastTestedAt?: SortOrderInput | SortOrder
-    lastTestResult?: SortOrderInput | SortOrder
-    _count?: EmailProviderConfigCountOrderByAggregateInput
-    _max?: EmailProviderConfigMaxOrderByAggregateInput
-    _min?: EmailProviderConfigMinOrderByAggregateInput
-  }
-
-  export type EmailProviderConfigScalarWhereWithAggregatesInput = {
-    AND?: EmailProviderConfigScalarWhereWithAggregatesInput | EmailProviderConfigScalarWhereWithAggregatesInput[]
-    OR?: EmailProviderConfigScalarWhereWithAggregatesInput[]
-    NOT?: EmailProviderConfigScalarWhereWithAggregatesInput | EmailProviderConfigScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"EmailProviderConfig"> | string
-    provider?: StringWithAggregatesFilter<"EmailProviderConfig"> | string
-    apiKeyEncrypted?: StringWithAggregatesFilter<"EmailProviderConfig"> | string
-    fromEmail?: StringWithAggregatesFilter<"EmailProviderConfig"> | string
-    fromName?: StringWithAggregatesFilter<"EmailProviderConfig"> | string
-    replyToEmail?: StringNullableWithAggregatesFilter<"EmailProviderConfig"> | string | null
-    emailSendingEnabled?: BoolWithAggregatesFilter<"EmailProviderConfig"> | boolean
-    isActive?: BoolWithAggregatesFilter<"EmailProviderConfig"> | boolean
-    createdAt?: DateTimeWithAggregatesFilter<"EmailProviderConfig"> | Date | string
-    updatedAt?: DateTimeWithAggregatesFilter<"EmailProviderConfig"> | Date | string
-    createdBy?: StringWithAggregatesFilter<"EmailProviderConfig"> | string
-    lastTestedAt?: DateTimeNullableWithAggregatesFilter<"EmailProviderConfig"> | Date | string | null
-    lastTestResult?: JsonNullableWithAggregatesFilter<"EmailProviderConfig">
-  }
-
   export type PlatformIntegrationWhereInput = {
     AND?: PlatformIntegrationWhereInput | PlatformIntegrationWhereInput[]
     OR?: PlatformIntegrationWhereInput[]
@@ -45000,6 +54604,676 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"PlatformBankingDetail"> | Date | string
   }
 
+  export type PlatformCampaignWhereInput = {
+    AND?: PlatformCampaignWhereInput | PlatformCampaignWhereInput[]
+    OR?: PlatformCampaignWhereInput[]
+    NOT?: PlatformCampaignWhereInput | PlatformCampaignWhereInput[]
+    id?: StringFilter<"PlatformCampaign"> | string
+    name?: StringFilter<"PlatformCampaign"> | string
+    description?: StringNullableFilter<"PlatformCampaign"> | string | null
+    type?: StringFilter<"PlatformCampaign"> | string
+    status?: StringFilter<"PlatformCampaign"> | string
+    targetAudience?: JsonFilter<"PlatformCampaign">
+    channels?: StringNullableListFilter<"PlatformCampaign">
+    startDate?: DateTimeFilter<"PlatformCampaign"> | Date | string
+    endDate?: DateTimeNullableFilter<"PlatformCampaign"> | Date | string | null
+    emailSubject?: StringNullableFilter<"PlatformCampaign"> | string | null
+    emailContent?: StringNullableFilter<"PlatformCampaign"> | string | null
+    inAppMessage?: StringNullableFilter<"PlatformCampaign"> | string | null
+    ctaText?: StringNullableFilter<"PlatformCampaign"> | string | null
+    ctaUrl?: StringNullableFilter<"PlatformCampaign"> | string | null
+    sentCount?: IntFilter<"PlatformCampaign"> | number
+    openedCount?: IntFilter<"PlatformCampaign"> | number
+    clickedCount?: IntFilter<"PlatformCampaign"> | number
+    convertedCount?: IntFilter<"PlatformCampaign"> | number
+    createdBy?: StringFilter<"PlatformCampaign"> | string
+    createdAt?: DateTimeFilter<"PlatformCampaign"> | Date | string
+    updatedAt?: DateTimeFilter<"PlatformCampaign"> | Date | string
+    messages?: PlatformCampaignMessageListRelationFilter
+  }
+
+  export type PlatformCampaignOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrderInput | SortOrder
+    type?: SortOrder
+    status?: SortOrder
+    targetAudience?: SortOrder
+    channels?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrderInput | SortOrder
+    emailSubject?: SortOrderInput | SortOrder
+    emailContent?: SortOrderInput | SortOrder
+    inAppMessage?: SortOrderInput | SortOrder
+    ctaText?: SortOrderInput | SortOrder
+    ctaUrl?: SortOrderInput | SortOrder
+    sentCount?: SortOrder
+    openedCount?: SortOrder
+    clickedCount?: SortOrder
+    convertedCount?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    messages?: PlatformCampaignMessageOrderByRelationAggregateInput
+  }
+
+  export type PlatformCampaignWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PlatformCampaignWhereInput | PlatformCampaignWhereInput[]
+    OR?: PlatformCampaignWhereInput[]
+    NOT?: PlatformCampaignWhereInput | PlatformCampaignWhereInput[]
+    name?: StringFilter<"PlatformCampaign"> | string
+    description?: StringNullableFilter<"PlatformCampaign"> | string | null
+    type?: StringFilter<"PlatformCampaign"> | string
+    status?: StringFilter<"PlatformCampaign"> | string
+    targetAudience?: JsonFilter<"PlatformCampaign">
+    channels?: StringNullableListFilter<"PlatformCampaign">
+    startDate?: DateTimeFilter<"PlatformCampaign"> | Date | string
+    endDate?: DateTimeNullableFilter<"PlatformCampaign"> | Date | string | null
+    emailSubject?: StringNullableFilter<"PlatformCampaign"> | string | null
+    emailContent?: StringNullableFilter<"PlatformCampaign"> | string | null
+    inAppMessage?: StringNullableFilter<"PlatformCampaign"> | string | null
+    ctaText?: StringNullableFilter<"PlatformCampaign"> | string | null
+    ctaUrl?: StringNullableFilter<"PlatformCampaign"> | string | null
+    sentCount?: IntFilter<"PlatformCampaign"> | number
+    openedCount?: IntFilter<"PlatformCampaign"> | number
+    clickedCount?: IntFilter<"PlatformCampaign"> | number
+    convertedCount?: IntFilter<"PlatformCampaign"> | number
+    createdBy?: StringFilter<"PlatformCampaign"> | string
+    createdAt?: DateTimeFilter<"PlatformCampaign"> | Date | string
+    updatedAt?: DateTimeFilter<"PlatformCampaign"> | Date | string
+    messages?: PlatformCampaignMessageListRelationFilter
+  }, "id">
+
+  export type PlatformCampaignOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrderInput | SortOrder
+    type?: SortOrder
+    status?: SortOrder
+    targetAudience?: SortOrder
+    channels?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrderInput | SortOrder
+    emailSubject?: SortOrderInput | SortOrder
+    emailContent?: SortOrderInput | SortOrder
+    inAppMessage?: SortOrderInput | SortOrder
+    ctaText?: SortOrderInput | SortOrder
+    ctaUrl?: SortOrderInput | SortOrder
+    sentCount?: SortOrder
+    openedCount?: SortOrder
+    clickedCount?: SortOrder
+    convertedCount?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: PlatformCampaignCountOrderByAggregateInput
+    _avg?: PlatformCampaignAvgOrderByAggregateInput
+    _max?: PlatformCampaignMaxOrderByAggregateInput
+    _min?: PlatformCampaignMinOrderByAggregateInput
+    _sum?: PlatformCampaignSumOrderByAggregateInput
+  }
+
+  export type PlatformCampaignScalarWhereWithAggregatesInput = {
+    AND?: PlatformCampaignScalarWhereWithAggregatesInput | PlatformCampaignScalarWhereWithAggregatesInput[]
+    OR?: PlatformCampaignScalarWhereWithAggregatesInput[]
+    NOT?: PlatformCampaignScalarWhereWithAggregatesInput | PlatformCampaignScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PlatformCampaign"> | string
+    name?: StringWithAggregatesFilter<"PlatformCampaign"> | string
+    description?: StringNullableWithAggregatesFilter<"PlatformCampaign"> | string | null
+    type?: StringWithAggregatesFilter<"PlatformCampaign"> | string
+    status?: StringWithAggregatesFilter<"PlatformCampaign"> | string
+    targetAudience?: JsonWithAggregatesFilter<"PlatformCampaign">
+    channels?: StringNullableListFilter<"PlatformCampaign">
+    startDate?: DateTimeWithAggregatesFilter<"PlatformCampaign"> | Date | string
+    endDate?: DateTimeNullableWithAggregatesFilter<"PlatformCampaign"> | Date | string | null
+    emailSubject?: StringNullableWithAggregatesFilter<"PlatformCampaign"> | string | null
+    emailContent?: StringNullableWithAggregatesFilter<"PlatformCampaign"> | string | null
+    inAppMessage?: StringNullableWithAggregatesFilter<"PlatformCampaign"> | string | null
+    ctaText?: StringNullableWithAggregatesFilter<"PlatformCampaign"> | string | null
+    ctaUrl?: StringNullableWithAggregatesFilter<"PlatformCampaign"> | string | null
+    sentCount?: IntWithAggregatesFilter<"PlatformCampaign"> | number
+    openedCount?: IntWithAggregatesFilter<"PlatformCampaign"> | number
+    clickedCount?: IntWithAggregatesFilter<"PlatformCampaign"> | number
+    convertedCount?: IntWithAggregatesFilter<"PlatformCampaign"> | number
+    createdBy?: StringWithAggregatesFilter<"PlatformCampaign"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"PlatformCampaign"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"PlatformCampaign"> | Date | string
+  }
+
+  export type PlatformCampaignMessageWhereInput = {
+    AND?: PlatformCampaignMessageWhereInput | PlatformCampaignMessageWhereInput[]
+    OR?: PlatformCampaignMessageWhereInput[]
+    NOT?: PlatformCampaignMessageWhereInput | PlatformCampaignMessageWhereInput[]
+    id?: StringFilter<"PlatformCampaignMessage"> | string
+    campaignId?: StringFilter<"PlatformCampaignMessage"> | string
+    tenantId?: StringFilter<"PlatformCampaignMessage"> | string
+    recipientEmail?: StringFilter<"PlatformCampaignMessage"> | string
+    recipientName?: StringFilter<"PlatformCampaignMessage"> | string
+    channel?: StringFilter<"PlatformCampaignMessage"> | string
+    subject?: StringNullableFilter<"PlatformCampaignMessage"> | string | null
+    content?: StringFilter<"PlatformCampaignMessage"> | string
+    status?: StringFilter<"PlatformCampaignMessage"> | string
+    sentAt?: DateTimeNullableFilter<"PlatformCampaignMessage"> | Date | string | null
+    deliveredAt?: DateTimeNullableFilter<"PlatformCampaignMessage"> | Date | string | null
+    openedAt?: DateTimeNullableFilter<"PlatformCampaignMessage"> | Date | string | null
+    clickedAt?: DateTimeNullableFilter<"PlatformCampaignMessage"> | Date | string | null
+    failedAt?: DateTimeNullableFilter<"PlatformCampaignMessage"> | Date | string | null
+    errorMessage?: StringNullableFilter<"PlatformCampaignMessage"> | string | null
+    createdAt?: DateTimeFilter<"PlatformCampaignMessage"> | Date | string
+    campaign?: XOR<PlatformCampaignRelationFilter, PlatformCampaignWhereInput>
+  }
+
+  export type PlatformCampaignMessageOrderByWithRelationInput = {
+    id?: SortOrder
+    campaignId?: SortOrder
+    tenantId?: SortOrder
+    recipientEmail?: SortOrder
+    recipientName?: SortOrder
+    channel?: SortOrder
+    subject?: SortOrderInput | SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    sentAt?: SortOrderInput | SortOrder
+    deliveredAt?: SortOrderInput | SortOrder
+    openedAt?: SortOrderInput | SortOrder
+    clickedAt?: SortOrderInput | SortOrder
+    failedAt?: SortOrderInput | SortOrder
+    errorMessage?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    campaign?: PlatformCampaignOrderByWithRelationInput
+  }
+
+  export type PlatformCampaignMessageWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PlatformCampaignMessageWhereInput | PlatformCampaignMessageWhereInput[]
+    OR?: PlatformCampaignMessageWhereInput[]
+    NOT?: PlatformCampaignMessageWhereInput | PlatformCampaignMessageWhereInput[]
+    campaignId?: StringFilter<"PlatformCampaignMessage"> | string
+    tenantId?: StringFilter<"PlatformCampaignMessage"> | string
+    recipientEmail?: StringFilter<"PlatformCampaignMessage"> | string
+    recipientName?: StringFilter<"PlatformCampaignMessage"> | string
+    channel?: StringFilter<"PlatformCampaignMessage"> | string
+    subject?: StringNullableFilter<"PlatformCampaignMessage"> | string | null
+    content?: StringFilter<"PlatformCampaignMessage"> | string
+    status?: StringFilter<"PlatformCampaignMessage"> | string
+    sentAt?: DateTimeNullableFilter<"PlatformCampaignMessage"> | Date | string | null
+    deliveredAt?: DateTimeNullableFilter<"PlatformCampaignMessage"> | Date | string | null
+    openedAt?: DateTimeNullableFilter<"PlatformCampaignMessage"> | Date | string | null
+    clickedAt?: DateTimeNullableFilter<"PlatformCampaignMessage"> | Date | string | null
+    failedAt?: DateTimeNullableFilter<"PlatformCampaignMessage"> | Date | string | null
+    errorMessage?: StringNullableFilter<"PlatformCampaignMessage"> | string | null
+    createdAt?: DateTimeFilter<"PlatformCampaignMessage"> | Date | string
+    campaign?: XOR<PlatformCampaignRelationFilter, PlatformCampaignWhereInput>
+  }, "id">
+
+  export type PlatformCampaignMessageOrderByWithAggregationInput = {
+    id?: SortOrder
+    campaignId?: SortOrder
+    tenantId?: SortOrder
+    recipientEmail?: SortOrder
+    recipientName?: SortOrder
+    channel?: SortOrder
+    subject?: SortOrderInput | SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    sentAt?: SortOrderInput | SortOrder
+    deliveredAt?: SortOrderInput | SortOrder
+    openedAt?: SortOrderInput | SortOrder
+    clickedAt?: SortOrderInput | SortOrder
+    failedAt?: SortOrderInput | SortOrder
+    errorMessage?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: PlatformCampaignMessageCountOrderByAggregateInput
+    _max?: PlatformCampaignMessageMaxOrderByAggregateInput
+    _min?: PlatformCampaignMessageMinOrderByAggregateInput
+  }
+
+  export type PlatformCampaignMessageScalarWhereWithAggregatesInput = {
+    AND?: PlatformCampaignMessageScalarWhereWithAggregatesInput | PlatformCampaignMessageScalarWhereWithAggregatesInput[]
+    OR?: PlatformCampaignMessageScalarWhereWithAggregatesInput[]
+    NOT?: PlatformCampaignMessageScalarWhereWithAggregatesInput | PlatformCampaignMessageScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PlatformCampaignMessage"> | string
+    campaignId?: StringWithAggregatesFilter<"PlatformCampaignMessage"> | string
+    tenantId?: StringWithAggregatesFilter<"PlatformCampaignMessage"> | string
+    recipientEmail?: StringWithAggregatesFilter<"PlatformCampaignMessage"> | string
+    recipientName?: StringWithAggregatesFilter<"PlatformCampaignMessage"> | string
+    channel?: StringWithAggregatesFilter<"PlatformCampaignMessage"> | string
+    subject?: StringNullableWithAggregatesFilter<"PlatformCampaignMessage"> | string | null
+    content?: StringWithAggregatesFilter<"PlatformCampaignMessage"> | string
+    status?: StringWithAggregatesFilter<"PlatformCampaignMessage"> | string
+    sentAt?: DateTimeNullableWithAggregatesFilter<"PlatformCampaignMessage"> | Date | string | null
+    deliveredAt?: DateTimeNullableWithAggregatesFilter<"PlatformCampaignMessage"> | Date | string | null
+    openedAt?: DateTimeNullableWithAggregatesFilter<"PlatformCampaignMessage"> | Date | string | null
+    clickedAt?: DateTimeNullableWithAggregatesFilter<"PlatformCampaignMessage"> | Date | string | null
+    failedAt?: DateTimeNullableWithAggregatesFilter<"PlatformCampaignMessage"> | Date | string | null
+    errorMessage?: StringNullableWithAggregatesFilter<"PlatformCampaignMessage"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"PlatformCampaignMessage"> | Date | string
+  }
+
+  export type PlatformLeadWhereInput = {
+    AND?: PlatformLeadWhereInput | PlatformLeadWhereInput[]
+    OR?: PlatformLeadWhereInput[]
+    NOT?: PlatformLeadWhereInput | PlatformLeadWhereInput[]
+    id?: StringFilter<"PlatformLead"> | string
+    organizationName?: StringFilter<"PlatformLead"> | string
+    contactName?: StringFilter<"PlatformLead"> | string
+    email?: StringFilter<"PlatformLead"> | string
+    phone?: StringFilter<"PlatformLead"> | string
+    type?: StringFilter<"PlatformLead"> | string
+    city?: StringNullableFilter<"PlatformLead"> | string | null
+    state?: StringNullableFilter<"PlatformLead"> | string | null
+    country?: StringFilter<"PlatformLead"> | string
+    source?: StringFilter<"PlatformLead"> | string
+    sourceDetails?: JsonNullableFilter<"PlatformLead">
+    status?: StringFilter<"PlatformLead"> | string
+    score?: IntFilter<"PlatformLead"> | number
+    interestedPlan?: StringNullableFilter<"PlatformLead"> | string | null
+    estimatedBudget?: StringNullableFilter<"PlatformLead"> | string | null
+    timeline?: StringNullableFilter<"PlatformLead"> | string | null
+    assignedTo?: StringNullableFilter<"PlatformLead"> | string | null
+    assignedAt?: DateTimeNullableFilter<"PlatformLead"> | Date | string | null
+    convertedToTenant?: BoolFilter<"PlatformLead"> | boolean
+    tenantId?: StringNullableFilter<"PlatformLead"> | string | null
+    convertedAt?: DateTimeNullableFilter<"PlatformLead"> | Date | string | null
+    lastContactedAt?: DateTimeNullableFilter<"PlatformLead"> | Date | string | null
+    nextFollowUpAt?: DateTimeNullableFilter<"PlatformLead"> | Date | string | null
+    notes?: StringNullableFilter<"PlatformLead"> | string | null
+    importBatchId?: StringNullableFilter<"PlatformLead"> | string | null
+    importedAt?: DateTimeNullableFilter<"PlatformLead"> | Date | string | null
+    importedBy?: StringNullableFilter<"PlatformLead"> | string | null
+    createdAt?: DateTimeFilter<"PlatformLead"> | Date | string
+    updatedAt?: DateTimeFilter<"PlatformLead"> | Date | string
+    activities?: PlatformLeadActivityListRelationFilter
+  }
+
+  export type PlatformLeadOrderByWithRelationInput = {
+    id?: SortOrder
+    organizationName?: SortOrder
+    contactName?: SortOrder
+    email?: SortOrder
+    phone?: SortOrder
+    type?: SortOrder
+    city?: SortOrderInput | SortOrder
+    state?: SortOrderInput | SortOrder
+    country?: SortOrder
+    source?: SortOrder
+    sourceDetails?: SortOrderInput | SortOrder
+    status?: SortOrder
+    score?: SortOrder
+    interestedPlan?: SortOrderInput | SortOrder
+    estimatedBudget?: SortOrderInput | SortOrder
+    timeline?: SortOrderInput | SortOrder
+    assignedTo?: SortOrderInput | SortOrder
+    assignedAt?: SortOrderInput | SortOrder
+    convertedToTenant?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
+    convertedAt?: SortOrderInput | SortOrder
+    lastContactedAt?: SortOrderInput | SortOrder
+    nextFollowUpAt?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    importBatchId?: SortOrderInput | SortOrder
+    importedAt?: SortOrderInput | SortOrder
+    importedBy?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    activities?: PlatformLeadActivityOrderByRelationAggregateInput
+  }
+
+  export type PlatformLeadWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenantId?: string
+    AND?: PlatformLeadWhereInput | PlatformLeadWhereInput[]
+    OR?: PlatformLeadWhereInput[]
+    NOT?: PlatformLeadWhereInput | PlatformLeadWhereInput[]
+    organizationName?: StringFilter<"PlatformLead"> | string
+    contactName?: StringFilter<"PlatformLead"> | string
+    email?: StringFilter<"PlatformLead"> | string
+    phone?: StringFilter<"PlatformLead"> | string
+    type?: StringFilter<"PlatformLead"> | string
+    city?: StringNullableFilter<"PlatformLead"> | string | null
+    state?: StringNullableFilter<"PlatformLead"> | string | null
+    country?: StringFilter<"PlatformLead"> | string
+    source?: StringFilter<"PlatformLead"> | string
+    sourceDetails?: JsonNullableFilter<"PlatformLead">
+    status?: StringFilter<"PlatformLead"> | string
+    score?: IntFilter<"PlatformLead"> | number
+    interestedPlan?: StringNullableFilter<"PlatformLead"> | string | null
+    estimatedBudget?: StringNullableFilter<"PlatformLead"> | string | null
+    timeline?: StringNullableFilter<"PlatformLead"> | string | null
+    assignedTo?: StringNullableFilter<"PlatformLead"> | string | null
+    assignedAt?: DateTimeNullableFilter<"PlatformLead"> | Date | string | null
+    convertedToTenant?: BoolFilter<"PlatformLead"> | boolean
+    convertedAt?: DateTimeNullableFilter<"PlatformLead"> | Date | string | null
+    lastContactedAt?: DateTimeNullableFilter<"PlatformLead"> | Date | string | null
+    nextFollowUpAt?: DateTimeNullableFilter<"PlatformLead"> | Date | string | null
+    notes?: StringNullableFilter<"PlatformLead"> | string | null
+    importBatchId?: StringNullableFilter<"PlatformLead"> | string | null
+    importedAt?: DateTimeNullableFilter<"PlatformLead"> | Date | string | null
+    importedBy?: StringNullableFilter<"PlatformLead"> | string | null
+    createdAt?: DateTimeFilter<"PlatformLead"> | Date | string
+    updatedAt?: DateTimeFilter<"PlatformLead"> | Date | string
+    activities?: PlatformLeadActivityListRelationFilter
+  }, "id" | "tenantId">
+
+  export type PlatformLeadOrderByWithAggregationInput = {
+    id?: SortOrder
+    organizationName?: SortOrder
+    contactName?: SortOrder
+    email?: SortOrder
+    phone?: SortOrder
+    type?: SortOrder
+    city?: SortOrderInput | SortOrder
+    state?: SortOrderInput | SortOrder
+    country?: SortOrder
+    source?: SortOrder
+    sourceDetails?: SortOrderInput | SortOrder
+    status?: SortOrder
+    score?: SortOrder
+    interestedPlan?: SortOrderInput | SortOrder
+    estimatedBudget?: SortOrderInput | SortOrder
+    timeline?: SortOrderInput | SortOrder
+    assignedTo?: SortOrderInput | SortOrder
+    assignedAt?: SortOrderInput | SortOrder
+    convertedToTenant?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
+    convertedAt?: SortOrderInput | SortOrder
+    lastContactedAt?: SortOrderInput | SortOrder
+    nextFollowUpAt?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    importBatchId?: SortOrderInput | SortOrder
+    importedAt?: SortOrderInput | SortOrder
+    importedBy?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: PlatformLeadCountOrderByAggregateInput
+    _avg?: PlatformLeadAvgOrderByAggregateInput
+    _max?: PlatformLeadMaxOrderByAggregateInput
+    _min?: PlatformLeadMinOrderByAggregateInput
+    _sum?: PlatformLeadSumOrderByAggregateInput
+  }
+
+  export type PlatformLeadScalarWhereWithAggregatesInput = {
+    AND?: PlatformLeadScalarWhereWithAggregatesInput | PlatformLeadScalarWhereWithAggregatesInput[]
+    OR?: PlatformLeadScalarWhereWithAggregatesInput[]
+    NOT?: PlatformLeadScalarWhereWithAggregatesInput | PlatformLeadScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PlatformLead"> | string
+    organizationName?: StringWithAggregatesFilter<"PlatformLead"> | string
+    contactName?: StringWithAggregatesFilter<"PlatformLead"> | string
+    email?: StringWithAggregatesFilter<"PlatformLead"> | string
+    phone?: StringWithAggregatesFilter<"PlatformLead"> | string
+    type?: StringWithAggregatesFilter<"PlatformLead"> | string
+    city?: StringNullableWithAggregatesFilter<"PlatformLead"> | string | null
+    state?: StringNullableWithAggregatesFilter<"PlatformLead"> | string | null
+    country?: StringWithAggregatesFilter<"PlatformLead"> | string
+    source?: StringWithAggregatesFilter<"PlatformLead"> | string
+    sourceDetails?: JsonNullableWithAggregatesFilter<"PlatformLead">
+    status?: StringWithAggregatesFilter<"PlatformLead"> | string
+    score?: IntWithAggregatesFilter<"PlatformLead"> | number
+    interestedPlan?: StringNullableWithAggregatesFilter<"PlatformLead"> | string | null
+    estimatedBudget?: StringNullableWithAggregatesFilter<"PlatformLead"> | string | null
+    timeline?: StringNullableWithAggregatesFilter<"PlatformLead"> | string | null
+    assignedTo?: StringNullableWithAggregatesFilter<"PlatformLead"> | string | null
+    assignedAt?: DateTimeNullableWithAggregatesFilter<"PlatformLead"> | Date | string | null
+    convertedToTenant?: BoolWithAggregatesFilter<"PlatformLead"> | boolean
+    tenantId?: StringNullableWithAggregatesFilter<"PlatformLead"> | string | null
+    convertedAt?: DateTimeNullableWithAggregatesFilter<"PlatformLead"> | Date | string | null
+    lastContactedAt?: DateTimeNullableWithAggregatesFilter<"PlatformLead"> | Date | string | null
+    nextFollowUpAt?: DateTimeNullableWithAggregatesFilter<"PlatformLead"> | Date | string | null
+    notes?: StringNullableWithAggregatesFilter<"PlatformLead"> | string | null
+    importBatchId?: StringNullableWithAggregatesFilter<"PlatformLead"> | string | null
+    importedAt?: DateTimeNullableWithAggregatesFilter<"PlatformLead"> | Date | string | null
+    importedBy?: StringNullableWithAggregatesFilter<"PlatformLead"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"PlatformLead"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"PlatformLead"> | Date | string
+  }
+
+  export type PlatformLeadActivityWhereInput = {
+    AND?: PlatformLeadActivityWhereInput | PlatformLeadActivityWhereInput[]
+    OR?: PlatformLeadActivityWhereInput[]
+    NOT?: PlatformLeadActivityWhereInput | PlatformLeadActivityWhereInput[]
+    id?: StringFilter<"PlatformLeadActivity"> | string
+    leadId?: StringFilter<"PlatformLeadActivity"> | string
+    type?: StringFilter<"PlatformLeadActivity"> | string
+    outcome?: StringNullableFilter<"PlatformLeadActivity"> | string | null
+    notes?: StringNullableFilter<"PlatformLeadActivity"> | string | null
+    performedBy?: StringFilter<"PlatformLeadActivity"> | string
+    createdAt?: DateTimeFilter<"PlatformLeadActivity"> | Date | string
+    lead?: XOR<PlatformLeadRelationFilter, PlatformLeadWhereInput>
+  }
+
+  export type PlatformLeadActivityOrderByWithRelationInput = {
+    id?: SortOrder
+    leadId?: SortOrder
+    type?: SortOrder
+    outcome?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    performedBy?: SortOrder
+    createdAt?: SortOrder
+    lead?: PlatformLeadOrderByWithRelationInput
+  }
+
+  export type PlatformLeadActivityWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PlatformLeadActivityWhereInput | PlatformLeadActivityWhereInput[]
+    OR?: PlatformLeadActivityWhereInput[]
+    NOT?: PlatformLeadActivityWhereInput | PlatformLeadActivityWhereInput[]
+    leadId?: StringFilter<"PlatformLeadActivity"> | string
+    type?: StringFilter<"PlatformLeadActivity"> | string
+    outcome?: StringNullableFilter<"PlatformLeadActivity"> | string | null
+    notes?: StringNullableFilter<"PlatformLeadActivity"> | string | null
+    performedBy?: StringFilter<"PlatformLeadActivity"> | string
+    createdAt?: DateTimeFilter<"PlatformLeadActivity"> | Date | string
+    lead?: XOR<PlatformLeadRelationFilter, PlatformLeadWhereInput>
+  }, "id">
+
+  export type PlatformLeadActivityOrderByWithAggregationInput = {
+    id?: SortOrder
+    leadId?: SortOrder
+    type?: SortOrder
+    outcome?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    performedBy?: SortOrder
+    createdAt?: SortOrder
+    _count?: PlatformLeadActivityCountOrderByAggregateInput
+    _max?: PlatformLeadActivityMaxOrderByAggregateInput
+    _min?: PlatformLeadActivityMinOrderByAggregateInput
+  }
+
+  export type PlatformLeadActivityScalarWhereWithAggregatesInput = {
+    AND?: PlatformLeadActivityScalarWhereWithAggregatesInput | PlatformLeadActivityScalarWhereWithAggregatesInput[]
+    OR?: PlatformLeadActivityScalarWhereWithAggregatesInput[]
+    NOT?: PlatformLeadActivityScalarWhereWithAggregatesInput | PlatformLeadActivityScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PlatformLeadActivity"> | string
+    leadId?: StringWithAggregatesFilter<"PlatformLeadActivity"> | string
+    type?: StringWithAggregatesFilter<"PlatformLeadActivity"> | string
+    outcome?: StringNullableWithAggregatesFilter<"PlatformLeadActivity"> | string | null
+    notes?: StringNullableWithAggregatesFilter<"PlatformLeadActivity"> | string | null
+    performedBy?: StringWithAggregatesFilter<"PlatformLeadActivity"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"PlatformLeadActivity"> | Date | string
+  }
+
+  export type LeadImportBatchWhereInput = {
+    AND?: LeadImportBatchWhereInput | LeadImportBatchWhereInput[]
+    OR?: LeadImportBatchWhereInput[]
+    NOT?: LeadImportBatchWhereInput | LeadImportBatchWhereInput[]
+    id?: StringFilter<"LeadImportBatch"> | string
+    fileName?: StringFilter<"LeadImportBatch"> | string
+    totalRows?: IntFilter<"LeadImportBatch"> | number
+    successCount?: IntFilter<"LeadImportBatch"> | number
+    errorCount?: IntFilter<"LeadImportBatch"> | number
+    duplicateCount?: IntFilter<"LeadImportBatch"> | number
+    errors?: JsonNullableFilter<"LeadImportBatch">
+    importedBy?: StringFilter<"LeadImportBatch"> | string
+    createdAt?: DateTimeFilter<"LeadImportBatch"> | Date | string
+  }
+
+  export type LeadImportBatchOrderByWithRelationInput = {
+    id?: SortOrder
+    fileName?: SortOrder
+    totalRows?: SortOrder
+    successCount?: SortOrder
+    errorCount?: SortOrder
+    duplicateCount?: SortOrder
+    errors?: SortOrderInput | SortOrder
+    importedBy?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type LeadImportBatchWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: LeadImportBatchWhereInput | LeadImportBatchWhereInput[]
+    OR?: LeadImportBatchWhereInput[]
+    NOT?: LeadImportBatchWhereInput | LeadImportBatchWhereInput[]
+    fileName?: StringFilter<"LeadImportBatch"> | string
+    totalRows?: IntFilter<"LeadImportBatch"> | number
+    successCount?: IntFilter<"LeadImportBatch"> | number
+    errorCount?: IntFilter<"LeadImportBatch"> | number
+    duplicateCount?: IntFilter<"LeadImportBatch"> | number
+    errors?: JsonNullableFilter<"LeadImportBatch">
+    importedBy?: StringFilter<"LeadImportBatch"> | string
+    createdAt?: DateTimeFilter<"LeadImportBatch"> | Date | string
+  }, "id">
+
+  export type LeadImportBatchOrderByWithAggregationInput = {
+    id?: SortOrder
+    fileName?: SortOrder
+    totalRows?: SortOrder
+    successCount?: SortOrder
+    errorCount?: SortOrder
+    duplicateCount?: SortOrder
+    errors?: SortOrderInput | SortOrder
+    importedBy?: SortOrder
+    createdAt?: SortOrder
+    _count?: LeadImportBatchCountOrderByAggregateInput
+    _avg?: LeadImportBatchAvgOrderByAggregateInput
+    _max?: LeadImportBatchMaxOrderByAggregateInput
+    _min?: LeadImportBatchMinOrderByAggregateInput
+    _sum?: LeadImportBatchSumOrderByAggregateInput
+  }
+
+  export type LeadImportBatchScalarWhereWithAggregatesInput = {
+    AND?: LeadImportBatchScalarWhereWithAggregatesInput | LeadImportBatchScalarWhereWithAggregatesInput[]
+    OR?: LeadImportBatchScalarWhereWithAggregatesInput[]
+    NOT?: LeadImportBatchScalarWhereWithAggregatesInput | LeadImportBatchScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"LeadImportBatch"> | string
+    fileName?: StringWithAggregatesFilter<"LeadImportBatch"> | string
+    totalRows?: IntWithAggregatesFilter<"LeadImportBatch"> | number
+    successCount?: IntWithAggregatesFilter<"LeadImportBatch"> | number
+    errorCount?: IntWithAggregatesFilter<"LeadImportBatch"> | number
+    duplicateCount?: IntWithAggregatesFilter<"LeadImportBatch"> | number
+    errors?: JsonNullableWithAggregatesFilter<"LeadImportBatch">
+    importedBy?: StringWithAggregatesFilter<"LeadImportBatch"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"LeadImportBatch"> | Date | string
+  }
+
+  export type GlobalWhatsAppTemplateWhereInput = {
+    AND?: GlobalWhatsAppTemplateWhereInput | GlobalWhatsAppTemplateWhereInput[]
+    OR?: GlobalWhatsAppTemplateWhereInput[]
+    NOT?: GlobalWhatsAppTemplateWhereInput | GlobalWhatsAppTemplateWhereInput[]
+    id?: StringFilter<"GlobalWhatsAppTemplate"> | string
+    name?: StringFilter<"GlobalWhatsAppTemplate"> | string
+    category?: StringFilter<"GlobalWhatsAppTemplate"> | string
+    language?: StringFilter<"GlobalWhatsAppTemplate"> | string
+    defaultHeader?: StringNullableFilter<"GlobalWhatsAppTemplate"> | string | null
+    defaultBody?: StringFilter<"GlobalWhatsAppTemplate"> | string
+    defaultFooter?: StringNullableFilter<"GlobalWhatsAppTemplate"> | string | null
+    defaultButtons?: JsonNullableFilter<"GlobalWhatsAppTemplate">
+    buttonType?: StringNullableFilter<"GlobalWhatsAppTemplate"> | string | null
+    buttons?: JsonNullableFilter<"GlobalWhatsAppTemplate">
+    useRichFormatting?: BoolFilter<"GlobalWhatsAppTemplate"> | boolean
+    variables?: StringNullableListFilter<"GlobalWhatsAppTemplate">
+    description?: StringNullableFilter<"GlobalWhatsAppTemplate"> | string | null
+    isRecommended?: BoolFilter<"GlobalWhatsAppTemplate"> | boolean
+    createdAt?: DateTimeFilter<"GlobalWhatsAppTemplate"> | Date | string
+    updatedAt?: DateTimeFilter<"GlobalWhatsAppTemplate"> | Date | string
+  }
+
+  export type GlobalWhatsAppTemplateOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    category?: SortOrder
+    language?: SortOrder
+    defaultHeader?: SortOrderInput | SortOrder
+    defaultBody?: SortOrder
+    defaultFooter?: SortOrderInput | SortOrder
+    defaultButtons?: SortOrderInput | SortOrder
+    buttonType?: SortOrderInput | SortOrder
+    buttons?: SortOrderInput | SortOrder
+    useRichFormatting?: SortOrder
+    variables?: SortOrder
+    description?: SortOrderInput | SortOrder
+    isRecommended?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type GlobalWhatsAppTemplateWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: GlobalWhatsAppTemplateWhereInput | GlobalWhatsAppTemplateWhereInput[]
+    OR?: GlobalWhatsAppTemplateWhereInput[]
+    NOT?: GlobalWhatsAppTemplateWhereInput | GlobalWhatsAppTemplateWhereInput[]
+    name?: StringFilter<"GlobalWhatsAppTemplate"> | string
+    category?: StringFilter<"GlobalWhatsAppTemplate"> | string
+    language?: StringFilter<"GlobalWhatsAppTemplate"> | string
+    defaultHeader?: StringNullableFilter<"GlobalWhatsAppTemplate"> | string | null
+    defaultBody?: StringFilter<"GlobalWhatsAppTemplate"> | string
+    defaultFooter?: StringNullableFilter<"GlobalWhatsAppTemplate"> | string | null
+    defaultButtons?: JsonNullableFilter<"GlobalWhatsAppTemplate">
+    buttonType?: StringNullableFilter<"GlobalWhatsAppTemplate"> | string | null
+    buttons?: JsonNullableFilter<"GlobalWhatsAppTemplate">
+    useRichFormatting?: BoolFilter<"GlobalWhatsAppTemplate"> | boolean
+    variables?: StringNullableListFilter<"GlobalWhatsAppTemplate">
+    description?: StringNullableFilter<"GlobalWhatsAppTemplate"> | string | null
+    isRecommended?: BoolFilter<"GlobalWhatsAppTemplate"> | boolean
+    createdAt?: DateTimeFilter<"GlobalWhatsAppTemplate"> | Date | string
+    updatedAt?: DateTimeFilter<"GlobalWhatsAppTemplate"> | Date | string
+  }, "id">
+
+  export type GlobalWhatsAppTemplateOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    category?: SortOrder
+    language?: SortOrder
+    defaultHeader?: SortOrderInput | SortOrder
+    defaultBody?: SortOrder
+    defaultFooter?: SortOrderInput | SortOrder
+    defaultButtons?: SortOrderInput | SortOrder
+    buttonType?: SortOrderInput | SortOrder
+    buttons?: SortOrderInput | SortOrder
+    useRichFormatting?: SortOrder
+    variables?: SortOrder
+    description?: SortOrderInput | SortOrder
+    isRecommended?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: GlobalWhatsAppTemplateCountOrderByAggregateInput
+    _max?: GlobalWhatsAppTemplateMaxOrderByAggregateInput
+    _min?: GlobalWhatsAppTemplateMinOrderByAggregateInput
+  }
+
+  export type GlobalWhatsAppTemplateScalarWhereWithAggregatesInput = {
+    AND?: GlobalWhatsAppTemplateScalarWhereWithAggregatesInput | GlobalWhatsAppTemplateScalarWhereWithAggregatesInput[]
+    OR?: GlobalWhatsAppTemplateScalarWhereWithAggregatesInput[]
+    NOT?: GlobalWhatsAppTemplateScalarWhereWithAggregatesInput | GlobalWhatsAppTemplateScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"GlobalWhatsAppTemplate"> | string
+    name?: StringWithAggregatesFilter<"GlobalWhatsAppTemplate"> | string
+    category?: StringWithAggregatesFilter<"GlobalWhatsAppTemplate"> | string
+    language?: StringWithAggregatesFilter<"GlobalWhatsAppTemplate"> | string
+    defaultHeader?: StringNullableWithAggregatesFilter<"GlobalWhatsAppTemplate"> | string | null
+    defaultBody?: StringWithAggregatesFilter<"GlobalWhatsAppTemplate"> | string
+    defaultFooter?: StringNullableWithAggregatesFilter<"GlobalWhatsAppTemplate"> | string | null
+    defaultButtons?: JsonNullableWithAggregatesFilter<"GlobalWhatsAppTemplate">
+    buttonType?: StringNullableWithAggregatesFilter<"GlobalWhatsAppTemplate"> | string | null
+    buttons?: JsonNullableWithAggregatesFilter<"GlobalWhatsAppTemplate">
+    useRichFormatting?: BoolWithAggregatesFilter<"GlobalWhatsAppTemplate"> | boolean
+    variables?: StringNullableListFilter<"GlobalWhatsAppTemplate">
+    description?: StringNullableWithAggregatesFilter<"GlobalWhatsAppTemplate"> | string | null
+    isRecommended?: BoolWithAggregatesFilter<"GlobalWhatsAppTemplate"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"GlobalWhatsAppTemplate"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"GlobalWhatsAppTemplate"> | Date | string
+  }
+
   export type OrganizationTypeCreateInput = {
     id?: string
     code: string
@@ -45466,10 +55740,10 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyCreateNestedManyWithoutCreatorInput
     databaseConfigChanges?: DatabaseConfigHistoryCreateNestedManyWithoutChangedByUserInput
     temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutCreatorInput
-    emailConfigs?: EmailProviderConfigCreateNestedManyWithoutCreatorInput
     platformIntegrations?: PlatformIntegrationCreateNestedManyWithoutCreatorInput
     createdByAdmin?: SuperAdminCreateNestedOneWithoutCreatedAdminsInput
     createdAdmins?: SuperAdminCreateNestedManyWithoutCreatedByAdminInput
+    sessions?: SuperAdminSessionCreateNestedManyWithoutUserInput
   }
 
   export type SuperAdminUncheckedCreateInput = {
@@ -45491,9 +55765,9 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyUncheckedCreateNestedManyWithoutCreatorInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutCreatorInput
-    emailConfigs?: EmailProviderConfigUncheckedCreateNestedManyWithoutCreatorInput
     platformIntegrations?: PlatformIntegrationUncheckedCreateNestedManyWithoutCreatorInput
     createdAdmins?: SuperAdminUncheckedCreateNestedManyWithoutCreatedByAdminInput
+    sessions?: SuperAdminSessionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type SuperAdminUpdateInput = {
@@ -45514,10 +55788,10 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyUpdateManyWithoutCreatorNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUpdateManyWithoutChangedByUserNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutCreatorNestedInput
-    emailConfigs?: EmailProviderConfigUpdateManyWithoutCreatorNestedInput
     platformIntegrations?: PlatformIntegrationUpdateManyWithoutCreatorNestedInput
     createdByAdmin?: SuperAdminUpdateOneWithoutCreatedAdminsNestedInput
     createdAdmins?: SuperAdminUpdateManyWithoutCreatedByAdminNestedInput
+    sessions?: SuperAdminSessionUpdateManyWithoutUserNestedInput
   }
 
   export type SuperAdminUncheckedUpdateInput = {
@@ -45539,9 +55813,9 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyUncheckedUpdateManyWithoutCreatorNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutCreatorNestedInput
-    emailConfigs?: EmailProviderConfigUncheckedUpdateManyWithoutCreatorNestedInput
     platformIntegrations?: PlatformIntegrationUncheckedUpdateManyWithoutCreatorNestedInput
     createdAdmins?: SuperAdminUncheckedUpdateManyWithoutCreatedByAdminNestedInput
+    sessions?: SuperAdminSessionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type SuperAdminCreateManyInput = {
@@ -45592,6 +55866,330 @@ export namespace Prisma {
     createdBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SuperAdminSessionCreateInput = {
+    id?: string
+    sessionToken: string
+    refreshToken?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    deviceFingerprint?: string | null
+    isActive?: boolean
+    isRevoked?: boolean
+    revokedAt?: Date | string | null
+    revokedBy?: string | null
+    revokedReason?: string | null
+    createdAt?: Date | string
+    lastActivityAt?: Date | string
+    expiresAt: Date | string
+    user: SuperAdminCreateNestedOneWithoutSessionsInput
+    activities?: SuperAdminSessionActivityCreateNestedManyWithoutSessionInput
+  }
+
+  export type SuperAdminSessionUncheckedCreateInput = {
+    id?: string
+    userId: string
+    sessionToken: string
+    refreshToken?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    deviceFingerprint?: string | null
+    isActive?: boolean
+    isRevoked?: boolean
+    revokedAt?: Date | string | null
+    revokedBy?: string | null
+    revokedReason?: string | null
+    createdAt?: Date | string
+    lastActivityAt?: Date | string
+    expiresAt: Date | string
+    activities?: SuperAdminSessionActivityUncheckedCreateNestedManyWithoutSessionInput
+  }
+
+  export type SuperAdminSessionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sessionToken?: StringFieldUpdateOperationsInput | string
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isRevoked?: BoolFieldUpdateOperationsInput | boolean
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: SuperAdminUpdateOneRequiredWithoutSessionsNestedInput
+    activities?: SuperAdminSessionActivityUpdateManyWithoutSessionNestedInput
+  }
+
+  export type SuperAdminSessionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    sessionToken?: StringFieldUpdateOperationsInput | string
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isRevoked?: BoolFieldUpdateOperationsInput | boolean
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    activities?: SuperAdminSessionActivityUncheckedUpdateManyWithoutSessionNestedInput
+  }
+
+  export type SuperAdminSessionCreateManyInput = {
+    id?: string
+    userId: string
+    sessionToken: string
+    refreshToken?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    deviceFingerprint?: string | null
+    isActive?: boolean
+    isRevoked?: boolean
+    revokedAt?: Date | string | null
+    revokedBy?: string | null
+    revokedReason?: string | null
+    createdAt?: Date | string
+    lastActivityAt?: Date | string
+    expiresAt: Date | string
+  }
+
+  export type SuperAdminSessionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sessionToken?: StringFieldUpdateOperationsInput | string
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isRevoked?: BoolFieldUpdateOperationsInput | boolean
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SuperAdminSessionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    sessionToken?: StringFieldUpdateOperationsInput | string
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isRevoked?: BoolFieldUpdateOperationsInput | boolean
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SuperAdminSessionActivityCreateInput = {
+    id?: string
+    action: string
+    endpoint?: string | null
+    method?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    statusCode?: number | null
+    timestamp?: Date | string
+    session: SuperAdminSessionCreateNestedOneWithoutActivitiesInput
+  }
+
+  export type SuperAdminSessionActivityUncheckedCreateInput = {
+    id?: string
+    sessionId: string
+    action: string
+    endpoint?: string | null
+    method?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    statusCode?: number | null
+    timestamp?: Date | string
+  }
+
+  export type SuperAdminSessionActivityUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    endpoint?: NullableStringFieldUpdateOperationsInput | string | null
+    method?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    statusCode?: NullableIntFieldUpdateOperationsInput | number | null
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+    session?: SuperAdminSessionUpdateOneRequiredWithoutActivitiesNestedInput
+  }
+
+  export type SuperAdminSessionActivityUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sessionId?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    endpoint?: NullableStringFieldUpdateOperationsInput | string | null
+    method?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    statusCode?: NullableIntFieldUpdateOperationsInput | number | null
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SuperAdminSessionActivityCreateManyInput = {
+    id?: string
+    sessionId: string
+    action: string
+    endpoint?: string | null
+    method?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    statusCode?: number | null
+    timestamp?: Date | string
+  }
+
+  export type SuperAdminSessionActivityUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    endpoint?: NullableStringFieldUpdateOperationsInput | string | null
+    method?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    statusCode?: NullableIntFieldUpdateOperationsInput | number | null
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SuperAdminSessionActivityUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sessionId?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    endpoint?: NullableStringFieldUpdateOperationsInput | string | null
+    method?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    statusCode?: NullableIntFieldUpdateOperationsInput | number | null
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SecurityEventCreateInput = {
+    id?: string
+    userId?: string | null
+    portal: string
+    eventType: string
+    severity: string
+    description: string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: string | null
+    userAgent?: string | null
+    resolved?: boolean
+    resolvedAt?: Date | string | null
+    resolvedBy?: string | null
+    timestamp?: Date | string
+  }
+
+  export type SecurityEventUncheckedCreateInput = {
+    id?: string
+    userId?: string | null
+    portal: string
+    eventType: string
+    severity: string
+    description: string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: string | null
+    userAgent?: string | null
+    resolved?: boolean
+    resolvedAt?: Date | string | null
+    resolvedBy?: string | null
+    timestamp?: Date | string
+  }
+
+  export type SecurityEventUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    portal?: StringFieldUpdateOperationsInput | string
+    eventType?: StringFieldUpdateOperationsInput | string
+    severity?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    resolved?: BoolFieldUpdateOperationsInput | boolean
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SecurityEventUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    portal?: StringFieldUpdateOperationsInput | string
+    eventType?: StringFieldUpdateOperationsInput | string
+    severity?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    resolved?: BoolFieldUpdateOperationsInput | boolean
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SecurityEventCreateManyInput = {
+    id?: string
+    userId?: string | null
+    portal: string
+    eventType: string
+    severity: string
+    description: string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: string | null
+    userAgent?: string | null
+    resolved?: boolean
+    resolvedAt?: Date | string | null
+    resolvedBy?: string | null
+    timestamp?: Date | string
+  }
+
+  export type SecurityEventUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    portal?: StringFieldUpdateOperationsInput | string
+    eventType?: StringFieldUpdateOperationsInput | string
+    severity?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    resolved?: BoolFieldUpdateOperationsInput | boolean
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SecurityEventUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    portal?: StringFieldUpdateOperationsInput | string
+    eventType?: StringFieldUpdateOperationsInput | string
+    severity?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    resolved?: BoolFieldUpdateOperationsInput | boolean
+    resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    resolvedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TenantCreateInput = {
@@ -47887,117 +58485,6 @@ export namespace Prisma {
     createdBy?: StringFieldUpdateOperationsInput | string
   }
 
-  export type EmailProviderConfigCreateInput = {
-    id?: string
-    provider?: string
-    apiKeyEncrypted: string
-    fromEmail: string
-    fromName: string
-    replyToEmail?: string | null
-    emailSendingEnabled?: boolean
-    isActive?: boolean
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    lastTestedAt?: Date | string | null
-    lastTestResult?: NullableJsonNullValueInput | InputJsonValue
-    creator: SuperAdminCreateNestedOneWithoutEmailConfigsInput
-  }
-
-  export type EmailProviderConfigUncheckedCreateInput = {
-    id?: string
-    provider?: string
-    apiKeyEncrypted: string
-    fromEmail: string
-    fromName: string
-    replyToEmail?: string | null
-    emailSendingEnabled?: boolean
-    isActive?: boolean
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    createdBy: string
-    lastTestedAt?: Date | string | null
-    lastTestResult?: NullableJsonNullValueInput | InputJsonValue
-  }
-
-  export type EmailProviderConfigUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    provider?: StringFieldUpdateOperationsInput | string
-    apiKeyEncrypted?: StringFieldUpdateOperationsInput | string
-    fromEmail?: StringFieldUpdateOperationsInput | string
-    fromName?: StringFieldUpdateOperationsInput | string
-    replyToEmail?: NullableStringFieldUpdateOperationsInput | string | null
-    emailSendingEnabled?: BoolFieldUpdateOperationsInput | boolean
-    isActive?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    lastTestedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    lastTestResult?: NullableJsonNullValueInput | InputJsonValue
-    creator?: SuperAdminUpdateOneRequiredWithoutEmailConfigsNestedInput
-  }
-
-  export type EmailProviderConfigUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    provider?: StringFieldUpdateOperationsInput | string
-    apiKeyEncrypted?: StringFieldUpdateOperationsInput | string
-    fromEmail?: StringFieldUpdateOperationsInput | string
-    fromName?: StringFieldUpdateOperationsInput | string
-    replyToEmail?: NullableStringFieldUpdateOperationsInput | string | null
-    emailSendingEnabled?: BoolFieldUpdateOperationsInput | boolean
-    isActive?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdBy?: StringFieldUpdateOperationsInput | string
-    lastTestedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    lastTestResult?: NullableJsonNullValueInput | InputJsonValue
-  }
-
-  export type EmailProviderConfigCreateManyInput = {
-    id?: string
-    provider?: string
-    apiKeyEncrypted: string
-    fromEmail: string
-    fromName: string
-    replyToEmail?: string | null
-    emailSendingEnabled?: boolean
-    isActive?: boolean
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    createdBy: string
-    lastTestedAt?: Date | string | null
-    lastTestResult?: NullableJsonNullValueInput | InputJsonValue
-  }
-
-  export type EmailProviderConfigUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    provider?: StringFieldUpdateOperationsInput | string
-    apiKeyEncrypted?: StringFieldUpdateOperationsInput | string
-    fromEmail?: StringFieldUpdateOperationsInput | string
-    fromName?: StringFieldUpdateOperationsInput | string
-    replyToEmail?: NullableStringFieldUpdateOperationsInput | string | null
-    emailSendingEnabled?: BoolFieldUpdateOperationsInput | boolean
-    isActive?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    lastTestedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    lastTestResult?: NullableJsonNullValueInput | InputJsonValue
-  }
-
-  export type EmailProviderConfigUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    provider?: StringFieldUpdateOperationsInput | string
-    apiKeyEncrypted?: StringFieldUpdateOperationsInput | string
-    fromEmail?: StringFieldUpdateOperationsInput | string
-    fromName?: StringFieldUpdateOperationsInput | string
-    replyToEmail?: NullableStringFieldUpdateOperationsInput | string | null
-    emailSendingEnabled?: BoolFieldUpdateOperationsInput | boolean
-    isActive?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdBy?: StringFieldUpdateOperationsInput | string
-    lastTestedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    lastTestResult?: NullableJsonNullValueInput | InputJsonValue
-  }
-
   export type PlatformIntegrationCreateInput = {
     id?: string
     name: string
@@ -48679,6 +59166,824 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type PlatformCampaignCreateInput = {
+    id?: string
+    name: string
+    description?: string | null
+    type: string
+    status: string
+    targetAudience: JsonNullValueInput | InputJsonValue
+    channels?: PlatformCampaignCreatechannelsInput | string[]
+    startDate: Date | string
+    endDate?: Date | string | null
+    emailSubject?: string | null
+    emailContent?: string | null
+    inAppMessage?: string | null
+    ctaText?: string | null
+    ctaUrl?: string | null
+    sentCount?: number
+    openedCount?: number
+    clickedCount?: number
+    convertedCount?: number
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    messages?: PlatformCampaignMessageCreateNestedManyWithoutCampaignInput
+  }
+
+  export type PlatformCampaignUncheckedCreateInput = {
+    id?: string
+    name: string
+    description?: string | null
+    type: string
+    status: string
+    targetAudience: JsonNullValueInput | InputJsonValue
+    channels?: PlatformCampaignCreatechannelsInput | string[]
+    startDate: Date | string
+    endDate?: Date | string | null
+    emailSubject?: string | null
+    emailContent?: string | null
+    inAppMessage?: string | null
+    ctaText?: string | null
+    ctaUrl?: string | null
+    sentCount?: number
+    openedCount?: number
+    clickedCount?: number
+    convertedCount?: number
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    messages?: PlatformCampaignMessageUncheckedCreateNestedManyWithoutCampaignInput
+  }
+
+  export type PlatformCampaignUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    targetAudience?: JsonNullValueInput | InputJsonValue
+    channels?: PlatformCampaignUpdatechannelsInput | string[]
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    emailSubject?: NullableStringFieldUpdateOperationsInput | string | null
+    emailContent?: NullableStringFieldUpdateOperationsInput | string | null
+    inAppMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaText?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    sentCount?: IntFieldUpdateOperationsInput | number
+    openedCount?: IntFieldUpdateOperationsInput | number
+    clickedCount?: IntFieldUpdateOperationsInput | number
+    convertedCount?: IntFieldUpdateOperationsInput | number
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    messages?: PlatformCampaignMessageUpdateManyWithoutCampaignNestedInput
+  }
+
+  export type PlatformCampaignUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    targetAudience?: JsonNullValueInput | InputJsonValue
+    channels?: PlatformCampaignUpdatechannelsInput | string[]
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    emailSubject?: NullableStringFieldUpdateOperationsInput | string | null
+    emailContent?: NullableStringFieldUpdateOperationsInput | string | null
+    inAppMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaText?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    sentCount?: IntFieldUpdateOperationsInput | number
+    openedCount?: IntFieldUpdateOperationsInput | number
+    clickedCount?: IntFieldUpdateOperationsInput | number
+    convertedCount?: IntFieldUpdateOperationsInput | number
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    messages?: PlatformCampaignMessageUncheckedUpdateManyWithoutCampaignNestedInput
+  }
+
+  export type PlatformCampaignCreateManyInput = {
+    id?: string
+    name: string
+    description?: string | null
+    type: string
+    status: string
+    targetAudience: JsonNullValueInput | InputJsonValue
+    channels?: PlatformCampaignCreatechannelsInput | string[]
+    startDate: Date | string
+    endDate?: Date | string | null
+    emailSubject?: string | null
+    emailContent?: string | null
+    inAppMessage?: string | null
+    ctaText?: string | null
+    ctaUrl?: string | null
+    sentCount?: number
+    openedCount?: number
+    clickedCount?: number
+    convertedCount?: number
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PlatformCampaignUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    targetAudience?: JsonNullValueInput | InputJsonValue
+    channels?: PlatformCampaignUpdatechannelsInput | string[]
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    emailSubject?: NullableStringFieldUpdateOperationsInput | string | null
+    emailContent?: NullableStringFieldUpdateOperationsInput | string | null
+    inAppMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaText?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    sentCount?: IntFieldUpdateOperationsInput | number
+    openedCount?: IntFieldUpdateOperationsInput | number
+    clickedCount?: IntFieldUpdateOperationsInput | number
+    convertedCount?: IntFieldUpdateOperationsInput | number
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformCampaignUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    targetAudience?: JsonNullValueInput | InputJsonValue
+    channels?: PlatformCampaignUpdatechannelsInput | string[]
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    emailSubject?: NullableStringFieldUpdateOperationsInput | string | null
+    emailContent?: NullableStringFieldUpdateOperationsInput | string | null
+    inAppMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaText?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    sentCount?: IntFieldUpdateOperationsInput | number
+    openedCount?: IntFieldUpdateOperationsInput | number
+    clickedCount?: IntFieldUpdateOperationsInput | number
+    convertedCount?: IntFieldUpdateOperationsInput | number
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformCampaignMessageCreateInput = {
+    id?: string
+    tenantId: string
+    recipientEmail: string
+    recipientName: string
+    channel: string
+    subject?: string | null
+    content: string
+    status: string
+    sentAt?: Date | string | null
+    deliveredAt?: Date | string | null
+    openedAt?: Date | string | null
+    clickedAt?: Date | string | null
+    failedAt?: Date | string | null
+    errorMessage?: string | null
+    createdAt?: Date | string
+    campaign: PlatformCampaignCreateNestedOneWithoutMessagesInput
+  }
+
+  export type PlatformCampaignMessageUncheckedCreateInput = {
+    id?: string
+    campaignId: string
+    tenantId: string
+    recipientEmail: string
+    recipientName: string
+    channel: string
+    subject?: string | null
+    content: string
+    status: string
+    sentAt?: Date | string | null
+    deliveredAt?: Date | string | null
+    openedAt?: Date | string | null
+    clickedAt?: Date | string | null
+    failedAt?: Date | string | null
+    errorMessage?: string | null
+    createdAt?: Date | string
+  }
+
+  export type PlatformCampaignMessageUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    recipientEmail?: StringFieldUpdateOperationsInput | string
+    recipientName?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    openedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clickedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    failedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    campaign?: PlatformCampaignUpdateOneRequiredWithoutMessagesNestedInput
+  }
+
+  export type PlatformCampaignMessageUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    campaignId?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    recipientEmail?: StringFieldUpdateOperationsInput | string
+    recipientName?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    openedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clickedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    failedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformCampaignMessageCreateManyInput = {
+    id?: string
+    campaignId: string
+    tenantId: string
+    recipientEmail: string
+    recipientName: string
+    channel: string
+    subject?: string | null
+    content: string
+    status: string
+    sentAt?: Date | string | null
+    deliveredAt?: Date | string | null
+    openedAt?: Date | string | null
+    clickedAt?: Date | string | null
+    failedAt?: Date | string | null
+    errorMessage?: string | null
+    createdAt?: Date | string
+  }
+
+  export type PlatformCampaignMessageUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    recipientEmail?: StringFieldUpdateOperationsInput | string
+    recipientName?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    openedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clickedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    failedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformCampaignMessageUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    campaignId?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    recipientEmail?: StringFieldUpdateOperationsInput | string
+    recipientName?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    openedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clickedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    failedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformLeadCreateInput = {
+    id?: string
+    organizationName: string
+    contactName: string
+    email: string
+    phone: string
+    type: string
+    city?: string | null
+    state?: string | null
+    country?: string
+    source: string
+    sourceDetails?: NullableJsonNullValueInput | InputJsonValue
+    status: string
+    score?: number
+    interestedPlan?: string | null
+    estimatedBudget?: string | null
+    timeline?: string | null
+    assignedTo?: string | null
+    assignedAt?: Date | string | null
+    convertedToTenant?: boolean
+    tenantId?: string | null
+    convertedAt?: Date | string | null
+    lastContactedAt?: Date | string | null
+    nextFollowUpAt?: Date | string | null
+    notes?: string | null
+    importBatchId?: string | null
+    importedAt?: Date | string | null
+    importedBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    activities?: PlatformLeadActivityCreateNestedManyWithoutLeadInput
+  }
+
+  export type PlatformLeadUncheckedCreateInput = {
+    id?: string
+    organizationName: string
+    contactName: string
+    email: string
+    phone: string
+    type: string
+    city?: string | null
+    state?: string | null
+    country?: string
+    source: string
+    sourceDetails?: NullableJsonNullValueInput | InputJsonValue
+    status: string
+    score?: number
+    interestedPlan?: string | null
+    estimatedBudget?: string | null
+    timeline?: string | null
+    assignedTo?: string | null
+    assignedAt?: Date | string | null
+    convertedToTenant?: boolean
+    tenantId?: string | null
+    convertedAt?: Date | string | null
+    lastContactedAt?: Date | string | null
+    nextFollowUpAt?: Date | string | null
+    notes?: string | null
+    importBatchId?: string | null
+    importedAt?: Date | string | null
+    importedBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    activities?: PlatformLeadActivityUncheckedCreateNestedManyWithoutLeadInput
+  }
+
+  export type PlatformLeadUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationName?: StringFieldUpdateOperationsInput | string
+    contactName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    sourceDetails?: NullableJsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    score?: IntFieldUpdateOperationsInput | number
+    interestedPlan?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedBudget?: NullableStringFieldUpdateOperationsInput | string | null
+    timeline?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    convertedToTenant?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    convertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastContactedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    nextFollowUpAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    importBatchId?: NullableStringFieldUpdateOperationsInput | string | null
+    importedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    importedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    activities?: PlatformLeadActivityUpdateManyWithoutLeadNestedInput
+  }
+
+  export type PlatformLeadUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationName?: StringFieldUpdateOperationsInput | string
+    contactName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    sourceDetails?: NullableJsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    score?: IntFieldUpdateOperationsInput | number
+    interestedPlan?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedBudget?: NullableStringFieldUpdateOperationsInput | string | null
+    timeline?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    convertedToTenant?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    convertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastContactedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    nextFollowUpAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    importBatchId?: NullableStringFieldUpdateOperationsInput | string | null
+    importedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    importedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    activities?: PlatformLeadActivityUncheckedUpdateManyWithoutLeadNestedInput
+  }
+
+  export type PlatformLeadCreateManyInput = {
+    id?: string
+    organizationName: string
+    contactName: string
+    email: string
+    phone: string
+    type: string
+    city?: string | null
+    state?: string | null
+    country?: string
+    source: string
+    sourceDetails?: NullableJsonNullValueInput | InputJsonValue
+    status: string
+    score?: number
+    interestedPlan?: string | null
+    estimatedBudget?: string | null
+    timeline?: string | null
+    assignedTo?: string | null
+    assignedAt?: Date | string | null
+    convertedToTenant?: boolean
+    tenantId?: string | null
+    convertedAt?: Date | string | null
+    lastContactedAt?: Date | string | null
+    nextFollowUpAt?: Date | string | null
+    notes?: string | null
+    importBatchId?: string | null
+    importedAt?: Date | string | null
+    importedBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PlatformLeadUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationName?: StringFieldUpdateOperationsInput | string
+    contactName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    sourceDetails?: NullableJsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    score?: IntFieldUpdateOperationsInput | number
+    interestedPlan?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedBudget?: NullableStringFieldUpdateOperationsInput | string | null
+    timeline?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    convertedToTenant?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    convertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastContactedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    nextFollowUpAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    importBatchId?: NullableStringFieldUpdateOperationsInput | string | null
+    importedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    importedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformLeadUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationName?: StringFieldUpdateOperationsInput | string
+    contactName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    sourceDetails?: NullableJsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    score?: IntFieldUpdateOperationsInput | number
+    interestedPlan?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedBudget?: NullableStringFieldUpdateOperationsInput | string | null
+    timeline?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    convertedToTenant?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    convertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastContactedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    nextFollowUpAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    importBatchId?: NullableStringFieldUpdateOperationsInput | string | null
+    importedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    importedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformLeadActivityCreateInput = {
+    id?: string
+    type: string
+    outcome?: string | null
+    notes?: string | null
+    performedBy: string
+    createdAt?: Date | string
+    lead: PlatformLeadCreateNestedOneWithoutActivitiesInput
+  }
+
+  export type PlatformLeadActivityUncheckedCreateInput = {
+    id?: string
+    leadId: string
+    type: string
+    outcome?: string | null
+    notes?: string | null
+    performedBy: string
+    createdAt?: Date | string
+  }
+
+  export type PlatformLeadActivityUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    outcome?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    performedBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lead?: PlatformLeadUpdateOneRequiredWithoutActivitiesNestedInput
+  }
+
+  export type PlatformLeadActivityUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    leadId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    outcome?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    performedBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformLeadActivityCreateManyInput = {
+    id?: string
+    leadId: string
+    type: string
+    outcome?: string | null
+    notes?: string | null
+    performedBy: string
+    createdAt?: Date | string
+  }
+
+  export type PlatformLeadActivityUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    outcome?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    performedBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformLeadActivityUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    leadId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    outcome?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    performedBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeadImportBatchCreateInput = {
+    id?: string
+    fileName: string
+    totalRows: number
+    successCount?: number
+    errorCount?: number
+    duplicateCount?: number
+    errors?: NullableJsonNullValueInput | InputJsonValue
+    importedBy: string
+    createdAt?: Date | string
+  }
+
+  export type LeadImportBatchUncheckedCreateInput = {
+    id?: string
+    fileName: string
+    totalRows: number
+    successCount?: number
+    errorCount?: number
+    duplicateCount?: number
+    errors?: NullableJsonNullValueInput | InputJsonValue
+    importedBy: string
+    createdAt?: Date | string
+  }
+
+  export type LeadImportBatchUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    totalRows?: IntFieldUpdateOperationsInput | number
+    successCount?: IntFieldUpdateOperationsInput | number
+    errorCount?: IntFieldUpdateOperationsInput | number
+    duplicateCount?: IntFieldUpdateOperationsInput | number
+    errors?: NullableJsonNullValueInput | InputJsonValue
+    importedBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeadImportBatchUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    totalRows?: IntFieldUpdateOperationsInput | number
+    successCount?: IntFieldUpdateOperationsInput | number
+    errorCount?: IntFieldUpdateOperationsInput | number
+    duplicateCount?: IntFieldUpdateOperationsInput | number
+    errors?: NullableJsonNullValueInput | InputJsonValue
+    importedBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeadImportBatchCreateManyInput = {
+    id?: string
+    fileName: string
+    totalRows: number
+    successCount?: number
+    errorCount?: number
+    duplicateCount?: number
+    errors?: NullableJsonNullValueInput | InputJsonValue
+    importedBy: string
+    createdAt?: Date | string
+  }
+
+  export type LeadImportBatchUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    totalRows?: IntFieldUpdateOperationsInput | number
+    successCount?: IntFieldUpdateOperationsInput | number
+    errorCount?: IntFieldUpdateOperationsInput | number
+    duplicateCount?: IntFieldUpdateOperationsInput | number
+    errors?: NullableJsonNullValueInput | InputJsonValue
+    importedBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeadImportBatchUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    totalRows?: IntFieldUpdateOperationsInput | number
+    successCount?: IntFieldUpdateOperationsInput | number
+    errorCount?: IntFieldUpdateOperationsInput | number
+    duplicateCount?: IntFieldUpdateOperationsInput | number
+    errors?: NullableJsonNullValueInput | InputJsonValue
+    importedBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type GlobalWhatsAppTemplateCreateInput = {
+    id?: string
+    name: string
+    category: string
+    language?: string
+    defaultHeader?: string | null
+    defaultBody: string
+    defaultFooter?: string | null
+    defaultButtons?: NullableJsonNullValueInput | InputJsonValue
+    buttonType?: string | null
+    buttons?: NullableJsonNullValueInput | InputJsonValue
+    useRichFormatting?: boolean
+    variables?: GlobalWhatsAppTemplateCreatevariablesInput | string[]
+    description?: string | null
+    isRecommended?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type GlobalWhatsAppTemplateUncheckedCreateInput = {
+    id?: string
+    name: string
+    category: string
+    language?: string
+    defaultHeader?: string | null
+    defaultBody: string
+    defaultFooter?: string | null
+    defaultButtons?: NullableJsonNullValueInput | InputJsonValue
+    buttonType?: string | null
+    buttons?: NullableJsonNullValueInput | InputJsonValue
+    useRichFormatting?: boolean
+    variables?: GlobalWhatsAppTemplateCreatevariablesInput | string[]
+    description?: string | null
+    isRecommended?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type GlobalWhatsAppTemplateUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    language?: StringFieldUpdateOperationsInput | string
+    defaultHeader?: NullableStringFieldUpdateOperationsInput | string | null
+    defaultBody?: StringFieldUpdateOperationsInput | string
+    defaultFooter?: NullableStringFieldUpdateOperationsInput | string | null
+    defaultButtons?: NullableJsonNullValueInput | InputJsonValue
+    buttonType?: NullableStringFieldUpdateOperationsInput | string | null
+    buttons?: NullableJsonNullValueInput | InputJsonValue
+    useRichFormatting?: BoolFieldUpdateOperationsInput | boolean
+    variables?: GlobalWhatsAppTemplateUpdatevariablesInput | string[]
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isRecommended?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type GlobalWhatsAppTemplateUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    language?: StringFieldUpdateOperationsInput | string
+    defaultHeader?: NullableStringFieldUpdateOperationsInput | string | null
+    defaultBody?: StringFieldUpdateOperationsInput | string
+    defaultFooter?: NullableStringFieldUpdateOperationsInput | string | null
+    defaultButtons?: NullableJsonNullValueInput | InputJsonValue
+    buttonType?: NullableStringFieldUpdateOperationsInput | string | null
+    buttons?: NullableJsonNullValueInput | InputJsonValue
+    useRichFormatting?: BoolFieldUpdateOperationsInput | boolean
+    variables?: GlobalWhatsAppTemplateUpdatevariablesInput | string[]
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isRecommended?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type GlobalWhatsAppTemplateCreateManyInput = {
+    id?: string
+    name: string
+    category: string
+    language?: string
+    defaultHeader?: string | null
+    defaultBody: string
+    defaultFooter?: string | null
+    defaultButtons?: NullableJsonNullValueInput | InputJsonValue
+    buttonType?: string | null
+    buttons?: NullableJsonNullValueInput | InputJsonValue
+    useRichFormatting?: boolean
+    variables?: GlobalWhatsAppTemplateCreatevariablesInput | string[]
+    description?: string | null
+    isRecommended?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type GlobalWhatsAppTemplateUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    language?: StringFieldUpdateOperationsInput | string
+    defaultHeader?: NullableStringFieldUpdateOperationsInput | string | null
+    defaultBody?: StringFieldUpdateOperationsInput | string
+    defaultFooter?: NullableStringFieldUpdateOperationsInput | string | null
+    defaultButtons?: NullableJsonNullValueInput | InputJsonValue
+    buttonType?: NullableStringFieldUpdateOperationsInput | string | null
+    buttons?: NullableJsonNullValueInput | InputJsonValue
+    useRichFormatting?: BoolFieldUpdateOperationsInput | boolean
+    variables?: GlobalWhatsAppTemplateUpdatevariablesInput | string[]
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isRecommended?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type GlobalWhatsAppTemplateUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    language?: StringFieldUpdateOperationsInput | string
+    defaultHeader?: NullableStringFieldUpdateOperationsInput | string | null
+    defaultBody?: StringFieldUpdateOperationsInput | string
+    defaultFooter?: NullableStringFieldUpdateOperationsInput | string | null
+    defaultButtons?: NullableJsonNullValueInput | InputJsonValue
+    buttonType?: NullableStringFieldUpdateOperationsInput | string | null
+    buttons?: NullableJsonNullValueInput | InputJsonValue
+    useRichFormatting?: BoolFieldUpdateOperationsInput | boolean
+    variables?: GlobalWhatsAppTemplateUpdatevariablesInput | string[]
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isRecommended?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -49167,12 +60472,6 @@ export namespace Prisma {
     none?: TenantAdminTemporaryPasswordWhereInput
   }
 
-  export type EmailProviderConfigListRelationFilter = {
-    every?: EmailProviderConfigWhereInput
-    some?: EmailProviderConfigWhereInput
-    none?: EmailProviderConfigWhereInput
-  }
-
   export type PlatformIntegrationListRelationFilter = {
     every?: PlatformIntegrationWhereInput
     some?: PlatformIntegrationWhereInput
@@ -49188,6 +60487,12 @@ export namespace Prisma {
     every?: SuperAdminWhereInput
     some?: SuperAdminWhereInput
     none?: SuperAdminWhereInput
+  }
+
+  export type SuperAdminSessionListRelationFilter = {
+    every?: SuperAdminSessionWhereInput
+    some?: SuperAdminSessionWhereInput
+    none?: SuperAdminSessionWhereInput
   }
 
   export type AuditLogOrderByRelationAggregateInput = {
@@ -49206,15 +60511,15 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
-  export type EmailProviderConfigOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
   export type PlatformIntegrationOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
   export type SuperAdminOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SuperAdminSessionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -49277,15 +60582,73 @@ export namespace Prisma {
     _max?: NestedBoolFilter<$PrismaModel>
   }
 
-  export type FloatFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatFilter<$PrismaModel> | number
+  export type SuperAdminRelationFilter = {
+    is?: SuperAdminWhereInput
+    isNot?: SuperAdminWhereInput
+  }
+
+  export type SuperAdminSessionActivityListRelationFilter = {
+    every?: SuperAdminSessionActivityWhereInput
+    some?: SuperAdminSessionActivityWhereInput
+    none?: SuperAdminSessionActivityWhereInput
+  }
+
+  export type SuperAdminSessionActivityOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SuperAdminSessionCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    sessionToken?: SortOrder
+    refreshToken?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    deviceFingerprint?: SortOrder
+    isActive?: SortOrder
+    isRevoked?: SortOrder
+    revokedAt?: SortOrder
+    revokedBy?: SortOrder
+    revokedReason?: SortOrder
+    createdAt?: SortOrder
+    lastActivityAt?: SortOrder
+    expiresAt?: SortOrder
+  }
+
+  export type SuperAdminSessionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    sessionToken?: SortOrder
+    refreshToken?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    deviceFingerprint?: SortOrder
+    isActive?: SortOrder
+    isRevoked?: SortOrder
+    revokedAt?: SortOrder
+    revokedBy?: SortOrder
+    revokedReason?: SortOrder
+    createdAt?: SortOrder
+    lastActivityAt?: SortOrder
+    expiresAt?: SortOrder
+  }
+
+  export type SuperAdminSessionMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    sessionToken?: SortOrder
+    refreshToken?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    deviceFingerprint?: SortOrder
+    isActive?: SortOrder
+    isRevoked?: SortOrder
+    revokedAt?: SortOrder
+    revokedBy?: SortOrder
+    revokedReason?: SortOrder
+    createdAt?: SortOrder
+    lastActivityAt?: SortOrder
+    expiresAt?: SortOrder
   }
 
   export type IntNullableFilter<$PrismaModel = never> = {
@@ -49297,6 +60660,128 @@ export namespace Prisma {
     gt?: number | IntFieldRefInput<$PrismaModel>
     gte?: number | IntFieldRefInput<$PrismaModel>
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type SuperAdminSessionRelationFilter = {
+    is?: SuperAdminSessionWhereInput
+    isNot?: SuperAdminSessionWhereInput
+  }
+
+  export type SuperAdminSessionActivityCountOrderByAggregateInput = {
+    id?: SortOrder
+    sessionId?: SortOrder
+    action?: SortOrder
+    endpoint?: SortOrder
+    method?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    statusCode?: SortOrder
+    timestamp?: SortOrder
+  }
+
+  export type SuperAdminSessionActivityAvgOrderByAggregateInput = {
+    statusCode?: SortOrder
+  }
+
+  export type SuperAdminSessionActivityMaxOrderByAggregateInput = {
+    id?: SortOrder
+    sessionId?: SortOrder
+    action?: SortOrder
+    endpoint?: SortOrder
+    method?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    statusCode?: SortOrder
+    timestamp?: SortOrder
+  }
+
+  export type SuperAdminSessionActivityMinOrderByAggregateInput = {
+    id?: SortOrder
+    sessionId?: SortOrder
+    action?: SortOrder
+    endpoint?: SortOrder
+    method?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    statusCode?: SortOrder
+    timestamp?: SortOrder
+  }
+
+  export type SuperAdminSessionActivitySumOrderByAggregateInput = {
+    statusCode?: SortOrder
+  }
+
+  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type SecurityEventCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    portal?: SortOrder
+    eventType?: SortOrder
+    severity?: SortOrder
+    description?: SortOrder
+    metadata?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    resolved?: SortOrder
+    resolvedAt?: SortOrder
+    resolvedBy?: SortOrder
+    timestamp?: SortOrder
+  }
+
+  export type SecurityEventMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    portal?: SortOrder
+    eventType?: SortOrder
+    severity?: SortOrder
+    description?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    resolved?: SortOrder
+    resolvedAt?: SortOrder
+    resolvedBy?: SortOrder
+    timestamp?: SortOrder
+  }
+
+  export type SecurityEventMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    portal?: SortOrder
+    eventType?: SortOrder
+    severity?: SortOrder
+    description?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    resolved?: SortOrder
+    resolvedAt?: SortOrder
+    resolvedBy?: SortOrder
+    timestamp?: SortOrder
+  }
+
+  export type FloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
   }
 
   export type DatabaseBackupScheduleNullableRelationFilter = {
@@ -49595,22 +61080,6 @@ export namespace Prisma {
     _sum?: NestedFloatFilter<$PrismaModel>
     _min?: NestedFloatFilter<$PrismaModel>
     _max?: NestedFloatFilter<$PrismaModel>
-  }
-
-  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedIntNullableFilter<$PrismaModel>
-    _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
   export type FloatNullableFilter<$PrismaModel = never> = {
@@ -50223,11 +61692,6 @@ export namespace Prisma {
     assignedAt?: SortOrder
   }
 
-  export type SuperAdminRelationFilter = {
-    is?: SuperAdminWhereInput
-    isNot?: SuperAdminWhereInput
-  }
-
   export type AuditLogCountOrderByAggregateInput = {
     id?: SortOrder
     adminId?: SortOrder
@@ -50648,52 +62112,6 @@ export namespace Prisma {
     createdBy?: SortOrder
   }
 
-  export type EmailProviderConfigCountOrderByAggregateInput = {
-    id?: SortOrder
-    provider?: SortOrder
-    apiKeyEncrypted?: SortOrder
-    fromEmail?: SortOrder
-    fromName?: SortOrder
-    replyToEmail?: SortOrder
-    emailSendingEnabled?: SortOrder
-    isActive?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-    createdBy?: SortOrder
-    lastTestedAt?: SortOrder
-    lastTestResult?: SortOrder
-  }
-
-  export type EmailProviderConfigMaxOrderByAggregateInput = {
-    id?: SortOrder
-    provider?: SortOrder
-    apiKeyEncrypted?: SortOrder
-    fromEmail?: SortOrder
-    fromName?: SortOrder
-    replyToEmail?: SortOrder
-    emailSendingEnabled?: SortOrder
-    isActive?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-    createdBy?: SortOrder
-    lastTestedAt?: SortOrder
-  }
-
-  export type EmailProviderConfigMinOrderByAggregateInput = {
-    id?: SortOrder
-    provider?: SortOrder
-    apiKeyEncrypted?: SortOrder
-    fromEmail?: SortOrder
-    fromName?: SortOrder
-    replyToEmail?: SortOrder
-    emailSendingEnabled?: SortOrder
-    isActive?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-    createdBy?: SortOrder
-    lastTestedAt?: SortOrder
-  }
-
   export type PlatformIntegrationProviderNameCompoundUniqueInput = {
     provider: string
     name: string
@@ -51055,6 +62473,406 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
+  export type PlatformCampaignMessageListRelationFilter = {
+    every?: PlatformCampaignMessageWhereInput
+    some?: PlatformCampaignMessageWhereInput
+    none?: PlatformCampaignMessageWhereInput
+  }
+
+  export type PlatformCampaignMessageOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PlatformCampaignCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    type?: SortOrder
+    status?: SortOrder
+    targetAudience?: SortOrder
+    channels?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    emailSubject?: SortOrder
+    emailContent?: SortOrder
+    inAppMessage?: SortOrder
+    ctaText?: SortOrder
+    ctaUrl?: SortOrder
+    sentCount?: SortOrder
+    openedCount?: SortOrder
+    clickedCount?: SortOrder
+    convertedCount?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PlatformCampaignAvgOrderByAggregateInput = {
+    sentCount?: SortOrder
+    openedCount?: SortOrder
+    clickedCount?: SortOrder
+    convertedCount?: SortOrder
+  }
+
+  export type PlatformCampaignMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    type?: SortOrder
+    status?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    emailSubject?: SortOrder
+    emailContent?: SortOrder
+    inAppMessage?: SortOrder
+    ctaText?: SortOrder
+    ctaUrl?: SortOrder
+    sentCount?: SortOrder
+    openedCount?: SortOrder
+    clickedCount?: SortOrder
+    convertedCount?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PlatformCampaignMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    type?: SortOrder
+    status?: SortOrder
+    startDate?: SortOrder
+    endDate?: SortOrder
+    emailSubject?: SortOrder
+    emailContent?: SortOrder
+    inAppMessage?: SortOrder
+    ctaText?: SortOrder
+    ctaUrl?: SortOrder
+    sentCount?: SortOrder
+    openedCount?: SortOrder
+    clickedCount?: SortOrder
+    convertedCount?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PlatformCampaignSumOrderByAggregateInput = {
+    sentCount?: SortOrder
+    openedCount?: SortOrder
+    clickedCount?: SortOrder
+    convertedCount?: SortOrder
+  }
+
+  export type PlatformCampaignRelationFilter = {
+    is?: PlatformCampaignWhereInput
+    isNot?: PlatformCampaignWhereInput
+  }
+
+  export type PlatformCampaignMessageCountOrderByAggregateInput = {
+    id?: SortOrder
+    campaignId?: SortOrder
+    tenantId?: SortOrder
+    recipientEmail?: SortOrder
+    recipientName?: SortOrder
+    channel?: SortOrder
+    subject?: SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    sentAt?: SortOrder
+    deliveredAt?: SortOrder
+    openedAt?: SortOrder
+    clickedAt?: SortOrder
+    failedAt?: SortOrder
+    errorMessage?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type PlatformCampaignMessageMaxOrderByAggregateInput = {
+    id?: SortOrder
+    campaignId?: SortOrder
+    tenantId?: SortOrder
+    recipientEmail?: SortOrder
+    recipientName?: SortOrder
+    channel?: SortOrder
+    subject?: SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    sentAt?: SortOrder
+    deliveredAt?: SortOrder
+    openedAt?: SortOrder
+    clickedAt?: SortOrder
+    failedAt?: SortOrder
+    errorMessage?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type PlatformCampaignMessageMinOrderByAggregateInput = {
+    id?: SortOrder
+    campaignId?: SortOrder
+    tenantId?: SortOrder
+    recipientEmail?: SortOrder
+    recipientName?: SortOrder
+    channel?: SortOrder
+    subject?: SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    sentAt?: SortOrder
+    deliveredAt?: SortOrder
+    openedAt?: SortOrder
+    clickedAt?: SortOrder
+    failedAt?: SortOrder
+    errorMessage?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type PlatformLeadActivityListRelationFilter = {
+    every?: PlatformLeadActivityWhereInput
+    some?: PlatformLeadActivityWhereInput
+    none?: PlatformLeadActivityWhereInput
+  }
+
+  export type PlatformLeadActivityOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PlatformLeadCountOrderByAggregateInput = {
+    id?: SortOrder
+    organizationName?: SortOrder
+    contactName?: SortOrder
+    email?: SortOrder
+    phone?: SortOrder
+    type?: SortOrder
+    city?: SortOrder
+    state?: SortOrder
+    country?: SortOrder
+    source?: SortOrder
+    sourceDetails?: SortOrder
+    status?: SortOrder
+    score?: SortOrder
+    interestedPlan?: SortOrder
+    estimatedBudget?: SortOrder
+    timeline?: SortOrder
+    assignedTo?: SortOrder
+    assignedAt?: SortOrder
+    convertedToTenant?: SortOrder
+    tenantId?: SortOrder
+    convertedAt?: SortOrder
+    lastContactedAt?: SortOrder
+    nextFollowUpAt?: SortOrder
+    notes?: SortOrder
+    importBatchId?: SortOrder
+    importedAt?: SortOrder
+    importedBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PlatformLeadAvgOrderByAggregateInput = {
+    score?: SortOrder
+  }
+
+  export type PlatformLeadMaxOrderByAggregateInput = {
+    id?: SortOrder
+    organizationName?: SortOrder
+    contactName?: SortOrder
+    email?: SortOrder
+    phone?: SortOrder
+    type?: SortOrder
+    city?: SortOrder
+    state?: SortOrder
+    country?: SortOrder
+    source?: SortOrder
+    status?: SortOrder
+    score?: SortOrder
+    interestedPlan?: SortOrder
+    estimatedBudget?: SortOrder
+    timeline?: SortOrder
+    assignedTo?: SortOrder
+    assignedAt?: SortOrder
+    convertedToTenant?: SortOrder
+    tenantId?: SortOrder
+    convertedAt?: SortOrder
+    lastContactedAt?: SortOrder
+    nextFollowUpAt?: SortOrder
+    notes?: SortOrder
+    importBatchId?: SortOrder
+    importedAt?: SortOrder
+    importedBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PlatformLeadMinOrderByAggregateInput = {
+    id?: SortOrder
+    organizationName?: SortOrder
+    contactName?: SortOrder
+    email?: SortOrder
+    phone?: SortOrder
+    type?: SortOrder
+    city?: SortOrder
+    state?: SortOrder
+    country?: SortOrder
+    source?: SortOrder
+    status?: SortOrder
+    score?: SortOrder
+    interestedPlan?: SortOrder
+    estimatedBudget?: SortOrder
+    timeline?: SortOrder
+    assignedTo?: SortOrder
+    assignedAt?: SortOrder
+    convertedToTenant?: SortOrder
+    tenantId?: SortOrder
+    convertedAt?: SortOrder
+    lastContactedAt?: SortOrder
+    nextFollowUpAt?: SortOrder
+    notes?: SortOrder
+    importBatchId?: SortOrder
+    importedAt?: SortOrder
+    importedBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PlatformLeadSumOrderByAggregateInput = {
+    score?: SortOrder
+  }
+
+  export type PlatformLeadRelationFilter = {
+    is?: PlatformLeadWhereInput
+    isNot?: PlatformLeadWhereInput
+  }
+
+  export type PlatformLeadActivityCountOrderByAggregateInput = {
+    id?: SortOrder
+    leadId?: SortOrder
+    type?: SortOrder
+    outcome?: SortOrder
+    notes?: SortOrder
+    performedBy?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type PlatformLeadActivityMaxOrderByAggregateInput = {
+    id?: SortOrder
+    leadId?: SortOrder
+    type?: SortOrder
+    outcome?: SortOrder
+    notes?: SortOrder
+    performedBy?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type PlatformLeadActivityMinOrderByAggregateInput = {
+    id?: SortOrder
+    leadId?: SortOrder
+    type?: SortOrder
+    outcome?: SortOrder
+    notes?: SortOrder
+    performedBy?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type LeadImportBatchCountOrderByAggregateInput = {
+    id?: SortOrder
+    fileName?: SortOrder
+    totalRows?: SortOrder
+    successCount?: SortOrder
+    errorCount?: SortOrder
+    duplicateCount?: SortOrder
+    errors?: SortOrder
+    importedBy?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type LeadImportBatchAvgOrderByAggregateInput = {
+    totalRows?: SortOrder
+    successCount?: SortOrder
+    errorCount?: SortOrder
+    duplicateCount?: SortOrder
+  }
+
+  export type LeadImportBatchMaxOrderByAggregateInput = {
+    id?: SortOrder
+    fileName?: SortOrder
+    totalRows?: SortOrder
+    successCount?: SortOrder
+    errorCount?: SortOrder
+    duplicateCount?: SortOrder
+    importedBy?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type LeadImportBatchMinOrderByAggregateInput = {
+    id?: SortOrder
+    fileName?: SortOrder
+    totalRows?: SortOrder
+    successCount?: SortOrder
+    errorCount?: SortOrder
+    duplicateCount?: SortOrder
+    importedBy?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type LeadImportBatchSumOrderByAggregateInput = {
+    totalRows?: SortOrder
+    successCount?: SortOrder
+    errorCount?: SortOrder
+    duplicateCount?: SortOrder
+  }
+
+  export type GlobalWhatsAppTemplateCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    category?: SortOrder
+    language?: SortOrder
+    defaultHeader?: SortOrder
+    defaultBody?: SortOrder
+    defaultFooter?: SortOrder
+    defaultButtons?: SortOrder
+    buttonType?: SortOrder
+    buttons?: SortOrder
+    useRichFormatting?: SortOrder
+    variables?: SortOrder
+    description?: SortOrder
+    isRecommended?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type GlobalWhatsAppTemplateMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    category?: SortOrder
+    language?: SortOrder
+    defaultHeader?: SortOrder
+    defaultBody?: SortOrder
+    defaultFooter?: SortOrder
+    buttonType?: SortOrder
+    useRichFormatting?: SortOrder
+    description?: SortOrder
+    isRecommended?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type GlobalWhatsAppTemplateMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    category?: SortOrder
+    language?: SortOrder
+    defaultHeader?: SortOrder
+    defaultBody?: SortOrder
+    defaultFooter?: SortOrder
+    buttonType?: SortOrder
+    useRichFormatting?: SortOrder
+    description?: SortOrder
+    isRecommended?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
   export type SubscriptionPlanCreateNestedManyWithoutOrganizationTypeInput = {
     create?: XOR<SubscriptionPlanCreateWithoutOrganizationTypeInput, SubscriptionPlanUncheckedCreateWithoutOrganizationTypeInput> | SubscriptionPlanCreateWithoutOrganizationTypeInput[] | SubscriptionPlanUncheckedCreateWithoutOrganizationTypeInput[]
     connectOrCreate?: SubscriptionPlanCreateOrConnectWithoutOrganizationTypeInput | SubscriptionPlanCreateOrConnectWithoutOrganizationTypeInput[]
@@ -51205,13 +63023,6 @@ export namespace Prisma {
     connect?: TenantAdminTemporaryPasswordWhereUniqueInput | TenantAdminTemporaryPasswordWhereUniqueInput[]
   }
 
-  export type EmailProviderConfigCreateNestedManyWithoutCreatorInput = {
-    create?: XOR<EmailProviderConfigCreateWithoutCreatorInput, EmailProviderConfigUncheckedCreateWithoutCreatorInput> | EmailProviderConfigCreateWithoutCreatorInput[] | EmailProviderConfigUncheckedCreateWithoutCreatorInput[]
-    connectOrCreate?: EmailProviderConfigCreateOrConnectWithoutCreatorInput | EmailProviderConfigCreateOrConnectWithoutCreatorInput[]
-    createMany?: EmailProviderConfigCreateManyCreatorInputEnvelope
-    connect?: EmailProviderConfigWhereUniqueInput | EmailProviderConfigWhereUniqueInput[]
-  }
-
   export type PlatformIntegrationCreateNestedManyWithoutCreatorInput = {
     create?: XOR<PlatformIntegrationCreateWithoutCreatorInput, PlatformIntegrationUncheckedCreateWithoutCreatorInput> | PlatformIntegrationCreateWithoutCreatorInput[] | PlatformIntegrationUncheckedCreateWithoutCreatorInput[]
     connectOrCreate?: PlatformIntegrationCreateOrConnectWithoutCreatorInput | PlatformIntegrationCreateOrConnectWithoutCreatorInput[]
@@ -51230,6 +63041,13 @@ export namespace Prisma {
     connectOrCreate?: SuperAdminCreateOrConnectWithoutCreatedByAdminInput | SuperAdminCreateOrConnectWithoutCreatedByAdminInput[]
     createMany?: SuperAdminCreateManyCreatedByAdminInputEnvelope
     connect?: SuperAdminWhereUniqueInput | SuperAdminWhereUniqueInput[]
+  }
+
+  export type SuperAdminSessionCreateNestedManyWithoutUserInput = {
+    create?: XOR<SuperAdminSessionCreateWithoutUserInput, SuperAdminSessionUncheckedCreateWithoutUserInput> | SuperAdminSessionCreateWithoutUserInput[] | SuperAdminSessionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SuperAdminSessionCreateOrConnectWithoutUserInput | SuperAdminSessionCreateOrConnectWithoutUserInput[]
+    createMany?: SuperAdminSessionCreateManyUserInputEnvelope
+    connect?: SuperAdminSessionWhereUniqueInput | SuperAdminSessionWhereUniqueInput[]
   }
 
   export type AuditLogUncheckedCreateNestedManyWithoutAdminInput = {
@@ -51260,13 +63078,6 @@ export namespace Prisma {
     connect?: TenantAdminTemporaryPasswordWhereUniqueInput | TenantAdminTemporaryPasswordWhereUniqueInput[]
   }
 
-  export type EmailProviderConfigUncheckedCreateNestedManyWithoutCreatorInput = {
-    create?: XOR<EmailProviderConfigCreateWithoutCreatorInput, EmailProviderConfigUncheckedCreateWithoutCreatorInput> | EmailProviderConfigCreateWithoutCreatorInput[] | EmailProviderConfigUncheckedCreateWithoutCreatorInput[]
-    connectOrCreate?: EmailProviderConfigCreateOrConnectWithoutCreatorInput | EmailProviderConfigCreateOrConnectWithoutCreatorInput[]
-    createMany?: EmailProviderConfigCreateManyCreatorInputEnvelope
-    connect?: EmailProviderConfigWhereUniqueInput | EmailProviderConfigWhereUniqueInput[]
-  }
-
   export type PlatformIntegrationUncheckedCreateNestedManyWithoutCreatorInput = {
     create?: XOR<PlatformIntegrationCreateWithoutCreatorInput, PlatformIntegrationUncheckedCreateWithoutCreatorInput> | PlatformIntegrationCreateWithoutCreatorInput[] | PlatformIntegrationUncheckedCreateWithoutCreatorInput[]
     connectOrCreate?: PlatformIntegrationCreateOrConnectWithoutCreatorInput | PlatformIntegrationCreateOrConnectWithoutCreatorInput[]
@@ -51279,6 +63090,13 @@ export namespace Prisma {
     connectOrCreate?: SuperAdminCreateOrConnectWithoutCreatedByAdminInput | SuperAdminCreateOrConnectWithoutCreatedByAdminInput[]
     createMany?: SuperAdminCreateManyCreatedByAdminInputEnvelope
     connect?: SuperAdminWhereUniqueInput | SuperAdminWhereUniqueInput[]
+  }
+
+  export type SuperAdminSessionUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<SuperAdminSessionCreateWithoutUserInput, SuperAdminSessionUncheckedCreateWithoutUserInput> | SuperAdminSessionCreateWithoutUserInput[] | SuperAdminSessionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SuperAdminSessionCreateOrConnectWithoutUserInput | SuperAdminSessionCreateOrConnectWithoutUserInput[]
+    createMany?: SuperAdminSessionCreateManyUserInputEnvelope
+    connect?: SuperAdminSessionWhereUniqueInput | SuperAdminSessionWhereUniqueInput[]
   }
 
   export type BoolFieldUpdateOperationsInput = {
@@ -51341,20 +63159,6 @@ export namespace Prisma {
     deleteMany?: TenantAdminTemporaryPasswordScalarWhereInput | TenantAdminTemporaryPasswordScalarWhereInput[]
   }
 
-  export type EmailProviderConfigUpdateManyWithoutCreatorNestedInput = {
-    create?: XOR<EmailProviderConfigCreateWithoutCreatorInput, EmailProviderConfigUncheckedCreateWithoutCreatorInput> | EmailProviderConfigCreateWithoutCreatorInput[] | EmailProviderConfigUncheckedCreateWithoutCreatorInput[]
-    connectOrCreate?: EmailProviderConfigCreateOrConnectWithoutCreatorInput | EmailProviderConfigCreateOrConnectWithoutCreatorInput[]
-    upsert?: EmailProviderConfigUpsertWithWhereUniqueWithoutCreatorInput | EmailProviderConfigUpsertWithWhereUniqueWithoutCreatorInput[]
-    createMany?: EmailProviderConfigCreateManyCreatorInputEnvelope
-    set?: EmailProviderConfigWhereUniqueInput | EmailProviderConfigWhereUniqueInput[]
-    disconnect?: EmailProviderConfigWhereUniqueInput | EmailProviderConfigWhereUniqueInput[]
-    delete?: EmailProviderConfigWhereUniqueInput | EmailProviderConfigWhereUniqueInput[]
-    connect?: EmailProviderConfigWhereUniqueInput | EmailProviderConfigWhereUniqueInput[]
-    update?: EmailProviderConfigUpdateWithWhereUniqueWithoutCreatorInput | EmailProviderConfigUpdateWithWhereUniqueWithoutCreatorInput[]
-    updateMany?: EmailProviderConfigUpdateManyWithWhereWithoutCreatorInput | EmailProviderConfigUpdateManyWithWhereWithoutCreatorInput[]
-    deleteMany?: EmailProviderConfigScalarWhereInput | EmailProviderConfigScalarWhereInput[]
-  }
-
   export type PlatformIntegrationUpdateManyWithoutCreatorNestedInput = {
     create?: XOR<PlatformIntegrationCreateWithoutCreatorInput, PlatformIntegrationUncheckedCreateWithoutCreatorInput> | PlatformIntegrationCreateWithoutCreatorInput[] | PlatformIntegrationUncheckedCreateWithoutCreatorInput[]
     connectOrCreate?: PlatformIntegrationCreateOrConnectWithoutCreatorInput | PlatformIntegrationCreateOrConnectWithoutCreatorInput[]
@@ -51391,6 +63195,20 @@ export namespace Prisma {
     update?: SuperAdminUpdateWithWhereUniqueWithoutCreatedByAdminInput | SuperAdminUpdateWithWhereUniqueWithoutCreatedByAdminInput[]
     updateMany?: SuperAdminUpdateManyWithWhereWithoutCreatedByAdminInput | SuperAdminUpdateManyWithWhereWithoutCreatedByAdminInput[]
     deleteMany?: SuperAdminScalarWhereInput | SuperAdminScalarWhereInput[]
+  }
+
+  export type SuperAdminSessionUpdateManyWithoutUserNestedInput = {
+    create?: XOR<SuperAdminSessionCreateWithoutUserInput, SuperAdminSessionUncheckedCreateWithoutUserInput> | SuperAdminSessionCreateWithoutUserInput[] | SuperAdminSessionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SuperAdminSessionCreateOrConnectWithoutUserInput | SuperAdminSessionCreateOrConnectWithoutUserInput[]
+    upsert?: SuperAdminSessionUpsertWithWhereUniqueWithoutUserInput | SuperAdminSessionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: SuperAdminSessionCreateManyUserInputEnvelope
+    set?: SuperAdminSessionWhereUniqueInput | SuperAdminSessionWhereUniqueInput[]
+    disconnect?: SuperAdminSessionWhereUniqueInput | SuperAdminSessionWhereUniqueInput[]
+    delete?: SuperAdminSessionWhereUniqueInput | SuperAdminSessionWhereUniqueInput[]
+    connect?: SuperAdminSessionWhereUniqueInput | SuperAdminSessionWhereUniqueInput[]
+    update?: SuperAdminSessionUpdateWithWhereUniqueWithoutUserInput | SuperAdminSessionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: SuperAdminSessionUpdateManyWithWhereWithoutUserInput | SuperAdminSessionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: SuperAdminSessionScalarWhereInput | SuperAdminSessionScalarWhereInput[]
   }
 
   export type AuditLogUncheckedUpdateManyWithoutAdminNestedInput = {
@@ -51449,20 +63267,6 @@ export namespace Prisma {
     deleteMany?: TenantAdminTemporaryPasswordScalarWhereInput | TenantAdminTemporaryPasswordScalarWhereInput[]
   }
 
-  export type EmailProviderConfigUncheckedUpdateManyWithoutCreatorNestedInput = {
-    create?: XOR<EmailProviderConfigCreateWithoutCreatorInput, EmailProviderConfigUncheckedCreateWithoutCreatorInput> | EmailProviderConfigCreateWithoutCreatorInput[] | EmailProviderConfigUncheckedCreateWithoutCreatorInput[]
-    connectOrCreate?: EmailProviderConfigCreateOrConnectWithoutCreatorInput | EmailProviderConfigCreateOrConnectWithoutCreatorInput[]
-    upsert?: EmailProviderConfigUpsertWithWhereUniqueWithoutCreatorInput | EmailProviderConfigUpsertWithWhereUniqueWithoutCreatorInput[]
-    createMany?: EmailProviderConfigCreateManyCreatorInputEnvelope
-    set?: EmailProviderConfigWhereUniqueInput | EmailProviderConfigWhereUniqueInput[]
-    disconnect?: EmailProviderConfigWhereUniqueInput | EmailProviderConfigWhereUniqueInput[]
-    delete?: EmailProviderConfigWhereUniqueInput | EmailProviderConfigWhereUniqueInput[]
-    connect?: EmailProviderConfigWhereUniqueInput | EmailProviderConfigWhereUniqueInput[]
-    update?: EmailProviderConfigUpdateWithWhereUniqueWithoutCreatorInput | EmailProviderConfigUpdateWithWhereUniqueWithoutCreatorInput[]
-    updateMany?: EmailProviderConfigUpdateManyWithWhereWithoutCreatorInput | EmailProviderConfigUpdateManyWithWhereWithoutCreatorInput[]
-    deleteMany?: EmailProviderConfigScalarWhereInput | EmailProviderConfigScalarWhereInput[]
-  }
-
   export type PlatformIntegrationUncheckedUpdateManyWithoutCreatorNestedInput = {
     create?: XOR<PlatformIntegrationCreateWithoutCreatorInput, PlatformIntegrationUncheckedCreateWithoutCreatorInput> | PlatformIntegrationCreateWithoutCreatorInput[] | PlatformIntegrationUncheckedCreateWithoutCreatorInput[]
     connectOrCreate?: PlatformIntegrationCreateOrConnectWithoutCreatorInput | PlatformIntegrationCreateOrConnectWithoutCreatorInput[]
@@ -51489,6 +63293,98 @@ export namespace Prisma {
     update?: SuperAdminUpdateWithWhereUniqueWithoutCreatedByAdminInput | SuperAdminUpdateWithWhereUniqueWithoutCreatedByAdminInput[]
     updateMany?: SuperAdminUpdateManyWithWhereWithoutCreatedByAdminInput | SuperAdminUpdateManyWithWhereWithoutCreatedByAdminInput[]
     deleteMany?: SuperAdminScalarWhereInput | SuperAdminScalarWhereInput[]
+  }
+
+  export type SuperAdminSessionUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<SuperAdminSessionCreateWithoutUserInput, SuperAdminSessionUncheckedCreateWithoutUserInput> | SuperAdminSessionCreateWithoutUserInput[] | SuperAdminSessionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: SuperAdminSessionCreateOrConnectWithoutUserInput | SuperAdminSessionCreateOrConnectWithoutUserInput[]
+    upsert?: SuperAdminSessionUpsertWithWhereUniqueWithoutUserInput | SuperAdminSessionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: SuperAdminSessionCreateManyUserInputEnvelope
+    set?: SuperAdminSessionWhereUniqueInput | SuperAdminSessionWhereUniqueInput[]
+    disconnect?: SuperAdminSessionWhereUniqueInput | SuperAdminSessionWhereUniqueInput[]
+    delete?: SuperAdminSessionWhereUniqueInput | SuperAdminSessionWhereUniqueInput[]
+    connect?: SuperAdminSessionWhereUniqueInput | SuperAdminSessionWhereUniqueInput[]
+    update?: SuperAdminSessionUpdateWithWhereUniqueWithoutUserInput | SuperAdminSessionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: SuperAdminSessionUpdateManyWithWhereWithoutUserInput | SuperAdminSessionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: SuperAdminSessionScalarWhereInput | SuperAdminSessionScalarWhereInput[]
+  }
+
+  export type SuperAdminCreateNestedOneWithoutSessionsInput = {
+    create?: XOR<SuperAdminCreateWithoutSessionsInput, SuperAdminUncheckedCreateWithoutSessionsInput>
+    connectOrCreate?: SuperAdminCreateOrConnectWithoutSessionsInput
+    connect?: SuperAdminWhereUniqueInput
+  }
+
+  export type SuperAdminSessionActivityCreateNestedManyWithoutSessionInput = {
+    create?: XOR<SuperAdminSessionActivityCreateWithoutSessionInput, SuperAdminSessionActivityUncheckedCreateWithoutSessionInput> | SuperAdminSessionActivityCreateWithoutSessionInput[] | SuperAdminSessionActivityUncheckedCreateWithoutSessionInput[]
+    connectOrCreate?: SuperAdminSessionActivityCreateOrConnectWithoutSessionInput | SuperAdminSessionActivityCreateOrConnectWithoutSessionInput[]
+    createMany?: SuperAdminSessionActivityCreateManySessionInputEnvelope
+    connect?: SuperAdminSessionActivityWhereUniqueInput | SuperAdminSessionActivityWhereUniqueInput[]
+  }
+
+  export type SuperAdminSessionActivityUncheckedCreateNestedManyWithoutSessionInput = {
+    create?: XOR<SuperAdminSessionActivityCreateWithoutSessionInput, SuperAdminSessionActivityUncheckedCreateWithoutSessionInput> | SuperAdminSessionActivityCreateWithoutSessionInput[] | SuperAdminSessionActivityUncheckedCreateWithoutSessionInput[]
+    connectOrCreate?: SuperAdminSessionActivityCreateOrConnectWithoutSessionInput | SuperAdminSessionActivityCreateOrConnectWithoutSessionInput[]
+    createMany?: SuperAdminSessionActivityCreateManySessionInputEnvelope
+    connect?: SuperAdminSessionActivityWhereUniqueInput | SuperAdminSessionActivityWhereUniqueInput[]
+  }
+
+  export type SuperAdminUpdateOneRequiredWithoutSessionsNestedInput = {
+    create?: XOR<SuperAdminCreateWithoutSessionsInput, SuperAdminUncheckedCreateWithoutSessionsInput>
+    connectOrCreate?: SuperAdminCreateOrConnectWithoutSessionsInput
+    upsert?: SuperAdminUpsertWithoutSessionsInput
+    connect?: SuperAdminWhereUniqueInput
+    update?: XOR<XOR<SuperAdminUpdateToOneWithWhereWithoutSessionsInput, SuperAdminUpdateWithoutSessionsInput>, SuperAdminUncheckedUpdateWithoutSessionsInput>
+  }
+
+  export type SuperAdminSessionActivityUpdateManyWithoutSessionNestedInput = {
+    create?: XOR<SuperAdminSessionActivityCreateWithoutSessionInput, SuperAdminSessionActivityUncheckedCreateWithoutSessionInput> | SuperAdminSessionActivityCreateWithoutSessionInput[] | SuperAdminSessionActivityUncheckedCreateWithoutSessionInput[]
+    connectOrCreate?: SuperAdminSessionActivityCreateOrConnectWithoutSessionInput | SuperAdminSessionActivityCreateOrConnectWithoutSessionInput[]
+    upsert?: SuperAdminSessionActivityUpsertWithWhereUniqueWithoutSessionInput | SuperAdminSessionActivityUpsertWithWhereUniqueWithoutSessionInput[]
+    createMany?: SuperAdminSessionActivityCreateManySessionInputEnvelope
+    set?: SuperAdminSessionActivityWhereUniqueInput | SuperAdminSessionActivityWhereUniqueInput[]
+    disconnect?: SuperAdminSessionActivityWhereUniqueInput | SuperAdminSessionActivityWhereUniqueInput[]
+    delete?: SuperAdminSessionActivityWhereUniqueInput | SuperAdminSessionActivityWhereUniqueInput[]
+    connect?: SuperAdminSessionActivityWhereUniqueInput | SuperAdminSessionActivityWhereUniqueInput[]
+    update?: SuperAdminSessionActivityUpdateWithWhereUniqueWithoutSessionInput | SuperAdminSessionActivityUpdateWithWhereUniqueWithoutSessionInput[]
+    updateMany?: SuperAdminSessionActivityUpdateManyWithWhereWithoutSessionInput | SuperAdminSessionActivityUpdateManyWithWhereWithoutSessionInput[]
+    deleteMany?: SuperAdminSessionActivityScalarWhereInput | SuperAdminSessionActivityScalarWhereInput[]
+  }
+
+  export type SuperAdminSessionActivityUncheckedUpdateManyWithoutSessionNestedInput = {
+    create?: XOR<SuperAdminSessionActivityCreateWithoutSessionInput, SuperAdminSessionActivityUncheckedCreateWithoutSessionInput> | SuperAdminSessionActivityCreateWithoutSessionInput[] | SuperAdminSessionActivityUncheckedCreateWithoutSessionInput[]
+    connectOrCreate?: SuperAdminSessionActivityCreateOrConnectWithoutSessionInput | SuperAdminSessionActivityCreateOrConnectWithoutSessionInput[]
+    upsert?: SuperAdminSessionActivityUpsertWithWhereUniqueWithoutSessionInput | SuperAdminSessionActivityUpsertWithWhereUniqueWithoutSessionInput[]
+    createMany?: SuperAdminSessionActivityCreateManySessionInputEnvelope
+    set?: SuperAdminSessionActivityWhereUniqueInput | SuperAdminSessionActivityWhereUniqueInput[]
+    disconnect?: SuperAdminSessionActivityWhereUniqueInput | SuperAdminSessionActivityWhereUniqueInput[]
+    delete?: SuperAdminSessionActivityWhereUniqueInput | SuperAdminSessionActivityWhereUniqueInput[]
+    connect?: SuperAdminSessionActivityWhereUniqueInput | SuperAdminSessionActivityWhereUniqueInput[]
+    update?: SuperAdminSessionActivityUpdateWithWhereUniqueWithoutSessionInput | SuperAdminSessionActivityUpdateWithWhereUniqueWithoutSessionInput[]
+    updateMany?: SuperAdminSessionActivityUpdateManyWithWhereWithoutSessionInput | SuperAdminSessionActivityUpdateManyWithWhereWithoutSessionInput[]
+    deleteMany?: SuperAdminSessionActivityScalarWhereInput | SuperAdminSessionActivityScalarWhereInput[]
+  }
+
+  export type SuperAdminSessionCreateNestedOneWithoutActivitiesInput = {
+    create?: XOR<SuperAdminSessionCreateWithoutActivitiesInput, SuperAdminSessionUncheckedCreateWithoutActivitiesInput>
+    connectOrCreate?: SuperAdminSessionCreateOrConnectWithoutActivitiesInput
+    connect?: SuperAdminSessionWhereUniqueInput
+  }
+
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type SuperAdminSessionUpdateOneRequiredWithoutActivitiesNestedInput = {
+    create?: XOR<SuperAdminSessionCreateWithoutActivitiesInput, SuperAdminSessionUncheckedCreateWithoutActivitiesInput>
+    connectOrCreate?: SuperAdminSessionCreateOrConnectWithoutActivitiesInput
+    upsert?: SuperAdminSessionUpsertWithoutActivitiesInput
+    connect?: SuperAdminSessionWhereUniqueInput
+    update?: XOR<XOR<SuperAdminSessionUpdateToOneWithWhereWithoutActivitiesInput, SuperAdminSessionUpdateWithoutActivitiesInput>, SuperAdminSessionUncheckedUpdateWithoutActivitiesInput>
   }
 
   export type DatabaseBackupScheduleCreateNestedOneWithoutTenantInput = {
@@ -51671,14 +63567,6 @@ export namespace Prisma {
 
   export type FloatFieldUpdateOperationsInput = {
     set?: number
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
-  }
-
-  export type NullableIntFieldUpdateOperationsInput = {
-    set?: number | null
     increment?: number
     decrement?: number
     multiply?: number
@@ -52787,20 +64675,6 @@ export namespace Prisma {
     update?: XOR<XOR<SuperAdminUpdateToOneWithWhereWithoutTemporaryPasswordsInput, SuperAdminUpdateWithoutTemporaryPasswordsInput>, SuperAdminUncheckedUpdateWithoutTemporaryPasswordsInput>
   }
 
-  export type SuperAdminCreateNestedOneWithoutEmailConfigsInput = {
-    create?: XOR<SuperAdminCreateWithoutEmailConfigsInput, SuperAdminUncheckedCreateWithoutEmailConfigsInput>
-    connectOrCreate?: SuperAdminCreateOrConnectWithoutEmailConfigsInput
-    connect?: SuperAdminWhereUniqueInput
-  }
-
-  export type SuperAdminUpdateOneRequiredWithoutEmailConfigsNestedInput = {
-    create?: XOR<SuperAdminCreateWithoutEmailConfigsInput, SuperAdminUncheckedCreateWithoutEmailConfigsInput>
-    connectOrCreate?: SuperAdminCreateOrConnectWithoutEmailConfigsInput
-    upsert?: SuperAdminUpsertWithoutEmailConfigsInput
-    connect?: SuperAdminWhereUniqueInput
-    update?: XOR<XOR<SuperAdminUpdateToOneWithWhereWithoutEmailConfigsInput, SuperAdminUpdateWithoutEmailConfigsInput>, SuperAdminUncheckedUpdateWithoutEmailConfigsInput>
-  }
-
   export type SuperAdminCreateNestedOneWithoutPlatformIntegrationsInput = {
     create?: XOR<SuperAdminCreateWithoutPlatformIntegrationsInput, SuperAdminUncheckedCreateWithoutPlatformIntegrationsInput>
     connectOrCreate?: SuperAdminCreateOrConnectWithoutPlatformIntegrationsInput
@@ -52976,6 +64850,136 @@ export namespace Prisma {
     upsert?: PlatformSettingsUpsertWithoutBankingDetailsInput
     connect?: PlatformSettingsWhereUniqueInput
     update?: XOR<XOR<PlatformSettingsUpdateToOneWithWhereWithoutBankingDetailsInput, PlatformSettingsUpdateWithoutBankingDetailsInput>, PlatformSettingsUncheckedUpdateWithoutBankingDetailsInput>
+  }
+
+  export type PlatformCampaignCreatechannelsInput = {
+    set: string[]
+  }
+
+  export type PlatformCampaignMessageCreateNestedManyWithoutCampaignInput = {
+    create?: XOR<PlatformCampaignMessageCreateWithoutCampaignInput, PlatformCampaignMessageUncheckedCreateWithoutCampaignInput> | PlatformCampaignMessageCreateWithoutCampaignInput[] | PlatformCampaignMessageUncheckedCreateWithoutCampaignInput[]
+    connectOrCreate?: PlatformCampaignMessageCreateOrConnectWithoutCampaignInput | PlatformCampaignMessageCreateOrConnectWithoutCampaignInput[]
+    createMany?: PlatformCampaignMessageCreateManyCampaignInputEnvelope
+    connect?: PlatformCampaignMessageWhereUniqueInput | PlatformCampaignMessageWhereUniqueInput[]
+  }
+
+  export type PlatformCampaignMessageUncheckedCreateNestedManyWithoutCampaignInput = {
+    create?: XOR<PlatformCampaignMessageCreateWithoutCampaignInput, PlatformCampaignMessageUncheckedCreateWithoutCampaignInput> | PlatformCampaignMessageCreateWithoutCampaignInput[] | PlatformCampaignMessageUncheckedCreateWithoutCampaignInput[]
+    connectOrCreate?: PlatformCampaignMessageCreateOrConnectWithoutCampaignInput | PlatformCampaignMessageCreateOrConnectWithoutCampaignInput[]
+    createMany?: PlatformCampaignMessageCreateManyCampaignInputEnvelope
+    connect?: PlatformCampaignMessageWhereUniqueInput | PlatformCampaignMessageWhereUniqueInput[]
+  }
+
+  export type PlatformCampaignUpdatechannelsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type PlatformCampaignMessageUpdateManyWithoutCampaignNestedInput = {
+    create?: XOR<PlatformCampaignMessageCreateWithoutCampaignInput, PlatformCampaignMessageUncheckedCreateWithoutCampaignInput> | PlatformCampaignMessageCreateWithoutCampaignInput[] | PlatformCampaignMessageUncheckedCreateWithoutCampaignInput[]
+    connectOrCreate?: PlatformCampaignMessageCreateOrConnectWithoutCampaignInput | PlatformCampaignMessageCreateOrConnectWithoutCampaignInput[]
+    upsert?: PlatformCampaignMessageUpsertWithWhereUniqueWithoutCampaignInput | PlatformCampaignMessageUpsertWithWhereUniqueWithoutCampaignInput[]
+    createMany?: PlatformCampaignMessageCreateManyCampaignInputEnvelope
+    set?: PlatformCampaignMessageWhereUniqueInput | PlatformCampaignMessageWhereUniqueInput[]
+    disconnect?: PlatformCampaignMessageWhereUniqueInput | PlatformCampaignMessageWhereUniqueInput[]
+    delete?: PlatformCampaignMessageWhereUniqueInput | PlatformCampaignMessageWhereUniqueInput[]
+    connect?: PlatformCampaignMessageWhereUniqueInput | PlatformCampaignMessageWhereUniqueInput[]
+    update?: PlatformCampaignMessageUpdateWithWhereUniqueWithoutCampaignInput | PlatformCampaignMessageUpdateWithWhereUniqueWithoutCampaignInput[]
+    updateMany?: PlatformCampaignMessageUpdateManyWithWhereWithoutCampaignInput | PlatformCampaignMessageUpdateManyWithWhereWithoutCampaignInput[]
+    deleteMany?: PlatformCampaignMessageScalarWhereInput | PlatformCampaignMessageScalarWhereInput[]
+  }
+
+  export type PlatformCampaignMessageUncheckedUpdateManyWithoutCampaignNestedInput = {
+    create?: XOR<PlatformCampaignMessageCreateWithoutCampaignInput, PlatformCampaignMessageUncheckedCreateWithoutCampaignInput> | PlatformCampaignMessageCreateWithoutCampaignInput[] | PlatformCampaignMessageUncheckedCreateWithoutCampaignInput[]
+    connectOrCreate?: PlatformCampaignMessageCreateOrConnectWithoutCampaignInput | PlatformCampaignMessageCreateOrConnectWithoutCampaignInput[]
+    upsert?: PlatformCampaignMessageUpsertWithWhereUniqueWithoutCampaignInput | PlatformCampaignMessageUpsertWithWhereUniqueWithoutCampaignInput[]
+    createMany?: PlatformCampaignMessageCreateManyCampaignInputEnvelope
+    set?: PlatformCampaignMessageWhereUniqueInput | PlatformCampaignMessageWhereUniqueInput[]
+    disconnect?: PlatformCampaignMessageWhereUniqueInput | PlatformCampaignMessageWhereUniqueInput[]
+    delete?: PlatformCampaignMessageWhereUniqueInput | PlatformCampaignMessageWhereUniqueInput[]
+    connect?: PlatformCampaignMessageWhereUniqueInput | PlatformCampaignMessageWhereUniqueInput[]
+    update?: PlatformCampaignMessageUpdateWithWhereUniqueWithoutCampaignInput | PlatformCampaignMessageUpdateWithWhereUniqueWithoutCampaignInput[]
+    updateMany?: PlatformCampaignMessageUpdateManyWithWhereWithoutCampaignInput | PlatformCampaignMessageUpdateManyWithWhereWithoutCampaignInput[]
+    deleteMany?: PlatformCampaignMessageScalarWhereInput | PlatformCampaignMessageScalarWhereInput[]
+  }
+
+  export type PlatformCampaignCreateNestedOneWithoutMessagesInput = {
+    create?: XOR<PlatformCampaignCreateWithoutMessagesInput, PlatformCampaignUncheckedCreateWithoutMessagesInput>
+    connectOrCreate?: PlatformCampaignCreateOrConnectWithoutMessagesInput
+    connect?: PlatformCampaignWhereUniqueInput
+  }
+
+  export type PlatformCampaignUpdateOneRequiredWithoutMessagesNestedInput = {
+    create?: XOR<PlatformCampaignCreateWithoutMessagesInput, PlatformCampaignUncheckedCreateWithoutMessagesInput>
+    connectOrCreate?: PlatformCampaignCreateOrConnectWithoutMessagesInput
+    upsert?: PlatformCampaignUpsertWithoutMessagesInput
+    connect?: PlatformCampaignWhereUniqueInput
+    update?: XOR<XOR<PlatformCampaignUpdateToOneWithWhereWithoutMessagesInput, PlatformCampaignUpdateWithoutMessagesInput>, PlatformCampaignUncheckedUpdateWithoutMessagesInput>
+  }
+
+  export type PlatformLeadActivityCreateNestedManyWithoutLeadInput = {
+    create?: XOR<PlatformLeadActivityCreateWithoutLeadInput, PlatformLeadActivityUncheckedCreateWithoutLeadInput> | PlatformLeadActivityCreateWithoutLeadInput[] | PlatformLeadActivityUncheckedCreateWithoutLeadInput[]
+    connectOrCreate?: PlatformLeadActivityCreateOrConnectWithoutLeadInput | PlatformLeadActivityCreateOrConnectWithoutLeadInput[]
+    createMany?: PlatformLeadActivityCreateManyLeadInputEnvelope
+    connect?: PlatformLeadActivityWhereUniqueInput | PlatformLeadActivityWhereUniqueInput[]
+  }
+
+  export type PlatformLeadActivityUncheckedCreateNestedManyWithoutLeadInput = {
+    create?: XOR<PlatformLeadActivityCreateWithoutLeadInput, PlatformLeadActivityUncheckedCreateWithoutLeadInput> | PlatformLeadActivityCreateWithoutLeadInput[] | PlatformLeadActivityUncheckedCreateWithoutLeadInput[]
+    connectOrCreate?: PlatformLeadActivityCreateOrConnectWithoutLeadInput | PlatformLeadActivityCreateOrConnectWithoutLeadInput[]
+    createMany?: PlatformLeadActivityCreateManyLeadInputEnvelope
+    connect?: PlatformLeadActivityWhereUniqueInput | PlatformLeadActivityWhereUniqueInput[]
+  }
+
+  export type PlatformLeadActivityUpdateManyWithoutLeadNestedInput = {
+    create?: XOR<PlatformLeadActivityCreateWithoutLeadInput, PlatformLeadActivityUncheckedCreateWithoutLeadInput> | PlatformLeadActivityCreateWithoutLeadInput[] | PlatformLeadActivityUncheckedCreateWithoutLeadInput[]
+    connectOrCreate?: PlatformLeadActivityCreateOrConnectWithoutLeadInput | PlatformLeadActivityCreateOrConnectWithoutLeadInput[]
+    upsert?: PlatformLeadActivityUpsertWithWhereUniqueWithoutLeadInput | PlatformLeadActivityUpsertWithWhereUniqueWithoutLeadInput[]
+    createMany?: PlatformLeadActivityCreateManyLeadInputEnvelope
+    set?: PlatformLeadActivityWhereUniqueInput | PlatformLeadActivityWhereUniqueInput[]
+    disconnect?: PlatformLeadActivityWhereUniqueInput | PlatformLeadActivityWhereUniqueInput[]
+    delete?: PlatformLeadActivityWhereUniqueInput | PlatformLeadActivityWhereUniqueInput[]
+    connect?: PlatformLeadActivityWhereUniqueInput | PlatformLeadActivityWhereUniqueInput[]
+    update?: PlatformLeadActivityUpdateWithWhereUniqueWithoutLeadInput | PlatformLeadActivityUpdateWithWhereUniqueWithoutLeadInput[]
+    updateMany?: PlatformLeadActivityUpdateManyWithWhereWithoutLeadInput | PlatformLeadActivityUpdateManyWithWhereWithoutLeadInput[]
+    deleteMany?: PlatformLeadActivityScalarWhereInput | PlatformLeadActivityScalarWhereInput[]
+  }
+
+  export type PlatformLeadActivityUncheckedUpdateManyWithoutLeadNestedInput = {
+    create?: XOR<PlatformLeadActivityCreateWithoutLeadInput, PlatformLeadActivityUncheckedCreateWithoutLeadInput> | PlatformLeadActivityCreateWithoutLeadInput[] | PlatformLeadActivityUncheckedCreateWithoutLeadInput[]
+    connectOrCreate?: PlatformLeadActivityCreateOrConnectWithoutLeadInput | PlatformLeadActivityCreateOrConnectWithoutLeadInput[]
+    upsert?: PlatformLeadActivityUpsertWithWhereUniqueWithoutLeadInput | PlatformLeadActivityUpsertWithWhereUniqueWithoutLeadInput[]
+    createMany?: PlatformLeadActivityCreateManyLeadInputEnvelope
+    set?: PlatformLeadActivityWhereUniqueInput | PlatformLeadActivityWhereUniqueInput[]
+    disconnect?: PlatformLeadActivityWhereUniqueInput | PlatformLeadActivityWhereUniqueInput[]
+    delete?: PlatformLeadActivityWhereUniqueInput | PlatformLeadActivityWhereUniqueInput[]
+    connect?: PlatformLeadActivityWhereUniqueInput | PlatformLeadActivityWhereUniqueInput[]
+    update?: PlatformLeadActivityUpdateWithWhereUniqueWithoutLeadInput | PlatformLeadActivityUpdateWithWhereUniqueWithoutLeadInput[]
+    updateMany?: PlatformLeadActivityUpdateManyWithWhereWithoutLeadInput | PlatformLeadActivityUpdateManyWithWhereWithoutLeadInput[]
+    deleteMany?: PlatformLeadActivityScalarWhereInput | PlatformLeadActivityScalarWhereInput[]
+  }
+
+  export type PlatformLeadCreateNestedOneWithoutActivitiesInput = {
+    create?: XOR<PlatformLeadCreateWithoutActivitiesInput, PlatformLeadUncheckedCreateWithoutActivitiesInput>
+    connectOrCreate?: PlatformLeadCreateOrConnectWithoutActivitiesInput
+    connect?: PlatformLeadWhereUniqueInput
+  }
+
+  export type PlatformLeadUpdateOneRequiredWithoutActivitiesNestedInput = {
+    create?: XOR<PlatformLeadCreateWithoutActivitiesInput, PlatformLeadUncheckedCreateWithoutActivitiesInput>
+    connectOrCreate?: PlatformLeadCreateOrConnectWithoutActivitiesInput
+    upsert?: PlatformLeadUpsertWithoutActivitiesInput
+    connect?: PlatformLeadWhereUniqueInput
+    update?: XOR<XOR<PlatformLeadUpdateToOneWithWhereWithoutActivitiesInput, PlatformLeadUpdateWithoutActivitiesInput>, PlatformLeadUncheckedUpdateWithoutActivitiesInput>
+  }
+
+  export type GlobalWhatsAppTemplateCreatevariablesInput = {
+    set: string[]
+  }
+
+  export type GlobalWhatsAppTemplateUpdatevariablesInput = {
+    set?: string[]
+    push?: string | string[]
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -53196,22 +65200,6 @@ export namespace Prisma {
     _max?: NestedBoolFilter<$PrismaModel>
   }
 
-  export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedFloatFilter<$PrismaModel>
-    _min?: NestedFloatFilter<$PrismaModel>
-    _max?: NestedFloatFilter<$PrismaModel>
-  }
-
   export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
     in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
@@ -53237,6 +65225,22 @@ export namespace Prisma {
     gt?: number | FloatFieldRefInput<$PrismaModel>
     gte?: number | FloatFieldRefInput<$PrismaModel>
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedFloatFilter<$PrismaModel>
+    _min?: NestedFloatFilter<$PrismaModel>
+    _max?: NestedFloatFilter<$PrismaModel>
   }
 
   export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -53577,46 +65581,6 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type EmailProviderConfigCreateWithoutCreatorInput = {
-    id?: string
-    provider?: string
-    apiKeyEncrypted: string
-    fromEmail: string
-    fromName: string
-    replyToEmail?: string | null
-    emailSendingEnabled?: boolean
-    isActive?: boolean
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    lastTestedAt?: Date | string | null
-    lastTestResult?: NullableJsonNullValueInput | InputJsonValue
-  }
-
-  export type EmailProviderConfigUncheckedCreateWithoutCreatorInput = {
-    id?: string
-    provider?: string
-    apiKeyEncrypted: string
-    fromEmail: string
-    fromName: string
-    replyToEmail?: string | null
-    emailSendingEnabled?: boolean
-    isActive?: boolean
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    lastTestedAt?: Date | string | null
-    lastTestResult?: NullableJsonNullValueInput | InputJsonValue
-  }
-
-  export type EmailProviderConfigCreateOrConnectWithoutCreatorInput = {
-    where: EmailProviderConfigWhereUniqueInput
-    create: XOR<EmailProviderConfigCreateWithoutCreatorInput, EmailProviderConfigUncheckedCreateWithoutCreatorInput>
-  }
-
-  export type EmailProviderConfigCreateManyCreatorInputEnvelope = {
-    data: EmailProviderConfigCreateManyCreatorInput | EmailProviderConfigCreateManyCreatorInput[]
-    skipDuplicates?: boolean
-  }
-
   export type PlatformIntegrationCreateWithoutCreatorInput = {
     id?: string
     name: string
@@ -53679,9 +65643,9 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyCreateNestedManyWithoutCreatorInput
     databaseConfigChanges?: DatabaseConfigHistoryCreateNestedManyWithoutChangedByUserInput
     temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutCreatorInput
-    emailConfigs?: EmailProviderConfigCreateNestedManyWithoutCreatorInput
     platformIntegrations?: PlatformIntegrationCreateNestedManyWithoutCreatorInput
     createdByAdmin?: SuperAdminCreateNestedOneWithoutCreatedAdminsInput
+    sessions?: SuperAdminSessionCreateNestedManyWithoutUserInput
   }
 
   export type SuperAdminUncheckedCreateWithoutCreatedAdminsInput = {
@@ -53703,8 +65667,8 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyUncheckedCreateNestedManyWithoutCreatorInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutCreatorInput
-    emailConfigs?: EmailProviderConfigUncheckedCreateNestedManyWithoutCreatorInput
     platformIntegrations?: PlatformIntegrationUncheckedCreateNestedManyWithoutCreatorInput
+    sessions?: SuperAdminSessionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type SuperAdminCreateOrConnectWithoutCreatedAdminsInput = {
@@ -53730,9 +65694,9 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyCreateNestedManyWithoutCreatorInput
     databaseConfigChanges?: DatabaseConfigHistoryCreateNestedManyWithoutChangedByUserInput
     temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutCreatorInput
-    emailConfigs?: EmailProviderConfigCreateNestedManyWithoutCreatorInput
     platformIntegrations?: PlatformIntegrationCreateNestedManyWithoutCreatorInput
     createdAdmins?: SuperAdminCreateNestedManyWithoutCreatedByAdminInput
+    sessions?: SuperAdminSessionCreateNestedManyWithoutUserInput
   }
 
   export type SuperAdminUncheckedCreateWithoutCreatedByAdminInput = {
@@ -53753,9 +65717,9 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyUncheckedCreateNestedManyWithoutCreatorInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutCreatorInput
-    emailConfigs?: EmailProviderConfigUncheckedCreateNestedManyWithoutCreatorInput
     platformIntegrations?: PlatformIntegrationUncheckedCreateNestedManyWithoutCreatorInput
     createdAdmins?: SuperAdminUncheckedCreateNestedManyWithoutCreatedByAdminInput
+    sessions?: SuperAdminSessionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type SuperAdminCreateOrConnectWithoutCreatedByAdminInput = {
@@ -53765,6 +65729,52 @@ export namespace Prisma {
 
   export type SuperAdminCreateManyCreatedByAdminInputEnvelope = {
     data: SuperAdminCreateManyCreatedByAdminInput | SuperAdminCreateManyCreatedByAdminInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SuperAdminSessionCreateWithoutUserInput = {
+    id?: string
+    sessionToken: string
+    refreshToken?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    deviceFingerprint?: string | null
+    isActive?: boolean
+    isRevoked?: boolean
+    revokedAt?: Date | string | null
+    revokedBy?: string | null
+    revokedReason?: string | null
+    createdAt?: Date | string
+    lastActivityAt?: Date | string
+    expiresAt: Date | string
+    activities?: SuperAdminSessionActivityCreateNestedManyWithoutSessionInput
+  }
+
+  export type SuperAdminSessionUncheckedCreateWithoutUserInput = {
+    id?: string
+    sessionToken: string
+    refreshToken?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    deviceFingerprint?: string | null
+    isActive?: boolean
+    isRevoked?: boolean
+    revokedAt?: Date | string | null
+    revokedBy?: string | null
+    revokedReason?: string | null
+    createdAt?: Date | string
+    lastActivityAt?: Date | string
+    expiresAt: Date | string
+    activities?: SuperAdminSessionActivityUncheckedCreateNestedManyWithoutSessionInput
+  }
+
+  export type SuperAdminSessionCreateOrConnectWithoutUserInput = {
+    where: SuperAdminSessionWhereUniqueInput
+    create: XOR<SuperAdminSessionCreateWithoutUserInput, SuperAdminSessionUncheckedCreateWithoutUserInput>
+  }
+
+  export type SuperAdminSessionCreateManyUserInputEnvelope = {
+    data: SuperAdminSessionCreateManyUserInput | SuperAdminSessionCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -53894,41 +65904,6 @@ export namespace Prisma {
     createdBy?: StringFilter<"TenantAdminTemporaryPassword"> | string
   }
 
-  export type EmailProviderConfigUpsertWithWhereUniqueWithoutCreatorInput = {
-    where: EmailProviderConfigWhereUniqueInput
-    update: XOR<EmailProviderConfigUpdateWithoutCreatorInput, EmailProviderConfigUncheckedUpdateWithoutCreatorInput>
-    create: XOR<EmailProviderConfigCreateWithoutCreatorInput, EmailProviderConfigUncheckedCreateWithoutCreatorInput>
-  }
-
-  export type EmailProviderConfigUpdateWithWhereUniqueWithoutCreatorInput = {
-    where: EmailProviderConfigWhereUniqueInput
-    data: XOR<EmailProviderConfigUpdateWithoutCreatorInput, EmailProviderConfigUncheckedUpdateWithoutCreatorInput>
-  }
-
-  export type EmailProviderConfigUpdateManyWithWhereWithoutCreatorInput = {
-    where: EmailProviderConfigScalarWhereInput
-    data: XOR<EmailProviderConfigUpdateManyMutationInput, EmailProviderConfigUncheckedUpdateManyWithoutCreatorInput>
-  }
-
-  export type EmailProviderConfigScalarWhereInput = {
-    AND?: EmailProviderConfigScalarWhereInput | EmailProviderConfigScalarWhereInput[]
-    OR?: EmailProviderConfigScalarWhereInput[]
-    NOT?: EmailProviderConfigScalarWhereInput | EmailProviderConfigScalarWhereInput[]
-    id?: StringFilter<"EmailProviderConfig"> | string
-    provider?: StringFilter<"EmailProviderConfig"> | string
-    apiKeyEncrypted?: StringFilter<"EmailProviderConfig"> | string
-    fromEmail?: StringFilter<"EmailProviderConfig"> | string
-    fromName?: StringFilter<"EmailProviderConfig"> | string
-    replyToEmail?: StringNullableFilter<"EmailProviderConfig"> | string | null
-    emailSendingEnabled?: BoolFilter<"EmailProviderConfig"> | boolean
-    isActive?: BoolFilter<"EmailProviderConfig"> | boolean
-    createdAt?: DateTimeFilter<"EmailProviderConfig"> | Date | string
-    updatedAt?: DateTimeFilter<"EmailProviderConfig"> | Date | string
-    createdBy?: StringFilter<"EmailProviderConfig"> | string
-    lastTestedAt?: DateTimeNullableFilter<"EmailProviderConfig"> | Date | string | null
-    lastTestResult?: JsonNullableFilter<"EmailProviderConfig">
-  }
-
   export type PlatformIntegrationUpsertWithWhereUniqueWithoutCreatorInput = {
     where: PlatformIntegrationWhereUniqueInput
     update: XOR<PlatformIntegrationUpdateWithoutCreatorInput, PlatformIntegrationUncheckedUpdateWithoutCreatorInput>
@@ -53995,9 +65970,9 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyUpdateManyWithoutCreatorNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUpdateManyWithoutChangedByUserNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutCreatorNestedInput
-    emailConfigs?: EmailProviderConfigUpdateManyWithoutCreatorNestedInput
     platformIntegrations?: PlatformIntegrationUpdateManyWithoutCreatorNestedInput
     createdByAdmin?: SuperAdminUpdateOneWithoutCreatedAdminsNestedInput
+    sessions?: SuperAdminSessionUpdateManyWithoutUserNestedInput
   }
 
   export type SuperAdminUncheckedUpdateWithoutCreatedAdminsInput = {
@@ -54019,8 +65994,8 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyUncheckedUpdateManyWithoutCreatorNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutCreatorNestedInput
-    emailConfigs?: EmailProviderConfigUncheckedUpdateManyWithoutCreatorNestedInput
     platformIntegrations?: PlatformIntegrationUncheckedUpdateManyWithoutCreatorNestedInput
+    sessions?: SuperAdminSessionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type SuperAdminUpsertWithWhereUniqueWithoutCreatedByAdminInput = {
@@ -54057,6 +66032,302 @@ export namespace Prisma {
     createdBy?: StringNullableFilter<"SuperAdmin"> | string | null
     createdAt?: DateTimeFilter<"SuperAdmin"> | Date | string
     updatedAt?: DateTimeFilter<"SuperAdmin"> | Date | string
+  }
+
+  export type SuperAdminSessionUpsertWithWhereUniqueWithoutUserInput = {
+    where: SuperAdminSessionWhereUniqueInput
+    update: XOR<SuperAdminSessionUpdateWithoutUserInput, SuperAdminSessionUncheckedUpdateWithoutUserInput>
+    create: XOR<SuperAdminSessionCreateWithoutUserInput, SuperAdminSessionUncheckedCreateWithoutUserInput>
+  }
+
+  export type SuperAdminSessionUpdateWithWhereUniqueWithoutUserInput = {
+    where: SuperAdminSessionWhereUniqueInput
+    data: XOR<SuperAdminSessionUpdateWithoutUserInput, SuperAdminSessionUncheckedUpdateWithoutUserInput>
+  }
+
+  export type SuperAdminSessionUpdateManyWithWhereWithoutUserInput = {
+    where: SuperAdminSessionScalarWhereInput
+    data: XOR<SuperAdminSessionUpdateManyMutationInput, SuperAdminSessionUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type SuperAdminSessionScalarWhereInput = {
+    AND?: SuperAdminSessionScalarWhereInput | SuperAdminSessionScalarWhereInput[]
+    OR?: SuperAdminSessionScalarWhereInput[]
+    NOT?: SuperAdminSessionScalarWhereInput | SuperAdminSessionScalarWhereInput[]
+    id?: StringFilter<"SuperAdminSession"> | string
+    userId?: StringFilter<"SuperAdminSession"> | string
+    sessionToken?: StringFilter<"SuperAdminSession"> | string
+    refreshToken?: StringNullableFilter<"SuperAdminSession"> | string | null
+    ipAddress?: StringNullableFilter<"SuperAdminSession"> | string | null
+    userAgent?: StringNullableFilter<"SuperAdminSession"> | string | null
+    deviceFingerprint?: StringNullableFilter<"SuperAdminSession"> | string | null
+    isActive?: BoolFilter<"SuperAdminSession"> | boolean
+    isRevoked?: BoolFilter<"SuperAdminSession"> | boolean
+    revokedAt?: DateTimeNullableFilter<"SuperAdminSession"> | Date | string | null
+    revokedBy?: StringNullableFilter<"SuperAdminSession"> | string | null
+    revokedReason?: StringNullableFilter<"SuperAdminSession"> | string | null
+    createdAt?: DateTimeFilter<"SuperAdminSession"> | Date | string
+    lastActivityAt?: DateTimeFilter<"SuperAdminSession"> | Date | string
+    expiresAt?: DateTimeFilter<"SuperAdminSession"> | Date | string
+  }
+
+  export type SuperAdminCreateWithoutSessionsInput = {
+    id?: string
+    email: string
+    password: string
+    firstName: string
+    lastName: string
+    role?: string
+    phone?: string | null
+    avatar?: string | null
+    isActive?: boolean
+    lastLoginAt?: Date | string | null
+    passwordChangedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    auditLogs?: AuditLogCreateNestedManyWithoutAdminInput
+    apiKeys?: SuperAdminAPIKeyCreateNestedManyWithoutCreatorInput
+    databaseConfigChanges?: DatabaseConfigHistoryCreateNestedManyWithoutChangedByUserInput
+    temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutCreatorInput
+    platformIntegrations?: PlatformIntegrationCreateNestedManyWithoutCreatorInput
+    createdByAdmin?: SuperAdminCreateNestedOneWithoutCreatedAdminsInput
+    createdAdmins?: SuperAdminCreateNestedManyWithoutCreatedByAdminInput
+  }
+
+  export type SuperAdminUncheckedCreateWithoutSessionsInput = {
+    id?: string
+    email: string
+    password: string
+    firstName: string
+    lastName: string
+    role?: string
+    phone?: string | null
+    avatar?: string | null
+    isActive?: boolean
+    lastLoginAt?: Date | string | null
+    passwordChangedAt?: Date | string | null
+    createdBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutAdminInput
+    apiKeys?: SuperAdminAPIKeyUncheckedCreateNestedManyWithoutCreatorInput
+    databaseConfigChanges?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
+    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutCreatorInput
+    platformIntegrations?: PlatformIntegrationUncheckedCreateNestedManyWithoutCreatorInput
+    createdAdmins?: SuperAdminUncheckedCreateNestedManyWithoutCreatedByAdminInput
+  }
+
+  export type SuperAdminCreateOrConnectWithoutSessionsInput = {
+    where: SuperAdminWhereUniqueInput
+    create: XOR<SuperAdminCreateWithoutSessionsInput, SuperAdminUncheckedCreateWithoutSessionsInput>
+  }
+
+  export type SuperAdminSessionActivityCreateWithoutSessionInput = {
+    id?: string
+    action: string
+    endpoint?: string | null
+    method?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    statusCode?: number | null
+    timestamp?: Date | string
+  }
+
+  export type SuperAdminSessionActivityUncheckedCreateWithoutSessionInput = {
+    id?: string
+    action: string
+    endpoint?: string | null
+    method?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    statusCode?: number | null
+    timestamp?: Date | string
+  }
+
+  export type SuperAdminSessionActivityCreateOrConnectWithoutSessionInput = {
+    where: SuperAdminSessionActivityWhereUniqueInput
+    create: XOR<SuperAdminSessionActivityCreateWithoutSessionInput, SuperAdminSessionActivityUncheckedCreateWithoutSessionInput>
+  }
+
+  export type SuperAdminSessionActivityCreateManySessionInputEnvelope = {
+    data: SuperAdminSessionActivityCreateManySessionInput | SuperAdminSessionActivityCreateManySessionInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SuperAdminUpsertWithoutSessionsInput = {
+    update: XOR<SuperAdminUpdateWithoutSessionsInput, SuperAdminUncheckedUpdateWithoutSessionsInput>
+    create: XOR<SuperAdminCreateWithoutSessionsInput, SuperAdminUncheckedCreateWithoutSessionsInput>
+    where?: SuperAdminWhereInput
+  }
+
+  export type SuperAdminUpdateToOneWithWhereWithoutSessionsInput = {
+    where?: SuperAdminWhereInput
+    data: XOR<SuperAdminUpdateWithoutSessionsInput, SuperAdminUncheckedUpdateWithoutSessionsInput>
+  }
+
+  export type SuperAdminUpdateWithoutSessionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    auditLogs?: AuditLogUpdateManyWithoutAdminNestedInput
+    apiKeys?: SuperAdminAPIKeyUpdateManyWithoutCreatorNestedInput
+    databaseConfigChanges?: DatabaseConfigHistoryUpdateManyWithoutChangedByUserNestedInput
+    temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutCreatorNestedInput
+    platformIntegrations?: PlatformIntegrationUpdateManyWithoutCreatorNestedInput
+    createdByAdmin?: SuperAdminUpdateOneWithoutCreatedAdminsNestedInput
+    createdAdmins?: SuperAdminUpdateManyWithoutCreatedByAdminNestedInput
+  }
+
+  export type SuperAdminUncheckedUpdateWithoutSessionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutAdminNestedInput
+    apiKeys?: SuperAdminAPIKeyUncheckedUpdateManyWithoutCreatorNestedInput
+    databaseConfigChanges?: DatabaseConfigHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
+    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutCreatorNestedInput
+    platformIntegrations?: PlatformIntegrationUncheckedUpdateManyWithoutCreatorNestedInput
+    createdAdmins?: SuperAdminUncheckedUpdateManyWithoutCreatedByAdminNestedInput
+  }
+
+  export type SuperAdminSessionActivityUpsertWithWhereUniqueWithoutSessionInput = {
+    where: SuperAdminSessionActivityWhereUniqueInput
+    update: XOR<SuperAdminSessionActivityUpdateWithoutSessionInput, SuperAdminSessionActivityUncheckedUpdateWithoutSessionInput>
+    create: XOR<SuperAdminSessionActivityCreateWithoutSessionInput, SuperAdminSessionActivityUncheckedCreateWithoutSessionInput>
+  }
+
+  export type SuperAdminSessionActivityUpdateWithWhereUniqueWithoutSessionInput = {
+    where: SuperAdminSessionActivityWhereUniqueInput
+    data: XOR<SuperAdminSessionActivityUpdateWithoutSessionInput, SuperAdminSessionActivityUncheckedUpdateWithoutSessionInput>
+  }
+
+  export type SuperAdminSessionActivityUpdateManyWithWhereWithoutSessionInput = {
+    where: SuperAdminSessionActivityScalarWhereInput
+    data: XOR<SuperAdminSessionActivityUpdateManyMutationInput, SuperAdminSessionActivityUncheckedUpdateManyWithoutSessionInput>
+  }
+
+  export type SuperAdminSessionActivityScalarWhereInput = {
+    AND?: SuperAdminSessionActivityScalarWhereInput | SuperAdminSessionActivityScalarWhereInput[]
+    OR?: SuperAdminSessionActivityScalarWhereInput[]
+    NOT?: SuperAdminSessionActivityScalarWhereInput | SuperAdminSessionActivityScalarWhereInput[]
+    id?: StringFilter<"SuperAdminSessionActivity"> | string
+    sessionId?: StringFilter<"SuperAdminSessionActivity"> | string
+    action?: StringFilter<"SuperAdminSessionActivity"> | string
+    endpoint?: StringNullableFilter<"SuperAdminSessionActivity"> | string | null
+    method?: StringNullableFilter<"SuperAdminSessionActivity"> | string | null
+    ipAddress?: StringNullableFilter<"SuperAdminSessionActivity"> | string | null
+    userAgent?: StringNullableFilter<"SuperAdminSessionActivity"> | string | null
+    statusCode?: IntNullableFilter<"SuperAdminSessionActivity"> | number | null
+    timestamp?: DateTimeFilter<"SuperAdminSessionActivity"> | Date | string
+  }
+
+  export type SuperAdminSessionCreateWithoutActivitiesInput = {
+    id?: string
+    sessionToken: string
+    refreshToken?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    deviceFingerprint?: string | null
+    isActive?: boolean
+    isRevoked?: boolean
+    revokedAt?: Date | string | null
+    revokedBy?: string | null
+    revokedReason?: string | null
+    createdAt?: Date | string
+    lastActivityAt?: Date | string
+    expiresAt: Date | string
+    user: SuperAdminCreateNestedOneWithoutSessionsInput
+  }
+
+  export type SuperAdminSessionUncheckedCreateWithoutActivitiesInput = {
+    id?: string
+    userId: string
+    sessionToken: string
+    refreshToken?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    deviceFingerprint?: string | null
+    isActive?: boolean
+    isRevoked?: boolean
+    revokedAt?: Date | string | null
+    revokedBy?: string | null
+    revokedReason?: string | null
+    createdAt?: Date | string
+    lastActivityAt?: Date | string
+    expiresAt: Date | string
+  }
+
+  export type SuperAdminSessionCreateOrConnectWithoutActivitiesInput = {
+    where: SuperAdminSessionWhereUniqueInput
+    create: XOR<SuperAdminSessionCreateWithoutActivitiesInput, SuperAdminSessionUncheckedCreateWithoutActivitiesInput>
+  }
+
+  export type SuperAdminSessionUpsertWithoutActivitiesInput = {
+    update: XOR<SuperAdminSessionUpdateWithoutActivitiesInput, SuperAdminSessionUncheckedUpdateWithoutActivitiesInput>
+    create: XOR<SuperAdminSessionCreateWithoutActivitiesInput, SuperAdminSessionUncheckedCreateWithoutActivitiesInput>
+    where?: SuperAdminSessionWhereInput
+  }
+
+  export type SuperAdminSessionUpdateToOneWithWhereWithoutActivitiesInput = {
+    where?: SuperAdminSessionWhereInput
+    data: XOR<SuperAdminSessionUpdateWithoutActivitiesInput, SuperAdminSessionUncheckedUpdateWithoutActivitiesInput>
+  }
+
+  export type SuperAdminSessionUpdateWithoutActivitiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sessionToken?: StringFieldUpdateOperationsInput | string
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isRevoked?: BoolFieldUpdateOperationsInput | boolean
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: SuperAdminUpdateOneRequiredWithoutSessionsNestedInput
+  }
+
+  export type SuperAdminSessionUncheckedUpdateWithoutActivitiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    sessionToken?: StringFieldUpdateOperationsInput | string
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isRevoked?: BoolFieldUpdateOperationsInput | boolean
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type DatabaseBackupScheduleCreateWithoutTenantInput = {
@@ -57555,10 +69826,10 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyCreateNestedManyWithoutCreatorInput
     databaseConfigChanges?: DatabaseConfigHistoryCreateNestedManyWithoutChangedByUserInput
     temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutCreatorInput
-    emailConfigs?: EmailProviderConfigCreateNestedManyWithoutCreatorInput
     platformIntegrations?: PlatformIntegrationCreateNestedManyWithoutCreatorInput
     createdByAdmin?: SuperAdminCreateNestedOneWithoutCreatedAdminsInput
     createdAdmins?: SuperAdminCreateNestedManyWithoutCreatedByAdminInput
+    sessions?: SuperAdminSessionCreateNestedManyWithoutUserInput
   }
 
   export type SuperAdminUncheckedCreateWithoutAuditLogsInput = {
@@ -57579,9 +69850,9 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyUncheckedCreateNestedManyWithoutCreatorInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutCreatorInput
-    emailConfigs?: EmailProviderConfigUncheckedCreateNestedManyWithoutCreatorInput
     platformIntegrations?: PlatformIntegrationUncheckedCreateNestedManyWithoutCreatorInput
     createdAdmins?: SuperAdminUncheckedCreateNestedManyWithoutCreatedByAdminInput
+    sessions?: SuperAdminSessionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type SuperAdminCreateOrConnectWithoutAuditLogsInput = {
@@ -57617,10 +69888,10 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyUpdateManyWithoutCreatorNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUpdateManyWithoutChangedByUserNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutCreatorNestedInput
-    emailConfigs?: EmailProviderConfigUpdateManyWithoutCreatorNestedInput
     platformIntegrations?: PlatformIntegrationUpdateManyWithoutCreatorNestedInput
     createdByAdmin?: SuperAdminUpdateOneWithoutCreatedAdminsNestedInput
     createdAdmins?: SuperAdminUpdateManyWithoutCreatedByAdminNestedInput
+    sessions?: SuperAdminSessionUpdateManyWithoutUserNestedInput
   }
 
   export type SuperAdminUncheckedUpdateWithoutAuditLogsInput = {
@@ -57641,9 +69912,9 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyUncheckedUpdateManyWithoutCreatorNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutCreatorNestedInput
-    emailConfigs?: EmailProviderConfigUncheckedUpdateManyWithoutCreatorNestedInput
     platformIntegrations?: PlatformIntegrationUncheckedUpdateManyWithoutCreatorNestedInput
     createdAdmins?: SuperAdminUncheckedUpdateManyWithoutCreatedByAdminNestedInput
+    sessions?: SuperAdminSessionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type TenantCreateWithoutMetricsInput = {
@@ -58847,10 +71118,10 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutAdminInput
     databaseConfigChanges?: DatabaseConfigHistoryCreateNestedManyWithoutChangedByUserInput
     temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutCreatorInput
-    emailConfigs?: EmailProviderConfigCreateNestedManyWithoutCreatorInput
     platformIntegrations?: PlatformIntegrationCreateNestedManyWithoutCreatorInput
     createdByAdmin?: SuperAdminCreateNestedOneWithoutCreatedAdminsInput
     createdAdmins?: SuperAdminCreateNestedManyWithoutCreatedByAdminInput
+    sessions?: SuperAdminSessionCreateNestedManyWithoutUserInput
   }
 
   export type SuperAdminUncheckedCreateWithoutApiKeysInput = {
@@ -58871,9 +71142,9 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutAdminInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutCreatorInput
-    emailConfigs?: EmailProviderConfigUncheckedCreateNestedManyWithoutCreatorInput
     platformIntegrations?: PlatformIntegrationUncheckedCreateNestedManyWithoutCreatorInput
     createdAdmins?: SuperAdminUncheckedCreateNestedManyWithoutCreatedByAdminInput
+    sessions?: SuperAdminSessionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type SuperAdminCreateOrConnectWithoutApiKeysInput = {
@@ -58939,10 +71210,10 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutAdminNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUpdateManyWithoutChangedByUserNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutCreatorNestedInput
-    emailConfigs?: EmailProviderConfigUpdateManyWithoutCreatorNestedInput
     platformIntegrations?: PlatformIntegrationUpdateManyWithoutCreatorNestedInput
     createdByAdmin?: SuperAdminUpdateOneWithoutCreatedAdminsNestedInput
     createdAdmins?: SuperAdminUpdateManyWithoutCreatedByAdminNestedInput
+    sessions?: SuperAdminSessionUpdateManyWithoutUserNestedInput
   }
 
   export type SuperAdminUncheckedUpdateWithoutApiKeysInput = {
@@ -58963,9 +71234,9 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutAdminNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutCreatorNestedInput
-    emailConfigs?: EmailProviderConfigUncheckedUpdateManyWithoutCreatorNestedInput
     platformIntegrations?: PlatformIntegrationUncheckedUpdateManyWithoutCreatorNestedInput
     createdAdmins?: SuperAdminUncheckedUpdateManyWithoutCreatedByAdminNestedInput
+    sessions?: SuperAdminSessionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type APIKeyUsageLogUpsertWithWhereUniqueWithoutApiKeyInput = {
@@ -59224,10 +71495,10 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutAdminInput
     apiKeys?: SuperAdminAPIKeyCreateNestedManyWithoutCreatorInput
     temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutCreatorInput
-    emailConfigs?: EmailProviderConfigCreateNestedManyWithoutCreatorInput
     platformIntegrations?: PlatformIntegrationCreateNestedManyWithoutCreatorInput
     createdByAdmin?: SuperAdminCreateNestedOneWithoutCreatedAdminsInput
     createdAdmins?: SuperAdminCreateNestedManyWithoutCreatedByAdminInput
+    sessions?: SuperAdminSessionCreateNestedManyWithoutUserInput
   }
 
   export type SuperAdminUncheckedCreateWithoutDatabaseConfigChangesInput = {
@@ -59248,9 +71519,9 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutAdminInput
     apiKeys?: SuperAdminAPIKeyUncheckedCreateNestedManyWithoutCreatorInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutCreatorInput
-    emailConfigs?: EmailProviderConfigUncheckedCreateNestedManyWithoutCreatorInput
     platformIntegrations?: PlatformIntegrationUncheckedCreateNestedManyWithoutCreatorInput
     createdAdmins?: SuperAdminUncheckedCreateNestedManyWithoutCreatedByAdminInput
+    sessions?: SuperAdminSessionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type SuperAdminCreateOrConnectWithoutDatabaseConfigChangesInput = {
@@ -59437,10 +71708,10 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutAdminNestedInput
     apiKeys?: SuperAdminAPIKeyUpdateManyWithoutCreatorNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutCreatorNestedInput
-    emailConfigs?: EmailProviderConfigUpdateManyWithoutCreatorNestedInput
     platformIntegrations?: PlatformIntegrationUpdateManyWithoutCreatorNestedInput
     createdByAdmin?: SuperAdminUpdateOneWithoutCreatedAdminsNestedInput
     createdAdmins?: SuperAdminUpdateManyWithoutCreatedByAdminNestedInput
+    sessions?: SuperAdminSessionUpdateManyWithoutUserNestedInput
   }
 
   export type SuperAdminUncheckedUpdateWithoutDatabaseConfigChangesInput = {
@@ -59461,9 +71732,9 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutAdminNestedInput
     apiKeys?: SuperAdminAPIKeyUncheckedUpdateManyWithoutCreatorNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutCreatorNestedInput
-    emailConfigs?: EmailProviderConfigUncheckedUpdateManyWithoutCreatorNestedInput
     platformIntegrations?: PlatformIntegrationUncheckedUpdateManyWithoutCreatorNestedInput
     createdAdmins?: SuperAdminUncheckedUpdateManyWithoutCreatedByAdminNestedInput
+    sessions?: SuperAdminSessionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type TenantCreateWithoutTemporaryPasswordsInput = {
@@ -59628,10 +71899,10 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutAdminInput
     apiKeys?: SuperAdminAPIKeyCreateNestedManyWithoutCreatorInput
     databaseConfigChanges?: DatabaseConfigHistoryCreateNestedManyWithoutChangedByUserInput
-    emailConfigs?: EmailProviderConfigCreateNestedManyWithoutCreatorInput
     platformIntegrations?: PlatformIntegrationCreateNestedManyWithoutCreatorInput
     createdByAdmin?: SuperAdminCreateNestedOneWithoutCreatedAdminsInput
     createdAdmins?: SuperAdminCreateNestedManyWithoutCreatedByAdminInput
+    sessions?: SuperAdminSessionCreateNestedManyWithoutUserInput
   }
 
   export type SuperAdminUncheckedCreateWithoutTemporaryPasswordsInput = {
@@ -59652,9 +71923,9 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutAdminInput
     apiKeys?: SuperAdminAPIKeyUncheckedCreateNestedManyWithoutCreatorInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
-    emailConfigs?: EmailProviderConfigUncheckedCreateNestedManyWithoutCreatorInput
     platformIntegrations?: PlatformIntegrationUncheckedCreateNestedManyWithoutCreatorInput
     createdAdmins?: SuperAdminUncheckedCreateNestedManyWithoutCreatedByAdminInput
+    sessions?: SuperAdminSessionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type SuperAdminCreateOrConnectWithoutTemporaryPasswordsInput = {
@@ -59841,10 +72112,10 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutAdminNestedInput
     apiKeys?: SuperAdminAPIKeyUpdateManyWithoutCreatorNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUpdateManyWithoutChangedByUserNestedInput
-    emailConfigs?: EmailProviderConfigUpdateManyWithoutCreatorNestedInput
     platformIntegrations?: PlatformIntegrationUpdateManyWithoutCreatorNestedInput
     createdByAdmin?: SuperAdminUpdateOneWithoutCreatedAdminsNestedInput
     createdAdmins?: SuperAdminUpdateManyWithoutCreatedByAdminNestedInput
+    sessions?: SuperAdminSessionUpdateManyWithoutUserNestedInput
   }
 
   export type SuperAdminUncheckedUpdateWithoutTemporaryPasswordsInput = {
@@ -59865,117 +72136,9 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutAdminNestedInput
     apiKeys?: SuperAdminAPIKeyUncheckedUpdateManyWithoutCreatorNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
-    emailConfigs?: EmailProviderConfigUncheckedUpdateManyWithoutCreatorNestedInput
     platformIntegrations?: PlatformIntegrationUncheckedUpdateManyWithoutCreatorNestedInput
     createdAdmins?: SuperAdminUncheckedUpdateManyWithoutCreatedByAdminNestedInput
-  }
-
-  export type SuperAdminCreateWithoutEmailConfigsInput = {
-    id?: string
-    email: string
-    password: string
-    firstName: string
-    lastName: string
-    role?: string
-    phone?: string | null
-    avatar?: string | null
-    isActive?: boolean
-    lastLoginAt?: Date | string | null
-    passwordChangedAt?: Date | string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    auditLogs?: AuditLogCreateNestedManyWithoutAdminInput
-    apiKeys?: SuperAdminAPIKeyCreateNestedManyWithoutCreatorInput
-    databaseConfigChanges?: DatabaseConfigHistoryCreateNestedManyWithoutChangedByUserInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutCreatorInput
-    platformIntegrations?: PlatformIntegrationCreateNestedManyWithoutCreatorInput
-    createdByAdmin?: SuperAdminCreateNestedOneWithoutCreatedAdminsInput
-    createdAdmins?: SuperAdminCreateNestedManyWithoutCreatedByAdminInput
-  }
-
-  export type SuperAdminUncheckedCreateWithoutEmailConfigsInput = {
-    id?: string
-    email: string
-    password: string
-    firstName: string
-    lastName: string
-    role?: string
-    phone?: string | null
-    avatar?: string | null
-    isActive?: boolean
-    lastLoginAt?: Date | string | null
-    passwordChangedAt?: Date | string | null
-    createdBy?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutAdminInput
-    apiKeys?: SuperAdminAPIKeyUncheckedCreateNestedManyWithoutCreatorInput
-    databaseConfigChanges?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutCreatorInput
-    platformIntegrations?: PlatformIntegrationUncheckedCreateNestedManyWithoutCreatorInput
-    createdAdmins?: SuperAdminUncheckedCreateNestedManyWithoutCreatedByAdminInput
-  }
-
-  export type SuperAdminCreateOrConnectWithoutEmailConfigsInput = {
-    where: SuperAdminWhereUniqueInput
-    create: XOR<SuperAdminCreateWithoutEmailConfigsInput, SuperAdminUncheckedCreateWithoutEmailConfigsInput>
-  }
-
-  export type SuperAdminUpsertWithoutEmailConfigsInput = {
-    update: XOR<SuperAdminUpdateWithoutEmailConfigsInput, SuperAdminUncheckedUpdateWithoutEmailConfigsInput>
-    create: XOR<SuperAdminCreateWithoutEmailConfigsInput, SuperAdminUncheckedCreateWithoutEmailConfigsInput>
-    where?: SuperAdminWhereInput
-  }
-
-  export type SuperAdminUpdateToOneWithWhereWithoutEmailConfigsInput = {
-    where?: SuperAdminWhereInput
-    data: XOR<SuperAdminUpdateWithoutEmailConfigsInput, SuperAdminUncheckedUpdateWithoutEmailConfigsInput>
-  }
-
-  export type SuperAdminUpdateWithoutEmailConfigsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
-    firstName?: StringFieldUpdateOperationsInput | string
-    lastName?: StringFieldUpdateOperationsInput | string
-    role?: StringFieldUpdateOperationsInput | string
-    phone?: NullableStringFieldUpdateOperationsInput | string | null
-    avatar?: NullableStringFieldUpdateOperationsInput | string | null
-    isActive?: BoolFieldUpdateOperationsInput | boolean
-    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    auditLogs?: AuditLogUpdateManyWithoutAdminNestedInput
-    apiKeys?: SuperAdminAPIKeyUpdateManyWithoutCreatorNestedInput
-    databaseConfigChanges?: DatabaseConfigHistoryUpdateManyWithoutChangedByUserNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutCreatorNestedInput
-    platformIntegrations?: PlatformIntegrationUpdateManyWithoutCreatorNestedInput
-    createdByAdmin?: SuperAdminUpdateOneWithoutCreatedAdminsNestedInput
-    createdAdmins?: SuperAdminUpdateManyWithoutCreatedByAdminNestedInput
-  }
-
-  export type SuperAdminUncheckedUpdateWithoutEmailConfigsInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
-    firstName?: StringFieldUpdateOperationsInput | string
-    lastName?: StringFieldUpdateOperationsInput | string
-    role?: StringFieldUpdateOperationsInput | string
-    phone?: NullableStringFieldUpdateOperationsInput | string | null
-    avatar?: NullableStringFieldUpdateOperationsInput | string | null
-    isActive?: BoolFieldUpdateOperationsInput | boolean
-    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    auditLogs?: AuditLogUncheckedUpdateManyWithoutAdminNestedInput
-    apiKeys?: SuperAdminAPIKeyUncheckedUpdateManyWithoutCreatorNestedInput
-    databaseConfigChanges?: DatabaseConfigHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutCreatorNestedInput
-    platformIntegrations?: PlatformIntegrationUncheckedUpdateManyWithoutCreatorNestedInput
-    createdAdmins?: SuperAdminUncheckedUpdateManyWithoutCreatedByAdminNestedInput
+    sessions?: SuperAdminSessionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type SuperAdminCreateWithoutPlatformIntegrationsInput = {
@@ -59996,9 +72159,9 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyCreateNestedManyWithoutCreatorInput
     databaseConfigChanges?: DatabaseConfigHistoryCreateNestedManyWithoutChangedByUserInput
     temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutCreatorInput
-    emailConfigs?: EmailProviderConfigCreateNestedManyWithoutCreatorInput
     createdByAdmin?: SuperAdminCreateNestedOneWithoutCreatedAdminsInput
     createdAdmins?: SuperAdminCreateNestedManyWithoutCreatedByAdminInput
+    sessions?: SuperAdminSessionCreateNestedManyWithoutUserInput
   }
 
   export type SuperAdminUncheckedCreateWithoutPlatformIntegrationsInput = {
@@ -60020,8 +72183,8 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyUncheckedCreateNestedManyWithoutCreatorInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutCreatorInput
-    emailConfigs?: EmailProviderConfigUncheckedCreateNestedManyWithoutCreatorInput
     createdAdmins?: SuperAdminUncheckedCreateNestedManyWithoutCreatedByAdminInput
+    sessions?: SuperAdminSessionUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type SuperAdminCreateOrConnectWithoutPlatformIntegrationsInput = {
@@ -60058,9 +72221,9 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyUpdateManyWithoutCreatorNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUpdateManyWithoutChangedByUserNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutCreatorNestedInput
-    emailConfigs?: EmailProviderConfigUpdateManyWithoutCreatorNestedInput
     createdByAdmin?: SuperAdminUpdateOneWithoutCreatedAdminsNestedInput
     createdAdmins?: SuperAdminUpdateManyWithoutCreatedByAdminNestedInput
+    sessions?: SuperAdminSessionUpdateManyWithoutUserNestedInput
   }
 
   export type SuperAdminUncheckedUpdateWithoutPlatformIntegrationsInput = {
@@ -60082,8 +72245,8 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyUncheckedUpdateManyWithoutCreatorNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutCreatorNestedInput
-    emailConfigs?: EmailProviderConfigUncheckedUpdateManyWithoutCreatorNestedInput
     createdAdmins?: SuperAdminUncheckedUpdateManyWithoutCreatedByAdminNestedInput
+    sessions?: SuperAdminSessionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type TenantCreateWithoutMessagingConfigInput = {
@@ -61249,6 +73412,403 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type PlatformCampaignMessageCreateWithoutCampaignInput = {
+    id?: string
+    tenantId: string
+    recipientEmail: string
+    recipientName: string
+    channel: string
+    subject?: string | null
+    content: string
+    status: string
+    sentAt?: Date | string | null
+    deliveredAt?: Date | string | null
+    openedAt?: Date | string | null
+    clickedAt?: Date | string | null
+    failedAt?: Date | string | null
+    errorMessage?: string | null
+    createdAt?: Date | string
+  }
+
+  export type PlatformCampaignMessageUncheckedCreateWithoutCampaignInput = {
+    id?: string
+    tenantId: string
+    recipientEmail: string
+    recipientName: string
+    channel: string
+    subject?: string | null
+    content: string
+    status: string
+    sentAt?: Date | string | null
+    deliveredAt?: Date | string | null
+    openedAt?: Date | string | null
+    clickedAt?: Date | string | null
+    failedAt?: Date | string | null
+    errorMessage?: string | null
+    createdAt?: Date | string
+  }
+
+  export type PlatformCampaignMessageCreateOrConnectWithoutCampaignInput = {
+    where: PlatformCampaignMessageWhereUniqueInput
+    create: XOR<PlatformCampaignMessageCreateWithoutCampaignInput, PlatformCampaignMessageUncheckedCreateWithoutCampaignInput>
+  }
+
+  export type PlatformCampaignMessageCreateManyCampaignInputEnvelope = {
+    data: PlatformCampaignMessageCreateManyCampaignInput | PlatformCampaignMessageCreateManyCampaignInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PlatformCampaignMessageUpsertWithWhereUniqueWithoutCampaignInput = {
+    where: PlatformCampaignMessageWhereUniqueInput
+    update: XOR<PlatformCampaignMessageUpdateWithoutCampaignInput, PlatformCampaignMessageUncheckedUpdateWithoutCampaignInput>
+    create: XOR<PlatformCampaignMessageCreateWithoutCampaignInput, PlatformCampaignMessageUncheckedCreateWithoutCampaignInput>
+  }
+
+  export type PlatformCampaignMessageUpdateWithWhereUniqueWithoutCampaignInput = {
+    where: PlatformCampaignMessageWhereUniqueInput
+    data: XOR<PlatformCampaignMessageUpdateWithoutCampaignInput, PlatformCampaignMessageUncheckedUpdateWithoutCampaignInput>
+  }
+
+  export type PlatformCampaignMessageUpdateManyWithWhereWithoutCampaignInput = {
+    where: PlatformCampaignMessageScalarWhereInput
+    data: XOR<PlatformCampaignMessageUpdateManyMutationInput, PlatformCampaignMessageUncheckedUpdateManyWithoutCampaignInput>
+  }
+
+  export type PlatformCampaignMessageScalarWhereInput = {
+    AND?: PlatformCampaignMessageScalarWhereInput | PlatformCampaignMessageScalarWhereInput[]
+    OR?: PlatformCampaignMessageScalarWhereInput[]
+    NOT?: PlatformCampaignMessageScalarWhereInput | PlatformCampaignMessageScalarWhereInput[]
+    id?: StringFilter<"PlatformCampaignMessage"> | string
+    campaignId?: StringFilter<"PlatformCampaignMessage"> | string
+    tenantId?: StringFilter<"PlatformCampaignMessage"> | string
+    recipientEmail?: StringFilter<"PlatformCampaignMessage"> | string
+    recipientName?: StringFilter<"PlatformCampaignMessage"> | string
+    channel?: StringFilter<"PlatformCampaignMessage"> | string
+    subject?: StringNullableFilter<"PlatformCampaignMessage"> | string | null
+    content?: StringFilter<"PlatformCampaignMessage"> | string
+    status?: StringFilter<"PlatformCampaignMessage"> | string
+    sentAt?: DateTimeNullableFilter<"PlatformCampaignMessage"> | Date | string | null
+    deliveredAt?: DateTimeNullableFilter<"PlatformCampaignMessage"> | Date | string | null
+    openedAt?: DateTimeNullableFilter<"PlatformCampaignMessage"> | Date | string | null
+    clickedAt?: DateTimeNullableFilter<"PlatformCampaignMessage"> | Date | string | null
+    failedAt?: DateTimeNullableFilter<"PlatformCampaignMessage"> | Date | string | null
+    errorMessage?: StringNullableFilter<"PlatformCampaignMessage"> | string | null
+    createdAt?: DateTimeFilter<"PlatformCampaignMessage"> | Date | string
+  }
+
+  export type PlatformCampaignCreateWithoutMessagesInput = {
+    id?: string
+    name: string
+    description?: string | null
+    type: string
+    status: string
+    targetAudience: JsonNullValueInput | InputJsonValue
+    channels?: PlatformCampaignCreatechannelsInput | string[]
+    startDate: Date | string
+    endDate?: Date | string | null
+    emailSubject?: string | null
+    emailContent?: string | null
+    inAppMessage?: string | null
+    ctaText?: string | null
+    ctaUrl?: string | null
+    sentCount?: number
+    openedCount?: number
+    clickedCount?: number
+    convertedCount?: number
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PlatformCampaignUncheckedCreateWithoutMessagesInput = {
+    id?: string
+    name: string
+    description?: string | null
+    type: string
+    status: string
+    targetAudience: JsonNullValueInput | InputJsonValue
+    channels?: PlatformCampaignCreatechannelsInput | string[]
+    startDate: Date | string
+    endDate?: Date | string | null
+    emailSubject?: string | null
+    emailContent?: string | null
+    inAppMessage?: string | null
+    ctaText?: string | null
+    ctaUrl?: string | null
+    sentCount?: number
+    openedCount?: number
+    clickedCount?: number
+    convertedCount?: number
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PlatformCampaignCreateOrConnectWithoutMessagesInput = {
+    where: PlatformCampaignWhereUniqueInput
+    create: XOR<PlatformCampaignCreateWithoutMessagesInput, PlatformCampaignUncheckedCreateWithoutMessagesInput>
+  }
+
+  export type PlatformCampaignUpsertWithoutMessagesInput = {
+    update: XOR<PlatformCampaignUpdateWithoutMessagesInput, PlatformCampaignUncheckedUpdateWithoutMessagesInput>
+    create: XOR<PlatformCampaignCreateWithoutMessagesInput, PlatformCampaignUncheckedCreateWithoutMessagesInput>
+    where?: PlatformCampaignWhereInput
+  }
+
+  export type PlatformCampaignUpdateToOneWithWhereWithoutMessagesInput = {
+    where?: PlatformCampaignWhereInput
+    data: XOR<PlatformCampaignUpdateWithoutMessagesInput, PlatformCampaignUncheckedUpdateWithoutMessagesInput>
+  }
+
+  export type PlatformCampaignUpdateWithoutMessagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    targetAudience?: JsonNullValueInput | InputJsonValue
+    channels?: PlatformCampaignUpdatechannelsInput | string[]
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    emailSubject?: NullableStringFieldUpdateOperationsInput | string | null
+    emailContent?: NullableStringFieldUpdateOperationsInput | string | null
+    inAppMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaText?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    sentCount?: IntFieldUpdateOperationsInput | number
+    openedCount?: IntFieldUpdateOperationsInput | number
+    clickedCount?: IntFieldUpdateOperationsInput | number
+    convertedCount?: IntFieldUpdateOperationsInput | number
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformCampaignUncheckedUpdateWithoutMessagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    targetAudience?: JsonNullValueInput | InputJsonValue
+    channels?: PlatformCampaignUpdatechannelsInput | string[]
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    emailSubject?: NullableStringFieldUpdateOperationsInput | string | null
+    emailContent?: NullableStringFieldUpdateOperationsInput | string | null
+    inAppMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaText?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    sentCount?: IntFieldUpdateOperationsInput | number
+    openedCount?: IntFieldUpdateOperationsInput | number
+    clickedCount?: IntFieldUpdateOperationsInput | number
+    convertedCount?: IntFieldUpdateOperationsInput | number
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformLeadActivityCreateWithoutLeadInput = {
+    id?: string
+    type: string
+    outcome?: string | null
+    notes?: string | null
+    performedBy: string
+    createdAt?: Date | string
+  }
+
+  export type PlatformLeadActivityUncheckedCreateWithoutLeadInput = {
+    id?: string
+    type: string
+    outcome?: string | null
+    notes?: string | null
+    performedBy: string
+    createdAt?: Date | string
+  }
+
+  export type PlatformLeadActivityCreateOrConnectWithoutLeadInput = {
+    where: PlatformLeadActivityWhereUniqueInput
+    create: XOR<PlatformLeadActivityCreateWithoutLeadInput, PlatformLeadActivityUncheckedCreateWithoutLeadInput>
+  }
+
+  export type PlatformLeadActivityCreateManyLeadInputEnvelope = {
+    data: PlatformLeadActivityCreateManyLeadInput | PlatformLeadActivityCreateManyLeadInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PlatformLeadActivityUpsertWithWhereUniqueWithoutLeadInput = {
+    where: PlatformLeadActivityWhereUniqueInput
+    update: XOR<PlatformLeadActivityUpdateWithoutLeadInput, PlatformLeadActivityUncheckedUpdateWithoutLeadInput>
+    create: XOR<PlatformLeadActivityCreateWithoutLeadInput, PlatformLeadActivityUncheckedCreateWithoutLeadInput>
+  }
+
+  export type PlatformLeadActivityUpdateWithWhereUniqueWithoutLeadInput = {
+    where: PlatformLeadActivityWhereUniqueInput
+    data: XOR<PlatformLeadActivityUpdateWithoutLeadInput, PlatformLeadActivityUncheckedUpdateWithoutLeadInput>
+  }
+
+  export type PlatformLeadActivityUpdateManyWithWhereWithoutLeadInput = {
+    where: PlatformLeadActivityScalarWhereInput
+    data: XOR<PlatformLeadActivityUpdateManyMutationInput, PlatformLeadActivityUncheckedUpdateManyWithoutLeadInput>
+  }
+
+  export type PlatformLeadActivityScalarWhereInput = {
+    AND?: PlatformLeadActivityScalarWhereInput | PlatformLeadActivityScalarWhereInput[]
+    OR?: PlatformLeadActivityScalarWhereInput[]
+    NOT?: PlatformLeadActivityScalarWhereInput | PlatformLeadActivityScalarWhereInput[]
+    id?: StringFilter<"PlatformLeadActivity"> | string
+    leadId?: StringFilter<"PlatformLeadActivity"> | string
+    type?: StringFilter<"PlatformLeadActivity"> | string
+    outcome?: StringNullableFilter<"PlatformLeadActivity"> | string | null
+    notes?: StringNullableFilter<"PlatformLeadActivity"> | string | null
+    performedBy?: StringFilter<"PlatformLeadActivity"> | string
+    createdAt?: DateTimeFilter<"PlatformLeadActivity"> | Date | string
+  }
+
+  export type PlatformLeadCreateWithoutActivitiesInput = {
+    id?: string
+    organizationName: string
+    contactName: string
+    email: string
+    phone: string
+    type: string
+    city?: string | null
+    state?: string | null
+    country?: string
+    source: string
+    sourceDetails?: NullableJsonNullValueInput | InputJsonValue
+    status: string
+    score?: number
+    interestedPlan?: string | null
+    estimatedBudget?: string | null
+    timeline?: string | null
+    assignedTo?: string | null
+    assignedAt?: Date | string | null
+    convertedToTenant?: boolean
+    tenantId?: string | null
+    convertedAt?: Date | string | null
+    lastContactedAt?: Date | string | null
+    nextFollowUpAt?: Date | string | null
+    notes?: string | null
+    importBatchId?: string | null
+    importedAt?: Date | string | null
+    importedBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PlatformLeadUncheckedCreateWithoutActivitiesInput = {
+    id?: string
+    organizationName: string
+    contactName: string
+    email: string
+    phone: string
+    type: string
+    city?: string | null
+    state?: string | null
+    country?: string
+    source: string
+    sourceDetails?: NullableJsonNullValueInput | InputJsonValue
+    status: string
+    score?: number
+    interestedPlan?: string | null
+    estimatedBudget?: string | null
+    timeline?: string | null
+    assignedTo?: string | null
+    assignedAt?: Date | string | null
+    convertedToTenant?: boolean
+    tenantId?: string | null
+    convertedAt?: Date | string | null
+    lastContactedAt?: Date | string | null
+    nextFollowUpAt?: Date | string | null
+    notes?: string | null
+    importBatchId?: string | null
+    importedAt?: Date | string | null
+    importedBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PlatformLeadCreateOrConnectWithoutActivitiesInput = {
+    where: PlatformLeadWhereUniqueInput
+    create: XOR<PlatformLeadCreateWithoutActivitiesInput, PlatformLeadUncheckedCreateWithoutActivitiesInput>
+  }
+
+  export type PlatformLeadUpsertWithoutActivitiesInput = {
+    update: XOR<PlatformLeadUpdateWithoutActivitiesInput, PlatformLeadUncheckedUpdateWithoutActivitiesInput>
+    create: XOR<PlatformLeadCreateWithoutActivitiesInput, PlatformLeadUncheckedCreateWithoutActivitiesInput>
+    where?: PlatformLeadWhereInput
+  }
+
+  export type PlatformLeadUpdateToOneWithWhereWithoutActivitiesInput = {
+    where?: PlatformLeadWhereInput
+    data: XOR<PlatformLeadUpdateWithoutActivitiesInput, PlatformLeadUncheckedUpdateWithoutActivitiesInput>
+  }
+
+  export type PlatformLeadUpdateWithoutActivitiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationName?: StringFieldUpdateOperationsInput | string
+    contactName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    sourceDetails?: NullableJsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    score?: IntFieldUpdateOperationsInput | number
+    interestedPlan?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedBudget?: NullableStringFieldUpdateOperationsInput | string | null
+    timeline?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    convertedToTenant?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    convertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastContactedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    nextFollowUpAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    importBatchId?: NullableStringFieldUpdateOperationsInput | string | null
+    importedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    importedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformLeadUncheckedUpdateWithoutActivitiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    organizationName?: StringFieldUpdateOperationsInput | string
+    contactName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    sourceDetails?: NullableJsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    score?: IntFieldUpdateOperationsInput | number
+    interestedPlan?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedBudget?: NullableStringFieldUpdateOperationsInput | string | null
+    timeline?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    convertedToTenant?: BoolFieldUpdateOperationsInput | boolean
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    convertedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastContactedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    nextFollowUpAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    importBatchId?: NullableStringFieldUpdateOperationsInput | string | null
+    importedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    importedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type SubscriptionPlanCreateManyOrganizationTypeInput = {
     id?: string
     name: string
@@ -61389,21 +73949,6 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
-  export type EmailProviderConfigCreateManyCreatorInput = {
-    id?: string
-    provider?: string
-    apiKeyEncrypted: string
-    fromEmail: string
-    fromName: string
-    replyToEmail?: string | null
-    emailSendingEnabled?: boolean
-    isActive?: boolean
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    lastTestedAt?: Date | string | null
-    lastTestResult?: NullableJsonNullValueInput | InputJsonValue
-  }
-
   export type PlatformIntegrationCreateManyCreatorInput = {
     id?: string
     name: string
@@ -61435,6 +73980,23 @@ export namespace Prisma {
     passwordChangedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type SuperAdminSessionCreateManyUserInput = {
+    id?: string
+    sessionToken: string
+    refreshToken?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    deviceFingerprint?: string | null
+    isActive?: boolean
+    isRevoked?: boolean
+    revokedAt?: Date | string | null
+    revokedBy?: string | null
+    revokedReason?: string | null
+    createdAt?: Date | string
+    lastActivityAt?: Date | string
+    expiresAt: Date | string
   }
 
   export type AuditLogUpdateWithoutAdminInput = {
@@ -61577,51 +74139,6 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type EmailProviderConfigUpdateWithoutCreatorInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    provider?: StringFieldUpdateOperationsInput | string
-    apiKeyEncrypted?: StringFieldUpdateOperationsInput | string
-    fromEmail?: StringFieldUpdateOperationsInput | string
-    fromName?: StringFieldUpdateOperationsInput | string
-    replyToEmail?: NullableStringFieldUpdateOperationsInput | string | null
-    emailSendingEnabled?: BoolFieldUpdateOperationsInput | boolean
-    isActive?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    lastTestedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    lastTestResult?: NullableJsonNullValueInput | InputJsonValue
-  }
-
-  export type EmailProviderConfigUncheckedUpdateWithoutCreatorInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    provider?: StringFieldUpdateOperationsInput | string
-    apiKeyEncrypted?: StringFieldUpdateOperationsInput | string
-    fromEmail?: StringFieldUpdateOperationsInput | string
-    fromName?: StringFieldUpdateOperationsInput | string
-    replyToEmail?: NullableStringFieldUpdateOperationsInput | string | null
-    emailSendingEnabled?: BoolFieldUpdateOperationsInput | boolean
-    isActive?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    lastTestedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    lastTestResult?: NullableJsonNullValueInput | InputJsonValue
-  }
-
-  export type EmailProviderConfigUncheckedUpdateManyWithoutCreatorInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    provider?: StringFieldUpdateOperationsInput | string
-    apiKeyEncrypted?: StringFieldUpdateOperationsInput | string
-    fromEmail?: StringFieldUpdateOperationsInput | string
-    fromName?: StringFieldUpdateOperationsInput | string
-    replyToEmail?: NullableStringFieldUpdateOperationsInput | string | null
-    emailSendingEnabled?: BoolFieldUpdateOperationsInput | boolean
-    isActive?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    lastTestedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    lastTestResult?: NullableJsonNullValueInput | InputJsonValue
-  }
-
   export type PlatformIntegrationUpdateWithoutCreatorInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -61691,9 +74208,9 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyUpdateManyWithoutCreatorNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUpdateManyWithoutChangedByUserNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutCreatorNestedInput
-    emailConfigs?: EmailProviderConfigUpdateManyWithoutCreatorNestedInput
     platformIntegrations?: PlatformIntegrationUpdateManyWithoutCreatorNestedInput
     createdAdmins?: SuperAdminUpdateManyWithoutCreatedByAdminNestedInput
+    sessions?: SuperAdminSessionUpdateManyWithoutUserNestedInput
   }
 
   export type SuperAdminUncheckedUpdateWithoutCreatedByAdminInput = {
@@ -61714,9 +74231,9 @@ export namespace Prisma {
     apiKeys?: SuperAdminAPIKeyUncheckedUpdateManyWithoutCreatorNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
     temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutCreatorNestedInput
-    emailConfigs?: EmailProviderConfigUncheckedUpdateManyWithoutCreatorNestedInput
     platformIntegrations?: PlatformIntegrationUncheckedUpdateManyWithoutCreatorNestedInput
     createdAdmins?: SuperAdminUncheckedUpdateManyWithoutCreatedByAdminNestedInput
+    sessions?: SuperAdminSessionUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type SuperAdminUncheckedUpdateManyWithoutCreatedByAdminInput = {
@@ -61733,6 +74250,103 @@ export namespace Prisma {
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SuperAdminSessionUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sessionToken?: StringFieldUpdateOperationsInput | string
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isRevoked?: BoolFieldUpdateOperationsInput | boolean
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    activities?: SuperAdminSessionActivityUpdateManyWithoutSessionNestedInput
+  }
+
+  export type SuperAdminSessionUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sessionToken?: StringFieldUpdateOperationsInput | string
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isRevoked?: BoolFieldUpdateOperationsInput | boolean
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    activities?: SuperAdminSessionActivityUncheckedUpdateManyWithoutSessionNestedInput
+  }
+
+  export type SuperAdminSessionUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sessionToken?: StringFieldUpdateOperationsInput | string
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isRevoked?: BoolFieldUpdateOperationsInput | boolean
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SuperAdminSessionActivityCreateManySessionInput = {
+    id?: string
+    action: string
+    endpoint?: string | null
+    method?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    statusCode?: number | null
+    timestamp?: Date | string
+  }
+
+  export type SuperAdminSessionActivityUpdateWithoutSessionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    endpoint?: NullableStringFieldUpdateOperationsInput | string | null
+    method?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    statusCode?: NullableIntFieldUpdateOperationsInput | number | null
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SuperAdminSessionActivityUncheckedUpdateWithoutSessionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    endpoint?: NullableStringFieldUpdateOperationsInput | string | null
+    method?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    statusCode?: NullableIntFieldUpdateOperationsInput | number | null
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SuperAdminSessionActivityUncheckedUpdateManyWithoutSessionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    endpoint?: NullableStringFieldUpdateOperationsInput | string | null
+    method?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    statusCode?: NullableIntFieldUpdateOperationsInput | number | null
+    timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type IntegrationAssignmentCreateManyTenantInput = {
@@ -62875,6 +75489,114 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type PlatformCampaignMessageCreateManyCampaignInput = {
+    id?: string
+    tenantId: string
+    recipientEmail: string
+    recipientName: string
+    channel: string
+    subject?: string | null
+    content: string
+    status: string
+    sentAt?: Date | string | null
+    deliveredAt?: Date | string | null
+    openedAt?: Date | string | null
+    clickedAt?: Date | string | null
+    failedAt?: Date | string | null
+    errorMessage?: string | null
+    createdAt?: Date | string
+  }
+
+  export type PlatformCampaignMessageUpdateWithoutCampaignInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    recipientEmail?: StringFieldUpdateOperationsInput | string
+    recipientName?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    openedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clickedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    failedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformCampaignMessageUncheckedUpdateWithoutCampaignInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    recipientEmail?: StringFieldUpdateOperationsInput | string
+    recipientName?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    openedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clickedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    failedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformCampaignMessageUncheckedUpdateManyWithoutCampaignInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    recipientEmail?: StringFieldUpdateOperationsInput | string
+    recipientName?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    openedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clickedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    failedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformLeadActivityCreateManyLeadInput = {
+    id?: string
+    type: string
+    outcome?: string | null
+    notes?: string | null
+    performedBy: string
+    createdAt?: Date | string
+  }
+
+  export type PlatformLeadActivityUpdateWithoutLeadInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    outcome?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    performedBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformLeadActivityUncheckedUpdateWithoutLeadInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    outcome?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    performedBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformLeadActivityUncheckedUpdateManyWithoutLeadInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    outcome?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    performedBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
 
 
   /**
@@ -62892,6 +75614,10 @@ export namespace Prisma {
      * @deprecated Use SuperAdminCountOutputTypeDefaultArgs instead
      */
     export type SuperAdminCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = SuperAdminCountOutputTypeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use SuperAdminSessionCountOutputTypeDefaultArgs instead
+     */
+    export type SuperAdminSessionCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = SuperAdminSessionCountOutputTypeDefaultArgs<ExtArgs>
     /**
      * @deprecated Use TenantCountOutputTypeDefaultArgs instead
      */
@@ -62929,6 +75655,14 @@ export namespace Prisma {
      */
     export type PlatformSettingsCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PlatformSettingsCountOutputTypeDefaultArgs<ExtArgs>
     /**
+     * @deprecated Use PlatformCampaignCountOutputTypeDefaultArgs instead
+     */
+    export type PlatformCampaignCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PlatformCampaignCountOutputTypeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use PlatformLeadCountOutputTypeDefaultArgs instead
+     */
+    export type PlatformLeadCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PlatformLeadCountOutputTypeDefaultArgs<ExtArgs>
+    /**
      * @deprecated Use OrganizationTypeDefaultArgs instead
      */
     export type OrganizationTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = OrganizationTypeDefaultArgs<ExtArgs>
@@ -62952,6 +75686,18 @@ export namespace Prisma {
      * @deprecated Use SuperAdminDefaultArgs instead
      */
     export type SuperAdminArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = SuperAdminDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use SuperAdminSessionDefaultArgs instead
+     */
+    export type SuperAdminSessionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = SuperAdminSessionDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use SuperAdminSessionActivityDefaultArgs instead
+     */
+    export type SuperAdminSessionActivityArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = SuperAdminSessionActivityDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use SecurityEventDefaultArgs instead
+     */
+    export type SecurityEventArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = SecurityEventDefaultArgs<ExtArgs>
     /**
      * @deprecated Use TenantDefaultArgs instead
      */
@@ -63037,10 +75783,6 @@ export namespace Prisma {
      */
     export type TenantAdminTemporaryPasswordArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = TenantAdminTemporaryPasswordDefaultArgs<ExtArgs>
     /**
-     * @deprecated Use EmailProviderConfigDefaultArgs instead
-     */
-    export type EmailProviderConfigArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = EmailProviderConfigDefaultArgs<ExtArgs>
-    /**
      * @deprecated Use PlatformIntegrationDefaultArgs instead
      */
     export type PlatformIntegrationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PlatformIntegrationDefaultArgs<ExtArgs>
@@ -63068,6 +75810,30 @@ export namespace Prisma {
      * @deprecated Use PlatformBankingDetailDefaultArgs instead
      */
     export type PlatformBankingDetailArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PlatformBankingDetailDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use PlatformCampaignDefaultArgs instead
+     */
+    export type PlatformCampaignArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PlatformCampaignDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use PlatformCampaignMessageDefaultArgs instead
+     */
+    export type PlatformCampaignMessageArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PlatformCampaignMessageDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use PlatformLeadDefaultArgs instead
+     */
+    export type PlatformLeadArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PlatformLeadDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use PlatformLeadActivityDefaultArgs instead
+     */
+    export type PlatformLeadActivityArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PlatformLeadActivityDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use LeadImportBatchDefaultArgs instead
+     */
+    export type LeadImportBatchArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = LeadImportBatchDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use GlobalWhatsAppTemplateDefaultArgs instead
+     */
+    export type GlobalWhatsAppTemplateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = GlobalWhatsAppTemplateDefaultArgs<ExtArgs>
 
   /**
    * Batch Payload for updateMany & deleteMany & createMany

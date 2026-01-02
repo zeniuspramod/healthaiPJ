@@ -211,6 +211,39 @@ exports.Prisma.LabTestScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.TestParameterScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  testId: 'testId',
+  code: 'code',
+  name: 'name',
+  displayOrder: 'displayOrder',
+  dataType: 'dataType',
+  unit: 'unit',
+  minValue: 'minValue',
+  maxValue: 'maxValue',
+  decimalPlaces: 'decimalPlaces',
+  allowedValues: 'allowedValues',
+  groupName: 'groupName',
+  isMandatory: 'isMandatory',
+  isCritical: 'isCritical',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.TestParameterReferenceRangeScalarFieldEnum = {
+  id: 'id',
+  parameterId: 'parameterId',
+  gender: 'gender',
+  ageMin: 'ageMin',
+  ageMax: 'ageMax',
+  minValue: 'minValue',
+  maxValue: 'maxValue',
+  textValue: 'textValue',
+  interpretation: 'interpretation',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.TestPackageScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -262,6 +295,7 @@ exports.Prisma.AppointmentScalarFieldEnum = {
   slotId: 'slotId',
   appointmentDate: 'appointmentDate',
   appointmentTime: 'appointmentTime',
+  appointmentType: 'appointmentType',
   serviceType: 'serviceType',
   serviceId: 'serviceId',
   doctorId: 'doctorId',
@@ -306,6 +340,14 @@ exports.Prisma.LabOrderScalarFieldEnum = {
   gstAmount: 'gstAmount',
   netAmount: 'netAmount',
   paymentStatus: 'paymentStatus',
+  queueToken: 'queueToken',
+  checkedInAt: 'checkedInAt',
+  queueJoinedAt: 'queueJoinedAt',
+  sampleCollectionStartedAt: 'sampleCollectionStartedAt',
+  processingStartedAt: 'processingStartedAt',
+  processingCompletedAt: 'processingCompletedAt',
+  resultsVerifiedAt: 'resultsVerifiedAt',
+  resultsReleasedAt: 'resultsReleasedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   packageId: 'packageId'
@@ -383,6 +425,7 @@ exports.Prisma.LabResultItemScalarFieldEnum = {
   id: 'id',
   resultId: 'resultId',
   testId: 'testId',
+  parameterId: 'parameterId',
   testName: 'testName',
   parameter: 'parameter',
   value: 'value',
@@ -424,7 +467,7 @@ exports.Prisma.ImagingOrderScalarFieldEnum = {
   serviceName: 'serviceName',
   category: 'category',
   clinicalIndication: 'clinicalIndication',
-  referringDoctorId: 'referringDoctorId',
+  referringProviderId: 'referringProviderId',
   appointmentId: 'appointmentId',
   scheduledDate: 'scheduledDate',
   status: 'status',
@@ -438,8 +481,23 @@ exports.Prisma.ImagingOrderScalarFieldEnum = {
   reportPdfUrl: 'reportPdfUrl',
   amount: 'amount',
   paymentStatus: 'paymentStatus',
+  queueToken: 'queueToken',
+  checkedInAt: 'checkedInAt',
+  queueJoinedAt: 'queueJoinedAt',
+  imagingStartedAt: 'imagingStartedAt',
+  imagingCompletedAt: 'imagingCompletedAt',
+  reportStartedAt: 'reportStartedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ImagingOrderItemScalarFieldEnum = {
+  id: 'id',
+  imagingOrderId: 'imagingOrderId',
+  serviceId: 'serviceId',
+  serviceName: 'serviceName',
+  category: 'category',
+  price: 'price'
 };
 
 exports.Prisma.ConsultationServiceScalarFieldEnum = {
@@ -649,13 +707,53 @@ exports.Prisma.UserScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
-exports.Prisma.SessionScalarFieldEnum = {
+exports.Prisma.UserSessionScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   userId: 'userId',
+  portal: 'portal',
   sessionToken: 'sessionToken',
-  expires: 'expires',
+  refreshToken: 'refreshToken',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  deviceFingerprint: 'deviceFingerprint',
+  isActive: 'isActive',
+  isRevoked: 'isRevoked',
+  revokedAt: 'revokedAt',
+  revokedBy: 'revokedBy',
+  revokedReason: 'revokedReason',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  lastActivityAt: 'lastActivityAt',
+  expiresAt: 'expiresAt'
+};
+
+exports.Prisma.UserSessionActivityScalarFieldEnum = {
+  id: 'id',
+  sessionId: 'sessionId',
+  action: 'action',
+  endpoint: 'endpoint',
+  method: 'method',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  statusCode: 'statusCode',
+  timestamp: 'timestamp'
+};
+
+exports.Prisma.SecurityEventScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  userId: 'userId',
+  portal: 'portal',
+  eventType: 'eventType',
+  severity: 'severity',
+  description: 'description',
+  metadata: 'metadata',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  resolved: 'resolved',
+  resolvedAt: 'resolvedAt',
+  resolvedBy: 'resolvedBy',
+  timestamp: 'timestamp'
 };
 
 exports.Prisma.UserScheduleScalarFieldEnum = {
@@ -706,6 +804,228 @@ exports.Prisma.SlotTemplateScalarFieldEnum = {
   generateDaysAhead: 'generateDaysAhead',
   isActive: 'isActive',
   isDefault: 'isDefault',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.CampaignScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  name: 'name',
+  description: 'description',
+  type: 'type',
+  objective: 'objective',
+  targetAudience: 'targetAudience',
+  estimatedReach: 'estimatedReach',
+  channels: 'channels',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  status: 'status',
+  whatsappTemplate: 'whatsappTemplate',
+  smsTemplate: 'smsTemplate',
+  emailSubject: 'emailSubject',
+  emailTemplate: 'emailTemplate',
+  offerType: 'offerType',
+  offerValue: 'offerValue',
+  offerCode: 'offerCode',
+  sentCount: 'sentCount',
+  deliveredCount: 'deliveredCount',
+  openedCount: 'openedCount',
+  clickedCount: 'clickedCount',
+  convertedCount: 'convertedCount',
+  revenue: 'revenue',
+  createdBy: 'createdBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.CampaignMessageScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campaignId: 'campaignId',
+  recipientType: 'recipientType',
+  recipientId: 'recipientId',
+  recipientName: 'recipientName',
+  phone: 'phone',
+  email: 'email',
+  channel: 'channel',
+  content: 'content',
+  status: 'status',
+  scheduledAt: 'scheduledAt',
+  sentAt: 'sentAt',
+  deliveredAt: 'deliveredAt',
+  readAt: 'readAt',
+  clickedAt: 'clickedAt',
+  failedAt: 'failedAt',
+  errorMessage: 'errorMessage',
+  externalId: 'externalId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.LeadScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  phone: 'phone',
+  email: 'email',
+  whatsappNumber: 'whatsappNumber',
+  age: 'age',
+  gender: 'gender',
+  city: 'city',
+  pincode: 'pincode',
+  source: 'source',
+  sourceDetails: 'sourceDetails',
+  status: 'status',
+  score: 'score',
+  interestedTests: 'interestedTests',
+  interestedPackages: 'interestedPackages',
+  preferredDate: 'preferredDate',
+  preferredTime: 'preferredTime',
+  budget: 'budget',
+  assignedTo: 'assignedTo',
+  assignedAt: 'assignedAt',
+  convertedToPatient: 'convertedToPatient',
+  patientId: 'patientId',
+  convertedAt: 'convertedAt',
+  whatsappConsent: 'whatsappConsent',
+  smsConsent: 'smsConsent',
+  emailConsent: 'emailConsent',
+  lastContactedAt: 'lastContactedAt',
+  nextFollowUpAt: 'nextFollowUpAt',
+  notes: 'notes',
+  importBatchId: 'importBatchId',
+  importedAt: 'importedAt',
+  importedBy: 'importedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.LeadActivityScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  leadId: 'leadId',
+  type: 'type',
+  direction: 'direction',
+  content: 'content',
+  outcome: 'outcome',
+  performedBy: 'performedBy',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.LeadImportBatchScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  fileName: 'fileName',
+  totalRows: 'totalRows',
+  successCount: 'successCount',
+  errorCount: 'errorCount',
+  duplicateCount: 'duplicateCount',
+  errors: 'errors',
+  importedBy: 'importedBy',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.WhatsAppConversationScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  phoneNumber: 'phoneNumber',
+  patientId: 'patientId',
+  leadId: 'leadId',
+  sessionId: 'sessionId',
+  state: 'state',
+  context: 'context',
+  isActive: 'isActive',
+  lastMessageAt: 'lastMessageAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.WhatsAppMessageScalarFieldEnum = {
+  id: 'id',
+  conversationId: 'conversationId',
+  direction: 'direction',
+  messageType: 'messageType',
+  content: 'content',
+  mediaUrl: 'mediaUrl',
+  waMessageId: 'waMessageId',
+  waStatus: 'waStatus',
+  detectedIntent: 'detectedIntent',
+  confidence: 'confidence',
+  entities: 'entities',
+  timestamp: 'timestamp'
+};
+
+exports.Prisma.WhatsAppTemplateScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  name: 'name',
+  category: 'category',
+  language: 'language',
+  header: 'header',
+  body: 'body',
+  footer: 'footer',
+  buttons: 'buttons',
+  buttonType: 'buttonType',
+  useRichFormatting: 'useRichFormatting',
+  globalTemplateId: 'globalTemplateId',
+  isCustom: 'isCustom',
+  variables: 'variables',
+  waTemplateId: 'waTemplateId',
+  waStatus: 'waStatus',
+  includeClinicName: 'includeClinicName',
+  includeLocation: 'includeLocation',
+  customSignature: 'customSignature',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ScheduledReminderScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  patientId: 'patientId',
+  type: 'type',
+  title: 'title',
+  channels: 'channels',
+  whatsappContent: 'whatsappContent',
+  smsContent: 'smsContent',
+  emailSubject: 'emailSubject',
+  emailContent: 'emailContent',
+  scheduledAt: 'scheduledAt',
+  sentAt: 'sentAt',
+  status: 'status',
+  deliveryStatus: 'deliveryStatus',
+  appointmentId: 'appointmentId',
+  labOrderId: 'labOrderId',
+  imagingOrderId: 'imagingOrderId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.MessageQueueScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  recipientType: 'recipientType',
+  recipientId: 'recipientId',
+  phone: 'phone',
+  email: 'email',
+  channel: 'channel',
+  messageType: 'messageType',
+  subject: 'subject',
+  content: 'content',
+  priority: 'priority',
+  scheduledAt: 'scheduledAt',
+  status: 'status',
+  attempts: 'attempts',
+  maxAttempts: 'maxAttempts',
+  sentAt: 'sentAt',
+  deliveredAt: 'deliveredAt',
+  failedAt: 'failedAt',
+  errorMessage: 'errorMessage',
+  externalId: 'externalId',
+  campaignId: 'campaignId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -771,6 +1091,8 @@ exports.Prisma.ModelName = {
   TenantConfig: 'TenantConfig',
   Patient: 'Patient',
   LabTest: 'LabTest',
+  TestParameter: 'TestParameter',
+  TestParameterReferenceRange: 'TestParameterReferenceRange',
   TestPackage: 'TestPackage',
   TestPackageItem: 'TestPackageItem',
   AppointmentSlot: 'AppointmentSlot',
@@ -783,6 +1105,7 @@ exports.Prisma.ModelName = {
   LabResultItem: 'LabResultItem',
   ImagingService: 'ImagingService',
   ImagingOrder: 'ImagingOrder',
+  ImagingOrderItem: 'ImagingOrderItem',
   ConsultationService: 'ConsultationService',
   Consultation: 'Consultation',
   Prescription: 'Prescription',
@@ -794,10 +1117,22 @@ exports.Prisma.ModelName = {
   ReferringProvider: 'ReferringProvider',
   CommissionLedger: 'CommissionLedger',
   User: 'User',
-  Session: 'Session',
+  UserSession: 'UserSession',
+  UserSessionActivity: 'UserSessionActivity',
+  SecurityEvent: 'SecurityEvent',
   UserSchedule: 'UserSchedule',
   Holiday: 'Holiday',
-  SlotTemplate: 'SlotTemplate'
+  SlotTemplate: 'SlotTemplate',
+  Campaign: 'Campaign',
+  CampaignMessage: 'CampaignMessage',
+  Lead: 'Lead',
+  LeadActivity: 'LeadActivity',
+  LeadImportBatch: 'LeadImportBatch',
+  WhatsAppConversation: 'WhatsAppConversation',
+  WhatsAppMessage: 'WhatsAppMessage',
+  WhatsAppTemplate: 'WhatsAppTemplate',
+  ScheduledReminder: 'ScheduledReminder',
+  MessageQueue: 'MessageQueue'
 };
 
 /**

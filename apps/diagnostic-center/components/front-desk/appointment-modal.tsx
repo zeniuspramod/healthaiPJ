@@ -1,6 +1,8 @@
 import { useState } from "react"
 import {
-    Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger
+    Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger,
+    Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
+    Label
 } from "@healthai/ui"
 import { Button } from "@healthai/ui"
 import { ArrowRight, Check, Calendar, Loader2 } from "lucide-react"
@@ -15,6 +17,7 @@ export function AppointmentModal({ children }: { children: React.ReactNode }) {
     const [patient, setPatient] = useState<any>(null)
     const [tests, setTests] = useState<any[]>([])
     const [slot, setSlot] = useState<any>(null)
+    const [appointmentType, setAppointmentType] = useState<string>('scheduled')
     const [isSubmitting, setIsSubmitting] = useState(false)
     const [appointmentNumber, setAppointmentNumber] = useState("")
 
@@ -32,7 +35,8 @@ export function AppointmentModal({ children }: { children: React.ReactNode }) {
                 body: JSON.stringify({
                     patient,
                     tests,
-                    slot
+                    slot,
+                    appointmentType
                 })
             })
 
@@ -60,6 +64,7 @@ export function AppointmentModal({ children }: { children: React.ReactNode }) {
             setPatient(null)
             setTests([])
             setSlot(null)
+            setAppointmentType('scheduled')
             setAppointmentNumber("")
         }, 300)
     }
@@ -81,7 +86,28 @@ export function AppointmentModal({ children }: { children: React.ReactNode }) {
                         <TestSelection
                             onSelectionChange={setTests}
                         />
-                        <div className="flex gap-2 pt-4 border-t">
+
+                        {/* Appointment Type Selector */}
+                        <div className="space-y-2 pt-4 border-t">
+                            <Label htmlFor="appointmentType" className="text-sm font-medium">
+                                Appointment Type
+                            </Label>
+                            <Select value={appointmentType} onValueChange={setAppointmentType}>
+                                <SelectTrigger id="appointmentType">
+                                    <SelectValue placeholder="Select type" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="scheduled">Scheduled</SelectItem>
+                                    <SelectItem value="emergency">Emergency</SelectItem>
+                                    <SelectItem value="follow_up">Follow-up</SelectItem>
+                                </SelectContent>
+                            </Select>
+                            <p className="text-xs text-muted-foreground">
+                                Select appointment type for reporting and priority handling
+                            </p>
+                        </div>
+
+                        <div className="flex gap-2 pt-4">
                             <Button variant="outline" onClick={handleBack} className="flex-1">
                                 Back
                             </Button>

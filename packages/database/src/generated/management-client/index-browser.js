@@ -202,6 +202,52 @@ exports.Prisma.SuperAdminScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.SuperAdminSessionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  sessionToken: 'sessionToken',
+  refreshToken: 'refreshToken',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  deviceFingerprint: 'deviceFingerprint',
+  isActive: 'isActive',
+  isRevoked: 'isRevoked',
+  revokedAt: 'revokedAt',
+  revokedBy: 'revokedBy',
+  revokedReason: 'revokedReason',
+  createdAt: 'createdAt',
+  lastActivityAt: 'lastActivityAt',
+  expiresAt: 'expiresAt'
+};
+
+exports.Prisma.SuperAdminSessionActivityScalarFieldEnum = {
+  id: 'id',
+  sessionId: 'sessionId',
+  action: 'action',
+  endpoint: 'endpoint',
+  method: 'method',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  statusCode: 'statusCode',
+  timestamp: 'timestamp'
+};
+
+exports.Prisma.SecurityEventScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  portal: 'portal',
+  eventType: 'eventType',
+  severity: 'severity',
+  description: 'description',
+  metadata: 'metadata',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  resolved: 'resolved',
+  resolvedAt: 'resolvedAt',
+  resolvedBy: 'resolvedBy',
+  timestamp: 'timestamp'
+};
+
 exports.Prisma.TenantScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -520,22 +566,6 @@ exports.Prisma.TenantAdminTemporaryPasswordScalarFieldEnum = {
   createdBy: 'createdBy'
 };
 
-exports.Prisma.EmailProviderConfigScalarFieldEnum = {
-  id: 'id',
-  provider: 'provider',
-  apiKeyEncrypted: 'apiKeyEncrypted',
-  fromEmail: 'fromEmail',
-  fromName: 'fromName',
-  replyToEmail: 'replyToEmail',
-  emailSendingEnabled: 'emailSendingEnabled',
-  isActive: 'isActive',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  createdBy: 'createdBy',
-  lastTestedAt: 'lastTestedAt',
-  lastTestResult: 'lastTestResult'
-};
-
 exports.Prisma.PlatformIntegrationScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -633,6 +663,122 @@ exports.Prisma.PlatformBankingDetailScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.PlatformCampaignScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  type: 'type',
+  status: 'status',
+  targetAudience: 'targetAudience',
+  channels: 'channels',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  emailSubject: 'emailSubject',
+  emailContent: 'emailContent',
+  inAppMessage: 'inAppMessage',
+  ctaText: 'ctaText',
+  ctaUrl: 'ctaUrl',
+  sentCount: 'sentCount',
+  openedCount: 'openedCount',
+  clickedCount: 'clickedCount',
+  convertedCount: 'convertedCount',
+  createdBy: 'createdBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.PlatformCampaignMessageScalarFieldEnum = {
+  id: 'id',
+  campaignId: 'campaignId',
+  tenantId: 'tenantId',
+  recipientEmail: 'recipientEmail',
+  recipientName: 'recipientName',
+  channel: 'channel',
+  subject: 'subject',
+  content: 'content',
+  status: 'status',
+  sentAt: 'sentAt',
+  deliveredAt: 'deliveredAt',
+  openedAt: 'openedAt',
+  clickedAt: 'clickedAt',
+  failedAt: 'failedAt',
+  errorMessage: 'errorMessage',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.PlatformLeadScalarFieldEnum = {
+  id: 'id',
+  organizationName: 'organizationName',
+  contactName: 'contactName',
+  email: 'email',
+  phone: 'phone',
+  type: 'type',
+  city: 'city',
+  state: 'state',
+  country: 'country',
+  source: 'source',
+  sourceDetails: 'sourceDetails',
+  status: 'status',
+  score: 'score',
+  interestedPlan: 'interestedPlan',
+  estimatedBudget: 'estimatedBudget',
+  timeline: 'timeline',
+  assignedTo: 'assignedTo',
+  assignedAt: 'assignedAt',
+  convertedToTenant: 'convertedToTenant',
+  tenantId: 'tenantId',
+  convertedAt: 'convertedAt',
+  lastContactedAt: 'lastContactedAt',
+  nextFollowUpAt: 'nextFollowUpAt',
+  notes: 'notes',
+  importBatchId: 'importBatchId',
+  importedAt: 'importedAt',
+  importedBy: 'importedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.PlatformLeadActivityScalarFieldEnum = {
+  id: 'id',
+  leadId: 'leadId',
+  type: 'type',
+  outcome: 'outcome',
+  notes: 'notes',
+  performedBy: 'performedBy',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.LeadImportBatchScalarFieldEnum = {
+  id: 'id',
+  fileName: 'fileName',
+  totalRows: 'totalRows',
+  successCount: 'successCount',
+  errorCount: 'errorCount',
+  duplicateCount: 'duplicateCount',
+  errors: 'errors',
+  importedBy: 'importedBy',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.GlobalWhatsAppTemplateScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  category: 'category',
+  language: 'language',
+  defaultHeader: 'defaultHeader',
+  defaultBody: 'defaultBody',
+  defaultFooter: 'defaultFooter',
+  defaultButtons: 'defaultButtons',
+  buttonType: 'buttonType',
+  buttons: 'buttons',
+  useRichFormatting: 'useRichFormatting',
+  variables: 'variables',
+  description: 'description',
+  isRecommended: 'isRecommended',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -671,6 +817,9 @@ exports.Prisma.ModelName = {
   State: 'State',
   TenantConfig: 'TenantConfig',
   SuperAdmin: 'SuperAdmin',
+  SuperAdminSession: 'SuperAdminSession',
+  SuperAdminSessionActivity: 'SuperAdminSessionActivity',
+  SecurityEvent: 'SecurityEvent',
   Tenant: 'Tenant',
   SubscriptionPlan: 'SubscriptionPlan',
   SubscriptionPlanPricing: 'SubscriptionPlanPricing',
@@ -692,14 +841,19 @@ exports.Prisma.ModelName = {
   APIKeyUsageLog: 'APIKeyUsageLog',
   DatabaseConfigHistory: 'DatabaseConfigHistory',
   TenantAdminTemporaryPassword: 'TenantAdminTemporaryPassword',
-  EmailProviderConfig: 'EmailProviderConfig',
   PlatformIntegration: 'PlatformIntegration',
   MessagingProviderConfig: 'MessagingProviderConfig',
   BillingProfile: 'BillingProfile',
   PlatformInvoice: 'PlatformInvoice',
   PlatformInvoiceItem: 'PlatformInvoiceItem',
   PlatformSettings: 'PlatformSettings',
-  PlatformBankingDetail: 'PlatformBankingDetail'
+  PlatformBankingDetail: 'PlatformBankingDetail',
+  PlatformCampaign: 'PlatformCampaign',
+  PlatformCampaignMessage: 'PlatformCampaignMessage',
+  PlatformLead: 'PlatformLead',
+  PlatformLeadActivity: 'PlatformLeadActivity',
+  LeadImportBatch: 'LeadImportBatch',
+  GlobalWhatsAppTemplate: 'GlobalWhatsAppTemplate'
 };
 
 /**

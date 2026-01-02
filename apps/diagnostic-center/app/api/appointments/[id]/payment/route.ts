@@ -5,7 +5,7 @@ import { getDiagnosticTenantContext } from "@healthai/database"
 // POST /api/appointments/[id]/payment - Process payment for appointment
 export async function POST(
     req: NextRequest,
-    { params }: { params: { id: string } }
+    { params }: { params: Promise<{ id: string }> }
 ) {
     const session = await auth()
     if (!session || !session.user || !session.user.tenantId) {
@@ -13,7 +13,7 @@ export async function POST(
     }
 
     try {
-        const appointmentId = params.id
+        const { id: appointmentId } = await params
         const tenantId = session.user.tenantId
         const { db } = await getDiagnosticTenantContext(tenantId)
         const body = await req.json()

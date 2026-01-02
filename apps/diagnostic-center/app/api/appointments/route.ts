@@ -60,6 +60,7 @@ export async function GET(req: NextRequest) {
                         lastName: true,
                         phone: true,
                         email: true,
+                        mrn: true,
                     }
                 }
             },
@@ -126,6 +127,26 @@ export async function POST(req: NextRequest) {
             patientId = newPatient.id
         }
 
+        // 1. Validate Slot Availability
+        if (slot.slotId || slot.id) {
+            const slotRecord = await db.appointmentSlot.findUnique({
+                where: { id: slot.slotId || slot.id }
+            })
+
+            if (!slotRecord) {
+                return NextResponse.json(
+                    { error: "Selected slot not found" },
+                    { status: 404 }
+                )
+            }
+
+            if (slotRecord.currentBookings >= slotRecord.maxBookings) {
+                return NextResponse.json(
+                    { error: "Selected slot is fully booked" },
+                    { status: 400 }
+                )
+            }
+        }
 
         // 2. Create Appointment (without lab order - that happens at check-in)
         const appointmentNumber = `APT-${Date.now()}`
@@ -147,9 +168,10 @@ export async function POST(req: NextRequest) {
                 slotId: slot.slotId || slot.id,
                 appointmentDate: appointmentDate,
                 appointmentTime: slot.startTime,
-                serviceType: 'lab_test',
+                appointmentType: appointmentType || 'scheduled',
+                serviceType: 'lab',
                 status: 'scheduled',
-                chiefComplaint: `Tests: ${tests.map((t: any) => t.name).join(', ')}`,
+                chiefComplaint: JSON.stringify({ tests }), // Store tests for check-in
             },
             include: {
                 patient: true

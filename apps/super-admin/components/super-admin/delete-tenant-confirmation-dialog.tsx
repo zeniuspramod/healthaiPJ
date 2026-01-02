@@ -136,7 +136,7 @@ export function DeleteTenantConfirmationDialog({
     try {
       console.log(`🔍 Running pre - deletion diagnostics for tenant ${tenant.id}`)
 
-      const response = await fetch(`/ api / tenants / ${tenant.id}/diagnostics`, {
+      const response = await fetch(`/api/tenants/${tenant.id}/diagnostics`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ includePostgreSQLCheck: true })

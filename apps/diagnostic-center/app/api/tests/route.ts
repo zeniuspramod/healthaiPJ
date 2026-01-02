@@ -25,6 +25,16 @@ export async function GET(request: NextRequest) {
                 category: true,
                 mrp: true,
                 turnaroundTime: true,
+                parameters: {
+                    select: {
+                        id: true,
+                        name: true,
+                        unit: true,
+                        minValue: true,
+                        maxValue: true,
+                        normalRange: true,
+                    }
+                }
             },
             orderBy: {
                 name: 'asc',
@@ -68,6 +78,7 @@ export async function GET(request: NextRequest) {
             price: test.mrp,
             tat: `${test.turnaroundTime}h`,
             category: test.category,
+            parameters: test.parameters || [],
         }))
 
         const formattedPackages = packages.map(pkg => ({
@@ -82,11 +93,40 @@ export async function GET(request: NextRequest) {
             testCount: pkg.tests.length,
         }))
 
-        return NextResponse.json([...formattedTests, ...formattedPackages])
-    } catch (error) {
-        console.error("Error fetching tests:", error)
+        // Fetch imaging services
+        const imagingServices = await db.imagingService.findMany({
+            where: {
+                tenantId: session.user.tenantId,
+                isActive: true,
+            },
+            select: {
+                id: true,
+                code: true,
+                name: true,
+                category: true,
+                mrp: true,
+                duration: true,
+            },
+            orderBy: {
+                name: 'asc',
+            },
+        })
+
+        const formattedImaging = imagingServices.map(img => ({
+            id: img.id,
+            type: "IMAGING",
+            name: img.name,
+            code: img.code,
+            price: img.mrp,
+            tat: `${img.duration}min`,
+            category: img.category,
+        }))
+
+        return NextResponse.json([...formattedTests, ...formattedPackages, ...formattedImaging])
+    } catch (error: any) {
+        console.error('Error fetching tests:', error)
         return NextResponse.json(
-            { error: "Failed to fetch tests" },
+            { error: 'Internal Server Error', details: error.message },
             { status: 500 }
         )
     }

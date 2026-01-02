@@ -11,10 +11,9 @@ export async function GET(request: NextRequest) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
-        const { db } = await getDiagnosticTenantContext(session.user.tenantId)
-        const packageService = new PackageService(db)
-
-        const packages = await packageService.getAllPackages(session.user.tenantId)
+        const packages = await PackageService.listPackages(session.user.tenantId, {
+            isActive: true
+        })
 
         return NextResponse.json(packages)
     } catch (error) {
@@ -34,7 +33,7 @@ export async function POST(request: NextRequest) {
         }
 
         const body = await request.json()
-        const { code, name, category, description, mrp, individualPrice, discountPercent, testIds, isActive, isCorporate, b2bPrice } = body
+        const { code, name, category, description, discountPercent, testIds, isActive, isCorporate, b2bPrice } = body
 
         if (!code || !name || !testIds || testIds.length === 0) {
             return NextResponse.json(
@@ -43,19 +42,13 @@ export async function POST(request: NextRequest) {
             )
         }
 
-        const { db } = await getDiagnosticTenantContext(session.user.tenantId)
-        const packageService = new PackageService(db)
-
-        const newPackage = await packageService.createPackage({
+        const newPackage = await PackageService.createPackage({
             tenantId: session.user.tenantId,
             code,
             name,
             category: category || "General",
             description,
-            mrp,
-            individualPrice,
             discountPercent: discountPercent || 0,
-            isActive: isActive !== undefined ? isActive : true,
             isCorporate: isCorporate || false,
             b2bPrice,
             testIds,

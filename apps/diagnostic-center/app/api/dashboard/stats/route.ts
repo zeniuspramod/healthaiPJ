@@ -22,41 +22,39 @@ export async function GET(req: NextRequest) {
         const todayAppointments = await db.appointment.count({
             where: {
                 tenantId: session.user.tenantId,
-                appointmentDate: { // Correct field name
+                appointmentDate: {
                     gte: todayStart,
                     lte: todayEnd
                 },
-                status: { not: 'cancelled' } // Lowercase
+                status: { not: 'cancelled' }
             }
         })
 
-        // 2. Completed Today (Appointments or Orders)
+        // 2. Completed Today
         const completedToday = await db.appointment.count({
             where: {
                 tenantId: session.user.tenantId,
-                appointmentDate: { // Correct field name
+                appointmentDate: {
                     gte: todayStart,
                     lte: todayEnd
                 },
-                status: 'completed' // Lowercase
+                status: 'completed'
             }
         })
 
-        // 3. Pending Results (LabOrders with status pending/processing)
+        // 3. Pending Results
         const pendingResults = await db.labOrder.count({
             where: {
                 tenantId: session.user.tenantId,
-                status: { in: ['pending', 'processing'] } // Lowercase
+                status: { in: ['pending', 'processing'] }
             }
         })
 
-        // 4. Sample Collection (Queue items in waiting/sampling for collection)
-        // Assuming queue logic or lab order status implies collection needed
-        // For simplicity, checking LabOrders in pending status
+        // 4. Sample Collection
         const sampleCollection = await db.labOrder.count({
             where: {
                 tenantId: session.user.tenantId,
-                status: 'pending' // Lowercase
+                status: 'pending'
             }
         })
 
@@ -74,7 +72,6 @@ export async function GET(req: NextRequest) {
             month: 0
         }
 
-        // Helper to sum payments
         const sumPayments = async (start: Date, end: Date) => {
             const payments = await db.payment.aggregate({
                 where: {
@@ -82,11 +79,10 @@ export async function GET(req: NextRequest) {
                     createdAt: {
                         gte: start,
                         lte: end
-                    },
-                    paymentStatus: 'PAID' // Enum value
+                    }
                 },
                 _sum: {
-                    paidAmount: true // Sum paidAmount, not amount
+                    paidAmount: true
                 }
             })
             return payments._sum.paidAmount || 0
@@ -99,9 +95,126 @@ export async function GET(req: NextRequest) {
         monthStart.setMonth(monthStart.getMonth() - 1)
 
         revenue.today = await sumPayments(todayStart, todayEnd)
-        revenue.week = await sumPayments(weekStart, todayEnd) // Rolling week
-        revenue.month = await sumPayments(monthStart, todayEnd) // Rolling month
+        revenue.week = await sumPayments(weekStart, todayEnd)
+        revenue.month = await sumPayments(monthStart, todayEnd)
 
+        // 7. Analytics Metrics (using new timestamp fields)
+
+        // Average Waiting Time (queue join to processing start)
+        const labOrdersWithWaitTime = await db.labOrder.findMany({
+            where: {
+                tenantId: session.user.tenantId,
+                queueJoinedAt: { not: null },
+                processingStartedAt: { not: null },
+                createdAt: { gte: weekStart }
+            },
+            select: {
+                queueJoinedAt: true,
+                processingStartedAt: true
+            }
+        })
+
+        const avgWaitingTime = labOrdersWithWaitTime.length > 0
+            ? labOrdersWithWaitTime.reduce((sum, order) => {
+                const wait = order.processingStartedAt!.getTime() - order.queueJoinedAt!.getTime()
+                return sum + wait
+            }, 0) / labOrdersWithWaitTime.length / 60000
+            : 0
+
+        // Average TAT (check-in to results released)
+        const labOrdersWithTAT = await db.labOrder.findMany({
+            where: {
+                tenantId: session.user.tenantId,
+                checkedInAt: { not: null },
+                resultsReleasedAt: { not: null },
+                createdAt: { gte: weekStart }
+            },
+            select: {
+                checkedInAt: true,
+                resultsReleasedAt: true
+            }
+        })
+
+        const avgTAT = labOrdersWithTAT.length > 0
+            ? labOrdersWithTAT.reduce((sum, order) => {
+                const tat = order.resultsReleasedAt!.getTime() - order.checkedInAt!.getTime()
+                return sum + tat
+            }, 0) / labOrdersWithTAT.length / 3600000
+            : 0
+
+        // Sample Collection Efficiency
+        const sampleCollectionMetrics = await db.labOrder.findMany({
+            where: {
+                tenantId: session.user.tenantId,
+                sampleCollectionStartedAt: { not: null },
+                sampleCollectedAt: { not: null },
+                createdAt: { gte: weekStart }
+            },
+            select: {
+                sampleCollectionStartedAt: true,
+                sampleCollectedAt: true
+            }
+        })
+
+        const avgSampleCollectionTime = sampleCollectionMetrics.length > 0
+            ? sampleCollectionMetrics.reduce((sum, order) => {
+                const time = order.sampleCollectedAt!.getTime() - order.sampleCollectionStartedAt!.getTime()
+                return sum + time
+            }, 0) / sampleCollectionMetrics.length / 60000
+            : 0
+
+        // Processing Time
+        const processingMetrics = await db.labOrder.findMany({
+            where: {
+                tenantId: session.user.tenantId,
+                processingStartedAt: { not: null },
+                processingCompletedAt: { not: null },
+                createdAt: { gte: weekStart }
+            },
+            select: {
+                processingStartedAt: true,
+                processingCompletedAt: true
+            }
+        })
+
+        const avgProcessingTime = processingMetrics.length > 0
+            ? processingMetrics.reduce((sum, order) => {
+                const time = order.processingCompletedAt!.getTime() - order.processingStartedAt!.getTime()
+                return sum + time
+            }, 0) / processingMetrics.length / 3600000
+            : 0
+
+        // Imaging Efficiency
+        const imagingMetrics = await db.imagingOrder.findMany({
+            where: {
+                tenantId: session.user.tenantId,
+                imagingStartedAt: { not: null },
+                imagingCompletedAt: { not: null },
+                createdAt: { gte: weekStart }
+            },
+            select: {
+                imagingStartedAt: true,
+                imagingCompletedAt: true
+            }
+        })
+
+        const avgImagingTime = imagingMetrics.length > 0
+            ? imagingMetrics.reduce((sum, order) => {
+                const time = order.imagingCompletedAt!.getTime() - order.imagingStartedAt!.getTime()
+                return sum + time
+            }, 0) / imagingMetrics.length / 60000
+            : 0
+
+        // Commission Tracking
+        const pendingCommission = await db.commissionLedger.aggregate({
+            where: {
+                tenantId: session.user.tenantId,
+                status: 'pending'
+            },
+            _sum: {
+                commissionAmount: true
+            }
+        })
 
         return NextResponse.json({
             todayAppointments,
@@ -109,7 +222,15 @@ export async function GET(req: NextRequest) {
             sampleCollection,
             totalPatients,
             completedToday,
-            revenue
+            revenue,
+            analytics: {
+                avgWaitingTime: Math.round(avgWaitingTime), // minutes
+                avgTAT: Math.round(avgTAT * 10) / 10, // hours (1 decimal)
+                avgSampleCollectionTime: Math.round(avgSampleCollectionTime), // minutes
+                avgProcessingTime: Math.round(avgProcessingTime * 10) / 10, // hours (1 decimal)
+                avgImagingTime: Math.round(avgImagingTime), // minutes
+                pendingCommission: pendingCommission._sum.commissionAmount || 0
+            }
         })
 
     } catch (error: any) {

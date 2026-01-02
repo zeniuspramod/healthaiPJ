@@ -7,7 +7,15 @@ export * from './token-service'
 export * from './rate-list-service'
 export * from './patient-comms-service'
 
-// Platform Services
+// Session Management
+export * from './auth/session-service'
+export * from './auth/session-config'
+export * from './auth/session-types'
+export * from './auth/session-init'
+export * from './auth/portal-adapters'
+export * from './infrastructure/redis-client'
+
+// Platform Services (Server-Safe)
 export * from './platform/tenant-service'
 export * from './platform/audit-service'
 export * from './platform/tenant-hierarchy-service'
@@ -24,6 +32,19 @@ export * from './platform/tenant-config-service'
 export * from './platform/billing-service'
 export * from './platform/user-service'
 export { LicenseValidationService } from './platform/license-validation-service'
+export { PlatformCampaignService } from './platform/platform-campaign-service'
+export { PlatformLeadService } from './platform/platform-lead-service'
+
+// Analytics Services
+export * from './platform/analytics/base-analytics'
+export * from './platform/analytics/dashboard-analytics'
+export * from './platform/analytics/chart-analytics'
+export * from './platform/analytics/tenant-analytics'
+export * from './platform/analytics/dashboard-visualization'
+export * from './platform/analytics/revenue-analytics'
+export * from './shared/cache-service'
+export * from './shared/export-service'
+export * from './shared/csv-import-service'
 
 // Integration Services
 export * from './integrations/integration-configuration-service'
@@ -39,17 +60,29 @@ export * from './telehealth-service'
 // Diagnostic Services
 export { AppointmentService as DiagnosticAppointmentService } from './diagnostic/appointment-service'
 export * from './diagnostic/lab-order-service'
+export { ImagingOrderService } from './diagnostic/imaging-order-service'
+export { ReferringProviderService } from './diagnostic/referring-provider-service'
+export { TestParameterService } from './diagnostic/test-parameter-service'
 export * from './diagnostic/result-delivery-service'
 export * from './diagnostic/package-service'
 export * from './diagnostic/discount-service'
-export * from './diagnostic/payment-service'
+export { PaymentService } from './diagnostic/payment-service'
 export * from './diagnostic/slot-management-service'
-export * from './diagnostic/queue-service'
+export { QueueService } from './diagnostic/queue-service'
 export * from './diagnostic/schedule-service'
 export * from './diagnostic/user-schedule-service'
 export * from './diagnostic/holiday-service'
 export * from './diagnostic/slot-template-service'
 export * from './diagnostic/slot-generation-service'
+// Server-only (BullMQ uses Node.js child_process)
+// export { MessageQueueService } from './diagnostic/message-queue-service'
+// export { ReminderService } from './diagnostic/reminder-service'
+// export * from './diagnostic/queue-processor'
+export { CampaignService } from './diagnostic/campaign-service'
+export { LeadService } from './diagnostic/lead-service'
+export { WhatsAppBotService } from './diagnostic/whatsapp-bot-service'
+export { WhatsAppTemplateService } from './diagnostic/whatsapp-template-service'
+export { GlobalWhatsAppTemplateService } from './platform/global-whatsapp-template-service'
 
 // Utils
 export * from './utils/calendar'
@@ -60,7 +93,7 @@ export * from './api-clients/super-admin-api-client'
 // Re-export types from Database (Application Schema)
 import { ApplicationTypes, ManagementTypes, DiagnosticTypes } from '@healthai/database'
 
-// Infrastructure
+// Infrastructure (Server-Safe)
 export * from './infrastructure/shared-database-client'
 export * from './infrastructure/database-configuration-service'
 export * from './infrastructure/database-encryption-service'

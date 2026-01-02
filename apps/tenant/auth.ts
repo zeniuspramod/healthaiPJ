@@ -3,6 +3,10 @@ import CredentialsProvider from 'next-auth/providers/credentials'
 import bcrypt from 'bcryptjs'
 import { ApplicationClient, ManagementClient, type ManagementTypes } from '@healthai/database'
 import { getServerSession } from 'next-auth'
+import { getSessionService, initializeSessionService } from '@healthai/services'
+
+// Initialize session service on startup
+initializeSessionService()
 
 // Tenant Configuration Interface
 interface TenantConfig {
@@ -268,6 +272,19 @@ export const authOptions: NextAuthOptions = {
           await prisma.$disconnect()
           await managementDb.$disconnect()
 
+          // Create session using SessionService
+          const sessionService = getSessionService()
+          const tenantId = tenantConfig ? tenantConfig.tenantId : user.tenantId
+          const session = await sessionService.createSession({
+            portal: 'tenant',
+            userId: user.id,
+            tenantId,
+            ipAddress: req?.headers?.['x-forwarded-for'] as string || req?.headers?.['x-real-ip'] as string,
+            userAgent: req?.headers?.['user-agent'] as string
+          })
+
+          console.log('[Auth] Session created:', session.id)
+
           // Return user data for JWT
           return {
             id: user.id,
@@ -276,10 +293,13 @@ export const authOptions: NextAuthOptions = {
             firstName: user.firstName,
             lastName: user.lastName,
             role: user.role,
-            tenantId: tenantConfig ? tenantConfig.tenantId : user.tenantId,
+            tenantId,
             subdomain: subdomain,
             tenantType: tenantConfig ? tenantConfig.type : undefined,
             licenses: licenseKeys,
+            sessionToken: session.sessionToken,
+            refreshToken: session.refreshToken,
+            sessionId: session.id
           }
         } catch (error) {
           console.error('[Auth] Critical Auth error:', error)
@@ -289,8 +309,9 @@ export const authOptions: NextAuthOptions = {
     }),
   ],
   callbacks: {
-    async jwt({ token, user }) {
+    async jwt({ token, user, trigger }) {
       if (user) {
+        // On sign in, store session tokens
         token.id = user.id
         token.firstName = (user as any).firstName
         token.lastName = (user as any).lastName
@@ -299,12 +320,39 @@ export const authOptions: NextAuthOptions = {
         token.subdomain = (user as any).subdomain
         token.tenantType = (user as any).tenantType
         token.capabilities = (user as any).capabilities
-        // Add portal-specific claim
         token.portal = 'tenant'
+        token.sessionToken = (user as any).sessionToken
+        token.refreshToken = (user as any).refreshToken
+        token.sessionId = (user as any).sessionId
       }
+
+      // Validate session on each request
+      if (token.sessionToken && trigger !== 'signIn') {
+        try {
+          const sessionService = getSessionService()
+          const validSession = await sessionService.validateSession(
+            token.sessionToken as string,
+            'tenant',
+            token.tenantId as string
+          )
+
+          // Update token with latest session data
+          token.id = validSession.userId
+          token.role = validSession.user.role
+        } catch (error) {
+          console.error('[Auth] Session validation failed:', error)
+          // Session invalid - force re-login
+          return null as any
+        }
+      }
+
       return token
     },
     async session({ session, token }) {
+      if (!token) {
+        return session
+      }
+
       if (session.user) {
         (session.user as any).id = token.id as string
           ; (session.user as any).firstName = token.firstName as string
@@ -314,11 +362,31 @@ export const authOptions: NextAuthOptions = {
           ; (session.user as any).subdomain = token.subdomain as string
           ; (session.user as any).tenantType = token.tenantType as string
           ; (session.user as any).capabilities = token.capabilities as Record<string, boolean | number>
-          // Add portal-specific claim to session
           ; (session.user as any).portal = token.portal as string
+          ; (session as any).sessionToken = token.sessionToken
+          ; (session as any).sessionId = token.sessionId
       }
       return session
     },
+  },
+  events: {
+    async signOut({ token }) {
+      // Revoke session on sign out
+      if (token?.sessionId && token?.tenantId) {
+        try {
+          const sessionService = getSessionService()
+          await sessionService.revokeSession(
+            token.sessionId as string,
+            'tenant',
+            'user_logout',
+            token.tenantId as string
+          )
+          console.log('[Auth] Session revoked on signout')
+        } catch (error) {
+          console.error('[Auth] Error revoking session:', error)
+        }
+      }
+    }
   },
   secret: process.env.NEXTAUTH_SECRET,
   pages: {
@@ -326,6 +394,7 @@ export const authOptions: NextAuthOptions = {
   },
   session: {
     strategy: 'jwt',
+    maxAge: 30 * 60, // 30 minutes (matches session config)
   },
 }
 

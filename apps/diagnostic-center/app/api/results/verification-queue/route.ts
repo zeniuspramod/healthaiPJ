@@ -13,12 +13,12 @@ export async function GET(req: NextRequest) {
         const tenantId = session.user.tenantId
         const { db } = await getDiagnosticTenantContext(tenantId)
 
-        // Fetch lab orders that have results pending verification
-        const orders = await db.labOrder.findMany({
+        // Fetch lab results (reports) - only draft and verified (exclude released)
+        const reports = await db.labResult.findMany({
             where: {
                 tenantId,
                 status: {
-                    in: ["pending_verification", "results_entered"]
+                    in: ["draft", "verified"] // Exclude released
                 }
             },
             include: {
@@ -32,19 +32,7 @@ export async function GET(req: NextRequest) {
                 },
                 order: {
                     select: {
-                        id: true,
-                        orderNumber: true,
-                        items: {
-                            include: {
-                                test: {
-                                    select: {
-                                        id: true,
-                                        name: true,
-                                        code: true
-                                    }
-                                }
-                            }
-                        }
+                        orderNumber: true
                     }
                 },
                 items: {
@@ -58,12 +46,6 @@ export async function GET(req: NextRequest) {
                         flag: true,
                         isCritical: true
                     }
-                },
-                enteredByUser: {
-                    select: {
-                        firstName: true,
-                        lastName: true
-                    }
                 }
             },
             orderBy: {
@@ -72,35 +54,20 @@ export async function GET(req: NextRequest) {
         })
 
         // Transform to verification queue format
-        const verificationQueue = orders.map(order => {
+        const verificationQueue = reports.map(report => {
             // Check for critical values
-            const hasCriticalValues = order.results?.some(result => {
-                if (!result.value || !result.isCritical) return result.isCritical || false
-
-                const numValue = parseFloat(result.value)
-                if (isNaN(numValue)) return false
-
-                // Find the test from items to get critical ranges
-                const testItem = order.items?.find(item => item.test?.name === result.testName)
-                if (!testItem?.test) return false
-
-                const { criticalValueMin, criticalValueMax } = testItem.test
-                if (criticalValueMin !== null && numValue < criticalValueMin) return true
-                if (criticalValueMax !== null && numValue > criticalValueMax) return true
-                return false
-            }) || false
+            const hasCriticalValues = report.items?.some(item => item.isCritical) || false
 
             return {
-                id: order.id,
-                reportNumber: order.reportNumber || order.orderNumber,
-                patientName: `${order.patient.firstName} ${order.patient.lastName}`,
-                tests: order.items?.map(item => item.test?.name || item.name) || [],
-                status: order.status,
-                priority: hasCriticalValues ? 'urgent' : (order.priority || 'normal'),
-                submittedBy: order.enteredByUser
-                    ? `${order.enteredByUser.firstName} ${order.enteredByUser.lastName}`
-                    : 'Unknown',
-                submittedAt: order.updatedAt.toISOString(),
+                id: report.id,
+                reportNumber: report.reportNumber,
+                patientName: `${report.patient.firstName} ${report.patient.lastName}`,
+                mrn: report.patient.mrn,
+                tests: report.items?.map(item => item.testName) || [],
+                status: report.status,
+                priority: hasCriticalValues ? 'urgent' : 'normal',
+                submittedBy: 'Lab Technician',
+                submittedAt: report.updatedAt.toISOString(),
                 hasCriticalValues
             }
         })

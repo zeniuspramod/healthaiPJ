@@ -19,11 +19,33 @@ export interface QueueItem {
 
 export class QueueService {
     /**
-     * Generate token number
+     * Generate lab queue token (persistent)
      */
-    private static generateToken(prefix: string = 'A'): string {
-        const number = Math.floor(Math.random() * 1000).toString().padStart(3, '0')
-        return `${prefix}${number}`
+    static async generateLabToken(tenantId: string): Promise<string> {
+        const { db } = await getDiagnosticTenantContext(tenantId)
+
+        // Get today's lab orders with tokens
+        const today = new Date()
+        today.setHours(0, 0, 0, 0)
+
+        const lastOrder = await db.labOrder.findFirst({
+            where: {
+                tenantId,
+                createdAt: { gte: today },
+                queueToken: { not: null }
+            },
+            orderBy: { createdAt: 'desc' }
+        })
+
+        let nextNumber = 1
+        if (lastOrder?.queueToken) {
+            const match = lastOrder.queueToken.match(/A(\d+)/)
+            if (match) {
+                nextNumber = parseInt(match[1]) + 1
+            }
+        }
+
+        return `A${nextNumber.toString().padStart(3, '0')}`
     }
 
     /**
@@ -61,7 +83,9 @@ export class QueueService {
             throw new Error('Patient or order not found')
         }
 
-        const token = this.generateToken()
+        // Generate persistent token
+        const token = await this.generateLabToken(tenantId)
+
         const tests = order.items
             .map(item => ((item as any).test)?.name || ((item as any).package)?.name || 'Unknown Item')
             .filter(Boolean)
@@ -78,14 +102,11 @@ export class QueueService {
             timestamp: new Date()
         }
 
-        // TODO: Store in Redis or in-memory cache for real-time access
-        // For now, we'll update the order with the token
-        // For now, we'll update the order with the token using updateMany to support non-unique where
-        // or check existence first which we did.
+        // Store token in database
         await db.labOrder.updateMany({
             where: { id: orderId, tenantId },
             data: {
-                // Add token field to LabOrder model if needed
+                queueToken: token,
                 status: 'pending'
             }
         })
@@ -136,7 +157,10 @@ export class QueueService {
             where: {
                 tenantId,
                 createdAt: { gte: today },
-                status: { in: ['pending', 'collected', 'processing'] }
+                status: {
+                    in: ['pending', 'collected', 'processing']
+                    // 'completed' is already excluded by not being in the 'in' array
+                }
             },
             include: {
                 patient: {

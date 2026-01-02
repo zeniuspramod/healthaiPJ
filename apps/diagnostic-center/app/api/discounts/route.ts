@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from "next/server"
 import { getServerSession } from "next-auth"
 import { authOptions } from "@/auth"
 import { DiscountService } from "@healthai/services"
-import { getDiagnosticTenantContext } from "@healthai/database"
 
 export async function GET(request: NextRequest) {
     try {
@@ -11,10 +10,9 @@ export async function GET(request: NextRequest) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
-        const { db } = await getDiagnosticTenantContext(session.user.tenantId)
-        const discountService = new DiscountService(db)
-
-        const discounts = await discountService.getAllDiscounts(session.user.tenantId)
+        const discounts = await DiscountService.listDiscounts(session.user.tenantId, {
+            isActive: true
+        })
 
         return NextResponse.json(discounts)
     } catch (error) {
@@ -43,10 +41,7 @@ export async function POST(request: NextRequest) {
             )
         }
 
-        const { db } = await getDiagnosticTenantContext(session.user.tenantId)
-        const discountService = new DiscountService(db)
-
-        const newDiscount = await discountService.createDiscount({
+        const newDiscount = await DiscountService.createDiscount({
             tenantId: session.user.tenantId,
             name,
             type,
@@ -55,7 +50,6 @@ export async function POST(request: NextRequest) {
             applicableTests: applicableTests || ["ALL"],
             validFrom: new Date(validFrom),
             validTo: new Date(validTo),
-            isActive: isActive !== undefined ? isActive : true,
             maxUsagePerPatient,
         })
 

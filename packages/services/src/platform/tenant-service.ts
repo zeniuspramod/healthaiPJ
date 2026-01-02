@@ -1,6 +1,7 @@
 import { managementDb, ApplicationClient, getTenantContext, ManagementTypes } from '@healthai/database'
 import { AuditService } from './audit-service'
-import { DatabaseIsolationService } from '../infrastructure/database-isolation-service'
+// Dynamic import for server-only service
+// import { DatabaseIsolationService } from '../infrastructure/database-isolation-service'
 import { DatabaseConfigurationService } from '../infrastructure/database-configuration-service'
 import { DatabaseEncryptionService } from '../infrastructure/database-encryption-service'
 import { AdministratorProvisioningService } from './administrator-provisioning-service'
@@ -153,10 +154,12 @@ export class TenantService {
                         )
                     } else {
                         console.log(`[TENANT SERVICE] Isolated database provisioned successfully`)
-                        // Run migrations on the new database
+                        // Run migrations on the new database with correct schema based on org type
                         if (provisioningResult.config) {
                             const connectionString = DatabaseEncryptionService.buildConnectionString(provisioningResult.config)
-                            await DatabaseIsolationService.runMigrationsOnDatabase(connectionString)
+                            // Dynamic import for server-only service
+                            const { DatabaseIsolationService } = await import('../infrastructure/database-isolation-service')
+                            await DatabaseIsolationService.runMigrationsOnDatabase(connectionString, false, tenant.type)
                         }
                     }
                 } catch (dbError) {

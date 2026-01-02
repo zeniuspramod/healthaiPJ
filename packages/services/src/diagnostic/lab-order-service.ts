@@ -16,6 +16,9 @@ type LabOrderCreateData = {
     collectionAddress?: string
     collectionDate?: Date
     collectionTimeSlot?: string
+    // Workflow timestamps
+    checkedInAt?: Date
+    queueJoinedAt?: Date
 }
 
 export class LabOrderService {
@@ -49,6 +52,9 @@ export class LabOrderService {
                 gstAmount,
                 netAmount,
                 paymentStatus: 'pending',
+                // Workflow timestamps
+                checkedInAt: data.checkedInAt,
+                queueJoinedAt: data.queueJoinedAt,
                 items: {
                     create: data.items.map(item => ({
                         itemType: item.itemType,
@@ -151,10 +157,9 @@ export class LabOrderService {
             data: updateData
         })
 
-        // Return updated record check
         if (result.count === 0) throw new Error('Sample not found or access denied')
 
-        return { id: sampleId, ...updateData }
+        return { id: sampleId, status }
     }
 
     /**
@@ -163,47 +168,31 @@ export class LabOrderService {
     static async getOrderById(tenantId: string, orderId: string) {
         const { db } = await getDiagnosticTenantContext(tenantId)
 
-        const order = await db.labOrder.findFirst({
+        return await db.labOrder.findFirst({
             where: { id: orderId, tenantId },
             include: {
-                items: true,
                 patient: true,
+                items: true,
                 samples: true,
-                results: true,
-                referringProvider: true
+                results: true
             }
         })
-
-        return order
     }
 
     /**
-     * List orders for a tenant
+     * Get orders by patient
      */
-    static async listOrders(tenantId: string, filters?: {
-        status?: string
-        patientId?: string
-        sourceType?: string
-    }) {
+    static async getOrdersByPatient(tenantId: string, patientId: string) {
         const { db } = await getDiagnosticTenantContext(tenantId)
 
-        const orders = await db.labOrder.findMany({
-            where: {
-                tenantId,
-                status: filters?.status,
-                patientId: filters?.patientId,
-                sourceType: filters?.sourceType
-            },
+        return await db.labOrder.findMany({
+            where: { patientId, tenantId },
             include: {
-                patient: true,
-                items: true
+                items: true,
+                samples: true
             },
-            orderBy: {
-                createdAt: 'desc'
-            }
+            orderBy: { createdAt: 'desc' }
         })
-
-        return orders
     }
 
     /**
@@ -224,5 +213,93 @@ export class LabOrderService {
         if (result.count === 0) throw new Error('Order not found or access denied')
 
         return { id: orderId, status }
+    }
+
+    /**
+     * Mark sample collection as started
+     */
+    static async markSampleCollectionStarted(tenantId: string, orderId: string, userId: string) {
+        const { db } = await getDiagnosticTenantContext(tenantId)
+
+        return await db.labOrder.update({
+            where: { id: orderId, tenantId },
+            data: {
+                sampleCollectionStartedAt: new Date(),
+                status: 'collecting'
+            }
+        })
+    }
+
+    /**
+     * Mark sample as collected
+     */
+    static async markSampleCollected(tenantId: string, orderId: string, userId: string) {
+        const { db } = await getDiagnosticTenantContext(tenantId)
+
+        return await db.labOrder.update({
+            where: { id: orderId, tenantId },
+            data: {
+                sampleCollectedAt: new Date(),
+                status: 'collected'
+            }
+        })
+    }
+
+    /**
+     * Mark processing as started
+     */
+    static async markProcessingStarted(tenantId: string, orderId: string, userId: string) {
+        const { db } = await getDiagnosticTenantContext(tenantId)
+
+        return await db.labOrder.update({
+            where: { id: orderId, tenantId },
+            data: {
+                processingStartedAt: new Date(),
+                status: 'processing'
+            }
+        })
+    }
+
+    /**
+     * Mark processing as completed
+     */
+    static async markProcessingCompleted(tenantId: string, orderId: string, userId: string) {
+        const { db } = await getDiagnosticTenantContext(tenantId)
+
+        return await db.labOrder.update({
+            where: { id: orderId, tenantId },
+            data: {
+                processingCompletedAt: new Date(),
+                status: 'completed'
+            }
+        })
+    }
+
+    /**
+     * Mark results as verified
+     */
+    static async markResultsVerified(tenantId: string, orderId: string, userId: string) {
+        const { db } = await getDiagnosticTenantContext(tenantId)
+
+        return await db.labOrder.update({
+            where: { id: orderId, tenantId },
+            data: {
+                resultsVerifiedAt: new Date()
+            }
+        })
+    }
+
+    /**
+     * Mark results as released to patient
+     */
+    static async markResultsReleased(tenantId: string, orderId: string, userId: string) {
+        const { db } = await getDiagnosticTenantContext(tenantId)
+
+        return await db.labOrder.update({
+            where: { id: orderId, tenantId },
+            data: {
+                resultsReleasedAt: new Date()
+            }
+        })
     }
 }

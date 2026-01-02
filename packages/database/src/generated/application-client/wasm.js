@@ -161,13 +161,53 @@ exports.Prisma.UserScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
-exports.Prisma.SessionScalarFieldEnum = {
+exports.Prisma.UserSessionScalarFieldEnum = {
   id: 'id',
+  tenantId: 'tenantId',
   userId: 'userId',
+  portal: 'portal',
   sessionToken: 'sessionToken',
-  expires: 'expires',
+  refreshToken: 'refreshToken',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  deviceFingerprint: 'deviceFingerprint',
+  isActive: 'isActive',
+  isRevoked: 'isRevoked',
+  revokedAt: 'revokedAt',
+  revokedBy: 'revokedBy',
+  revokedReason: 'revokedReason',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  lastActivityAt: 'lastActivityAt',
+  expiresAt: 'expiresAt'
+};
+
+exports.Prisma.UserSessionActivityScalarFieldEnum = {
+  id: 'id',
+  sessionId: 'sessionId',
+  action: 'action',
+  endpoint: 'endpoint',
+  method: 'method',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  statusCode: 'statusCode',
+  timestamp: 'timestamp'
+};
+
+exports.Prisma.SecurityEventScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  userId: 'userId',
+  portal: 'portal',
+  eventType: 'eventType',
+  severity: 'severity',
+  description: 'description',
+  metadata: 'metadata',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  resolved: 'resolved',
+  resolvedAt: 'resolvedAt',
+  resolvedBy: 'resolvedBy',
+  timestamp: 'timestamp'
 };
 
 exports.Prisma.PatientScalarFieldEnum = {
@@ -1196,7 +1236,9 @@ exports.Prisma.NullsOrder = {
 exports.Prisma.ModelName = {
   TenantConfig: 'TenantConfig',
   User: 'User',
-  Session: 'Session',
+  UserSession: 'UserSession',
+  UserSessionActivity: 'UserSessionActivity',
+  SecurityEvent: 'SecurityEvent',
   Patient: 'Patient',
   Condition: 'Condition',
   InsurancePolicy: 'InsurancePolicy',

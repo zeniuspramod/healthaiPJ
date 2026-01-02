@@ -1,7 +1,9 @@
-import { NextResponse } from "next/server"
-import { prisma } from "@/lib/db"
-import { TenantService, CleanupOrchestrationService } from '@healthai/services'
+import { NextRequest, NextResponse } from 'next/server'
+import { managementDb } from '@healthai/database'
+import { TenantService } from '@healthai/services'
+import { CleanupOrchestrationService } from '@healthai/services'
 import { withSuperAdmin } from "@/lib/super-admin-auth"
+import { prisma } from '@/lib/db'
 
 // GET /api/super-admin/tenants/[id] - Get tenant details
 async function getTenant(

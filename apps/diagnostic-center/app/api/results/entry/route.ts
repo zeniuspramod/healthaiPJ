@@ -35,31 +35,42 @@ export async function POST(req: NextRequest) {
             return new NextResponse("Order not found", { status: 404 })
         }
 
-        // Create lab results
-        await db.labResult.createMany({
-            data: results.map((r: any) => ({
+        // Generate unique report number
+        const reportNumber = `RPT-${order.orderNumber}-${Date.now().toString().slice(-6)}`
+
+        // Create lab result (report)
+        const labResult = await db.labResult.create({
+            data: {
                 tenantId,
-                patientId: order.patientId,
+                reportNumber,
                 orderId: labOrderId,
-                testName: r.testName,
-                value: r.value,
-                unit: r.unit || null,
-                referenceRange: r.referenceRange || null,
-                status: 'pending_verification',
-                isCritical: r.isCritical || false,
-                enteredBy: session.user.id,
-                enteredAt: new Date(),
-                remarks: r.remarks || null
+                patientId: order.patientId,
+                status: 'draft',
+                hasCriticalValues: results.some((r: any) => r.isCritical)
+            }
+        })
+
+        // Create result items
+        await db.labResultItem.createMany({
+            data: results.map((r: any) => ({
+                resultId: labResult.id,
+                testId: r.testId || '',
+                parameterId: r.parameterId || null,
+                testName: r.testName || 'Unknown Test',
+                parameter: r.parameter || r.testName || 'Value',
+                value: r.value || '',
+                unit: r.unit || '',
+                normalRange: r.referenceRange || '',
+                flag: r.flag || (r.isCritical ? 'critical' : 'normal'),
+                isCritical: r.isCritical || r.flag?.includes('critical') || false
             }))
         })
 
-        // Update lab order status
+        // Update lab order status to processing
         await db.labOrder.update({
             where: { id: labOrderId },
             data: {
-                status: 'results_entered',
-                enteredBy: session.user.id,
-                enteredAt: new Date()
+                status: 'processing'
             }
         })
 

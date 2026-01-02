@@ -340,17 +340,10 @@ export class TenantAdminPasswordService {
         }
       }
 
-      // Check email sending configuration
-      const emailConfig = await prisma.emailProviderConfig.findFirst({
-        where: { isActive: true },
-        select: { emailSendingEnabled: true }
-      })
-
-      const shouldSendEmail = sendEmail && emailConfig?.emailSendingEnabled
-
-      // Send email if configured
+      // Send email if requested
+      // Email sending is handled by PlatformIntegrationService via sendTenantAdminWelcomeEmail
       let emailSent = false
-      if (shouldSendEmail) {
+      if (sendEmail) {
         try {
           // Get tenant information for email
           const tenantInfo = await prisma.tenant.findUnique({
