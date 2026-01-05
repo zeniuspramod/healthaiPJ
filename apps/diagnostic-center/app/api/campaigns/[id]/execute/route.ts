@@ -1,4 +1,3 @@
-```typescript
 import { NextRequest, NextResponse } from 'next/server'
 import { CampaignService } from '@healthai/services'
 import { getDiagnosticTenantContext } from '@/lib/middleware/tenant-context'
@@ -9,14 +8,14 @@ export async function POST(
 ) {
   try {
     const context = await getDiagnosticTenantContext()
-    
+
     if (!context) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
-    
+
     const result = await CampaignService.executeCampaign(context.tenantId, params.id)
-    
-    return NextResponse.json({ 
+
+    return NextResponse.json({
       success: true,
       ...result
     })
@@ -28,4 +27,3 @@ export async function POST(
     )
   }
 }
-```

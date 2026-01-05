@@ -283,7 +283,7 @@ export class DashboardAnalyticsService extends BaseAnalyticsService {
      * Calculate system health score
      */
     private calculateSystemHealth(
-        integrations: { total: number; healthy: number; degraded: number },
+        integrations: { total: number; active: number; healthy: number; degraded: number },
         securityEvents: number
     ): {
         score: number

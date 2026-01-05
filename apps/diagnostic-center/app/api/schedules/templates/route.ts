@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/auth"
-import { SlotTemplateService } from "@healthai/services"
+import { getCurrentUser } from "@/lib/auth"
+import { SlotManagementService } from "@healthai/services"
 
 // GET /api/schedules/templates - List slot templates
 export async function GET(req: NextRequest) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if (!user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
@@ -15,7 +15,7 @@ export async function GET(req: NextRequest) {
         const isActive = searchParams.get("isActive")
         const isDefault = searchParams.get("isDefault")
 
-        const tenantId = session.user.tenantId
+        const tenantId = user.tenantId
 
         const filters: any = {}
         if (serviceType) filters.serviceType = serviceType
@@ -33,13 +33,13 @@ export async function GET(req: NextRequest) {
 
 // POST /api/schedules/templates - Create slot template
 export async function POST(req: NextRequest) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if (!user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
     try {
-        const tenantId = session.user.tenantId
+        const tenantId = user.tenantId
         const body = await req.json()
 
         const template = await SlotTemplateService.createTemplate(tenantId, {

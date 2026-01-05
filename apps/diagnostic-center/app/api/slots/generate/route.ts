@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from "next/server"
-import { getServerSession } from "next-auth"
-import { authOptions } from "@/auth"
+import { getCurrentUser } from '@/lib/auth'
+
 import { SlotManagementService } from "@healthai/services"
 import { getDiagnosticTenantContext } from "@healthai/database"
 
 export async function POST(request: NextRequest) {
     try {
-        const session = await getServerSession(authOptions)
-        if (!session?.user?.tenantId) {
+        const user = await getCurrentUser()
+        if (!user?.tenantId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
@@ -21,11 +21,11 @@ export async function POST(request: NextRequest) {
             )
         }
 
-        const { db } = await getDiagnosticTenantContext(session.user.tenantId)
+        const { db } = await getDiagnosticTenantContext(user.tenantId)
         const slotService = new SlotManagementService(db)
 
         const result = await slotService.generateSlots({
-            tenantId: session.user.tenantId,
+            tenantId: user.tenantId,
             serviceType,
             startDate: new Date(startDate),
             endDate: new Date(endDate),

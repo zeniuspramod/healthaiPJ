@@ -10,7 +10,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Heart, Loader2 } from "lucide-react"
 import Link from "next/link"
 
-export default function RegisterPage() {
+import { Suspense } from "react"
+
+function RegisterContent() {
     const router = useRouter()
     const searchParams = useSearchParams()
 
@@ -255,6 +257,14 @@ export default function RegisterPage() {
                 </CardFooter>
             </Card>
         </div>
+    )
+}
+
+export default function RegisterPage() {
+    return (
+        <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><Loader2 className="h-8 w-8 animate-spin text-[#FF6B35]" /></div>}>
+            <RegisterContent />
+        </Suspense>
     )
 }
 

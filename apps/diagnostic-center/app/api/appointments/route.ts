@@ -1,12 +1,12 @@
 
 import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/auth"
+import { getCurrentUser } from "@/lib/auth"
 import { getDiagnosticTenantContext } from "@healthai/database"
 import { DiagnosticAppointmentService as AppointmentService } from "@healthai/services" // Aliased export
 
 export async function GET(req: NextRequest) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
@@ -15,11 +15,11 @@ export async function GET(req: NextRequest) {
         const date = searchParams.get('date')
         const status = searchParams.get('status')
 
-        const { db } = await getDiagnosticTenantContext(session.user.tenantId)
+        const { db } = await getDiagnosticTenantContext(user.tenantId)
 
         // Build where clause
         const where: any = {
-            tenantId: session.user.tenantId,
+            tenantId: user.tenantId,
         }
 
         if (date) {
@@ -78,15 +78,15 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
     try {
         const body = await req.json()
         const { patient, tests, slot, payment } = body
-        const tenantId = session.user.tenantId
+        const tenantId = user.tenantId
         const { db } = await getDiagnosticTenantContext(tenantId)
 
         // 1. Handle Patient (Create or Get)

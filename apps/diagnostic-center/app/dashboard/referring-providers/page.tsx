@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
-import { Eye, Edit, Trash2, Plus, Search, Building2, UserPlus, Phone } from "lucide-react"
+import { Plus, Search, Edit, Trash2, Phone, Mail, MapPin, Building2, UserPlus, Eye } from "lucide-react"
 import { Button, Input, Badge } from "@healthai/ui"
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import {
@@ -13,10 +13,10 @@ import {
     TableHeader,
     TableRow,
 } from "@healthai/ui"
-import { useSession } from "next-auth/react"
+import { useDashboard } from "@/components/dashboard/dashboard-context"
 import { AddProviderDialog } from "@/components/referring-providers/add-provider-dialog"
 
-interface Provider {
+interface ReferringProvider {
     id: string
     type: string
     name: string
@@ -31,8 +31,8 @@ interface Provider {
 
 export default function ReferringProvidersPage() {
     const router = useRouter()
-    const { data: session } = useSession()
-    const [providers, setProviders] = useState<Provider[]>([])
+    const { user } = useDashboard()
+    const [providers, setProviders] = useState<ReferringProvider[]>([])
     const [loading, setLoading] = useState(true)
     const [searchQuery, setSearchQuery] = useState("")
 
@@ -75,7 +75,7 @@ export default function ReferringProvidersPage() {
         p.hospitalName?.toLowerCase().includes(searchQuery.toLowerCase())
     )
 
-    const isAdmin = session?.user?.role === 'admin'
+    const isAdmin = user?.role === 'admin'
 
     return (
         <div className="p-6 space-y-6">

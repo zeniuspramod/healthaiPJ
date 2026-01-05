@@ -1,13 +1,13 @@
 ﻿'use client'
 
 import { Payment } from '@/lib/types'
-import { PatientBillingService } from '@/lib/services/patient-billing-service'
+import { formatCurrency, getPaymentMethodDisplay } from '@/lib/services/patient-billing-utils'
 import { formatDate } from '@/lib/utils/date-utils'
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { Badge } from "@healthai/ui"
-import { 
-  CreditCard, 
-  DollarSign, 
+import {
+  CreditCard,
+  DollarSign,
   Calendar,
   CheckCircle,
   XCircle,
@@ -36,10 +36,10 @@ interface PaymentCardProps {
 // PAYMENT CARD COMPONENT
 // ============================================
 
-export function PaymentCard({ 
-  payment, 
+export function PaymentCard({
+  payment,
   showInvoiceNumber = true,
-  compact = false 
+  compact = false
 }: PaymentCardProps) {
   const getStatusIcon = () => {
     switch (payment.status) {
@@ -90,17 +90,17 @@ export function PaymentCard({
               {getStatusIcon()}
               <div>
                 <p className="font-medium text-sm">
-                  {PatientBillingService.formatCurrency(payment.amount)}
+                  {formatCurrency(payment.amount)}
                 </p>
                 <p className="text-xs text-gray-500">
                   {formatDate(payment.paymentDate)}
                 </p>
               </div>
             </div>
-            
+
             <div className="text-right">
               <p className="text-xs text-gray-500 mb-1">
-                {PatientBillingService.getPaymentMethodDisplay(payment.method)}
+                {getPaymentMethodDisplay(payment.method)}
               </p>
               <Badge variant="outline" className={`text-xs ${getStatusColor()}`}>
                 {getStatusDisplay(payment.status)}
@@ -125,7 +125,7 @@ export function PaymentCard({
           </Badge>
         </div>
       </CardHeader>
-      
+
       <CardContent className="space-y-4">
         {/* Payment Details */}
         <div className="grid grid-cols-2 gap-4 text-sm">
@@ -134,11 +134,11 @@ export function PaymentCard({
             <div>
               <p className="text-gray-500">Amount</p>
               <p className="font-semibold text-lg">
-                {PatientBillingService.formatCurrency(payment.amount)}
+                {formatCurrency(payment.amount)}
               </p>
             </div>
           </div>
-          
+
           <div className="flex items-center space-x-2">
             <Calendar className="h-4 w-4 text-gray-500" />
             <div>
@@ -155,7 +155,7 @@ export function PaymentCard({
             <div>
               <p className="text-gray-500 text-sm">Payment Method</p>
               <p className="font-medium">
-                {PatientBillingService.getPaymentMethodDisplay(payment.method)}
+                {getPaymentMethodDisplay(payment.method)}
               </p>
             </div>
           </div>
@@ -195,8 +195,8 @@ export function PaymentCard({
 // PAYMENT HISTORY COMPONENT
 // ============================================
 
-export function PaymentHistory({ 
-  payments, 
+export function PaymentHistory({
+  payments,
   showInvoiceNumber = true,
   compact = false,
   emptyMessage = "No payment history found"
@@ -216,11 +216,11 @@ export function PaymentHistory({
       year: 'numeric',
       month: 'long'
     })
-    
+
     if (!groups[monthYear]) {
       groups[monthYear] = []
     }
-    
+
     groups[monthYear].push(payment)
     return groups
   }, {} as Record<string, Payment[]>)
@@ -256,10 +256,10 @@ interface PaymentSummaryProps {
   lastPaymentDate?: Date
 }
 
-export function PaymentSummary({ 
-  payments, 
-  totalPaid, 
-  lastPaymentDate 
+export function PaymentSummary({
+  payments,
+  totalPaid,
+  lastPaymentDate
 }: PaymentSummaryProps) {
   const completedPayments = payments.filter(p => p.status === 'completed')
   const pendingPayments = payments.filter(p => p.status === 'pending')
@@ -274,7 +274,7 @@ export function PaymentSummary({
             <div>
               <p className="text-sm text-gray-500">Total Paid</p>
               <p className="text-xl font-semibold text-green-600">
-                {PatientBillingService.formatCurrency(totalPaid)}
+                {formatCurrency(totalPaid)}
               </p>
             </div>
           </div>

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/auth"
+import { getCurrentUser } from "@/lib/auth"
 import { HolidayService } from "@healthai/services"
 
 // PUT /api/schedules/holidays/[id] - Update holiday
@@ -7,14 +7,14 @@ export async function PUT(
     req: NextRequest,
     { params }: { params: Promise<{ id: string }> }
 ) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
     try {
         const { id } = await params
-        const tenantId = session.user.tenantId
+        const tenantId = user.tenantId
         const body = await req.json()
 
         const holiday = await HolidayService.updateHoliday(tenantId, id, {
@@ -41,14 +41,14 @@ export async function DELETE(
     req: NextRequest,
     { params }: { params: Promise<{ id: string }> }
 ) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
     try {
         const { id } = await params
-        const tenantId = session.user.tenantId
+        const tenantId = user.tenantId
 
         await HolidayService.deleteHoliday(tenantId, id)
 

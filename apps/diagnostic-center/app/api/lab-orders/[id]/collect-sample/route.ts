@@ -1,11 +1,11 @@
 
 import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/auth"
+import { getCurrentUser } from "@/lib/auth"
 import { getDiagnosticTenantContext } from "@healthai/database"
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
@@ -13,7 +13,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
         const body = await req.json()
         const { sampleType, containerType, notes } = body
         const { id: orderId } = await params
-        const tenantId = session.user.tenantId
+        const tenantId = user.tenantId
         const { db } = await getDiagnosticTenantContext(tenantId)
 
         // Get the order with patient details
@@ -50,10 +50,10 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
                 containerType,
                 status: 'collected',
                 collectedAt: new Date(),
-                collectedBy: session.user.id,
+                collectedBy: user.id,
                 chainOfCustody: {
                     collected: {
-                        by: session.user.id,
+                        by: user.id,
                         at: new Date().toISOString(),
                         notes
                     }

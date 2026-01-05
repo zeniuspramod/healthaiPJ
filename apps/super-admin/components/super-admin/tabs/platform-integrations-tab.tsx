@@ -44,7 +44,6 @@ import {
     CheckCircle2,
     Loader2
 } from 'lucide-react'
-import { useSession } from 'next-auth/react'
 
 interface PlatformIntegration {
     id: string
@@ -173,7 +172,6 @@ const PROVIDERS_BY_CATEGORY: Record<string, ProviderInfo[]> = {
 }
 
 export function PlatformIntegrationsTab() {
-    const { data: session } = useSession()
     const { toast } = useToast()
     const [integrations, setIntegrations] = useState<PlatformIntegration[]>([])
     const [loading, setLoading] = useState(true)
@@ -210,7 +208,7 @@ export function PlatformIntegrationsTab() {
     }
 
     const handleSave = async () => {
-        if (!selectedProvider || !session?.user?.id) return
+        if (!selectedProvider) return
 
         setSaving(true)
         try {
@@ -220,8 +218,8 @@ export function PlatformIntegrationsTab() {
                 body: JSON.stringify({
                     provider: selectedProvider.id,
                     category: selectedCategory,
-                    config: configData,
-                    createdBy: session.user.id
+                    config: configData
+                    // User ID will be read from headers by the API
                 })
             })
 

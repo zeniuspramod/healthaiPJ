@@ -310,100 +310,45 @@ export class AdministratorProvisioningService {
 
             console.log(`[ADMIN PROVISIONING] Creating admin user for tenant: ${tenantId} (type: ${tenant.type})`)
 
-            // Check if this is a diagnostic center
-            if (tenant.type === 'diagnostic_center') {
-                // Use diagnostic database
-                const { getDiagnosticTenantContext } = await import('@healthai/database')
-                const { db } = await getDiagnosticTenantContext(tenantId)
+            // Use UserCreationService for centralized Identity + Profile creation
+            const { UserCreationService } = await import('../auth/user-creation-service')
 
-                // Check if user already exists
-                const existingUser = await db.user.findUnique({
-                    where: { email: adminData.email }
-                })
+            const portal = tenant.type === 'diagnostic_center' ? 'diagnostic' : 'tenant'
+            const staffType = tenant.type === 'diagnostic_center' ? 'admin' : undefined
 
-                if (existingUser) {
-                    throw new Error(`User with email ${adminData.email} already exists`)
-                }
+            console.log(`[ADMIN PROVISIONING] Delegating to UserCreationService (Portal: ${portal})`)
 
-                // Create user in diagnostic database
-                const user = await db.user.create({
-                    data: {
-                        tenantId,
-                        email: adminData.email,
-                        password: hashedPassword,
-                        firstName: adminData.firstName,
-                        lastName: adminData.lastName,
-                        phone: adminData.phone || '',
-                        role: adminData.role || 'admin',
-                        staffType: 'admin', // Diagnostic centers use staffType
-                        isActive: true,
-                    }
-                })
+            const result = await UserCreationService.createUser({
+                email: adminData.email,
+                password: temporaryPassword,
+                firstName: adminData.firstName,
+                lastName: adminData.lastName,
+                role: adminData.role || 'admin',
+                tenantId: tenantId,
+                portal: portal,
+                phone: adminData.phone,
+                staffType: staffType, // Only used if portal is diagnostic
+            })
 
-                console.log(`  ✅ Successfully created diagnostic center admin with ID: ${user.id}`)
+            console.log(`  ✅ Successfully created admin with ID: ${result.userId}`)
 
-                // Send welcome email
-                await this.sendWelcomeEmail(tenantId, adminData.email, temporaryPassword, adminData.firstName, adminData.lastName)
+            // Send welcome email
+            await this.sendWelcomeEmail(tenantId, adminData.email, temporaryPassword, adminData.firstName, adminData.lastName)
 
-                // Store temporary password in super admin database for later retrieval
-                await this.storeTemporaryPassword(tenantId, user.id, adminData.email, temporaryPassword, passwordExpiresAt)
+            // Store temporary password in super admin database for later retrieval
+            await this.storeTemporaryPassword(tenantId, result.userId, adminData.email, temporaryPassword, passwordExpiresAt)
 
-                return {
-                    user: {
-                        id: user.id,
-                        name: `${adminData.firstName} ${adminData.lastName}`,
-                        email: adminData.email,
-                        role: adminData.role || 'admin'
-                    },
-                    temporaryPassword,
-                    passwordExpiresAt
-                }
-            } else {
-                // Hospital/Clinic - use Application DB
-                const { db } = await getTenantContext(tenantId)
-
-                // Check if user already exists
-                const existingUser = await db.user.findUnique({
-                    where: { email: adminData.email }
-                })
-
-                if (existingUser) {
-                    throw new Error(`User with email ${adminData.email} already exists`)
-                }
-
-                // Create user using Prisma Client
-                const user = await db.user.create({
-                    data: {
-                        tenantId,
-                        email: adminData.email,
-                        password: hashedPassword,
-                        firstName: adminData.firstName,
-                        lastName: adminData.lastName,
-                        phone: adminData.phone || '',
-                        role: adminData.role || 'admin',
-                        isActive: true,
-                    }
-                })
-
-                console.log(`  ✅ Successfully created user with ID: ${user.id}`)
-
-                // Send welcome email
-                await this.sendWelcomeEmail(tenantId, adminData.email, temporaryPassword, adminData.firstName, adminData.lastName)
-
-                // Store temporary password in super admin database for later retrieval
-                await this.storeTemporaryPassword(tenantId, user.id, adminData.email, temporaryPassword, passwordExpiresAt)
-
-                return {
-                    user: {
-                        id: user.id,
-                        name: `${adminData.firstName} ${adminData.lastName}`,
-                        email: adminData.email,
-                        role: adminData.role || 'admin'
-                    },
-                    temporaryPassword,
-                    passwordExpiresAt
-                }
+            return {
+                user: {
+                    id: result.userId,
+                    name: `${adminData.firstName} ${adminData.lastName}`,
+                    email: adminData.email,
+                    role: adminData.role || 'admin'
+                },
+                temporaryPassword,
+                passwordExpiresAt
             }
+
         } catch (error) {
             throw new Error(
                 `Failed to create administrator: ${error instanceof Error ? error.message : 'Unknown error'}`
@@ -429,11 +374,23 @@ export class AdministratorProvisioningService {
                 client = new Client({ connectionString: databaseTarget.connectionString })
                 await client.connect()
 
-                await client.query(`
+                const result = await client.query(`
           UPDATE users 
           SET "isActive" = false, "updatedAt" = $1
           WHERE id = $2
+          RETURNING email
         `, [new Date(), userId])
+
+                if (result.rows[0]?.email) {
+                    try {
+                        await managementDb.authIdentity.update({
+                            where: { email: result.rows[0].email },
+                            data: { isActive: false }
+                        })
+                    } catch (e) {
+                        console.warn(`Failed to sync deactivation to AuthIdentity for ${result.rows[0].email}`, e)
+                    }
+                }
             } else {
                 // Shared deployment - check organization type
                 if (databaseTarget.organizationType === 'diagnostic_center') {
@@ -441,21 +398,43 @@ export class AdministratorProvisioningService {
                     const { getDiagnosticTenantContext } = await import('@healthai/database')
                     const { db } = await getDiagnosticTenantContext(tenantId)
 
-                    await db.user.update({
+                    const user = await db.user.update({
                         where: { id: userId },
-                        data: { isActive: false }
+                        data: { isActive: false },
+                        select: { email: true }
                     })
+
+                    try {
+                        await managementDb.authIdentity.update({
+                            where: { email: user.email },
+                            data: { isActive: false }
+                        })
+                    } catch (e) {
+                        console.warn(`Failed to sync deactivation to AuthIdentity for ${user.email}`, e)
+                    }
                 } else {
                     // Deactivate user in shared Application database
                     console.log(`[ADMIN PROVISIONING] Deactivating admin in shared database`)
                     console.log(`  Tenant ID: ${tenantId}`)
                     console.log(`  User ID: ${userId}`)
 
-                    await querySharedDb(`
+                    const result = await querySharedDb(`
           UPDATE users 
           SET "isActive" = false, "updatedAt" = $1
           WHERE id = $2 AND "tenantId" = $3
+          RETURNING email
         `, [new Date(), userId, tenantId])
+
+                    if (result.rows[0]?.email) {
+                        try {
+                            await managementDb.authIdentity.update({
+                                where: { email: result.rows[0].email },
+                                data: { isActive: false }
+                            })
+                        } catch (e) {
+                            console.warn(`Failed to sync deactivation to AuthIdentity for ${result.rows[0].email}`, e)
+                        }
+                    }
 
                     console.log(`  ✅ Successfully deactivated user`)
                 }
@@ -489,11 +468,23 @@ export class AdministratorProvisioningService {
                 client = new Client({ connectionString: databaseTarget.connectionString })
                 await client.connect()
 
-                await client.query(`
+                const result = await client.query(`
           UPDATE users 
           SET "isActive" = true, "updatedAt" = $1
           WHERE id = $2
+          RETURNING email
         `, [new Date(), userId])
+
+                if (result.rows[0]?.email) {
+                    try {
+                        await managementDb.authIdentity.update({
+                            where: { email: result.rows[0].email },
+                            data: { isActive: true }
+                        })
+                    } catch (e) {
+                        console.warn(`Failed to sync reactivation to AuthIdentity for ${result.rows[0].email}`, e)
+                    }
+                }
             } else {
                 // Shared deployment - check organization type
                 if (databaseTarget.organizationType === 'diagnostic_center') {
@@ -501,21 +492,43 @@ export class AdministratorProvisioningService {
                     const { getDiagnosticTenantContext } = await import('@healthai/database')
                     const { db } = await getDiagnosticTenantContext(tenantId)
 
-                    await db.user.update({
+                    const user = await db.user.update({
                         where: { id: userId },
-                        data: { isActive: true }
+                        data: { isActive: true },
+                        select: { email: true }
                     })
+
+                    try {
+                        await managementDb.authIdentity.update({
+                            where: { email: user.email },
+                            data: { isActive: true }
+                        })
+                    } catch (e) {
+                        console.warn(`Failed to sync reactivation to AuthIdentity for ${user.email}`, e)
+                    }
                 } else {
                     // Reactivate user in shared Application database
                     console.log(`[ADMIN PROVISIONING] Reactivating admin in shared database`)
                     console.log(`  Tenant ID: ${tenantId}`)
                     console.log(`  User ID: ${userId}`)
 
-                    await querySharedDb(`
+                    const result = await querySharedDb(`
           UPDATE users 
           SET "isActive" = true, "updatedAt" = $1
           WHERE id = $2 AND "tenantId" = $3
+          RETURNING email
         `, [new Date(), userId, tenantId])
+
+                    if (result.rows[0]?.email) {
+                        try {
+                            await managementDb.authIdentity.update({
+                                where: { email: result.rows[0].email },
+                                data: { isActive: true }
+                            })
+                        } catch (e) {
+                            console.warn(`Failed to sync reactivation to AuthIdentity for ${result.rows[0].email}`, e)
+                        }
+                    }
 
                     console.log(`  ✅ Successfully reactivated user`)
                 }
@@ -572,6 +585,16 @@ export class AdministratorProvisioningService {
 
                 // Store temporary password for later retrieval
                 await this.storeTemporaryPassword(tenantId, userId, user.email, temporaryPassword, passwordExpiresAt)
+
+                // Sync with AuthIdentity
+                try {
+                    await managementDb.authIdentity.update({
+                        where: { email: user.email },
+                        data: { passwordHash: hashedPassword }
+                    })
+                } catch (e) {
+                    console.warn(`Failed to sync password reset to AuthIdentity for ${user.email}`, e)
+                }
             } else {
                 // Shared deployment - check organization type
                 if (databaseTarget.organizationType === 'diagnostic_center') {
@@ -602,6 +625,16 @@ export class AdministratorProvisioningService {
 
                     // Store temporary password for later retrieval
                     await this.storeTemporaryPassword(tenantId, userId, user.email, temporaryPassword, passwordExpiresAt)
+
+                    // Sync with AuthIdentity
+                    try {
+                        await managementDb.authIdentity.update({
+                            where: { email: user.email },
+                            data: { passwordHash: hashedPassword }
+                        })
+                    } catch (e) {
+                        console.warn(`Failed to sync password reset to AuthIdentity for ${user.email}`, e)
+                    }
                 } else {
                     // Reset password in shared Application database
                     console.log(`[ADMIN PROVISIONING] Resetting password in shared database`)
@@ -631,6 +664,16 @@ export class AdministratorProvisioningService {
 
                     // Store temporary password for later retrieval
                     await this.storeTemporaryPassword(tenantId, userId, user.email, temporaryPassword, passwordExpiresAt)
+
+                    // Sync with AuthIdentity
+                    try {
+                        await managementDb.authIdentity.update({
+                            where: { email: user.email },
+                            data: { passwordHash: hashedPassword }
+                        })
+                    } catch (e) {
+                        console.warn(`Failed to sync password reset to AuthIdentity for ${user.email}`, e)
+                    }
                 }
             }
 
@@ -1114,17 +1157,18 @@ export class AdministratorProvisioningService {
             }
 
             // If no super admin exists at all, create a system one
-            const systemAdmin = await managementDb.superAdmin.create({
-                data: {
-                    email: 'system@healthai.com',
-                    password: 'system', // This won't be used for login
-                    firstName: 'System',
-                    lastName: 'Administrator',
-                    role: 'super_admin'
-                }
+            const { UserCreationService } = await import('../auth/user-creation-service')
+
+            const systemUser = await UserCreationService.createUser({
+                email: 'system@healthai.com',
+                password: 'system', // This won't be used for login (effectively), but Identity requires something or we can set arbitrary.
+                firstName: 'System',
+                lastName: 'Administrator',
+                role: 'super_admin',
+                portal: 'super_admin'
             })
 
-            return systemAdmin.id
+            return systemUser.userId
         } catch (error) {
             console.error('Failed to get system super admin ID:', error)
             // Return a fallback - this should not happen in production
@@ -1263,11 +1307,23 @@ export class AdministratorProvisioningService {
                 const result = await client.query(`
           DELETE FROM users
           WHERE id = $1
-          RETURNING id
+          RETURNING id, email
         `, [userId])
 
                 if (result.rows.length === 0) {
                     throw new Error(`Administrator not found: ${userId}`)
+                }
+
+                // Sync deletion with AuthIdentity
+                if (result.rows[0]?.email) {
+                    try {
+                        await managementDb.authIdentity.deleteMany({
+                            where: { email: result.rows[0].email }
+                        })
+                        console.log(`[ADMIN PROVISIONING] Deleted AuthIdentity for ${result.rows[0].email}`)
+                    } catch (e) {
+                        console.warn(`Failed to sync deletion to AuthIdentity`, e)
+                    }
                 }
 
                 console.log(`[ADMIN PROVISIONING] Deleted administrator from isolated database: ${userId}`)
@@ -1276,11 +1332,23 @@ export class AdministratorProvisioningService {
                 const result = await querySharedDb(`
           DELETE FROM users
           WHERE id = $1 AND "tenantId" = $2
-          RETURNING id
+          RETURNING id, email
         `, [userId, tenantId])
 
                 if (result.rows.length === 0) {
                     throw new Error(`Administrator not found: ${userId}`)
+                }
+
+                // Sync deletion with AuthIdentity
+                if (result.rows[0]?.email) {
+                    try {
+                        await managementDb.authIdentity.deleteMany({
+                            where: { email: result.rows[0].email }
+                        })
+                        console.log(`[ADMIN PROVISIONING] Deleted AuthIdentity for ${result.rows[0].email}`)
+                    } catch (e) {
+                        console.warn(`Failed to sync deletion to AuthIdentity`, e)
+                    }
                 }
 
                 console.log(`[ADMIN PROVISIONING] Deleted administrator from shared database: ${userId}`)

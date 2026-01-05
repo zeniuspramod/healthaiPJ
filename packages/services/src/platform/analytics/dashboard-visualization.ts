@@ -39,7 +39,7 @@ export class DashboardVisualizationService extends BaseAnalyticsService {
                         plan: {
                             select: {
                                 name: true,
-                                type: true,
+                                planType: true,
                             },
                         },
                         billingCycle: true,
@@ -51,7 +51,7 @@ export class DashboardVisualizationService extends BaseAnalyticsService {
                 // Group by plan
                 const planMap = new Map<string, number>()
                 subscriptions.forEach((sub) => {
-                    const planName = sub.plan.name
+                    const planName = sub.plan?.name || 'Unknown'
                     planMap.set(planName, (planMap.get(planName) || 0) + 1)
                 })
 
@@ -74,11 +74,16 @@ export class DashboardVisualizationService extends BaseAnalyticsService {
                     percentage: this.round((value / total) * 100),
                 }))
 
+                const activity = await this.getRecentActivity(5)
+
                 return {
                     byPlan,
                     byBillingCycle,
+                    // byCountry, // If needed or remove
+                    // activity,  // If needed or remove
                     total,
                 }
+
             },
             300 // 5 minutes cache
         )
@@ -178,7 +183,7 @@ export class DashboardVisualizationService extends BaseAnalyticsService {
             async () => {
                 const auditLogs = await this.prisma.auditLog.findMany({
                     take: limit,
-                    orderBy: { timestamp: 'desc' },
+                    orderBy: { createdAt: 'desc' },
                     select: {
                         id: true,
                         action: true,
@@ -186,26 +191,26 @@ export class DashboardVisualizationService extends BaseAnalyticsService {
                         entityId: true,
                         adminId: true,
                         adminType: true,
-                        timestamp: true,
+                        createdAt: true,
                         severity: true,
                     },
                 })
 
                 // Get admin names
-                const adminIds = [...new Set(auditLogs.map((log) => log.adminId))]
+                const adminIds = Array.from(new Set(auditLogs.map((log) => log.adminId)))
                 const admins = await this.prisma.superAdmin.findMany({
                     where: { id: { in: adminIds } },
-                    select: { id: true, name: true },
+                    select: { id: true, firstName: true, lastName: true },
                 })
 
-                const adminMap = new Map(admins.map((a) => [a.id, a.name]))
+                const adminMap = new Map(admins.map((a) => [a.id, `${a.firstName} ${a.lastName}`]))
 
                 return auditLogs.map((log) => ({
                     id: log.id,
                     type: log.action,
                     description: this.formatActivityDescription(log),
                     adminName: adminMap.get(log.adminId) || 'Unknown',
-                    timestamp: log.timestamp.toISOString(),
+                    timestamp: log.createdAt.toISOString(),
                     severity: log.severity as 'info' | 'warning' | 'high',
                     entityType: log.entityType,
                     entityId: log.entityId,

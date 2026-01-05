@@ -1,22 +1,24 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getDiagnosticTenantContext } from '@/lib/middleware/tenant-context'
+import { getCurrentUser } from "@/lib/auth"
+import { getDiagnosticTenantContext } from '@healthai/database'
 
 export async function POST(
     req: NextRequest,
     { params }: { params: { id: string } }
 ) {
+    const user = await getCurrentUser()
+    if (!user?.tenantId) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
     try {
-        const context = await getDiagnosticTenantContext()
-
-        if (!context) {
-            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-        }
-
+        // Note: We don't actually need db here, just tenantId for the service
         const { IntegrationConfigurationService } = await import('@healthai/services')
 
         const result = await IntegrationConfigurationService.testIntegration(
-            context.tenantId,
-            params.id
+            params.id,
+            user.id,
+            'tenant_admin'
         )
 
         return NextResponse.json({ result })

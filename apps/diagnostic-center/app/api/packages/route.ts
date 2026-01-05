@@ -1,17 +1,17 @@
 import { NextRequest, NextResponse } from "next/server"
-import { getServerSession } from "next-auth"
-import { authOptions } from "@/auth"
+import { getCurrentUser } from '@/lib/auth'
+
 import { PackageService } from "@healthai/services"
 import { getDiagnosticTenantContext } from "@healthai/database"
 
 export async function GET(request: NextRequest) {
     try {
-        const session = await getServerSession(authOptions)
-        if (!session?.user?.tenantId) {
+        const user = await getCurrentUser()
+        if (!user?.tenantId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
-        const packages = await PackageService.listPackages(session.user.tenantId, {
+        const packages = await PackageService.listPackages(user.tenantId, {
             isActive: true
         })
 
@@ -27,8 +27,8 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
     try {
-        const session = await getServerSession(authOptions)
-        if (!session?.user?.tenantId) {
+        const user = await getCurrentUser()
+        if (!user?.tenantId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
         }
 
         const newPackage = await PackageService.createPackage({
-            tenantId: session.user.tenantId,
+            tenantId: user.tenantId,
             code,
             name,
             category: category || "General",

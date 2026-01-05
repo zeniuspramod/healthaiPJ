@@ -2,7 +2,6 @@
 "use client"
 
 import { createContext, useContext, useEffect, useState, ReactNode } from "react"
-import { useSession } from "next-auth/react"
 import { io, Socket } from "socket.io-client"
 
 interface SocketContextType {
@@ -16,12 +15,20 @@ const SocketContext = createContext<SocketContextType>({
 })
 
 export function SocketProvider({ children }: { children: ReactNode }) {
-    const { data: session } = useSession()
+    const [user, setUser] = useState<any>(null)
     const [socket, setSocket] = useState<Socket | null>(null)
     const [connected, setConnected] = useState(false)
 
+    // Fetch user data
     useEffect(() => {
-        if (!session?.user?.id) return
+        fetch('/api/auth/user')
+            .then(res => res.json())
+            .then(data => setUser(data.user))
+            .catch(err => console.error('Failed to fetch user:', err))
+    }, [])
+
+    useEffect(() => {
+        if (!user?.id) return
 
         // Connect to the socket server (Next.js server or standalone)
         // Adjust URL as needed. For Next.js with socket.io, often same origin.
@@ -29,8 +36,8 @@ export function SocketProvider({ children }: { children: ReactNode }) {
             path: "/api/socket/io",
             addTrailingSlash: false,
             auth: {
-                token: session.user.id, // Or JWT
-                tenantId: session.user.tenantId
+                token: user.id, // Or JWT
+                tenantId: user.tenantId
             }
         })
 
@@ -49,7 +56,7 @@ export function SocketProvider({ children }: { children: ReactNode }) {
         return () => {
             socketInstance.disconnect()
         }
-    }, [session?.user?.id, session?.user?.tenantId])
+    }, [user?.id, user?.tenantId])
 
     return (
         <SocketContext.Provider value={{ socket, connected }}>

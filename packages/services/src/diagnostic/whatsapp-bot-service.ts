@@ -84,6 +84,13 @@ export class WhatsAppBotService {
             }
         })
 
+        // Define context type explicitly or cast it
+        const nextState = (conversation.context as any)?.nextState || 'START'
+        const action = (conversation.context as any)?.action
+
+        // Also check leadData if needed
+        const leadData = (conversation.context as any)?.leadData
+
         // Update conversation state
         await db.whatsAppConversation.update({
             where: { id: conversation.id },
@@ -158,7 +165,13 @@ export class WhatsAppBotService {
         conversation: any,
         intent: any,
         userMessage: string
-    ) {
+    ): Promise<{
+        message: string
+        nextState: string
+        action?: string
+        context?: any
+        leadData?: any
+    }> {
         const { db } = await getDiagnosticTenantContext(tenantId)
 
         // Get tenant config for personalization
@@ -349,7 +362,7 @@ Reply with a number or describe what you need.`,
                     sessionId: conversation.sessionId
                 },
                 whatsappConsent: true,
-                status: 'new',
+
                 notes: `Lead created from WhatsApp bot conversation`
             })
 

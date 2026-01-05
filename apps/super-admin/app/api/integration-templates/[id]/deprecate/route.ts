@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { auth } from '@/lib/auth'
+import { getCurrentUser } from '@/lib/auth'
 import { IntegrationTemplateService } from '@/lib/services/integration-template-service'
 
 /**
@@ -11,7 +11,7 @@ export async function POST(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const session = await auth()
+    const session = await getCurrentUser()
 
     if (!session || session.user.role !== 'super_admin') {
       return NextResponse.json(

@@ -1,11 +1,11 @@
 
 import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/auth"
+import { getCurrentUser } from "@/lib/auth"
 import { DiagnosticAppointmentService as AppointmentService } from "@healthai/services"
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
@@ -13,7 +13,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
         const { id } = await params
         const { getDiagnosticTenantContext } = await import('@healthai/database')
         const { LabOrderService } = await import('@healthai/services')
-        const { db } = await getDiagnosticTenantContext(session.user.tenantId)
+        const { db } = await getDiagnosticTenantContext(user.tenantId)
 
         // 1. Get appointment details
         const appointment = await db.appointment.findUnique({
@@ -40,7 +40,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
         let labOrderId = appointment.serviceId
 
         if (!labOrderId && tests.length > 0) {
-            const labOrder = await LabOrderService.createOrder(session.user.tenantId, {
+            const labOrder = await LabOrderService.createOrder(user.tenantId, {
                 patientId: appointment.patientId,
                 sourceType: 'appointment',
                 collectionMode: 'walk_in',
@@ -59,7 +59,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
             const orderNumber = `LO-${Date.now()}`
             const labOrder = await db.labOrder.create({
                 data: {
-                    tenantId: session.user.tenantId,
+                    tenantId: user.tenantId,
                     orderNumber,
                     patientId: appointment.patientId,
                     sourceType: 'appointment',
@@ -92,7 +92,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
 
         // 5. Emit Socket.IO events
         const { SocketEvents } = await import('@/lib/socket/socket-events')
-        SocketEvents.emitAppointmentCheckedIn(session.user.tenantId, updatedAppointment)
+        SocketEvents.emitAppointmentCheckedIn(user.tenantId, updatedAppointment)
 
         // Emit queue event for lab order
         const labOrder = await db.labOrder.findUnique({
@@ -110,7 +110,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
         })
 
         if (labOrder) {
-            SocketEvents.emitLabOrderCreated(session.user.tenantId, labOrder)
+            SocketEvents.emitLabOrderCreated(user.tenantId, labOrder)
         }
 
         return NextResponse.json(updatedAppointment)

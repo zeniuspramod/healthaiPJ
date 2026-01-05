@@ -233,6 +233,51 @@ async function main() {
         console.log('   ✓ System Service Account restored (Auto-ID)')
     }
 
+    // 5.3 Create User Tenant Mappings (CRITICAL for Auth Gateway)
+    console.log('🗺️  Seeding User Tenant Mappings...')
+
+    // Mapping for Main Super Admin
+    const mainAdmin = await prisma.superAdmin.findUnique({ where: { email: 'superadmin@healthai.com' } })
+    if (mainAdmin) {
+        await prisma.userTenantMapping.upsert({
+            where: { email: 'superadmin@healthai.com' },
+            update: {
+                userId: mainAdmin.id,
+                role: 'super_admin',
+                portal: 'super_admin',
+                tenantId: null
+            },
+            create: {
+                email: 'superadmin@healthai.com',
+                userId: mainAdmin.id,
+                role: 'super_admin',
+                portal: 'super_admin',
+                tenantId: null
+            }
+        })
+    }
+
+    // Mapping for System Service
+    const systemAdmin = await prisma.superAdmin.findUnique({ where: { email: 'system@healthai.platform' } })
+    if (systemAdmin) {
+        await prisma.userTenantMapping.upsert({
+            where: { email: 'system@healthai.platform' },
+            update: {
+                userId: systemAdmin.id,
+                role: 'super_admin',
+                portal: 'super_admin',
+                tenantId: null
+            },
+            create: {
+                email: 'system@healthai.platform',
+                userId: systemAdmin.id,
+                role: 'super_admin',
+                portal: 'super_admin',
+                tenantId: null
+            }
+        })
+    }
+
     console.log('✅ Master Data Seeding Complete!')
 }
 

@@ -27,7 +27,7 @@ export class WhatsAppTemplateService {
                     header: global.defaultHeader,
                     body: global.defaultBody,
                     footer: global.defaultFooter,
-                    buttons: global.defaultButtons,
+                    buttons: global.defaultButtons as any,
                     buttonType: global.buttonType,
                     // Handle dynamic typing for JSON fields if needed, or rely on Prisma types
                     // buttons is already in data above, but we need the specific buttonType and structured buttons
@@ -63,7 +63,7 @@ export class WhatsAppTemplateService {
         header?: string
         body: string
         footer?: string
-        footer?: string
+
         buttonType?: string
         buttons?: any
         useRichFormatting?: boolean
@@ -154,7 +154,7 @@ export class WhatsAppTemplateService {
                 header: global.defaultHeader,
                 body: global.defaultBody,
                 footer: global.defaultFooter,
-                buttons: global.defaultButtons,
+                buttons: global.defaultButtons as any,
                 variables: global.variables,
                 globalTemplateId: global.id,
                 isCustom: false,

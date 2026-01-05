@@ -1,18 +1,14 @@
 import { NextRequest, NextResponse } from "next/server"
-import { getServerSession } from "next-auth"
-import { authOptions } from "@/auth"
+import { getCurrentUser } from '@/lib/auth'
+
 import Razorpay from "razorpay"
 
-// Initialize Razorpay
-const razorpay = new Razorpay({
-    key_id: process.env.RAZORPAY_KEY_ID || "",
-    key_secret: process.env.RAZORPAY_KEY_SECRET || "",
-})
+
 
 export async function POST(request: NextRequest) {
     try {
-        const session = await getServerSession(authOptions)
-        if (!session?.user?.tenantId) {
+        const user = await getCurrentUser()
+        if (!user?.tenantId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
@@ -25,6 +21,12 @@ export async function POST(request: NextRequest) {
                 { status: 400 }
             )
         }
+
+        // Initialize Razorpay
+        const razorpay = new Razorpay({
+            key_id: process.env.RAZORPAY_KEY_ID || "",
+            key_secret: process.env.RAZORPAY_KEY_SECRET || "",
+        })
 
         // Create Razorpay order
         const order = await razorpay.orders.create({

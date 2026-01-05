@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { auth } from '@/lib/auth'
+import { getCurrentUser } from '@/lib/auth'
 import { SuperAdminManagementService } from '@/lib/services/super-admin-management-service'
 import { z } from 'zod'
 
@@ -28,7 +28,7 @@ export async function PATCH(
 ) {
   try {
     // Verify authentication
-    const session = await auth()
+    const session = await getCurrentUser()
     if (!session?.user?.id) {
       return NextResponse.json(
         { error: 'Authentication required' },

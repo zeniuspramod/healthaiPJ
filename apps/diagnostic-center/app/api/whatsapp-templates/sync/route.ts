@@ -8,8 +8,8 @@ import { auth } from '@/lib/auth'
  */
 export async function POST(request: NextRequest) {
     try {
-        const session = await auth()
-        if (!session?.user?.tenantId) {
+        const user = await getCurrentUser()
+        if (!user?.tenantId) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
         }
 
@@ -27,7 +27,7 @@ export async function POST(request: NextRequest) {
         for (const templateId of templateIds) {
             try {
                 const template = await WhatsAppTemplateService.importGlobalTemplate(
-                    session.user.tenantId,
+                    user.tenantId,
                     templateId
                 )
                 synced.push(template)

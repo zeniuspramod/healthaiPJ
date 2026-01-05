@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/auth"
+import { getCurrentUser } from "@/lib/auth"
 import { TestParameterService } from "@healthai/services"
 
 export async function PATCH(
     req: NextRequest,
     { params }: { params: Promise<{ testId: string; id: string }> }
 ) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
@@ -17,7 +17,7 @@ export async function PATCH(
 
         const parameter = await TestParameterService.updateParameter(
             id,
-            session.user.tenantId,
+            user.tenantId,
             {
                 name: body.name,
                 displayOrder: body.displayOrder,
@@ -46,14 +46,14 @@ export async function DELETE(
     req: NextRequest,
     { params }: { params: Promise<{ testId: string; id: string }> }
 ) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
     try {
         const { id } = await params
-        await TestParameterService.deleteParameter(id, session.user.tenantId)
+        await TestParameterService.deleteParameter(id, user.tenantId)
 
         return NextResponse.json({ success: true })
     } catch (error: any) {

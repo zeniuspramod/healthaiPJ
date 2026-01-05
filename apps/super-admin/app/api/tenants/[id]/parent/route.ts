@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { auth } from '@/lib/auth'
+import { getCurrentUser } from '@/lib/auth'
 import { TenantHierarchyService } from '@healthai/services'
 
 /**
@@ -11,7 +11,7 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const session = await auth()
+    const session = await getCurrentUser()
 
     if (!session || session.user.role !== 'super_admin') {
       return NextResponse.json(
@@ -72,7 +72,7 @@ export async function PUT(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const session = await auth()
+    const session = await getCurrentUser()
 
     if (!session || session.user.role !== 'super_admin') {
       return NextResponse.json(
@@ -147,7 +147,7 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const session = await auth()
+    const session = await getCurrentUser()
 
     if (!session || session.user.role !== 'super_admin') {
       return NextResponse.json(

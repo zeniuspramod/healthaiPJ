@@ -298,7 +298,7 @@ export class AppointmentService {
                 serviceType: data.serviceType,
                 doctorId: data.doctorId,
                 chiefComplaint: data.chiefComplaint,
-                clinicalNotes: data.clinicalNotes
+                // clinicalNotes: data.clinicalNotes // Removed as it does not exist on AppointmentCreateData
             },
             include: {
                 patient: true

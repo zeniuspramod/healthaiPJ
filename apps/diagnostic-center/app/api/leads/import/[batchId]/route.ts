@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { auth } from '@/auth'
+import { getCurrentUser } from "@/lib/auth"
 import { LeadService } from '@healthai/services'
 
 export async function GET(
@@ -7,12 +7,12 @@ export async function GET(
     { params }: { params: { batchId: string } }
 ) {
     try {
-        const session = await auth()
-        if (!session?.user?.tenantId) {
+        const user = await getCurrentUser()
+        if (!user?.tenantId) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
         }
 
-        const batch = await LeadService.getImportBatch(session.user.tenantId, params.batchId)
+        const batch = await LeadService.getImportBatch(user.tenantId, params.batchId)
 
         if (!batch) {
             return NextResponse.json({ error: 'Batch not found' }, { status: 404 })

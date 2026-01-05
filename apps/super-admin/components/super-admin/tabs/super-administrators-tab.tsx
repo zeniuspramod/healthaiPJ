@@ -48,6 +48,7 @@ import {
   ShieldOff,
   Key,
   Loader2,
+  Trash,
 } from "lucide-react"
 import { format } from 'date-fns'
 
@@ -56,7 +57,7 @@ interface SuperAdmin {
   email: string
   firstName: string
   lastName: string
-  phoneNumber?: string
+  phone?: string
   isActive: boolean
   createdAt: string
   lastLoginAt?: string
@@ -98,6 +99,8 @@ export function SuperAdministratorsTab() {
     phoneNumber: ''
   })
   const [isUpdating, setIsUpdating] = useState(false)
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
+  const [isDeleting, setIsDeleting] = useState(false)
   const { toast } = useToast()
 
   useEffect(() => {
@@ -157,7 +160,7 @@ export function SuperAdministratorsTab() {
           email: formData.email,
           firstName: formData.firstName,
           lastName: formData.lastName,
-          phoneNumber: formData.phoneNumber,
+          phone: formData.phoneNumber,
           passwordOption: formData.passwordOption,
           customPassword: formData.passwordOption === 'custom' ? formData.customPassword : undefined
         })
@@ -322,7 +325,7 @@ export function SuperAdministratorsTab() {
       firstName: admin.firstName,
       lastName: admin.lastName,
       email: admin.email,
-      phoneNumber: admin.phoneNumber || ''
+      phoneNumber: admin.phone || ''
     })
     setEditDialogOpen(true)
   }
@@ -369,6 +372,42 @@ export function SuperAdministratorsTab() {
       })
     } finally {
       setIsUpdating(false)
+    }
+  }
+
+  const handleDeleteAdmin = async () => {
+    if (!selectedAdmin) return
+
+    setIsDeleting(true)
+    try {
+      const response = await fetch(`/api/settings/super-admins/${selectedAdmin.id}`, {
+        method: 'DELETE'
+      })
+
+      if (response.ok) {
+        toast({
+          title: 'Success',
+          description: 'Administrator deleted successfully'
+        })
+        setDeleteDialogOpen(false)
+        setSelectedAdmin(null)
+        fetchAdmins()
+      } else {
+        const error = await response.json()
+        toast({
+          title: 'Error',
+          description: error.message || 'Failed to delete administrator',
+          variant: 'destructive'
+        })
+      }
+    } catch (error) {
+      toast({
+        title: 'Error',
+        description: 'Failed to delete administrator',
+        variant: 'destructive'
+      })
+    } finally {
+      setIsDeleting(false)
     }
   }
 
@@ -604,7 +643,7 @@ export function SuperAdministratorsTab() {
                     </div>
                   </TableCell>
                   <TableCell>{admin.email}</TableCell>
-                  <TableCell>{admin.phoneNumber || '-'}</TableCell>
+                  <TableCell>{admin.phone || '-'}</TableCell>
                   <TableCell>
                     <Badge
                       className={admin.isActive
@@ -683,6 +722,27 @@ export function SuperAdministratorsTab() {
                           </TooltipTrigger>
                           <TooltipContent>
                             <p>Reset Password</p>
+                          </TooltipContent>
+                        </Tooltip>
+                      </TooltipProvider>
+
+                      <TooltipProvider>
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              className="h-8 w-8 p-0 hover:bg-red-50"
+                              onClick={() => {
+                                setSelectedAdmin(admin)
+                                setDeleteDialogOpen(true)
+                              }}
+                            >
+                              <Trash className="h-4 w-4 text-red-600" />
+                            </Button>
+                          </TooltipTrigger>
+                          <TooltipContent>
+                            <p>Delete Administrator</p>
                           </TooltipContent>
                         </Tooltip>
                       </TooltipProvider>
@@ -787,6 +847,47 @@ export function SuperAdministratorsTab() {
         </DialogContent>
       </Dialog>
 
+
+
+      {/* Delete Confirmation Dialog */}
+      <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+        <DialogContent className="sm:max-w-[400px]">
+          <DialogHeader>
+            <DialogTitle className="text-red-600 flex items-center gap-2">
+              <Trash className="h-5 w-5" />
+              Delete Administrator
+            </DialogTitle>
+            <DialogDescription>
+              Are you sure you want to delete {selectedAdmin?.firstName} {selectedAdmin?.lastName}? This action cannot be undone.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="flex justify-end gap-2 pt-4">
+            <Button
+              variant="outline"
+              onClick={() => setDeleteDialogOpen(false)}
+              disabled={isDeleting}
+            >
+              Cancel
+            </Button>
+            <Button
+              onClick={handleDeleteAdmin}
+              className="bg-red-600 hover:bg-red-700 text-white"
+              disabled={isDeleting}
+            >
+              {isDeleting ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Deleting...
+                </>
+              ) : (
+                'Delete Administrator'
+              )}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
       {/* Reset Password Dialog */}
       <Dialog open={resetPasswordDialogOpen} onOpenChange={setResetPasswordDialogOpen}>
         <DialogContent className="sm:max-w-[400px]">
@@ -879,6 +980,6 @@ export function SuperAdministratorsTab() {
           )}
         </DialogContent>
       </Dialog>
-    </Card>
+    </Card >
   )
 }

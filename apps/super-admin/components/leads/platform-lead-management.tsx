@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { PlatformLeadForm } from './platform-lead-form'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@healthai/ui/components/card'
 import { Button } from '@healthai/ui/components/button'
 import { Badge } from '@healthai/ui/components/badge'
@@ -201,11 +202,14 @@ export function PlatformLeadManagement() {
                             <CardTitle>Platform Leads</CardTitle>
                             <CardDescription>Manage and track tenant acquisition leads</CardDescription>
                         </div>
-                        <LeadImportDialog
-                            apiEndpoint="/api/leads/import"
-                            templateEndpoint="/api/leads/import/template"
-                            onImportComplete={fetchLeads}
-                        />
+                        <div className="flex items-center gap-2">
+                            <PlatformLeadForm onSuccess={fetchLeads} />
+                            <LeadImportDialog
+                                apiEndpoint="/api/leads/import"
+                                templateEndpoint="/api/leads/import/template"
+                                onImportComplete={fetchLeads}
+                            />
+                        </div>
                     </div>
                 </CardHeader>
                 <CardContent>

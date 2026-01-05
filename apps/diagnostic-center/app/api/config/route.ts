@@ -1,19 +1,19 @@
 
 import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/auth"
+import { getCurrentUser } from "@/lib/auth"
 import { getDiagnosticTenantContext } from "@healthai/database"
 
 export async function GET(req: NextRequest) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
     try {
-        const { db } = await getDiagnosticTenantContext(session.user.tenantId)
+        const { db } = await getDiagnosticTenantContext(user.tenantId)
 
         const config = await db.tenantConfig.findUnique({
-            where: { tenantId: session.user.tenantId },
+            where: { tenantId: user.tenantId },
             select: {
                 tenantName: true,
                 timezone: true,

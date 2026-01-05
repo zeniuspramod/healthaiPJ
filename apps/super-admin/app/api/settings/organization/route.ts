@@ -1,12 +1,12 @@
 
 import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/auth"
+import { getCurrentUser } from "@/lib/auth"
 import { PlatformBillingService } from "@healthai/services"
 import { z } from "zod"
 
 export async function GET(req: NextRequest) {
     try {
-        const session = await auth()
+        const session = await getCurrentUser()
         console.log("[SETTINGS_DEBUG] Session:", JSON.stringify(session, null, 2))
 
         if (!session?.user || session.user.role !== "super_admin") {
@@ -24,7 +24,7 @@ export async function GET(req: NextRequest) {
 
 export async function PUT(req: NextRequest) {
     try {
-        const session = await auth()
+        const session = await getCurrentUser()
         if (!session?.user || session.user.role !== "super_admin") {
             return new NextResponse("Unauthorized", { status: 401 })
         }

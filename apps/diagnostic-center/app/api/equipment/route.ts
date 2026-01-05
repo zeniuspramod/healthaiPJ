@@ -1,20 +1,20 @@
 import { NextRequest, NextResponse } from "next/server"
-import { getServerSession } from "next-auth"
-import { authOptions } from "@/auth"
+import { getCurrentUser } from '@/lib/auth'
+
 import { getDiagnosticTenantContext } from "@healthai/database"
 
 export async function GET(request: NextRequest) {
     try {
-        const session = await getServerSession(authOptions)
-        if (!session?.user?.tenantId) {
+        const user = await getCurrentUser()
+        if (!user?.tenantId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
-        const { db } = await getDiagnosticTenantContext(session.user.tenantId)
+        const { db } = await getDiagnosticTenantContext(user.tenantId)
 
         const equipment = await db.equipment.findMany({
             where: {
-                tenantId: session.user.tenantId,
+                tenantId: user.tenantId,
             },
             orderBy: {
                 createdAt: 'desc',
@@ -33,8 +33,8 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
     try {
-        const session = await getServerSession(authOptions)
-        if (!session?.user?.tenantId) {
+        const user = await getCurrentUser()
+        if (!user?.tenantId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
@@ -67,11 +67,11 @@ export async function POST(request: NextRequest) {
             )
         }
 
-        const { db } = await getDiagnosticTenantContext(session.user.tenantId)
+        const { db } = await getDiagnosticTenantContext(user.tenantId)
 
         const equipment = await db.equipment.create({
             data: {
-                tenantId: session.user.tenantId,
+                tenantId: user.tenantId,
                 name,
                 code: code || null,
                 type,

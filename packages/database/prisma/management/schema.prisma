@@ -3,7 +3,7 @@
 
 generator key {
   provider = "prisma-client-js"
-  output   = "../src/generated/management-client"
+  output   = "../../src/generated/management-client"
 }
 
 datasource db {
@@ -225,6 +225,83 @@ model SecurityEvent {
   @@index([timestamp])
   @@map("security_events")
 }
+
+// ============================================
+// UNIFIED AUTH GATEWAY MODELS
+// ============================================
+
+// Unified Auth Identity (Source of Truth for Authentication)
+model AuthIdentity {
+  id                String   @id @default(cuid())
+  email             String   @unique
+  
+  // Credentials
+  passwordHash      String?  // Nullable if using purely SSO/OTP-only, but usually populated
+  
+  // MFA & Security
+  isEmailVerified   Boolean  @default(false)
+  isPhoneVerified   Boolean  @default(false)
+  phone             String?  // For SMS OTP
+  mfaEnabled        Boolean  @default(false)
+  mfaSecret         String?  // For Authenticator App (TOTP)
+  mfaMethod         String?  // 'sms', 'email', 'app', 'none'
+  backupCodes       String[] // Hashed backup codes for recovery
+  
+  // SSO Support (Future Proofing)
+  ssoProvider       String?  // 'google', 'azure-ad', 'oidc'
+  ssoSubject        String?  // External ID from provider
+  
+  // Routing / Profile Link
+  userId            String   // Link to "Profile" record in Target DB (Row ID)
+  tenantId          String?  // Null for Super Admins
+  portal            String   // 'super_admin', 'tenant', 'patient', 'diagnostic'
+  role              String   // 'doctor', 'admin', 'patient', 'super_admin'
+  
+  // Status
+  isActive          Boolean  @default(true)
+  lastLoginAt       DateTime?
+  failedLoginAttempts Int    @default(0)
+  lockedUntil       DateTime?
+  
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  
+  @@map("auth_identities") // Renamed table from user_tenant_mappings
+  @@index([email])
+  @@index([tenantId])
+  @@index([phone])
+}
+
+model CrossPortalSession {
+  id                String   @id @default(cuid())
+  sessionToken      String   @unique
+  userId            String
+  email             String
+  role              String
+  tenantId          String?  // Null for super-admins
+  tenantType        String?  // hospital, clinic, diagnostic_center (null for super-admins)
+  deploymentModel   String?  // shared, isolated (null for super-admins)
+  databaseUrl       String?  // Encrypted connection string for isolated tenants
+  targetPortal      String   // super_admin, tenant, patient, diagnostic
+  
+  // Security metadata
+  ipAddress         String?
+  userAgent         String?
+  deviceFingerprint String?
+  
+  // Session lifecycle
+  expiresAt         DateTime
+  lastActivityAt    DateTime @default(now())
+  createdAt         DateTime @default(now())
+  
+  @@index([sessionToken])
+  @@index([userId])
+  @@index([tenantId])
+  @@index([targetPortal])
+  @@index([expiresAt])
+  @@map("cross_portal_sessions")
+}
+
 
 // ============================================
 // TENANT MODELS (continued)
@@ -893,12 +970,64 @@ model PlatformCampaign {
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
   
+  // Advanced Strategy
+  triggerType     String    @default("manual") // manual, event
+  triggerEvent    String?   // e.g. TENANT_CREATED
+  isActive        Boolean   @default(false)
+  
   messages        PlatformCampaignMessage[]
+  steps           PlatformCampaignStep[]
+  enrollments     PlatformCampaignEnrollment[]
   
   @@index([status])
   @@index([type])
   @@index([createdBy])
+  @@index([isActive])
+  @@index([triggerType])
   @@map("platform_campaigns")
+}
+
+model PlatformCampaignStep {
+  id              String           @id @default(cuid())
+  campaignId      String
+  
+  stepOrder       Int              // 1, 2, 3...
+  delayMinutes    Int              @default(0) // Time to wait after previous step/start
+  
+  type            String           @default("email") // email, in_app, sms
+  subject         String?
+  content         String           @db.Text
+  
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  
+  campaign        PlatformCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  
+  @@unique([campaignId, stepOrder])
+  @@map("platform_campaign_steps")
+}
+
+model PlatformCampaignEnrollment {
+  id              String           @id @default(cuid())
+  campaignId      String
+  tenantId        String?
+  leadId          String?
+  
+  currentStep     Int              @default(1)
+  nextStepDueAt   DateTime
+  
+  status          String           @default("active") // active, completed, stopped
+  
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  
+  campaign        PlatformCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  
+  @@index([campaignId])
+  @@index([tenantId])
+  @@index([status])
+  @@index([nextStepDueAt])
+  @@map("platform_campaign_enrollments")
 }
 
 model PlatformCampaignMessage {

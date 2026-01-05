@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { withSuperAdmin } from '@/lib/super-admin-auth'
 import { managementDb } from '@healthai/database'
-import { CSVImportService } from '@healthai/services'
+import { CSVImportService, PlatformLeadService } from '@healthai/services'
+import { getCurrentUser } from '@/lib/auth'
 
 export async function POST(req: NextRequest) {
     try {
-        const session = await auth()
+        const session = await getCurrentUser()
         if (!session?.user) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
         }

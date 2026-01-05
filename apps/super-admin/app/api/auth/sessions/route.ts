@@ -3,13 +3,13 @@
  * List all active sessions for the current user
  */
 
-import { auth } from '@/lib/auth'
+import { getCurrentUser } from '@/lib/auth'
 import { managementDb } from '@healthai/database'
 import { NextResponse } from 'next/server'
 
 export async function GET() {
     try {
-        const session = await auth()
+        const session = await getCurrentUser()
 
         if (!session?.user?.id) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })

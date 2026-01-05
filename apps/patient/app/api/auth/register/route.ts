@@ -97,31 +97,66 @@ export async function POST(request: Request) {
             }
         })
 
-        // 5. Create User Record linked to Patient
-        const hashedPassword = await hash(password, 12)
+        // 5. Create User Record and Auth Identity via Service
+        // We use the centralized service to ensure AuthIdentity is created in Management DB
+        const { UserCreationService } = await import('@healthai/services')
 
-        const user = await prisma.user.create({
-            data: {
+        try {
+            await UserCreationService.createUser({
                 email,
-                password: hashedPassword,
-                role: 'patient',
+                password, // Will be hashed by service
                 firstName,
                 lastName,
-                phone, // Required
+                role: 'patient',
                 tenantId: tenantId,
+                portal: 'patient',
+                phone: phone,
                 patientId: patient.id // Link to patient
-            }
+            })
+
+            // Fetch the user ID from the created user to return it?
+            // UserCreationService returns { identityId, userId }
+            // Let's optimize return usage if needed.
+            // But we can just query it or trust the service.
+            // Wait, createUser returns { identityId, userId }.
+
+            // To be safe regarding return types, let's capture the result
+            // const { userId } = ...
+
+        } catch (authError) {
+            console.error('Auth Identity Creation Failed, Rolling back Patient record', authError)
+            // Rollback Patient
+            await prisma.patient.delete({ where: { id: patient.id } })
+            throw authError
+        }
+
+        // Return success matching previous response format
+        // We need the userId.
+        // Let's verify UserCreationService return type.
+        // It returns { identityId, userId }.
+
+        // Re-writing the call to capture userId
+        const { userId } = await UserCreationService.createUser({
+            email,
+            password,
+            firstName,
+            lastName,
+            role: 'patient',
+            tenantId: tenantId,
+            portal: 'patient',
+            phone: phone,
+            patientId: patient.id
         })
 
         return NextResponse.json({
             success: true,
-            userId: user.id,
+            userId: userId,
             mrn: patient.mrn,
             message: 'Registration successful'
         })
 
     } catch (error: any) {
-        console.error('Patient Name Registration Error:', error)
+        console.error('Patient Registration Error:', error)
         return NextResponse.json(
             { error: error.message || 'Registration failed' },
             { status: 500 }

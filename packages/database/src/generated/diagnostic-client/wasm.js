@@ -1030,6 +1030,42 @@ exports.Prisma.MessageQueueScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.IntegrationScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  name: 'name',
+  provider: 'provider',
+  category: 'category',
+  status: 'status',
+  isPrimary: 'isPrimary',
+  priority: 'priority',
+  config: 'config',
+  metadata: 'metadata',
+  healthStatus: 'healthStatus',
+  lastHealthCheck: 'lastHealthCheck',
+  usageStats: 'usageStats',
+  assignmentId: 'assignmentId',
+  isOverride: 'isOverride',
+  overridesIntegrationId: 'overridesIntegrationId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.IntegrationLogScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  integrationId: 'integrationId',
+  provider: 'provider',
+  category: 'category',
+  action: 'action',
+  status: 'status',
+  requestData: 'requestData',
+  responseData: 'responseData',
+  errorMessage: 'errorMessage',
+  duration: 'duration',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1132,7 +1168,9 @@ exports.Prisma.ModelName = {
   WhatsAppMessage: 'WhatsAppMessage',
   WhatsAppTemplate: 'WhatsAppTemplate',
   ScheduledReminder: 'ScheduledReminder',
-  MessageQueue: 'MessageQueue'
+  MessageQueue: 'MessageQueue',
+  Integration: 'Integration',
+  IntegrationLog: 'IntegrationLog'
 };
 
 /**

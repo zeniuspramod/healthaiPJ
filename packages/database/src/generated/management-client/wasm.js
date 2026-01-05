@@ -248,6 +248,50 @@ exports.Prisma.SecurityEventScalarFieldEnum = {
   timestamp: 'timestamp'
 };
 
+exports.Prisma.AuthIdentityScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  passwordHash: 'passwordHash',
+  isEmailVerified: 'isEmailVerified',
+  isPhoneVerified: 'isPhoneVerified',
+  phone: 'phone',
+  mfaEnabled: 'mfaEnabled',
+  mfaSecret: 'mfaSecret',
+  mfaMethod: 'mfaMethod',
+  backupCodes: 'backupCodes',
+  ssoProvider: 'ssoProvider',
+  ssoSubject: 'ssoSubject',
+  userId: 'userId',
+  tenantId: 'tenantId',
+  portal: 'portal',
+  role: 'role',
+  isActive: 'isActive',
+  lastLoginAt: 'lastLoginAt',
+  failedLoginAttempts: 'failedLoginAttempts',
+  lockedUntil: 'lockedUntil',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.CrossPortalSessionScalarFieldEnum = {
+  id: 'id',
+  sessionToken: 'sessionToken',
+  userId: 'userId',
+  email: 'email',
+  role: 'role',
+  tenantId: 'tenantId',
+  tenantType: 'tenantType',
+  deploymentModel: 'deploymentModel',
+  databaseUrl: 'databaseUrl',
+  targetPortal: 'targetPortal',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  deviceFingerprint: 'deviceFingerprint',
+  expiresAt: 'expiresAt',
+  lastActivityAt: 'lastActivityAt',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.TenantScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -684,6 +728,33 @@ exports.Prisma.PlatformCampaignScalarFieldEnum = {
   convertedCount: 'convertedCount',
   createdBy: 'createdBy',
   createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  triggerType: 'triggerType',
+  triggerEvent: 'triggerEvent',
+  isActive: 'isActive'
+};
+
+exports.Prisma.PlatformCampaignStepScalarFieldEnum = {
+  id: 'id',
+  campaignId: 'campaignId',
+  stepOrder: 'stepOrder',
+  delayMinutes: 'delayMinutes',
+  type: 'type',
+  subject: 'subject',
+  content: 'content',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.PlatformCampaignEnrollmentScalarFieldEnum = {
+  id: 'id',
+  campaignId: 'campaignId',
+  tenantId: 'tenantId',
+  leadId: 'leadId',
+  currentStep: 'currentStep',
+  nextStepDueAt: 'nextStepDueAt',
+  status: 'status',
+  createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
 
@@ -820,6 +891,8 @@ exports.Prisma.ModelName = {
   SuperAdminSession: 'SuperAdminSession',
   SuperAdminSessionActivity: 'SuperAdminSessionActivity',
   SecurityEvent: 'SecurityEvent',
+  AuthIdentity: 'AuthIdentity',
+  CrossPortalSession: 'CrossPortalSession',
   Tenant: 'Tenant',
   SubscriptionPlan: 'SubscriptionPlan',
   SubscriptionPlanPricing: 'SubscriptionPlanPricing',
@@ -849,6 +922,8 @@ exports.Prisma.ModelName = {
   PlatformSettings: 'PlatformSettings',
   PlatformBankingDetail: 'PlatformBankingDetail',
   PlatformCampaign: 'PlatformCampaign',
+  PlatformCampaignStep: 'PlatformCampaignStep',
+  PlatformCampaignEnrollment: 'PlatformCampaignEnrollment',
   PlatformCampaignMessage: 'PlatformCampaignMessage',
   PlatformLead: 'PlatformLead',
   PlatformLeadActivity: 'PlatformLeadActivity',

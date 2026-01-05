@@ -1,11 +1,11 @@
 
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@/auth";
+import { getCurrentUser } from "@/lib/auth";
 import { getManagementClient } from "@healthai/services";
 
 export async function GET(req: NextRequest) {
     try {
-        const session = await auth();
+        const session = await getCurrentUser();
         if (!session?.user) {
             return new NextResponse("Unauthorized", { status: 401 });
         }

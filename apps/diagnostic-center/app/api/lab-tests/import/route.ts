@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/auth"
+import { getCurrentUser } from "@/lib/auth"
 import { getDiagnosticTenantContext } from "@healthai/database"
 
 export async function POST(req: NextRequest) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
         const lines = text.split('\n')
         const headers = lines[0].split(',').map(h => h.trim())
 
-        const { db } = await getDiagnosticTenantContext(session.user.tenantId)
+        const { db } = await getDiagnosticTenantContext(user.tenantId)
 
         const imported = []
         const errors = []
@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
                 })
 
                 // Add tenant ID
-                test.tenantId = session.user.tenantId
+                test.tenantId = user.tenantId
 
                 // Set defaults
                 if (test.isActive === undefined) test.isActive = true

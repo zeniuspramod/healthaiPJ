@@ -3,13 +3,13 @@
  * Revoke a specific session or all sessions
  */
 
-import { auth } from '@/lib/auth'
+import { getCurrentUser } from '@/lib/auth'
 import { getSessionService } from '@healthai/services'
 import { NextRequest, NextResponse } from 'next/server'
 
 export async function POST(request: NextRequest) {
     try {
-        const session = await auth()
+        const session = await getCurrentUser()
 
         if (!session?.user?.id) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })

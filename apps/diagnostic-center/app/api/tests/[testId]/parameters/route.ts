@@ -1,20 +1,20 @@
 import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/auth"
+import { getCurrentUser } from "@/lib/auth"
 import { TestParameterService } from "@healthai/services"
 
 export async function GET(
     req: NextRequest,
     { params }: { params: Promise<{ testId: string }> }
 ) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
     try {
         const { testId } = await params
         const parameters = await TestParameterService.getParametersByTest(
-            session.user.tenantId,
+            user.tenantId,
             testId
         )
 
@@ -32,8 +32,8 @@ export async function POST(
     req: NextRequest,
     { params }: { params: Promise<{ testId: string }> }
 ) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
@@ -42,7 +42,7 @@ export async function POST(
         const body = await req.json()
 
         const parameter = await TestParameterService.createParameter(
-            session.user.tenantId,
+            user.tenantId,
             {
                 testId,
                 code: body.code,

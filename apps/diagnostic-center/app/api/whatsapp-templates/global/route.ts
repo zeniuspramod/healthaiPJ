@@ -8,8 +8,8 @@ import { auth } from '@/lib/auth'
  */
 export async function GET(request: NextRequest) {
     try {
-        const session = await auth()
-        if (!session?.user?.tenantId) {
+        const user = await getCurrentUser()
+        if (!user?.tenantId) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
         }
 

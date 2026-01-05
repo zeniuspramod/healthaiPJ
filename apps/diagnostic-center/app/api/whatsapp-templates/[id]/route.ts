@@ -11,14 +11,14 @@ export async function GET(
     { params }: { params: Promise<{ id: string }> }
 ) {
     try {
-        const session = await auth()
-        if (!session?.user?.tenantId) {
+        const user = await getCurrentUser()
+        if (!user?.tenantId) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
         }
 
         const { id } = await params
         const template = await WhatsAppTemplateService.getTemplate(
-            session.user.tenantId,
+            user.tenantId,
             id
         )
 
@@ -45,8 +45,8 @@ export async function PUT(
     { params }: { params: Promise<{ id: string }> }
 ) {
     try {
-        const session = await auth()
-        if (!session?.user?.tenantId) {
+        const user = await getCurrentUser()
+        if (!user?.tenantId) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
         }
 
@@ -54,7 +54,7 @@ export async function PUT(
         const body = await request.json()
 
         const template = await WhatsAppTemplateService.updateTemplate(
-            session.user.tenantId,
+            user.tenantId,
             id,
             body
         )
@@ -78,13 +78,13 @@ export async function DELETE(
     { params }: { params: Promise<{ id: string }> }
 ) {
     try {
-        const session = await auth()
-        if (!session?.user?.tenantId) {
+        const user = await getCurrentUser()
+        if (!user?.tenantId) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
         }
 
         const { id } = await params
-        await WhatsAppTemplateService.deleteTemplate(session.user.tenantId, id)
+        await WhatsAppTemplateService.deleteTemplate(user.tenantId, id)
 
         return NextResponse.json({ success: true })
     } catch (error) {

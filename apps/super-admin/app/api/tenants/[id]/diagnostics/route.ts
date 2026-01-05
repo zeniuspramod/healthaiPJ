@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { AuditService } from '@healthai/services'
 import { prisma } from '@/lib/db'
+import { getCurrentUser } from '@/lib/auth'
 
 /**
  * Enhanced tenant diagnostics endpoint for pre-deletion analysis
@@ -184,20 +185,32 @@ export async function POST(
     }
 
     // Log diagnostic operation
-    await AuditService.logSuperAdminAction(
-      'system', // System-initiated diagnostic
-      'tenant_diagnostics',
-      'tenant',
-      tenantId,
-      {
-        afterState: {
-          state: diagnosticResult.state,
-          issuesCount: diagnosticResult.issues.length,
-          includePostgreSQLCheck
-        },
-        severity: diagnosticResult.state === 'failed' || diagnosticResult.state === 'stuck' ? 'warning' : 'info'
+    // Log diagnostic operation
+    const session = await getCurrentUser()
+    const adminId = session?.user?.id
+
+    if (adminId) {
+      try {
+        await AuditService.logSuperAdminAction(
+          adminId,
+          'tenant_diagnostics',
+          'tenant',
+          tenantId,
+          {
+            afterState: {
+              state: diagnosticResult.state,
+              issuesCount: diagnosticResult.issues.length,
+              includePostgreSQLCheck
+            },
+            severity: diagnosticResult.state === 'failed' || diagnosticResult.state === 'stuck' ? 'warning' : 'info'
+          }
+        )
+      } catch (auditError) {
+        console.warn('Failed to log diagnostic audit:', auditError)
       }
-    )
+    } else {
+      console.warn('Skipping diagnostic audit log: No authenticated user found')
+    }
 
     console.log(`✅ Diagnostics completed for tenant ${tenantId}: state=${diagnosticResult.state}, issues=${diagnosticResult.issues.length}`)
 

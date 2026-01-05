@@ -1,16 +1,16 @@
 
 import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/auth"
+import { getCurrentUser } from "@/lib/auth"
 import { ScheduleService } from "@healthai/services"
 
 export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
     try {
-        const slots = await ScheduleService.getSlots(session.user.tenantId, {})
+        const slots = await ScheduleService.getSlots(user.tenantId, {})
         const slot = slots.find(s => s.id === params.id)
 
         if (!slot) {
@@ -25,8 +25,8 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
 }
 
 export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
@@ -34,7 +34,7 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
         const body = await req.json()
         const { serviceType, doctorId, roomId, date, startTime, endTime, duration, maxBookings } = body
 
-        const slot = await ScheduleService.updateSlot(session.user.tenantId, params.id, {
+        const slot = await ScheduleService.updateSlot(user.tenantId, params.id, {
             serviceType,
             doctorId,
             roomId,
@@ -47,7 +47,7 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
 
         // Emit Socket.IO event
         const { SocketEvents } = await import('@/lib/socket/socket-events')
-        SocketEvents.emitSlotUpdated(session.user.tenantId, slot)
+        SocketEvents.emitSlotUpdated(user.tenantId, slot)
 
         return NextResponse.json(slot)
     } catch (error: any) {
@@ -57,17 +57,17 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
 }
 
 export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
     try {
-        await ScheduleService.deleteSlot(session.user.tenantId, params.id)
+        await ScheduleService.deleteSlot(user.tenantId, params.id)
 
         // Emit Socket.IO event
         const { SocketEvents } = await import('@/lib/socket/socket-events')
-        SocketEvents.emitSlotDeleted(session.user.tenantId, params.id)
+        SocketEvents.emitSlotDeleted(user.tenantId, params.id)
 
         return NextResponse.json({ success: true })
     } catch (error: any) {

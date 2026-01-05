@@ -226,8 +226,7 @@ async function main() {
 
     const hashedPassword = await bcrypt.hash('Admin@123', 10)
 
-    // Main Super Admin
-    await prisma.superAdmin.upsert({
+    const sap = await prisma.superAdmin.upsert({
         where: { email: 'superadmin@healthai.com' },
         update: {
             password: hashedPassword,
@@ -241,6 +240,24 @@ async function main() {
             lastName: 'Admin',
             role: 'super_admin',
             isActive: true
+        }
+    })
+
+    // Create AuthIdentity for Super Admin
+    await prisma.authIdentity.upsert({
+        where: { email: 'superadmin@healthai.com' },
+        update: {
+            passwordHash: hashedPassword,
+            isActive: true
+        },
+        create: {
+            email: 'superadmin@healthai.com',
+            passwordHash: hashedPassword,
+            isActive: true,
+            isEmailVerified: true,
+            userId: sap.id,
+            portal: 'super_admin',
+            role: 'super_admin'
         }
     })
     console.log('   ✓ Super Admin (superadmin@healthai.com / Admin@123)')

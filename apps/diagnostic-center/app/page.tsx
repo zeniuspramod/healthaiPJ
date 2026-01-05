@@ -1,12 +1,21 @@
-import { auth } from "@/auth"
 import { redirect } from "next/navigation"
 import { Button } from "@healthai/ui"
 import { Microscope, ArrowRight, Activity, FlaskConical, TestTube, FileText, CheckCircle2, Shield, Zap, Users } from "lucide-react"
 import Link from "next/link"
 import { headers } from "next/headers"
 
+import { getCurrentUser } from "@/lib/auth"
+
 export default async function Home() {
-    const session = await auth()
+    let session = null
+
+    try {
+        session = await getCurrentUser()
+    } catch (error) {
+        // Session expired or invalid - redirect to login
+        console.error('[Home] Auth error:', error)
+        redirect('/login')
+    }
 
     // Check session but DO NOT redirect.
     // We want to show the landing page even if logged in, with a "Go to Dashboard" button.

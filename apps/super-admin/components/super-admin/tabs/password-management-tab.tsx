@@ -1,7 +1,7 @@
 
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import {
   Button,
   Card,
@@ -14,6 +14,13 @@ import {
   Progress,
   useToast,
   Badge,
+  Switch,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
 } from "@healthai/ui"
 import {
   Shield,
@@ -23,8 +30,10 @@ import {
   XCircle,
   AlertTriangle,
   Key,
-  Lock
+  Lock,
+  Smartphone
 } from 'lucide-react'
+import Image from 'next/image'
 
 interface PasswordStrength {
   score: number
@@ -57,7 +66,35 @@ export function PasswordManagementTab() {
       special: false
     }
   })
+
+  // MFA State
+  const [mfaEnabled, setMfaEnabled] = useState(false)
+  const [isMfaLoading, setIsMfaLoading] = useState(true)
+  const [showMfaSetup, setShowMfaSetup] = useState(false)
+  const [mfaSecret, setMfaSecret] = useState('')
+  const [mfaQrCode, setMfaQrCode] = useState('')
+  const [mfaToken, setMfaToken] = useState('')
+  const [isVerifyingMfa, setIsVerifyingMfa] = useState(false)
+
   const { toast } = useToast()
+
+  useEffect(() => {
+    fetchMfaStatus()
+  }, [])
+
+  const fetchMfaStatus = async () => {
+    try {
+      const response = await fetch('/api/settings/mfa/status')
+      if (response.ok) {
+        const data = await response.json()
+        setMfaEnabled(data.enabled)
+      }
+    } catch (error) {
+      console.error('Failed to fetch MFA status', error)
+    } finally {
+      setIsMfaLoading(false)
+    }
+  }
 
   const validatePasswordStrength = (password: string): PasswordStrength => {
     const requirements = {
@@ -87,13 +124,6 @@ export function PasswordManagementTab() {
   const handleNewPasswordChange = (value: string) => {
     setNewPassword(value)
     setPasswordStrength(validatePasswordStrength(value))
-  }
-
-  const getStrengthColor = (score: number) => {
-    if (score < 40) return 'bg-red-500'
-    if (score < 70) return 'bg-yellow-500'
-    if (score < 90) return 'bg-blue-500'
-    return 'bg-green-500'
   }
 
   const getStrengthLabel = (score: number) => {
@@ -211,6 +241,95 @@ export function PasswordManagementTab() {
     }
   }
 
+  const handleMfaToggle = async (checked: boolean) => {
+    if (checked) {
+      // Start Setup
+      try {
+        const response = await fetch('/api/settings/mfa/setup', { method: 'POST' })
+        if (response.ok) {
+          const data = await response.json()
+          setMfaSecret(data.secret)
+          setMfaQrCode(data.qrCode)
+          setShowMfaSetup(true)
+        } else {
+          toast({
+            title: 'Error',
+            description: 'Failed to start MFA setup',
+            variant: 'destructive'
+          })
+        }
+      } catch (error) {
+        toast({
+          title: 'Error',
+          description: 'Failed to connect to server',
+          variant: 'destructive'
+        })
+      }
+    } else {
+      // Disable MFA
+      try {
+        const response = await fetch('/api/settings/mfa/disable', { method: 'POST' })
+        if (response.ok) {
+          setMfaEnabled(false)
+          toast({
+            title: 'MFA Disabled',
+            description: 'Two-factor authentication has been disabled.'
+          })
+        } else {
+          toast({
+            title: 'Error',
+            description: 'Failed to disable MFA',
+            variant: 'destructive'
+          })
+        }
+      } catch (error) {
+        toast({
+          title: 'Error',
+          description: 'Failed to connect to server',
+          variant: 'destructive'
+        })
+      }
+    }
+  }
+
+  const verifyAndEnableMfa = async () => {
+    if (!mfaToken || mfaToken.length !== 6) return
+
+    setIsVerifyingMfa(true)
+    try {
+      const response = await fetch('/api/settings/mfa/enable', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: mfaToken, secret: mfaSecret })
+      })
+
+      if (response.ok) {
+        setMfaEnabled(true)
+        setShowMfaSetup(false)
+        setMfaToken('')
+        toast({
+          title: 'MFA Enabled',
+          description: 'Two-factor authentication is now active.'
+        })
+      } else {
+        const error = await response.text()
+        toast({
+          title: 'Verification Failed',
+          description: error || 'Invalid code. Please try again.',
+          variant: 'destructive'
+        })
+      }
+    } catch (error) {
+      toast({
+        title: 'Error',
+        description: 'An error occurred during verification',
+        variant: 'destructive'
+      })
+    } finally {
+      setIsVerifyingMfa(false)
+    }
+  }
+
   return (
     <div className="space-y-6">
       <Card>
@@ -220,7 +339,7 @@ export function PasswordManagementTab() {
             Change Password
           </CardTitle>
           <CardDescription>
-            Update your super administrator password to maintain account security
+            Update your super administrator password changes
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -408,19 +527,6 @@ export function PasswordManagementTab() {
             )}
           </div>
 
-          {/* Security Notice */}
-          <div className="flex items-start gap-3 p-4 bg-blue-50 border border-blue-200 rounded-lg">
-            <Shield className="h-5 w-5 text-blue-600 mt-0.5" />
-            <div className="space-y-1">
-              <p className="text-sm font-medium text-blue-900">Security Best Practices</p>
-              <ul className="text-sm text-blue-800 space-y-1">
-                <li>• Use a unique password that you don't use elsewhere</li>
-                <li>• Consider using a password manager to generate and store secure passwords</li>
-                <li>• Change your password regularly and immediately if you suspect it's compromised</li>
-              </ul>
-            </div>
-          </div>
-
           {/* Action Buttons */}
           <div className="flex justify-end gap-3">
             <Button
@@ -465,6 +571,55 @@ export function PasswordManagementTab() {
         </CardContent>
       </Card>
 
+      {/* MFA Card */}
+      <Card>
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <div>
+              <CardTitle className="flex items-center gap-2">
+                <Smartphone className="h-5 w-5" />
+                Two-Factor Authentication (MFA)
+              </CardTitle>
+              <CardDescription>
+                Add an extra layer of security to your account
+              </CardDescription>
+            </div>
+
+            <div className="flex items-center gap-2">
+              {isMfaLoading ? (
+                <div className="h-4 w-4 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+              ) : (
+                <>
+                  <Label htmlFor="mfa-toggle" className="text-sm font-medium">
+                    {mfaEnabled ? 'Enabled' : 'Disabled'}
+                  </Label>
+                  <Switch
+                    id="mfa-toggle"
+                    checked={mfaEnabled}
+                    onCheckedChange={handleMfaToggle}
+                  />
+                </>
+              )}
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="flex items-start gap-3 p-4 bg-muted/50 rounded-lg">
+            <div className={`mt-0.5 p-1 rounded-full ${mfaEnabled ? 'bg-green-100 text-green-600' : 'bg-gray-100 text-gray-500'}`}>
+              <Shield className="h-4 w-4" />
+            </div>
+            <div className="space-y-1">
+              <p className="text-sm font-medium">
+                {mfaEnabled ? 'Your account is secured with MFA' : 'MFA is currently disabled'}
+              </p>
+              <p className="text-sm text-muted-foreground">
+                Two-factor authentication adds an additional layer of security to your account by requiring more than just a password to log in.
+              </p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
       {/* Password Policy Card */}
       <Card>
         <CardHeader>
@@ -501,6 +656,62 @@ export function PasswordManagementTab() {
           </div>
         </CardContent>
       </Card>
+
+
+      {/* MFA Setup Dialog */}
+      <Dialog open={showMfaSetup} onOpenChange={(open) => !open && setShowMfaSetup(false)}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Setup Two-Factor Authentication</DialogTitle>
+            <DialogDescription>
+              Scan the QR code below with your Element Authenticator app (like Google Authenticator or Microsoft Authenticator).
+            </DialogDescription>
+          </DialogHeader>
+          <div className="flex flex-col items-center justify-center space-y-4 py-4">
+            {mfaQrCode && (
+              <div className="bg-white p-4 rounded-lg shadow-sm border">
+                <Image src={mfaQrCode} alt="MFA QR Code" width={192} height={192} className="w-48 h-48" />
+              </div>
+            )}
+
+            <div className="text-center space-y-2">
+              <p className="text-sm text-muted-foreground">
+                Or enter this code manually:
+              </p>
+              <code className="bg-muted px-2 py-1 rounded text-sm font-mono select-all">
+                {mfaSecret}
+              </code>
+            </div>
+
+            <div className="w-full space-y-2 pt-4">
+              <Label htmlFor="verification-code">Verification Code</Label>
+              <Input
+                id="verification-code"
+                placeholder="000000"
+                value={mfaToken}
+                onChange={(e) => setMfaToken(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                className="text-center text-lg tracking-widest"
+                maxLength={6}
+              />
+              <p className="text-xs text-muted-foreground text-center">
+                Enter the 6-digit code from your app to verify and enable MFA.
+              </p>
+            </div>
+          </div>
+          <DialogFooter className="flex-col sm:justify-between sm:flex-row gap-2">
+            <Button variant="ghost" onClick={() => setShowMfaSetup(false)}>
+              Cancel
+            </Button>
+            <Button
+              onClick={verifyAndEnableMfa}
+              disabled={mfaToken.length !== 6 || isVerifyingMfa}
+              className="bg-[#FF6B35] hover:bg-[#FF6B35]/90"
+            >
+              {isVerifyingMfa ? 'Verifying...' : 'Verify & Enable'}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }

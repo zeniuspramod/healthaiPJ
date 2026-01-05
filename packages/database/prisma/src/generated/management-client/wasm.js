@@ -248,6 +248,36 @@ exports.Prisma.SecurityEventScalarFieldEnum = {
   timestamp: 'timestamp'
 };
 
+exports.Prisma.UserTenantMappingScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  tenantId: 'tenantId',
+  userId: 'userId',
+  role: 'role',
+  portal: 'portal',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.CrossPortalSessionScalarFieldEnum = {
+  id: 'id',
+  sessionToken: 'sessionToken',
+  userId: 'userId',
+  email: 'email',
+  role: 'role',
+  tenantId: 'tenantId',
+  tenantType: 'tenantType',
+  deploymentModel: 'deploymentModel',
+  databaseUrl: 'databaseUrl',
+  targetPortal: 'targetPortal',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  deviceFingerprint: 'deviceFingerprint',
+  expiresAt: 'expiresAt',
+  lastActivityAt: 'lastActivityAt',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.TenantScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -820,6 +850,8 @@ exports.Prisma.ModelName = {
   SuperAdminSession: 'SuperAdminSession',
   SuperAdminSessionActivity: 'SuperAdminSessionActivity',
   SecurityEvent: 'SecurityEvent',
+  UserTenantMapping: 'UserTenantMapping',
+  CrossPortalSession: 'CrossPortalSession',
   Tenant: 'Tenant',
   SubscriptionPlan: 'SubscriptionPlan',
   SubscriptionPlanPricing: 'SubscriptionPlanPricing',

@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/auth"
+import { getCurrentUser } from "@/lib/auth"
 import { getDiagnosticTenantContext } from "@healthai/database"
 
 export async function PATCH(
     req: NextRequest,
     { params }: { params: Promise<{ id: string }> }
 ) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
@@ -16,7 +16,7 @@ export async function PATCH(
         const body = await req.json()
         const { status, findings, impression, imageUrls, reportedAt } = body
 
-        const { db } = await getDiagnosticTenantContext(session.user.tenantId)
+        const { db } = await getDiagnosticTenantContext(user.tenantId)
 
         // Build update data
         const updateData: any = {}
@@ -58,7 +58,7 @@ export async function PATCH(
         const updatedOrder = await db.imagingOrder.update({
             where: {
                 id,
-                tenantId: session.user.tenantId
+                tenantId: user.tenantId
             },
             data: updateData,
             include: {
@@ -70,7 +70,7 @@ export async function PATCH(
         // Emit Socket.IO event for real-time updates
         try {
             const { SocketEvents } = await import('@/lib/socket/socket-events')
-            SocketEvents.emitQueueItemAdded(session.user.tenantId, {
+            SocketEvents.emitQueueItemAdded(user.tenantId, {
                 queueToken: updatedOrder.queueToken,
                 patientId: updatedOrder.patientId,
                 orderId: updatedOrder.id,

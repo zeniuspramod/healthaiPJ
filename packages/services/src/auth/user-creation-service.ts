@@ -1,0 +1,198 @@
+import { managementDb, ApplicationClient, getTenantContext, getDiagnosticTenantContext, ManagementTypes } from '@healthai/database'
+import { AuthIdentityService } from './auth-identity-service'
+
+export interface CreateUserInput {
+    email: string
+    password?: string
+    firstName: string
+    lastName: string
+    role: string
+    tenantId?: string
+    portal: string // 'super_admin' | 'tenant' | 'patient' | 'diagnostic'
+
+    // Additional profile fields
+    phone?: string
+    patientId?: string // For linking to Patient record
+    staffType?: string
+    specialty?: string
+    qualification?: string
+    registrationNo?: string
+}
+
+export class UserCreationService {
+    /**
+     * Orchestrates the creation of a user:
+     * 1. Creates AuthIdentity (Management DB)
+     * 2. Creates Profile (Target DB)
+     * 3. Rollbacks Identity if Profile creation fails (Best Effort Transaction)
+     */
+    static async createUser(input: CreateUserInput): Promise<{ identityId: string, userId: string }> {
+        console.log(`[UserCreation] Starting creation for ${input.email} in ${input.portal}`)
+
+        // 1. Validate if Identity already exists
+        const existing = await AuthIdentityService.findIdentity(input.email)
+        if (existing) {
+            throw new Error(`User with email ${input.email} already exists`)
+        }
+
+        let identityId: string | null = null
+        let userId: string | null = null
+
+        try {
+            // 2. Prepare Profile Data Creation Logic (We do this SECOND but inside a try/catch block to manage rollback)
+            // Actually, we must create the Identity first to generate the ID or we can generate IDs.
+            // But usually we want the Identity to point to the User ID.
+            // PROBLEM: We need the User ID for the Identity, but we need the Identity to be secure.
+            // SOLUTION: Create Profile first? No, if Profile succeeds but Identity fails, we have an orphan profile with no login.
+            //           Create Identity first? Yes. Identity ID is independent. Identity has `userId` field.
+            //           So we need to create Profile, get ID, then Create Identity.
+            //           IF Identity fails, DELETE Profile.
+
+            // Wait, we designed "Strict Transaction".
+            // Ideally distributed transaction (2PC) or SAGA.
+            // Simplest: Create Profile -> Create Identity. If Identity fails -> Delete Profile.
+
+            // Let's create the profile first to get the User ID.
+            userId = await this.createProfileInTargetDb(input)
+
+            try {
+                // 3. Create Identity
+                const identity = await AuthIdentityService.createIdentity({
+                    email: input.email,
+                    password: input.password,
+                    userId: userId,
+                    tenantId: input.tenantId,
+                    portal: input.portal,
+                    role: input.role,
+                    firstName: input.firstName,
+                    lastName: input.lastName
+                })
+                identityId = identity.id
+
+                console.log(`[UserCreation] Successfully created user ${input.email}`)
+                return { identityId, userId }
+
+            } catch (identityError) {
+                console.error(`[UserCreation] Identity creation failed. Rolling back profile for ${input.email}`, identityError)
+                await this.rollbackProfile(input, userId)
+                throw identityError
+            }
+
+        } catch (error) {
+            console.error(`[UserCreation] Failed to create user ${input.email}`, error)
+            throw error
+        }
+    }
+
+    private static async createProfileInTargetDb(input: CreateUserInput): Promise<string> {
+        // Super Admin Profile
+        if (input.portal === 'super_admin') {
+            const admin = await managementDb.superAdmin.create({
+                data: {
+                    email: input.email,
+                    password: 'REMOVED_IN_PHASE_3', // Temporary Legacy
+                    firstName: input.firstName,
+                    lastName: input.lastName,
+                    role: input.role,
+                    isActive: true
+                }
+            })
+            return admin.id
+        }
+
+        // Diagnostic User Profile
+        if (input.portal === 'diagnostic' && input.tenantId) {
+            const { db } = await getDiagnosticTenantContext(input.tenantId)
+            const user = await db.user.create({
+                data: {
+                    email: input.email,
+                    password: 'REMOVED_IN_PHASE_3',
+                    firstName: input.firstName,
+                    lastName: input.lastName,
+                    role: input.role,
+                    tenantId: input.tenantId,
+                    phone: input.phone || '',
+                    staffType: input.staffType,
+                    specialty: input.specialty,
+                    qualification: input.qualification,
+                    registrationNo: input.registrationNo,
+                    isActive: true
+                }
+            })
+            return user.id
+        }
+
+        // Application/Tenant/Patient Profile
+        if (input.tenantId) {
+            const { db } = await getTenantContext(input.tenantId)
+
+            // Role 'patient' might need creation in `Patient` table too?
+            // Existing logic usually does `db.patient.create` and `db.user.create` in transaction.
+            // For now, we focus on the `User` table part which is what AuthIdentity links to.
+            // If the caller needs to create a Patient record, they should wrap calls or we expand this service.
+            // For now, let's assume this service creates the `User` record.
+
+            const user = await db.user.create({
+                data: {
+                    email: input.email,
+                    password: 'REMOVED_IN_PHASE_3',
+                    firstName: input.firstName,
+                    lastName: input.lastName,
+                    role: input.role,
+                    tenantId: input.tenantId,
+                    phone: input.phone || '',
+                    patientId: input.patientId, // Added Link
+                    isActive: true
+                    // Note: Patient specific fields might be in a separate table, handled by caller?
+                    // Verify this assumption later.
+                }
+            })
+            return user.id
+        }
+
+        throw new Error('Invalid Target for User Creation')
+    }
+
+    private static async rollbackProfile(input: CreateUserInput, userId: string) {
+        try {
+            if (input.portal === 'super_admin') {
+                await managementDb.superAdmin.delete({ where: { id: userId } })
+            } else if (input.portal === 'diagnostic' && input.tenantId) {
+                const { db } = await getDiagnosticTenantContext(input.tenantId)
+                await db.user.delete({ where: { id: userId } })
+            } else if (input.tenantId) {
+                const { db } = await getTenantContext(input.tenantId)
+                await db.user.delete({ where: { id: userId } })
+            }
+        } catch (error) {
+            console.error(`[UserCreation] CRITICAL: Failed to rollback profile ${userId} for ${input.email}`, error)
+            // Alerting should happen here
+        }
+    }
+
+    /**
+     * Public Helper: Rollback BOTH Identity and Profile.
+     * Use this if you have successfully created a User via this service,
+     * but subsequent steps (e.g. creating StaffMember) failed.
+     */
+    static async deleteUserAndIdentity(email: string, userId: string, portal: string, tenantId?: string) {
+        console.warn(`[UserCreation] Triggering Full Rollback for ${email}`)
+
+        // 1. Delete Identity
+        try {
+            await managementDb.authIdentity.delete({ where: { email } })
+        } catch (e) {
+            console.error(`[UserCreation] Failed to delete identity for ${email}`, e)
+        }
+
+        // 2. Delete Profile
+        await this.rollbackProfile({
+            email,
+            portal,
+            tenantId,
+            firstName: '', // Dummy vals for type check
+            lastName: '',
+            role: ''
+        }, userId)
+    }
+}

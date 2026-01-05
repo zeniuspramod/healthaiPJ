@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { auth } from '@/auth'
+import { getCurrentUser } from '@/lib/auth'
 import { PlatformIntegrationService } from '@healthai/services'
 
 /**
@@ -11,7 +11,7 @@ export async function POST(
     { params }: { params: Promise<{ id: string }> }
 ) {
     try {
-        const session = await auth()
+        const session = await getCurrentUser()
 
         if (!session?.user) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })

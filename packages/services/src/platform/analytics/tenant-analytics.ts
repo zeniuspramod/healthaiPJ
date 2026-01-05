@@ -128,7 +128,7 @@ export class TenantAnalyticsService extends BaseAnalyticsService {
                 // Calculate health scores and format data
                 const tenantsWithHealth: TenantOverviewItem[] = tenants.map((tenant) => {
                     const subscription = tenant.subscriptions?.[0] || null
-                    const metrics = tenant.metrics?.[0] || null
+                    const metrics = tenant.metrics || null
 
                     return {
                         id: tenant.id,
@@ -136,7 +136,7 @@ export class TenantAnalyticsService extends BaseAnalyticsService {
                         type: tenant.type,
                         status: tenant.status,
                         deploymentModel: tenant.deploymentModel,
-                        country: tenant.country,
+                        country: tenant.country || 'Unknown',
                         createdAt: tenant.createdAt.toISOString(),
                         subscription: subscription
                             ? {
@@ -152,7 +152,7 @@ export class TenantAnalyticsService extends BaseAnalyticsService {
                             activeUsers: metrics?.activeUsers || 0,
                             totalUsers: metrics?.totalUsers || 0,
                             storageUsedMB: metrics?.storageUsedMB || 0,
-                            lastActivityAt: metrics?.lastActivityAt?.toISOString() || null,
+                            lastActivityAt: metrics?.lastActivityAt ? metrics.lastActivityAt.toISOString() : null,
                         },
                         healthScore: this.calculateTenantHealthScore(tenant, metrics),
                     }

@@ -471,15 +471,15 @@ async function deleteTenant(
 
     // Step 7: Clean up tenant administrators/users
     try {
-      console.log(`👥 Tenant administrators will be cleaned up with database deletion...`)
-
-      // Note: Tenant administrators are stored in the tenant-specific database
-      // They will be automatically cleaned up when the database is deleted
-      // This is handled in the database cleanup step above
+      console.log(`👥 Removing associated Auth Identities...`)
+      const deletedIdentities = await prisma.authIdentity.deleteMany({
+        where: { tenantId: tenantId }
+      })
 
       cleanupOperations.userCleanup.success = true
-      cleanupOperations.userCleanup.count = 0 // Not tracked separately
-      console.log(`✓ User cleanup handled via database deletion`)
+      cleanupOperations.userCleanup.count = deletedIdentities.count
+      console.log(`✓ Removed ${deletedIdentities.count} Auth Identity record(s)`)
+
     } catch (userError) {
       const errorMessage = userError instanceof Error ? userError.message : 'Unknown user cleanup error'
       cleanupOperations.userCleanup.error = errorMessage

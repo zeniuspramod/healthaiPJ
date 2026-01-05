@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/auth"
+import { getCurrentUser } from "@/lib/auth"
 import { ReferringProviderService } from "@healthai/services"
 
 export async function GET(
     req: NextRequest,
     { params }: { params: Promise<{ id: string }> }
 ) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
@@ -15,7 +15,7 @@ export async function GET(
         const { id } = await params
 
         const { provider, stats } = await ReferringProviderService.getProviderStats(
-            session.user.tenantId,
+            user.tenantId,
             id
         )
 
@@ -33,8 +33,8 @@ export async function PATCH(
     req: NextRequest,
     { params }: { params: Promise<{ id: string }> }
 ) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
@@ -43,7 +43,7 @@ export async function PATCH(
         const body = await req.json()
 
         await ReferringProviderService.updateProvider(
-            session.user.tenantId,
+            user.tenantId,
             id,
             body
         )
@@ -62,8 +62,8 @@ export async function DELETE(
     req: NextRequest,
     { params }: { params: Promise<{ id: string }> }
 ) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
@@ -71,7 +71,7 @@ export async function DELETE(
         const { id } = await params
 
         await ReferringProviderService.deactivateProvider(
-            session.user.tenantId,
+            user.tenantId,
             id
         )
 

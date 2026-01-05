@@ -1,15 +1,20 @@
 ﻿'use client'
 
 import { Invoice } from '@/lib/types'
-import { PatientBillingService } from '@/lib/services/patient-billing-service'
+import {
+  formatCurrency,
+  isInvoiceOverdue,
+  getDaysUntilDue,
+  getInvoiceStatusDisplay
+} from '@/lib/services/patient-billing-utils'
 import { formatDate } from '@/lib/utils/date-utils'
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { Badge } from "@healthai/ui"
 import { Button } from "@healthai/ui"
-import { 
-  Calendar, 
-  DollarSign, 
-  FileText, 
+import {
+  Calendar,
+  DollarSign,
+  FileText,
   AlertTriangle,
   CheckCircle,
   Clock,
@@ -32,16 +37,16 @@ interface InvoiceCardProps {
 // INVOICE CARD COMPONENT
 // ============================================
 
-export function InvoiceCard({ 
-  invoice, 
-  onViewDetails, 
+export function InvoiceCard({
+  invoice,
+  onViewDetails,
   onPayNow,
   showPayButton = true,
-  compact = false 
+  compact = false
 }: InvoiceCardProps) {
-  const isOverdue = PatientBillingService.isInvoiceOverdue(invoice)
-  const daysUntilDue = PatientBillingService.getDaysUntilDue(invoice.dueDate)
-  
+  const isOverdue = isInvoiceOverdue(invoice)
+  const daysUntilDue = getDaysUntilDue(invoice.dueDate)
+
   const getStatusIcon = () => {
     switch (invoice.status) {
       case 'paid':
@@ -78,23 +83,23 @@ export function InvoiceCard({
     if (invoice.status === 'paid') {
       return 'Paid'
     }
-    
+
     if (isOverdue) {
       return `Overdue by ${Math.abs(daysUntilDue)} day${Math.abs(daysUntilDue) !== 1 ? 's' : ''}`
     }
-    
+
     if (daysUntilDue === 0) {
       return 'Due today'
     }
-    
+
     if (daysUntilDue === 1) {
       return 'Due tomorrow'
     }
-    
+
     if (daysUntilDue > 0) {
       return `Due in ${daysUntilDue} day${daysUntilDue !== 1 ? 's' : ''}`
     }
-    
+
     return formatDate(invoice.dueDate)
   }
 
@@ -102,15 +107,15 @@ export function InvoiceCard({
     if (invoice.status === 'paid') {
       return 'text-green-600'
     }
-    
+
     if (isOverdue) {
       return 'text-red-600'
     }
-    
+
     if (daysUntilDue <= 3) {
       return 'text-yellow-600'
     }
-    
+
     return 'text-gray-600'
   }
 
@@ -128,13 +133,13 @@ export function InvoiceCard({
                 </p>
               </div>
             </div>
-            
+
             <div className="text-right">
               <p className="font-semibold text-sm">
-                {PatientBillingService.formatCurrency(invoice.amountDue)}
+                {formatCurrency(invoice.amountDue)}
               </p>
               <Badge variant="outline" className={`text-xs ${getStatusColor()}`}>
-                {PatientBillingService.getInvoiceStatusDisplay(invoice.status)}
+                {getInvoiceStatusDisplay(invoice.status)}
               </Badge>
             </div>
           </div>
@@ -152,11 +157,11 @@ export function InvoiceCard({
             <span>Invoice #{invoice.invoiceNumber}</span>
           </CardTitle>
           <Badge variant="outline" className={getStatusColor()}>
-            {PatientBillingService.getInvoiceStatusDisplay(invoice.status)}
+            {getInvoiceStatusDisplay(invoice.status)}
           </Badge>
         </div>
       </CardHeader>
-      
+
       <CardContent className="space-y-4">
         {/* Invoice Details */}
         <div className="grid grid-cols-2 gap-4 text-sm">
@@ -167,7 +172,7 @@ export function InvoiceCard({
               <p className="font-medium">{formatDate(invoice.invoiceDate)}</p>
             </div>
           </div>
-          
+
           <div className="flex items-center space-x-2">
             <Calendar className="h-4 w-4 text-gray-500" />
             <div>
@@ -185,26 +190,25 @@ export function InvoiceCard({
             <div>
               <p className="text-gray-500">Total Amount</p>
               <p className="font-semibold text-lg">
-                {PatientBillingService.formatCurrency(invoice.total)}
+                {formatCurrency(invoice.total)}
               </p>
             </div>
-            
+
             <div>
               <p className="text-gray-500">Amount Due</p>
-              <p className={`font-semibold text-lg ${
-                invoice.amountDue > 0 ? 'text-red-600' : 'text-green-600'
-              }`}>
-                {PatientBillingService.formatCurrency(invoice.amountDue)}
+              <p className={`font-semibold text-lg ${invoice.amountDue > 0 ? 'text-red-600' : 'text-green-600'
+                }`}>
+                {formatCurrency(invoice.amountDue)}
               </p>
             </div>
           </div>
-          
+
           {invoice.amountPaid > 0 && (
             <div className="mt-2 pt-2 border-t border-gray-200">
               <div className="flex justify-between text-sm">
                 <span className="text-gray-500">Amount Paid</span>
                 <span className="font-medium text-green-600">
-                  {PatientBillingService.formatCurrency(invoice.amountPaid)}
+                  {formatCurrency(invoice.amountPaid)}
                 </span>
               </div>
             </div>
@@ -223,7 +227,7 @@ export function InvoiceCard({
                     {item.quantity > 1 && ` (Ã—${item.quantity})`}
                   </span>
                   <span className="font-medium ml-2">
-                    {PatientBillingService.formatCurrency(item.total)}
+                    {formatCurrency(item.total)}
                   </span>
                 </div>
               ))}
@@ -249,7 +253,7 @@ export function InvoiceCard({
               View Details
             </Button>
           )}
-          
+
           {showPayButton && invoice.amountDue > 0 && invoice.status !== 'cancelled' && onPayNow && (
             <Button
               size="sm"
@@ -288,9 +292,9 @@ interface InvoiceListProps {
   emptyMessage?: string
 }
 
-export function InvoiceList({ 
-  invoices, 
-  onViewDetails, 
+export function InvoiceList({
+  invoices,
+  onViewDetails,
   onPayNow,
   showPayButton = true,
   compact = false,

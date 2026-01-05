@@ -157,8 +157,8 @@ export async function POST(request: NextRequest) {
             return errorResponse('Email already exists', 400, 'EMAIL_EXISTS')
         }
 
-        // Hash password
-        const hashedPassword = await bcrypt.hash(validatedData.password, 10)
+        // Hash password (UserCreationService does this, but we'll let it handle it)
+        // const hashedPassword = await bcrypt.hash(validatedData.password, 10)
 
         // Generate employee ID
         const lastStaff = await prisma.staffMember.findFirst({
@@ -171,28 +171,35 @@ export async function POST(request: NextRequest) {
             : 1
         const employeeId = `EMP${empNumber.toString().padStart(6, '0')}`
 
-        // Create user and staff member in a transaction
-        const result = await prisma.$transaction(async (tx) => {
-            // Create user
-            const user = await tx.user.create({
-                data: {
-                    tenantId: session.user.tenantId,
-                    email: validatedData.email,
-                    password: hashedPassword,
-                    firstName: validatedData.firstName,
-                    lastName: validatedData.lastName,
-                    role: validatedData.role,
-                    phone: validatedData.phone,
-                    avatar: validatedData.avatar,
-                    isActive: true,
-                }
-            })
+        // 1. Create User & Identity via Service (Strict Transaction Part 1)
+        const { UserCreationService } = await import('@healthai/services')
 
-            // Create staff member
-            const staffMember = await tx.staffMember.create({
+        let userId: string | null = null
+
+        try {
+            const result = await UserCreationService.createUser({
+                email: validatedData.email,
+                password: validatedData.password,
+                firstName: validatedData.firstName,
+                lastName: validatedData.lastName,
+                role: validatedData.role,
+                tenantId: session.user.tenantId,
+                portal: 'tenant', // This is a Tenant Portal user
+                phone: validatedData.phone,
+                // staffType etc are not passed here because they belong so StaffMember table, not User table
+            })
+            userId = result.userId
+        } catch (e: any) {
+            return errorResponse(e.message || 'Failed to create user account', 500)
+        }
+
+        // 2. Create Staff Member (Strict Transaction Part 2)
+        // If this fails, we MUST rollback the User & Identity created in Part 1.
+        try {
+            const staffMember = await prisma.staffMember.create({
                 data: {
                     tenantId: session.user.tenantId,
-                    userId: user.id,
+                    userId: userId, // Link to the user we just created
                     employeeId,
                     departmentId: validatedData.department,
                     position: validatedData.position,
@@ -212,7 +219,7 @@ export async function POST(request: NextRequest) {
                     bloodType: validatedData.bloodType,
                     skills: validatedData.skills,
                     languages: validatedData.languages,
-                    // Redundant fields required by schema
+                    // Redundant fields required by schema (synced)
                     firstName: validatedData.firstName,
                     lastName: validatedData.lastName,
                     email: validatedData.email,
@@ -222,15 +229,33 @@ export async function POST(request: NextRequest) {
                 }
             })
 
-            return { user, staffMember }
-        })
+            // Return success
+            return successResponse({
+                ...staffMember,
+                user: {
+                    id: userId,
+                    email: validatedData.email,
+                    firstName: validatedData.firstName,
+                    lastName: validatedData.lastName,
+                    role: validatedData.role
+                }
+            }, undefined)
 
-        // Return combined data (excluding password)
-        const { password, ...userWithoutPassword } = result.user
-        return successResponse({
-            ...result.staffMember,
-            user: userWithoutPassword,
-        }, undefined)
+        } catch (error) {
+            console.error('[StaffCreation] Failed to create staff member. Rolling back User.', error)
+
+            // ROLLBACK
+            if (userId) {
+                await UserCreationService.deleteUserAndIdentity(
+                    validatedData.email,
+                    userId,
+                    'tenant',
+                    session.user.tenantId
+                )
+            }
+
+            return handleApiError(error)
+        }
     } catch (error) {
         return handleApiError(error)
     }

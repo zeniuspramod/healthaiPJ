@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { auth } from '@/lib/auth'
+import { getCurrentUser } from '@/lib/auth'
 import { IntegrationTemplateService } from '@/lib/services/integration-template-service'
 import { prisma } from '@/lib/db'
 
@@ -12,7 +12,7 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const session = await auth()
+    const session = await getCurrentUser()
 
     if (!session || session.user.role !== 'super_admin') {
       return NextResponse.json(
@@ -83,7 +83,7 @@ export async function PATCH(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const session = await auth()
+    const session = await getCurrentUser()
 
     if (!session || session.user.role !== 'super_admin') {
       return NextResponse.json(
@@ -156,7 +156,7 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const session = await auth()
+    const session = await getCurrentUser()
 
     if (!session || session.user.role !== 'super_admin') {
       return NextResponse.json(

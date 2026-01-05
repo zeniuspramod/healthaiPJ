@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { CSVImportService } from '@healthai/services/src/shared/csv-import-service'
+import { CSVImportService } from '@healthai/services'
 
 export async function GET() {
     try {

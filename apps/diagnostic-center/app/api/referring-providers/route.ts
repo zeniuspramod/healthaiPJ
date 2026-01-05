@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/auth"
+import { getCurrentUser } from "@/lib/auth"
 import { ReferringProviderService } from "@healthai/services"
 
 export async function GET(req: NextRequest) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
@@ -15,7 +15,7 @@ export async function GET(req: NextRequest) {
         // If query exists and is >= 3 chars, search
         if (query && query.length >= 3) {
             const providers = await ReferringProviderService.searchProviders(
-                session.user.tenantId,
+                user.tenantId,
                 query
             )
             return NextResponse.json(providers)
@@ -23,7 +23,7 @@ export async function GET(req: NextRequest) {
 
         // Otherwise, list all providers
         const providers = await ReferringProviderService.listProviders(
-            session.user.tenantId
+            user.tenantId
         )
 
         return NextResponse.json(providers)
@@ -37,8 +37,8 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
         const body = await req.json()
 
         const provider = await ReferringProviderService.createProvider(
-            session.user.tenantId,
+            user.tenantId,
             {
                 type: body.type || 'doctor',
                 name: body.name,

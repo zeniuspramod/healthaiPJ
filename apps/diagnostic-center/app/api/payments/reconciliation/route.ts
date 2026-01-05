@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from "next/server"
-import { getServerSession } from "next-auth"
-import { authOptions } from "@/auth"
+import { getCurrentUser } from '@/lib/auth'
+
 import { getDiagnosticTenantContext } from "@healthai/database"
 
 export async function GET(request: NextRequest) {
     try {
-        const session = await getServerSession(authOptions)
-        if (!session?.user?.tenantId) {
+        const user = await getCurrentUser()
+        if (!user?.tenantId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
@@ -14,11 +14,11 @@ export async function GET(request: NextRequest) {
         const startDate = searchParams.get("startDate") ? new Date(searchParams.get("startDate")!) : new Date(new Date().setHours(0, 0, 0, 0))
         const endDate = searchParams.get("endDate") ? new Date(searchParams.get("endDate")!) : new Date()
 
-        const { db } = await getDiagnosticTenantContext(session.user.tenantId)
+        const { db } = await getDiagnosticTenantContext(user.tenantId)
 
         const payments = await db.payment.findMany({
             where: {
-                tenantId: session.user.tenantId,
+                tenantId: user.tenantId,
                 createdAt: {
                     gte: startDate,
                     lte: endDate,

@@ -1,16 +1,16 @@
 
 import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/auth"
+import { getCurrentUser } from "@/lib/auth"
 import { getDiagnosticTenantContext } from "@healthai/database"
 
 export async function GET(req: NextRequest) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if (!user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
     try {
-        const { db } = await getDiagnosticTenantContext(session.user.tenantId)
+        const { db } = await getDiagnosticTenantContext(user.tenantId)
 
         const todayStart = new Date()
         todayStart.setHours(0, 0, 0, 0)
@@ -21,7 +21,7 @@ export async function GET(req: NextRequest) {
         // 1. Today's Appointments
         const todayAppointments = await db.appointment.count({
             where: {
-                tenantId: session.user.tenantId,
+                tenantId: user.tenantId,
                 appointmentDate: {
                     gte: todayStart,
                     lte: todayEnd
@@ -33,7 +33,7 @@ export async function GET(req: NextRequest) {
         // 2. Completed Today
         const completedToday = await db.appointment.count({
             where: {
-                tenantId: session.user.tenantId,
+                tenantId: user.tenantId,
                 appointmentDate: {
                     gte: todayStart,
                     lte: todayEnd
@@ -45,7 +45,7 @@ export async function GET(req: NextRequest) {
         // 3. Pending Results
         const pendingResults = await db.labOrder.count({
             where: {
-                tenantId: session.user.tenantId,
+                tenantId: user.tenantId,
                 status: { in: ['pending', 'processing'] }
             }
         })
@@ -53,7 +53,7 @@ export async function GET(req: NextRequest) {
         // 4. Sample Collection
         const sampleCollection = await db.labOrder.count({
             where: {
-                tenantId: session.user.tenantId,
+                tenantId: user.tenantId,
                 status: 'pending'
             }
         })
@@ -61,7 +61,7 @@ export async function GET(req: NextRequest) {
         // 5. Total Patients
         const totalPatients = await db.patient.count({
             where: {
-                tenantId: session.user.tenantId
+                tenantId: user.tenantId
             }
         })
 
@@ -75,7 +75,7 @@ export async function GET(req: NextRequest) {
         const sumPayments = async (start: Date, end: Date) => {
             const payments = await db.payment.aggregate({
                 where: {
-                    tenantId: session.user.tenantId,
+                    tenantId: user.tenantId,
                     createdAt: {
                         gte: start,
                         lte: end
@@ -103,7 +103,7 @@ export async function GET(req: NextRequest) {
         // Average Waiting Time (queue join to processing start)
         const labOrdersWithWaitTime = await db.labOrder.findMany({
             where: {
-                tenantId: session.user.tenantId,
+                tenantId: user.tenantId,
                 queueJoinedAt: { not: null },
                 processingStartedAt: { not: null },
                 createdAt: { gte: weekStart }
@@ -124,7 +124,7 @@ export async function GET(req: NextRequest) {
         // Average TAT (check-in to results released)
         const labOrdersWithTAT = await db.labOrder.findMany({
             where: {
-                tenantId: session.user.tenantId,
+                tenantId: user.tenantId,
                 checkedInAt: { not: null },
                 resultsReleasedAt: { not: null },
                 createdAt: { gte: weekStart }
@@ -145,7 +145,7 @@ export async function GET(req: NextRequest) {
         // Sample Collection Efficiency
         const sampleCollectionMetrics = await db.labOrder.findMany({
             where: {
-                tenantId: session.user.tenantId,
+                tenantId: user.tenantId,
                 sampleCollectionStartedAt: { not: null },
                 sampleCollectedAt: { not: null },
                 createdAt: { gte: weekStart }
@@ -166,7 +166,7 @@ export async function GET(req: NextRequest) {
         // Processing Time
         const processingMetrics = await db.labOrder.findMany({
             where: {
-                tenantId: session.user.tenantId,
+                tenantId: user.tenantId,
                 processingStartedAt: { not: null },
                 processingCompletedAt: { not: null },
                 createdAt: { gte: weekStart }
@@ -187,7 +187,7 @@ export async function GET(req: NextRequest) {
         // Imaging Efficiency
         const imagingMetrics = await db.imagingOrder.findMany({
             where: {
-                tenantId: session.user.tenantId,
+                tenantId: user.tenantId,
                 imagingStartedAt: { not: null },
                 imagingCompletedAt: { not: null },
                 createdAt: { gte: weekStart }
@@ -208,7 +208,7 @@ export async function GET(req: NextRequest) {
         // Commission Tracking
         const pendingCommission = await db.commissionLedger.aggregate({
             where: {
-                tenantId: session.user.tenantId,
+                tenantId: user.tenantId,
                 status: 'pending'
             },
             _sum: {

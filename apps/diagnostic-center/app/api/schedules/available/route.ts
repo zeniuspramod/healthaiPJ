@@ -1,11 +1,11 @@
 
 import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/auth"
+import { getCurrentUser } from "@/lib/auth"
 import { ScheduleService } from "@healthai/services"
 
 export async function GET(req: NextRequest) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
@@ -27,7 +27,7 @@ export async function GET(req: NextRequest) {
         if (serviceType) filters.serviceType = serviceType
         if (doctorId) filters.doctorId = doctorId
 
-        const slots = await ScheduleService.getAvailableSlots(session.user.tenantId, filters)
+        const slots = await ScheduleService.getAvailableSlots(user.tenantId, filters)
 
         // Transform to match frontend expectations
         const availableSlots = slots.map(slot => ({

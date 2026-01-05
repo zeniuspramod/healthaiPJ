@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/auth"
+import { getCurrentUser } from "@/lib/auth"
 import { getDiagnosticTenantContext } from "@healthai/database"
 
 export async function POST(req: NextRequest) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
@@ -15,14 +15,14 @@ export async function POST(req: NextRequest) {
             return new NextResponse("Lab Order ID is required", { status: 400 })
         }
 
-        const { db } = await getDiagnosticTenantContext(session.user.tenantId)
+        const { db } = await getDiagnosticTenantContext(user.tenantId)
 
         // Update lab order
         await db.labOrder.update({
             where: { id: labOrderId },
             data: {
                 status: 'verified',
-                verifiedBy: session.user.id,
+                verifiedBy: user.id,
                 verifiedAt: new Date(),
                 verificationComments: comments || null,
                 digitalSignature: signature || null
@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
             where: { labOrderId },
             data: {
                 status: 'verified',
-                verifiedBy: session.user.id,
+                verifiedBy: user.id,
                 verifiedAt: new Date()
             }
         })

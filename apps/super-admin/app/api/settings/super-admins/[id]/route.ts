@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { auth } from '@/lib/auth'
+import { getCurrentUser } from '@/lib/auth'
 import { SuperAdminManagementService } from '@/lib/services/super-admin-management-service'
 import { z } from 'zod'
 
@@ -30,7 +30,7 @@ export async function PATCH(
 ) {
   try {
     // Verify authentication
-    const session = await auth()
+    const session = await getCurrentUser()
     if (!session?.user?.id) {
       return NextResponse.json(
         { error: 'Authentication required' },
@@ -100,7 +100,7 @@ export async function GET(
 ) {
   try {
     // Verify authentication
-    const session = await auth()
+    const session = await getCurrentUser()
     if (!session?.user?.id) {
       return NextResponse.json(
         { error: 'Authentication required' },
@@ -128,6 +128,54 @@ export async function GET(
 
   } catch (error) {
     console.error('Error getting super admin:', error)
+    return NextResponse.json(
+      { error: 'Internal server error' },
+      { status: 500 }
+    )
+  }
+}
+
+/**
+ * DELETE /api/settings/super-admins/[id]
+ * Delete super administrator account
+ */
+export async function DELETE(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    // Verify authentication
+    const session = await getCurrentUser()
+    if (!session?.user?.id) {
+      return NextResponse.json(
+        { error: 'Authentication required' },
+        { status: 401 }
+      )
+    }
+
+    const { id: adminId } = await params
+
+    // Delete super administrator
+    const service = new SuperAdminManagementService()
+    const result = await service.deleteSuperAdmin(
+      adminId,
+      session.user.id
+    )
+
+    if (!result.success) {
+      return NextResponse.json(
+        { error: result.error },
+        { status: 400 }
+      )
+    }
+
+    return NextResponse.json({
+      success: true,
+      message: 'Administrator deleted successfully'
+    })
+
+  } catch (error) {
+    console.error('Error deleting super admin:', error)
     return NextResponse.json(
       { error: 'Internal server error' },
       { status: 500 }

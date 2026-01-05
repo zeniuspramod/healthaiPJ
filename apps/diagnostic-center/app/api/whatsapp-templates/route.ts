@@ -8,8 +8,8 @@ import { auth } from '@/lib/auth'
  */
 export async function GET(request: NextRequest) {
     try {
-        const session = await auth()
-        if (!session?.user?.tenantId) {
+        const user = await getCurrentUser()
+        if (!user?.tenantId) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
         }
 
@@ -18,7 +18,7 @@ export async function GET(request: NextRequest) {
         const isActive = searchParams.get('isActive') === 'true' ? true : undefined
 
         const templates = await WhatsAppTemplateService.listTemplates(
-            session.user.tenantId,
+            user.tenantId,
             { category, isActive }
         )
 
@@ -38,15 +38,15 @@ export async function GET(request: NextRequest) {
  */
 export async function POST(request: NextRequest) {
     try {
-        const session = await auth()
-        if (!session?.user?.tenantId) {
+        const user = await getCurrentUser()
+        if (!user?.tenantId) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
         }
 
         const body = await request.json()
 
         const template = await WhatsAppTemplateService.createTemplate(
-            session.user.tenantId,
+            user.tenantId,
             body
         )
 

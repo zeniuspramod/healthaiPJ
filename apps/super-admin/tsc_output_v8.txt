@@ -1,0 +1,51 @@
+﻿app/api/analytics/route.ts(8,35): error TS2339: Property 'portal' does not exist on type '{ id: string; email: string; role: string; firstName: string; lastName: string; name: string; }'.
+app/api/settings/mfa/enable/route.ts(24,54): error TS2339: Property 'errors' does not exist on type 'ZodError<{ token: string; secret: string; }>'.
+components/analytics/charts/revenue-trend-chart.tsx(70,21): error TS2322: Type '(value: number) => string' is not assignable to type 'Formatter<number, NameType>'.
+  Types of parameters 'value' and 'value' are incompatible.
+    Type 'number | undefined' is not assignable to type 'number'.
+      Type 'undefined' is not assignable to type 'number'.
+components/analytics/charts/subscription-distribution-chart.tsx(40,37): error TS2339: Property 'percentage' does not exist on type 'PieLabelRenderProps'.
+components/analytics/charts/subscription-distribution-chart.tsx(49,26): error TS2322: Type '(value: number) => string' is not assignable to type 'Formatter<number, NameType>'.
+  Types of parameters 'value' and 'value' are incompatible.
+    Type 'number | undefined' is not assignable to type 'number'.
+      Type 'undefined' is not assignable to type 'number'.
+../../packages/services/src/diagnostic/lead-service.ts(420,21): error TS2322: Type '{ email: { in: (string | undefined)[]; }; }' is not assignable to type 'LeadWhereInput'.
+  Types of property 'email' are incompatible.
+    Type '{ in: (string | undefined)[]; }' is not assignable to type 'string | StringNullableFilter<"Lead"> | null | undefined'.
+      Types of property 'in' are incompatible.
+        Type '(string | undefined)[]' is not assignable to type 'string[] | FieldRef<"Lead", "String[]"> | null | undefined'.
+          Type '(string | undefined)[]' is not assignable to type 'string[]'.
+            Type 'string | undefined' is not assignable to type 'string'.
+              Type 'undefined' is not assignable to type 'string'.
+../../packages/services/src/diagnostic/whatsapp-bot-service.ts(100,35): error TS2339: Property 'context' does not exist on type '{ message: string; nextState: string; action?: undefined; } | { message: string; nextState: string; action: string; }'.
+  Property 'context' does not exist on type '{ message: string; nextState: string; action?: undefined; }'.
+../../packages/services/src/diagnostic/whatsapp-bot-service.ts(105,59): error TS2339: Property 'leadData' does not exist on type '{ message: string; nextState: string; action: string; }'.
+../../packages/services/src/diagnostic/whatsapp-bot-service.ts(106,84): error TS2339: Property 'leadData' does not exist on type '{ message: string; nextState: string; action: string; }'.
+../../packages/services/src/diagnostic/whatsapp-bot-service.ts(359,17): error TS2353: Object literal may only specify known properties, and 'status' does not exist in type '{ firstName: string; lastName: string; phone: string; email?: string | undefined; whatsappNumber?: string | undefined; age?: number | undefined; gender?: string | undefined; city?: string | undefined; ... 11 more ...; notes?: string | undefined; }'.
+../../packages/services/src/diagnostic/whatsapp-template-service.ts(30,21): error TS2322: Type 'JsonValue' is not assignable to type 'NullableJsonNullValueInput | InputJsonValue | undefined'.
+  Type 'null' is not assignable to type 'NullableJsonNullValueInput | InputJsonValue | undefined'.
+../../packages/services/src/diagnostic/whatsapp-template-service.ts(65,9): error TS2300: Duplicate identifier 'footer'.
+../../packages/services/src/diagnostic/whatsapp-template-service.ts(66,9): error TS2300: Duplicate identifier 'footer'.
+../../packages/services/src/diagnostic/whatsapp-template-service.ts(157,17): error TS2322: Type 'JsonValue' is not assignable to type 'NullableJsonNullValueInput | InputJsonValue | undefined'.
+  Type 'null' is not assignable to type 'NullableJsonNullValueInput | InputJsonValue | undefined'.
+../../packages/services/src/index.ts(22,1): error TS2308: Module './auth/session-types' has already exported a member named 'CreateSessionParams'. Consider explicitly re-exporting to resolve the ambiguity.
+../../packages/services/src/index.ts(22,1): error TS2308: Module './auth/session-types' has already exported a member named 'SessionData'. Consider explicitly re-exporting to resolve the ambiguity.
+../../packages/services/src/index.ts(41,1): error TS2308: Module './auth/user-creation-service' has already exported a member named 'CreateUserInput'. Consider explicitly re-exporting to resolve the ambiguity.
+../../packages/services/src/index.ts(84,1): error TS2308: Module './diagnostic/user-schedule-service' has already exported a member named 'DateRange'. Consider explicitly re-exporting to resolve the ambiguity.
+../../packages/services/src/infrastructure/database-isolation-service.ts(198,73): error TS2552: Cannot find name 'tenant'. Did you mean 'tenantId'?
+../../packages/services/src/integrations/integration-configuration-service.ts(380,21): error TS7006: Parameter 'i' implicitly has an 'any' type.
+../../packages/services/src/platform/analytics/dashboard-visualization.ts(200,38): error TS2802: Type 'Set<string>' can only be iterated through when using the '--downlevelIteration' flag or with a '--target' of 'es2015' or higher.
+../../packages/services/src/platform/analytics/revenue-analytics.ts(221,36): error TS2322: Type '(string | null)[]' is not assignable to type 'string[] | FieldRef<"SubscriptionPlan", "String[]"> | undefined'.
+  Type '(string | null)[]' is not assignable to type 'string[]'.
+    Type 'string | null' is not assignable to type 'string'.
+      Type 'null' is not assignable to type 'string'.
+../../packages/services/src/platform/analytics/revenue-analytics.ts(228,43): error TS2345: Argument of type 'string | null' is not assignable to parameter of type 'string'.
+  Type 'null' is not assignable to type 'string'.
+../../packages/services/src/platform/analytics/tenant-analytics.ts(129,23): error TS2322: Type '{ id: string; name: string; type: string; status: string; deploymentModel: string; country: string; createdAt: string; subscription: { planName: string; status: string; mrr: number; } | null; metrics: { ...; }; healthScore: number; }[]' is not assignable to type 'TenantOverviewItem[]'.
+  Type '{ id: string; name: string; type: string; status: string; deploymentModel: string; country: string; createdAt: string; subscription: { planName: string; status: string; mrr: number; } | null; metrics: { ...; }; healthScore: number; }' is not assignable to type 'TenantOverviewItem'.
+    Types of property 'metrics' are incompatible.
+      Type '{ activeUsers: number; totalUsers: number; storageUsed: number; lastActivity: string | null; }' is missing the following properties from type '{ activeUsers: number; totalUsers: number; storageUsedMB: number; lastActivityAt: string | null; }': storageUsedMB, lastActivityAt
+../../packages/services/src/platform/analytics/tenant-analytics.ts(293,37): error TS7053: Element implicitly has an 'any' type because expression of type '0' can't be used to index type '{ activeUsers: number; totalUsers: number; lastActivityAt: Date | null; }'.
+  Property '0' does not exist on type '{ activeUsers: number; totalUsers: number; lastActivityAt: Date | null; }'.
+../../packages/services/src/platform/global-whatsapp-template-service.ts(89,17): error TS2322: Type 'null' is not assignable to type 'NullableJsonNullValueInput | InputJsonValue | undefined'.
+../../packages/services/src/platform/platform-integration-service.ts(88,31): error TS2554: Expected 3-4 arguments, but got 1.

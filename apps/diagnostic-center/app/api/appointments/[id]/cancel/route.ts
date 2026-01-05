@@ -1,11 +1,11 @@
 
 import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/auth"
+import { getCurrentUser } from "@/lib/auth"
 import { DiagnosticAppointmentService as AppointmentService } from "@healthai/services"
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
@@ -19,14 +19,14 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
         }
 
         const appointment = await AppointmentService.cancelAppointment(
-            session.user.tenantId,
+            user.tenantId,
             id,
             reason
         )
 
         // Emit Socket.IO event
         const { SocketEvents } = await import('@/lib/socket/socket-events')
-        SocketEvents.emitAppointmentCancelled(session.user.tenantId, appointment, reason)
+        SocketEvents.emitAppointmentCancelled(user.tenantId, appointment, reason)
 
         return NextResponse.json(appointment)
     } catch (error: any) {

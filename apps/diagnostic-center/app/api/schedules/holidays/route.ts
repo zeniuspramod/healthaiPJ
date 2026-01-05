@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/auth"
+import { getCurrentUser } from "@/lib/auth"
 import { HolidayService } from "@healthai/services"
 
 // GET /api/schedules/holidays - List holidays
 export async function GET(req: NextRequest) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
@@ -15,7 +15,7 @@ export async function GET(req: NextRequest) {
         const endDate = searchParams.get("endDate")
         const upcoming = searchParams.get("upcoming")
 
-        const tenantId = session.user.tenantId
+        const tenantId = user.tenantId
 
         if (upcoming) {
             const days = parseInt(upcoming) || 30
@@ -42,13 +42,13 @@ export async function GET(req: NextRequest) {
 
 // POST /api/schedules/holidays - Create holiday
 export async function POST(req: NextRequest) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
     try {
-        const tenantId = session.user.tenantId
+        const tenantId = user.tenantId
         const body = await req.json()
 
         const holiday = await HolidayService.createHoliday(tenantId, {

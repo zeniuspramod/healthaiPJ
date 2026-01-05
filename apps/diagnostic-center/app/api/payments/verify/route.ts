@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from "next/server"
-import { getServerSession } from "next-auth"
-import { authOptions } from "@/auth"
+import { getCurrentUser } from '@/lib/auth'
+
 import crypto from "crypto"
 import { getDiagnosticTenantContext } from "@healthai/database"
 
 export async function POST(request: NextRequest) {
     try {
-        const session = await getServerSession(authOptions)
-        if (!session?.user?.tenantId) {
+        const user = await getCurrentUser()
+        if (!user?.tenantId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
@@ -28,12 +28,12 @@ export async function POST(request: NextRequest) {
         }
 
         // Payment verified successfully
-        const { db } = await getDiagnosticTenantContext(session.user.tenantId)
+        const { db } = await getDiagnosticTenantContext(user.tenantId)
 
         // Update payment record
         await db.payment.create({
             data: {
-                tenantId: session.user.tenantId,
+                tenantId: user.tenantId,
                 orderId,
                 patientId,
                 totalAmount: 0, // Will be updated from order

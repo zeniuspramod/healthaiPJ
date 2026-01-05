@@ -215,11 +215,25 @@ export class RevenueAnalyticsService extends BaseAnalyticsService {
                     },
                 })
 
-                // Get plan names
-                const planIds = byPlan.map((p) => p.planId)
+                // Extract active plan IDs from the byPlan aggregation
+                const activePlanIds = byPlan.map((p) => p.planId);
+
+                // Get revenue by plan
+                const revenueByPlan = await this.prisma.subscription.groupBy({
+                    by: ['planId'],
+                    where: {
+                        status: 'active',
+                        planId: { in: activePlanIds.filter((id): id is string => id !== null) }
+                    },
+                    _sum: { price: true }
+                })
+
+                // Get plan details
                 const plans = await this.prisma.subscriptionPlan.findMany({
-                    where: { id: { in: planIds } },
-                    select: { id: true, name: true },
+                    where: {
+                        id: { in: activePlanIds.filter((id): id is string => id !== null) }
+                    },
+                    select: { id: true, name: true }
                 })
 
                 const planMap = new Map(plans.map((p) => [p.id, p.name]))
@@ -253,9 +267,9 @@ export class RevenueAnalyticsService extends BaseAnalyticsService {
     }
 
     /**
-     * Get invoice metrics
+     * Get invoice metrics - cached
      */
-    async getInvoiceMetrics(dateRange?: { from: Date; to: Date }): Promise<InvoiceMetrics> {
+    async getInvoiceMetrics(dateRange?: { from: Date; to: Date }, filters?: { planIds?: (string | null)[]; targetId?: string }): Promise<InvoiceMetrics> {
         const cacheKey = `revenue:invoice-metrics:${dateRange?.from?.toISOString()}-${dateRange?.to?.toISOString()}`
 
         return cacheService.getOrSet(
@@ -263,10 +277,20 @@ export class RevenueAnalyticsService extends BaseAnalyticsService {
             async () => {
                 const where: any = {}
                 if (dateRange) {
-                    where.issueDate = {
+                    where.dateIssued = {
                         gte: dateRange.from,
                         lte: dateRange.to,
                     }
+                }
+
+                if (filters?.planIds) {
+                    where.planId = {
+                        in: filters.planIds.filter((id): id is string => id !== null)
+                    }
+                }
+
+                if (filters?.targetId) {
+                    where.id = filters.targetId
                 }
 
                 const [invoices, byStatus] = await Promise.all([
@@ -275,9 +299,10 @@ export class RevenueAnalyticsService extends BaseAnalyticsService {
                         select: {
                             totalAmount: true,
                             status: true,
-                            issueDate: true,
-                            paidAt: true,
+                            dateIssued: true,
+                            // paidAt: true, // Not supported in schema yet
                             dueDate: true,
+                            updatedAt: true,
                         },
                     }),
                     this.prisma.platformInvoice.groupBy({
@@ -304,12 +329,15 @@ export class RevenueAnalyticsService extends BaseAnalyticsService {
                 const collectionRate = totalInvoiced > 0 ? (totalPaid / totalInvoiced) * 100 : 0
 
                 // Calculate average payment time
-                const paidInvoices = invoices.filter((inv) => inv.paidAt)
+                // const paidInvoices = invoices.filter((inv) => inv.paidAt)
+                const paidInvoices = invoices.filter((inv) => inv.status === 'paid')
                 const averagePaymentTime =
                     paidInvoices.length > 0
                         ? paidInvoices.reduce((sum, inv) => {
+                            // Use updatedAt as proxy for paidAt since we don't track paidAt explicitly yet
+                            const paidDate = inv.updatedAt;
                             const days = Math.floor(
-                                (inv.paidAt!.getTime() - inv.issueDate.getTime()) / (1000 * 60 * 60 * 24)
+                                (paidDate.getTime() - inv.dateIssued.getTime()) / (1000 * 60 * 60 * 24)
                             )
                             return sum + days
                         }, 0) / paidInvoices.length

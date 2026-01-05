@@ -37,7 +37,7 @@ export class HolidayService {
                 endDate: data.endDate,
                 holidayType: data.holidayType,
                 isRecurring: data.isRecurring ?? false,
-                recurrencePattern: data.recurrencePattern || null,
+                recurrencePattern: (data.recurrencePattern as any) || null,
                 affectedServices: data.affectedServices || [],
                 isActive: data.isActive ?? true
             }

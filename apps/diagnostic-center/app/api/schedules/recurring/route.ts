@@ -1,11 +1,11 @@
 
 import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/auth"
+import { getCurrentUser } from "@/lib/auth"
 import { ScheduleService } from "@healthai/services"
 
 export async function POST(req: NextRequest) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
             return new NextResponse("Missing required fields", { status: 400 })
         }
 
-        const result = await ScheduleService.createRecurringSlots(session.user.tenantId, {
+        const result = await ScheduleService.createRecurringSlots(user.tenantId, {
             serviceType,
             doctorId,
             roomId,
@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
 
         // Emit Socket.IO event
         const { SocketEvents } = await import('@/lib/socket/socket-events')
-        SocketEvents.emitRecurringSlotsCreated(session.user.tenantId, result.count)
+        SocketEvents.emitRecurringSlotsCreated(user.tenantId, result.count)
 
         return NextResponse.json(result)
     } catch (error: any) {

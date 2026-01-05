@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { auth } from '@/lib/auth'
+import { getCurrentUser } from '@/lib/auth'
 
 export async function GET(request: NextRequest) {
   try {
-    const session = await auth()
+    const session = await getCurrentUser()
 
     if (!session || session.user?.portal !== 'super-admin') {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })

@@ -6,13 +6,13 @@
 'use client'
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react'
-import { useSession } from 'next-auth/react'
 import { useQueueUpdates } from '@/lib/socket/use-socket-events'
 
 interface DashboardContextType {
     role: string | null
     tenantId: string | null
     tenantName: string
+    user: any | null
     activeQueue: any[]
     refreshQueue: () => void
     isLoading: boolean
@@ -21,13 +21,26 @@ interface DashboardContextType {
 const DashboardContext = createContext<DashboardContextType | undefined>(undefined)
 
 export function DashboardProvider({ children }: { children: ReactNode }) {
-    const { data: session } = useSession()
+    const [user, setUser] = useState<any>(null)
     const [activeQueue, setActiveQueue] = useState<any[]>([])
     const [isLoading, setIsLoading] = useState(true)
     const [tenantName, setTenantName] = useState<string>("")
 
-    const role = session?.user?.role || null
-    const tenantId = session?.user?.tenantId || null
+    const role = user?.role || null
+    const tenantId = user?.tenantId || null
+
+    // Fetch user info
+    useEffect(() => {
+        fetch('/api/auth/user')
+            .then(res => res.json())
+            .then(data => {
+                if (data.user) {
+                    setUser(data.user)
+                    setTenantName(data.user.tenantName || '')
+                }
+            })
+            .catch(error => console.error('Failed to fetch user:', error))
+    }, [])
 
     const refreshData = async () => {
         if (!tenantId) return
@@ -38,15 +51,6 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
             if (qRes.ok) {
                 const data = await qRes.json()
                 setActiveQueue(data.queue || [])
-            }
-
-            // Fetch Config (Tenant Name)
-            if (!tenantName) {
-                const cRes = await fetch('/api/config')
-                if (cRes.ok) {
-                    const data = await cRes.json()
-                    setTenantName(data.tenantName)
-                }
             }
         } catch (error) {
             console.error('Failed to fetch dashboard data:', error)
@@ -86,6 +90,7 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
                 role,
                 tenantId,
                 tenantName,
+                user,
                 activeQueue,
                 refreshQueue: refreshData,
                 isLoading

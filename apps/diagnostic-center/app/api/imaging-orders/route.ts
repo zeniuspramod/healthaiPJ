@@ -1,23 +1,23 @@
 import { NextRequest, NextResponse } from "next/server"
-import { getServerSession } from "next-auth"
-import { authOptions } from "@/auth"
+import { getCurrentUser } from '@/lib/auth'
+
 import { getDiagnosticTenantContext } from "@healthai/database"
 
 export async function GET(request: NextRequest) {
     try {
-        const session = await getServerSession(authOptions)
-        if (!session?.user?.tenantId) {
+        const user = await getCurrentUser()
+        if (!user?.tenantId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
         const { searchParams } = new URL(request.url)
         const status = searchParams.get('status')
 
-        const { db } = await getDiagnosticTenantContext(session.user.tenantId)
+        const { db } = await getDiagnosticTenantContext(user.tenantId)
 
         const orders = await db.imagingOrder.findMany({
             where: {
-                tenantId: session.user.tenantId,
+                tenantId: user.tenantId,
                 ...(status && { status })
             },
             include: {

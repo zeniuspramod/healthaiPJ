@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { auth } from '@/auth'
+import { getCurrentUser } from '@/lib/auth'
 import { PlatformLeadService } from '@healthai/services'
 
 export async function GET(
@@ -7,7 +7,7 @@ export async function GET(
     context: { params: Promise<{ batchId: string }> }
 ) {
     try {
-        const session = await auth()
+        const session = await getCurrentUser()
         if (!session?.user) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
         }

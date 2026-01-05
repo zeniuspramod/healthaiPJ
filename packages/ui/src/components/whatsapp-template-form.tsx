@@ -1,7 +1,16 @@
 "use client"
 
 import React, { useState } from 'react'
-import { Button, Input, Label, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Checkbox, Badge, WhatsAppButtonEditor, WhatsAppButton, RichTextEditor } from '@healthai/ui'
+import { Button } from './button'
+import { Input } from './input'
+import { Label } from './label'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './select'
+import { Checkbox } from './checkbox'
+import { Badge } from './badge'
+import { WhatsAppButtonEditor } from './whatsapp-button-editor'
+import { WhatsAppButton } from './whatsapp-button-editor'
+import { RichTextEditor } from './rich-text-editor'
+import { Textarea } from './textarea'
 import { Plus, X, Eye } from 'lucide-react'
 
 export interface WhatsAppTemplateFormData {

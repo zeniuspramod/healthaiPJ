@@ -1,16 +1,16 @@
 import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/auth"
+import { getCurrentUser } from "@/lib/auth"
 import { SlotGenerationService } from "@healthai/services"
 
 // POST /api/schedules/regenerate - Regenerate slots
 export async function POST(req: NextRequest) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
     try {
-        const tenantId = session.user.tenantId
+        const tenantId = user.tenantId
         const body = await req.json()
 
         const { startDate, endDate, preserveBooked, userIds, serviceTypes } = body

@@ -238,6 +238,16 @@ export type ScheduledReminder = $Result.DefaultSelection<Prisma.$ScheduledRemind
  * 
  */
 export type MessageQueue = $Result.DefaultSelection<Prisma.$MessageQueuePayload>
+/**
+ * Model Integration
+ * 
+ */
+export type Integration = $Result.DefaultSelection<Prisma.$IntegrationPayload>
+/**
+ * Model IntegrationLog
+ * 
+ */
+export type IntegrationLog = $Result.DefaultSelection<Prisma.$IntegrationLogPayload>
 
 /**
  * Enums
@@ -872,6 +882,26 @@ export class PrismaClient<
     * ```
     */
   get messageQueue(): Prisma.MessageQueueDelegate<ExtArgs>;
+
+  /**
+   * `prisma.integration`: Exposes CRUD operations for the **Integration** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Integrations
+    * const integrations = await prisma.integration.findMany()
+    * ```
+    */
+  get integration(): Prisma.IntegrationDelegate<ExtArgs>;
+
+  /**
+   * `prisma.integrationLog`: Exposes CRUD operations for the **IntegrationLog** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more IntegrationLogs
+    * const integrationLogs = await prisma.integrationLog.findMany()
+    * ```
+    */
+  get integrationLog(): Prisma.IntegrationLogDelegate<ExtArgs>;
 }
 
 export namespace Prisma {
@@ -1357,7 +1387,9 @@ export namespace Prisma {
     WhatsAppMessage: 'WhatsAppMessage',
     WhatsAppTemplate: 'WhatsAppTemplate',
     ScheduledReminder: 'ScheduledReminder',
-    MessageQueue: 'MessageQueue'
+    MessageQueue: 'MessageQueue',
+    Integration: 'Integration',
+    IntegrationLog: 'IntegrationLog'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1373,7 +1405,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "tenantConfig" | "patient" | "labTest" | "testParameter" | "testParameterReferenceRange" | "testPackage" | "testPackageItem" | "appointmentSlot" | "appointment" | "labOrder" | "labOrderItem" | "sampleTracking" | "qualityControl" | "labResult" | "labResultItem" | "imagingService" | "imagingOrder" | "imagingOrderItem" | "consultationService" | "consultation" | "prescription" | "discount" | "discountApplication" | "payment" | "equipment" | "slotAvailability" | "referringProvider" | "commissionLedger" | "user" | "userSession" | "userSessionActivity" | "securityEvent" | "userSchedule" | "holiday" | "slotTemplate" | "campaign" | "campaignMessage" | "lead" | "leadActivity" | "leadImportBatch" | "whatsAppConversation" | "whatsAppMessage" | "whatsAppTemplate" | "scheduledReminder" | "messageQueue"
+      modelProps: "tenantConfig" | "patient" | "labTest" | "testParameter" | "testParameterReferenceRange" | "testPackage" | "testPackageItem" | "appointmentSlot" | "appointment" | "labOrder" | "labOrderItem" | "sampleTracking" | "qualityControl" | "labResult" | "labResultItem" | "imagingService" | "imagingOrder" | "imagingOrderItem" | "consultationService" | "consultation" | "prescription" | "discount" | "discountApplication" | "payment" | "equipment" | "slotAvailability" | "referringProvider" | "commissionLedger" | "user" | "userSession" | "userSessionActivity" | "securityEvent" | "userSchedule" | "holiday" | "slotTemplate" | "campaign" | "campaignMessage" | "lead" | "leadActivity" | "leadImportBatch" | "whatsAppConversation" | "whatsAppMessage" | "whatsAppTemplate" | "scheduledReminder" | "messageQueue" | "integration" | "integrationLog"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4524,6 +4556,146 @@ export namespace Prisma {
           count: {
             args: Prisma.MessageQueueCountArgs<ExtArgs>
             result: $Utils.Optional<MessageQueueCountAggregateOutputType> | number
+          }
+        }
+      }
+      Integration: {
+        payload: Prisma.$IntegrationPayload<ExtArgs>
+        fields: Prisma.IntegrationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.IntegrationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.IntegrationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationPayload>
+          }
+          findFirst: {
+            args: Prisma.IntegrationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.IntegrationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationPayload>
+          }
+          findMany: {
+            args: Prisma.IntegrationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationPayload>[]
+          }
+          create: {
+            args: Prisma.IntegrationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationPayload>
+          }
+          createMany: {
+            args: Prisma.IntegrationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.IntegrationCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationPayload>[]
+          }
+          delete: {
+            args: Prisma.IntegrationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationPayload>
+          }
+          update: {
+            args: Prisma.IntegrationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationPayload>
+          }
+          deleteMany: {
+            args: Prisma.IntegrationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.IntegrationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.IntegrationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationPayload>
+          }
+          aggregate: {
+            args: Prisma.IntegrationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateIntegration>
+          }
+          groupBy: {
+            args: Prisma.IntegrationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<IntegrationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.IntegrationCountArgs<ExtArgs>
+            result: $Utils.Optional<IntegrationCountAggregateOutputType> | number
+          }
+        }
+      }
+      IntegrationLog: {
+        payload: Prisma.$IntegrationLogPayload<ExtArgs>
+        fields: Prisma.IntegrationLogFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.IntegrationLogFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationLogPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.IntegrationLogFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationLogPayload>
+          }
+          findFirst: {
+            args: Prisma.IntegrationLogFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationLogPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.IntegrationLogFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationLogPayload>
+          }
+          findMany: {
+            args: Prisma.IntegrationLogFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationLogPayload>[]
+          }
+          create: {
+            args: Prisma.IntegrationLogCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationLogPayload>
+          }
+          createMany: {
+            args: Prisma.IntegrationLogCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.IntegrationLogCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationLogPayload>[]
+          }
+          delete: {
+            args: Prisma.IntegrationLogDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationLogPayload>
+          }
+          update: {
+            args: Prisma.IntegrationLogUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationLogPayload>
+          }
+          deleteMany: {
+            args: Prisma.IntegrationLogDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.IntegrationLogUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.IntegrationLogUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationLogPayload>
+          }
+          aggregate: {
+            args: Prisma.IntegrationLogAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateIntegrationLog>
+          }
+          groupBy: {
+            args: Prisma.IntegrationLogGroupByArgs<ExtArgs>
+            result: $Utils.Optional<IntegrationLogGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.IntegrationLogCountArgs<ExtArgs>
+            result: $Utils.Optional<IntegrationLogCountAggregateOutputType> | number
           }
         }
       }
@@ -55842,6 +56014,2050 @@ export namespace Prisma {
 
 
   /**
+   * Model Integration
+   */
+
+  export type AggregateIntegration = {
+    _count: IntegrationCountAggregateOutputType | null
+    _avg: IntegrationAvgAggregateOutputType | null
+    _sum: IntegrationSumAggregateOutputType | null
+    _min: IntegrationMinAggregateOutputType | null
+    _max: IntegrationMaxAggregateOutputType | null
+  }
+
+  export type IntegrationAvgAggregateOutputType = {
+    priority: number | null
+  }
+
+  export type IntegrationSumAggregateOutputType = {
+    priority: number | null
+  }
+
+  export type IntegrationMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    name: string | null
+    provider: string | null
+    category: string | null
+    status: string | null
+    isPrimary: boolean | null
+    priority: number | null
+    healthStatus: string | null
+    lastHealthCheck: Date | null
+    assignmentId: string | null
+    isOverride: boolean | null
+    overridesIntegrationId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type IntegrationMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    name: string | null
+    provider: string | null
+    category: string | null
+    status: string | null
+    isPrimary: boolean | null
+    priority: number | null
+    healthStatus: string | null
+    lastHealthCheck: Date | null
+    assignmentId: string | null
+    isOverride: boolean | null
+    overridesIntegrationId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type IntegrationCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    name: number
+    provider: number
+    category: number
+    status: number
+    isPrimary: number
+    priority: number
+    config: number
+    metadata: number
+    healthStatus: number
+    lastHealthCheck: number
+    usageStats: number
+    assignmentId: number
+    isOverride: number
+    overridesIntegrationId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type IntegrationAvgAggregateInputType = {
+    priority?: true
+  }
+
+  export type IntegrationSumAggregateInputType = {
+    priority?: true
+  }
+
+  export type IntegrationMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    name?: true
+    provider?: true
+    category?: true
+    status?: true
+    isPrimary?: true
+    priority?: true
+    healthStatus?: true
+    lastHealthCheck?: true
+    assignmentId?: true
+    isOverride?: true
+    overridesIntegrationId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type IntegrationMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    name?: true
+    provider?: true
+    category?: true
+    status?: true
+    isPrimary?: true
+    priority?: true
+    healthStatus?: true
+    lastHealthCheck?: true
+    assignmentId?: true
+    isOverride?: true
+    overridesIntegrationId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type IntegrationCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    name?: true
+    provider?: true
+    category?: true
+    status?: true
+    isPrimary?: true
+    priority?: true
+    config?: true
+    metadata?: true
+    healthStatus?: true
+    lastHealthCheck?: true
+    usageStats?: true
+    assignmentId?: true
+    isOverride?: true
+    overridesIntegrationId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type IntegrationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Integration to aggregate.
+     */
+    where?: IntegrationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Integrations to fetch.
+     */
+    orderBy?: IntegrationOrderByWithRelationInput | IntegrationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: IntegrationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Integrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Integrations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Integrations
+    **/
+    _count?: true | IntegrationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: IntegrationAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: IntegrationSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: IntegrationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: IntegrationMaxAggregateInputType
+  }
+
+  export type GetIntegrationAggregateType<T extends IntegrationAggregateArgs> = {
+        [P in keyof T & keyof AggregateIntegration]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateIntegration[P]>
+      : GetScalarType<T[P], AggregateIntegration[P]>
+  }
+
+
+
+
+  export type IntegrationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: IntegrationWhereInput
+    orderBy?: IntegrationOrderByWithAggregationInput | IntegrationOrderByWithAggregationInput[]
+    by: IntegrationScalarFieldEnum[] | IntegrationScalarFieldEnum
+    having?: IntegrationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: IntegrationCountAggregateInputType | true
+    _avg?: IntegrationAvgAggregateInputType
+    _sum?: IntegrationSumAggregateInputType
+    _min?: IntegrationMinAggregateInputType
+    _max?: IntegrationMaxAggregateInputType
+  }
+
+  export type IntegrationGroupByOutputType = {
+    id: string
+    tenantId: string
+    name: string
+    provider: string
+    category: string
+    status: string
+    isPrimary: boolean
+    priority: number
+    config: JsonValue
+    metadata: JsonValue | null
+    healthStatus: string | null
+    lastHealthCheck: Date | null
+    usageStats: JsonValue | null
+    assignmentId: string | null
+    isOverride: boolean
+    overridesIntegrationId: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: IntegrationCountAggregateOutputType | null
+    _avg: IntegrationAvgAggregateOutputType | null
+    _sum: IntegrationSumAggregateOutputType | null
+    _min: IntegrationMinAggregateOutputType | null
+    _max: IntegrationMaxAggregateOutputType | null
+  }
+
+  type GetIntegrationGroupByPayload<T extends IntegrationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<IntegrationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof IntegrationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], IntegrationGroupByOutputType[P]>
+            : GetScalarType<T[P], IntegrationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type IntegrationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    name?: boolean
+    provider?: boolean
+    category?: boolean
+    status?: boolean
+    isPrimary?: boolean
+    priority?: boolean
+    config?: boolean
+    metadata?: boolean
+    healthStatus?: boolean
+    lastHealthCheck?: boolean
+    usageStats?: boolean
+    assignmentId?: boolean
+    isOverride?: boolean
+    overridesIntegrationId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["integration"]>
+
+  export type IntegrationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    name?: boolean
+    provider?: boolean
+    category?: boolean
+    status?: boolean
+    isPrimary?: boolean
+    priority?: boolean
+    config?: boolean
+    metadata?: boolean
+    healthStatus?: boolean
+    lastHealthCheck?: boolean
+    usageStats?: boolean
+    assignmentId?: boolean
+    isOverride?: boolean
+    overridesIntegrationId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["integration"]>
+
+  export type IntegrationSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    name?: boolean
+    provider?: boolean
+    category?: boolean
+    status?: boolean
+    isPrimary?: boolean
+    priority?: boolean
+    config?: boolean
+    metadata?: boolean
+    healthStatus?: boolean
+    lastHealthCheck?: boolean
+    usageStats?: boolean
+    assignmentId?: boolean
+    isOverride?: boolean
+    overridesIntegrationId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+
+  export type $IntegrationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Integration"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      name: string
+      provider: string
+      category: string
+      status: string
+      isPrimary: boolean
+      priority: number
+      config: Prisma.JsonValue
+      metadata: Prisma.JsonValue | null
+      healthStatus: string | null
+      lastHealthCheck: Date | null
+      usageStats: Prisma.JsonValue | null
+      assignmentId: string | null
+      isOverride: boolean
+      overridesIntegrationId: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["integration"]>
+    composites: {}
+  }
+
+  type IntegrationGetPayload<S extends boolean | null | undefined | IntegrationDefaultArgs> = $Result.GetResult<Prisma.$IntegrationPayload, S>
+
+  type IntegrationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<IntegrationFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: IntegrationCountAggregateInputType | true
+    }
+
+  export interface IntegrationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Integration'], meta: { name: 'Integration' } }
+    /**
+     * Find zero or one Integration that matches the filter.
+     * @param {IntegrationFindUniqueArgs} args - Arguments to find a Integration
+     * @example
+     * // Get one Integration
+     * const integration = await prisma.integration.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends IntegrationFindUniqueArgs>(args: SelectSubset<T, IntegrationFindUniqueArgs<ExtArgs>>): Prisma__IntegrationClient<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one Integration that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {IntegrationFindUniqueOrThrowArgs} args - Arguments to find a Integration
+     * @example
+     * // Get one Integration
+     * const integration = await prisma.integration.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends IntegrationFindUniqueOrThrowArgs>(args: SelectSubset<T, IntegrationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__IntegrationClient<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first Integration that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationFindFirstArgs} args - Arguments to find a Integration
+     * @example
+     * // Get one Integration
+     * const integration = await prisma.integration.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends IntegrationFindFirstArgs>(args?: SelectSubset<T, IntegrationFindFirstArgs<ExtArgs>>): Prisma__IntegrationClient<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first Integration that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationFindFirstOrThrowArgs} args - Arguments to find a Integration
+     * @example
+     * // Get one Integration
+     * const integration = await prisma.integration.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends IntegrationFindFirstOrThrowArgs>(args?: SelectSubset<T, IntegrationFindFirstOrThrowArgs<ExtArgs>>): Prisma__IntegrationClient<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more Integrations that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Integrations
+     * const integrations = await prisma.integration.findMany()
+     * 
+     * // Get first 10 Integrations
+     * const integrations = await prisma.integration.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const integrationWithIdOnly = await prisma.integration.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends IntegrationFindManyArgs>(args?: SelectSubset<T, IntegrationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a Integration.
+     * @param {IntegrationCreateArgs} args - Arguments to create a Integration.
+     * @example
+     * // Create one Integration
+     * const Integration = await prisma.integration.create({
+     *   data: {
+     *     // ... data to create a Integration
+     *   }
+     * })
+     * 
+     */
+    create<T extends IntegrationCreateArgs>(args: SelectSubset<T, IntegrationCreateArgs<ExtArgs>>): Prisma__IntegrationClient<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many Integrations.
+     * @param {IntegrationCreateManyArgs} args - Arguments to create many Integrations.
+     * @example
+     * // Create many Integrations
+     * const integration = await prisma.integration.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends IntegrationCreateManyArgs>(args?: SelectSubset<T, IntegrationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Integrations and returns the data saved in the database.
+     * @param {IntegrationCreateManyAndReturnArgs} args - Arguments to create many Integrations.
+     * @example
+     * // Create many Integrations
+     * const integration = await prisma.integration.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Integrations and only return the `id`
+     * const integrationWithIdOnly = await prisma.integration.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends IntegrationCreateManyAndReturnArgs>(args?: SelectSubset<T, IntegrationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a Integration.
+     * @param {IntegrationDeleteArgs} args - Arguments to delete one Integration.
+     * @example
+     * // Delete one Integration
+     * const Integration = await prisma.integration.delete({
+     *   where: {
+     *     // ... filter to delete one Integration
+     *   }
+     * })
+     * 
+     */
+    delete<T extends IntegrationDeleteArgs>(args: SelectSubset<T, IntegrationDeleteArgs<ExtArgs>>): Prisma__IntegrationClient<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one Integration.
+     * @param {IntegrationUpdateArgs} args - Arguments to update one Integration.
+     * @example
+     * // Update one Integration
+     * const integration = await prisma.integration.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends IntegrationUpdateArgs>(args: SelectSubset<T, IntegrationUpdateArgs<ExtArgs>>): Prisma__IntegrationClient<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more Integrations.
+     * @param {IntegrationDeleteManyArgs} args - Arguments to filter Integrations to delete.
+     * @example
+     * // Delete a few Integrations
+     * const { count } = await prisma.integration.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends IntegrationDeleteManyArgs>(args?: SelectSubset<T, IntegrationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Integrations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Integrations
+     * const integration = await prisma.integration.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends IntegrationUpdateManyArgs>(args: SelectSubset<T, IntegrationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Integration.
+     * @param {IntegrationUpsertArgs} args - Arguments to update or create a Integration.
+     * @example
+     * // Update or create a Integration
+     * const integration = await prisma.integration.upsert({
+     *   create: {
+     *     // ... data to create a Integration
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Integration we want to update
+     *   }
+     * })
+     */
+    upsert<T extends IntegrationUpsertArgs>(args: SelectSubset<T, IntegrationUpsertArgs<ExtArgs>>): Prisma__IntegrationClient<$Result.GetResult<Prisma.$IntegrationPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of Integrations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationCountArgs} args - Arguments to filter Integrations to count.
+     * @example
+     * // Count the number of Integrations
+     * const count = await prisma.integration.count({
+     *   where: {
+     *     // ... the filter for the Integrations we want to count
+     *   }
+     * })
+    **/
+    count<T extends IntegrationCountArgs>(
+      args?: Subset<T, IntegrationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], IntegrationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Integration.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends IntegrationAggregateArgs>(args: Subset<T, IntegrationAggregateArgs>): Prisma.PrismaPromise<GetIntegrationAggregateType<T>>
+
+    /**
+     * Group by Integration.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends IntegrationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: IntegrationGroupByArgs['orderBy'] }
+        : { orderBy?: IntegrationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, IntegrationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetIntegrationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Integration model
+   */
+  readonly fields: IntegrationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Integration.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__IntegrationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Integration model
+   */ 
+  interface IntegrationFieldRefs {
+    readonly id: FieldRef<"Integration", 'String'>
+    readonly tenantId: FieldRef<"Integration", 'String'>
+    readonly name: FieldRef<"Integration", 'String'>
+    readonly provider: FieldRef<"Integration", 'String'>
+    readonly category: FieldRef<"Integration", 'String'>
+    readonly status: FieldRef<"Integration", 'String'>
+    readonly isPrimary: FieldRef<"Integration", 'Boolean'>
+    readonly priority: FieldRef<"Integration", 'Int'>
+    readonly config: FieldRef<"Integration", 'Json'>
+    readonly metadata: FieldRef<"Integration", 'Json'>
+    readonly healthStatus: FieldRef<"Integration", 'String'>
+    readonly lastHealthCheck: FieldRef<"Integration", 'DateTime'>
+    readonly usageStats: FieldRef<"Integration", 'Json'>
+    readonly assignmentId: FieldRef<"Integration", 'String'>
+    readonly isOverride: FieldRef<"Integration", 'Boolean'>
+    readonly overridesIntegrationId: FieldRef<"Integration", 'String'>
+    readonly createdAt: FieldRef<"Integration", 'DateTime'>
+    readonly updatedAt: FieldRef<"Integration", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Integration findUnique
+   */
+  export type IntegrationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Integration
+     */
+    select?: IntegrationSelect<ExtArgs> | null
+    /**
+     * Filter, which Integration to fetch.
+     */
+    where: IntegrationWhereUniqueInput
+  }
+
+  /**
+   * Integration findUniqueOrThrow
+   */
+  export type IntegrationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Integration
+     */
+    select?: IntegrationSelect<ExtArgs> | null
+    /**
+     * Filter, which Integration to fetch.
+     */
+    where: IntegrationWhereUniqueInput
+  }
+
+  /**
+   * Integration findFirst
+   */
+  export type IntegrationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Integration
+     */
+    select?: IntegrationSelect<ExtArgs> | null
+    /**
+     * Filter, which Integration to fetch.
+     */
+    where?: IntegrationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Integrations to fetch.
+     */
+    orderBy?: IntegrationOrderByWithRelationInput | IntegrationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Integrations.
+     */
+    cursor?: IntegrationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Integrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Integrations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Integrations.
+     */
+    distinct?: IntegrationScalarFieldEnum | IntegrationScalarFieldEnum[]
+  }
+
+  /**
+   * Integration findFirstOrThrow
+   */
+  export type IntegrationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Integration
+     */
+    select?: IntegrationSelect<ExtArgs> | null
+    /**
+     * Filter, which Integration to fetch.
+     */
+    where?: IntegrationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Integrations to fetch.
+     */
+    orderBy?: IntegrationOrderByWithRelationInput | IntegrationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Integrations.
+     */
+    cursor?: IntegrationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Integrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Integrations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Integrations.
+     */
+    distinct?: IntegrationScalarFieldEnum | IntegrationScalarFieldEnum[]
+  }
+
+  /**
+   * Integration findMany
+   */
+  export type IntegrationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Integration
+     */
+    select?: IntegrationSelect<ExtArgs> | null
+    /**
+     * Filter, which Integrations to fetch.
+     */
+    where?: IntegrationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Integrations to fetch.
+     */
+    orderBy?: IntegrationOrderByWithRelationInput | IntegrationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Integrations.
+     */
+    cursor?: IntegrationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Integrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Integrations.
+     */
+    skip?: number
+    distinct?: IntegrationScalarFieldEnum | IntegrationScalarFieldEnum[]
+  }
+
+  /**
+   * Integration create
+   */
+  export type IntegrationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Integration
+     */
+    select?: IntegrationSelect<ExtArgs> | null
+    /**
+     * The data needed to create a Integration.
+     */
+    data: XOR<IntegrationCreateInput, IntegrationUncheckedCreateInput>
+  }
+
+  /**
+   * Integration createMany
+   */
+  export type IntegrationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Integrations.
+     */
+    data: IntegrationCreateManyInput | IntegrationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Integration createManyAndReturn
+   */
+  export type IntegrationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Integration
+     */
+    select?: IntegrationSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many Integrations.
+     */
+    data: IntegrationCreateManyInput | IntegrationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Integration update
+   */
+  export type IntegrationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Integration
+     */
+    select?: IntegrationSelect<ExtArgs> | null
+    /**
+     * The data needed to update a Integration.
+     */
+    data: XOR<IntegrationUpdateInput, IntegrationUncheckedUpdateInput>
+    /**
+     * Choose, which Integration to update.
+     */
+    where: IntegrationWhereUniqueInput
+  }
+
+  /**
+   * Integration updateMany
+   */
+  export type IntegrationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Integrations.
+     */
+    data: XOR<IntegrationUpdateManyMutationInput, IntegrationUncheckedUpdateManyInput>
+    /**
+     * Filter which Integrations to update
+     */
+    where?: IntegrationWhereInput
+  }
+
+  /**
+   * Integration upsert
+   */
+  export type IntegrationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Integration
+     */
+    select?: IntegrationSelect<ExtArgs> | null
+    /**
+     * The filter to search for the Integration to update in case it exists.
+     */
+    where: IntegrationWhereUniqueInput
+    /**
+     * In case the Integration found by the `where` argument doesn't exist, create a new Integration with this data.
+     */
+    create: XOR<IntegrationCreateInput, IntegrationUncheckedCreateInput>
+    /**
+     * In case the Integration was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<IntegrationUpdateInput, IntegrationUncheckedUpdateInput>
+  }
+
+  /**
+   * Integration delete
+   */
+  export type IntegrationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Integration
+     */
+    select?: IntegrationSelect<ExtArgs> | null
+    /**
+     * Filter which Integration to delete.
+     */
+    where: IntegrationWhereUniqueInput
+  }
+
+  /**
+   * Integration deleteMany
+   */
+  export type IntegrationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Integrations to delete
+     */
+    where?: IntegrationWhereInput
+  }
+
+  /**
+   * Integration without action
+   */
+  export type IntegrationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Integration
+     */
+    select?: IntegrationSelect<ExtArgs> | null
+  }
+
+
+  /**
+   * Model IntegrationLog
+   */
+
+  export type AggregateIntegrationLog = {
+    _count: IntegrationLogCountAggregateOutputType | null
+    _avg: IntegrationLogAvgAggregateOutputType | null
+    _sum: IntegrationLogSumAggregateOutputType | null
+    _min: IntegrationLogMinAggregateOutputType | null
+    _max: IntegrationLogMaxAggregateOutputType | null
+  }
+
+  export type IntegrationLogAvgAggregateOutputType = {
+    duration: number | null
+  }
+
+  export type IntegrationLogSumAggregateOutputType = {
+    duration: number | null
+  }
+
+  export type IntegrationLogMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    integrationId: string | null
+    provider: string | null
+    category: string | null
+    action: string | null
+    status: string | null
+    errorMessage: string | null
+    duration: number | null
+    createdAt: Date | null
+  }
+
+  export type IntegrationLogMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    integrationId: string | null
+    provider: string | null
+    category: string | null
+    action: string | null
+    status: string | null
+    errorMessage: string | null
+    duration: number | null
+    createdAt: Date | null
+  }
+
+  export type IntegrationLogCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    integrationId: number
+    provider: number
+    category: number
+    action: number
+    status: number
+    requestData: number
+    responseData: number
+    errorMessage: number
+    duration: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type IntegrationLogAvgAggregateInputType = {
+    duration?: true
+  }
+
+  export type IntegrationLogSumAggregateInputType = {
+    duration?: true
+  }
+
+  export type IntegrationLogMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    integrationId?: true
+    provider?: true
+    category?: true
+    action?: true
+    status?: true
+    errorMessage?: true
+    duration?: true
+    createdAt?: true
+  }
+
+  export type IntegrationLogMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    integrationId?: true
+    provider?: true
+    category?: true
+    action?: true
+    status?: true
+    errorMessage?: true
+    duration?: true
+    createdAt?: true
+  }
+
+  export type IntegrationLogCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    integrationId?: true
+    provider?: true
+    category?: true
+    action?: true
+    status?: true
+    requestData?: true
+    responseData?: true
+    errorMessage?: true
+    duration?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type IntegrationLogAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which IntegrationLog to aggregate.
+     */
+    where?: IntegrationLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of IntegrationLogs to fetch.
+     */
+    orderBy?: IntegrationLogOrderByWithRelationInput | IntegrationLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: IntegrationLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` IntegrationLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` IntegrationLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned IntegrationLogs
+    **/
+    _count?: true | IntegrationLogCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: IntegrationLogAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: IntegrationLogSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: IntegrationLogMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: IntegrationLogMaxAggregateInputType
+  }
+
+  export type GetIntegrationLogAggregateType<T extends IntegrationLogAggregateArgs> = {
+        [P in keyof T & keyof AggregateIntegrationLog]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateIntegrationLog[P]>
+      : GetScalarType<T[P], AggregateIntegrationLog[P]>
+  }
+
+
+
+
+  export type IntegrationLogGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: IntegrationLogWhereInput
+    orderBy?: IntegrationLogOrderByWithAggregationInput | IntegrationLogOrderByWithAggregationInput[]
+    by: IntegrationLogScalarFieldEnum[] | IntegrationLogScalarFieldEnum
+    having?: IntegrationLogScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: IntegrationLogCountAggregateInputType | true
+    _avg?: IntegrationLogAvgAggregateInputType
+    _sum?: IntegrationLogSumAggregateInputType
+    _min?: IntegrationLogMinAggregateInputType
+    _max?: IntegrationLogMaxAggregateInputType
+  }
+
+  export type IntegrationLogGroupByOutputType = {
+    id: string
+    tenantId: string
+    integrationId: string | null
+    provider: string
+    category: string
+    action: string
+    status: string
+    requestData: JsonValue | null
+    responseData: JsonValue | null
+    errorMessage: string | null
+    duration: number | null
+    createdAt: Date
+    _count: IntegrationLogCountAggregateOutputType | null
+    _avg: IntegrationLogAvgAggregateOutputType | null
+    _sum: IntegrationLogSumAggregateOutputType | null
+    _min: IntegrationLogMinAggregateOutputType | null
+    _max: IntegrationLogMaxAggregateOutputType | null
+  }
+
+  type GetIntegrationLogGroupByPayload<T extends IntegrationLogGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<IntegrationLogGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof IntegrationLogGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], IntegrationLogGroupByOutputType[P]>
+            : GetScalarType<T[P], IntegrationLogGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type IntegrationLogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    integrationId?: boolean
+    provider?: boolean
+    category?: boolean
+    action?: boolean
+    status?: boolean
+    requestData?: boolean
+    responseData?: boolean
+    errorMessage?: boolean
+    duration?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["integrationLog"]>
+
+  export type IntegrationLogSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    integrationId?: boolean
+    provider?: boolean
+    category?: boolean
+    action?: boolean
+    status?: boolean
+    requestData?: boolean
+    responseData?: boolean
+    errorMessage?: boolean
+    duration?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["integrationLog"]>
+
+  export type IntegrationLogSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    integrationId?: boolean
+    provider?: boolean
+    category?: boolean
+    action?: boolean
+    status?: boolean
+    requestData?: boolean
+    responseData?: boolean
+    errorMessage?: boolean
+    duration?: boolean
+    createdAt?: boolean
+  }
+
+
+  export type $IntegrationLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "IntegrationLog"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      integrationId: string | null
+      provider: string
+      category: string
+      action: string
+      status: string
+      requestData: Prisma.JsonValue | null
+      responseData: Prisma.JsonValue | null
+      errorMessage: string | null
+      duration: number | null
+      createdAt: Date
+    }, ExtArgs["result"]["integrationLog"]>
+    composites: {}
+  }
+
+  type IntegrationLogGetPayload<S extends boolean | null | undefined | IntegrationLogDefaultArgs> = $Result.GetResult<Prisma.$IntegrationLogPayload, S>
+
+  type IntegrationLogCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<IntegrationLogFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: IntegrationLogCountAggregateInputType | true
+    }
+
+  export interface IntegrationLogDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['IntegrationLog'], meta: { name: 'IntegrationLog' } }
+    /**
+     * Find zero or one IntegrationLog that matches the filter.
+     * @param {IntegrationLogFindUniqueArgs} args - Arguments to find a IntegrationLog
+     * @example
+     * // Get one IntegrationLog
+     * const integrationLog = await prisma.integrationLog.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends IntegrationLogFindUniqueArgs>(args: SelectSubset<T, IntegrationLogFindUniqueArgs<ExtArgs>>): Prisma__IntegrationLogClient<$Result.GetResult<Prisma.$IntegrationLogPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one IntegrationLog that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {IntegrationLogFindUniqueOrThrowArgs} args - Arguments to find a IntegrationLog
+     * @example
+     * // Get one IntegrationLog
+     * const integrationLog = await prisma.integrationLog.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends IntegrationLogFindUniqueOrThrowArgs>(args: SelectSubset<T, IntegrationLogFindUniqueOrThrowArgs<ExtArgs>>): Prisma__IntegrationLogClient<$Result.GetResult<Prisma.$IntegrationLogPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first IntegrationLog that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationLogFindFirstArgs} args - Arguments to find a IntegrationLog
+     * @example
+     * // Get one IntegrationLog
+     * const integrationLog = await prisma.integrationLog.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends IntegrationLogFindFirstArgs>(args?: SelectSubset<T, IntegrationLogFindFirstArgs<ExtArgs>>): Prisma__IntegrationLogClient<$Result.GetResult<Prisma.$IntegrationLogPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first IntegrationLog that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationLogFindFirstOrThrowArgs} args - Arguments to find a IntegrationLog
+     * @example
+     * // Get one IntegrationLog
+     * const integrationLog = await prisma.integrationLog.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends IntegrationLogFindFirstOrThrowArgs>(args?: SelectSubset<T, IntegrationLogFindFirstOrThrowArgs<ExtArgs>>): Prisma__IntegrationLogClient<$Result.GetResult<Prisma.$IntegrationLogPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more IntegrationLogs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationLogFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all IntegrationLogs
+     * const integrationLogs = await prisma.integrationLog.findMany()
+     * 
+     * // Get first 10 IntegrationLogs
+     * const integrationLogs = await prisma.integrationLog.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const integrationLogWithIdOnly = await prisma.integrationLog.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends IntegrationLogFindManyArgs>(args?: SelectSubset<T, IntegrationLogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegrationLogPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a IntegrationLog.
+     * @param {IntegrationLogCreateArgs} args - Arguments to create a IntegrationLog.
+     * @example
+     * // Create one IntegrationLog
+     * const IntegrationLog = await prisma.integrationLog.create({
+     *   data: {
+     *     // ... data to create a IntegrationLog
+     *   }
+     * })
+     * 
+     */
+    create<T extends IntegrationLogCreateArgs>(args: SelectSubset<T, IntegrationLogCreateArgs<ExtArgs>>): Prisma__IntegrationLogClient<$Result.GetResult<Prisma.$IntegrationLogPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many IntegrationLogs.
+     * @param {IntegrationLogCreateManyArgs} args - Arguments to create many IntegrationLogs.
+     * @example
+     * // Create many IntegrationLogs
+     * const integrationLog = await prisma.integrationLog.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends IntegrationLogCreateManyArgs>(args?: SelectSubset<T, IntegrationLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many IntegrationLogs and returns the data saved in the database.
+     * @param {IntegrationLogCreateManyAndReturnArgs} args - Arguments to create many IntegrationLogs.
+     * @example
+     * // Create many IntegrationLogs
+     * const integrationLog = await prisma.integrationLog.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many IntegrationLogs and only return the `id`
+     * const integrationLogWithIdOnly = await prisma.integrationLog.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends IntegrationLogCreateManyAndReturnArgs>(args?: SelectSubset<T, IntegrationLogCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegrationLogPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a IntegrationLog.
+     * @param {IntegrationLogDeleteArgs} args - Arguments to delete one IntegrationLog.
+     * @example
+     * // Delete one IntegrationLog
+     * const IntegrationLog = await prisma.integrationLog.delete({
+     *   where: {
+     *     // ... filter to delete one IntegrationLog
+     *   }
+     * })
+     * 
+     */
+    delete<T extends IntegrationLogDeleteArgs>(args: SelectSubset<T, IntegrationLogDeleteArgs<ExtArgs>>): Prisma__IntegrationLogClient<$Result.GetResult<Prisma.$IntegrationLogPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one IntegrationLog.
+     * @param {IntegrationLogUpdateArgs} args - Arguments to update one IntegrationLog.
+     * @example
+     * // Update one IntegrationLog
+     * const integrationLog = await prisma.integrationLog.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends IntegrationLogUpdateArgs>(args: SelectSubset<T, IntegrationLogUpdateArgs<ExtArgs>>): Prisma__IntegrationLogClient<$Result.GetResult<Prisma.$IntegrationLogPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more IntegrationLogs.
+     * @param {IntegrationLogDeleteManyArgs} args - Arguments to filter IntegrationLogs to delete.
+     * @example
+     * // Delete a few IntegrationLogs
+     * const { count } = await prisma.integrationLog.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends IntegrationLogDeleteManyArgs>(args?: SelectSubset<T, IntegrationLogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more IntegrationLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationLogUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many IntegrationLogs
+     * const integrationLog = await prisma.integrationLog.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends IntegrationLogUpdateManyArgs>(args: SelectSubset<T, IntegrationLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one IntegrationLog.
+     * @param {IntegrationLogUpsertArgs} args - Arguments to update or create a IntegrationLog.
+     * @example
+     * // Update or create a IntegrationLog
+     * const integrationLog = await prisma.integrationLog.upsert({
+     *   create: {
+     *     // ... data to create a IntegrationLog
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the IntegrationLog we want to update
+     *   }
+     * })
+     */
+    upsert<T extends IntegrationLogUpsertArgs>(args: SelectSubset<T, IntegrationLogUpsertArgs<ExtArgs>>): Prisma__IntegrationLogClient<$Result.GetResult<Prisma.$IntegrationLogPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of IntegrationLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationLogCountArgs} args - Arguments to filter IntegrationLogs to count.
+     * @example
+     * // Count the number of IntegrationLogs
+     * const count = await prisma.integrationLog.count({
+     *   where: {
+     *     // ... the filter for the IntegrationLogs we want to count
+     *   }
+     * })
+    **/
+    count<T extends IntegrationLogCountArgs>(
+      args?: Subset<T, IntegrationLogCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], IntegrationLogCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a IntegrationLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationLogAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends IntegrationLogAggregateArgs>(args: Subset<T, IntegrationLogAggregateArgs>): Prisma.PrismaPromise<GetIntegrationLogAggregateType<T>>
+
+    /**
+     * Group by IntegrationLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationLogGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends IntegrationLogGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: IntegrationLogGroupByArgs['orderBy'] }
+        : { orderBy?: IntegrationLogGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, IntegrationLogGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetIntegrationLogGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the IntegrationLog model
+   */
+  readonly fields: IntegrationLogFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for IntegrationLog.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__IntegrationLogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the IntegrationLog model
+   */ 
+  interface IntegrationLogFieldRefs {
+    readonly id: FieldRef<"IntegrationLog", 'String'>
+    readonly tenantId: FieldRef<"IntegrationLog", 'String'>
+    readonly integrationId: FieldRef<"IntegrationLog", 'String'>
+    readonly provider: FieldRef<"IntegrationLog", 'String'>
+    readonly category: FieldRef<"IntegrationLog", 'String'>
+    readonly action: FieldRef<"IntegrationLog", 'String'>
+    readonly status: FieldRef<"IntegrationLog", 'String'>
+    readonly requestData: FieldRef<"IntegrationLog", 'Json'>
+    readonly responseData: FieldRef<"IntegrationLog", 'Json'>
+    readonly errorMessage: FieldRef<"IntegrationLog", 'String'>
+    readonly duration: FieldRef<"IntegrationLog", 'Int'>
+    readonly createdAt: FieldRef<"IntegrationLog", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * IntegrationLog findUnique
+   */
+  export type IntegrationLogFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationLog
+     */
+    select?: IntegrationLogSelect<ExtArgs> | null
+    /**
+     * Filter, which IntegrationLog to fetch.
+     */
+    where: IntegrationLogWhereUniqueInput
+  }
+
+  /**
+   * IntegrationLog findUniqueOrThrow
+   */
+  export type IntegrationLogFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationLog
+     */
+    select?: IntegrationLogSelect<ExtArgs> | null
+    /**
+     * Filter, which IntegrationLog to fetch.
+     */
+    where: IntegrationLogWhereUniqueInput
+  }
+
+  /**
+   * IntegrationLog findFirst
+   */
+  export type IntegrationLogFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationLog
+     */
+    select?: IntegrationLogSelect<ExtArgs> | null
+    /**
+     * Filter, which IntegrationLog to fetch.
+     */
+    where?: IntegrationLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of IntegrationLogs to fetch.
+     */
+    orderBy?: IntegrationLogOrderByWithRelationInput | IntegrationLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for IntegrationLogs.
+     */
+    cursor?: IntegrationLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` IntegrationLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` IntegrationLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of IntegrationLogs.
+     */
+    distinct?: IntegrationLogScalarFieldEnum | IntegrationLogScalarFieldEnum[]
+  }
+
+  /**
+   * IntegrationLog findFirstOrThrow
+   */
+  export type IntegrationLogFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationLog
+     */
+    select?: IntegrationLogSelect<ExtArgs> | null
+    /**
+     * Filter, which IntegrationLog to fetch.
+     */
+    where?: IntegrationLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of IntegrationLogs to fetch.
+     */
+    orderBy?: IntegrationLogOrderByWithRelationInput | IntegrationLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for IntegrationLogs.
+     */
+    cursor?: IntegrationLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` IntegrationLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` IntegrationLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of IntegrationLogs.
+     */
+    distinct?: IntegrationLogScalarFieldEnum | IntegrationLogScalarFieldEnum[]
+  }
+
+  /**
+   * IntegrationLog findMany
+   */
+  export type IntegrationLogFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationLog
+     */
+    select?: IntegrationLogSelect<ExtArgs> | null
+    /**
+     * Filter, which IntegrationLogs to fetch.
+     */
+    where?: IntegrationLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of IntegrationLogs to fetch.
+     */
+    orderBy?: IntegrationLogOrderByWithRelationInput | IntegrationLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing IntegrationLogs.
+     */
+    cursor?: IntegrationLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` IntegrationLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` IntegrationLogs.
+     */
+    skip?: number
+    distinct?: IntegrationLogScalarFieldEnum | IntegrationLogScalarFieldEnum[]
+  }
+
+  /**
+   * IntegrationLog create
+   */
+  export type IntegrationLogCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationLog
+     */
+    select?: IntegrationLogSelect<ExtArgs> | null
+    /**
+     * The data needed to create a IntegrationLog.
+     */
+    data: XOR<IntegrationLogCreateInput, IntegrationLogUncheckedCreateInput>
+  }
+
+  /**
+   * IntegrationLog createMany
+   */
+  export type IntegrationLogCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many IntegrationLogs.
+     */
+    data: IntegrationLogCreateManyInput | IntegrationLogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * IntegrationLog createManyAndReturn
+   */
+  export type IntegrationLogCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationLog
+     */
+    select?: IntegrationLogSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many IntegrationLogs.
+     */
+    data: IntegrationLogCreateManyInput | IntegrationLogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * IntegrationLog update
+   */
+  export type IntegrationLogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationLog
+     */
+    select?: IntegrationLogSelect<ExtArgs> | null
+    /**
+     * The data needed to update a IntegrationLog.
+     */
+    data: XOR<IntegrationLogUpdateInput, IntegrationLogUncheckedUpdateInput>
+    /**
+     * Choose, which IntegrationLog to update.
+     */
+    where: IntegrationLogWhereUniqueInput
+  }
+
+  /**
+   * IntegrationLog updateMany
+   */
+  export type IntegrationLogUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update IntegrationLogs.
+     */
+    data: XOR<IntegrationLogUpdateManyMutationInput, IntegrationLogUncheckedUpdateManyInput>
+    /**
+     * Filter which IntegrationLogs to update
+     */
+    where?: IntegrationLogWhereInput
+  }
+
+  /**
+   * IntegrationLog upsert
+   */
+  export type IntegrationLogUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationLog
+     */
+    select?: IntegrationLogSelect<ExtArgs> | null
+    /**
+     * The filter to search for the IntegrationLog to update in case it exists.
+     */
+    where: IntegrationLogWhereUniqueInput
+    /**
+     * In case the IntegrationLog found by the `where` argument doesn't exist, create a new IntegrationLog with this data.
+     */
+    create: XOR<IntegrationLogCreateInput, IntegrationLogUncheckedCreateInput>
+    /**
+     * In case the IntegrationLog was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<IntegrationLogUpdateInput, IntegrationLogUncheckedUpdateInput>
+  }
+
+  /**
+   * IntegrationLog delete
+   */
+  export type IntegrationLogDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationLog
+     */
+    select?: IntegrationLogSelect<ExtArgs> | null
+    /**
+     * Filter which IntegrationLog to delete.
+     */
+    where: IntegrationLogWhereUniqueInput
+  }
+
+  /**
+   * IntegrationLog deleteMany
+   */
+  export type IntegrationLogDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which IntegrationLogs to delete
+     */
+    where?: IntegrationLogWhereInput
+  }
+
+  /**
+   * IntegrationLog without action
+   */
+  export type IntegrationLogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationLog
+     */
+    select?: IntegrationLogSelect<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -56896,6 +59112,48 @@ export namespace Prisma {
   };
 
   export type MessageQueueScalarFieldEnum = (typeof MessageQueueScalarFieldEnum)[keyof typeof MessageQueueScalarFieldEnum]
+
+
+  export const IntegrationScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    name: 'name',
+    provider: 'provider',
+    category: 'category',
+    status: 'status',
+    isPrimary: 'isPrimary',
+    priority: 'priority',
+    config: 'config',
+    metadata: 'metadata',
+    healthStatus: 'healthStatus',
+    lastHealthCheck: 'lastHealthCheck',
+    usageStats: 'usageStats',
+    assignmentId: 'assignmentId',
+    isOverride: 'isOverride',
+    overridesIntegrationId: 'overridesIntegrationId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type IntegrationScalarFieldEnum = (typeof IntegrationScalarFieldEnum)[keyof typeof IntegrationScalarFieldEnum]
+
+
+  export const IntegrationLogScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    integrationId: 'integrationId',
+    provider: 'provider',
+    category: 'category',
+    action: 'action',
+    status: 'status',
+    requestData: 'requestData',
+    responseData: 'responseData',
+    errorMessage: 'errorMessage',
+    duration: 'duration',
+    createdAt: 'createdAt'
+  };
+
+  export type IntegrationLogScalarFieldEnum = (typeof IntegrationLogScalarFieldEnum)[keyof typeof IntegrationLogScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -62457,6 +64715,215 @@ export namespace Prisma {
     campaignId?: StringNullableWithAggregatesFilter<"MessageQueue"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"MessageQueue"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"MessageQueue"> | Date | string
+  }
+
+  export type IntegrationWhereInput = {
+    AND?: IntegrationWhereInput | IntegrationWhereInput[]
+    OR?: IntegrationWhereInput[]
+    NOT?: IntegrationWhereInput | IntegrationWhereInput[]
+    id?: StringFilter<"Integration"> | string
+    tenantId?: StringFilter<"Integration"> | string
+    name?: StringFilter<"Integration"> | string
+    provider?: StringFilter<"Integration"> | string
+    category?: StringFilter<"Integration"> | string
+    status?: StringFilter<"Integration"> | string
+    isPrimary?: BoolFilter<"Integration"> | boolean
+    priority?: IntFilter<"Integration"> | number
+    config?: JsonFilter<"Integration">
+    metadata?: JsonNullableFilter<"Integration">
+    healthStatus?: StringNullableFilter<"Integration"> | string | null
+    lastHealthCheck?: DateTimeNullableFilter<"Integration"> | Date | string | null
+    usageStats?: JsonNullableFilter<"Integration">
+    assignmentId?: StringNullableFilter<"Integration"> | string | null
+    isOverride?: BoolFilter<"Integration"> | boolean
+    overridesIntegrationId?: StringNullableFilter<"Integration"> | string | null
+    createdAt?: DateTimeFilter<"Integration"> | Date | string
+    updatedAt?: DateTimeFilter<"Integration"> | Date | string
+  }
+
+  export type IntegrationOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    provider?: SortOrder
+    category?: SortOrder
+    status?: SortOrder
+    isPrimary?: SortOrder
+    priority?: SortOrder
+    config?: SortOrder
+    metadata?: SortOrderInput | SortOrder
+    healthStatus?: SortOrderInput | SortOrder
+    lastHealthCheck?: SortOrderInput | SortOrder
+    usageStats?: SortOrderInput | SortOrder
+    assignmentId?: SortOrderInput | SortOrder
+    isOverride?: SortOrder
+    overridesIntegrationId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type IntegrationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenantId_provider_name?: IntegrationTenantIdProviderNameCompoundUniqueInput
+    AND?: IntegrationWhereInput | IntegrationWhereInput[]
+    OR?: IntegrationWhereInput[]
+    NOT?: IntegrationWhereInput | IntegrationWhereInput[]
+    tenantId?: StringFilter<"Integration"> | string
+    name?: StringFilter<"Integration"> | string
+    provider?: StringFilter<"Integration"> | string
+    category?: StringFilter<"Integration"> | string
+    status?: StringFilter<"Integration"> | string
+    isPrimary?: BoolFilter<"Integration"> | boolean
+    priority?: IntFilter<"Integration"> | number
+    config?: JsonFilter<"Integration">
+    metadata?: JsonNullableFilter<"Integration">
+    healthStatus?: StringNullableFilter<"Integration"> | string | null
+    lastHealthCheck?: DateTimeNullableFilter<"Integration"> | Date | string | null
+    usageStats?: JsonNullableFilter<"Integration">
+    assignmentId?: StringNullableFilter<"Integration"> | string | null
+    isOverride?: BoolFilter<"Integration"> | boolean
+    overridesIntegrationId?: StringNullableFilter<"Integration"> | string | null
+    createdAt?: DateTimeFilter<"Integration"> | Date | string
+    updatedAt?: DateTimeFilter<"Integration"> | Date | string
+  }, "id" | "tenantId_provider_name">
+
+  export type IntegrationOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    provider?: SortOrder
+    category?: SortOrder
+    status?: SortOrder
+    isPrimary?: SortOrder
+    priority?: SortOrder
+    config?: SortOrder
+    metadata?: SortOrderInput | SortOrder
+    healthStatus?: SortOrderInput | SortOrder
+    lastHealthCheck?: SortOrderInput | SortOrder
+    usageStats?: SortOrderInput | SortOrder
+    assignmentId?: SortOrderInput | SortOrder
+    isOverride?: SortOrder
+    overridesIntegrationId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: IntegrationCountOrderByAggregateInput
+    _avg?: IntegrationAvgOrderByAggregateInput
+    _max?: IntegrationMaxOrderByAggregateInput
+    _min?: IntegrationMinOrderByAggregateInput
+    _sum?: IntegrationSumOrderByAggregateInput
+  }
+
+  export type IntegrationScalarWhereWithAggregatesInput = {
+    AND?: IntegrationScalarWhereWithAggregatesInput | IntegrationScalarWhereWithAggregatesInput[]
+    OR?: IntegrationScalarWhereWithAggregatesInput[]
+    NOT?: IntegrationScalarWhereWithAggregatesInput | IntegrationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Integration"> | string
+    tenantId?: StringWithAggregatesFilter<"Integration"> | string
+    name?: StringWithAggregatesFilter<"Integration"> | string
+    provider?: StringWithAggregatesFilter<"Integration"> | string
+    category?: StringWithAggregatesFilter<"Integration"> | string
+    status?: StringWithAggregatesFilter<"Integration"> | string
+    isPrimary?: BoolWithAggregatesFilter<"Integration"> | boolean
+    priority?: IntWithAggregatesFilter<"Integration"> | number
+    config?: JsonWithAggregatesFilter<"Integration">
+    metadata?: JsonNullableWithAggregatesFilter<"Integration">
+    healthStatus?: StringNullableWithAggregatesFilter<"Integration"> | string | null
+    lastHealthCheck?: DateTimeNullableWithAggregatesFilter<"Integration"> | Date | string | null
+    usageStats?: JsonNullableWithAggregatesFilter<"Integration">
+    assignmentId?: StringNullableWithAggregatesFilter<"Integration"> | string | null
+    isOverride?: BoolWithAggregatesFilter<"Integration"> | boolean
+    overridesIntegrationId?: StringNullableWithAggregatesFilter<"Integration"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Integration"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Integration"> | Date | string
+  }
+
+  export type IntegrationLogWhereInput = {
+    AND?: IntegrationLogWhereInput | IntegrationLogWhereInput[]
+    OR?: IntegrationLogWhereInput[]
+    NOT?: IntegrationLogWhereInput | IntegrationLogWhereInput[]
+    id?: StringFilter<"IntegrationLog"> | string
+    tenantId?: StringFilter<"IntegrationLog"> | string
+    integrationId?: StringNullableFilter<"IntegrationLog"> | string | null
+    provider?: StringFilter<"IntegrationLog"> | string
+    category?: StringFilter<"IntegrationLog"> | string
+    action?: StringFilter<"IntegrationLog"> | string
+    status?: StringFilter<"IntegrationLog"> | string
+    requestData?: JsonNullableFilter<"IntegrationLog">
+    responseData?: JsonNullableFilter<"IntegrationLog">
+    errorMessage?: StringNullableFilter<"IntegrationLog"> | string | null
+    duration?: IntNullableFilter<"IntegrationLog"> | number | null
+    createdAt?: DateTimeFilter<"IntegrationLog"> | Date | string
+  }
+
+  export type IntegrationLogOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    integrationId?: SortOrderInput | SortOrder
+    provider?: SortOrder
+    category?: SortOrder
+    action?: SortOrder
+    status?: SortOrder
+    requestData?: SortOrderInput | SortOrder
+    responseData?: SortOrderInput | SortOrder
+    errorMessage?: SortOrderInput | SortOrder
+    duration?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type IntegrationLogWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: IntegrationLogWhereInput | IntegrationLogWhereInput[]
+    OR?: IntegrationLogWhereInput[]
+    NOT?: IntegrationLogWhereInput | IntegrationLogWhereInput[]
+    tenantId?: StringFilter<"IntegrationLog"> | string
+    integrationId?: StringNullableFilter<"IntegrationLog"> | string | null
+    provider?: StringFilter<"IntegrationLog"> | string
+    category?: StringFilter<"IntegrationLog"> | string
+    action?: StringFilter<"IntegrationLog"> | string
+    status?: StringFilter<"IntegrationLog"> | string
+    requestData?: JsonNullableFilter<"IntegrationLog">
+    responseData?: JsonNullableFilter<"IntegrationLog">
+    errorMessage?: StringNullableFilter<"IntegrationLog"> | string | null
+    duration?: IntNullableFilter<"IntegrationLog"> | number | null
+    createdAt?: DateTimeFilter<"IntegrationLog"> | Date | string
+  }, "id">
+
+  export type IntegrationLogOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    integrationId?: SortOrderInput | SortOrder
+    provider?: SortOrder
+    category?: SortOrder
+    action?: SortOrder
+    status?: SortOrder
+    requestData?: SortOrderInput | SortOrder
+    responseData?: SortOrderInput | SortOrder
+    errorMessage?: SortOrderInput | SortOrder
+    duration?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: IntegrationLogCountOrderByAggregateInput
+    _avg?: IntegrationLogAvgOrderByAggregateInput
+    _max?: IntegrationLogMaxOrderByAggregateInput
+    _min?: IntegrationLogMinOrderByAggregateInput
+    _sum?: IntegrationLogSumOrderByAggregateInput
+  }
+
+  export type IntegrationLogScalarWhereWithAggregatesInput = {
+    AND?: IntegrationLogScalarWhereWithAggregatesInput | IntegrationLogScalarWhereWithAggregatesInput[]
+    OR?: IntegrationLogScalarWhereWithAggregatesInput[]
+    NOT?: IntegrationLogScalarWhereWithAggregatesInput | IntegrationLogScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"IntegrationLog"> | string
+    tenantId?: StringWithAggregatesFilter<"IntegrationLog"> | string
+    integrationId?: StringNullableWithAggregatesFilter<"IntegrationLog"> | string | null
+    provider?: StringWithAggregatesFilter<"IntegrationLog"> | string
+    category?: StringWithAggregatesFilter<"IntegrationLog"> | string
+    action?: StringWithAggregatesFilter<"IntegrationLog"> | string
+    status?: StringWithAggregatesFilter<"IntegrationLog"> | string
+    requestData?: JsonNullableWithAggregatesFilter<"IntegrationLog">
+    responseData?: JsonNullableWithAggregatesFilter<"IntegrationLog">
+    errorMessage?: StringNullableWithAggregatesFilter<"IntegrationLog"> | string | null
+    duration?: IntNullableWithAggregatesFilter<"IntegrationLog"> | number | null
+    createdAt?: DateTimeWithAggregatesFilter<"IntegrationLog"> | Date | string
   }
 
   export type TenantConfigCreateInput = {
@@ -68932,6 +71399,258 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type IntegrationCreateInput = {
+    id?: string
+    tenantId: string
+    name: string
+    provider: string
+    category: string
+    status?: string
+    isPrimary?: boolean
+    priority?: number
+    config: JsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    healthStatus?: string | null
+    lastHealthCheck?: Date | string | null
+    usageStats?: NullableJsonNullValueInput | InputJsonValue
+    assignmentId?: string | null
+    isOverride?: boolean
+    overridesIntegrationId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type IntegrationUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    name: string
+    provider: string
+    category: string
+    status?: string
+    isPrimary?: boolean
+    priority?: number
+    config: JsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    healthStatus?: string | null
+    lastHealthCheck?: Date | string | null
+    usageStats?: NullableJsonNullValueInput | InputJsonValue
+    assignmentId?: string | null
+    isOverride?: boolean
+    overridesIntegrationId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type IntegrationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    provider?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    config?: JsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    healthStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    lastHealthCheck?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    usageStats?: NullableJsonNullValueInput | InputJsonValue
+    assignmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    isOverride?: BoolFieldUpdateOperationsInput | boolean
+    overridesIntegrationId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IntegrationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    provider?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    config?: JsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    healthStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    lastHealthCheck?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    usageStats?: NullableJsonNullValueInput | InputJsonValue
+    assignmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    isOverride?: BoolFieldUpdateOperationsInput | boolean
+    overridesIntegrationId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IntegrationCreateManyInput = {
+    id?: string
+    tenantId: string
+    name: string
+    provider: string
+    category: string
+    status?: string
+    isPrimary?: boolean
+    priority?: number
+    config: JsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    healthStatus?: string | null
+    lastHealthCheck?: Date | string | null
+    usageStats?: NullableJsonNullValueInput | InputJsonValue
+    assignmentId?: string | null
+    isOverride?: boolean
+    overridesIntegrationId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type IntegrationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    provider?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    config?: JsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    healthStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    lastHealthCheck?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    usageStats?: NullableJsonNullValueInput | InputJsonValue
+    assignmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    isOverride?: BoolFieldUpdateOperationsInput | boolean
+    overridesIntegrationId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IntegrationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    provider?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    config?: JsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    healthStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    lastHealthCheck?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    usageStats?: NullableJsonNullValueInput | InputJsonValue
+    assignmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    isOverride?: BoolFieldUpdateOperationsInput | boolean
+    overridesIntegrationId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IntegrationLogCreateInput = {
+    id?: string
+    tenantId: string
+    integrationId?: string | null
+    provider: string
+    category: string
+    action: string
+    status: string
+    requestData?: NullableJsonNullValueInput | InputJsonValue
+    responseData?: NullableJsonNullValueInput | InputJsonValue
+    errorMessage?: string | null
+    duration?: number | null
+    createdAt?: Date | string
+  }
+
+  export type IntegrationLogUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    integrationId?: string | null
+    provider: string
+    category: string
+    action: string
+    status: string
+    requestData?: NullableJsonNullValueInput | InputJsonValue
+    responseData?: NullableJsonNullValueInput | InputJsonValue
+    errorMessage?: string | null
+    duration?: number | null
+    createdAt?: Date | string
+  }
+
+  export type IntegrationLogUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    integrationId?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    requestData?: NullableJsonNullValueInput | InputJsonValue
+    responseData?: NullableJsonNullValueInput | InputJsonValue
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    duration?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IntegrationLogUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    integrationId?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    requestData?: NullableJsonNullValueInput | InputJsonValue
+    responseData?: NullableJsonNullValueInput | InputJsonValue
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    duration?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IntegrationLogCreateManyInput = {
+    id?: string
+    tenantId: string
+    integrationId?: string | null
+    provider: string
+    category: string
+    action: string
+    status: string
+    requestData?: NullableJsonNullValueInput | InputJsonValue
+    responseData?: NullableJsonNullValueInput | InputJsonValue
+    errorMessage?: string | null
+    duration?: number | null
+    createdAt?: Date | string
+  }
+
+  export type IntegrationLogUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    integrationId?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    requestData?: NullableJsonNullValueInput | InputJsonValue
+    responseData?: NullableJsonNullValueInput | InputJsonValue
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    duration?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IntegrationLogUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    integrationId?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    action?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    requestData?: NullableJsonNullValueInput | InputJsonValue
+    responseData?: NullableJsonNullValueInput | InputJsonValue
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    duration?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -72783,6 +75502,126 @@ export namespace Prisma {
     priority?: SortOrder
     attempts?: SortOrder
     maxAttempts?: SortOrder
+  }
+
+  export type IntegrationTenantIdProviderNameCompoundUniqueInput = {
+    tenantId: string
+    provider: string
+    name: string
+  }
+
+  export type IntegrationCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    provider?: SortOrder
+    category?: SortOrder
+    status?: SortOrder
+    isPrimary?: SortOrder
+    priority?: SortOrder
+    config?: SortOrder
+    metadata?: SortOrder
+    healthStatus?: SortOrder
+    lastHealthCheck?: SortOrder
+    usageStats?: SortOrder
+    assignmentId?: SortOrder
+    isOverride?: SortOrder
+    overridesIntegrationId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type IntegrationAvgOrderByAggregateInput = {
+    priority?: SortOrder
+  }
+
+  export type IntegrationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    provider?: SortOrder
+    category?: SortOrder
+    status?: SortOrder
+    isPrimary?: SortOrder
+    priority?: SortOrder
+    healthStatus?: SortOrder
+    lastHealthCheck?: SortOrder
+    assignmentId?: SortOrder
+    isOverride?: SortOrder
+    overridesIntegrationId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type IntegrationMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    provider?: SortOrder
+    category?: SortOrder
+    status?: SortOrder
+    isPrimary?: SortOrder
+    priority?: SortOrder
+    healthStatus?: SortOrder
+    lastHealthCheck?: SortOrder
+    assignmentId?: SortOrder
+    isOverride?: SortOrder
+    overridesIntegrationId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type IntegrationSumOrderByAggregateInput = {
+    priority?: SortOrder
+  }
+
+  export type IntegrationLogCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    integrationId?: SortOrder
+    provider?: SortOrder
+    category?: SortOrder
+    action?: SortOrder
+    status?: SortOrder
+    requestData?: SortOrder
+    responseData?: SortOrder
+    errorMessage?: SortOrder
+    duration?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type IntegrationLogAvgOrderByAggregateInput = {
+    duration?: SortOrder
+  }
+
+  export type IntegrationLogMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    integrationId?: SortOrder
+    provider?: SortOrder
+    category?: SortOrder
+    action?: SortOrder
+    status?: SortOrder
+    errorMessage?: SortOrder
+    duration?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type IntegrationLogMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    integrationId?: SortOrder
+    provider?: SortOrder
+    category?: SortOrder
+    action?: SortOrder
+    status?: SortOrder
+    errorMessage?: SortOrder
+    duration?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type IntegrationLogSumOrderByAggregateInput = {
+    duration?: SortOrder
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -86959,6 +89798,14 @@ export namespace Prisma {
      * @deprecated Use MessageQueueDefaultArgs instead
      */
     export type MessageQueueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = MessageQueueDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use IntegrationDefaultArgs instead
+     */
+    export type IntegrationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = IntegrationDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use IntegrationLogDefaultArgs instead
+     */
+    export type IntegrationLogArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = IntegrationLogDefaultArgs<ExtArgs>
 
   /**
    * Batch Payload for updateMany & deleteMany & createMany

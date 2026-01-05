@@ -4,23 +4,23 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
-import { Button, Dialog, DialogContent, DialogTrigger, ScrollArea } from "@healthai/ui"
+import { Button, Dialog, DialogContent, DialogTrigger } from "@healthai/ui"
 import { Menu, LogOut } from "lucide-react"
-import { useSession, signOut } from "next-auth/react"
 import { getNavItemsForRole } from "./role-nav-config"
 import { useState } from "react"
+import { useDashboard } from "./dashboard-context"
 
 interface SidebarProps extends React.HTMLAttributes<HTMLDivElement> {
     className?: string
 }
 
 export function Sidebar({ className }: SidebarProps) {
-    const { data: session, status } = useSession()
+    const { user, isLoading } = useDashboard()
     const pathname = usePathname()
-    const role = session?.user?.role
+    const role = user?.role
     const navItems = getNavItemsForRole(role)
 
-    if (status === "loading") {
+    if (isLoading) {
         return (
             <div className={cn("pb-12 h-screen border-r bg-card hidden lg:block w-64", className)}>
                 <div className="space-y-4 py-4 h-full flex flex-col">
@@ -70,10 +70,25 @@ export function Sidebar({ className }: SidebarProps) {
 // Mobile Sidebar
 export function MobileSidebar() {
     const [open, setOpen] = useState(false)
-    const { data: session } = useSession()
-    const role = session?.user?.role
+    const { user } = useDashboard()
+    const role = user?.role
     const navItems = getNavItemsForRole(role)
     const pathname = usePathname()
+
+    const handleLogout = async () => {
+        const authGatewayUrl = process.env.NEXT_PUBLIC_AUTH_GATEWAY_URL || 'http://localhost:3004'
+
+        try {
+            await fetch(`${authGatewayUrl}/api/auth/logout`, {
+                method: 'POST',
+                credentials: 'include'
+            })
+            window.location.href = `${authGatewayUrl}/login`
+        } catch (error) {
+            console.error('Logout failed:', error)
+            window.location.href = `${authGatewayUrl}/login`
+        }
+    }
 
     // Using Dialog as fallback for Sheet
     return (
@@ -113,7 +128,7 @@ export function MobileSidebar() {
                         <Button
                             variant="ghost"
                             className="w-full justify-start"
-                            onClick={() => signOut({ callbackUrl: `${window.location.origin}/login` })}
+                            onClick={handleLogout}
                         >
                             <LogOut className="mr-2 h-4 w-4" />
                             Logout

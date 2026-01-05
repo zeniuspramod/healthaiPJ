@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
-import { getServerSession } from "next-auth"
-import { authOptions } from "@/auth"
+import { getCurrentUser } from '@/lib/auth'
+
 
 // In-memory notification storage
 const notifications = new Map<string, any[]>()
@@ -10,16 +10,16 @@ export async function PUT(
     { params }: { params: { id: string } }
 ) {
     try {
-        const session = await getServerSession(authOptions)
-        if (!session?.user?.id) {
+        const user = await getCurrentUser()
+        if (!user?.id) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
-        const userNotifications = notifications.get(session.user.id) || []
+        const userNotifications = notifications.get(user.id) || []
         const updated = userNotifications.map(n =>
             n.id === params.id ? { ...n, read: true } : n
         )
-        notifications.set(session.user.id, updated)
+        notifications.set(user.id, updated)
 
         return NextResponse.json({ success: true })
     } catch (error) {

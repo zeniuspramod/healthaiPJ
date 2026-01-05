@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from "next/server"
-import { getServerSession } from "next-auth"
-import { authOptions } from "@/auth"
+import { getCurrentUser } from '@/lib/auth'
+
 import { getDiagnosticTenantContext } from "@healthai/database"
 import { subDays } from "date-fns"
 
 export async function GET(request: NextRequest) {
     try {
-        const session = await getServerSession(authOptions)
-        if (!session?.user?.tenantId) {
+        const user = await getCurrentUser()
+        if (!user?.tenantId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
@@ -15,12 +15,12 @@ export async function GET(request: NextRequest) {
         const startDate = searchParams.get("startDate") ? new Date(searchParams.get("startDate")!) : subDays(new Date(), 30)
         const endDate = searchParams.get("endDate") ? new Date(searchParams.get("endDate")!) : new Date()
 
-        const { db } = await getDiagnosticTenantContext(session.user.tenantId)
+        const { db } = await getDiagnosticTenantContext(user.tenantId)
 
         // Revenue stats
         const payments = await db.payment.aggregate({
             where: {
-                tenantId: session.user.tenantId,
+                tenantId: user.tenantId,
                 createdAt: {
                     gte: startDate,
                     lte: endDate,
@@ -34,7 +34,7 @@ export async function GET(request: NextRequest) {
 
         const todayPayments = await db.payment.aggregate({
             where: {
-                tenantId: session.user.tenantId,
+                tenantId: user.tenantId,
                 createdAt: {
                     gte: new Date(new Date().setHours(0, 0, 0, 0)),
                 },
@@ -47,7 +47,7 @@ export async function GET(request: NextRequest) {
 
         const weekPayments = await db.payment.aggregate({
             where: {
-                tenantId: session.user.tenantId,
+                tenantId: user.tenantId,
                 createdAt: {
                     gte: subDays(new Date(), 7),
                 },
@@ -61,7 +61,7 @@ export async function GET(request: NextRequest) {
         // Test stats
         const totalTests = await db.labOrder.count({
             where: {
-                tenantId: session.user.tenantId,
+                tenantId: user.tenantId,
                 createdAt: {
                     gte: startDate,
                     lte: endDate,
@@ -71,7 +71,7 @@ export async function GET(request: NextRequest) {
 
         const todayTests = await db.labOrder.count({
             where: {
-                tenantId: session.user.tenantId,
+                tenantId: user.tenantId,
                 createdAt: {
                     gte: new Date(new Date().setHours(0, 0, 0, 0)),
                 },
@@ -81,13 +81,13 @@ export async function GET(request: NextRequest) {
         // Patient stats
         const totalPatients = await db.patient.count({
             where: {
-                tenantId: session.user.tenantId,
+                tenantId: user.tenantId,
             },
         })
 
         const newPatients = await db.patient.count({
             where: {
-                tenantId: session.user.tenantId,
+                tenantId: user.tenantId,
                 createdAt: {
                     gte: startDate,
                     lte: endDate,
@@ -98,7 +98,7 @@ export async function GET(request: NextRequest) {
         // Appointment stats
         const totalAppointments = await db.appointment.count({
             where: {
-                tenantId: session.user.tenantId,
+                tenantId: user.tenantId,
                 appointmentDate: {
                     gte: startDate,
                     lte: endDate,
@@ -108,7 +108,7 @@ export async function GET(request: NextRequest) {
 
         const completedAppointments = await db.appointment.count({
             where: {
-                tenantId: session.user.tenantId,
+                tenantId: user.tenantId,
                 appointmentDate: {
                     gte: startDate,
                     lte: endDate,
@@ -119,7 +119,7 @@ export async function GET(request: NextRequest) {
 
         const pendingAppointments = await db.appointment.count({
             where: {
-                tenantId: session.user.tenantId,
+                tenantId: user.tenantId,
                 appointmentDate: {
                     gte: new Date(),
                 },

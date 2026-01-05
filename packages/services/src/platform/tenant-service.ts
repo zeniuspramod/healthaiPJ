@@ -7,6 +7,7 @@ import { DatabaseEncryptionService } from '../infrastructure/database-encryption
 import { AdministratorProvisioningService } from './administrator-provisioning-service'
 import { sendTenantAdminWelcomeEmail, sendTenantAdminPasswordResetEmail, sendTenantStatusChangeEmail } from './tenant-notification-service'
 import { LicenseValidationService } from './license-validation-service'
+import { CampaignTriggerService } from './campaign-trigger-service'
 
 // Types
 type Tenant = ManagementTypes.Tenant
@@ -118,6 +119,13 @@ export class TenantService {
                     }
                 }
             )
+
+            // Trigger potential automated campaigns
+            try {
+                await CampaignTriggerService.fireEvent('TENANT_CREATED', tenant)
+            } catch (triggerError) {
+                console.error('[TENANT SERVICE] Failed to trigger manual automations:', triggerError)
+            }
 
             // 1.5. Create subscription if plan was selected
             if (subscriptionPlan) {

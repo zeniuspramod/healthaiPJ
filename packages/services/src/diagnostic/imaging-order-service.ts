@@ -155,6 +155,47 @@ export class ImagingOrderService {
     }
 
     /**
+     * Get active imaging queue (scheduled and in-progress orders)
+     */
+    static async getActiveQueue(tenantId: string) {
+        const { db } = await getDiagnosticTenantContext(tenantId)
+
+        return await db.imagingOrder.findMany({
+            where: {
+                tenantId,
+                status: {
+                    in: ['scheduled', 'in_progress']
+                }
+            },
+            include: {
+                items: true,
+                patient: {
+                    select: {
+                        id: true,
+                        firstName: true,
+                        lastName: true,
+                        mrn: true,
+                        dateOfBirth: true,
+                        gender: true,
+                        phone: true
+                    }
+                },
+                referringProvider: {
+                    select: {
+                        id: true,
+                        name: true,
+                        type: true
+                    }
+                }
+            },
+            orderBy: [
+                { priority: 'desc' }, // urgent first
+                { createdAt: 'asc' }  // then FIFO
+            ]
+        })
+    }
+
+    /**
      * Update imaging order status
      */
     static async updateOrderStatus(

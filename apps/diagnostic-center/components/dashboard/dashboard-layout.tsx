@@ -5,12 +5,9 @@
 
 'use client'
 
-import { ReactNode } from 'react'
-import { useSession } from 'next-auth/react'
+import { ReactNode, useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import Link from 'next/link'
 
-import { Button } from '@healthai/ui'
 import { DashboardProvider } from './dashboard-context'
 import { Sidebar, MobileSidebar } from './sidebar'
 import { Header } from './header'
@@ -21,25 +18,38 @@ interface DashboardLayoutProps {
 }
 
 export function DashboardLayout({ children }: DashboardLayoutProps) {
-    const { data: session } = useSession()
     const router = useRouter()
-    const role = session?.user?.role
+    const [user, setUser] = useState<any>(null)
+    const [isLoading, setIsLoading] = useState(true)
+
+    useEffect(() => {
+        fetch('/api/auth/user')
+            .then(res => res.json())
+            .then(data => {
+                if (data.user) {
+                    setUser(data.user)
+                }
+                setIsLoading(false)
+            })
+            .catch(() => setIsLoading(false))
+    }, [])
 
     const handleLogout = async () => {
-        await fetch('/api/auth/signout', { method: 'POST' })
-        router.push('/login')
-    }
+        const authGatewayUrl = process.env.NEXT_PUBLIC_AUTH_GATEWAY_URL || 'http://localhost:3004'
 
-    // Monitor session and redirect if expired
-    if (session === null) {
-        if (typeof window !== 'undefined') {
-            window.location.href = '/login'
+        try {
+            await fetch(`${authGatewayUrl}/api/auth/logout`, {
+                method: 'POST',
+                credentials: 'include',
+            })
+        } catch (error) {
+            console.error('Logout error:', error)
         }
-        return null
+
+        window.location.href = `${authGatewayUrl}/login`
     }
 
-    // Show loading while session is being fetched
-    if (session === undefined) {
+    if (isLoading) {
         return (
             <div className="flex items-center justify-center h-screen">
                 <div className="text-center">
@@ -49,6 +59,11 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
             </div>
         )
     }
+
+    if (!user) {
+        return null // Middleware will redirect
+    }
+
     return (
         <DashboardProvider>
             <SocketProvider>

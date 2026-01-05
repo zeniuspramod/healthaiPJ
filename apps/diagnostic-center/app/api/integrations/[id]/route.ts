@@ -1,22 +1,23 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getDiagnosticTenantContext } from '@/lib/middleware/tenant-context'
-import { diagnosticDb } from '@healthai/database'
+import { getCurrentUser } from "@/lib/auth"
+import { getDiagnosticTenantContext } from '@healthai/database'
 
 export async function GET(
     req: NextRequest,
     { params }: { params: { id: string } }
 ) {
+    const user = await getCurrentUser()
+    if (!user?.tenantId) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
     try {
-        const context = await getDiagnosticTenantContext()
+        const { db } = await getDiagnosticTenantContext(user.tenantId)
 
-        if (!context) {
-            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-        }
-
-        const integration = await diagnosticDb.integration.findUnique({
+        const integration = await db.integration.findUnique({
             where: {
                 id: params.id,
-                tenantId: context.tenantId,
+                tenantId: user.tenantId,
             },
         })
 
@@ -35,20 +36,21 @@ export async function PATCH(
     req: NextRequest,
     { params }: { params: { id: string } }
 ) {
-    try {
-        const context = await getDiagnosticTenantContext()
+    const user = await getCurrentUser()
+    if (!user?.tenantId) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
 
-        if (!context) {
-            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-        }
+    try {
+        const { db } = await getDiagnosticTenantContext(user.tenantId)
 
         const body = await req.json()
         const { name, config, status, isPrimary, priority } = body
 
-        const integration = await diagnosticDb.integration.update({
+        const integration = await db.integration.update({
             where: {
                 id: params.id,
-                tenantId: context.tenantId,
+                tenantId: user.tenantId,
             },
             data: {
                 ...(name && { name }),
@@ -70,17 +72,18 @@ export async function DELETE(
     req: NextRequest,
     { params }: { params: { id: string } }
 ) {
+    const user = await getCurrentUser()
+    if (!user?.tenantId) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
     try {
-        const context = await getDiagnosticTenantContext()
+        const { db } = await getDiagnosticTenantContext(user.tenantId)
 
-        if (!context) {
-            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-        }
-
-        await diagnosticDb.integration.delete({
+        await db.integration.delete({
             where: {
                 id: params.id,
-                tenantId: context.tenantId,
+                tenantId: user.tenantId,
             },
         })
 

@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/auth"
+import { getCurrentUser } from "@/lib/auth"
 import { TestParameterService } from "@healthai/services"
 
 export async function PATCH(
     req: NextRequest,
     { params }: { params: Promise<{ testId: string; id: string; rangeId: string }> }
 ) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
@@ -17,7 +17,7 @@ export async function PATCH(
 
         const range = await TestParameterService.updateReferenceRange(
             rangeId,
-            session.user.tenantId,
+            user.tenantId,
             {
                 gender: body.gender,
                 ageMin: body.ageMin,
@@ -43,14 +43,14 @@ export async function DELETE(
     req: NextRequest,
     { params }: { params: Promise<{ testId: string; id: string; rangeId: string }> }
 ) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
     try {
         const { rangeId } = await params
-        await TestParameterService.deleteReferenceRange(rangeId, session.user.tenantId)
+        await TestParameterService.deleteReferenceRange(rangeId, user.tenantId)
 
         return NextResponse.json({ success: true })
     } catch (error: any) {

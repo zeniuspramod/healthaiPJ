@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { auth } from '@/lib/auth'
+import { getCurrentUser } from '@/lib/auth'
 import { IntegrationAssignmentService } from '@/lib/services/integration-assignment-service'
 
 /**
@@ -11,7 +11,7 @@ export async function PATCH(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const session = await auth()
+    const session = await getCurrentUser()
 
     if (!session || session.user.role !== 'super_admin') {
       return NextResponse.json(
@@ -79,7 +79,7 @@ export async function DELETE(
 ) {
   try {
     const { id } = await params
-    const session = await auth()
+    const session = await getCurrentUser()
 
     if (!session || session.user.role !== 'super_admin') {
       return NextResponse.json(

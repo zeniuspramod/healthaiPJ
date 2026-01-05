@@ -6,6 +6,7 @@ import * as path from 'path'
 import * as fs from 'fs'
 import { exec } from 'child_process'
 import { promisify } from 'util'
+import { DatabaseEncryptionService, EncryptedData } from './database-encryption-service'
 
 // Type alias for Prisma from Management Client
 type Prisma = typeof ManagementTypes.Prisma
@@ -96,14 +97,14 @@ export class DatabaseIsolationService {
 
         // Check if tenant already has a dedicated database
         if (tenant.databaseInstance) {
-            console.log(`[DatabaseIsolationService] Tenant ${tenantId} already has a database instance. Returning existing instance.`)
+            console.log(`[DatabaseIsolationService] Tenant ${tenantId} already has a database instance.Returning existing instance.`)
             return tenant.databaseInstance
         }
 
         const config = this.getProvisioningConfig()
 
         // Always usage provisionSeparateDatabase since schema mode is removed
-        return this.provisionSeparateDatabase(tenantId, config)
+        return this.provisionSeparateDatabase(tenantId, config, tenant.type)
     }
 
     /**
@@ -114,11 +115,12 @@ export class DatabaseIsolationService {
      */
     private static async provisionSeparateDatabase(
         tenantId: string,
-        config: DatabaseProvisioningConfig
+        config: DatabaseProvisioningConfig,
+        tenantType: string
     ): Promise<ManagementTypes.DatabaseInstance> {
         // Generate unique database name - FIXED: removed trailing space
-        const databaseName = `tenant_${tenantId.toLowerCase().replace(/-/g, '_')}`
-        const username = `user_${tenantId.substring(0, 8)}`
+        const databaseName = `tenant_${tenantId.toLowerCase().replace(/-/g, '_')} `
+        const username = `user_${tenantId.substring(0, 8)} `
         const password = this.generateSecurePassword()
         const encryptedPassword = this.encryptPassword(password)
 
@@ -133,7 +135,7 @@ export class DatabaseIsolationService {
             // Ensure port is an integer
             const port = parseInt(String(config.port), 10)
             if (isNaN(port) || port <= 0 || port > 65535) {
-                throw new Error(`Invalid port number: ${config.port}`)
+                throw new Error(`Invalid port number: ${config.port} `)
             }
 
             // Connect as admin user to create database and user
@@ -148,7 +150,7 @@ export class DatabaseIsolationService {
             })
 
             await adminClient.connect()
-            console.log(`Creating database user: ${username}`)
+            console.log(`Creating database user: ${username} `)
 
             // Create database user (escape single quotes in password)
             const escapedPassword = password.replace(/'/g, "''")
@@ -156,7 +158,7 @@ export class DatabaseIsolationService {
             console.log(`✓ User created`)
 
             // Create database
-            console.log(`Creating database: ${databaseName}`)
+            console.log(`Creating database: ${databaseName} `)
             await adminClient.query(`CREATE DATABASE "${databaseName}" OWNER "${username}"`)
             console.log(`✓ Database created`)
 
@@ -171,9 +173,9 @@ export class DatabaseIsolationService {
             // Create database instance record
             const dbInstance = await prisma.databaseInstance.create({
                 data: {
-                    tenantId,
+                    tenantId: tenantId,
                     host: config.host,
-                    port: port,
+                    port: config.port,
                     database: databaseName,
                     username,
                     password: encryptedPassword,
@@ -195,7 +197,7 @@ export class DatabaseIsolationService {
             this.validateConnectionString(connectionString)
 
             // Run migrations to create tables in the new database with correct schema
-            await this.runMigrationsOnDatabase(connectionString, false, tenant.type)
+            await this.runMigrationsOnDatabase(connectionString, false, tenantType)
 
             // Update tenant with encrypted connection string using DatabaseEncryptionService
             const { DatabaseEncryptionService } = await import('./database-encryption-service')
@@ -242,7 +244,7 @@ export class DatabaseIsolationService {
                 }
             }
 
-            throw new Error(`Failed to provision dedicated database: ${error instanceof Error ? error.message : 'Unknown error'}`)
+            throw new Error(`Failed to provision dedicated database: ${error instanceof Error ? error.message : 'Unknown error'} `)
         }
     }
 
@@ -278,15 +280,25 @@ export class DatabaseIsolationService {
             password: password
         })
 
-        // Run migrations with correct schema based on tenant type
-        console.log(`[DatabaseIsolationService] Re-running migrations...`)
+        // Re-run migrations with correct schema based on tenant type
+        console.log(`[DatabaseIsolationService] Re - running migrations...`)
         // Pass attemptRepair=false to allow hard reset to trigger on first P1014 error
         // The recursive call inside runMigrationsOnDatabase will pass true to prevent infinite loops
         await this.runMigrationsOnDatabase(connectionString, false, tenant.type)
 
-        // Note: TenantConfig is already saved during initial provisioning
-        // No need to save it again here, which would cause FK constraint errors
-        // with the 'system-repair' user ID that doesn't exist
+        // Generate encrypted connection string to ensure Tenant record is complete
+        // This fixes the "stuck" state where dedicatedDatabaseUrl is missing
+        const { DatabaseEncryptionService } = await import('./database-encryption-service')
+        const dbConfig = {
+            host: instance.host,
+            port: instance.port,
+            database: instance.database,
+            username: instance.username,
+            password: password,
+            ssl: false,
+        }
+        const encryptedData = DatabaseEncryptionService.encryptConfig(dbConfig)
+        const serializedEncrypted = DatabaseEncryptionService.serialize(encryptedData)
 
         // Update Instance status
         const updatedInstance = await prisma.databaseInstance.update({
@@ -294,7 +306,23 @@ export class DatabaseIsolationService {
             data: { status: 'active' }
         })
 
-        console.log(`[DatabaseIsolationService] Repair successful. Instance active.`)
+        // Update Tenant status and DB connection info
+        await prisma.tenant.update({
+            where: { id: tenantId },
+            data: {
+
+                status: 'active',
+                databaseHost: instance.host,
+                databasePort: instance.port,
+                databaseName: instance.database,
+                databaseUsername: instance.username,
+                databasePassword: serializedEncrypted, // Consistent with provisionSeparateDatabase
+                databaseSSL: false,
+                dedicatedDatabaseUrl: serializedEncrypted
+            }
+        })
+
+        console.log(`[DatabaseIsolationService] Repair successful.Instance active.`)
         return updatedInstance
     }
 
@@ -340,7 +368,7 @@ export class DatabaseIsolationService {
                 SELECT pg_terminate_backend(pid)
                 FROM pg_stat_activity
                 WHERE datname = '${dbInstance.database}'
-            `)
+    `)
 
             // Drop database (must be done before dropping user)
             await adminClient.query(`DROP DATABASE IF EXISTS "${dbInstance.database}"`)
@@ -375,7 +403,7 @@ export class DatabaseIsolationService {
             console.log(`✓ Cleanup completed for tenant ${tenantId}`)
         } catch (error) {
             console.error('Cleanup failed:', error)
-            throw new Error(`Failed to cleanup dedicated database: ${error instanceof Error ? error.message : 'Unknown error'}`)
+            throw new Error(`Failed to cleanup dedicated database: ${error instanceof Error ? error.message : 'Unknown error'} `)
         }
     }
 
@@ -392,7 +420,7 @@ export class DatabaseIsolationService {
      * Returns: Admin connection string to use for the retry migration
      */
     private static async hardResetDatabase(connectionString: string): Promise<string> {
-        console.log(`[DatabaseIsolationService] ⚠️  HARD RESET TRIGGERED - Performing DROP/CREATE DATABASE...`)
+        console.log(`[DatabaseIsolationService] ⚠️  HARD RESET TRIGGERED - Performing DROP / CREATE DATABASE...`)
 
         // 1. Identify if this is a safe-to-reset isolated database
         // We parse the connection string to find the DB name and User
@@ -404,11 +432,11 @@ export class DatabaseIsolationService {
         const targetDbPort = parseInt(url.port || '5432')
         const targetDbPassword = decodeURIComponent(url.password)
 
-        console.log(`[DatabaseIsolationService] Target: ${targetDbName} (user: ${targetDbUser}, host: ${targetDbHost}:${targetDbPort})`)
+        console.log(`[DatabaseIsolationService] Target: ${targetDbName} (user: ${targetDbUser}, host: ${targetDbHost}: ${targetDbPort})`)
 
         // SAFETY: Only allow resetting databases that start with 'tenant_' and user starting with 'user_'
         if (!targetDbName.startsWith('tenant_') || !targetDbUser.startsWith('user_')) {
-            throw new Error(`[DatabaseIsolationService] ❌ SAFETY BLOCK: Attempted to hard reset what appears to be a shared or system database (${targetDbName}). Reset allowed only for 'tenant_*' databases with 'user_*' owners.`)
+            throw new Error(`[DatabaseIsolationService] ❌ SAFETY BLOCK: Attempted to hard reset what appears to be a shared or system database(${targetDbName}).Reset allowed only for 'tenant_*' databases with 'user_*' owners.`)
         }
 
         const config = this.getProvisioningConfig()
@@ -436,7 +464,7 @@ export class DatabaseIsolationService {
                 SELECT pg_terminate_backend(pid)
                 FROM pg_stat_activity
                 WHERE datname = $1 AND pid <> pg_backend_pid()
-            `, [targetDbName])
+    `, [targetDbName])
             console.log(`[DatabaseIsolationService] ✓ Terminated ${terminateResult.rowCount} connections`)
 
             console.log(`[DatabaseIsolationService] Dropping database "${targetDbName}"...`)
@@ -474,7 +502,7 @@ export class DatabaseIsolationService {
 
             // Create extensions that Prisma schema likely needs
             await newDbClient.query('CREATE EXTENSION IF NOT EXISTS "uuid-ossp"')
-            console.log(`[DatabaseIsolationService] ✓ Created uuid-ossp extension`)
+            console.log(`[DatabaseIsolationService] ✓ Created uuid - ossp extension`)
 
             await newDbClient.query('CREATE EXTENSION IF NOT EXISTS "pgcrypto"')
             console.log(`[DatabaseIsolationService] ✓ Created pgcrypto extension`)
@@ -495,7 +523,7 @@ export class DatabaseIsolationService {
 
             return adminConnectionString
         } catch (error) {
-            console.error(`[DatabaseIsolationService] ❌ Hard reset failed:`, error)
+            console.error(`[DatabaseIsolationService] ❌ Hard reset failed: `, error)
             throw error
         }
     }
@@ -511,9 +539,13 @@ export class DatabaseIsolationService {
             // ... (Schema Path Resolution Logic - Unchanged)
             // RESOLVE SCHEMA PATH
             // Determine which schema to use based on organization type
-            const schemaFileName = organizationType === 'diagnostic_center'
-                ? 'schema.diagnostic.prisma'
-                : 'schema.application.prisma'
+            // UPDATED: Schemas are in subdirectories: prisma/diagnostic/schema.prisma and prisma/application/schema.prisma
+            const schemaFileConfig = organizationType === 'diagnostic_center'
+                ? { dir: 'diagnostic', file: 'schema.prisma' }
+                : { dir: 'application', file: 'schema.prisma' }
+
+            const schemaFileName = path.join(schemaFileConfig.dir, schemaFileConfig.file) // e.g., 'diagnostic/schema.prisma'
+
 
             let schemaPath = ''
             if (process.env.PRISMA_SCHEMA_PATH && fs.existsSync(process.env.PRISMA_SCHEMA_PATH)) {
@@ -534,7 +566,7 @@ export class DatabaseIsolationService {
                     }
                 }
             }
-            if (!schemaPath) throw new Error(`Schema file not found: ${schemaFileName}`)
+            if (!schemaPath) throw new Error(`Schema file not found: ${schemaFileName} `)
 
 
             // RESOLVE PRISMA EXECUTABLE
@@ -553,6 +585,10 @@ export class DatabaseIsolationService {
             const env = {
                 ...process.env,
                 DATABASE_URL: connectionString,
+                // CRITICAL FIX: Ensure specific schema env vars also point to the isolated DB
+                // otherwise Prisma will use the shared DB URL from process.env
+                DIAGNOSTIC_DATABASE_URL: connectionString,
+                MANAGEMENT_DATABASE_URL: connectionString,
                 PRISMA_HIDE_UPDATE_MESSAGE: 'true',
             }
 
@@ -592,18 +628,18 @@ export class DatabaseIsolationService {
                 const isIsolatedCandidate = connectionString.includes('tenant_') && connectionString.includes('user_')
 
                 if (isIsolatedCandidate) {
-                    console.log(`[DatabaseIsolationService] Migration failed with corruption error. Detected ISOLATED database. Attempting HARD RESET (DROP DB)...`)
+                    console.log(`[DatabaseIsolationService] Migration failed with corruption error.Detected ISOLATED database.Attempting HARD RESET(DROP DB)...`)
                     try {
                         // Hard reset returns the admin connection string to use for the retry
                         const adminConnectionString = await this.hardResetDatabase(connectionString)
-                        console.log(`[DatabaseIsolationService] Hard reset successful. Retrying migration with admin credentials...`)
+                        console.log(`[DatabaseIsolationService] Hard reset successful.Retrying migration with admin credentials...`)
                         // Use admin connection string for the retry to avoid permission issues
                         return this.runMigrationsOnDatabase(adminConnectionString, true, organizationType)
                     } catch (resetError) {
-                        console.error(`[DatabaseIsolationService] Hard reset failed:`, resetError)
+                        console.error(`[DatabaseIsolationService] Hard reset failed: `, resetError)
                     }
                 } else {
-                    console.log(`[DatabaseIsolationService] Migration failed but NOT an isolated database candidate. Skipping hard reset for safety.`)
+                    console.log(`[DatabaseIsolationService] Migration failed but NOT an isolated database candidate.Skipping hard reset for safety.`)
                 }
             }
 
@@ -736,8 +772,10 @@ export class DatabaseIsolationService {
      * Get database connection for a tenant
      * Routes to shared or dedicated database based on tenant configuration
      * Supports both 'schema' and 'database' provisioning modes
+     * @param tenantId - The tenant ID
+     * @param portal - The portal type (diagnostic, tenant, patient) to determine which shared DB to use
      */
-    static async getTenantDatabaseConnection(tenantId: string): Promise<DatabaseConnection> {
+    static async getTenantDatabaseConnection(tenantId: string, portal?: string): Promise<DatabaseConnection> {
         const tenant = await prisma.tenant.findUnique({
             where: { id: tenantId },
             include: {
@@ -785,10 +823,20 @@ export class DatabaseIsolationService {
             }
         }
 
-        // Use shared database
+        // Use shared database - route based on portal type
+        let connectionString: string
+
+        if (portal === 'diagnostic') {
+            // Use diagnostic shared database
+            connectionString = process.env.DIAGNOSTIC_DATABASE_URL || process.env.DATABASE_URL || ''
+        } else {
+            // Use application shared database (tenant/patient portals)
+            connectionString = process.env.DATABASE_URL || ''
+        }
+
         return {
             type: 'shared',
-            connectionString: process.env.DATABASE_URL || '',
+            connectionString,
             tenantId,
             requiresTenantFilter: true, // Must filter by tenant ID
         }
@@ -829,10 +877,25 @@ export class DatabaseIsolationService {
      */
     private static decryptPassword(text: string): string {
         try {
+            // 1. Try JSON format (New DatabaseEncryptionService)
+            if (text.trim().startsWith('{')) {
+                try {
+                    console.log('[DatabaseIsolationService] Attempting JSON decryption...')
+                    const encryptedData = JSON.parse(text) as EncryptedData
+                    return DatabaseEncryptionService.decrypt(encryptedData)
+                } catch (e: any) {
+                    console.warn('[DatabaseIsolationService] JSON decryption failed:', e.message)
+                    // Not valid JSON or decrypt failure, fall through to legacy
+                }
+            }
+
+            console.log('[DatabaseIsolationService] Fallback to legacy decryption...')
+            // 2. Legacy AES-256-CBC Fallback
             const [ivHex, encryptedHex] = text.split(':')
             if (!ivHex || !encryptedHex) return text // Return as is if not encrypted format
 
             const algorithm = 'aes-256-cbc'
+            // Legacy uses ENCRYPTION_KEY
             const key = crypto.scryptSync(process.env.ENCRYPTION_KEY || 'default-secret-key-must-be-changed', 'salt', 32)
             const iv = Buffer.from(ivHex, 'hex')
 

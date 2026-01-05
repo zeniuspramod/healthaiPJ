@@ -1,16 +1,16 @@
 import { NextRequest, NextResponse } from "next/server"
-import { getServerSession } from "next-auth"
-import { authOptions } from "@/auth"
+import { getCurrentUser } from '@/lib/auth'
+
 import { DiscountService } from "@healthai/services"
 
 export async function GET(request: NextRequest) {
     try {
-        const session = await getServerSession(authOptions)
-        if (!session?.user?.tenantId) {
+        const user = await getCurrentUser()
+        if (!user?.tenantId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
-        const discounts = await DiscountService.listDiscounts(session.user.tenantId, {
+        const discounts = await DiscountService.listDiscounts(user.tenantId, {
             isActive: true
         })
 
@@ -26,8 +26,8 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
     try {
-        const session = await getServerSession(authOptions)
-        if (!session?.user?.tenantId) {
+        const user = await getCurrentUser()
+        if (!user?.tenantId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
@@ -42,7 +42,7 @@ export async function POST(request: NextRequest) {
         }
 
         const newDiscount = await DiscountService.createDiscount({
-            tenantId: session.user.tenantId,
+            tenantId: user.tenantId,
             name,
             type,
             value,
@@ -66,8 +66,8 @@ export async function POST(request: NextRequest) {
 // Validate discount code
 export async function PUT(request: NextRequest) {
     try {
-        const session = await getServerSession(authOptions)
-        if (!session?.user?.tenantId) {
+        const user = await getCurrentUser()
+        if (!user?.tenantId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
@@ -78,11 +78,11 @@ export async function PUT(request: NextRequest) {
             const body = await request.json()
             const { code, orderAmount, testIds } = body
 
-            const { db } = await getDiagnosticTenantContext(session.user.tenantId)
+            const { db } = await getDiagnosticTenantContext(user.tenantId)
             const discountService = new DiscountService(db)
 
             const validation = await discountService.validateDiscount(
-                session.user.tenantId,
+                user.tenantId,
                 code,
                 orderAmount,
                 testIds

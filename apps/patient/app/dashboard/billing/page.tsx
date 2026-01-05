@@ -14,12 +14,13 @@ import {
   getPaymentHistoryAction,
   payInvoiceAction
 } from '@/app/actions/patient-billing-actions'
+
 import {
-  PatientBillingService,
   formatCurrency,
+  isInvoiceOverdue,
   type BillingSummary,
   type PaymentHistory as PaymentHistoryType
-} from '@/lib/services/patient-billing-service'
+} from '@/lib/services/patient-billing-utils'
 import { Invoice, Payment } from '@/lib/types'
 import {
   DollarSign,
@@ -171,7 +172,7 @@ export default function BillingPage() {
   )
 
   const overdueInvoices = allInvoices.filter(
-    invoice => PatientBillingService.isInvoiceOverdue(invoice)
+    invoice => isInvoiceOverdue(invoice)
   )
 
   const paidInvoices = allInvoices.filter(

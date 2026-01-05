@@ -1,23 +1,15 @@
+import 'server-only'
 import { getDbClient } from '@/lib/db'
-import { Invoice, Payment, InvoiceStatus, PaymentStatus, InvoiceItem, PaymentMethod } from '@/lib/types'
-
-// ============================================
-// TYPE DEFINITIONS
-// ============================================
-
-export interface BillingSummary {
-  totalOutstanding: number
-  totalPaid: number
-  overdueAmount: number
-  recentPayments: Payment[]
-  upcomingDues: Invoice[]
-}
-
-export interface PaymentHistory {
-  payments: Payment[]
-  totalPaid: number
-  lastPaymentDate?: Date
-}
+import { Invoice, Payment, InvoiceStatus, PaymentMethod, InvoiceItem } from '@/lib/types'
+import {
+  BillingSummary,
+  PaymentHistory,
+  formatCurrency,
+  isInvoiceOverdue,
+  getDaysUntilDue,
+  getInvoiceStatusDisplay,
+  getPaymentMethodDisplay
+} from './patient-billing-utils'
 
 // ============================================
 // PATIENT BILLING SERVICE
@@ -378,60 +370,12 @@ export class PatientBillingService {
     }
   }
 
-  /**
-   * Format currency amount for display
-   */
-  static formatCurrency(amount: number): string {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-    }).format(amount)
-  }
-
-  /**
-   * Get invoice status display text
-   */
-  static getInvoiceStatusDisplay(status: InvoiceStatus): string {
-    const statusMap: Record<InvoiceStatus, string> = {
-      draft: 'Draft',
-      pending: 'Pending',
-      paid: 'Paid',
-      'partially-paid': 'Partially Paid',
-      overdue: 'Overdue',
-      cancelled: 'Cancelled',
-    }
-    return statusMap[status] || status
-  }
-
-  /**
-   * Get payment method display text
-   */
-  static getPaymentMethodDisplay(method: string): string {
-    const methodMap: Record<string, string> = {
-      cash: 'Cash',
-      card: 'Credit/Debit Card',
-      insurance: 'Insurance',
-      'bank-transfer': 'Bank Transfer',
-      check: 'Check',
-    }
-    return methodMap[method] || method
-  }
-
-  /**
-   * Check if invoice is overdue
-   */
-  static isInvoiceOverdue(invoice: Invoice): boolean {
-    return invoice.dueDate < new Date() && invoice.amountDue > 0 && invoice.status !== 'paid'
-  }
-
-  /**
-   * Get days until due (negative if overdue)
-   */
-  static getDaysUntilDue(dueDate: Date): number {
-    const today = new Date()
-    const diffTime = dueDate.getTime() - today.getTime()
-    return Math.ceil(diffTime / (1000 * 60 * 60 * 24))
-  }
+  // Re-export utility functions to maintain API compatibility for server-side consumers
+  static formatCurrency = formatCurrency
+  static getInvoiceStatusDisplay = getInvoiceStatusDisplay
+  static getPaymentMethodDisplay = getPaymentMethodDisplay
+  static isInvoiceOverdue = isInvoiceOverdue
+  static getDaysUntilDue = getDaysUntilDue
 }
 
 // ============================================
@@ -474,9 +418,11 @@ export async function getPaymentHistory(
   return PatientBillingService.getPaymentHistory(patientId, tenantId, options)
 }
 
-/**
- * Format currency (convenience function)
- */
-export function formatCurrency(amount: number): string {
-  return PatientBillingService.formatCurrency(amount)
+// Export utilities from here as well for convenience, but PREFER importing from utils
+export {
+  formatCurrency,
+  isInvoiceOverdue,
+  getDaysUntilDue,
+  getInvoiceStatusDisplay,
+  getPaymentMethodDisplay
 }

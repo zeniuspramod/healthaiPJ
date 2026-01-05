@@ -1,0 +1,266 @@
+ WARNING  --no-cache is deprecated and will be removed in a future major version. Use --cache=local:r,remote:r
+• Packages in scope: @healthai/database, @healthai/eslint-config, @healthai/integrations, @healthai/services, @healthai/tsconfig, @healthai/ui, auth-gateway, diagnostic-center, patient-portal, super-admin-portal, tenant-portal
+• Running build in 11 packages
+• Remote caching disabled
+auth-gateway:build: cache miss, executing 103e6a3eafbe1796
+tenant-portal:build: cache miss, executing c68916e97170d683
+super-admin-portal:build: cache miss, executing 20f8c0d6be6f8dd2
+diagnostic-center:build: cache miss, executing d5b0e93a2576bb6d
+patient-portal:build: cache miss, executing 750847877593a631
+tenant-portal:build: 
+tenant-portal:build: > tenant-portal@0.1.0 build
+tenant-portal:build: > next build
+tenant-portal:build: 
+auth-gateway:build: 
+auth-gateway:build: > auth-gateway@0.1.0 build
+auth-gateway:build: > next build
+auth-gateway:build: 
+super-admin-portal:build: 
+super-admin-portal:build: > super-admin-portal@0.1.0 build
+super-admin-portal:build: > next build
+super-admin-portal:build: 
+diagnostic-center:build: 
+diagnostic-center:build: > diagnostic-center@0.1.0 build
+diagnostic-center:build: > next build
+diagnostic-center:build: 
+patient-portal:build: 
+patient-portal:build: > patient-portal@0.1.0 build
+patient-portal:build: > next build
+patient-portal:build: 
+tenant-portal:build: MANAGEMENT_DATABASE_URL defined: true
+patient-portal:build:  ⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+patient-portal:build:  We detected multiple lockfiles and selected the directory of C:\Apps\healthai-platform\package-lock.json as the root directory.
+patient-portal:build:  To silence this warning, set `turbopack.root` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+patient-portal:build:    See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
+patient-portal:build:  Detected additional lockfiles: 
+patient-portal:build:    * C:\Apps\healthai-platform\apps\patient\package-lock.json
+patient-portal:build: 
+patient-portal:build:    ▲ Next.js 16.0.8 (Turbopack)
+patient-portal:build:    - Environments: .env
+patient-portal:build: 
+patient-portal:build:    Creating an optimized production build ...
+auth-gateway:build: ⚠ `images.domains` is deprecated in favor of `images.remotePatterns`. Please update next.config.ts to protect your application from malicious users.
+diagnostic-center:build:    ▲ Next.js 16.0.8 (Turbopack)
+diagnostic-center:build:    - Environments: .env
+diagnostic-center:build: 
+diagnostic-center:build:  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+auth-gateway:build: ▲ Next.js 16.1.1 (Turbopack)
+auth-gateway:build: - Environments: .env
+auth-gateway:build: 
+tenant-portal:build:    ▲ Next.js 16.0.8 (Turbopack)
+tenant-portal:build:    - Environments: .env
+tenant-portal:build: 
+auth-gateway:build:   Creating an optimized production build ...
+super-admin-portal:build:    ▲ Next.js 16.0.8 (Turbopack)
+super-admin-portal:build:    - Environments: .env
+super-admin-portal:build: 
+super-admin-portal:build:  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+diagnostic-center:build:    Creating an optimized production build ...
+tenant-portal:build:    Creating an optimized production build ...
+super-admin-portal:build:    Creating an optimized production build ...
+tenant-portal:build: MANAGEMENT_DATABASE_URL defined: true
+auth-gateway:build: ✓ Compiled successfully in 69s
+auth-gateway:build:   Running TypeScript ...
+patient-portal:build:  ✓ Compiled successfully in 80s
+patient-portal:build:    Skipping validation of types
+patient-portal:build:    Collecting page data using 7 workers ...
+diagnostic-center:build:  ✓ Compiled successfully in 87s
+diagnostic-center:build:    Skipping validation of types
+patient-portal:build: ✅ Session service initialized with all portal adapters
+patient-portal:build:    Generating static pages using 7 workers (0/15) ...
+diagnostic-center:build:    Collecting page data using 7 workers ...
+super-admin-portal:build:  ✓ Compiled successfully in 94s
+super-admin-portal:build:    Running TypeScript ...
+diagnostic-center:build:    Generating static pages using 7 workers (0/75) ...
+patient-portal:build:    Generating static pages using 7 workers (3/15) 
+patient-portal:build:    Generating static pages using 7 workers (7/15) 
+patient-portal:build:    Generating static pages using 7 workers (11/15) 
+patient-portal:build:  ✓ Generating static pages using 7 workers (15/15) in 14.3s
+patient-portal:build:    Finalizing page optimization ...
+tenant-portal:build:  ✓ Compiled successfully in 105s
+patient-portal:build: 
+tenant-portal:build:    Running TypeScript ...
+patient-portal:build: Route (app)
+patient-portal:build: ┌ ○ /
+patient-portal:build: ├ ○ /_not-found
+patient-portal:build: ├ ƒ /api/auth/[...nextauth]
+patient-portal:build: ├ ƒ /api/auth/register
+patient-portal:build: ├ ƒ /api/resolve-tenant
+patient-portal:build: ├ ○ /dashboard
+patient-portal:build: ├ ○ /dashboard/appointments
+patient-portal:build: ├ ○ /dashboard/billing
+patient-portal:build: ├ ○ /dashboard/lab-results
+patient-portal:build: ├ ○ /dashboard/medical-records
+patient-portal:build: ├ ○ /dashboard/messages
+patient-portal:build: ├ ○ /dashboard/prescriptions
+patient-portal:build: ├ ○ /dashboard/profile
+patient-portal:build: ├ ○ /login
+patient-portal:build: └ ○ /register
+patient-portal:build: 
+patient-portal:build: 
+patient-portal:build: ƒ Proxy (Middleware)
+patient-portal:build: 
+patient-portal:build: ○  (Static)   prerendered as static content
+patient-portal:build: ƒ  (Dynamic)  server-rendered on demand
+patient-portal:build: 
+diagnostic-center:build:    Generating static pages using 7 workers (18/75) 
+diagnostic-center:build:    Generating static pages using 7 workers (37/75) 
+diagnostic-center:build:    Generating static pages using 7 workers (56/75) 
+diagnostic-center:build: [Home] Auth error: Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+diagnostic-center:build:     at x (C:\Apps\healthai-platform\apps\diagnostic-center\.next\server\chunks\ssr\_d5d08dcf._.js:1:16338)
+diagnostic-center:build:     at m (C:\Apps\healthai-platform\apps\diagnostic-center\.next\server\chunks\ssr\_d5d08dcf._.js:4:20262)
+diagnostic-center:build:     at v (C:\Apps\healthai-platform\apps\diagnostic-center\.next\server\chunks\ssr\_d5d08dcf._.js:4:28923)
+diagnostic-center:build:     at w (C:\Apps\healthai-platform\apps\diagnostic-center\.next\server\chunks\ssr\_d5d08dcf._.js:4:29279)
+diagnostic-center:build:     at stringify (<anonymous>) {
+diagnostic-center:build:   description: "Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error",
+diagnostic-center:build:   digest: 'DYNAMIC_SERVER_USAGE'
+diagnostic-center:build: }
+diagnostic-center:build:  ✓ Generating static pages using 7 workers (75/75) in 7.9s
+diagnostic-center:build:    Finalizing page optimization ...
+diagnostic-center:build: 
+diagnostic-center:build: Route (app)
+diagnostic-center:build: ┌ ƒ /
+diagnostic-center:build: ├ ○ /_not-found
+diagnostic-center:build: ├ ƒ /api/analytics
+diagnostic-center:build: ├ ƒ /api/appointments
+diagnostic-center:build: ├ ƒ /api/appointments/[id]/cancel
+diagnostic-center:build: ├ ƒ /api/appointments/[id]/check-in
+diagnostic-center:build: ├ ƒ /api/appointments/[id]/confirm
+diagnostic-center:build: ├ ƒ /api/appointments/[id]/payment
+diagnostic-center:build: ├ ƒ /api/appointments/[id]/reschedule
+diagnostic-center:build: ├ ƒ /api/campaigns
+diagnostic-center:build: ├ ƒ /api/campaigns/[id]/execute
+diagnostic-center:build: ├ ƒ /api/check-subdomain
+diagnostic-center:build: ├ ƒ /api/config
+diagnostic-center:build: ├ ƒ /api/dashboard/revenue
+diagnostic-center:build: ├ ƒ /api/dashboard/stats
+diagnostic-center:build: ├ ƒ /api/discounts
+diagnostic-center:build: ├ ƒ /api/discounts/[id]
+diagnostic-center:build: ├ ƒ /api/equipment
+diagnostic-center:build: ├ ƒ /api/equipment/[id]
+diagnostic-center:build: ├ ƒ /api/imaging
+diagnostic-center:build: ├ ƒ /api/imaging-orders
+diagnostic-center:build: ├ ƒ /api/imaging-orders/[id]
+diagnostic-center:build: ├ ƒ /api/imaging-queue
+diagnostic-center:build: ├ ƒ /api/imaging/[id]
+diagnostic-center:build: ├ ƒ /api/integrations
+diagnostic-center:build: ├ ƒ /api/integrations/[id]
+diagnostic-center:build: ├ ƒ /api/integrations/[id]/test
+diagnostic-center:build: ├ ƒ /api/lab-orders
+diagnostic-center:build: ├ ƒ /api/lab-orders/[id]
+diagnostic-center:build: ├ ƒ /api/lab-orders/[id]/collect-sample
+diagnostic-center:build: ├ ƒ /api/lab-tests
+diagnostic-center:build: ├ ƒ /api/lab-tests/[id]
+diagnostic-center:build: ├ ƒ /api/lab-tests/import
+diagnostic-center:build: ├ ƒ /api/leads
+diagnostic-center:build: ├ ƒ /api/leads/import
+diagnostic-center:build: ├ ƒ /api/leads/import/[batchId]
+diagnostic-center:build: ├ ƒ /api/leads/import/template
+diagnostic-center:build: ├ ƒ /api/notifications
+diagnostic-center:build: ├ ƒ /api/notifications/[id]/read
+diagnostic-center:build: ├ ƒ /api/packages
+diagnostic-center:build: ├ ƒ /api/packages/[id]
+diagnostic-center:build: ├ ƒ /api/patients
+diagnostic-center:build: ├ ƒ /api/patients/[id]
+diagnostic-center:build: ├ ƒ /api/payments/create-order
+diagnostic-center:build: ├ ƒ /api/payments/reconciliation
+diagnostic-center:build: ├ ƒ /api/payments/verify
+diagnostic-center:build: ├ ƒ /api/queue/active
+diagnostic-center:build: ├ ƒ /api/queue/collect
+diagnostic-center:build: ├ ƒ /api/queue/register
+diagnostic-center:build: ├ ƒ /api/referring-providers
+diagnostic-center:build: ├ ƒ /api/referring-providers/[id]
+diagnostic-center:build: ├ ƒ /api/results/[id]
+diagnostic-center:build: ├ ƒ /api/results/[id]/release
+diagnostic-center:build: ├ ƒ /api/results/[id]/verify
+diagnostic-center:build: ├ ƒ /api/results/entry
+diagnostic-center:build: ├ ƒ /api/results/verification-queue
+diagnostic-center:build: ├ ƒ /api/results/verify
+diagnostic-center:build: ├ ƒ /api/schedules
+diagnostic-center:build: ├ ƒ /api/schedules/[id]
+diagnostic-center:build: ├ ƒ /api/schedules/available
+diagnostic-center:build: ├ ƒ /api/schedules/generate
+diagnostic-center:build: ├ ƒ /api/schedules/holidays
+diagnostic-center:build: ├ ƒ /api/schedules/holidays/[id]
+diagnostic-center:build: ├ ƒ /api/schedules/recurring
+diagnostic-center:build: ├ ƒ /api/schedules/regenerate
+diagnostic-center:build: ├ ƒ /api/schedules/templates
+diagnostic-center:build: ├ ƒ /api/schedules/templates/[id]
+diagnostic-center:build: ├ ƒ /api/schedules/users
+diagnostic-center:build: ├ ƒ /api/schedules/users/[id]
+diagnostic-center:build: ├ ƒ /api/slots/available
+diagnostic-center:build: ├ ƒ /api/slots/config
+diagnostic-center:build: ├ ƒ /api/slots/generate
+diagnostic-center:build: ├ ƒ /api/tests
+diagnostic-center:build: ├ ƒ /api/tests/[testId]/parameters
+diagnostic-center:build: ├ ƒ /api/tests/[testId]/parameters/[id]
+diagnostic-center:build: ├ ƒ /api/tests/[testId]/parameters/[id]/ranges
+diagnostic-center:build: ├ ƒ /api/tests/[testId]/parameters/[id]/ranges/[rangeId]
+diagnostic-center:build: ├ ƒ /api/users
+diagnostic-center:build: ├ ƒ /api/users/[id]
+diagnostic-center:build: ├ ƒ /api/whatsapp-templates
+diagnostic-center:build: ├ ƒ /api/whatsapp-templates/[id]
+diagnostic-center:build: ├ ƒ /api/whatsapp-templates/global
+diagnostic-center:build: ├ ƒ /api/whatsapp-templates/sync
+diagnostic-center:build: ├ ƒ /api/whatsapp/webhook
+diagnostic-center:build: ├ ○ /dashboard
+diagnostic-center:build: ├ ○ /dashboard/admin
+diagnostic-center:build: ├ ○ /dashboard/appointments
+diagnostic-center:build: ├ ○ /dashboard/campaigns
+diagnostic-center:build: ├ ○ /dashboard/discounts
+diagnostic-center:build: ├ ○ /dashboard/imaging-queue
+diagnostic-center:build: ├ ○ /dashboard/integrations
+diagnostic-center:build: ├ ○ /dashboard/leads
+diagnostic-center:build: ├ ○ /dashboard/orders
+diagnostic-center:build: ├ ○ /dashboard/packages
+diagnostic-center:build: ├ ○ /dashboard/patients
+diagnostic-center:build: ├ ƒ /dashboard/patients/[id]
+diagnostic-center:build: ├ ○ /dashboard/payments
+diagnostic-center:build: ├ ○ /dashboard/referring-providers
+diagnostic-center:build: ├ ƒ /dashboard/referring-providers/[id]
+diagnostic-center:build: ├ ○ /dashboard/results
+diagnostic-center:build: ├ ○ /dashboard/schedules
+diagnostic-center:build: ├ ○ /dashboard/settings/equipment
+diagnostic-center:build: ├ ○ /dashboard/settings/imaging
+diagnostic-center:build: ├ ○ /dashboard/settings/slots
+diagnostic-center:build: ├ ○ /dashboard/settings/tests
+diagnostic-center:build: ├ ○ /dashboard/settings/users
+diagnostic-center:build: ├ ○ /dashboard/settings/whatsapp-templates
+diagnostic-center:build: ├ ○ /login
+diagnostic-center:build: └ ○ /signup
+diagnostic-center:build: 
+diagnostic-center:build: 
+diagnostic-center:build: ƒ Proxy (Middleware)
+diagnostic-center:build: 
+diagnostic-center:build: ○  (Static)   prerendered as static content
+diagnostic-center:build: ƒ  (Dynamic)  server-rendered on demand
+diagnostic-center:build: 
+auth-gateway:build: Failed to compile.
+auth-gateway:build: 
+auth-gateway:build: ../../packages/services/src/index.ts:84:1
+auth-gateway:build: Type error: Module './diagnostic/user-schedule-service' has already exported a member named 'DateRange'. Consider explicitly re-exporting to resolve the ambiguity.
+auth-gateway:build: 
+auth-gateway:build: [0m [90m 82 |[39m [36mexport[39m [33m*[39m [36mfrom[39m [32m'./diagnostic/lab-order-service'[39m
+auth-gateway:build:  [90m 83 |[39m [36mexport[39m [33m*[39m [36mfrom[39m [32m'./diagnostic/imaging-order-service'[39m
+auth-gateway:build: [31m[1m>[22m[39m[90m 84 |[39m [36mexport[39m [33m*[39m [36mfrom[39m [32m'./diagnostic/slot-generation-service'[39m
+auth-gateway:build:  [90m    |[39m [31m[1m^[22m[39m
+auth-gateway:build:  [90m 85 |[39m [36mexport[39m [33m*[39m [36mfrom[39m [32m'./diagnostic/holiday-service'[39m
+auth-gateway:build:  [90m 86 |[39m [36mexport[39m [33m*[39m [36mfrom[39m [32m'./diagnostic/schedule-service'[39m
+auth-gateway:build:  [90m 87 |[39m [90m// Server-only (BullMQ uses Node.js child_process)[39m[0m
+auth-gateway:build: Next.js build worker exited with code: 1 and signal: null
+auth-gateway:build: npm error Lifecycle script `build` failed with error:
+auth-gateway:build: npm error code 1
+auth-gateway:build: npm error path C:\Apps\healthai-platform\apps\auth-gateway
+auth-gateway:build: npm error workspace auth-gateway@0.1.0
+auth-gateway:build: npm error location C:\Apps\healthai-platform\apps\auth-gateway
+auth-gateway:build: npm error command failed
+auth-gateway:build: npm error command C:\WINDOWS\system32\cmd.exe /d /s /c next build
+auth-gateway:build: ERROR: command finished with error: command (C:\Apps\healthai-platform\apps\auth-gateway) C:\Program Files\nodejs\npm.cmd run build exited (1)
+auth-gateway#build: command (C:\Apps\healthai-platform\apps\auth-gateway) C:\Program Files\nodejs\npm.cmd run build exited (1)
+
+ Tasks:    2 successful, 5 total
+Cached:    0 cached, 5 total
+  Time:    2m39.46s 
+Failed:    auth-gateway#build
+
+ ERROR  run failed: command  exited (1)

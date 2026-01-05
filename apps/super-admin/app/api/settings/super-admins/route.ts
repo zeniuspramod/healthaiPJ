@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { auth } from '@/lib/auth'
+import { getCurrentUser } from '@/lib/auth'
 import { SuperAdminManagementService } from '@/lib/services/super-admin-management-service'
 import { z } from 'zod'
 
@@ -31,7 +31,7 @@ const createSuperAdminSchema = z.object({
 export async function POST(request: NextRequest) {
   try {
     // Verify authentication
-    const session = await auth()
+    const session = await getCurrentUser()
     if (!session?.user?.id) {
       return NextResponse.json(
         { error: 'Authentication required' },
@@ -104,7 +104,7 @@ export async function POST(request: NextRequest) {
 export async function GET(request: NextRequest) {
   try {
     // Verify authentication
-    const session = await auth()
+    const session = await getCurrentUser()
     if (!session?.user?.id) {
       return NextResponse.json(
         { error: 'Authentication required' },

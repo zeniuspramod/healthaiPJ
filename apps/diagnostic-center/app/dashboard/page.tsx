@@ -7,7 +7,6 @@ import {
     Users, Calendar, Activity, TrendingUp, Clock, AlertCircle,
     Loader2, TestTube, FileText, CheckCircle2, XCircle
 } from "lucide-react"
-import { useSession } from "next-auth/react"
 import { useEffect, useState } from "react"
 import Link from "next/link"
 
@@ -33,8 +32,7 @@ type DashboardStats = {
 }
 
 function DashboardContent() {
-    const { data: session } = useSession()
-    const { role, activeQueue } = useDashboard()
+    const { user, role, activeQueue, isLoading } = useDashboard()
     const [stats, setStats] = useState<DashboardStats | null>(null)
     const [loading, setLoading] = useState(true)
 
@@ -53,16 +51,23 @@ function DashboardContent() {
             }
         }
 
-        fetchStats()
-    }, [])
+        if (user) {
+            fetchStats()
+        }
+    }, [user])
 
 
-    if (loading) {
+    if (isLoading || loading) {
         return (
             <div className="flex items-center justify-center py-12">
                 <Loader2 className="h-8 w-8 animate-spin text-primary" />
             </div>
         )
+    }
+
+    // Don't render if user is not loaded
+    if (!user) {
+        return null
     }
 
     const dashboardStats = [
@@ -110,7 +115,7 @@ function DashboardContent() {
             <div className="flex items-start justify-between">
                 <div>
                     <h1 className="text-3xl font-bold text-foreground">Dashboard</h1>
-                    <p className="text-muted-foreground">Welcome back, {session?.user?.firstName}! Here's what's happening today.</p>
+                    <p className="text-muted-foreground">Welcome back, {user?.firstName}! Here's what's happening today.</p>
                 </div>
                 <div className="flex gap-2">
                     <RegistrationModal>

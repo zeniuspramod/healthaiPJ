@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { GlobalWhatsAppTemplateService } from '@healthai/services'
-import { auth } from '@/lib/auth'
+import { getCurrentUser } from '@/lib/auth'
 
 /**
  * GET /api/whatsapp-templates/[id]
@@ -11,7 +11,7 @@ export async function GET(
     { params }: { params: Promise<{ id: string }> }
 ) {
     try {
-        const session = await auth()
+        const session = await getCurrentUser()
         if (!session?.user) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
         }
@@ -38,7 +38,7 @@ export async function PUT(
     { params }: { params: Promise<{ id: string }> }
 ) {
     try {
-        const session = await auth()
+        const session = await getCurrentUser()
         if (!session?.user?.email) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
         }
@@ -71,7 +71,7 @@ export async function DELETE(
     { params }: { params: Promise<{ id: string }> }
 ) {
     try {
-        const session = await auth()
+        const session = await getCurrentUser()
         if (!session?.user?.email) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
         }

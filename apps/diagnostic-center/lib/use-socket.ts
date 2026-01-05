@@ -2,16 +2,23 @@
 
 import { useEffect, useState } from "react"
 import { io, Socket } from "socket.io-client"
-import { useSession } from "next-auth/react"
 
 let socket: Socket | null = null
 
 export function useSocket() {
-    const { data: session } = useSession()
+    const [user, setUser] = useState<any>(null)
     const [isConnected, setIsConnected] = useState(false)
 
+    // Fetch user
     useEffect(() => {
-        if (!session?.user?.tenantId) return
+        fetch('/api/auth/user')
+            .then(res => res.json())
+            .then(data => setUser(data.user))
+            .catch(err => console.error('Failed to fetch user:', err))
+    }, [])
+
+    useEffect(() => {
+        if (!user?.tenantId) return
 
         // Initialize socket connection
         if (!socket) {
@@ -25,8 +32,8 @@ export function useSocket() {
                 setIsConnected(true)
 
                 // Join tenant room
-                if (session?.user?.tenantId) {
-                    socket?.emit("join-tenant", session.user.tenantId)
+                if (user?.tenantId) {
+                    socket?.emit("join-tenant", user.tenantId)
                 }
             })
 
@@ -39,7 +46,7 @@ export function useSocket() {
         return () => {
             // Don't disconnect on unmount, keep connection alive
         }
-    }, [session?.user?.tenantId])
+    }, [user?.tenantId])
 
     return { socket, isConnected }
 }
@@ -60,18 +67,26 @@ export function useQueueUpdates(callback: (data: any) => void) {
 
 export function useNotifications(callback: (notification: any) => void) {
     const { socket, isConnected } = useSocket()
-    const { data: session } = useSession()
+    const [user, setUser] = useState<any>(null)
+
+    // Fetch user
+    useEffect(() => {
+        fetch('/api/auth/user')
+            .then(res => res.json())
+            .then(data => setUser(data.user))
+            .catch(err => console.error('Failed to fetch user:', err))
+    }, [])
 
     useEffect(() => {
-        if (!socket || !isConnected || !session?.user?.id) return
+        if (!socket || !isConnected || !user?.id) return
 
-        socket.emit("subscribe-notifications", session.user.id)
+        socket.emit("subscribe-notifications", user.id)
         socket.on("notification", callback)
 
         return () => {
             socket.off("notification", callback)
         }
-    }, [socket, isConnected, session?.user?.id, callback])
+    }, [socket, isConnected, user?.id, callback])
 }
 
 export function useResultUpdates(callback: (data: any) => void) {

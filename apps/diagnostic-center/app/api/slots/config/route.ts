@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
-import { getServerSession } from "next-auth"
-import { authOptions } from "@/auth"
+import { getCurrentUser } from '@/lib/auth'
+
 import { getDiagnosticClient } from "@healthai/database"
 
 // Slot configuration storage (in production, this would be in database)
@@ -8,13 +8,13 @@ const slotConfigs = new Map<string, any>()
 
 export async function GET(request: NextRequest) {
     try {
-        const session = await getServerSession(authOptions)
-        if (!session?.user?.tenantId) {
+        const user = await getCurrentUser()
+        if (!user?.tenantId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
         const configs = Array.from(slotConfigs.values()).filter(
-            c => c.tenantId === session.user.tenantId
+            c => c.tenantId === user.tenantId
         )
 
         return NextResponse.json(configs)
@@ -29,15 +29,15 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
     try {
-        const session = await getServerSession(authOptions)
-        if (!session?.user?.tenantId) {
+        const user = await getCurrentUser()
+        if (!user?.tenantId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
         const body = await request.json()
         const config = {
-            id: `${session.user.tenantId}-${body.serviceType}`,
-            tenantId: session.user.tenantId,
+            id: `${user.tenantId}-${body.serviceType}`,
+            tenantId: user.tenantId,
             ...body,
         }
 

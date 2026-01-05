@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { auth } from '@/auth'
+import { getCurrentUser } from "@/lib/auth"
 import { LeadService } from '@healthai/services'
-import { CSVImportService } from '@healthai/services/src/shared/csv-import-service'
+import { CSVImportService } from '@healthai/services'
 
 export async function POST(req: NextRequest) {
     try {
-        const session = await auth()
-        if (!session?.user?.tenantId) {
+        const user = await getCurrentUser()
+        if (!user?.tenantId) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
         }
 
@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ error: 'No file provided' }, { status: 400 })
         }
 
-        const tenantId = session.user.tenantId
+        const tenantId = user.tenantId
 
         // Parse CSV
         const parseResult = await CSVImportService.parseCSV(file, {
@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
         const batch = await LeadService.createImportBatch(tenantId, {
             fileName: file.name,
             totalRows: parseResult.totalRows,
-            importedBy: session.user.id!
+            importedBy: user.id!
         })
 
         let successCount = 0
@@ -66,7 +66,7 @@ export async function POST(req: NextRequest) {
                     source: 'manual_upload',
                     importBatchId: batch.id,
                     importedAt: new Date(),
-                    importedBy: session.user.id!
+                    importedBy: user.id!
                 }))
 
                 const result = await LeadService.bulkCreateLeads(tenantId, leadsToCreate)

@@ -59,6 +59,16 @@ export type SuperAdminSessionActivity = $Result.DefaultSelection<Prisma.$SuperAd
  */
 export type SecurityEvent = $Result.DefaultSelection<Prisma.$SecurityEventPayload>
 /**
+ * Model UserTenantMapping
+ * 
+ */
+export type UserTenantMapping = $Result.DefaultSelection<Prisma.$UserTenantMappingPayload>
+/**
+ * Model CrossPortalSession
+ * 
+ */
+export type CrossPortalSession = $Result.DefaultSelection<Prisma.$CrossPortalSessionPayload>
+/**
  * Model Tenant
  * 
  */
@@ -441,6 +451,26 @@ export class PrismaClient<
     * ```
     */
   get securityEvent(): Prisma.SecurityEventDelegate<ExtArgs>;
+
+  /**
+   * `prisma.userTenantMapping`: Exposes CRUD operations for the **UserTenantMapping** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more UserTenantMappings
+    * const userTenantMappings = await prisma.userTenantMapping.findMany()
+    * ```
+    */
+  get userTenantMapping(): Prisma.UserTenantMappingDelegate<ExtArgs>;
+
+  /**
+   * `prisma.crossPortalSession`: Exposes CRUD operations for the **CrossPortalSession** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CrossPortalSessions
+    * const crossPortalSessions = await prisma.crossPortalSession.findMany()
+    * ```
+    */
+  get crossPortalSession(): Prisma.CrossPortalSessionDelegate<ExtArgs>;
 
   /**
    * `prisma.tenant`: Exposes CRUD operations for the **Tenant** model.
@@ -1231,6 +1261,8 @@ export namespace Prisma {
     SuperAdminSession: 'SuperAdminSession',
     SuperAdminSessionActivity: 'SuperAdminSessionActivity',
     SecurityEvent: 'SecurityEvent',
+    UserTenantMapping: 'UserTenantMapping',
+    CrossPortalSession: 'CrossPortalSession',
     Tenant: 'Tenant',
     SubscriptionPlan: 'SubscriptionPlan',
     SubscriptionPlanPricing: 'SubscriptionPlanPricing',
@@ -1280,7 +1312,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "organizationType" | "timezone" | "country" | "state" | "tenantConfig" | "superAdmin" | "superAdminSession" | "superAdminSessionActivity" | "securityEvent" | "tenant" | "subscriptionPlan" | "subscriptionPlanPricing" | "subscription" | "licenseType" | "subscriptionPlanLicense" | "subscriptionLicense" | "licenseUsageLog" | "integrationTemplate" | "integrationAssignment" | "specialty" | "tenantSpecialty" | "auditLog" | "tenantMetrics" | "tenantActivityLog" | "databaseInstance" | "databaseBackupSchedule" | "superAdminAPIKey" | "aPIKeyUsageLog" | "databaseConfigHistory" | "tenantAdminTemporaryPassword" | "platformIntegration" | "messagingProviderConfig" | "billingProfile" | "platformInvoice" | "platformInvoiceItem" | "platformSettings" | "platformBankingDetail" | "platformCampaign" | "platformCampaignMessage" | "platformLead" | "platformLeadActivity" | "leadImportBatch" | "globalWhatsAppTemplate"
+      modelProps: "organizationType" | "timezone" | "country" | "state" | "tenantConfig" | "superAdmin" | "superAdminSession" | "superAdminSessionActivity" | "securityEvent" | "userTenantMapping" | "crossPortalSession" | "tenant" | "subscriptionPlan" | "subscriptionPlanPricing" | "subscription" | "licenseType" | "subscriptionPlanLicense" | "subscriptionLicense" | "licenseUsageLog" | "integrationTemplate" | "integrationAssignment" | "specialty" | "tenantSpecialty" | "auditLog" | "tenantMetrics" | "tenantActivityLog" | "databaseInstance" | "databaseBackupSchedule" | "superAdminAPIKey" | "aPIKeyUsageLog" | "databaseConfigHistory" | "tenantAdminTemporaryPassword" | "platformIntegration" | "messagingProviderConfig" | "billingProfile" | "platformInvoice" | "platformInvoiceItem" | "platformSettings" | "platformBankingDetail" | "platformCampaign" | "platformCampaignMessage" | "platformLead" | "platformLeadActivity" | "leadImportBatch" | "globalWhatsAppTemplate"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1911,6 +1943,146 @@ export namespace Prisma {
           count: {
             args: Prisma.SecurityEventCountArgs<ExtArgs>
             result: $Utils.Optional<SecurityEventCountAggregateOutputType> | number
+          }
+        }
+      }
+      UserTenantMapping: {
+        payload: Prisma.$UserTenantMappingPayload<ExtArgs>
+        fields: Prisma.UserTenantMappingFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.UserTenantMappingFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserTenantMappingPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.UserTenantMappingFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserTenantMappingPayload>
+          }
+          findFirst: {
+            args: Prisma.UserTenantMappingFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserTenantMappingPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.UserTenantMappingFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserTenantMappingPayload>
+          }
+          findMany: {
+            args: Prisma.UserTenantMappingFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserTenantMappingPayload>[]
+          }
+          create: {
+            args: Prisma.UserTenantMappingCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserTenantMappingPayload>
+          }
+          createMany: {
+            args: Prisma.UserTenantMappingCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.UserTenantMappingCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserTenantMappingPayload>[]
+          }
+          delete: {
+            args: Prisma.UserTenantMappingDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserTenantMappingPayload>
+          }
+          update: {
+            args: Prisma.UserTenantMappingUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserTenantMappingPayload>
+          }
+          deleteMany: {
+            args: Prisma.UserTenantMappingDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.UserTenantMappingUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.UserTenantMappingUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserTenantMappingPayload>
+          }
+          aggregate: {
+            args: Prisma.UserTenantMappingAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateUserTenantMapping>
+          }
+          groupBy: {
+            args: Prisma.UserTenantMappingGroupByArgs<ExtArgs>
+            result: $Utils.Optional<UserTenantMappingGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.UserTenantMappingCountArgs<ExtArgs>
+            result: $Utils.Optional<UserTenantMappingCountAggregateOutputType> | number
+          }
+        }
+      }
+      CrossPortalSession: {
+        payload: Prisma.$CrossPortalSessionPayload<ExtArgs>
+        fields: Prisma.CrossPortalSessionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CrossPortalSessionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CrossPortalSessionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CrossPortalSessionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CrossPortalSessionPayload>
+          }
+          findFirst: {
+            args: Prisma.CrossPortalSessionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CrossPortalSessionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CrossPortalSessionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CrossPortalSessionPayload>
+          }
+          findMany: {
+            args: Prisma.CrossPortalSessionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CrossPortalSessionPayload>[]
+          }
+          create: {
+            args: Prisma.CrossPortalSessionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CrossPortalSessionPayload>
+          }
+          createMany: {
+            args: Prisma.CrossPortalSessionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CrossPortalSessionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CrossPortalSessionPayload>[]
+          }
+          delete: {
+            args: Prisma.CrossPortalSessionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CrossPortalSessionPayload>
+          }
+          update: {
+            args: Prisma.CrossPortalSessionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CrossPortalSessionPayload>
+          }
+          deleteMany: {
+            args: Prisma.CrossPortalSessionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CrossPortalSessionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.CrossPortalSessionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CrossPortalSessionPayload>
+          }
+          aggregate: {
+            args: Prisma.CrossPortalSessionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCrossPortalSession>
+          }
+          groupBy: {
+            args: Prisma.CrossPortalSessionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CrossPortalSessionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CrossPortalSessionCountArgs<ExtArgs>
+            result: $Utils.Optional<CrossPortalSessionCountAggregateOutputType> | number
           }
         }
       }
@@ -14234,6 +14406,1930 @@ export namespace Prisma {
      * Select specific fields to fetch from the SecurityEvent
      */
     select?: SecurityEventSelect<ExtArgs> | null
+  }
+
+
+  /**
+   * Model UserTenantMapping
+   */
+
+  export type AggregateUserTenantMapping = {
+    _count: UserTenantMappingCountAggregateOutputType | null
+    _min: UserTenantMappingMinAggregateOutputType | null
+    _max: UserTenantMappingMaxAggregateOutputType | null
+  }
+
+  export type UserTenantMappingMinAggregateOutputType = {
+    id: string | null
+    email: string | null
+    tenantId: string | null
+    userId: string | null
+    role: string | null
+    portal: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type UserTenantMappingMaxAggregateOutputType = {
+    id: string | null
+    email: string | null
+    tenantId: string | null
+    userId: string | null
+    role: string | null
+    portal: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type UserTenantMappingCountAggregateOutputType = {
+    id: number
+    email: number
+    tenantId: number
+    userId: number
+    role: number
+    portal: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type UserTenantMappingMinAggregateInputType = {
+    id?: true
+    email?: true
+    tenantId?: true
+    userId?: true
+    role?: true
+    portal?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type UserTenantMappingMaxAggregateInputType = {
+    id?: true
+    email?: true
+    tenantId?: true
+    userId?: true
+    role?: true
+    portal?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type UserTenantMappingCountAggregateInputType = {
+    id?: true
+    email?: true
+    tenantId?: true
+    userId?: true
+    role?: true
+    portal?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type UserTenantMappingAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which UserTenantMapping to aggregate.
+     */
+    where?: UserTenantMappingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserTenantMappings to fetch.
+     */
+    orderBy?: UserTenantMappingOrderByWithRelationInput | UserTenantMappingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: UserTenantMappingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserTenantMappings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserTenantMappings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned UserTenantMappings
+    **/
+    _count?: true | UserTenantMappingCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: UserTenantMappingMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: UserTenantMappingMaxAggregateInputType
+  }
+
+  export type GetUserTenantMappingAggregateType<T extends UserTenantMappingAggregateArgs> = {
+        [P in keyof T & keyof AggregateUserTenantMapping]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateUserTenantMapping[P]>
+      : GetScalarType<T[P], AggregateUserTenantMapping[P]>
+  }
+
+
+
+
+  export type UserTenantMappingGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UserTenantMappingWhereInput
+    orderBy?: UserTenantMappingOrderByWithAggregationInput | UserTenantMappingOrderByWithAggregationInput[]
+    by: UserTenantMappingScalarFieldEnum[] | UserTenantMappingScalarFieldEnum
+    having?: UserTenantMappingScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: UserTenantMappingCountAggregateInputType | true
+    _min?: UserTenantMappingMinAggregateInputType
+    _max?: UserTenantMappingMaxAggregateInputType
+  }
+
+  export type UserTenantMappingGroupByOutputType = {
+    id: string
+    email: string
+    tenantId: string | null
+    userId: string
+    role: string
+    portal: string
+    createdAt: Date
+    updatedAt: Date
+    _count: UserTenantMappingCountAggregateOutputType | null
+    _min: UserTenantMappingMinAggregateOutputType | null
+    _max: UserTenantMappingMaxAggregateOutputType | null
+  }
+
+  type GetUserTenantMappingGroupByPayload<T extends UserTenantMappingGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<UserTenantMappingGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof UserTenantMappingGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], UserTenantMappingGroupByOutputType[P]>
+            : GetScalarType<T[P], UserTenantMappingGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type UserTenantMappingSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    email?: boolean
+    tenantId?: boolean
+    userId?: boolean
+    role?: boolean
+    portal?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["userTenantMapping"]>
+
+  export type UserTenantMappingSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    email?: boolean
+    tenantId?: boolean
+    userId?: boolean
+    role?: boolean
+    portal?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["userTenantMapping"]>
+
+  export type UserTenantMappingSelectScalar = {
+    id?: boolean
+    email?: boolean
+    tenantId?: boolean
+    userId?: boolean
+    role?: boolean
+    portal?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+
+  export type $UserTenantMappingPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "UserTenantMapping"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      email: string
+      tenantId: string | null
+      userId: string
+      role: string
+      portal: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["userTenantMapping"]>
+    composites: {}
+  }
+
+  type UserTenantMappingGetPayload<S extends boolean | null | undefined | UserTenantMappingDefaultArgs> = $Result.GetResult<Prisma.$UserTenantMappingPayload, S>
+
+  type UserTenantMappingCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<UserTenantMappingFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: UserTenantMappingCountAggregateInputType | true
+    }
+
+  export interface UserTenantMappingDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['UserTenantMapping'], meta: { name: 'UserTenantMapping' } }
+    /**
+     * Find zero or one UserTenantMapping that matches the filter.
+     * @param {UserTenantMappingFindUniqueArgs} args - Arguments to find a UserTenantMapping
+     * @example
+     * // Get one UserTenantMapping
+     * const userTenantMapping = await prisma.userTenantMapping.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends UserTenantMappingFindUniqueArgs>(args: SelectSubset<T, UserTenantMappingFindUniqueArgs<ExtArgs>>): Prisma__UserTenantMappingClient<$Result.GetResult<Prisma.$UserTenantMappingPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one UserTenantMapping that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {UserTenantMappingFindUniqueOrThrowArgs} args - Arguments to find a UserTenantMapping
+     * @example
+     * // Get one UserTenantMapping
+     * const userTenantMapping = await prisma.userTenantMapping.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends UserTenantMappingFindUniqueOrThrowArgs>(args: SelectSubset<T, UserTenantMappingFindUniqueOrThrowArgs<ExtArgs>>): Prisma__UserTenantMappingClient<$Result.GetResult<Prisma.$UserTenantMappingPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first UserTenantMapping that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserTenantMappingFindFirstArgs} args - Arguments to find a UserTenantMapping
+     * @example
+     * // Get one UserTenantMapping
+     * const userTenantMapping = await prisma.userTenantMapping.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends UserTenantMappingFindFirstArgs>(args?: SelectSubset<T, UserTenantMappingFindFirstArgs<ExtArgs>>): Prisma__UserTenantMappingClient<$Result.GetResult<Prisma.$UserTenantMappingPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first UserTenantMapping that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserTenantMappingFindFirstOrThrowArgs} args - Arguments to find a UserTenantMapping
+     * @example
+     * // Get one UserTenantMapping
+     * const userTenantMapping = await prisma.userTenantMapping.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends UserTenantMappingFindFirstOrThrowArgs>(args?: SelectSubset<T, UserTenantMappingFindFirstOrThrowArgs<ExtArgs>>): Prisma__UserTenantMappingClient<$Result.GetResult<Prisma.$UserTenantMappingPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more UserTenantMappings that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserTenantMappingFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all UserTenantMappings
+     * const userTenantMappings = await prisma.userTenantMapping.findMany()
+     * 
+     * // Get first 10 UserTenantMappings
+     * const userTenantMappings = await prisma.userTenantMapping.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const userTenantMappingWithIdOnly = await prisma.userTenantMapping.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends UserTenantMappingFindManyArgs>(args?: SelectSubset<T, UserTenantMappingFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserTenantMappingPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a UserTenantMapping.
+     * @param {UserTenantMappingCreateArgs} args - Arguments to create a UserTenantMapping.
+     * @example
+     * // Create one UserTenantMapping
+     * const UserTenantMapping = await prisma.userTenantMapping.create({
+     *   data: {
+     *     // ... data to create a UserTenantMapping
+     *   }
+     * })
+     * 
+     */
+    create<T extends UserTenantMappingCreateArgs>(args: SelectSubset<T, UserTenantMappingCreateArgs<ExtArgs>>): Prisma__UserTenantMappingClient<$Result.GetResult<Prisma.$UserTenantMappingPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many UserTenantMappings.
+     * @param {UserTenantMappingCreateManyArgs} args - Arguments to create many UserTenantMappings.
+     * @example
+     * // Create many UserTenantMappings
+     * const userTenantMapping = await prisma.userTenantMapping.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends UserTenantMappingCreateManyArgs>(args?: SelectSubset<T, UserTenantMappingCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many UserTenantMappings and returns the data saved in the database.
+     * @param {UserTenantMappingCreateManyAndReturnArgs} args - Arguments to create many UserTenantMappings.
+     * @example
+     * // Create many UserTenantMappings
+     * const userTenantMapping = await prisma.userTenantMapping.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many UserTenantMappings and only return the `id`
+     * const userTenantMappingWithIdOnly = await prisma.userTenantMapping.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends UserTenantMappingCreateManyAndReturnArgs>(args?: SelectSubset<T, UserTenantMappingCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserTenantMappingPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a UserTenantMapping.
+     * @param {UserTenantMappingDeleteArgs} args - Arguments to delete one UserTenantMapping.
+     * @example
+     * // Delete one UserTenantMapping
+     * const UserTenantMapping = await prisma.userTenantMapping.delete({
+     *   where: {
+     *     // ... filter to delete one UserTenantMapping
+     *   }
+     * })
+     * 
+     */
+    delete<T extends UserTenantMappingDeleteArgs>(args: SelectSubset<T, UserTenantMappingDeleteArgs<ExtArgs>>): Prisma__UserTenantMappingClient<$Result.GetResult<Prisma.$UserTenantMappingPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one UserTenantMapping.
+     * @param {UserTenantMappingUpdateArgs} args - Arguments to update one UserTenantMapping.
+     * @example
+     * // Update one UserTenantMapping
+     * const userTenantMapping = await prisma.userTenantMapping.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends UserTenantMappingUpdateArgs>(args: SelectSubset<T, UserTenantMappingUpdateArgs<ExtArgs>>): Prisma__UserTenantMappingClient<$Result.GetResult<Prisma.$UserTenantMappingPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more UserTenantMappings.
+     * @param {UserTenantMappingDeleteManyArgs} args - Arguments to filter UserTenantMappings to delete.
+     * @example
+     * // Delete a few UserTenantMappings
+     * const { count } = await prisma.userTenantMapping.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends UserTenantMappingDeleteManyArgs>(args?: SelectSubset<T, UserTenantMappingDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more UserTenantMappings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserTenantMappingUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many UserTenantMappings
+     * const userTenantMapping = await prisma.userTenantMapping.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends UserTenantMappingUpdateManyArgs>(args: SelectSubset<T, UserTenantMappingUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one UserTenantMapping.
+     * @param {UserTenantMappingUpsertArgs} args - Arguments to update or create a UserTenantMapping.
+     * @example
+     * // Update or create a UserTenantMapping
+     * const userTenantMapping = await prisma.userTenantMapping.upsert({
+     *   create: {
+     *     // ... data to create a UserTenantMapping
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the UserTenantMapping we want to update
+     *   }
+     * })
+     */
+    upsert<T extends UserTenantMappingUpsertArgs>(args: SelectSubset<T, UserTenantMappingUpsertArgs<ExtArgs>>): Prisma__UserTenantMappingClient<$Result.GetResult<Prisma.$UserTenantMappingPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of UserTenantMappings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserTenantMappingCountArgs} args - Arguments to filter UserTenantMappings to count.
+     * @example
+     * // Count the number of UserTenantMappings
+     * const count = await prisma.userTenantMapping.count({
+     *   where: {
+     *     // ... the filter for the UserTenantMappings we want to count
+     *   }
+     * })
+    **/
+    count<T extends UserTenantMappingCountArgs>(
+      args?: Subset<T, UserTenantMappingCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], UserTenantMappingCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a UserTenantMapping.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserTenantMappingAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends UserTenantMappingAggregateArgs>(args: Subset<T, UserTenantMappingAggregateArgs>): Prisma.PrismaPromise<GetUserTenantMappingAggregateType<T>>
+
+    /**
+     * Group by UserTenantMapping.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserTenantMappingGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends UserTenantMappingGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: UserTenantMappingGroupByArgs['orderBy'] }
+        : { orderBy?: UserTenantMappingGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, UserTenantMappingGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetUserTenantMappingGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the UserTenantMapping model
+   */
+  readonly fields: UserTenantMappingFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for UserTenantMapping.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__UserTenantMappingClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the UserTenantMapping model
+   */ 
+  interface UserTenantMappingFieldRefs {
+    readonly id: FieldRef<"UserTenantMapping", 'String'>
+    readonly email: FieldRef<"UserTenantMapping", 'String'>
+    readonly tenantId: FieldRef<"UserTenantMapping", 'String'>
+    readonly userId: FieldRef<"UserTenantMapping", 'String'>
+    readonly role: FieldRef<"UserTenantMapping", 'String'>
+    readonly portal: FieldRef<"UserTenantMapping", 'String'>
+    readonly createdAt: FieldRef<"UserTenantMapping", 'DateTime'>
+    readonly updatedAt: FieldRef<"UserTenantMapping", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * UserTenantMapping findUnique
+   */
+  export type UserTenantMappingFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserTenantMapping
+     */
+    select?: UserTenantMappingSelect<ExtArgs> | null
+    /**
+     * Filter, which UserTenantMapping to fetch.
+     */
+    where: UserTenantMappingWhereUniqueInput
+  }
+
+  /**
+   * UserTenantMapping findUniqueOrThrow
+   */
+  export type UserTenantMappingFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserTenantMapping
+     */
+    select?: UserTenantMappingSelect<ExtArgs> | null
+    /**
+     * Filter, which UserTenantMapping to fetch.
+     */
+    where: UserTenantMappingWhereUniqueInput
+  }
+
+  /**
+   * UserTenantMapping findFirst
+   */
+  export type UserTenantMappingFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserTenantMapping
+     */
+    select?: UserTenantMappingSelect<ExtArgs> | null
+    /**
+     * Filter, which UserTenantMapping to fetch.
+     */
+    where?: UserTenantMappingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserTenantMappings to fetch.
+     */
+    orderBy?: UserTenantMappingOrderByWithRelationInput | UserTenantMappingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for UserTenantMappings.
+     */
+    cursor?: UserTenantMappingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserTenantMappings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserTenantMappings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of UserTenantMappings.
+     */
+    distinct?: UserTenantMappingScalarFieldEnum | UserTenantMappingScalarFieldEnum[]
+  }
+
+  /**
+   * UserTenantMapping findFirstOrThrow
+   */
+  export type UserTenantMappingFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserTenantMapping
+     */
+    select?: UserTenantMappingSelect<ExtArgs> | null
+    /**
+     * Filter, which UserTenantMapping to fetch.
+     */
+    where?: UserTenantMappingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserTenantMappings to fetch.
+     */
+    orderBy?: UserTenantMappingOrderByWithRelationInput | UserTenantMappingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for UserTenantMappings.
+     */
+    cursor?: UserTenantMappingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserTenantMappings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserTenantMappings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of UserTenantMappings.
+     */
+    distinct?: UserTenantMappingScalarFieldEnum | UserTenantMappingScalarFieldEnum[]
+  }
+
+  /**
+   * UserTenantMapping findMany
+   */
+  export type UserTenantMappingFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserTenantMapping
+     */
+    select?: UserTenantMappingSelect<ExtArgs> | null
+    /**
+     * Filter, which UserTenantMappings to fetch.
+     */
+    where?: UserTenantMappingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserTenantMappings to fetch.
+     */
+    orderBy?: UserTenantMappingOrderByWithRelationInput | UserTenantMappingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing UserTenantMappings.
+     */
+    cursor?: UserTenantMappingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserTenantMappings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserTenantMappings.
+     */
+    skip?: number
+    distinct?: UserTenantMappingScalarFieldEnum | UserTenantMappingScalarFieldEnum[]
+  }
+
+  /**
+   * UserTenantMapping create
+   */
+  export type UserTenantMappingCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserTenantMapping
+     */
+    select?: UserTenantMappingSelect<ExtArgs> | null
+    /**
+     * The data needed to create a UserTenantMapping.
+     */
+    data: XOR<UserTenantMappingCreateInput, UserTenantMappingUncheckedCreateInput>
+  }
+
+  /**
+   * UserTenantMapping createMany
+   */
+  export type UserTenantMappingCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many UserTenantMappings.
+     */
+    data: UserTenantMappingCreateManyInput | UserTenantMappingCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * UserTenantMapping createManyAndReturn
+   */
+  export type UserTenantMappingCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserTenantMapping
+     */
+    select?: UserTenantMappingSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many UserTenantMappings.
+     */
+    data: UserTenantMappingCreateManyInput | UserTenantMappingCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * UserTenantMapping update
+   */
+  export type UserTenantMappingUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserTenantMapping
+     */
+    select?: UserTenantMappingSelect<ExtArgs> | null
+    /**
+     * The data needed to update a UserTenantMapping.
+     */
+    data: XOR<UserTenantMappingUpdateInput, UserTenantMappingUncheckedUpdateInput>
+    /**
+     * Choose, which UserTenantMapping to update.
+     */
+    where: UserTenantMappingWhereUniqueInput
+  }
+
+  /**
+   * UserTenantMapping updateMany
+   */
+  export type UserTenantMappingUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update UserTenantMappings.
+     */
+    data: XOR<UserTenantMappingUpdateManyMutationInput, UserTenantMappingUncheckedUpdateManyInput>
+    /**
+     * Filter which UserTenantMappings to update
+     */
+    where?: UserTenantMappingWhereInput
+  }
+
+  /**
+   * UserTenantMapping upsert
+   */
+  export type UserTenantMappingUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserTenantMapping
+     */
+    select?: UserTenantMappingSelect<ExtArgs> | null
+    /**
+     * The filter to search for the UserTenantMapping to update in case it exists.
+     */
+    where: UserTenantMappingWhereUniqueInput
+    /**
+     * In case the UserTenantMapping found by the `where` argument doesn't exist, create a new UserTenantMapping with this data.
+     */
+    create: XOR<UserTenantMappingCreateInput, UserTenantMappingUncheckedCreateInput>
+    /**
+     * In case the UserTenantMapping was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<UserTenantMappingUpdateInput, UserTenantMappingUncheckedUpdateInput>
+  }
+
+  /**
+   * UserTenantMapping delete
+   */
+  export type UserTenantMappingDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserTenantMapping
+     */
+    select?: UserTenantMappingSelect<ExtArgs> | null
+    /**
+     * Filter which UserTenantMapping to delete.
+     */
+    where: UserTenantMappingWhereUniqueInput
+  }
+
+  /**
+   * UserTenantMapping deleteMany
+   */
+  export type UserTenantMappingDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which UserTenantMappings to delete
+     */
+    where?: UserTenantMappingWhereInput
+  }
+
+  /**
+   * UserTenantMapping without action
+   */
+  export type UserTenantMappingDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserTenantMapping
+     */
+    select?: UserTenantMappingSelect<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CrossPortalSession
+   */
+
+  export type AggregateCrossPortalSession = {
+    _count: CrossPortalSessionCountAggregateOutputType | null
+    _min: CrossPortalSessionMinAggregateOutputType | null
+    _max: CrossPortalSessionMaxAggregateOutputType | null
+  }
+
+  export type CrossPortalSessionMinAggregateOutputType = {
+    id: string | null
+    sessionToken: string | null
+    userId: string | null
+    email: string | null
+    role: string | null
+    tenantId: string | null
+    tenantType: string | null
+    deploymentModel: string | null
+    databaseUrl: string | null
+    targetPortal: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    deviceFingerprint: string | null
+    expiresAt: Date | null
+    lastActivityAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type CrossPortalSessionMaxAggregateOutputType = {
+    id: string | null
+    sessionToken: string | null
+    userId: string | null
+    email: string | null
+    role: string | null
+    tenantId: string | null
+    tenantType: string | null
+    deploymentModel: string | null
+    databaseUrl: string | null
+    targetPortal: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    deviceFingerprint: string | null
+    expiresAt: Date | null
+    lastActivityAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type CrossPortalSessionCountAggregateOutputType = {
+    id: number
+    sessionToken: number
+    userId: number
+    email: number
+    role: number
+    tenantId: number
+    tenantType: number
+    deploymentModel: number
+    databaseUrl: number
+    targetPortal: number
+    ipAddress: number
+    userAgent: number
+    deviceFingerprint: number
+    expiresAt: number
+    lastActivityAt: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type CrossPortalSessionMinAggregateInputType = {
+    id?: true
+    sessionToken?: true
+    userId?: true
+    email?: true
+    role?: true
+    tenantId?: true
+    tenantType?: true
+    deploymentModel?: true
+    databaseUrl?: true
+    targetPortal?: true
+    ipAddress?: true
+    userAgent?: true
+    deviceFingerprint?: true
+    expiresAt?: true
+    lastActivityAt?: true
+    createdAt?: true
+  }
+
+  export type CrossPortalSessionMaxAggregateInputType = {
+    id?: true
+    sessionToken?: true
+    userId?: true
+    email?: true
+    role?: true
+    tenantId?: true
+    tenantType?: true
+    deploymentModel?: true
+    databaseUrl?: true
+    targetPortal?: true
+    ipAddress?: true
+    userAgent?: true
+    deviceFingerprint?: true
+    expiresAt?: true
+    lastActivityAt?: true
+    createdAt?: true
+  }
+
+  export type CrossPortalSessionCountAggregateInputType = {
+    id?: true
+    sessionToken?: true
+    userId?: true
+    email?: true
+    role?: true
+    tenantId?: true
+    tenantType?: true
+    deploymentModel?: true
+    databaseUrl?: true
+    targetPortal?: true
+    ipAddress?: true
+    userAgent?: true
+    deviceFingerprint?: true
+    expiresAt?: true
+    lastActivityAt?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type CrossPortalSessionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CrossPortalSession to aggregate.
+     */
+    where?: CrossPortalSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CrossPortalSessions to fetch.
+     */
+    orderBy?: CrossPortalSessionOrderByWithRelationInput | CrossPortalSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CrossPortalSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CrossPortalSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CrossPortalSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CrossPortalSessions
+    **/
+    _count?: true | CrossPortalSessionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CrossPortalSessionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CrossPortalSessionMaxAggregateInputType
+  }
+
+  export type GetCrossPortalSessionAggregateType<T extends CrossPortalSessionAggregateArgs> = {
+        [P in keyof T & keyof AggregateCrossPortalSession]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCrossPortalSession[P]>
+      : GetScalarType<T[P], AggregateCrossPortalSession[P]>
+  }
+
+
+
+
+  export type CrossPortalSessionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CrossPortalSessionWhereInput
+    orderBy?: CrossPortalSessionOrderByWithAggregationInput | CrossPortalSessionOrderByWithAggregationInput[]
+    by: CrossPortalSessionScalarFieldEnum[] | CrossPortalSessionScalarFieldEnum
+    having?: CrossPortalSessionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CrossPortalSessionCountAggregateInputType | true
+    _min?: CrossPortalSessionMinAggregateInputType
+    _max?: CrossPortalSessionMaxAggregateInputType
+  }
+
+  export type CrossPortalSessionGroupByOutputType = {
+    id: string
+    sessionToken: string
+    userId: string
+    email: string
+    role: string
+    tenantId: string | null
+    tenantType: string | null
+    deploymentModel: string | null
+    databaseUrl: string | null
+    targetPortal: string
+    ipAddress: string | null
+    userAgent: string | null
+    deviceFingerprint: string | null
+    expiresAt: Date
+    lastActivityAt: Date
+    createdAt: Date
+    _count: CrossPortalSessionCountAggregateOutputType | null
+    _min: CrossPortalSessionMinAggregateOutputType | null
+    _max: CrossPortalSessionMaxAggregateOutputType | null
+  }
+
+  type GetCrossPortalSessionGroupByPayload<T extends CrossPortalSessionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CrossPortalSessionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CrossPortalSessionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CrossPortalSessionGroupByOutputType[P]>
+            : GetScalarType<T[P], CrossPortalSessionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CrossPortalSessionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    sessionToken?: boolean
+    userId?: boolean
+    email?: boolean
+    role?: boolean
+    tenantId?: boolean
+    tenantType?: boolean
+    deploymentModel?: boolean
+    databaseUrl?: boolean
+    targetPortal?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    deviceFingerprint?: boolean
+    expiresAt?: boolean
+    lastActivityAt?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["crossPortalSession"]>
+
+  export type CrossPortalSessionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    sessionToken?: boolean
+    userId?: boolean
+    email?: boolean
+    role?: boolean
+    tenantId?: boolean
+    tenantType?: boolean
+    deploymentModel?: boolean
+    databaseUrl?: boolean
+    targetPortal?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    deviceFingerprint?: boolean
+    expiresAt?: boolean
+    lastActivityAt?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["crossPortalSession"]>
+
+  export type CrossPortalSessionSelectScalar = {
+    id?: boolean
+    sessionToken?: boolean
+    userId?: boolean
+    email?: boolean
+    role?: boolean
+    tenantId?: boolean
+    tenantType?: boolean
+    deploymentModel?: boolean
+    databaseUrl?: boolean
+    targetPortal?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    deviceFingerprint?: boolean
+    expiresAt?: boolean
+    lastActivityAt?: boolean
+    createdAt?: boolean
+  }
+
+
+  export type $CrossPortalSessionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CrossPortalSession"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      sessionToken: string
+      userId: string
+      email: string
+      role: string
+      tenantId: string | null
+      tenantType: string | null
+      deploymentModel: string | null
+      databaseUrl: string | null
+      targetPortal: string
+      ipAddress: string | null
+      userAgent: string | null
+      deviceFingerprint: string | null
+      expiresAt: Date
+      lastActivityAt: Date
+      createdAt: Date
+    }, ExtArgs["result"]["crossPortalSession"]>
+    composites: {}
+  }
+
+  type CrossPortalSessionGetPayload<S extends boolean | null | undefined | CrossPortalSessionDefaultArgs> = $Result.GetResult<Prisma.$CrossPortalSessionPayload, S>
+
+  type CrossPortalSessionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<CrossPortalSessionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: CrossPortalSessionCountAggregateInputType | true
+    }
+
+  export interface CrossPortalSessionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CrossPortalSession'], meta: { name: 'CrossPortalSession' } }
+    /**
+     * Find zero or one CrossPortalSession that matches the filter.
+     * @param {CrossPortalSessionFindUniqueArgs} args - Arguments to find a CrossPortalSession
+     * @example
+     * // Get one CrossPortalSession
+     * const crossPortalSession = await prisma.crossPortalSession.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CrossPortalSessionFindUniqueArgs>(args: SelectSubset<T, CrossPortalSessionFindUniqueArgs<ExtArgs>>): Prisma__CrossPortalSessionClient<$Result.GetResult<Prisma.$CrossPortalSessionPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one CrossPortalSession that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {CrossPortalSessionFindUniqueOrThrowArgs} args - Arguments to find a CrossPortalSession
+     * @example
+     * // Get one CrossPortalSession
+     * const crossPortalSession = await prisma.crossPortalSession.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CrossPortalSessionFindUniqueOrThrowArgs>(args: SelectSubset<T, CrossPortalSessionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CrossPortalSessionClient<$Result.GetResult<Prisma.$CrossPortalSessionPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first CrossPortalSession that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CrossPortalSessionFindFirstArgs} args - Arguments to find a CrossPortalSession
+     * @example
+     * // Get one CrossPortalSession
+     * const crossPortalSession = await prisma.crossPortalSession.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CrossPortalSessionFindFirstArgs>(args?: SelectSubset<T, CrossPortalSessionFindFirstArgs<ExtArgs>>): Prisma__CrossPortalSessionClient<$Result.GetResult<Prisma.$CrossPortalSessionPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first CrossPortalSession that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CrossPortalSessionFindFirstOrThrowArgs} args - Arguments to find a CrossPortalSession
+     * @example
+     * // Get one CrossPortalSession
+     * const crossPortalSession = await prisma.crossPortalSession.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CrossPortalSessionFindFirstOrThrowArgs>(args?: SelectSubset<T, CrossPortalSessionFindFirstOrThrowArgs<ExtArgs>>): Prisma__CrossPortalSessionClient<$Result.GetResult<Prisma.$CrossPortalSessionPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more CrossPortalSessions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CrossPortalSessionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CrossPortalSessions
+     * const crossPortalSessions = await prisma.crossPortalSession.findMany()
+     * 
+     * // Get first 10 CrossPortalSessions
+     * const crossPortalSessions = await prisma.crossPortalSession.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const crossPortalSessionWithIdOnly = await prisma.crossPortalSession.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CrossPortalSessionFindManyArgs>(args?: SelectSubset<T, CrossPortalSessionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CrossPortalSessionPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a CrossPortalSession.
+     * @param {CrossPortalSessionCreateArgs} args - Arguments to create a CrossPortalSession.
+     * @example
+     * // Create one CrossPortalSession
+     * const CrossPortalSession = await prisma.crossPortalSession.create({
+     *   data: {
+     *     // ... data to create a CrossPortalSession
+     *   }
+     * })
+     * 
+     */
+    create<T extends CrossPortalSessionCreateArgs>(args: SelectSubset<T, CrossPortalSessionCreateArgs<ExtArgs>>): Prisma__CrossPortalSessionClient<$Result.GetResult<Prisma.$CrossPortalSessionPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many CrossPortalSessions.
+     * @param {CrossPortalSessionCreateManyArgs} args - Arguments to create many CrossPortalSessions.
+     * @example
+     * // Create many CrossPortalSessions
+     * const crossPortalSession = await prisma.crossPortalSession.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CrossPortalSessionCreateManyArgs>(args?: SelectSubset<T, CrossPortalSessionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CrossPortalSessions and returns the data saved in the database.
+     * @param {CrossPortalSessionCreateManyAndReturnArgs} args - Arguments to create many CrossPortalSessions.
+     * @example
+     * // Create many CrossPortalSessions
+     * const crossPortalSession = await prisma.crossPortalSession.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CrossPortalSessions and only return the `id`
+     * const crossPortalSessionWithIdOnly = await prisma.crossPortalSession.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CrossPortalSessionCreateManyAndReturnArgs>(args?: SelectSubset<T, CrossPortalSessionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CrossPortalSessionPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a CrossPortalSession.
+     * @param {CrossPortalSessionDeleteArgs} args - Arguments to delete one CrossPortalSession.
+     * @example
+     * // Delete one CrossPortalSession
+     * const CrossPortalSession = await prisma.crossPortalSession.delete({
+     *   where: {
+     *     // ... filter to delete one CrossPortalSession
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CrossPortalSessionDeleteArgs>(args: SelectSubset<T, CrossPortalSessionDeleteArgs<ExtArgs>>): Prisma__CrossPortalSessionClient<$Result.GetResult<Prisma.$CrossPortalSessionPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one CrossPortalSession.
+     * @param {CrossPortalSessionUpdateArgs} args - Arguments to update one CrossPortalSession.
+     * @example
+     * // Update one CrossPortalSession
+     * const crossPortalSession = await prisma.crossPortalSession.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CrossPortalSessionUpdateArgs>(args: SelectSubset<T, CrossPortalSessionUpdateArgs<ExtArgs>>): Prisma__CrossPortalSessionClient<$Result.GetResult<Prisma.$CrossPortalSessionPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more CrossPortalSessions.
+     * @param {CrossPortalSessionDeleteManyArgs} args - Arguments to filter CrossPortalSessions to delete.
+     * @example
+     * // Delete a few CrossPortalSessions
+     * const { count } = await prisma.crossPortalSession.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CrossPortalSessionDeleteManyArgs>(args?: SelectSubset<T, CrossPortalSessionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CrossPortalSessions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CrossPortalSessionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CrossPortalSessions
+     * const crossPortalSession = await prisma.crossPortalSession.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CrossPortalSessionUpdateManyArgs>(args: SelectSubset<T, CrossPortalSessionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one CrossPortalSession.
+     * @param {CrossPortalSessionUpsertArgs} args - Arguments to update or create a CrossPortalSession.
+     * @example
+     * // Update or create a CrossPortalSession
+     * const crossPortalSession = await prisma.crossPortalSession.upsert({
+     *   create: {
+     *     // ... data to create a CrossPortalSession
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CrossPortalSession we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CrossPortalSessionUpsertArgs>(args: SelectSubset<T, CrossPortalSessionUpsertArgs<ExtArgs>>): Prisma__CrossPortalSessionClient<$Result.GetResult<Prisma.$CrossPortalSessionPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of CrossPortalSessions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CrossPortalSessionCountArgs} args - Arguments to filter CrossPortalSessions to count.
+     * @example
+     * // Count the number of CrossPortalSessions
+     * const count = await prisma.crossPortalSession.count({
+     *   where: {
+     *     // ... the filter for the CrossPortalSessions we want to count
+     *   }
+     * })
+    **/
+    count<T extends CrossPortalSessionCountArgs>(
+      args?: Subset<T, CrossPortalSessionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CrossPortalSessionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CrossPortalSession.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CrossPortalSessionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CrossPortalSessionAggregateArgs>(args: Subset<T, CrossPortalSessionAggregateArgs>): Prisma.PrismaPromise<GetCrossPortalSessionAggregateType<T>>
+
+    /**
+     * Group by CrossPortalSession.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CrossPortalSessionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CrossPortalSessionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CrossPortalSessionGroupByArgs['orderBy'] }
+        : { orderBy?: CrossPortalSessionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CrossPortalSessionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCrossPortalSessionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CrossPortalSession model
+   */
+  readonly fields: CrossPortalSessionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CrossPortalSession.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CrossPortalSessionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CrossPortalSession model
+   */ 
+  interface CrossPortalSessionFieldRefs {
+    readonly id: FieldRef<"CrossPortalSession", 'String'>
+    readonly sessionToken: FieldRef<"CrossPortalSession", 'String'>
+    readonly userId: FieldRef<"CrossPortalSession", 'String'>
+    readonly email: FieldRef<"CrossPortalSession", 'String'>
+    readonly role: FieldRef<"CrossPortalSession", 'String'>
+    readonly tenantId: FieldRef<"CrossPortalSession", 'String'>
+    readonly tenantType: FieldRef<"CrossPortalSession", 'String'>
+    readonly deploymentModel: FieldRef<"CrossPortalSession", 'String'>
+    readonly databaseUrl: FieldRef<"CrossPortalSession", 'String'>
+    readonly targetPortal: FieldRef<"CrossPortalSession", 'String'>
+    readonly ipAddress: FieldRef<"CrossPortalSession", 'String'>
+    readonly userAgent: FieldRef<"CrossPortalSession", 'String'>
+    readonly deviceFingerprint: FieldRef<"CrossPortalSession", 'String'>
+    readonly expiresAt: FieldRef<"CrossPortalSession", 'DateTime'>
+    readonly lastActivityAt: FieldRef<"CrossPortalSession", 'DateTime'>
+    readonly createdAt: FieldRef<"CrossPortalSession", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CrossPortalSession findUnique
+   */
+  export type CrossPortalSessionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrossPortalSession
+     */
+    select?: CrossPortalSessionSelect<ExtArgs> | null
+    /**
+     * Filter, which CrossPortalSession to fetch.
+     */
+    where: CrossPortalSessionWhereUniqueInput
+  }
+
+  /**
+   * CrossPortalSession findUniqueOrThrow
+   */
+  export type CrossPortalSessionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrossPortalSession
+     */
+    select?: CrossPortalSessionSelect<ExtArgs> | null
+    /**
+     * Filter, which CrossPortalSession to fetch.
+     */
+    where: CrossPortalSessionWhereUniqueInput
+  }
+
+  /**
+   * CrossPortalSession findFirst
+   */
+  export type CrossPortalSessionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrossPortalSession
+     */
+    select?: CrossPortalSessionSelect<ExtArgs> | null
+    /**
+     * Filter, which CrossPortalSession to fetch.
+     */
+    where?: CrossPortalSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CrossPortalSessions to fetch.
+     */
+    orderBy?: CrossPortalSessionOrderByWithRelationInput | CrossPortalSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CrossPortalSessions.
+     */
+    cursor?: CrossPortalSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CrossPortalSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CrossPortalSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CrossPortalSessions.
+     */
+    distinct?: CrossPortalSessionScalarFieldEnum | CrossPortalSessionScalarFieldEnum[]
+  }
+
+  /**
+   * CrossPortalSession findFirstOrThrow
+   */
+  export type CrossPortalSessionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrossPortalSession
+     */
+    select?: CrossPortalSessionSelect<ExtArgs> | null
+    /**
+     * Filter, which CrossPortalSession to fetch.
+     */
+    where?: CrossPortalSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CrossPortalSessions to fetch.
+     */
+    orderBy?: CrossPortalSessionOrderByWithRelationInput | CrossPortalSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CrossPortalSessions.
+     */
+    cursor?: CrossPortalSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CrossPortalSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CrossPortalSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CrossPortalSessions.
+     */
+    distinct?: CrossPortalSessionScalarFieldEnum | CrossPortalSessionScalarFieldEnum[]
+  }
+
+  /**
+   * CrossPortalSession findMany
+   */
+  export type CrossPortalSessionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrossPortalSession
+     */
+    select?: CrossPortalSessionSelect<ExtArgs> | null
+    /**
+     * Filter, which CrossPortalSessions to fetch.
+     */
+    where?: CrossPortalSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CrossPortalSessions to fetch.
+     */
+    orderBy?: CrossPortalSessionOrderByWithRelationInput | CrossPortalSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CrossPortalSessions.
+     */
+    cursor?: CrossPortalSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CrossPortalSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CrossPortalSessions.
+     */
+    skip?: number
+    distinct?: CrossPortalSessionScalarFieldEnum | CrossPortalSessionScalarFieldEnum[]
+  }
+
+  /**
+   * CrossPortalSession create
+   */
+  export type CrossPortalSessionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrossPortalSession
+     */
+    select?: CrossPortalSessionSelect<ExtArgs> | null
+    /**
+     * The data needed to create a CrossPortalSession.
+     */
+    data: XOR<CrossPortalSessionCreateInput, CrossPortalSessionUncheckedCreateInput>
+  }
+
+  /**
+   * CrossPortalSession createMany
+   */
+  export type CrossPortalSessionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CrossPortalSessions.
+     */
+    data: CrossPortalSessionCreateManyInput | CrossPortalSessionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CrossPortalSession createManyAndReturn
+   */
+  export type CrossPortalSessionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrossPortalSession
+     */
+    select?: CrossPortalSessionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many CrossPortalSessions.
+     */
+    data: CrossPortalSessionCreateManyInput | CrossPortalSessionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CrossPortalSession update
+   */
+  export type CrossPortalSessionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrossPortalSession
+     */
+    select?: CrossPortalSessionSelect<ExtArgs> | null
+    /**
+     * The data needed to update a CrossPortalSession.
+     */
+    data: XOR<CrossPortalSessionUpdateInput, CrossPortalSessionUncheckedUpdateInput>
+    /**
+     * Choose, which CrossPortalSession to update.
+     */
+    where: CrossPortalSessionWhereUniqueInput
+  }
+
+  /**
+   * CrossPortalSession updateMany
+   */
+  export type CrossPortalSessionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CrossPortalSessions.
+     */
+    data: XOR<CrossPortalSessionUpdateManyMutationInput, CrossPortalSessionUncheckedUpdateManyInput>
+    /**
+     * Filter which CrossPortalSessions to update
+     */
+    where?: CrossPortalSessionWhereInput
+  }
+
+  /**
+   * CrossPortalSession upsert
+   */
+  export type CrossPortalSessionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrossPortalSession
+     */
+    select?: CrossPortalSessionSelect<ExtArgs> | null
+    /**
+     * The filter to search for the CrossPortalSession to update in case it exists.
+     */
+    where: CrossPortalSessionWhereUniqueInput
+    /**
+     * In case the CrossPortalSession found by the `where` argument doesn't exist, create a new CrossPortalSession with this data.
+     */
+    create: XOR<CrossPortalSessionCreateInput, CrossPortalSessionUncheckedCreateInput>
+    /**
+     * In case the CrossPortalSession was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CrossPortalSessionUpdateInput, CrossPortalSessionUncheckedUpdateInput>
+  }
+
+  /**
+   * CrossPortalSession delete
+   */
+  export type CrossPortalSessionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrossPortalSession
+     */
+    select?: CrossPortalSessionSelect<ExtArgs> | null
+    /**
+     * Filter which CrossPortalSession to delete.
+     */
+    where: CrossPortalSessionWhereUniqueInput
+  }
+
+  /**
+   * CrossPortalSession deleteMany
+   */
+  export type CrossPortalSessionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CrossPortalSessions to delete
+     */
+    where?: CrossPortalSessionWhereInput
+  }
+
+  /**
+   * CrossPortalSession without action
+   */
+  export type CrossPortalSessionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrossPortalSession
+     */
+    select?: CrossPortalSessionSelect<ExtArgs> | null
   }
 
 
@@ -50440,6 +52536,42 @@ export namespace Prisma {
   export type SecurityEventScalarFieldEnum = (typeof SecurityEventScalarFieldEnum)[keyof typeof SecurityEventScalarFieldEnum]
 
 
+  export const UserTenantMappingScalarFieldEnum: {
+    id: 'id',
+    email: 'email',
+    tenantId: 'tenantId',
+    userId: 'userId',
+    role: 'role',
+    portal: 'portal',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type UserTenantMappingScalarFieldEnum = (typeof UserTenantMappingScalarFieldEnum)[keyof typeof UserTenantMappingScalarFieldEnum]
+
+
+  export const CrossPortalSessionScalarFieldEnum: {
+    id: 'id',
+    sessionToken: 'sessionToken',
+    userId: 'userId',
+    email: 'email',
+    role: 'role',
+    tenantId: 'tenantId',
+    tenantType: 'tenantType',
+    deploymentModel: 'deploymentModel',
+    databaseUrl: 'databaseUrl',
+    targetPortal: 'targetPortal',
+    ipAddress: 'ipAddress',
+    userAgent: 'userAgent',
+    deviceFingerprint: 'deviceFingerprint',
+    expiresAt: 'expiresAt',
+    lastActivityAt: 'lastActivityAt',
+    createdAt: 'createdAt'
+  };
+
+  export type CrossPortalSessionScalarFieldEnum = (typeof CrossPortalSessionScalarFieldEnum)[keyof typeof CrossPortalSessionScalarFieldEnum]
+
+
   export const TenantScalarFieldEnum: {
     id: 'id',
     name: 'name',
@@ -51982,6 +54114,180 @@ export namespace Prisma {
     resolvedAt?: DateTimeNullableWithAggregatesFilter<"SecurityEvent"> | Date | string | null
     resolvedBy?: StringNullableWithAggregatesFilter<"SecurityEvent"> | string | null
     timestamp?: DateTimeWithAggregatesFilter<"SecurityEvent"> | Date | string
+  }
+
+  export type UserTenantMappingWhereInput = {
+    AND?: UserTenantMappingWhereInput | UserTenantMappingWhereInput[]
+    OR?: UserTenantMappingWhereInput[]
+    NOT?: UserTenantMappingWhereInput | UserTenantMappingWhereInput[]
+    id?: StringFilter<"UserTenantMapping"> | string
+    email?: StringFilter<"UserTenantMapping"> | string
+    tenantId?: StringNullableFilter<"UserTenantMapping"> | string | null
+    userId?: StringFilter<"UserTenantMapping"> | string
+    role?: StringFilter<"UserTenantMapping"> | string
+    portal?: StringFilter<"UserTenantMapping"> | string
+    createdAt?: DateTimeFilter<"UserTenantMapping"> | Date | string
+    updatedAt?: DateTimeFilter<"UserTenantMapping"> | Date | string
+  }
+
+  export type UserTenantMappingOrderByWithRelationInput = {
+    id?: SortOrder
+    email?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
+    userId?: SortOrder
+    role?: SortOrder
+    portal?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type UserTenantMappingWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    email?: string
+    AND?: UserTenantMappingWhereInput | UserTenantMappingWhereInput[]
+    OR?: UserTenantMappingWhereInput[]
+    NOT?: UserTenantMappingWhereInput | UserTenantMappingWhereInput[]
+    tenantId?: StringNullableFilter<"UserTenantMapping"> | string | null
+    userId?: StringFilter<"UserTenantMapping"> | string
+    role?: StringFilter<"UserTenantMapping"> | string
+    portal?: StringFilter<"UserTenantMapping"> | string
+    createdAt?: DateTimeFilter<"UserTenantMapping"> | Date | string
+    updatedAt?: DateTimeFilter<"UserTenantMapping"> | Date | string
+  }, "id" | "email">
+
+  export type UserTenantMappingOrderByWithAggregationInput = {
+    id?: SortOrder
+    email?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
+    userId?: SortOrder
+    role?: SortOrder
+    portal?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: UserTenantMappingCountOrderByAggregateInput
+    _max?: UserTenantMappingMaxOrderByAggregateInput
+    _min?: UserTenantMappingMinOrderByAggregateInput
+  }
+
+  export type UserTenantMappingScalarWhereWithAggregatesInput = {
+    AND?: UserTenantMappingScalarWhereWithAggregatesInput | UserTenantMappingScalarWhereWithAggregatesInput[]
+    OR?: UserTenantMappingScalarWhereWithAggregatesInput[]
+    NOT?: UserTenantMappingScalarWhereWithAggregatesInput | UserTenantMappingScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"UserTenantMapping"> | string
+    email?: StringWithAggregatesFilter<"UserTenantMapping"> | string
+    tenantId?: StringNullableWithAggregatesFilter<"UserTenantMapping"> | string | null
+    userId?: StringWithAggregatesFilter<"UserTenantMapping"> | string
+    role?: StringWithAggregatesFilter<"UserTenantMapping"> | string
+    portal?: StringWithAggregatesFilter<"UserTenantMapping"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"UserTenantMapping"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"UserTenantMapping"> | Date | string
+  }
+
+  export type CrossPortalSessionWhereInput = {
+    AND?: CrossPortalSessionWhereInput | CrossPortalSessionWhereInput[]
+    OR?: CrossPortalSessionWhereInput[]
+    NOT?: CrossPortalSessionWhereInput | CrossPortalSessionWhereInput[]
+    id?: StringFilter<"CrossPortalSession"> | string
+    sessionToken?: StringFilter<"CrossPortalSession"> | string
+    userId?: StringFilter<"CrossPortalSession"> | string
+    email?: StringFilter<"CrossPortalSession"> | string
+    role?: StringFilter<"CrossPortalSession"> | string
+    tenantId?: StringNullableFilter<"CrossPortalSession"> | string | null
+    tenantType?: StringNullableFilter<"CrossPortalSession"> | string | null
+    deploymentModel?: StringNullableFilter<"CrossPortalSession"> | string | null
+    databaseUrl?: StringNullableFilter<"CrossPortalSession"> | string | null
+    targetPortal?: StringFilter<"CrossPortalSession"> | string
+    ipAddress?: StringNullableFilter<"CrossPortalSession"> | string | null
+    userAgent?: StringNullableFilter<"CrossPortalSession"> | string | null
+    deviceFingerprint?: StringNullableFilter<"CrossPortalSession"> | string | null
+    expiresAt?: DateTimeFilter<"CrossPortalSession"> | Date | string
+    lastActivityAt?: DateTimeFilter<"CrossPortalSession"> | Date | string
+    createdAt?: DateTimeFilter<"CrossPortalSession"> | Date | string
+  }
+
+  export type CrossPortalSessionOrderByWithRelationInput = {
+    id?: SortOrder
+    sessionToken?: SortOrder
+    userId?: SortOrder
+    email?: SortOrder
+    role?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
+    tenantType?: SortOrderInput | SortOrder
+    deploymentModel?: SortOrderInput | SortOrder
+    databaseUrl?: SortOrderInput | SortOrder
+    targetPortal?: SortOrder
+    ipAddress?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    deviceFingerprint?: SortOrderInput | SortOrder
+    expiresAt?: SortOrder
+    lastActivityAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CrossPortalSessionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    sessionToken?: string
+    AND?: CrossPortalSessionWhereInput | CrossPortalSessionWhereInput[]
+    OR?: CrossPortalSessionWhereInput[]
+    NOT?: CrossPortalSessionWhereInput | CrossPortalSessionWhereInput[]
+    userId?: StringFilter<"CrossPortalSession"> | string
+    email?: StringFilter<"CrossPortalSession"> | string
+    role?: StringFilter<"CrossPortalSession"> | string
+    tenantId?: StringNullableFilter<"CrossPortalSession"> | string | null
+    tenantType?: StringNullableFilter<"CrossPortalSession"> | string | null
+    deploymentModel?: StringNullableFilter<"CrossPortalSession"> | string | null
+    databaseUrl?: StringNullableFilter<"CrossPortalSession"> | string | null
+    targetPortal?: StringFilter<"CrossPortalSession"> | string
+    ipAddress?: StringNullableFilter<"CrossPortalSession"> | string | null
+    userAgent?: StringNullableFilter<"CrossPortalSession"> | string | null
+    deviceFingerprint?: StringNullableFilter<"CrossPortalSession"> | string | null
+    expiresAt?: DateTimeFilter<"CrossPortalSession"> | Date | string
+    lastActivityAt?: DateTimeFilter<"CrossPortalSession"> | Date | string
+    createdAt?: DateTimeFilter<"CrossPortalSession"> | Date | string
+  }, "id" | "sessionToken">
+
+  export type CrossPortalSessionOrderByWithAggregationInput = {
+    id?: SortOrder
+    sessionToken?: SortOrder
+    userId?: SortOrder
+    email?: SortOrder
+    role?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
+    tenantType?: SortOrderInput | SortOrder
+    deploymentModel?: SortOrderInput | SortOrder
+    databaseUrl?: SortOrderInput | SortOrder
+    targetPortal?: SortOrder
+    ipAddress?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    deviceFingerprint?: SortOrderInput | SortOrder
+    expiresAt?: SortOrder
+    lastActivityAt?: SortOrder
+    createdAt?: SortOrder
+    _count?: CrossPortalSessionCountOrderByAggregateInput
+    _max?: CrossPortalSessionMaxOrderByAggregateInput
+    _min?: CrossPortalSessionMinOrderByAggregateInput
+  }
+
+  export type CrossPortalSessionScalarWhereWithAggregatesInput = {
+    AND?: CrossPortalSessionScalarWhereWithAggregatesInput | CrossPortalSessionScalarWhereWithAggregatesInput[]
+    OR?: CrossPortalSessionScalarWhereWithAggregatesInput[]
+    NOT?: CrossPortalSessionScalarWhereWithAggregatesInput | CrossPortalSessionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CrossPortalSession"> | string
+    sessionToken?: StringWithAggregatesFilter<"CrossPortalSession"> | string
+    userId?: StringWithAggregatesFilter<"CrossPortalSession"> | string
+    email?: StringWithAggregatesFilter<"CrossPortalSession"> | string
+    role?: StringWithAggregatesFilter<"CrossPortalSession"> | string
+    tenantId?: StringNullableWithAggregatesFilter<"CrossPortalSession"> | string | null
+    tenantType?: StringNullableWithAggregatesFilter<"CrossPortalSession"> | string | null
+    deploymentModel?: StringNullableWithAggregatesFilter<"CrossPortalSession"> | string | null
+    databaseUrl?: StringNullableWithAggregatesFilter<"CrossPortalSession"> | string | null
+    targetPortal?: StringWithAggregatesFilter<"CrossPortalSession"> | string
+    ipAddress?: StringNullableWithAggregatesFilter<"CrossPortalSession"> | string | null
+    userAgent?: StringNullableWithAggregatesFilter<"CrossPortalSession"> | string | null
+    deviceFingerprint?: StringNullableWithAggregatesFilter<"CrossPortalSession"> | string | null
+    expiresAt?: DateTimeWithAggregatesFilter<"CrossPortalSession"> | Date | string
+    lastActivityAt?: DateTimeWithAggregatesFilter<"CrossPortalSession"> | Date | string
+    createdAt?: DateTimeWithAggregatesFilter<"CrossPortalSession"> | Date | string
   }
 
   export type TenantWhereInput = {
@@ -56190,6 +58496,216 @@ export namespace Prisma {
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     resolvedBy?: NullableStringFieldUpdateOperationsInput | string | null
     timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserTenantMappingCreateInput = {
+    id?: string
+    email: string
+    tenantId?: string | null
+    userId: string
+    role: string
+    portal?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type UserTenantMappingUncheckedCreateInput = {
+    id?: string
+    email: string
+    tenantId?: string | null
+    userId: string
+    role: string
+    portal?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type UserTenantMappingUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    portal?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserTenantMappingUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    portal?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserTenantMappingCreateManyInput = {
+    id?: string
+    email: string
+    tenantId?: string | null
+    userId: string
+    role: string
+    portal?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type UserTenantMappingUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    portal?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserTenantMappingUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    portal?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CrossPortalSessionCreateInput = {
+    id?: string
+    sessionToken: string
+    userId: string
+    email: string
+    role: string
+    tenantId?: string | null
+    tenantType?: string | null
+    deploymentModel?: string | null
+    databaseUrl?: string | null
+    targetPortal: string
+    ipAddress?: string | null
+    userAgent?: string | null
+    deviceFingerprint?: string | null
+    expiresAt: Date | string
+    lastActivityAt?: Date | string
+    createdAt?: Date | string
+  }
+
+  export type CrossPortalSessionUncheckedCreateInput = {
+    id?: string
+    sessionToken: string
+    userId: string
+    email: string
+    role: string
+    tenantId?: string | null
+    tenantType?: string | null
+    deploymentModel?: string | null
+    databaseUrl?: string | null
+    targetPortal: string
+    ipAddress?: string | null
+    userAgent?: string | null
+    deviceFingerprint?: string | null
+    expiresAt: Date | string
+    lastActivityAt?: Date | string
+    createdAt?: Date | string
+  }
+
+  export type CrossPortalSessionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sessionToken?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantType?: NullableStringFieldUpdateOperationsInput | string | null
+    deploymentModel?: NullableStringFieldUpdateOperationsInput | string | null
+    databaseUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    targetPortal?: StringFieldUpdateOperationsInput | string
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CrossPortalSessionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sessionToken?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantType?: NullableStringFieldUpdateOperationsInput | string | null
+    deploymentModel?: NullableStringFieldUpdateOperationsInput | string | null
+    databaseUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    targetPortal?: StringFieldUpdateOperationsInput | string
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CrossPortalSessionCreateManyInput = {
+    id?: string
+    sessionToken: string
+    userId: string
+    email: string
+    role: string
+    tenantId?: string | null
+    tenantType?: string | null
+    deploymentModel?: string | null
+    databaseUrl?: string | null
+    targetPortal: string
+    ipAddress?: string | null
+    userAgent?: string | null
+    deviceFingerprint?: string | null
+    expiresAt: Date | string
+    lastActivityAt?: Date | string
+    createdAt?: Date | string
+  }
+
+  export type CrossPortalSessionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sessionToken?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantType?: NullableStringFieldUpdateOperationsInput | string | null
+    deploymentModel?: NullableStringFieldUpdateOperationsInput | string | null
+    databaseUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    targetPortal?: StringFieldUpdateOperationsInput | string
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CrossPortalSessionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sessionToken?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantType?: NullableStringFieldUpdateOperationsInput | string | null
+    deploymentModel?: NullableStringFieldUpdateOperationsInput | string | null
+    databaseUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    targetPortal?: StringFieldUpdateOperationsInput | string
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TenantCreateInput = {
@@ -60771,6 +63287,96 @@ export namespace Prisma {
     resolvedAt?: SortOrder
     resolvedBy?: SortOrder
     timestamp?: SortOrder
+  }
+
+  export type UserTenantMappingCountOrderByAggregateInput = {
+    id?: SortOrder
+    email?: SortOrder
+    tenantId?: SortOrder
+    userId?: SortOrder
+    role?: SortOrder
+    portal?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type UserTenantMappingMaxOrderByAggregateInput = {
+    id?: SortOrder
+    email?: SortOrder
+    tenantId?: SortOrder
+    userId?: SortOrder
+    role?: SortOrder
+    portal?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type UserTenantMappingMinOrderByAggregateInput = {
+    id?: SortOrder
+    email?: SortOrder
+    tenantId?: SortOrder
+    userId?: SortOrder
+    role?: SortOrder
+    portal?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CrossPortalSessionCountOrderByAggregateInput = {
+    id?: SortOrder
+    sessionToken?: SortOrder
+    userId?: SortOrder
+    email?: SortOrder
+    role?: SortOrder
+    tenantId?: SortOrder
+    tenantType?: SortOrder
+    deploymentModel?: SortOrder
+    databaseUrl?: SortOrder
+    targetPortal?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    deviceFingerprint?: SortOrder
+    expiresAt?: SortOrder
+    lastActivityAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CrossPortalSessionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    sessionToken?: SortOrder
+    userId?: SortOrder
+    email?: SortOrder
+    role?: SortOrder
+    tenantId?: SortOrder
+    tenantType?: SortOrder
+    deploymentModel?: SortOrder
+    databaseUrl?: SortOrder
+    targetPortal?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    deviceFingerprint?: SortOrder
+    expiresAt?: SortOrder
+    lastActivityAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CrossPortalSessionMinOrderByAggregateInput = {
+    id?: SortOrder
+    sessionToken?: SortOrder
+    userId?: SortOrder
+    email?: SortOrder
+    role?: SortOrder
+    tenantId?: SortOrder
+    tenantType?: SortOrder
+    deploymentModel?: SortOrder
+    databaseUrl?: SortOrder
+    targetPortal?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    deviceFingerprint?: SortOrder
+    expiresAt?: SortOrder
+    lastActivityAt?: SortOrder
+    createdAt?: SortOrder
   }
 
   export type FloatFilter<$PrismaModel = never> = {
@@ -75698,6 +78304,14 @@ export namespace Prisma {
      * @deprecated Use SecurityEventDefaultArgs instead
      */
     export type SecurityEventArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = SecurityEventDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use UserTenantMappingDefaultArgs instead
+     */
+    export type UserTenantMappingArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = UserTenantMappingDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use CrossPortalSessionDefaultArgs instead
+     */
+    export type CrossPortalSessionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = CrossPortalSessionDefaultArgs<ExtArgs>
     /**
      * @deprecated Use TenantDefaultArgs instead
      */

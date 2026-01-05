@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { auth } from '@/lib/auth'
+import { getCurrentUser } from '@/lib/auth'
 import { PasswordManagementService } from '@/lib/services/password-management-service'
 import { z } from 'zod'
 
@@ -33,7 +33,7 @@ const generatePasswordSchema = z.object({
 export async function POST(request: NextRequest) {
   try {
     // Verify authentication
-    const session = await auth()
+    const session = await getCurrentUser()
     if (!session?.user?.id) {
       return NextResponse.json(
         { error: 'Authentication required' },

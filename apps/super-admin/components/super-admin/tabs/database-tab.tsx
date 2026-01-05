@@ -874,6 +874,90 @@ export function DatabaseTab({ tenantId, tenantName, deploymentModel, tenant }: D
     }
   }
 
+  const runForceRepair = async () => {
+    try {
+      setIsRecovering(true)
+      addOperationLog("🛠️ Starting FORCE REPAIR operation...")
+
+      const operation: RecoveryOperation = {
+        id: Date.now().toString(),
+        type: 'recover',
+        status: 'running',
+        startedAt: new Date(),
+        progress: 0,
+        logs: []
+      }
+      setCurrentOperation(operation)
+
+      // Simulate progress updates
+      const progressInterval = setInterval(() => {
+        setCurrentOperation(prev => prev ? { ...prev, progress: Math.min(prev.progress + 5, 90) } : null)
+      }, 500)
+
+      // Call the Cleanup API with 'recover' type - this triggers the full DatabaseIsolationService repair
+      const response = await fetch(`/api/tenants/${tenantId}/cleanup`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'recover',
+          requiresConfirmation: false
+        })
+      })
+
+      clearInterval(progressInterval)
+
+      if (response.ok) {
+        const result = await response.json()
+
+        if (result.success) {
+          addOperationLog("✅ Force Repair completed successfully")
+          addOperationLog("🔄 Refreshing configuration...")
+
+          setCurrentOperation(prev => prev ? {
+            ...prev,
+            status: 'completed',
+            progress: 100,
+            completedAt: new Date(),
+            result: result
+          } : null)
+
+          // Refresh all data
+          await fetchDatabaseConfig()
+          await fetchConfigHistory()
+          await checkRecoveryState()
+
+          toast({
+            title: "Repair Successful",
+            description: "Database provisioning has been force-repaired.",
+          })
+        } else {
+          throw new Error(result.message || 'Repair failed')
+        }
+      } else {
+        const error = await response.json()
+        throw new Error(error.error?.message || 'Repair request failed')
+      }
+    } catch (error) {
+      const errorMsg = error instanceof Error ? error.message : 'Unknown error'
+      addOperationLog(`❌ Repair failed: ${errorMsg}`)
+
+      setCurrentOperation(prev => prev ? {
+        ...prev,
+        status: 'failed',
+        completedAt: new Date(),
+        error: errorMsg
+      } : null)
+
+      toast({
+        title: "Repair Failed",
+        description: errorMsg,
+        variant: "destructive",
+      })
+    } finally {
+      setIsRecovering(false)
+    }
+  }
+
   const addOperationLog = (message: string) => {
     const timestamp = new Date().toLocaleTimeString()
     const logEntry = `[${timestamp}] ${message}`
@@ -986,6 +1070,45 @@ export function DatabaseTab({ tenantId, tenantName, deploymentModel, tenant }: D
         </Card>
       ) : (
         <>
+
+          {/* Manual Advanced Actions (Force Repair) */}
+          {!showRecoverySection && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-[#1E3A5F]">
+                  <Wrench className="h-5 w-5" />
+                  Advanced Actions
+                </CardTitle>
+                <CardDescription>
+                  Manual administration tasks for troubleshooting
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="flex items-center justify-between p-4 border rounded-lg bg-gray-50">
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-1">Force Repair Provisioning</h4>
+                    <p className="text-sm text-gray-500">
+                      Re-runs the database provisioning logic (migrations, users, connection checks). Use this if the database tables are missing or connection string is invalid.
+                    </p>
+                  </div>
+                  <Button
+                    onClick={runForceRepair}
+                    disabled={isRecovering}
+                    variant="outline"
+                    className="ml-4 border-orange-200 hover:bg-orange-50 text-orange-700"
+                  >
+                    {isRecovering ? (
+                      <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                    ) : (
+                      <Wrench className="h-4 w-4 mr-2" />
+                    )}
+                    Force Repair
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          )}
+
           {/* Database Configuration Section */}
           <Card>
             <CardHeader>

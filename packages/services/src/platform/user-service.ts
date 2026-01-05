@@ -4,10 +4,10 @@
  * Handles user creation, updates, and retrieval with strict tenant isolation
  */
 
-import { getDiagnosticTenantContext } from '@healthai/database'
+import { getDiagnosticTenantContext, managementDb } from '@healthai/database'
 import bcrypt from 'bcryptjs'
 
-export interface CreateUserInput {
+export interface UserServiceCreateInput {
     tenantId: string
     firstName: string
     lastName: string
@@ -36,39 +36,33 @@ export class UserService {
     /**
      * Create a new user
      */
-    static async createUser(input: CreateUserInput) {
-        const { db } = await getDiagnosticTenantContext(input.tenantId)
+    /**
+     * Create a new user (delegates to centralized UserCreationService)
+     */
+    static async createUser(input: UserServiceCreateInput) {
+        const { UserCreationService } = await import('../auth/user-creation-service')
 
-        // Hash password if provided, else generate a random one
-        const passwordToHash = input.password || Math.random().toString(36).slice(-8)
-        const hashedPassword = await bcrypt.hash(passwordToHash, 10)
+        // Delegate to the centralized service which creates AuthIdentity + Profile
+        const result = await UserCreationService.createUser({
+            email: input.email,
+            password: input.password,
+            firstName: input.firstName,
+            lastName: input.lastName,
+            role: input.role,
+            tenantId: input.tenantId,
+            portal: 'diagnostic',
+            phone: input.phone, // Required
 
-        // Check if user already exists (email must be unique)
-        // Note: In shared DB, email is unique globally. In isolated, unique per DB.
-        // We catch the error from Prisma if unique constraint is violated.
-
-        const user = await db.user.create({
-            data: {
-                tenantId: input.tenantId,
-                firstName: input.firstName,
-                lastName: input.lastName,
-                email: input.email,
-                password: hashedPassword,
-                role: input.role,
-                phone: input.phone,
-                // Professional details
-                staffType: input.role, // Mapping role to staffType for now
-                specialty: input.specialty,
-                qualification: input.qualification,
-                registrationNo: input.registrationNo,
-                isActive: true
-            }
+            // Professional details
+            staffType: input.role, // Mapping role to staffType
+            specialty: input.specialty,
+            qualification: input.qualification,
+            registrationNo: input.registrationNo
         })
 
-        // TODO: Send welcome email with password?
-
-        const { password, ...userWithoutPassword } = user
-        return userWithoutPassword
+        // Fetch the created user to return full object (or just return ID)
+        // Existing callers might expect the full object.
+        return this.getUser(input.tenantId, result.userId)
     }
 
     /**
@@ -166,6 +160,26 @@ export class UserService {
         }
 
         const { password, ...userWithoutPassword } = user
+
+        // Sync with AuthIdentity
+        try {
+            const authUpdateData: any = {}
+            if (input.password) authUpdateData.passwordHash = data.password
+            if (input.isActive !== undefined) authUpdateData.isActive = input.isActive
+            if (input.firstName) authUpdateData.firstName = input.firstName
+            if (input.lastName) authUpdateData.lastName = input.lastName
+            if (input.role) authUpdateData.role = input.role
+
+            if (Object.keys(authUpdateData).length > 0) {
+                await managementDb.authIdentity.update({
+                    where: { email: user.email },
+                    data: authUpdateData
+                })
+            }
+        } catch (e) {
+            console.warn(`Failed to sync user update to AuthIdentity for ${user.email}`, e)
+        }
+
         return userWithoutPassword
     }
 
@@ -200,6 +214,17 @@ export class UserService {
         })
 
         const { password, ...userWithoutPassword } = user
+
+        // Sync with AuthIdentity
+        try {
+            await managementDb.authIdentity.update({
+                where: { email: user.email },
+                data: { isActive: false }
+            })
+        } catch (e) {
+            console.warn(`Failed to sync user deletion to AuthIdentity for ${user.email}`, e)
+        }
+
         return userWithoutPassword
     }
 }

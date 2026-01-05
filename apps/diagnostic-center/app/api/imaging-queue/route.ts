@@ -1,15 +1,15 @@
 import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/auth"
+import { getCurrentUser } from "@/lib/auth"
 import { ImagingOrderService } from "@healthai/services"
 
 export async function GET() {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
     try {
-        const queue = await ImagingOrderService.getActiveQueue(session.user.tenantId)
+        const queue = await ImagingOrderService.getActiveQueue(user.tenantId)
 
         return NextResponse.json({ queue })
     } catch (error: any) {

@@ -59,6 +59,16 @@ export type SuperAdminSessionActivity = $Result.DefaultSelection<Prisma.$SuperAd
  */
 export type SecurityEvent = $Result.DefaultSelection<Prisma.$SecurityEventPayload>
 /**
+ * Model AuthIdentity
+ * 
+ */
+export type AuthIdentity = $Result.DefaultSelection<Prisma.$AuthIdentityPayload>
+/**
+ * Model CrossPortalSession
+ * 
+ */
+export type CrossPortalSession = $Result.DefaultSelection<Prisma.$CrossPortalSessionPayload>
+/**
  * Model Tenant
  * 
  */
@@ -203,6 +213,16 @@ export type PlatformBankingDetail = $Result.DefaultSelection<Prisma.$PlatformBan
  * 
  */
 export type PlatformCampaign = $Result.DefaultSelection<Prisma.$PlatformCampaignPayload>
+/**
+ * Model PlatformCampaignStep
+ * 
+ */
+export type PlatformCampaignStep = $Result.DefaultSelection<Prisma.$PlatformCampaignStepPayload>
+/**
+ * Model PlatformCampaignEnrollment
+ * 
+ */
+export type PlatformCampaignEnrollment = $Result.DefaultSelection<Prisma.$PlatformCampaignEnrollmentPayload>
 /**
  * Model PlatformCampaignMessage
  * 
@@ -441,6 +461,26 @@ export class PrismaClient<
     * ```
     */
   get securityEvent(): Prisma.SecurityEventDelegate<ExtArgs>;
+
+  /**
+   * `prisma.authIdentity`: Exposes CRUD operations for the **AuthIdentity** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AuthIdentities
+    * const authIdentities = await prisma.authIdentity.findMany()
+    * ```
+    */
+  get authIdentity(): Prisma.AuthIdentityDelegate<ExtArgs>;
+
+  /**
+   * `prisma.crossPortalSession`: Exposes CRUD operations for the **CrossPortalSession** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CrossPortalSessions
+    * const crossPortalSessions = await prisma.crossPortalSession.findMany()
+    * ```
+    */
+  get crossPortalSession(): Prisma.CrossPortalSessionDelegate<ExtArgs>;
 
   /**
    * `prisma.tenant`: Exposes CRUD operations for the **Tenant** model.
@@ -731,6 +771,26 @@ export class PrismaClient<
     * ```
     */
   get platformCampaign(): Prisma.PlatformCampaignDelegate<ExtArgs>;
+
+  /**
+   * `prisma.platformCampaignStep`: Exposes CRUD operations for the **PlatformCampaignStep** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PlatformCampaignSteps
+    * const platformCampaignSteps = await prisma.platformCampaignStep.findMany()
+    * ```
+    */
+  get platformCampaignStep(): Prisma.PlatformCampaignStepDelegate<ExtArgs>;
+
+  /**
+   * `prisma.platformCampaignEnrollment`: Exposes CRUD operations for the **PlatformCampaignEnrollment** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PlatformCampaignEnrollments
+    * const platformCampaignEnrollments = await prisma.platformCampaignEnrollment.findMany()
+    * ```
+    */
+  get platformCampaignEnrollment(): Prisma.PlatformCampaignEnrollmentDelegate<ExtArgs>;
 
   /**
    * `prisma.platformCampaignMessage`: Exposes CRUD operations for the **PlatformCampaignMessage** model.
@@ -1231,6 +1291,8 @@ export namespace Prisma {
     SuperAdminSession: 'SuperAdminSession',
     SuperAdminSessionActivity: 'SuperAdminSessionActivity',
     SecurityEvent: 'SecurityEvent',
+    AuthIdentity: 'AuthIdentity',
+    CrossPortalSession: 'CrossPortalSession',
     Tenant: 'Tenant',
     SubscriptionPlan: 'SubscriptionPlan',
     SubscriptionPlanPricing: 'SubscriptionPlanPricing',
@@ -1260,6 +1322,8 @@ export namespace Prisma {
     PlatformSettings: 'PlatformSettings',
     PlatformBankingDetail: 'PlatformBankingDetail',
     PlatformCampaign: 'PlatformCampaign',
+    PlatformCampaignStep: 'PlatformCampaignStep',
+    PlatformCampaignEnrollment: 'PlatformCampaignEnrollment',
     PlatformCampaignMessage: 'PlatformCampaignMessage',
     PlatformLead: 'PlatformLead',
     PlatformLeadActivity: 'PlatformLeadActivity',
@@ -1280,7 +1344,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "organizationType" | "timezone" | "country" | "state" | "tenantConfig" | "superAdmin" | "superAdminSession" | "superAdminSessionActivity" | "securityEvent" | "tenant" | "subscriptionPlan" | "subscriptionPlanPricing" | "subscription" | "licenseType" | "subscriptionPlanLicense" | "subscriptionLicense" | "licenseUsageLog" | "integrationTemplate" | "integrationAssignment" | "specialty" | "tenantSpecialty" | "auditLog" | "tenantMetrics" | "tenantActivityLog" | "databaseInstance" | "databaseBackupSchedule" | "superAdminAPIKey" | "aPIKeyUsageLog" | "databaseConfigHistory" | "tenantAdminTemporaryPassword" | "platformIntegration" | "messagingProviderConfig" | "billingProfile" | "platformInvoice" | "platformInvoiceItem" | "platformSettings" | "platformBankingDetail" | "platformCampaign" | "platformCampaignMessage" | "platformLead" | "platformLeadActivity" | "leadImportBatch" | "globalWhatsAppTemplate"
+      modelProps: "organizationType" | "timezone" | "country" | "state" | "tenantConfig" | "superAdmin" | "superAdminSession" | "superAdminSessionActivity" | "securityEvent" | "authIdentity" | "crossPortalSession" | "tenant" | "subscriptionPlan" | "subscriptionPlanPricing" | "subscription" | "licenseType" | "subscriptionPlanLicense" | "subscriptionLicense" | "licenseUsageLog" | "integrationTemplate" | "integrationAssignment" | "specialty" | "tenantSpecialty" | "auditLog" | "tenantMetrics" | "tenantActivityLog" | "databaseInstance" | "databaseBackupSchedule" | "superAdminAPIKey" | "aPIKeyUsageLog" | "databaseConfigHistory" | "tenantAdminTemporaryPassword" | "platformIntegration" | "messagingProviderConfig" | "billingProfile" | "platformInvoice" | "platformInvoiceItem" | "platformSettings" | "platformBankingDetail" | "platformCampaign" | "platformCampaignStep" | "platformCampaignEnrollment" | "platformCampaignMessage" | "platformLead" | "platformLeadActivity" | "leadImportBatch" | "globalWhatsAppTemplate"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1911,6 +1975,146 @@ export namespace Prisma {
           count: {
             args: Prisma.SecurityEventCountArgs<ExtArgs>
             result: $Utils.Optional<SecurityEventCountAggregateOutputType> | number
+          }
+        }
+      }
+      AuthIdentity: {
+        payload: Prisma.$AuthIdentityPayload<ExtArgs>
+        fields: Prisma.AuthIdentityFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AuthIdentityFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuthIdentityPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AuthIdentityFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuthIdentityPayload>
+          }
+          findFirst: {
+            args: Prisma.AuthIdentityFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuthIdentityPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AuthIdentityFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuthIdentityPayload>
+          }
+          findMany: {
+            args: Prisma.AuthIdentityFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuthIdentityPayload>[]
+          }
+          create: {
+            args: Prisma.AuthIdentityCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuthIdentityPayload>
+          }
+          createMany: {
+            args: Prisma.AuthIdentityCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AuthIdentityCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuthIdentityPayload>[]
+          }
+          delete: {
+            args: Prisma.AuthIdentityDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuthIdentityPayload>
+          }
+          update: {
+            args: Prisma.AuthIdentityUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuthIdentityPayload>
+          }
+          deleteMany: {
+            args: Prisma.AuthIdentityDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AuthIdentityUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.AuthIdentityUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuthIdentityPayload>
+          }
+          aggregate: {
+            args: Prisma.AuthIdentityAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAuthIdentity>
+          }
+          groupBy: {
+            args: Prisma.AuthIdentityGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AuthIdentityGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AuthIdentityCountArgs<ExtArgs>
+            result: $Utils.Optional<AuthIdentityCountAggregateOutputType> | number
+          }
+        }
+      }
+      CrossPortalSession: {
+        payload: Prisma.$CrossPortalSessionPayload<ExtArgs>
+        fields: Prisma.CrossPortalSessionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CrossPortalSessionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CrossPortalSessionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CrossPortalSessionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CrossPortalSessionPayload>
+          }
+          findFirst: {
+            args: Prisma.CrossPortalSessionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CrossPortalSessionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CrossPortalSessionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CrossPortalSessionPayload>
+          }
+          findMany: {
+            args: Prisma.CrossPortalSessionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CrossPortalSessionPayload>[]
+          }
+          create: {
+            args: Prisma.CrossPortalSessionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CrossPortalSessionPayload>
+          }
+          createMany: {
+            args: Prisma.CrossPortalSessionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CrossPortalSessionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CrossPortalSessionPayload>[]
+          }
+          delete: {
+            args: Prisma.CrossPortalSessionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CrossPortalSessionPayload>
+          }
+          update: {
+            args: Prisma.CrossPortalSessionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CrossPortalSessionPayload>
+          }
+          deleteMany: {
+            args: Prisma.CrossPortalSessionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CrossPortalSessionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.CrossPortalSessionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CrossPortalSessionPayload>
+          }
+          aggregate: {
+            args: Prisma.CrossPortalSessionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCrossPortalSession>
+          }
+          groupBy: {
+            args: Prisma.CrossPortalSessionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CrossPortalSessionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CrossPortalSessionCountArgs<ExtArgs>
+            result: $Utils.Optional<CrossPortalSessionCountAggregateOutputType> | number
           }
         }
       }
@@ -3944,6 +4148,146 @@ export namespace Prisma {
           }
         }
       }
+      PlatformCampaignStep: {
+        payload: Prisma.$PlatformCampaignStepPayload<ExtArgs>
+        fields: Prisma.PlatformCampaignStepFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PlatformCampaignStepFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignStepPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PlatformCampaignStepFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignStepPayload>
+          }
+          findFirst: {
+            args: Prisma.PlatformCampaignStepFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignStepPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PlatformCampaignStepFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignStepPayload>
+          }
+          findMany: {
+            args: Prisma.PlatformCampaignStepFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignStepPayload>[]
+          }
+          create: {
+            args: Prisma.PlatformCampaignStepCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignStepPayload>
+          }
+          createMany: {
+            args: Prisma.PlatformCampaignStepCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PlatformCampaignStepCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignStepPayload>[]
+          }
+          delete: {
+            args: Prisma.PlatformCampaignStepDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignStepPayload>
+          }
+          update: {
+            args: Prisma.PlatformCampaignStepUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignStepPayload>
+          }
+          deleteMany: {
+            args: Prisma.PlatformCampaignStepDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PlatformCampaignStepUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PlatformCampaignStepUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignStepPayload>
+          }
+          aggregate: {
+            args: Prisma.PlatformCampaignStepAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePlatformCampaignStep>
+          }
+          groupBy: {
+            args: Prisma.PlatformCampaignStepGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PlatformCampaignStepGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PlatformCampaignStepCountArgs<ExtArgs>
+            result: $Utils.Optional<PlatformCampaignStepCountAggregateOutputType> | number
+          }
+        }
+      }
+      PlatformCampaignEnrollment: {
+        payload: Prisma.$PlatformCampaignEnrollmentPayload<ExtArgs>
+        fields: Prisma.PlatformCampaignEnrollmentFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PlatformCampaignEnrollmentFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignEnrollmentPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PlatformCampaignEnrollmentFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignEnrollmentPayload>
+          }
+          findFirst: {
+            args: Prisma.PlatformCampaignEnrollmentFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignEnrollmentPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PlatformCampaignEnrollmentFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignEnrollmentPayload>
+          }
+          findMany: {
+            args: Prisma.PlatformCampaignEnrollmentFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignEnrollmentPayload>[]
+          }
+          create: {
+            args: Prisma.PlatformCampaignEnrollmentCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignEnrollmentPayload>
+          }
+          createMany: {
+            args: Prisma.PlatformCampaignEnrollmentCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PlatformCampaignEnrollmentCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignEnrollmentPayload>[]
+          }
+          delete: {
+            args: Prisma.PlatformCampaignEnrollmentDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignEnrollmentPayload>
+          }
+          update: {
+            args: Prisma.PlatformCampaignEnrollmentUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignEnrollmentPayload>
+          }
+          deleteMany: {
+            args: Prisma.PlatformCampaignEnrollmentDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PlatformCampaignEnrollmentUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PlatformCampaignEnrollmentUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlatformCampaignEnrollmentPayload>
+          }
+          aggregate: {
+            args: Prisma.PlatformCampaignEnrollmentAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePlatformCampaignEnrollment>
+          }
+          groupBy: {
+            args: Prisma.PlatformCampaignEnrollmentGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PlatformCampaignEnrollmentGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PlatformCampaignEnrollmentCountArgs<ExtArgs>
+            result: $Utils.Optional<PlatformCampaignEnrollmentCountAggregateOutputType> | number
+          }
+        }
+      }
       PlatformCampaignMessage: {
         payload: Prisma.$PlatformCampaignMessagePayload<ExtArgs>
         fields: Prisma.PlatformCampaignMessageFieldRefs
@@ -5012,10 +5356,14 @@ export namespace Prisma {
 
   export type PlatformCampaignCountOutputType = {
     messages: number
+    steps: number
+    enrollments: number
   }
 
   export type PlatformCampaignCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     messages?: boolean | PlatformCampaignCountOutputTypeCountMessagesArgs
+    steps?: boolean | PlatformCampaignCountOutputTypeCountStepsArgs
+    enrollments?: boolean | PlatformCampaignCountOutputTypeCountEnrollmentsArgs
   }
 
   // Custom InputTypes
@@ -5034,6 +5382,20 @@ export namespace Prisma {
    */
   export type PlatformCampaignCountOutputTypeCountMessagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PlatformCampaignMessageWhereInput
+  }
+
+  /**
+   * PlatformCampaignCountOutputType without action
+   */
+  export type PlatformCampaignCountOutputTypeCountStepsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PlatformCampaignStepWhereInput
+  }
+
+  /**
+   * PlatformCampaignCountOutputType without action
+   */
+  export type PlatformCampaignCountOutputTypeCountEnrollmentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PlatformCampaignEnrollmentWhereInput
   }
 
 
@@ -14234,6 +14596,2128 @@ export namespace Prisma {
      * Select specific fields to fetch from the SecurityEvent
      */
     select?: SecurityEventSelect<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AuthIdentity
+   */
+
+  export type AggregateAuthIdentity = {
+    _count: AuthIdentityCountAggregateOutputType | null
+    _avg: AuthIdentityAvgAggregateOutputType | null
+    _sum: AuthIdentitySumAggregateOutputType | null
+    _min: AuthIdentityMinAggregateOutputType | null
+    _max: AuthIdentityMaxAggregateOutputType | null
+  }
+
+  export type AuthIdentityAvgAggregateOutputType = {
+    failedLoginAttempts: number | null
+  }
+
+  export type AuthIdentitySumAggregateOutputType = {
+    failedLoginAttempts: number | null
+  }
+
+  export type AuthIdentityMinAggregateOutputType = {
+    id: string | null
+    email: string | null
+    passwordHash: string | null
+    isEmailVerified: boolean | null
+    isPhoneVerified: boolean | null
+    phone: string | null
+    mfaEnabled: boolean | null
+    mfaSecret: string | null
+    mfaMethod: string | null
+    ssoProvider: string | null
+    ssoSubject: string | null
+    userId: string | null
+    tenantId: string | null
+    portal: string | null
+    role: string | null
+    isActive: boolean | null
+    lastLoginAt: Date | null
+    failedLoginAttempts: number | null
+    lockedUntil: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AuthIdentityMaxAggregateOutputType = {
+    id: string | null
+    email: string | null
+    passwordHash: string | null
+    isEmailVerified: boolean | null
+    isPhoneVerified: boolean | null
+    phone: string | null
+    mfaEnabled: boolean | null
+    mfaSecret: string | null
+    mfaMethod: string | null
+    ssoProvider: string | null
+    ssoSubject: string | null
+    userId: string | null
+    tenantId: string | null
+    portal: string | null
+    role: string | null
+    isActive: boolean | null
+    lastLoginAt: Date | null
+    failedLoginAttempts: number | null
+    lockedUntil: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AuthIdentityCountAggregateOutputType = {
+    id: number
+    email: number
+    passwordHash: number
+    isEmailVerified: number
+    isPhoneVerified: number
+    phone: number
+    mfaEnabled: number
+    mfaSecret: number
+    mfaMethod: number
+    backupCodes: number
+    ssoProvider: number
+    ssoSubject: number
+    userId: number
+    tenantId: number
+    portal: number
+    role: number
+    isActive: number
+    lastLoginAt: number
+    failedLoginAttempts: number
+    lockedUntil: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type AuthIdentityAvgAggregateInputType = {
+    failedLoginAttempts?: true
+  }
+
+  export type AuthIdentitySumAggregateInputType = {
+    failedLoginAttempts?: true
+  }
+
+  export type AuthIdentityMinAggregateInputType = {
+    id?: true
+    email?: true
+    passwordHash?: true
+    isEmailVerified?: true
+    isPhoneVerified?: true
+    phone?: true
+    mfaEnabled?: true
+    mfaSecret?: true
+    mfaMethod?: true
+    ssoProvider?: true
+    ssoSubject?: true
+    userId?: true
+    tenantId?: true
+    portal?: true
+    role?: true
+    isActive?: true
+    lastLoginAt?: true
+    failedLoginAttempts?: true
+    lockedUntil?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AuthIdentityMaxAggregateInputType = {
+    id?: true
+    email?: true
+    passwordHash?: true
+    isEmailVerified?: true
+    isPhoneVerified?: true
+    phone?: true
+    mfaEnabled?: true
+    mfaSecret?: true
+    mfaMethod?: true
+    ssoProvider?: true
+    ssoSubject?: true
+    userId?: true
+    tenantId?: true
+    portal?: true
+    role?: true
+    isActive?: true
+    lastLoginAt?: true
+    failedLoginAttempts?: true
+    lockedUntil?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AuthIdentityCountAggregateInputType = {
+    id?: true
+    email?: true
+    passwordHash?: true
+    isEmailVerified?: true
+    isPhoneVerified?: true
+    phone?: true
+    mfaEnabled?: true
+    mfaSecret?: true
+    mfaMethod?: true
+    backupCodes?: true
+    ssoProvider?: true
+    ssoSubject?: true
+    userId?: true
+    tenantId?: true
+    portal?: true
+    role?: true
+    isActive?: true
+    lastLoginAt?: true
+    failedLoginAttempts?: true
+    lockedUntil?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type AuthIdentityAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AuthIdentity to aggregate.
+     */
+    where?: AuthIdentityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AuthIdentities to fetch.
+     */
+    orderBy?: AuthIdentityOrderByWithRelationInput | AuthIdentityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AuthIdentityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AuthIdentities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AuthIdentities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AuthIdentities
+    **/
+    _count?: true | AuthIdentityCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: AuthIdentityAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AuthIdentitySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AuthIdentityMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AuthIdentityMaxAggregateInputType
+  }
+
+  export type GetAuthIdentityAggregateType<T extends AuthIdentityAggregateArgs> = {
+        [P in keyof T & keyof AggregateAuthIdentity]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAuthIdentity[P]>
+      : GetScalarType<T[P], AggregateAuthIdentity[P]>
+  }
+
+
+
+
+  export type AuthIdentityGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AuthIdentityWhereInput
+    orderBy?: AuthIdentityOrderByWithAggregationInput | AuthIdentityOrderByWithAggregationInput[]
+    by: AuthIdentityScalarFieldEnum[] | AuthIdentityScalarFieldEnum
+    having?: AuthIdentityScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AuthIdentityCountAggregateInputType | true
+    _avg?: AuthIdentityAvgAggregateInputType
+    _sum?: AuthIdentitySumAggregateInputType
+    _min?: AuthIdentityMinAggregateInputType
+    _max?: AuthIdentityMaxAggregateInputType
+  }
+
+  export type AuthIdentityGroupByOutputType = {
+    id: string
+    email: string
+    passwordHash: string | null
+    isEmailVerified: boolean
+    isPhoneVerified: boolean
+    phone: string | null
+    mfaEnabled: boolean
+    mfaSecret: string | null
+    mfaMethod: string | null
+    backupCodes: string[]
+    ssoProvider: string | null
+    ssoSubject: string | null
+    userId: string
+    tenantId: string | null
+    portal: string
+    role: string
+    isActive: boolean
+    lastLoginAt: Date | null
+    failedLoginAttempts: number
+    lockedUntil: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: AuthIdentityCountAggregateOutputType | null
+    _avg: AuthIdentityAvgAggregateOutputType | null
+    _sum: AuthIdentitySumAggregateOutputType | null
+    _min: AuthIdentityMinAggregateOutputType | null
+    _max: AuthIdentityMaxAggregateOutputType | null
+  }
+
+  type GetAuthIdentityGroupByPayload<T extends AuthIdentityGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AuthIdentityGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AuthIdentityGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AuthIdentityGroupByOutputType[P]>
+            : GetScalarType<T[P], AuthIdentityGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AuthIdentitySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    email?: boolean
+    passwordHash?: boolean
+    isEmailVerified?: boolean
+    isPhoneVerified?: boolean
+    phone?: boolean
+    mfaEnabled?: boolean
+    mfaSecret?: boolean
+    mfaMethod?: boolean
+    backupCodes?: boolean
+    ssoProvider?: boolean
+    ssoSubject?: boolean
+    userId?: boolean
+    tenantId?: boolean
+    portal?: boolean
+    role?: boolean
+    isActive?: boolean
+    lastLoginAt?: boolean
+    failedLoginAttempts?: boolean
+    lockedUntil?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["authIdentity"]>
+
+  export type AuthIdentitySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    email?: boolean
+    passwordHash?: boolean
+    isEmailVerified?: boolean
+    isPhoneVerified?: boolean
+    phone?: boolean
+    mfaEnabled?: boolean
+    mfaSecret?: boolean
+    mfaMethod?: boolean
+    backupCodes?: boolean
+    ssoProvider?: boolean
+    ssoSubject?: boolean
+    userId?: boolean
+    tenantId?: boolean
+    portal?: boolean
+    role?: boolean
+    isActive?: boolean
+    lastLoginAt?: boolean
+    failedLoginAttempts?: boolean
+    lockedUntil?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["authIdentity"]>
+
+  export type AuthIdentitySelectScalar = {
+    id?: boolean
+    email?: boolean
+    passwordHash?: boolean
+    isEmailVerified?: boolean
+    isPhoneVerified?: boolean
+    phone?: boolean
+    mfaEnabled?: boolean
+    mfaSecret?: boolean
+    mfaMethod?: boolean
+    backupCodes?: boolean
+    ssoProvider?: boolean
+    ssoSubject?: boolean
+    userId?: boolean
+    tenantId?: boolean
+    portal?: boolean
+    role?: boolean
+    isActive?: boolean
+    lastLoginAt?: boolean
+    failedLoginAttempts?: boolean
+    lockedUntil?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+
+  export type $AuthIdentityPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AuthIdentity"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      email: string
+      passwordHash: string | null
+      isEmailVerified: boolean
+      isPhoneVerified: boolean
+      phone: string | null
+      mfaEnabled: boolean
+      mfaSecret: string | null
+      mfaMethod: string | null
+      backupCodes: string[]
+      ssoProvider: string | null
+      ssoSubject: string | null
+      userId: string
+      tenantId: string | null
+      portal: string
+      role: string
+      isActive: boolean
+      lastLoginAt: Date | null
+      failedLoginAttempts: number
+      lockedUntil: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["authIdentity"]>
+    composites: {}
+  }
+
+  type AuthIdentityGetPayload<S extends boolean | null | undefined | AuthIdentityDefaultArgs> = $Result.GetResult<Prisma.$AuthIdentityPayload, S>
+
+  type AuthIdentityCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<AuthIdentityFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: AuthIdentityCountAggregateInputType | true
+    }
+
+  export interface AuthIdentityDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AuthIdentity'], meta: { name: 'AuthIdentity' } }
+    /**
+     * Find zero or one AuthIdentity that matches the filter.
+     * @param {AuthIdentityFindUniqueArgs} args - Arguments to find a AuthIdentity
+     * @example
+     * // Get one AuthIdentity
+     * const authIdentity = await prisma.authIdentity.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AuthIdentityFindUniqueArgs>(args: SelectSubset<T, AuthIdentityFindUniqueArgs<ExtArgs>>): Prisma__AuthIdentityClient<$Result.GetResult<Prisma.$AuthIdentityPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one AuthIdentity that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {AuthIdentityFindUniqueOrThrowArgs} args - Arguments to find a AuthIdentity
+     * @example
+     * // Get one AuthIdentity
+     * const authIdentity = await prisma.authIdentity.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AuthIdentityFindUniqueOrThrowArgs>(args: SelectSubset<T, AuthIdentityFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AuthIdentityClient<$Result.GetResult<Prisma.$AuthIdentityPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first AuthIdentity that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuthIdentityFindFirstArgs} args - Arguments to find a AuthIdentity
+     * @example
+     * // Get one AuthIdentity
+     * const authIdentity = await prisma.authIdentity.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AuthIdentityFindFirstArgs>(args?: SelectSubset<T, AuthIdentityFindFirstArgs<ExtArgs>>): Prisma__AuthIdentityClient<$Result.GetResult<Prisma.$AuthIdentityPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first AuthIdentity that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuthIdentityFindFirstOrThrowArgs} args - Arguments to find a AuthIdentity
+     * @example
+     * // Get one AuthIdentity
+     * const authIdentity = await prisma.authIdentity.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AuthIdentityFindFirstOrThrowArgs>(args?: SelectSubset<T, AuthIdentityFindFirstOrThrowArgs<ExtArgs>>): Prisma__AuthIdentityClient<$Result.GetResult<Prisma.$AuthIdentityPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more AuthIdentities that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuthIdentityFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AuthIdentities
+     * const authIdentities = await prisma.authIdentity.findMany()
+     * 
+     * // Get first 10 AuthIdentities
+     * const authIdentities = await prisma.authIdentity.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const authIdentityWithIdOnly = await prisma.authIdentity.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AuthIdentityFindManyArgs>(args?: SelectSubset<T, AuthIdentityFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthIdentityPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a AuthIdentity.
+     * @param {AuthIdentityCreateArgs} args - Arguments to create a AuthIdentity.
+     * @example
+     * // Create one AuthIdentity
+     * const AuthIdentity = await prisma.authIdentity.create({
+     *   data: {
+     *     // ... data to create a AuthIdentity
+     *   }
+     * })
+     * 
+     */
+    create<T extends AuthIdentityCreateArgs>(args: SelectSubset<T, AuthIdentityCreateArgs<ExtArgs>>): Prisma__AuthIdentityClient<$Result.GetResult<Prisma.$AuthIdentityPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many AuthIdentities.
+     * @param {AuthIdentityCreateManyArgs} args - Arguments to create many AuthIdentities.
+     * @example
+     * // Create many AuthIdentities
+     * const authIdentity = await prisma.authIdentity.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AuthIdentityCreateManyArgs>(args?: SelectSubset<T, AuthIdentityCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AuthIdentities and returns the data saved in the database.
+     * @param {AuthIdentityCreateManyAndReturnArgs} args - Arguments to create many AuthIdentities.
+     * @example
+     * // Create many AuthIdentities
+     * const authIdentity = await prisma.authIdentity.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AuthIdentities and only return the `id`
+     * const authIdentityWithIdOnly = await prisma.authIdentity.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AuthIdentityCreateManyAndReturnArgs>(args?: SelectSubset<T, AuthIdentityCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthIdentityPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a AuthIdentity.
+     * @param {AuthIdentityDeleteArgs} args - Arguments to delete one AuthIdentity.
+     * @example
+     * // Delete one AuthIdentity
+     * const AuthIdentity = await prisma.authIdentity.delete({
+     *   where: {
+     *     // ... filter to delete one AuthIdentity
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AuthIdentityDeleteArgs>(args: SelectSubset<T, AuthIdentityDeleteArgs<ExtArgs>>): Prisma__AuthIdentityClient<$Result.GetResult<Prisma.$AuthIdentityPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one AuthIdentity.
+     * @param {AuthIdentityUpdateArgs} args - Arguments to update one AuthIdentity.
+     * @example
+     * // Update one AuthIdentity
+     * const authIdentity = await prisma.authIdentity.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AuthIdentityUpdateArgs>(args: SelectSubset<T, AuthIdentityUpdateArgs<ExtArgs>>): Prisma__AuthIdentityClient<$Result.GetResult<Prisma.$AuthIdentityPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more AuthIdentities.
+     * @param {AuthIdentityDeleteManyArgs} args - Arguments to filter AuthIdentities to delete.
+     * @example
+     * // Delete a few AuthIdentities
+     * const { count } = await prisma.authIdentity.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AuthIdentityDeleteManyArgs>(args?: SelectSubset<T, AuthIdentityDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AuthIdentities.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuthIdentityUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AuthIdentities
+     * const authIdentity = await prisma.authIdentity.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AuthIdentityUpdateManyArgs>(args: SelectSubset<T, AuthIdentityUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one AuthIdentity.
+     * @param {AuthIdentityUpsertArgs} args - Arguments to update or create a AuthIdentity.
+     * @example
+     * // Update or create a AuthIdentity
+     * const authIdentity = await prisma.authIdentity.upsert({
+     *   create: {
+     *     // ... data to create a AuthIdentity
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AuthIdentity we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AuthIdentityUpsertArgs>(args: SelectSubset<T, AuthIdentityUpsertArgs<ExtArgs>>): Prisma__AuthIdentityClient<$Result.GetResult<Prisma.$AuthIdentityPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of AuthIdentities.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuthIdentityCountArgs} args - Arguments to filter AuthIdentities to count.
+     * @example
+     * // Count the number of AuthIdentities
+     * const count = await prisma.authIdentity.count({
+     *   where: {
+     *     // ... the filter for the AuthIdentities we want to count
+     *   }
+     * })
+    **/
+    count<T extends AuthIdentityCountArgs>(
+      args?: Subset<T, AuthIdentityCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AuthIdentityCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AuthIdentity.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuthIdentityAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AuthIdentityAggregateArgs>(args: Subset<T, AuthIdentityAggregateArgs>): Prisma.PrismaPromise<GetAuthIdentityAggregateType<T>>
+
+    /**
+     * Group by AuthIdentity.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuthIdentityGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AuthIdentityGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AuthIdentityGroupByArgs['orderBy'] }
+        : { orderBy?: AuthIdentityGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AuthIdentityGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAuthIdentityGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AuthIdentity model
+   */
+  readonly fields: AuthIdentityFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AuthIdentity.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AuthIdentityClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AuthIdentity model
+   */ 
+  interface AuthIdentityFieldRefs {
+    readonly id: FieldRef<"AuthIdentity", 'String'>
+    readonly email: FieldRef<"AuthIdentity", 'String'>
+    readonly passwordHash: FieldRef<"AuthIdentity", 'String'>
+    readonly isEmailVerified: FieldRef<"AuthIdentity", 'Boolean'>
+    readonly isPhoneVerified: FieldRef<"AuthIdentity", 'Boolean'>
+    readonly phone: FieldRef<"AuthIdentity", 'String'>
+    readonly mfaEnabled: FieldRef<"AuthIdentity", 'Boolean'>
+    readonly mfaSecret: FieldRef<"AuthIdentity", 'String'>
+    readonly mfaMethod: FieldRef<"AuthIdentity", 'String'>
+    readonly backupCodes: FieldRef<"AuthIdentity", 'String[]'>
+    readonly ssoProvider: FieldRef<"AuthIdentity", 'String'>
+    readonly ssoSubject: FieldRef<"AuthIdentity", 'String'>
+    readonly userId: FieldRef<"AuthIdentity", 'String'>
+    readonly tenantId: FieldRef<"AuthIdentity", 'String'>
+    readonly portal: FieldRef<"AuthIdentity", 'String'>
+    readonly role: FieldRef<"AuthIdentity", 'String'>
+    readonly isActive: FieldRef<"AuthIdentity", 'Boolean'>
+    readonly lastLoginAt: FieldRef<"AuthIdentity", 'DateTime'>
+    readonly failedLoginAttempts: FieldRef<"AuthIdentity", 'Int'>
+    readonly lockedUntil: FieldRef<"AuthIdentity", 'DateTime'>
+    readonly createdAt: FieldRef<"AuthIdentity", 'DateTime'>
+    readonly updatedAt: FieldRef<"AuthIdentity", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AuthIdentity findUnique
+   */
+  export type AuthIdentityFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuthIdentity
+     */
+    select?: AuthIdentitySelect<ExtArgs> | null
+    /**
+     * Filter, which AuthIdentity to fetch.
+     */
+    where: AuthIdentityWhereUniqueInput
+  }
+
+  /**
+   * AuthIdentity findUniqueOrThrow
+   */
+  export type AuthIdentityFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuthIdentity
+     */
+    select?: AuthIdentitySelect<ExtArgs> | null
+    /**
+     * Filter, which AuthIdentity to fetch.
+     */
+    where: AuthIdentityWhereUniqueInput
+  }
+
+  /**
+   * AuthIdentity findFirst
+   */
+  export type AuthIdentityFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuthIdentity
+     */
+    select?: AuthIdentitySelect<ExtArgs> | null
+    /**
+     * Filter, which AuthIdentity to fetch.
+     */
+    where?: AuthIdentityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AuthIdentities to fetch.
+     */
+    orderBy?: AuthIdentityOrderByWithRelationInput | AuthIdentityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AuthIdentities.
+     */
+    cursor?: AuthIdentityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AuthIdentities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AuthIdentities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AuthIdentities.
+     */
+    distinct?: AuthIdentityScalarFieldEnum | AuthIdentityScalarFieldEnum[]
+  }
+
+  /**
+   * AuthIdentity findFirstOrThrow
+   */
+  export type AuthIdentityFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuthIdentity
+     */
+    select?: AuthIdentitySelect<ExtArgs> | null
+    /**
+     * Filter, which AuthIdentity to fetch.
+     */
+    where?: AuthIdentityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AuthIdentities to fetch.
+     */
+    orderBy?: AuthIdentityOrderByWithRelationInput | AuthIdentityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AuthIdentities.
+     */
+    cursor?: AuthIdentityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AuthIdentities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AuthIdentities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AuthIdentities.
+     */
+    distinct?: AuthIdentityScalarFieldEnum | AuthIdentityScalarFieldEnum[]
+  }
+
+  /**
+   * AuthIdentity findMany
+   */
+  export type AuthIdentityFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuthIdentity
+     */
+    select?: AuthIdentitySelect<ExtArgs> | null
+    /**
+     * Filter, which AuthIdentities to fetch.
+     */
+    where?: AuthIdentityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AuthIdentities to fetch.
+     */
+    orderBy?: AuthIdentityOrderByWithRelationInput | AuthIdentityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AuthIdentities.
+     */
+    cursor?: AuthIdentityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AuthIdentities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AuthIdentities.
+     */
+    skip?: number
+    distinct?: AuthIdentityScalarFieldEnum | AuthIdentityScalarFieldEnum[]
+  }
+
+  /**
+   * AuthIdentity create
+   */
+  export type AuthIdentityCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuthIdentity
+     */
+    select?: AuthIdentitySelect<ExtArgs> | null
+    /**
+     * The data needed to create a AuthIdentity.
+     */
+    data: XOR<AuthIdentityCreateInput, AuthIdentityUncheckedCreateInput>
+  }
+
+  /**
+   * AuthIdentity createMany
+   */
+  export type AuthIdentityCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AuthIdentities.
+     */
+    data: AuthIdentityCreateManyInput | AuthIdentityCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AuthIdentity createManyAndReturn
+   */
+  export type AuthIdentityCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuthIdentity
+     */
+    select?: AuthIdentitySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many AuthIdentities.
+     */
+    data: AuthIdentityCreateManyInput | AuthIdentityCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AuthIdentity update
+   */
+  export type AuthIdentityUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuthIdentity
+     */
+    select?: AuthIdentitySelect<ExtArgs> | null
+    /**
+     * The data needed to update a AuthIdentity.
+     */
+    data: XOR<AuthIdentityUpdateInput, AuthIdentityUncheckedUpdateInput>
+    /**
+     * Choose, which AuthIdentity to update.
+     */
+    where: AuthIdentityWhereUniqueInput
+  }
+
+  /**
+   * AuthIdentity updateMany
+   */
+  export type AuthIdentityUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AuthIdentities.
+     */
+    data: XOR<AuthIdentityUpdateManyMutationInput, AuthIdentityUncheckedUpdateManyInput>
+    /**
+     * Filter which AuthIdentities to update
+     */
+    where?: AuthIdentityWhereInput
+  }
+
+  /**
+   * AuthIdentity upsert
+   */
+  export type AuthIdentityUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuthIdentity
+     */
+    select?: AuthIdentitySelect<ExtArgs> | null
+    /**
+     * The filter to search for the AuthIdentity to update in case it exists.
+     */
+    where: AuthIdentityWhereUniqueInput
+    /**
+     * In case the AuthIdentity found by the `where` argument doesn't exist, create a new AuthIdentity with this data.
+     */
+    create: XOR<AuthIdentityCreateInput, AuthIdentityUncheckedCreateInput>
+    /**
+     * In case the AuthIdentity was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AuthIdentityUpdateInput, AuthIdentityUncheckedUpdateInput>
+  }
+
+  /**
+   * AuthIdentity delete
+   */
+  export type AuthIdentityDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuthIdentity
+     */
+    select?: AuthIdentitySelect<ExtArgs> | null
+    /**
+     * Filter which AuthIdentity to delete.
+     */
+    where: AuthIdentityWhereUniqueInput
+  }
+
+  /**
+   * AuthIdentity deleteMany
+   */
+  export type AuthIdentityDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AuthIdentities to delete
+     */
+    where?: AuthIdentityWhereInput
+  }
+
+  /**
+   * AuthIdentity without action
+   */
+  export type AuthIdentityDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuthIdentity
+     */
+    select?: AuthIdentitySelect<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CrossPortalSession
+   */
+
+  export type AggregateCrossPortalSession = {
+    _count: CrossPortalSessionCountAggregateOutputType | null
+    _min: CrossPortalSessionMinAggregateOutputType | null
+    _max: CrossPortalSessionMaxAggregateOutputType | null
+  }
+
+  export type CrossPortalSessionMinAggregateOutputType = {
+    id: string | null
+    sessionToken: string | null
+    userId: string | null
+    email: string | null
+    role: string | null
+    tenantId: string | null
+    tenantType: string | null
+    deploymentModel: string | null
+    databaseUrl: string | null
+    targetPortal: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    deviceFingerprint: string | null
+    expiresAt: Date | null
+    lastActivityAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type CrossPortalSessionMaxAggregateOutputType = {
+    id: string | null
+    sessionToken: string | null
+    userId: string | null
+    email: string | null
+    role: string | null
+    tenantId: string | null
+    tenantType: string | null
+    deploymentModel: string | null
+    databaseUrl: string | null
+    targetPortal: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    deviceFingerprint: string | null
+    expiresAt: Date | null
+    lastActivityAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type CrossPortalSessionCountAggregateOutputType = {
+    id: number
+    sessionToken: number
+    userId: number
+    email: number
+    role: number
+    tenantId: number
+    tenantType: number
+    deploymentModel: number
+    databaseUrl: number
+    targetPortal: number
+    ipAddress: number
+    userAgent: number
+    deviceFingerprint: number
+    expiresAt: number
+    lastActivityAt: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type CrossPortalSessionMinAggregateInputType = {
+    id?: true
+    sessionToken?: true
+    userId?: true
+    email?: true
+    role?: true
+    tenantId?: true
+    tenantType?: true
+    deploymentModel?: true
+    databaseUrl?: true
+    targetPortal?: true
+    ipAddress?: true
+    userAgent?: true
+    deviceFingerprint?: true
+    expiresAt?: true
+    lastActivityAt?: true
+    createdAt?: true
+  }
+
+  export type CrossPortalSessionMaxAggregateInputType = {
+    id?: true
+    sessionToken?: true
+    userId?: true
+    email?: true
+    role?: true
+    tenantId?: true
+    tenantType?: true
+    deploymentModel?: true
+    databaseUrl?: true
+    targetPortal?: true
+    ipAddress?: true
+    userAgent?: true
+    deviceFingerprint?: true
+    expiresAt?: true
+    lastActivityAt?: true
+    createdAt?: true
+  }
+
+  export type CrossPortalSessionCountAggregateInputType = {
+    id?: true
+    sessionToken?: true
+    userId?: true
+    email?: true
+    role?: true
+    tenantId?: true
+    tenantType?: true
+    deploymentModel?: true
+    databaseUrl?: true
+    targetPortal?: true
+    ipAddress?: true
+    userAgent?: true
+    deviceFingerprint?: true
+    expiresAt?: true
+    lastActivityAt?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type CrossPortalSessionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CrossPortalSession to aggregate.
+     */
+    where?: CrossPortalSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CrossPortalSessions to fetch.
+     */
+    orderBy?: CrossPortalSessionOrderByWithRelationInput | CrossPortalSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CrossPortalSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CrossPortalSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CrossPortalSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CrossPortalSessions
+    **/
+    _count?: true | CrossPortalSessionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CrossPortalSessionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CrossPortalSessionMaxAggregateInputType
+  }
+
+  export type GetCrossPortalSessionAggregateType<T extends CrossPortalSessionAggregateArgs> = {
+        [P in keyof T & keyof AggregateCrossPortalSession]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCrossPortalSession[P]>
+      : GetScalarType<T[P], AggregateCrossPortalSession[P]>
+  }
+
+
+
+
+  export type CrossPortalSessionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CrossPortalSessionWhereInput
+    orderBy?: CrossPortalSessionOrderByWithAggregationInput | CrossPortalSessionOrderByWithAggregationInput[]
+    by: CrossPortalSessionScalarFieldEnum[] | CrossPortalSessionScalarFieldEnum
+    having?: CrossPortalSessionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CrossPortalSessionCountAggregateInputType | true
+    _min?: CrossPortalSessionMinAggregateInputType
+    _max?: CrossPortalSessionMaxAggregateInputType
+  }
+
+  export type CrossPortalSessionGroupByOutputType = {
+    id: string
+    sessionToken: string
+    userId: string
+    email: string
+    role: string
+    tenantId: string | null
+    tenantType: string | null
+    deploymentModel: string | null
+    databaseUrl: string | null
+    targetPortal: string
+    ipAddress: string | null
+    userAgent: string | null
+    deviceFingerprint: string | null
+    expiresAt: Date
+    lastActivityAt: Date
+    createdAt: Date
+    _count: CrossPortalSessionCountAggregateOutputType | null
+    _min: CrossPortalSessionMinAggregateOutputType | null
+    _max: CrossPortalSessionMaxAggregateOutputType | null
+  }
+
+  type GetCrossPortalSessionGroupByPayload<T extends CrossPortalSessionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CrossPortalSessionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CrossPortalSessionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CrossPortalSessionGroupByOutputType[P]>
+            : GetScalarType<T[P], CrossPortalSessionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CrossPortalSessionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    sessionToken?: boolean
+    userId?: boolean
+    email?: boolean
+    role?: boolean
+    tenantId?: boolean
+    tenantType?: boolean
+    deploymentModel?: boolean
+    databaseUrl?: boolean
+    targetPortal?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    deviceFingerprint?: boolean
+    expiresAt?: boolean
+    lastActivityAt?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["crossPortalSession"]>
+
+  export type CrossPortalSessionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    sessionToken?: boolean
+    userId?: boolean
+    email?: boolean
+    role?: boolean
+    tenantId?: boolean
+    tenantType?: boolean
+    deploymentModel?: boolean
+    databaseUrl?: boolean
+    targetPortal?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    deviceFingerprint?: boolean
+    expiresAt?: boolean
+    lastActivityAt?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["crossPortalSession"]>
+
+  export type CrossPortalSessionSelectScalar = {
+    id?: boolean
+    sessionToken?: boolean
+    userId?: boolean
+    email?: boolean
+    role?: boolean
+    tenantId?: boolean
+    tenantType?: boolean
+    deploymentModel?: boolean
+    databaseUrl?: boolean
+    targetPortal?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    deviceFingerprint?: boolean
+    expiresAt?: boolean
+    lastActivityAt?: boolean
+    createdAt?: boolean
+  }
+
+
+  export type $CrossPortalSessionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CrossPortalSession"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      sessionToken: string
+      userId: string
+      email: string
+      role: string
+      tenantId: string | null
+      tenantType: string | null
+      deploymentModel: string | null
+      databaseUrl: string | null
+      targetPortal: string
+      ipAddress: string | null
+      userAgent: string | null
+      deviceFingerprint: string | null
+      expiresAt: Date
+      lastActivityAt: Date
+      createdAt: Date
+    }, ExtArgs["result"]["crossPortalSession"]>
+    composites: {}
+  }
+
+  type CrossPortalSessionGetPayload<S extends boolean | null | undefined | CrossPortalSessionDefaultArgs> = $Result.GetResult<Prisma.$CrossPortalSessionPayload, S>
+
+  type CrossPortalSessionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<CrossPortalSessionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: CrossPortalSessionCountAggregateInputType | true
+    }
+
+  export interface CrossPortalSessionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CrossPortalSession'], meta: { name: 'CrossPortalSession' } }
+    /**
+     * Find zero or one CrossPortalSession that matches the filter.
+     * @param {CrossPortalSessionFindUniqueArgs} args - Arguments to find a CrossPortalSession
+     * @example
+     * // Get one CrossPortalSession
+     * const crossPortalSession = await prisma.crossPortalSession.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CrossPortalSessionFindUniqueArgs>(args: SelectSubset<T, CrossPortalSessionFindUniqueArgs<ExtArgs>>): Prisma__CrossPortalSessionClient<$Result.GetResult<Prisma.$CrossPortalSessionPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one CrossPortalSession that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {CrossPortalSessionFindUniqueOrThrowArgs} args - Arguments to find a CrossPortalSession
+     * @example
+     * // Get one CrossPortalSession
+     * const crossPortalSession = await prisma.crossPortalSession.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CrossPortalSessionFindUniqueOrThrowArgs>(args: SelectSubset<T, CrossPortalSessionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CrossPortalSessionClient<$Result.GetResult<Prisma.$CrossPortalSessionPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first CrossPortalSession that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CrossPortalSessionFindFirstArgs} args - Arguments to find a CrossPortalSession
+     * @example
+     * // Get one CrossPortalSession
+     * const crossPortalSession = await prisma.crossPortalSession.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CrossPortalSessionFindFirstArgs>(args?: SelectSubset<T, CrossPortalSessionFindFirstArgs<ExtArgs>>): Prisma__CrossPortalSessionClient<$Result.GetResult<Prisma.$CrossPortalSessionPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first CrossPortalSession that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CrossPortalSessionFindFirstOrThrowArgs} args - Arguments to find a CrossPortalSession
+     * @example
+     * // Get one CrossPortalSession
+     * const crossPortalSession = await prisma.crossPortalSession.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CrossPortalSessionFindFirstOrThrowArgs>(args?: SelectSubset<T, CrossPortalSessionFindFirstOrThrowArgs<ExtArgs>>): Prisma__CrossPortalSessionClient<$Result.GetResult<Prisma.$CrossPortalSessionPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more CrossPortalSessions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CrossPortalSessionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CrossPortalSessions
+     * const crossPortalSessions = await prisma.crossPortalSession.findMany()
+     * 
+     * // Get first 10 CrossPortalSessions
+     * const crossPortalSessions = await prisma.crossPortalSession.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const crossPortalSessionWithIdOnly = await prisma.crossPortalSession.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CrossPortalSessionFindManyArgs>(args?: SelectSubset<T, CrossPortalSessionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CrossPortalSessionPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a CrossPortalSession.
+     * @param {CrossPortalSessionCreateArgs} args - Arguments to create a CrossPortalSession.
+     * @example
+     * // Create one CrossPortalSession
+     * const CrossPortalSession = await prisma.crossPortalSession.create({
+     *   data: {
+     *     // ... data to create a CrossPortalSession
+     *   }
+     * })
+     * 
+     */
+    create<T extends CrossPortalSessionCreateArgs>(args: SelectSubset<T, CrossPortalSessionCreateArgs<ExtArgs>>): Prisma__CrossPortalSessionClient<$Result.GetResult<Prisma.$CrossPortalSessionPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many CrossPortalSessions.
+     * @param {CrossPortalSessionCreateManyArgs} args - Arguments to create many CrossPortalSessions.
+     * @example
+     * // Create many CrossPortalSessions
+     * const crossPortalSession = await prisma.crossPortalSession.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CrossPortalSessionCreateManyArgs>(args?: SelectSubset<T, CrossPortalSessionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CrossPortalSessions and returns the data saved in the database.
+     * @param {CrossPortalSessionCreateManyAndReturnArgs} args - Arguments to create many CrossPortalSessions.
+     * @example
+     * // Create many CrossPortalSessions
+     * const crossPortalSession = await prisma.crossPortalSession.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CrossPortalSessions and only return the `id`
+     * const crossPortalSessionWithIdOnly = await prisma.crossPortalSession.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CrossPortalSessionCreateManyAndReturnArgs>(args?: SelectSubset<T, CrossPortalSessionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CrossPortalSessionPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a CrossPortalSession.
+     * @param {CrossPortalSessionDeleteArgs} args - Arguments to delete one CrossPortalSession.
+     * @example
+     * // Delete one CrossPortalSession
+     * const CrossPortalSession = await prisma.crossPortalSession.delete({
+     *   where: {
+     *     // ... filter to delete one CrossPortalSession
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CrossPortalSessionDeleteArgs>(args: SelectSubset<T, CrossPortalSessionDeleteArgs<ExtArgs>>): Prisma__CrossPortalSessionClient<$Result.GetResult<Prisma.$CrossPortalSessionPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one CrossPortalSession.
+     * @param {CrossPortalSessionUpdateArgs} args - Arguments to update one CrossPortalSession.
+     * @example
+     * // Update one CrossPortalSession
+     * const crossPortalSession = await prisma.crossPortalSession.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CrossPortalSessionUpdateArgs>(args: SelectSubset<T, CrossPortalSessionUpdateArgs<ExtArgs>>): Prisma__CrossPortalSessionClient<$Result.GetResult<Prisma.$CrossPortalSessionPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more CrossPortalSessions.
+     * @param {CrossPortalSessionDeleteManyArgs} args - Arguments to filter CrossPortalSessions to delete.
+     * @example
+     * // Delete a few CrossPortalSessions
+     * const { count } = await prisma.crossPortalSession.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CrossPortalSessionDeleteManyArgs>(args?: SelectSubset<T, CrossPortalSessionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CrossPortalSessions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CrossPortalSessionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CrossPortalSessions
+     * const crossPortalSession = await prisma.crossPortalSession.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CrossPortalSessionUpdateManyArgs>(args: SelectSubset<T, CrossPortalSessionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one CrossPortalSession.
+     * @param {CrossPortalSessionUpsertArgs} args - Arguments to update or create a CrossPortalSession.
+     * @example
+     * // Update or create a CrossPortalSession
+     * const crossPortalSession = await prisma.crossPortalSession.upsert({
+     *   create: {
+     *     // ... data to create a CrossPortalSession
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CrossPortalSession we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CrossPortalSessionUpsertArgs>(args: SelectSubset<T, CrossPortalSessionUpsertArgs<ExtArgs>>): Prisma__CrossPortalSessionClient<$Result.GetResult<Prisma.$CrossPortalSessionPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of CrossPortalSessions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CrossPortalSessionCountArgs} args - Arguments to filter CrossPortalSessions to count.
+     * @example
+     * // Count the number of CrossPortalSessions
+     * const count = await prisma.crossPortalSession.count({
+     *   where: {
+     *     // ... the filter for the CrossPortalSessions we want to count
+     *   }
+     * })
+    **/
+    count<T extends CrossPortalSessionCountArgs>(
+      args?: Subset<T, CrossPortalSessionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CrossPortalSessionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CrossPortalSession.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CrossPortalSessionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CrossPortalSessionAggregateArgs>(args: Subset<T, CrossPortalSessionAggregateArgs>): Prisma.PrismaPromise<GetCrossPortalSessionAggregateType<T>>
+
+    /**
+     * Group by CrossPortalSession.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CrossPortalSessionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CrossPortalSessionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CrossPortalSessionGroupByArgs['orderBy'] }
+        : { orderBy?: CrossPortalSessionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CrossPortalSessionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCrossPortalSessionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CrossPortalSession model
+   */
+  readonly fields: CrossPortalSessionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CrossPortalSession.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CrossPortalSessionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CrossPortalSession model
+   */ 
+  interface CrossPortalSessionFieldRefs {
+    readonly id: FieldRef<"CrossPortalSession", 'String'>
+    readonly sessionToken: FieldRef<"CrossPortalSession", 'String'>
+    readonly userId: FieldRef<"CrossPortalSession", 'String'>
+    readonly email: FieldRef<"CrossPortalSession", 'String'>
+    readonly role: FieldRef<"CrossPortalSession", 'String'>
+    readonly tenantId: FieldRef<"CrossPortalSession", 'String'>
+    readonly tenantType: FieldRef<"CrossPortalSession", 'String'>
+    readonly deploymentModel: FieldRef<"CrossPortalSession", 'String'>
+    readonly databaseUrl: FieldRef<"CrossPortalSession", 'String'>
+    readonly targetPortal: FieldRef<"CrossPortalSession", 'String'>
+    readonly ipAddress: FieldRef<"CrossPortalSession", 'String'>
+    readonly userAgent: FieldRef<"CrossPortalSession", 'String'>
+    readonly deviceFingerprint: FieldRef<"CrossPortalSession", 'String'>
+    readonly expiresAt: FieldRef<"CrossPortalSession", 'DateTime'>
+    readonly lastActivityAt: FieldRef<"CrossPortalSession", 'DateTime'>
+    readonly createdAt: FieldRef<"CrossPortalSession", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CrossPortalSession findUnique
+   */
+  export type CrossPortalSessionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrossPortalSession
+     */
+    select?: CrossPortalSessionSelect<ExtArgs> | null
+    /**
+     * Filter, which CrossPortalSession to fetch.
+     */
+    where: CrossPortalSessionWhereUniqueInput
+  }
+
+  /**
+   * CrossPortalSession findUniqueOrThrow
+   */
+  export type CrossPortalSessionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrossPortalSession
+     */
+    select?: CrossPortalSessionSelect<ExtArgs> | null
+    /**
+     * Filter, which CrossPortalSession to fetch.
+     */
+    where: CrossPortalSessionWhereUniqueInput
+  }
+
+  /**
+   * CrossPortalSession findFirst
+   */
+  export type CrossPortalSessionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrossPortalSession
+     */
+    select?: CrossPortalSessionSelect<ExtArgs> | null
+    /**
+     * Filter, which CrossPortalSession to fetch.
+     */
+    where?: CrossPortalSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CrossPortalSessions to fetch.
+     */
+    orderBy?: CrossPortalSessionOrderByWithRelationInput | CrossPortalSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CrossPortalSessions.
+     */
+    cursor?: CrossPortalSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CrossPortalSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CrossPortalSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CrossPortalSessions.
+     */
+    distinct?: CrossPortalSessionScalarFieldEnum | CrossPortalSessionScalarFieldEnum[]
+  }
+
+  /**
+   * CrossPortalSession findFirstOrThrow
+   */
+  export type CrossPortalSessionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrossPortalSession
+     */
+    select?: CrossPortalSessionSelect<ExtArgs> | null
+    /**
+     * Filter, which CrossPortalSession to fetch.
+     */
+    where?: CrossPortalSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CrossPortalSessions to fetch.
+     */
+    orderBy?: CrossPortalSessionOrderByWithRelationInput | CrossPortalSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CrossPortalSessions.
+     */
+    cursor?: CrossPortalSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CrossPortalSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CrossPortalSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CrossPortalSessions.
+     */
+    distinct?: CrossPortalSessionScalarFieldEnum | CrossPortalSessionScalarFieldEnum[]
+  }
+
+  /**
+   * CrossPortalSession findMany
+   */
+  export type CrossPortalSessionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrossPortalSession
+     */
+    select?: CrossPortalSessionSelect<ExtArgs> | null
+    /**
+     * Filter, which CrossPortalSessions to fetch.
+     */
+    where?: CrossPortalSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CrossPortalSessions to fetch.
+     */
+    orderBy?: CrossPortalSessionOrderByWithRelationInput | CrossPortalSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CrossPortalSessions.
+     */
+    cursor?: CrossPortalSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CrossPortalSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CrossPortalSessions.
+     */
+    skip?: number
+    distinct?: CrossPortalSessionScalarFieldEnum | CrossPortalSessionScalarFieldEnum[]
+  }
+
+  /**
+   * CrossPortalSession create
+   */
+  export type CrossPortalSessionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrossPortalSession
+     */
+    select?: CrossPortalSessionSelect<ExtArgs> | null
+    /**
+     * The data needed to create a CrossPortalSession.
+     */
+    data: XOR<CrossPortalSessionCreateInput, CrossPortalSessionUncheckedCreateInput>
+  }
+
+  /**
+   * CrossPortalSession createMany
+   */
+  export type CrossPortalSessionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CrossPortalSessions.
+     */
+    data: CrossPortalSessionCreateManyInput | CrossPortalSessionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CrossPortalSession createManyAndReturn
+   */
+  export type CrossPortalSessionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrossPortalSession
+     */
+    select?: CrossPortalSessionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many CrossPortalSessions.
+     */
+    data: CrossPortalSessionCreateManyInput | CrossPortalSessionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CrossPortalSession update
+   */
+  export type CrossPortalSessionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrossPortalSession
+     */
+    select?: CrossPortalSessionSelect<ExtArgs> | null
+    /**
+     * The data needed to update a CrossPortalSession.
+     */
+    data: XOR<CrossPortalSessionUpdateInput, CrossPortalSessionUncheckedUpdateInput>
+    /**
+     * Choose, which CrossPortalSession to update.
+     */
+    where: CrossPortalSessionWhereUniqueInput
+  }
+
+  /**
+   * CrossPortalSession updateMany
+   */
+  export type CrossPortalSessionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CrossPortalSessions.
+     */
+    data: XOR<CrossPortalSessionUpdateManyMutationInput, CrossPortalSessionUncheckedUpdateManyInput>
+    /**
+     * Filter which CrossPortalSessions to update
+     */
+    where?: CrossPortalSessionWhereInput
+  }
+
+  /**
+   * CrossPortalSession upsert
+   */
+  export type CrossPortalSessionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrossPortalSession
+     */
+    select?: CrossPortalSessionSelect<ExtArgs> | null
+    /**
+     * The filter to search for the CrossPortalSession to update in case it exists.
+     */
+    where: CrossPortalSessionWhereUniqueInput
+    /**
+     * In case the CrossPortalSession found by the `where` argument doesn't exist, create a new CrossPortalSession with this data.
+     */
+    create: XOR<CrossPortalSessionCreateInput, CrossPortalSessionUncheckedCreateInput>
+    /**
+     * In case the CrossPortalSession was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CrossPortalSessionUpdateInput, CrossPortalSessionUncheckedUpdateInput>
+  }
+
+  /**
+   * CrossPortalSession delete
+   */
+  export type CrossPortalSessionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrossPortalSession
+     */
+    select?: CrossPortalSessionSelect<ExtArgs> | null
+    /**
+     * Filter which CrossPortalSession to delete.
+     */
+    where: CrossPortalSessionWhereUniqueInput
+  }
+
+  /**
+   * CrossPortalSession deleteMany
+   */
+  export type CrossPortalSessionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CrossPortalSessions to delete
+     */
+    where?: CrossPortalSessionWhereInput
+  }
+
+  /**
+   * CrossPortalSession without action
+   */
+  export type CrossPortalSessionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CrossPortalSession
+     */
+    select?: CrossPortalSessionSelect<ExtArgs> | null
   }
 
 
@@ -43887,6 +46371,9 @@ export namespace Prisma {
     createdBy: string | null
     createdAt: Date | null
     updatedAt: Date | null
+    triggerType: string | null
+    triggerEvent: string | null
+    isActive: boolean | null
   }
 
   export type PlatformCampaignMaxAggregateOutputType = {
@@ -43909,6 +46396,9 @@ export namespace Prisma {
     createdBy: string | null
     createdAt: Date | null
     updatedAt: Date | null
+    triggerType: string | null
+    triggerEvent: string | null
+    isActive: boolean | null
   }
 
   export type PlatformCampaignCountAggregateOutputType = {
@@ -43933,6 +46423,9 @@ export namespace Prisma {
     createdBy: number
     createdAt: number
     updatedAt: number
+    triggerType: number
+    triggerEvent: number
+    isActive: number
     _all: number
   }
 
@@ -43971,6 +46464,9 @@ export namespace Prisma {
     createdBy?: true
     createdAt?: true
     updatedAt?: true
+    triggerType?: true
+    triggerEvent?: true
+    isActive?: true
   }
 
   export type PlatformCampaignMaxAggregateInputType = {
@@ -43993,6 +46489,9 @@ export namespace Prisma {
     createdBy?: true
     createdAt?: true
     updatedAt?: true
+    triggerType?: true
+    triggerEvent?: true
+    isActive?: true
   }
 
   export type PlatformCampaignCountAggregateInputType = {
@@ -44017,6 +46516,9 @@ export namespace Prisma {
     createdBy?: true
     createdAt?: true
     updatedAt?: true
+    triggerType?: true
+    triggerEvent?: true
+    isActive?: true
     _all?: true
   }
 
@@ -44128,6 +46630,9 @@ export namespace Prisma {
     createdBy: string
     createdAt: Date
     updatedAt: Date
+    triggerType: string
+    triggerEvent: string | null
+    isActive: boolean
     _count: PlatformCampaignCountAggregateOutputType | null
     _avg: PlatformCampaignAvgAggregateOutputType | null
     _sum: PlatformCampaignSumAggregateOutputType | null
@@ -44171,7 +46676,12 @@ export namespace Prisma {
     createdBy?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    triggerType?: boolean
+    triggerEvent?: boolean
+    isActive?: boolean
     messages?: boolean | PlatformCampaign$messagesArgs<ExtArgs>
+    steps?: boolean | PlatformCampaign$stepsArgs<ExtArgs>
+    enrollments?: boolean | PlatformCampaign$enrollmentsArgs<ExtArgs>
     _count?: boolean | PlatformCampaignCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["platformCampaign"]>
 
@@ -44197,6 +46707,9 @@ export namespace Prisma {
     createdBy?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    triggerType?: boolean
+    triggerEvent?: boolean
+    isActive?: boolean
   }, ExtArgs["result"]["platformCampaign"]>
 
   export type PlatformCampaignSelectScalar = {
@@ -44221,10 +46734,15 @@ export namespace Prisma {
     createdBy?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    triggerType?: boolean
+    triggerEvent?: boolean
+    isActive?: boolean
   }
 
   export type PlatformCampaignInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     messages?: boolean | PlatformCampaign$messagesArgs<ExtArgs>
+    steps?: boolean | PlatformCampaign$stepsArgs<ExtArgs>
+    enrollments?: boolean | PlatformCampaign$enrollmentsArgs<ExtArgs>
     _count?: boolean | PlatformCampaignCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type PlatformCampaignIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -44233,6 +46751,8 @@ export namespace Prisma {
     name: "PlatformCampaign"
     objects: {
       messages: Prisma.$PlatformCampaignMessagePayload<ExtArgs>[]
+      steps: Prisma.$PlatformCampaignStepPayload<ExtArgs>[]
+      enrollments: Prisma.$PlatformCampaignEnrollmentPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -44256,6 +46776,9 @@ export namespace Prisma {
       createdBy: string
       createdAt: Date
       updatedAt: Date
+      triggerType: string
+      triggerEvent: string | null
+      isActive: boolean
     }, ExtArgs["result"]["platformCampaign"]>
     composites: {}
   }
@@ -44621,6 +47144,8 @@ export namespace Prisma {
   export interface Prisma__PlatformCampaignClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     messages<T extends PlatformCampaign$messagesArgs<ExtArgs> = {}>(args?: Subset<T, PlatformCampaign$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlatformCampaignMessagePayload<ExtArgs>, T, "findMany"> | Null>
+    steps<T extends PlatformCampaign$stepsArgs<ExtArgs> = {}>(args?: Subset<T, PlatformCampaign$stepsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlatformCampaignStepPayload<ExtArgs>, T, "findMany"> | Null>
+    enrollments<T extends PlatformCampaign$enrollmentsArgs<ExtArgs> = {}>(args?: Subset<T, PlatformCampaign$enrollmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlatformCampaignEnrollmentPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -44671,6 +47196,9 @@ export namespace Prisma {
     readonly createdBy: FieldRef<"PlatformCampaign", 'String'>
     readonly createdAt: FieldRef<"PlatformCampaign", 'DateTime'>
     readonly updatedAt: FieldRef<"PlatformCampaign", 'DateTime'>
+    readonly triggerType: FieldRef<"PlatformCampaign", 'String'>
+    readonly triggerEvent: FieldRef<"PlatformCampaign", 'String'>
+    readonly isActive: FieldRef<"PlatformCampaign", 'Boolean'>
   }
     
 
@@ -45005,6 +47533,46 @@ export namespace Prisma {
   }
 
   /**
+   * PlatformCampaign.steps
+   */
+  export type PlatformCampaign$stepsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignStep
+     */
+    select?: PlatformCampaignStepSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignStepInclude<ExtArgs> | null
+    where?: PlatformCampaignStepWhereInput
+    orderBy?: PlatformCampaignStepOrderByWithRelationInput | PlatformCampaignStepOrderByWithRelationInput[]
+    cursor?: PlatformCampaignStepWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PlatformCampaignStepScalarFieldEnum | PlatformCampaignStepScalarFieldEnum[]
+  }
+
+  /**
+   * PlatformCampaign.enrollments
+   */
+  export type PlatformCampaign$enrollmentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignEnrollment
+     */
+    select?: PlatformCampaignEnrollmentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignEnrollmentInclude<ExtArgs> | null
+    where?: PlatformCampaignEnrollmentWhereInput
+    orderBy?: PlatformCampaignEnrollmentOrderByWithRelationInput | PlatformCampaignEnrollmentOrderByWithRelationInput[]
+    cursor?: PlatformCampaignEnrollmentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PlatformCampaignEnrollmentScalarFieldEnum | PlatformCampaignEnrollmentScalarFieldEnum[]
+  }
+
+  /**
    * PlatformCampaign without action
    */
   export type PlatformCampaignDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -45016,6 +47584,2040 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: PlatformCampaignInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PlatformCampaignStep
+   */
+
+  export type AggregatePlatformCampaignStep = {
+    _count: PlatformCampaignStepCountAggregateOutputType | null
+    _avg: PlatformCampaignStepAvgAggregateOutputType | null
+    _sum: PlatformCampaignStepSumAggregateOutputType | null
+    _min: PlatformCampaignStepMinAggregateOutputType | null
+    _max: PlatformCampaignStepMaxAggregateOutputType | null
+  }
+
+  export type PlatformCampaignStepAvgAggregateOutputType = {
+    stepOrder: number | null
+    delayMinutes: number | null
+  }
+
+  export type PlatformCampaignStepSumAggregateOutputType = {
+    stepOrder: number | null
+    delayMinutes: number | null
+  }
+
+  export type PlatformCampaignStepMinAggregateOutputType = {
+    id: string | null
+    campaignId: string | null
+    stepOrder: number | null
+    delayMinutes: number | null
+    type: string | null
+    subject: string | null
+    content: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PlatformCampaignStepMaxAggregateOutputType = {
+    id: string | null
+    campaignId: string | null
+    stepOrder: number | null
+    delayMinutes: number | null
+    type: string | null
+    subject: string | null
+    content: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PlatformCampaignStepCountAggregateOutputType = {
+    id: number
+    campaignId: number
+    stepOrder: number
+    delayMinutes: number
+    type: number
+    subject: number
+    content: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type PlatformCampaignStepAvgAggregateInputType = {
+    stepOrder?: true
+    delayMinutes?: true
+  }
+
+  export type PlatformCampaignStepSumAggregateInputType = {
+    stepOrder?: true
+    delayMinutes?: true
+  }
+
+  export type PlatformCampaignStepMinAggregateInputType = {
+    id?: true
+    campaignId?: true
+    stepOrder?: true
+    delayMinutes?: true
+    type?: true
+    subject?: true
+    content?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PlatformCampaignStepMaxAggregateInputType = {
+    id?: true
+    campaignId?: true
+    stepOrder?: true
+    delayMinutes?: true
+    type?: true
+    subject?: true
+    content?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PlatformCampaignStepCountAggregateInputType = {
+    id?: true
+    campaignId?: true
+    stepOrder?: true
+    delayMinutes?: true
+    type?: true
+    subject?: true
+    content?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type PlatformCampaignStepAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PlatformCampaignStep to aggregate.
+     */
+    where?: PlatformCampaignStepWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformCampaignSteps to fetch.
+     */
+    orderBy?: PlatformCampaignStepOrderByWithRelationInput | PlatformCampaignStepOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PlatformCampaignStepWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformCampaignSteps from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformCampaignSteps.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PlatformCampaignSteps
+    **/
+    _count?: true | PlatformCampaignStepCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PlatformCampaignStepAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PlatformCampaignStepSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PlatformCampaignStepMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PlatformCampaignStepMaxAggregateInputType
+  }
+
+  export type GetPlatformCampaignStepAggregateType<T extends PlatformCampaignStepAggregateArgs> = {
+        [P in keyof T & keyof AggregatePlatformCampaignStep]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePlatformCampaignStep[P]>
+      : GetScalarType<T[P], AggregatePlatformCampaignStep[P]>
+  }
+
+
+
+
+  export type PlatformCampaignStepGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PlatformCampaignStepWhereInput
+    orderBy?: PlatformCampaignStepOrderByWithAggregationInput | PlatformCampaignStepOrderByWithAggregationInput[]
+    by: PlatformCampaignStepScalarFieldEnum[] | PlatformCampaignStepScalarFieldEnum
+    having?: PlatformCampaignStepScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PlatformCampaignStepCountAggregateInputType | true
+    _avg?: PlatformCampaignStepAvgAggregateInputType
+    _sum?: PlatformCampaignStepSumAggregateInputType
+    _min?: PlatformCampaignStepMinAggregateInputType
+    _max?: PlatformCampaignStepMaxAggregateInputType
+  }
+
+  export type PlatformCampaignStepGroupByOutputType = {
+    id: string
+    campaignId: string
+    stepOrder: number
+    delayMinutes: number
+    type: string
+    subject: string | null
+    content: string
+    createdAt: Date
+    updatedAt: Date
+    _count: PlatformCampaignStepCountAggregateOutputType | null
+    _avg: PlatformCampaignStepAvgAggregateOutputType | null
+    _sum: PlatformCampaignStepSumAggregateOutputType | null
+    _min: PlatformCampaignStepMinAggregateOutputType | null
+    _max: PlatformCampaignStepMaxAggregateOutputType | null
+  }
+
+  type GetPlatformCampaignStepGroupByPayload<T extends PlatformCampaignStepGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PlatformCampaignStepGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PlatformCampaignStepGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PlatformCampaignStepGroupByOutputType[P]>
+            : GetScalarType<T[P], PlatformCampaignStepGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PlatformCampaignStepSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    campaignId?: boolean
+    stepOrder?: boolean
+    delayMinutes?: boolean
+    type?: boolean
+    subject?: boolean
+    content?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    campaign?: boolean | PlatformCampaignDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["platformCampaignStep"]>
+
+  export type PlatformCampaignStepSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    campaignId?: boolean
+    stepOrder?: boolean
+    delayMinutes?: boolean
+    type?: boolean
+    subject?: boolean
+    content?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    campaign?: boolean | PlatformCampaignDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["platformCampaignStep"]>
+
+  export type PlatformCampaignStepSelectScalar = {
+    id?: boolean
+    campaignId?: boolean
+    stepOrder?: boolean
+    delayMinutes?: boolean
+    type?: boolean
+    subject?: boolean
+    content?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type PlatformCampaignStepInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    campaign?: boolean | PlatformCampaignDefaultArgs<ExtArgs>
+  }
+  export type PlatformCampaignStepIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    campaign?: boolean | PlatformCampaignDefaultArgs<ExtArgs>
+  }
+
+  export type $PlatformCampaignStepPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PlatformCampaignStep"
+    objects: {
+      campaign: Prisma.$PlatformCampaignPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      campaignId: string
+      stepOrder: number
+      delayMinutes: number
+      type: string
+      subject: string | null
+      content: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["platformCampaignStep"]>
+    composites: {}
+  }
+
+  type PlatformCampaignStepGetPayload<S extends boolean | null | undefined | PlatformCampaignStepDefaultArgs> = $Result.GetResult<Prisma.$PlatformCampaignStepPayload, S>
+
+  type PlatformCampaignStepCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<PlatformCampaignStepFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: PlatformCampaignStepCountAggregateInputType | true
+    }
+
+  export interface PlatformCampaignStepDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PlatformCampaignStep'], meta: { name: 'PlatformCampaignStep' } }
+    /**
+     * Find zero or one PlatformCampaignStep that matches the filter.
+     * @param {PlatformCampaignStepFindUniqueArgs} args - Arguments to find a PlatformCampaignStep
+     * @example
+     * // Get one PlatformCampaignStep
+     * const platformCampaignStep = await prisma.platformCampaignStep.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PlatformCampaignStepFindUniqueArgs>(args: SelectSubset<T, PlatformCampaignStepFindUniqueArgs<ExtArgs>>): Prisma__PlatformCampaignStepClient<$Result.GetResult<Prisma.$PlatformCampaignStepPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one PlatformCampaignStep that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {PlatformCampaignStepFindUniqueOrThrowArgs} args - Arguments to find a PlatformCampaignStep
+     * @example
+     * // Get one PlatformCampaignStep
+     * const platformCampaignStep = await prisma.platformCampaignStep.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PlatformCampaignStepFindUniqueOrThrowArgs>(args: SelectSubset<T, PlatformCampaignStepFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PlatformCampaignStepClient<$Result.GetResult<Prisma.$PlatformCampaignStepPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first PlatformCampaignStep that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformCampaignStepFindFirstArgs} args - Arguments to find a PlatformCampaignStep
+     * @example
+     * // Get one PlatformCampaignStep
+     * const platformCampaignStep = await prisma.platformCampaignStep.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PlatformCampaignStepFindFirstArgs>(args?: SelectSubset<T, PlatformCampaignStepFindFirstArgs<ExtArgs>>): Prisma__PlatformCampaignStepClient<$Result.GetResult<Prisma.$PlatformCampaignStepPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first PlatformCampaignStep that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformCampaignStepFindFirstOrThrowArgs} args - Arguments to find a PlatformCampaignStep
+     * @example
+     * // Get one PlatformCampaignStep
+     * const platformCampaignStep = await prisma.platformCampaignStep.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PlatformCampaignStepFindFirstOrThrowArgs>(args?: SelectSubset<T, PlatformCampaignStepFindFirstOrThrowArgs<ExtArgs>>): Prisma__PlatformCampaignStepClient<$Result.GetResult<Prisma.$PlatformCampaignStepPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more PlatformCampaignSteps that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformCampaignStepFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PlatformCampaignSteps
+     * const platformCampaignSteps = await prisma.platformCampaignStep.findMany()
+     * 
+     * // Get first 10 PlatformCampaignSteps
+     * const platformCampaignSteps = await prisma.platformCampaignStep.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const platformCampaignStepWithIdOnly = await prisma.platformCampaignStep.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PlatformCampaignStepFindManyArgs>(args?: SelectSubset<T, PlatformCampaignStepFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlatformCampaignStepPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a PlatformCampaignStep.
+     * @param {PlatformCampaignStepCreateArgs} args - Arguments to create a PlatformCampaignStep.
+     * @example
+     * // Create one PlatformCampaignStep
+     * const PlatformCampaignStep = await prisma.platformCampaignStep.create({
+     *   data: {
+     *     // ... data to create a PlatformCampaignStep
+     *   }
+     * })
+     * 
+     */
+    create<T extends PlatformCampaignStepCreateArgs>(args: SelectSubset<T, PlatformCampaignStepCreateArgs<ExtArgs>>): Prisma__PlatformCampaignStepClient<$Result.GetResult<Prisma.$PlatformCampaignStepPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many PlatformCampaignSteps.
+     * @param {PlatformCampaignStepCreateManyArgs} args - Arguments to create many PlatformCampaignSteps.
+     * @example
+     * // Create many PlatformCampaignSteps
+     * const platformCampaignStep = await prisma.platformCampaignStep.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PlatformCampaignStepCreateManyArgs>(args?: SelectSubset<T, PlatformCampaignStepCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PlatformCampaignSteps and returns the data saved in the database.
+     * @param {PlatformCampaignStepCreateManyAndReturnArgs} args - Arguments to create many PlatformCampaignSteps.
+     * @example
+     * // Create many PlatformCampaignSteps
+     * const platformCampaignStep = await prisma.platformCampaignStep.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PlatformCampaignSteps and only return the `id`
+     * const platformCampaignStepWithIdOnly = await prisma.platformCampaignStep.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PlatformCampaignStepCreateManyAndReturnArgs>(args?: SelectSubset<T, PlatformCampaignStepCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlatformCampaignStepPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a PlatformCampaignStep.
+     * @param {PlatformCampaignStepDeleteArgs} args - Arguments to delete one PlatformCampaignStep.
+     * @example
+     * // Delete one PlatformCampaignStep
+     * const PlatformCampaignStep = await prisma.platformCampaignStep.delete({
+     *   where: {
+     *     // ... filter to delete one PlatformCampaignStep
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PlatformCampaignStepDeleteArgs>(args: SelectSubset<T, PlatformCampaignStepDeleteArgs<ExtArgs>>): Prisma__PlatformCampaignStepClient<$Result.GetResult<Prisma.$PlatformCampaignStepPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one PlatformCampaignStep.
+     * @param {PlatformCampaignStepUpdateArgs} args - Arguments to update one PlatformCampaignStep.
+     * @example
+     * // Update one PlatformCampaignStep
+     * const platformCampaignStep = await prisma.platformCampaignStep.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PlatformCampaignStepUpdateArgs>(args: SelectSubset<T, PlatformCampaignStepUpdateArgs<ExtArgs>>): Prisma__PlatformCampaignStepClient<$Result.GetResult<Prisma.$PlatformCampaignStepPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more PlatformCampaignSteps.
+     * @param {PlatformCampaignStepDeleteManyArgs} args - Arguments to filter PlatformCampaignSteps to delete.
+     * @example
+     * // Delete a few PlatformCampaignSteps
+     * const { count } = await prisma.platformCampaignStep.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PlatformCampaignStepDeleteManyArgs>(args?: SelectSubset<T, PlatformCampaignStepDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PlatformCampaignSteps.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformCampaignStepUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PlatformCampaignSteps
+     * const platformCampaignStep = await prisma.platformCampaignStep.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PlatformCampaignStepUpdateManyArgs>(args: SelectSubset<T, PlatformCampaignStepUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PlatformCampaignStep.
+     * @param {PlatformCampaignStepUpsertArgs} args - Arguments to update or create a PlatformCampaignStep.
+     * @example
+     * // Update or create a PlatformCampaignStep
+     * const platformCampaignStep = await prisma.platformCampaignStep.upsert({
+     *   create: {
+     *     // ... data to create a PlatformCampaignStep
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PlatformCampaignStep we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PlatformCampaignStepUpsertArgs>(args: SelectSubset<T, PlatformCampaignStepUpsertArgs<ExtArgs>>): Prisma__PlatformCampaignStepClient<$Result.GetResult<Prisma.$PlatformCampaignStepPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of PlatformCampaignSteps.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformCampaignStepCountArgs} args - Arguments to filter PlatformCampaignSteps to count.
+     * @example
+     * // Count the number of PlatformCampaignSteps
+     * const count = await prisma.platformCampaignStep.count({
+     *   where: {
+     *     // ... the filter for the PlatformCampaignSteps we want to count
+     *   }
+     * })
+    **/
+    count<T extends PlatformCampaignStepCountArgs>(
+      args?: Subset<T, PlatformCampaignStepCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PlatformCampaignStepCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PlatformCampaignStep.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformCampaignStepAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PlatformCampaignStepAggregateArgs>(args: Subset<T, PlatformCampaignStepAggregateArgs>): Prisma.PrismaPromise<GetPlatformCampaignStepAggregateType<T>>
+
+    /**
+     * Group by PlatformCampaignStep.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformCampaignStepGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PlatformCampaignStepGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PlatformCampaignStepGroupByArgs['orderBy'] }
+        : { orderBy?: PlatformCampaignStepGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PlatformCampaignStepGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPlatformCampaignStepGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PlatformCampaignStep model
+   */
+  readonly fields: PlatformCampaignStepFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PlatformCampaignStep.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PlatformCampaignStepClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    campaign<T extends PlatformCampaignDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PlatformCampaignDefaultArgs<ExtArgs>>): Prisma__PlatformCampaignClient<$Result.GetResult<Prisma.$PlatformCampaignPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PlatformCampaignStep model
+   */ 
+  interface PlatformCampaignStepFieldRefs {
+    readonly id: FieldRef<"PlatformCampaignStep", 'String'>
+    readonly campaignId: FieldRef<"PlatformCampaignStep", 'String'>
+    readonly stepOrder: FieldRef<"PlatformCampaignStep", 'Int'>
+    readonly delayMinutes: FieldRef<"PlatformCampaignStep", 'Int'>
+    readonly type: FieldRef<"PlatformCampaignStep", 'String'>
+    readonly subject: FieldRef<"PlatformCampaignStep", 'String'>
+    readonly content: FieldRef<"PlatformCampaignStep", 'String'>
+    readonly createdAt: FieldRef<"PlatformCampaignStep", 'DateTime'>
+    readonly updatedAt: FieldRef<"PlatformCampaignStep", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PlatformCampaignStep findUnique
+   */
+  export type PlatformCampaignStepFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignStep
+     */
+    select?: PlatformCampaignStepSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignStepInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformCampaignStep to fetch.
+     */
+    where: PlatformCampaignStepWhereUniqueInput
+  }
+
+  /**
+   * PlatformCampaignStep findUniqueOrThrow
+   */
+  export type PlatformCampaignStepFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignStep
+     */
+    select?: PlatformCampaignStepSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignStepInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformCampaignStep to fetch.
+     */
+    where: PlatformCampaignStepWhereUniqueInput
+  }
+
+  /**
+   * PlatformCampaignStep findFirst
+   */
+  export type PlatformCampaignStepFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignStep
+     */
+    select?: PlatformCampaignStepSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignStepInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformCampaignStep to fetch.
+     */
+    where?: PlatformCampaignStepWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformCampaignSteps to fetch.
+     */
+    orderBy?: PlatformCampaignStepOrderByWithRelationInput | PlatformCampaignStepOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PlatformCampaignSteps.
+     */
+    cursor?: PlatformCampaignStepWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformCampaignSteps from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformCampaignSteps.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PlatformCampaignSteps.
+     */
+    distinct?: PlatformCampaignStepScalarFieldEnum | PlatformCampaignStepScalarFieldEnum[]
+  }
+
+  /**
+   * PlatformCampaignStep findFirstOrThrow
+   */
+  export type PlatformCampaignStepFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignStep
+     */
+    select?: PlatformCampaignStepSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignStepInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformCampaignStep to fetch.
+     */
+    where?: PlatformCampaignStepWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformCampaignSteps to fetch.
+     */
+    orderBy?: PlatformCampaignStepOrderByWithRelationInput | PlatformCampaignStepOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PlatformCampaignSteps.
+     */
+    cursor?: PlatformCampaignStepWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformCampaignSteps from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformCampaignSteps.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PlatformCampaignSteps.
+     */
+    distinct?: PlatformCampaignStepScalarFieldEnum | PlatformCampaignStepScalarFieldEnum[]
+  }
+
+  /**
+   * PlatformCampaignStep findMany
+   */
+  export type PlatformCampaignStepFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignStep
+     */
+    select?: PlatformCampaignStepSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignStepInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformCampaignSteps to fetch.
+     */
+    where?: PlatformCampaignStepWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformCampaignSteps to fetch.
+     */
+    orderBy?: PlatformCampaignStepOrderByWithRelationInput | PlatformCampaignStepOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PlatformCampaignSteps.
+     */
+    cursor?: PlatformCampaignStepWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformCampaignSteps from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformCampaignSteps.
+     */
+    skip?: number
+    distinct?: PlatformCampaignStepScalarFieldEnum | PlatformCampaignStepScalarFieldEnum[]
+  }
+
+  /**
+   * PlatformCampaignStep create
+   */
+  export type PlatformCampaignStepCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignStep
+     */
+    select?: PlatformCampaignStepSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignStepInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PlatformCampaignStep.
+     */
+    data: XOR<PlatformCampaignStepCreateInput, PlatformCampaignStepUncheckedCreateInput>
+  }
+
+  /**
+   * PlatformCampaignStep createMany
+   */
+  export type PlatformCampaignStepCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PlatformCampaignSteps.
+     */
+    data: PlatformCampaignStepCreateManyInput | PlatformCampaignStepCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PlatformCampaignStep createManyAndReturn
+   */
+  export type PlatformCampaignStepCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignStep
+     */
+    select?: PlatformCampaignStepSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many PlatformCampaignSteps.
+     */
+    data: PlatformCampaignStepCreateManyInput | PlatformCampaignStepCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignStepIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PlatformCampaignStep update
+   */
+  export type PlatformCampaignStepUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignStep
+     */
+    select?: PlatformCampaignStepSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignStepInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PlatformCampaignStep.
+     */
+    data: XOR<PlatformCampaignStepUpdateInput, PlatformCampaignStepUncheckedUpdateInput>
+    /**
+     * Choose, which PlatformCampaignStep to update.
+     */
+    where: PlatformCampaignStepWhereUniqueInput
+  }
+
+  /**
+   * PlatformCampaignStep updateMany
+   */
+  export type PlatformCampaignStepUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PlatformCampaignSteps.
+     */
+    data: XOR<PlatformCampaignStepUpdateManyMutationInput, PlatformCampaignStepUncheckedUpdateManyInput>
+    /**
+     * Filter which PlatformCampaignSteps to update
+     */
+    where?: PlatformCampaignStepWhereInput
+  }
+
+  /**
+   * PlatformCampaignStep upsert
+   */
+  export type PlatformCampaignStepUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignStep
+     */
+    select?: PlatformCampaignStepSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignStepInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PlatformCampaignStep to update in case it exists.
+     */
+    where: PlatformCampaignStepWhereUniqueInput
+    /**
+     * In case the PlatformCampaignStep found by the `where` argument doesn't exist, create a new PlatformCampaignStep with this data.
+     */
+    create: XOR<PlatformCampaignStepCreateInput, PlatformCampaignStepUncheckedCreateInput>
+    /**
+     * In case the PlatformCampaignStep was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PlatformCampaignStepUpdateInput, PlatformCampaignStepUncheckedUpdateInput>
+  }
+
+  /**
+   * PlatformCampaignStep delete
+   */
+  export type PlatformCampaignStepDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignStep
+     */
+    select?: PlatformCampaignStepSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignStepInclude<ExtArgs> | null
+    /**
+     * Filter which PlatformCampaignStep to delete.
+     */
+    where: PlatformCampaignStepWhereUniqueInput
+  }
+
+  /**
+   * PlatformCampaignStep deleteMany
+   */
+  export type PlatformCampaignStepDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PlatformCampaignSteps to delete
+     */
+    where?: PlatformCampaignStepWhereInput
+  }
+
+  /**
+   * PlatformCampaignStep without action
+   */
+  export type PlatformCampaignStepDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignStep
+     */
+    select?: PlatformCampaignStepSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignStepInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PlatformCampaignEnrollment
+   */
+
+  export type AggregatePlatformCampaignEnrollment = {
+    _count: PlatformCampaignEnrollmentCountAggregateOutputType | null
+    _avg: PlatformCampaignEnrollmentAvgAggregateOutputType | null
+    _sum: PlatformCampaignEnrollmentSumAggregateOutputType | null
+    _min: PlatformCampaignEnrollmentMinAggregateOutputType | null
+    _max: PlatformCampaignEnrollmentMaxAggregateOutputType | null
+  }
+
+  export type PlatformCampaignEnrollmentAvgAggregateOutputType = {
+    currentStep: number | null
+  }
+
+  export type PlatformCampaignEnrollmentSumAggregateOutputType = {
+    currentStep: number | null
+  }
+
+  export type PlatformCampaignEnrollmentMinAggregateOutputType = {
+    id: string | null
+    campaignId: string | null
+    tenantId: string | null
+    leadId: string | null
+    currentStep: number | null
+    nextStepDueAt: Date | null
+    status: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PlatformCampaignEnrollmentMaxAggregateOutputType = {
+    id: string | null
+    campaignId: string | null
+    tenantId: string | null
+    leadId: string | null
+    currentStep: number | null
+    nextStepDueAt: Date | null
+    status: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PlatformCampaignEnrollmentCountAggregateOutputType = {
+    id: number
+    campaignId: number
+    tenantId: number
+    leadId: number
+    currentStep: number
+    nextStepDueAt: number
+    status: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type PlatformCampaignEnrollmentAvgAggregateInputType = {
+    currentStep?: true
+  }
+
+  export type PlatformCampaignEnrollmentSumAggregateInputType = {
+    currentStep?: true
+  }
+
+  export type PlatformCampaignEnrollmentMinAggregateInputType = {
+    id?: true
+    campaignId?: true
+    tenantId?: true
+    leadId?: true
+    currentStep?: true
+    nextStepDueAt?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PlatformCampaignEnrollmentMaxAggregateInputType = {
+    id?: true
+    campaignId?: true
+    tenantId?: true
+    leadId?: true
+    currentStep?: true
+    nextStepDueAt?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PlatformCampaignEnrollmentCountAggregateInputType = {
+    id?: true
+    campaignId?: true
+    tenantId?: true
+    leadId?: true
+    currentStep?: true
+    nextStepDueAt?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type PlatformCampaignEnrollmentAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PlatformCampaignEnrollment to aggregate.
+     */
+    where?: PlatformCampaignEnrollmentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformCampaignEnrollments to fetch.
+     */
+    orderBy?: PlatformCampaignEnrollmentOrderByWithRelationInput | PlatformCampaignEnrollmentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PlatformCampaignEnrollmentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformCampaignEnrollments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformCampaignEnrollments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PlatformCampaignEnrollments
+    **/
+    _count?: true | PlatformCampaignEnrollmentCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PlatformCampaignEnrollmentAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PlatformCampaignEnrollmentSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PlatformCampaignEnrollmentMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PlatformCampaignEnrollmentMaxAggregateInputType
+  }
+
+  export type GetPlatformCampaignEnrollmentAggregateType<T extends PlatformCampaignEnrollmentAggregateArgs> = {
+        [P in keyof T & keyof AggregatePlatformCampaignEnrollment]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePlatformCampaignEnrollment[P]>
+      : GetScalarType<T[P], AggregatePlatformCampaignEnrollment[P]>
+  }
+
+
+
+
+  export type PlatformCampaignEnrollmentGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PlatformCampaignEnrollmentWhereInput
+    orderBy?: PlatformCampaignEnrollmentOrderByWithAggregationInput | PlatformCampaignEnrollmentOrderByWithAggregationInput[]
+    by: PlatformCampaignEnrollmentScalarFieldEnum[] | PlatformCampaignEnrollmentScalarFieldEnum
+    having?: PlatformCampaignEnrollmentScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PlatformCampaignEnrollmentCountAggregateInputType | true
+    _avg?: PlatformCampaignEnrollmentAvgAggregateInputType
+    _sum?: PlatformCampaignEnrollmentSumAggregateInputType
+    _min?: PlatformCampaignEnrollmentMinAggregateInputType
+    _max?: PlatformCampaignEnrollmentMaxAggregateInputType
+  }
+
+  export type PlatformCampaignEnrollmentGroupByOutputType = {
+    id: string
+    campaignId: string
+    tenantId: string | null
+    leadId: string | null
+    currentStep: number
+    nextStepDueAt: Date
+    status: string
+    createdAt: Date
+    updatedAt: Date
+    _count: PlatformCampaignEnrollmentCountAggregateOutputType | null
+    _avg: PlatformCampaignEnrollmentAvgAggregateOutputType | null
+    _sum: PlatformCampaignEnrollmentSumAggregateOutputType | null
+    _min: PlatformCampaignEnrollmentMinAggregateOutputType | null
+    _max: PlatformCampaignEnrollmentMaxAggregateOutputType | null
+  }
+
+  type GetPlatformCampaignEnrollmentGroupByPayload<T extends PlatformCampaignEnrollmentGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PlatformCampaignEnrollmentGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PlatformCampaignEnrollmentGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PlatformCampaignEnrollmentGroupByOutputType[P]>
+            : GetScalarType<T[P], PlatformCampaignEnrollmentGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PlatformCampaignEnrollmentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    campaignId?: boolean
+    tenantId?: boolean
+    leadId?: boolean
+    currentStep?: boolean
+    nextStepDueAt?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    campaign?: boolean | PlatformCampaignDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["platformCampaignEnrollment"]>
+
+  export type PlatformCampaignEnrollmentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    campaignId?: boolean
+    tenantId?: boolean
+    leadId?: boolean
+    currentStep?: boolean
+    nextStepDueAt?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    campaign?: boolean | PlatformCampaignDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["platformCampaignEnrollment"]>
+
+  export type PlatformCampaignEnrollmentSelectScalar = {
+    id?: boolean
+    campaignId?: boolean
+    tenantId?: boolean
+    leadId?: boolean
+    currentStep?: boolean
+    nextStepDueAt?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type PlatformCampaignEnrollmentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    campaign?: boolean | PlatformCampaignDefaultArgs<ExtArgs>
+  }
+  export type PlatformCampaignEnrollmentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    campaign?: boolean | PlatformCampaignDefaultArgs<ExtArgs>
+  }
+
+  export type $PlatformCampaignEnrollmentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PlatformCampaignEnrollment"
+    objects: {
+      campaign: Prisma.$PlatformCampaignPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      campaignId: string
+      tenantId: string | null
+      leadId: string | null
+      currentStep: number
+      nextStepDueAt: Date
+      status: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["platformCampaignEnrollment"]>
+    composites: {}
+  }
+
+  type PlatformCampaignEnrollmentGetPayload<S extends boolean | null | undefined | PlatformCampaignEnrollmentDefaultArgs> = $Result.GetResult<Prisma.$PlatformCampaignEnrollmentPayload, S>
+
+  type PlatformCampaignEnrollmentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<PlatformCampaignEnrollmentFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: PlatformCampaignEnrollmentCountAggregateInputType | true
+    }
+
+  export interface PlatformCampaignEnrollmentDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PlatformCampaignEnrollment'], meta: { name: 'PlatformCampaignEnrollment' } }
+    /**
+     * Find zero or one PlatformCampaignEnrollment that matches the filter.
+     * @param {PlatformCampaignEnrollmentFindUniqueArgs} args - Arguments to find a PlatformCampaignEnrollment
+     * @example
+     * // Get one PlatformCampaignEnrollment
+     * const platformCampaignEnrollment = await prisma.platformCampaignEnrollment.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PlatformCampaignEnrollmentFindUniqueArgs>(args: SelectSubset<T, PlatformCampaignEnrollmentFindUniqueArgs<ExtArgs>>): Prisma__PlatformCampaignEnrollmentClient<$Result.GetResult<Prisma.$PlatformCampaignEnrollmentPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one PlatformCampaignEnrollment that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {PlatformCampaignEnrollmentFindUniqueOrThrowArgs} args - Arguments to find a PlatformCampaignEnrollment
+     * @example
+     * // Get one PlatformCampaignEnrollment
+     * const platformCampaignEnrollment = await prisma.platformCampaignEnrollment.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PlatformCampaignEnrollmentFindUniqueOrThrowArgs>(args: SelectSubset<T, PlatformCampaignEnrollmentFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PlatformCampaignEnrollmentClient<$Result.GetResult<Prisma.$PlatformCampaignEnrollmentPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first PlatformCampaignEnrollment that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformCampaignEnrollmentFindFirstArgs} args - Arguments to find a PlatformCampaignEnrollment
+     * @example
+     * // Get one PlatformCampaignEnrollment
+     * const platformCampaignEnrollment = await prisma.platformCampaignEnrollment.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PlatformCampaignEnrollmentFindFirstArgs>(args?: SelectSubset<T, PlatformCampaignEnrollmentFindFirstArgs<ExtArgs>>): Prisma__PlatformCampaignEnrollmentClient<$Result.GetResult<Prisma.$PlatformCampaignEnrollmentPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first PlatformCampaignEnrollment that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformCampaignEnrollmentFindFirstOrThrowArgs} args - Arguments to find a PlatformCampaignEnrollment
+     * @example
+     * // Get one PlatformCampaignEnrollment
+     * const platformCampaignEnrollment = await prisma.platformCampaignEnrollment.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PlatformCampaignEnrollmentFindFirstOrThrowArgs>(args?: SelectSubset<T, PlatformCampaignEnrollmentFindFirstOrThrowArgs<ExtArgs>>): Prisma__PlatformCampaignEnrollmentClient<$Result.GetResult<Prisma.$PlatformCampaignEnrollmentPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more PlatformCampaignEnrollments that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformCampaignEnrollmentFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PlatformCampaignEnrollments
+     * const platformCampaignEnrollments = await prisma.platformCampaignEnrollment.findMany()
+     * 
+     * // Get first 10 PlatformCampaignEnrollments
+     * const platformCampaignEnrollments = await prisma.platformCampaignEnrollment.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const platformCampaignEnrollmentWithIdOnly = await prisma.platformCampaignEnrollment.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PlatformCampaignEnrollmentFindManyArgs>(args?: SelectSubset<T, PlatformCampaignEnrollmentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlatformCampaignEnrollmentPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a PlatformCampaignEnrollment.
+     * @param {PlatformCampaignEnrollmentCreateArgs} args - Arguments to create a PlatformCampaignEnrollment.
+     * @example
+     * // Create one PlatformCampaignEnrollment
+     * const PlatformCampaignEnrollment = await prisma.platformCampaignEnrollment.create({
+     *   data: {
+     *     // ... data to create a PlatformCampaignEnrollment
+     *   }
+     * })
+     * 
+     */
+    create<T extends PlatformCampaignEnrollmentCreateArgs>(args: SelectSubset<T, PlatformCampaignEnrollmentCreateArgs<ExtArgs>>): Prisma__PlatformCampaignEnrollmentClient<$Result.GetResult<Prisma.$PlatformCampaignEnrollmentPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many PlatformCampaignEnrollments.
+     * @param {PlatformCampaignEnrollmentCreateManyArgs} args - Arguments to create many PlatformCampaignEnrollments.
+     * @example
+     * // Create many PlatformCampaignEnrollments
+     * const platformCampaignEnrollment = await prisma.platformCampaignEnrollment.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PlatformCampaignEnrollmentCreateManyArgs>(args?: SelectSubset<T, PlatformCampaignEnrollmentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PlatformCampaignEnrollments and returns the data saved in the database.
+     * @param {PlatformCampaignEnrollmentCreateManyAndReturnArgs} args - Arguments to create many PlatformCampaignEnrollments.
+     * @example
+     * // Create many PlatformCampaignEnrollments
+     * const platformCampaignEnrollment = await prisma.platformCampaignEnrollment.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PlatformCampaignEnrollments and only return the `id`
+     * const platformCampaignEnrollmentWithIdOnly = await prisma.platformCampaignEnrollment.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PlatformCampaignEnrollmentCreateManyAndReturnArgs>(args?: SelectSubset<T, PlatformCampaignEnrollmentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlatformCampaignEnrollmentPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a PlatformCampaignEnrollment.
+     * @param {PlatformCampaignEnrollmentDeleteArgs} args - Arguments to delete one PlatformCampaignEnrollment.
+     * @example
+     * // Delete one PlatformCampaignEnrollment
+     * const PlatformCampaignEnrollment = await prisma.platformCampaignEnrollment.delete({
+     *   where: {
+     *     // ... filter to delete one PlatformCampaignEnrollment
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PlatformCampaignEnrollmentDeleteArgs>(args: SelectSubset<T, PlatformCampaignEnrollmentDeleteArgs<ExtArgs>>): Prisma__PlatformCampaignEnrollmentClient<$Result.GetResult<Prisma.$PlatformCampaignEnrollmentPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one PlatformCampaignEnrollment.
+     * @param {PlatformCampaignEnrollmentUpdateArgs} args - Arguments to update one PlatformCampaignEnrollment.
+     * @example
+     * // Update one PlatformCampaignEnrollment
+     * const platformCampaignEnrollment = await prisma.platformCampaignEnrollment.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PlatformCampaignEnrollmentUpdateArgs>(args: SelectSubset<T, PlatformCampaignEnrollmentUpdateArgs<ExtArgs>>): Prisma__PlatformCampaignEnrollmentClient<$Result.GetResult<Prisma.$PlatformCampaignEnrollmentPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more PlatformCampaignEnrollments.
+     * @param {PlatformCampaignEnrollmentDeleteManyArgs} args - Arguments to filter PlatformCampaignEnrollments to delete.
+     * @example
+     * // Delete a few PlatformCampaignEnrollments
+     * const { count } = await prisma.platformCampaignEnrollment.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PlatformCampaignEnrollmentDeleteManyArgs>(args?: SelectSubset<T, PlatformCampaignEnrollmentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PlatformCampaignEnrollments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformCampaignEnrollmentUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PlatformCampaignEnrollments
+     * const platformCampaignEnrollment = await prisma.platformCampaignEnrollment.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PlatformCampaignEnrollmentUpdateManyArgs>(args: SelectSubset<T, PlatformCampaignEnrollmentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PlatformCampaignEnrollment.
+     * @param {PlatformCampaignEnrollmentUpsertArgs} args - Arguments to update or create a PlatformCampaignEnrollment.
+     * @example
+     * // Update or create a PlatformCampaignEnrollment
+     * const platformCampaignEnrollment = await prisma.platformCampaignEnrollment.upsert({
+     *   create: {
+     *     // ... data to create a PlatformCampaignEnrollment
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PlatformCampaignEnrollment we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PlatformCampaignEnrollmentUpsertArgs>(args: SelectSubset<T, PlatformCampaignEnrollmentUpsertArgs<ExtArgs>>): Prisma__PlatformCampaignEnrollmentClient<$Result.GetResult<Prisma.$PlatformCampaignEnrollmentPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of PlatformCampaignEnrollments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformCampaignEnrollmentCountArgs} args - Arguments to filter PlatformCampaignEnrollments to count.
+     * @example
+     * // Count the number of PlatformCampaignEnrollments
+     * const count = await prisma.platformCampaignEnrollment.count({
+     *   where: {
+     *     // ... the filter for the PlatformCampaignEnrollments we want to count
+     *   }
+     * })
+    **/
+    count<T extends PlatformCampaignEnrollmentCountArgs>(
+      args?: Subset<T, PlatformCampaignEnrollmentCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PlatformCampaignEnrollmentCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PlatformCampaignEnrollment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformCampaignEnrollmentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PlatformCampaignEnrollmentAggregateArgs>(args: Subset<T, PlatformCampaignEnrollmentAggregateArgs>): Prisma.PrismaPromise<GetPlatformCampaignEnrollmentAggregateType<T>>
+
+    /**
+     * Group by PlatformCampaignEnrollment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlatformCampaignEnrollmentGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PlatformCampaignEnrollmentGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PlatformCampaignEnrollmentGroupByArgs['orderBy'] }
+        : { orderBy?: PlatformCampaignEnrollmentGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PlatformCampaignEnrollmentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPlatformCampaignEnrollmentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PlatformCampaignEnrollment model
+   */
+  readonly fields: PlatformCampaignEnrollmentFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PlatformCampaignEnrollment.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PlatformCampaignEnrollmentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    campaign<T extends PlatformCampaignDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PlatformCampaignDefaultArgs<ExtArgs>>): Prisma__PlatformCampaignClient<$Result.GetResult<Prisma.$PlatformCampaignPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PlatformCampaignEnrollment model
+   */ 
+  interface PlatformCampaignEnrollmentFieldRefs {
+    readonly id: FieldRef<"PlatformCampaignEnrollment", 'String'>
+    readonly campaignId: FieldRef<"PlatformCampaignEnrollment", 'String'>
+    readonly tenantId: FieldRef<"PlatformCampaignEnrollment", 'String'>
+    readonly leadId: FieldRef<"PlatformCampaignEnrollment", 'String'>
+    readonly currentStep: FieldRef<"PlatformCampaignEnrollment", 'Int'>
+    readonly nextStepDueAt: FieldRef<"PlatformCampaignEnrollment", 'DateTime'>
+    readonly status: FieldRef<"PlatformCampaignEnrollment", 'String'>
+    readonly createdAt: FieldRef<"PlatformCampaignEnrollment", 'DateTime'>
+    readonly updatedAt: FieldRef<"PlatformCampaignEnrollment", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PlatformCampaignEnrollment findUnique
+   */
+  export type PlatformCampaignEnrollmentFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignEnrollment
+     */
+    select?: PlatformCampaignEnrollmentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignEnrollmentInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformCampaignEnrollment to fetch.
+     */
+    where: PlatformCampaignEnrollmentWhereUniqueInput
+  }
+
+  /**
+   * PlatformCampaignEnrollment findUniqueOrThrow
+   */
+  export type PlatformCampaignEnrollmentFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignEnrollment
+     */
+    select?: PlatformCampaignEnrollmentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignEnrollmentInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformCampaignEnrollment to fetch.
+     */
+    where: PlatformCampaignEnrollmentWhereUniqueInput
+  }
+
+  /**
+   * PlatformCampaignEnrollment findFirst
+   */
+  export type PlatformCampaignEnrollmentFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignEnrollment
+     */
+    select?: PlatformCampaignEnrollmentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignEnrollmentInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformCampaignEnrollment to fetch.
+     */
+    where?: PlatformCampaignEnrollmentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformCampaignEnrollments to fetch.
+     */
+    orderBy?: PlatformCampaignEnrollmentOrderByWithRelationInput | PlatformCampaignEnrollmentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PlatformCampaignEnrollments.
+     */
+    cursor?: PlatformCampaignEnrollmentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformCampaignEnrollments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformCampaignEnrollments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PlatformCampaignEnrollments.
+     */
+    distinct?: PlatformCampaignEnrollmentScalarFieldEnum | PlatformCampaignEnrollmentScalarFieldEnum[]
+  }
+
+  /**
+   * PlatformCampaignEnrollment findFirstOrThrow
+   */
+  export type PlatformCampaignEnrollmentFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignEnrollment
+     */
+    select?: PlatformCampaignEnrollmentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignEnrollmentInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformCampaignEnrollment to fetch.
+     */
+    where?: PlatformCampaignEnrollmentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformCampaignEnrollments to fetch.
+     */
+    orderBy?: PlatformCampaignEnrollmentOrderByWithRelationInput | PlatformCampaignEnrollmentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PlatformCampaignEnrollments.
+     */
+    cursor?: PlatformCampaignEnrollmentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformCampaignEnrollments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformCampaignEnrollments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PlatformCampaignEnrollments.
+     */
+    distinct?: PlatformCampaignEnrollmentScalarFieldEnum | PlatformCampaignEnrollmentScalarFieldEnum[]
+  }
+
+  /**
+   * PlatformCampaignEnrollment findMany
+   */
+  export type PlatformCampaignEnrollmentFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignEnrollment
+     */
+    select?: PlatformCampaignEnrollmentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignEnrollmentInclude<ExtArgs> | null
+    /**
+     * Filter, which PlatformCampaignEnrollments to fetch.
+     */
+    where?: PlatformCampaignEnrollmentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlatformCampaignEnrollments to fetch.
+     */
+    orderBy?: PlatformCampaignEnrollmentOrderByWithRelationInput | PlatformCampaignEnrollmentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PlatformCampaignEnrollments.
+     */
+    cursor?: PlatformCampaignEnrollmentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlatformCampaignEnrollments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlatformCampaignEnrollments.
+     */
+    skip?: number
+    distinct?: PlatformCampaignEnrollmentScalarFieldEnum | PlatformCampaignEnrollmentScalarFieldEnum[]
+  }
+
+  /**
+   * PlatformCampaignEnrollment create
+   */
+  export type PlatformCampaignEnrollmentCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignEnrollment
+     */
+    select?: PlatformCampaignEnrollmentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignEnrollmentInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PlatformCampaignEnrollment.
+     */
+    data: XOR<PlatformCampaignEnrollmentCreateInput, PlatformCampaignEnrollmentUncheckedCreateInput>
+  }
+
+  /**
+   * PlatformCampaignEnrollment createMany
+   */
+  export type PlatformCampaignEnrollmentCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PlatformCampaignEnrollments.
+     */
+    data: PlatformCampaignEnrollmentCreateManyInput | PlatformCampaignEnrollmentCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PlatformCampaignEnrollment createManyAndReturn
+   */
+  export type PlatformCampaignEnrollmentCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignEnrollment
+     */
+    select?: PlatformCampaignEnrollmentSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many PlatformCampaignEnrollments.
+     */
+    data: PlatformCampaignEnrollmentCreateManyInput | PlatformCampaignEnrollmentCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignEnrollmentIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PlatformCampaignEnrollment update
+   */
+  export type PlatformCampaignEnrollmentUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignEnrollment
+     */
+    select?: PlatformCampaignEnrollmentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignEnrollmentInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PlatformCampaignEnrollment.
+     */
+    data: XOR<PlatformCampaignEnrollmentUpdateInput, PlatformCampaignEnrollmentUncheckedUpdateInput>
+    /**
+     * Choose, which PlatformCampaignEnrollment to update.
+     */
+    where: PlatformCampaignEnrollmentWhereUniqueInput
+  }
+
+  /**
+   * PlatformCampaignEnrollment updateMany
+   */
+  export type PlatformCampaignEnrollmentUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PlatformCampaignEnrollments.
+     */
+    data: XOR<PlatformCampaignEnrollmentUpdateManyMutationInput, PlatformCampaignEnrollmentUncheckedUpdateManyInput>
+    /**
+     * Filter which PlatformCampaignEnrollments to update
+     */
+    where?: PlatformCampaignEnrollmentWhereInput
+  }
+
+  /**
+   * PlatformCampaignEnrollment upsert
+   */
+  export type PlatformCampaignEnrollmentUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignEnrollment
+     */
+    select?: PlatformCampaignEnrollmentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignEnrollmentInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PlatformCampaignEnrollment to update in case it exists.
+     */
+    where: PlatformCampaignEnrollmentWhereUniqueInput
+    /**
+     * In case the PlatformCampaignEnrollment found by the `where` argument doesn't exist, create a new PlatformCampaignEnrollment with this data.
+     */
+    create: XOR<PlatformCampaignEnrollmentCreateInput, PlatformCampaignEnrollmentUncheckedCreateInput>
+    /**
+     * In case the PlatformCampaignEnrollment was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PlatformCampaignEnrollmentUpdateInput, PlatformCampaignEnrollmentUncheckedUpdateInput>
+  }
+
+  /**
+   * PlatformCampaignEnrollment delete
+   */
+  export type PlatformCampaignEnrollmentDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignEnrollment
+     */
+    select?: PlatformCampaignEnrollmentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignEnrollmentInclude<ExtArgs> | null
+    /**
+     * Filter which PlatformCampaignEnrollment to delete.
+     */
+    where: PlatformCampaignEnrollmentWhereUniqueInput
+  }
+
+  /**
+   * PlatformCampaignEnrollment deleteMany
+   */
+  export type PlatformCampaignEnrollmentDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PlatformCampaignEnrollments to delete
+     */
+    where?: PlatformCampaignEnrollmentWhereInput
+  }
+
+  /**
+   * PlatformCampaignEnrollment without action
+   */
+  export type PlatformCampaignEnrollmentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlatformCampaignEnrollment
+     */
+    select?: PlatformCampaignEnrollmentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignEnrollmentInclude<ExtArgs> | null
   }
 
 
@@ -50440,6 +55042,56 @@ export namespace Prisma {
   export type SecurityEventScalarFieldEnum = (typeof SecurityEventScalarFieldEnum)[keyof typeof SecurityEventScalarFieldEnum]
 
 
+  export const AuthIdentityScalarFieldEnum: {
+    id: 'id',
+    email: 'email',
+    passwordHash: 'passwordHash',
+    isEmailVerified: 'isEmailVerified',
+    isPhoneVerified: 'isPhoneVerified',
+    phone: 'phone',
+    mfaEnabled: 'mfaEnabled',
+    mfaSecret: 'mfaSecret',
+    mfaMethod: 'mfaMethod',
+    backupCodes: 'backupCodes',
+    ssoProvider: 'ssoProvider',
+    ssoSubject: 'ssoSubject',
+    userId: 'userId',
+    tenantId: 'tenantId',
+    portal: 'portal',
+    role: 'role',
+    isActive: 'isActive',
+    lastLoginAt: 'lastLoginAt',
+    failedLoginAttempts: 'failedLoginAttempts',
+    lockedUntil: 'lockedUntil',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type AuthIdentityScalarFieldEnum = (typeof AuthIdentityScalarFieldEnum)[keyof typeof AuthIdentityScalarFieldEnum]
+
+
+  export const CrossPortalSessionScalarFieldEnum: {
+    id: 'id',
+    sessionToken: 'sessionToken',
+    userId: 'userId',
+    email: 'email',
+    role: 'role',
+    tenantId: 'tenantId',
+    tenantType: 'tenantType',
+    deploymentModel: 'deploymentModel',
+    databaseUrl: 'databaseUrl',
+    targetPortal: 'targetPortal',
+    ipAddress: 'ipAddress',
+    userAgent: 'userAgent',
+    deviceFingerprint: 'deviceFingerprint',
+    expiresAt: 'expiresAt',
+    lastActivityAt: 'lastActivityAt',
+    createdAt: 'createdAt'
+  };
+
+  export type CrossPortalSessionScalarFieldEnum = (typeof CrossPortalSessionScalarFieldEnum)[keyof typeof CrossPortalSessionScalarFieldEnum]
+
+
   export const TenantScalarFieldEnum: {
     id: 'id',
     name: 'name',
@@ -50960,10 +55612,43 @@ export namespace Prisma {
     convertedCount: 'convertedCount',
     createdBy: 'createdBy',
     createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    updatedAt: 'updatedAt',
+    triggerType: 'triggerType',
+    triggerEvent: 'triggerEvent',
+    isActive: 'isActive'
   };
 
   export type PlatformCampaignScalarFieldEnum = (typeof PlatformCampaignScalarFieldEnum)[keyof typeof PlatformCampaignScalarFieldEnum]
+
+
+  export const PlatformCampaignStepScalarFieldEnum: {
+    id: 'id',
+    campaignId: 'campaignId',
+    stepOrder: 'stepOrder',
+    delayMinutes: 'delayMinutes',
+    type: 'type',
+    subject: 'subject',
+    content: 'content',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type PlatformCampaignStepScalarFieldEnum = (typeof PlatformCampaignStepScalarFieldEnum)[keyof typeof PlatformCampaignStepScalarFieldEnum]
+
+
+  export const PlatformCampaignEnrollmentScalarFieldEnum: {
+    id: 'id',
+    campaignId: 'campaignId',
+    tenantId: 'tenantId',
+    leadId: 'leadId',
+    currentStep: 'currentStep',
+    nextStepDueAt: 'nextStepDueAt',
+    status: 'status',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type PlatformCampaignEnrollmentScalarFieldEnum = (typeof PlatformCampaignEnrollmentScalarFieldEnum)[keyof typeof PlatformCampaignEnrollmentScalarFieldEnum]
 
 
   export const PlatformCampaignMessageScalarFieldEnum: {
@@ -51982,6 +56667,252 @@ export namespace Prisma {
     resolvedAt?: DateTimeNullableWithAggregatesFilter<"SecurityEvent"> | Date | string | null
     resolvedBy?: StringNullableWithAggregatesFilter<"SecurityEvent"> | string | null
     timestamp?: DateTimeWithAggregatesFilter<"SecurityEvent"> | Date | string
+  }
+
+  export type AuthIdentityWhereInput = {
+    AND?: AuthIdentityWhereInput | AuthIdentityWhereInput[]
+    OR?: AuthIdentityWhereInput[]
+    NOT?: AuthIdentityWhereInput | AuthIdentityWhereInput[]
+    id?: StringFilter<"AuthIdentity"> | string
+    email?: StringFilter<"AuthIdentity"> | string
+    passwordHash?: StringNullableFilter<"AuthIdentity"> | string | null
+    isEmailVerified?: BoolFilter<"AuthIdentity"> | boolean
+    isPhoneVerified?: BoolFilter<"AuthIdentity"> | boolean
+    phone?: StringNullableFilter<"AuthIdentity"> | string | null
+    mfaEnabled?: BoolFilter<"AuthIdentity"> | boolean
+    mfaSecret?: StringNullableFilter<"AuthIdentity"> | string | null
+    mfaMethod?: StringNullableFilter<"AuthIdentity"> | string | null
+    backupCodes?: StringNullableListFilter<"AuthIdentity">
+    ssoProvider?: StringNullableFilter<"AuthIdentity"> | string | null
+    ssoSubject?: StringNullableFilter<"AuthIdentity"> | string | null
+    userId?: StringFilter<"AuthIdentity"> | string
+    tenantId?: StringNullableFilter<"AuthIdentity"> | string | null
+    portal?: StringFilter<"AuthIdentity"> | string
+    role?: StringFilter<"AuthIdentity"> | string
+    isActive?: BoolFilter<"AuthIdentity"> | boolean
+    lastLoginAt?: DateTimeNullableFilter<"AuthIdentity"> | Date | string | null
+    failedLoginAttempts?: IntFilter<"AuthIdentity"> | number
+    lockedUntil?: DateTimeNullableFilter<"AuthIdentity"> | Date | string | null
+    createdAt?: DateTimeFilter<"AuthIdentity"> | Date | string
+    updatedAt?: DateTimeFilter<"AuthIdentity"> | Date | string
+  }
+
+  export type AuthIdentityOrderByWithRelationInput = {
+    id?: SortOrder
+    email?: SortOrder
+    passwordHash?: SortOrderInput | SortOrder
+    isEmailVerified?: SortOrder
+    isPhoneVerified?: SortOrder
+    phone?: SortOrderInput | SortOrder
+    mfaEnabled?: SortOrder
+    mfaSecret?: SortOrderInput | SortOrder
+    mfaMethod?: SortOrderInput | SortOrder
+    backupCodes?: SortOrder
+    ssoProvider?: SortOrderInput | SortOrder
+    ssoSubject?: SortOrderInput | SortOrder
+    userId?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
+    portal?: SortOrder
+    role?: SortOrder
+    isActive?: SortOrder
+    lastLoginAt?: SortOrderInput | SortOrder
+    failedLoginAttempts?: SortOrder
+    lockedUntil?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AuthIdentityWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    email?: string
+    AND?: AuthIdentityWhereInput | AuthIdentityWhereInput[]
+    OR?: AuthIdentityWhereInput[]
+    NOT?: AuthIdentityWhereInput | AuthIdentityWhereInput[]
+    passwordHash?: StringNullableFilter<"AuthIdentity"> | string | null
+    isEmailVerified?: BoolFilter<"AuthIdentity"> | boolean
+    isPhoneVerified?: BoolFilter<"AuthIdentity"> | boolean
+    phone?: StringNullableFilter<"AuthIdentity"> | string | null
+    mfaEnabled?: BoolFilter<"AuthIdentity"> | boolean
+    mfaSecret?: StringNullableFilter<"AuthIdentity"> | string | null
+    mfaMethod?: StringNullableFilter<"AuthIdentity"> | string | null
+    backupCodes?: StringNullableListFilter<"AuthIdentity">
+    ssoProvider?: StringNullableFilter<"AuthIdentity"> | string | null
+    ssoSubject?: StringNullableFilter<"AuthIdentity"> | string | null
+    userId?: StringFilter<"AuthIdentity"> | string
+    tenantId?: StringNullableFilter<"AuthIdentity"> | string | null
+    portal?: StringFilter<"AuthIdentity"> | string
+    role?: StringFilter<"AuthIdentity"> | string
+    isActive?: BoolFilter<"AuthIdentity"> | boolean
+    lastLoginAt?: DateTimeNullableFilter<"AuthIdentity"> | Date | string | null
+    failedLoginAttempts?: IntFilter<"AuthIdentity"> | number
+    lockedUntil?: DateTimeNullableFilter<"AuthIdentity"> | Date | string | null
+    createdAt?: DateTimeFilter<"AuthIdentity"> | Date | string
+    updatedAt?: DateTimeFilter<"AuthIdentity"> | Date | string
+  }, "id" | "email">
+
+  export type AuthIdentityOrderByWithAggregationInput = {
+    id?: SortOrder
+    email?: SortOrder
+    passwordHash?: SortOrderInput | SortOrder
+    isEmailVerified?: SortOrder
+    isPhoneVerified?: SortOrder
+    phone?: SortOrderInput | SortOrder
+    mfaEnabled?: SortOrder
+    mfaSecret?: SortOrderInput | SortOrder
+    mfaMethod?: SortOrderInput | SortOrder
+    backupCodes?: SortOrder
+    ssoProvider?: SortOrderInput | SortOrder
+    ssoSubject?: SortOrderInput | SortOrder
+    userId?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
+    portal?: SortOrder
+    role?: SortOrder
+    isActive?: SortOrder
+    lastLoginAt?: SortOrderInput | SortOrder
+    failedLoginAttempts?: SortOrder
+    lockedUntil?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: AuthIdentityCountOrderByAggregateInput
+    _avg?: AuthIdentityAvgOrderByAggregateInput
+    _max?: AuthIdentityMaxOrderByAggregateInput
+    _min?: AuthIdentityMinOrderByAggregateInput
+    _sum?: AuthIdentitySumOrderByAggregateInput
+  }
+
+  export type AuthIdentityScalarWhereWithAggregatesInput = {
+    AND?: AuthIdentityScalarWhereWithAggregatesInput | AuthIdentityScalarWhereWithAggregatesInput[]
+    OR?: AuthIdentityScalarWhereWithAggregatesInput[]
+    NOT?: AuthIdentityScalarWhereWithAggregatesInput | AuthIdentityScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AuthIdentity"> | string
+    email?: StringWithAggregatesFilter<"AuthIdentity"> | string
+    passwordHash?: StringNullableWithAggregatesFilter<"AuthIdentity"> | string | null
+    isEmailVerified?: BoolWithAggregatesFilter<"AuthIdentity"> | boolean
+    isPhoneVerified?: BoolWithAggregatesFilter<"AuthIdentity"> | boolean
+    phone?: StringNullableWithAggregatesFilter<"AuthIdentity"> | string | null
+    mfaEnabled?: BoolWithAggregatesFilter<"AuthIdentity"> | boolean
+    mfaSecret?: StringNullableWithAggregatesFilter<"AuthIdentity"> | string | null
+    mfaMethod?: StringNullableWithAggregatesFilter<"AuthIdentity"> | string | null
+    backupCodes?: StringNullableListFilter<"AuthIdentity">
+    ssoProvider?: StringNullableWithAggregatesFilter<"AuthIdentity"> | string | null
+    ssoSubject?: StringNullableWithAggregatesFilter<"AuthIdentity"> | string | null
+    userId?: StringWithAggregatesFilter<"AuthIdentity"> | string
+    tenantId?: StringNullableWithAggregatesFilter<"AuthIdentity"> | string | null
+    portal?: StringWithAggregatesFilter<"AuthIdentity"> | string
+    role?: StringWithAggregatesFilter<"AuthIdentity"> | string
+    isActive?: BoolWithAggregatesFilter<"AuthIdentity"> | boolean
+    lastLoginAt?: DateTimeNullableWithAggregatesFilter<"AuthIdentity"> | Date | string | null
+    failedLoginAttempts?: IntWithAggregatesFilter<"AuthIdentity"> | number
+    lockedUntil?: DateTimeNullableWithAggregatesFilter<"AuthIdentity"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"AuthIdentity"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"AuthIdentity"> | Date | string
+  }
+
+  export type CrossPortalSessionWhereInput = {
+    AND?: CrossPortalSessionWhereInput | CrossPortalSessionWhereInput[]
+    OR?: CrossPortalSessionWhereInput[]
+    NOT?: CrossPortalSessionWhereInput | CrossPortalSessionWhereInput[]
+    id?: StringFilter<"CrossPortalSession"> | string
+    sessionToken?: StringFilter<"CrossPortalSession"> | string
+    userId?: StringFilter<"CrossPortalSession"> | string
+    email?: StringFilter<"CrossPortalSession"> | string
+    role?: StringFilter<"CrossPortalSession"> | string
+    tenantId?: StringNullableFilter<"CrossPortalSession"> | string | null
+    tenantType?: StringNullableFilter<"CrossPortalSession"> | string | null
+    deploymentModel?: StringNullableFilter<"CrossPortalSession"> | string | null
+    databaseUrl?: StringNullableFilter<"CrossPortalSession"> | string | null
+    targetPortal?: StringFilter<"CrossPortalSession"> | string
+    ipAddress?: StringNullableFilter<"CrossPortalSession"> | string | null
+    userAgent?: StringNullableFilter<"CrossPortalSession"> | string | null
+    deviceFingerprint?: StringNullableFilter<"CrossPortalSession"> | string | null
+    expiresAt?: DateTimeFilter<"CrossPortalSession"> | Date | string
+    lastActivityAt?: DateTimeFilter<"CrossPortalSession"> | Date | string
+    createdAt?: DateTimeFilter<"CrossPortalSession"> | Date | string
+  }
+
+  export type CrossPortalSessionOrderByWithRelationInput = {
+    id?: SortOrder
+    sessionToken?: SortOrder
+    userId?: SortOrder
+    email?: SortOrder
+    role?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
+    tenantType?: SortOrderInput | SortOrder
+    deploymentModel?: SortOrderInput | SortOrder
+    databaseUrl?: SortOrderInput | SortOrder
+    targetPortal?: SortOrder
+    ipAddress?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    deviceFingerprint?: SortOrderInput | SortOrder
+    expiresAt?: SortOrder
+    lastActivityAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CrossPortalSessionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    sessionToken?: string
+    AND?: CrossPortalSessionWhereInput | CrossPortalSessionWhereInput[]
+    OR?: CrossPortalSessionWhereInput[]
+    NOT?: CrossPortalSessionWhereInput | CrossPortalSessionWhereInput[]
+    userId?: StringFilter<"CrossPortalSession"> | string
+    email?: StringFilter<"CrossPortalSession"> | string
+    role?: StringFilter<"CrossPortalSession"> | string
+    tenantId?: StringNullableFilter<"CrossPortalSession"> | string | null
+    tenantType?: StringNullableFilter<"CrossPortalSession"> | string | null
+    deploymentModel?: StringNullableFilter<"CrossPortalSession"> | string | null
+    databaseUrl?: StringNullableFilter<"CrossPortalSession"> | string | null
+    targetPortal?: StringFilter<"CrossPortalSession"> | string
+    ipAddress?: StringNullableFilter<"CrossPortalSession"> | string | null
+    userAgent?: StringNullableFilter<"CrossPortalSession"> | string | null
+    deviceFingerprint?: StringNullableFilter<"CrossPortalSession"> | string | null
+    expiresAt?: DateTimeFilter<"CrossPortalSession"> | Date | string
+    lastActivityAt?: DateTimeFilter<"CrossPortalSession"> | Date | string
+    createdAt?: DateTimeFilter<"CrossPortalSession"> | Date | string
+  }, "id" | "sessionToken">
+
+  export type CrossPortalSessionOrderByWithAggregationInput = {
+    id?: SortOrder
+    sessionToken?: SortOrder
+    userId?: SortOrder
+    email?: SortOrder
+    role?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
+    tenantType?: SortOrderInput | SortOrder
+    deploymentModel?: SortOrderInput | SortOrder
+    databaseUrl?: SortOrderInput | SortOrder
+    targetPortal?: SortOrder
+    ipAddress?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    deviceFingerprint?: SortOrderInput | SortOrder
+    expiresAt?: SortOrder
+    lastActivityAt?: SortOrder
+    createdAt?: SortOrder
+    _count?: CrossPortalSessionCountOrderByAggregateInput
+    _max?: CrossPortalSessionMaxOrderByAggregateInput
+    _min?: CrossPortalSessionMinOrderByAggregateInput
+  }
+
+  export type CrossPortalSessionScalarWhereWithAggregatesInput = {
+    AND?: CrossPortalSessionScalarWhereWithAggregatesInput | CrossPortalSessionScalarWhereWithAggregatesInput[]
+    OR?: CrossPortalSessionScalarWhereWithAggregatesInput[]
+    NOT?: CrossPortalSessionScalarWhereWithAggregatesInput | CrossPortalSessionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CrossPortalSession"> | string
+    sessionToken?: StringWithAggregatesFilter<"CrossPortalSession"> | string
+    userId?: StringWithAggregatesFilter<"CrossPortalSession"> | string
+    email?: StringWithAggregatesFilter<"CrossPortalSession"> | string
+    role?: StringWithAggregatesFilter<"CrossPortalSession"> | string
+    tenantId?: StringNullableWithAggregatesFilter<"CrossPortalSession"> | string | null
+    tenantType?: StringNullableWithAggregatesFilter<"CrossPortalSession"> | string | null
+    deploymentModel?: StringNullableWithAggregatesFilter<"CrossPortalSession"> | string | null
+    databaseUrl?: StringNullableWithAggregatesFilter<"CrossPortalSession"> | string | null
+    targetPortal?: StringWithAggregatesFilter<"CrossPortalSession"> | string
+    ipAddress?: StringNullableWithAggregatesFilter<"CrossPortalSession"> | string | null
+    userAgent?: StringNullableWithAggregatesFilter<"CrossPortalSession"> | string | null
+    deviceFingerprint?: StringNullableWithAggregatesFilter<"CrossPortalSession"> | string | null
+    expiresAt?: DateTimeWithAggregatesFilter<"CrossPortalSession"> | Date | string
+    lastActivityAt?: DateTimeWithAggregatesFilter<"CrossPortalSession"> | Date | string
+    createdAt?: DateTimeWithAggregatesFilter<"CrossPortalSession"> | Date | string
   }
 
   export type TenantWhereInput = {
@@ -54629,7 +59560,12 @@ export namespace Prisma {
     createdBy?: StringFilter<"PlatformCampaign"> | string
     createdAt?: DateTimeFilter<"PlatformCampaign"> | Date | string
     updatedAt?: DateTimeFilter<"PlatformCampaign"> | Date | string
+    triggerType?: StringFilter<"PlatformCampaign"> | string
+    triggerEvent?: StringNullableFilter<"PlatformCampaign"> | string | null
+    isActive?: BoolFilter<"PlatformCampaign"> | boolean
     messages?: PlatformCampaignMessageListRelationFilter
+    steps?: PlatformCampaignStepListRelationFilter
+    enrollments?: PlatformCampaignEnrollmentListRelationFilter
   }
 
   export type PlatformCampaignOrderByWithRelationInput = {
@@ -54654,7 +59590,12 @@ export namespace Prisma {
     createdBy?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    triggerType?: SortOrder
+    triggerEvent?: SortOrderInput | SortOrder
+    isActive?: SortOrder
     messages?: PlatformCampaignMessageOrderByRelationAggregateInput
+    steps?: PlatformCampaignStepOrderByRelationAggregateInput
+    enrollments?: PlatformCampaignEnrollmentOrderByRelationAggregateInput
   }
 
   export type PlatformCampaignWhereUniqueInput = Prisma.AtLeast<{
@@ -54682,7 +59623,12 @@ export namespace Prisma {
     createdBy?: StringFilter<"PlatformCampaign"> | string
     createdAt?: DateTimeFilter<"PlatformCampaign"> | Date | string
     updatedAt?: DateTimeFilter<"PlatformCampaign"> | Date | string
+    triggerType?: StringFilter<"PlatformCampaign"> | string
+    triggerEvent?: StringNullableFilter<"PlatformCampaign"> | string | null
+    isActive?: BoolFilter<"PlatformCampaign"> | boolean
     messages?: PlatformCampaignMessageListRelationFilter
+    steps?: PlatformCampaignStepListRelationFilter
+    enrollments?: PlatformCampaignEnrollmentListRelationFilter
   }, "id">
 
   export type PlatformCampaignOrderByWithAggregationInput = {
@@ -54707,6 +59653,9 @@ export namespace Prisma {
     createdBy?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    triggerType?: SortOrder
+    triggerEvent?: SortOrderInput | SortOrder
+    isActive?: SortOrder
     _count?: PlatformCampaignCountOrderByAggregateInput
     _avg?: PlatformCampaignAvgOrderByAggregateInput
     _max?: PlatformCampaignMaxOrderByAggregateInput
@@ -54739,6 +59688,164 @@ export namespace Prisma {
     createdBy?: StringWithAggregatesFilter<"PlatformCampaign"> | string
     createdAt?: DateTimeWithAggregatesFilter<"PlatformCampaign"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"PlatformCampaign"> | Date | string
+    triggerType?: StringWithAggregatesFilter<"PlatformCampaign"> | string
+    triggerEvent?: StringNullableWithAggregatesFilter<"PlatformCampaign"> | string | null
+    isActive?: BoolWithAggregatesFilter<"PlatformCampaign"> | boolean
+  }
+
+  export type PlatformCampaignStepWhereInput = {
+    AND?: PlatformCampaignStepWhereInput | PlatformCampaignStepWhereInput[]
+    OR?: PlatformCampaignStepWhereInput[]
+    NOT?: PlatformCampaignStepWhereInput | PlatformCampaignStepWhereInput[]
+    id?: StringFilter<"PlatformCampaignStep"> | string
+    campaignId?: StringFilter<"PlatformCampaignStep"> | string
+    stepOrder?: IntFilter<"PlatformCampaignStep"> | number
+    delayMinutes?: IntFilter<"PlatformCampaignStep"> | number
+    type?: StringFilter<"PlatformCampaignStep"> | string
+    subject?: StringNullableFilter<"PlatformCampaignStep"> | string | null
+    content?: StringFilter<"PlatformCampaignStep"> | string
+    createdAt?: DateTimeFilter<"PlatformCampaignStep"> | Date | string
+    updatedAt?: DateTimeFilter<"PlatformCampaignStep"> | Date | string
+    campaign?: XOR<PlatformCampaignRelationFilter, PlatformCampaignWhereInput>
+  }
+
+  export type PlatformCampaignStepOrderByWithRelationInput = {
+    id?: SortOrder
+    campaignId?: SortOrder
+    stepOrder?: SortOrder
+    delayMinutes?: SortOrder
+    type?: SortOrder
+    subject?: SortOrderInput | SortOrder
+    content?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    campaign?: PlatformCampaignOrderByWithRelationInput
+  }
+
+  export type PlatformCampaignStepWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    campaignId_stepOrder?: PlatformCampaignStepCampaignIdStepOrderCompoundUniqueInput
+    AND?: PlatformCampaignStepWhereInput | PlatformCampaignStepWhereInput[]
+    OR?: PlatformCampaignStepWhereInput[]
+    NOT?: PlatformCampaignStepWhereInput | PlatformCampaignStepWhereInput[]
+    campaignId?: StringFilter<"PlatformCampaignStep"> | string
+    stepOrder?: IntFilter<"PlatformCampaignStep"> | number
+    delayMinutes?: IntFilter<"PlatformCampaignStep"> | number
+    type?: StringFilter<"PlatformCampaignStep"> | string
+    subject?: StringNullableFilter<"PlatformCampaignStep"> | string | null
+    content?: StringFilter<"PlatformCampaignStep"> | string
+    createdAt?: DateTimeFilter<"PlatformCampaignStep"> | Date | string
+    updatedAt?: DateTimeFilter<"PlatformCampaignStep"> | Date | string
+    campaign?: XOR<PlatformCampaignRelationFilter, PlatformCampaignWhereInput>
+  }, "id" | "campaignId_stepOrder">
+
+  export type PlatformCampaignStepOrderByWithAggregationInput = {
+    id?: SortOrder
+    campaignId?: SortOrder
+    stepOrder?: SortOrder
+    delayMinutes?: SortOrder
+    type?: SortOrder
+    subject?: SortOrderInput | SortOrder
+    content?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: PlatformCampaignStepCountOrderByAggregateInput
+    _avg?: PlatformCampaignStepAvgOrderByAggregateInput
+    _max?: PlatformCampaignStepMaxOrderByAggregateInput
+    _min?: PlatformCampaignStepMinOrderByAggregateInput
+    _sum?: PlatformCampaignStepSumOrderByAggregateInput
+  }
+
+  export type PlatformCampaignStepScalarWhereWithAggregatesInput = {
+    AND?: PlatformCampaignStepScalarWhereWithAggregatesInput | PlatformCampaignStepScalarWhereWithAggregatesInput[]
+    OR?: PlatformCampaignStepScalarWhereWithAggregatesInput[]
+    NOT?: PlatformCampaignStepScalarWhereWithAggregatesInput | PlatformCampaignStepScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PlatformCampaignStep"> | string
+    campaignId?: StringWithAggregatesFilter<"PlatformCampaignStep"> | string
+    stepOrder?: IntWithAggregatesFilter<"PlatformCampaignStep"> | number
+    delayMinutes?: IntWithAggregatesFilter<"PlatformCampaignStep"> | number
+    type?: StringWithAggregatesFilter<"PlatformCampaignStep"> | string
+    subject?: StringNullableWithAggregatesFilter<"PlatformCampaignStep"> | string | null
+    content?: StringWithAggregatesFilter<"PlatformCampaignStep"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"PlatformCampaignStep"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"PlatformCampaignStep"> | Date | string
+  }
+
+  export type PlatformCampaignEnrollmentWhereInput = {
+    AND?: PlatformCampaignEnrollmentWhereInput | PlatformCampaignEnrollmentWhereInput[]
+    OR?: PlatformCampaignEnrollmentWhereInput[]
+    NOT?: PlatformCampaignEnrollmentWhereInput | PlatformCampaignEnrollmentWhereInput[]
+    id?: StringFilter<"PlatformCampaignEnrollment"> | string
+    campaignId?: StringFilter<"PlatformCampaignEnrollment"> | string
+    tenantId?: StringNullableFilter<"PlatformCampaignEnrollment"> | string | null
+    leadId?: StringNullableFilter<"PlatformCampaignEnrollment"> | string | null
+    currentStep?: IntFilter<"PlatformCampaignEnrollment"> | number
+    nextStepDueAt?: DateTimeFilter<"PlatformCampaignEnrollment"> | Date | string
+    status?: StringFilter<"PlatformCampaignEnrollment"> | string
+    createdAt?: DateTimeFilter<"PlatformCampaignEnrollment"> | Date | string
+    updatedAt?: DateTimeFilter<"PlatformCampaignEnrollment"> | Date | string
+    campaign?: XOR<PlatformCampaignRelationFilter, PlatformCampaignWhereInput>
+  }
+
+  export type PlatformCampaignEnrollmentOrderByWithRelationInput = {
+    id?: SortOrder
+    campaignId?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
+    leadId?: SortOrderInput | SortOrder
+    currentStep?: SortOrder
+    nextStepDueAt?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    campaign?: PlatformCampaignOrderByWithRelationInput
+  }
+
+  export type PlatformCampaignEnrollmentWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PlatformCampaignEnrollmentWhereInput | PlatformCampaignEnrollmentWhereInput[]
+    OR?: PlatformCampaignEnrollmentWhereInput[]
+    NOT?: PlatformCampaignEnrollmentWhereInput | PlatformCampaignEnrollmentWhereInput[]
+    campaignId?: StringFilter<"PlatformCampaignEnrollment"> | string
+    tenantId?: StringNullableFilter<"PlatformCampaignEnrollment"> | string | null
+    leadId?: StringNullableFilter<"PlatformCampaignEnrollment"> | string | null
+    currentStep?: IntFilter<"PlatformCampaignEnrollment"> | number
+    nextStepDueAt?: DateTimeFilter<"PlatformCampaignEnrollment"> | Date | string
+    status?: StringFilter<"PlatformCampaignEnrollment"> | string
+    createdAt?: DateTimeFilter<"PlatformCampaignEnrollment"> | Date | string
+    updatedAt?: DateTimeFilter<"PlatformCampaignEnrollment"> | Date | string
+    campaign?: XOR<PlatformCampaignRelationFilter, PlatformCampaignWhereInput>
+  }, "id">
+
+  export type PlatformCampaignEnrollmentOrderByWithAggregationInput = {
+    id?: SortOrder
+    campaignId?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
+    leadId?: SortOrderInput | SortOrder
+    currentStep?: SortOrder
+    nextStepDueAt?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: PlatformCampaignEnrollmentCountOrderByAggregateInput
+    _avg?: PlatformCampaignEnrollmentAvgOrderByAggregateInput
+    _max?: PlatformCampaignEnrollmentMaxOrderByAggregateInput
+    _min?: PlatformCampaignEnrollmentMinOrderByAggregateInput
+    _sum?: PlatformCampaignEnrollmentSumOrderByAggregateInput
+  }
+
+  export type PlatformCampaignEnrollmentScalarWhereWithAggregatesInput = {
+    AND?: PlatformCampaignEnrollmentScalarWhereWithAggregatesInput | PlatformCampaignEnrollmentScalarWhereWithAggregatesInput[]
+    OR?: PlatformCampaignEnrollmentScalarWhereWithAggregatesInput[]
+    NOT?: PlatformCampaignEnrollmentScalarWhereWithAggregatesInput | PlatformCampaignEnrollmentScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PlatformCampaignEnrollment"> | string
+    campaignId?: StringWithAggregatesFilter<"PlatformCampaignEnrollment"> | string
+    tenantId?: StringNullableWithAggregatesFilter<"PlatformCampaignEnrollment"> | string | null
+    leadId?: StringNullableWithAggregatesFilter<"PlatformCampaignEnrollment"> | string | null
+    currentStep?: IntWithAggregatesFilter<"PlatformCampaignEnrollment"> | number
+    nextStepDueAt?: DateTimeWithAggregatesFilter<"PlatformCampaignEnrollment"> | Date | string
+    status?: StringWithAggregatesFilter<"PlatformCampaignEnrollment"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"PlatformCampaignEnrollment"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"PlatformCampaignEnrollment"> | Date | string
   }
 
   export type PlatformCampaignMessageWhereInput = {
@@ -56190,6 +61297,314 @@ export namespace Prisma {
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     resolvedBy?: NullableStringFieldUpdateOperationsInput | string | null
     timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AuthIdentityCreateInput = {
+    id?: string
+    email: string
+    passwordHash?: string | null
+    isEmailVerified?: boolean
+    isPhoneVerified?: boolean
+    phone?: string | null
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaMethod?: string | null
+    backupCodes?: AuthIdentityCreatebackupCodesInput | string[]
+    ssoProvider?: string | null
+    ssoSubject?: string | null
+    userId: string
+    tenantId?: string | null
+    portal: string
+    role: string
+    isActive?: boolean
+    lastLoginAt?: Date | string | null
+    failedLoginAttempts?: number
+    lockedUntil?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AuthIdentityUncheckedCreateInput = {
+    id?: string
+    email: string
+    passwordHash?: string | null
+    isEmailVerified?: boolean
+    isPhoneVerified?: boolean
+    phone?: string | null
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaMethod?: string | null
+    backupCodes?: AuthIdentityCreatebackupCodesInput | string[]
+    ssoProvider?: string | null
+    ssoSubject?: string | null
+    userId: string
+    tenantId?: string | null
+    portal: string
+    role: string
+    isActive?: boolean
+    lastLoginAt?: Date | string | null
+    failedLoginAttempts?: number
+    lockedUntil?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AuthIdentityUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    isEmailVerified?: BoolFieldUpdateOperationsInput | boolean
+    isPhoneVerified?: BoolFieldUpdateOperationsInput | boolean
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    backupCodes?: AuthIdentityUpdatebackupCodesInput | string[]
+    ssoProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    ssoSubject?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    portal?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    failedLoginAttempts?: IntFieldUpdateOperationsInput | number
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AuthIdentityUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    isEmailVerified?: BoolFieldUpdateOperationsInput | boolean
+    isPhoneVerified?: BoolFieldUpdateOperationsInput | boolean
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    backupCodes?: AuthIdentityUpdatebackupCodesInput | string[]
+    ssoProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    ssoSubject?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    portal?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    failedLoginAttempts?: IntFieldUpdateOperationsInput | number
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AuthIdentityCreateManyInput = {
+    id?: string
+    email: string
+    passwordHash?: string | null
+    isEmailVerified?: boolean
+    isPhoneVerified?: boolean
+    phone?: string | null
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaMethod?: string | null
+    backupCodes?: AuthIdentityCreatebackupCodesInput | string[]
+    ssoProvider?: string | null
+    ssoSubject?: string | null
+    userId: string
+    tenantId?: string | null
+    portal: string
+    role: string
+    isActive?: boolean
+    lastLoginAt?: Date | string | null
+    failedLoginAttempts?: number
+    lockedUntil?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AuthIdentityUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    isEmailVerified?: BoolFieldUpdateOperationsInput | boolean
+    isPhoneVerified?: BoolFieldUpdateOperationsInput | boolean
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    backupCodes?: AuthIdentityUpdatebackupCodesInput | string[]
+    ssoProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    ssoSubject?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    portal?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    failedLoginAttempts?: IntFieldUpdateOperationsInput | number
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AuthIdentityUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: NullableStringFieldUpdateOperationsInput | string | null
+    isEmailVerified?: BoolFieldUpdateOperationsInput | boolean
+    isPhoneVerified?: BoolFieldUpdateOperationsInput | boolean
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    backupCodes?: AuthIdentityUpdatebackupCodesInput | string[]
+    ssoProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    ssoSubject?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    portal?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    failedLoginAttempts?: IntFieldUpdateOperationsInput | number
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CrossPortalSessionCreateInput = {
+    id?: string
+    sessionToken: string
+    userId: string
+    email: string
+    role: string
+    tenantId?: string | null
+    tenantType?: string | null
+    deploymentModel?: string | null
+    databaseUrl?: string | null
+    targetPortal: string
+    ipAddress?: string | null
+    userAgent?: string | null
+    deviceFingerprint?: string | null
+    expiresAt: Date | string
+    lastActivityAt?: Date | string
+    createdAt?: Date | string
+  }
+
+  export type CrossPortalSessionUncheckedCreateInput = {
+    id?: string
+    sessionToken: string
+    userId: string
+    email: string
+    role: string
+    tenantId?: string | null
+    tenantType?: string | null
+    deploymentModel?: string | null
+    databaseUrl?: string | null
+    targetPortal: string
+    ipAddress?: string | null
+    userAgent?: string | null
+    deviceFingerprint?: string | null
+    expiresAt: Date | string
+    lastActivityAt?: Date | string
+    createdAt?: Date | string
+  }
+
+  export type CrossPortalSessionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sessionToken?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantType?: NullableStringFieldUpdateOperationsInput | string | null
+    deploymentModel?: NullableStringFieldUpdateOperationsInput | string | null
+    databaseUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    targetPortal?: StringFieldUpdateOperationsInput | string
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CrossPortalSessionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sessionToken?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantType?: NullableStringFieldUpdateOperationsInput | string | null
+    deploymentModel?: NullableStringFieldUpdateOperationsInput | string | null
+    databaseUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    targetPortal?: StringFieldUpdateOperationsInput | string
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CrossPortalSessionCreateManyInput = {
+    id?: string
+    sessionToken: string
+    userId: string
+    email: string
+    role: string
+    tenantId?: string | null
+    tenantType?: string | null
+    deploymentModel?: string | null
+    databaseUrl?: string | null
+    targetPortal: string
+    ipAddress?: string | null
+    userAgent?: string | null
+    deviceFingerprint?: string | null
+    expiresAt: Date | string
+    lastActivityAt?: Date | string
+    createdAt?: Date | string
+  }
+
+  export type CrossPortalSessionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sessionToken?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantType?: NullableStringFieldUpdateOperationsInput | string | null
+    deploymentModel?: NullableStringFieldUpdateOperationsInput | string | null
+    databaseUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    targetPortal?: StringFieldUpdateOperationsInput | string
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CrossPortalSessionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sessionToken?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantType?: NullableStringFieldUpdateOperationsInput | string | null
+    deploymentModel?: NullableStringFieldUpdateOperationsInput | string | null
+    databaseUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    targetPortal?: StringFieldUpdateOperationsInput | string
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TenantCreateInput = {
@@ -59188,7 +64603,12 @@ export namespace Prisma {
     createdBy: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    triggerType?: string
+    triggerEvent?: string | null
+    isActive?: boolean
     messages?: PlatformCampaignMessageCreateNestedManyWithoutCampaignInput
+    steps?: PlatformCampaignStepCreateNestedManyWithoutCampaignInput
+    enrollments?: PlatformCampaignEnrollmentCreateNestedManyWithoutCampaignInput
   }
 
   export type PlatformCampaignUncheckedCreateInput = {
@@ -59213,7 +64633,12 @@ export namespace Prisma {
     createdBy: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    triggerType?: string
+    triggerEvent?: string | null
+    isActive?: boolean
     messages?: PlatformCampaignMessageUncheckedCreateNestedManyWithoutCampaignInput
+    steps?: PlatformCampaignStepUncheckedCreateNestedManyWithoutCampaignInput
+    enrollments?: PlatformCampaignEnrollmentUncheckedCreateNestedManyWithoutCampaignInput
   }
 
   export type PlatformCampaignUpdateInput = {
@@ -59238,7 +64663,12 @@ export namespace Prisma {
     createdBy?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    triggerType?: StringFieldUpdateOperationsInput | string
+    triggerEvent?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
     messages?: PlatformCampaignMessageUpdateManyWithoutCampaignNestedInput
+    steps?: PlatformCampaignStepUpdateManyWithoutCampaignNestedInput
+    enrollments?: PlatformCampaignEnrollmentUpdateManyWithoutCampaignNestedInput
   }
 
   export type PlatformCampaignUncheckedUpdateInput = {
@@ -59263,7 +64693,12 @@ export namespace Prisma {
     createdBy?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    triggerType?: StringFieldUpdateOperationsInput | string
+    triggerEvent?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
     messages?: PlatformCampaignMessageUncheckedUpdateManyWithoutCampaignNestedInput
+    steps?: PlatformCampaignStepUncheckedUpdateManyWithoutCampaignNestedInput
+    enrollments?: PlatformCampaignEnrollmentUncheckedUpdateManyWithoutCampaignNestedInput
   }
 
   export type PlatformCampaignCreateManyInput = {
@@ -59288,6 +64723,9 @@ export namespace Prisma {
     createdBy: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    triggerType?: string
+    triggerEvent?: string | null
+    isActive?: boolean
   }
 
   export type PlatformCampaignUpdateManyMutationInput = {
@@ -59312,6 +64750,9 @@ export namespace Prisma {
     createdBy?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    triggerType?: StringFieldUpdateOperationsInput | string
+    triggerEvent?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type PlatformCampaignUncheckedUpdateManyInput = {
@@ -59334,6 +64775,175 @@ export namespace Prisma {
     clickedCount?: IntFieldUpdateOperationsInput | number
     convertedCount?: IntFieldUpdateOperationsInput | number
     createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    triggerType?: StringFieldUpdateOperationsInput | string
+    triggerEvent?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type PlatformCampaignStepCreateInput = {
+    id?: string
+    stepOrder: number
+    delayMinutes?: number
+    type?: string
+    subject?: string | null
+    content: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    campaign: PlatformCampaignCreateNestedOneWithoutStepsInput
+  }
+
+  export type PlatformCampaignStepUncheckedCreateInput = {
+    id?: string
+    campaignId: string
+    stepOrder: number
+    delayMinutes?: number
+    type?: string
+    subject?: string | null
+    content: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PlatformCampaignStepUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    stepOrder?: IntFieldUpdateOperationsInput | number
+    delayMinutes?: IntFieldUpdateOperationsInput | number
+    type?: StringFieldUpdateOperationsInput | string
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    campaign?: PlatformCampaignUpdateOneRequiredWithoutStepsNestedInput
+  }
+
+  export type PlatformCampaignStepUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    campaignId?: StringFieldUpdateOperationsInput | string
+    stepOrder?: IntFieldUpdateOperationsInput | number
+    delayMinutes?: IntFieldUpdateOperationsInput | number
+    type?: StringFieldUpdateOperationsInput | string
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformCampaignStepCreateManyInput = {
+    id?: string
+    campaignId: string
+    stepOrder: number
+    delayMinutes?: number
+    type?: string
+    subject?: string | null
+    content: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PlatformCampaignStepUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    stepOrder?: IntFieldUpdateOperationsInput | number
+    delayMinutes?: IntFieldUpdateOperationsInput | number
+    type?: StringFieldUpdateOperationsInput | string
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformCampaignStepUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    campaignId?: StringFieldUpdateOperationsInput | string
+    stepOrder?: IntFieldUpdateOperationsInput | number
+    delayMinutes?: IntFieldUpdateOperationsInput | number
+    type?: StringFieldUpdateOperationsInput | string
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformCampaignEnrollmentCreateInput = {
+    id?: string
+    tenantId?: string | null
+    leadId?: string | null
+    currentStep?: number
+    nextStepDueAt: Date | string
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    campaign: PlatformCampaignCreateNestedOneWithoutEnrollmentsInput
+  }
+
+  export type PlatformCampaignEnrollmentUncheckedCreateInput = {
+    id?: string
+    campaignId: string
+    tenantId?: string | null
+    leadId?: string | null
+    currentStep?: number
+    nextStepDueAt: Date | string
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PlatformCampaignEnrollmentUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    leadId?: NullableStringFieldUpdateOperationsInput | string | null
+    currentStep?: IntFieldUpdateOperationsInput | number
+    nextStepDueAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    campaign?: PlatformCampaignUpdateOneRequiredWithoutEnrollmentsNestedInput
+  }
+
+  export type PlatformCampaignEnrollmentUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    campaignId?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    leadId?: NullableStringFieldUpdateOperationsInput | string | null
+    currentStep?: IntFieldUpdateOperationsInput | number
+    nextStepDueAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformCampaignEnrollmentCreateManyInput = {
+    id?: string
+    campaignId: string
+    tenantId?: string | null
+    leadId?: string | null
+    currentStep?: number
+    nextStepDueAt: Date | string
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PlatformCampaignEnrollmentUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    leadId?: NullableStringFieldUpdateOperationsInput | string | null
+    currentStep?: IntFieldUpdateOperationsInput | number
+    nextStepDueAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformCampaignEnrollmentUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    campaignId?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    leadId?: NullableStringFieldUpdateOperationsInput | string | null
+    currentStep?: IntFieldUpdateOperationsInput | number
+    nextStepDueAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -60773,6 +66383,152 @@ export namespace Prisma {
     timestamp?: SortOrder
   }
 
+  export type StringNullableListFilter<$PrismaModel = never> = {
+    equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    has?: string | StringFieldRefInput<$PrismaModel> | null
+    hasEvery?: string[] | ListStringFieldRefInput<$PrismaModel>
+    hasSome?: string[] | ListStringFieldRefInput<$PrismaModel>
+    isEmpty?: boolean
+  }
+
+  export type AuthIdentityCountOrderByAggregateInput = {
+    id?: SortOrder
+    email?: SortOrder
+    passwordHash?: SortOrder
+    isEmailVerified?: SortOrder
+    isPhoneVerified?: SortOrder
+    phone?: SortOrder
+    mfaEnabled?: SortOrder
+    mfaSecret?: SortOrder
+    mfaMethod?: SortOrder
+    backupCodes?: SortOrder
+    ssoProvider?: SortOrder
+    ssoSubject?: SortOrder
+    userId?: SortOrder
+    tenantId?: SortOrder
+    portal?: SortOrder
+    role?: SortOrder
+    isActive?: SortOrder
+    lastLoginAt?: SortOrder
+    failedLoginAttempts?: SortOrder
+    lockedUntil?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AuthIdentityAvgOrderByAggregateInput = {
+    failedLoginAttempts?: SortOrder
+  }
+
+  export type AuthIdentityMaxOrderByAggregateInput = {
+    id?: SortOrder
+    email?: SortOrder
+    passwordHash?: SortOrder
+    isEmailVerified?: SortOrder
+    isPhoneVerified?: SortOrder
+    phone?: SortOrder
+    mfaEnabled?: SortOrder
+    mfaSecret?: SortOrder
+    mfaMethod?: SortOrder
+    ssoProvider?: SortOrder
+    ssoSubject?: SortOrder
+    userId?: SortOrder
+    tenantId?: SortOrder
+    portal?: SortOrder
+    role?: SortOrder
+    isActive?: SortOrder
+    lastLoginAt?: SortOrder
+    failedLoginAttempts?: SortOrder
+    lockedUntil?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AuthIdentityMinOrderByAggregateInput = {
+    id?: SortOrder
+    email?: SortOrder
+    passwordHash?: SortOrder
+    isEmailVerified?: SortOrder
+    isPhoneVerified?: SortOrder
+    phone?: SortOrder
+    mfaEnabled?: SortOrder
+    mfaSecret?: SortOrder
+    mfaMethod?: SortOrder
+    ssoProvider?: SortOrder
+    ssoSubject?: SortOrder
+    userId?: SortOrder
+    tenantId?: SortOrder
+    portal?: SortOrder
+    role?: SortOrder
+    isActive?: SortOrder
+    lastLoginAt?: SortOrder
+    failedLoginAttempts?: SortOrder
+    lockedUntil?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AuthIdentitySumOrderByAggregateInput = {
+    failedLoginAttempts?: SortOrder
+  }
+
+  export type CrossPortalSessionCountOrderByAggregateInput = {
+    id?: SortOrder
+    sessionToken?: SortOrder
+    userId?: SortOrder
+    email?: SortOrder
+    role?: SortOrder
+    tenantId?: SortOrder
+    tenantType?: SortOrder
+    deploymentModel?: SortOrder
+    databaseUrl?: SortOrder
+    targetPortal?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    deviceFingerprint?: SortOrder
+    expiresAt?: SortOrder
+    lastActivityAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CrossPortalSessionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    sessionToken?: SortOrder
+    userId?: SortOrder
+    email?: SortOrder
+    role?: SortOrder
+    tenantId?: SortOrder
+    tenantType?: SortOrder
+    deploymentModel?: SortOrder
+    databaseUrl?: SortOrder
+    targetPortal?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    deviceFingerprint?: SortOrder
+    expiresAt?: SortOrder
+    lastActivityAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CrossPortalSessionMinOrderByAggregateInput = {
+    id?: SortOrder
+    sessionToken?: SortOrder
+    userId?: SortOrder
+    email?: SortOrder
+    role?: SortOrder
+    tenantId?: SortOrder
+    tenantType?: SortOrder
+    deploymentModel?: SortOrder
+    databaseUrl?: SortOrder
+    targetPortal?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    deviceFingerprint?: SortOrder
+    expiresAt?: SortOrder
+    lastActivityAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
   export type FloatFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
     in?: number[] | ListFloatFieldRefInput<$PrismaModel>
@@ -62173,14 +67929,6 @@ export namespace Prisma {
     priority?: SortOrder
   }
 
-  export type StringNullableListFilter<$PrismaModel = never> = {
-    equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    has?: string | StringFieldRefInput<$PrismaModel> | null
-    hasEvery?: string[] | ListStringFieldRefInput<$PrismaModel>
-    hasSome?: string[] | ListStringFieldRefInput<$PrismaModel>
-    isEmpty?: boolean
-  }
-
   export type MessagingProviderConfigCountOrderByAggregateInput = {
     id?: SortOrder
     tenantId?: SortOrder
@@ -62479,7 +68227,27 @@ export namespace Prisma {
     none?: PlatformCampaignMessageWhereInput
   }
 
+  export type PlatformCampaignStepListRelationFilter = {
+    every?: PlatformCampaignStepWhereInput
+    some?: PlatformCampaignStepWhereInput
+    none?: PlatformCampaignStepWhereInput
+  }
+
+  export type PlatformCampaignEnrollmentListRelationFilter = {
+    every?: PlatformCampaignEnrollmentWhereInput
+    some?: PlatformCampaignEnrollmentWhereInput
+    none?: PlatformCampaignEnrollmentWhereInput
+  }
+
   export type PlatformCampaignMessageOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PlatformCampaignStepOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PlatformCampaignEnrollmentOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -62505,6 +68273,9 @@ export namespace Prisma {
     createdBy?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    triggerType?: SortOrder
+    triggerEvent?: SortOrder
+    isActive?: SortOrder
   }
 
   export type PlatformCampaignAvgOrderByAggregateInput = {
@@ -62534,6 +68305,9 @@ export namespace Prisma {
     createdBy?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    triggerType?: SortOrder
+    triggerEvent?: SortOrder
+    isActive?: SortOrder
   }
 
   export type PlatformCampaignMinOrderByAggregateInput = {
@@ -62556,6 +68330,9 @@ export namespace Prisma {
     createdBy?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    triggerType?: SortOrder
+    triggerEvent?: SortOrder
+    isActive?: SortOrder
   }
 
   export type PlatformCampaignSumOrderByAggregateInput = {
@@ -62568,6 +68345,101 @@ export namespace Prisma {
   export type PlatformCampaignRelationFilter = {
     is?: PlatformCampaignWhereInput
     isNot?: PlatformCampaignWhereInput
+  }
+
+  export type PlatformCampaignStepCampaignIdStepOrderCompoundUniqueInput = {
+    campaignId: string
+    stepOrder: number
+  }
+
+  export type PlatformCampaignStepCountOrderByAggregateInput = {
+    id?: SortOrder
+    campaignId?: SortOrder
+    stepOrder?: SortOrder
+    delayMinutes?: SortOrder
+    type?: SortOrder
+    subject?: SortOrder
+    content?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PlatformCampaignStepAvgOrderByAggregateInput = {
+    stepOrder?: SortOrder
+    delayMinutes?: SortOrder
+  }
+
+  export type PlatformCampaignStepMaxOrderByAggregateInput = {
+    id?: SortOrder
+    campaignId?: SortOrder
+    stepOrder?: SortOrder
+    delayMinutes?: SortOrder
+    type?: SortOrder
+    subject?: SortOrder
+    content?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PlatformCampaignStepMinOrderByAggregateInput = {
+    id?: SortOrder
+    campaignId?: SortOrder
+    stepOrder?: SortOrder
+    delayMinutes?: SortOrder
+    type?: SortOrder
+    subject?: SortOrder
+    content?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PlatformCampaignStepSumOrderByAggregateInput = {
+    stepOrder?: SortOrder
+    delayMinutes?: SortOrder
+  }
+
+  export type PlatformCampaignEnrollmentCountOrderByAggregateInput = {
+    id?: SortOrder
+    campaignId?: SortOrder
+    tenantId?: SortOrder
+    leadId?: SortOrder
+    currentStep?: SortOrder
+    nextStepDueAt?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PlatformCampaignEnrollmentAvgOrderByAggregateInput = {
+    currentStep?: SortOrder
+  }
+
+  export type PlatformCampaignEnrollmentMaxOrderByAggregateInput = {
+    id?: SortOrder
+    campaignId?: SortOrder
+    tenantId?: SortOrder
+    leadId?: SortOrder
+    currentStep?: SortOrder
+    nextStepDueAt?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PlatformCampaignEnrollmentMinOrderByAggregateInput = {
+    id?: SortOrder
+    campaignId?: SortOrder
+    tenantId?: SortOrder
+    leadId?: SortOrder
+    currentStep?: SortOrder
+    nextStepDueAt?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PlatformCampaignEnrollmentSumOrderByAggregateInput = {
+    currentStep?: SortOrder
   }
 
   export type PlatformCampaignMessageCountOrderByAggregateInput = {
@@ -63385,6 +69257,15 @@ export namespace Prisma {
     upsert?: SuperAdminSessionUpsertWithoutActivitiesInput
     connect?: SuperAdminSessionWhereUniqueInput
     update?: XOR<XOR<SuperAdminSessionUpdateToOneWithWhereWithoutActivitiesInput, SuperAdminSessionUpdateWithoutActivitiesInput>, SuperAdminSessionUncheckedUpdateWithoutActivitiesInput>
+  }
+
+  export type AuthIdentityCreatebackupCodesInput = {
+    set: string[]
+  }
+
+  export type AuthIdentityUpdatebackupCodesInput = {
+    set?: string[]
+    push?: string | string[]
   }
 
   export type DatabaseBackupScheduleCreateNestedOneWithoutTenantInput = {
@@ -64863,11 +70744,39 @@ export namespace Prisma {
     connect?: PlatformCampaignMessageWhereUniqueInput | PlatformCampaignMessageWhereUniqueInput[]
   }
 
+  export type PlatformCampaignStepCreateNestedManyWithoutCampaignInput = {
+    create?: XOR<PlatformCampaignStepCreateWithoutCampaignInput, PlatformCampaignStepUncheckedCreateWithoutCampaignInput> | PlatformCampaignStepCreateWithoutCampaignInput[] | PlatformCampaignStepUncheckedCreateWithoutCampaignInput[]
+    connectOrCreate?: PlatformCampaignStepCreateOrConnectWithoutCampaignInput | PlatformCampaignStepCreateOrConnectWithoutCampaignInput[]
+    createMany?: PlatformCampaignStepCreateManyCampaignInputEnvelope
+    connect?: PlatformCampaignStepWhereUniqueInput | PlatformCampaignStepWhereUniqueInput[]
+  }
+
+  export type PlatformCampaignEnrollmentCreateNestedManyWithoutCampaignInput = {
+    create?: XOR<PlatformCampaignEnrollmentCreateWithoutCampaignInput, PlatformCampaignEnrollmentUncheckedCreateWithoutCampaignInput> | PlatformCampaignEnrollmentCreateWithoutCampaignInput[] | PlatformCampaignEnrollmentUncheckedCreateWithoutCampaignInput[]
+    connectOrCreate?: PlatformCampaignEnrollmentCreateOrConnectWithoutCampaignInput | PlatformCampaignEnrollmentCreateOrConnectWithoutCampaignInput[]
+    createMany?: PlatformCampaignEnrollmentCreateManyCampaignInputEnvelope
+    connect?: PlatformCampaignEnrollmentWhereUniqueInput | PlatformCampaignEnrollmentWhereUniqueInput[]
+  }
+
   export type PlatformCampaignMessageUncheckedCreateNestedManyWithoutCampaignInput = {
     create?: XOR<PlatformCampaignMessageCreateWithoutCampaignInput, PlatformCampaignMessageUncheckedCreateWithoutCampaignInput> | PlatformCampaignMessageCreateWithoutCampaignInput[] | PlatformCampaignMessageUncheckedCreateWithoutCampaignInput[]
     connectOrCreate?: PlatformCampaignMessageCreateOrConnectWithoutCampaignInput | PlatformCampaignMessageCreateOrConnectWithoutCampaignInput[]
     createMany?: PlatformCampaignMessageCreateManyCampaignInputEnvelope
     connect?: PlatformCampaignMessageWhereUniqueInput | PlatformCampaignMessageWhereUniqueInput[]
+  }
+
+  export type PlatformCampaignStepUncheckedCreateNestedManyWithoutCampaignInput = {
+    create?: XOR<PlatformCampaignStepCreateWithoutCampaignInput, PlatformCampaignStepUncheckedCreateWithoutCampaignInput> | PlatformCampaignStepCreateWithoutCampaignInput[] | PlatformCampaignStepUncheckedCreateWithoutCampaignInput[]
+    connectOrCreate?: PlatformCampaignStepCreateOrConnectWithoutCampaignInput | PlatformCampaignStepCreateOrConnectWithoutCampaignInput[]
+    createMany?: PlatformCampaignStepCreateManyCampaignInputEnvelope
+    connect?: PlatformCampaignStepWhereUniqueInput | PlatformCampaignStepWhereUniqueInput[]
+  }
+
+  export type PlatformCampaignEnrollmentUncheckedCreateNestedManyWithoutCampaignInput = {
+    create?: XOR<PlatformCampaignEnrollmentCreateWithoutCampaignInput, PlatformCampaignEnrollmentUncheckedCreateWithoutCampaignInput> | PlatformCampaignEnrollmentCreateWithoutCampaignInput[] | PlatformCampaignEnrollmentUncheckedCreateWithoutCampaignInput[]
+    connectOrCreate?: PlatformCampaignEnrollmentCreateOrConnectWithoutCampaignInput | PlatformCampaignEnrollmentCreateOrConnectWithoutCampaignInput[]
+    createMany?: PlatformCampaignEnrollmentCreateManyCampaignInputEnvelope
+    connect?: PlatformCampaignEnrollmentWhereUniqueInput | PlatformCampaignEnrollmentWhereUniqueInput[]
   }
 
   export type PlatformCampaignUpdatechannelsInput = {
@@ -64889,6 +70798,34 @@ export namespace Prisma {
     deleteMany?: PlatformCampaignMessageScalarWhereInput | PlatformCampaignMessageScalarWhereInput[]
   }
 
+  export type PlatformCampaignStepUpdateManyWithoutCampaignNestedInput = {
+    create?: XOR<PlatformCampaignStepCreateWithoutCampaignInput, PlatformCampaignStepUncheckedCreateWithoutCampaignInput> | PlatformCampaignStepCreateWithoutCampaignInput[] | PlatformCampaignStepUncheckedCreateWithoutCampaignInput[]
+    connectOrCreate?: PlatformCampaignStepCreateOrConnectWithoutCampaignInput | PlatformCampaignStepCreateOrConnectWithoutCampaignInput[]
+    upsert?: PlatformCampaignStepUpsertWithWhereUniqueWithoutCampaignInput | PlatformCampaignStepUpsertWithWhereUniqueWithoutCampaignInput[]
+    createMany?: PlatformCampaignStepCreateManyCampaignInputEnvelope
+    set?: PlatformCampaignStepWhereUniqueInput | PlatformCampaignStepWhereUniqueInput[]
+    disconnect?: PlatformCampaignStepWhereUniqueInput | PlatformCampaignStepWhereUniqueInput[]
+    delete?: PlatformCampaignStepWhereUniqueInput | PlatformCampaignStepWhereUniqueInput[]
+    connect?: PlatformCampaignStepWhereUniqueInput | PlatformCampaignStepWhereUniqueInput[]
+    update?: PlatformCampaignStepUpdateWithWhereUniqueWithoutCampaignInput | PlatformCampaignStepUpdateWithWhereUniqueWithoutCampaignInput[]
+    updateMany?: PlatformCampaignStepUpdateManyWithWhereWithoutCampaignInput | PlatformCampaignStepUpdateManyWithWhereWithoutCampaignInput[]
+    deleteMany?: PlatformCampaignStepScalarWhereInput | PlatformCampaignStepScalarWhereInput[]
+  }
+
+  export type PlatformCampaignEnrollmentUpdateManyWithoutCampaignNestedInput = {
+    create?: XOR<PlatformCampaignEnrollmentCreateWithoutCampaignInput, PlatformCampaignEnrollmentUncheckedCreateWithoutCampaignInput> | PlatformCampaignEnrollmentCreateWithoutCampaignInput[] | PlatformCampaignEnrollmentUncheckedCreateWithoutCampaignInput[]
+    connectOrCreate?: PlatformCampaignEnrollmentCreateOrConnectWithoutCampaignInput | PlatformCampaignEnrollmentCreateOrConnectWithoutCampaignInput[]
+    upsert?: PlatformCampaignEnrollmentUpsertWithWhereUniqueWithoutCampaignInput | PlatformCampaignEnrollmentUpsertWithWhereUniqueWithoutCampaignInput[]
+    createMany?: PlatformCampaignEnrollmentCreateManyCampaignInputEnvelope
+    set?: PlatformCampaignEnrollmentWhereUniqueInput | PlatformCampaignEnrollmentWhereUniqueInput[]
+    disconnect?: PlatformCampaignEnrollmentWhereUniqueInput | PlatformCampaignEnrollmentWhereUniqueInput[]
+    delete?: PlatformCampaignEnrollmentWhereUniqueInput | PlatformCampaignEnrollmentWhereUniqueInput[]
+    connect?: PlatformCampaignEnrollmentWhereUniqueInput | PlatformCampaignEnrollmentWhereUniqueInput[]
+    update?: PlatformCampaignEnrollmentUpdateWithWhereUniqueWithoutCampaignInput | PlatformCampaignEnrollmentUpdateWithWhereUniqueWithoutCampaignInput[]
+    updateMany?: PlatformCampaignEnrollmentUpdateManyWithWhereWithoutCampaignInput | PlatformCampaignEnrollmentUpdateManyWithWhereWithoutCampaignInput[]
+    deleteMany?: PlatformCampaignEnrollmentScalarWhereInput | PlatformCampaignEnrollmentScalarWhereInput[]
+  }
+
   export type PlatformCampaignMessageUncheckedUpdateManyWithoutCampaignNestedInput = {
     create?: XOR<PlatformCampaignMessageCreateWithoutCampaignInput, PlatformCampaignMessageUncheckedCreateWithoutCampaignInput> | PlatformCampaignMessageCreateWithoutCampaignInput[] | PlatformCampaignMessageUncheckedCreateWithoutCampaignInput[]
     connectOrCreate?: PlatformCampaignMessageCreateOrConnectWithoutCampaignInput | PlatformCampaignMessageCreateOrConnectWithoutCampaignInput[]
@@ -64901,6 +70838,62 @@ export namespace Prisma {
     update?: PlatformCampaignMessageUpdateWithWhereUniqueWithoutCampaignInput | PlatformCampaignMessageUpdateWithWhereUniqueWithoutCampaignInput[]
     updateMany?: PlatformCampaignMessageUpdateManyWithWhereWithoutCampaignInput | PlatformCampaignMessageUpdateManyWithWhereWithoutCampaignInput[]
     deleteMany?: PlatformCampaignMessageScalarWhereInput | PlatformCampaignMessageScalarWhereInput[]
+  }
+
+  export type PlatformCampaignStepUncheckedUpdateManyWithoutCampaignNestedInput = {
+    create?: XOR<PlatformCampaignStepCreateWithoutCampaignInput, PlatformCampaignStepUncheckedCreateWithoutCampaignInput> | PlatformCampaignStepCreateWithoutCampaignInput[] | PlatformCampaignStepUncheckedCreateWithoutCampaignInput[]
+    connectOrCreate?: PlatformCampaignStepCreateOrConnectWithoutCampaignInput | PlatformCampaignStepCreateOrConnectWithoutCampaignInput[]
+    upsert?: PlatformCampaignStepUpsertWithWhereUniqueWithoutCampaignInput | PlatformCampaignStepUpsertWithWhereUniqueWithoutCampaignInput[]
+    createMany?: PlatformCampaignStepCreateManyCampaignInputEnvelope
+    set?: PlatformCampaignStepWhereUniqueInput | PlatformCampaignStepWhereUniqueInput[]
+    disconnect?: PlatformCampaignStepWhereUniqueInput | PlatformCampaignStepWhereUniqueInput[]
+    delete?: PlatformCampaignStepWhereUniqueInput | PlatformCampaignStepWhereUniqueInput[]
+    connect?: PlatformCampaignStepWhereUniqueInput | PlatformCampaignStepWhereUniqueInput[]
+    update?: PlatformCampaignStepUpdateWithWhereUniqueWithoutCampaignInput | PlatformCampaignStepUpdateWithWhereUniqueWithoutCampaignInput[]
+    updateMany?: PlatformCampaignStepUpdateManyWithWhereWithoutCampaignInput | PlatformCampaignStepUpdateManyWithWhereWithoutCampaignInput[]
+    deleteMany?: PlatformCampaignStepScalarWhereInput | PlatformCampaignStepScalarWhereInput[]
+  }
+
+  export type PlatformCampaignEnrollmentUncheckedUpdateManyWithoutCampaignNestedInput = {
+    create?: XOR<PlatformCampaignEnrollmentCreateWithoutCampaignInput, PlatformCampaignEnrollmentUncheckedCreateWithoutCampaignInput> | PlatformCampaignEnrollmentCreateWithoutCampaignInput[] | PlatformCampaignEnrollmentUncheckedCreateWithoutCampaignInput[]
+    connectOrCreate?: PlatformCampaignEnrollmentCreateOrConnectWithoutCampaignInput | PlatformCampaignEnrollmentCreateOrConnectWithoutCampaignInput[]
+    upsert?: PlatformCampaignEnrollmentUpsertWithWhereUniqueWithoutCampaignInput | PlatformCampaignEnrollmentUpsertWithWhereUniqueWithoutCampaignInput[]
+    createMany?: PlatformCampaignEnrollmentCreateManyCampaignInputEnvelope
+    set?: PlatformCampaignEnrollmentWhereUniqueInput | PlatformCampaignEnrollmentWhereUniqueInput[]
+    disconnect?: PlatformCampaignEnrollmentWhereUniqueInput | PlatformCampaignEnrollmentWhereUniqueInput[]
+    delete?: PlatformCampaignEnrollmentWhereUniqueInput | PlatformCampaignEnrollmentWhereUniqueInput[]
+    connect?: PlatformCampaignEnrollmentWhereUniqueInput | PlatformCampaignEnrollmentWhereUniqueInput[]
+    update?: PlatformCampaignEnrollmentUpdateWithWhereUniqueWithoutCampaignInput | PlatformCampaignEnrollmentUpdateWithWhereUniqueWithoutCampaignInput[]
+    updateMany?: PlatformCampaignEnrollmentUpdateManyWithWhereWithoutCampaignInput | PlatformCampaignEnrollmentUpdateManyWithWhereWithoutCampaignInput[]
+    deleteMany?: PlatformCampaignEnrollmentScalarWhereInput | PlatformCampaignEnrollmentScalarWhereInput[]
+  }
+
+  export type PlatformCampaignCreateNestedOneWithoutStepsInput = {
+    create?: XOR<PlatformCampaignCreateWithoutStepsInput, PlatformCampaignUncheckedCreateWithoutStepsInput>
+    connectOrCreate?: PlatformCampaignCreateOrConnectWithoutStepsInput
+    connect?: PlatformCampaignWhereUniqueInput
+  }
+
+  export type PlatformCampaignUpdateOneRequiredWithoutStepsNestedInput = {
+    create?: XOR<PlatformCampaignCreateWithoutStepsInput, PlatformCampaignUncheckedCreateWithoutStepsInput>
+    connectOrCreate?: PlatformCampaignCreateOrConnectWithoutStepsInput
+    upsert?: PlatformCampaignUpsertWithoutStepsInput
+    connect?: PlatformCampaignWhereUniqueInput
+    update?: XOR<XOR<PlatformCampaignUpdateToOneWithWhereWithoutStepsInput, PlatformCampaignUpdateWithoutStepsInput>, PlatformCampaignUncheckedUpdateWithoutStepsInput>
+  }
+
+  export type PlatformCampaignCreateNestedOneWithoutEnrollmentsInput = {
+    create?: XOR<PlatformCampaignCreateWithoutEnrollmentsInput, PlatformCampaignUncheckedCreateWithoutEnrollmentsInput>
+    connectOrCreate?: PlatformCampaignCreateOrConnectWithoutEnrollmentsInput
+    connect?: PlatformCampaignWhereUniqueInput
+  }
+
+  export type PlatformCampaignUpdateOneRequiredWithoutEnrollmentsNestedInput = {
+    create?: XOR<PlatformCampaignCreateWithoutEnrollmentsInput, PlatformCampaignUncheckedCreateWithoutEnrollmentsInput>
+    connectOrCreate?: PlatformCampaignCreateOrConnectWithoutEnrollmentsInput
+    upsert?: PlatformCampaignUpsertWithoutEnrollmentsInput
+    connect?: PlatformCampaignWhereUniqueInput
+    update?: XOR<XOR<PlatformCampaignUpdateToOneWithWhereWithoutEnrollmentsInput, PlatformCampaignUpdateWithoutEnrollmentsInput>, PlatformCampaignUncheckedUpdateWithoutEnrollmentsInput>
   }
 
   export type PlatformCampaignCreateNestedOneWithoutMessagesInput = {
@@ -73458,6 +79451,70 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type PlatformCampaignStepCreateWithoutCampaignInput = {
+    id?: string
+    stepOrder: number
+    delayMinutes?: number
+    type?: string
+    subject?: string | null
+    content: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PlatformCampaignStepUncheckedCreateWithoutCampaignInput = {
+    id?: string
+    stepOrder: number
+    delayMinutes?: number
+    type?: string
+    subject?: string | null
+    content: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PlatformCampaignStepCreateOrConnectWithoutCampaignInput = {
+    where: PlatformCampaignStepWhereUniqueInput
+    create: XOR<PlatformCampaignStepCreateWithoutCampaignInput, PlatformCampaignStepUncheckedCreateWithoutCampaignInput>
+  }
+
+  export type PlatformCampaignStepCreateManyCampaignInputEnvelope = {
+    data: PlatformCampaignStepCreateManyCampaignInput | PlatformCampaignStepCreateManyCampaignInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PlatformCampaignEnrollmentCreateWithoutCampaignInput = {
+    id?: string
+    tenantId?: string | null
+    leadId?: string | null
+    currentStep?: number
+    nextStepDueAt: Date | string
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PlatformCampaignEnrollmentUncheckedCreateWithoutCampaignInput = {
+    id?: string
+    tenantId?: string | null
+    leadId?: string | null
+    currentStep?: number
+    nextStepDueAt: Date | string
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PlatformCampaignEnrollmentCreateOrConnectWithoutCampaignInput = {
+    where: PlatformCampaignEnrollmentWhereUniqueInput
+    create: XOR<PlatformCampaignEnrollmentCreateWithoutCampaignInput, PlatformCampaignEnrollmentUncheckedCreateWithoutCampaignInput>
+  }
+
+  export type PlatformCampaignEnrollmentCreateManyCampaignInputEnvelope = {
+    data: PlatformCampaignEnrollmentCreateManyCampaignInput | PlatformCampaignEnrollmentCreateManyCampaignInput[]
+    skipDuplicates?: boolean
+  }
+
   export type PlatformCampaignMessageUpsertWithWhereUniqueWithoutCampaignInput = {
     where: PlatformCampaignMessageWhereUniqueInput
     update: XOR<PlatformCampaignMessageUpdateWithoutCampaignInput, PlatformCampaignMessageUncheckedUpdateWithoutCampaignInput>
@@ -73496,6 +79553,332 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"PlatformCampaignMessage"> | Date | string
   }
 
+  export type PlatformCampaignStepUpsertWithWhereUniqueWithoutCampaignInput = {
+    where: PlatformCampaignStepWhereUniqueInput
+    update: XOR<PlatformCampaignStepUpdateWithoutCampaignInput, PlatformCampaignStepUncheckedUpdateWithoutCampaignInput>
+    create: XOR<PlatformCampaignStepCreateWithoutCampaignInput, PlatformCampaignStepUncheckedCreateWithoutCampaignInput>
+  }
+
+  export type PlatformCampaignStepUpdateWithWhereUniqueWithoutCampaignInput = {
+    where: PlatformCampaignStepWhereUniqueInput
+    data: XOR<PlatformCampaignStepUpdateWithoutCampaignInput, PlatformCampaignStepUncheckedUpdateWithoutCampaignInput>
+  }
+
+  export type PlatformCampaignStepUpdateManyWithWhereWithoutCampaignInput = {
+    where: PlatformCampaignStepScalarWhereInput
+    data: XOR<PlatformCampaignStepUpdateManyMutationInput, PlatformCampaignStepUncheckedUpdateManyWithoutCampaignInput>
+  }
+
+  export type PlatformCampaignStepScalarWhereInput = {
+    AND?: PlatformCampaignStepScalarWhereInput | PlatformCampaignStepScalarWhereInput[]
+    OR?: PlatformCampaignStepScalarWhereInput[]
+    NOT?: PlatformCampaignStepScalarWhereInput | PlatformCampaignStepScalarWhereInput[]
+    id?: StringFilter<"PlatformCampaignStep"> | string
+    campaignId?: StringFilter<"PlatformCampaignStep"> | string
+    stepOrder?: IntFilter<"PlatformCampaignStep"> | number
+    delayMinutes?: IntFilter<"PlatformCampaignStep"> | number
+    type?: StringFilter<"PlatformCampaignStep"> | string
+    subject?: StringNullableFilter<"PlatformCampaignStep"> | string | null
+    content?: StringFilter<"PlatformCampaignStep"> | string
+    createdAt?: DateTimeFilter<"PlatformCampaignStep"> | Date | string
+    updatedAt?: DateTimeFilter<"PlatformCampaignStep"> | Date | string
+  }
+
+  export type PlatformCampaignEnrollmentUpsertWithWhereUniqueWithoutCampaignInput = {
+    where: PlatformCampaignEnrollmentWhereUniqueInput
+    update: XOR<PlatformCampaignEnrollmentUpdateWithoutCampaignInput, PlatformCampaignEnrollmentUncheckedUpdateWithoutCampaignInput>
+    create: XOR<PlatformCampaignEnrollmentCreateWithoutCampaignInput, PlatformCampaignEnrollmentUncheckedCreateWithoutCampaignInput>
+  }
+
+  export type PlatformCampaignEnrollmentUpdateWithWhereUniqueWithoutCampaignInput = {
+    where: PlatformCampaignEnrollmentWhereUniqueInput
+    data: XOR<PlatformCampaignEnrollmentUpdateWithoutCampaignInput, PlatformCampaignEnrollmentUncheckedUpdateWithoutCampaignInput>
+  }
+
+  export type PlatformCampaignEnrollmentUpdateManyWithWhereWithoutCampaignInput = {
+    where: PlatformCampaignEnrollmentScalarWhereInput
+    data: XOR<PlatformCampaignEnrollmentUpdateManyMutationInput, PlatformCampaignEnrollmentUncheckedUpdateManyWithoutCampaignInput>
+  }
+
+  export type PlatformCampaignEnrollmentScalarWhereInput = {
+    AND?: PlatformCampaignEnrollmentScalarWhereInput | PlatformCampaignEnrollmentScalarWhereInput[]
+    OR?: PlatformCampaignEnrollmentScalarWhereInput[]
+    NOT?: PlatformCampaignEnrollmentScalarWhereInput | PlatformCampaignEnrollmentScalarWhereInput[]
+    id?: StringFilter<"PlatformCampaignEnrollment"> | string
+    campaignId?: StringFilter<"PlatformCampaignEnrollment"> | string
+    tenantId?: StringNullableFilter<"PlatformCampaignEnrollment"> | string | null
+    leadId?: StringNullableFilter<"PlatformCampaignEnrollment"> | string | null
+    currentStep?: IntFilter<"PlatformCampaignEnrollment"> | number
+    nextStepDueAt?: DateTimeFilter<"PlatformCampaignEnrollment"> | Date | string
+    status?: StringFilter<"PlatformCampaignEnrollment"> | string
+    createdAt?: DateTimeFilter<"PlatformCampaignEnrollment"> | Date | string
+    updatedAt?: DateTimeFilter<"PlatformCampaignEnrollment"> | Date | string
+  }
+
+  export type PlatformCampaignCreateWithoutStepsInput = {
+    id?: string
+    name: string
+    description?: string | null
+    type: string
+    status: string
+    targetAudience: JsonNullValueInput | InputJsonValue
+    channels?: PlatformCampaignCreatechannelsInput | string[]
+    startDate: Date | string
+    endDate?: Date | string | null
+    emailSubject?: string | null
+    emailContent?: string | null
+    inAppMessage?: string | null
+    ctaText?: string | null
+    ctaUrl?: string | null
+    sentCount?: number
+    openedCount?: number
+    clickedCount?: number
+    convertedCount?: number
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    triggerType?: string
+    triggerEvent?: string | null
+    isActive?: boolean
+    messages?: PlatformCampaignMessageCreateNestedManyWithoutCampaignInput
+    enrollments?: PlatformCampaignEnrollmentCreateNestedManyWithoutCampaignInput
+  }
+
+  export type PlatformCampaignUncheckedCreateWithoutStepsInput = {
+    id?: string
+    name: string
+    description?: string | null
+    type: string
+    status: string
+    targetAudience: JsonNullValueInput | InputJsonValue
+    channels?: PlatformCampaignCreatechannelsInput | string[]
+    startDate: Date | string
+    endDate?: Date | string | null
+    emailSubject?: string | null
+    emailContent?: string | null
+    inAppMessage?: string | null
+    ctaText?: string | null
+    ctaUrl?: string | null
+    sentCount?: number
+    openedCount?: number
+    clickedCount?: number
+    convertedCount?: number
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    triggerType?: string
+    triggerEvent?: string | null
+    isActive?: boolean
+    messages?: PlatformCampaignMessageUncheckedCreateNestedManyWithoutCampaignInput
+    enrollments?: PlatformCampaignEnrollmentUncheckedCreateNestedManyWithoutCampaignInput
+  }
+
+  export type PlatformCampaignCreateOrConnectWithoutStepsInput = {
+    where: PlatformCampaignWhereUniqueInput
+    create: XOR<PlatformCampaignCreateWithoutStepsInput, PlatformCampaignUncheckedCreateWithoutStepsInput>
+  }
+
+  export type PlatformCampaignUpsertWithoutStepsInput = {
+    update: XOR<PlatformCampaignUpdateWithoutStepsInput, PlatformCampaignUncheckedUpdateWithoutStepsInput>
+    create: XOR<PlatformCampaignCreateWithoutStepsInput, PlatformCampaignUncheckedCreateWithoutStepsInput>
+    where?: PlatformCampaignWhereInput
+  }
+
+  export type PlatformCampaignUpdateToOneWithWhereWithoutStepsInput = {
+    where?: PlatformCampaignWhereInput
+    data: XOR<PlatformCampaignUpdateWithoutStepsInput, PlatformCampaignUncheckedUpdateWithoutStepsInput>
+  }
+
+  export type PlatformCampaignUpdateWithoutStepsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    targetAudience?: JsonNullValueInput | InputJsonValue
+    channels?: PlatformCampaignUpdatechannelsInput | string[]
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    emailSubject?: NullableStringFieldUpdateOperationsInput | string | null
+    emailContent?: NullableStringFieldUpdateOperationsInput | string | null
+    inAppMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaText?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    sentCount?: IntFieldUpdateOperationsInput | number
+    openedCount?: IntFieldUpdateOperationsInput | number
+    clickedCount?: IntFieldUpdateOperationsInput | number
+    convertedCount?: IntFieldUpdateOperationsInput | number
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    triggerType?: StringFieldUpdateOperationsInput | string
+    triggerEvent?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    messages?: PlatformCampaignMessageUpdateManyWithoutCampaignNestedInput
+    enrollments?: PlatformCampaignEnrollmentUpdateManyWithoutCampaignNestedInput
+  }
+
+  export type PlatformCampaignUncheckedUpdateWithoutStepsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    targetAudience?: JsonNullValueInput | InputJsonValue
+    channels?: PlatformCampaignUpdatechannelsInput | string[]
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    emailSubject?: NullableStringFieldUpdateOperationsInput | string | null
+    emailContent?: NullableStringFieldUpdateOperationsInput | string | null
+    inAppMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaText?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    sentCount?: IntFieldUpdateOperationsInput | number
+    openedCount?: IntFieldUpdateOperationsInput | number
+    clickedCount?: IntFieldUpdateOperationsInput | number
+    convertedCount?: IntFieldUpdateOperationsInput | number
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    triggerType?: StringFieldUpdateOperationsInput | string
+    triggerEvent?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    messages?: PlatformCampaignMessageUncheckedUpdateManyWithoutCampaignNestedInput
+    enrollments?: PlatformCampaignEnrollmentUncheckedUpdateManyWithoutCampaignNestedInput
+  }
+
+  export type PlatformCampaignCreateWithoutEnrollmentsInput = {
+    id?: string
+    name: string
+    description?: string | null
+    type: string
+    status: string
+    targetAudience: JsonNullValueInput | InputJsonValue
+    channels?: PlatformCampaignCreatechannelsInput | string[]
+    startDate: Date | string
+    endDate?: Date | string | null
+    emailSubject?: string | null
+    emailContent?: string | null
+    inAppMessage?: string | null
+    ctaText?: string | null
+    ctaUrl?: string | null
+    sentCount?: number
+    openedCount?: number
+    clickedCount?: number
+    convertedCount?: number
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    triggerType?: string
+    triggerEvent?: string | null
+    isActive?: boolean
+    messages?: PlatformCampaignMessageCreateNestedManyWithoutCampaignInput
+    steps?: PlatformCampaignStepCreateNestedManyWithoutCampaignInput
+  }
+
+  export type PlatformCampaignUncheckedCreateWithoutEnrollmentsInput = {
+    id?: string
+    name: string
+    description?: string | null
+    type: string
+    status: string
+    targetAudience: JsonNullValueInput | InputJsonValue
+    channels?: PlatformCampaignCreatechannelsInput | string[]
+    startDate: Date | string
+    endDate?: Date | string | null
+    emailSubject?: string | null
+    emailContent?: string | null
+    inAppMessage?: string | null
+    ctaText?: string | null
+    ctaUrl?: string | null
+    sentCount?: number
+    openedCount?: number
+    clickedCount?: number
+    convertedCount?: number
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    triggerType?: string
+    triggerEvent?: string | null
+    isActive?: boolean
+    messages?: PlatformCampaignMessageUncheckedCreateNestedManyWithoutCampaignInput
+    steps?: PlatformCampaignStepUncheckedCreateNestedManyWithoutCampaignInput
+  }
+
+  export type PlatformCampaignCreateOrConnectWithoutEnrollmentsInput = {
+    where: PlatformCampaignWhereUniqueInput
+    create: XOR<PlatformCampaignCreateWithoutEnrollmentsInput, PlatformCampaignUncheckedCreateWithoutEnrollmentsInput>
+  }
+
+  export type PlatformCampaignUpsertWithoutEnrollmentsInput = {
+    update: XOR<PlatformCampaignUpdateWithoutEnrollmentsInput, PlatformCampaignUncheckedUpdateWithoutEnrollmentsInput>
+    create: XOR<PlatformCampaignCreateWithoutEnrollmentsInput, PlatformCampaignUncheckedCreateWithoutEnrollmentsInput>
+    where?: PlatformCampaignWhereInput
+  }
+
+  export type PlatformCampaignUpdateToOneWithWhereWithoutEnrollmentsInput = {
+    where?: PlatformCampaignWhereInput
+    data: XOR<PlatformCampaignUpdateWithoutEnrollmentsInput, PlatformCampaignUncheckedUpdateWithoutEnrollmentsInput>
+  }
+
+  export type PlatformCampaignUpdateWithoutEnrollmentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    targetAudience?: JsonNullValueInput | InputJsonValue
+    channels?: PlatformCampaignUpdatechannelsInput | string[]
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    emailSubject?: NullableStringFieldUpdateOperationsInput | string | null
+    emailContent?: NullableStringFieldUpdateOperationsInput | string | null
+    inAppMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaText?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    sentCount?: IntFieldUpdateOperationsInput | number
+    openedCount?: IntFieldUpdateOperationsInput | number
+    clickedCount?: IntFieldUpdateOperationsInput | number
+    convertedCount?: IntFieldUpdateOperationsInput | number
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    triggerType?: StringFieldUpdateOperationsInput | string
+    triggerEvent?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    messages?: PlatformCampaignMessageUpdateManyWithoutCampaignNestedInput
+    steps?: PlatformCampaignStepUpdateManyWithoutCampaignNestedInput
+  }
+
+  export type PlatformCampaignUncheckedUpdateWithoutEnrollmentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    targetAudience?: JsonNullValueInput | InputJsonValue
+    channels?: PlatformCampaignUpdatechannelsInput | string[]
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    emailSubject?: NullableStringFieldUpdateOperationsInput | string | null
+    emailContent?: NullableStringFieldUpdateOperationsInput | string | null
+    inAppMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaText?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    sentCount?: IntFieldUpdateOperationsInput | number
+    openedCount?: IntFieldUpdateOperationsInput | number
+    clickedCount?: IntFieldUpdateOperationsInput | number
+    convertedCount?: IntFieldUpdateOperationsInput | number
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    triggerType?: StringFieldUpdateOperationsInput | string
+    triggerEvent?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    messages?: PlatformCampaignMessageUncheckedUpdateManyWithoutCampaignNestedInput
+    steps?: PlatformCampaignStepUncheckedUpdateManyWithoutCampaignNestedInput
+  }
+
   export type PlatformCampaignCreateWithoutMessagesInput = {
     id?: string
     name: string
@@ -73518,6 +79901,11 @@ export namespace Prisma {
     createdBy: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    triggerType?: string
+    triggerEvent?: string | null
+    isActive?: boolean
+    steps?: PlatformCampaignStepCreateNestedManyWithoutCampaignInput
+    enrollments?: PlatformCampaignEnrollmentCreateNestedManyWithoutCampaignInput
   }
 
   export type PlatformCampaignUncheckedCreateWithoutMessagesInput = {
@@ -73542,6 +79930,11 @@ export namespace Prisma {
     createdBy: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    triggerType?: string
+    triggerEvent?: string | null
+    isActive?: boolean
+    steps?: PlatformCampaignStepUncheckedCreateNestedManyWithoutCampaignInput
+    enrollments?: PlatformCampaignEnrollmentUncheckedCreateNestedManyWithoutCampaignInput
   }
 
   export type PlatformCampaignCreateOrConnectWithoutMessagesInput = {
@@ -73582,6 +79975,11 @@ export namespace Prisma {
     createdBy?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    triggerType?: StringFieldUpdateOperationsInput | string
+    triggerEvent?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    steps?: PlatformCampaignStepUpdateManyWithoutCampaignNestedInput
+    enrollments?: PlatformCampaignEnrollmentUpdateManyWithoutCampaignNestedInput
   }
 
   export type PlatformCampaignUncheckedUpdateWithoutMessagesInput = {
@@ -73606,6 +80004,11 @@ export namespace Prisma {
     createdBy?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    triggerType?: StringFieldUpdateOperationsInput | string
+    triggerEvent?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    steps?: PlatformCampaignStepUncheckedUpdateManyWithoutCampaignNestedInput
+    enrollments?: PlatformCampaignEnrollmentUncheckedUpdateManyWithoutCampaignNestedInput
   }
 
   export type PlatformLeadActivityCreateWithoutLeadInput = {
@@ -75507,6 +81910,28 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
+  export type PlatformCampaignStepCreateManyCampaignInput = {
+    id?: string
+    stepOrder: number
+    delayMinutes?: number
+    type?: string
+    subject?: string | null
+    content: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PlatformCampaignEnrollmentCreateManyCampaignInput = {
+    id?: string
+    tenantId?: string | null
+    leadId?: string | null
+    currentStep?: number
+    nextStepDueAt: Date | string
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type PlatformCampaignMessageUpdateWithoutCampaignInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
@@ -75559,6 +81984,72 @@ export namespace Prisma {
     failedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformCampaignStepUpdateWithoutCampaignInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    stepOrder?: IntFieldUpdateOperationsInput | number
+    delayMinutes?: IntFieldUpdateOperationsInput | number
+    type?: StringFieldUpdateOperationsInput | string
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformCampaignStepUncheckedUpdateWithoutCampaignInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    stepOrder?: IntFieldUpdateOperationsInput | number
+    delayMinutes?: IntFieldUpdateOperationsInput | number
+    type?: StringFieldUpdateOperationsInput | string
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformCampaignStepUncheckedUpdateManyWithoutCampaignInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    stepOrder?: IntFieldUpdateOperationsInput | number
+    delayMinutes?: IntFieldUpdateOperationsInput | number
+    type?: StringFieldUpdateOperationsInput | string
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformCampaignEnrollmentUpdateWithoutCampaignInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    leadId?: NullableStringFieldUpdateOperationsInput | string | null
+    currentStep?: IntFieldUpdateOperationsInput | number
+    nextStepDueAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformCampaignEnrollmentUncheckedUpdateWithoutCampaignInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    leadId?: NullableStringFieldUpdateOperationsInput | string | null
+    currentStep?: IntFieldUpdateOperationsInput | number
+    nextStepDueAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformCampaignEnrollmentUncheckedUpdateManyWithoutCampaignInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    leadId?: NullableStringFieldUpdateOperationsInput | string | null
+    currentStep?: IntFieldUpdateOperationsInput | number
+    nextStepDueAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PlatformLeadActivityCreateManyLeadInput = {
@@ -75699,6 +82190,14 @@ export namespace Prisma {
      */
     export type SecurityEventArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = SecurityEventDefaultArgs<ExtArgs>
     /**
+     * @deprecated Use AuthIdentityDefaultArgs instead
+     */
+    export type AuthIdentityArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = AuthIdentityDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use CrossPortalSessionDefaultArgs instead
+     */
+    export type CrossPortalSessionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = CrossPortalSessionDefaultArgs<ExtArgs>
+    /**
      * @deprecated Use TenantDefaultArgs instead
      */
     export type TenantArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = TenantDefaultArgs<ExtArgs>
@@ -75814,6 +82313,14 @@ export namespace Prisma {
      * @deprecated Use PlatformCampaignDefaultArgs instead
      */
     export type PlatformCampaignArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PlatformCampaignDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use PlatformCampaignStepDefaultArgs instead
+     */
+    export type PlatformCampaignStepArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PlatformCampaignStepDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use PlatformCampaignEnrollmentDefaultArgs instead
+     */
+    export type PlatformCampaignEnrollmentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PlatformCampaignEnrollmentDefaultArgs<ExtArgs>
     /**
      * @deprecated Use PlatformCampaignMessageDefaultArgs instead
      */

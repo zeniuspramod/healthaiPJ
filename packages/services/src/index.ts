@@ -15,6 +15,14 @@ export * from './auth/session-init'
 export * from './auth/portal-adapters'
 export * from './infrastructure/redis-client'
 
+// Unified Auth Gateway Services
+export * from './auth/user-creation-service'
+export * from './auth/user-resolver-service'
+export * from './auth/session-service'
+export * from './auth/cross-portal-session-service'
+export * from './auth/auth-identity-service'
+export * from './auth/mfa-service'
+
 // Platform Services (Server-Safe)
 export * from './platform/tenant-service'
 export * from './platform/audit-service'
@@ -69,11 +77,13 @@ export * from './diagnostic/discount-service'
 export { PaymentService } from './diagnostic/payment-service'
 export * from './diagnostic/slot-management-service'
 export { QueueService } from './diagnostic/queue-service'
-export * from './diagnostic/schedule-service'
 export * from './diagnostic/user-schedule-service'
-export * from './diagnostic/holiday-service'
-export * from './diagnostic/slot-template-service'
+// export * from './diagnostic/appointment-service' // already exported? checking duplicates
+export * from './diagnostic/lab-order-service'
+export * from './diagnostic/imaging-order-service'
 export * from './diagnostic/slot-generation-service'
+export * from './diagnostic/holiday-service'
+export * from './diagnostic/schedule-service'
 // Server-only (BullMQ uses Node.js child_process)
 // export { MessageQueueService } from './diagnostic/message-queue-service'
 // export { ReminderService } from './diagnostic/reminder-service'

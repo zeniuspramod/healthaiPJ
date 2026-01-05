@@ -1,16 +1,16 @@
 
 import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/auth"
+import { getCurrentUser } from "@/lib/auth"
 import { getDiagnosticTenantContext } from "@healthai/database"
 
 export async function GET(req: NextRequest) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
     try {
-        const tenantId = session.user.tenantId
+        const tenantId = user.tenantId
         const { db } = await getDiagnosticTenantContext(tenantId)
 
         // Fetch lab results (reports) - only draft and verified (exclude released)

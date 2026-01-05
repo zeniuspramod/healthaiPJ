@@ -1,8 +1,6 @@
 'use client'
 
 import type React from 'react'
-// Force HMR refresh
-import { useSession, signOut } from 'next-auth/react'
 import {
   Button,
   Avatar,
@@ -36,9 +34,9 @@ import {
   MessageSquare,
 } from 'lucide-react'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { cn } from "@/lib/utils"
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 interface SuperAdminLayoutProps {
   children: React.ReactNode
@@ -53,9 +51,41 @@ function getInitials(name: string): string {
 }
 
 export function SuperAdminLayout({ children }: SuperAdminLayoutProps) {
-  const { data: session } = useSession()
+  const router = useRouter()
   const pathname = usePathname()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+
+  // Auth Gateway: Get user from API
+  const [user, setUser] = useState<{ name: string, email: string } | null>(null)
+  const [isLoading, setIsLoading] = useState(true)
+
+  useEffect(() => {
+    console.log('[SuperAdminLayout] Fetching user from Auth Gateway...')
+    // Fetch user info from Auth Gateway validation endpoint
+    fetch('/api/auth/user')
+      .then(res => {
+        console.log('[SuperAdminLayout] User API response status:', res.status)
+        return res.json()
+      })
+      .then(data => {
+        console.log('[SuperAdminLayout] User API data:', data)
+        if (data.user) {
+          setUser({
+            name: `${data.user.firstName} ${data.user.lastName}`,
+            email: data.user.email
+          })
+          console.log('[SuperAdminLayout] User set:', `${data.user.firstName} ${data.user.lastName}`)
+        } else {
+          console.error('[SuperAdminLayout] No user in response')
+        }
+        setIsLoading(false)
+      })
+      .catch((error) => {
+        console.error('[SuperAdminLayout] Error fetching user:', error)
+        setIsLoading(false)
+        // If fetch fails, middleware will redirect
+      })
+  }, [])
 
   const navigation = [
     { name: 'Dashboard', href: '/dashboard', icon: BarChart3 },
@@ -75,7 +105,27 @@ export function SuperAdminLayout({ children }: SuperAdminLayoutProps) {
     { name: 'Settings', href: '/settings', icon: Settings },
   ]
 
-  if (status === 'loading') {
+  const handleLogout = async () => {
+    // Send POST request to Auth Gateway logout endpoint
+    const authGatewayUrl = process.env.NEXT_PUBLIC_AUTH_GATEWAY_URL || 'http://localhost:3004'
+
+    try {
+      await fetch(`${authGatewayUrl}/api/auth/logout`, {
+        method: 'POST',
+        credentials: 'include', // Include cookies
+      })
+    } catch (error) {
+      console.error('Logout error:', error)
+    }
+
+    // Redirect to Auth Gateway login page
+    window.location.href = `${authGatewayUrl}/login`
+  }
+
+  const userName = user?.name || 'SA'
+
+  // Show loading spinner while fetching user data
+  if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#F8FAFB]">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#FF6B35]"></div>
@@ -83,14 +133,12 @@ export function SuperAdminLayout({ children }: SuperAdminLayoutProps) {
     )
   }
 
-  if (!session?.user) {
-    // Optional: Redirect programmatically if not handled by middleware
-    // window.location.href = '/login' 
-    // For now, we return null but better to have a redirection or link.
-    // However, usually middleware handles this. If we are here and no session, something is wrong.
-    // Let's redirect safely.
+  // Only redirect if we're done loading and still no user
+  if (!user) {
+    // Middleware should handle this, but as fallback
     if (typeof window !== 'undefined') {
-      window.location.href = '/login'
+      const authGatewayUrl = process.env.NEXT_PUBLIC_AUTH_GATEWAY_URL || 'http://localhost:3004'
+      window.location.href = `${authGatewayUrl}/login`
     }
     return null
   }
@@ -127,19 +175,17 @@ export function SuperAdminLayout({ children }: SuperAdminLayoutProps) {
                 <Button variant="ghost" className="flex items-center gap-2">
                   <Avatar className="h-8 w-8 bg-[#FF6B35]">
                     <AvatarFallback className="bg-[#FF6B35] text-white text-sm">
-                      {getInitials(session.user.name || 'SA')}
+                      {getInitials(userName)}
                     </AvatarFallback>
                   </Avatar>
                   <div className="hidden md:block text-left">
-                    <p className="text-sm font-medium">{session.user.name}</p>
+                    <p className="text-sm font-medium">{userName}</p>
                     <p className="text-xs text-muted-foreground">Super Admin</p>
                   </div>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">
-                <DropdownMenuLabel>My Account</DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => signOut({ callbackUrl: '/login' })}>
+                <DropdownMenuItem onClick={handleLogout}>
                   <LogOut className="mr-2 h-4 w-4" />
                   <span>Log out</span>
                 </DropdownMenuItem>

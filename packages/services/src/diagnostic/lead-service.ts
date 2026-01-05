@@ -409,8 +409,8 @@ export class LeadService {
     static async checkDuplicates(tenantId: string, leads: Array<{ phone: string; email?: string }>) {
         const { db } = await getDiagnosticTenantContext(tenantId)
 
-        const phones = leads.map(l => l.phone).filter(Boolean)
-        const emails = leads.map(l => l.email).filter(Boolean)
+        const phones = leads.map(l => l.phone).filter((p): p is string => !!p)
+        const emails = leads.map(l => l.email).filter((e): e is string => !!e)
 
         const existing = await db.lead.findMany({
             where: {

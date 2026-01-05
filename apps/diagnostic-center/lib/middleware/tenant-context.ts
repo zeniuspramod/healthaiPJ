@@ -1,42 +1,25 @@
-import { getServerSession } from 'next-auth'
-import { authOptions } from '@/auth'
+import { getCurrentUser } from '@/lib/auth'
 
 export interface DiagnosticTenantContext {
     tenantId: string
     userId: string
     role: string
-    tenantType: string
-    subdomain?: string
 }
 
 /**
  * Get tenant context from authenticated session
- * Similar to Tenant portal's getTenantContext
  */
 export async function getDiagnosticTenantContext(): Promise<DiagnosticTenantContext | null> {
-    const session = await getServerSession(authOptions)
+    const user = await getCurrentUser()
 
-    if (!session || !session.user) {
-        return null
-    }
-
-    const user = session.user as any
-
-    if (!user.tenantId) {
-        return null
-    }
-
-    // Verify this is a diagnostic center tenant
-    if (user.tenantType !== 'diagnostic_center') {
+    if (!user || !user.tenantId) {
         return null
     }
 
     return {
         tenantId: user.tenantId,
-        userId: user.id,
-        role: user.role,
-        tenantType: user.tenantType,
-        subdomain: user.subdomain
+        userId: user.id || '',
+        role: user.role || 'staff'
     }
 }
 

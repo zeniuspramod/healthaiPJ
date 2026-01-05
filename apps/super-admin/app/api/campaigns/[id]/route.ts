@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { PlatformCampaignService } from '@healthai/services'
-import { auth } from '@/auth'
+import { getCurrentUser } from '@/lib/auth'
 
 export async function GET(
     req: NextRequest,
@@ -8,7 +8,7 @@ export async function GET(
 ) {
     try {
         const params = await context.params
-        const session = await auth()
+        const session = await getCurrentUser()
         if (!session) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
         }
@@ -35,7 +35,7 @@ export async function PATCH(
 ) {
     try {
         const params = await context.params
-        const session = await auth()
+        const session = await getCurrentUser()
         if (!session) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
         }
@@ -59,7 +59,7 @@ export async function DELETE(
 ) {
     try {
         const params = await context.params
-        const session = await auth()
+        const session = await getCurrentUser()
         if (!session) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
         }

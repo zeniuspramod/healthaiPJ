@@ -227,6 +227,57 @@ model SecurityEvent {
 }
 
 // ============================================
+// UNIFIED AUTH GATEWAY MODELS
+// ============================================
+
+model UserTenantMapping {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  tenantId  String? // Null for super-admins
+  userId    String
+  role      String // admin, doctor, nurse, patient, receptionist, super_admin, etc.
+  portal    String   @default("tenant") // super_admin, tenant, patient, diagnostic
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([email])
+  @@index([tenantId])
+  @@index([userId])
+  @@index([portal])
+  @@map("user_tenant_mappings")
+}
+
+model CrossPortalSession {
+  id              String  @id @default(cuid())
+  sessionToken    String  @unique
+  userId          String
+  email           String
+  role            String
+  tenantId        String? // Null for super-admins
+  tenantType      String? // hospital, clinic, diagnostic_center (null for super-admins)
+  deploymentModel String? // shared, isolated (null for super-admins)
+  databaseUrl     String? // Encrypted connection string for isolated tenants
+  targetPortal    String // super_admin, tenant, patient, diagnostic
+
+  // Security metadata
+  ipAddress         String?
+  userAgent         String?
+  deviceFingerprint String?
+
+  // Session lifecycle
+  expiresAt      DateTime
+  lastActivityAt DateTime @default(now())
+  createdAt      DateTime @default(now())
+
+  @@index([sessionToken])
+  @@index([userId])
+  @@index([tenantId])
+  @@index([targetPortal])
+  @@index([expiresAt])
+  @@map("cross_portal_sessions")
+}
+
+// ============================================
 // TENANT MODELS (continued)
 // ============================================
 

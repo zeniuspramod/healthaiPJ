@@ -340,6 +340,20 @@ export class TenantAdminPasswordService {
         }
       }
 
+      // Sync password update to AuthIdentity (Unified Auth)
+      if (userEmail) {
+        try {
+          console.log(`[TENANT ADMIN PASSWORD] Syncing password update to AuthIdentity for ${userEmail}`)
+          await prisma.authIdentity.update({
+            where: { email: userEmail },
+            data: { passwordHash: hashedPassword }
+          })
+          console.log(`  ✅ Successfully synced password to AuthIdentity`)
+        } catch (e) {
+          console.warn(`Failed to sync password reset to AuthIdentity for ${userEmail}`, e)
+        }
+      }
+
       // Send email if requested
       // Email sending is handled by PlatformIntegrationService via sendTenantAdminWelcomeEmail
       let emailSent = false

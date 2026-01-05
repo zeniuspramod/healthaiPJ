@@ -1,22 +1,30 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getDiagnosticTenantContext } from '@/lib/middleware/tenant-context'
-import { diagnosticDb } from '@healthai/database'
+import { getCurrentUser } from "@/lib/auth"
+import { getDiagnosticTenantContext } from '@healthai/database'
 
+// Force recompile - updated to use database package
 export async function GET(req: NextRequest) {
-    try {
-        const context = await getDiagnosticTenantContext()
+    const user = await getCurrentUser()
+    if (!user?.tenantId) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
 
-        if (!context) {
-            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-        }
+    try {
+        console.log('[INTEGRATIONS_GET] Getting context for tenant:', user.tenantId)
+        const context = await getDiagnosticTenantContext(user.tenantId)
+        console.log('[INTEGRATIONS_GET] Context received:', { hasDb: !!context.db, isIsolated: context.isIsolated })
+
+        const { db } = context
 
         const searchParams = req.nextUrl.searchParams
         const includeAvailable = searchParams.get('includeAvailable') === 'true'
 
         // Fetch configured integrations from diagnostic database
-        const integrations = await diagnosticDb.integration.findMany({
+        // Note: Integration model is now available in diagnostic schema
+        console.log('[INTEGRATIONS_GET] Calling db.integration.findMany')
+        const integrations = await db.integration.findMany({
             where: {
-                tenantId: context.tenantId,
+                tenantId: user.tenantId,
             },
             orderBy: {
                 createdAt: 'desc',
@@ -27,7 +35,8 @@ export async function GET(req: NextRequest) {
         if (includeAvailable) {
             const { IntegrationConfigurationService } = await import('@healthai/services')
             const availableIntegrations = await IntegrationConfigurationService.getAvailableIntegrations(
-                context.tenantId
+                user.tenantId,
+                { dbClient: db }  // Pass diagnostic database client
             )
 
             // Transform to match frontend expectations
@@ -65,12 +74,13 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-    try {
-        const context = await getDiagnosticTenantContext()
+    const user = await getCurrentUser()
+    if (!user?.tenantId) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
 
-        if (!context) {
-            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-        }
+    try {
+        const { db } = await getDiagnosticTenantContext(user.tenantId)
 
         const body = await req.json()
         const { assignmentId, name, config, isPrimary, priority } = body
@@ -86,14 +96,14 @@ export async function POST(req: NextRequest) {
         const { IntegrationConfigurationService } = await import('@healthai/services')
 
         const integration = await IntegrationConfigurationService.configureIntegration(
-            context.tenantId,
+            user.tenantId,
             assignmentId,
             config
         )
 
         // Update additional fields if provided
         if (name || isPrimary !== undefined || priority !== undefined) {
-            const updated = await diagnosticDb.integration.update({
+            const updated = await db.integration.update({
                 where: { id: integration.id },
                 data: {
                     ...(name && { name }),

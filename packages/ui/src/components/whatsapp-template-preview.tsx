@@ -33,7 +33,7 @@ export function WhatsAppTemplatePreview({
     }
 
     // Render rich text formatting
-    const renderRichText = (text: string): JSX.Element => {
+    const renderRichText = (text: string): React.ReactNode => {
         if (!text) return <></>
 
         // Process text to handle formatting
@@ -46,7 +46,7 @@ export function WhatsAppTemplatePreview({
             <>
                 {lines.map((line, lineIndex) => {
                     // Process formatting in each line
-                    const parts: JSX.Element[] = []
+                    const parts: React.ReactNode[] = []
                     let currentIndex = 0
 
                     // Find all formatting patterns

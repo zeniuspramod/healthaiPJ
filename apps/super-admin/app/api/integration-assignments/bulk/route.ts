@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { auth } from '@/lib/auth'
+import { getCurrentUser } from '@/lib/auth'
 import { IntegrationAssignmentService } from '@/lib/services/integration-assignment-service'
 
 /**
@@ -8,7 +8,7 @@ import { IntegrationAssignmentService } from '@/lib/services/integration-assignm
  */
 export async function POST(request: NextRequest) {
   try {
-    const session = await auth()
+    const session = await getCurrentUser()
 
     if (!session || session.user.role !== 'super_admin') {
       return NextResponse.json(

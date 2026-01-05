@@ -1,20 +1,20 @@
 import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/auth"
-import { SlotTemplateService } from "@healthai/services"
+import { getCurrentUser } from "@/lib/auth"
+import { SlotManagementService } from "@healthai/services"
 
 // PUT /api/schedules/templates/[id] - Update slot template
 export async function PUT(
     req: NextRequest,
     { params }: { params: Promise<{ id: string }> }
 ) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if (!user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
     try {
         const { id } = await params
-        const tenantId = session.user.tenantId
+        const tenantId = user.tenantId
         const body = await req.json()
 
         const template = await SlotTemplateService.updateTemplate(tenantId, id, {
@@ -44,14 +44,14 @@ export async function DELETE(
     req: NextRequest,
     { params }: { params: Promise<{ id: string }> }
 ) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if (!user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
     try {
         const { id } = await params
-        const tenantId = session.user.tenantId
+        const tenantId = user.tenantId
         const templateId = id
 
         await SlotTemplateService.deleteTemplate(tenantId, templateId)

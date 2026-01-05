@@ -346,10 +346,15 @@ export class IntegrationConfigurationService {
     /**
      * Get available integrations for a tenant
      * Fetches directly from management database (like licenses)
+     * @param tenantId - The tenant ID
+     * @param options - Optional configuration including database client
      */
-    static async getAvailableIntegrations(tenantId: string): Promise<AvailableIntegration[]> {
+    static async getAvailableIntegrations(
+        tenantId: string,
+        options?: { dbClient?: ApplicationClient | any }  // Accept any Prisma client (ApplicationClient or DiagnosticClient)
+    ): Promise<AvailableIntegration[]> {
         const managementClient = getManagementClient()
-        const applicationClient = getApplicationClient()
+        const dbClient = options?.dbClient || getApplicationClient()  // Default to application client for backward compatibility
         const availableIntegrations: AvailableIntegration[] = []
 
         try {
@@ -364,15 +369,15 @@ export class IntegrationConfigurationService {
                 },
             })
 
-            // Get existing configured integrations
-            const existingIntegrations = await applicationClient.integration.findMany({
+            // Get existing configured integrations from the provided database client
+            const existingIntegrations = await dbClient.integration.findMany({
                 where: { tenantId }
             })
 
             // Map to AvailableIntegration format
             for (const assignment of assignments) {
                 const existingInstance = existingIntegrations.find(
-                    i => i.assignmentId === assignment.id && !i.isOverride
+                    (i: ApplicationTypes.Integration) => i.assignmentId === assignment.id && !i.isOverride
                 )
 
                 availableIntegrations.push({

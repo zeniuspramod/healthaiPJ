@@ -1,11 +1,11 @@
 
 import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/auth"
+import { getCurrentUser } from "@/lib/auth"
 import { ScheduleService } from "@healthai/services"
 
 export async function GET(req: NextRequest) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
@@ -33,7 +33,7 @@ export async function GET(req: NextRequest) {
             }
         }
 
-        const slots = await ScheduleService.getSlots(session.user.tenantId, filters)
+        const slots = await ScheduleService.getSlots(user.tenantId, filters)
 
         return NextResponse.json(slots)
     } catch (error: any) {
@@ -43,8 +43,8 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
@@ -56,7 +56,7 @@ export async function POST(req: NextRequest) {
             return new NextResponse("Missing required fields", { status: 400 })
         }
 
-        const slot = await ScheduleService.createSlot(session.user.tenantId, {
+        const slot = await ScheduleService.createSlot(user.tenantId, {
             serviceType,
             doctorId,
             roomId,
@@ -69,7 +69,7 @@ export async function POST(req: NextRequest) {
 
         // Emit Socket.IO event
         const { SocketEvents } = await import('@/lib/socket/socket-events')
-        SocketEvents.emitSlotCreated(session.user.tenantId, slot)
+        SocketEvents.emitSlotCreated(user.tenantId, slot)
 
         return NextResponse.json(slot)
     } catch (error: any) {

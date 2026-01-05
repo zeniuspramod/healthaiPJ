@@ -1,48 +1,20 @@
 "use client"
 
-import { useSession } from "next-auth/react"
-import { useRouter } from "next/navigation"
-import { useEffect, ComponentType } from "react"
-import { Loader2 } from "lucide-react"
+import { ComponentType } from "react"
 
 /**
  * Higher-order component to protect super admin pages
- * Redirects to login if not authenticated or not a super admin
+ * 
+ * NOTE: Authentication is now handled by middleware.
+ * This HOC is kept for backward compatibility but just passes through the component.
+ * The middleware validates Auth Gateway tokens and redirects unauthorized users.
  */
 export function withSuperAdminPage<P extends object>(
   Component: ComponentType<P>
 ) {
   return function ProtectedPage(props: P) {
-    const { data: session, status } = useSession()
-    const router = useRouter()
-
-    useEffect(() => {
-      if (status === "loading") return
-
-      if (!session) {
-        router.push("/login")
-        return
-      }
-
-      // Check if user has super admin portal access
-      if (session.user?.portal !== "super-admin") {
-        router.push("/login")
-        return
-      }
-    }, [session, status, router])
-
-    if (status === "loading") {
-      return (
-        <div className="flex h-screen items-center justify-center">
-          <Loader2 className="h-8 w-8 animate-spin text-primary" />
-        </div>
-      )
-    }
-
-    if (!session || session.user?.portal !== "super-admin") {
-      return null
-    }
-
+    // Middleware handles authentication
+    // Just render the component
     return <Component {...props} />
   }
 }

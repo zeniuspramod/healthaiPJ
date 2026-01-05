@@ -4,7 +4,7 @@
 
 generator client {
   provider = "prisma-client-js"
-  output   = "../src/generated/diagnostic-client"
+  output   = "../../src/generated/diagnostic-client"
 }
 
 datasource db {
@@ -1762,3 +1762,55 @@ model MessageQueue {
   @@map("message_queue")
 }
 
+// ============================================
+// INTEGRATION MANAGEMENT
+// ============================================
+
+model Integration {
+  id              String    @id @default(cuid())
+  tenantId        String
+  name            String
+  provider        String
+  category        String
+  status          String    @default("inactive")
+  isPrimary       Boolean   @default(false)
+  priority        Int       @default(0)
+  config          Json
+  metadata        Json?
+  healthStatus    String?
+  lastHealthCheck DateTime?
+  usageStats      Json?
+  assignmentId    String?
+  isOverride      Boolean   @default(false)
+  overridesIntegrationId String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  
+  // No relation to Tenant in Diagnostic Schema
+  
+  @@unique([tenantId, provider, name])
+  @@index([tenantId, category])
+  @@index([tenantId, isPrimary])
+  @@index([assignmentId])
+  @@index([isOverride])
+  @@map("integrations")
+}
+
+model IntegrationLog {
+  id            String   @id @default(cuid())
+  tenantId      String
+  integrationId String?
+  provider      String
+  category      String
+  action        String
+  status        String
+  requestData   Json?
+  responseData  Json?
+  errorMessage  String?
+  duration      Int?
+  createdAt     DateTime @default(now())
+
+  @@index([tenantId, provider])
+  @@index([createdAt])
+  @@map("integration_logs")
+}

@@ -159,6 +159,20 @@ export class SuperAdminManagementService {
         }
       })
 
+      // Sync with AuthIdentity
+      await this.prisma.authIdentity.create({
+        data: {
+          email: newAdmin.email,
+          userId: newAdmin.id,
+          role: 'super_admin',
+          portal: 'super_admin',
+          tenantId: null,
+          passwordHash: hashedPassword,
+          isActive: true,
+          isEmailVerified: true
+        }
+      })
+
       // Log the creation
       await AuditService.logSuperAdminAction(
         request.createdBy,
@@ -289,6 +303,32 @@ export class SuperAdminManagementService {
         }
       })
 
+      // Sync with AuthIdentity (Self-Healing)
+      const existingIdentity = await this.prisma.authIdentity.findUnique({
+        where: { email: currentAdmin.email }
+      })
+
+      if (existingIdentity) {
+        await this.prisma.authIdentity.update({
+          where: { email: currentAdmin.email },
+          data: { isActive }
+        })
+      } else {
+        // Create missing identity
+        await this.prisma.authIdentity.create({
+          data: {
+            email: currentAdmin.email,
+            userId: currentAdmin.id,
+            role: 'super_admin',
+            portal: 'super_admin',
+            tenantId: null,
+            passwordHash: currentAdmin.password,
+            isActive: isActive,
+            isEmailVerified: true
+          }
+        })
+      }
+
       // Log the status change
       await AuditService.logSuperAdminAction(
         updatedBy,
@@ -391,6 +431,12 @@ export class SuperAdminManagementService {
         data: {
           password: hashedPassword
         }
+      })
+
+      // Sync with AuthIdentity
+      await this.prisma.authIdentity.update({
+        where: { email: targetAdmin.email },
+        data: { passwordHash: hashedPassword }
       })
 
       // Log the password reset
@@ -550,6 +596,17 @@ export class SuperAdminManagementService {
         }
       })
 
+      // Sync with AuthIdentity
+      // If email changed, we need to handle unique constraint or just update
+      // Since AuthIdentity has @unique email, update should work if new email is free
+      await this.prisma.authIdentity.update({
+        where: { email: currentAdmin.email },
+        data: {
+          email: request.email,
+          // phone: request.phoneNumber // Phone is optional in AuthIdentity
+        }
+      })
+
       // Log the update
       await AuditService.logSuperAdminAction(
         updatedBy,
@@ -657,6 +714,12 @@ export class SuperAdminManagementService {
         }
       })
 
+      // Sync with AuthIdentity
+      await this.prisma.authIdentity.update({
+        where: { email: admin.email },
+        data: { passwordHash: hashedPassword }
+      })
+
       // Log the password change
       await AuditService.logSuperAdminAction(
         adminId,
@@ -677,6 +740,78 @@ export class SuperAdminManagementService {
       return {
         success: false,
         error: 'Failed to change password'
+      }
+    }
+  }
+  /**
+   * Delete a super administrator
+   * 
+   * @param adminId - ID of the admin to delete
+   * @param deletedBy - ID of the admin performing the deletion
+   * @returns Success status
+   */
+  async deleteSuperAdmin(
+    adminId: string,
+    deletedBy: string
+  ): Promise<{ success: boolean; error?: string }> {
+    try {
+      // Prevent self-deletion
+      if (adminId === deletedBy) {
+        return {
+          success: false,
+          error: 'You cannot delete your own account'
+        }
+      }
+
+      // Get admin details before deletion (for logging/identity)
+      const admin = await this.prisma.superAdmin.findUnique({
+        where: { id: adminId }
+      })
+
+      if (!admin) {
+        return {
+          success: false,
+          error: 'Super administrator not found'
+        }
+      }
+
+      // Delete from AuthIdentity first (prevent login)
+      try {
+        await this.prisma.authIdentity.delete({
+          where: { email: admin.email }
+        })
+      } catch (e) {
+        // Ignore if identity missing (clean up is the goal)
+        console.warn('AuthIdentity not found during deletion, skipping.', e)
+      }
+
+      // Delete from SuperAdmin
+      await this.prisma.superAdmin.delete({
+        where: { id: adminId }
+      })
+
+      // Log the deletion
+      await AuditService.logSuperAdminAction(
+        deletedBy,
+        'delete_super_admin',
+        'SuperAdmin',
+        adminId,
+        {
+          beforeState: {
+            email: admin.email,
+            firstName: admin.firstName,
+            lastName: admin.lastName
+          }
+        }
+      )
+
+      return { success: true }
+
+    } catch (error) {
+      console.error('Error deleting super admin:', error)
+      return {
+        success: false,
+        error: 'Failed to delete super administrator'
       }
     }
   }

@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/auth"
+import { getCurrentUser } from "@/lib/auth"
 import { UserScheduleService } from "@healthai/services"
 
 // GET /api/schedules/users - List user schedules
 export async function GET(req: NextRequest) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
@@ -15,7 +15,7 @@ export async function GET(req: NextRequest) {
         const startDate = searchParams.get("startDate")
         const endDate = searchParams.get("endDate")
 
-        const tenantId = session.user.tenantId
+        const tenantId = user.tenantId
 
         let dateRange
         if (startDate && endDate) {
@@ -40,13 +40,13 @@ export async function GET(req: NextRequest) {
 
 // POST /api/schedules/users - Create user schedule
 export async function POST(req: NextRequest) {
-    const session = await auth()
-    if (!session || !session.user || !session.user.tenantId) {
+    const user = await getCurrentUser()
+    if ( !user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
     try {
-        const tenantId = session.user.tenantId
+        const tenantId = user.tenantId
         const body = await req.json()
 
         // Check if creating recurring schedule
