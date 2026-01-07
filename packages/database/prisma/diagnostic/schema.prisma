@@ -601,6 +601,7 @@ model LabResult {
   order           LabOrder  @relation(fields: [orderId], references: [id])
   patient         Patient   @relation(fields: [patientId], references: [id])
   items           LabResultItem[]
+  history         LabResultHistory[]
   
   @@index([tenantId])
   @@index([orderId])
@@ -627,6 +628,24 @@ model LabResultItem {
   
   @@index([resultId])
   @@map("lab_result_items")
+}
+
+model LabResultHistory {
+  id              String    @id @default(cuid())
+  resultId        String
+  
+  status          String    // The status at this point in history
+  previousStatus  String?
+  
+  changedBy       String?   // User ID or Name
+  reason          String?   @db.Text
+  
+  createdAt       DateTime  @default(now())
+  
+  result          LabResult @relation(fields: [resultId], references: [id], onDelete: Cascade)
+  
+  @@index([resultId])
+  @@map("lab_result_history")
 }
 
 // ============================================
@@ -737,6 +756,7 @@ model ImagingOrder {
   service           ImagingService @relation(fields: [serviceId], references: [id])
   referringProvider ReferringProvider? @relation(fields: [referringProviderId], references: [id])
   items             ImagingOrderItem[]
+  history           ImagingOrderHistory[]
   
   @@index([tenantId])
   @@index([patientId])
@@ -758,6 +778,24 @@ model ImagingOrderItem {
   
   @@index([imagingOrderId])
   @@map("imaging_order_items")
+}
+
+model ImagingOrderHistory {
+  id              String    @id @default(cuid())
+  orderId         String
+  
+  status          String    // The status at this point in history
+  previousStatus  String?
+  
+  changedBy       String?   // User ID or Name
+  reason          String?   @db.Text
+  
+  createdAt       DateTime  @default(now())
+  
+  order           ImagingOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  
+  @@index([orderId])
+  @@map("imaging_order_history")
 }
 
 // ============================================
@@ -871,6 +909,7 @@ model Discount {
   tenantId           String
   
   name               String
+  code               String   @unique
   type               DiscountType
   value              Float
   minOrderValue      Float?

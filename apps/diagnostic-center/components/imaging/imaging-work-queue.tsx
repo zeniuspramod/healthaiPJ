@@ -37,7 +37,9 @@ export function ImagingWorkQueue() {
     // Fetch imaging orders
     const fetchQueue = async () => {
         try {
-            const status = activeTab === 'imaging' ? 'scheduled' : 'in_progress'
+            // Imaging tab shows scheduled AND in_progress (active scans)
+            // Reporting tab shows completed (scans done, waiting for report)
+            const status = activeTab === 'imaging' ? 'scheduled,in_progress' : 'completed'
             const res = await fetch(`/api/imaging-orders?status=${status}`)
 
             if (res.ok) {
@@ -56,7 +58,8 @@ export function ImagingWorkQueue() {
                     status: order.status,
                     priority: order.priority || 'routine',
                     waitTime: calculateWaitTime(order.createdAt),
-                    category: order.category || order.service?.category || 'General'
+                    category: order.category || order.service?.category || 'General',
+                    startedAt: order.imagingStartedAt // Ensure API returns this
                 }))
                 setItems(queueItems)
             }
@@ -85,12 +88,14 @@ export function ImagingWorkQueue() {
                 socket.on('imaging-order:started', handleImagingUpdate)
                 socket.on('imaging-order:completed', handleImagingUpdate)
                 socket.on('queue:item:added', handleImagingUpdate)
+                socket.on('queue:updated', handleImagingUpdate) // Listen for general updates
 
                 return () => {
                     socket.off('imaging-order:created', handleImagingUpdate)
                     socket.off('imaging-order:started', handleImagingUpdate)
                     socket.off('imaging-order:completed', handleImagingUpdate)
                     socket.off('queue:item:added', handleImagingUpdate)
+                    socket.off('queue:updated', handleImagingUpdate)
                 }
             }
         }
@@ -109,7 +114,10 @@ export function ImagingWorkQueue() {
 
     // Filter and paginate
     const filteredItems = items.filter(item => {
-        const tabMatch = activeTab === 'imaging' ? item.status === 'scheduled' : item.status === 'in_progress'
+        const tabMatch = activeTab === 'imaging'
+            ? (item.status === 'scheduled' || item.status === 'in_progress')
+            : item.status === 'completed'
+
         const statusMatch = statusFilter === 'all' || item.priority === statusFilter
         return tabMatch && statusMatch
     })
@@ -131,21 +139,21 @@ export function ImagingWorkQueue() {
         }
     }
 
-    const handleStartImaging = async (orderId: string) => {
+    const handleUpdateStatus = async (orderId: string, newStatus: string) => {
         try {
             const res = await fetch(`/api/imaging-orders/${orderId}`, {
                 method: 'PATCH',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ status: 'in_progress' })
+                body: JSON.stringify({ status: newStatus })
             })
 
             if (res.ok) {
                 fetchQueue() // Refresh the queue
             } else {
-                console.error('Failed to start imaging')
+                console.error(`Failed to update status to ${newStatus}`)
             }
         } catch (error) {
-            console.error('Error starting imaging:', error)
+            console.error('Error updating status:', error)
         }
     }
 
@@ -248,24 +256,35 @@ export function ImagingWorkQueue() {
                                             {getPriorityBadge(item.priority)}
                                         </TableCell>
                                         <TableCell className="text-right">
-                                            <Button
-                                                size="sm"
-                                                className="gap-2 bg-purple-600 hover:bg-purple-700"
-                                                onClick={() => activeTab === 'imaging'
-                                                    ? handleStartImaging(item.id)
-                                                    : handleUploadReport(item.id)
-                                                }
-                                            >
+                                            <div className="flex gap-2 justify-end">
                                                 {activeTab === 'imaging' ? (
-                                                    <>
-                                                        Start <Play className="h-3 w-3" />
-                                                    </>
+                                                    item.status === 'in_progress' ? (
+                                                        <Button
+                                                            size="sm"
+                                                            className="gap-2 bg-green-600 hover:bg-green-700"
+                                                            onClick={() => handleUpdateStatus(item.id, 'completed')}
+                                                        >
+                                                            Complete <CheckCircle className="h-3 w-3" />
+                                                        </Button>
+                                                    ) : (
+                                                        <Button
+                                                            size="sm"
+                                                            className="gap-2 bg-purple-600 hover:bg-purple-700"
+                                                            onClick={() => handleUpdateStatus(item.id, 'in_progress')}
+                                                        >
+                                                            Start <Play className="h-3 w-3" />
+                                                        </Button>
+                                                    )
                                                 ) : (
-                                                    <>
+                                                    <Button
+                                                        size="sm"
+                                                        className="gap-2 bg-blue-600 hover:bg-blue-700"
+                                                        onClick={() => handleUploadReport(item.id)}
+                                                    >
                                                         Upload <FileText className="h-3 w-3" />
-                                                    </>
+                                                    </Button>
                                                 )}
-                                            </Button>
+                                            </div>
                                         </TableCell>
                                     </TableRow>
                                 ))}

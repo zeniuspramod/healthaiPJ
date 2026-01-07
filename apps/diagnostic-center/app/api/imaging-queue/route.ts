@@ -4,12 +4,21 @@ import { ImagingOrderService } from "@healthai/services"
 
 export async function GET() {
     const user = await getCurrentUser()
-    if ( !user || !user.tenantId) {
+    if (!user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
     try {
-        const queue = await ImagingOrderService.getActiveQueue(user.tenantId)
+        const rawQueue = await ImagingOrderService.getActiveQueue(user.tenantId)
+
+        const queue = rawQueue.map((order: any) => ({
+            id: order.id,
+            token: order.queueToken || order.orderNumber,
+            patientName: order.patient ? `${order.patient.firstName} ${order.patient.lastName}` : 'Unknown',
+            timestamp: order.createdAt,
+            status: order.status,
+            services: order.items || (order.serviceName ? [{ name: order.serviceName }] : [])
+        }))
 
         return NextResponse.json({ queue })
     } catch (error: any) {

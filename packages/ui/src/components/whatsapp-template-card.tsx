@@ -1,8 +1,8 @@
 "use client"
 
 import React from 'react'
-import { Card, CardContent, CardHeader, CardTitle, Badge, Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@healthai/ui'
-import { MoreVertical, Edit, Trash2, Eye, Star, MessageSquare } from 'lucide-react'
+import { Card, CardContent, CardHeader, CardTitle, Badge, Button, CardFooter, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@healthai/ui'
+import { Edit, Trash2, Eye, Star, MessageSquare, Copy } from 'lucide-react'
 
 export interface WhatsAppTemplateCardProps {
     template: {
@@ -14,12 +14,16 @@ export interface WhatsAppTemplateCardProps {
         variables: string[]
         isRecommended?: boolean
         description?: string
+        isCustom?: boolean
     }
     onEdit?: (template: any) => void
     onDelete?: (template: any) => void
     onPreview?: (template: any) => void
+    onClone?: (template: any) => void
     showActions?: boolean
 }
+
+// ... (keep CATEGORY_LABELS and CATEGORY_COLORS)
 
 const CATEGORY_LABELS: Record<string, string> = {
     appointment_reminder: 'Appointment',
@@ -46,6 +50,7 @@ export function WhatsAppTemplateCard({
     onEdit,
     onDelete,
     onPreview,
+    onClone,
     showActions = true
 }: WhatsAppTemplateCardProps) {
     const categoryLabel = CATEGORY_LABELS[template.category] || template.category
@@ -57,8 +62,8 @@ export function WhatsAppTemplateCard({
         : template.defaultBody
 
     return (
-        <Card className="hover:shadow-md transition-shadow">
-            <CardHeader className="pb-3">
+        <Card className="hover:shadow-md transition-shadow h-full flex flex-col">
+            <CardHeader className="pb-3 flex-none">
                 <div className="flex items-start justify-between">
                     <div className="flex-1">
                         <div className="flex items-center gap-2 mb-1">
@@ -67,7 +72,7 @@ export function WhatsAppTemplateCard({
                                 <Star className="h-4 w-4 text-yellow-500 fill-yellow-500" />
                             )}
                         </div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2 flex-wrap">
                             <Badge className={categoryColor}>{categoryLabel}</Badge>
                             <Badge variant="outline" className="text-xs">
                                 {template.language.toUpperCase()}
@@ -75,50 +80,17 @@ export function WhatsAppTemplateCard({
                             {(template as any).buttons && (template as any).buttons.length > 0 && (
                                 <Badge variant="outline" className="text-xs flex items-center gap-1">
                                     <MessageSquare className="h-3 w-3" />
-                                    {(template as any).buttons.length} Button{(template as any).buttons.length > 1 ? 's' : ''}
+                                    {(template as any).buttons.length}
                                 </Badge>
                             )}
                         </div>
                     </div>
-
-                    {showActions && (
-                        <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                                <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
-                                    <MoreVertical className="h-4 w-4" />
-                                </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end">
-                                {onPreview && (
-                                    <DropdownMenuItem onClick={() => onPreview(template)}>
-                                        <Eye className="h-4 w-4 mr-2" />
-                                        Preview
-                                    </DropdownMenuItem>
-                                )}
-                                {onEdit && (
-                                    <DropdownMenuItem onClick={() => onEdit(template)}>
-                                        <Edit className="h-4 w-4 mr-2" />
-                                        Edit
-                                    </DropdownMenuItem>
-                                )}
-                                {onDelete && (
-                                    <DropdownMenuItem
-                                        onClick={() => onDelete(template)}
-                                        className="text-red-600"
-                                    >
-                                        <Trash2 className="h-4 w-4 mr-2" />
-                                        Delete
-                                    </DropdownMenuItem>
-                                )}
-                            </DropdownMenuContent>
-                        </DropdownMenu>
-                    )}
                 </div>
             </CardHeader>
 
-            <CardContent className="pt-0">
+            <CardContent className="pt-0 flex-grow">
                 {/* Body Preview */}
-                <p className="text-sm text-gray-600 mb-3 line-clamp-2">{bodyPreview}</p>
+                <p className="text-sm text-gray-600 mb-3 line-clamp-3">{bodyPreview}</p>
 
                 {/* Variables */}
                 {template.variables.length > 0 && (
@@ -135,14 +107,57 @@ export function WhatsAppTemplateCard({
                         )}
                     </div>
                 )}
-
-                {/* Description */}
-                {template.description && (
-                    <p className="text-xs text-gray-500 mt-2 line-clamp-1">
-                        {template.description}
-                    </p>
-                )}
             </CardContent>
+
+            {showActions && (
+                <CardFooter className="pt-2 pb-3 px-4 flex justify-end gap-1 border-t bg-gray-50/50">
+                    <TooltipProvider>
+                        {onPreview && (
+                            <Tooltip>
+                                <TooltipTrigger asChild>
+                                    <Button variant="ghost" size="icon" className="h-8 w-8 hover:bg-blue-50 hover:text-blue-600" onClick={() => onPreview(template)}>
+                                        <Eye className="h-4 w-4" />
+                                    </Button>
+                                </TooltipTrigger>
+                                <TooltipContent>Preview</TooltipContent>
+                            </Tooltip>
+                        )}
+
+                        {onClone && (
+                            <Tooltip>
+                                <TooltipTrigger asChild>
+                                    <Button variant="ghost" size="icon" className="h-8 w-8 hover:bg-green-50 hover:text-green-600" onClick={() => onClone(template)}>
+                                        <Copy className="h-4 w-4" />
+                                    </Button>
+                                </TooltipTrigger>
+                                <TooltipContent>Clone / Customize</TooltipContent>
+                            </Tooltip>
+                        )}
+
+                        {onEdit && template.isCustom && (
+                            <Tooltip>
+                                <TooltipTrigger asChild>
+                                    <Button variant="ghost" size="icon" className="h-8 w-8 hover:bg-orange-50 hover:text-orange-600" onClick={() => onEdit(template)}>
+                                        <Edit className="h-4 w-4" />
+                                    </Button>
+                                </TooltipTrigger>
+                                <TooltipContent>Edit</TooltipContent>
+                            </Tooltip>
+                        )}
+
+                        {onDelete && (
+                            <Tooltip>
+                                <TooltipTrigger asChild>
+                                    <Button variant="ghost" size="icon" className="h-8 w-8 hover:bg-red-50 hover:text-red-600" onClick={() => onDelete(template)}>
+                                        <Trash2 className="h-4 w-4" />
+                                    </Button>
+                                </TooltipTrigger>
+                                <TooltipContent>Delete</TooltipContent>
+                            </Tooltip>
+                        )}
+                    </TooltipProvider>
+                </CardFooter>
+            )}
         </Card>
     )
 }

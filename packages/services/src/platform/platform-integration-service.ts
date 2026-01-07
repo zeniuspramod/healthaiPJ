@@ -12,6 +12,8 @@ import {
     createGoogleAnalyticsProvider,
     createOpenAIProvider,
     createGeminiProvider,
+    createAWSS3Provider,
+    createGCPStorageProvider,
     type TestConnectionResult,
     type HealthCheckResult,
     type EmailOptions
@@ -74,6 +76,25 @@ export class PlatformIntegrationService {
                 return createAWSSESProvider(config as any)
             default:
                 throw new Error(`Unsupported email provider: ${integration.provider}`)
+        }
+    }
+
+    /**
+     * Get storage provider
+     */
+    static async getStorageProvider() {
+        const integration = await this.getIntegration('storage')
+        if (!integration) return null
+
+        const config = decryptConfig(integration.config as string)
+
+        switch (integration.provider) {
+            case 'aws-s3':
+                return createAWSS3Provider(config as any)
+            case 'gcp-storage':
+                return createGCPStorageProvider(config as any)
+            default:
+                throw new Error(`Unsupported storage provider: ${integration.provider}`)
         }
     }
 

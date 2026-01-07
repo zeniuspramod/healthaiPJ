@@ -22,6 +22,7 @@ interface LabTest {
 interface Discount {
     id: string
     name: string
+    code: string
     type: "PERCENTAGE" | "FLAT" | "PACKAGE" | "REFERRAL" | "SEASONAL"
     value: number
     minOrderValue?: number
@@ -47,6 +48,7 @@ export function DiscountFormDialog({ open, onOpenChange, discount, onSave }: Dis
 
     const [formData, setFormData] = useState({
         name: "",
+        code: "",
         type: "PERCENTAGE" as const,
         value: 0,
         minOrderValue: 0,
@@ -64,6 +66,7 @@ export function DiscountFormDialog({ open, onOpenChange, discount, onSave }: Dis
             if (discount) {
                 setFormData({
                     name: discount.name,
+                    code: discount.code,
                     type: discount.type,
                     value: discount.value,
                     minOrderValue: discount.minOrderValue || 0,
@@ -95,6 +98,7 @@ export function DiscountFormDialog({ open, onOpenChange, discount, onSave }: Dis
     const resetForm = () => {
         setFormData({
             name: "",
+            code: "",
             type: "PERCENTAGE",
             value: 0,
             minOrderValue: 0,
@@ -126,10 +130,10 @@ export function DiscountFormDialog({ open, onOpenChange, discount, onSave }: Dis
     }
 
     const handleSubmit = async () => {
-        if (!formData.name || formData.value <= 0) {
+        if (!formData.name || !formData.code || formData.value <= 0) {
             toast({
                 title: "Validation Error",
-                description: "Please fill in all required fields",
+                description: "Please fill in all required fields (Name, Code, Value)",
                 variant: "destructive",
             })
             return
@@ -200,13 +204,23 @@ export function DiscountFormDialog({ open, onOpenChange, discount, onSave }: Dis
 
                 <div className="space-y-6 py-4">
                     {/* Basic Information */}
-                    <div className="space-y-2">
-                        <Label>Discount Name *</Label>
-                        <Input
-                            placeholder="New Year Sale, Senior Citizen Discount, etc."
-                            value={formData.name}
-                            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        />
+                    <div className="grid grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                            <Label>Discount Name *</Label>
+                            <Input
+                                placeholder="New Year Sale"
+                                value={formData.name}
+                                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                            />
+                        </div>
+                        <div className="space-y-2">
+                            <Label>Discount Code *</Label>
+                            <Input
+                                placeholder="SALE2024"
+                                value={formData.code}
+                                onChange={(e) => setFormData({ ...formData, code: e.target.value.toUpperCase() })}
+                            />
+                        </div>
                     </div>
 
                     <div className="grid grid-cols-2 gap-4">

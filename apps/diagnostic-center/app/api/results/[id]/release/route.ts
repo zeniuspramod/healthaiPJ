@@ -4,7 +4,7 @@ import { getDiagnosticTenantContext } from "@healthai/database"
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
     const user = await getCurrentUser()
-    if ( !user || !user.tenantId) {
+    if (!user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
@@ -50,6 +50,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
             }
         })
 
+
         // Emit Socket.IO event
         const { SocketEvents } = await import('@/lib/socket/socket-events')
         SocketEvents.emitLabResultReleased(tenantId, {
@@ -59,6 +60,11 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
             orderNumber: labOrder.orderNumber,
             patientName: `${labOrder.patient.firstName} ${labOrder.patient.lastName}`
         })
+
+        // Trigger queue refresh to remove completed item
+        const { emitQueueUpdate } = await import('@/lib/socket-server')
+        emitQueueUpdate(tenantId, { type: 'lab' })
+
 
         return NextResponse.json({
             success: true,

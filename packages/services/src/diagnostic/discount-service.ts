@@ -8,6 +8,7 @@ import { getDiagnosticTenantContext, DiagnosticTypes } from '@healthai/database'
 export interface CreateDiscountInput {
     tenantId: string
     name: string
+    code: string
     type: 'PERCENTAGE' | 'FLAT' | 'PACKAGE' | 'REFERRAL' | 'SEASONAL'
     value: number
     minOrderValue?: number
@@ -36,6 +37,7 @@ export class DiscountService {
             data: {
                 tenantId: input.tenantId,
                 name: input.name,
+                code: input.code.toUpperCase(), // Ensure uppercase
                 type: input.type,
                 value: input.value,
                 minOrderValue: input.minOrderValue,
@@ -45,6 +47,66 @@ export class DiscountService {
                 maxUsagePerPatient: input.maxUsagePerPatient
             }
         })
+    }
+
+    /**
+     * Validate a discount code
+     */
+    static async validateDiscount(
+        tenantId: string,
+        code: string,
+        orderAmount: number,
+        testIds: string[] = []
+    ) {
+        const { db } = await getDiagnosticTenantContext(tenantId)
+        const now = new Date()
+
+        const discount = await db.discount.findFirst({
+            where: {
+                tenantId,
+                code: code.toUpperCase(),
+                isActive: true,
+                validFrom: { lte: now },
+                validTo: { gte: now }
+            }
+        })
+
+        if (!discount) {
+            return { valid: false, message: 'Invalid or expired discount code' }
+        }
+
+        // Check minimum order value
+        if (discount.minOrderValue && orderAmount < discount.minOrderValue) {
+            return {
+                valid: false,
+                message: `Minimum order value of ₹${discount.minOrderValue} required`
+            }
+        }
+
+        // Check test applicability
+        if (!discount.applicableTests.includes('ALL')) {
+            const hasApplicableTest = testIds.some(testId =>
+                discount.applicableTests.includes(testId)
+            )
+            if (!hasApplicableTest) {
+                return {
+                    valid: false,
+                    message: 'Discount not applicable for selected tests'
+                }
+            }
+        }
+
+        // Calculate potential savings
+        const discountAmount = this.calculateDiscountAmount(discount, orderAmount)
+
+        return {
+            valid: true,
+            code: discount.code,
+            name: discount.name,
+            type: discount.type,
+            value: discount.value,
+            discountAmount
+        }
     }
 
     /**
@@ -196,9 +258,14 @@ export class DiscountService {
     ) {
         const { db } = await getDiagnosticTenantContext(tenantId)
 
+        const data: any = { ...updates }
+        if (data.code) {
+            data.code = data.code.toUpperCase()
+        }
+
         return await db.discount.update({
             where: { id: discountId },
-            data: updates
+            data: data
         })
     }
 

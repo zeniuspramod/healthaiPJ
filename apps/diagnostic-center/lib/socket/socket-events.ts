@@ -461,4 +461,28 @@ export class SocketEvents {
         })
         console.log(`📤 [Socket] appointment:checked-in → tenant:${tenantId} (${appointment.appointmentNumber})`)
     }
+    /**
+         * Emit when a lab order is rejected
+         */
+    static emitLabOrderRejected(tenantId: string, order: { orderId: string; orderNumber: string; patientName: string; reason: string }) {
+        const io = this.getIO()
+        if (!io) return
+        io.to(`tenant:${tenantId}`).emit('lab-order:rejected', {
+            ...order,
+            timestamp: new Date().toISOString()
+        })
+        console.log(`📤 [Socket] lab-order:rejected → tenant:${tenantId} (${order.orderNumber})`)
+    }
+    /**
+     * Emit when an imaging order is rejected
+     */
+    static emitImagingOrderRejected(tenantId: string, order: { orderId: string; orderNumber: string; patientName: string; reason: string }) {
+        const io = this.getIO()
+        if (!io) return
+        io.to(`tenant:${tenantId}`).emit('imaging-order:rejected', {
+            ...order,
+            timestamp: new Date().toISOString()
+        })
+        console.log(`📤 [Socket] imaging-order:rejected → tenant:${tenantId} (${order.orderNumber})`)
+    }
 }

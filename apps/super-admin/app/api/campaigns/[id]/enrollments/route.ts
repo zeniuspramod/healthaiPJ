@@ -20,20 +20,65 @@ export async function GET(
         const pageSize = parseInt(searchParams.get('pageSize') || '20')
         const skip = (page - 1) * pageSize
 
-        const [enrollments, total] = await Promise.all([
+        const [enrollmentsRAW, total] = await Promise.all([
             managementDb.platformCampaignEnrollment.findMany({
                 where: { campaignId: id },
                 orderBy: { createdAt: 'desc' },
                 take: pageSize,
                 skip,
-                include: {
-                    // Try to include related entity info if possible or just fetch raw
-                }
             }),
             managementDb.platformCampaignEnrollment.count({
                 where: { campaignId: id }
             })
         ])
+
+        // Collect IDs
+        const tenantIds = enrollmentsRAW
+            .filter(e => e.tenantId)
+            .map(e => e.tenantId as string)
+
+        const leadIds = enrollmentsRAW
+            .filter(e => e.leadId)
+            .map(e => e.leadId as string)
+
+        // Fetch Names
+        const [tenants, leads] = await Promise.all([
+            tenantIds.length > 0
+                ? managementDb.tenant.findMany({
+                    where: { id: { in: tenantIds } },
+                    select: { id: true, name: true }
+                })
+                : [],
+            leadIds.length > 0
+                ? managementDb.platformLead.findMany({
+                    where: { id: { in: leadIds } },
+                    select: { id: true, contactName: true, organizationName: true }
+                })
+                : []
+        ])
+
+        const tenantMap = new Map(tenants.map(t => [t.id, t.name]))
+        const leadMap = new Map(leads.map(l => [l.id, l.organizationName || l.contactName]))
+
+        // Map to response
+        const enrollments = enrollmentsRAW.map(e => {
+            let entityName = 'Unknown'
+            let entityType = 'Unknown'
+
+            if (e.tenantId) {
+                entityType = 'Tenant'
+                entityName = tenantMap.get(e.tenantId) || e.tenantId
+            } else if (e.leadId) {
+                entityType = 'Lead'
+                entityName = leadMap.get(e.leadId) || e.leadId
+            }
+
+            return {
+                ...e,
+                entityName,
+                entityType
+            }
+        })
 
         return NextResponse.json({
             enrollments,

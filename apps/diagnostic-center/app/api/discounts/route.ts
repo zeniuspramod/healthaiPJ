@@ -32,9 +32,10 @@ export async function POST(request: NextRequest) {
         }
 
         const body = await request.json()
-        const { name, type, value, minOrderValue, applicableTests, validFrom, validTo, isActive, maxUsagePerPatient } = body
 
-        if (!name || !type || !value || !validFrom || !validTo) {
+        const { name, code, type, value, minOrderValue, applicableTests, validFrom, validTo, isActive, maxUsagePerPatient } = body
+
+        if (!name || !code || !type || !value || !validFrom || !validTo) {
             return NextResponse.json(
                 { error: "Missing required fields" },
                 { status: 400 }
@@ -44,6 +45,7 @@ export async function POST(request: NextRequest) {
         const newDiscount = await DiscountService.createDiscount({
             tenantId: user.tenantId,
             name,
+            code,
             type,
             value,
             minOrderValue,
@@ -78,10 +80,7 @@ export async function PUT(request: NextRequest) {
             const body = await request.json()
             const { code, orderAmount, testIds } = body
 
-            const { db } = await getDiagnosticTenantContext(user.tenantId)
-            const discountService = new DiscountService(db)
-
-            const validation = await discountService.validateDiscount(
+            const validation = await DiscountService.validateDiscount(
                 user.tenantId,
                 code,
                 orderAmount,

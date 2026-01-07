@@ -3,21 +3,7 @@
 import { useState } from "react"
 import useSWR, { mutate } from "swr"
 import {
-    Tabs,
-    TabsList,
-    TabsTrigger,
-    Button,
     useToast,
-    Dialog,
-    DialogContent,
-    DialogHeader,
-    DialogTitle,
-    DialogDescription,
-    Card,
-    CardContent,
-    CardHeader,
-    CardTitle,
-    Pagination,
     AlertDialog,
     AlertDialogAction,
     AlertDialogCancel,
@@ -27,28 +13,30 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
 } from "@healthai/ui"
-import { Plus, Loader2 } from "lucide-react"
-import { TemplateList } from "../../components/communication-templates/template-list"
-import { TemplateForm } from "../../components/communication-templates/template-form"
+import { Loader2, Plus } from "lucide-react"
+import { TemplateListSidebar } from "../../components/communication-templates/template-list-sidebar"
+import { TemplateEditorPanel } from "../../components/communication-templates/template-editor-panel"
 
-// Extended fetcher to handle return types
 const fetcher = (url: string) => fetch(url).then(r => r.json())
 
 export function CommunicationTemplateManager() {
+    // UI State
     const [activeTab, setActiveTab] = useState("EMAIL")
-    const [isCreateOpen, setIsCreateOpen] = useState(false)
-    const [editingTemplate, setEditingTemplate] = useState<any | null>(null)
+    const [selectedTemplateId, setSelectedTemplateId] = useState<string | null>(null)
+    const [isCreating, setIsCreating] = useState(false)
     const [isSubmitting, setIsSubmitting] = useState(false)
-    const [templateToDelete, setTemplateToDelete] = useState<any | null>(null)
+
+    // Delete State
+    const [templateToDelete, setTemplateToDelete] = useState<string | null>(null)
     const [isDeleting, setIsDeleting] = useState(false)
 
-    // Pagination state
+    // Pagination State
     const [page, setPage] = useState(1)
     const [pageSize, setPageSize] = useState(10)
 
     const { toast } = useToast()
 
-    // Fetch templates based on active tab and pagination
+    // Fetch Data
     const { data, error, isLoading } = useSWR(
         `/api/communication-templates?type=${activeTab}&page=${page}&pageSize=${pageSize}`,
         fetcher,
@@ -57,53 +45,63 @@ export function CommunicationTemplateManager() {
         }
     )
 
-    // Derived state from API response
     const templates = data?.templates || []
     const total = data?.total || 0
     const totalPages = data?.totalPages || 0
 
+    // Handlers
     const handleTabChange = (val: string) => {
         setActiveTab(val)
-        setPage(1) // Reset to first page on tab change
+        setPage(1)
+        setSelectedTemplateId(null)
+        setIsCreating(false)
     }
 
-    const handleCreate = async (data: any) => {
-        setIsSubmitting(true)
-        try {
-            const res = await fetch('/api/communication-templates', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data)
-            })
-
-            if (!res.ok) throw new Error('Failed to create')
-
-            toast({ title: "Success", description: "Template created successfully." })
-            setIsCreateOpen(false)
-            mutate(`/api/communication-templates?type=${activeTab}&page=${page}&pageSize=${pageSize}`)
-        } catch (e) {
-            toast({ title: "Error", description: "Failed to create template.", variant: "destructive" })
-        } finally {
-            setIsSubmitting(false)
-        }
+    const handleSelectTemplate = (id: string) => {
+        setIsCreating(false)
+        setSelectedTemplateId(id)
     }
 
-    const handleUpdate = async (data: any) => {
+    const handleStartCreate = () => {
+        setSelectedTemplateId(null)
+        setIsCreating(true)
+    }
+
+    const handleSave = async (formData: any) => {
         setIsSubmitting(true)
         try {
-            const res = await fetch(`/api/communication-templates/${editingTemplate.id}`, {
-                method: 'PATCH',
+            const isUpdate = !!selectedTemplateId && !isCreating
+            const url = isUpdate
+                ? `/api/communication-templates/${selectedTemplateId}`
+                : '/api/communication-templates'
+            const method = isUpdate ? 'PATCH' : 'POST'
+
+            const payload = {
+                ...formData,
+                type: activeTab // Ensure type matches active tab for new items
+            }
+
+            const res = await fetch(url, {
+                method,
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data)
+                body: JSON.stringify(payload)
             })
 
-            if (!res.ok) throw new Error('Failed to update')
+            if (!res.ok) throw new Error('Failed to save')
 
-            toast({ title: "Success", description: "Template updated successfully." })
-            setEditingTemplate(null)
-            mutate(`/api/communication-templates?type=${activeTab}&page=${page}&pageSize=${pageSize}`)
+            toast({ title: "Success", description: "Template saved successfully." })
+
+            // Refetch list
+            mutate(`/api/communication-templates?type=${activeTab}&page=${page}&pageSize=${pageSize}`).then(() => {
+                if (!isUpdate) {
+                    // If created, we might want to select it, or just reset creation state
+                    setIsCreating(false)
+                    // Ideally we'd get the new ID and select it, but for now just going back to list state
+                }
+            })
+
         } catch (e) {
-            toast({ title: "Error", description: "Failed to update template.", variant: "destructive" })
+            toast({ title: "Error", description: "Failed to save template.", variant: "destructive" })
         } finally {
             setIsSubmitting(false)
         }
@@ -121,6 +119,11 @@ export function CommunicationTemplateManager() {
             if (!res.ok) throw new Error('Failed to delete')
 
             toast({ title: "Success", description: "Template deleted successfully." })
+
+            if (selectedTemplateId === templateToDelete) {
+                setSelectedTemplateId(null)
+            }
+
             setTemplateToDelete(null)
             mutate(`/api/communication-templates?type=${activeTab}&page=${page}&pageSize=${pageSize}`)
         } catch (e) {
@@ -130,111 +133,57 @@ export function CommunicationTemplateManager() {
         }
     }
 
-    const openCreateDialog = () => {
-        setEditingTemplate(null)
-        setIsCreateOpen(true)
-    }
-
-    const openEditDialog = (template: any) => {
-        setEditingTemplate(template)
-        setIsCreateOpen(true)
-    }
+    // Determine what to show in editor panel
+    const selectedTemplate = templates.find((t: any) => t.id === selectedTemplateId)
 
     return (
-        <div className="space-y-6">
-            <div className="flex items-center justify-between">
-                <div>
-                    <h1 className="text-3xl font-bold text-[#1E3A5F]">Communication Templates</h1>
-                    <p className="text-muted-foreground">
-                        Manage templates for automated communications across all channels.
-                    </p>
-                </div>
-                <Button onClick={openCreateDialog} className="bg-[#FF6B35] hover:bg-[#FF6B35]/90">
-                    <Plus className="h-4 w-4 mr-2" />
-                    Create Template
-                </Button>
-            </div>
+        <div className="flex h-[calc(100vh-65px)] overflow-hidden">
+            {/* Left Sidebar */}
+            <TemplateListSidebar
+                templates={templates}
+                activeTab={activeTab}
+                onTabChange={handleTabChange}
+                selectedId={isCreating ? null : selectedTemplateId}
+                onSelect={handleSelectTemplate}
+                onCreate={handleStartCreate}
+                isLoading={isLoading}
+                page={page}
+                totalPages={totalPages}
+                pageSize={pageSize}
+                total={total}
+                onPageChange={setPage}
+                onPageSizeChange={setPageSize}
+            />
 
-            <Card>
-                <CardContent className="pt-6">
-                    <Tabs value={activeTab} onValueChange={handleTabChange}>
-                        <TabsList>
-                            <TabsTrigger value="EMAIL">Email</TabsTrigger>
-                            <TabsTrigger value="SMS">SMS</TabsTrigger>
-                            <TabsTrigger value="WHATSAPP">WhatsApp</TabsTrigger>
-                            <TabsTrigger value="VOICE">Voice</TabsTrigger>
-                        </TabsList>
-                    </Tabs>
-                </CardContent>
-            </Card>
-
-            <Card>
-                <CardHeader>
-                    <CardTitle className="text-[#1E3A5F]">Templates ({total})</CardTitle>
-                </CardHeader>
-                <CardContent>
-                    {isLoading && !data ? (
-                        <div className="flex items-center justify-center py-12">
-                            <Loader2 className="h-8 w-8 animate-spin text-secondary" />
-                        </div>
-                    ) : (
-                        <>
-                            <div className="min-h-[200px]">
-                                <TemplateList
-                                    templates={templates}
-                                    onEdit={openEditDialog}
-                                    onDelete={(id) => setTemplateToDelete(id)}
-                                />
-                            </div>
-
-                            <Pagination
-                                currentPage={page}
-                                totalPages={totalPages}
-                                pageSize={pageSize}
-                                pageSizeOptions={[10, 25, 50, 100]}
-                                total={total}
-                                itemName="templates"
-                                onPageChange={setPage}
-                                onPageSizeChange={(size) => {
-                                    setPageSize(size)
-                                    setPage(1)
-                                }}
-                                isLoading={isLoading}
-                                isError={!!error}
-                                error={error}
-                                onRetry={() => mutate(`/api/communication-templates?type=${activeTab}&page=${page}&pageSize=${pageSize}`)}
-                            />
-                        </>
-                    )}
-                </CardContent>
-            </Card>
-
-            {/* Create/Edit Dialog */}
-            <Dialog
-                open={isCreateOpen}
-                onOpenChange={(open) => {
-                    if (!open) {
-                        setIsCreateOpen(false)
-                        setEditingTemplate(null)
-                    }
-                }}
-            >
-                <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
-                    <DialogHeader>
-                        <DialogTitle>{editingTemplate ? 'Edit Template' : 'Create New Template'}</DialogTitle>
-                        <DialogDescription>
-                            Configure the content and settings for this communication template.
-                        </DialogDescription>
-                    </DialogHeader>
-
-                    <TemplateForm
-                        initialData={editingTemplate || { type: activeTab }}
-                        onSubmit={editingTemplate ? handleUpdate : handleCreate}
-                        onCancel={() => setIsCreateOpen(false)}
+            {/* Right Editor Panel */}
+            <div className="flex-1 overflow-hidden h-full">
+                {(selectedTemplateId || isCreating) ? (
+                    <TemplateEditorPanel
+                        template={isCreating ? { type: activeTab } : selectedTemplate}
+                        activeType={activeTab}
+                        onSave={handleSave}
+                        onDelete={(id) => setTemplateToDelete(id)}
                         isSubmitting={isSubmitting}
                     />
-                </DialogContent>
-            </Dialog>
+                ) : (
+                    <div className="flex flex-col items-center justify-center h-full text-muted-foreground bg-muted/10">
+                        <div className="p-8 text-center">
+                            <h3 className="text-xl font-semibold mb-2">Welcome to Communication Templates</h3>
+                            <p className="max-w-md mx-auto text-sm text-muted-foreground mb-6">
+                                Select a template from the list to edit, or create a new one to get started.
+                                Support available for Email, SMS, WhatsApp, and Voice.
+                            </p>
+                            <button
+                                onClick={handleStartCreate}
+                                className="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 bg-[#1E3A5F] text-white hover:bg-[#1E3A5F]/90 h-10 px-4 py-2"
+                            >
+                                <Plus className="mr-2 h-4 w-4" />
+                                Create First Template
+                            </button>
+                        </div>
+                    </div>
+                )}
+            </div>
 
             {/* Delete Confirmation Dialog */}
             <AlertDialog open={!!templateToDelete} onOpenChange={(open) => !open && setTemplateToDelete(null)}>

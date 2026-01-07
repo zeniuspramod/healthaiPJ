@@ -9,7 +9,10 @@ export const metadata = {
 export default function CommunicationTemplatesPage() {
     return (
         <SuperAdminLayout>
-            <CommunicationTemplateManager />
+            {/* Negative margin to counteract default layout padding if necessary, or just a wrapper */}
+            <div className="-m-8 h-[calc(100vh-65px)]">
+                <CommunicationTemplateManager />
+            </div>
         </SuperAdminLayout>
     )
 }

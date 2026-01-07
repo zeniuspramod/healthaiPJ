@@ -4,7 +4,7 @@ import { getDiagnosticTenantContext } from "@healthai/database"
 
 export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
     const user = await getCurrentUser()
-    if ( !user || !user.tenantId) {
+    if (!user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
@@ -39,6 +39,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
                 items: {
                     select: {
                         id: true,
+                        testId: true,
                         testName: true,
                         parameter: true,
                         value: true,
@@ -67,13 +68,36 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
             }
         })
 
+        // Get tenant billing profile from management database for address/GST
+        const { managementDb } = await import('@healthai/database')
+        const billingProfile = await managementDb.billingProfile.findUnique({
+            where: { tenantId }
+        })
+
+        // Fetch authoritative Test Names using testIds from result items
+        // This fixes the issue where testName in items might be the parameter name
+        const testIds = Array.from(new Set(report.items.map(item => item.testId).filter(id => !!id))) as string[]
+
+        let testNamesMap: Record<string, string> = {}
+
+        if (testIds.length > 0) {
+            const labTests = await db.labTest.findMany({
+                where: { id: { in: testIds } },
+                select: { id: true, name: true }
+            })
+            testNamesMap = Object.fromEntries(labTests.map(t => [t.id, t.name]))
+        }
+
         return NextResponse.json({
             report,
+            testNamesMap,
             tenant: {
-                name: tenantConfig?.tenantName || 'Diagnostic Center',
-                address: '', // Not stored in TenantConfig
-                phone: '',   // Not stored in TenantConfig
-                email: ''    // Not stored in TenantConfig
+                name: billingProfile?.legalName || tenantConfig?.tenantName || 'Diagnostic Center', // Prefer Legal Name
+                address: billingProfile ?
+                    [billingProfile.addressLine1, billingProfile.addressLine2, billingProfile.city, billingProfile.state, billingProfile.postalCode].filter(Boolean).join(', ') : '',
+                phone: '',
+                email: '',
+                gstin: billingProfile?.taxId || ''
             }
         })
     } catch (error: any) {

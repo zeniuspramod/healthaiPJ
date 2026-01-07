@@ -15,6 +15,7 @@ import Link from "next/link"
 import { format } from "date-fns"
 import { TenantStatusManager } from "@/components/super-admin/tenant-status-manager"
 import { TenantDetailsTabs } from "@/components/super-admin/tenant-details-tabs"
+import { SeedDataButton } from "@/components/super-admin/seed-data-button"
 import { withSuperAdminPage } from "@/lib/with-super-admin-page"
 import { useTenant } from "@/lib/hooks"
 import { AlertTriangle, CheckCircle, Clock, XCircle, AlertCircle, Wrench } from "lucide-react"
@@ -123,7 +124,12 @@ function TenantDetailsPage({ params }: TenantDetailsPageProps) {
               <p className="text-muted-foreground">Tenant ID: {tenant.id}</p>
             </div>
           </div>
-          <TenantStatusManager tenant={tenant} onStatusChange={mutate} />
+          <div className="flex items-center gap-2">
+            {tenant.type === 'diagnostic_center' && (
+              <SeedDataButton tenantId={tenant.id} />
+            )}
+            <TenantStatusManager tenant={tenant} onStatusChange={mutate} />
+          </div>
         </div>
 
         {/* Overview Cards */}

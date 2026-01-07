@@ -33,7 +33,7 @@ import {
     Badge,
     Checkbox
 } from '@healthai/ui'
-import { Plus, Search, Loader2, MessageSquare, Download } from 'lucide-react'
+import { Plus, Search, Loader2, MessageSquare, Download, Eye } from 'lucide-react'
 import useSWR from 'swr'
 
 const fetcher = (url: string) => fetch(url).then(res => res.json())
@@ -218,9 +218,24 @@ export default function WhatsAppTemplatesPage() {
         )
     }
 
-    const filteredTemplates = templates?.filter((t: any) =>
+    const handleClone = (template: any) => {
+        const cloneData = {
+            ...template,
+            id: undefined,
+            name: `${template.name} (Copy)`,
+            body: template.body || template.defaultBody,
+            header: template.header || template.defaultHeader,
+            footer: template.footer || template.defaultFooter,
+            buttons: template.buttons || template.defaultButtons,
+            isCustom: true
+        }
+        setSelectedTemplate(cloneData)
+        setIsCreateDialogOpen(true)
+    }
+
+    const filteredTemplates = Array.isArray(templates) ? templates.filter((t: any) =>
         searchTerm === '' || t.name.toLowerCase().includes(searchTerm.toLowerCase())
-    )
+    ) : []
 
     return (
         <div className="space-y-6">
@@ -304,13 +319,14 @@ export default function WhatsAppTemplatesPage() {
                 ) : filteredTemplates?.length > 0 ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                         {filteredTemplates.map((template: any) => (
-                            <div key={template.id} className="relative">
+                            <div key={template.id} className="relative h-full">
                                 <WhatsAppTemplateCard
                                     template={{
                                         ...template,
                                         defaultBody: template.body,
                                         defaultHeader: template.header,
-                                        defaultFooter: template.footer
+                                        defaultFooter: template.footer,
+                                        isCustom: template.isCustom
                                     }}
                                     onEdit={(t) => {
                                         setSelectedTemplate(template)
@@ -324,10 +340,11 @@ export default function WhatsAppTemplatesPage() {
                                         setSelectedTemplate(template)
                                         setIsPreviewDialogOpen(true)
                                     }}
-                                    showActions={template.isCustom}
+                                    onClone={() => handleClone(template)}
+                                    showActions={true}
                                 />
                                 {!template.isCustom && (
-                                    <Badge className="absolute top-2 right-2 bg-blue-100 text-blue-800">
+                                    <Badge className="absolute top-2 right-2 bg-blue-100 text-blue-800 z-10">
                                         Global
                                     </Badge>
                                 )}
@@ -358,14 +375,24 @@ export default function WhatsAppTemplatesPage() {
             </div>
 
             {/* Create Dialog */}
-            <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
+            <Dialog
+                open={isCreateDialogOpen}
+                onOpenChange={(open) => {
+                    setIsCreateDialogOpen(open)
+                    if (!open) setSelectedTemplate(null)
+                }}
+            >
                 <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
                     <DialogHeader>
                         <DialogTitle>Create Custom WhatsApp Template</DialogTitle>
                     </DialogHeader>
                     <WhatsAppTemplateForm
+                        template={selectedTemplate?.id === undefined ? selectedTemplate : undefined}
                         onSubmit={handleCreate}
-                        onCancel={() => setIsCreateDialogOpen(false)}
+                        onCancel={() => {
+                            setIsCreateDialogOpen(false)
+                            setSelectedTemplate(null)
+                        }}
                         isLoading={isSubmitting}
                         showRecommended={false}
                     />
@@ -413,21 +440,42 @@ export default function WhatsAppTemplatesPage() {
                                 {globalTemplates.map((template: any) => (
                                     <div
                                         key={template.id}
-                                        className="flex items-start space-x-3 p-3 border rounded-lg hover:bg-gray-50"
+                                        className="flex items-start space-x-3 p-3 border rounded-lg hover:bg-gray-50 bg-white"
                                     >
                                         <Checkbox
                                             checked={selectedGlobalTemplates.includes(template.id)}
                                             onCheckedChange={() => toggleGlobalTemplate(template.id)}
+                                            className="mt-1"
                                         />
                                         <div className="flex-1">
-                                            <div className="flex items-center gap-2">
-                                                <h4 className="font-medium">{template.name}</h4>
-                                                {template.isRecommended && (
-                                                    <Badge variant="secondary">Recommended</Badge>
-                                                )}
+                                            <div className="flex items-center justify-between">
+                                                <div className="flex items-center gap-2">
+                                                    <h4 className="font-medium text-sm">{template.name}</h4>
+                                                    {template.isRecommended && (
+                                                        <Badge variant="secondary" className="text-[10px] h-5">Recommended</Badge>
+                                                    )}
+                                                </div>
+                                                <Button
+                                                    variant="ghost"
+                                                    size="icon"
+                                                    className="h-6 w-6 text-gray-400 hover:text-blue-600"
+                                                    onClick={(e) => {
+                                                        e.stopPropagation()
+                                                        setSelectedTemplate({
+                                                            ...template,
+                                                            body: template.defaultBody,
+                                                            header: template.defaultHeader,
+                                                            footer: template.defaultFooter,
+                                                            buttons: template.defaultButtons
+                                                        })
+                                                        setIsPreviewDialogOpen(true)
+                                                    }}
+                                                >
+                                                    <Eye className="h-3 w-3" />
+                                                </Button>
                                             </div>
-                                            <p className="text-sm text-gray-600 mt-1">
-                                                {template.description || template.defaultBody.substring(0, 100)}...
+                                            <p className="text-xs text-gray-500 mt-1 line-clamp-2">
+                                                {template.description || template.defaultBody?.substring(0, 100)}...
                                             </p>
                                         </div>
                                     </div>
@@ -435,7 +483,7 @@ export default function WhatsAppTemplatesPage() {
                             </div>
                         ) : (
                             <div className="flex justify-center py-8">
-                                <Loader2 className="h-6 w-6 animate-spin" />
+                                <Loader2 className="h-6 w-6 animate-spin text-gray-400" />
                             </div>
                         )}
                         <div className="flex justify-end gap-2 pt-4 border-t">

@@ -156,7 +156,6 @@ export class QueueService {
         const orders = await db.labOrder.findMany({
             where: {
                 tenantId,
-                createdAt: { gte: today },
                 status: {
                     in: ['pending', 'collected', 'processing']
                     // 'completed' is already excluded by not being in the 'in' array

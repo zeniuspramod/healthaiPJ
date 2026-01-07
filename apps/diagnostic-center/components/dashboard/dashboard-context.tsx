@@ -67,8 +67,12 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
     // Socket.IO real-time updates (replaces polling!)
     useQueueUpdates(
         (data) => {
-            // Full queue update
-            setActiveQueue(data.queue)
+            // Full queue update or Signal to refetch
+            if (data.queue) {
+                setActiveQueue(data.queue)
+            } else {
+                refreshData()
+            }
         },
         (data) => {
             // New item added

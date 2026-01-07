@@ -18,7 +18,11 @@ export async function GET(request: NextRequest) {
         const orders = await db.imagingOrder.findMany({
             where: {
                 tenantId: user.tenantId,
-                ...(status && { status })
+                ...(status && {
+                    status: status.includes(',')
+                        ? { in: status.split(',') }
+                        : status
+                })
             },
             include: {
                 patient: {
@@ -36,16 +40,7 @@ export async function GET(request: NextRequest) {
                         category: true
                     }
                 },
-                items: {
-                    include: {
-                        service: {
-                            select: {
-                                name: true,
-                                category: true
-                            }
-                        }
-                    }
-                }
+                items: true
             },
             orderBy: {
                 createdAt: 'asc'

@@ -9,38 +9,37 @@ export class WhatsAppTemplateService {
         const managementDb = getManagementClient()
         const { db } = await getDiagnosticTenantContext(tenantId)
 
-        // Get recommended global templates
-        const globalTemplates = await managementDb.globalWhatsAppTemplate.findMany({
-            where: { isRecommended: true }
+        // Get recommended global templates (WHATSAPP type)
+        const globalTemplates = await managementDb.communicationTemplate.findMany({
+            where: {
+                type: 'WHATSAPP',
+                isRecommended: true
+            }
         })
 
         console.log(`[TemplateService] Provisioning ${globalTemplates.length} templates for tenant ${tenantId}`)
 
         // Create tenant-specific copies
         for (const global of globalTemplates) {
+            // Extract buttons from metadata if present
+            const metadata = global.metadata as Record<string, any> | null
+            const buttons = metadata?.buttons || []
+            const buttonType = metadata?.buttonType || null
+
             await db.whatsAppTemplate.create({
                 data: {
                     tenantId,
                     name: global.name,
                     category: global.category,
                     language: global.language,
-                    header: global.defaultHeader,
-                    body: global.defaultBody,
-                    footer: global.defaultFooter,
-                    buttons: global.defaultButtons as any,
-                    buttonType: global.buttonType,
-                    // Handle dynamic typing for JSON fields if needed, or rely on Prisma types
-                    // buttons is already in data above, but we need the specific buttonType and structured buttons
-                    // Note: 'buttons' field in diagnostic schema is JSON, same as defaultButtons in global
+                    header: global.header,
+                    body: global.content, // Map content to body
+                    footer: global.footer,
+                    buttons: buttons,
+                    buttonType: buttonType,
 
-                    // Copy Phase 1 fields
-                    useRichFormatting: global.useRichFormatting,
-
-                    // Specific fields mapping if names differ - diagnostic has 'buttons' (Json) and 'buttonType' (String?)
-                    // global has 'buttons' (Json) and 'buttonType' (String?) matched
-
-                    // Explicit mapping to be safe
-                    // buttonType: global.buttonType, // Already added
+                    // Phase 1 fields defaults (CommunicationTemplate doesn't have useRichFormatting yet, assume true)
+                    useRichFormatting: true,
 
                     variables: global.variables,
                     globalTemplateId: global.id,
@@ -139,11 +138,15 @@ export class WhatsAppTemplateService {
         const managementDb = getManagementClient()
         const { db } = await getDiagnosticTenantContext(tenantId)
 
-        const global = await managementDb.globalWhatsAppTemplate.findUnique({
+        const global = await managementDb.communicationTemplate.findUnique({
             where: { id: globalTemplateId }
         })
 
         if (!global) throw new Error('Global template not found')
+
+        // Extract buttons from metadata if present
+        const metadata = global.metadata as Record<string, any> | null
+        const buttons = metadata?.buttons || []
 
         return db.whatsAppTemplate.create({
             data: {
@@ -151,10 +154,10 @@ export class WhatsAppTemplateService {
                 name: global.name,
                 category: global.category,
                 language: global.language,
-                header: global.defaultHeader,
-                body: global.defaultBody,
-                footer: global.defaultFooter,
-                buttons: global.defaultButtons as any,
+                header: global.header,
+                body: global.content,
+                footer: global.footer,
+                buttons: buttons,
                 variables: global.variables,
                 globalTemplateId: global.id,
                 isCustom: false,
@@ -169,12 +172,25 @@ export class WhatsAppTemplateService {
     static async browseGlobalTemplates() {
         const managementDb = getManagementClient()
 
-        return managementDb.globalWhatsAppTemplate.findMany({
+        const templates = await managementDb.communicationTemplate.findMany({
+            where: {
+                type: 'WHATSAPP',
+                isShared: true // Only show shared templates
+            },
             orderBy: [
                 { isRecommended: 'desc' },
                 { createdAt: 'desc' }
             ]
         })
+
+        // Map to backward-compatible format for UI
+        return templates.map(t => ({
+            ...t,
+            defaultBody: t.content,
+            defaultHeader: t.header,
+            defaultFooter: t.footer,
+            defaultButtons: (t.metadata as Record<string, any>)?.buttons || []
+        }))
     }
 
     /**

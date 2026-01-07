@@ -11,6 +11,7 @@ import { format } from "date-fns"
 interface Discount {
     id: string
     name: string
+    code: string
     type: "PERCENTAGE" | "FLAT" | "PACKAGE" | "REFERRAL" | "SEASONAL"
     value: number
     minOrderValue?: number
@@ -110,6 +111,7 @@ export default function DiscountsPage() {
 
     const filteredDiscounts = discounts.filter(discount =>
         discount.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        discount.code.toLowerCase().includes(searchQuery.toLowerCase()) ||
         discount.type.toLowerCase().includes(searchQuery.toLowerCase())
     )
 
@@ -132,7 +134,7 @@ export default function DiscountsPage() {
                         <div className="relative flex-1">
                             <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
                             <Input
-                                placeholder="Search discounts by name or type..."
+                                placeholder="Search discounts by name, code or type..."
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 className="pl-10"
@@ -167,6 +169,9 @@ export default function DiscountsPage() {
                                     <div className="flex-1">
                                         <div className="flex items-center gap-3 mb-2">
                                             <h3 className="font-semibold text-lg text-foreground">{discount.name}</h3>
+                                            <Badge variant="secondary" className="font-mono">
+                                                {discount.code}
+                                            </Badge>
                                             <Badge variant="outline" className={getTypeColor(discount.type)}>
                                                 {discount.type}
                                             </Badge>

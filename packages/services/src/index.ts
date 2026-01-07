@@ -43,6 +43,7 @@ export * from './platform/user-service'
 export { LicenseValidationService } from './platform/license-validation-service'
 export { PlatformCampaignService } from './platform/platform-campaign-service'
 export { PlatformLeadService } from './platform/platform-lead-service'
+export { StorageService } from './platform/storage-service'
 
 // Analytics Services
 export * from './platform/analytics/base-analytics'
@@ -93,6 +94,7 @@ export { CampaignService } from './diagnostic/campaign-service'
 export { LeadService } from './diagnostic/lead-service'
 export { WhatsAppBotService } from './diagnostic/whatsapp-bot-service'
 export { WhatsAppTemplateService } from './diagnostic/whatsapp-template-service'
+export { SeedService } from './diagnostic/seed-service'
 
 
 // Utils

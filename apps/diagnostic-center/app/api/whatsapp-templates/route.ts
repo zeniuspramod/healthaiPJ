@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { WhatsAppTemplateService } from '@healthai/services'
-import { auth } from '@/lib/auth'
+import { auth, getCurrentUser } from '@/lib/auth'
 
 /**
  * GET /api/whatsapp-templates

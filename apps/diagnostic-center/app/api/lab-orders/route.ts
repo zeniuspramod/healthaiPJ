@@ -5,7 +5,7 @@ import { getDiagnosticTenantContext } from "@healthai/database"
 
 export async function GET(req: NextRequest) {
     const user = await getCurrentUser()
-    if ( !user || !user.tenantId) {
+    if (!user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
@@ -83,14 +83,43 @@ export async function GET(req: NextRequest) {
                                 code: true,
                                 sampleType: true,
                                 criticalValueMin: true,
-                                criticalValueMax: true
+                                criticalValueMax: true,
+                                parameters: {
+                                    select: {
+                                        id: true,
+                                        name: true,
+                                        unit: true,
+                                        minValue: true,
+                                        maxValue: true
+                                    }
+                                }
                             }
                         },
                         package: {
                             select: {
                                 id: true,
                                 name: true,
-                                code: true
+                                code: true,
+                                tests: {
+                                    select: {
+                                        test: {
+                                            select: {
+                                                id: true,
+                                                name: true,
+                                                code: true,
+                                                parameters: {
+                                                    select: {
+                                                        id: true,
+                                                        name: true,
+                                                        unit: true,
+                                                        minValue: true,
+                                                        maxValue: true
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
@@ -133,7 +162,48 @@ export async function GET(req: NextRequest) {
             take: 100 // Limit results
         })
 
-        return NextResponse.json(orders)
+        // Format orders to include synthesized normalRange
+        const formattedOrders = orders.map(order => {
+            const items = order.items.map(item => {
+                const processParameters = (test: any, params: any[]) => {
+                    return params.map(param => {
+                        let normalRange = '-'
+
+                        if (param.minValue !== null && param.maxValue !== null) {
+                            normalRange = `${param.minValue} - ${param.maxValue} ${param.unit || ''}`
+                        } else if (param.minValue !== null) {
+                            normalRange = `> ${param.minValue} ${param.unit || ''}`
+                        } else if (param.maxValue !== null) {
+                            normalRange = `< ${param.maxValue} ${param.unit || ''}`
+                        }
+
+                        return {
+                            ...param,
+                            testName: test?.name || '',
+                            referenceRange: normalRange.trim()
+                        }
+                    })
+                }
+
+                if (item.test) {
+                    const parameters = processParameters(item.test, item.test.parameters)
+                    return { ...item, test: { ...item.test, parameters } }
+                }
+
+                if (item.package) {
+                    // Flatten parameters from all tests in the package
+                    const allPackageParameters = item.package.tests.flatMap((pt: any) =>
+                        processParameters(pt.test, pt.test.parameters)
+                    )
+                    return { ...item, package: { ...item.package, parameters: allPackageParameters } }
+                }
+
+                return item
+            })
+            return { ...order, items }
+        })
+
+        return NextResponse.json(formattedOrders)
 
     } catch (error: any) {
         console.error("Error fetching lab orders:", error)

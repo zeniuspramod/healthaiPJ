@@ -7,7 +7,7 @@ import { Button } from '@healthai/ui/components/button'
 import { Badge } from '@healthai/ui/components/badge'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@healthai/ui/components/table'
 import { useToast } from '@healthai/ui/components/use-toast'
-import { Mail, TrendingUp, Play, BarChart3 } from 'lucide-react'
+import { Mail, TrendingUp, Play, BarChart3, Pause, Square, Eye } from 'lucide-react'
 
 interface PlatformCampaign {
     id: string
@@ -108,6 +108,31 @@ export function PlatformCampaignList() {
                 {type.replace('_', ' ')}
             </Badge>
         )
+    }
+
+    const updateStatus = async (campaignId: string, newStatus: string) => {
+        try {
+            const response = await fetch(`/api/campaigns/${campaignId}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status: newStatus })
+            })
+
+            if (!response.ok) throw new Error('Failed to update status')
+
+            toast({
+                title: 'Status Updated',
+                description: `Campaign is now ${newStatus}`
+            })
+
+            fetchCampaigns()
+        } catch (error) {
+            toast({
+                title: 'Error',
+                description: 'Failed to update campaign status',
+                variant: 'destructive'
+            })
+        }
     }
 
     if (loading) {
@@ -237,18 +262,68 @@ export function PlatformCampaignList() {
                                         </TableCell>
                                         <TableCell>
                                             <div className="flex gap-1">
-                                                {campaign.status === 'draft' && (
+                                                <Button
+                                                    size="sm"
+                                                    variant="ghost"
+                                                    onClick={() => router.push(`/campaigns/${campaign.id}`)}
+                                                    title="View Details"
+                                                >
+                                                    <Eye className="h-4 w-4" />
+                                                </Button>
+
+                                                {(campaign.status === 'draft' || campaign.status === 'stopped') && (
                                                     <Button
                                                         size="sm"
                                                         variant="ghost"
-                                                        onClick={() => executeCampaign(campaign.id)}
+                                                        className="text-green-600 hover:text-green-700 hover:bg-green-50"
+                                                        onClick={() => {
+                                                            if (campaign.status === 'draft') {
+                                                                executeCampaign(campaign.id) // Initial execution
+                                                            } else {
+                                                                updateStatus(campaign.id, 'active') // Restart
+                                                            }
+                                                        }}
+                                                        title="Start Campaign"
                                                     >
                                                         <Play className="h-4 w-4" />
                                                     </Button>
                                                 )}
-                                                <Button size="sm" variant="ghost" onClick={() => router.push(`/campaigns/${campaign.id}`)}>
-                                                    <BarChart3 className="h-4 w-4" />
-                                                </Button>
+
+                                                {campaign.status === 'active' && (
+                                                    <Button
+                                                        size="sm"
+                                                        variant="ghost"
+                                                        className="text-amber-600 hover:text-amber-700 hover:bg-amber-50"
+                                                        onClick={() => updateStatus(campaign.id, 'paused')}
+                                                        title="Pause Campaign"
+                                                    >
+                                                        <Pause className="h-4 w-4" />
+                                                    </Button>
+                                                )}
+
+                                                {campaign.status === 'paused' && (
+                                                    <Button
+                                                        size="sm"
+                                                        variant="ghost"
+                                                        className="text-green-600 hover:text-green-700 hover:bg-green-50"
+                                                        onClick={() => updateStatus(campaign.id, 'active')}
+                                                        title="Resume Campaign"
+                                                    >
+                                                        <Play className="h-4 w-4" />
+                                                    </Button>
+                                                )}
+
+                                                {(campaign.status === 'active' || campaign.status === 'paused') && (
+                                                    <Button
+                                                        size="sm"
+                                                        variant="ghost"
+                                                        className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                                                        onClick={() => updateStatus(campaign.id, 'stopped')}
+                                                        title="Stop Campaign"
+                                                    >
+                                                        <Square className="h-4 w-4" />
+                                                    </Button>
+                                                )}
                                             </div>
                                         </TableCell>
                                     </TableRow>

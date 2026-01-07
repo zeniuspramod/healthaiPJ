@@ -32,7 +32,6 @@ export async function GET(request: NextRequest) {
                         unit: true,
                         minValue: true,
                         maxValue: true,
-                        normalRange: true,
                     }
                 }
             },
@@ -70,16 +69,36 @@ export async function GET(request: NextRequest) {
         })
 
         // Format response
-        const formattedTests = tests.map(test => ({
-            id: test.id,
-            type: "TEST",
-            name: test.name,
-            code: test.code,
-            price: test.mrp,
-            tat: `${test.turnaroundTime}h`,
-            category: test.category,
-            parameters: test.parameters || [],
-        }))
+        const formattedTests = tests.map(test => {
+            // Synthesize backwards-compatible normalRange for parameters
+            const parametersWithRange = test.parameters?.map(param => {
+                let normalRange = '-'
+
+                if (param.minValue !== null && param.maxValue !== null) {
+                    normalRange = `${param.minValue} - ${param.maxValue} ${param.unit || ''}`
+                } else if (param.minValue !== null) {
+                    normalRange = `> ${param.minValue} ${param.unit || ''}`
+                } else if (param.maxValue !== null) {
+                    normalRange = `< ${param.maxValue} ${param.unit || ''}`
+                }
+
+                return {
+                    ...param,
+                    normalRange: normalRange.trim()
+                }
+            }) || []
+
+            return {
+                id: test.id,
+                type: "TEST",
+                name: test.name,
+                code: test.code,
+                price: test.mrp,
+                tat: `${test.turnaroundTime}h`,
+                category: test.category,
+                parameters: parametersWithRange,
+            }
+        })
 
         const formattedPackages = packages.map(pkg => ({
             id: pkg.id,

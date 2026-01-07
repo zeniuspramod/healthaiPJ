@@ -89,6 +89,11 @@ export type LabResult = $Result.DefaultSelection<Prisma.$LabResultPayload>
  */
 export type LabResultItem = $Result.DefaultSelection<Prisma.$LabResultItemPayload>
 /**
+ * Model LabResultHistory
+ * 
+ */
+export type LabResultHistory = $Result.DefaultSelection<Prisma.$LabResultHistoryPayload>
+/**
  * Model ImagingService
  * 
  */
@@ -103,6 +108,11 @@ export type ImagingOrder = $Result.DefaultSelection<Prisma.$ImagingOrderPayload>
  * 
  */
 export type ImagingOrderItem = $Result.DefaultSelection<Prisma.$ImagingOrderItemPayload>
+/**
+ * Model ImagingOrderHistory
+ * 
+ */
+export type ImagingOrderHistory = $Result.DefaultSelection<Prisma.$ImagingOrderHistoryPayload>
 /**
  * Model ConsultationService
  * 
@@ -584,6 +594,16 @@ export class PrismaClient<
   get labResultItem(): Prisma.LabResultItemDelegate<ExtArgs>;
 
   /**
+   * `prisma.labResultHistory`: Exposes CRUD operations for the **LabResultHistory** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more LabResultHistories
+    * const labResultHistories = await prisma.labResultHistory.findMany()
+    * ```
+    */
+  get labResultHistory(): Prisma.LabResultHistoryDelegate<ExtArgs>;
+
+  /**
    * `prisma.imagingService`: Exposes CRUD operations for the **ImagingService** model.
     * Example usage:
     * ```ts
@@ -612,6 +632,16 @@ export class PrismaClient<
     * ```
     */
   get imagingOrderItem(): Prisma.ImagingOrderItemDelegate<ExtArgs>;
+
+  /**
+   * `prisma.imagingOrderHistory`: Exposes CRUD operations for the **ImagingOrderHistory** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ImagingOrderHistories
+    * const imagingOrderHistories = await prisma.imagingOrderHistory.findMany()
+    * ```
+    */
+  get imagingOrderHistory(): Prisma.ImagingOrderHistoryDelegate<ExtArgs>;
 
   /**
    * `prisma.consultationService`: Exposes CRUD operations for the **ConsultationService** model.
@@ -1358,9 +1388,11 @@ export namespace Prisma {
     QualityControl: 'QualityControl',
     LabResult: 'LabResult',
     LabResultItem: 'LabResultItem',
+    LabResultHistory: 'LabResultHistory',
     ImagingService: 'ImagingService',
     ImagingOrder: 'ImagingOrder',
     ImagingOrderItem: 'ImagingOrderItem',
+    ImagingOrderHistory: 'ImagingOrderHistory',
     ConsultationService: 'ConsultationService',
     Consultation: 'Consultation',
     Prescription: 'Prescription',
@@ -1405,7 +1437,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "tenantConfig" | "patient" | "labTest" | "testParameter" | "testParameterReferenceRange" | "testPackage" | "testPackageItem" | "appointmentSlot" | "appointment" | "labOrder" | "labOrderItem" | "sampleTracking" | "qualityControl" | "labResult" | "labResultItem" | "imagingService" | "imagingOrder" | "imagingOrderItem" | "consultationService" | "consultation" | "prescription" | "discount" | "discountApplication" | "payment" | "equipment" | "slotAvailability" | "referringProvider" | "commissionLedger" | "user" | "userSession" | "userSessionActivity" | "securityEvent" | "userSchedule" | "holiday" | "slotTemplate" | "campaign" | "campaignMessage" | "lead" | "leadActivity" | "leadImportBatch" | "whatsAppConversation" | "whatsAppMessage" | "whatsAppTemplate" | "scheduledReminder" | "messageQueue" | "integration" | "integrationLog"
+      modelProps: "tenantConfig" | "patient" | "labTest" | "testParameter" | "testParameterReferenceRange" | "testPackage" | "testPackageItem" | "appointmentSlot" | "appointment" | "labOrder" | "labOrderItem" | "sampleTracking" | "qualityControl" | "labResult" | "labResultItem" | "labResultHistory" | "imagingService" | "imagingOrder" | "imagingOrderItem" | "imagingOrderHistory" | "consultationService" | "consultation" | "prescription" | "discount" | "discountApplication" | "payment" | "equipment" | "slotAvailability" | "referringProvider" | "commissionLedger" | "user" | "userSession" | "userSessionActivity" | "securityEvent" | "userSchedule" | "holiday" | "slotTemplate" | "campaign" | "campaignMessage" | "lead" | "leadActivity" | "leadImportBatch" | "whatsAppConversation" | "whatsAppMessage" | "whatsAppTemplate" | "scheduledReminder" | "messageQueue" | "integration" | "integrationLog"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2459,6 +2491,76 @@ export namespace Prisma {
           }
         }
       }
+      LabResultHistory: {
+        payload: Prisma.$LabResultHistoryPayload<ExtArgs>
+        fields: Prisma.LabResultHistoryFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.LabResultHistoryFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LabResultHistoryPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.LabResultHistoryFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LabResultHistoryPayload>
+          }
+          findFirst: {
+            args: Prisma.LabResultHistoryFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LabResultHistoryPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.LabResultHistoryFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LabResultHistoryPayload>
+          }
+          findMany: {
+            args: Prisma.LabResultHistoryFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LabResultHistoryPayload>[]
+          }
+          create: {
+            args: Prisma.LabResultHistoryCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LabResultHistoryPayload>
+          }
+          createMany: {
+            args: Prisma.LabResultHistoryCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.LabResultHistoryCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LabResultHistoryPayload>[]
+          }
+          delete: {
+            args: Prisma.LabResultHistoryDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LabResultHistoryPayload>
+          }
+          update: {
+            args: Prisma.LabResultHistoryUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LabResultHistoryPayload>
+          }
+          deleteMany: {
+            args: Prisma.LabResultHistoryDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.LabResultHistoryUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.LabResultHistoryUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LabResultHistoryPayload>
+          }
+          aggregate: {
+            args: Prisma.LabResultHistoryAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLabResultHistory>
+          }
+          groupBy: {
+            args: Prisma.LabResultHistoryGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LabResultHistoryGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.LabResultHistoryCountArgs<ExtArgs>
+            result: $Utils.Optional<LabResultHistoryCountAggregateOutputType> | number
+          }
+        }
+      }
       ImagingService: {
         payload: Prisma.$ImagingServicePayload<ExtArgs>
         fields: Prisma.ImagingServiceFieldRefs
@@ -2666,6 +2768,76 @@ export namespace Prisma {
           count: {
             args: Prisma.ImagingOrderItemCountArgs<ExtArgs>
             result: $Utils.Optional<ImagingOrderItemCountAggregateOutputType> | number
+          }
+        }
+      }
+      ImagingOrderHistory: {
+        payload: Prisma.$ImagingOrderHistoryPayload<ExtArgs>
+        fields: Prisma.ImagingOrderHistoryFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ImagingOrderHistoryFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ImagingOrderHistoryPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ImagingOrderHistoryFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ImagingOrderHistoryPayload>
+          }
+          findFirst: {
+            args: Prisma.ImagingOrderHistoryFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ImagingOrderHistoryPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ImagingOrderHistoryFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ImagingOrderHistoryPayload>
+          }
+          findMany: {
+            args: Prisma.ImagingOrderHistoryFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ImagingOrderHistoryPayload>[]
+          }
+          create: {
+            args: Prisma.ImagingOrderHistoryCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ImagingOrderHistoryPayload>
+          }
+          createMany: {
+            args: Prisma.ImagingOrderHistoryCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ImagingOrderHistoryCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ImagingOrderHistoryPayload>[]
+          }
+          delete: {
+            args: Prisma.ImagingOrderHistoryDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ImagingOrderHistoryPayload>
+          }
+          update: {
+            args: Prisma.ImagingOrderHistoryUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ImagingOrderHistoryPayload>
+          }
+          deleteMany: {
+            args: Prisma.ImagingOrderHistoryDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ImagingOrderHistoryUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.ImagingOrderHistoryUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ImagingOrderHistoryPayload>
+          }
+          aggregate: {
+            args: Prisma.ImagingOrderHistoryAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateImagingOrderHistory>
+          }
+          groupBy: {
+            args: Prisma.ImagingOrderHistoryGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ImagingOrderHistoryGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ImagingOrderHistoryCountArgs<ExtArgs>
+            result: $Utils.Optional<ImagingOrderHistoryCountAggregateOutputType> | number
           }
         }
       }
@@ -5155,10 +5327,12 @@ export namespace Prisma {
 
   export type LabResultCountOutputType = {
     items: number
+    history: number
   }
 
   export type LabResultCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     items?: boolean | LabResultCountOutputTypeCountItemsArgs
+    history?: boolean | LabResultCountOutputTypeCountHistoryArgs
   }
 
   // Custom InputTypes
@@ -5177,6 +5351,13 @@ export namespace Prisma {
    */
   export type LabResultCountOutputTypeCountItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: LabResultItemWhereInput
+  }
+
+  /**
+   * LabResultCountOutputType without action
+   */
+  export type LabResultCountOutputTypeCountHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LabResultHistoryWhereInput
   }
 
 
@@ -5226,10 +5407,12 @@ export namespace Prisma {
 
   export type ImagingOrderCountOutputType = {
     items: number
+    history: number
   }
 
   export type ImagingOrderCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     items?: boolean | ImagingOrderCountOutputTypeCountItemsArgs
+    history?: boolean | ImagingOrderCountOutputTypeCountHistoryArgs
   }
 
   // Custom InputTypes
@@ -5248,6 +5431,13 @@ export namespace Prisma {
    */
   export type ImagingOrderCountOutputTypeCountItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ImagingOrderItemWhereInput
+  }
+
+  /**
+   * ImagingOrderCountOutputType without action
+   */
+  export type ImagingOrderCountOutputTypeCountHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ImagingOrderHistoryWhereInput
   }
 
 
@@ -21095,6 +21285,7 @@ export namespace Prisma {
     order?: boolean | LabOrderDefaultArgs<ExtArgs>
     patient?: boolean | PatientDefaultArgs<ExtArgs>
     items?: boolean | LabResult$itemsArgs<ExtArgs>
+    history?: boolean | LabResult$historyArgs<ExtArgs>
     _count?: boolean | LabResultCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["labResult"]>
 
@@ -21142,6 +21333,7 @@ export namespace Prisma {
     order?: boolean | LabOrderDefaultArgs<ExtArgs>
     patient?: boolean | PatientDefaultArgs<ExtArgs>
     items?: boolean | LabResult$itemsArgs<ExtArgs>
+    history?: boolean | LabResult$historyArgs<ExtArgs>
     _count?: boolean | LabResultCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type LabResultIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -21155,6 +21347,7 @@ export namespace Prisma {
       order: Prisma.$LabOrderPayload<ExtArgs>
       patient: Prisma.$PatientPayload<ExtArgs>
       items: Prisma.$LabResultItemPayload<ExtArgs>[]
+      history: Prisma.$LabResultHistoryPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -21540,6 +21733,7 @@ export namespace Prisma {
     order<T extends LabOrderDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LabOrderDefaultArgs<ExtArgs>>): Prisma__LabOrderClient<$Result.GetResult<Prisma.$LabOrderPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
     patient<T extends PatientDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PatientDefaultArgs<ExtArgs>>): Prisma__PatientClient<$Result.GetResult<Prisma.$PatientPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
     items<T extends LabResult$itemsArgs<ExtArgs> = {}>(args?: Subset<T, LabResult$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LabResultItemPayload<ExtArgs>, T, "findMany"> | Null>
+    history<T extends LabResult$historyArgs<ExtArgs> = {}>(args?: Subset<T, LabResult$historyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LabResultHistoryPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -21920,6 +22114,26 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: LabResultItemScalarFieldEnum | LabResultItemScalarFieldEnum[]
+  }
+
+  /**
+   * LabResult.history
+   */
+  export type LabResult$historyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LabResultHistory
+     */
+    select?: LabResultHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabResultHistoryInclude<ExtArgs> | null
+    where?: LabResultHistoryWhereInput
+    orderBy?: LabResultHistoryOrderByWithRelationInput | LabResultHistoryOrderByWithRelationInput[]
+    cursor?: LabResultHistoryWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LabResultHistoryScalarFieldEnum | LabResultHistoryScalarFieldEnum[]
   }
 
   /**
@@ -22939,6 +23153,963 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: LabResultItemInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model LabResultHistory
+   */
+
+  export type AggregateLabResultHistory = {
+    _count: LabResultHistoryCountAggregateOutputType | null
+    _min: LabResultHistoryMinAggregateOutputType | null
+    _max: LabResultHistoryMaxAggregateOutputType | null
+  }
+
+  export type LabResultHistoryMinAggregateOutputType = {
+    id: string | null
+    resultId: string | null
+    status: string | null
+    previousStatus: string | null
+    changedBy: string | null
+    reason: string | null
+    createdAt: Date | null
+  }
+
+  export type LabResultHistoryMaxAggregateOutputType = {
+    id: string | null
+    resultId: string | null
+    status: string | null
+    previousStatus: string | null
+    changedBy: string | null
+    reason: string | null
+    createdAt: Date | null
+  }
+
+  export type LabResultHistoryCountAggregateOutputType = {
+    id: number
+    resultId: number
+    status: number
+    previousStatus: number
+    changedBy: number
+    reason: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type LabResultHistoryMinAggregateInputType = {
+    id?: true
+    resultId?: true
+    status?: true
+    previousStatus?: true
+    changedBy?: true
+    reason?: true
+    createdAt?: true
+  }
+
+  export type LabResultHistoryMaxAggregateInputType = {
+    id?: true
+    resultId?: true
+    status?: true
+    previousStatus?: true
+    changedBy?: true
+    reason?: true
+    createdAt?: true
+  }
+
+  export type LabResultHistoryCountAggregateInputType = {
+    id?: true
+    resultId?: true
+    status?: true
+    previousStatus?: true
+    changedBy?: true
+    reason?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type LabResultHistoryAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LabResultHistory to aggregate.
+     */
+    where?: LabResultHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LabResultHistories to fetch.
+     */
+    orderBy?: LabResultHistoryOrderByWithRelationInput | LabResultHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: LabResultHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LabResultHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LabResultHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned LabResultHistories
+    **/
+    _count?: true | LabResultHistoryCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: LabResultHistoryMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: LabResultHistoryMaxAggregateInputType
+  }
+
+  export type GetLabResultHistoryAggregateType<T extends LabResultHistoryAggregateArgs> = {
+        [P in keyof T & keyof AggregateLabResultHistory]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLabResultHistory[P]>
+      : GetScalarType<T[P], AggregateLabResultHistory[P]>
+  }
+
+
+
+
+  export type LabResultHistoryGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LabResultHistoryWhereInput
+    orderBy?: LabResultHistoryOrderByWithAggregationInput | LabResultHistoryOrderByWithAggregationInput[]
+    by: LabResultHistoryScalarFieldEnum[] | LabResultHistoryScalarFieldEnum
+    having?: LabResultHistoryScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LabResultHistoryCountAggregateInputType | true
+    _min?: LabResultHistoryMinAggregateInputType
+    _max?: LabResultHistoryMaxAggregateInputType
+  }
+
+  export type LabResultHistoryGroupByOutputType = {
+    id: string
+    resultId: string
+    status: string
+    previousStatus: string | null
+    changedBy: string | null
+    reason: string | null
+    createdAt: Date
+    _count: LabResultHistoryCountAggregateOutputType | null
+    _min: LabResultHistoryMinAggregateOutputType | null
+    _max: LabResultHistoryMaxAggregateOutputType | null
+  }
+
+  type GetLabResultHistoryGroupByPayload<T extends LabResultHistoryGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LabResultHistoryGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LabResultHistoryGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LabResultHistoryGroupByOutputType[P]>
+            : GetScalarType<T[P], LabResultHistoryGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type LabResultHistorySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    resultId?: boolean
+    status?: boolean
+    previousStatus?: boolean
+    changedBy?: boolean
+    reason?: boolean
+    createdAt?: boolean
+    result?: boolean | LabResultDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["labResultHistory"]>
+
+  export type LabResultHistorySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    resultId?: boolean
+    status?: boolean
+    previousStatus?: boolean
+    changedBy?: boolean
+    reason?: boolean
+    createdAt?: boolean
+    result?: boolean | LabResultDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["labResultHistory"]>
+
+  export type LabResultHistorySelectScalar = {
+    id?: boolean
+    resultId?: boolean
+    status?: boolean
+    previousStatus?: boolean
+    changedBy?: boolean
+    reason?: boolean
+    createdAt?: boolean
+  }
+
+  export type LabResultHistoryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    result?: boolean | LabResultDefaultArgs<ExtArgs>
+  }
+  export type LabResultHistoryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    result?: boolean | LabResultDefaultArgs<ExtArgs>
+  }
+
+  export type $LabResultHistoryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "LabResultHistory"
+    objects: {
+      result: Prisma.$LabResultPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      resultId: string
+      status: string
+      previousStatus: string | null
+      changedBy: string | null
+      reason: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["labResultHistory"]>
+    composites: {}
+  }
+
+  type LabResultHistoryGetPayload<S extends boolean | null | undefined | LabResultHistoryDefaultArgs> = $Result.GetResult<Prisma.$LabResultHistoryPayload, S>
+
+  type LabResultHistoryCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<LabResultHistoryFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: LabResultHistoryCountAggregateInputType | true
+    }
+
+  export interface LabResultHistoryDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['LabResultHistory'], meta: { name: 'LabResultHistory' } }
+    /**
+     * Find zero or one LabResultHistory that matches the filter.
+     * @param {LabResultHistoryFindUniqueArgs} args - Arguments to find a LabResultHistory
+     * @example
+     * // Get one LabResultHistory
+     * const labResultHistory = await prisma.labResultHistory.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends LabResultHistoryFindUniqueArgs>(args: SelectSubset<T, LabResultHistoryFindUniqueArgs<ExtArgs>>): Prisma__LabResultHistoryClient<$Result.GetResult<Prisma.$LabResultHistoryPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one LabResultHistory that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {LabResultHistoryFindUniqueOrThrowArgs} args - Arguments to find a LabResultHistory
+     * @example
+     * // Get one LabResultHistory
+     * const labResultHistory = await prisma.labResultHistory.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends LabResultHistoryFindUniqueOrThrowArgs>(args: SelectSubset<T, LabResultHistoryFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LabResultHistoryClient<$Result.GetResult<Prisma.$LabResultHistoryPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first LabResultHistory that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LabResultHistoryFindFirstArgs} args - Arguments to find a LabResultHistory
+     * @example
+     * // Get one LabResultHistory
+     * const labResultHistory = await prisma.labResultHistory.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends LabResultHistoryFindFirstArgs>(args?: SelectSubset<T, LabResultHistoryFindFirstArgs<ExtArgs>>): Prisma__LabResultHistoryClient<$Result.GetResult<Prisma.$LabResultHistoryPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first LabResultHistory that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LabResultHistoryFindFirstOrThrowArgs} args - Arguments to find a LabResultHistory
+     * @example
+     * // Get one LabResultHistory
+     * const labResultHistory = await prisma.labResultHistory.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends LabResultHistoryFindFirstOrThrowArgs>(args?: SelectSubset<T, LabResultHistoryFindFirstOrThrowArgs<ExtArgs>>): Prisma__LabResultHistoryClient<$Result.GetResult<Prisma.$LabResultHistoryPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more LabResultHistories that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LabResultHistoryFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all LabResultHistories
+     * const labResultHistories = await prisma.labResultHistory.findMany()
+     * 
+     * // Get first 10 LabResultHistories
+     * const labResultHistories = await prisma.labResultHistory.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const labResultHistoryWithIdOnly = await prisma.labResultHistory.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends LabResultHistoryFindManyArgs>(args?: SelectSubset<T, LabResultHistoryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LabResultHistoryPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a LabResultHistory.
+     * @param {LabResultHistoryCreateArgs} args - Arguments to create a LabResultHistory.
+     * @example
+     * // Create one LabResultHistory
+     * const LabResultHistory = await prisma.labResultHistory.create({
+     *   data: {
+     *     // ... data to create a LabResultHistory
+     *   }
+     * })
+     * 
+     */
+    create<T extends LabResultHistoryCreateArgs>(args: SelectSubset<T, LabResultHistoryCreateArgs<ExtArgs>>): Prisma__LabResultHistoryClient<$Result.GetResult<Prisma.$LabResultHistoryPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many LabResultHistories.
+     * @param {LabResultHistoryCreateManyArgs} args - Arguments to create many LabResultHistories.
+     * @example
+     * // Create many LabResultHistories
+     * const labResultHistory = await prisma.labResultHistory.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends LabResultHistoryCreateManyArgs>(args?: SelectSubset<T, LabResultHistoryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many LabResultHistories and returns the data saved in the database.
+     * @param {LabResultHistoryCreateManyAndReturnArgs} args - Arguments to create many LabResultHistories.
+     * @example
+     * // Create many LabResultHistories
+     * const labResultHistory = await prisma.labResultHistory.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many LabResultHistories and only return the `id`
+     * const labResultHistoryWithIdOnly = await prisma.labResultHistory.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends LabResultHistoryCreateManyAndReturnArgs>(args?: SelectSubset<T, LabResultHistoryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LabResultHistoryPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a LabResultHistory.
+     * @param {LabResultHistoryDeleteArgs} args - Arguments to delete one LabResultHistory.
+     * @example
+     * // Delete one LabResultHistory
+     * const LabResultHistory = await prisma.labResultHistory.delete({
+     *   where: {
+     *     // ... filter to delete one LabResultHistory
+     *   }
+     * })
+     * 
+     */
+    delete<T extends LabResultHistoryDeleteArgs>(args: SelectSubset<T, LabResultHistoryDeleteArgs<ExtArgs>>): Prisma__LabResultHistoryClient<$Result.GetResult<Prisma.$LabResultHistoryPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one LabResultHistory.
+     * @param {LabResultHistoryUpdateArgs} args - Arguments to update one LabResultHistory.
+     * @example
+     * // Update one LabResultHistory
+     * const labResultHistory = await prisma.labResultHistory.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends LabResultHistoryUpdateArgs>(args: SelectSubset<T, LabResultHistoryUpdateArgs<ExtArgs>>): Prisma__LabResultHistoryClient<$Result.GetResult<Prisma.$LabResultHistoryPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more LabResultHistories.
+     * @param {LabResultHistoryDeleteManyArgs} args - Arguments to filter LabResultHistories to delete.
+     * @example
+     * // Delete a few LabResultHistories
+     * const { count } = await prisma.labResultHistory.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends LabResultHistoryDeleteManyArgs>(args?: SelectSubset<T, LabResultHistoryDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LabResultHistories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LabResultHistoryUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many LabResultHistories
+     * const labResultHistory = await prisma.labResultHistory.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends LabResultHistoryUpdateManyArgs>(args: SelectSubset<T, LabResultHistoryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one LabResultHistory.
+     * @param {LabResultHistoryUpsertArgs} args - Arguments to update or create a LabResultHistory.
+     * @example
+     * // Update or create a LabResultHistory
+     * const labResultHistory = await prisma.labResultHistory.upsert({
+     *   create: {
+     *     // ... data to create a LabResultHistory
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the LabResultHistory we want to update
+     *   }
+     * })
+     */
+    upsert<T extends LabResultHistoryUpsertArgs>(args: SelectSubset<T, LabResultHistoryUpsertArgs<ExtArgs>>): Prisma__LabResultHistoryClient<$Result.GetResult<Prisma.$LabResultHistoryPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of LabResultHistories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LabResultHistoryCountArgs} args - Arguments to filter LabResultHistories to count.
+     * @example
+     * // Count the number of LabResultHistories
+     * const count = await prisma.labResultHistory.count({
+     *   where: {
+     *     // ... the filter for the LabResultHistories we want to count
+     *   }
+     * })
+    **/
+    count<T extends LabResultHistoryCountArgs>(
+      args?: Subset<T, LabResultHistoryCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LabResultHistoryCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a LabResultHistory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LabResultHistoryAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LabResultHistoryAggregateArgs>(args: Subset<T, LabResultHistoryAggregateArgs>): Prisma.PrismaPromise<GetLabResultHistoryAggregateType<T>>
+
+    /**
+     * Group by LabResultHistory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LabResultHistoryGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends LabResultHistoryGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: LabResultHistoryGroupByArgs['orderBy'] }
+        : { orderBy?: LabResultHistoryGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, LabResultHistoryGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLabResultHistoryGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the LabResultHistory model
+   */
+  readonly fields: LabResultHistoryFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for LabResultHistory.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__LabResultHistoryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    result<T extends LabResultDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LabResultDefaultArgs<ExtArgs>>): Prisma__LabResultClient<$Result.GetResult<Prisma.$LabResultPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the LabResultHistory model
+   */ 
+  interface LabResultHistoryFieldRefs {
+    readonly id: FieldRef<"LabResultHistory", 'String'>
+    readonly resultId: FieldRef<"LabResultHistory", 'String'>
+    readonly status: FieldRef<"LabResultHistory", 'String'>
+    readonly previousStatus: FieldRef<"LabResultHistory", 'String'>
+    readonly changedBy: FieldRef<"LabResultHistory", 'String'>
+    readonly reason: FieldRef<"LabResultHistory", 'String'>
+    readonly createdAt: FieldRef<"LabResultHistory", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * LabResultHistory findUnique
+   */
+  export type LabResultHistoryFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LabResultHistory
+     */
+    select?: LabResultHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabResultHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which LabResultHistory to fetch.
+     */
+    where: LabResultHistoryWhereUniqueInput
+  }
+
+  /**
+   * LabResultHistory findUniqueOrThrow
+   */
+  export type LabResultHistoryFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LabResultHistory
+     */
+    select?: LabResultHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabResultHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which LabResultHistory to fetch.
+     */
+    where: LabResultHistoryWhereUniqueInput
+  }
+
+  /**
+   * LabResultHistory findFirst
+   */
+  export type LabResultHistoryFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LabResultHistory
+     */
+    select?: LabResultHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabResultHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which LabResultHistory to fetch.
+     */
+    where?: LabResultHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LabResultHistories to fetch.
+     */
+    orderBy?: LabResultHistoryOrderByWithRelationInput | LabResultHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LabResultHistories.
+     */
+    cursor?: LabResultHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LabResultHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LabResultHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LabResultHistories.
+     */
+    distinct?: LabResultHistoryScalarFieldEnum | LabResultHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * LabResultHistory findFirstOrThrow
+   */
+  export type LabResultHistoryFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LabResultHistory
+     */
+    select?: LabResultHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabResultHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which LabResultHistory to fetch.
+     */
+    where?: LabResultHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LabResultHistories to fetch.
+     */
+    orderBy?: LabResultHistoryOrderByWithRelationInput | LabResultHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LabResultHistories.
+     */
+    cursor?: LabResultHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LabResultHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LabResultHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LabResultHistories.
+     */
+    distinct?: LabResultHistoryScalarFieldEnum | LabResultHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * LabResultHistory findMany
+   */
+  export type LabResultHistoryFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LabResultHistory
+     */
+    select?: LabResultHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabResultHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which LabResultHistories to fetch.
+     */
+    where?: LabResultHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LabResultHistories to fetch.
+     */
+    orderBy?: LabResultHistoryOrderByWithRelationInput | LabResultHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing LabResultHistories.
+     */
+    cursor?: LabResultHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LabResultHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LabResultHistories.
+     */
+    skip?: number
+    distinct?: LabResultHistoryScalarFieldEnum | LabResultHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * LabResultHistory create
+   */
+  export type LabResultHistoryCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LabResultHistory
+     */
+    select?: LabResultHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabResultHistoryInclude<ExtArgs> | null
+    /**
+     * The data needed to create a LabResultHistory.
+     */
+    data: XOR<LabResultHistoryCreateInput, LabResultHistoryUncheckedCreateInput>
+  }
+
+  /**
+   * LabResultHistory createMany
+   */
+  export type LabResultHistoryCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many LabResultHistories.
+     */
+    data: LabResultHistoryCreateManyInput | LabResultHistoryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LabResultHistory createManyAndReturn
+   */
+  export type LabResultHistoryCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LabResultHistory
+     */
+    select?: LabResultHistorySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many LabResultHistories.
+     */
+    data: LabResultHistoryCreateManyInput | LabResultHistoryCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabResultHistoryIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * LabResultHistory update
+   */
+  export type LabResultHistoryUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LabResultHistory
+     */
+    select?: LabResultHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabResultHistoryInclude<ExtArgs> | null
+    /**
+     * The data needed to update a LabResultHistory.
+     */
+    data: XOR<LabResultHistoryUpdateInput, LabResultHistoryUncheckedUpdateInput>
+    /**
+     * Choose, which LabResultHistory to update.
+     */
+    where: LabResultHistoryWhereUniqueInput
+  }
+
+  /**
+   * LabResultHistory updateMany
+   */
+  export type LabResultHistoryUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update LabResultHistories.
+     */
+    data: XOR<LabResultHistoryUpdateManyMutationInput, LabResultHistoryUncheckedUpdateManyInput>
+    /**
+     * Filter which LabResultHistories to update
+     */
+    where?: LabResultHistoryWhereInput
+  }
+
+  /**
+   * LabResultHistory upsert
+   */
+  export type LabResultHistoryUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LabResultHistory
+     */
+    select?: LabResultHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabResultHistoryInclude<ExtArgs> | null
+    /**
+     * The filter to search for the LabResultHistory to update in case it exists.
+     */
+    where: LabResultHistoryWhereUniqueInput
+    /**
+     * In case the LabResultHistory found by the `where` argument doesn't exist, create a new LabResultHistory with this data.
+     */
+    create: XOR<LabResultHistoryCreateInput, LabResultHistoryUncheckedCreateInput>
+    /**
+     * In case the LabResultHistory was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<LabResultHistoryUpdateInput, LabResultHistoryUncheckedUpdateInput>
+  }
+
+  /**
+   * LabResultHistory delete
+   */
+  export type LabResultHistoryDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LabResultHistory
+     */
+    select?: LabResultHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabResultHistoryInclude<ExtArgs> | null
+    /**
+     * Filter which LabResultHistory to delete.
+     */
+    where: LabResultHistoryWhereUniqueInput
+  }
+
+  /**
+   * LabResultHistory deleteMany
+   */
+  export type LabResultHistoryDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LabResultHistories to delete
+     */
+    where?: LabResultHistoryWhereInput
+  }
+
+  /**
+   * LabResultHistory without action
+   */
+  export type LabResultHistoryDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LabResultHistory
+     */
+    select?: LabResultHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LabResultHistoryInclude<ExtArgs> | null
   }
 
 
@@ -24564,6 +25735,7 @@ export namespace Prisma {
     service?: boolean | ImagingServiceDefaultArgs<ExtArgs>
     referringProvider?: boolean | ImagingOrder$referringProviderArgs<ExtArgs>
     items?: boolean | ImagingOrder$itemsArgs<ExtArgs>
+    history?: boolean | ImagingOrder$historyArgs<ExtArgs>
     _count?: boolean | ImagingOrderCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["imagingOrder"]>
 
@@ -24641,6 +25813,7 @@ export namespace Prisma {
     service?: boolean | ImagingServiceDefaultArgs<ExtArgs>
     referringProvider?: boolean | ImagingOrder$referringProviderArgs<ExtArgs>
     items?: boolean | ImagingOrder$itemsArgs<ExtArgs>
+    history?: boolean | ImagingOrder$historyArgs<ExtArgs>
     _count?: boolean | ImagingOrderCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ImagingOrderIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -24656,6 +25829,7 @@ export namespace Prisma {
       service: Prisma.$ImagingServicePayload<ExtArgs>
       referringProvider: Prisma.$ReferringProviderPayload<ExtArgs> | null
       items: Prisma.$ImagingOrderItemPayload<ExtArgs>[]
+      history: Prisma.$ImagingOrderHistoryPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -25056,6 +26230,7 @@ export namespace Prisma {
     service<T extends ImagingServiceDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ImagingServiceDefaultArgs<ExtArgs>>): Prisma__ImagingServiceClient<$Result.GetResult<Prisma.$ImagingServicePayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
     referringProvider<T extends ImagingOrder$referringProviderArgs<ExtArgs> = {}>(args?: Subset<T, ImagingOrder$referringProviderArgs<ExtArgs>>): Prisma__ReferringProviderClient<$Result.GetResult<Prisma.$ReferringProviderPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     items<T extends ImagingOrder$itemsArgs<ExtArgs> = {}>(args?: Subset<T, ImagingOrder$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ImagingOrderItemPayload<ExtArgs>, T, "findMany"> | Null>
+    history<T extends ImagingOrder$historyArgs<ExtArgs> = {}>(args?: Subset<T, ImagingOrder$historyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ImagingOrderHistoryPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -25465,6 +26640,26 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ImagingOrderItemScalarFieldEnum | ImagingOrderItemScalarFieldEnum[]
+  }
+
+  /**
+   * ImagingOrder.history
+   */
+  export type ImagingOrder$historyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ImagingOrderHistory
+     */
+    select?: ImagingOrderHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ImagingOrderHistoryInclude<ExtArgs> | null
+    where?: ImagingOrderHistoryWhereInput
+    orderBy?: ImagingOrderHistoryOrderByWithRelationInput | ImagingOrderHistoryOrderByWithRelationInput[]
+    cursor?: ImagingOrderHistoryWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ImagingOrderHistoryScalarFieldEnum | ImagingOrderHistoryScalarFieldEnum[]
   }
 
   /**
@@ -26464,6 +27659,963 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: ImagingOrderItemInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ImagingOrderHistory
+   */
+
+  export type AggregateImagingOrderHistory = {
+    _count: ImagingOrderHistoryCountAggregateOutputType | null
+    _min: ImagingOrderHistoryMinAggregateOutputType | null
+    _max: ImagingOrderHistoryMaxAggregateOutputType | null
+  }
+
+  export type ImagingOrderHistoryMinAggregateOutputType = {
+    id: string | null
+    orderId: string | null
+    status: string | null
+    previousStatus: string | null
+    changedBy: string | null
+    reason: string | null
+    createdAt: Date | null
+  }
+
+  export type ImagingOrderHistoryMaxAggregateOutputType = {
+    id: string | null
+    orderId: string | null
+    status: string | null
+    previousStatus: string | null
+    changedBy: string | null
+    reason: string | null
+    createdAt: Date | null
+  }
+
+  export type ImagingOrderHistoryCountAggregateOutputType = {
+    id: number
+    orderId: number
+    status: number
+    previousStatus: number
+    changedBy: number
+    reason: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type ImagingOrderHistoryMinAggregateInputType = {
+    id?: true
+    orderId?: true
+    status?: true
+    previousStatus?: true
+    changedBy?: true
+    reason?: true
+    createdAt?: true
+  }
+
+  export type ImagingOrderHistoryMaxAggregateInputType = {
+    id?: true
+    orderId?: true
+    status?: true
+    previousStatus?: true
+    changedBy?: true
+    reason?: true
+    createdAt?: true
+  }
+
+  export type ImagingOrderHistoryCountAggregateInputType = {
+    id?: true
+    orderId?: true
+    status?: true
+    previousStatus?: true
+    changedBy?: true
+    reason?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type ImagingOrderHistoryAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ImagingOrderHistory to aggregate.
+     */
+    where?: ImagingOrderHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ImagingOrderHistories to fetch.
+     */
+    orderBy?: ImagingOrderHistoryOrderByWithRelationInput | ImagingOrderHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ImagingOrderHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ImagingOrderHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ImagingOrderHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ImagingOrderHistories
+    **/
+    _count?: true | ImagingOrderHistoryCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ImagingOrderHistoryMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ImagingOrderHistoryMaxAggregateInputType
+  }
+
+  export type GetImagingOrderHistoryAggregateType<T extends ImagingOrderHistoryAggregateArgs> = {
+        [P in keyof T & keyof AggregateImagingOrderHistory]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateImagingOrderHistory[P]>
+      : GetScalarType<T[P], AggregateImagingOrderHistory[P]>
+  }
+
+
+
+
+  export type ImagingOrderHistoryGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ImagingOrderHistoryWhereInput
+    orderBy?: ImagingOrderHistoryOrderByWithAggregationInput | ImagingOrderHistoryOrderByWithAggregationInput[]
+    by: ImagingOrderHistoryScalarFieldEnum[] | ImagingOrderHistoryScalarFieldEnum
+    having?: ImagingOrderHistoryScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ImagingOrderHistoryCountAggregateInputType | true
+    _min?: ImagingOrderHistoryMinAggregateInputType
+    _max?: ImagingOrderHistoryMaxAggregateInputType
+  }
+
+  export type ImagingOrderHistoryGroupByOutputType = {
+    id: string
+    orderId: string
+    status: string
+    previousStatus: string | null
+    changedBy: string | null
+    reason: string | null
+    createdAt: Date
+    _count: ImagingOrderHistoryCountAggregateOutputType | null
+    _min: ImagingOrderHistoryMinAggregateOutputType | null
+    _max: ImagingOrderHistoryMaxAggregateOutputType | null
+  }
+
+  type GetImagingOrderHistoryGroupByPayload<T extends ImagingOrderHistoryGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ImagingOrderHistoryGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ImagingOrderHistoryGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ImagingOrderHistoryGroupByOutputType[P]>
+            : GetScalarType<T[P], ImagingOrderHistoryGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ImagingOrderHistorySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    orderId?: boolean
+    status?: boolean
+    previousStatus?: boolean
+    changedBy?: boolean
+    reason?: boolean
+    createdAt?: boolean
+    order?: boolean | ImagingOrderDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["imagingOrderHistory"]>
+
+  export type ImagingOrderHistorySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    orderId?: boolean
+    status?: boolean
+    previousStatus?: boolean
+    changedBy?: boolean
+    reason?: boolean
+    createdAt?: boolean
+    order?: boolean | ImagingOrderDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["imagingOrderHistory"]>
+
+  export type ImagingOrderHistorySelectScalar = {
+    id?: boolean
+    orderId?: boolean
+    status?: boolean
+    previousStatus?: boolean
+    changedBy?: boolean
+    reason?: boolean
+    createdAt?: boolean
+  }
+
+  export type ImagingOrderHistoryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    order?: boolean | ImagingOrderDefaultArgs<ExtArgs>
+  }
+  export type ImagingOrderHistoryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    order?: boolean | ImagingOrderDefaultArgs<ExtArgs>
+  }
+
+  export type $ImagingOrderHistoryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ImagingOrderHistory"
+    objects: {
+      order: Prisma.$ImagingOrderPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      orderId: string
+      status: string
+      previousStatus: string | null
+      changedBy: string | null
+      reason: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["imagingOrderHistory"]>
+    composites: {}
+  }
+
+  type ImagingOrderHistoryGetPayload<S extends boolean | null | undefined | ImagingOrderHistoryDefaultArgs> = $Result.GetResult<Prisma.$ImagingOrderHistoryPayload, S>
+
+  type ImagingOrderHistoryCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<ImagingOrderHistoryFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: ImagingOrderHistoryCountAggregateInputType | true
+    }
+
+  export interface ImagingOrderHistoryDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ImagingOrderHistory'], meta: { name: 'ImagingOrderHistory' } }
+    /**
+     * Find zero or one ImagingOrderHistory that matches the filter.
+     * @param {ImagingOrderHistoryFindUniqueArgs} args - Arguments to find a ImagingOrderHistory
+     * @example
+     * // Get one ImagingOrderHistory
+     * const imagingOrderHistory = await prisma.imagingOrderHistory.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ImagingOrderHistoryFindUniqueArgs>(args: SelectSubset<T, ImagingOrderHistoryFindUniqueArgs<ExtArgs>>): Prisma__ImagingOrderHistoryClient<$Result.GetResult<Prisma.$ImagingOrderHistoryPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one ImagingOrderHistory that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {ImagingOrderHistoryFindUniqueOrThrowArgs} args - Arguments to find a ImagingOrderHistory
+     * @example
+     * // Get one ImagingOrderHistory
+     * const imagingOrderHistory = await prisma.imagingOrderHistory.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ImagingOrderHistoryFindUniqueOrThrowArgs>(args: SelectSubset<T, ImagingOrderHistoryFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ImagingOrderHistoryClient<$Result.GetResult<Prisma.$ImagingOrderHistoryPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first ImagingOrderHistory that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ImagingOrderHistoryFindFirstArgs} args - Arguments to find a ImagingOrderHistory
+     * @example
+     * // Get one ImagingOrderHistory
+     * const imagingOrderHistory = await prisma.imagingOrderHistory.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ImagingOrderHistoryFindFirstArgs>(args?: SelectSubset<T, ImagingOrderHistoryFindFirstArgs<ExtArgs>>): Prisma__ImagingOrderHistoryClient<$Result.GetResult<Prisma.$ImagingOrderHistoryPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first ImagingOrderHistory that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ImagingOrderHistoryFindFirstOrThrowArgs} args - Arguments to find a ImagingOrderHistory
+     * @example
+     * // Get one ImagingOrderHistory
+     * const imagingOrderHistory = await prisma.imagingOrderHistory.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ImagingOrderHistoryFindFirstOrThrowArgs>(args?: SelectSubset<T, ImagingOrderHistoryFindFirstOrThrowArgs<ExtArgs>>): Prisma__ImagingOrderHistoryClient<$Result.GetResult<Prisma.$ImagingOrderHistoryPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more ImagingOrderHistories that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ImagingOrderHistoryFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ImagingOrderHistories
+     * const imagingOrderHistories = await prisma.imagingOrderHistory.findMany()
+     * 
+     * // Get first 10 ImagingOrderHistories
+     * const imagingOrderHistories = await prisma.imagingOrderHistory.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const imagingOrderHistoryWithIdOnly = await prisma.imagingOrderHistory.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ImagingOrderHistoryFindManyArgs>(args?: SelectSubset<T, ImagingOrderHistoryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ImagingOrderHistoryPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a ImagingOrderHistory.
+     * @param {ImagingOrderHistoryCreateArgs} args - Arguments to create a ImagingOrderHistory.
+     * @example
+     * // Create one ImagingOrderHistory
+     * const ImagingOrderHistory = await prisma.imagingOrderHistory.create({
+     *   data: {
+     *     // ... data to create a ImagingOrderHistory
+     *   }
+     * })
+     * 
+     */
+    create<T extends ImagingOrderHistoryCreateArgs>(args: SelectSubset<T, ImagingOrderHistoryCreateArgs<ExtArgs>>): Prisma__ImagingOrderHistoryClient<$Result.GetResult<Prisma.$ImagingOrderHistoryPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many ImagingOrderHistories.
+     * @param {ImagingOrderHistoryCreateManyArgs} args - Arguments to create many ImagingOrderHistories.
+     * @example
+     * // Create many ImagingOrderHistories
+     * const imagingOrderHistory = await prisma.imagingOrderHistory.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ImagingOrderHistoryCreateManyArgs>(args?: SelectSubset<T, ImagingOrderHistoryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ImagingOrderHistories and returns the data saved in the database.
+     * @param {ImagingOrderHistoryCreateManyAndReturnArgs} args - Arguments to create many ImagingOrderHistories.
+     * @example
+     * // Create many ImagingOrderHistories
+     * const imagingOrderHistory = await prisma.imagingOrderHistory.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ImagingOrderHistories and only return the `id`
+     * const imagingOrderHistoryWithIdOnly = await prisma.imagingOrderHistory.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ImagingOrderHistoryCreateManyAndReturnArgs>(args?: SelectSubset<T, ImagingOrderHistoryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ImagingOrderHistoryPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a ImagingOrderHistory.
+     * @param {ImagingOrderHistoryDeleteArgs} args - Arguments to delete one ImagingOrderHistory.
+     * @example
+     * // Delete one ImagingOrderHistory
+     * const ImagingOrderHistory = await prisma.imagingOrderHistory.delete({
+     *   where: {
+     *     // ... filter to delete one ImagingOrderHistory
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ImagingOrderHistoryDeleteArgs>(args: SelectSubset<T, ImagingOrderHistoryDeleteArgs<ExtArgs>>): Prisma__ImagingOrderHistoryClient<$Result.GetResult<Prisma.$ImagingOrderHistoryPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one ImagingOrderHistory.
+     * @param {ImagingOrderHistoryUpdateArgs} args - Arguments to update one ImagingOrderHistory.
+     * @example
+     * // Update one ImagingOrderHistory
+     * const imagingOrderHistory = await prisma.imagingOrderHistory.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ImagingOrderHistoryUpdateArgs>(args: SelectSubset<T, ImagingOrderHistoryUpdateArgs<ExtArgs>>): Prisma__ImagingOrderHistoryClient<$Result.GetResult<Prisma.$ImagingOrderHistoryPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more ImagingOrderHistories.
+     * @param {ImagingOrderHistoryDeleteManyArgs} args - Arguments to filter ImagingOrderHistories to delete.
+     * @example
+     * // Delete a few ImagingOrderHistories
+     * const { count } = await prisma.imagingOrderHistory.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ImagingOrderHistoryDeleteManyArgs>(args?: SelectSubset<T, ImagingOrderHistoryDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ImagingOrderHistories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ImagingOrderHistoryUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ImagingOrderHistories
+     * const imagingOrderHistory = await prisma.imagingOrderHistory.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ImagingOrderHistoryUpdateManyArgs>(args: SelectSubset<T, ImagingOrderHistoryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one ImagingOrderHistory.
+     * @param {ImagingOrderHistoryUpsertArgs} args - Arguments to update or create a ImagingOrderHistory.
+     * @example
+     * // Update or create a ImagingOrderHistory
+     * const imagingOrderHistory = await prisma.imagingOrderHistory.upsert({
+     *   create: {
+     *     // ... data to create a ImagingOrderHistory
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ImagingOrderHistory we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ImagingOrderHistoryUpsertArgs>(args: SelectSubset<T, ImagingOrderHistoryUpsertArgs<ExtArgs>>): Prisma__ImagingOrderHistoryClient<$Result.GetResult<Prisma.$ImagingOrderHistoryPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of ImagingOrderHistories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ImagingOrderHistoryCountArgs} args - Arguments to filter ImagingOrderHistories to count.
+     * @example
+     * // Count the number of ImagingOrderHistories
+     * const count = await prisma.imagingOrderHistory.count({
+     *   where: {
+     *     // ... the filter for the ImagingOrderHistories we want to count
+     *   }
+     * })
+    **/
+    count<T extends ImagingOrderHistoryCountArgs>(
+      args?: Subset<T, ImagingOrderHistoryCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ImagingOrderHistoryCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ImagingOrderHistory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ImagingOrderHistoryAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ImagingOrderHistoryAggregateArgs>(args: Subset<T, ImagingOrderHistoryAggregateArgs>): Prisma.PrismaPromise<GetImagingOrderHistoryAggregateType<T>>
+
+    /**
+     * Group by ImagingOrderHistory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ImagingOrderHistoryGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ImagingOrderHistoryGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ImagingOrderHistoryGroupByArgs['orderBy'] }
+        : { orderBy?: ImagingOrderHistoryGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ImagingOrderHistoryGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetImagingOrderHistoryGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ImagingOrderHistory model
+   */
+  readonly fields: ImagingOrderHistoryFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ImagingOrderHistory.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ImagingOrderHistoryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    order<T extends ImagingOrderDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ImagingOrderDefaultArgs<ExtArgs>>): Prisma__ImagingOrderClient<$Result.GetResult<Prisma.$ImagingOrderPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ImagingOrderHistory model
+   */ 
+  interface ImagingOrderHistoryFieldRefs {
+    readonly id: FieldRef<"ImagingOrderHistory", 'String'>
+    readonly orderId: FieldRef<"ImagingOrderHistory", 'String'>
+    readonly status: FieldRef<"ImagingOrderHistory", 'String'>
+    readonly previousStatus: FieldRef<"ImagingOrderHistory", 'String'>
+    readonly changedBy: FieldRef<"ImagingOrderHistory", 'String'>
+    readonly reason: FieldRef<"ImagingOrderHistory", 'String'>
+    readonly createdAt: FieldRef<"ImagingOrderHistory", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ImagingOrderHistory findUnique
+   */
+  export type ImagingOrderHistoryFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ImagingOrderHistory
+     */
+    select?: ImagingOrderHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ImagingOrderHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which ImagingOrderHistory to fetch.
+     */
+    where: ImagingOrderHistoryWhereUniqueInput
+  }
+
+  /**
+   * ImagingOrderHistory findUniqueOrThrow
+   */
+  export type ImagingOrderHistoryFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ImagingOrderHistory
+     */
+    select?: ImagingOrderHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ImagingOrderHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which ImagingOrderHistory to fetch.
+     */
+    where: ImagingOrderHistoryWhereUniqueInput
+  }
+
+  /**
+   * ImagingOrderHistory findFirst
+   */
+  export type ImagingOrderHistoryFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ImagingOrderHistory
+     */
+    select?: ImagingOrderHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ImagingOrderHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which ImagingOrderHistory to fetch.
+     */
+    where?: ImagingOrderHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ImagingOrderHistories to fetch.
+     */
+    orderBy?: ImagingOrderHistoryOrderByWithRelationInput | ImagingOrderHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ImagingOrderHistories.
+     */
+    cursor?: ImagingOrderHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ImagingOrderHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ImagingOrderHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ImagingOrderHistories.
+     */
+    distinct?: ImagingOrderHistoryScalarFieldEnum | ImagingOrderHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * ImagingOrderHistory findFirstOrThrow
+   */
+  export type ImagingOrderHistoryFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ImagingOrderHistory
+     */
+    select?: ImagingOrderHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ImagingOrderHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which ImagingOrderHistory to fetch.
+     */
+    where?: ImagingOrderHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ImagingOrderHistories to fetch.
+     */
+    orderBy?: ImagingOrderHistoryOrderByWithRelationInput | ImagingOrderHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ImagingOrderHistories.
+     */
+    cursor?: ImagingOrderHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ImagingOrderHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ImagingOrderHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ImagingOrderHistories.
+     */
+    distinct?: ImagingOrderHistoryScalarFieldEnum | ImagingOrderHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * ImagingOrderHistory findMany
+   */
+  export type ImagingOrderHistoryFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ImagingOrderHistory
+     */
+    select?: ImagingOrderHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ImagingOrderHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which ImagingOrderHistories to fetch.
+     */
+    where?: ImagingOrderHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ImagingOrderHistories to fetch.
+     */
+    orderBy?: ImagingOrderHistoryOrderByWithRelationInput | ImagingOrderHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ImagingOrderHistories.
+     */
+    cursor?: ImagingOrderHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ImagingOrderHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ImagingOrderHistories.
+     */
+    skip?: number
+    distinct?: ImagingOrderHistoryScalarFieldEnum | ImagingOrderHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * ImagingOrderHistory create
+   */
+  export type ImagingOrderHistoryCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ImagingOrderHistory
+     */
+    select?: ImagingOrderHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ImagingOrderHistoryInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ImagingOrderHistory.
+     */
+    data: XOR<ImagingOrderHistoryCreateInput, ImagingOrderHistoryUncheckedCreateInput>
+  }
+
+  /**
+   * ImagingOrderHistory createMany
+   */
+  export type ImagingOrderHistoryCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ImagingOrderHistories.
+     */
+    data: ImagingOrderHistoryCreateManyInput | ImagingOrderHistoryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ImagingOrderHistory createManyAndReturn
+   */
+  export type ImagingOrderHistoryCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ImagingOrderHistory
+     */
+    select?: ImagingOrderHistorySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many ImagingOrderHistories.
+     */
+    data: ImagingOrderHistoryCreateManyInput | ImagingOrderHistoryCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ImagingOrderHistoryIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ImagingOrderHistory update
+   */
+  export type ImagingOrderHistoryUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ImagingOrderHistory
+     */
+    select?: ImagingOrderHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ImagingOrderHistoryInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ImagingOrderHistory.
+     */
+    data: XOR<ImagingOrderHistoryUpdateInput, ImagingOrderHistoryUncheckedUpdateInput>
+    /**
+     * Choose, which ImagingOrderHistory to update.
+     */
+    where: ImagingOrderHistoryWhereUniqueInput
+  }
+
+  /**
+   * ImagingOrderHistory updateMany
+   */
+  export type ImagingOrderHistoryUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ImagingOrderHistories.
+     */
+    data: XOR<ImagingOrderHistoryUpdateManyMutationInput, ImagingOrderHistoryUncheckedUpdateManyInput>
+    /**
+     * Filter which ImagingOrderHistories to update
+     */
+    where?: ImagingOrderHistoryWhereInput
+  }
+
+  /**
+   * ImagingOrderHistory upsert
+   */
+  export type ImagingOrderHistoryUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ImagingOrderHistory
+     */
+    select?: ImagingOrderHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ImagingOrderHistoryInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ImagingOrderHistory to update in case it exists.
+     */
+    where: ImagingOrderHistoryWhereUniqueInput
+    /**
+     * In case the ImagingOrderHistory found by the `where` argument doesn't exist, create a new ImagingOrderHistory with this data.
+     */
+    create: XOR<ImagingOrderHistoryCreateInput, ImagingOrderHistoryUncheckedCreateInput>
+    /**
+     * In case the ImagingOrderHistory was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ImagingOrderHistoryUpdateInput, ImagingOrderHistoryUncheckedUpdateInput>
+  }
+
+  /**
+   * ImagingOrderHistory delete
+   */
+  export type ImagingOrderHistoryDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ImagingOrderHistory
+     */
+    select?: ImagingOrderHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ImagingOrderHistoryInclude<ExtArgs> | null
+    /**
+     * Filter which ImagingOrderHistory to delete.
+     */
+    where: ImagingOrderHistoryWhereUniqueInput
+  }
+
+  /**
+   * ImagingOrderHistory deleteMany
+   */
+  export type ImagingOrderHistoryDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ImagingOrderHistories to delete
+     */
+    where?: ImagingOrderHistoryWhereInput
+  }
+
+  /**
+   * ImagingOrderHistory without action
+   */
+  export type ImagingOrderHistoryDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ImagingOrderHistory
+     */
+    select?: ImagingOrderHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ImagingOrderHistoryInclude<ExtArgs> | null
   }
 
 
@@ -29753,6 +31905,7 @@ export namespace Prisma {
     id: string | null
     tenantId: string | null
     name: string | null
+    code: string | null
     type: $Enums.DiscountType | null
     value: number | null
     minOrderValue: number | null
@@ -29768,6 +31921,7 @@ export namespace Prisma {
     id: string | null
     tenantId: string | null
     name: string | null
+    code: string | null
     type: $Enums.DiscountType | null
     value: number | null
     minOrderValue: number | null
@@ -29783,6 +31937,7 @@ export namespace Prisma {
     id: number
     tenantId: number
     name: number
+    code: number
     type: number
     value: number
     minOrderValue: number
@@ -29813,6 +31968,7 @@ export namespace Prisma {
     id?: true
     tenantId?: true
     name?: true
+    code?: true
     type?: true
     value?: true
     minOrderValue?: true
@@ -29828,6 +31984,7 @@ export namespace Prisma {
     id?: true
     tenantId?: true
     name?: true
+    code?: true
     type?: true
     value?: true
     minOrderValue?: true
@@ -29843,6 +32000,7 @@ export namespace Prisma {
     id?: true
     tenantId?: true
     name?: true
+    code?: true
     type?: true
     value?: true
     minOrderValue?: true
@@ -29946,6 +32104,7 @@ export namespace Prisma {
     id: string
     tenantId: string
     name: string
+    code: string
     type: $Enums.DiscountType
     value: number
     minOrderValue: number | null
@@ -29981,6 +32140,7 @@ export namespace Prisma {
     id?: boolean
     tenantId?: boolean
     name?: boolean
+    code?: boolean
     type?: boolean
     value?: boolean
     minOrderValue?: boolean
@@ -29999,6 +32159,7 @@ export namespace Prisma {
     id?: boolean
     tenantId?: boolean
     name?: boolean
+    code?: boolean
     type?: boolean
     value?: boolean
     minOrderValue?: boolean
@@ -30015,6 +32176,7 @@ export namespace Prisma {
     id?: boolean
     tenantId?: boolean
     name?: boolean
+    code?: boolean
     type?: boolean
     value?: boolean
     minOrderValue?: boolean
@@ -30042,6 +32204,7 @@ export namespace Prisma {
       id: string
       tenantId: string
       name: string
+      code: string
       type: $Enums.DiscountType
       value: number
       minOrderValue: number | null
@@ -30449,6 +32612,7 @@ export namespace Prisma {
     readonly id: FieldRef<"Discount", 'String'>
     readonly tenantId: FieldRef<"Discount", 'String'>
     readonly name: FieldRef<"Discount", 'String'>
+    readonly code: FieldRef<"Discount", 'String'>
     readonly type: FieldRef<"Discount", 'DiscountType'>
     readonly value: FieldRef<"Discount", 'Float'>
     readonly minOrderValue: FieldRef<"Discount", 'Float'>
@@ -58429,6 +60593,19 @@ export namespace Prisma {
   export type LabResultItemScalarFieldEnum = (typeof LabResultItemScalarFieldEnum)[keyof typeof LabResultItemScalarFieldEnum]
 
 
+  export const LabResultHistoryScalarFieldEnum: {
+    id: 'id',
+    resultId: 'resultId',
+    status: 'status',
+    previousStatus: 'previousStatus',
+    changedBy: 'changedBy',
+    reason: 'reason',
+    createdAt: 'createdAt'
+  };
+
+  export type LabResultHistoryScalarFieldEnum = (typeof LabResultHistoryScalarFieldEnum)[keyof typeof LabResultHistoryScalarFieldEnum]
+
+
   export const ImagingServiceScalarFieldEnum: {
     id: 'id',
     tenantId: 'tenantId',
@@ -58503,6 +60680,19 @@ export namespace Prisma {
   export type ImagingOrderItemScalarFieldEnum = (typeof ImagingOrderItemScalarFieldEnum)[keyof typeof ImagingOrderItemScalarFieldEnum]
 
 
+  export const ImagingOrderHistoryScalarFieldEnum: {
+    id: 'id',
+    orderId: 'orderId',
+    status: 'status',
+    previousStatus: 'previousStatus',
+    changedBy: 'changedBy',
+    reason: 'reason',
+    createdAt: 'createdAt'
+  };
+
+  export type ImagingOrderHistoryScalarFieldEnum = (typeof ImagingOrderHistoryScalarFieldEnum)[keyof typeof ImagingOrderHistoryScalarFieldEnum]
+
+
   export const ConsultationServiceScalarFieldEnum: {
     id: 'id',
     tenantId: 'tenantId',
@@ -58567,6 +60757,7 @@ export namespace Prisma {
     id: 'id',
     tenantId: 'tenantId',
     name: 'name',
+    code: 'code',
     type: 'type',
     value: 'value',
     minOrderValue: 'minOrderValue',
@@ -61044,6 +63235,7 @@ export namespace Prisma {
     order?: XOR<LabOrderRelationFilter, LabOrderWhereInput>
     patient?: XOR<PatientRelationFilter, PatientWhereInput>
     items?: LabResultItemListRelationFilter
+    history?: LabResultHistoryListRelationFilter
   }
 
   export type LabResultOrderByWithRelationInput = {
@@ -61066,6 +63258,7 @@ export namespace Prisma {
     order?: LabOrderOrderByWithRelationInput
     patient?: PatientOrderByWithRelationInput
     items?: LabResultItemOrderByRelationAggregateInput
+    history?: LabResultHistoryOrderByRelationAggregateInput
   }
 
   export type LabResultWhereUniqueInput = Prisma.AtLeast<{
@@ -61091,6 +63284,7 @@ export namespace Prisma {
     order?: XOR<LabOrderRelationFilter, LabOrderWhereInput>
     patient?: XOR<PatientRelationFilter, PatientWhereInput>
     items?: LabResultItemListRelationFilter
+    history?: LabResultHistoryListRelationFilter
   }, "id" | "reportNumber">
 
   export type LabResultOrderByWithAggregationInput = {
@@ -61220,6 +63414,71 @@ export namespace Prisma {
     normalRange?: StringNullableWithAggregatesFilter<"LabResultItem"> | string | null
     flag?: StringNullableWithAggregatesFilter<"LabResultItem"> | string | null
     isCritical?: BoolWithAggregatesFilter<"LabResultItem"> | boolean
+  }
+
+  export type LabResultHistoryWhereInput = {
+    AND?: LabResultHistoryWhereInput | LabResultHistoryWhereInput[]
+    OR?: LabResultHistoryWhereInput[]
+    NOT?: LabResultHistoryWhereInput | LabResultHistoryWhereInput[]
+    id?: StringFilter<"LabResultHistory"> | string
+    resultId?: StringFilter<"LabResultHistory"> | string
+    status?: StringFilter<"LabResultHistory"> | string
+    previousStatus?: StringNullableFilter<"LabResultHistory"> | string | null
+    changedBy?: StringNullableFilter<"LabResultHistory"> | string | null
+    reason?: StringNullableFilter<"LabResultHistory"> | string | null
+    createdAt?: DateTimeFilter<"LabResultHistory"> | Date | string
+    result?: XOR<LabResultRelationFilter, LabResultWhereInput>
+  }
+
+  export type LabResultHistoryOrderByWithRelationInput = {
+    id?: SortOrder
+    resultId?: SortOrder
+    status?: SortOrder
+    previousStatus?: SortOrderInput | SortOrder
+    changedBy?: SortOrderInput | SortOrder
+    reason?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    result?: LabResultOrderByWithRelationInput
+  }
+
+  export type LabResultHistoryWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: LabResultHistoryWhereInput | LabResultHistoryWhereInput[]
+    OR?: LabResultHistoryWhereInput[]
+    NOT?: LabResultHistoryWhereInput | LabResultHistoryWhereInput[]
+    resultId?: StringFilter<"LabResultHistory"> | string
+    status?: StringFilter<"LabResultHistory"> | string
+    previousStatus?: StringNullableFilter<"LabResultHistory"> | string | null
+    changedBy?: StringNullableFilter<"LabResultHistory"> | string | null
+    reason?: StringNullableFilter<"LabResultHistory"> | string | null
+    createdAt?: DateTimeFilter<"LabResultHistory"> | Date | string
+    result?: XOR<LabResultRelationFilter, LabResultWhereInput>
+  }, "id">
+
+  export type LabResultHistoryOrderByWithAggregationInput = {
+    id?: SortOrder
+    resultId?: SortOrder
+    status?: SortOrder
+    previousStatus?: SortOrderInput | SortOrder
+    changedBy?: SortOrderInput | SortOrder
+    reason?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: LabResultHistoryCountOrderByAggregateInput
+    _max?: LabResultHistoryMaxOrderByAggregateInput
+    _min?: LabResultHistoryMinOrderByAggregateInput
+  }
+
+  export type LabResultHistoryScalarWhereWithAggregatesInput = {
+    AND?: LabResultHistoryScalarWhereWithAggregatesInput | LabResultHistoryScalarWhereWithAggregatesInput[]
+    OR?: LabResultHistoryScalarWhereWithAggregatesInput[]
+    NOT?: LabResultHistoryScalarWhereWithAggregatesInput | LabResultHistoryScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"LabResultHistory"> | string
+    resultId?: StringWithAggregatesFilter<"LabResultHistory"> | string
+    status?: StringWithAggregatesFilter<"LabResultHistory"> | string
+    previousStatus?: StringNullableWithAggregatesFilter<"LabResultHistory"> | string | null
+    changedBy?: StringNullableWithAggregatesFilter<"LabResultHistory"> | string | null
+    reason?: StringNullableWithAggregatesFilter<"LabResultHistory"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"LabResultHistory"> | Date | string
   }
 
   export type ImagingServiceWhereInput = {
@@ -61398,6 +63657,7 @@ export namespace Prisma {
     service?: XOR<ImagingServiceRelationFilter, ImagingServiceWhereInput>
     referringProvider?: XOR<ReferringProviderNullableRelationFilter, ReferringProviderWhereInput> | null
     items?: ImagingOrderItemListRelationFilter
+    history?: ImagingOrderHistoryListRelationFilter
   }
 
   export type ImagingOrderOrderByWithRelationInput = {
@@ -61435,6 +63695,7 @@ export namespace Prisma {
     service?: ImagingServiceOrderByWithRelationInput
     referringProvider?: ReferringProviderOrderByWithRelationInput
     items?: ImagingOrderItemOrderByRelationAggregateInput
+    history?: ImagingOrderHistoryOrderByRelationAggregateInput
   }
 
   export type ImagingOrderWhereUniqueInput = Prisma.AtLeast<{
@@ -61475,6 +63736,7 @@ export namespace Prisma {
     service?: XOR<ImagingServiceRelationFilter, ImagingServiceWhereInput>
     referringProvider?: XOR<ReferringProviderNullableRelationFilter, ReferringProviderWhereInput> | null
     items?: ImagingOrderItemListRelationFilter
+    history?: ImagingOrderHistoryListRelationFilter
   }, "id" | "orderNumber" | "queueToken">
 
   export type ImagingOrderOrderByWithAggregationInput = {
@@ -61614,6 +63876,71 @@ export namespace Prisma {
     serviceName?: StringWithAggregatesFilter<"ImagingOrderItem"> | string
     category?: StringWithAggregatesFilter<"ImagingOrderItem"> | string
     price?: FloatWithAggregatesFilter<"ImagingOrderItem"> | number
+  }
+
+  export type ImagingOrderHistoryWhereInput = {
+    AND?: ImagingOrderHistoryWhereInput | ImagingOrderHistoryWhereInput[]
+    OR?: ImagingOrderHistoryWhereInput[]
+    NOT?: ImagingOrderHistoryWhereInput | ImagingOrderHistoryWhereInput[]
+    id?: StringFilter<"ImagingOrderHistory"> | string
+    orderId?: StringFilter<"ImagingOrderHistory"> | string
+    status?: StringFilter<"ImagingOrderHistory"> | string
+    previousStatus?: StringNullableFilter<"ImagingOrderHistory"> | string | null
+    changedBy?: StringNullableFilter<"ImagingOrderHistory"> | string | null
+    reason?: StringNullableFilter<"ImagingOrderHistory"> | string | null
+    createdAt?: DateTimeFilter<"ImagingOrderHistory"> | Date | string
+    order?: XOR<ImagingOrderRelationFilter, ImagingOrderWhereInput>
+  }
+
+  export type ImagingOrderHistoryOrderByWithRelationInput = {
+    id?: SortOrder
+    orderId?: SortOrder
+    status?: SortOrder
+    previousStatus?: SortOrderInput | SortOrder
+    changedBy?: SortOrderInput | SortOrder
+    reason?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    order?: ImagingOrderOrderByWithRelationInput
+  }
+
+  export type ImagingOrderHistoryWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ImagingOrderHistoryWhereInput | ImagingOrderHistoryWhereInput[]
+    OR?: ImagingOrderHistoryWhereInput[]
+    NOT?: ImagingOrderHistoryWhereInput | ImagingOrderHistoryWhereInput[]
+    orderId?: StringFilter<"ImagingOrderHistory"> | string
+    status?: StringFilter<"ImagingOrderHistory"> | string
+    previousStatus?: StringNullableFilter<"ImagingOrderHistory"> | string | null
+    changedBy?: StringNullableFilter<"ImagingOrderHistory"> | string | null
+    reason?: StringNullableFilter<"ImagingOrderHistory"> | string | null
+    createdAt?: DateTimeFilter<"ImagingOrderHistory"> | Date | string
+    order?: XOR<ImagingOrderRelationFilter, ImagingOrderWhereInput>
+  }, "id">
+
+  export type ImagingOrderHistoryOrderByWithAggregationInput = {
+    id?: SortOrder
+    orderId?: SortOrder
+    status?: SortOrder
+    previousStatus?: SortOrderInput | SortOrder
+    changedBy?: SortOrderInput | SortOrder
+    reason?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: ImagingOrderHistoryCountOrderByAggregateInput
+    _max?: ImagingOrderHistoryMaxOrderByAggregateInput
+    _min?: ImagingOrderHistoryMinOrderByAggregateInput
+  }
+
+  export type ImagingOrderHistoryScalarWhereWithAggregatesInput = {
+    AND?: ImagingOrderHistoryScalarWhereWithAggregatesInput | ImagingOrderHistoryScalarWhereWithAggregatesInput[]
+    OR?: ImagingOrderHistoryScalarWhereWithAggregatesInput[]
+    NOT?: ImagingOrderHistoryScalarWhereWithAggregatesInput | ImagingOrderHistoryScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ImagingOrderHistory"> | string
+    orderId?: StringWithAggregatesFilter<"ImagingOrderHistory"> | string
+    status?: StringWithAggregatesFilter<"ImagingOrderHistory"> | string
+    previousStatus?: StringNullableWithAggregatesFilter<"ImagingOrderHistory"> | string | null
+    changedBy?: StringNullableWithAggregatesFilter<"ImagingOrderHistory"> | string | null
+    reason?: StringNullableWithAggregatesFilter<"ImagingOrderHistory"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"ImagingOrderHistory"> | Date | string
   }
 
   export type ConsultationServiceWhereInput = {
@@ -61933,6 +64260,7 @@ export namespace Prisma {
     id?: StringFilter<"Discount"> | string
     tenantId?: StringFilter<"Discount"> | string
     name?: StringFilter<"Discount"> | string
+    code?: StringFilter<"Discount"> | string
     type?: EnumDiscountTypeFilter<"Discount"> | $Enums.DiscountType
     value?: FloatFilter<"Discount"> | number
     minOrderValue?: FloatNullableFilter<"Discount"> | number | null
@@ -61950,6 +64278,7 @@ export namespace Prisma {
     id?: SortOrder
     tenantId?: SortOrder
     name?: SortOrder
+    code?: SortOrder
     type?: SortOrder
     value?: SortOrder
     minOrderValue?: SortOrderInput | SortOrder
@@ -61965,6 +64294,7 @@ export namespace Prisma {
 
   export type DiscountWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    code?: string
     AND?: DiscountWhereInput | DiscountWhereInput[]
     OR?: DiscountWhereInput[]
     NOT?: DiscountWhereInput | DiscountWhereInput[]
@@ -61981,12 +64311,13 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Discount"> | Date | string
     updatedAt?: DateTimeFilter<"Discount"> | Date | string
     applications?: DiscountApplicationListRelationFilter
-  }, "id">
+  }, "id" | "code">
 
   export type DiscountOrderByWithAggregationInput = {
     id?: SortOrder
     tenantId?: SortOrder
     name?: SortOrder
+    code?: SortOrder
     type?: SortOrder
     value?: SortOrder
     minOrderValue?: SortOrderInput | SortOrder
@@ -62011,6 +64342,7 @@ export namespace Prisma {
     id?: StringWithAggregatesFilter<"Discount"> | string
     tenantId?: StringWithAggregatesFilter<"Discount"> | string
     name?: StringWithAggregatesFilter<"Discount"> | string
+    code?: StringWithAggregatesFilter<"Discount"> | string
     type?: EnumDiscountTypeWithAggregatesFilter<"Discount"> | $Enums.DiscountType
     value?: FloatWithAggregatesFilter<"Discount"> | number
     minOrderValue?: FloatNullableWithAggregatesFilter<"Discount"> | number | null
@@ -66959,6 +69291,7 @@ export namespace Prisma {
     order: LabOrderCreateNestedOneWithoutResultsInput
     patient: PatientCreateNestedOneWithoutLabResultsInput
     items?: LabResultItemCreateNestedManyWithoutResultInput
+    history?: LabResultHistoryCreateNestedManyWithoutResultInput
   }
 
   export type LabResultUncheckedCreateInput = {
@@ -66979,6 +69312,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: LabResultItemUncheckedCreateNestedManyWithoutResultInput
+    history?: LabResultHistoryUncheckedCreateNestedManyWithoutResultInput
   }
 
   export type LabResultUpdateInput = {
@@ -66999,6 +69333,7 @@ export namespace Prisma {
     order?: LabOrderUpdateOneRequiredWithoutResultsNestedInput
     patient?: PatientUpdateOneRequiredWithoutLabResultsNestedInput
     items?: LabResultItemUpdateManyWithoutResultNestedInput
+    history?: LabResultHistoryUpdateManyWithoutResultNestedInput
   }
 
   export type LabResultUncheckedUpdateInput = {
@@ -67019,6 +69354,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: LabResultItemUncheckedUpdateManyWithoutResultNestedInput
+    history?: LabResultHistoryUncheckedUpdateManyWithoutResultNestedInput
   }
 
   export type LabResultCreateManyInput = {
@@ -67171,6 +69507,75 @@ export namespace Prisma {
     normalRange?: NullableStringFieldUpdateOperationsInput | string | null
     flag?: NullableStringFieldUpdateOperationsInput | string | null
     isCritical?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type LabResultHistoryCreateInput = {
+    id?: string
+    status: string
+    previousStatus?: string | null
+    changedBy?: string | null
+    reason?: string | null
+    createdAt?: Date | string
+    result: LabResultCreateNestedOneWithoutHistoryInput
+  }
+
+  export type LabResultHistoryUncheckedCreateInput = {
+    id?: string
+    resultId: string
+    status: string
+    previousStatus?: string | null
+    changedBy?: string | null
+    reason?: string | null
+    createdAt?: Date | string
+  }
+
+  export type LabResultHistoryUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    previousStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    changedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    result?: LabResultUpdateOneRequiredWithoutHistoryNestedInput
+  }
+
+  export type LabResultHistoryUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    resultId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    previousStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    changedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LabResultHistoryCreateManyInput = {
+    id?: string
+    resultId: string
+    status: string
+    previousStatus?: string | null
+    changedBy?: string | null
+    reason?: string | null
+    createdAt?: Date | string
+  }
+
+  export type LabResultHistoryUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    previousStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    changedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LabResultHistoryUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    resultId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    previousStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    changedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ImagingServiceCreateInput = {
@@ -67373,6 +69778,7 @@ export namespace Prisma {
     service: ImagingServiceCreateNestedOneWithoutOrdersInput
     referringProvider?: ReferringProviderCreateNestedOneWithoutImagingOrdersInput
     items?: ImagingOrderItemCreateNestedManyWithoutImagingOrderInput
+    history?: ImagingOrderHistoryCreateNestedManyWithoutOrderInput
   }
 
   export type ImagingOrderUncheckedCreateInput = {
@@ -67407,6 +69813,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: ImagingOrderItemUncheckedCreateNestedManyWithoutImagingOrderInput
+    history?: ImagingOrderHistoryUncheckedCreateNestedManyWithoutOrderInput
   }
 
   export type ImagingOrderUpdateInput = {
@@ -67441,6 +69848,7 @@ export namespace Prisma {
     service?: ImagingServiceUpdateOneRequiredWithoutOrdersNestedInput
     referringProvider?: ReferringProviderUpdateOneWithoutImagingOrdersNestedInput
     items?: ImagingOrderItemUpdateManyWithoutImagingOrderNestedInput
+    history?: ImagingOrderHistoryUpdateManyWithoutOrderNestedInput
   }
 
   export type ImagingOrderUncheckedUpdateInput = {
@@ -67475,6 +69883,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: ImagingOrderItemUncheckedUpdateManyWithoutImagingOrderNestedInput
+    history?: ImagingOrderHistoryUncheckedUpdateManyWithoutOrderNestedInput
   }
 
   export type ImagingOrderCreateManyInput = {
@@ -67632,6 +70041,75 @@ export namespace Prisma {
     serviceName?: StringFieldUpdateOperationsInput | string
     category?: StringFieldUpdateOperationsInput | string
     price?: FloatFieldUpdateOperationsInput | number
+  }
+
+  export type ImagingOrderHistoryCreateInput = {
+    id?: string
+    status: string
+    previousStatus?: string | null
+    changedBy?: string | null
+    reason?: string | null
+    createdAt?: Date | string
+    order: ImagingOrderCreateNestedOneWithoutHistoryInput
+  }
+
+  export type ImagingOrderHistoryUncheckedCreateInput = {
+    id?: string
+    orderId: string
+    status: string
+    previousStatus?: string | null
+    changedBy?: string | null
+    reason?: string | null
+    createdAt?: Date | string
+  }
+
+  export type ImagingOrderHistoryUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    previousStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    changedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: ImagingOrderUpdateOneRequiredWithoutHistoryNestedInput
+  }
+
+  export type ImagingOrderHistoryUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    previousStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    changedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ImagingOrderHistoryCreateManyInput = {
+    id?: string
+    orderId: string
+    status: string
+    previousStatus?: string | null
+    changedBy?: string | null
+    reason?: string | null
+    createdAt?: Date | string
+  }
+
+  export type ImagingOrderHistoryUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    previousStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    changedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ImagingOrderHistoryUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    previousStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    changedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ConsultationServiceCreateInput = {
@@ -68000,6 +70478,7 @@ export namespace Prisma {
     id?: string
     tenantId: string
     name: string
+    code: string
     type: $Enums.DiscountType
     value: number
     minOrderValue?: number | null
@@ -68017,6 +70496,7 @@ export namespace Prisma {
     id?: string
     tenantId: string
     name: string
+    code: string
     type: $Enums.DiscountType
     value: number
     minOrderValue?: number | null
@@ -68034,6 +70514,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
     type?: EnumDiscountTypeFieldUpdateOperationsInput | $Enums.DiscountType
     value?: FloatFieldUpdateOperationsInput | number
     minOrderValue?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -68051,6 +70532,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
     type?: EnumDiscountTypeFieldUpdateOperationsInput | $Enums.DiscountType
     value?: FloatFieldUpdateOperationsInput | number
     minOrderValue?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -68068,6 +70550,7 @@ export namespace Prisma {
     id?: string
     tenantId: string
     name: string
+    code: string
     type: $Enums.DiscountType
     value: number
     minOrderValue?: number | null
@@ -68084,6 +70567,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
     type?: EnumDiscountTypeFieldUpdateOperationsInput | $Enums.DiscountType
     value?: FloatFieldUpdateOperationsInput | number
     minOrderValue?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -68100,6 +70584,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
     type?: EnumDiscountTypeFieldUpdateOperationsInput | $Enums.DiscountType
     value?: FloatFieldUpdateOperationsInput | number
     minOrderValue?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -73096,7 +75581,17 @@ export namespace Prisma {
     none?: LabResultItemWhereInput
   }
 
+  export type LabResultHistoryListRelationFilter = {
+    every?: LabResultHistoryWhereInput
+    some?: LabResultHistoryWhereInput
+    none?: LabResultHistoryWhereInput
+  }
+
   export type LabResultItemOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type LabResultHistoryOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -73204,6 +75699,36 @@ export namespace Prisma {
     isCritical?: SortOrder
   }
 
+  export type LabResultHistoryCountOrderByAggregateInput = {
+    id?: SortOrder
+    resultId?: SortOrder
+    status?: SortOrder
+    previousStatus?: SortOrder
+    changedBy?: SortOrder
+    reason?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type LabResultHistoryMaxOrderByAggregateInput = {
+    id?: SortOrder
+    resultId?: SortOrder
+    status?: SortOrder
+    previousStatus?: SortOrder
+    changedBy?: SortOrder
+    reason?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type LabResultHistoryMinOrderByAggregateInput = {
+    id?: SortOrder
+    resultId?: SortOrder
+    status?: SortOrder
+    previousStatus?: SortOrder
+    changedBy?: SortOrder
+    reason?: SortOrder
+    createdAt?: SortOrder
+  }
+
   export type ImagingOrderItemListRelationFilter = {
     every?: ImagingOrderItemWhereInput
     some?: ImagingOrderItemWhereInput
@@ -73300,6 +75825,16 @@ export namespace Prisma {
   export type ImagingServiceRelationFilter = {
     is?: ImagingServiceWhereInput
     isNot?: ImagingServiceWhereInput
+  }
+
+  export type ImagingOrderHistoryListRelationFilter = {
+    every?: ImagingOrderHistoryWhereInput
+    some?: ImagingOrderHistoryWhereInput
+    none?: ImagingOrderHistoryWhereInput
+  }
+
+  export type ImagingOrderHistoryOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type ImagingOrderCountOrderByAggregateInput = {
@@ -73445,6 +75980,36 @@ export namespace Prisma {
 
   export type ImagingOrderItemSumOrderByAggregateInput = {
     price?: SortOrder
+  }
+
+  export type ImagingOrderHistoryCountOrderByAggregateInput = {
+    id?: SortOrder
+    orderId?: SortOrder
+    status?: SortOrder
+    previousStatus?: SortOrder
+    changedBy?: SortOrder
+    reason?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ImagingOrderHistoryMaxOrderByAggregateInput = {
+    id?: SortOrder
+    orderId?: SortOrder
+    status?: SortOrder
+    previousStatus?: SortOrder
+    changedBy?: SortOrder
+    reason?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ImagingOrderHistoryMinOrderByAggregateInput = {
+    id?: SortOrder
+    orderId?: SortOrder
+    status?: SortOrder
+    previousStatus?: SortOrder
+    changedBy?: SortOrder
+    reason?: SortOrder
+    createdAt?: SortOrder
   }
 
   export type ConsultationServiceCountOrderByAggregateInput = {
@@ -73665,6 +76230,7 @@ export namespace Prisma {
     id?: SortOrder
     tenantId?: SortOrder
     name?: SortOrder
+    code?: SortOrder
     type?: SortOrder
     value?: SortOrder
     minOrderValue?: SortOrder
@@ -73687,6 +76253,7 @@ export namespace Prisma {
     id?: SortOrder
     tenantId?: SortOrder
     name?: SortOrder
+    code?: SortOrder
     type?: SortOrder
     value?: SortOrder
     minOrderValue?: SortOrder
@@ -73702,6 +76269,7 @@ export namespace Prisma {
     id?: SortOrder
     tenantId?: SortOrder
     name?: SortOrder
+    code?: SortOrder
     type?: SortOrder
     value?: SortOrder
     minOrderValue?: SortOrder
@@ -76705,11 +79273,25 @@ export namespace Prisma {
     connect?: LabResultItemWhereUniqueInput | LabResultItemWhereUniqueInput[]
   }
 
+  export type LabResultHistoryCreateNestedManyWithoutResultInput = {
+    create?: XOR<LabResultHistoryCreateWithoutResultInput, LabResultHistoryUncheckedCreateWithoutResultInput> | LabResultHistoryCreateWithoutResultInput[] | LabResultHistoryUncheckedCreateWithoutResultInput[]
+    connectOrCreate?: LabResultHistoryCreateOrConnectWithoutResultInput | LabResultHistoryCreateOrConnectWithoutResultInput[]
+    createMany?: LabResultHistoryCreateManyResultInputEnvelope
+    connect?: LabResultHistoryWhereUniqueInput | LabResultHistoryWhereUniqueInput[]
+  }
+
   export type LabResultItemUncheckedCreateNestedManyWithoutResultInput = {
     create?: XOR<LabResultItemCreateWithoutResultInput, LabResultItemUncheckedCreateWithoutResultInput> | LabResultItemCreateWithoutResultInput[] | LabResultItemUncheckedCreateWithoutResultInput[]
     connectOrCreate?: LabResultItemCreateOrConnectWithoutResultInput | LabResultItemCreateOrConnectWithoutResultInput[]
     createMany?: LabResultItemCreateManyResultInputEnvelope
     connect?: LabResultItemWhereUniqueInput | LabResultItemWhereUniqueInput[]
+  }
+
+  export type LabResultHistoryUncheckedCreateNestedManyWithoutResultInput = {
+    create?: XOR<LabResultHistoryCreateWithoutResultInput, LabResultHistoryUncheckedCreateWithoutResultInput> | LabResultHistoryCreateWithoutResultInput[] | LabResultHistoryUncheckedCreateWithoutResultInput[]
+    connectOrCreate?: LabResultHistoryCreateOrConnectWithoutResultInput | LabResultHistoryCreateOrConnectWithoutResultInput[]
+    createMany?: LabResultHistoryCreateManyResultInputEnvelope
+    connect?: LabResultHistoryWhereUniqueInput | LabResultHistoryWhereUniqueInput[]
   }
 
   export type LabOrderUpdateOneRequiredWithoutResultsNestedInput = {
@@ -76742,6 +79324,20 @@ export namespace Prisma {
     deleteMany?: LabResultItemScalarWhereInput | LabResultItemScalarWhereInput[]
   }
 
+  export type LabResultHistoryUpdateManyWithoutResultNestedInput = {
+    create?: XOR<LabResultHistoryCreateWithoutResultInput, LabResultHistoryUncheckedCreateWithoutResultInput> | LabResultHistoryCreateWithoutResultInput[] | LabResultHistoryUncheckedCreateWithoutResultInput[]
+    connectOrCreate?: LabResultHistoryCreateOrConnectWithoutResultInput | LabResultHistoryCreateOrConnectWithoutResultInput[]
+    upsert?: LabResultHistoryUpsertWithWhereUniqueWithoutResultInput | LabResultHistoryUpsertWithWhereUniqueWithoutResultInput[]
+    createMany?: LabResultHistoryCreateManyResultInputEnvelope
+    set?: LabResultHistoryWhereUniqueInput | LabResultHistoryWhereUniqueInput[]
+    disconnect?: LabResultHistoryWhereUniqueInput | LabResultHistoryWhereUniqueInput[]
+    delete?: LabResultHistoryWhereUniqueInput | LabResultHistoryWhereUniqueInput[]
+    connect?: LabResultHistoryWhereUniqueInput | LabResultHistoryWhereUniqueInput[]
+    update?: LabResultHistoryUpdateWithWhereUniqueWithoutResultInput | LabResultHistoryUpdateWithWhereUniqueWithoutResultInput[]
+    updateMany?: LabResultHistoryUpdateManyWithWhereWithoutResultInput | LabResultHistoryUpdateManyWithWhereWithoutResultInput[]
+    deleteMany?: LabResultHistoryScalarWhereInput | LabResultHistoryScalarWhereInput[]
+  }
+
   export type LabResultItemUncheckedUpdateManyWithoutResultNestedInput = {
     create?: XOR<LabResultItemCreateWithoutResultInput, LabResultItemUncheckedCreateWithoutResultInput> | LabResultItemCreateWithoutResultInput[] | LabResultItemUncheckedCreateWithoutResultInput[]
     connectOrCreate?: LabResultItemCreateOrConnectWithoutResultInput | LabResultItemCreateOrConnectWithoutResultInput[]
@@ -76756,6 +79352,20 @@ export namespace Prisma {
     deleteMany?: LabResultItemScalarWhereInput | LabResultItemScalarWhereInput[]
   }
 
+  export type LabResultHistoryUncheckedUpdateManyWithoutResultNestedInput = {
+    create?: XOR<LabResultHistoryCreateWithoutResultInput, LabResultHistoryUncheckedCreateWithoutResultInput> | LabResultHistoryCreateWithoutResultInput[] | LabResultHistoryUncheckedCreateWithoutResultInput[]
+    connectOrCreate?: LabResultHistoryCreateOrConnectWithoutResultInput | LabResultHistoryCreateOrConnectWithoutResultInput[]
+    upsert?: LabResultHistoryUpsertWithWhereUniqueWithoutResultInput | LabResultHistoryUpsertWithWhereUniqueWithoutResultInput[]
+    createMany?: LabResultHistoryCreateManyResultInputEnvelope
+    set?: LabResultHistoryWhereUniqueInput | LabResultHistoryWhereUniqueInput[]
+    disconnect?: LabResultHistoryWhereUniqueInput | LabResultHistoryWhereUniqueInput[]
+    delete?: LabResultHistoryWhereUniqueInput | LabResultHistoryWhereUniqueInput[]
+    connect?: LabResultHistoryWhereUniqueInput | LabResultHistoryWhereUniqueInput[]
+    update?: LabResultHistoryUpdateWithWhereUniqueWithoutResultInput | LabResultHistoryUpdateWithWhereUniqueWithoutResultInput[]
+    updateMany?: LabResultHistoryUpdateManyWithWhereWithoutResultInput | LabResultHistoryUpdateManyWithWhereWithoutResultInput[]
+    deleteMany?: LabResultHistoryScalarWhereInput | LabResultHistoryScalarWhereInput[]
+  }
+
   export type LabResultCreateNestedOneWithoutItemsInput = {
     create?: XOR<LabResultCreateWithoutItemsInput, LabResultUncheckedCreateWithoutItemsInput>
     connectOrCreate?: LabResultCreateOrConnectWithoutItemsInput
@@ -76768,6 +79378,20 @@ export namespace Prisma {
     upsert?: LabResultUpsertWithoutItemsInput
     connect?: LabResultWhereUniqueInput
     update?: XOR<XOR<LabResultUpdateToOneWithWhereWithoutItemsInput, LabResultUpdateWithoutItemsInput>, LabResultUncheckedUpdateWithoutItemsInput>
+  }
+
+  export type LabResultCreateNestedOneWithoutHistoryInput = {
+    create?: XOR<LabResultCreateWithoutHistoryInput, LabResultUncheckedCreateWithoutHistoryInput>
+    connectOrCreate?: LabResultCreateOrConnectWithoutHistoryInput
+    connect?: LabResultWhereUniqueInput
+  }
+
+  export type LabResultUpdateOneRequiredWithoutHistoryNestedInput = {
+    create?: XOR<LabResultCreateWithoutHistoryInput, LabResultUncheckedCreateWithoutHistoryInput>
+    connectOrCreate?: LabResultCreateOrConnectWithoutHistoryInput
+    upsert?: LabResultUpsertWithoutHistoryInput
+    connect?: LabResultWhereUniqueInput
+    update?: XOR<XOR<LabResultUpdateToOneWithWhereWithoutHistoryInput, LabResultUpdateWithoutHistoryInput>, LabResultUncheckedUpdateWithoutHistoryInput>
   }
 
   export type EquipmentCreateNestedOneWithoutImagingServicesInput = {
@@ -76895,11 +79519,25 @@ export namespace Prisma {
     connect?: ImagingOrderItemWhereUniqueInput | ImagingOrderItemWhereUniqueInput[]
   }
 
+  export type ImagingOrderHistoryCreateNestedManyWithoutOrderInput = {
+    create?: XOR<ImagingOrderHistoryCreateWithoutOrderInput, ImagingOrderHistoryUncheckedCreateWithoutOrderInput> | ImagingOrderHistoryCreateWithoutOrderInput[] | ImagingOrderHistoryUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: ImagingOrderHistoryCreateOrConnectWithoutOrderInput | ImagingOrderHistoryCreateOrConnectWithoutOrderInput[]
+    createMany?: ImagingOrderHistoryCreateManyOrderInputEnvelope
+    connect?: ImagingOrderHistoryWhereUniqueInput | ImagingOrderHistoryWhereUniqueInput[]
+  }
+
   export type ImagingOrderItemUncheckedCreateNestedManyWithoutImagingOrderInput = {
     create?: XOR<ImagingOrderItemCreateWithoutImagingOrderInput, ImagingOrderItemUncheckedCreateWithoutImagingOrderInput> | ImagingOrderItemCreateWithoutImagingOrderInput[] | ImagingOrderItemUncheckedCreateWithoutImagingOrderInput[]
     connectOrCreate?: ImagingOrderItemCreateOrConnectWithoutImagingOrderInput | ImagingOrderItemCreateOrConnectWithoutImagingOrderInput[]
     createMany?: ImagingOrderItemCreateManyImagingOrderInputEnvelope
     connect?: ImagingOrderItemWhereUniqueInput | ImagingOrderItemWhereUniqueInput[]
+  }
+
+  export type ImagingOrderHistoryUncheckedCreateNestedManyWithoutOrderInput = {
+    create?: XOR<ImagingOrderHistoryCreateWithoutOrderInput, ImagingOrderHistoryUncheckedCreateWithoutOrderInput> | ImagingOrderHistoryCreateWithoutOrderInput[] | ImagingOrderHistoryUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: ImagingOrderHistoryCreateOrConnectWithoutOrderInput | ImagingOrderHistoryCreateOrConnectWithoutOrderInput[]
+    createMany?: ImagingOrderHistoryCreateManyOrderInputEnvelope
+    connect?: ImagingOrderHistoryWhereUniqueInput | ImagingOrderHistoryWhereUniqueInput[]
   }
 
   export type PatientUpdateOneRequiredWithoutImagingOrdersNestedInput = {
@@ -76942,6 +79580,20 @@ export namespace Prisma {
     deleteMany?: ImagingOrderItemScalarWhereInput | ImagingOrderItemScalarWhereInput[]
   }
 
+  export type ImagingOrderHistoryUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<ImagingOrderHistoryCreateWithoutOrderInput, ImagingOrderHistoryUncheckedCreateWithoutOrderInput> | ImagingOrderHistoryCreateWithoutOrderInput[] | ImagingOrderHistoryUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: ImagingOrderHistoryCreateOrConnectWithoutOrderInput | ImagingOrderHistoryCreateOrConnectWithoutOrderInput[]
+    upsert?: ImagingOrderHistoryUpsertWithWhereUniqueWithoutOrderInput | ImagingOrderHistoryUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: ImagingOrderHistoryCreateManyOrderInputEnvelope
+    set?: ImagingOrderHistoryWhereUniqueInput | ImagingOrderHistoryWhereUniqueInput[]
+    disconnect?: ImagingOrderHistoryWhereUniqueInput | ImagingOrderHistoryWhereUniqueInput[]
+    delete?: ImagingOrderHistoryWhereUniqueInput | ImagingOrderHistoryWhereUniqueInput[]
+    connect?: ImagingOrderHistoryWhereUniqueInput | ImagingOrderHistoryWhereUniqueInput[]
+    update?: ImagingOrderHistoryUpdateWithWhereUniqueWithoutOrderInput | ImagingOrderHistoryUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: ImagingOrderHistoryUpdateManyWithWhereWithoutOrderInput | ImagingOrderHistoryUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: ImagingOrderHistoryScalarWhereInput | ImagingOrderHistoryScalarWhereInput[]
+  }
+
   export type ImagingOrderItemUncheckedUpdateManyWithoutImagingOrderNestedInput = {
     create?: XOR<ImagingOrderItemCreateWithoutImagingOrderInput, ImagingOrderItemUncheckedCreateWithoutImagingOrderInput> | ImagingOrderItemCreateWithoutImagingOrderInput[] | ImagingOrderItemUncheckedCreateWithoutImagingOrderInput[]
     connectOrCreate?: ImagingOrderItemCreateOrConnectWithoutImagingOrderInput | ImagingOrderItemCreateOrConnectWithoutImagingOrderInput[]
@@ -76954,6 +79606,20 @@ export namespace Prisma {
     update?: ImagingOrderItemUpdateWithWhereUniqueWithoutImagingOrderInput | ImagingOrderItemUpdateWithWhereUniqueWithoutImagingOrderInput[]
     updateMany?: ImagingOrderItemUpdateManyWithWhereWithoutImagingOrderInput | ImagingOrderItemUpdateManyWithWhereWithoutImagingOrderInput[]
     deleteMany?: ImagingOrderItemScalarWhereInput | ImagingOrderItemScalarWhereInput[]
+  }
+
+  export type ImagingOrderHistoryUncheckedUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<ImagingOrderHistoryCreateWithoutOrderInput, ImagingOrderHistoryUncheckedCreateWithoutOrderInput> | ImagingOrderHistoryCreateWithoutOrderInput[] | ImagingOrderHistoryUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: ImagingOrderHistoryCreateOrConnectWithoutOrderInput | ImagingOrderHistoryCreateOrConnectWithoutOrderInput[]
+    upsert?: ImagingOrderHistoryUpsertWithWhereUniqueWithoutOrderInput | ImagingOrderHistoryUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: ImagingOrderHistoryCreateManyOrderInputEnvelope
+    set?: ImagingOrderHistoryWhereUniqueInput | ImagingOrderHistoryWhereUniqueInput[]
+    disconnect?: ImagingOrderHistoryWhereUniqueInput | ImagingOrderHistoryWhereUniqueInput[]
+    delete?: ImagingOrderHistoryWhereUniqueInput | ImagingOrderHistoryWhereUniqueInput[]
+    connect?: ImagingOrderHistoryWhereUniqueInput | ImagingOrderHistoryWhereUniqueInput[]
+    update?: ImagingOrderHistoryUpdateWithWhereUniqueWithoutOrderInput | ImagingOrderHistoryUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: ImagingOrderHistoryUpdateManyWithWhereWithoutOrderInput | ImagingOrderHistoryUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: ImagingOrderHistoryScalarWhereInput | ImagingOrderHistoryScalarWhereInput[]
   }
 
   export type ImagingOrderCreateNestedOneWithoutItemsInput = {
@@ -76982,6 +79648,20 @@ export namespace Prisma {
     upsert?: ImagingServiceUpsertWithoutOrderItemsInput
     connect?: ImagingServiceWhereUniqueInput
     update?: XOR<XOR<ImagingServiceUpdateToOneWithWhereWithoutOrderItemsInput, ImagingServiceUpdateWithoutOrderItemsInput>, ImagingServiceUncheckedUpdateWithoutOrderItemsInput>
+  }
+
+  export type ImagingOrderCreateNestedOneWithoutHistoryInput = {
+    create?: XOR<ImagingOrderCreateWithoutHistoryInput, ImagingOrderUncheckedCreateWithoutHistoryInput>
+    connectOrCreate?: ImagingOrderCreateOrConnectWithoutHistoryInput
+    connect?: ImagingOrderWhereUniqueInput
+  }
+
+  export type ImagingOrderUpdateOneRequiredWithoutHistoryNestedInput = {
+    create?: XOR<ImagingOrderCreateWithoutHistoryInput, ImagingOrderUncheckedCreateWithoutHistoryInput>
+    connectOrCreate?: ImagingOrderCreateOrConnectWithoutHistoryInput
+    upsert?: ImagingOrderUpsertWithoutHistoryInput
+    connect?: ImagingOrderWhereUniqueInput
+    update?: XOR<XOR<ImagingOrderUpdateToOneWithWhereWithoutHistoryInput, ImagingOrderUpdateWithoutHistoryInput>, ImagingOrderUncheckedUpdateWithoutHistoryInput>
   }
 
   export type ConsultationCreateNestedManyWithoutServiceInput = {
@@ -78515,6 +81195,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     order: LabOrderCreateNestedOneWithoutResultsInput
     items?: LabResultItemCreateNestedManyWithoutResultInput
+    history?: LabResultHistoryCreateNestedManyWithoutResultInput
   }
 
   export type LabResultUncheckedCreateWithoutPatientInput = {
@@ -78534,6 +81215,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: LabResultItemUncheckedCreateNestedManyWithoutResultInput
+    history?: LabResultHistoryUncheckedCreateNestedManyWithoutResultInput
   }
 
   export type LabResultCreateOrConnectWithoutPatientInput = {
@@ -78577,6 +81259,7 @@ export namespace Prisma {
     service: ImagingServiceCreateNestedOneWithoutOrdersInput
     referringProvider?: ReferringProviderCreateNestedOneWithoutImagingOrdersInput
     items?: ImagingOrderItemCreateNestedManyWithoutImagingOrderInput
+    history?: ImagingOrderHistoryCreateNestedManyWithoutOrderInput
   }
 
   export type ImagingOrderUncheckedCreateWithoutPatientInput = {
@@ -78610,6 +81293,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: ImagingOrderItemUncheckedCreateNestedManyWithoutImagingOrderInput
+    history?: ImagingOrderHistoryUncheckedCreateNestedManyWithoutOrderInput
   }
 
   export type ImagingOrderCreateOrConnectWithoutPatientInput = {
@@ -80932,6 +83616,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     patient: PatientCreateNestedOneWithoutLabResultsInput
     items?: LabResultItemCreateNestedManyWithoutResultInput
+    history?: LabResultHistoryCreateNestedManyWithoutResultInput
   }
 
   export type LabResultUncheckedCreateWithoutOrderInput = {
@@ -80951,6 +83636,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: LabResultItemUncheckedCreateNestedManyWithoutResultInput
+    history?: LabResultHistoryUncheckedCreateNestedManyWithoutResultInput
   }
 
   export type LabResultCreateOrConnectWithoutOrderInput = {
@@ -82301,6 +84987,34 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type LabResultHistoryCreateWithoutResultInput = {
+    id?: string
+    status: string
+    previousStatus?: string | null
+    changedBy?: string | null
+    reason?: string | null
+    createdAt?: Date | string
+  }
+
+  export type LabResultHistoryUncheckedCreateWithoutResultInput = {
+    id?: string
+    status: string
+    previousStatus?: string | null
+    changedBy?: string | null
+    reason?: string | null
+    createdAt?: Date | string
+  }
+
+  export type LabResultHistoryCreateOrConnectWithoutResultInput = {
+    where: LabResultHistoryWhereUniqueInput
+    create: XOR<LabResultHistoryCreateWithoutResultInput, LabResultHistoryUncheckedCreateWithoutResultInput>
+  }
+
+  export type LabResultHistoryCreateManyResultInputEnvelope = {
+    data: LabResultHistoryCreateManyResultInput | LabResultHistoryCreateManyResultInput[]
+    skipDuplicates?: boolean
+  }
+
   export type LabOrderUpsertWithoutResultsInput = {
     update: XOR<LabOrderUpdateWithoutResultsInput, LabOrderUncheckedUpdateWithoutResultsInput>
     create: XOR<LabOrderCreateWithoutResultsInput, LabOrderUncheckedCreateWithoutResultsInput>
@@ -82512,6 +85226,35 @@ export namespace Prisma {
     isCritical?: BoolFilter<"LabResultItem"> | boolean
   }
 
+  export type LabResultHistoryUpsertWithWhereUniqueWithoutResultInput = {
+    where: LabResultHistoryWhereUniqueInput
+    update: XOR<LabResultHistoryUpdateWithoutResultInput, LabResultHistoryUncheckedUpdateWithoutResultInput>
+    create: XOR<LabResultHistoryCreateWithoutResultInput, LabResultHistoryUncheckedCreateWithoutResultInput>
+  }
+
+  export type LabResultHistoryUpdateWithWhereUniqueWithoutResultInput = {
+    where: LabResultHistoryWhereUniqueInput
+    data: XOR<LabResultHistoryUpdateWithoutResultInput, LabResultHistoryUncheckedUpdateWithoutResultInput>
+  }
+
+  export type LabResultHistoryUpdateManyWithWhereWithoutResultInput = {
+    where: LabResultHistoryScalarWhereInput
+    data: XOR<LabResultHistoryUpdateManyMutationInput, LabResultHistoryUncheckedUpdateManyWithoutResultInput>
+  }
+
+  export type LabResultHistoryScalarWhereInput = {
+    AND?: LabResultHistoryScalarWhereInput | LabResultHistoryScalarWhereInput[]
+    OR?: LabResultHistoryScalarWhereInput[]
+    NOT?: LabResultHistoryScalarWhereInput | LabResultHistoryScalarWhereInput[]
+    id?: StringFilter<"LabResultHistory"> | string
+    resultId?: StringFilter<"LabResultHistory"> | string
+    status?: StringFilter<"LabResultHistory"> | string
+    previousStatus?: StringNullableFilter<"LabResultHistory"> | string | null
+    changedBy?: StringNullableFilter<"LabResultHistory"> | string | null
+    reason?: StringNullableFilter<"LabResultHistory"> | string | null
+    createdAt?: DateTimeFilter<"LabResultHistory"> | Date | string
+  }
+
   export type LabResultCreateWithoutItemsInput = {
     id?: string
     tenantId: string
@@ -82529,6 +85272,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     order: LabOrderCreateNestedOneWithoutResultsInput
     patient: PatientCreateNestedOneWithoutLabResultsInput
+    history?: LabResultHistoryCreateNestedManyWithoutResultInput
   }
 
   export type LabResultUncheckedCreateWithoutItemsInput = {
@@ -82548,6 +85292,7 @@ export namespace Prisma {
     pdfUrl?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    history?: LabResultHistoryUncheckedCreateNestedManyWithoutResultInput
   }
 
   export type LabResultCreateOrConnectWithoutItemsInput = {
@@ -82583,6 +85328,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     order?: LabOrderUpdateOneRequiredWithoutResultsNestedInput
     patient?: PatientUpdateOneRequiredWithoutLabResultsNestedInput
+    history?: LabResultHistoryUpdateManyWithoutResultNestedInput
   }
 
   export type LabResultUncheckedUpdateWithoutItemsInput = {
@@ -82602,6 +85348,103 @@ export namespace Prisma {
     pdfUrl?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    history?: LabResultHistoryUncheckedUpdateManyWithoutResultNestedInput
+  }
+
+  export type LabResultCreateWithoutHistoryInput = {
+    id?: string
+    tenantId: string
+    reportNumber: string
+    reportDate?: Date | string
+    status: string
+    verifiedBy?: string | null
+    verifiedAt?: Date | string | null
+    deliveryMode?: string | null
+    deliveredAt?: Date | string | null
+    hasCriticalValues?: boolean
+    criticalNotifiedAt?: Date | string | null
+    pdfUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    order: LabOrderCreateNestedOneWithoutResultsInput
+    patient: PatientCreateNestedOneWithoutLabResultsInput
+    items?: LabResultItemCreateNestedManyWithoutResultInput
+  }
+
+  export type LabResultUncheckedCreateWithoutHistoryInput = {
+    id?: string
+    tenantId: string
+    orderId: string
+    patientId: string
+    reportNumber: string
+    reportDate?: Date | string
+    status: string
+    verifiedBy?: string | null
+    verifiedAt?: Date | string | null
+    deliveryMode?: string | null
+    deliveredAt?: Date | string | null
+    hasCriticalValues?: boolean
+    criticalNotifiedAt?: Date | string | null
+    pdfUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: LabResultItemUncheckedCreateNestedManyWithoutResultInput
+  }
+
+  export type LabResultCreateOrConnectWithoutHistoryInput = {
+    where: LabResultWhereUniqueInput
+    create: XOR<LabResultCreateWithoutHistoryInput, LabResultUncheckedCreateWithoutHistoryInput>
+  }
+
+  export type LabResultUpsertWithoutHistoryInput = {
+    update: XOR<LabResultUpdateWithoutHistoryInput, LabResultUncheckedUpdateWithoutHistoryInput>
+    create: XOR<LabResultCreateWithoutHistoryInput, LabResultUncheckedCreateWithoutHistoryInput>
+    where?: LabResultWhereInput
+  }
+
+  export type LabResultUpdateToOneWithWhereWithoutHistoryInput = {
+    where?: LabResultWhereInput
+    data: XOR<LabResultUpdateWithoutHistoryInput, LabResultUncheckedUpdateWithoutHistoryInput>
+  }
+
+  export type LabResultUpdateWithoutHistoryInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    reportNumber?: StringFieldUpdateOperationsInput | string
+    reportDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    verifiedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryMode?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hasCriticalValues?: BoolFieldUpdateOperationsInput | boolean
+    criticalNotifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pdfUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: LabOrderUpdateOneRequiredWithoutResultsNestedInput
+    patient?: PatientUpdateOneRequiredWithoutLabResultsNestedInput
+    items?: LabResultItemUpdateManyWithoutResultNestedInput
+  }
+
+  export type LabResultUncheckedUpdateWithoutHistoryInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    patientId?: StringFieldUpdateOperationsInput | string
+    reportNumber?: StringFieldUpdateOperationsInput | string
+    reportDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StringFieldUpdateOperationsInput | string
+    verifiedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryMode?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveredAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hasCriticalValues?: BoolFieldUpdateOperationsInput | boolean
+    criticalNotifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    pdfUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: LabResultItemUncheckedUpdateManyWithoutResultNestedInput
   }
 
   export type EquipmentCreateWithoutImagingServicesInput = {
@@ -82704,6 +85547,7 @@ export namespace Prisma {
     patient: PatientCreateNestedOneWithoutImagingOrdersInput
     referringProvider?: ReferringProviderCreateNestedOneWithoutImagingOrdersInput
     items?: ImagingOrderItemCreateNestedManyWithoutImagingOrderInput
+    history?: ImagingOrderHistoryCreateNestedManyWithoutOrderInput
   }
 
   export type ImagingOrderUncheckedCreateWithoutServiceInput = {
@@ -82737,6 +85581,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: ImagingOrderItemUncheckedCreateNestedManyWithoutImagingOrderInput
+    history?: ImagingOrderHistoryUncheckedCreateNestedManyWithoutOrderInput
   }
 
   export type ImagingOrderCreateOrConnectWithoutServiceInput = {
@@ -83103,6 +85948,34 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ImagingOrderHistoryCreateWithoutOrderInput = {
+    id?: string
+    status: string
+    previousStatus?: string | null
+    changedBy?: string | null
+    reason?: string | null
+    createdAt?: Date | string
+  }
+
+  export type ImagingOrderHistoryUncheckedCreateWithoutOrderInput = {
+    id?: string
+    status: string
+    previousStatus?: string | null
+    changedBy?: string | null
+    reason?: string | null
+    createdAt?: Date | string
+  }
+
+  export type ImagingOrderHistoryCreateOrConnectWithoutOrderInput = {
+    where: ImagingOrderHistoryWhereUniqueInput
+    create: XOR<ImagingOrderHistoryCreateWithoutOrderInput, ImagingOrderHistoryUncheckedCreateWithoutOrderInput>
+  }
+
+  export type ImagingOrderHistoryCreateManyOrderInputEnvelope = {
+    data: ImagingOrderHistoryCreateManyOrderInput | ImagingOrderHistoryCreateManyOrderInput[]
+    skipDuplicates?: boolean
+  }
+
   export type PatientUpsertWithoutImagingOrdersInput = {
     update: XOR<PatientUpdateWithoutImagingOrdersInput, PatientUncheckedUpdateWithoutImagingOrdersInput>
     create: XOR<PatientCreateWithoutImagingOrdersInput, PatientUncheckedCreateWithoutImagingOrdersInput>
@@ -83320,6 +86193,35 @@ export namespace Prisma {
     data: XOR<ImagingOrderItemUpdateManyMutationInput, ImagingOrderItemUncheckedUpdateManyWithoutImagingOrderInput>
   }
 
+  export type ImagingOrderHistoryUpsertWithWhereUniqueWithoutOrderInput = {
+    where: ImagingOrderHistoryWhereUniqueInput
+    update: XOR<ImagingOrderHistoryUpdateWithoutOrderInput, ImagingOrderHistoryUncheckedUpdateWithoutOrderInput>
+    create: XOR<ImagingOrderHistoryCreateWithoutOrderInput, ImagingOrderHistoryUncheckedCreateWithoutOrderInput>
+  }
+
+  export type ImagingOrderHistoryUpdateWithWhereUniqueWithoutOrderInput = {
+    where: ImagingOrderHistoryWhereUniqueInput
+    data: XOR<ImagingOrderHistoryUpdateWithoutOrderInput, ImagingOrderHistoryUncheckedUpdateWithoutOrderInput>
+  }
+
+  export type ImagingOrderHistoryUpdateManyWithWhereWithoutOrderInput = {
+    where: ImagingOrderHistoryScalarWhereInput
+    data: XOR<ImagingOrderHistoryUpdateManyMutationInput, ImagingOrderHistoryUncheckedUpdateManyWithoutOrderInput>
+  }
+
+  export type ImagingOrderHistoryScalarWhereInput = {
+    AND?: ImagingOrderHistoryScalarWhereInput | ImagingOrderHistoryScalarWhereInput[]
+    OR?: ImagingOrderHistoryScalarWhereInput[]
+    NOT?: ImagingOrderHistoryScalarWhereInput | ImagingOrderHistoryScalarWhereInput[]
+    id?: StringFilter<"ImagingOrderHistory"> | string
+    orderId?: StringFilter<"ImagingOrderHistory"> | string
+    status?: StringFilter<"ImagingOrderHistory"> | string
+    previousStatus?: StringNullableFilter<"ImagingOrderHistory"> | string | null
+    changedBy?: StringNullableFilter<"ImagingOrderHistory"> | string | null
+    reason?: StringNullableFilter<"ImagingOrderHistory"> | string | null
+    createdAt?: DateTimeFilter<"ImagingOrderHistory"> | Date | string
+  }
+
   export type ImagingOrderCreateWithoutItemsInput = {
     id?: string
     tenantId: string
@@ -83351,6 +86253,7 @@ export namespace Prisma {
     patient: PatientCreateNestedOneWithoutImagingOrdersInput
     service: ImagingServiceCreateNestedOneWithoutOrdersInput
     referringProvider?: ReferringProviderCreateNestedOneWithoutImagingOrdersInput
+    history?: ImagingOrderHistoryCreateNestedManyWithoutOrderInput
   }
 
   export type ImagingOrderUncheckedCreateWithoutItemsInput = {
@@ -83384,6 +86287,7 @@ export namespace Prisma {
     reportStartedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    history?: ImagingOrderHistoryUncheckedCreateNestedManyWithoutOrderInput
   }
 
   export type ImagingOrderCreateOrConnectWithoutItemsInput = {
@@ -83486,6 +86390,7 @@ export namespace Prisma {
     patient?: PatientUpdateOneRequiredWithoutImagingOrdersNestedInput
     service?: ImagingServiceUpdateOneRequiredWithoutOrdersNestedInput
     referringProvider?: ReferringProviderUpdateOneWithoutImagingOrdersNestedInput
+    history?: ImagingOrderHistoryUpdateManyWithoutOrderNestedInput
   }
 
   export type ImagingOrderUncheckedUpdateWithoutItemsInput = {
@@ -83519,6 +86424,7 @@ export namespace Prisma {
     reportStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    history?: ImagingOrderHistoryUncheckedUpdateManyWithoutOrderNestedInput
   }
 
   export type ImagingServiceUpsertWithoutOrderItemsInput = {
@@ -83578,6 +86484,158 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     orders?: ImagingOrderUncheckedUpdateManyWithoutServiceNestedInput
+  }
+
+  export type ImagingOrderCreateWithoutHistoryInput = {
+    id?: string
+    tenantId: string
+    orderNumber: string
+    serviceName: string
+    category: string
+    clinicalIndication: string
+    appointmentId?: string | null
+    scheduledDate?: Date | string | null
+    status: string
+    priority?: string
+    findings?: string | null
+    impression?: string | null
+    radiologistId?: string | null
+    reportedAt?: Date | string | null
+    dicomUrl?: string | null
+    imageUrls?: NullableJsonNullValueInput | InputJsonValue
+    reportPdfUrl?: string | null
+    amount: number
+    paymentStatus: string
+    queueToken?: string | null
+    checkedInAt?: Date | string | null
+    queueJoinedAt?: Date | string | null
+    imagingStartedAt?: Date | string | null
+    imagingCompletedAt?: Date | string | null
+    reportStartedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    patient: PatientCreateNestedOneWithoutImagingOrdersInput
+    service: ImagingServiceCreateNestedOneWithoutOrdersInput
+    referringProvider?: ReferringProviderCreateNestedOneWithoutImagingOrdersInput
+    items?: ImagingOrderItemCreateNestedManyWithoutImagingOrderInput
+  }
+
+  export type ImagingOrderUncheckedCreateWithoutHistoryInput = {
+    id?: string
+    tenantId: string
+    orderNumber: string
+    patientId: string
+    serviceId: string
+    serviceName: string
+    category: string
+    clinicalIndication: string
+    referringProviderId?: string | null
+    appointmentId?: string | null
+    scheduledDate?: Date | string | null
+    status: string
+    priority?: string
+    findings?: string | null
+    impression?: string | null
+    radiologistId?: string | null
+    reportedAt?: Date | string | null
+    dicomUrl?: string | null
+    imageUrls?: NullableJsonNullValueInput | InputJsonValue
+    reportPdfUrl?: string | null
+    amount: number
+    paymentStatus: string
+    queueToken?: string | null
+    checkedInAt?: Date | string | null
+    queueJoinedAt?: Date | string | null
+    imagingStartedAt?: Date | string | null
+    imagingCompletedAt?: Date | string | null
+    reportStartedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: ImagingOrderItemUncheckedCreateNestedManyWithoutImagingOrderInput
+  }
+
+  export type ImagingOrderCreateOrConnectWithoutHistoryInput = {
+    where: ImagingOrderWhereUniqueInput
+    create: XOR<ImagingOrderCreateWithoutHistoryInput, ImagingOrderUncheckedCreateWithoutHistoryInput>
+  }
+
+  export type ImagingOrderUpsertWithoutHistoryInput = {
+    update: XOR<ImagingOrderUpdateWithoutHistoryInput, ImagingOrderUncheckedUpdateWithoutHistoryInput>
+    create: XOR<ImagingOrderCreateWithoutHistoryInput, ImagingOrderUncheckedCreateWithoutHistoryInput>
+    where?: ImagingOrderWhereInput
+  }
+
+  export type ImagingOrderUpdateToOneWithWhereWithoutHistoryInput = {
+    where?: ImagingOrderWhereInput
+    data: XOR<ImagingOrderUpdateWithoutHistoryInput, ImagingOrderUncheckedUpdateWithoutHistoryInput>
+  }
+
+  export type ImagingOrderUpdateWithoutHistoryInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    orderNumber?: StringFieldUpdateOperationsInput | string
+    serviceName?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    clinicalIndication?: StringFieldUpdateOperationsInput | string
+    appointmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    scheduledDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    priority?: StringFieldUpdateOperationsInput | string
+    findings?: NullableStringFieldUpdateOperationsInput | string | null
+    impression?: NullableStringFieldUpdateOperationsInput | string | null
+    radiologistId?: NullableStringFieldUpdateOperationsInput | string | null
+    reportedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dicomUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrls?: NullableJsonNullValueInput | InputJsonValue
+    reportPdfUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: FloatFieldUpdateOperationsInput | number
+    paymentStatus?: StringFieldUpdateOperationsInput | string
+    queueToken?: NullableStringFieldUpdateOperationsInput | string | null
+    checkedInAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    queueJoinedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    imagingStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    imagingCompletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reportStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    patient?: PatientUpdateOneRequiredWithoutImagingOrdersNestedInput
+    service?: ImagingServiceUpdateOneRequiredWithoutOrdersNestedInput
+    referringProvider?: ReferringProviderUpdateOneWithoutImagingOrdersNestedInput
+    items?: ImagingOrderItemUpdateManyWithoutImagingOrderNestedInput
+  }
+
+  export type ImagingOrderUncheckedUpdateWithoutHistoryInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    orderNumber?: StringFieldUpdateOperationsInput | string
+    patientId?: StringFieldUpdateOperationsInput | string
+    serviceId?: StringFieldUpdateOperationsInput | string
+    serviceName?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    clinicalIndication?: StringFieldUpdateOperationsInput | string
+    referringProviderId?: NullableStringFieldUpdateOperationsInput | string | null
+    appointmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    scheduledDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    priority?: StringFieldUpdateOperationsInput | string
+    findings?: NullableStringFieldUpdateOperationsInput | string | null
+    impression?: NullableStringFieldUpdateOperationsInput | string | null
+    radiologistId?: NullableStringFieldUpdateOperationsInput | string | null
+    reportedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dicomUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrls?: NullableJsonNullValueInput | InputJsonValue
+    reportPdfUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: FloatFieldUpdateOperationsInput | number
+    paymentStatus?: StringFieldUpdateOperationsInput | string
+    queueToken?: NullableStringFieldUpdateOperationsInput | string | null
+    checkedInAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    queueJoinedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    imagingStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    imagingCompletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reportStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: ImagingOrderItemUncheckedUpdateManyWithoutImagingOrderNestedInput
   }
 
   export type ConsultationCreateWithoutServiceInput = {
@@ -84117,6 +87175,7 @@ export namespace Prisma {
     id?: string
     tenantId: string
     name: string
+    code: string
     type: $Enums.DiscountType
     value: number
     minOrderValue?: number | null
@@ -84133,6 +87192,7 @@ export namespace Prisma {
     id?: string
     tenantId: string
     name: string
+    code: string
     type: $Enums.DiscountType
     value: number
     minOrderValue?: number | null
@@ -84256,6 +87316,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
     type?: EnumDiscountTypeFieldUpdateOperationsInput | $Enums.DiscountType
     value?: FloatFieldUpdateOperationsInput | number
     minOrderValue?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -84272,6 +87333,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
     type?: EnumDiscountTypeFieldUpdateOperationsInput | $Enums.DiscountType
     value?: FloatFieldUpdateOperationsInput | number
     minOrderValue?: NullableFloatFieldUpdateOperationsInput | number | null
@@ -84970,6 +88032,7 @@ export namespace Prisma {
     patient: PatientCreateNestedOneWithoutImagingOrdersInput
     service: ImagingServiceCreateNestedOneWithoutOrdersInput
     items?: ImagingOrderItemCreateNestedManyWithoutImagingOrderInput
+    history?: ImagingOrderHistoryCreateNestedManyWithoutOrderInput
   }
 
   export type ImagingOrderUncheckedCreateWithoutReferringProviderInput = {
@@ -85003,6 +88066,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: ImagingOrderItemUncheckedCreateNestedManyWithoutImagingOrderInput
+    history?: ImagingOrderHistoryUncheckedCreateNestedManyWithoutOrderInput
   }
 
   export type ImagingOrderCreateOrConnectWithoutReferringProviderInput = {
@@ -86913,6 +89977,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     order?: LabOrderUpdateOneRequiredWithoutResultsNestedInput
     items?: LabResultItemUpdateManyWithoutResultNestedInput
+    history?: LabResultHistoryUpdateManyWithoutResultNestedInput
   }
 
   export type LabResultUncheckedUpdateWithoutPatientInput = {
@@ -86932,6 +89997,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: LabResultItemUncheckedUpdateManyWithoutResultNestedInput
+    history?: LabResultHistoryUncheckedUpdateManyWithoutResultNestedInput
   }
 
   export type LabResultUncheckedUpdateManyWithoutPatientInput = {
@@ -86983,6 +90049,7 @@ export namespace Prisma {
     service?: ImagingServiceUpdateOneRequiredWithoutOrdersNestedInput
     referringProvider?: ReferringProviderUpdateOneWithoutImagingOrdersNestedInput
     items?: ImagingOrderItemUpdateManyWithoutImagingOrderNestedInput
+    history?: ImagingOrderHistoryUpdateManyWithoutOrderNestedInput
   }
 
   export type ImagingOrderUncheckedUpdateWithoutPatientInput = {
@@ -87016,6 +90083,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: ImagingOrderItemUncheckedUpdateManyWithoutImagingOrderNestedInput
+    history?: ImagingOrderHistoryUncheckedUpdateManyWithoutOrderNestedInput
   }
 
   export type ImagingOrderUncheckedUpdateManyWithoutPatientInput = {
@@ -87862,6 +90930,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     patient?: PatientUpdateOneRequiredWithoutLabResultsNestedInput
     items?: LabResultItemUpdateManyWithoutResultNestedInput
+    history?: LabResultHistoryUpdateManyWithoutResultNestedInput
   }
 
   export type LabResultUncheckedUpdateWithoutOrderInput = {
@@ -87881,6 +90950,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: LabResultItemUncheckedUpdateManyWithoutResultNestedInput
+    history?: LabResultHistoryUncheckedUpdateManyWithoutResultNestedInput
   }
 
   export type LabResultUncheckedUpdateManyWithoutOrderInput = {
@@ -87938,6 +91008,15 @@ export namespace Prisma {
     isCritical?: boolean
   }
 
+  export type LabResultHistoryCreateManyResultInput = {
+    id?: string
+    status: string
+    previousStatus?: string | null
+    changedBy?: string | null
+    reason?: string | null
+    createdAt?: Date | string
+  }
+
   export type LabResultItemUpdateWithoutResultInput = {
     id?: StringFieldUpdateOperationsInput | string
     testId?: StringFieldUpdateOperationsInput | string
@@ -87975,6 +91054,33 @@ export namespace Prisma {
     normalRange?: NullableStringFieldUpdateOperationsInput | string | null
     flag?: NullableStringFieldUpdateOperationsInput | string | null
     isCritical?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type LabResultHistoryUpdateWithoutResultInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    previousStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    changedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LabResultHistoryUncheckedUpdateWithoutResultInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    previousStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    changedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LabResultHistoryUncheckedUpdateManyWithoutResultInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    previousStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    changedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ImagingOrderCreateManyServiceInput = {
@@ -88048,6 +91154,7 @@ export namespace Prisma {
     patient?: PatientUpdateOneRequiredWithoutImagingOrdersNestedInput
     referringProvider?: ReferringProviderUpdateOneWithoutImagingOrdersNestedInput
     items?: ImagingOrderItemUpdateManyWithoutImagingOrderNestedInput
+    history?: ImagingOrderHistoryUpdateManyWithoutOrderNestedInput
   }
 
   export type ImagingOrderUncheckedUpdateWithoutServiceInput = {
@@ -88081,6 +91188,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: ImagingOrderItemUncheckedUpdateManyWithoutImagingOrderNestedInput
+    history?: ImagingOrderHistoryUncheckedUpdateManyWithoutOrderNestedInput
   }
 
   export type ImagingOrderUncheckedUpdateManyWithoutServiceInput = {
@@ -88147,6 +91255,15 @@ export namespace Prisma {
     price: number
   }
 
+  export type ImagingOrderHistoryCreateManyOrderInput = {
+    id?: string
+    status: string
+    previousStatus?: string | null
+    changedBy?: string | null
+    reason?: string | null
+    createdAt?: Date | string
+  }
+
   export type ImagingOrderItemUpdateWithoutImagingOrderInput = {
     id?: StringFieldUpdateOperationsInput | string
     serviceName?: StringFieldUpdateOperationsInput | string
@@ -88169,6 +91286,33 @@ export namespace Prisma {
     serviceName?: StringFieldUpdateOperationsInput | string
     category?: StringFieldUpdateOperationsInput | string
     price?: FloatFieldUpdateOperationsInput | number
+  }
+
+  export type ImagingOrderHistoryUpdateWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    previousStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    changedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ImagingOrderHistoryUncheckedUpdateWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    previousStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    changedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ImagingOrderHistoryUncheckedUpdateManyWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    previousStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    changedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ConsultationCreateManyServiceInput = {
@@ -88892,6 +92036,7 @@ export namespace Prisma {
     patient?: PatientUpdateOneRequiredWithoutImagingOrdersNestedInput
     service?: ImagingServiceUpdateOneRequiredWithoutOrdersNestedInput
     items?: ImagingOrderItemUpdateManyWithoutImagingOrderNestedInput
+    history?: ImagingOrderHistoryUpdateManyWithoutOrderNestedInput
   }
 
   export type ImagingOrderUncheckedUpdateWithoutReferringProviderInput = {
@@ -88925,6 +92070,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: ImagingOrderItemUncheckedUpdateManyWithoutImagingOrderNestedInput
+    history?: ImagingOrderHistoryUncheckedUpdateManyWithoutOrderNestedInput
   }
 
   export type ImagingOrderUncheckedUpdateManyWithoutReferringProviderInput = {
@@ -89679,6 +92825,10 @@ export namespace Prisma {
      */
     export type LabResultItemArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = LabResultItemDefaultArgs<ExtArgs>
     /**
+     * @deprecated Use LabResultHistoryDefaultArgs instead
+     */
+    export type LabResultHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = LabResultHistoryDefaultArgs<ExtArgs>
+    /**
      * @deprecated Use ImagingServiceDefaultArgs instead
      */
     export type ImagingServiceArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ImagingServiceDefaultArgs<ExtArgs>
@@ -89690,6 +92840,10 @@ export namespace Prisma {
      * @deprecated Use ImagingOrderItemDefaultArgs instead
      */
     export type ImagingOrderItemArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ImagingOrderItemDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use ImagingOrderHistoryDefaultArgs instead
+     */
+    export type ImagingOrderHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ImagingOrderHistoryDefaultArgs<ExtArgs>
     /**
      * @deprecated Use ConsultationServiceDefaultArgs instead
      */

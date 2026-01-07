@@ -4,7 +4,7 @@ import { getDiagnosticTenantContext } from "@healthai/database"
 
 export async function POST(req: NextRequest) {
     const user = await getCurrentUser()
-    if ( !user || !user.tenantId) {
+    if (!user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
@@ -66,11 +66,12 @@ export async function POST(req: NextRequest) {
             }))
         })
 
-        // Update lab order status to processing
+        // Update lab order status to completed
         await db.labOrder.update({
             where: { id: labOrderId },
             data: {
-                status: 'processing'
+                status: 'completed',
+                processingCompletedAt: new Date()
             }
         })
 

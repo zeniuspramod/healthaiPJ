@@ -52,7 +52,7 @@ export function CampaignEnrollmentList({ campaignId }: CampaignEnrollmentListPro
                 <Table>
                     <TableHeader>
                         <TableRow>
-                            <TableHead>Entity ID</TableHead>
+                            <TableHead>Entity Name</TableHead>
                             <TableHead>Type</TableHead>
                             <TableHead>Status</TableHead>
                             <TableHead>Step</TableHead>
@@ -69,7 +69,10 @@ export function CampaignEnrollmentList({ campaignId }: CampaignEnrollmentListPro
                         ) : (
                             enrollments.map((enrollment: any) => (
                                 <TableRow key={enrollment.id}>
-                                    <TableCell className="font-medium">{enrollment.entityId}</TableCell>
+                                    <TableCell className="font-medium">
+                                        <div>{enrollment.entityName}</div>
+                                        <div className="text-xs text-muted-foreground">{enrollment.entityId}</div>
+                                    </TableCell>
                                     <TableCell className="capitalize">{enrollment.entityType}</TableCell>
                                     <TableCell>
                                         <Badge variant={

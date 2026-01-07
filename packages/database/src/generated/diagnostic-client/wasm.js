@@ -435,6 +435,16 @@ exports.Prisma.LabResultItemScalarFieldEnum = {
   isCritical: 'isCritical'
 };
 
+exports.Prisma.LabResultHistoryScalarFieldEnum = {
+  id: 'id',
+  resultId: 'resultId',
+  status: 'status',
+  previousStatus: 'previousStatus',
+  changedBy: 'changedBy',
+  reason: 'reason',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.ImagingServiceScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -500,6 +510,16 @@ exports.Prisma.ImagingOrderItemScalarFieldEnum = {
   price: 'price'
 };
 
+exports.Prisma.ImagingOrderHistoryScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  status: 'status',
+  previousStatus: 'previousStatus',
+  changedBy: 'changedBy',
+  reason: 'reason',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.ConsultationServiceScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -555,6 +575,7 @@ exports.Prisma.DiscountScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
   name: 'name',
+  code: 'code',
   type: 'type',
   value: 'value',
   minOrderValue: 'minOrderValue',
@@ -1139,9 +1160,11 @@ exports.Prisma.ModelName = {
   QualityControl: 'QualityControl',
   LabResult: 'LabResult',
   LabResultItem: 'LabResultItem',
+  LabResultHistory: 'LabResultHistory',
   ImagingService: 'ImagingService',
   ImagingOrder: 'ImagingOrder',
   ImagingOrderItem: 'ImagingOrderItem',
+  ImagingOrderHistory: 'ImagingOrderHistory',
   ConsultationService: 'ConsultationService',
   Consultation: 'Consultation',
   Prescription: 'Prescription',

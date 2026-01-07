@@ -7,7 +7,7 @@ export async function PATCH(
     { params }: { params: Promise<{ id: string }> }
 ) {
     const user = await getCurrentUser()
-    if ( !user || !user.tenantId) {
+    if (!user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
@@ -59,6 +59,11 @@ export async function PATCH(
                 orderId: result.id,
                 type: 'lab'
             })
+
+            // Trigger full refresh
+            const { emitQueueUpdate } = await import('@/lib/socket-server')
+            emitQueueUpdate(tenantId, { type: 'lab' })
+
         } catch (socketError) {
             console.error('Socket.IO event failed:', socketError)
             // Don't fail the request if socket fails

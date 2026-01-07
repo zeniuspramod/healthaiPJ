@@ -16,7 +16,8 @@ interface QueueItem {
     patientName: string
     mrn: string
     tests: string[]
-    status: 'pending' | 'collected' | 'processing' | 'completed'
+    parameters: any[] // Store the full parameter objects for the modal
+    status: 'pending' | 'collecting' | 'collected' | 'processing' | 'completed'
     priority: 'normal' | 'urgent'
     waitTime: string
 }
@@ -32,25 +33,35 @@ export function TechnicianWorkQueue() {
     // Fetch lab orders
     const fetchQueue = async () => {
         try {
-            const status = activeTab === 'collection' ? 'pending' : 'collected'
+            // Collection tab: pending -> collecting -> collected
+            // Processing tab: collected -> processing -> completed
+            const status = activeTab === 'collection' ? 'pending,collecting' : 'collected,processing'
             const res = await fetch(`/api/lab-orders?status=${status}`)
 
             if (res.ok) {
                 const data = await res.json()
-                const queueItems = (data || []).map((order: any) => ({
-                    id: order.id,
-                    token: order.orderNumber || 'N/A',
-                    mrn: order.patient?.mrn || 'N/A',
-                    patientName: order.patient
-                        ? `${order.patient.firstName} ${order.patient.lastName}`
-                        : 'Unknown',
-                    tests: order.items?.map((item: any) =>
-                        item.test?.name || item.package?.name || item.name
-                    ) || [],
-                    status: order.status,
-                    priority: order.priority || 'normal',
-                    waitTime: calculateWaitTime(order.createdAt)
-                }))
+                const queueItems = (data || []).map((order: any) => {
+                    // Collect all parameters from all tests in the order
+                    const allParameters = (order.items || []).flatMap((item: any) =>
+                        item.test?.parameters || item.package?.parameters || []
+                    )
+
+                    return {
+                        id: order.id,
+                        token: order.orderNumber || 'N/A',
+                        mrn: order.patient?.mrn || 'N/A',
+                        patientName: order.patient
+                            ? `${order.patient.firstName} ${order.patient.lastName}`
+                            : 'Unknown',
+                        tests: order.items?.map((item: any) =>
+                            item.test?.name || item.package?.name || item.name
+                        ) || [],
+                        parameters: allParameters,
+                        status: order.status,
+                        priority: order.priority || 'normal',
+                        waitTime: calculateWaitTime(order.createdAt)
+                    }
+                })
                 setItems(queueItems)
             }
         } catch (error) {
@@ -77,11 +88,13 @@ export function TechnicianWorkQueue() {
                 socket.on('lab-order:collected', handleLabOrderUpdate)
                 socket.on('lab-order:results-entered', handleLabOrderUpdate)
                 socket.on('queue:item:added', handleLabOrderUpdate)
+                socket.on('queue:updated', handleLabOrderUpdate)
 
                 return () => {
                     socket.off('lab-order:collected', handleLabOrderUpdate)
                     socket.off('lab-order:results-entered', handleLabOrderUpdate)
                     socket.off('queue:item:added', handleLabOrderUpdate)
+                    socket.off('queue:updated', handleLabOrderUpdate)
                 }
             }
         }
@@ -100,7 +113,10 @@ export function TechnicianWorkQueue() {
 
     // Filter and paginate
     const filteredItems = items.filter(item => {
-        const tabMatch = activeTab === 'collection' ? item.status === 'pending' : item.status === 'collected'
+        const tabMatch = activeTab === 'collection'
+            ? (item.status === 'pending' || item.status === 'collecting')
+            : (item.status === 'collected' || item.status === 'processing')
+
         const statusMatch = statusFilter === 'all' || item.priority === statusFilter
         return tabMatch && statusMatch
     })
@@ -198,30 +214,62 @@ export function TechnicianWorkQueue() {
                                         </TableCell>
                                         <TableCell className="text-right">
                                             {activeTab === 'collection' ? (
-                                                <SampleCollectionModal
-                                                    orderId={item.id}
-                                                    orderNumber={item.token}
-                                                    patientName={item.patientName}
-                                                    onSuccess={() => window.location.reload()}
-                                                    trigger={
-                                                        <Button size="sm" className="gap-2">
-                                                            Collect <Play className="h-3 w-3" />
-                                                        </Button>
-                                                    }
-                                                />
+                                                item.status === 'collecting' ? (
+                                                    <SampleCollectionModal
+                                                        orderId={item.id}
+                                                        orderNumber={item.token}
+                                                        patientName={item.patientName}
+                                                        onSuccess={fetchQueue}
+                                                        trigger={
+                                                            <Button size="sm" className="gap-2 bg-green-600 hover:bg-green-700">
+                                                                Collect Sample <CheckCircle className="h-3 w-3" />
+                                                            </Button>
+                                                        }
+                                                    />
+                                                ) : (
+                                                    <Button
+                                                        size="sm"
+                                                        className="gap-2 bg-purple-600 hover:bg-purple-700"
+                                                        onClick={async () => {
+                                                            await fetch(`/api/lab-orders/${item.id}`, {
+                                                                method: 'PATCH',
+                                                                body: JSON.stringify({ action: 'start_collection' })
+                                                            })
+                                                            fetchQueue()
+                                                        }}
+                                                    >
+                                                        Start <Play className="h-3 w-3" />
+                                                    </Button>
+                                                )
                                             ) : (
-                                                <ResultEntryModal
-                                                    orderId={item.id}
-                                                    orderNumber={item.token}
-                                                    patientName={item.patientName}
-                                                    tests={item.tests}
-                                                    onSuccess={() => window.location.reload()}
-                                                    trigger={
-                                                        <Button size="sm" className="gap-2">
-                                                            Enter Result <FileText className="h-3 w-3" />
-                                                        </Button>
-                                                    }
-                                                />
+                                                item.status === 'processing' ? (
+                                                    <ResultEntryModal
+                                                        orderId={item.id}
+                                                        orderNumber={item.token}
+                                                        patientName={item.patientName}
+                                                        tests={item.parameters}
+                                                        onSuccess={fetchQueue}
+                                                        trigger={
+                                                            <Button size="sm" className="gap-2 bg-green-600 hover:bg-green-700">
+                                                                Enter Result <FileText className="h-3 w-3" />
+                                                            </Button>
+                                                        }
+                                                    />
+                                                ) : (
+                                                    <Button
+                                                        size="sm"
+                                                        className="gap-2 bg-purple-600 hover:bg-purple-700"
+                                                        onClick={async () => {
+                                                            await fetch(`/api/lab-orders/${item.id}`, {
+                                                                method: 'PATCH',
+                                                                body: JSON.stringify({ action: 'start_processing' })
+                                                            })
+                                                            fetchQueue()
+                                                        }}
+                                                    >
+                                                        Start Processing <Play className="h-3 w-3" />
+                                                    </Button>
+                                                )
                                             )}
                                         </TableCell>
                                     </TableRow>
