@@ -34,6 +34,7 @@ export * from './platform/subdomain-service'
 export * from './platform/tenant-diagnostic-service'
 export * from './platform/tenant-diagnostic-service'
 export * from './platform/cleanup-orchestration-service'
+export * from './platform/communication-template-service'
 export * from './platform/platform-integration-service'
 
 export * from './platform/tenant-config-service'
@@ -92,7 +93,7 @@ export { CampaignService } from './diagnostic/campaign-service'
 export { LeadService } from './diagnostic/lead-service'
 export { WhatsAppBotService } from './diagnostic/whatsapp-bot-service'
 export { WhatsAppTemplateService } from './diagnostic/whatsapp-template-service'
-export { GlobalWhatsAppTemplateService } from './platform/global-whatsapp-template-service'
+
 
 // Utils
 export * from './utils/calendar'

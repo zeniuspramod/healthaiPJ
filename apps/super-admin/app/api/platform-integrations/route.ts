@@ -22,7 +22,7 @@ export async function GET(request: NextRequest) {
             integrations = await PlatformIntegrationService.getIntegrationsByCategory(category)
         } else {
             // Get all integrations grouped by category
-            const categories = ['email', 'sms', 'payment', 'analytics']
+            const categories = ['email', 'sms', 'payment', 'analytics', 'storage', 'video', 'llm', 'insurance', 'messaging']
             const allIntegrations = await Promise.all(
                 categories.map(cat => PlatformIntegrationService.getIntegrationsByCategory(cat))
             )

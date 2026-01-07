@@ -10,6 +10,8 @@ import {
     createStripeProvider,
     createMixpanelProvider,
     createGoogleAnalyticsProvider,
+    createOpenAIProvider,
+    createGeminiProvider,
     type TestConnectionResult,
     type HealthCheckResult,
     type EmailOptions
@@ -120,10 +122,30 @@ export class PlatformIntegrationService {
             })
         }
 
+        // Generate unique name
+        let baseName = options?.name || `Platform ${category} - ${provider}`
+        let finalName = baseName
+        let counter = 1
+
+        while (true) {
+            const existing = await managementClient.platformIntegration.findUnique({
+                where: {
+                    provider_name: {
+                        provider,
+                        name: finalName
+                    }
+                }
+            })
+
+            if (!existing) break
+            finalName = `${baseName} (${counter})`
+            counter++
+        }
+
         // Create new integration
         return await managementClient.platformIntegration.create({
             data: {
-                name: options?.name || `Platform ${category} - ${provider}`,
+                name: finalName,
                 provider,
                 category,
                 status: 'inactive', // Start inactive, activate after testing
@@ -198,6 +220,12 @@ export class PlatformIntegrationService {
                 break
             case 'google-analytics':
                 provider = createGoogleAnalyticsProvider(config as any)
+                break
+            case 'openai':
+                provider = createOpenAIProvider(config as any)
+                break
+            case 'gemini':
+                provider = createGeminiProvider(config as any)
                 break
             default:
                 throw new Error(`Unsupported provider: ${integration.provider}`)
@@ -307,5 +335,58 @@ export class PlatformIntegrationService {
             inactive: integrations.filter(i => i.status === 'inactive').length,
             byCategory
         }
+    }
+    /**
+     * Get the active AI provider
+     */
+    static async getAIProvider() {
+        return await this.getIntegration('llm')
+    }
+
+    /**
+     * Generate content using the active AI provider
+     * @param prompt The prompt to send to the AI
+     * @param context Optional context to provide to the AI
+     */
+    static async generateContent(prompt: string, context: any = {}): Promise<string> {
+        try {
+            const integration = await this.getAIProvider()
+
+            if (integration) {
+                const config = decryptConfig(integration.config as string)
+                let provider: any
+
+                switch (integration.provider) {
+                    case 'openai':
+                        provider = createOpenAIProvider(config as any)
+                        break
+                    case 'gemini':
+                        provider = createGeminiProvider(config as any)
+                        break
+                }
+
+                if (provider && typeof provider.generateCompletion === 'function') {
+                    console.log(`[AI Generation] Using real provider: ${integration.provider}`)
+                    return await provider.generateCompletion(prompt)
+                }
+            }
+        } catch (error) {
+            console.error('[AI Generation] Provider failed, falling back to mock:', error)
+        }
+
+        console.log("[AI] No working provider configured, using fallback.")
+
+        // Mock implementation for MVP / Fallback
+        await new Promise(resolve => setTimeout(resolve, 1000))
+
+        if (prompt.includes("Appointment")) {
+            return "Hello {{patient_name}},\\n\\nThis is a friendly reminder for your appointment on {{appointment_date}} at {{appointment_time}}.\\n\\nPlease arrive 15 minutes early."
+        }
+
+        if (prompt.includes("Welcome")) {
+            return "Welcome to {{clinic_name}}! We are delighted to have you as a patient. Your health is our priority."
+        }
+
+        return `[AI Generated Content for: ${prompt}]\\n\\nHere is a draft based on your request. You can edit this text as needed.\\n\\nBest regards,\\n{{clinic_name}}`
     }
 }

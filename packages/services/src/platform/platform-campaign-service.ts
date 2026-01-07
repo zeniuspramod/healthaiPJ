@@ -33,6 +33,7 @@ export class PlatformCampaignService {
         return db.platformCampaign.create({
             data: {
                 ...data,
+                targetType: (data as any).targetType || 'tenant', // Default to tenant for backward compatibility
                 status: 'draft',
                 channels: ['email'],
                 steps: data.steps ? {
@@ -41,7 +42,8 @@ export class PlatformCampaignService {
                         delayMinutes: step.delayMinutes,
                         type: step.type,
                         subject: step.subject,
-                        content: step.content
+                        content: step.content,
+                        templateId: (step as any).templateId || undefined
                     }))
                 } : undefined
             }
@@ -113,25 +115,47 @@ export class PlatformCampaignService {
             throw new Error('Campaign already executed or not ready')
         }
 
-        // Get targeted tenants
-        const tenants = await this.getTargetedTenants(campaign.targetAudience)
+        // Get targeted audience
+        let targetCount = 0
 
-        console.log(`[PlatformCampaign] Executing campaign for ${tenants.length} tenants`)
+        if (campaign.targetType === 'lead') {
+            const leads = await this.getTargetedLeads(campaign.targetAudience)
+            console.log(`[PlatformCampaign] Executing lead campaign for ${leads.length} leads`)
 
-        // Create campaign messages
-        for (const tenant of tenants) {
-            await db.platformCampaignMessage.create({
-                data: {
-                    campaignId,
-                    tenantId: tenant.id,
-                    recipientEmail: tenant.email,
-                    recipientName: tenant.name,
-                    channel: 'email',
-                    subject: campaign.emailSubject || campaign.name,
-                    content: this.personalizeContent(campaign.emailContent || '', tenant),
-                    status: 'queued'
-                }
-            })
+            for (const lead of leads) {
+                await db.platformCampaignMessage.create({
+                    data: {
+                        campaignId,
+                        leadId: lead.id,
+                        recipientEmail: lead.email,
+                        recipientName: lead.contactName,
+                        channel: 'email',
+                        subject: campaign.emailSubject || campaign.name,
+                        content: this.personalizeContent(campaign.emailContent || '', { name: lead.contactName, type: lead.type }),
+                        status: 'queued'
+                    }
+                })
+            }
+            targetCount = leads.length
+        } else {
+            const tenants = await this.getTargetedTenants(campaign.targetAudience)
+            console.log(`[PlatformCampaign] Executing tenant campaign for ${tenants.length} tenants`)
+
+            for (const tenant of tenants) {
+                await db.platformCampaignMessage.create({
+                    data: {
+                        campaignId,
+                        tenantId: tenant.id,
+                        recipientEmail: tenant.email,
+                        recipientName: tenant.name,
+                        channel: 'email',
+                        subject: campaign.emailSubject || campaign.name,
+                        content: this.personalizeContent(campaign.emailContent || '', tenant),
+                        status: 'queued'
+                    }
+                })
+            }
+            targetCount = tenants.length
         }
 
         // Update campaign status
@@ -139,14 +163,44 @@ export class PlatformCampaignService {
             where: { id: campaignId },
             data: {
                 status: 'active',
-                sentCount: tenants.length
+                sentCount: targetCount
             }
         })
 
         // Process message queue
         await this.processMessageQueue(campaignId)
 
-        return { tenants: tenants.length }
+        return { targets: targetCount }
+    }
+
+    /**
+     * Get leads matching target criteria
+     */
+    private static async getTargetedLeads(criteria: any) {
+        const db = getManagementClient()
+
+        const where: any = {}
+        // If criteria is empty/null, do strict safety check or allow all? Usually allow all active.
+        // But for leads, maybe strictly status 'new' if nothing specified?
+
+        if (criteria.status && criteria.status !== 'all') where.status = criteria.status
+        if (criteria.statuses && criteria.statuses.length > 0) where.status = { in: criteria.statuses }
+
+        if (criteria.source && criteria.source !== 'all') where.source = criteria.source
+
+        if (criteria.minScore) where.score = { gte: criteria.minScore }
+
+        if (criteria.types && criteria.types.length > 0) where.type = { in: criteria.types }
+
+        return db.platformLead.findMany({
+            where,
+            select: {
+                id: true,
+                contactName: true,
+                email: true,
+                type: true
+            }
+        })
     }
 
     /**
@@ -201,9 +255,9 @@ export class PlatformCampaignService {
     }
 
     /**
-     * Start campaign for a specific tenant (Enrollment)
+     * Start campaign for a specific entity (Tenant or Lead)
      */
-    static async enrollTenantInCampaign(campaignId: string, tenantId: string) {
+    static async enrollInCampaign(campaignId: string, entityId: string, entityType: 'tenant' | 'lead') {
         const db = getManagementClient()
 
         // 1. Get Campaign
@@ -213,13 +267,23 @@ export class PlatformCampaignService {
         })
 
         if (!campaign || campaign.status !== 'active' || campaign.steps.length === 0) {
-            console.warn(`[Campaign] Cannot enroll tenant ${tenantId}. Campaign ${campaignId} invalid or has no steps.`)
+            console.warn(`[Campaign] Cannot enroll ${entityType} ${entityId}. Campaign ${campaignId} invalid or has no steps.`)
+            return
+        }
+
+        // Ensure campaign type matches entity type (Safety check)
+        if (campaign.targetType !== entityType) {
+            console.warn(`[Campaign] Mismatch: Campaign targets ${campaign.targetType} but trying to enroll ${entityType}`)
             return
         }
 
         // 2. Check if already enrolled
+        const whereClause: any = { campaignId }
+        if (entityType === 'tenant') whereClause.tenantId = entityId
+        else whereClause.leadId = entityId
+
         const existing = await db.platformCampaignEnrollment.findFirst({
-            where: { campaignId, tenantId }
+            where: whereClause
         })
 
         if (existing) return
@@ -229,15 +293,16 @@ export class PlatformCampaignService {
         const nextDue = new Date()
         nextDue.setMinutes(nextDue.getMinutes() + firstStep.delayMinutes)
 
-        await db.platformCampaignEnrollment.create({
-            data: {
-                campaignId,
-                tenantId,
-                currentStep: 1,
-                nextStepDueAt: nextDue,
-                status: 'active'
-            }
-        })
+        const data: any = {
+            campaignId,
+            currentStep: 1,
+            nextStepDueAt: nextDue,
+            status: 'active'
+        }
+        if (entityType === 'tenant') data.tenantId = entityId
+        else data.leadId = entityId
+
+        await db.platformCampaignEnrollment.create({ data })
     }
 
     /**
@@ -273,18 +338,35 @@ export class PlatformCampaignService {
                 continue
             }
 
-            // 2. Fetch Tenant Details
-            // Note: In a real microservice, we might need a TenantService call, 
-            // but since we strive for shared-db access in services layer:
-            const tenant = await db.tenant.findUnique({ where: { id: enrollment.tenantId! } })
+            // 2. Fetch Entity Details
+            let email = ''
+            let name = ''
+            let entityType = 'Tenant'
 
-            if (tenant) {
+            if (enrollment.tenantId) {
+                const tenant = await db.tenant.findUnique({ where: { id: enrollment.tenantId } })
+                if (tenant) {
+                    email = tenant.email
+                    name = tenant.name
+                    entityType = 'Tenant'
+                }
+            } else if (enrollment.leadId) {
+                const lead = await db.platformLead.findUnique({ where: { id: enrollment.leadId } })
+                if (lead) {
+                    email = lead.email
+                    name = lead.contactName
+                    entityType = 'Lead' // Or logic to map lead type
+                }
+            }
+
+            if (email) {
                 // 3. Send Message
                 await this.sendMessage({
                     campaignId: enrollment.campaignId,
-                    tenantId: tenant.id,
-                    email: tenant.email,
-                    name: tenant.name,
+                    tenantId: enrollment.tenantId || undefined,
+                    leadId: enrollment.leadId || undefined,
+                    email: email,
+                    name: name,
                     subject: step.subject || enrollment.campaign.emailSubject || enrollment.campaign.name,
                     content: step.content,
                     type: step.type
@@ -316,7 +398,8 @@ export class PlatformCampaignService {
 
     private static async sendMessage(params: {
         campaignId: string,
-        tenantId: string,
+        tenantId?: string,
+        leadId?: string,
         email: string,
         name: string,
         subject: string,
@@ -336,6 +419,7 @@ export class PlatformCampaignService {
             data: {
                 campaignId: params.campaignId,
                 tenantId: params.tenantId,
+                leadId: params.leadId,
                 recipientEmail: params.email,
                 recipientName: params.name,
                 channel: params.type,

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@healthai/ui/components/card'
 import { Button } from '@healthai/ui/components/button'
 import { Badge } from '@healthai/ui/components/badge'
@@ -22,6 +23,7 @@ interface PlatformCampaign {
 }
 
 export function PlatformCampaignList() {
+    const router = useRouter()
     const { toast } = useToast()
     const [campaigns, setCampaigns] = useState<PlatformCampaign[]>([])
     const [loading, setLoading] = useState(true)
@@ -244,7 +246,7 @@ export function PlatformCampaignList() {
                                                         <Play className="h-4 w-4" />
                                                     </Button>
                                                 )}
-                                                <Button size="sm" variant="ghost">
+                                                <Button size="sm" variant="ghost" onClick={() => router.push(`/campaigns/${campaign.id}`)}>
                                                     <BarChart3 className="h-4 w-4" />
                                                 </Button>
                                             </div>

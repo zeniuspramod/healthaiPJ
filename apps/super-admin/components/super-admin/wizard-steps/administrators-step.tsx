@@ -28,9 +28,32 @@ export function AdministratorsStep({ data, onChange }: StepProps) {
     return emailRegex.test(email);
   };
 
-  const validatePhone = (phone: string): boolean => {
-    const phoneRegex = /^[\d\s\-\+\(\)]+$/;
-    return phone.length >= 10 && phoneRegex.test(phone);
+  const validatePhone = (phone: string, countryCode: string = 'USA'): boolean => {
+    if (!phone) return false;
+
+    // Simple regex mapping for common countries
+    const patterns: Record<string, RegExp> = {
+      'USA': /^\+?1?\d{10}$/,
+      'IN': /^\+?91?\d{10}$/,
+      'UK': /^\+?44?\d{10,11}$/,
+      'CA': /^\+?1?\d{10}$/,
+      'AU': /^\+?61?\d{9}$/,
+    }
+
+    // Default to generic international format +[1-9] followed by 6-14 digits
+    const defaultPattern = /^\+?[1-9]\d{6,14}$/
+
+    const pattern = patterns[countryCode] || defaultPattern
+    return pattern.test(phone.replace(/[\s()-]/g, '')) // Strip format chars for check
+  };
+
+  const getPhonePlaceholder = (country: string) => {
+    switch (country) {
+      case 'IN': return '+91 98765 43210';
+      case 'UK': return '+44 7911 123456';
+      case 'AU': return '+61 412 345 678';
+      default: return '+1 (555) 123-4567';
+    }
   };
 
   const handleAddAdmin = () => {
@@ -52,8 +75,8 @@ export function AdministratorsStep({ data, onChange }: StepProps) {
 
     if (!newAdmin.phone.trim()) {
       newErrors.phone = 'Phone is required';
-    } else if (!validatePhone(newAdmin.phone)) {
-      newErrors.phone = 'Please enter a valid phone number';
+    } else if (!validatePhone(newAdmin.phone, data.country)) {
+      newErrors.phone = `Invalid phone number format for ${data.country || 'selected country'}`;
     }
 
     if (Object.keys(newErrors).length > 0) {
@@ -108,7 +131,9 @@ export function AdministratorsStep({ data, onChange }: StepProps) {
         <CardContent className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="firstName" className="text-foreground">First Name</Label>
+              <Label htmlFor="firstName" className="text-foreground">
+                First Name <span className="text-red-500">*</span>
+              </Label>
               <Input
                 id="firstName"
                 value={newAdmin.firstName}
@@ -122,7 +147,9 @@ export function AdministratorsStep({ data, onChange }: StepProps) {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="lastName" className="text-foreground">Last Name</Label>
+              <Label htmlFor="lastName" className="text-foreground">
+                Last Name <span className="text-red-500">*</span>
+              </Label>
               <Input
                 id="lastName"
                 value={newAdmin.lastName}
@@ -137,7 +164,9 @@ export function AdministratorsStep({ data, onChange }: StepProps) {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="email" className="text-foreground">Email</Label>
+            <Label htmlFor="email" className="text-foreground">
+              Email <span className="text-red-500">*</span>
+            </Label>
             <Input
               id="email"
               type="email"
@@ -152,17 +181,22 @@ export function AdministratorsStep({ data, onChange }: StepProps) {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="phone" className="text-foreground">Phone</Label>
+            <Label htmlFor="phone" className="text-foreground">
+              Phone <span className="text-red-500">*</span>
+            </Label>
             <Input
               id="phone"
               value={newAdmin.phone}
               onChange={(e) => setNewAdmin({ ...newAdmin, phone: e.target.value })}
-              placeholder="+1 (555) 123-4567"
+              placeholder={getPhonePlaceholder(data.country || 'USA')}
               className={errors.phone ? 'border-destructive' : ''}
             />
             {errors.phone && (
               <p className="text-sm text-destructive">{errors.phone}</p>
             )}
+            <p className="text-xs text-muted-foreground">
+              Required for account recovery and security alerts.
+            </p>
           </div>
 
           <Button onClick={handleAddAdmin} className="w-full bg-[#FF6B35] text-white hover:bg-[#FF6B35]/90">

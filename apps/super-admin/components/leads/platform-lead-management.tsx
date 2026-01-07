@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 import { PlatformLeadForm } from './platform-lead-form'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@healthai/ui/components/card'
 import { Button } from '@healthai/ui/components/button'
@@ -9,7 +10,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Input } from '@healthai/ui/components/input'
 import { useToast } from '@healthai/ui/components/use-toast'
 import { LeadImportDialog } from '@healthai/ui'
-import { Building2, Phone, Mail, TrendingUp, Search, Star, CheckCircle2 } from 'lucide-react'
+import { Building2, Phone, Mail, TrendingUp, Search, Star, CheckCircle2, Eye } from 'lucide-react'
 
 interface PlatformLead {
     id: string
@@ -24,12 +25,14 @@ interface PlatformLead {
     interestedPlan?: string
     city?: string
     state?: string
+    country?: string
     createdAt: string
     convertedToTenant: boolean
 }
 
 export function PlatformLeadManagement() {
     const { toast } = useToast()
+    const router = useRouter()
     const [leads, setLeads] = useState<PlatformLead[]>([])
     const [loading, setLoading] = useState(true)
     const [filter, setFilter] = useState<string>('all')
@@ -199,7 +202,7 @@ export function PlatformLeadManagement() {
                 <CardHeader>
                     <div className="flex items-center justify-between">
                         <div>
-                            <CardTitle>Platform Leads</CardTitle>
+                            <CardTitle className="text-[#1E3A5F]">Platform Leads</CardTitle>
                             <CardDescription>Manage and track tenant acquisition leads</CardDescription>
                         </div>
                         <div className="flex items-center gap-2">
@@ -285,8 +288,8 @@ export function PlatformLeadManagement() {
                                             {new Date(lead.createdAt).toLocaleDateString()}
                                         </TableCell>
                                         <TableCell>
-                                            <Button size="sm" variant="ghost">
-                                                View
+                                            <Button size="icon" variant="ghost" onClick={() => router.push(`/leads/${lead.id}`)}>
+                                                <Eye className="h-4 w-4" />
                                             </Button>
                                         </TableCell>
                                     </TableRow>
@@ -296,6 +299,6 @@ export function PlatformLeadManagement() {
                     </Table>
                 </CardContent>
             </Card>
-        </div>
+        </div >
     )
 }

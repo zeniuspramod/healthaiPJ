@@ -52,10 +52,37 @@ export const GET = withSuperAdmin(async (request: Request) => {
             pageSize,
         })
 
+        // Fetch dynamic user counts for the retrieved tenants
+        const tenantIds = result.tenants.map(t => t.id)
+
+        // Single efficient query to get counts for all tenants in this page
+        const userCounts = await prisma.authIdentity.groupBy({
+            by: ['tenantId'],
+            where: {
+                tenantId: { in: tenantIds }
+            },
+            _count: {
+                _all: true
+            }
+        })
+
+        // Create a map for quick lookup
+        const countMap = new Map()
+        userCounts.forEach(count => {
+            if (count.tenantId) {
+                countMap.set(count.tenantId, count._count._all)
+            }
+        })
+
+        // Inject dynamic counts into the tenant objects
+        const enrichedTenants = result.tenants.map(tenant => ({
+            ...tenant,
+            currentUserCount: countMap.get(tenant.id) || 0 // Usage is now dynamic
+        }))
 
         // Transform to match frontend expectations
         return NextResponse.json({
-            tenants: result.tenants,
+            tenants: enrichedTenants,
             total: result.pagination.total,
             page: result.pagination.page,
             pageSize: result.pagination.pageSize,

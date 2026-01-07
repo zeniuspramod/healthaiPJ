@@ -597,13 +597,14 @@ exports.Prisma.DatabaseConfigHistoryScalarFieldEnum = {
   timestamp: 'timestamp'
 };
 
-exports.Prisma.TenantAdminTemporaryPasswordScalarFieldEnum = {
+exports.Prisma.VerificationTokenScalarFieldEnum = {
   id: 'id',
+  identifier: 'identifier',
+  token: 'token',
+  expires: 'expires',
+  type: 'type',
   tenantId: 'tenantId',
   userId: 'userId',
-  userEmail: 'userEmail',
-  encryptedPassword: 'encryptedPassword',
-  expiresAt: 'expiresAt',
   isUsed: 'isUsed',
   usedAt: 'usedAt',
   createdAt: 'createdAt',
@@ -713,6 +714,7 @@ exports.Prisma.PlatformCampaignScalarFieldEnum = {
   description: 'description',
   type: 'type',
   status: 'status',
+  targetType: 'targetType',
   targetAudience: 'targetAudience',
   channels: 'channels',
   startDate: 'startDate',
@@ -742,6 +744,7 @@ exports.Prisma.PlatformCampaignStepScalarFieldEnum = {
   type: 'type',
   subject: 'subject',
   content: 'content',
+  templateId: 'templateId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -762,6 +765,7 @@ exports.Prisma.PlatformCampaignMessageScalarFieldEnum = {
   id: 'id',
   campaignId: 'campaignId',
   tenantId: 'tenantId',
+  leadId: 'leadId',
   recipientEmail: 'recipientEmail',
   recipientName: 'recipientName',
   channel: 'channel',
@@ -831,20 +835,21 @@ exports.Prisma.LeadImportBatchScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
-exports.Prisma.GlobalWhatsAppTemplateScalarFieldEnum = {
+exports.Prisma.CommunicationTemplateScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  type: 'type',
   category: 'category',
   language: 'language',
-  defaultHeader: 'defaultHeader',
-  defaultBody: 'defaultBody',
-  defaultFooter: 'defaultFooter',
-  defaultButtons: 'defaultButtons',
-  buttonType: 'buttonType',
-  buttons: 'buttons',
-  useRichFormatting: 'useRichFormatting',
+  subject: 'subject',
+  content: 'content',
+  header: 'header',
+  footer: 'footer',
+  metadata: 'metadata',
   variables: 'variables',
   description: 'description',
+  isSystem: 'isSystem',
+  isShared: 'isShared',
   isRecommended: 'isRecommended',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -913,7 +918,7 @@ exports.Prisma.ModelName = {
   SuperAdminAPIKey: 'SuperAdminAPIKey',
   APIKeyUsageLog: 'APIKeyUsageLog',
   DatabaseConfigHistory: 'DatabaseConfigHistory',
-  TenantAdminTemporaryPassword: 'TenantAdminTemporaryPassword',
+  VerificationToken: 'VerificationToken',
   PlatformIntegration: 'PlatformIntegration',
   MessagingProviderConfig: 'MessagingProviderConfig',
   BillingProfile: 'BillingProfile',
@@ -928,7 +933,7 @@ exports.Prisma.ModelName = {
   PlatformLead: 'PlatformLead',
   PlatformLeadActivity: 'PlatformLeadActivity',
   LeadImportBatch: 'LeadImportBatch',
-  GlobalWhatsAppTemplate: 'GlobalWhatsAppTemplate'
+  CommunicationTemplate: 'CommunicationTemplate'
 };
 
 /**

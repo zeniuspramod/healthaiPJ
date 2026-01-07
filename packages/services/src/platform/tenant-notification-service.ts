@@ -41,15 +41,14 @@ export async function sendTenantAdminWelcomeEmail(
     adminEmail: string,
     credentials: {
         email: string
-        password: string
+        activationLink: string
         tenantName: string
-        loginUrl: string
     }
 ) {
     try {
         console.log(`[NOTIFICATION] Sending welcome email to tenant admin: ${adminEmail}`)
         console.log(`  Tenant: ${credentials.tenantName}`)
-        console.log(`  Login URL: ${credentials.loginUrl}`)
+        console.log(`  Activation Link: ${credentials.activationLink}`)
 
         const subject = `Welcome to HealthAI - Your Admin Account for ${credentials.tenantName}`
         const html = createTenantAdminWelcomeTemplate(credentials)
@@ -82,8 +81,7 @@ export async function sendTenantAdminPasswordResetEmail(
     resetDetails: {
         adminName: string
         tenantName: string
-        temporaryPassword: string
-        loginUrl: string
+        resetLink: string
         passwordExpiresAt: Date
     }
 ) {
@@ -119,9 +117,8 @@ export async function sendTenantAdminPasswordResetEmail(
  */
 function createTenantAdminWelcomeTemplate(credentials: {
     email: string
-    password: string
+    activationLink: string
     tenantName: string
-    loginUrl: string
 }): string {
     return `
 <!DOCTYPE html>
@@ -145,21 +142,20 @@ function createTenantAdminWelcomeTemplate(credentials: {
         </p>
         
         <div style="background: white; padding: 25px; border-radius: 8px; margin: 25px 0; border-left: 4px solid #FF6B35;">
-            <h2 style="color: #1E3A5F; margin-top: 0; font-size: 20px;">Your Login Credentials</h2>
+            <h2 style="color: #1E3A5F; margin-top: 0; font-size: 20px;">Activate Your Account</h2>
             <p style="margin: 10px 0;"><strong>Email:</strong> ${credentials.email}</p>
-            <p style="margin: 10px 0;"><strong>Temporary Password:</strong> <code style="background: #f0f0f0; padding: 5px 10px; border-radius: 4px; font-size: 14px;">${credentials.password}</code></p>
-            <p style="margin: 10px 0;"><strong>Login URL:</strong> <a href="${credentials.loginUrl}" style="color: #2C5F8D;">${credentials.loginUrl}</a></p>
+            <p style="margin: 10px 0;">Please click the button below to set your secure password and activate your account.</p>
         </div>
         
-        <div style="background: #fff3cd; border: 1px solid #ffc107; padding: 15px; border-radius: 5px; margin: 25px 0;">
-            <p style="color: #856404; margin: 0;">
-                <strong>⚠️ Important Security Notice</strong><br>
-                This is a temporary password that expires in 24 hours. Please change it immediately after your first login for security purposes.
+        <div style="background: #e7f3ff; border: 1px solid #2196F3; padding: 15px; border-radius: 5px; margin: 25px 0;">
+            <p style="color: #0c5460; margin: 0;">
+                <strong>⚠️ Security Notice</strong><br>
+                This activation link is valid for 24 hours.
             </p>
         </div>
         
         <div style="text-align: center; margin: 30px 0;">
-            <a href="${credentials.loginUrl}" style="display: inline-block; background: #FF6B35; color: white; padding: 15px 40px; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 16px;">Login to Your Account</a>
+            <a href="${credentials.activationLink}" style="display: inline-block; background: #FF6B35; color: white; padding: 15px 40px; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 16px;">Activate Account</a>
         </div>
         
         <div style="background: #e7f3ff; border: 1px solid #2196F3; padding: 15px; border-radius: 5px; margin: 25px 0;">
@@ -304,8 +300,7 @@ export async function sendSuperAdminWelcomeEmail(
 function createPasswordResetTemplate(resetDetails: {
     adminName: string
     tenantName: string
-    temporaryPassword: string
-    loginUrl: string
+    resetLink: string
     passwordExpiresAt: Date
 }): string {
     const formattedExpiry = resetDetails.passwordExpiresAt.toLocaleDateString('en-US', {
@@ -339,10 +334,9 @@ function createPasswordResetTemplate(resetDetails: {
         </p>
         
         <div style="background: white; padding: 25px; border-radius: 8px; margin: 25px 0; border-left: 4px solid #FF6B35;">
-            <h2 style="color: #1E3A5F; margin-top: 0; font-size: 20px;">🔑 New Temporary Password</h2>
-            <p style="margin: 10px 0;"><strong>Temporary Password:</strong> <code style="background: #f0f0f0; padding: 8px 15px; border-radius: 4px; font-size: 16px; font-weight: bold;">${resetDetails.temporaryPassword}</code></p>
+            <h2 style="color: #1E3A5F; margin-top: 0; font-size: 20px;">Reset Your Password</h2>
+            <p style="margin: 10px 0;">Please click the button below to reset your password and securing your account.</p>
             <p style="margin: 10px 0;"><strong>Expires:</strong> ${formattedExpiry}</p>
-            <p style="margin: 10px 0;"><strong>Login URL:</strong> <a href="${resetDetails.loginUrl}" style="color: #2C5F8D;">${resetDetails.loginUrl}</a></p>
         </div>
         
         <div style="background: #fff3cd; border: 1px solid #ffc107; padding: 15px; border-radius: 5px; margin: 25px 0;">
@@ -356,17 +350,16 @@ function createPasswordResetTemplate(resetDetails: {
         </div>
         
         <div style="text-align: center; margin: 30px 0;">
-            <a href="${resetDetails.loginUrl}" style="display: inline-block; background: #FF6B35; color: white; padding: 15px 40px; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 16px;">Login with New Password</a>
+            <a href="${resetDetails.resetLink}" style="display: inline-block; background: #FF6B35; color: white; padding: 15px 40px; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 16px;">Reset Password</a>
         </div>
         
         <div style="background: #e7f3ff; border: 1px solid #2196F3; padding: 15px; border-radius: 5px; margin: 25px 0;">
             <h3 style="color: #0c5460; margin-top: 0; font-size: 16px;">📋 Next Steps</h3>
             <ol style="color: #0c5460; margin: 10px 0; padding-left: 20px;">
-                <li>Click the login button above or visit the login URL</li>
-                <li>Enter your email and the temporary password</li>
-                <li>You'll be prompted to create a new password</li>
-                <li>Choose a strong password that you haven't used before</li>
-                <li>Complete the password change process</li>
+                <li>Click the reset button above</li>
+                <li>Enter your new password</li>
+                <li>Confirm your new password</li>
+                <li>Log in with your new credentials</li>
             </ol>
         </div>
         

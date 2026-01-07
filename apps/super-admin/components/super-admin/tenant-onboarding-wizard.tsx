@@ -47,7 +47,7 @@ export interface TenantAdminInfo {
 export interface TenantFormData {
   // Step 1: Basic Details
   name: string;
-  type: 'hospital' | 'clinic' | 'practice' | '';
+  type: string;
   street: string;
   city: string;
   state: string;
@@ -117,6 +117,7 @@ interface TenantOnboardingWizardProps {
   onOpenChange: (open: boolean) => void;
   onSuccess: (tenantId: string) => void;
   steps: WizardStep[];
+  initialData?: Partial<TenantFormData>;
 }
 
 interface TenantCreationState {
@@ -167,10 +168,16 @@ export function TenantOnboardingWizard({
   open,
   onOpenChange,
   onSuccess,
-  steps
+  steps,
+  initialData
 }: TenantOnboardingWizardProps) {
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
-  const [formData, setFormData] = useState<TenantFormData>(initialFormData);
+  const [formData, setFormData] = useState<TenantFormData>({
+    ...initialFormData,
+    ...initialData,
+    // Ensure nested objects are merged correctly if needed, but for now top-level merge + select specific fields is fine.
+    primaryContact: { ...initialFormData.primaryContact, ...initialData?.primaryContact }
+  });
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showCancelDialog, setShowCancelDialog] = useState(false);

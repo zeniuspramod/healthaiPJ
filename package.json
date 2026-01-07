@@ -21,7 +21,7 @@
   ],
   "packageManager": "npm@10.2.4",
   "prisma": {
-    "seed": "node seed-master-data.js"
+    "seed": "node master-seed.js"
   },
   "dependencies": {
     "bullmq": "^5.66.4",

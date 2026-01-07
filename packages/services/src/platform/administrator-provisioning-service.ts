@@ -170,28 +170,12 @@ export class AdministratorProvisioningService {
      * Generate a secure temporary password
      * Requirements: 7.3, 10.2
      */
-    static generateTemporaryPassword(): string {
-        const lowercase = 'abcdefghijklmnopqrstuvwxyz'
-        const uppercase = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
-        const numbers = '0123456789'
-        const symbols = '!@#$%^&*'
-        const allChars = lowercase + uppercase + numbers + symbols
-
-        let password = ''
-
-        // Ensure at least one character from each category
-        password += lowercase[Math.floor(Math.random() * lowercase.length)]
-        password += uppercase[Math.floor(Math.random() * uppercase.length)]
-        password += numbers[Math.floor(Math.random() * numbers.length)]
-        password += symbols[Math.floor(Math.random() * symbols.length)]
-
-        // Fill the rest randomly
-        for (let i = 4; i < this.PASSWORD_LENGTH; i++) {
-            password += allChars[Math.floor(Math.random() * allChars.length)]
-        }
-
-        // Shuffle the password
-        return password.split('').sort(() => Math.random() - 0.5).join('')
+    /**
+     * Generate a secure activation token
+     * Requirements: 7.3, 10.2
+     */
+    static generateActivationToken(): string {
+        return crypto.randomBytes(32).toString('hex')
     }
 
     /**
@@ -201,7 +185,7 @@ export class AdministratorProvisioningService {
     static async sendWelcomeEmail(
         tenantId: string,
         email: string,
-        temporaryPassword: string,
+        activationLink: string,
         firstName: string,
         lastName: string
     ): Promise<void> {
@@ -222,9 +206,8 @@ export class AdministratorProvisioningService {
 
             await sendTenantAdminWelcomeEmail(tenantId, email, {
                 email,
-                password: temporaryPassword,
-                tenantName: tenant.name,
-                loginUrl
+                activationLink,
+                tenantName: tenant.name
             })
         } catch (error) {
             console.error('Error sending welcome email:', error)
@@ -239,7 +222,7 @@ export class AdministratorProvisioningService {
     static async sendPasswordResetEmail(
         tenantId: string,
         email: string,
-        temporaryPassword: string,
+        resetLink: string,
         firstName: string,
         lastName: string,
         passwordExpiresAt: Date
@@ -262,7 +245,7 @@ export class AdministratorProvisioningService {
             await sendTenantAdminPasswordResetEmail(tenantId, email, {
                 adminName: `${firstName} ${lastName}`,
                 tenantName: tenant.name,
-                temporaryPassword,
+                resetLink,
                 loginUrl,
                 passwordExpiresAt
             })
@@ -291,11 +274,12 @@ export class AdministratorProvisioningService {
             }
         }
 
-        const temporaryPassword = adminData.passwordMethod === 'manual' ? adminData.password! : this.generateTemporaryPassword()
-        const passwordExpiresAt = new Date(Date.now() + this.PASSWORD_EXPIRY_HOURS * 60 * 60 * 1000)
+        // If manual, use provided password. If generate, use a random secure password (user won't know it)
+        // and send an activation link instead.
+        const passwordToSet = adminData.passwordMethod === 'manual' ? adminData.password! : crypto.randomBytes(32).toString('hex') // Random placeholder
+        const activationToken = adminData.passwordMethod === 'generate' ? this.generateActivationToken() : undefined
 
-        // Hash the temporary password using bcrypt
-        const hashedPassword = await bcrypt.hash(temporaryPassword, 12)
+        const passwordExpiresAt = new Date(Date.now() + this.PASSWORD_EXPIRY_HOURS * 60 * 60 * 1000)
 
         try {
             // Get tenant type to determine which database to use
@@ -320,7 +304,7 @@ export class AdministratorProvisioningService {
 
             const result = await UserCreationService.createUser({
                 email: adminData.email,
-                password: temporaryPassword,
+                password: passwordToSet,
                 firstName: adminData.firstName,
                 lastName: adminData.lastName,
                 role: adminData.role || 'admin',
@@ -332,11 +316,27 @@ export class AdministratorProvisioningService {
 
             console.log(`  ✅ Successfully created admin with ID: ${result.userId}`)
 
-            // Send welcome email
-            await this.sendWelcomeEmail(tenantId, adminData.email, temporaryPassword, adminData.firstName, adminData.lastName)
+            let sentActivationLink: string | undefined
 
-            // Store temporary password in super admin database for later retrieval
-            await this.storeTemporaryPassword(tenantId, result.userId, adminData.email, temporaryPassword, passwordExpiresAt)
+            if (adminData.passwordMethod !== 'manual' && activationToken) {
+                // Construct Activation Link matching plan
+                const authGatewayUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3004'
+                const activationLink = `${authGatewayUrl}/activate?token=${activationToken}&email=${encodeURIComponent(adminData.email)}&tenantId=${tenantId}`
+
+                // Send welcome email with activation link
+                await this.sendWelcomeEmail(tenantId, adminData.email, activationLink, adminData.firstName, adminData.lastName)
+
+                // Store verification token
+                await this.storeVerificationToken(tenantId, adminData.email, activationToken, passwordExpiresAt)
+
+                sentActivationLink = activationLink
+            } else {
+                // Manual password - maybe send a simple "Account Created" email? 
+                // For now, skipping explicit email if not activation, or we could support a separate email.
+                // The legacy code sent a welcome email with credentials. 
+                // If manual, we don't need to send the password in email (security risk).
+                console.log(`[ADMIN PROVISIONING] Manual password set. Skipping activation email.`)
+            }
 
             return {
                 user: {
@@ -345,7 +345,7 @@ export class AdministratorProvisioningService {
                     email: adminData.email,
                     role: adminData.role || 'admin'
                 },
-                temporaryPassword,
+                temporaryPassword: sentActivationLink || '', // Returning link as "temporary credential" for API response consumers
                 passwordExpiresAt
             }
 
@@ -548,15 +548,21 @@ export class AdministratorProvisioningService {
      * Reset administrator password
      * Requirements: 10.2, 10.3
      */
+    /**
+     * Reset administrator password
+     * Requirements: 10.2, 10.3
+     */
     static async resetPassword(tenantId: string, userId: string): Promise<PasswordResetResult> {
         const databaseTarget = await this.determineTargetDatabase(tenantId)
-        const temporaryPassword = this.generateTemporaryPassword()
+        const resetToken = this.generateActivationToken()
         const passwordExpiresAt = new Date(Date.now() + this.PASSWORD_EXPIRY_HOURS * 60 * 60 * 1000)
         let client: Client | null = null
 
         try {
+            let user: { email: string; firstName: string; lastName: string } | null = null
+
             if (databaseTarget.type === 'isolated') {
-                // Reset password in isolated database
+                // Get user details from isolated database
                 if (!databaseTarget.connectionString) {
                     throw new Error('Connection string required for isolated deployment')
                 }
@@ -564,121 +570,67 @@ export class AdministratorProvisioningService {
                 client = new Client({ connectionString: databaseTarget.connectionString })
                 await client.connect()
 
-                // Hash the temporary password using bcrypt
-                const hashedPassword = await bcrypt.hash(temporaryPassword, 12)
-
                 const result = await client.query(`
-          UPDATE users 
-          SET password = $1, "updatedAt" = $2
-          WHERE id = $3
-          RETURNING email, "firstName", "lastName"
-        `, [hashedPassword, new Date(), userId])
+          SELECT email, "firstName", "lastName"
+          FROM users 
+          WHERE id = $1
+        `, [userId])
 
                 if (result.rows.length === 0) {
                     throw new Error(`Administrator not found: ${userId}`)
                 }
 
-                const user = result.rows[0]
-
-                // Send password reset email
-                await this.sendPasswordResetEmail(tenantId, user.email, temporaryPassword, user.firstName, user.lastName, passwordExpiresAt)
-
-                // Store temporary password for later retrieval
-                await this.storeTemporaryPassword(tenantId, userId, user.email, temporaryPassword, passwordExpiresAt)
-
-                // Sync with AuthIdentity
-                try {
-                    await managementDb.authIdentity.update({
-                        where: { email: user.email },
-                        data: { passwordHash: hashedPassword }
-                    })
-                } catch (e) {
-                    console.warn(`Failed to sync password reset to AuthIdentity for ${user.email}`, e)
-                }
+                user = result.rows[0]
             } else {
-                // Shared deployment - check organization type
+                // Shared deployment
                 if (databaseTarget.organizationType === 'diagnostic_center') {
-                    console.log(`[ADMIN PROVISIONING] Resetting password in DIAGNOSTIC database`)
-                    console.log(`  Tenant ID: ${tenantId}`)
-                    console.log(`  User ID: ${userId}`)
-
                     const { getDiagnosticTenantContext } = await import('@healthai/database')
                     const { db } = await getDiagnosticTenantContext(tenantId)
-
-                    // Hash the temporary password using bcrypt
-                    const hashedPassword = await bcrypt.hash(temporaryPassword, 12)
-
-                    const user = await db.user.update({
+                    user = await db.user.findUnique({
                         where: { id: userId },
-                        data: { password: hashedPassword },
-                        select: {
-                            email: true,
-                            firstName: true,
-                            lastName: true
-                        }
-                    })
-
-                    // Send password reset email
-                    await this.sendPasswordResetEmail(tenantId, user.email, temporaryPassword, user.firstName, user.lastName, passwordExpiresAt)
-
-                    console.log(`  ✅ Successfully reset password for user: ${user.email}`)
-
-                    // Store temporary password for later retrieval
-                    await this.storeTemporaryPassword(tenantId, userId, user.email, temporaryPassword, passwordExpiresAt)
-
-                    // Sync with AuthIdentity
-                    try {
-                        await managementDb.authIdentity.update({
-                            where: { email: user.email },
-                            data: { passwordHash: hashedPassword }
-                        })
-                    } catch (e) {
-                        console.warn(`Failed to sync password reset to AuthIdentity for ${user.email}`, e)
-                    }
+                        select: { email: true, firstName: true, lastName: true }
+                    }) as any
                 } else {
-                    // Reset password in shared Application database
-                    console.log(`[ADMIN PROVISIONING] Resetting password in shared database`)
-                    console.log(`  Tenant ID: ${tenantId}`)
-                    console.log(`  User ID: ${userId}`)
+                    const result = await querySharedDb(`
+          SELECT email, "firstName", "lastName"
+          FROM users 
+          WHERE id = $1 AND "tenantId" = $2
+        `, [userId, tenantId])
 
-                    // Hash the temporary password using bcrypt
-                    const hashedPassword = await bcrypt.hash(temporaryPassword, 12)
-
-                    const userResult = await querySharedDb(`
-          UPDATE users 
-          SET password = $1, "updatedAt" = $2
-          WHERE id = $3 AND "tenantId" = $4
-          RETURNING email, "firstName", "lastName"
-        `, [hashedPassword, new Date(), userId, tenantId])
-
-                    if (userResult.rows.length === 0) {
-                        throw new Error(`Administrator not found: ${userId}`)
-                    }
-
-                    const user = userResult.rows[0]
-
-                    // Send password reset email
-                    await this.sendPasswordResetEmail(tenantId, user.email, temporaryPassword, user.firstName, user.lastName, passwordExpiresAt)
-
-                    console.log(`  ✅ Successfully reset password for user: ${user.email}`)
-
-                    // Store temporary password for later retrieval
-                    await this.storeTemporaryPassword(tenantId, userId, user.email, temporaryPassword, passwordExpiresAt)
-
-                    // Sync with AuthIdentity
-                    try {
-                        await managementDb.authIdentity.update({
-                            where: { email: user.email },
-                            data: { passwordHash: hashedPassword }
-                        })
-                    } catch (e) {
-                        console.warn(`Failed to sync password reset to AuthIdentity for ${user.email}`, e)
+                    if (result.rows.length > 0) {
+                        user = result.rows[0]
                     }
                 }
             }
 
+            if (!user) {
+                throw new Error(`Administrator not found: ${userId}`)
+            }
+
+            // Construct Reset Link
+            const authGatewayUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3004'
+            const resetLink = `${authGatewayUrl}/activate?token=${resetToken}&email=${encodeURIComponent(user.email)}&tenantId=${tenantId}&type=reset`
+
+            // Send password reset email
+            await this.sendPasswordResetEmail(tenantId, user.email, resetLink, user.firstName, user.lastName, passwordExpiresAt)
+
+            // Store verification token (type: RESET_PASSWORD)
+            const tokenHash = crypto.createHash('sha256').update(resetToken).digest('hex')
+            await managementDb.verificationToken.create({
+                data: {
+                    identifier: user.email,
+                    token: tokenHash,
+                    expires: passwordExpiresAt,
+                    type: 'RESET_PASSWORD', // Distinct type for resets
+                    tenantId,
+                    createdBy: await this.getSystemSuperAdminId()
+                }
+            })
+
+            console.log(`  ✅ Successfully initiated password reset for user: ${user.email}`)
+
             return {
-                temporaryPassword,
+                temporaryPassword: resetLink, // Returning link as "credential"
                 passwordExpiresAt
             }
         } catch (error) {
@@ -1132,6 +1084,57 @@ export class AdministratorProvisioningService {
     }
 
     /**
+     * Set administrator password (activation/reset)
+     */
+    static async setPassword(tenantId: string, email: string, hashedPassword: string): Promise<void> {
+        const databaseTarget = await this.determineTargetDatabase(tenantId)
+        let client: Client | null = null
+
+        try {
+            if (databaseTarget.type === 'isolated') {
+                if (!databaseTarget.connectionString) throw new Error('Connection string required for isolated deployment')
+
+                client = new Client({ connectionString: databaseTarget.connectionString })
+                await client.connect()
+
+                const result = await client.query(`
+                    UPDATE users 
+                    SET password = $1, "isActive" = true, "updatedAt" = $2
+                    WHERE email = $3
+                `, [hashedPassword, new Date(), email])
+
+                if (result.rowCount === 0) {
+                    console.warn(`[ADMIN PROVISIONING] setPassword updated 0 rows for ${email} in isolated db`)
+                }
+            } else {
+                if (databaseTarget.organizationType === 'diagnostic_center') {
+                    const { getDiagnosticTenantContext } = await import('@healthai/database')
+                    const { db } = await getDiagnosticTenantContext(tenantId)
+                    // Using updateMany as email is unique and we want to update by email
+                    await db.user.updateMany({
+                        where: { email: email },
+                        data: { password: hashedPassword, isActive: true }
+                    })
+                } else {
+                    // Shared App DB
+                    const result = await querySharedDb(`
+                        UPDATE users 
+                        SET password = $1, "isActive" = true, "updatedAt" = $2
+                        WHERE email = $3 AND "tenantId" = $4
+                    `, [hashedPassword, new Date(), email, tenantId])
+                }
+            }
+
+            console.log(`[ADMIN PROVISIONING] Set password for ${email} in tenant ${tenantId}`)
+
+        } catch (error) {
+            throw new Error(`Failed to set password: ${error instanceof Error ? error.message : 'Unknown error'}`)
+        } finally {
+            if (client) await client.end()
+        }
+    }
+
+    /**
      * Get or create a system super admin ID for automated operations
      */
     static async getSystemSuperAdminId(): Promise<string> {
@@ -1177,115 +1180,38 @@ export class AdministratorProvisioningService {
     }
 
     /**
-     * Store temporary password in super admin database
+     * Store verification token in super admin database
      */
-    static async storeTemporaryPassword(
+    static async storeVerificationToken(
         tenantId: string,
-        userId: string,
-        userEmail: string,
-        temporaryPassword: string,
+        email: string,
+        token: string,
         expiresAt: Date
     ): Promise<void> {
         try {
-            // Encrypt the temporary password before storing
-            const encryptedPassword = DatabaseEncryptionService.encrypt(temporaryPassword)
-            const serializedEncryptedPassword = DatabaseEncryptionService.serialize(encryptedPassword)
+            // Hash the token
+            const tokenHash = crypto.createHash('sha256').update(token).digest('hex')
 
             // Store in super admin database
-            await managementDb.tenantAdminTemporaryPassword.upsert({
-                where: {
-                    tenantId_userId: {
-                        tenantId,
-                        userId
-                    }
-                },
-                update: {
-                    encryptedPassword: serializedEncryptedPassword,
-                    expiresAt,
-                    isUsed: false,
-                    usedAt: null,
-                    createdAt: new Date()
-                },
-                create: {
+            await managementDb.verificationToken.create({
+                data: {
+                    identifier: email,
+                    token: tokenHash,
+                    expires: expiresAt,
+                    type: 'ACTIVATION',
                     tenantId,
-                    userId,
-                    userEmail,
-                    encryptedPassword: serializedEncryptedPassword,
-                    expiresAt,
-                    createdBy: await this.getSystemSuperAdminId(),
-                    isUsed: false
+                    createdBy: await this.getSystemSuperAdminId()
                 }
             })
 
-            console.log(`[ADMIN PROVISIONING] Stored temporary password for user ${userId} in tenant ${tenantId}`)
+            console.log(`[ADMIN PROVISIONING] Stored activation token for ${email} in tenant ${tenantId}`)
         } catch (error) {
-            console.error('Failed to store temporary password:', error)
-            // Don't throw error here as it's not critical for admin creation
+            console.error('Failed to store verification token:', error)
+            // Don't throw error here as it's not critical for admin creation (though it blocks activation)
         }
     }
 
-    /**
-     * Get password information for an administrator
-     * This method checks if the admin has a temporary password and if it's still valid
-     */
-    static async getPasswordInfo(tenantId: string, userId: string): Promise<{
-        hasTemporaryPassword: boolean
-        temporaryPassword?: string
-        passwordExpiresAt?: Date
-        isExpired: boolean
-    }> {
-        try {
-            // Check if there's a stored temporary password
-            const tempPasswordRecord = await managementDb.tenantAdminTemporaryPassword.findUnique({
-                where: {
-                    tenantId_userId: {
-                        tenantId,
-                        userId
-                    }
-                }
-            })
-
-            if (!tempPasswordRecord) {
-                return {
-                    hasTemporaryPassword: false,
-                    isExpired: true,
-                    temporaryPassword: undefined,
-                    passwordExpiresAt: undefined
-                }
-            }
-
-            const now = new Date()
-            const isExpired = now > tempPasswordRecord.expiresAt || tempPasswordRecord.isUsed
-
-            if (isExpired) {
-                return {
-                    hasTemporaryPassword: true,
-                    isExpired: true,
-                    temporaryPassword: undefined,
-                    passwordExpiresAt: tempPasswordRecord.expiresAt
-                }
-            }
-
-            // Decrypt the temporary password
-            const encryptedData = DatabaseEncryptionService.deserialize(tempPasswordRecord.encryptedPassword)
-            const temporaryPassword = DatabaseEncryptionService.decrypt(encryptedData)
-
-            return {
-                hasTemporaryPassword: true,
-                temporaryPassword,
-                passwordExpiresAt: tempPasswordRecord.expiresAt,
-                isExpired: false
-            }
-        } catch (error) {
-            console.error('Failed to get password info:', error)
-            return {
-                hasTemporaryPassword: false,
-                isExpired: true,
-                temporaryPassword: undefined,
-                passwordExpiresAt: undefined
-            }
-        }
-    }
+    // Legacy getPasswordInfo removed as temporary passwords are no longer stored
 
     /**
      * Delete an administrator account

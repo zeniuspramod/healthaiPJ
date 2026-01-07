@@ -18,7 +18,7 @@ export class GeminiProvider {
 
         try {
             const model = this.config.model || "gemini-1.5-flash"
-            const url = `https://generativelanguage.googleapis.com/v1/models/${model}:generateContent?key=${this.config.apiKey}`
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${this.config.apiKey}`
 
             const response = await fetch(url, {
                 method: "POST",
@@ -91,7 +91,7 @@ export class GeminiProvider {
         temperature?: number
     }): Promise<string> {
         const model = this.config.model || "gemini-1.5-flash"
-        const url = `https://generativelanguage.googleapis.com/v1/models/${model}:generateContent?key=${this.config.apiKey}`
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${this.config.apiKey}`
 
         const response = await fetch(url, {
             method: "POST",

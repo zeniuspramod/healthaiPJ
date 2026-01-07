@@ -1,19 +1,37 @@
+
 import { NextRequest, NextResponse } from 'next/server'
 import { PlatformCampaignService } from '@healthai/services'
 import { getCurrentUser } from '@/lib/auth'
+import { z } from 'zod'
+import { managementDb } from '@healthai/database'
+
+const updateSchema = z.object({
+    status: z.enum(['active', 'paused', 'completed', 'stopped'])
+})
 
 export async function GET(
     req: NextRequest,
     context: { params: Promise<{ id: string }> }
 ) {
     try {
-        const params = await context.params
         const session = await getCurrentUser()
         if (!session) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
         }
 
-        const campaign = await PlatformCampaignService.getCampaign(params.id)
+        const { id } = await context.params
+
+        const campaign = await managementDb.platformCampaign.findUnique({
+            where: { id },
+            include: {
+                steps: {
+                    orderBy: { stepOrder: 'asc' }
+                },
+                _count: {
+                    select: { enrollments: true }
+                }
+            }
+        })
 
         if (!campaign) {
             return NextResponse.json({ error: 'Campaign not found' }, { status: 404 })
@@ -21,9 +39,9 @@ export async function GET(
 
         return NextResponse.json({ campaign })
     } catch (error) {
-        console.error('[API] Error getting campaign:', error)
+        console.error('[API] Error fetching campaign:', error)
         return NextResponse.json(
-            { error: 'Failed to get campaign' },
+            { error: 'Failed to fetch campaign' },
             { status: 500 }
         )
     }
@@ -34,14 +52,23 @@ export async function PATCH(
     context: { params: Promise<{ id: string }> }
 ) {
     try {
-        const params = await context.params
         const session = await getCurrentUser()
         if (!session) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
         }
 
+        const { id } = await context.params
         const body = await req.json()
-        const campaign = await PlatformCampaignService.updateCampaign(params.id, body)
+
+        const validation = updateSchema.safeParse(body)
+        if (!validation.success) {
+            return NextResponse.json({ error: 'Invalid input', details: validation.error }, { status: 400 })
+        }
+
+        const campaign = await managementDb.platformCampaign.update({
+            where: { id },
+            data: { status: validation.data.status }
+        })
 
         return NextResponse.json({ campaign })
     } catch (error) {
@@ -58,13 +85,17 @@ export async function DELETE(
     context: { params: Promise<{ id: string }> }
 ) {
     try {
-        const params = await context.params
         const session = await getCurrentUser()
         if (!session) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
         }
 
-        await PlatformCampaignService.deleteCampaign(params.id)
+        const { id } = await context.params
+
+        // Optionally check if we should block delete if active enrollments
+        await managementDb.platformCampaign.delete({
+            where: { id }
+        })
 
         return NextResponse.json({ success: true })
     } catch (error) {

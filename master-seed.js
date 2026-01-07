@@ -876,18 +876,43 @@ async function main() {
 
     let createdWhatsAppTemplates = 0
     for (const template of whatsappTemplates) {
-        const existing = await prisma.globalWhatsAppTemplate.findFirst({
-            where: { name: template.name }
+        const metadata = {
+            header: template.defaultHeader,
+            footer: template.defaultFooter,
+            buttons: template.buttons,
+            buttonType: template.buttonType,
+            useRichFormatting: template.useRichFormatting
+        }
+
+        const data = {
+            name: template.name,
+            type: 'WHATSAPP',
+            category: template.category,
+            language: template.language,
+            content: template.defaultBody,
+            metadata: metadata,
+            variables: template.variables,
+            description: template.description,
+            isRecommended: template.isRecommended,
+            isSystem: true,
+            isShared: true
+        }
+
+        const existing = await prisma.communicationTemplate.findFirst({
+            where: {
+                name: template.name,
+                type: 'WHATSAPP'
+            }
         })
 
         if (!existing) {
-            await prisma.globalWhatsAppTemplate.create({
-                data: template
+            await prisma.communicationTemplate.create({
+                data: data
             })
             createdWhatsAppTemplates++
         }
     }
-    console.log(`✅ Created ${createdWhatsAppTemplates} WhatsApp templates\n`)
+    console.log(`✅ Created ${createdWhatsAppTemplates} Communication Templates (WhatsApp)\n`)
 
     // ============================================
     // SUMMARY

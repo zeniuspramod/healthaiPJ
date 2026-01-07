@@ -47,7 +47,41 @@ async function getTenant(
       )
     }
 
-    return NextResponse.json(tenant)
+    // Dynamic User Counting from AuthIdentity (Single Source of Truth)
+    const [activeUserCount, totalUserCount] = await Promise.all([
+      prisma.authIdentity.count({
+        where: {
+          tenantId: tenantId,
+          isActive: true
+        }
+      }),
+      prisma.authIdentity.count({
+        where: {
+          tenantId: tenantId
+        }
+      })
+    ])
+
+    // Overlay dynamic counts onto the tenant object for the UI
+    const tenantWithRealTimeCounts = {
+      ...tenant,
+      currentUserCount: totalUserCount, // Total seats used
+      metrics: {
+        ...(tenant.metrics || {
+          id: 'generated',
+          tenantId: tenantId,
+          storageUsedMB: 0, // Fallbacks if metrics record missing
+          apiCallsToday: 0,
+          lastActivityAt: null,
+          lastSyncAt: null,
+          updatedAt: new Date()
+        }),
+        activeUsers: activeUserCount,
+        totalUsers: totalUserCount
+      }
+    }
+
+    return NextResponse.json(tenantWithRealTimeCounts)
   } catch (error) {
     console.error("Error fetching tenant:", error)
     return NextResponse.json(

@@ -130,7 +130,7 @@ model SuperAdmin {
   auditLogs             AuditLog[]
   apiKeys               SuperAdminAPIKey[]
   databaseConfigChanges DatabaseConfigHistory[]
-  temporaryPasswords    TenantAdminTemporaryPassword[]
+  createdVerificationTokens VerificationToken[]
   platformIntegrations  PlatformIntegration[]
   createdByAdmin        SuperAdmin?            @relation("SuperAdminCreatedBy", fields: [createdBy], references: [id])
   createdAdmins         SuperAdmin[]           @relation("SuperAdminCreatedBy")
@@ -381,7 +381,7 @@ model Tenant {
   metrics                TenantMetrics?
   specialties            TenantSpecialty[]
   databaseConfigHistory  DatabaseConfigHistory[]
-  temporaryPasswords     TenantAdminTemporaryPassword[]
+  verificationTokens     VerificationToken[]
   messagingConfig        MessagingProviderConfig?
   billingProfile         BillingProfile?
   invoices               PlatformInvoice[]
@@ -771,27 +771,34 @@ model DatabaseConfigHistory {
   @@map("database_config_history")
 }
 
-model TenantAdminTemporaryPassword {
+
+model VerificationToken {
   id                String    @id @default(cuid())
-  tenantId          String
-  userId            String    // The user ID in the tenant database
-  userEmail         String
-  encryptedPassword String    // Encrypted temporary password
-  expiresAt         DateTime
+  identifier        String    // Replaces userEmail, generic identifier
+  token             String    @unique // Hashed token (replaces encryptedPassword)
+  expires           DateTime  // Replaces expiresAt
+  type              String    // "ACTIVATION", "RESET_PASSWORD"
+  
+  // Context
+  tenantId          String?
+  userId            String?   // Optional: Link to user if known at creation
+  
   isUsed            Boolean   @default(false)
   usedAt            DateTime?
   createdAt         DateTime  @default(now())
-  createdBy         String
-  tenant            Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  creator           SuperAdmin @relation(fields: [createdBy], references: [id])
+  createdBy         String?   // Optional: ID of admin who created this
+  
+  tenant            Tenant?   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  creator           SuperAdmin? @relation(fields: [createdBy], references: [id])
 
-  @@unique([tenantId, userId])
+  @@unique([identifier, token])
   @@index([tenantId])
-  @@index([userId])
-  @@index([expiresAt])
+  @@index([identifier])
+  @@index([expires])
   @@index([isUsed])
-  @@map("tenant_admin_temporary_passwords")
+  @@map("verification_tokens")
 }
+
 
 model PlatformIntegration {
   id              String     @id @default(cuid())
@@ -948,6 +955,7 @@ model PlatformCampaign {
   description     String?   @db.Text
   type            String    // onboarding, renewal, upsell, feature_announcement
   status          String    // draft, scheduled, active, paused, completed
+  targetType      String    @default("tenant") // 'tenant' | 'lead'
   
   targetAudience  Json      // Segmentation criteria
   channels        String[]  // email, in_app
@@ -994,9 +1002,12 @@ model PlatformCampaignStep {
   stepOrder       Int              // 1, 2, 3...
   delayMinutes    Int              @default(0) // Time to wait after previous step/start
   
-  type            String           @default("email") // email, in_app, sms
+  type            String           @default("email") // email, in_app, sms, whatsapp, voice
   subject         String?
   content         String           @db.Text
+  
+  templateId      String?
+  template        CommunicationTemplate? @relation(fields: [templateId], references: [id])
   
   createdAt       DateTime         @default(now())
   updatedAt       DateTime         @updatedAt
@@ -1004,6 +1015,7 @@ model PlatformCampaignStep {
   campaign        PlatformCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
   
   @@unique([campaignId, stepOrder])
+  @@index([templateId])
   @@map("platform_campaign_steps")
 }
 
@@ -1025,6 +1037,7 @@ model PlatformCampaignEnrollment {
   
   @@index([campaignId])
   @@index([tenantId])
+  @@index([leadId])
   @@index([status])
   @@index([nextStepDueAt])
   @@map("platform_campaign_enrollments")
@@ -1034,7 +1047,9 @@ model PlatformCampaignMessage {
   id              String    @id @default(cuid())
   campaignId      String
   
-  tenantId        String
+  tenantId        String?
+  leadId          String?
+  
   recipientEmail  String
   recipientName   String
   
@@ -1057,6 +1072,7 @@ model PlatformCampaignMessage {
   
   @@index([campaignId])
   @@index([tenantId])
+  @@index([leadId])
   @@index([status])
   @@map("platform_campaign_messages")
 }
@@ -1144,35 +1160,39 @@ model LeadImportBatch {
   @@map("lead_import_batches")
 }
 
-model GlobalWhatsAppTemplate {
+model CommunicationTemplate {
   id              String   @id @default(cuid())
   
   name            String
+  type            String   // EMAIL, SMS, WHATSAPP, VOICE
   category        String   // appointment_reminder, result_ready, welcome, birthday
   language        String   @default("en")
   
-  defaultHeader   String?
-  defaultBody     String   @db.Text
-  defaultFooter   String?
-  defaultButtons  Json?
+  // Content
+  subject         String?  // For Email
+  content         String   @db.Text
   
-  // Button configuration (Phase 1)
-  buttonType      String?  // 'quick_reply', 'call_to_action', 'none'
-  buttons         Json?    // Array of button objects
-  
-  // Rich text formatting (Phase 1)
-  useRichFormatting Boolean @default(true)
+  // Rich Features
+  header          String?
+  footer          String?
+  metadata        Json?    // buttons, attachments, voice settings
   
   variables       String[]
   
   description     String?
+  isSystem        Boolean  @default(false)
+  isShared        Boolean  @default(false)
   isRecommended   Boolean  @default(false)
   
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
+
+  campaignSteps   PlatformCampaignStep[]
   
+  @@index([type])
   @@index([category])
-  @@index([isRecommended])
-  @@map("global_whatsapp_templates")
+  @@index([isSystem])
+  @@index([isShared])
+  @@map("communication_templates")
 }
 

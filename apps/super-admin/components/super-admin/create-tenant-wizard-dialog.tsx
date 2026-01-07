@@ -1,6 +1,6 @@
 "use client";
 
-import { TenantOnboardingWizard, WizardStep } from "./tenant-onboarding-wizard";
+import { TenantOnboardingWizard, WizardStep, TenantFormData } from "./tenant-onboarding-wizard";
 import {
   BasicDetailsStep,
   DatabaseConfigStep,
@@ -12,6 +12,7 @@ interface CreateTenantWizardDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onSuccess: (tenantId: string) => void;
+  initialData?: Partial<TenantFormData>;
 }
 
 const wizardSteps: WizardStep[] = [
@@ -48,7 +49,8 @@ const wizardSteps: WizardStep[] = [
 export function CreateTenantWizardDialog({
   open,
   onOpenChange,
-  onSuccess
+  onSuccess,
+  initialData
 }: CreateTenantWizardDialogProps) {
   return (
     <TenantOnboardingWizard
@@ -56,6 +58,7 @@ export function CreateTenantWizardDialog({
       onOpenChange={onOpenChange}
       onSuccess={onSuccess}
       steps={wizardSteps}
+      initialData={initialData}
     />
   );
 }

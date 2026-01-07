@@ -127,34 +127,34 @@ function TenantDetailsPage({ params }: TenantDetailsPageProps) {
         </div>
 
         {/* Overview Cards */}
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
           <Card>
-            <CardHeader className="pb-3">
+            <CardHeader className="pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">Active Users</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="flex items-center justify-between">
                 <div>
-                  <div className="text-2xl font-bold text-[#1E3A5F]">
-                    {tenant.metrics?.activeUsers || 0} / {tenant.currentUserCount || 0}
+                  <div className="text-xl font-bold text-[#1E3A5F]">
+                    {tenant.metrics?.totalUsers || tenant.currentUserCount || 0} / {tenant.maxUsers || 0}
                   </div>
                   <p className="text-xs text-muted-foreground mt-1">
-                    {(tenant.maxUsers || 0) - (tenant.currentUserCount || 0)} seats available
+                    {(tenant.maxUsers || 0) - (tenant.metrics?.totalUsers || tenant.currentUserCount || 0)} seats available
                   </p>
                 </div>
-                <Users className="h-8 w-8 text-blue-600" />
+                <Users className="h-6 w-6 text-blue-600" />
               </div>
             </CardContent>
           </Card>
 
           <Card>
-            <CardHeader className="pb-3">
+            <CardHeader className="pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">Subscription Plan</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="flex items-center justify-between">
                 <div>
-                  <div className="text-2xl font-bold text-[#1E3A5F]">
+                  <div className="text-xl font-bold text-[#1E3A5F]">
                     {tenant.subscriptions?.[0]?.planName || "No Plan"}
                   </div>
                   <p className="text-xs text-muted-foreground mt-1">
@@ -163,54 +163,111 @@ function TenantDetailsPage({ params }: TenantDetailsPageProps) {
                       "No active subscription"}
                   </p>
                 </div>
-                <Calendar className="h-8 w-8 text-purple-600" />
+                <Calendar className="h-6 w-6 text-purple-600" />
               </div>
             </CardContent>
           </Card>
 
           <Card>
-            <CardHeader className="pb-3">
+            <CardHeader className="pb-2">
               <CardTitle className="text-sm font-medium text-muted-foreground">Database Status</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="flex items-center justify-between">
                 <div>
-                  <div className="text-2xl font-bold text-[#1E3A5F]">
+                  <div className="text-xl font-bold text-[#1E3A5F]">
                     {tenant.deploymentModel === "isolated" ? "Isolated" : "Shared"}
                   </div>
                   <p className="text-xs text-muted-foreground mt-1">
                     {tenant.databaseInstance?.status || "Active"}
                   </p>
                 </div>
-                <HardDrive className="h-8 w-8 text-green-600" />
+                <HardDrive className="h-6 w-6 text-green-600" />
               </div>
             </CardContent>
           </Card>
 
+
+          {/* File Storage Card */}
           <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-sm font-medium text-muted-foreground">Storage Used</CardTitle>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-sm font-medium text-muted-foreground">File Storage</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="flex items-center justify-between">
                 <div>
-                  <div className="text-2xl font-bold text-[#1E3A5F]">
+                  <div className="text-xl font-bold text-[#1E3A5F]">
                     {tenant.metrics?.storageUsedMB?.toFixed(0) || 0} MB
                   </div>
                   <p className="text-xs text-muted-foreground mt-1">
                     of {tenant.storageQuotaMB || 0} MB quota
                   </p>
                 </div>
-                <Zap className="h-8 w-8 text-yellow-600" />
+                <Zap className="h-6 w-6 text-yellow-600" />
               </div>
             </CardContent>
           </Card>
+
+          {/* DB Storage Card (Dynamic) */}
+          <DBStorageCard tenantId={tenant.id} />
         </div>
 
         {/* Tabbed Interface */}
         <TenantDetailsTabs tenant={tenant} onRefresh={mutate} />
       </div>
     </SuperAdminLayout>
+  )
+}
+
+
+function DBStorageCard({ tenantId }: { tenantId: string }) {
+  const [dbSize, setDbSize] = useState<number | null>(null)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    async function fetchDBHealth() {
+      try {
+        const res = await fetch(`/api/tenants/${tenantId}/database/health`)
+        if (res.ok) {
+          const data = await res.json()
+          if (data.healthMetrics?.databaseSizeMB) {
+            setDbSize(data.healthMetrics.databaseSizeMB)
+          }
+        }
+      } catch (e) {
+        console.error("Failed to fetch DB health", e)
+      } finally {
+        setLoading(false)
+      }
+    }
+    fetchDBHealth()
+  }, [tenantId])
+
+  return (
+    <Card>
+      <CardHeader className="pb-2">
+        <CardTitle className="text-sm font-medium text-muted-foreground">DB Storage</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <div className="flex items-center justify-between">
+          <div>
+            <div className="text-xl font-bold text-[#1E3A5F]">
+              {loading ? (
+                <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+              ) : (
+                <>
+                  {dbSize ? (dbSize >= 1024 ? `${(dbSize / 1024).toFixed(1)} GB` : `${dbSize} MB`) : "0 MB"}
+                </>
+              )}
+            </div>
+            <p className="text-xs text-muted-foreground mt-1">
+              Database size
+            </p>
+          </div>
+          <HardDrive className="h-6 w-6 text-blue-600" />
+        </div>
+      </CardContent>
+    </Card>
   )
 }
 

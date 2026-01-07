@@ -22,7 +22,8 @@ interface CreateTenantAdminDialogProps {
   onOpenChange: (open: boolean) => void
   tenantId: string
   tenantName: string
-  deploymentModel?: string // Add deployment model to show appropriate messaging
+  deploymentModel?: string
+  country?: string
   onSuccess?: () => void
 }
 
@@ -32,6 +33,7 @@ export function CreateTenantAdminDialog({
   tenantId,
   tenantName,
   deploymentModel = 'shared',
+  country = 'USA',
   onSuccess,
 }: CreateTenantAdminDialogProps) {
   const [isLoading, setIsLoading] = useState(false)
@@ -41,61 +43,31 @@ export function CreateTenantAdminDialog({
     email: "",
     phone: "",
   })
-  const [passwordMethod, setPasswordMethod] = useState<'generate' | 'manual'>('generate')
-  const [manualPassword, setManualPassword] = useState("")
-  const [confirmPassword, setConfirmPassword] = useState("")
-  const [passwordValidation, setPasswordValidation] = useState({
-    isValid: false,
-    errors: [] as string[]
-  })
+  // Removed password state
   const [createdAdmin, setCreatedAdmin] = useState<any>(null)
-  const [copiedPassword, setCopiedPassword] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [isDatabaseError, setIsDatabaseError] = useState(false)
   const [emailDeliveryStatus, setEmailDeliveryStatus] = useState<'pending' | 'sent' | 'failed' | null>(null)
   const { toast } = useToast()
 
-  // Password validation function
-  const validatePassword = (password: string): { isValid: boolean; errors: string[] } => {
-    const errors: string[] = []
+  // Phone validation based on country
+  const validatePhone = (phone: string, countryCode: string): boolean => {
+    if (!phone) return true // Optional field, but if present must be valid
 
-    if (password.length < 8) {
-      errors.push("Password must be at least 8 characters long")
-    }
-    if (!/[A-Z]/.test(password)) {
-      errors.push("Password must contain at least one uppercase letter")
-    }
-    if (!/[a-z]/.test(password)) {
-      errors.push("Password must contain at least one lowercase letter")
-    }
-    if (!/\d/.test(password)) {
-      errors.push("Password must contain at least one number")
-    }
-    if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
-      errors.push("Password must contain at least one special character")
+    // Simple regex mapping for common countries (expand as needed)
+    const patterns: Record<string, RegExp> = {
+      'USA': /^\+?1?\d{10}$/,
+      'IN': /^\+?91?\d{10}$/,
+      'UK': /^\+?44?\d{10,11}$/,
+      'CA': /^\+?1?\d{10}$/,
+      'AU': /^\+?61?\d{9}$/,
     }
 
-    return {
-      isValid: errors.length === 0,
-      errors
-    }
-  }
+    // Default to generic international format +[1-9] followed by 6-14 digits
+    const defaultPattern = /^\+?[1-9]\d{6,14}$/
 
-  // Handle password method change
-  const handlePasswordMethodChange = (method: 'generate' | 'manual') => {
-    setPasswordMethod(method)
-    if (method === 'generate') {
-      setManualPassword("")
-      setConfirmPassword("")
-      setPasswordValidation({ isValid: false, errors: [] })
-    }
-  }
-
-  // Handle manual password change
-  const handleManualPasswordChange = (password: string) => {
-    setManualPassword(password)
-    const validation = validatePassword(password)
-    setPasswordValidation(validation)
+    const pattern = patterns[countryCode] || defaultPattern
+    return pattern.test(phone.replace(/[\s()-]/g, '')) // Strip format chars for check
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -105,25 +77,23 @@ export function CreateTenantAdminDialog({
     setIsDatabaseError(false)
     setEmailDeliveryStatus('pending')
 
-    // Validate manual password if selected
-    if (passwordMethod === 'manual') {
-      if (!passwordValidation.isValid) {
-        setError("Please fix password validation errors before submitting")
-        setIsLoading(false)
-        return
-      }
-      if (manualPassword !== confirmPassword) {
-        setError("Passwords do not match")
-        setIsLoading(false)
-        return
-      }
+    // Validate phone (Mandatory)
+    if (!formData.phone) {
+      setError("Phone number is required")
+      setIsLoading(false)
+      return
+    }
+
+    if (!validatePhone(formData.phone, country)) {
+      setError(`Invalid phone number format for ${country || 'selected country'}`)
+      setIsLoading(false)
+      return
     }
 
     try {
       const requestBody = {
         ...formData,
-        passwordMethod,
-        ...(passwordMethod === 'manual' && { password: manualPassword })
+        passwordMethod: 'generate', // Forced to generate for activation link flow
       }
 
       const response = await fetch(`/api/tenants/${tenantId}/admin`, {
@@ -200,12 +170,7 @@ export function CreateTenantAdminDialog({
 
   const handleClose = () => {
     setFormData({ firstName: "", lastName: "", email: "", phone: "" })
-    setPasswordMethod('generate')
-    setManualPassword("")
-    setConfirmPassword("")
-    setPasswordValidation({ isValid: false, errors: [] })
     setCreatedAdmin(null)
-    setCopiedPassword(false)
     setError(null)
     setIsDatabaseError(false)
     setEmailDeliveryStatus(null)
@@ -221,7 +186,7 @@ export function CreateTenantAdminDialog({
           </DialogTitle>
           <DialogDescription>
             {createdAdmin
-              ? "Save the temporary password and share it with the administrator"
+              ? "Administrator account has been created successfully"
               : `Create an administrator account for ${tenantName}`}
           </DialogDescription>
         </DialogHeader>
@@ -265,31 +230,13 @@ export function CreateTenantAdminDialog({
 
               <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
                 <h4 className="font-semibold text-yellow-900 mb-2">
-                  🔑 {passwordMethod === 'manual' ? 'Custom Password Set' : 'Temporary Password Generated'}
+                  🚀 Activation Link Sent
                 </h4>
-                <div className="flex items-center gap-2">
-                  <code className="flex-1 bg-white px-3 py-2 rounded border border-yellow-300 font-mono text-sm">
-                    {createdAdmin.temporaryPassword}
-                  </code>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={handleCopyPassword}
-                    className="shrink-0"
-                  >
-                    {copiedPassword ? (
-                      <Check className="h-4 w-4 text-green-600" />
-                    ) : (
-                      <Copy className="h-4 w-4" />
-                    )}
-                  </Button>
-                </div>
+                <p className="text-sm text-yellow-900">
+                  An activation email has been sent to the administrator. They will need to click the link to set their password and activate their account.
+                </p>
                 <p className="text-xs text-yellow-700 mt-2">
-                  {passwordMethod === 'manual'
-                    ? '⚠️ The administrator can use this password to log in immediately. They should change it after first login for security.'
-                    : '⚠️ This password will expire in 24 hours. The administrator must change it on first login.'
-                  }
+                  ⚠️ The activation link expires in 24 hours.
                 </p>
               </div>
 
@@ -325,8 +272,8 @@ export function CreateTenantAdminDialog({
               {/* Error Display */}
               {error && (
                 <div className={`rounded-lg p-4 mb-4 ${isDatabaseError
-                    ? 'bg-red-50 border border-red-200'
-                    : 'bg-orange-50 border border-orange-200'
+                  ? 'bg-red-50 border border-red-200'
+                  : 'bg-orange-50 border border-orange-200'
                   }`}>
                   <div className="flex items-start gap-3">
                     {isDatabaseError ? (
@@ -405,112 +352,30 @@ export function CreateTenantAdminDialog({
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="phone">Phone (Optional)</Label>
+                  <Label htmlFor="phone">
+                    Phone <span className="text-red-500">*</span>
+                  </Label>
                   <Input
                     id="phone"
                     type="tel"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    placeholder="+1 (555) 123-4567"
+                    placeholder={
+                      country === 'IN' ? '+91 98765 43210' :
+                        country === 'UK' ? '+44 7911 123456' :
+                          country === 'AU' ? '+61 412 345 678' :
+                            '+1 (555) 123-4567'
+                    }
+                    required
                     disabled={isLoading}
                   />
+                  <p className="text-xs text-muted-foreground">
+                    Required for account recovery and security alerts.
+                  </p>
                 </div>
 
-                {/* Password Method Selection */}
-                <div className="space-y-4">
-                  <Label className="text-base font-semibold">Password Setup Method</Label>
-                  <RadioGroup
-                    value={passwordMethod}
-                    onValueChange={handlePasswordMethodChange}
-                    disabled={isLoading}
-                    className="space-y-3"
-                  >
-                    <div className="flex items-center space-x-3 p-3 border rounded-lg hover:bg-gray-50">
-                      <RadioGroupItem value="generate" id="generate" />
-                      <div className="flex items-center space-x-2 flex-1">
-                        <Shuffle className="h-4 w-4 text-blue-600" />
-                        <Label htmlFor="generate" className="flex-1 cursor-pointer">
-                          <div className="font-medium">Generate Secure Password</div>
-                          <div className="text-sm text-gray-600">
-                            System will create a strong, random password automatically
-                          </div>
-                        </Label>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center space-x-3 p-3 border rounded-lg hover:bg-gray-50">
-                      <RadioGroupItem value="manual" id="manual" />
-                      <div className="flex items-center space-x-2 flex-1">
-                        <Key className="h-4 w-4 text-green-600" />
-                        <Label htmlFor="manual" className="flex-1 cursor-pointer">
-                          <div className="font-medium">Set Custom Password</div>
-                          <div className="text-sm text-gray-600">
-                            Manually specify a password that meets security requirements
-                          </div>
-                        </Label>
-                      </div>
-                    </div>
-                  </RadioGroup>
-
-                  {/* Manual Password Fields */}
-                  {passwordMethod === 'manual' && (
-                    <div className="space-y-4 p-4 bg-gray-50 border rounded-lg">
-                      <div className="space-y-2">
-                        <Label htmlFor="manualPassword">
-                          Password <span className="text-red-500">*</span>
-                        </Label>
-                        <Input
-                          id="manualPassword"
-                          type="password"
-                          value={manualPassword}
-                          onChange={(e) => handleManualPasswordChange(e.target.value)}
-                          placeholder="Enter secure password"
-                          disabled={isLoading}
-                          className={passwordValidation.errors.length > 0 ? "border-red-300" : ""}
-                        />
-                      </div>
-
-                      <div className="space-y-2">
-                        <Label htmlFor="confirmPassword">
-                          Confirm Password <span className="text-red-500">*</span>
-                        </Label>
-                        <Input
-                          id="confirmPassword"
-                          type="password"
-                          value={confirmPassword}
-                          onChange={(e) => setConfirmPassword(e.target.value)}
-                          placeholder="Confirm password"
-                          disabled={isLoading}
-                          className={confirmPassword && manualPassword !== confirmPassword ? "border-red-300" : ""}
-                        />
-                        {confirmPassword && manualPassword !== confirmPassword && (
-                          <p className="text-sm text-red-600">Passwords do not match</p>
-                        )}
-                      </div>
-
-                      {/* Password Requirements */}
-                      <div className="space-y-2">
-                        <Label className="text-sm font-medium text-gray-700">Password Requirements:</Label>
-                        <ul className="text-xs space-y-1">
-                          {[
-                            { check: manualPassword.length >= 8, text: "At least 8 characters" },
-                            { check: /[A-Z]/.test(manualPassword), text: "One uppercase letter" },
-                            { check: /[a-z]/.test(manualPassword), text: "One lowercase letter" },
-                            { check: /\d/.test(manualPassword), text: "One number" },
-                            { check: /[!@#$%^&*(),.?":{}|<>]/.test(manualPassword), text: "One special character" }
-                          ].map((req, index) => (
-                            <li key={index} className={`flex items-center space-x-2 ${req.check ? 'text-green-600' : 'text-gray-500'}`}>
-                              <span className={`w-2 h-2 rounded-full ${req.check ? 'bg-green-500' : 'bg-gray-300'}`} />
-                              <span>{req.text}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                <div className="bg-gray-50 border border-gray-200 rounded-lg p-3">
+                {/* Info Box */}
+                <div className="bg-gray-50 border border-gray-200 rounded-lg p-3 mt-4">
                   <div className="space-y-2 text-sm text-gray-700">
                     <p>
                       <strong>Deployment Model:</strong> {deploymentModel === 'isolated' ? 'Isolated Database' : 'Shared Database'}
@@ -523,8 +388,8 @@ export function CreateTenantAdminDialog({
                       }.
                     </p>
                     <p>
-                      <strong>Credentials:</strong> A secure temporary password will be generated and sent to the
-                      administrator's email address. They will be required to change it on first login.
+                      <strong>Credentials:</strong> A secure activation link will be sent to the
+                      administrator's email address. They will set their own password upon activation.
                     </p>
                   </div>
                 </div>
@@ -573,7 +438,7 @@ export function CreateTenantAdminDialog({
           )}
         </div>
       </DialogContent>
-    </Dialog>
+    </Dialog >
   )
 }
 

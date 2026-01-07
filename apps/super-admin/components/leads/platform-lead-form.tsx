@@ -54,6 +54,8 @@ const leadSchema = z.object({
 
 type LeadFormValues = z.infer<typeof leadSchema>
 
+import { COUNTRY_STATES, COUNTRIES } from "./lead-constants"
+
 interface PlatformLeadFormProps {
     onSuccess?: () => void
 }
@@ -281,7 +283,76 @@ export function PlatformLeadForm({ onSuccess }: PlatformLeadFormProps) {
                             />
                         </div>
 
-                        <div className="grid grid-cols-2 gap-4">
+
+                        <div className="grid grid-cols-3 gap-4">
+                            <FormField
+                                control={form.control}
+                                name="country"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>Country</FormLabel>
+                                        <Select
+                                            onValueChange={(value) => {
+                                                field.onChange(value)
+                                                // Reset state when country changes
+                                                form.setValue('state', '')
+                                            }}
+                                            defaultValue={field.value}
+                                        >
+                                            <FormControl>
+                                                <SelectTrigger>
+                                                    <SelectValue placeholder="Select Country" />
+                                                </SelectTrigger>
+                                            </FormControl>
+                                            <SelectContent>
+                                                {COUNTRIES.map((c) => (
+                                                    <SelectItem key={c.code} value={c.code}>
+                                                        {c.name}
+                                                    </SelectItem>
+                                                ))}
+                                            </SelectContent>
+                                        </Select>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+
+                            <FormField
+                                control={form.control}
+                                name="state"
+                                render={({ field }) => {
+                                    const selectedCountry = form.watch('country')
+                                    const states = selectedCountry ? COUNTRY_STATES[selectedCountry] : []
+
+                                    return (
+                                        <FormItem>
+                                            <FormLabel>State</FormLabel>
+                                            {states && states.length > 0 ? (
+                                                <Select onValueChange={field.onChange} value={field.value}>
+                                                    <FormControl>
+                                                        <SelectTrigger>
+                                                            <SelectValue placeholder="Select State" />
+                                                        </SelectTrigger>
+                                                    </FormControl>
+                                                    <SelectContent>
+                                                        {states.map((s) => (
+                                                            <SelectItem key={s} value={s}>
+                                                                {s}
+                                                            </SelectItem>
+                                                        ))}
+                                                    </SelectContent>
+                                                </Select>
+                                            ) : (
+                                                <FormControl>
+                                                    <Input placeholder="State" {...field} />
+                                                </FormControl>
+                                            )}
+                                            <FormMessage />
+                                        </FormItem>
+                                    )
+                                }}
+                            />
+
                             <FormField
                                 control={form.control}
                                 name="city"
@@ -290,19 +361,6 @@ export function PlatformLeadForm({ onSuccess }: PlatformLeadFormProps) {
                                         <FormLabel>City</FormLabel>
                                         <FormControl>
                                             <Input placeholder="Mumbai" {...field} />
-                                        </FormControl>
-                                        <FormMessage />
-                                    </FormItem>
-                                )}
-                            />
-                            <FormField
-                                control={form.control}
-                                name="state"
-                                render={({ field }) => (
-                                    <FormItem>
-                                        <FormLabel>State</FormLabel>
-                                        <FormControl>
-                                            <Input placeholder="Maharashtra" {...field} />
                                         </FormControl>
                                         <FormMessage />
                                     </FormItem>

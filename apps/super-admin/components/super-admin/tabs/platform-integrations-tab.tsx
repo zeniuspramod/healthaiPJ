@@ -9,8 +9,6 @@ import {
     CardTitle,
     Button,
     Badge,
-    Alert,
-    AlertDescription,
     Dialog,
     DialogContent,
     DialogDescription,
@@ -20,30 +18,31 @@ import {
     Input,
     Label,
     Textarea,
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-    Separator,
-    useToast
+    useToast,
+    Tabs,
+    TabsContent,
+    TabsList,
+    TabsTrigger
 } from '@healthai/ui'
 import {
-    Package,
     Plus,
     Mail,
     MessageSquare,
     CreditCard,
     BarChart3,
-    Check,
-    X,
-    Settings,
-    Trash2,
     TestTube,
-    AlertCircle,
-    CheckCircle2,
-    Loader2
+    Loader2,
+    HardDrive,
+    Video,
+    Bot,
+    Shield,
+    Info,
+    Package,
+    Trash2,
+    Zap,
+    Power
 } from 'lucide-react'
+import { useIntegrations, IntegrationTemplate } from '@/lib/hooks/use-integrations'
 
 interface PlatformIntegration {
     id: string
@@ -57,127 +56,47 @@ interface PlatformIntegration {
     createdAt: string
 }
 
-interface ProviderInfo {
-    id: string
+interface ConfigField {
     name: string
-    description: string
-    icon: any
-    configFields: {
-        name: string
-        label: string
-        type: 'text' | 'password' | 'email' | 'textarea'
-        required: boolean
-        placeholder?: string
-        description?: string
-    }[]
+    label: string
+    type: 'text' | 'password' | 'email' | 'textarea'
+    required: boolean
+    placeholder?: string
+    description?: string
 }
 
-const PROVIDERS_BY_CATEGORY: Record<string, ProviderInfo[]> = {
-    email: [
-        {
-            id: 'resend',
-            name: 'Resend',
-            description: 'Modern email API for developers',
-            icon: Mail,
-            configFields: [
-                { name: 'apiKey', label: 'API Key', type: 'password', required: true, placeholder: 're_xxxxxxxxxxxx' },
-                { name: 'fromEmail', label: 'From Email', type: 'email', required: true, placeholder: 'noreply@yourdomain.com' },
-                { name: 'fromName', label: 'From Name', type: 'text', required: true, placeholder: 'HealthAI Platform' },
-                { name: 'replyToEmail', label: 'Reply-To Email', type: 'email', required: false, placeholder: 'support@yourdomain.com' }
-            ]
-        },
-        {
-            id: 'sendgrid',
-            name: 'SendGrid',
-            description: 'Email delivery and marketing platform',
-            icon: Mail,
-            configFields: [
-                { name: 'apiKey', label: 'API Key', type: 'password', required: true, placeholder: 'SG.xxxxxxxxxxxx' },
-                { name: 'fromEmail', label: 'From Email', type: 'email', required: true, placeholder: 'noreply@yourdomain.com' },
-                { name: 'fromName', label: 'From Name', type: 'text', required: true, placeholder: 'HealthAI Platform' }
-            ]
-        },
-        {
-            id: 'aws-ses',
-            name: 'AWS SES',
-            description: 'Amazon Simple Email Service',
-            icon: Mail,
-            configFields: [
-                { name: 'accessKeyId', label: 'Access Key ID', type: 'text', required: true },
-                { name: 'secretAccessKey', label: 'Secret Access Key', type: 'password', required: true },
-                { name: 'region', label: 'Region', type: 'text', required: true, placeholder: 'us-east-1' },
-                { name: 'fromEmail', label: 'From Email', type: 'email', required: true },
-                { name: 'fromName', label: 'From Name', type: 'text', required: true }
-            ]
-        }
-    ],
-    sms: [
-        {
-            id: 'twilio',
-            name: 'Twilio',
-            description: 'SMS and voice communication platform',
-            icon: MessageSquare,
-            configFields: [
-                { name: 'accountSid', label: 'Account SID', type: 'text', required: true },
-                { name: 'authToken', label: 'Auth Token', type: 'password', required: true },
-                { name: 'fromNumber', label: 'From Number', type: 'text', required: true, placeholder: '+1234567890' }
-            ]
-        },
-        {
-            id: 'gupshup',
-            name: 'Gupshup',
-            description: 'Conversational messaging platform',
-            icon: MessageSquare,
-            configFields: [
-                { name: 'apiKey', label: 'API Key', type: 'password', required: true },
-                { name: 'appName', label: 'App Name', type: 'text', required: true }
-            ]
-        }
-    ],
-    payment: [
-        {
-            id: 'stripe',
-            name: 'Stripe',
-            description: 'Payment processing platform',
-            icon: CreditCard,
-            configFields: [
-                { name: 'secretKey', label: 'Secret Key', type: 'password', required: true, placeholder: 'sk_live_xxxx or sk_test_xxxx' },
-                { name: 'publishableKey', label: 'Publishable Key', type: 'text', required: true, placeholder: 'pk_live_xxxx or pk_test_xxxx' },
-                { name: 'webhookSecret', label: 'Webhook Secret', type: 'password', required: false, placeholder: 'whsec_xxxx' }
-            ]
-        }
-    ],
-    analytics: [
-        {
-            id: 'mixpanel',
-            name: 'Mixpanel',
-            description: 'Product analytics platform',
-            icon: BarChart3,
-            configFields: [
-                { name: 'projectToken', label: 'Project Token', type: 'password', required: true },
-                { name: 'apiSecret', label: 'API Secret', type: 'password', required: false }
-            ]
-        },
-        {
-            id: 'google-analytics',
-            name: 'Google Analytics',
-            description: 'Web analytics service',
-            icon: BarChart3,
-            configFields: [
-                { name: 'measurementId', label: 'Measurement ID', type: 'text', required: true, placeholder: 'G-XXXXXXXXXX' },
-                { name: 'apiSecret', label: 'API Secret', type: 'password', required: false }
-            ]
-        }
-    ]
+const CATEGORY_ICONS: Record<string, any> = {
+    email: Mail,
+    sms: MessageSquare,
+    payment: CreditCard,
+    analytics: BarChart3,
+    storage: HardDrive,
+    video: Video,
+    llm: Bot,
+    insurance: Shield,
+    messaging: MessageSquare
+}
+
+const CATEGORY_LABELS: Record<string, { title: string, description: string }> = {
+    email: { title: 'Email', description: 'Send platform notifications and alerts' },
+    sms: { title: 'SMS', description: 'Send critical alerts and 2FA codes' },
+    payment: { title: 'Payment', description: 'Process subscription payments from tenants' },
+    analytics: { title: 'Analytics', description: 'Track platform usage and metrics' },
+    storage: { title: 'Storage', description: 'Manage document and file storage' },
+    video: { title: 'Video', description: 'Video conferencing and telehealth' },
+    llm: { title: 'LLM', description: 'AI and Large Language Model integrations' },
+    insurance: { title: 'Insurance', description: 'Insurance eligibility and claims' },
+    messaging: { title: 'Messaging', description: 'Chat and messaging platforms' }
 }
 
 export function PlatformIntegrationsTab() {
     const { toast } = useToast()
+    const { templates, isLoading: templatesLoading } = useIntegrations({ pageSize: 100 })
     const [integrations, setIntegrations] = useState<PlatformIntegration[]>([])
     const [loading, setLoading] = useState(true)
     const [configDialogOpen, setConfigDialogOpen] = useState(false)
-    const [selectedProvider, setSelectedProvider] = useState<ProviderInfo | null>(null)
-    const [selectedCategory, setSelectedCategory] = useState<string>('')
+    const [selectedTemplate, setSelectedTemplate] = useState<IntegrationTemplate | null>(null)
+    const [configFields, setConfigFields] = useState<ConfigField[]>([])
     const [configData, setConfigData] = useState<Record<string, string>>({})
     const [testing, setTesting] = useState(false)
     const [saving, setSaving] = useState(false)
@@ -200,15 +119,43 @@ export function PlatformIntegrationsTab() {
         }
     }
 
-    const openConfigDialog = (provider: ProviderInfo, category: string) => {
-        setSelectedProvider(provider)
-        setSelectedCategory(category)
+    const parseConfigSchema = (schema: any): ConfigField[] => {
+        if (!schema) return []
+
+        if (Array.isArray(schema)) {
+            return schema.map((field: any) => ({
+                name: field.key,
+                label: field.label,
+                type: field.type === 'secret' ? 'password' :
+                    field.type === 'select' ? 'text' :
+                        field.type === 'number' ? 'text' :
+                            field.type === 'url' ? 'text' : 'text',
+                required: field.required,
+                placeholder: field.placeholder,
+                description: field.description
+            }))
+        } else {
+            return Object.entries(schema).map(([key, config]: [string, any]) => ({
+                name: key,
+                label: config.label || key,
+                type: config.type === 'secret' ? 'password' : 'text',
+                required: config.required || false,
+                placeholder: config.placeholder || config.helpText || '',
+                description: config.helpText || ''
+            }))
+        }
+    }
+
+    const openConfigDialog = (template: IntegrationTemplate) => {
+        setSelectedTemplate(template)
+        const fields = parseConfigSchema(template.configSchema)
+        setConfigFields(fields)
         setConfigData({})
         setConfigDialogOpen(true)
     }
 
     const handleSave = async () => {
-        if (!selectedProvider) return
+        if (!selectedTemplate) return
 
         setSaving(true)
         try {
@@ -216,10 +163,9 @@ export function PlatformIntegrationsTab() {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    provider: selectedProvider.id,
-                    category: selectedCategory,
+                    provider: selectedTemplate.provider,
+                    category: selectedTemplate.category,
                     config: configData
-                    // User ID will be read from headers by the API
                 })
             })
 
@@ -311,14 +257,45 @@ export function PlatformIntegrationsTab() {
         }
     }
 
-    const getIntegrationsByCategory = (category: string) => {
-        return integrations.filter(i => i.category === category)
+    const handleDelete = async (integrationId: string) => {
+        if (!confirm('Are you sure you want to delete this integration? This action cannot be undone.')) {
+            return
+        }
+
+        try {
+            const response = await fetch(`/api/platform-integrations/${integrationId}`, {
+                method: 'DELETE'
+            })
+
+            if (response.ok) {
+                toast({
+                    title: 'Success',
+                    description: 'Integration deleted successfully'
+                })
+                loadIntegrations()
+            } else {
+                toast({
+                    title: 'Error',
+                    description: 'Failed to delete integration',
+                    variant: 'destructive'
+                })
+            }
+        } catch (error) {
+            toast({
+                title: 'Error',
+                description: 'Failed to delete integration',
+                variant: 'destructive'
+            })
+        }
     }
 
-    const renderCategorySection = (category: string, title: string, description: string, icon: any) => {
-        const Icon = icon
-        const categoryIntegrations = getIntegrationsByCategory(category)
-        const providers = PROVIDERS_BY_CATEGORY[category] || []
+    const renderConfiguredSection = (category: string) => {
+        const label = CATEGORY_LABELS[category] || { title: category.charAt(0).toUpperCase() + category.slice(1), description: 'Integrations' }
+        const Icon = CATEGORY_ICONS[category] || Package
+
+        const categoryIntegrations = integrations.filter(i => i.category === category)
+
+        if (categoryIntegrations.length === 0) return null
 
         return (
             <Card key={category}>
@@ -329,8 +306,8 @@ export function PlatformIntegrationsTab() {
                                 <Icon className="h-5 w-5 text-primary" />
                             </div>
                             <div>
-                                <CardTitle>{title}</CardTitle>
-                                <CardDescription>{description}</CardDescription>
+                                <CardTitle>{label.title}</CardTitle>
+                                <CardDescription>{label.description}</CardDescription>
                             </div>
                         </div>
                         <Badge variant="outline">
@@ -339,85 +316,117 @@ export function PlatformIntegrationsTab() {
                     </div>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                    {/* Configured Integrations */}
-                    {categoryIntegrations.length > 0 && (
-                        <div className="space-y-2">
-                            <h4 className="text-sm font-medium">Configured Providers</h4>
-                            {categoryIntegrations.map(integration => (
-                                <div key={integration.id} className="flex items-center justify-between p-3 border rounded-lg">
-                                    <div className="flex items-center gap-3">
-                                        <div className="flex flex-col">
-                                            <span className="font-medium">{integration.name}</span>
-                                            <span className="text-xs text-muted-foreground">
-                                                {integration.provider}
-                                            </span>
-                                        </div>
-                                        {integration.isPrimary && (
-                                            <Badge variant="default" className="text-xs">Primary</Badge>
-                                        )}
-                                        <Badge variant={integration.status === 'active' ? 'default' : 'secondary'} className="text-xs">
-                                            {integration.status}
-                                        </Badge>
-                                    </div>
-                                    <div className="flex items-center gap-2">
-                                        <Button
-                                            size="sm"
-                                            variant="outline"
-                                            onClick={() => handleTest(integration.id)}
-                                            disabled={testing}
-                                        >
-                                            <TestTube className="h-4 w-4 mr-1" />
-                                            Test
-                                        </Button>
-                                        <Button
-                                            size="sm"
-                                            variant={integration.status === 'active' ? 'outline' : 'default'}
-                                            onClick={() => handleToggleStatus(integration.id, integration.status)}
-                                        >
-                                            {integration.status === 'active' ? 'Deactivate' : 'Activate'}
-                                        </Button>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    )}
-
-                    {/* Available Providers */}
                     <div className="space-y-2">
-                        <h4 className="text-sm font-medium">Available Providers</h4>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                            {providers.map(provider => {
-                                const ProviderIcon = provider.icon
-                                const isConfigured = categoryIntegrations.some(i => i.provider === provider.id)
-
-                                return (
-                                    <div key={provider.id} className="flex items-center justify-between p-3 border rounded-lg hover:bg-accent/50 transition-colors">
-                                        <div className="flex items-center gap-3">
-                                            <ProviderIcon className="h-5 w-5 text-muted-foreground" />
-                                            <div>
-                                                <div className="font-medium">{provider.name}</div>
-                                                <div className="text-xs text-muted-foreground">{provider.description}</div>
-                                            </div>
-                                        </div>
-                                        <Button
-                                            size="sm"
-                                            variant={isConfigured ? "outline" : "default"}
-                                            onClick={() => openConfigDialog(provider, category)}
-                                        >
-                                            <Plus className="h-4 w-4 mr-1" />
-                                            {isConfigured ? 'Add Another' : 'Configure'}
-                                        </Button>
+                        {categoryIntegrations.map(integration => (
+                            <div key={integration.id} className="flex items-center justify-between p-3 border rounded-lg">
+                                <div className="flex items-center gap-3">
+                                    <div className="flex flex-col">
+                                        <span className="font-medium">{integration.name}</span>
+                                        <span className="text-xs text-muted-foreground">
+                                            {integration.provider}
+                                        </span>
                                     </div>
-                                )
-                            })}
-                        </div>
+                                    {integration.isPrimary && (
+                                        <Badge variant="default" className="text-xs">Primary</Badge>
+                                    )}
+                                    <Badge variant={integration.status === 'active' ? 'default' : 'secondary'} className="text-xs">
+                                        {integration.status}
+                                    </Badge>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                    <Button
+                                        size="sm"
+                                        variant="ghost"
+                                        onClick={() => handleTest(integration.id)}
+                                        disabled={testing}
+                                        title="Test Connection"
+                                    >
+                                        <Zap className="h-4 w-4 text-orange-500" />
+                                    </Button>
+                                    <Button
+                                        size="sm"
+                                        variant="ghost"
+                                        onClick={() => handleToggleStatus(integration.id, integration.status)}
+                                        title={integration.status === 'active' ? 'Deactivate' : 'Activate'}
+                                    >
+                                        <Power className={`h-4 w-4 ${integration.status === 'active' ? 'text-green-500' : 'text-muted-foreground'}`} />
+                                    </Button>
+                                    <Button
+                                        size="sm"
+                                        variant="ghost"
+                                        className="text-destructive hover:text-destructive/90 hover:bg-destructive/10"
+                                        onClick={() => handleDelete(integration.id)}
+                                    >
+                                        <Trash2 className="h-4 w-4" />
+                                    </Button>
+                                </div>
+                            </div>
+                        ))}
                     </div>
                 </CardContent>
             </Card>
         )
     }
 
-    if (loading) {
+    const renderAvailableSection = (category: string) => {
+        const label = CATEGORY_LABELS[category] || { title: category.charAt(0).toUpperCase() + category.slice(1), description: 'Integrations' }
+        const Icon = CATEGORY_ICONS[category] || Package
+
+        const categoryIntegrations = integrations.filter(i => i.category === category)
+        const categoryTemplates = templates.filter(t => t.category === category)
+
+        if (categoryTemplates.length === 0) return null
+
+        return (
+            <Card key={category}>
+                <CardHeader>
+                    <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                            <div className="p-2 bg-primary/10 rounded-lg">
+                                <Icon className="h-5 w-5 text-primary" />
+                            </div>
+                            <div>
+                                <CardTitle>{label.title}</CardTitle>
+                                <CardDescription>{label.description}</CardDescription>
+                            </div>
+                        </div>
+                        <Badge variant="outline">
+                            {categoryTemplates.length} available
+                        </Badge>
+                    </div>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        {categoryTemplates.map(template => {
+                            const isConfigured = categoryIntegrations.some(i => i.provider === template.provider)
+
+                            return (
+                                <div key={template.id} className="flex items-center justify-between p-3 border rounded-lg hover:bg-accent/50 transition-colors">
+                                    <div className="flex items-center gap-3">
+                                        <Icon className="h-5 w-5 text-muted-foreground" />
+                                        <div>
+                                            <div className="font-medium">{template.name}</div>
+                                            <div className="text-xs text-muted-foreground line-clamp-1">{template.description}</div>
+                                        </div>
+                                    </div>
+                                    <Button
+                                        size="sm"
+                                        variant={isConfigured ? "outline" : "default"}
+                                        onClick={() => openConfigDialog(template)}
+                                    >
+                                        <Plus className="h-4 w-4 mr-1" />
+                                        {isConfigured ? 'Add Another' : 'Configure'}
+                                    </Button>
+                                </div>
+                            )
+                        })}
+                    </div>
+                </CardContent>
+            </Card>
+        )
+    }
+
+    if (loading || templatesLoading) {
         return (
             <div className="flex items-center justify-center py-12">
                 <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -425,9 +434,12 @@ export function PlatformIntegrationsTab() {
         )
     }
 
+    // Get unique categories for each tab
+    const configuredCategories = Array.from(new Set(integrations.map(i => i.category))).sort()
+    const availableCategories = Array.from(new Set(templates.map(t => t.category))).sort()
+
     return (
         <div className="space-y-6">
-            {/* Header */}
             <div>
                 <h3 className="text-lg font-semibold">Platform Integrations</h3>
                 <p className="text-sm text-muted-foreground">
@@ -435,26 +447,51 @@ export function PlatformIntegrationsTab() {
                 </p>
             </div>
 
-            {/* Categories */}
-            <div className="space-y-4">
-                {renderCategorySection('email', 'Email', 'Send platform notifications and alerts', Mail)}
-                {renderCategorySection('sms', 'SMS', 'Send critical alerts and 2FA codes', MessageSquare)}
-                {renderCategorySection('payment', 'Payment', 'Process subscription payments from tenants', CreditCard)}
-                {renderCategorySection('analytics', 'Analytics', 'Track platform usage and metrics', BarChart3)}
-            </div>
+            <Tabs defaultValue="available" className="w-full">
+                <TabsList className="grid w-full grid-cols-2 max-w-[400px]">
+                    <TabsTrigger value="configured">Configured ({integrations.length})</TabsTrigger>
+                    <TabsTrigger value="available">Available ({templates.length})</TabsTrigger>
+                </TabsList>
 
-            {/* Configuration Dialog */}
+                <TabsContent value="configured" className="space-y-4 mt-6">
+                    {configuredCategories.length === 0 ? (
+                        <Card>
+                            <CardContent className="flex flex-col items-center justify-center py-12">
+                                <Info className="h-12 w-12 text-muted-foreground mb-4" />
+                                <p className="text-muted-foreground text-center">
+                                    No configured integrations found.
+                                    <br />
+                                    Switch to the Available tab to configure new integrations.
+                                </p>
+                            </CardContent>
+                        </Card>
+                    ) : (
+                        configuredCategories.map(category => renderConfiguredSection(category))
+                    )}
+                </TabsContent>
+
+                <TabsContent value="available" className="space-y-4 mt-6">
+                    {availableCategories.length === 0 ? (
+                        <div className="text-center py-12 text-muted-foreground">
+                            No integration templates available. Please create templates in the Integrations page first.
+                        </div>
+                    ) : (
+                        availableCategories.map(category => renderAvailableSection(category))
+                    )}
+                </TabsContent>
+            </Tabs>
+
             <Dialog open={configDialogOpen} onOpenChange={setConfigDialogOpen}>
                 <DialogContent className="max-w-2xl">
                     <DialogHeader>
-                        <DialogTitle>Configure {selectedProvider?.name}</DialogTitle>
+                        <DialogTitle>Configure {selectedTemplate?.name}</DialogTitle>
                         <DialogDescription>
-                            {selectedProvider?.description}
+                            {selectedTemplate?.description}
                         </DialogDescription>
                     </DialogHeader>
 
                     <div className="space-y-4 py-4">
-                        {selectedProvider?.configFields.map(field => (
+                        {configFields.map(field => (
                             <div key={field.name} className="space-y-2">
                                 <Label htmlFor={field.name}>
                                     {field.label}

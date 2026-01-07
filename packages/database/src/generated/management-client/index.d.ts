@@ -169,10 +169,10 @@ export type APIKeyUsageLog = $Result.DefaultSelection<Prisma.$APIKeyUsageLogPayl
  */
 export type DatabaseConfigHistory = $Result.DefaultSelection<Prisma.$DatabaseConfigHistoryPayload>
 /**
- * Model TenantAdminTemporaryPassword
+ * Model VerificationToken
  * 
  */
-export type TenantAdminTemporaryPassword = $Result.DefaultSelection<Prisma.$TenantAdminTemporaryPasswordPayload>
+export type VerificationToken = $Result.DefaultSelection<Prisma.$VerificationTokenPayload>
 /**
  * Model PlatformIntegration
  * 
@@ -244,10 +244,10 @@ export type PlatformLeadActivity = $Result.DefaultSelection<Prisma.$PlatformLead
  */
 export type LeadImportBatch = $Result.DefaultSelection<Prisma.$LeadImportBatchPayload>
 /**
- * Model GlobalWhatsAppTemplate
+ * Model CommunicationTemplate
  * 
  */
-export type GlobalWhatsAppTemplate = $Result.DefaultSelection<Prisma.$GlobalWhatsAppTemplatePayload>
+export type CommunicationTemplate = $Result.DefaultSelection<Prisma.$CommunicationTemplatePayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -683,14 +683,14 @@ export class PrismaClient<
   get databaseConfigHistory(): Prisma.DatabaseConfigHistoryDelegate<ExtArgs>;
 
   /**
-   * `prisma.tenantAdminTemporaryPassword`: Exposes CRUD operations for the **TenantAdminTemporaryPassword** model.
+   * `prisma.verificationToken`: Exposes CRUD operations for the **VerificationToken** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more TenantAdminTemporaryPasswords
-    * const tenantAdminTemporaryPasswords = await prisma.tenantAdminTemporaryPassword.findMany()
+    * // Fetch zero or more VerificationTokens
+    * const verificationTokens = await prisma.verificationToken.findMany()
     * ```
     */
-  get tenantAdminTemporaryPassword(): Prisma.TenantAdminTemporaryPasswordDelegate<ExtArgs>;
+  get verificationToken(): Prisma.VerificationTokenDelegate<ExtArgs>;
 
   /**
    * `prisma.platformIntegration`: Exposes CRUD operations for the **PlatformIntegration** model.
@@ -833,14 +833,14 @@ export class PrismaClient<
   get leadImportBatch(): Prisma.LeadImportBatchDelegate<ExtArgs>;
 
   /**
-   * `prisma.globalWhatsAppTemplate`: Exposes CRUD operations for the **GlobalWhatsAppTemplate** model.
+   * `prisma.communicationTemplate`: Exposes CRUD operations for the **CommunicationTemplate** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more GlobalWhatsAppTemplates
-    * const globalWhatsAppTemplates = await prisma.globalWhatsAppTemplate.findMany()
+    * // Fetch zero or more CommunicationTemplates
+    * const communicationTemplates = await prisma.communicationTemplate.findMany()
     * ```
     */
-  get globalWhatsAppTemplate(): Prisma.GlobalWhatsAppTemplateDelegate<ExtArgs>;
+  get communicationTemplate(): Prisma.CommunicationTemplateDelegate<ExtArgs>;
 }
 
 export namespace Prisma {
@@ -1313,7 +1313,7 @@ export namespace Prisma {
     SuperAdminAPIKey: 'SuperAdminAPIKey',
     APIKeyUsageLog: 'APIKeyUsageLog',
     DatabaseConfigHistory: 'DatabaseConfigHistory',
-    TenantAdminTemporaryPassword: 'TenantAdminTemporaryPassword',
+    VerificationToken: 'VerificationToken',
     PlatformIntegration: 'PlatformIntegration',
     MessagingProviderConfig: 'MessagingProviderConfig',
     BillingProfile: 'BillingProfile',
@@ -1328,7 +1328,7 @@ export namespace Prisma {
     PlatformLead: 'PlatformLead',
     PlatformLeadActivity: 'PlatformLeadActivity',
     LeadImportBatch: 'LeadImportBatch',
-    GlobalWhatsAppTemplate: 'GlobalWhatsAppTemplate'
+    CommunicationTemplate: 'CommunicationTemplate'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1344,7 +1344,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "organizationType" | "timezone" | "country" | "state" | "tenantConfig" | "superAdmin" | "superAdminSession" | "superAdminSessionActivity" | "securityEvent" | "authIdentity" | "crossPortalSession" | "tenant" | "subscriptionPlan" | "subscriptionPlanPricing" | "subscription" | "licenseType" | "subscriptionPlanLicense" | "subscriptionLicense" | "licenseUsageLog" | "integrationTemplate" | "integrationAssignment" | "specialty" | "tenantSpecialty" | "auditLog" | "tenantMetrics" | "tenantActivityLog" | "databaseInstance" | "databaseBackupSchedule" | "superAdminAPIKey" | "aPIKeyUsageLog" | "databaseConfigHistory" | "tenantAdminTemporaryPassword" | "platformIntegration" | "messagingProviderConfig" | "billingProfile" | "platformInvoice" | "platformInvoiceItem" | "platformSettings" | "platformBankingDetail" | "platformCampaign" | "platformCampaignStep" | "platformCampaignEnrollment" | "platformCampaignMessage" | "platformLead" | "platformLeadActivity" | "leadImportBatch" | "globalWhatsAppTemplate"
+      modelProps: "organizationType" | "timezone" | "country" | "state" | "tenantConfig" | "superAdmin" | "superAdminSession" | "superAdminSessionActivity" | "securityEvent" | "authIdentity" | "crossPortalSession" | "tenant" | "subscriptionPlan" | "subscriptionPlanPricing" | "subscription" | "licenseType" | "subscriptionPlanLicense" | "subscriptionLicense" | "licenseUsageLog" | "integrationTemplate" | "integrationAssignment" | "specialty" | "tenantSpecialty" | "auditLog" | "tenantMetrics" | "tenantActivityLog" | "databaseInstance" | "databaseBackupSchedule" | "superAdminAPIKey" | "aPIKeyUsageLog" | "databaseConfigHistory" | "verificationToken" | "platformIntegration" | "messagingProviderConfig" | "billingProfile" | "platformInvoice" | "platformInvoiceItem" | "platformSettings" | "platformBankingDetail" | "platformCampaign" | "platformCampaignStep" | "platformCampaignEnrollment" | "platformCampaignMessage" | "platformLead" | "platformLeadActivity" | "leadImportBatch" | "communicationTemplate"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3518,73 +3518,73 @@ export namespace Prisma {
           }
         }
       }
-      TenantAdminTemporaryPassword: {
-        payload: Prisma.$TenantAdminTemporaryPasswordPayload<ExtArgs>
-        fields: Prisma.TenantAdminTemporaryPasswordFieldRefs
+      VerificationToken: {
+        payload: Prisma.$VerificationTokenPayload<ExtArgs>
+        fields: Prisma.VerificationTokenFieldRefs
         operations: {
           findUnique: {
-            args: Prisma.TenantAdminTemporaryPasswordFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TenantAdminTemporaryPasswordPayload> | null
+            args: Prisma.VerificationTokenFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload> | null
           }
           findUniqueOrThrow: {
-            args: Prisma.TenantAdminTemporaryPasswordFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TenantAdminTemporaryPasswordPayload>
+            args: Prisma.VerificationTokenFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload>
           }
           findFirst: {
-            args: Prisma.TenantAdminTemporaryPasswordFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TenantAdminTemporaryPasswordPayload> | null
+            args: Prisma.VerificationTokenFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload> | null
           }
           findFirstOrThrow: {
-            args: Prisma.TenantAdminTemporaryPasswordFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TenantAdminTemporaryPasswordPayload>
+            args: Prisma.VerificationTokenFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload>
           }
           findMany: {
-            args: Prisma.TenantAdminTemporaryPasswordFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TenantAdminTemporaryPasswordPayload>[]
+            args: Prisma.VerificationTokenFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload>[]
           }
           create: {
-            args: Prisma.TenantAdminTemporaryPasswordCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TenantAdminTemporaryPasswordPayload>
+            args: Prisma.VerificationTokenCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload>
           }
           createMany: {
-            args: Prisma.TenantAdminTemporaryPasswordCreateManyArgs<ExtArgs>
+            args: Prisma.VerificationTokenCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
           createManyAndReturn: {
-            args: Prisma.TenantAdminTemporaryPasswordCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TenantAdminTemporaryPasswordPayload>[]
+            args: Prisma.VerificationTokenCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload>[]
           }
           delete: {
-            args: Prisma.TenantAdminTemporaryPasswordDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TenantAdminTemporaryPasswordPayload>
+            args: Prisma.VerificationTokenDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload>
           }
           update: {
-            args: Prisma.TenantAdminTemporaryPasswordUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TenantAdminTemporaryPasswordPayload>
+            args: Prisma.VerificationTokenUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload>
           }
           deleteMany: {
-            args: Prisma.TenantAdminTemporaryPasswordDeleteManyArgs<ExtArgs>
+            args: Prisma.VerificationTokenDeleteManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateMany: {
-            args: Prisma.TenantAdminTemporaryPasswordUpdateManyArgs<ExtArgs>
+            args: Prisma.VerificationTokenUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
           upsert: {
-            args: Prisma.TenantAdminTemporaryPasswordUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TenantAdminTemporaryPasswordPayload>
+            args: Prisma.VerificationTokenUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationTokenPayload>
           }
           aggregate: {
-            args: Prisma.TenantAdminTemporaryPasswordAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateTenantAdminTemporaryPassword>
+            args: Prisma.VerificationTokenAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateVerificationToken>
           }
           groupBy: {
-            args: Prisma.TenantAdminTemporaryPasswordGroupByArgs<ExtArgs>
-            result: $Utils.Optional<TenantAdminTemporaryPasswordGroupByOutputType>[]
+            args: Prisma.VerificationTokenGroupByArgs<ExtArgs>
+            result: $Utils.Optional<VerificationTokenGroupByOutputType>[]
           }
           count: {
-            args: Prisma.TenantAdminTemporaryPasswordCountArgs<ExtArgs>
-            result: $Utils.Optional<TenantAdminTemporaryPasswordCountAggregateOutputType> | number
+            args: Prisma.VerificationTokenCountArgs<ExtArgs>
+            result: $Utils.Optional<VerificationTokenCountAggregateOutputType> | number
           }
         }
       }
@@ -4568,73 +4568,73 @@ export namespace Prisma {
           }
         }
       }
-      GlobalWhatsAppTemplate: {
-        payload: Prisma.$GlobalWhatsAppTemplatePayload<ExtArgs>
-        fields: Prisma.GlobalWhatsAppTemplateFieldRefs
+      CommunicationTemplate: {
+        payload: Prisma.$CommunicationTemplatePayload<ExtArgs>
+        fields: Prisma.CommunicationTemplateFieldRefs
         operations: {
           findUnique: {
-            args: Prisma.GlobalWhatsAppTemplateFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GlobalWhatsAppTemplatePayload> | null
+            args: Prisma.CommunicationTemplateFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunicationTemplatePayload> | null
           }
           findUniqueOrThrow: {
-            args: Prisma.GlobalWhatsAppTemplateFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GlobalWhatsAppTemplatePayload>
+            args: Prisma.CommunicationTemplateFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunicationTemplatePayload>
           }
           findFirst: {
-            args: Prisma.GlobalWhatsAppTemplateFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GlobalWhatsAppTemplatePayload> | null
+            args: Prisma.CommunicationTemplateFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunicationTemplatePayload> | null
           }
           findFirstOrThrow: {
-            args: Prisma.GlobalWhatsAppTemplateFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GlobalWhatsAppTemplatePayload>
+            args: Prisma.CommunicationTemplateFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunicationTemplatePayload>
           }
           findMany: {
-            args: Prisma.GlobalWhatsAppTemplateFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GlobalWhatsAppTemplatePayload>[]
+            args: Prisma.CommunicationTemplateFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunicationTemplatePayload>[]
           }
           create: {
-            args: Prisma.GlobalWhatsAppTemplateCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GlobalWhatsAppTemplatePayload>
+            args: Prisma.CommunicationTemplateCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunicationTemplatePayload>
           }
           createMany: {
-            args: Prisma.GlobalWhatsAppTemplateCreateManyArgs<ExtArgs>
+            args: Prisma.CommunicationTemplateCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
           createManyAndReturn: {
-            args: Prisma.GlobalWhatsAppTemplateCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GlobalWhatsAppTemplatePayload>[]
+            args: Prisma.CommunicationTemplateCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunicationTemplatePayload>[]
           }
           delete: {
-            args: Prisma.GlobalWhatsAppTemplateDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GlobalWhatsAppTemplatePayload>
+            args: Prisma.CommunicationTemplateDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunicationTemplatePayload>
           }
           update: {
-            args: Prisma.GlobalWhatsAppTemplateUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GlobalWhatsAppTemplatePayload>
+            args: Prisma.CommunicationTemplateUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunicationTemplatePayload>
           }
           deleteMany: {
-            args: Prisma.GlobalWhatsAppTemplateDeleteManyArgs<ExtArgs>
+            args: Prisma.CommunicationTemplateDeleteManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateMany: {
-            args: Prisma.GlobalWhatsAppTemplateUpdateManyArgs<ExtArgs>
+            args: Prisma.CommunicationTemplateUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
           upsert: {
-            args: Prisma.GlobalWhatsAppTemplateUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$GlobalWhatsAppTemplatePayload>
+            args: Prisma.CommunicationTemplateUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CommunicationTemplatePayload>
           }
           aggregate: {
-            args: Prisma.GlobalWhatsAppTemplateAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateGlobalWhatsAppTemplate>
+            args: Prisma.CommunicationTemplateAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCommunicationTemplate>
           }
           groupBy: {
-            args: Prisma.GlobalWhatsAppTemplateGroupByArgs<ExtArgs>
-            result: $Utils.Optional<GlobalWhatsAppTemplateGroupByOutputType>[]
+            args: Prisma.CommunicationTemplateGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CommunicationTemplateGroupByOutputType>[]
           }
           count: {
-            args: Prisma.GlobalWhatsAppTemplateCountArgs<ExtArgs>
-            result: $Utils.Optional<GlobalWhatsAppTemplateCountAggregateOutputType> | number
+            args: Prisma.CommunicationTemplateCountArgs<ExtArgs>
+            result: $Utils.Optional<CommunicationTemplateCountAggregateOutputType> | number
           }
         }
       }
@@ -4864,7 +4864,7 @@ export namespace Prisma {
     auditLogs: number
     apiKeys: number
     databaseConfigChanges: number
-    temporaryPasswords: number
+    createdVerificationTokens: number
     platformIntegrations: number
     createdAdmins: number
     sessions: number
@@ -4874,7 +4874,7 @@ export namespace Prisma {
     auditLogs?: boolean | SuperAdminCountOutputTypeCountAuditLogsArgs
     apiKeys?: boolean | SuperAdminCountOutputTypeCountApiKeysArgs
     databaseConfigChanges?: boolean | SuperAdminCountOutputTypeCountDatabaseConfigChangesArgs
-    temporaryPasswords?: boolean | SuperAdminCountOutputTypeCountTemporaryPasswordsArgs
+    createdVerificationTokens?: boolean | SuperAdminCountOutputTypeCountCreatedVerificationTokensArgs
     platformIntegrations?: boolean | SuperAdminCountOutputTypeCountPlatformIntegrationsArgs
     createdAdmins?: boolean | SuperAdminCountOutputTypeCountCreatedAdminsArgs
     sessions?: boolean | SuperAdminCountOutputTypeCountSessionsArgs
@@ -4915,8 +4915,8 @@ export namespace Prisma {
   /**
    * SuperAdminCountOutputType without action
    */
-  export type SuperAdminCountOutputTypeCountTemporaryPasswordsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: TenantAdminTemporaryPasswordWhereInput
+  export type SuperAdminCountOutputTypeCountCreatedVerificationTokensArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: VerificationTokenWhereInput
   }
 
   /**
@@ -4982,7 +4982,7 @@ export namespace Prisma {
     activityLogs: number
     specialties: number
     databaseConfigHistory: number
-    temporaryPasswords: number
+    verificationTokens: number
     invoices: number
     childTenants: number
   }
@@ -4993,7 +4993,7 @@ export namespace Prisma {
     activityLogs?: boolean | TenantCountOutputTypeCountActivityLogsArgs
     specialties?: boolean | TenantCountOutputTypeCountSpecialtiesArgs
     databaseConfigHistory?: boolean | TenantCountOutputTypeCountDatabaseConfigHistoryArgs
-    temporaryPasswords?: boolean | TenantCountOutputTypeCountTemporaryPasswordsArgs
+    verificationTokens?: boolean | TenantCountOutputTypeCountVerificationTokensArgs
     invoices?: boolean | TenantCountOutputTypeCountInvoicesArgs
     childTenants?: boolean | TenantCountOutputTypeCountChildTenantsArgs
   }
@@ -5047,8 +5047,8 @@ export namespace Prisma {
   /**
    * TenantCountOutputType without action
    */
-  export type TenantCountOutputTypeCountTemporaryPasswordsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: TenantAdminTemporaryPasswordWhereInput
+  export type TenantCountOutputTypeCountVerificationTokensArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: VerificationTokenWhereInput
   }
 
   /**
@@ -5427,6 +5427,37 @@ export namespace Prisma {
    */
   export type PlatformLeadCountOutputTypeCountActivitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PlatformLeadActivityWhereInput
+  }
+
+
+  /**
+   * Count Type CommunicationTemplateCountOutputType
+   */
+
+  export type CommunicationTemplateCountOutputType = {
+    campaignSteps: number
+  }
+
+  export type CommunicationTemplateCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    campaignSteps?: boolean | CommunicationTemplateCountOutputTypeCountCampaignStepsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * CommunicationTemplateCountOutputType without action
+   */
+  export type CommunicationTemplateCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunicationTemplateCountOutputType
+     */
+    select?: CommunicationTemplateCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * CommunicationTemplateCountOutputType without action
+   */
+  export type CommunicationTemplateCountOutputTypeCountCampaignStepsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PlatformCampaignStepWhereInput
   }
 
 
@@ -10548,7 +10579,7 @@ export namespace Prisma {
     auditLogs?: boolean | SuperAdmin$auditLogsArgs<ExtArgs>
     apiKeys?: boolean | SuperAdmin$apiKeysArgs<ExtArgs>
     databaseConfigChanges?: boolean | SuperAdmin$databaseConfigChangesArgs<ExtArgs>
-    temporaryPasswords?: boolean | SuperAdmin$temporaryPasswordsArgs<ExtArgs>
+    createdVerificationTokens?: boolean | SuperAdmin$createdVerificationTokensArgs<ExtArgs>
     platformIntegrations?: boolean | SuperAdmin$platformIntegrationsArgs<ExtArgs>
     createdByAdmin?: boolean | SuperAdmin$createdByAdminArgs<ExtArgs>
     createdAdmins?: boolean | SuperAdmin$createdAdminsArgs<ExtArgs>
@@ -10595,7 +10626,7 @@ export namespace Prisma {
     auditLogs?: boolean | SuperAdmin$auditLogsArgs<ExtArgs>
     apiKeys?: boolean | SuperAdmin$apiKeysArgs<ExtArgs>
     databaseConfigChanges?: boolean | SuperAdmin$databaseConfigChangesArgs<ExtArgs>
-    temporaryPasswords?: boolean | SuperAdmin$temporaryPasswordsArgs<ExtArgs>
+    createdVerificationTokens?: boolean | SuperAdmin$createdVerificationTokensArgs<ExtArgs>
     platformIntegrations?: boolean | SuperAdmin$platformIntegrationsArgs<ExtArgs>
     createdByAdmin?: boolean | SuperAdmin$createdByAdminArgs<ExtArgs>
     createdAdmins?: boolean | SuperAdmin$createdAdminsArgs<ExtArgs>
@@ -10612,7 +10643,7 @@ export namespace Prisma {
       auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
       apiKeys: Prisma.$SuperAdminAPIKeyPayload<ExtArgs>[]
       databaseConfigChanges: Prisma.$DatabaseConfigHistoryPayload<ExtArgs>[]
-      temporaryPasswords: Prisma.$TenantAdminTemporaryPasswordPayload<ExtArgs>[]
+      createdVerificationTokens: Prisma.$VerificationTokenPayload<ExtArgs>[]
       platformIntegrations: Prisma.$PlatformIntegrationPayload<ExtArgs>[]
       createdByAdmin: Prisma.$SuperAdminPayload<ExtArgs> | null
       createdAdmins: Prisma.$SuperAdminPayload<ExtArgs>[]
@@ -11000,7 +11031,7 @@ export namespace Prisma {
     auditLogs<T extends SuperAdmin$auditLogsArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdmin$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany"> | Null>
     apiKeys<T extends SuperAdmin$apiKeysArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdmin$apiKeysArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SuperAdminAPIKeyPayload<ExtArgs>, T, "findMany"> | Null>
     databaseConfigChanges<T extends SuperAdmin$databaseConfigChangesArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdmin$databaseConfigChangesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DatabaseConfigHistoryPayload<ExtArgs>, T, "findMany"> | Null>
-    temporaryPasswords<T extends SuperAdmin$temporaryPasswordsArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdmin$temporaryPasswordsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantAdminTemporaryPasswordPayload<ExtArgs>, T, "findMany"> | Null>
+    createdVerificationTokens<T extends SuperAdmin$createdVerificationTokensArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdmin$createdVerificationTokensArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "findMany"> | Null>
     platformIntegrations<T extends SuperAdmin$platformIntegrationsArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdmin$platformIntegrationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlatformIntegrationPayload<ExtArgs>, T, "findMany"> | Null>
     createdByAdmin<T extends SuperAdmin$createdByAdminArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdmin$createdByAdminArgs<ExtArgs>>): Prisma__SuperAdminClient<$Result.GetResult<Prisma.$SuperAdminPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     createdAdmins<T extends SuperAdmin$createdAdminsArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdmin$createdAdminsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SuperAdminPayload<ExtArgs>, T, "findMany"> | Null>
@@ -11426,23 +11457,23 @@ export namespace Prisma {
   }
 
   /**
-   * SuperAdmin.temporaryPasswords
+   * SuperAdmin.createdVerificationTokens
    */
-  export type SuperAdmin$temporaryPasswordsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type SuperAdmin$createdVerificationTokensArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TenantAdminTemporaryPassword
+     * Select specific fields to fetch from the VerificationToken
      */
-    select?: TenantAdminTemporaryPasswordSelect<ExtArgs> | null
+    select?: VerificationTokenSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: TenantAdminTemporaryPasswordInclude<ExtArgs> | null
-    where?: TenantAdminTemporaryPasswordWhereInput
-    orderBy?: TenantAdminTemporaryPasswordOrderByWithRelationInput | TenantAdminTemporaryPasswordOrderByWithRelationInput[]
-    cursor?: TenantAdminTemporaryPasswordWhereUniqueInput
+    include?: VerificationTokenInclude<ExtArgs> | null
+    where?: VerificationTokenWhereInput
+    orderBy?: VerificationTokenOrderByWithRelationInput | VerificationTokenOrderByWithRelationInput[]
+    cursor?: VerificationTokenWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: TenantAdminTemporaryPasswordScalarFieldEnum | TenantAdminTemporaryPasswordScalarFieldEnum[]
+    distinct?: VerificationTokenScalarFieldEnum | VerificationTokenScalarFieldEnum[]
   }
 
   /**
@@ -17347,7 +17378,7 @@ export namespace Prisma {
     metrics?: boolean | Tenant$metricsArgs<ExtArgs>
     specialties?: boolean | Tenant$specialtiesArgs<ExtArgs>
     databaseConfigHistory?: boolean | Tenant$databaseConfigHistoryArgs<ExtArgs>
-    temporaryPasswords?: boolean | Tenant$temporaryPasswordsArgs<ExtArgs>
+    verificationTokens?: boolean | Tenant$verificationTokensArgs<ExtArgs>
     messagingConfig?: boolean | Tenant$messagingConfigArgs<ExtArgs>
     billingProfile?: boolean | Tenant$billingProfileArgs<ExtArgs>
     invoices?: boolean | Tenant$invoicesArgs<ExtArgs>
@@ -17482,7 +17513,7 @@ export namespace Prisma {
     metrics?: boolean | Tenant$metricsArgs<ExtArgs>
     specialties?: boolean | Tenant$specialtiesArgs<ExtArgs>
     databaseConfigHistory?: boolean | Tenant$databaseConfigHistoryArgs<ExtArgs>
-    temporaryPasswords?: boolean | Tenant$temporaryPasswordsArgs<ExtArgs>
+    verificationTokens?: boolean | Tenant$verificationTokensArgs<ExtArgs>
     messagingConfig?: boolean | Tenant$messagingConfigArgs<ExtArgs>
     billingProfile?: boolean | Tenant$billingProfileArgs<ExtArgs>
     invoices?: boolean | Tenant$invoicesArgs<ExtArgs>
@@ -17505,7 +17536,7 @@ export namespace Prisma {
       metrics: Prisma.$TenantMetricsPayload<ExtArgs> | null
       specialties: Prisma.$TenantSpecialtyPayload<ExtArgs>[]
       databaseConfigHistory: Prisma.$DatabaseConfigHistoryPayload<ExtArgs>[]
-      temporaryPasswords: Prisma.$TenantAdminTemporaryPasswordPayload<ExtArgs>[]
+      verificationTokens: Prisma.$VerificationTokenPayload<ExtArgs>[]
       messagingConfig: Prisma.$MessagingProviderConfigPayload<ExtArgs> | null
       billingProfile: Prisma.$BillingProfilePayload<ExtArgs> | null
       invoices: Prisma.$PlatformInvoicePayload<ExtArgs>[]
@@ -17940,7 +17971,7 @@ export namespace Prisma {
     metrics<T extends Tenant$metricsArgs<ExtArgs> = {}>(args?: Subset<T, Tenant$metricsArgs<ExtArgs>>): Prisma__TenantMetricsClient<$Result.GetResult<Prisma.$TenantMetricsPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     specialties<T extends Tenant$specialtiesArgs<ExtArgs> = {}>(args?: Subset<T, Tenant$specialtiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantSpecialtyPayload<ExtArgs>, T, "findMany"> | Null>
     databaseConfigHistory<T extends Tenant$databaseConfigHistoryArgs<ExtArgs> = {}>(args?: Subset<T, Tenant$databaseConfigHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DatabaseConfigHistoryPayload<ExtArgs>, T, "findMany"> | Null>
-    temporaryPasswords<T extends Tenant$temporaryPasswordsArgs<ExtArgs> = {}>(args?: Subset<T, Tenant$temporaryPasswordsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantAdminTemporaryPasswordPayload<ExtArgs>, T, "findMany"> | Null>
+    verificationTokens<T extends Tenant$verificationTokensArgs<ExtArgs> = {}>(args?: Subset<T, Tenant$verificationTokensArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "findMany"> | Null>
     messagingConfig<T extends Tenant$messagingConfigArgs<ExtArgs> = {}>(args?: Subset<T, Tenant$messagingConfigArgs<ExtArgs>>): Prisma__MessagingProviderConfigClient<$Result.GetResult<Prisma.$MessagingProviderConfigPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     billingProfile<T extends Tenant$billingProfileArgs<ExtArgs> = {}>(args?: Subset<T, Tenant$billingProfileArgs<ExtArgs>>): Prisma__BillingProfileClient<$Result.GetResult<Prisma.$BillingProfilePayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     invoices<T extends Tenant$invoicesArgs<ExtArgs> = {}>(args?: Subset<T, Tenant$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlatformInvoicePayload<ExtArgs>, T, "findMany"> | Null>
@@ -18493,23 +18524,23 @@ export namespace Prisma {
   }
 
   /**
-   * Tenant.temporaryPasswords
+   * Tenant.verificationTokens
    */
-  export type Tenant$temporaryPasswordsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Tenant$verificationTokensArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TenantAdminTemporaryPassword
+     * Select specific fields to fetch from the VerificationToken
      */
-    select?: TenantAdminTemporaryPasswordSelect<ExtArgs> | null
+    select?: VerificationTokenSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: TenantAdminTemporaryPasswordInclude<ExtArgs> | null
-    where?: TenantAdminTemporaryPasswordWhereInput
-    orderBy?: TenantAdminTemporaryPasswordOrderByWithRelationInput | TenantAdminTemporaryPasswordOrderByWithRelationInput[]
-    cursor?: TenantAdminTemporaryPasswordWhereUniqueInput
+    include?: VerificationTokenInclude<ExtArgs> | null
+    where?: VerificationTokenWhereInput
+    orderBy?: VerificationTokenOrderByWithRelationInput | VerificationTokenOrderByWithRelationInput[]
+    cursor?: VerificationTokenWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: TenantAdminTemporaryPasswordScalarFieldEnum | TenantAdminTemporaryPasswordScalarFieldEnum[]
+    distinct?: VerificationTokenScalarFieldEnum | VerificationTokenScalarFieldEnum[]
   }
 
   /**
@@ -38165,48 +38196,51 @@ export namespace Prisma {
 
 
   /**
-   * Model TenantAdminTemporaryPassword
+   * Model VerificationToken
    */
 
-  export type AggregateTenantAdminTemporaryPassword = {
-    _count: TenantAdminTemporaryPasswordCountAggregateOutputType | null
-    _min: TenantAdminTemporaryPasswordMinAggregateOutputType | null
-    _max: TenantAdminTemporaryPasswordMaxAggregateOutputType | null
+  export type AggregateVerificationToken = {
+    _count: VerificationTokenCountAggregateOutputType | null
+    _min: VerificationTokenMinAggregateOutputType | null
+    _max: VerificationTokenMaxAggregateOutputType | null
   }
 
-  export type TenantAdminTemporaryPasswordMinAggregateOutputType = {
+  export type VerificationTokenMinAggregateOutputType = {
     id: string | null
+    identifier: string | null
+    token: string | null
+    expires: Date | null
+    type: string | null
     tenantId: string | null
     userId: string | null
-    userEmail: string | null
-    encryptedPassword: string | null
-    expiresAt: Date | null
     isUsed: boolean | null
     usedAt: Date | null
     createdAt: Date | null
     createdBy: string | null
   }
 
-  export type TenantAdminTemporaryPasswordMaxAggregateOutputType = {
+  export type VerificationTokenMaxAggregateOutputType = {
     id: string | null
+    identifier: string | null
+    token: string | null
+    expires: Date | null
+    type: string | null
     tenantId: string | null
     userId: string | null
-    userEmail: string | null
-    encryptedPassword: string | null
-    expiresAt: Date | null
     isUsed: boolean | null
     usedAt: Date | null
     createdAt: Date | null
     createdBy: string | null
   }
 
-  export type TenantAdminTemporaryPasswordCountAggregateOutputType = {
+  export type VerificationTokenCountAggregateOutputType = {
     id: number
+    identifier: number
+    token: number
+    expires: number
+    type: number
     tenantId: number
     userId: number
-    userEmail: number
-    encryptedPassword: number
-    expiresAt: number
     isUsed: number
     usedAt: number
     createdAt: number
@@ -38215,39 +38249,42 @@ export namespace Prisma {
   }
 
 
-  export type TenantAdminTemporaryPasswordMinAggregateInputType = {
+  export type VerificationTokenMinAggregateInputType = {
     id?: true
+    identifier?: true
+    token?: true
+    expires?: true
+    type?: true
     tenantId?: true
     userId?: true
-    userEmail?: true
-    encryptedPassword?: true
-    expiresAt?: true
     isUsed?: true
     usedAt?: true
     createdAt?: true
     createdBy?: true
   }
 
-  export type TenantAdminTemporaryPasswordMaxAggregateInputType = {
+  export type VerificationTokenMaxAggregateInputType = {
     id?: true
+    identifier?: true
+    token?: true
+    expires?: true
+    type?: true
     tenantId?: true
     userId?: true
-    userEmail?: true
-    encryptedPassword?: true
-    expiresAt?: true
     isUsed?: true
     usedAt?: true
     createdAt?: true
     createdBy?: true
   }
 
-  export type TenantAdminTemporaryPasswordCountAggregateInputType = {
+  export type VerificationTokenCountAggregateInputType = {
     id?: true
+    identifier?: true
+    token?: true
+    expires?: true
+    type?: true
     tenantId?: true
     userId?: true
-    userEmail?: true
-    encryptedPassword?: true
-    expiresAt?: true
     isUsed?: true
     usedAt?: true
     createdAt?: true
@@ -38255,307 +38292,312 @@ export namespace Prisma {
     _all?: true
   }
 
-  export type TenantAdminTemporaryPasswordAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type VerificationTokenAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which TenantAdminTemporaryPassword to aggregate.
+     * Filter which VerificationToken to aggregate.
      */
-    where?: TenantAdminTemporaryPasswordWhereInput
+    where?: VerificationTokenWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of TenantAdminTemporaryPasswords to fetch.
+     * Determine the order of VerificationTokens to fetch.
      */
-    orderBy?: TenantAdminTemporaryPasswordOrderByWithRelationInput | TenantAdminTemporaryPasswordOrderByWithRelationInput[]
+    orderBy?: VerificationTokenOrderByWithRelationInput | VerificationTokenOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
      * Sets the start position
      */
-    cursor?: TenantAdminTemporaryPasswordWhereUniqueInput
+    cursor?: VerificationTokenWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` TenantAdminTemporaryPasswords from the position of the cursor.
+     * Take `±n` VerificationTokens from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` TenantAdminTemporaryPasswords.
+     * Skip the first `n` VerificationTokens.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
-     * Count returned TenantAdminTemporaryPasswords
+     * Count returned VerificationTokens
     **/
-    _count?: true | TenantAdminTemporaryPasswordCountAggregateInputType
+    _count?: true | VerificationTokenCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the minimum value
     **/
-    _min?: TenantAdminTemporaryPasswordMinAggregateInputType
+    _min?: VerificationTokenMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the maximum value
     **/
-    _max?: TenantAdminTemporaryPasswordMaxAggregateInputType
+    _max?: VerificationTokenMaxAggregateInputType
   }
 
-  export type GetTenantAdminTemporaryPasswordAggregateType<T extends TenantAdminTemporaryPasswordAggregateArgs> = {
-        [P in keyof T & keyof AggregateTenantAdminTemporaryPassword]: P extends '_count' | 'count'
+  export type GetVerificationTokenAggregateType<T extends VerificationTokenAggregateArgs> = {
+        [P in keyof T & keyof AggregateVerificationToken]: P extends '_count' | 'count'
       ? T[P] extends true
         ? number
-        : GetScalarType<T[P], AggregateTenantAdminTemporaryPassword[P]>
-      : GetScalarType<T[P], AggregateTenantAdminTemporaryPassword[P]>
+        : GetScalarType<T[P], AggregateVerificationToken[P]>
+      : GetScalarType<T[P], AggregateVerificationToken[P]>
   }
 
 
 
 
-  export type TenantAdminTemporaryPasswordGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: TenantAdminTemporaryPasswordWhereInput
-    orderBy?: TenantAdminTemporaryPasswordOrderByWithAggregationInput | TenantAdminTemporaryPasswordOrderByWithAggregationInput[]
-    by: TenantAdminTemporaryPasswordScalarFieldEnum[] | TenantAdminTemporaryPasswordScalarFieldEnum
-    having?: TenantAdminTemporaryPasswordScalarWhereWithAggregatesInput
+  export type VerificationTokenGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: VerificationTokenWhereInput
+    orderBy?: VerificationTokenOrderByWithAggregationInput | VerificationTokenOrderByWithAggregationInput[]
+    by: VerificationTokenScalarFieldEnum[] | VerificationTokenScalarFieldEnum
+    having?: VerificationTokenScalarWhereWithAggregatesInput
     take?: number
     skip?: number
-    _count?: TenantAdminTemporaryPasswordCountAggregateInputType | true
-    _min?: TenantAdminTemporaryPasswordMinAggregateInputType
-    _max?: TenantAdminTemporaryPasswordMaxAggregateInputType
+    _count?: VerificationTokenCountAggregateInputType | true
+    _min?: VerificationTokenMinAggregateInputType
+    _max?: VerificationTokenMaxAggregateInputType
   }
 
-  export type TenantAdminTemporaryPasswordGroupByOutputType = {
+  export type VerificationTokenGroupByOutputType = {
     id: string
-    tenantId: string
-    userId: string
-    userEmail: string
-    encryptedPassword: string
-    expiresAt: Date
+    identifier: string
+    token: string
+    expires: Date
+    type: string
+    tenantId: string | null
+    userId: string | null
     isUsed: boolean
     usedAt: Date | null
     createdAt: Date
-    createdBy: string
-    _count: TenantAdminTemporaryPasswordCountAggregateOutputType | null
-    _min: TenantAdminTemporaryPasswordMinAggregateOutputType | null
-    _max: TenantAdminTemporaryPasswordMaxAggregateOutputType | null
+    createdBy: string | null
+    _count: VerificationTokenCountAggregateOutputType | null
+    _min: VerificationTokenMinAggregateOutputType | null
+    _max: VerificationTokenMaxAggregateOutputType | null
   }
 
-  type GetTenantAdminTemporaryPasswordGroupByPayload<T extends TenantAdminTemporaryPasswordGroupByArgs> = Prisma.PrismaPromise<
+  type GetVerificationTokenGroupByPayload<T extends VerificationTokenGroupByArgs> = Prisma.PrismaPromise<
     Array<
-      PickEnumerable<TenantAdminTemporaryPasswordGroupByOutputType, T['by']> &
+      PickEnumerable<VerificationTokenGroupByOutputType, T['by']> &
         {
-          [P in ((keyof T) & (keyof TenantAdminTemporaryPasswordGroupByOutputType))]: P extends '_count'
+          [P in ((keyof T) & (keyof VerificationTokenGroupByOutputType))]: P extends '_count'
             ? T[P] extends boolean
               ? number
-              : GetScalarType<T[P], TenantAdminTemporaryPasswordGroupByOutputType[P]>
-            : GetScalarType<T[P], TenantAdminTemporaryPasswordGroupByOutputType[P]>
+              : GetScalarType<T[P], VerificationTokenGroupByOutputType[P]>
+            : GetScalarType<T[P], VerificationTokenGroupByOutputType[P]>
         }
       >
     >
 
 
-  export type TenantAdminTemporaryPasswordSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type VerificationTokenSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    identifier?: boolean
+    token?: boolean
+    expires?: boolean
+    type?: boolean
     tenantId?: boolean
     userId?: boolean
-    userEmail?: boolean
-    encryptedPassword?: boolean
-    expiresAt?: boolean
     isUsed?: boolean
     usedAt?: boolean
     createdAt?: boolean
     createdBy?: boolean
-    tenant?: boolean | TenantDefaultArgs<ExtArgs>
-    creator?: boolean | SuperAdminDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["tenantAdminTemporaryPassword"]>
+    tenant?: boolean | VerificationToken$tenantArgs<ExtArgs>
+    creator?: boolean | VerificationToken$creatorArgs<ExtArgs>
+  }, ExtArgs["result"]["verificationToken"]>
 
-  export type TenantAdminTemporaryPasswordSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type VerificationTokenSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    identifier?: boolean
+    token?: boolean
+    expires?: boolean
+    type?: boolean
     tenantId?: boolean
     userId?: boolean
-    userEmail?: boolean
-    encryptedPassword?: boolean
-    expiresAt?: boolean
     isUsed?: boolean
     usedAt?: boolean
     createdAt?: boolean
     createdBy?: boolean
-    tenant?: boolean | TenantDefaultArgs<ExtArgs>
-    creator?: boolean | SuperAdminDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["tenantAdminTemporaryPassword"]>
+    tenant?: boolean | VerificationToken$tenantArgs<ExtArgs>
+    creator?: boolean | VerificationToken$creatorArgs<ExtArgs>
+  }, ExtArgs["result"]["verificationToken"]>
 
-  export type TenantAdminTemporaryPasswordSelectScalar = {
+  export type VerificationTokenSelectScalar = {
     id?: boolean
+    identifier?: boolean
+    token?: boolean
+    expires?: boolean
+    type?: boolean
     tenantId?: boolean
     userId?: boolean
-    userEmail?: boolean
-    encryptedPassword?: boolean
-    expiresAt?: boolean
     isUsed?: boolean
     usedAt?: boolean
     createdAt?: boolean
     createdBy?: boolean
   }
 
-  export type TenantAdminTemporaryPasswordInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    tenant?: boolean | TenantDefaultArgs<ExtArgs>
-    creator?: boolean | SuperAdminDefaultArgs<ExtArgs>
+  export type VerificationTokenInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | VerificationToken$tenantArgs<ExtArgs>
+    creator?: boolean | VerificationToken$creatorArgs<ExtArgs>
   }
-  export type TenantAdminTemporaryPasswordIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    tenant?: boolean | TenantDefaultArgs<ExtArgs>
-    creator?: boolean | SuperAdminDefaultArgs<ExtArgs>
+  export type VerificationTokenIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tenant?: boolean | VerificationToken$tenantArgs<ExtArgs>
+    creator?: boolean | VerificationToken$creatorArgs<ExtArgs>
   }
 
-  export type $TenantAdminTemporaryPasswordPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "TenantAdminTemporaryPassword"
+  export type $VerificationTokenPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "VerificationToken"
     objects: {
-      tenant: Prisma.$TenantPayload<ExtArgs>
-      creator: Prisma.$SuperAdminPayload<ExtArgs>
+      tenant: Prisma.$TenantPayload<ExtArgs> | null
+      creator: Prisma.$SuperAdminPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      tenantId: string
-      userId: string
-      userEmail: string
-      encryptedPassword: string
-      expiresAt: Date
+      identifier: string
+      token: string
+      expires: Date
+      type: string
+      tenantId: string | null
+      userId: string | null
       isUsed: boolean
       usedAt: Date | null
       createdAt: Date
-      createdBy: string
-    }, ExtArgs["result"]["tenantAdminTemporaryPassword"]>
+      createdBy: string | null
+    }, ExtArgs["result"]["verificationToken"]>
     composites: {}
   }
 
-  type TenantAdminTemporaryPasswordGetPayload<S extends boolean | null | undefined | TenantAdminTemporaryPasswordDefaultArgs> = $Result.GetResult<Prisma.$TenantAdminTemporaryPasswordPayload, S>
+  type VerificationTokenGetPayload<S extends boolean | null | undefined | VerificationTokenDefaultArgs> = $Result.GetResult<Prisma.$VerificationTokenPayload, S>
 
-  type TenantAdminTemporaryPasswordCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<TenantAdminTemporaryPasswordFindManyArgs, 'select' | 'include' | 'distinct'> & {
-      select?: TenantAdminTemporaryPasswordCountAggregateInputType | true
+  type VerificationTokenCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<VerificationTokenFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: VerificationTokenCountAggregateInputType | true
     }
 
-  export interface TenantAdminTemporaryPasswordDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TenantAdminTemporaryPassword'], meta: { name: 'TenantAdminTemporaryPassword' } }
+  export interface VerificationTokenDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['VerificationToken'], meta: { name: 'VerificationToken' } }
     /**
-     * Find zero or one TenantAdminTemporaryPassword that matches the filter.
-     * @param {TenantAdminTemporaryPasswordFindUniqueArgs} args - Arguments to find a TenantAdminTemporaryPassword
+     * Find zero or one VerificationToken that matches the filter.
+     * @param {VerificationTokenFindUniqueArgs} args - Arguments to find a VerificationToken
      * @example
-     * // Get one TenantAdminTemporaryPassword
-     * const tenantAdminTemporaryPassword = await prisma.tenantAdminTemporaryPassword.findUnique({
+     * // Get one VerificationToken
+     * const verificationToken = await prisma.verificationToken.findUnique({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUnique<T extends TenantAdminTemporaryPasswordFindUniqueArgs>(args: SelectSubset<T, TenantAdminTemporaryPasswordFindUniqueArgs<ExtArgs>>): Prisma__TenantAdminTemporaryPasswordClient<$Result.GetResult<Prisma.$TenantAdminTemporaryPasswordPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends VerificationTokenFindUniqueArgs>(args: SelectSubset<T, VerificationTokenFindUniqueArgs<ExtArgs>>): Prisma__VerificationTokenClient<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
 
     /**
-     * Find one TenantAdminTemporaryPassword that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one VerificationToken that matches the filter or throw an error with `error.code='P2025'` 
      * if no matches were found.
-     * @param {TenantAdminTemporaryPasswordFindUniqueOrThrowArgs} args - Arguments to find a TenantAdminTemporaryPassword
+     * @param {VerificationTokenFindUniqueOrThrowArgs} args - Arguments to find a VerificationToken
      * @example
-     * // Get one TenantAdminTemporaryPassword
-     * const tenantAdminTemporaryPassword = await prisma.tenantAdminTemporaryPassword.findUniqueOrThrow({
+     * // Get one VerificationToken
+     * const verificationToken = await prisma.verificationToken.findUniqueOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUniqueOrThrow<T extends TenantAdminTemporaryPasswordFindUniqueOrThrowArgs>(args: SelectSubset<T, TenantAdminTemporaryPasswordFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TenantAdminTemporaryPasswordClient<$Result.GetResult<Prisma.$TenantAdminTemporaryPasswordPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends VerificationTokenFindUniqueOrThrowArgs>(args: SelectSubset<T, VerificationTokenFindUniqueOrThrowArgs<ExtArgs>>): Prisma__VerificationTokenClient<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
 
     /**
-     * Find the first TenantAdminTemporaryPassword that matches the filter.
+     * Find the first VerificationToken that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {TenantAdminTemporaryPasswordFindFirstArgs} args - Arguments to find a TenantAdminTemporaryPassword
+     * @param {VerificationTokenFindFirstArgs} args - Arguments to find a VerificationToken
      * @example
-     * // Get one TenantAdminTemporaryPassword
-     * const tenantAdminTemporaryPassword = await prisma.tenantAdminTemporaryPassword.findFirst({
+     * // Get one VerificationToken
+     * const verificationToken = await prisma.verificationToken.findFirst({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirst<T extends TenantAdminTemporaryPasswordFindFirstArgs>(args?: SelectSubset<T, TenantAdminTemporaryPasswordFindFirstArgs<ExtArgs>>): Prisma__TenantAdminTemporaryPasswordClient<$Result.GetResult<Prisma.$TenantAdminTemporaryPasswordPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends VerificationTokenFindFirstArgs>(args?: SelectSubset<T, VerificationTokenFindFirstArgs<ExtArgs>>): Prisma__VerificationTokenClient<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
 
     /**
-     * Find the first TenantAdminTemporaryPassword that matches the filter or
+     * Find the first VerificationToken that matches the filter or
      * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {TenantAdminTemporaryPasswordFindFirstOrThrowArgs} args - Arguments to find a TenantAdminTemporaryPassword
+     * @param {VerificationTokenFindFirstOrThrowArgs} args - Arguments to find a VerificationToken
      * @example
-     * // Get one TenantAdminTemporaryPassword
-     * const tenantAdminTemporaryPassword = await prisma.tenantAdminTemporaryPassword.findFirstOrThrow({
+     * // Get one VerificationToken
+     * const verificationToken = await prisma.verificationToken.findFirstOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirstOrThrow<T extends TenantAdminTemporaryPasswordFindFirstOrThrowArgs>(args?: SelectSubset<T, TenantAdminTemporaryPasswordFindFirstOrThrowArgs<ExtArgs>>): Prisma__TenantAdminTemporaryPasswordClient<$Result.GetResult<Prisma.$TenantAdminTemporaryPasswordPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends VerificationTokenFindFirstOrThrowArgs>(args?: SelectSubset<T, VerificationTokenFindFirstOrThrowArgs<ExtArgs>>): Prisma__VerificationTokenClient<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
 
     /**
-     * Find zero or more TenantAdminTemporaryPasswords that matches the filter.
+     * Find zero or more VerificationTokens that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {TenantAdminTemporaryPasswordFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @param {VerificationTokenFindManyArgs} args - Arguments to filter and select certain fields only.
      * @example
-     * // Get all TenantAdminTemporaryPasswords
-     * const tenantAdminTemporaryPasswords = await prisma.tenantAdminTemporaryPassword.findMany()
+     * // Get all VerificationTokens
+     * const verificationTokens = await prisma.verificationToken.findMany()
      * 
-     * // Get first 10 TenantAdminTemporaryPasswords
-     * const tenantAdminTemporaryPasswords = await prisma.tenantAdminTemporaryPassword.findMany({ take: 10 })
+     * // Get first 10 VerificationTokens
+     * const verificationTokens = await prisma.verificationToken.findMany({ take: 10 })
      * 
      * // Only select the `id`
-     * const tenantAdminTemporaryPasswordWithIdOnly = await prisma.tenantAdminTemporaryPassword.findMany({ select: { id: true } })
+     * const verificationTokenWithIdOnly = await prisma.verificationToken.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends TenantAdminTemporaryPasswordFindManyArgs>(args?: SelectSubset<T, TenantAdminTemporaryPasswordFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantAdminTemporaryPasswordPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends VerificationTokenFindManyArgs>(args?: SelectSubset<T, VerificationTokenFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "findMany">>
 
     /**
-     * Create a TenantAdminTemporaryPassword.
-     * @param {TenantAdminTemporaryPasswordCreateArgs} args - Arguments to create a TenantAdminTemporaryPassword.
+     * Create a VerificationToken.
+     * @param {VerificationTokenCreateArgs} args - Arguments to create a VerificationToken.
      * @example
-     * // Create one TenantAdminTemporaryPassword
-     * const TenantAdminTemporaryPassword = await prisma.tenantAdminTemporaryPassword.create({
+     * // Create one VerificationToken
+     * const VerificationToken = await prisma.verificationToken.create({
      *   data: {
-     *     // ... data to create a TenantAdminTemporaryPassword
+     *     // ... data to create a VerificationToken
      *   }
      * })
      * 
      */
-    create<T extends TenantAdminTemporaryPasswordCreateArgs>(args: SelectSubset<T, TenantAdminTemporaryPasswordCreateArgs<ExtArgs>>): Prisma__TenantAdminTemporaryPasswordClient<$Result.GetResult<Prisma.$TenantAdminTemporaryPasswordPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends VerificationTokenCreateArgs>(args: SelectSubset<T, VerificationTokenCreateArgs<ExtArgs>>): Prisma__VerificationTokenClient<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "create">, never, ExtArgs>
 
     /**
-     * Create many TenantAdminTemporaryPasswords.
-     * @param {TenantAdminTemporaryPasswordCreateManyArgs} args - Arguments to create many TenantAdminTemporaryPasswords.
+     * Create many VerificationTokens.
+     * @param {VerificationTokenCreateManyArgs} args - Arguments to create many VerificationTokens.
      * @example
-     * // Create many TenantAdminTemporaryPasswords
-     * const tenantAdminTemporaryPassword = await prisma.tenantAdminTemporaryPassword.createMany({
+     * // Create many VerificationTokens
+     * const verificationToken = await prisma.verificationToken.createMany({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      *     
      */
-    createMany<T extends TenantAdminTemporaryPasswordCreateManyArgs>(args?: SelectSubset<T, TenantAdminTemporaryPasswordCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    createMany<T extends VerificationTokenCreateManyArgs>(args?: SelectSubset<T, VerificationTokenCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many TenantAdminTemporaryPasswords and returns the data saved in the database.
-     * @param {TenantAdminTemporaryPasswordCreateManyAndReturnArgs} args - Arguments to create many TenantAdminTemporaryPasswords.
+     * Create many VerificationTokens and returns the data saved in the database.
+     * @param {VerificationTokenCreateManyAndReturnArgs} args - Arguments to create many VerificationTokens.
      * @example
-     * // Create many TenantAdminTemporaryPasswords
-     * const tenantAdminTemporaryPassword = await prisma.tenantAdminTemporaryPassword.createManyAndReturn({
+     * // Create many VerificationTokens
+     * const verificationToken = await prisma.verificationToken.createManyAndReturn({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      * 
-     * // Create many TenantAdminTemporaryPasswords and only return the `id`
-     * const tenantAdminTemporaryPasswordWithIdOnly = await prisma.tenantAdminTemporaryPassword.createManyAndReturn({ 
+     * // Create many VerificationTokens and only return the `id`
+     * const verificationTokenWithIdOnly = await prisma.verificationToken.createManyAndReturn({ 
      *   select: { id: true },
      *   data: [
      *     // ... provide data here
@@ -38565,28 +38607,28 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    createManyAndReturn<T extends TenantAdminTemporaryPasswordCreateManyAndReturnArgs>(args?: SelectSubset<T, TenantAdminTemporaryPasswordCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantAdminTemporaryPasswordPayload<ExtArgs>, T, "createManyAndReturn">>
+    createManyAndReturn<T extends VerificationTokenCreateManyAndReturnArgs>(args?: SelectSubset<T, VerificationTokenCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "createManyAndReturn">>
 
     /**
-     * Delete a TenantAdminTemporaryPassword.
-     * @param {TenantAdminTemporaryPasswordDeleteArgs} args - Arguments to delete one TenantAdminTemporaryPassword.
+     * Delete a VerificationToken.
+     * @param {VerificationTokenDeleteArgs} args - Arguments to delete one VerificationToken.
      * @example
-     * // Delete one TenantAdminTemporaryPassword
-     * const TenantAdminTemporaryPassword = await prisma.tenantAdminTemporaryPassword.delete({
+     * // Delete one VerificationToken
+     * const VerificationToken = await prisma.verificationToken.delete({
      *   where: {
-     *     // ... filter to delete one TenantAdminTemporaryPassword
+     *     // ... filter to delete one VerificationToken
      *   }
      * })
      * 
      */
-    delete<T extends TenantAdminTemporaryPasswordDeleteArgs>(args: SelectSubset<T, TenantAdminTemporaryPasswordDeleteArgs<ExtArgs>>): Prisma__TenantAdminTemporaryPasswordClient<$Result.GetResult<Prisma.$TenantAdminTemporaryPasswordPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends VerificationTokenDeleteArgs>(args: SelectSubset<T, VerificationTokenDeleteArgs<ExtArgs>>): Prisma__VerificationTokenClient<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "delete">, never, ExtArgs>
 
     /**
-     * Update one TenantAdminTemporaryPassword.
-     * @param {TenantAdminTemporaryPasswordUpdateArgs} args - Arguments to update one TenantAdminTemporaryPassword.
+     * Update one VerificationToken.
+     * @param {VerificationTokenUpdateArgs} args - Arguments to update one VerificationToken.
      * @example
-     * // Update one TenantAdminTemporaryPassword
-     * const tenantAdminTemporaryPassword = await prisma.tenantAdminTemporaryPassword.update({
+     * // Update one VerificationToken
+     * const verificationToken = await prisma.verificationToken.update({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -38596,30 +38638,30 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends TenantAdminTemporaryPasswordUpdateArgs>(args: SelectSubset<T, TenantAdminTemporaryPasswordUpdateArgs<ExtArgs>>): Prisma__TenantAdminTemporaryPasswordClient<$Result.GetResult<Prisma.$TenantAdminTemporaryPasswordPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends VerificationTokenUpdateArgs>(args: SelectSubset<T, VerificationTokenUpdateArgs<ExtArgs>>): Prisma__VerificationTokenClient<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "update">, never, ExtArgs>
 
     /**
-     * Delete zero or more TenantAdminTemporaryPasswords.
-     * @param {TenantAdminTemporaryPasswordDeleteManyArgs} args - Arguments to filter TenantAdminTemporaryPasswords to delete.
+     * Delete zero or more VerificationTokens.
+     * @param {VerificationTokenDeleteManyArgs} args - Arguments to filter VerificationTokens to delete.
      * @example
-     * // Delete a few TenantAdminTemporaryPasswords
-     * const { count } = await prisma.tenantAdminTemporaryPassword.deleteMany({
+     * // Delete a few VerificationTokens
+     * const { count } = await prisma.verificationToken.deleteMany({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      * 
      */
-    deleteMany<T extends TenantAdminTemporaryPasswordDeleteManyArgs>(args?: SelectSubset<T, TenantAdminTemporaryPasswordDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    deleteMany<T extends VerificationTokenDeleteManyArgs>(args?: SelectSubset<T, VerificationTokenDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more TenantAdminTemporaryPasswords.
+     * Update zero or more VerificationTokens.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {TenantAdminTemporaryPasswordUpdateManyArgs} args - Arguments to update one or more rows.
+     * @param {VerificationTokenUpdateManyArgs} args - Arguments to update one or more rows.
      * @example
-     * // Update many TenantAdminTemporaryPasswords
-     * const tenantAdminTemporaryPassword = await prisma.tenantAdminTemporaryPassword.updateMany({
+     * // Update many VerificationTokens
+     * const verificationToken = await prisma.verificationToken.updateMany({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -38629,56 +38671,56 @@ export namespace Prisma {
      * })
      * 
      */
-    updateMany<T extends TenantAdminTemporaryPasswordUpdateManyArgs>(args: SelectSubset<T, TenantAdminTemporaryPasswordUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    updateMany<T extends VerificationTokenUpdateManyArgs>(args: SelectSubset<T, VerificationTokenUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create or update one TenantAdminTemporaryPassword.
-     * @param {TenantAdminTemporaryPasswordUpsertArgs} args - Arguments to update or create a TenantAdminTemporaryPassword.
+     * Create or update one VerificationToken.
+     * @param {VerificationTokenUpsertArgs} args - Arguments to update or create a VerificationToken.
      * @example
-     * // Update or create a TenantAdminTemporaryPassword
-     * const tenantAdminTemporaryPassword = await prisma.tenantAdminTemporaryPassword.upsert({
+     * // Update or create a VerificationToken
+     * const verificationToken = await prisma.verificationToken.upsert({
      *   create: {
-     *     // ... data to create a TenantAdminTemporaryPassword
+     *     // ... data to create a VerificationToken
      *   },
      *   update: {
      *     // ... in case it already exists, update
      *   },
      *   where: {
-     *     // ... the filter for the TenantAdminTemporaryPassword we want to update
+     *     // ... the filter for the VerificationToken we want to update
      *   }
      * })
      */
-    upsert<T extends TenantAdminTemporaryPasswordUpsertArgs>(args: SelectSubset<T, TenantAdminTemporaryPasswordUpsertArgs<ExtArgs>>): Prisma__TenantAdminTemporaryPasswordClient<$Result.GetResult<Prisma.$TenantAdminTemporaryPasswordPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends VerificationTokenUpsertArgs>(args: SelectSubset<T, VerificationTokenUpsertArgs<ExtArgs>>): Prisma__VerificationTokenClient<$Result.GetResult<Prisma.$VerificationTokenPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
 
 
     /**
-     * Count the number of TenantAdminTemporaryPasswords.
+     * Count the number of VerificationTokens.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {TenantAdminTemporaryPasswordCountArgs} args - Arguments to filter TenantAdminTemporaryPasswords to count.
+     * @param {VerificationTokenCountArgs} args - Arguments to filter VerificationTokens to count.
      * @example
-     * // Count the number of TenantAdminTemporaryPasswords
-     * const count = await prisma.tenantAdminTemporaryPassword.count({
+     * // Count the number of VerificationTokens
+     * const count = await prisma.verificationToken.count({
      *   where: {
-     *     // ... the filter for the TenantAdminTemporaryPasswords we want to count
+     *     // ... the filter for the VerificationTokens we want to count
      *   }
      * })
     **/
-    count<T extends TenantAdminTemporaryPasswordCountArgs>(
-      args?: Subset<T, TenantAdminTemporaryPasswordCountArgs>,
+    count<T extends VerificationTokenCountArgs>(
+      args?: Subset<T, VerificationTokenCountArgs>,
     ): Prisma.PrismaPromise<
       T extends $Utils.Record<'select', any>
         ? T['select'] extends true
           ? number
-          : GetScalarType<T['select'], TenantAdminTemporaryPasswordCountAggregateOutputType>
+          : GetScalarType<T['select'], VerificationTokenCountAggregateOutputType>
         : number
     >
 
     /**
-     * Allows you to perform aggregations operations on a TenantAdminTemporaryPassword.
+     * Allows you to perform aggregations operations on a VerificationToken.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {TenantAdminTemporaryPasswordAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @param {VerificationTokenAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
      * @example
      * // Ordered by age ascending
      * // Where email contains prisma.io
@@ -38698,13 +38740,13 @@ export namespace Prisma {
      *   take: 10,
      * })
     **/
-    aggregate<T extends TenantAdminTemporaryPasswordAggregateArgs>(args: Subset<T, TenantAdminTemporaryPasswordAggregateArgs>): Prisma.PrismaPromise<GetTenantAdminTemporaryPasswordAggregateType<T>>
+    aggregate<T extends VerificationTokenAggregateArgs>(args: Subset<T, VerificationTokenAggregateArgs>): Prisma.PrismaPromise<GetVerificationTokenAggregateType<T>>
 
     /**
-     * Group by TenantAdminTemporaryPassword.
+     * Group by VerificationToken.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {TenantAdminTemporaryPasswordGroupByArgs} args - Group by arguments.
+     * @param {VerificationTokenGroupByArgs} args - Group by arguments.
      * @example
      * // Group by city, order by createdAt, get count
      * const result = await prisma.user.groupBy({
@@ -38719,14 +38761,14 @@ export namespace Prisma {
      * 
     **/
     groupBy<
-      T extends TenantAdminTemporaryPasswordGroupByArgs,
+      T extends VerificationTokenGroupByArgs,
       HasSelectOrTake extends Or<
         Extends<'skip', Keys<T>>,
         Extends<'take', Keys<T>>
       >,
       OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: TenantAdminTemporaryPasswordGroupByArgs['orderBy'] }
-        : { orderBy?: TenantAdminTemporaryPasswordGroupByArgs['orderBy'] },
+        ? { orderBy: VerificationTokenGroupByArgs['orderBy'] }
+        : { orderBy?: VerificationTokenGroupByArgs['orderBy'] },
       OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
       ByFields extends MaybeTupleToUnion<T['by']>,
       ByValid extends Has<ByFields, OrderFields>,
@@ -38775,23 +38817,23 @@ export namespace Prisma {
             ? never
             : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
         }[OrderFields]
-    >(args: SubsetIntersection<T, TenantAdminTemporaryPasswordGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTenantAdminTemporaryPasswordGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+    >(args: SubsetIntersection<T, VerificationTokenGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetVerificationTokenGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
   /**
-   * Fields of the TenantAdminTemporaryPassword model
+   * Fields of the VerificationToken model
    */
-  readonly fields: TenantAdminTemporaryPasswordFieldRefs;
+  readonly fields: VerificationTokenFieldRefs;
   }
 
   /**
-   * The delegate class that acts as a "Promise-like" for TenantAdminTemporaryPassword.
+   * The delegate class that acts as a "Promise-like" for VerificationToken.
    * Why is this prefixed with `Prisma__`?
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__TenantAdminTemporaryPasswordClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__VerificationTokenClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    tenant<T extends TenantDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TenantDefaultArgs<ExtArgs>>): Prisma__TenantClient<$Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
-    creator<T extends SuperAdminDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SuperAdminDefaultArgs<ExtArgs>>): Prisma__SuperAdminClient<$Result.GetResult<Prisma.$SuperAdminPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    tenant<T extends VerificationToken$tenantArgs<ExtArgs> = {}>(args?: Subset<T, VerificationToken$tenantArgs<ExtArgs>>): Prisma__TenantClient<$Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    creator<T extends VerificationToken$creatorArgs<ExtArgs> = {}>(args?: Subset<T, VerificationToken$creatorArgs<ExtArgs>>): Prisma__SuperAdminClient<$Result.GetResult<Prisma.$SuperAdminPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -38818,348 +38860,379 @@ export namespace Prisma {
 
 
   /**
-   * Fields of the TenantAdminTemporaryPassword model
+   * Fields of the VerificationToken model
    */ 
-  interface TenantAdminTemporaryPasswordFieldRefs {
-    readonly id: FieldRef<"TenantAdminTemporaryPassword", 'String'>
-    readonly tenantId: FieldRef<"TenantAdminTemporaryPassword", 'String'>
-    readonly userId: FieldRef<"TenantAdminTemporaryPassword", 'String'>
-    readonly userEmail: FieldRef<"TenantAdminTemporaryPassword", 'String'>
-    readonly encryptedPassword: FieldRef<"TenantAdminTemporaryPassword", 'String'>
-    readonly expiresAt: FieldRef<"TenantAdminTemporaryPassword", 'DateTime'>
-    readonly isUsed: FieldRef<"TenantAdminTemporaryPassword", 'Boolean'>
-    readonly usedAt: FieldRef<"TenantAdminTemporaryPassword", 'DateTime'>
-    readonly createdAt: FieldRef<"TenantAdminTemporaryPassword", 'DateTime'>
-    readonly createdBy: FieldRef<"TenantAdminTemporaryPassword", 'String'>
+  interface VerificationTokenFieldRefs {
+    readonly id: FieldRef<"VerificationToken", 'String'>
+    readonly identifier: FieldRef<"VerificationToken", 'String'>
+    readonly token: FieldRef<"VerificationToken", 'String'>
+    readonly expires: FieldRef<"VerificationToken", 'DateTime'>
+    readonly type: FieldRef<"VerificationToken", 'String'>
+    readonly tenantId: FieldRef<"VerificationToken", 'String'>
+    readonly userId: FieldRef<"VerificationToken", 'String'>
+    readonly isUsed: FieldRef<"VerificationToken", 'Boolean'>
+    readonly usedAt: FieldRef<"VerificationToken", 'DateTime'>
+    readonly createdAt: FieldRef<"VerificationToken", 'DateTime'>
+    readonly createdBy: FieldRef<"VerificationToken", 'String'>
   }
     
 
   // Custom InputTypes
   /**
-   * TenantAdminTemporaryPassword findUnique
+   * VerificationToken findUnique
    */
-  export type TenantAdminTemporaryPasswordFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type VerificationTokenFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TenantAdminTemporaryPassword
+     * Select specific fields to fetch from the VerificationToken
      */
-    select?: TenantAdminTemporaryPasswordSelect<ExtArgs> | null
+    select?: VerificationTokenSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: TenantAdminTemporaryPasswordInclude<ExtArgs> | null
+    include?: VerificationTokenInclude<ExtArgs> | null
     /**
-     * Filter, which TenantAdminTemporaryPassword to fetch.
+     * Filter, which VerificationToken to fetch.
      */
-    where: TenantAdminTemporaryPasswordWhereUniqueInput
+    where: VerificationTokenWhereUniqueInput
   }
 
   /**
-   * TenantAdminTemporaryPassword findUniqueOrThrow
+   * VerificationToken findUniqueOrThrow
    */
-  export type TenantAdminTemporaryPasswordFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type VerificationTokenFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TenantAdminTemporaryPassword
+     * Select specific fields to fetch from the VerificationToken
      */
-    select?: TenantAdminTemporaryPasswordSelect<ExtArgs> | null
+    select?: VerificationTokenSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: TenantAdminTemporaryPasswordInclude<ExtArgs> | null
+    include?: VerificationTokenInclude<ExtArgs> | null
     /**
-     * Filter, which TenantAdminTemporaryPassword to fetch.
+     * Filter, which VerificationToken to fetch.
      */
-    where: TenantAdminTemporaryPasswordWhereUniqueInput
+    where: VerificationTokenWhereUniqueInput
   }
 
   /**
-   * TenantAdminTemporaryPassword findFirst
+   * VerificationToken findFirst
    */
-  export type TenantAdminTemporaryPasswordFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type VerificationTokenFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TenantAdminTemporaryPassword
+     * Select specific fields to fetch from the VerificationToken
      */
-    select?: TenantAdminTemporaryPasswordSelect<ExtArgs> | null
+    select?: VerificationTokenSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: TenantAdminTemporaryPasswordInclude<ExtArgs> | null
+    include?: VerificationTokenInclude<ExtArgs> | null
     /**
-     * Filter, which TenantAdminTemporaryPassword to fetch.
+     * Filter, which VerificationToken to fetch.
      */
-    where?: TenantAdminTemporaryPasswordWhereInput
+    where?: VerificationTokenWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of TenantAdminTemporaryPasswords to fetch.
+     * Determine the order of VerificationTokens to fetch.
      */
-    orderBy?: TenantAdminTemporaryPasswordOrderByWithRelationInput | TenantAdminTemporaryPasswordOrderByWithRelationInput[]
+    orderBy?: VerificationTokenOrderByWithRelationInput | VerificationTokenOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for TenantAdminTemporaryPasswords.
+     * Sets the position for searching for VerificationTokens.
      */
-    cursor?: TenantAdminTemporaryPasswordWhereUniqueInput
+    cursor?: VerificationTokenWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` TenantAdminTemporaryPasswords from the position of the cursor.
+     * Take `±n` VerificationTokens from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` TenantAdminTemporaryPasswords.
+     * Skip the first `n` VerificationTokens.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of TenantAdminTemporaryPasswords.
+     * Filter by unique combinations of VerificationTokens.
      */
-    distinct?: TenantAdminTemporaryPasswordScalarFieldEnum | TenantAdminTemporaryPasswordScalarFieldEnum[]
+    distinct?: VerificationTokenScalarFieldEnum | VerificationTokenScalarFieldEnum[]
   }
 
   /**
-   * TenantAdminTemporaryPassword findFirstOrThrow
+   * VerificationToken findFirstOrThrow
    */
-  export type TenantAdminTemporaryPasswordFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type VerificationTokenFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TenantAdminTemporaryPassword
+     * Select specific fields to fetch from the VerificationToken
      */
-    select?: TenantAdminTemporaryPasswordSelect<ExtArgs> | null
+    select?: VerificationTokenSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: TenantAdminTemporaryPasswordInclude<ExtArgs> | null
+    include?: VerificationTokenInclude<ExtArgs> | null
     /**
-     * Filter, which TenantAdminTemporaryPassword to fetch.
+     * Filter, which VerificationToken to fetch.
      */
-    where?: TenantAdminTemporaryPasswordWhereInput
+    where?: VerificationTokenWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of TenantAdminTemporaryPasswords to fetch.
+     * Determine the order of VerificationTokens to fetch.
      */
-    orderBy?: TenantAdminTemporaryPasswordOrderByWithRelationInput | TenantAdminTemporaryPasswordOrderByWithRelationInput[]
+    orderBy?: VerificationTokenOrderByWithRelationInput | VerificationTokenOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for TenantAdminTemporaryPasswords.
+     * Sets the position for searching for VerificationTokens.
      */
-    cursor?: TenantAdminTemporaryPasswordWhereUniqueInput
+    cursor?: VerificationTokenWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` TenantAdminTemporaryPasswords from the position of the cursor.
+     * Take `±n` VerificationTokens from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` TenantAdminTemporaryPasswords.
+     * Skip the first `n` VerificationTokens.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of TenantAdminTemporaryPasswords.
+     * Filter by unique combinations of VerificationTokens.
      */
-    distinct?: TenantAdminTemporaryPasswordScalarFieldEnum | TenantAdminTemporaryPasswordScalarFieldEnum[]
+    distinct?: VerificationTokenScalarFieldEnum | VerificationTokenScalarFieldEnum[]
   }
 
   /**
-   * TenantAdminTemporaryPassword findMany
+   * VerificationToken findMany
    */
-  export type TenantAdminTemporaryPasswordFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type VerificationTokenFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TenantAdminTemporaryPassword
+     * Select specific fields to fetch from the VerificationToken
      */
-    select?: TenantAdminTemporaryPasswordSelect<ExtArgs> | null
+    select?: VerificationTokenSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: TenantAdminTemporaryPasswordInclude<ExtArgs> | null
+    include?: VerificationTokenInclude<ExtArgs> | null
     /**
-     * Filter, which TenantAdminTemporaryPasswords to fetch.
+     * Filter, which VerificationTokens to fetch.
      */
-    where?: TenantAdminTemporaryPasswordWhereInput
+    where?: VerificationTokenWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of TenantAdminTemporaryPasswords to fetch.
+     * Determine the order of VerificationTokens to fetch.
      */
-    orderBy?: TenantAdminTemporaryPasswordOrderByWithRelationInput | TenantAdminTemporaryPasswordOrderByWithRelationInput[]
+    orderBy?: VerificationTokenOrderByWithRelationInput | VerificationTokenOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for listing TenantAdminTemporaryPasswords.
+     * Sets the position for listing VerificationTokens.
      */
-    cursor?: TenantAdminTemporaryPasswordWhereUniqueInput
+    cursor?: VerificationTokenWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` TenantAdminTemporaryPasswords from the position of the cursor.
+     * Take `±n` VerificationTokens from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` TenantAdminTemporaryPasswords.
+     * Skip the first `n` VerificationTokens.
      */
     skip?: number
-    distinct?: TenantAdminTemporaryPasswordScalarFieldEnum | TenantAdminTemporaryPasswordScalarFieldEnum[]
+    distinct?: VerificationTokenScalarFieldEnum | VerificationTokenScalarFieldEnum[]
   }
 
   /**
-   * TenantAdminTemporaryPassword create
+   * VerificationToken create
    */
-  export type TenantAdminTemporaryPasswordCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type VerificationTokenCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TenantAdminTemporaryPassword
+     * Select specific fields to fetch from the VerificationToken
      */
-    select?: TenantAdminTemporaryPasswordSelect<ExtArgs> | null
+    select?: VerificationTokenSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: TenantAdminTemporaryPasswordInclude<ExtArgs> | null
+    include?: VerificationTokenInclude<ExtArgs> | null
     /**
-     * The data needed to create a TenantAdminTemporaryPassword.
+     * The data needed to create a VerificationToken.
      */
-    data: XOR<TenantAdminTemporaryPasswordCreateInput, TenantAdminTemporaryPasswordUncheckedCreateInput>
+    data: XOR<VerificationTokenCreateInput, VerificationTokenUncheckedCreateInput>
   }
 
   /**
-   * TenantAdminTemporaryPassword createMany
+   * VerificationToken createMany
    */
-  export type TenantAdminTemporaryPasswordCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type VerificationTokenCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to create many TenantAdminTemporaryPasswords.
+     * The data used to create many VerificationTokens.
      */
-    data: TenantAdminTemporaryPasswordCreateManyInput | TenantAdminTemporaryPasswordCreateManyInput[]
+    data: VerificationTokenCreateManyInput | VerificationTokenCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * TenantAdminTemporaryPassword createManyAndReturn
+   * VerificationToken createManyAndReturn
    */
-  export type TenantAdminTemporaryPasswordCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type VerificationTokenCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TenantAdminTemporaryPassword
+     * Select specific fields to fetch from the VerificationToken
      */
-    select?: TenantAdminTemporaryPasswordSelectCreateManyAndReturn<ExtArgs> | null
+    select?: VerificationTokenSelectCreateManyAndReturn<ExtArgs> | null
     /**
-     * The data used to create many TenantAdminTemporaryPasswords.
+     * The data used to create many VerificationTokens.
      */
-    data: TenantAdminTemporaryPasswordCreateManyInput | TenantAdminTemporaryPasswordCreateManyInput[]
+    data: VerificationTokenCreateManyInput | VerificationTokenCreateManyInput[]
     skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: TenantAdminTemporaryPasswordIncludeCreateManyAndReturn<ExtArgs> | null
+    include?: VerificationTokenIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
-   * TenantAdminTemporaryPassword update
+   * VerificationToken update
    */
-  export type TenantAdminTemporaryPasswordUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type VerificationTokenUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TenantAdminTemporaryPassword
+     * Select specific fields to fetch from the VerificationToken
      */
-    select?: TenantAdminTemporaryPasswordSelect<ExtArgs> | null
+    select?: VerificationTokenSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: TenantAdminTemporaryPasswordInclude<ExtArgs> | null
+    include?: VerificationTokenInclude<ExtArgs> | null
     /**
-     * The data needed to update a TenantAdminTemporaryPassword.
+     * The data needed to update a VerificationToken.
      */
-    data: XOR<TenantAdminTemporaryPasswordUpdateInput, TenantAdminTemporaryPasswordUncheckedUpdateInput>
+    data: XOR<VerificationTokenUpdateInput, VerificationTokenUncheckedUpdateInput>
     /**
-     * Choose, which TenantAdminTemporaryPassword to update.
+     * Choose, which VerificationToken to update.
      */
-    where: TenantAdminTemporaryPasswordWhereUniqueInput
+    where: VerificationTokenWhereUniqueInput
   }
 
   /**
-   * TenantAdminTemporaryPassword updateMany
+   * VerificationToken updateMany
    */
-  export type TenantAdminTemporaryPasswordUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type VerificationTokenUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to update TenantAdminTemporaryPasswords.
+     * The data used to update VerificationTokens.
      */
-    data: XOR<TenantAdminTemporaryPasswordUpdateManyMutationInput, TenantAdminTemporaryPasswordUncheckedUpdateManyInput>
+    data: XOR<VerificationTokenUpdateManyMutationInput, VerificationTokenUncheckedUpdateManyInput>
     /**
-     * Filter which TenantAdminTemporaryPasswords to update
+     * Filter which VerificationTokens to update
      */
-    where?: TenantAdminTemporaryPasswordWhereInput
+    where?: VerificationTokenWhereInput
   }
 
   /**
-   * TenantAdminTemporaryPassword upsert
+   * VerificationToken upsert
    */
-  export type TenantAdminTemporaryPasswordUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type VerificationTokenUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TenantAdminTemporaryPassword
+     * Select specific fields to fetch from the VerificationToken
      */
-    select?: TenantAdminTemporaryPasswordSelect<ExtArgs> | null
+    select?: VerificationTokenSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: TenantAdminTemporaryPasswordInclude<ExtArgs> | null
+    include?: VerificationTokenInclude<ExtArgs> | null
     /**
-     * The filter to search for the TenantAdminTemporaryPassword to update in case it exists.
+     * The filter to search for the VerificationToken to update in case it exists.
      */
-    where: TenantAdminTemporaryPasswordWhereUniqueInput
+    where: VerificationTokenWhereUniqueInput
     /**
-     * In case the TenantAdminTemporaryPassword found by the `where` argument doesn't exist, create a new TenantAdminTemporaryPassword with this data.
+     * In case the VerificationToken found by the `where` argument doesn't exist, create a new VerificationToken with this data.
      */
-    create: XOR<TenantAdminTemporaryPasswordCreateInput, TenantAdminTemporaryPasswordUncheckedCreateInput>
+    create: XOR<VerificationTokenCreateInput, VerificationTokenUncheckedCreateInput>
     /**
-     * In case the TenantAdminTemporaryPassword was found with the provided `where` argument, update it with this data.
+     * In case the VerificationToken was found with the provided `where` argument, update it with this data.
      */
-    update: XOR<TenantAdminTemporaryPasswordUpdateInput, TenantAdminTemporaryPasswordUncheckedUpdateInput>
+    update: XOR<VerificationTokenUpdateInput, VerificationTokenUncheckedUpdateInput>
   }
 
   /**
-   * TenantAdminTemporaryPassword delete
+   * VerificationToken delete
    */
-  export type TenantAdminTemporaryPasswordDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type VerificationTokenDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TenantAdminTemporaryPassword
+     * Select specific fields to fetch from the VerificationToken
      */
-    select?: TenantAdminTemporaryPasswordSelect<ExtArgs> | null
+    select?: VerificationTokenSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: TenantAdminTemporaryPasswordInclude<ExtArgs> | null
+    include?: VerificationTokenInclude<ExtArgs> | null
     /**
-     * Filter which TenantAdminTemporaryPassword to delete.
+     * Filter which VerificationToken to delete.
      */
-    where: TenantAdminTemporaryPasswordWhereUniqueInput
+    where: VerificationTokenWhereUniqueInput
   }
 
   /**
-   * TenantAdminTemporaryPassword deleteMany
+   * VerificationToken deleteMany
    */
-  export type TenantAdminTemporaryPasswordDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type VerificationTokenDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which TenantAdminTemporaryPasswords to delete
+     * Filter which VerificationTokens to delete
      */
-    where?: TenantAdminTemporaryPasswordWhereInput
+    where?: VerificationTokenWhereInput
   }
 
   /**
-   * TenantAdminTemporaryPassword without action
+   * VerificationToken.tenant
    */
-  export type TenantAdminTemporaryPasswordDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type VerificationToken$tenantArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TenantAdminTemporaryPassword
+     * Select specific fields to fetch from the Tenant
      */
-    select?: TenantAdminTemporaryPasswordSelect<ExtArgs> | null
+    select?: TenantSelect<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: TenantAdminTemporaryPasswordInclude<ExtArgs> | null
+    include?: TenantInclude<ExtArgs> | null
+    where?: TenantWhereInput
+  }
+
+  /**
+   * VerificationToken.creator
+   */
+  export type VerificationToken$creatorArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SuperAdmin
+     */
+    select?: SuperAdminSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SuperAdminInclude<ExtArgs> | null
+    where?: SuperAdminWhereInput
+  }
+
+  /**
+   * VerificationToken without action
+   */
+  export type VerificationTokenDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VerificationToken
+     */
+    select?: VerificationTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VerificationTokenInclude<ExtArgs> | null
   }
 
 
@@ -46357,6 +46430,7 @@ export namespace Prisma {
     description: string | null
     type: string | null
     status: string | null
+    targetType: string | null
     startDate: Date | null
     endDate: Date | null
     emailSubject: string | null
@@ -46382,6 +46456,7 @@ export namespace Prisma {
     description: string | null
     type: string | null
     status: string | null
+    targetType: string | null
     startDate: Date | null
     endDate: Date | null
     emailSubject: string | null
@@ -46407,6 +46482,7 @@ export namespace Prisma {
     description: number
     type: number
     status: number
+    targetType: number
     targetAudience: number
     channels: number
     startDate: number
@@ -46450,6 +46526,7 @@ export namespace Prisma {
     description?: true
     type?: true
     status?: true
+    targetType?: true
     startDate?: true
     endDate?: true
     emailSubject?: true
@@ -46475,6 +46552,7 @@ export namespace Prisma {
     description?: true
     type?: true
     status?: true
+    targetType?: true
     startDate?: true
     endDate?: true
     emailSubject?: true
@@ -46500,6 +46578,7 @@ export namespace Prisma {
     description?: true
     type?: true
     status?: true
+    targetType?: true
     targetAudience?: true
     channels?: true
     startDate?: true
@@ -46614,6 +46693,7 @@ export namespace Prisma {
     description: string | null
     type: string
     status: string
+    targetType: string
     targetAudience: JsonValue
     channels: string[]
     startDate: Date
@@ -46660,6 +46740,7 @@ export namespace Prisma {
     description?: boolean
     type?: boolean
     status?: boolean
+    targetType?: boolean
     targetAudience?: boolean
     channels?: boolean
     startDate?: boolean
@@ -46691,6 +46772,7 @@ export namespace Prisma {
     description?: boolean
     type?: boolean
     status?: boolean
+    targetType?: boolean
     targetAudience?: boolean
     channels?: boolean
     startDate?: boolean
@@ -46718,6 +46800,7 @@ export namespace Prisma {
     description?: boolean
     type?: boolean
     status?: boolean
+    targetType?: boolean
     targetAudience?: boolean
     channels?: boolean
     startDate?: boolean
@@ -46760,6 +46843,7 @@ export namespace Prisma {
       description: string | null
       type: string
       status: string
+      targetType: string
       targetAudience: Prisma.JsonValue
       channels: string[]
       startDate: Date
@@ -47180,6 +47264,7 @@ export namespace Prisma {
     readonly description: FieldRef<"PlatformCampaign", 'String'>
     readonly type: FieldRef<"PlatformCampaign", 'String'>
     readonly status: FieldRef<"PlatformCampaign", 'String'>
+    readonly targetType: FieldRef<"PlatformCampaign", 'String'>
     readonly targetAudience: FieldRef<"PlatformCampaign", 'Json'>
     readonly channels: FieldRef<"PlatformCampaign", 'String[]'>
     readonly startDate: FieldRef<"PlatformCampaign", 'DateTime'>
@@ -47617,6 +47702,7 @@ export namespace Prisma {
     type: string | null
     subject: string | null
     content: string | null
+    templateId: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -47629,6 +47715,7 @@ export namespace Prisma {
     type: string | null
     subject: string | null
     content: string | null
+    templateId: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -47641,6 +47728,7 @@ export namespace Prisma {
     type: number
     subject: number
     content: number
+    templateId: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -47665,6 +47753,7 @@ export namespace Prisma {
     type?: true
     subject?: true
     content?: true
+    templateId?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -47677,6 +47766,7 @@ export namespace Prisma {
     type?: true
     subject?: true
     content?: true
+    templateId?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -47689,6 +47779,7 @@ export namespace Prisma {
     type?: true
     subject?: true
     content?: true
+    templateId?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -47788,6 +47879,7 @@ export namespace Prisma {
     type: string
     subject: string | null
     content: string
+    templateId: string | null
     createdAt: Date
     updatedAt: Date
     _count: PlatformCampaignStepCountAggregateOutputType | null
@@ -47819,8 +47911,10 @@ export namespace Prisma {
     type?: boolean
     subject?: boolean
     content?: boolean
+    templateId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    template?: boolean | PlatformCampaignStep$templateArgs<ExtArgs>
     campaign?: boolean | PlatformCampaignDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["platformCampaignStep"]>
 
@@ -47832,8 +47926,10 @@ export namespace Prisma {
     type?: boolean
     subject?: boolean
     content?: boolean
+    templateId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    template?: boolean | PlatformCampaignStep$templateArgs<ExtArgs>
     campaign?: boolean | PlatformCampaignDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["platformCampaignStep"]>
 
@@ -47845,20 +47941,24 @@ export namespace Prisma {
     type?: boolean
     subject?: boolean
     content?: boolean
+    templateId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
   export type PlatformCampaignStepInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    template?: boolean | PlatformCampaignStep$templateArgs<ExtArgs>
     campaign?: boolean | PlatformCampaignDefaultArgs<ExtArgs>
   }
   export type PlatformCampaignStepIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    template?: boolean | PlatformCampaignStep$templateArgs<ExtArgs>
     campaign?: boolean | PlatformCampaignDefaultArgs<ExtArgs>
   }
 
   export type $PlatformCampaignStepPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "PlatformCampaignStep"
     objects: {
+      template: Prisma.$CommunicationTemplatePayload<ExtArgs> | null
       campaign: Prisma.$PlatformCampaignPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -47869,6 +47969,7 @@ export namespace Prisma {
       type: string
       subject: string | null
       content: string
+      templateId: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["platformCampaignStep"]>
@@ -48235,6 +48336,7 @@ export namespace Prisma {
    */
   export interface Prisma__PlatformCampaignStepClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    template<T extends PlatformCampaignStep$templateArgs<ExtArgs> = {}>(args?: Subset<T, PlatformCampaignStep$templateArgs<ExtArgs>>): Prisma__CommunicationTemplateClient<$Result.GetResult<Prisma.$CommunicationTemplatePayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     campaign<T extends PlatformCampaignDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PlatformCampaignDefaultArgs<ExtArgs>>): Prisma__PlatformCampaignClient<$Result.GetResult<Prisma.$PlatformCampaignPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -48272,6 +48374,7 @@ export namespace Prisma {
     readonly type: FieldRef<"PlatformCampaignStep", 'String'>
     readonly subject: FieldRef<"PlatformCampaignStep", 'String'>
     readonly content: FieldRef<"PlatformCampaignStep", 'String'>
+    readonly templateId: FieldRef<"PlatformCampaignStep", 'String'>
     readonly createdAt: FieldRef<"PlatformCampaignStep", 'DateTime'>
     readonly updatedAt: FieldRef<"PlatformCampaignStep", 'DateTime'>
   }
@@ -48589,6 +48692,21 @@ export namespace Prisma {
      * Filter which PlatformCampaignSteps to delete
      */
     where?: PlatformCampaignStepWhereInput
+  }
+
+  /**
+   * PlatformCampaignStep.template
+   */
+  export type PlatformCampaignStep$templateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunicationTemplate
+     */
+    select?: CommunicationTemplateSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunicationTemplateInclude<ExtArgs> | null
+    where?: CommunicationTemplateWhereInput
   }
 
   /**
@@ -49635,6 +49753,7 @@ export namespace Prisma {
     id: string | null
     campaignId: string | null
     tenantId: string | null
+    leadId: string | null
     recipientEmail: string | null
     recipientName: string | null
     channel: string | null
@@ -49654,6 +49773,7 @@ export namespace Prisma {
     id: string | null
     campaignId: string | null
     tenantId: string | null
+    leadId: string | null
     recipientEmail: string | null
     recipientName: string | null
     channel: string | null
@@ -49673,6 +49793,7 @@ export namespace Prisma {
     id: number
     campaignId: number
     tenantId: number
+    leadId: number
     recipientEmail: number
     recipientName: number
     channel: number
@@ -49694,6 +49815,7 @@ export namespace Prisma {
     id?: true
     campaignId?: true
     tenantId?: true
+    leadId?: true
     recipientEmail?: true
     recipientName?: true
     channel?: true
@@ -49713,6 +49835,7 @@ export namespace Prisma {
     id?: true
     campaignId?: true
     tenantId?: true
+    leadId?: true
     recipientEmail?: true
     recipientName?: true
     channel?: true
@@ -49732,6 +49855,7 @@ export namespace Prisma {
     id?: true
     campaignId?: true
     tenantId?: true
+    leadId?: true
     recipientEmail?: true
     recipientName?: true
     channel?: true
@@ -49823,7 +49947,8 @@ export namespace Prisma {
   export type PlatformCampaignMessageGroupByOutputType = {
     id: string
     campaignId: string
-    tenantId: string
+    tenantId: string | null
+    leadId: string | null
     recipientEmail: string
     recipientName: string
     channel: string
@@ -49860,6 +49985,7 @@ export namespace Prisma {
     id?: boolean
     campaignId?: boolean
     tenantId?: boolean
+    leadId?: boolean
     recipientEmail?: boolean
     recipientName?: boolean
     channel?: boolean
@@ -49880,6 +50006,7 @@ export namespace Prisma {
     id?: boolean
     campaignId?: boolean
     tenantId?: boolean
+    leadId?: boolean
     recipientEmail?: boolean
     recipientName?: boolean
     channel?: boolean
@@ -49900,6 +50027,7 @@ export namespace Prisma {
     id?: boolean
     campaignId?: boolean
     tenantId?: boolean
+    leadId?: boolean
     recipientEmail?: boolean
     recipientName?: boolean
     channel?: boolean
@@ -49930,7 +50058,8 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: string
       campaignId: string
-      tenantId: string
+      tenantId: string | null
+      leadId: string | null
       recipientEmail: string
       recipientName: string
       channel: string
@@ -50341,6 +50470,7 @@ export namespace Prisma {
     readonly id: FieldRef<"PlatformCampaignMessage", 'String'>
     readonly campaignId: FieldRef<"PlatformCampaignMessage", 'String'>
     readonly tenantId: FieldRef<"PlatformCampaignMessage", 'String'>
+    readonly leadId: FieldRef<"PlatformCampaignMessage", 'String'>
     readonly recipientEmail: FieldRef<"PlatformCampaignMessage", 'String'>
     readonly recipientName: FieldRef<"PlatformCampaignMessage", 'String'>
     readonly channel: FieldRef<"PlatformCampaignMessage", 'String'>
@@ -53878,61 +54008,66 @@ export namespace Prisma {
 
 
   /**
-   * Model GlobalWhatsAppTemplate
+   * Model CommunicationTemplate
    */
 
-  export type AggregateGlobalWhatsAppTemplate = {
-    _count: GlobalWhatsAppTemplateCountAggregateOutputType | null
-    _min: GlobalWhatsAppTemplateMinAggregateOutputType | null
-    _max: GlobalWhatsAppTemplateMaxAggregateOutputType | null
+  export type AggregateCommunicationTemplate = {
+    _count: CommunicationTemplateCountAggregateOutputType | null
+    _min: CommunicationTemplateMinAggregateOutputType | null
+    _max: CommunicationTemplateMaxAggregateOutputType | null
   }
 
-  export type GlobalWhatsAppTemplateMinAggregateOutputType = {
+  export type CommunicationTemplateMinAggregateOutputType = {
     id: string | null
     name: string | null
+    type: string | null
     category: string | null
     language: string | null
-    defaultHeader: string | null
-    defaultBody: string | null
-    defaultFooter: string | null
-    buttonType: string | null
-    useRichFormatting: boolean | null
+    subject: string | null
+    content: string | null
+    header: string | null
+    footer: string | null
     description: string | null
+    isSystem: boolean | null
+    isShared: boolean | null
     isRecommended: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
   }
 
-  export type GlobalWhatsAppTemplateMaxAggregateOutputType = {
+  export type CommunicationTemplateMaxAggregateOutputType = {
     id: string | null
     name: string | null
+    type: string | null
     category: string | null
     language: string | null
-    defaultHeader: string | null
-    defaultBody: string | null
-    defaultFooter: string | null
-    buttonType: string | null
-    useRichFormatting: boolean | null
+    subject: string | null
+    content: string | null
+    header: string | null
+    footer: string | null
     description: string | null
+    isSystem: boolean | null
+    isShared: boolean | null
     isRecommended: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
   }
 
-  export type GlobalWhatsAppTemplateCountAggregateOutputType = {
+  export type CommunicationTemplateCountAggregateOutputType = {
     id: number
     name: number
+    type: number
     category: number
     language: number
-    defaultHeader: number
-    defaultBody: number
-    defaultFooter: number
-    defaultButtons: number
-    buttonType: number
-    buttons: number
-    useRichFormatting: number
+    subject: number
+    content: number
+    header: number
+    footer: number
+    metadata: number
     variables: number
     description: number
+    isSystem: number
+    isShared: number
     isRecommended: number
     createdAt: number
     updatedAt: number
@@ -53940,374 +54075,393 @@ export namespace Prisma {
   }
 
 
-  export type GlobalWhatsAppTemplateMinAggregateInputType = {
+  export type CommunicationTemplateMinAggregateInputType = {
     id?: true
     name?: true
+    type?: true
     category?: true
     language?: true
-    defaultHeader?: true
-    defaultBody?: true
-    defaultFooter?: true
-    buttonType?: true
-    useRichFormatting?: true
+    subject?: true
+    content?: true
+    header?: true
+    footer?: true
     description?: true
+    isSystem?: true
+    isShared?: true
     isRecommended?: true
     createdAt?: true
     updatedAt?: true
   }
 
-  export type GlobalWhatsAppTemplateMaxAggregateInputType = {
+  export type CommunicationTemplateMaxAggregateInputType = {
     id?: true
     name?: true
+    type?: true
     category?: true
     language?: true
-    defaultHeader?: true
-    defaultBody?: true
-    defaultFooter?: true
-    buttonType?: true
-    useRichFormatting?: true
+    subject?: true
+    content?: true
+    header?: true
+    footer?: true
     description?: true
+    isSystem?: true
+    isShared?: true
     isRecommended?: true
     createdAt?: true
     updatedAt?: true
   }
 
-  export type GlobalWhatsAppTemplateCountAggregateInputType = {
+  export type CommunicationTemplateCountAggregateInputType = {
     id?: true
     name?: true
+    type?: true
     category?: true
     language?: true
-    defaultHeader?: true
-    defaultBody?: true
-    defaultFooter?: true
-    defaultButtons?: true
-    buttonType?: true
-    buttons?: true
-    useRichFormatting?: true
+    subject?: true
+    content?: true
+    header?: true
+    footer?: true
+    metadata?: true
     variables?: true
     description?: true
+    isSystem?: true
+    isShared?: true
     isRecommended?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
   }
 
-  export type GlobalWhatsAppTemplateAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CommunicationTemplateAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which GlobalWhatsAppTemplate to aggregate.
+     * Filter which CommunicationTemplate to aggregate.
      */
-    where?: GlobalWhatsAppTemplateWhereInput
+    where?: CommunicationTemplateWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of GlobalWhatsAppTemplates to fetch.
+     * Determine the order of CommunicationTemplates to fetch.
      */
-    orderBy?: GlobalWhatsAppTemplateOrderByWithRelationInput | GlobalWhatsAppTemplateOrderByWithRelationInput[]
+    orderBy?: CommunicationTemplateOrderByWithRelationInput | CommunicationTemplateOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
      * Sets the start position
      */
-    cursor?: GlobalWhatsAppTemplateWhereUniqueInput
+    cursor?: CommunicationTemplateWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` GlobalWhatsAppTemplates from the position of the cursor.
+     * Take `±n` CommunicationTemplates from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` GlobalWhatsAppTemplates.
+     * Skip the first `n` CommunicationTemplates.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
-     * Count returned GlobalWhatsAppTemplates
+     * Count returned CommunicationTemplates
     **/
-    _count?: true | GlobalWhatsAppTemplateCountAggregateInputType
+    _count?: true | CommunicationTemplateCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the minimum value
     **/
-    _min?: GlobalWhatsAppTemplateMinAggregateInputType
+    _min?: CommunicationTemplateMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the maximum value
     **/
-    _max?: GlobalWhatsAppTemplateMaxAggregateInputType
+    _max?: CommunicationTemplateMaxAggregateInputType
   }
 
-  export type GetGlobalWhatsAppTemplateAggregateType<T extends GlobalWhatsAppTemplateAggregateArgs> = {
-        [P in keyof T & keyof AggregateGlobalWhatsAppTemplate]: P extends '_count' | 'count'
+  export type GetCommunicationTemplateAggregateType<T extends CommunicationTemplateAggregateArgs> = {
+        [P in keyof T & keyof AggregateCommunicationTemplate]: P extends '_count' | 'count'
       ? T[P] extends true
         ? number
-        : GetScalarType<T[P], AggregateGlobalWhatsAppTemplate[P]>
-      : GetScalarType<T[P], AggregateGlobalWhatsAppTemplate[P]>
+        : GetScalarType<T[P], AggregateCommunicationTemplate[P]>
+      : GetScalarType<T[P], AggregateCommunicationTemplate[P]>
   }
 
 
 
 
-  export type GlobalWhatsAppTemplateGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: GlobalWhatsAppTemplateWhereInput
-    orderBy?: GlobalWhatsAppTemplateOrderByWithAggregationInput | GlobalWhatsAppTemplateOrderByWithAggregationInput[]
-    by: GlobalWhatsAppTemplateScalarFieldEnum[] | GlobalWhatsAppTemplateScalarFieldEnum
-    having?: GlobalWhatsAppTemplateScalarWhereWithAggregatesInput
+  export type CommunicationTemplateGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CommunicationTemplateWhereInput
+    orderBy?: CommunicationTemplateOrderByWithAggregationInput | CommunicationTemplateOrderByWithAggregationInput[]
+    by: CommunicationTemplateScalarFieldEnum[] | CommunicationTemplateScalarFieldEnum
+    having?: CommunicationTemplateScalarWhereWithAggregatesInput
     take?: number
     skip?: number
-    _count?: GlobalWhatsAppTemplateCountAggregateInputType | true
-    _min?: GlobalWhatsAppTemplateMinAggregateInputType
-    _max?: GlobalWhatsAppTemplateMaxAggregateInputType
+    _count?: CommunicationTemplateCountAggregateInputType | true
+    _min?: CommunicationTemplateMinAggregateInputType
+    _max?: CommunicationTemplateMaxAggregateInputType
   }
 
-  export type GlobalWhatsAppTemplateGroupByOutputType = {
+  export type CommunicationTemplateGroupByOutputType = {
     id: string
     name: string
+    type: string
     category: string
     language: string
-    defaultHeader: string | null
-    defaultBody: string
-    defaultFooter: string | null
-    defaultButtons: JsonValue | null
-    buttonType: string | null
-    buttons: JsonValue | null
-    useRichFormatting: boolean
+    subject: string | null
+    content: string
+    header: string | null
+    footer: string | null
+    metadata: JsonValue | null
     variables: string[]
     description: string | null
+    isSystem: boolean
+    isShared: boolean
     isRecommended: boolean
     createdAt: Date
     updatedAt: Date
-    _count: GlobalWhatsAppTemplateCountAggregateOutputType | null
-    _min: GlobalWhatsAppTemplateMinAggregateOutputType | null
-    _max: GlobalWhatsAppTemplateMaxAggregateOutputType | null
+    _count: CommunicationTemplateCountAggregateOutputType | null
+    _min: CommunicationTemplateMinAggregateOutputType | null
+    _max: CommunicationTemplateMaxAggregateOutputType | null
   }
 
-  type GetGlobalWhatsAppTemplateGroupByPayload<T extends GlobalWhatsAppTemplateGroupByArgs> = Prisma.PrismaPromise<
+  type GetCommunicationTemplateGroupByPayload<T extends CommunicationTemplateGroupByArgs> = Prisma.PrismaPromise<
     Array<
-      PickEnumerable<GlobalWhatsAppTemplateGroupByOutputType, T['by']> &
+      PickEnumerable<CommunicationTemplateGroupByOutputType, T['by']> &
         {
-          [P in ((keyof T) & (keyof GlobalWhatsAppTemplateGroupByOutputType))]: P extends '_count'
+          [P in ((keyof T) & (keyof CommunicationTemplateGroupByOutputType))]: P extends '_count'
             ? T[P] extends boolean
               ? number
-              : GetScalarType<T[P], GlobalWhatsAppTemplateGroupByOutputType[P]>
-            : GetScalarType<T[P], GlobalWhatsAppTemplateGroupByOutputType[P]>
+              : GetScalarType<T[P], CommunicationTemplateGroupByOutputType[P]>
+            : GetScalarType<T[P], CommunicationTemplateGroupByOutputType[P]>
         }
       >
     >
 
 
-  export type GlobalWhatsAppTemplateSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type CommunicationTemplateSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     name?: boolean
+    type?: boolean
     category?: boolean
     language?: boolean
-    defaultHeader?: boolean
-    defaultBody?: boolean
-    defaultFooter?: boolean
-    defaultButtons?: boolean
-    buttonType?: boolean
-    buttons?: boolean
-    useRichFormatting?: boolean
+    subject?: boolean
+    content?: boolean
+    header?: boolean
+    footer?: boolean
+    metadata?: boolean
     variables?: boolean
     description?: boolean
+    isSystem?: boolean
+    isShared?: boolean
     isRecommended?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-  }, ExtArgs["result"]["globalWhatsAppTemplate"]>
+    campaignSteps?: boolean | CommunicationTemplate$campaignStepsArgs<ExtArgs>
+    _count?: boolean | CommunicationTemplateCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["communicationTemplate"]>
 
-  export type GlobalWhatsAppTemplateSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type CommunicationTemplateSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     name?: boolean
+    type?: boolean
     category?: boolean
     language?: boolean
-    defaultHeader?: boolean
-    defaultBody?: boolean
-    defaultFooter?: boolean
-    defaultButtons?: boolean
-    buttonType?: boolean
-    buttons?: boolean
-    useRichFormatting?: boolean
+    subject?: boolean
+    content?: boolean
+    header?: boolean
+    footer?: boolean
+    metadata?: boolean
     variables?: boolean
     description?: boolean
+    isSystem?: boolean
+    isShared?: boolean
     isRecommended?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-  }, ExtArgs["result"]["globalWhatsAppTemplate"]>
+  }, ExtArgs["result"]["communicationTemplate"]>
 
-  export type GlobalWhatsAppTemplateSelectScalar = {
+  export type CommunicationTemplateSelectScalar = {
     id?: boolean
     name?: boolean
+    type?: boolean
     category?: boolean
     language?: boolean
-    defaultHeader?: boolean
-    defaultBody?: boolean
-    defaultFooter?: boolean
-    defaultButtons?: boolean
-    buttonType?: boolean
-    buttons?: boolean
-    useRichFormatting?: boolean
+    subject?: boolean
+    content?: boolean
+    header?: boolean
+    footer?: boolean
+    metadata?: boolean
     variables?: boolean
     description?: boolean
+    isSystem?: boolean
+    isShared?: boolean
     isRecommended?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
+  export type CommunicationTemplateInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    campaignSteps?: boolean | CommunicationTemplate$campaignStepsArgs<ExtArgs>
+    _count?: boolean | CommunicationTemplateCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type CommunicationTemplateIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
 
-  export type $GlobalWhatsAppTemplatePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "GlobalWhatsAppTemplate"
-    objects: {}
+  export type $CommunicationTemplatePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CommunicationTemplate"
+    objects: {
+      campaignSteps: Prisma.$PlatformCampaignStepPayload<ExtArgs>[]
+    }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       name: string
+      type: string
       category: string
       language: string
-      defaultHeader: string | null
-      defaultBody: string
-      defaultFooter: string | null
-      defaultButtons: Prisma.JsonValue | null
-      buttonType: string | null
-      buttons: Prisma.JsonValue | null
-      useRichFormatting: boolean
+      subject: string | null
+      content: string
+      header: string | null
+      footer: string | null
+      metadata: Prisma.JsonValue | null
       variables: string[]
       description: string | null
+      isSystem: boolean
+      isShared: boolean
       isRecommended: boolean
       createdAt: Date
       updatedAt: Date
-    }, ExtArgs["result"]["globalWhatsAppTemplate"]>
+    }, ExtArgs["result"]["communicationTemplate"]>
     composites: {}
   }
 
-  type GlobalWhatsAppTemplateGetPayload<S extends boolean | null | undefined | GlobalWhatsAppTemplateDefaultArgs> = $Result.GetResult<Prisma.$GlobalWhatsAppTemplatePayload, S>
+  type CommunicationTemplateGetPayload<S extends boolean | null | undefined | CommunicationTemplateDefaultArgs> = $Result.GetResult<Prisma.$CommunicationTemplatePayload, S>
 
-  type GlobalWhatsAppTemplateCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<GlobalWhatsAppTemplateFindManyArgs, 'select' | 'include' | 'distinct'> & {
-      select?: GlobalWhatsAppTemplateCountAggregateInputType | true
+  type CommunicationTemplateCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<CommunicationTemplateFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: CommunicationTemplateCountAggregateInputType | true
     }
 
-  export interface GlobalWhatsAppTemplateDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['GlobalWhatsAppTemplate'], meta: { name: 'GlobalWhatsAppTemplate' } }
+  export interface CommunicationTemplateDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CommunicationTemplate'], meta: { name: 'CommunicationTemplate' } }
     /**
-     * Find zero or one GlobalWhatsAppTemplate that matches the filter.
-     * @param {GlobalWhatsAppTemplateFindUniqueArgs} args - Arguments to find a GlobalWhatsAppTemplate
+     * Find zero or one CommunicationTemplate that matches the filter.
+     * @param {CommunicationTemplateFindUniqueArgs} args - Arguments to find a CommunicationTemplate
      * @example
-     * // Get one GlobalWhatsAppTemplate
-     * const globalWhatsAppTemplate = await prisma.globalWhatsAppTemplate.findUnique({
+     * // Get one CommunicationTemplate
+     * const communicationTemplate = await prisma.communicationTemplate.findUnique({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUnique<T extends GlobalWhatsAppTemplateFindUniqueArgs>(args: SelectSubset<T, GlobalWhatsAppTemplateFindUniqueArgs<ExtArgs>>): Prisma__GlobalWhatsAppTemplateClient<$Result.GetResult<Prisma.$GlobalWhatsAppTemplatePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends CommunicationTemplateFindUniqueArgs>(args: SelectSubset<T, CommunicationTemplateFindUniqueArgs<ExtArgs>>): Prisma__CommunicationTemplateClient<$Result.GetResult<Prisma.$CommunicationTemplatePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
 
     /**
-     * Find one GlobalWhatsAppTemplate that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one CommunicationTemplate that matches the filter or throw an error with `error.code='P2025'` 
      * if no matches were found.
-     * @param {GlobalWhatsAppTemplateFindUniqueOrThrowArgs} args - Arguments to find a GlobalWhatsAppTemplate
+     * @param {CommunicationTemplateFindUniqueOrThrowArgs} args - Arguments to find a CommunicationTemplate
      * @example
-     * // Get one GlobalWhatsAppTemplate
-     * const globalWhatsAppTemplate = await prisma.globalWhatsAppTemplate.findUniqueOrThrow({
+     * // Get one CommunicationTemplate
+     * const communicationTemplate = await prisma.communicationTemplate.findUniqueOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUniqueOrThrow<T extends GlobalWhatsAppTemplateFindUniqueOrThrowArgs>(args: SelectSubset<T, GlobalWhatsAppTemplateFindUniqueOrThrowArgs<ExtArgs>>): Prisma__GlobalWhatsAppTemplateClient<$Result.GetResult<Prisma.$GlobalWhatsAppTemplatePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends CommunicationTemplateFindUniqueOrThrowArgs>(args: SelectSubset<T, CommunicationTemplateFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CommunicationTemplateClient<$Result.GetResult<Prisma.$CommunicationTemplatePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
 
     /**
-     * Find the first GlobalWhatsAppTemplate that matches the filter.
+     * Find the first CommunicationTemplate that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {GlobalWhatsAppTemplateFindFirstArgs} args - Arguments to find a GlobalWhatsAppTemplate
+     * @param {CommunicationTemplateFindFirstArgs} args - Arguments to find a CommunicationTemplate
      * @example
-     * // Get one GlobalWhatsAppTemplate
-     * const globalWhatsAppTemplate = await prisma.globalWhatsAppTemplate.findFirst({
+     * // Get one CommunicationTemplate
+     * const communicationTemplate = await prisma.communicationTemplate.findFirst({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirst<T extends GlobalWhatsAppTemplateFindFirstArgs>(args?: SelectSubset<T, GlobalWhatsAppTemplateFindFirstArgs<ExtArgs>>): Prisma__GlobalWhatsAppTemplateClient<$Result.GetResult<Prisma.$GlobalWhatsAppTemplatePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends CommunicationTemplateFindFirstArgs>(args?: SelectSubset<T, CommunicationTemplateFindFirstArgs<ExtArgs>>): Prisma__CommunicationTemplateClient<$Result.GetResult<Prisma.$CommunicationTemplatePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
 
     /**
-     * Find the first GlobalWhatsAppTemplate that matches the filter or
+     * Find the first CommunicationTemplate that matches the filter or
      * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {GlobalWhatsAppTemplateFindFirstOrThrowArgs} args - Arguments to find a GlobalWhatsAppTemplate
+     * @param {CommunicationTemplateFindFirstOrThrowArgs} args - Arguments to find a CommunicationTemplate
      * @example
-     * // Get one GlobalWhatsAppTemplate
-     * const globalWhatsAppTemplate = await prisma.globalWhatsAppTemplate.findFirstOrThrow({
+     * // Get one CommunicationTemplate
+     * const communicationTemplate = await prisma.communicationTemplate.findFirstOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirstOrThrow<T extends GlobalWhatsAppTemplateFindFirstOrThrowArgs>(args?: SelectSubset<T, GlobalWhatsAppTemplateFindFirstOrThrowArgs<ExtArgs>>): Prisma__GlobalWhatsAppTemplateClient<$Result.GetResult<Prisma.$GlobalWhatsAppTemplatePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends CommunicationTemplateFindFirstOrThrowArgs>(args?: SelectSubset<T, CommunicationTemplateFindFirstOrThrowArgs<ExtArgs>>): Prisma__CommunicationTemplateClient<$Result.GetResult<Prisma.$CommunicationTemplatePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
 
     /**
-     * Find zero or more GlobalWhatsAppTemplates that matches the filter.
+     * Find zero or more CommunicationTemplates that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {GlobalWhatsAppTemplateFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @param {CommunicationTemplateFindManyArgs} args - Arguments to filter and select certain fields only.
      * @example
-     * // Get all GlobalWhatsAppTemplates
-     * const globalWhatsAppTemplates = await prisma.globalWhatsAppTemplate.findMany()
+     * // Get all CommunicationTemplates
+     * const communicationTemplates = await prisma.communicationTemplate.findMany()
      * 
-     * // Get first 10 GlobalWhatsAppTemplates
-     * const globalWhatsAppTemplates = await prisma.globalWhatsAppTemplate.findMany({ take: 10 })
+     * // Get first 10 CommunicationTemplates
+     * const communicationTemplates = await prisma.communicationTemplate.findMany({ take: 10 })
      * 
      * // Only select the `id`
-     * const globalWhatsAppTemplateWithIdOnly = await prisma.globalWhatsAppTemplate.findMany({ select: { id: true } })
+     * const communicationTemplateWithIdOnly = await prisma.communicationTemplate.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends GlobalWhatsAppTemplateFindManyArgs>(args?: SelectSubset<T, GlobalWhatsAppTemplateFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GlobalWhatsAppTemplatePayload<ExtArgs>, T, "findMany">>
+    findMany<T extends CommunicationTemplateFindManyArgs>(args?: SelectSubset<T, CommunicationTemplateFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunicationTemplatePayload<ExtArgs>, T, "findMany">>
 
     /**
-     * Create a GlobalWhatsAppTemplate.
-     * @param {GlobalWhatsAppTemplateCreateArgs} args - Arguments to create a GlobalWhatsAppTemplate.
+     * Create a CommunicationTemplate.
+     * @param {CommunicationTemplateCreateArgs} args - Arguments to create a CommunicationTemplate.
      * @example
-     * // Create one GlobalWhatsAppTemplate
-     * const GlobalWhatsAppTemplate = await prisma.globalWhatsAppTemplate.create({
+     * // Create one CommunicationTemplate
+     * const CommunicationTemplate = await prisma.communicationTemplate.create({
      *   data: {
-     *     // ... data to create a GlobalWhatsAppTemplate
+     *     // ... data to create a CommunicationTemplate
      *   }
      * })
      * 
      */
-    create<T extends GlobalWhatsAppTemplateCreateArgs>(args: SelectSubset<T, GlobalWhatsAppTemplateCreateArgs<ExtArgs>>): Prisma__GlobalWhatsAppTemplateClient<$Result.GetResult<Prisma.$GlobalWhatsAppTemplatePayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends CommunicationTemplateCreateArgs>(args: SelectSubset<T, CommunicationTemplateCreateArgs<ExtArgs>>): Prisma__CommunicationTemplateClient<$Result.GetResult<Prisma.$CommunicationTemplatePayload<ExtArgs>, T, "create">, never, ExtArgs>
 
     /**
-     * Create many GlobalWhatsAppTemplates.
-     * @param {GlobalWhatsAppTemplateCreateManyArgs} args - Arguments to create many GlobalWhatsAppTemplates.
+     * Create many CommunicationTemplates.
+     * @param {CommunicationTemplateCreateManyArgs} args - Arguments to create many CommunicationTemplates.
      * @example
-     * // Create many GlobalWhatsAppTemplates
-     * const globalWhatsAppTemplate = await prisma.globalWhatsAppTemplate.createMany({
+     * // Create many CommunicationTemplates
+     * const communicationTemplate = await prisma.communicationTemplate.createMany({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      *     
      */
-    createMany<T extends GlobalWhatsAppTemplateCreateManyArgs>(args?: SelectSubset<T, GlobalWhatsAppTemplateCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    createMany<T extends CommunicationTemplateCreateManyArgs>(args?: SelectSubset<T, CommunicationTemplateCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many GlobalWhatsAppTemplates and returns the data saved in the database.
-     * @param {GlobalWhatsAppTemplateCreateManyAndReturnArgs} args - Arguments to create many GlobalWhatsAppTemplates.
+     * Create many CommunicationTemplates and returns the data saved in the database.
+     * @param {CommunicationTemplateCreateManyAndReturnArgs} args - Arguments to create many CommunicationTemplates.
      * @example
-     * // Create many GlobalWhatsAppTemplates
-     * const globalWhatsAppTemplate = await prisma.globalWhatsAppTemplate.createManyAndReturn({
+     * // Create many CommunicationTemplates
+     * const communicationTemplate = await prisma.communicationTemplate.createManyAndReturn({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      * 
-     * // Create many GlobalWhatsAppTemplates and only return the `id`
-     * const globalWhatsAppTemplateWithIdOnly = await prisma.globalWhatsAppTemplate.createManyAndReturn({ 
+     * // Create many CommunicationTemplates and only return the `id`
+     * const communicationTemplateWithIdOnly = await prisma.communicationTemplate.createManyAndReturn({ 
      *   select: { id: true },
      *   data: [
      *     // ... provide data here
@@ -54317,28 +54471,28 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    createManyAndReturn<T extends GlobalWhatsAppTemplateCreateManyAndReturnArgs>(args?: SelectSubset<T, GlobalWhatsAppTemplateCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GlobalWhatsAppTemplatePayload<ExtArgs>, T, "createManyAndReturn">>
+    createManyAndReturn<T extends CommunicationTemplateCreateManyAndReturnArgs>(args?: SelectSubset<T, CommunicationTemplateCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommunicationTemplatePayload<ExtArgs>, T, "createManyAndReturn">>
 
     /**
-     * Delete a GlobalWhatsAppTemplate.
-     * @param {GlobalWhatsAppTemplateDeleteArgs} args - Arguments to delete one GlobalWhatsAppTemplate.
+     * Delete a CommunicationTemplate.
+     * @param {CommunicationTemplateDeleteArgs} args - Arguments to delete one CommunicationTemplate.
      * @example
-     * // Delete one GlobalWhatsAppTemplate
-     * const GlobalWhatsAppTemplate = await prisma.globalWhatsAppTemplate.delete({
+     * // Delete one CommunicationTemplate
+     * const CommunicationTemplate = await prisma.communicationTemplate.delete({
      *   where: {
-     *     // ... filter to delete one GlobalWhatsAppTemplate
+     *     // ... filter to delete one CommunicationTemplate
      *   }
      * })
      * 
      */
-    delete<T extends GlobalWhatsAppTemplateDeleteArgs>(args: SelectSubset<T, GlobalWhatsAppTemplateDeleteArgs<ExtArgs>>): Prisma__GlobalWhatsAppTemplateClient<$Result.GetResult<Prisma.$GlobalWhatsAppTemplatePayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends CommunicationTemplateDeleteArgs>(args: SelectSubset<T, CommunicationTemplateDeleteArgs<ExtArgs>>): Prisma__CommunicationTemplateClient<$Result.GetResult<Prisma.$CommunicationTemplatePayload<ExtArgs>, T, "delete">, never, ExtArgs>
 
     /**
-     * Update one GlobalWhatsAppTemplate.
-     * @param {GlobalWhatsAppTemplateUpdateArgs} args - Arguments to update one GlobalWhatsAppTemplate.
+     * Update one CommunicationTemplate.
+     * @param {CommunicationTemplateUpdateArgs} args - Arguments to update one CommunicationTemplate.
      * @example
-     * // Update one GlobalWhatsAppTemplate
-     * const globalWhatsAppTemplate = await prisma.globalWhatsAppTemplate.update({
+     * // Update one CommunicationTemplate
+     * const communicationTemplate = await prisma.communicationTemplate.update({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -54348,30 +54502,30 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends GlobalWhatsAppTemplateUpdateArgs>(args: SelectSubset<T, GlobalWhatsAppTemplateUpdateArgs<ExtArgs>>): Prisma__GlobalWhatsAppTemplateClient<$Result.GetResult<Prisma.$GlobalWhatsAppTemplatePayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends CommunicationTemplateUpdateArgs>(args: SelectSubset<T, CommunicationTemplateUpdateArgs<ExtArgs>>): Prisma__CommunicationTemplateClient<$Result.GetResult<Prisma.$CommunicationTemplatePayload<ExtArgs>, T, "update">, never, ExtArgs>
 
     /**
-     * Delete zero or more GlobalWhatsAppTemplates.
-     * @param {GlobalWhatsAppTemplateDeleteManyArgs} args - Arguments to filter GlobalWhatsAppTemplates to delete.
+     * Delete zero or more CommunicationTemplates.
+     * @param {CommunicationTemplateDeleteManyArgs} args - Arguments to filter CommunicationTemplates to delete.
      * @example
-     * // Delete a few GlobalWhatsAppTemplates
-     * const { count } = await prisma.globalWhatsAppTemplate.deleteMany({
+     * // Delete a few CommunicationTemplates
+     * const { count } = await prisma.communicationTemplate.deleteMany({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      * 
      */
-    deleteMany<T extends GlobalWhatsAppTemplateDeleteManyArgs>(args?: SelectSubset<T, GlobalWhatsAppTemplateDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    deleteMany<T extends CommunicationTemplateDeleteManyArgs>(args?: SelectSubset<T, CommunicationTemplateDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more GlobalWhatsAppTemplates.
+     * Update zero or more CommunicationTemplates.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {GlobalWhatsAppTemplateUpdateManyArgs} args - Arguments to update one or more rows.
+     * @param {CommunicationTemplateUpdateManyArgs} args - Arguments to update one or more rows.
      * @example
-     * // Update many GlobalWhatsAppTemplates
-     * const globalWhatsAppTemplate = await prisma.globalWhatsAppTemplate.updateMany({
+     * // Update many CommunicationTemplates
+     * const communicationTemplate = await prisma.communicationTemplate.updateMany({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -54381,56 +54535,56 @@ export namespace Prisma {
      * })
      * 
      */
-    updateMany<T extends GlobalWhatsAppTemplateUpdateManyArgs>(args: SelectSubset<T, GlobalWhatsAppTemplateUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    updateMany<T extends CommunicationTemplateUpdateManyArgs>(args: SelectSubset<T, CommunicationTemplateUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create or update one GlobalWhatsAppTemplate.
-     * @param {GlobalWhatsAppTemplateUpsertArgs} args - Arguments to update or create a GlobalWhatsAppTemplate.
+     * Create or update one CommunicationTemplate.
+     * @param {CommunicationTemplateUpsertArgs} args - Arguments to update or create a CommunicationTemplate.
      * @example
-     * // Update or create a GlobalWhatsAppTemplate
-     * const globalWhatsAppTemplate = await prisma.globalWhatsAppTemplate.upsert({
+     * // Update or create a CommunicationTemplate
+     * const communicationTemplate = await prisma.communicationTemplate.upsert({
      *   create: {
-     *     // ... data to create a GlobalWhatsAppTemplate
+     *     // ... data to create a CommunicationTemplate
      *   },
      *   update: {
      *     // ... in case it already exists, update
      *   },
      *   where: {
-     *     // ... the filter for the GlobalWhatsAppTemplate we want to update
+     *     // ... the filter for the CommunicationTemplate we want to update
      *   }
      * })
      */
-    upsert<T extends GlobalWhatsAppTemplateUpsertArgs>(args: SelectSubset<T, GlobalWhatsAppTemplateUpsertArgs<ExtArgs>>): Prisma__GlobalWhatsAppTemplateClient<$Result.GetResult<Prisma.$GlobalWhatsAppTemplatePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends CommunicationTemplateUpsertArgs>(args: SelectSubset<T, CommunicationTemplateUpsertArgs<ExtArgs>>): Prisma__CommunicationTemplateClient<$Result.GetResult<Prisma.$CommunicationTemplatePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
 
 
     /**
-     * Count the number of GlobalWhatsAppTemplates.
+     * Count the number of CommunicationTemplates.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {GlobalWhatsAppTemplateCountArgs} args - Arguments to filter GlobalWhatsAppTemplates to count.
+     * @param {CommunicationTemplateCountArgs} args - Arguments to filter CommunicationTemplates to count.
      * @example
-     * // Count the number of GlobalWhatsAppTemplates
-     * const count = await prisma.globalWhatsAppTemplate.count({
+     * // Count the number of CommunicationTemplates
+     * const count = await prisma.communicationTemplate.count({
      *   where: {
-     *     // ... the filter for the GlobalWhatsAppTemplates we want to count
+     *     // ... the filter for the CommunicationTemplates we want to count
      *   }
      * })
     **/
-    count<T extends GlobalWhatsAppTemplateCountArgs>(
-      args?: Subset<T, GlobalWhatsAppTemplateCountArgs>,
+    count<T extends CommunicationTemplateCountArgs>(
+      args?: Subset<T, CommunicationTemplateCountArgs>,
     ): Prisma.PrismaPromise<
       T extends $Utils.Record<'select', any>
         ? T['select'] extends true
           ? number
-          : GetScalarType<T['select'], GlobalWhatsAppTemplateCountAggregateOutputType>
+          : GetScalarType<T['select'], CommunicationTemplateCountAggregateOutputType>
         : number
     >
 
     /**
-     * Allows you to perform aggregations operations on a GlobalWhatsAppTemplate.
+     * Allows you to perform aggregations operations on a CommunicationTemplate.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {GlobalWhatsAppTemplateAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @param {CommunicationTemplateAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
      * @example
      * // Ordered by age ascending
      * // Where email contains prisma.io
@@ -54450,13 +54604,13 @@ export namespace Prisma {
      *   take: 10,
      * })
     **/
-    aggregate<T extends GlobalWhatsAppTemplateAggregateArgs>(args: Subset<T, GlobalWhatsAppTemplateAggregateArgs>): Prisma.PrismaPromise<GetGlobalWhatsAppTemplateAggregateType<T>>
+    aggregate<T extends CommunicationTemplateAggregateArgs>(args: Subset<T, CommunicationTemplateAggregateArgs>): Prisma.PrismaPromise<GetCommunicationTemplateAggregateType<T>>
 
     /**
-     * Group by GlobalWhatsAppTemplate.
+     * Group by CommunicationTemplate.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {GlobalWhatsAppTemplateGroupByArgs} args - Group by arguments.
+     * @param {CommunicationTemplateGroupByArgs} args - Group by arguments.
      * @example
      * // Group by city, order by createdAt, get count
      * const result = await prisma.user.groupBy({
@@ -54471,14 +54625,14 @@ export namespace Prisma {
      * 
     **/
     groupBy<
-      T extends GlobalWhatsAppTemplateGroupByArgs,
+      T extends CommunicationTemplateGroupByArgs,
       HasSelectOrTake extends Or<
         Extends<'skip', Keys<T>>,
         Extends<'take', Keys<T>>
       >,
       OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: GlobalWhatsAppTemplateGroupByArgs['orderBy'] }
-        : { orderBy?: GlobalWhatsAppTemplateGroupByArgs['orderBy'] },
+        ? { orderBy: CommunicationTemplateGroupByArgs['orderBy'] }
+        : { orderBy?: CommunicationTemplateGroupByArgs['orderBy'] },
       OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
       ByFields extends MaybeTupleToUnion<T['by']>,
       ByValid extends Has<ByFields, OrderFields>,
@@ -54527,21 +54681,22 @@ export namespace Prisma {
             ? never
             : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
         }[OrderFields]
-    >(args: SubsetIntersection<T, GlobalWhatsAppTemplateGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetGlobalWhatsAppTemplateGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+    >(args: SubsetIntersection<T, CommunicationTemplateGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCommunicationTemplateGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
   /**
-   * Fields of the GlobalWhatsAppTemplate model
+   * Fields of the CommunicationTemplate model
    */
-  readonly fields: GlobalWhatsAppTemplateFieldRefs;
+  readonly fields: CommunicationTemplateFieldRefs;
   }
 
   /**
-   * The delegate class that acts as a "Promise-like" for GlobalWhatsAppTemplate.
+   * The delegate class that acts as a "Promise-like" for CommunicationTemplate.
    * Why is this prefixed with `Prisma__`?
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__GlobalWhatsAppTemplateClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__CommunicationTemplateClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    campaignSteps<T extends CommunicationTemplate$campaignStepsArgs<ExtArgs> = {}>(args?: Subset<T, CommunicationTemplate$campaignStepsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlatformCampaignStepPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -54568,310 +54723,371 @@ export namespace Prisma {
 
 
   /**
-   * Fields of the GlobalWhatsAppTemplate model
+   * Fields of the CommunicationTemplate model
    */ 
-  interface GlobalWhatsAppTemplateFieldRefs {
-    readonly id: FieldRef<"GlobalWhatsAppTemplate", 'String'>
-    readonly name: FieldRef<"GlobalWhatsAppTemplate", 'String'>
-    readonly category: FieldRef<"GlobalWhatsAppTemplate", 'String'>
-    readonly language: FieldRef<"GlobalWhatsAppTemplate", 'String'>
-    readonly defaultHeader: FieldRef<"GlobalWhatsAppTemplate", 'String'>
-    readonly defaultBody: FieldRef<"GlobalWhatsAppTemplate", 'String'>
-    readonly defaultFooter: FieldRef<"GlobalWhatsAppTemplate", 'String'>
-    readonly defaultButtons: FieldRef<"GlobalWhatsAppTemplate", 'Json'>
-    readonly buttonType: FieldRef<"GlobalWhatsAppTemplate", 'String'>
-    readonly buttons: FieldRef<"GlobalWhatsAppTemplate", 'Json'>
-    readonly useRichFormatting: FieldRef<"GlobalWhatsAppTemplate", 'Boolean'>
-    readonly variables: FieldRef<"GlobalWhatsAppTemplate", 'String[]'>
-    readonly description: FieldRef<"GlobalWhatsAppTemplate", 'String'>
-    readonly isRecommended: FieldRef<"GlobalWhatsAppTemplate", 'Boolean'>
-    readonly createdAt: FieldRef<"GlobalWhatsAppTemplate", 'DateTime'>
-    readonly updatedAt: FieldRef<"GlobalWhatsAppTemplate", 'DateTime'>
+  interface CommunicationTemplateFieldRefs {
+    readonly id: FieldRef<"CommunicationTemplate", 'String'>
+    readonly name: FieldRef<"CommunicationTemplate", 'String'>
+    readonly type: FieldRef<"CommunicationTemplate", 'String'>
+    readonly category: FieldRef<"CommunicationTemplate", 'String'>
+    readonly language: FieldRef<"CommunicationTemplate", 'String'>
+    readonly subject: FieldRef<"CommunicationTemplate", 'String'>
+    readonly content: FieldRef<"CommunicationTemplate", 'String'>
+    readonly header: FieldRef<"CommunicationTemplate", 'String'>
+    readonly footer: FieldRef<"CommunicationTemplate", 'String'>
+    readonly metadata: FieldRef<"CommunicationTemplate", 'Json'>
+    readonly variables: FieldRef<"CommunicationTemplate", 'String[]'>
+    readonly description: FieldRef<"CommunicationTemplate", 'String'>
+    readonly isSystem: FieldRef<"CommunicationTemplate", 'Boolean'>
+    readonly isShared: FieldRef<"CommunicationTemplate", 'Boolean'>
+    readonly isRecommended: FieldRef<"CommunicationTemplate", 'Boolean'>
+    readonly createdAt: FieldRef<"CommunicationTemplate", 'DateTime'>
+    readonly updatedAt: FieldRef<"CommunicationTemplate", 'DateTime'>
   }
     
 
   // Custom InputTypes
   /**
-   * GlobalWhatsAppTemplate findUnique
+   * CommunicationTemplate findUnique
    */
-  export type GlobalWhatsAppTemplateFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CommunicationTemplateFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the GlobalWhatsAppTemplate
+     * Select specific fields to fetch from the CommunicationTemplate
      */
-    select?: GlobalWhatsAppTemplateSelect<ExtArgs> | null
+    select?: CommunicationTemplateSelect<ExtArgs> | null
     /**
-     * Filter, which GlobalWhatsAppTemplate to fetch.
+     * Choose, which related nodes to fetch as well
      */
-    where: GlobalWhatsAppTemplateWhereUniqueInput
+    include?: CommunicationTemplateInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunicationTemplate to fetch.
+     */
+    where: CommunicationTemplateWhereUniqueInput
   }
 
   /**
-   * GlobalWhatsAppTemplate findUniqueOrThrow
+   * CommunicationTemplate findUniqueOrThrow
    */
-  export type GlobalWhatsAppTemplateFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CommunicationTemplateFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the GlobalWhatsAppTemplate
+     * Select specific fields to fetch from the CommunicationTemplate
      */
-    select?: GlobalWhatsAppTemplateSelect<ExtArgs> | null
+    select?: CommunicationTemplateSelect<ExtArgs> | null
     /**
-     * Filter, which GlobalWhatsAppTemplate to fetch.
+     * Choose, which related nodes to fetch as well
      */
-    where: GlobalWhatsAppTemplateWhereUniqueInput
+    include?: CommunicationTemplateInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunicationTemplate to fetch.
+     */
+    where: CommunicationTemplateWhereUniqueInput
   }
 
   /**
-   * GlobalWhatsAppTemplate findFirst
+   * CommunicationTemplate findFirst
    */
-  export type GlobalWhatsAppTemplateFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CommunicationTemplateFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the GlobalWhatsAppTemplate
+     * Select specific fields to fetch from the CommunicationTemplate
      */
-    select?: GlobalWhatsAppTemplateSelect<ExtArgs> | null
+    select?: CommunicationTemplateSelect<ExtArgs> | null
     /**
-     * Filter, which GlobalWhatsAppTemplate to fetch.
+     * Choose, which related nodes to fetch as well
      */
-    where?: GlobalWhatsAppTemplateWhereInput
+    include?: CommunicationTemplateInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunicationTemplate to fetch.
+     */
+    where?: CommunicationTemplateWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of GlobalWhatsAppTemplates to fetch.
+     * Determine the order of CommunicationTemplates to fetch.
      */
-    orderBy?: GlobalWhatsAppTemplateOrderByWithRelationInput | GlobalWhatsAppTemplateOrderByWithRelationInput[]
+    orderBy?: CommunicationTemplateOrderByWithRelationInput | CommunicationTemplateOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for GlobalWhatsAppTemplates.
+     * Sets the position for searching for CommunicationTemplates.
      */
-    cursor?: GlobalWhatsAppTemplateWhereUniqueInput
+    cursor?: CommunicationTemplateWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` GlobalWhatsAppTemplates from the position of the cursor.
+     * Take `±n` CommunicationTemplates from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` GlobalWhatsAppTemplates.
+     * Skip the first `n` CommunicationTemplates.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of GlobalWhatsAppTemplates.
+     * Filter by unique combinations of CommunicationTemplates.
      */
-    distinct?: GlobalWhatsAppTemplateScalarFieldEnum | GlobalWhatsAppTemplateScalarFieldEnum[]
+    distinct?: CommunicationTemplateScalarFieldEnum | CommunicationTemplateScalarFieldEnum[]
   }
 
   /**
-   * GlobalWhatsAppTemplate findFirstOrThrow
+   * CommunicationTemplate findFirstOrThrow
    */
-  export type GlobalWhatsAppTemplateFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CommunicationTemplateFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the GlobalWhatsAppTemplate
+     * Select specific fields to fetch from the CommunicationTemplate
      */
-    select?: GlobalWhatsAppTemplateSelect<ExtArgs> | null
+    select?: CommunicationTemplateSelect<ExtArgs> | null
     /**
-     * Filter, which GlobalWhatsAppTemplate to fetch.
+     * Choose, which related nodes to fetch as well
      */
-    where?: GlobalWhatsAppTemplateWhereInput
+    include?: CommunicationTemplateInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunicationTemplate to fetch.
+     */
+    where?: CommunicationTemplateWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of GlobalWhatsAppTemplates to fetch.
+     * Determine the order of CommunicationTemplates to fetch.
      */
-    orderBy?: GlobalWhatsAppTemplateOrderByWithRelationInput | GlobalWhatsAppTemplateOrderByWithRelationInput[]
+    orderBy?: CommunicationTemplateOrderByWithRelationInput | CommunicationTemplateOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for GlobalWhatsAppTemplates.
+     * Sets the position for searching for CommunicationTemplates.
      */
-    cursor?: GlobalWhatsAppTemplateWhereUniqueInput
+    cursor?: CommunicationTemplateWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` GlobalWhatsAppTemplates from the position of the cursor.
+     * Take `±n` CommunicationTemplates from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` GlobalWhatsAppTemplates.
+     * Skip the first `n` CommunicationTemplates.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of GlobalWhatsAppTemplates.
+     * Filter by unique combinations of CommunicationTemplates.
      */
-    distinct?: GlobalWhatsAppTemplateScalarFieldEnum | GlobalWhatsAppTemplateScalarFieldEnum[]
+    distinct?: CommunicationTemplateScalarFieldEnum | CommunicationTemplateScalarFieldEnum[]
   }
 
   /**
-   * GlobalWhatsAppTemplate findMany
+   * CommunicationTemplate findMany
    */
-  export type GlobalWhatsAppTemplateFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CommunicationTemplateFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the GlobalWhatsAppTemplate
+     * Select specific fields to fetch from the CommunicationTemplate
      */
-    select?: GlobalWhatsAppTemplateSelect<ExtArgs> | null
+    select?: CommunicationTemplateSelect<ExtArgs> | null
     /**
-     * Filter, which GlobalWhatsAppTemplates to fetch.
+     * Choose, which related nodes to fetch as well
      */
-    where?: GlobalWhatsAppTemplateWhereInput
+    include?: CommunicationTemplateInclude<ExtArgs> | null
+    /**
+     * Filter, which CommunicationTemplates to fetch.
+     */
+    where?: CommunicationTemplateWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of GlobalWhatsAppTemplates to fetch.
+     * Determine the order of CommunicationTemplates to fetch.
      */
-    orderBy?: GlobalWhatsAppTemplateOrderByWithRelationInput | GlobalWhatsAppTemplateOrderByWithRelationInput[]
+    orderBy?: CommunicationTemplateOrderByWithRelationInput | CommunicationTemplateOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for listing GlobalWhatsAppTemplates.
+     * Sets the position for listing CommunicationTemplates.
      */
-    cursor?: GlobalWhatsAppTemplateWhereUniqueInput
+    cursor?: CommunicationTemplateWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` GlobalWhatsAppTemplates from the position of the cursor.
+     * Take `±n` CommunicationTemplates from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` GlobalWhatsAppTemplates.
+     * Skip the first `n` CommunicationTemplates.
      */
     skip?: number
-    distinct?: GlobalWhatsAppTemplateScalarFieldEnum | GlobalWhatsAppTemplateScalarFieldEnum[]
+    distinct?: CommunicationTemplateScalarFieldEnum | CommunicationTemplateScalarFieldEnum[]
   }
 
   /**
-   * GlobalWhatsAppTemplate create
+   * CommunicationTemplate create
    */
-  export type GlobalWhatsAppTemplateCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CommunicationTemplateCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the GlobalWhatsAppTemplate
+     * Select specific fields to fetch from the CommunicationTemplate
      */
-    select?: GlobalWhatsAppTemplateSelect<ExtArgs> | null
+    select?: CommunicationTemplateSelect<ExtArgs> | null
     /**
-     * The data needed to create a GlobalWhatsAppTemplate.
+     * Choose, which related nodes to fetch as well
      */
-    data: XOR<GlobalWhatsAppTemplateCreateInput, GlobalWhatsAppTemplateUncheckedCreateInput>
+    include?: CommunicationTemplateInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CommunicationTemplate.
+     */
+    data: XOR<CommunicationTemplateCreateInput, CommunicationTemplateUncheckedCreateInput>
   }
 
   /**
-   * GlobalWhatsAppTemplate createMany
+   * CommunicationTemplate createMany
    */
-  export type GlobalWhatsAppTemplateCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CommunicationTemplateCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to create many GlobalWhatsAppTemplates.
+     * The data used to create many CommunicationTemplates.
      */
-    data: GlobalWhatsAppTemplateCreateManyInput | GlobalWhatsAppTemplateCreateManyInput[]
+    data: CommunicationTemplateCreateManyInput | CommunicationTemplateCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * GlobalWhatsAppTemplate createManyAndReturn
+   * CommunicationTemplate createManyAndReturn
    */
-  export type GlobalWhatsAppTemplateCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CommunicationTemplateCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the GlobalWhatsAppTemplate
+     * Select specific fields to fetch from the CommunicationTemplate
      */
-    select?: GlobalWhatsAppTemplateSelectCreateManyAndReturn<ExtArgs> | null
+    select?: CommunicationTemplateSelectCreateManyAndReturn<ExtArgs> | null
     /**
-     * The data used to create many GlobalWhatsAppTemplates.
+     * The data used to create many CommunicationTemplates.
      */
-    data: GlobalWhatsAppTemplateCreateManyInput | GlobalWhatsAppTemplateCreateManyInput[]
+    data: CommunicationTemplateCreateManyInput | CommunicationTemplateCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * GlobalWhatsAppTemplate update
+   * CommunicationTemplate update
    */
-  export type GlobalWhatsAppTemplateUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CommunicationTemplateUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the GlobalWhatsAppTemplate
+     * Select specific fields to fetch from the CommunicationTemplate
      */
-    select?: GlobalWhatsAppTemplateSelect<ExtArgs> | null
+    select?: CommunicationTemplateSelect<ExtArgs> | null
     /**
-     * The data needed to update a GlobalWhatsAppTemplate.
+     * Choose, which related nodes to fetch as well
      */
-    data: XOR<GlobalWhatsAppTemplateUpdateInput, GlobalWhatsAppTemplateUncheckedUpdateInput>
+    include?: CommunicationTemplateInclude<ExtArgs> | null
     /**
-     * Choose, which GlobalWhatsAppTemplate to update.
+     * The data needed to update a CommunicationTemplate.
      */
-    where: GlobalWhatsAppTemplateWhereUniqueInput
+    data: XOR<CommunicationTemplateUpdateInput, CommunicationTemplateUncheckedUpdateInput>
+    /**
+     * Choose, which CommunicationTemplate to update.
+     */
+    where: CommunicationTemplateWhereUniqueInput
   }
 
   /**
-   * GlobalWhatsAppTemplate updateMany
+   * CommunicationTemplate updateMany
    */
-  export type GlobalWhatsAppTemplateUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CommunicationTemplateUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to update GlobalWhatsAppTemplates.
+     * The data used to update CommunicationTemplates.
      */
-    data: XOR<GlobalWhatsAppTemplateUpdateManyMutationInput, GlobalWhatsAppTemplateUncheckedUpdateManyInput>
+    data: XOR<CommunicationTemplateUpdateManyMutationInput, CommunicationTemplateUncheckedUpdateManyInput>
     /**
-     * Filter which GlobalWhatsAppTemplates to update
+     * Filter which CommunicationTemplates to update
      */
-    where?: GlobalWhatsAppTemplateWhereInput
+    where?: CommunicationTemplateWhereInput
   }
 
   /**
-   * GlobalWhatsAppTemplate upsert
+   * CommunicationTemplate upsert
    */
-  export type GlobalWhatsAppTemplateUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CommunicationTemplateUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the GlobalWhatsAppTemplate
+     * Select specific fields to fetch from the CommunicationTemplate
      */
-    select?: GlobalWhatsAppTemplateSelect<ExtArgs> | null
+    select?: CommunicationTemplateSelect<ExtArgs> | null
     /**
-     * The filter to search for the GlobalWhatsAppTemplate to update in case it exists.
+     * Choose, which related nodes to fetch as well
      */
-    where: GlobalWhatsAppTemplateWhereUniqueInput
+    include?: CommunicationTemplateInclude<ExtArgs> | null
     /**
-     * In case the GlobalWhatsAppTemplate found by the `where` argument doesn't exist, create a new GlobalWhatsAppTemplate with this data.
+     * The filter to search for the CommunicationTemplate to update in case it exists.
      */
-    create: XOR<GlobalWhatsAppTemplateCreateInput, GlobalWhatsAppTemplateUncheckedCreateInput>
+    where: CommunicationTemplateWhereUniqueInput
     /**
-     * In case the GlobalWhatsAppTemplate was found with the provided `where` argument, update it with this data.
+     * In case the CommunicationTemplate found by the `where` argument doesn't exist, create a new CommunicationTemplate with this data.
      */
-    update: XOR<GlobalWhatsAppTemplateUpdateInput, GlobalWhatsAppTemplateUncheckedUpdateInput>
+    create: XOR<CommunicationTemplateCreateInput, CommunicationTemplateUncheckedCreateInput>
+    /**
+     * In case the CommunicationTemplate was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CommunicationTemplateUpdateInput, CommunicationTemplateUncheckedUpdateInput>
   }
 
   /**
-   * GlobalWhatsAppTemplate delete
+   * CommunicationTemplate delete
    */
-  export type GlobalWhatsAppTemplateDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CommunicationTemplateDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the GlobalWhatsAppTemplate
+     * Select specific fields to fetch from the CommunicationTemplate
      */
-    select?: GlobalWhatsAppTemplateSelect<ExtArgs> | null
+    select?: CommunicationTemplateSelect<ExtArgs> | null
     /**
-     * Filter which GlobalWhatsAppTemplate to delete.
+     * Choose, which related nodes to fetch as well
      */
-    where: GlobalWhatsAppTemplateWhereUniqueInput
+    include?: CommunicationTemplateInclude<ExtArgs> | null
+    /**
+     * Filter which CommunicationTemplate to delete.
+     */
+    where: CommunicationTemplateWhereUniqueInput
   }
 
   /**
-   * GlobalWhatsAppTemplate deleteMany
+   * CommunicationTemplate deleteMany
    */
-  export type GlobalWhatsAppTemplateDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CommunicationTemplateDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which GlobalWhatsAppTemplates to delete
+     * Filter which CommunicationTemplates to delete
      */
-    where?: GlobalWhatsAppTemplateWhereInput
+    where?: CommunicationTemplateWhereInput
   }
 
   /**
-   * GlobalWhatsAppTemplate without action
+   * CommunicationTemplate.campaignSteps
    */
-  export type GlobalWhatsAppTemplateDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CommunicationTemplate$campaignStepsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the GlobalWhatsAppTemplate
+     * Select specific fields to fetch from the PlatformCampaignStep
      */
-    select?: GlobalWhatsAppTemplateSelect<ExtArgs> | null
+    select?: PlatformCampaignStepSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlatformCampaignStepInclude<ExtArgs> | null
+    where?: PlatformCampaignStepWhereInput
+    orderBy?: PlatformCampaignStepOrderByWithRelationInput | PlatformCampaignStepOrderByWithRelationInput[]
+    cursor?: PlatformCampaignStepWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PlatformCampaignStepScalarFieldEnum | PlatformCampaignStepScalarFieldEnum[]
+  }
+
+  /**
+   * CommunicationTemplate without action
+   */
+  export type CommunicationTemplateDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CommunicationTemplate
+     */
+    select?: CommunicationTemplateSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommunicationTemplateInclude<ExtArgs> | null
   }
 
 
@@ -55457,20 +55673,21 @@ export namespace Prisma {
   export type DatabaseConfigHistoryScalarFieldEnum = (typeof DatabaseConfigHistoryScalarFieldEnum)[keyof typeof DatabaseConfigHistoryScalarFieldEnum]
 
 
-  export const TenantAdminTemporaryPasswordScalarFieldEnum: {
+  export const VerificationTokenScalarFieldEnum: {
     id: 'id',
+    identifier: 'identifier',
+    token: 'token',
+    expires: 'expires',
+    type: 'type',
     tenantId: 'tenantId',
     userId: 'userId',
-    userEmail: 'userEmail',
-    encryptedPassword: 'encryptedPassword',
-    expiresAt: 'expiresAt',
     isUsed: 'isUsed',
     usedAt: 'usedAt',
     createdAt: 'createdAt',
     createdBy: 'createdBy'
   };
 
-  export type TenantAdminTemporaryPasswordScalarFieldEnum = (typeof TenantAdminTemporaryPasswordScalarFieldEnum)[keyof typeof TenantAdminTemporaryPasswordScalarFieldEnum]
+  export type VerificationTokenScalarFieldEnum = (typeof VerificationTokenScalarFieldEnum)[keyof typeof VerificationTokenScalarFieldEnum]
 
 
   export const PlatformIntegrationScalarFieldEnum: {
@@ -55597,6 +55814,7 @@ export namespace Prisma {
     description: 'description',
     type: 'type',
     status: 'status',
+    targetType: 'targetType',
     targetAudience: 'targetAudience',
     channels: 'channels',
     startDate: 'startDate',
@@ -55629,6 +55847,7 @@ export namespace Prisma {
     type: 'type',
     subject: 'subject',
     content: 'content',
+    templateId: 'templateId',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -55655,6 +55874,7 @@ export namespace Prisma {
     id: 'id',
     campaignId: 'campaignId',
     tenantId: 'tenantId',
+    leadId: 'leadId',
     recipientEmail: 'recipientEmail',
     recipientName: 'recipientName',
     channel: 'channel',
@@ -55736,26 +55956,27 @@ export namespace Prisma {
   export type LeadImportBatchScalarFieldEnum = (typeof LeadImportBatchScalarFieldEnum)[keyof typeof LeadImportBatchScalarFieldEnum]
 
 
-  export const GlobalWhatsAppTemplateScalarFieldEnum: {
+  export const CommunicationTemplateScalarFieldEnum: {
     id: 'id',
     name: 'name',
+    type: 'type',
     category: 'category',
     language: 'language',
-    defaultHeader: 'defaultHeader',
-    defaultBody: 'defaultBody',
-    defaultFooter: 'defaultFooter',
-    defaultButtons: 'defaultButtons',
-    buttonType: 'buttonType',
-    buttons: 'buttons',
-    useRichFormatting: 'useRichFormatting',
+    subject: 'subject',
+    content: 'content',
+    header: 'header',
+    footer: 'footer',
+    metadata: 'metadata',
     variables: 'variables',
     description: 'description',
+    isSystem: 'isSystem',
+    isShared: 'isShared',
     isRecommended: 'isRecommended',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
 
-  export type GlobalWhatsAppTemplateScalarFieldEnum = (typeof GlobalWhatsAppTemplateScalarFieldEnum)[keyof typeof GlobalWhatsAppTemplateScalarFieldEnum]
+  export type CommunicationTemplateScalarFieldEnum = (typeof CommunicationTemplateScalarFieldEnum)[keyof typeof CommunicationTemplateScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -56292,7 +56513,7 @@ export namespace Prisma {
     auditLogs?: AuditLogListRelationFilter
     apiKeys?: SuperAdminAPIKeyListRelationFilter
     databaseConfigChanges?: DatabaseConfigHistoryListRelationFilter
-    temporaryPasswords?: TenantAdminTemporaryPasswordListRelationFilter
+    createdVerificationTokens?: VerificationTokenListRelationFilter
     platformIntegrations?: PlatformIntegrationListRelationFilter
     createdByAdmin?: XOR<SuperAdminNullableRelationFilter, SuperAdminWhereInput> | null
     createdAdmins?: SuperAdminListRelationFilter
@@ -56317,7 +56538,7 @@ export namespace Prisma {
     auditLogs?: AuditLogOrderByRelationAggregateInput
     apiKeys?: SuperAdminAPIKeyOrderByRelationAggregateInput
     databaseConfigChanges?: DatabaseConfigHistoryOrderByRelationAggregateInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordOrderByRelationAggregateInput
+    createdVerificationTokens?: VerificationTokenOrderByRelationAggregateInput
     platformIntegrations?: PlatformIntegrationOrderByRelationAggregateInput
     createdByAdmin?: SuperAdminOrderByWithRelationInput
     createdAdmins?: SuperAdminOrderByRelationAggregateInput
@@ -56345,7 +56566,7 @@ export namespace Prisma {
     auditLogs?: AuditLogListRelationFilter
     apiKeys?: SuperAdminAPIKeyListRelationFilter
     databaseConfigChanges?: DatabaseConfigHistoryListRelationFilter
-    temporaryPasswords?: TenantAdminTemporaryPasswordListRelationFilter
+    createdVerificationTokens?: VerificationTokenListRelationFilter
     platformIntegrations?: PlatformIntegrationListRelationFilter
     createdByAdmin?: XOR<SuperAdminNullableRelationFilter, SuperAdminWhereInput> | null
     createdAdmins?: SuperAdminListRelationFilter
@@ -56982,7 +57203,7 @@ export namespace Prisma {
     metrics?: XOR<TenantMetricsNullableRelationFilter, TenantMetricsWhereInput> | null
     specialties?: TenantSpecialtyListRelationFilter
     databaseConfigHistory?: DatabaseConfigHistoryListRelationFilter
-    temporaryPasswords?: TenantAdminTemporaryPasswordListRelationFilter
+    verificationTokens?: VerificationTokenListRelationFilter
     messagingConfig?: XOR<MessagingProviderConfigNullableRelationFilter, MessagingProviderConfigWhereInput> | null
     billingProfile?: XOR<BillingProfileNullableRelationFilter, BillingProfileWhereInput> | null
     invoices?: PlatformInvoiceListRelationFilter
@@ -57054,7 +57275,7 @@ export namespace Prisma {
     metrics?: TenantMetricsOrderByWithRelationInput
     specialties?: TenantSpecialtyOrderByRelationAggregateInput
     databaseConfigHistory?: DatabaseConfigHistoryOrderByRelationAggregateInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordOrderByRelationAggregateInput
+    verificationTokens?: VerificationTokenOrderByRelationAggregateInput
     messagingConfig?: MessagingProviderConfigOrderByWithRelationInput
     billingProfile?: BillingProfileOrderByWithRelationInput
     invoices?: PlatformInvoiceOrderByRelationAggregateInput
@@ -57129,7 +57350,7 @@ export namespace Prisma {
     metrics?: XOR<TenantMetricsNullableRelationFilter, TenantMetricsWhereInput> | null
     specialties?: TenantSpecialtyListRelationFilter
     databaseConfigHistory?: DatabaseConfigHistoryListRelationFilter
-    temporaryPasswords?: TenantAdminTemporaryPasswordListRelationFilter
+    verificationTokens?: VerificationTokenListRelationFilter
     messagingConfig?: XOR<MessagingProviderConfigNullableRelationFilter, MessagingProviderConfigWhereInput> | null
     billingProfile?: XOR<BillingProfileNullableRelationFilter, BillingProfileWhereInput> | null
     invoices?: PlatformInvoiceListRelationFilter
@@ -58850,88 +59071,93 @@ export namespace Prisma {
     timestamp?: DateTimeWithAggregatesFilter<"DatabaseConfigHistory"> | Date | string
   }
 
-  export type TenantAdminTemporaryPasswordWhereInput = {
-    AND?: TenantAdminTemporaryPasswordWhereInput | TenantAdminTemporaryPasswordWhereInput[]
-    OR?: TenantAdminTemporaryPasswordWhereInput[]
-    NOT?: TenantAdminTemporaryPasswordWhereInput | TenantAdminTemporaryPasswordWhereInput[]
-    id?: StringFilter<"TenantAdminTemporaryPassword"> | string
-    tenantId?: StringFilter<"TenantAdminTemporaryPassword"> | string
-    userId?: StringFilter<"TenantAdminTemporaryPassword"> | string
-    userEmail?: StringFilter<"TenantAdminTemporaryPassword"> | string
-    encryptedPassword?: StringFilter<"TenantAdminTemporaryPassword"> | string
-    expiresAt?: DateTimeFilter<"TenantAdminTemporaryPassword"> | Date | string
-    isUsed?: BoolFilter<"TenantAdminTemporaryPassword"> | boolean
-    usedAt?: DateTimeNullableFilter<"TenantAdminTemporaryPassword"> | Date | string | null
-    createdAt?: DateTimeFilter<"TenantAdminTemporaryPassword"> | Date | string
-    createdBy?: StringFilter<"TenantAdminTemporaryPassword"> | string
-    tenant?: XOR<TenantRelationFilter, TenantWhereInput>
-    creator?: XOR<SuperAdminRelationFilter, SuperAdminWhereInput>
+  export type VerificationTokenWhereInput = {
+    AND?: VerificationTokenWhereInput | VerificationTokenWhereInput[]
+    OR?: VerificationTokenWhereInput[]
+    NOT?: VerificationTokenWhereInput | VerificationTokenWhereInput[]
+    id?: StringFilter<"VerificationToken"> | string
+    identifier?: StringFilter<"VerificationToken"> | string
+    token?: StringFilter<"VerificationToken"> | string
+    expires?: DateTimeFilter<"VerificationToken"> | Date | string
+    type?: StringFilter<"VerificationToken"> | string
+    tenantId?: StringNullableFilter<"VerificationToken"> | string | null
+    userId?: StringNullableFilter<"VerificationToken"> | string | null
+    isUsed?: BoolFilter<"VerificationToken"> | boolean
+    usedAt?: DateTimeNullableFilter<"VerificationToken"> | Date | string | null
+    createdAt?: DateTimeFilter<"VerificationToken"> | Date | string
+    createdBy?: StringNullableFilter<"VerificationToken"> | string | null
+    tenant?: XOR<TenantNullableRelationFilter, TenantWhereInput> | null
+    creator?: XOR<SuperAdminNullableRelationFilter, SuperAdminWhereInput> | null
   }
 
-  export type TenantAdminTemporaryPasswordOrderByWithRelationInput = {
+  export type VerificationTokenOrderByWithRelationInput = {
     id?: SortOrder
-    tenantId?: SortOrder
-    userId?: SortOrder
-    userEmail?: SortOrder
-    encryptedPassword?: SortOrder
-    expiresAt?: SortOrder
+    identifier?: SortOrder
+    token?: SortOrder
+    expires?: SortOrder
+    type?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
+    userId?: SortOrderInput | SortOrder
     isUsed?: SortOrder
     usedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
-    createdBy?: SortOrder
+    createdBy?: SortOrderInput | SortOrder
     tenant?: TenantOrderByWithRelationInput
     creator?: SuperAdminOrderByWithRelationInput
   }
 
-  export type TenantAdminTemporaryPasswordWhereUniqueInput = Prisma.AtLeast<{
+  export type VerificationTokenWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    tenantId_userId?: TenantAdminTemporaryPasswordTenantIdUserIdCompoundUniqueInput
-    AND?: TenantAdminTemporaryPasswordWhereInput | TenantAdminTemporaryPasswordWhereInput[]
-    OR?: TenantAdminTemporaryPasswordWhereInput[]
-    NOT?: TenantAdminTemporaryPasswordWhereInput | TenantAdminTemporaryPasswordWhereInput[]
-    tenantId?: StringFilter<"TenantAdminTemporaryPassword"> | string
-    userId?: StringFilter<"TenantAdminTemporaryPassword"> | string
-    userEmail?: StringFilter<"TenantAdminTemporaryPassword"> | string
-    encryptedPassword?: StringFilter<"TenantAdminTemporaryPassword"> | string
-    expiresAt?: DateTimeFilter<"TenantAdminTemporaryPassword"> | Date | string
-    isUsed?: BoolFilter<"TenantAdminTemporaryPassword"> | boolean
-    usedAt?: DateTimeNullableFilter<"TenantAdminTemporaryPassword"> | Date | string | null
-    createdAt?: DateTimeFilter<"TenantAdminTemporaryPassword"> | Date | string
-    createdBy?: StringFilter<"TenantAdminTemporaryPassword"> | string
-    tenant?: XOR<TenantRelationFilter, TenantWhereInput>
-    creator?: XOR<SuperAdminRelationFilter, SuperAdminWhereInput>
-  }, "id" | "tenantId_userId">
+    token?: string
+    identifier_token?: VerificationTokenIdentifierTokenCompoundUniqueInput
+    AND?: VerificationTokenWhereInput | VerificationTokenWhereInput[]
+    OR?: VerificationTokenWhereInput[]
+    NOT?: VerificationTokenWhereInput | VerificationTokenWhereInput[]
+    identifier?: StringFilter<"VerificationToken"> | string
+    expires?: DateTimeFilter<"VerificationToken"> | Date | string
+    type?: StringFilter<"VerificationToken"> | string
+    tenantId?: StringNullableFilter<"VerificationToken"> | string | null
+    userId?: StringNullableFilter<"VerificationToken"> | string | null
+    isUsed?: BoolFilter<"VerificationToken"> | boolean
+    usedAt?: DateTimeNullableFilter<"VerificationToken"> | Date | string | null
+    createdAt?: DateTimeFilter<"VerificationToken"> | Date | string
+    createdBy?: StringNullableFilter<"VerificationToken"> | string | null
+    tenant?: XOR<TenantNullableRelationFilter, TenantWhereInput> | null
+    creator?: XOR<SuperAdminNullableRelationFilter, SuperAdminWhereInput> | null
+  }, "id" | "token" | "identifier_token">
 
-  export type TenantAdminTemporaryPasswordOrderByWithAggregationInput = {
+  export type VerificationTokenOrderByWithAggregationInput = {
     id?: SortOrder
-    tenantId?: SortOrder
-    userId?: SortOrder
-    userEmail?: SortOrder
-    encryptedPassword?: SortOrder
-    expiresAt?: SortOrder
+    identifier?: SortOrder
+    token?: SortOrder
+    expires?: SortOrder
+    type?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
+    userId?: SortOrderInput | SortOrder
     isUsed?: SortOrder
     usedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
-    createdBy?: SortOrder
-    _count?: TenantAdminTemporaryPasswordCountOrderByAggregateInput
-    _max?: TenantAdminTemporaryPasswordMaxOrderByAggregateInput
-    _min?: TenantAdminTemporaryPasswordMinOrderByAggregateInput
+    createdBy?: SortOrderInput | SortOrder
+    _count?: VerificationTokenCountOrderByAggregateInput
+    _max?: VerificationTokenMaxOrderByAggregateInput
+    _min?: VerificationTokenMinOrderByAggregateInput
   }
 
-  export type TenantAdminTemporaryPasswordScalarWhereWithAggregatesInput = {
-    AND?: TenantAdminTemporaryPasswordScalarWhereWithAggregatesInput | TenantAdminTemporaryPasswordScalarWhereWithAggregatesInput[]
-    OR?: TenantAdminTemporaryPasswordScalarWhereWithAggregatesInput[]
-    NOT?: TenantAdminTemporaryPasswordScalarWhereWithAggregatesInput | TenantAdminTemporaryPasswordScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"TenantAdminTemporaryPassword"> | string
-    tenantId?: StringWithAggregatesFilter<"TenantAdminTemporaryPassword"> | string
-    userId?: StringWithAggregatesFilter<"TenantAdminTemporaryPassword"> | string
-    userEmail?: StringWithAggregatesFilter<"TenantAdminTemporaryPassword"> | string
-    encryptedPassword?: StringWithAggregatesFilter<"TenantAdminTemporaryPassword"> | string
-    expiresAt?: DateTimeWithAggregatesFilter<"TenantAdminTemporaryPassword"> | Date | string
-    isUsed?: BoolWithAggregatesFilter<"TenantAdminTemporaryPassword"> | boolean
-    usedAt?: DateTimeNullableWithAggregatesFilter<"TenantAdminTemporaryPassword"> | Date | string | null
-    createdAt?: DateTimeWithAggregatesFilter<"TenantAdminTemporaryPassword"> | Date | string
-    createdBy?: StringWithAggregatesFilter<"TenantAdminTemporaryPassword"> | string
+  export type VerificationTokenScalarWhereWithAggregatesInput = {
+    AND?: VerificationTokenScalarWhereWithAggregatesInput | VerificationTokenScalarWhereWithAggregatesInput[]
+    OR?: VerificationTokenScalarWhereWithAggregatesInput[]
+    NOT?: VerificationTokenScalarWhereWithAggregatesInput | VerificationTokenScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"VerificationToken"> | string
+    identifier?: StringWithAggregatesFilter<"VerificationToken"> | string
+    token?: StringWithAggregatesFilter<"VerificationToken"> | string
+    expires?: DateTimeWithAggregatesFilter<"VerificationToken"> | Date | string
+    type?: StringWithAggregatesFilter<"VerificationToken"> | string
+    tenantId?: StringNullableWithAggregatesFilter<"VerificationToken"> | string | null
+    userId?: StringNullableWithAggregatesFilter<"VerificationToken"> | string | null
+    isUsed?: BoolWithAggregatesFilter<"VerificationToken"> | boolean
+    usedAt?: DateTimeNullableWithAggregatesFilter<"VerificationToken"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"VerificationToken"> | Date | string
+    createdBy?: StringNullableWithAggregatesFilter<"VerificationToken"> | string | null
   }
 
   export type PlatformIntegrationWhereInput = {
@@ -59544,6 +59770,7 @@ export namespace Prisma {
     description?: StringNullableFilter<"PlatformCampaign"> | string | null
     type?: StringFilter<"PlatformCampaign"> | string
     status?: StringFilter<"PlatformCampaign"> | string
+    targetType?: StringFilter<"PlatformCampaign"> | string
     targetAudience?: JsonFilter<"PlatformCampaign">
     channels?: StringNullableListFilter<"PlatformCampaign">
     startDate?: DateTimeFilter<"PlatformCampaign"> | Date | string
@@ -59574,6 +59801,7 @@ export namespace Prisma {
     description?: SortOrderInput | SortOrder
     type?: SortOrder
     status?: SortOrder
+    targetType?: SortOrder
     targetAudience?: SortOrder
     channels?: SortOrder
     startDate?: SortOrder
@@ -59607,6 +59835,7 @@ export namespace Prisma {
     description?: StringNullableFilter<"PlatformCampaign"> | string | null
     type?: StringFilter<"PlatformCampaign"> | string
     status?: StringFilter<"PlatformCampaign"> | string
+    targetType?: StringFilter<"PlatformCampaign"> | string
     targetAudience?: JsonFilter<"PlatformCampaign">
     channels?: StringNullableListFilter<"PlatformCampaign">
     startDate?: DateTimeFilter<"PlatformCampaign"> | Date | string
@@ -59637,6 +59866,7 @@ export namespace Prisma {
     description?: SortOrderInput | SortOrder
     type?: SortOrder
     status?: SortOrder
+    targetType?: SortOrder
     targetAudience?: SortOrder
     channels?: SortOrder
     startDate?: SortOrder
@@ -59672,6 +59902,7 @@ export namespace Prisma {
     description?: StringNullableWithAggregatesFilter<"PlatformCampaign"> | string | null
     type?: StringWithAggregatesFilter<"PlatformCampaign"> | string
     status?: StringWithAggregatesFilter<"PlatformCampaign"> | string
+    targetType?: StringWithAggregatesFilter<"PlatformCampaign"> | string
     targetAudience?: JsonWithAggregatesFilter<"PlatformCampaign">
     channels?: StringNullableListFilter<"PlatformCampaign">
     startDate?: DateTimeWithAggregatesFilter<"PlatformCampaign"> | Date | string
@@ -59704,8 +59935,10 @@ export namespace Prisma {
     type?: StringFilter<"PlatformCampaignStep"> | string
     subject?: StringNullableFilter<"PlatformCampaignStep"> | string | null
     content?: StringFilter<"PlatformCampaignStep"> | string
+    templateId?: StringNullableFilter<"PlatformCampaignStep"> | string | null
     createdAt?: DateTimeFilter<"PlatformCampaignStep"> | Date | string
     updatedAt?: DateTimeFilter<"PlatformCampaignStep"> | Date | string
+    template?: XOR<CommunicationTemplateNullableRelationFilter, CommunicationTemplateWhereInput> | null
     campaign?: XOR<PlatformCampaignRelationFilter, PlatformCampaignWhereInput>
   }
 
@@ -59717,8 +59950,10 @@ export namespace Prisma {
     type?: SortOrder
     subject?: SortOrderInput | SortOrder
     content?: SortOrder
+    templateId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    template?: CommunicationTemplateOrderByWithRelationInput
     campaign?: PlatformCampaignOrderByWithRelationInput
   }
 
@@ -59734,8 +59969,10 @@ export namespace Prisma {
     type?: StringFilter<"PlatformCampaignStep"> | string
     subject?: StringNullableFilter<"PlatformCampaignStep"> | string | null
     content?: StringFilter<"PlatformCampaignStep"> | string
+    templateId?: StringNullableFilter<"PlatformCampaignStep"> | string | null
     createdAt?: DateTimeFilter<"PlatformCampaignStep"> | Date | string
     updatedAt?: DateTimeFilter<"PlatformCampaignStep"> | Date | string
+    template?: XOR<CommunicationTemplateNullableRelationFilter, CommunicationTemplateWhereInput> | null
     campaign?: XOR<PlatformCampaignRelationFilter, PlatformCampaignWhereInput>
   }, "id" | "campaignId_stepOrder">
 
@@ -59747,6 +59984,7 @@ export namespace Prisma {
     type?: SortOrder
     subject?: SortOrderInput | SortOrder
     content?: SortOrder
+    templateId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: PlatformCampaignStepCountOrderByAggregateInput
@@ -59767,6 +60005,7 @@ export namespace Prisma {
     type?: StringWithAggregatesFilter<"PlatformCampaignStep"> | string
     subject?: StringNullableWithAggregatesFilter<"PlatformCampaignStep"> | string | null
     content?: StringWithAggregatesFilter<"PlatformCampaignStep"> | string
+    templateId?: StringNullableWithAggregatesFilter<"PlatformCampaignStep"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"PlatformCampaignStep"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"PlatformCampaignStep"> | Date | string
   }
@@ -59854,7 +60093,8 @@ export namespace Prisma {
     NOT?: PlatformCampaignMessageWhereInput | PlatformCampaignMessageWhereInput[]
     id?: StringFilter<"PlatformCampaignMessage"> | string
     campaignId?: StringFilter<"PlatformCampaignMessage"> | string
-    tenantId?: StringFilter<"PlatformCampaignMessage"> | string
+    tenantId?: StringNullableFilter<"PlatformCampaignMessage"> | string | null
+    leadId?: StringNullableFilter<"PlatformCampaignMessage"> | string | null
     recipientEmail?: StringFilter<"PlatformCampaignMessage"> | string
     recipientName?: StringFilter<"PlatformCampaignMessage"> | string
     channel?: StringFilter<"PlatformCampaignMessage"> | string
@@ -59874,7 +60114,8 @@ export namespace Prisma {
   export type PlatformCampaignMessageOrderByWithRelationInput = {
     id?: SortOrder
     campaignId?: SortOrder
-    tenantId?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
+    leadId?: SortOrderInput | SortOrder
     recipientEmail?: SortOrder
     recipientName?: SortOrder
     channel?: SortOrder
@@ -59897,7 +60138,8 @@ export namespace Prisma {
     OR?: PlatformCampaignMessageWhereInput[]
     NOT?: PlatformCampaignMessageWhereInput | PlatformCampaignMessageWhereInput[]
     campaignId?: StringFilter<"PlatformCampaignMessage"> | string
-    tenantId?: StringFilter<"PlatformCampaignMessage"> | string
+    tenantId?: StringNullableFilter<"PlatformCampaignMessage"> | string | null
+    leadId?: StringNullableFilter<"PlatformCampaignMessage"> | string | null
     recipientEmail?: StringFilter<"PlatformCampaignMessage"> | string
     recipientName?: StringFilter<"PlatformCampaignMessage"> | string
     channel?: StringFilter<"PlatformCampaignMessage"> | string
@@ -59917,7 +60159,8 @@ export namespace Prisma {
   export type PlatformCampaignMessageOrderByWithAggregationInput = {
     id?: SortOrder
     campaignId?: SortOrder
-    tenantId?: SortOrder
+    tenantId?: SortOrderInput | SortOrder
+    leadId?: SortOrderInput | SortOrder
     recipientEmail?: SortOrder
     recipientName?: SortOrder
     channel?: SortOrder
@@ -59942,7 +60185,8 @@ export namespace Prisma {
     NOT?: PlatformCampaignMessageScalarWhereWithAggregatesInput | PlatformCampaignMessageScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"PlatformCampaignMessage"> | string
     campaignId?: StringWithAggregatesFilter<"PlatformCampaignMessage"> | string
-    tenantId?: StringWithAggregatesFilter<"PlatformCampaignMessage"> | string
+    tenantId?: StringNullableWithAggregatesFilter<"PlatformCampaignMessage"> | string | null
+    leadId?: StringNullableWithAggregatesFilter<"PlatformCampaignMessage"> | string | null
     recipientEmail?: StringWithAggregatesFilter<"PlatformCampaignMessage"> | string
     recipientName?: StringWithAggregatesFilter<"PlatformCampaignMessage"> | string
     channel?: StringWithAggregatesFilter<"PlatformCampaignMessage"> | string
@@ -60274,111 +60518,119 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"LeadImportBatch"> | Date | string
   }
 
-  export type GlobalWhatsAppTemplateWhereInput = {
-    AND?: GlobalWhatsAppTemplateWhereInput | GlobalWhatsAppTemplateWhereInput[]
-    OR?: GlobalWhatsAppTemplateWhereInput[]
-    NOT?: GlobalWhatsAppTemplateWhereInput | GlobalWhatsAppTemplateWhereInput[]
-    id?: StringFilter<"GlobalWhatsAppTemplate"> | string
-    name?: StringFilter<"GlobalWhatsAppTemplate"> | string
-    category?: StringFilter<"GlobalWhatsAppTemplate"> | string
-    language?: StringFilter<"GlobalWhatsAppTemplate"> | string
-    defaultHeader?: StringNullableFilter<"GlobalWhatsAppTemplate"> | string | null
-    defaultBody?: StringFilter<"GlobalWhatsAppTemplate"> | string
-    defaultFooter?: StringNullableFilter<"GlobalWhatsAppTemplate"> | string | null
-    defaultButtons?: JsonNullableFilter<"GlobalWhatsAppTemplate">
-    buttonType?: StringNullableFilter<"GlobalWhatsAppTemplate"> | string | null
-    buttons?: JsonNullableFilter<"GlobalWhatsAppTemplate">
-    useRichFormatting?: BoolFilter<"GlobalWhatsAppTemplate"> | boolean
-    variables?: StringNullableListFilter<"GlobalWhatsAppTemplate">
-    description?: StringNullableFilter<"GlobalWhatsAppTemplate"> | string | null
-    isRecommended?: BoolFilter<"GlobalWhatsAppTemplate"> | boolean
-    createdAt?: DateTimeFilter<"GlobalWhatsAppTemplate"> | Date | string
-    updatedAt?: DateTimeFilter<"GlobalWhatsAppTemplate"> | Date | string
+  export type CommunicationTemplateWhereInput = {
+    AND?: CommunicationTemplateWhereInput | CommunicationTemplateWhereInput[]
+    OR?: CommunicationTemplateWhereInput[]
+    NOT?: CommunicationTemplateWhereInput | CommunicationTemplateWhereInput[]
+    id?: StringFilter<"CommunicationTemplate"> | string
+    name?: StringFilter<"CommunicationTemplate"> | string
+    type?: StringFilter<"CommunicationTemplate"> | string
+    category?: StringFilter<"CommunicationTemplate"> | string
+    language?: StringFilter<"CommunicationTemplate"> | string
+    subject?: StringNullableFilter<"CommunicationTemplate"> | string | null
+    content?: StringFilter<"CommunicationTemplate"> | string
+    header?: StringNullableFilter<"CommunicationTemplate"> | string | null
+    footer?: StringNullableFilter<"CommunicationTemplate"> | string | null
+    metadata?: JsonNullableFilter<"CommunicationTemplate">
+    variables?: StringNullableListFilter<"CommunicationTemplate">
+    description?: StringNullableFilter<"CommunicationTemplate"> | string | null
+    isSystem?: BoolFilter<"CommunicationTemplate"> | boolean
+    isShared?: BoolFilter<"CommunicationTemplate"> | boolean
+    isRecommended?: BoolFilter<"CommunicationTemplate"> | boolean
+    createdAt?: DateTimeFilter<"CommunicationTemplate"> | Date | string
+    updatedAt?: DateTimeFilter<"CommunicationTemplate"> | Date | string
+    campaignSteps?: PlatformCampaignStepListRelationFilter
   }
 
-  export type GlobalWhatsAppTemplateOrderByWithRelationInput = {
+  export type CommunicationTemplateOrderByWithRelationInput = {
     id?: SortOrder
     name?: SortOrder
+    type?: SortOrder
     category?: SortOrder
     language?: SortOrder
-    defaultHeader?: SortOrderInput | SortOrder
-    defaultBody?: SortOrder
-    defaultFooter?: SortOrderInput | SortOrder
-    defaultButtons?: SortOrderInput | SortOrder
-    buttonType?: SortOrderInput | SortOrder
-    buttons?: SortOrderInput | SortOrder
-    useRichFormatting?: SortOrder
+    subject?: SortOrderInput | SortOrder
+    content?: SortOrder
+    header?: SortOrderInput | SortOrder
+    footer?: SortOrderInput | SortOrder
+    metadata?: SortOrderInput | SortOrder
     variables?: SortOrder
     description?: SortOrderInput | SortOrder
+    isSystem?: SortOrder
+    isShared?: SortOrder
     isRecommended?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    campaignSteps?: PlatformCampaignStepOrderByRelationAggregateInput
   }
 
-  export type GlobalWhatsAppTemplateWhereUniqueInput = Prisma.AtLeast<{
+  export type CommunicationTemplateWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    AND?: GlobalWhatsAppTemplateWhereInput | GlobalWhatsAppTemplateWhereInput[]
-    OR?: GlobalWhatsAppTemplateWhereInput[]
-    NOT?: GlobalWhatsAppTemplateWhereInput | GlobalWhatsAppTemplateWhereInput[]
-    name?: StringFilter<"GlobalWhatsAppTemplate"> | string
-    category?: StringFilter<"GlobalWhatsAppTemplate"> | string
-    language?: StringFilter<"GlobalWhatsAppTemplate"> | string
-    defaultHeader?: StringNullableFilter<"GlobalWhatsAppTemplate"> | string | null
-    defaultBody?: StringFilter<"GlobalWhatsAppTemplate"> | string
-    defaultFooter?: StringNullableFilter<"GlobalWhatsAppTemplate"> | string | null
-    defaultButtons?: JsonNullableFilter<"GlobalWhatsAppTemplate">
-    buttonType?: StringNullableFilter<"GlobalWhatsAppTemplate"> | string | null
-    buttons?: JsonNullableFilter<"GlobalWhatsAppTemplate">
-    useRichFormatting?: BoolFilter<"GlobalWhatsAppTemplate"> | boolean
-    variables?: StringNullableListFilter<"GlobalWhatsAppTemplate">
-    description?: StringNullableFilter<"GlobalWhatsAppTemplate"> | string | null
-    isRecommended?: BoolFilter<"GlobalWhatsAppTemplate"> | boolean
-    createdAt?: DateTimeFilter<"GlobalWhatsAppTemplate"> | Date | string
-    updatedAt?: DateTimeFilter<"GlobalWhatsAppTemplate"> | Date | string
+    AND?: CommunicationTemplateWhereInput | CommunicationTemplateWhereInput[]
+    OR?: CommunicationTemplateWhereInput[]
+    NOT?: CommunicationTemplateWhereInput | CommunicationTemplateWhereInput[]
+    name?: StringFilter<"CommunicationTemplate"> | string
+    type?: StringFilter<"CommunicationTemplate"> | string
+    category?: StringFilter<"CommunicationTemplate"> | string
+    language?: StringFilter<"CommunicationTemplate"> | string
+    subject?: StringNullableFilter<"CommunicationTemplate"> | string | null
+    content?: StringFilter<"CommunicationTemplate"> | string
+    header?: StringNullableFilter<"CommunicationTemplate"> | string | null
+    footer?: StringNullableFilter<"CommunicationTemplate"> | string | null
+    metadata?: JsonNullableFilter<"CommunicationTemplate">
+    variables?: StringNullableListFilter<"CommunicationTemplate">
+    description?: StringNullableFilter<"CommunicationTemplate"> | string | null
+    isSystem?: BoolFilter<"CommunicationTemplate"> | boolean
+    isShared?: BoolFilter<"CommunicationTemplate"> | boolean
+    isRecommended?: BoolFilter<"CommunicationTemplate"> | boolean
+    createdAt?: DateTimeFilter<"CommunicationTemplate"> | Date | string
+    updatedAt?: DateTimeFilter<"CommunicationTemplate"> | Date | string
+    campaignSteps?: PlatformCampaignStepListRelationFilter
   }, "id">
 
-  export type GlobalWhatsAppTemplateOrderByWithAggregationInput = {
+  export type CommunicationTemplateOrderByWithAggregationInput = {
     id?: SortOrder
     name?: SortOrder
+    type?: SortOrder
     category?: SortOrder
     language?: SortOrder
-    defaultHeader?: SortOrderInput | SortOrder
-    defaultBody?: SortOrder
-    defaultFooter?: SortOrderInput | SortOrder
-    defaultButtons?: SortOrderInput | SortOrder
-    buttonType?: SortOrderInput | SortOrder
-    buttons?: SortOrderInput | SortOrder
-    useRichFormatting?: SortOrder
+    subject?: SortOrderInput | SortOrder
+    content?: SortOrder
+    header?: SortOrderInput | SortOrder
+    footer?: SortOrderInput | SortOrder
+    metadata?: SortOrderInput | SortOrder
     variables?: SortOrder
     description?: SortOrderInput | SortOrder
+    isSystem?: SortOrder
+    isShared?: SortOrder
     isRecommended?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-    _count?: GlobalWhatsAppTemplateCountOrderByAggregateInput
-    _max?: GlobalWhatsAppTemplateMaxOrderByAggregateInput
-    _min?: GlobalWhatsAppTemplateMinOrderByAggregateInput
+    _count?: CommunicationTemplateCountOrderByAggregateInput
+    _max?: CommunicationTemplateMaxOrderByAggregateInput
+    _min?: CommunicationTemplateMinOrderByAggregateInput
   }
 
-  export type GlobalWhatsAppTemplateScalarWhereWithAggregatesInput = {
-    AND?: GlobalWhatsAppTemplateScalarWhereWithAggregatesInput | GlobalWhatsAppTemplateScalarWhereWithAggregatesInput[]
-    OR?: GlobalWhatsAppTemplateScalarWhereWithAggregatesInput[]
-    NOT?: GlobalWhatsAppTemplateScalarWhereWithAggregatesInput | GlobalWhatsAppTemplateScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"GlobalWhatsAppTemplate"> | string
-    name?: StringWithAggregatesFilter<"GlobalWhatsAppTemplate"> | string
-    category?: StringWithAggregatesFilter<"GlobalWhatsAppTemplate"> | string
-    language?: StringWithAggregatesFilter<"GlobalWhatsAppTemplate"> | string
-    defaultHeader?: StringNullableWithAggregatesFilter<"GlobalWhatsAppTemplate"> | string | null
-    defaultBody?: StringWithAggregatesFilter<"GlobalWhatsAppTemplate"> | string
-    defaultFooter?: StringNullableWithAggregatesFilter<"GlobalWhatsAppTemplate"> | string | null
-    defaultButtons?: JsonNullableWithAggregatesFilter<"GlobalWhatsAppTemplate">
-    buttonType?: StringNullableWithAggregatesFilter<"GlobalWhatsAppTemplate"> | string | null
-    buttons?: JsonNullableWithAggregatesFilter<"GlobalWhatsAppTemplate">
-    useRichFormatting?: BoolWithAggregatesFilter<"GlobalWhatsAppTemplate"> | boolean
-    variables?: StringNullableListFilter<"GlobalWhatsAppTemplate">
-    description?: StringNullableWithAggregatesFilter<"GlobalWhatsAppTemplate"> | string | null
-    isRecommended?: BoolWithAggregatesFilter<"GlobalWhatsAppTemplate"> | boolean
-    createdAt?: DateTimeWithAggregatesFilter<"GlobalWhatsAppTemplate"> | Date | string
-    updatedAt?: DateTimeWithAggregatesFilter<"GlobalWhatsAppTemplate"> | Date | string
+  export type CommunicationTemplateScalarWhereWithAggregatesInput = {
+    AND?: CommunicationTemplateScalarWhereWithAggregatesInput | CommunicationTemplateScalarWhereWithAggregatesInput[]
+    OR?: CommunicationTemplateScalarWhereWithAggregatesInput[]
+    NOT?: CommunicationTemplateScalarWhereWithAggregatesInput | CommunicationTemplateScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CommunicationTemplate"> | string
+    name?: StringWithAggregatesFilter<"CommunicationTemplate"> | string
+    type?: StringWithAggregatesFilter<"CommunicationTemplate"> | string
+    category?: StringWithAggregatesFilter<"CommunicationTemplate"> | string
+    language?: StringWithAggregatesFilter<"CommunicationTemplate"> | string
+    subject?: StringNullableWithAggregatesFilter<"CommunicationTemplate"> | string | null
+    content?: StringWithAggregatesFilter<"CommunicationTemplate"> | string
+    header?: StringNullableWithAggregatesFilter<"CommunicationTemplate"> | string | null
+    footer?: StringNullableWithAggregatesFilter<"CommunicationTemplate"> | string | null
+    metadata?: JsonNullableWithAggregatesFilter<"CommunicationTemplate">
+    variables?: StringNullableListFilter<"CommunicationTemplate">
+    description?: StringNullableWithAggregatesFilter<"CommunicationTemplate"> | string | null
+    isSystem?: BoolWithAggregatesFilter<"CommunicationTemplate"> | boolean
+    isShared?: BoolWithAggregatesFilter<"CommunicationTemplate"> | boolean
+    isRecommended?: BoolWithAggregatesFilter<"CommunicationTemplate"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"CommunicationTemplate"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"CommunicationTemplate"> | Date | string
   }
 
   export type OrganizationTypeCreateInput = {
@@ -60846,7 +61098,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutAdminInput
     apiKeys?: SuperAdminAPIKeyCreateNestedManyWithoutCreatorInput
     databaseConfigChanges?: DatabaseConfigHistoryCreateNestedManyWithoutChangedByUserInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutCreatorInput
+    createdVerificationTokens?: VerificationTokenCreateNestedManyWithoutCreatorInput
     platformIntegrations?: PlatformIntegrationCreateNestedManyWithoutCreatorInput
     createdByAdmin?: SuperAdminCreateNestedOneWithoutCreatedAdminsInput
     createdAdmins?: SuperAdminCreateNestedManyWithoutCreatedByAdminInput
@@ -60871,7 +61123,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutAdminInput
     apiKeys?: SuperAdminAPIKeyUncheckedCreateNestedManyWithoutCreatorInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutCreatorInput
+    createdVerificationTokens?: VerificationTokenUncheckedCreateNestedManyWithoutCreatorInput
     platformIntegrations?: PlatformIntegrationUncheckedCreateNestedManyWithoutCreatorInput
     createdAdmins?: SuperAdminUncheckedCreateNestedManyWithoutCreatedByAdminInput
     sessions?: SuperAdminSessionUncheckedCreateNestedManyWithoutUserInput
@@ -60894,7 +61146,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutAdminNestedInput
     apiKeys?: SuperAdminAPIKeyUpdateManyWithoutCreatorNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUpdateManyWithoutChangedByUserNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutCreatorNestedInput
+    createdVerificationTokens?: VerificationTokenUpdateManyWithoutCreatorNestedInput
     platformIntegrations?: PlatformIntegrationUpdateManyWithoutCreatorNestedInput
     createdByAdmin?: SuperAdminUpdateOneWithoutCreatedAdminsNestedInput
     createdAdmins?: SuperAdminUpdateManyWithoutCreatedByAdminNestedInput
@@ -60919,7 +61171,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutAdminNestedInput
     apiKeys?: SuperAdminAPIKeyUncheckedUpdateManyWithoutCreatorNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutCreatorNestedInput
+    createdVerificationTokens?: VerificationTokenUncheckedUpdateManyWithoutCreatorNestedInput
     platformIntegrations?: PlatformIntegrationUncheckedUpdateManyWithoutCreatorNestedInput
     createdAdmins?: SuperAdminUncheckedUpdateManyWithoutCreatedByAdminNestedInput
     sessions?: SuperAdminSessionUncheckedUpdateManyWithoutUserNestedInput
@@ -61670,7 +61922,7 @@ export namespace Prisma {
     metrics?: TenantMetricsCreateNestedOneWithoutTenantInput
     specialties?: TenantSpecialtyCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryCreateNestedManyWithoutTenantInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutTenantInput
+    verificationTokens?: VerificationTokenCreateNestedManyWithoutTenantInput
     messagingConfig?: MessagingProviderConfigCreateNestedOneWithoutTenantInput
     billingProfile?: BillingProfileCreateNestedOneWithoutTenantInput
     invoices?: PlatformInvoiceCreateNestedManyWithoutTenantInput
@@ -61742,7 +61994,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUncheckedCreateNestedOneWithoutTenantInput
     specialties?: TenantSpecialtyUncheckedCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutTenantInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutTenantInput
+    verificationTokens?: VerificationTokenUncheckedCreateNestedManyWithoutTenantInput
     messagingConfig?: MessagingProviderConfigUncheckedCreateNestedOneWithoutTenantInput
     billingProfile?: BillingProfileUncheckedCreateNestedOneWithoutTenantInput
     invoices?: PlatformInvoiceUncheckedCreateNestedManyWithoutTenantInput
@@ -61812,7 +62064,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUpdateOneWithoutTenantNestedInput
     specialties?: TenantSpecialtyUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUpdateManyWithoutTenantNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutTenantNestedInput
+    verificationTokens?: VerificationTokenUpdateManyWithoutTenantNestedInput
     messagingConfig?: MessagingProviderConfigUpdateOneWithoutTenantNestedInput
     billingProfile?: BillingProfileUpdateOneWithoutTenantNestedInput
     invoices?: PlatformInvoiceUpdateManyWithoutTenantNestedInput
@@ -61884,7 +62136,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUncheckedUpdateOneWithoutTenantNestedInput
     specialties?: TenantSpecialtyUncheckedUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedUpdateManyWithoutTenantNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutTenantNestedInput
+    verificationTokens?: VerificationTokenUncheckedUpdateManyWithoutTenantNestedInput
     messagingConfig?: MessagingProviderConfigUncheckedUpdateOneWithoutTenantNestedInput
     billingProfile?: BillingProfileUncheckedUpdateOneWithoutTenantNestedInput
     invoices?: PlatformInvoiceUncheckedUpdateManyWithoutTenantNestedInput
@@ -63811,93 +64063,100 @@ export namespace Prisma {
     timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type TenantAdminTemporaryPasswordCreateInput = {
+  export type VerificationTokenCreateInput = {
     id?: string
-    userId: string
-    userEmail: string
-    encryptedPassword: string
-    expiresAt: Date | string
+    identifier: string
+    token: string
+    expires: Date | string
+    type: string
+    userId?: string | null
     isUsed?: boolean
     usedAt?: Date | string | null
     createdAt?: Date | string
-    tenant: TenantCreateNestedOneWithoutTemporaryPasswordsInput
-    creator: SuperAdminCreateNestedOneWithoutTemporaryPasswordsInput
+    tenant?: TenantCreateNestedOneWithoutVerificationTokensInput
+    creator?: SuperAdminCreateNestedOneWithoutCreatedVerificationTokensInput
   }
 
-  export type TenantAdminTemporaryPasswordUncheckedCreateInput = {
+  export type VerificationTokenUncheckedCreateInput = {
     id?: string
-    tenantId: string
-    userId: string
-    userEmail: string
-    encryptedPassword: string
-    expiresAt: Date | string
+    identifier: string
+    token: string
+    expires: Date | string
+    type: string
+    tenantId?: string | null
+    userId?: string | null
     isUsed?: boolean
     usedAt?: Date | string | null
     createdAt?: Date | string
-    createdBy: string
+    createdBy?: string | null
   }
 
-  export type TenantAdminTemporaryPasswordUpdateInput = {
+  export type VerificationTokenUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    userId?: StringFieldUpdateOperationsInput | string
-    userEmail?: StringFieldUpdateOperationsInput | string
-    encryptedPassword?: StringFieldUpdateOperationsInput | string
-    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    identifier?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    expires?: DateTimeFieldUpdateOperationsInput | Date | string
+    type?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
     isUsed?: BoolFieldUpdateOperationsInput | boolean
     usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    tenant?: TenantUpdateOneRequiredWithoutTemporaryPasswordsNestedInput
-    creator?: SuperAdminUpdateOneRequiredWithoutTemporaryPasswordsNestedInput
+    tenant?: TenantUpdateOneWithoutVerificationTokensNestedInput
+    creator?: SuperAdminUpdateOneWithoutCreatedVerificationTokensNestedInput
   }
 
-  export type TenantAdminTemporaryPasswordUncheckedUpdateInput = {
+  export type VerificationTokenUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
-    userId?: StringFieldUpdateOperationsInput | string
-    userEmail?: StringFieldUpdateOperationsInput | string
-    encryptedPassword?: StringFieldUpdateOperationsInput | string
-    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    identifier?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    expires?: DateTimeFieldUpdateOperationsInput | Date | string
+    type?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
     isUsed?: BoolFieldUpdateOperationsInput | boolean
     usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdBy?: StringFieldUpdateOperationsInput | string
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
-  export type TenantAdminTemporaryPasswordCreateManyInput = {
+  export type VerificationTokenCreateManyInput = {
     id?: string
-    tenantId: string
-    userId: string
-    userEmail: string
-    encryptedPassword: string
-    expiresAt: Date | string
+    identifier: string
+    token: string
+    expires: Date | string
+    type: string
+    tenantId?: string | null
+    userId?: string | null
     isUsed?: boolean
     usedAt?: Date | string | null
     createdAt?: Date | string
-    createdBy: string
+    createdBy?: string | null
   }
 
-  export type TenantAdminTemporaryPasswordUpdateManyMutationInput = {
+  export type VerificationTokenUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    userId?: StringFieldUpdateOperationsInput | string
-    userEmail?: StringFieldUpdateOperationsInput | string
-    encryptedPassword?: StringFieldUpdateOperationsInput | string
-    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    identifier?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    expires?: DateTimeFieldUpdateOperationsInput | Date | string
+    type?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
     isUsed?: BoolFieldUpdateOperationsInput | boolean
     usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type TenantAdminTemporaryPasswordUncheckedUpdateManyInput = {
+  export type VerificationTokenUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
-    userId?: StringFieldUpdateOperationsInput | string
-    userEmail?: StringFieldUpdateOperationsInput | string
-    encryptedPassword?: StringFieldUpdateOperationsInput | string
-    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    identifier?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    expires?: DateTimeFieldUpdateOperationsInput | Date | string
+    type?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
     isUsed?: BoolFieldUpdateOperationsInput | boolean
     usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdBy?: StringFieldUpdateOperationsInput | string
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type PlatformIntegrationCreateInput = {
@@ -64587,6 +64846,7 @@ export namespace Prisma {
     description?: string | null
     type: string
     status: string
+    targetType?: string
     targetAudience: JsonNullValueInput | InputJsonValue
     channels?: PlatformCampaignCreatechannelsInput | string[]
     startDate: Date | string
@@ -64617,6 +64877,7 @@ export namespace Prisma {
     description?: string | null
     type: string
     status: string
+    targetType?: string
     targetAudience: JsonNullValueInput | InputJsonValue
     channels?: PlatformCampaignCreatechannelsInput | string[]
     startDate: Date | string
@@ -64647,6 +64908,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     type?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    targetType?: StringFieldUpdateOperationsInput | string
     targetAudience?: JsonNullValueInput | InputJsonValue
     channels?: PlatformCampaignUpdatechannelsInput | string[]
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -64677,6 +64939,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     type?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    targetType?: StringFieldUpdateOperationsInput | string
     targetAudience?: JsonNullValueInput | InputJsonValue
     channels?: PlatformCampaignUpdatechannelsInput | string[]
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -64707,6 +64970,7 @@ export namespace Prisma {
     description?: string | null
     type: string
     status: string
+    targetType?: string
     targetAudience: JsonNullValueInput | InputJsonValue
     channels?: PlatformCampaignCreatechannelsInput | string[]
     startDate: Date | string
@@ -64734,6 +64998,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     type?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    targetType?: StringFieldUpdateOperationsInput | string
     targetAudience?: JsonNullValueInput | InputJsonValue
     channels?: PlatformCampaignUpdatechannelsInput | string[]
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -64761,6 +65026,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     type?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    targetType?: StringFieldUpdateOperationsInput | string
     targetAudience?: JsonNullValueInput | InputJsonValue
     channels?: PlatformCampaignUpdatechannelsInput | string[]
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -64791,6 +65057,7 @@ export namespace Prisma {
     content: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    template?: CommunicationTemplateCreateNestedOneWithoutCampaignStepsInput
     campaign: PlatformCampaignCreateNestedOneWithoutStepsInput
   }
 
@@ -64802,6 +65069,7 @@ export namespace Prisma {
     type?: string
     subject?: string | null
     content: string
+    templateId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -64815,6 +65083,7 @@ export namespace Prisma {
     content?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    template?: CommunicationTemplateUpdateOneWithoutCampaignStepsNestedInput
     campaign?: PlatformCampaignUpdateOneRequiredWithoutStepsNestedInput
   }
 
@@ -64826,6 +65095,7 @@ export namespace Prisma {
     type?: StringFieldUpdateOperationsInput | string
     subject?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
+    templateId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -64838,6 +65108,7 @@ export namespace Prisma {
     type?: string
     subject?: string | null
     content: string
+    templateId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -64861,6 +65132,7 @@ export namespace Prisma {
     type?: StringFieldUpdateOperationsInput | string
     subject?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
+    templateId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -64950,7 +65222,8 @@ export namespace Prisma {
 
   export type PlatformCampaignMessageCreateInput = {
     id?: string
-    tenantId: string
+    tenantId?: string | null
+    leadId?: string | null
     recipientEmail: string
     recipientName: string
     channel: string
@@ -64970,7 +65243,8 @@ export namespace Prisma {
   export type PlatformCampaignMessageUncheckedCreateInput = {
     id?: string
     campaignId: string
-    tenantId: string
+    tenantId?: string | null
+    leadId?: string | null
     recipientEmail: string
     recipientName: string
     channel: string
@@ -64988,7 +65262,8 @@ export namespace Prisma {
 
   export type PlatformCampaignMessageUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    leadId?: NullableStringFieldUpdateOperationsInput | string | null
     recipientEmail?: StringFieldUpdateOperationsInput | string
     recipientName?: StringFieldUpdateOperationsInput | string
     channel?: StringFieldUpdateOperationsInput | string
@@ -65008,7 +65283,8 @@ export namespace Prisma {
   export type PlatformCampaignMessageUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     campaignId?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    leadId?: NullableStringFieldUpdateOperationsInput | string | null
     recipientEmail?: StringFieldUpdateOperationsInput | string
     recipientName?: StringFieldUpdateOperationsInput | string
     channel?: StringFieldUpdateOperationsInput | string
@@ -65027,7 +65303,8 @@ export namespace Prisma {
   export type PlatformCampaignMessageCreateManyInput = {
     id?: string
     campaignId: string
-    tenantId: string
+    tenantId?: string | null
+    leadId?: string | null
     recipientEmail: string
     recipientName: string
     channel: string
@@ -65045,7 +65322,8 @@ export namespace Prisma {
 
   export type PlatformCampaignMessageUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    leadId?: NullableStringFieldUpdateOperationsInput | string | null
     recipientEmail?: StringFieldUpdateOperationsInput | string
     recipientName?: StringFieldUpdateOperationsInput | string
     channel?: StringFieldUpdateOperationsInput | string
@@ -65064,7 +65342,8 @@ export namespace Prisma {
   export type PlatformCampaignMessageUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     campaignId?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    leadId?: NullableStringFieldUpdateOperationsInput | string | null
     recipientEmail?: StringFieldUpdateOperationsInput | string
     recipientName?: StringFieldUpdateOperationsInput | string
     channel?: StringFieldUpdateOperationsInput | string
@@ -65461,134 +65740,145 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type GlobalWhatsAppTemplateCreateInput = {
+  export type CommunicationTemplateCreateInput = {
     id?: string
     name: string
+    type: string
     category: string
     language?: string
-    defaultHeader?: string | null
-    defaultBody: string
-    defaultFooter?: string | null
-    defaultButtons?: NullableJsonNullValueInput | InputJsonValue
-    buttonType?: string | null
-    buttons?: NullableJsonNullValueInput | InputJsonValue
-    useRichFormatting?: boolean
-    variables?: GlobalWhatsAppTemplateCreatevariablesInput | string[]
+    subject?: string | null
+    content: string
+    header?: string | null
+    footer?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    variables?: CommunicationTemplateCreatevariablesInput | string[]
     description?: string | null
+    isSystem?: boolean
+    isShared?: boolean
+    isRecommended?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    campaignSteps?: PlatformCampaignStepCreateNestedManyWithoutTemplateInput
+  }
+
+  export type CommunicationTemplateUncheckedCreateInput = {
+    id?: string
+    name: string
+    type: string
+    category: string
+    language?: string
+    subject?: string | null
+    content: string
+    header?: string | null
+    footer?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    variables?: CommunicationTemplateCreatevariablesInput | string[]
+    description?: string | null
+    isSystem?: boolean
+    isShared?: boolean
+    isRecommended?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    campaignSteps?: PlatformCampaignStepUncheckedCreateNestedManyWithoutTemplateInput
+  }
+
+  export type CommunicationTemplateUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    language?: StringFieldUpdateOperationsInput | string
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    header?: NullableStringFieldUpdateOperationsInput | string | null
+    footer?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    variables?: CommunicationTemplateUpdatevariablesInput | string[]
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isSystem?: BoolFieldUpdateOperationsInput | boolean
+    isShared?: BoolFieldUpdateOperationsInput | boolean
+    isRecommended?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    campaignSteps?: PlatformCampaignStepUpdateManyWithoutTemplateNestedInput
+  }
+
+  export type CommunicationTemplateUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    language?: StringFieldUpdateOperationsInput | string
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    header?: NullableStringFieldUpdateOperationsInput | string | null
+    footer?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    variables?: CommunicationTemplateUpdatevariablesInput | string[]
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isSystem?: BoolFieldUpdateOperationsInput | boolean
+    isShared?: BoolFieldUpdateOperationsInput | boolean
+    isRecommended?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    campaignSteps?: PlatformCampaignStepUncheckedUpdateManyWithoutTemplateNestedInput
+  }
+
+  export type CommunicationTemplateCreateManyInput = {
+    id?: string
+    name: string
+    type: string
+    category: string
+    language?: string
+    subject?: string | null
+    content: string
+    header?: string | null
+    footer?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    variables?: CommunicationTemplateCreatevariablesInput | string[]
+    description?: string | null
+    isSystem?: boolean
+    isShared?: boolean
     isRecommended?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
   }
 
-  export type GlobalWhatsAppTemplateUncheckedCreateInput = {
-    id?: string
-    name: string
-    category: string
-    language?: string
-    defaultHeader?: string | null
-    defaultBody: string
-    defaultFooter?: string | null
-    defaultButtons?: NullableJsonNullValueInput | InputJsonValue
-    buttonType?: string | null
-    buttons?: NullableJsonNullValueInput | InputJsonValue
-    useRichFormatting?: boolean
-    variables?: GlobalWhatsAppTemplateCreatevariablesInput | string[]
-    description?: string | null
-    isRecommended?: boolean
-    createdAt?: Date | string
-    updatedAt?: Date | string
-  }
-
-  export type GlobalWhatsAppTemplateUpdateInput = {
+  export type CommunicationTemplateUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
     category?: StringFieldUpdateOperationsInput | string
     language?: StringFieldUpdateOperationsInput | string
-    defaultHeader?: NullableStringFieldUpdateOperationsInput | string | null
-    defaultBody?: StringFieldUpdateOperationsInput | string
-    defaultFooter?: NullableStringFieldUpdateOperationsInput | string | null
-    defaultButtons?: NullableJsonNullValueInput | InputJsonValue
-    buttonType?: NullableStringFieldUpdateOperationsInput | string | null
-    buttons?: NullableJsonNullValueInput | InputJsonValue
-    useRichFormatting?: BoolFieldUpdateOperationsInput | boolean
-    variables?: GlobalWhatsAppTemplateUpdatevariablesInput | string[]
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    header?: NullableStringFieldUpdateOperationsInput | string | null
+    footer?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    variables?: CommunicationTemplateUpdatevariablesInput | string[]
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    isSystem?: BoolFieldUpdateOperationsInput | boolean
+    isShared?: BoolFieldUpdateOperationsInput | boolean
     isRecommended?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type GlobalWhatsAppTemplateUncheckedUpdateInput = {
+  export type CommunicationTemplateUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
     category?: StringFieldUpdateOperationsInput | string
     language?: StringFieldUpdateOperationsInput | string
-    defaultHeader?: NullableStringFieldUpdateOperationsInput | string | null
-    defaultBody?: StringFieldUpdateOperationsInput | string
-    defaultFooter?: NullableStringFieldUpdateOperationsInput | string | null
-    defaultButtons?: NullableJsonNullValueInput | InputJsonValue
-    buttonType?: NullableStringFieldUpdateOperationsInput | string | null
-    buttons?: NullableJsonNullValueInput | InputJsonValue
-    useRichFormatting?: BoolFieldUpdateOperationsInput | boolean
-    variables?: GlobalWhatsAppTemplateUpdatevariablesInput | string[]
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    header?: NullableStringFieldUpdateOperationsInput | string | null
+    footer?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    variables?: CommunicationTemplateUpdatevariablesInput | string[]
     description?: NullableStringFieldUpdateOperationsInput | string | null
-    isRecommended?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type GlobalWhatsAppTemplateCreateManyInput = {
-    id?: string
-    name: string
-    category: string
-    language?: string
-    defaultHeader?: string | null
-    defaultBody: string
-    defaultFooter?: string | null
-    defaultButtons?: NullableJsonNullValueInput | InputJsonValue
-    buttonType?: string | null
-    buttons?: NullableJsonNullValueInput | InputJsonValue
-    useRichFormatting?: boolean
-    variables?: GlobalWhatsAppTemplateCreatevariablesInput | string[]
-    description?: string | null
-    isRecommended?: boolean
-    createdAt?: Date | string
-    updatedAt?: Date | string
-  }
-
-  export type GlobalWhatsAppTemplateUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    category?: StringFieldUpdateOperationsInput | string
-    language?: StringFieldUpdateOperationsInput | string
-    defaultHeader?: NullableStringFieldUpdateOperationsInput | string | null
-    defaultBody?: StringFieldUpdateOperationsInput | string
-    defaultFooter?: NullableStringFieldUpdateOperationsInput | string | null
-    defaultButtons?: NullableJsonNullValueInput | InputJsonValue
-    buttonType?: NullableStringFieldUpdateOperationsInput | string | null
-    buttons?: NullableJsonNullValueInput | InputJsonValue
-    useRichFormatting?: BoolFieldUpdateOperationsInput | boolean
-    variables?: GlobalWhatsAppTemplateUpdatevariablesInput | string[]
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    isRecommended?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type GlobalWhatsAppTemplateUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    category?: StringFieldUpdateOperationsInput | string
-    language?: StringFieldUpdateOperationsInput | string
-    defaultHeader?: NullableStringFieldUpdateOperationsInput | string | null
-    defaultBody?: StringFieldUpdateOperationsInput | string
-    defaultFooter?: NullableStringFieldUpdateOperationsInput | string | null
-    defaultButtons?: NullableJsonNullValueInput | InputJsonValue
-    buttonType?: NullableStringFieldUpdateOperationsInput | string | null
-    buttons?: NullableJsonNullValueInput | InputJsonValue
-    useRichFormatting?: BoolFieldUpdateOperationsInput | boolean
-    variables?: GlobalWhatsAppTemplateUpdatevariablesInput | string[]
-    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isSystem?: BoolFieldUpdateOperationsInput | boolean
+    isShared?: BoolFieldUpdateOperationsInput | boolean
     isRecommended?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -66076,10 +66366,10 @@ export namespace Prisma {
     none?: DatabaseConfigHistoryWhereInput
   }
 
-  export type TenantAdminTemporaryPasswordListRelationFilter = {
-    every?: TenantAdminTemporaryPasswordWhereInput
-    some?: TenantAdminTemporaryPasswordWhereInput
-    none?: TenantAdminTemporaryPasswordWhereInput
+  export type VerificationTokenListRelationFilter = {
+    every?: VerificationTokenWhereInput
+    some?: VerificationTokenWhereInput
+    none?: VerificationTokenWhereInput
   }
 
   export type PlatformIntegrationListRelationFilter = {
@@ -66117,7 +66407,7 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
-  export type TenantAdminTemporaryPasswordOrderByRelationAggregateInput = {
+  export type VerificationTokenOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -67824,44 +68114,47 @@ export namespace Prisma {
     timestamp?: SortOrder
   }
 
-  export type TenantAdminTemporaryPasswordTenantIdUserIdCompoundUniqueInput = {
-    tenantId: string
-    userId: string
+  export type VerificationTokenIdentifierTokenCompoundUniqueInput = {
+    identifier: string
+    token: string
   }
 
-  export type TenantAdminTemporaryPasswordCountOrderByAggregateInput = {
+  export type VerificationTokenCountOrderByAggregateInput = {
     id?: SortOrder
+    identifier?: SortOrder
+    token?: SortOrder
+    expires?: SortOrder
+    type?: SortOrder
     tenantId?: SortOrder
     userId?: SortOrder
-    userEmail?: SortOrder
-    encryptedPassword?: SortOrder
-    expiresAt?: SortOrder
     isUsed?: SortOrder
     usedAt?: SortOrder
     createdAt?: SortOrder
     createdBy?: SortOrder
   }
 
-  export type TenantAdminTemporaryPasswordMaxOrderByAggregateInput = {
+  export type VerificationTokenMaxOrderByAggregateInput = {
     id?: SortOrder
+    identifier?: SortOrder
+    token?: SortOrder
+    expires?: SortOrder
+    type?: SortOrder
     tenantId?: SortOrder
     userId?: SortOrder
-    userEmail?: SortOrder
-    encryptedPassword?: SortOrder
-    expiresAt?: SortOrder
     isUsed?: SortOrder
     usedAt?: SortOrder
     createdAt?: SortOrder
     createdBy?: SortOrder
   }
 
-  export type TenantAdminTemporaryPasswordMinOrderByAggregateInput = {
+  export type VerificationTokenMinOrderByAggregateInput = {
     id?: SortOrder
+    identifier?: SortOrder
+    token?: SortOrder
+    expires?: SortOrder
+    type?: SortOrder
     tenantId?: SortOrder
     userId?: SortOrder
-    userEmail?: SortOrder
-    encryptedPassword?: SortOrder
-    expiresAt?: SortOrder
     isUsed?: SortOrder
     usedAt?: SortOrder
     createdAt?: SortOrder
@@ -68257,6 +68550,7 @@ export namespace Prisma {
     description?: SortOrder
     type?: SortOrder
     status?: SortOrder
+    targetType?: SortOrder
     targetAudience?: SortOrder
     channels?: SortOrder
     startDate?: SortOrder
@@ -68291,6 +68585,7 @@ export namespace Prisma {
     description?: SortOrder
     type?: SortOrder
     status?: SortOrder
+    targetType?: SortOrder
     startDate?: SortOrder
     endDate?: SortOrder
     emailSubject?: SortOrder
@@ -68316,6 +68611,7 @@ export namespace Prisma {
     description?: SortOrder
     type?: SortOrder
     status?: SortOrder
+    targetType?: SortOrder
     startDate?: SortOrder
     endDate?: SortOrder
     emailSubject?: SortOrder
@@ -68342,6 +68638,11 @@ export namespace Prisma {
     convertedCount?: SortOrder
   }
 
+  export type CommunicationTemplateNullableRelationFilter = {
+    is?: CommunicationTemplateWhereInput | null
+    isNot?: CommunicationTemplateWhereInput | null
+  }
+
   export type PlatformCampaignRelationFilter = {
     is?: PlatformCampaignWhereInput
     isNot?: PlatformCampaignWhereInput
@@ -68360,6 +68661,7 @@ export namespace Prisma {
     type?: SortOrder
     subject?: SortOrder
     content?: SortOrder
+    templateId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -68377,6 +68679,7 @@ export namespace Prisma {
     type?: SortOrder
     subject?: SortOrder
     content?: SortOrder
+    templateId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -68389,6 +68692,7 @@ export namespace Prisma {
     type?: SortOrder
     subject?: SortOrder
     content?: SortOrder
+    templateId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -68446,6 +68750,7 @@ export namespace Prisma {
     id?: SortOrder
     campaignId?: SortOrder
     tenantId?: SortOrder
+    leadId?: SortOrder
     recipientEmail?: SortOrder
     recipientName?: SortOrder
     channel?: SortOrder
@@ -68465,6 +68770,7 @@ export namespace Prisma {
     id?: SortOrder
     campaignId?: SortOrder
     tenantId?: SortOrder
+    leadId?: SortOrder
     recipientEmail?: SortOrder
     recipientName?: SortOrder
     channel?: SortOrder
@@ -68484,6 +68790,7 @@ export namespace Prisma {
     id?: SortOrder
     campaignId?: SortOrder
     tenantId?: SortOrder
+    leadId?: SortOrder
     recipientEmail?: SortOrder
     recipientName?: SortOrder
     channel?: SortOrder
@@ -68694,52 +69001,57 @@ export namespace Prisma {
     duplicateCount?: SortOrder
   }
 
-  export type GlobalWhatsAppTemplateCountOrderByAggregateInput = {
+  export type CommunicationTemplateCountOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
+    type?: SortOrder
     category?: SortOrder
     language?: SortOrder
-    defaultHeader?: SortOrder
-    defaultBody?: SortOrder
-    defaultFooter?: SortOrder
-    defaultButtons?: SortOrder
-    buttonType?: SortOrder
-    buttons?: SortOrder
-    useRichFormatting?: SortOrder
+    subject?: SortOrder
+    content?: SortOrder
+    header?: SortOrder
+    footer?: SortOrder
+    metadata?: SortOrder
     variables?: SortOrder
     description?: SortOrder
+    isSystem?: SortOrder
+    isShared?: SortOrder
     isRecommended?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
-  export type GlobalWhatsAppTemplateMaxOrderByAggregateInput = {
+  export type CommunicationTemplateMaxOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
+    type?: SortOrder
     category?: SortOrder
     language?: SortOrder
-    defaultHeader?: SortOrder
-    defaultBody?: SortOrder
-    defaultFooter?: SortOrder
-    buttonType?: SortOrder
-    useRichFormatting?: SortOrder
+    subject?: SortOrder
+    content?: SortOrder
+    header?: SortOrder
+    footer?: SortOrder
     description?: SortOrder
+    isSystem?: SortOrder
+    isShared?: SortOrder
     isRecommended?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
-  export type GlobalWhatsAppTemplateMinOrderByAggregateInput = {
+  export type CommunicationTemplateMinOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
+    type?: SortOrder
     category?: SortOrder
     language?: SortOrder
-    defaultHeader?: SortOrder
-    defaultBody?: SortOrder
-    defaultFooter?: SortOrder
-    buttonType?: SortOrder
-    useRichFormatting?: SortOrder
+    subject?: SortOrder
+    content?: SortOrder
+    header?: SortOrder
+    footer?: SortOrder
     description?: SortOrder
+    isSystem?: SortOrder
+    isShared?: SortOrder
     isRecommended?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -68888,11 +69200,11 @@ export namespace Prisma {
     connect?: DatabaseConfigHistoryWhereUniqueInput | DatabaseConfigHistoryWhereUniqueInput[]
   }
 
-  export type TenantAdminTemporaryPasswordCreateNestedManyWithoutCreatorInput = {
-    create?: XOR<TenantAdminTemporaryPasswordCreateWithoutCreatorInput, TenantAdminTemporaryPasswordUncheckedCreateWithoutCreatorInput> | TenantAdminTemporaryPasswordCreateWithoutCreatorInput[] | TenantAdminTemporaryPasswordUncheckedCreateWithoutCreatorInput[]
-    connectOrCreate?: TenantAdminTemporaryPasswordCreateOrConnectWithoutCreatorInput | TenantAdminTemporaryPasswordCreateOrConnectWithoutCreatorInput[]
-    createMany?: TenantAdminTemporaryPasswordCreateManyCreatorInputEnvelope
-    connect?: TenantAdminTemporaryPasswordWhereUniqueInput | TenantAdminTemporaryPasswordWhereUniqueInput[]
+  export type VerificationTokenCreateNestedManyWithoutCreatorInput = {
+    create?: XOR<VerificationTokenCreateWithoutCreatorInput, VerificationTokenUncheckedCreateWithoutCreatorInput> | VerificationTokenCreateWithoutCreatorInput[] | VerificationTokenUncheckedCreateWithoutCreatorInput[]
+    connectOrCreate?: VerificationTokenCreateOrConnectWithoutCreatorInput | VerificationTokenCreateOrConnectWithoutCreatorInput[]
+    createMany?: VerificationTokenCreateManyCreatorInputEnvelope
+    connect?: VerificationTokenWhereUniqueInput | VerificationTokenWhereUniqueInput[]
   }
 
   export type PlatformIntegrationCreateNestedManyWithoutCreatorInput = {
@@ -68943,11 +69255,11 @@ export namespace Prisma {
     connect?: DatabaseConfigHistoryWhereUniqueInput | DatabaseConfigHistoryWhereUniqueInput[]
   }
 
-  export type TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutCreatorInput = {
-    create?: XOR<TenantAdminTemporaryPasswordCreateWithoutCreatorInput, TenantAdminTemporaryPasswordUncheckedCreateWithoutCreatorInput> | TenantAdminTemporaryPasswordCreateWithoutCreatorInput[] | TenantAdminTemporaryPasswordUncheckedCreateWithoutCreatorInput[]
-    connectOrCreate?: TenantAdminTemporaryPasswordCreateOrConnectWithoutCreatorInput | TenantAdminTemporaryPasswordCreateOrConnectWithoutCreatorInput[]
-    createMany?: TenantAdminTemporaryPasswordCreateManyCreatorInputEnvelope
-    connect?: TenantAdminTemporaryPasswordWhereUniqueInput | TenantAdminTemporaryPasswordWhereUniqueInput[]
+  export type VerificationTokenUncheckedCreateNestedManyWithoutCreatorInput = {
+    create?: XOR<VerificationTokenCreateWithoutCreatorInput, VerificationTokenUncheckedCreateWithoutCreatorInput> | VerificationTokenCreateWithoutCreatorInput[] | VerificationTokenUncheckedCreateWithoutCreatorInput[]
+    connectOrCreate?: VerificationTokenCreateOrConnectWithoutCreatorInput | VerificationTokenCreateOrConnectWithoutCreatorInput[]
+    createMany?: VerificationTokenCreateManyCreatorInputEnvelope
+    connect?: VerificationTokenWhereUniqueInput | VerificationTokenWhereUniqueInput[]
   }
 
   export type PlatformIntegrationUncheckedCreateNestedManyWithoutCreatorInput = {
@@ -69017,18 +69329,18 @@ export namespace Prisma {
     deleteMany?: DatabaseConfigHistoryScalarWhereInput | DatabaseConfigHistoryScalarWhereInput[]
   }
 
-  export type TenantAdminTemporaryPasswordUpdateManyWithoutCreatorNestedInput = {
-    create?: XOR<TenantAdminTemporaryPasswordCreateWithoutCreatorInput, TenantAdminTemporaryPasswordUncheckedCreateWithoutCreatorInput> | TenantAdminTemporaryPasswordCreateWithoutCreatorInput[] | TenantAdminTemporaryPasswordUncheckedCreateWithoutCreatorInput[]
-    connectOrCreate?: TenantAdminTemporaryPasswordCreateOrConnectWithoutCreatorInput | TenantAdminTemporaryPasswordCreateOrConnectWithoutCreatorInput[]
-    upsert?: TenantAdminTemporaryPasswordUpsertWithWhereUniqueWithoutCreatorInput | TenantAdminTemporaryPasswordUpsertWithWhereUniqueWithoutCreatorInput[]
-    createMany?: TenantAdminTemporaryPasswordCreateManyCreatorInputEnvelope
-    set?: TenantAdminTemporaryPasswordWhereUniqueInput | TenantAdminTemporaryPasswordWhereUniqueInput[]
-    disconnect?: TenantAdminTemporaryPasswordWhereUniqueInput | TenantAdminTemporaryPasswordWhereUniqueInput[]
-    delete?: TenantAdminTemporaryPasswordWhereUniqueInput | TenantAdminTemporaryPasswordWhereUniqueInput[]
-    connect?: TenantAdminTemporaryPasswordWhereUniqueInput | TenantAdminTemporaryPasswordWhereUniqueInput[]
-    update?: TenantAdminTemporaryPasswordUpdateWithWhereUniqueWithoutCreatorInput | TenantAdminTemporaryPasswordUpdateWithWhereUniqueWithoutCreatorInput[]
-    updateMany?: TenantAdminTemporaryPasswordUpdateManyWithWhereWithoutCreatorInput | TenantAdminTemporaryPasswordUpdateManyWithWhereWithoutCreatorInput[]
-    deleteMany?: TenantAdminTemporaryPasswordScalarWhereInput | TenantAdminTemporaryPasswordScalarWhereInput[]
+  export type VerificationTokenUpdateManyWithoutCreatorNestedInput = {
+    create?: XOR<VerificationTokenCreateWithoutCreatorInput, VerificationTokenUncheckedCreateWithoutCreatorInput> | VerificationTokenCreateWithoutCreatorInput[] | VerificationTokenUncheckedCreateWithoutCreatorInput[]
+    connectOrCreate?: VerificationTokenCreateOrConnectWithoutCreatorInput | VerificationTokenCreateOrConnectWithoutCreatorInput[]
+    upsert?: VerificationTokenUpsertWithWhereUniqueWithoutCreatorInput | VerificationTokenUpsertWithWhereUniqueWithoutCreatorInput[]
+    createMany?: VerificationTokenCreateManyCreatorInputEnvelope
+    set?: VerificationTokenWhereUniqueInput | VerificationTokenWhereUniqueInput[]
+    disconnect?: VerificationTokenWhereUniqueInput | VerificationTokenWhereUniqueInput[]
+    delete?: VerificationTokenWhereUniqueInput | VerificationTokenWhereUniqueInput[]
+    connect?: VerificationTokenWhereUniqueInput | VerificationTokenWhereUniqueInput[]
+    update?: VerificationTokenUpdateWithWhereUniqueWithoutCreatorInput | VerificationTokenUpdateWithWhereUniqueWithoutCreatorInput[]
+    updateMany?: VerificationTokenUpdateManyWithWhereWithoutCreatorInput | VerificationTokenUpdateManyWithWhereWithoutCreatorInput[]
+    deleteMany?: VerificationTokenScalarWhereInput | VerificationTokenScalarWhereInput[]
   }
 
   export type PlatformIntegrationUpdateManyWithoutCreatorNestedInput = {
@@ -69125,18 +69437,18 @@ export namespace Prisma {
     deleteMany?: DatabaseConfigHistoryScalarWhereInput | DatabaseConfigHistoryScalarWhereInput[]
   }
 
-  export type TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutCreatorNestedInput = {
-    create?: XOR<TenantAdminTemporaryPasswordCreateWithoutCreatorInput, TenantAdminTemporaryPasswordUncheckedCreateWithoutCreatorInput> | TenantAdminTemporaryPasswordCreateWithoutCreatorInput[] | TenantAdminTemporaryPasswordUncheckedCreateWithoutCreatorInput[]
-    connectOrCreate?: TenantAdminTemporaryPasswordCreateOrConnectWithoutCreatorInput | TenantAdminTemporaryPasswordCreateOrConnectWithoutCreatorInput[]
-    upsert?: TenantAdminTemporaryPasswordUpsertWithWhereUniqueWithoutCreatorInput | TenantAdminTemporaryPasswordUpsertWithWhereUniqueWithoutCreatorInput[]
-    createMany?: TenantAdminTemporaryPasswordCreateManyCreatorInputEnvelope
-    set?: TenantAdminTemporaryPasswordWhereUniqueInput | TenantAdminTemporaryPasswordWhereUniqueInput[]
-    disconnect?: TenantAdminTemporaryPasswordWhereUniqueInput | TenantAdminTemporaryPasswordWhereUniqueInput[]
-    delete?: TenantAdminTemporaryPasswordWhereUniqueInput | TenantAdminTemporaryPasswordWhereUniqueInput[]
-    connect?: TenantAdminTemporaryPasswordWhereUniqueInput | TenantAdminTemporaryPasswordWhereUniqueInput[]
-    update?: TenantAdminTemporaryPasswordUpdateWithWhereUniqueWithoutCreatorInput | TenantAdminTemporaryPasswordUpdateWithWhereUniqueWithoutCreatorInput[]
-    updateMany?: TenantAdminTemporaryPasswordUpdateManyWithWhereWithoutCreatorInput | TenantAdminTemporaryPasswordUpdateManyWithWhereWithoutCreatorInput[]
-    deleteMany?: TenantAdminTemporaryPasswordScalarWhereInput | TenantAdminTemporaryPasswordScalarWhereInput[]
+  export type VerificationTokenUncheckedUpdateManyWithoutCreatorNestedInput = {
+    create?: XOR<VerificationTokenCreateWithoutCreatorInput, VerificationTokenUncheckedCreateWithoutCreatorInput> | VerificationTokenCreateWithoutCreatorInput[] | VerificationTokenUncheckedCreateWithoutCreatorInput[]
+    connectOrCreate?: VerificationTokenCreateOrConnectWithoutCreatorInput | VerificationTokenCreateOrConnectWithoutCreatorInput[]
+    upsert?: VerificationTokenUpsertWithWhereUniqueWithoutCreatorInput | VerificationTokenUpsertWithWhereUniqueWithoutCreatorInput[]
+    createMany?: VerificationTokenCreateManyCreatorInputEnvelope
+    set?: VerificationTokenWhereUniqueInput | VerificationTokenWhereUniqueInput[]
+    disconnect?: VerificationTokenWhereUniqueInput | VerificationTokenWhereUniqueInput[]
+    delete?: VerificationTokenWhereUniqueInput | VerificationTokenWhereUniqueInput[]
+    connect?: VerificationTokenWhereUniqueInput | VerificationTokenWhereUniqueInput[]
+    update?: VerificationTokenUpdateWithWhereUniqueWithoutCreatorInput | VerificationTokenUpdateWithWhereUniqueWithoutCreatorInput[]
+    updateMany?: VerificationTokenUpdateManyWithWhereWithoutCreatorInput | VerificationTokenUpdateManyWithWhereWithoutCreatorInput[]
+    deleteMany?: VerificationTokenScalarWhereInput | VerificationTokenScalarWhereInput[]
   }
 
   export type PlatformIntegrationUncheckedUpdateManyWithoutCreatorNestedInput = {
@@ -69321,11 +69633,11 @@ export namespace Prisma {
     connect?: DatabaseConfigHistoryWhereUniqueInput | DatabaseConfigHistoryWhereUniqueInput[]
   }
 
-  export type TenantAdminTemporaryPasswordCreateNestedManyWithoutTenantInput = {
-    create?: XOR<TenantAdminTemporaryPasswordCreateWithoutTenantInput, TenantAdminTemporaryPasswordUncheckedCreateWithoutTenantInput> | TenantAdminTemporaryPasswordCreateWithoutTenantInput[] | TenantAdminTemporaryPasswordUncheckedCreateWithoutTenantInput[]
-    connectOrCreate?: TenantAdminTemporaryPasswordCreateOrConnectWithoutTenantInput | TenantAdminTemporaryPasswordCreateOrConnectWithoutTenantInput[]
-    createMany?: TenantAdminTemporaryPasswordCreateManyTenantInputEnvelope
-    connect?: TenantAdminTemporaryPasswordWhereUniqueInput | TenantAdminTemporaryPasswordWhereUniqueInput[]
+  export type VerificationTokenCreateNestedManyWithoutTenantInput = {
+    create?: XOR<VerificationTokenCreateWithoutTenantInput, VerificationTokenUncheckedCreateWithoutTenantInput> | VerificationTokenCreateWithoutTenantInput[] | VerificationTokenUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: VerificationTokenCreateOrConnectWithoutTenantInput | VerificationTokenCreateOrConnectWithoutTenantInput[]
+    createMany?: VerificationTokenCreateManyTenantInputEnvelope
+    connect?: VerificationTokenWhereUniqueInput | VerificationTokenWhereUniqueInput[]
   }
 
   export type MessagingProviderConfigCreateNestedOneWithoutTenantInput = {
@@ -69413,11 +69725,11 @@ export namespace Prisma {
     connect?: DatabaseConfigHistoryWhereUniqueInput | DatabaseConfigHistoryWhereUniqueInput[]
   }
 
-  export type TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutTenantInput = {
-    create?: XOR<TenantAdminTemporaryPasswordCreateWithoutTenantInput, TenantAdminTemporaryPasswordUncheckedCreateWithoutTenantInput> | TenantAdminTemporaryPasswordCreateWithoutTenantInput[] | TenantAdminTemporaryPasswordUncheckedCreateWithoutTenantInput[]
-    connectOrCreate?: TenantAdminTemporaryPasswordCreateOrConnectWithoutTenantInput | TenantAdminTemporaryPasswordCreateOrConnectWithoutTenantInput[]
-    createMany?: TenantAdminTemporaryPasswordCreateManyTenantInputEnvelope
-    connect?: TenantAdminTemporaryPasswordWhereUniqueInput | TenantAdminTemporaryPasswordWhereUniqueInput[]
+  export type VerificationTokenUncheckedCreateNestedManyWithoutTenantInput = {
+    create?: XOR<VerificationTokenCreateWithoutTenantInput, VerificationTokenUncheckedCreateWithoutTenantInput> | VerificationTokenCreateWithoutTenantInput[] | VerificationTokenUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: VerificationTokenCreateOrConnectWithoutTenantInput | VerificationTokenCreateOrConnectWithoutTenantInput[]
+    createMany?: VerificationTokenCreateManyTenantInputEnvelope
+    connect?: VerificationTokenWhereUniqueInput | VerificationTokenWhereUniqueInput[]
   }
 
   export type MessagingProviderConfigUncheckedCreateNestedOneWithoutTenantInput = {
@@ -69554,18 +69866,18 @@ export namespace Prisma {
     deleteMany?: DatabaseConfigHistoryScalarWhereInput | DatabaseConfigHistoryScalarWhereInput[]
   }
 
-  export type TenantAdminTemporaryPasswordUpdateManyWithoutTenantNestedInput = {
-    create?: XOR<TenantAdminTemporaryPasswordCreateWithoutTenantInput, TenantAdminTemporaryPasswordUncheckedCreateWithoutTenantInput> | TenantAdminTemporaryPasswordCreateWithoutTenantInput[] | TenantAdminTemporaryPasswordUncheckedCreateWithoutTenantInput[]
-    connectOrCreate?: TenantAdminTemporaryPasswordCreateOrConnectWithoutTenantInput | TenantAdminTemporaryPasswordCreateOrConnectWithoutTenantInput[]
-    upsert?: TenantAdminTemporaryPasswordUpsertWithWhereUniqueWithoutTenantInput | TenantAdminTemporaryPasswordUpsertWithWhereUniqueWithoutTenantInput[]
-    createMany?: TenantAdminTemporaryPasswordCreateManyTenantInputEnvelope
-    set?: TenantAdminTemporaryPasswordWhereUniqueInput | TenantAdminTemporaryPasswordWhereUniqueInput[]
-    disconnect?: TenantAdminTemporaryPasswordWhereUniqueInput | TenantAdminTemporaryPasswordWhereUniqueInput[]
-    delete?: TenantAdminTemporaryPasswordWhereUniqueInput | TenantAdminTemporaryPasswordWhereUniqueInput[]
-    connect?: TenantAdminTemporaryPasswordWhereUniqueInput | TenantAdminTemporaryPasswordWhereUniqueInput[]
-    update?: TenantAdminTemporaryPasswordUpdateWithWhereUniqueWithoutTenantInput | TenantAdminTemporaryPasswordUpdateWithWhereUniqueWithoutTenantInput[]
-    updateMany?: TenantAdminTemporaryPasswordUpdateManyWithWhereWithoutTenantInput | TenantAdminTemporaryPasswordUpdateManyWithWhereWithoutTenantInput[]
-    deleteMany?: TenantAdminTemporaryPasswordScalarWhereInput | TenantAdminTemporaryPasswordScalarWhereInput[]
+  export type VerificationTokenUpdateManyWithoutTenantNestedInput = {
+    create?: XOR<VerificationTokenCreateWithoutTenantInput, VerificationTokenUncheckedCreateWithoutTenantInput> | VerificationTokenCreateWithoutTenantInput[] | VerificationTokenUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: VerificationTokenCreateOrConnectWithoutTenantInput | VerificationTokenCreateOrConnectWithoutTenantInput[]
+    upsert?: VerificationTokenUpsertWithWhereUniqueWithoutTenantInput | VerificationTokenUpsertWithWhereUniqueWithoutTenantInput[]
+    createMany?: VerificationTokenCreateManyTenantInputEnvelope
+    set?: VerificationTokenWhereUniqueInput | VerificationTokenWhereUniqueInput[]
+    disconnect?: VerificationTokenWhereUniqueInput | VerificationTokenWhereUniqueInput[]
+    delete?: VerificationTokenWhereUniqueInput | VerificationTokenWhereUniqueInput[]
+    connect?: VerificationTokenWhereUniqueInput | VerificationTokenWhereUniqueInput[]
+    update?: VerificationTokenUpdateWithWhereUniqueWithoutTenantInput | VerificationTokenUpdateWithWhereUniqueWithoutTenantInput[]
+    updateMany?: VerificationTokenUpdateManyWithWhereWithoutTenantInput | VerificationTokenUpdateManyWithWhereWithoutTenantInput[]
+    deleteMany?: VerificationTokenScalarWhereInput | VerificationTokenScalarWhereInput[]
   }
 
   export type MessagingProviderConfigUpdateOneWithoutTenantNestedInput = {
@@ -69726,18 +70038,18 @@ export namespace Prisma {
     deleteMany?: DatabaseConfigHistoryScalarWhereInput | DatabaseConfigHistoryScalarWhereInput[]
   }
 
-  export type TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutTenantNestedInput = {
-    create?: XOR<TenantAdminTemporaryPasswordCreateWithoutTenantInput, TenantAdminTemporaryPasswordUncheckedCreateWithoutTenantInput> | TenantAdminTemporaryPasswordCreateWithoutTenantInput[] | TenantAdminTemporaryPasswordUncheckedCreateWithoutTenantInput[]
-    connectOrCreate?: TenantAdminTemporaryPasswordCreateOrConnectWithoutTenantInput | TenantAdminTemporaryPasswordCreateOrConnectWithoutTenantInput[]
-    upsert?: TenantAdminTemporaryPasswordUpsertWithWhereUniqueWithoutTenantInput | TenantAdminTemporaryPasswordUpsertWithWhereUniqueWithoutTenantInput[]
-    createMany?: TenantAdminTemporaryPasswordCreateManyTenantInputEnvelope
-    set?: TenantAdminTemporaryPasswordWhereUniqueInput | TenantAdminTemporaryPasswordWhereUniqueInput[]
-    disconnect?: TenantAdminTemporaryPasswordWhereUniqueInput | TenantAdminTemporaryPasswordWhereUniqueInput[]
-    delete?: TenantAdminTemporaryPasswordWhereUniqueInput | TenantAdminTemporaryPasswordWhereUniqueInput[]
-    connect?: TenantAdminTemporaryPasswordWhereUniqueInput | TenantAdminTemporaryPasswordWhereUniqueInput[]
-    update?: TenantAdminTemporaryPasswordUpdateWithWhereUniqueWithoutTenantInput | TenantAdminTemporaryPasswordUpdateWithWhereUniqueWithoutTenantInput[]
-    updateMany?: TenantAdminTemporaryPasswordUpdateManyWithWhereWithoutTenantInput | TenantAdminTemporaryPasswordUpdateManyWithWhereWithoutTenantInput[]
-    deleteMany?: TenantAdminTemporaryPasswordScalarWhereInput | TenantAdminTemporaryPasswordScalarWhereInput[]
+  export type VerificationTokenUncheckedUpdateManyWithoutTenantNestedInput = {
+    create?: XOR<VerificationTokenCreateWithoutTenantInput, VerificationTokenUncheckedCreateWithoutTenantInput> | VerificationTokenCreateWithoutTenantInput[] | VerificationTokenUncheckedCreateWithoutTenantInput[]
+    connectOrCreate?: VerificationTokenCreateOrConnectWithoutTenantInput | VerificationTokenCreateOrConnectWithoutTenantInput[]
+    upsert?: VerificationTokenUpsertWithWhereUniqueWithoutTenantInput | VerificationTokenUpsertWithWhereUniqueWithoutTenantInput[]
+    createMany?: VerificationTokenCreateManyTenantInputEnvelope
+    set?: VerificationTokenWhereUniqueInput | VerificationTokenWhereUniqueInput[]
+    disconnect?: VerificationTokenWhereUniqueInput | VerificationTokenWhereUniqueInput[]
+    delete?: VerificationTokenWhereUniqueInput | VerificationTokenWhereUniqueInput[]
+    connect?: VerificationTokenWhereUniqueInput | VerificationTokenWhereUniqueInput[]
+    update?: VerificationTokenUpdateWithWhereUniqueWithoutTenantInput | VerificationTokenUpdateWithWhereUniqueWithoutTenantInput[]
+    updateMany?: VerificationTokenUpdateManyWithWhereWithoutTenantInput | VerificationTokenUpdateManyWithWhereWithoutTenantInput[]
+    deleteMany?: VerificationTokenScalarWhereInput | VerificationTokenScalarWhereInput[]
   }
 
   export type MessagingProviderConfigUncheckedUpdateOneWithoutTenantNestedInput = {
@@ -70528,32 +70840,36 @@ export namespace Prisma {
     update?: XOR<XOR<SuperAdminUpdateToOneWithWhereWithoutDatabaseConfigChangesInput, SuperAdminUpdateWithoutDatabaseConfigChangesInput>, SuperAdminUncheckedUpdateWithoutDatabaseConfigChangesInput>
   }
 
-  export type TenantCreateNestedOneWithoutTemporaryPasswordsInput = {
-    create?: XOR<TenantCreateWithoutTemporaryPasswordsInput, TenantUncheckedCreateWithoutTemporaryPasswordsInput>
-    connectOrCreate?: TenantCreateOrConnectWithoutTemporaryPasswordsInput
+  export type TenantCreateNestedOneWithoutVerificationTokensInput = {
+    create?: XOR<TenantCreateWithoutVerificationTokensInput, TenantUncheckedCreateWithoutVerificationTokensInput>
+    connectOrCreate?: TenantCreateOrConnectWithoutVerificationTokensInput
     connect?: TenantWhereUniqueInput
   }
 
-  export type SuperAdminCreateNestedOneWithoutTemporaryPasswordsInput = {
-    create?: XOR<SuperAdminCreateWithoutTemporaryPasswordsInput, SuperAdminUncheckedCreateWithoutTemporaryPasswordsInput>
-    connectOrCreate?: SuperAdminCreateOrConnectWithoutTemporaryPasswordsInput
+  export type SuperAdminCreateNestedOneWithoutCreatedVerificationTokensInput = {
+    create?: XOR<SuperAdminCreateWithoutCreatedVerificationTokensInput, SuperAdminUncheckedCreateWithoutCreatedVerificationTokensInput>
+    connectOrCreate?: SuperAdminCreateOrConnectWithoutCreatedVerificationTokensInput
     connect?: SuperAdminWhereUniqueInput
   }
 
-  export type TenantUpdateOneRequiredWithoutTemporaryPasswordsNestedInput = {
-    create?: XOR<TenantCreateWithoutTemporaryPasswordsInput, TenantUncheckedCreateWithoutTemporaryPasswordsInput>
-    connectOrCreate?: TenantCreateOrConnectWithoutTemporaryPasswordsInput
-    upsert?: TenantUpsertWithoutTemporaryPasswordsInput
+  export type TenantUpdateOneWithoutVerificationTokensNestedInput = {
+    create?: XOR<TenantCreateWithoutVerificationTokensInput, TenantUncheckedCreateWithoutVerificationTokensInput>
+    connectOrCreate?: TenantCreateOrConnectWithoutVerificationTokensInput
+    upsert?: TenantUpsertWithoutVerificationTokensInput
+    disconnect?: TenantWhereInput | boolean
+    delete?: TenantWhereInput | boolean
     connect?: TenantWhereUniqueInput
-    update?: XOR<XOR<TenantUpdateToOneWithWhereWithoutTemporaryPasswordsInput, TenantUpdateWithoutTemporaryPasswordsInput>, TenantUncheckedUpdateWithoutTemporaryPasswordsInput>
+    update?: XOR<XOR<TenantUpdateToOneWithWhereWithoutVerificationTokensInput, TenantUpdateWithoutVerificationTokensInput>, TenantUncheckedUpdateWithoutVerificationTokensInput>
   }
 
-  export type SuperAdminUpdateOneRequiredWithoutTemporaryPasswordsNestedInput = {
-    create?: XOR<SuperAdminCreateWithoutTemporaryPasswordsInput, SuperAdminUncheckedCreateWithoutTemporaryPasswordsInput>
-    connectOrCreate?: SuperAdminCreateOrConnectWithoutTemporaryPasswordsInput
-    upsert?: SuperAdminUpsertWithoutTemporaryPasswordsInput
+  export type SuperAdminUpdateOneWithoutCreatedVerificationTokensNestedInput = {
+    create?: XOR<SuperAdminCreateWithoutCreatedVerificationTokensInput, SuperAdminUncheckedCreateWithoutCreatedVerificationTokensInput>
+    connectOrCreate?: SuperAdminCreateOrConnectWithoutCreatedVerificationTokensInput
+    upsert?: SuperAdminUpsertWithoutCreatedVerificationTokensInput
+    disconnect?: SuperAdminWhereInput | boolean
+    delete?: SuperAdminWhereInput | boolean
     connect?: SuperAdminWhereUniqueInput
-    update?: XOR<XOR<SuperAdminUpdateToOneWithWhereWithoutTemporaryPasswordsInput, SuperAdminUpdateWithoutTemporaryPasswordsInput>, SuperAdminUncheckedUpdateWithoutTemporaryPasswordsInput>
+    update?: XOR<XOR<SuperAdminUpdateToOneWithWhereWithoutCreatedVerificationTokensInput, SuperAdminUpdateWithoutCreatedVerificationTokensInput>, SuperAdminUncheckedUpdateWithoutCreatedVerificationTokensInput>
   }
 
   export type SuperAdminCreateNestedOneWithoutPlatformIntegrationsInput = {
@@ -70868,10 +71184,26 @@ export namespace Prisma {
     deleteMany?: PlatformCampaignEnrollmentScalarWhereInput | PlatformCampaignEnrollmentScalarWhereInput[]
   }
 
+  export type CommunicationTemplateCreateNestedOneWithoutCampaignStepsInput = {
+    create?: XOR<CommunicationTemplateCreateWithoutCampaignStepsInput, CommunicationTemplateUncheckedCreateWithoutCampaignStepsInput>
+    connectOrCreate?: CommunicationTemplateCreateOrConnectWithoutCampaignStepsInput
+    connect?: CommunicationTemplateWhereUniqueInput
+  }
+
   export type PlatformCampaignCreateNestedOneWithoutStepsInput = {
     create?: XOR<PlatformCampaignCreateWithoutStepsInput, PlatformCampaignUncheckedCreateWithoutStepsInput>
     connectOrCreate?: PlatformCampaignCreateOrConnectWithoutStepsInput
     connect?: PlatformCampaignWhereUniqueInput
+  }
+
+  export type CommunicationTemplateUpdateOneWithoutCampaignStepsNestedInput = {
+    create?: XOR<CommunicationTemplateCreateWithoutCampaignStepsInput, CommunicationTemplateUncheckedCreateWithoutCampaignStepsInput>
+    connectOrCreate?: CommunicationTemplateCreateOrConnectWithoutCampaignStepsInput
+    upsert?: CommunicationTemplateUpsertWithoutCampaignStepsInput
+    disconnect?: CommunicationTemplateWhereInput | boolean
+    delete?: CommunicationTemplateWhereInput | boolean
+    connect?: CommunicationTemplateWhereUniqueInput
+    update?: XOR<XOR<CommunicationTemplateUpdateToOneWithWhereWithoutCampaignStepsInput, CommunicationTemplateUpdateWithoutCampaignStepsInput>, CommunicationTemplateUncheckedUpdateWithoutCampaignStepsInput>
   }
 
   export type PlatformCampaignUpdateOneRequiredWithoutStepsNestedInput = {
@@ -70966,13 +71298,55 @@ export namespace Prisma {
     update?: XOR<XOR<PlatformLeadUpdateToOneWithWhereWithoutActivitiesInput, PlatformLeadUpdateWithoutActivitiesInput>, PlatformLeadUncheckedUpdateWithoutActivitiesInput>
   }
 
-  export type GlobalWhatsAppTemplateCreatevariablesInput = {
+  export type CommunicationTemplateCreatevariablesInput = {
     set: string[]
   }
 
-  export type GlobalWhatsAppTemplateUpdatevariablesInput = {
+  export type PlatformCampaignStepCreateNestedManyWithoutTemplateInput = {
+    create?: XOR<PlatformCampaignStepCreateWithoutTemplateInput, PlatformCampaignStepUncheckedCreateWithoutTemplateInput> | PlatformCampaignStepCreateWithoutTemplateInput[] | PlatformCampaignStepUncheckedCreateWithoutTemplateInput[]
+    connectOrCreate?: PlatformCampaignStepCreateOrConnectWithoutTemplateInput | PlatformCampaignStepCreateOrConnectWithoutTemplateInput[]
+    createMany?: PlatformCampaignStepCreateManyTemplateInputEnvelope
+    connect?: PlatformCampaignStepWhereUniqueInput | PlatformCampaignStepWhereUniqueInput[]
+  }
+
+  export type PlatformCampaignStepUncheckedCreateNestedManyWithoutTemplateInput = {
+    create?: XOR<PlatformCampaignStepCreateWithoutTemplateInput, PlatformCampaignStepUncheckedCreateWithoutTemplateInput> | PlatformCampaignStepCreateWithoutTemplateInput[] | PlatformCampaignStepUncheckedCreateWithoutTemplateInput[]
+    connectOrCreate?: PlatformCampaignStepCreateOrConnectWithoutTemplateInput | PlatformCampaignStepCreateOrConnectWithoutTemplateInput[]
+    createMany?: PlatformCampaignStepCreateManyTemplateInputEnvelope
+    connect?: PlatformCampaignStepWhereUniqueInput | PlatformCampaignStepWhereUniqueInput[]
+  }
+
+  export type CommunicationTemplateUpdatevariablesInput = {
     set?: string[]
     push?: string | string[]
+  }
+
+  export type PlatformCampaignStepUpdateManyWithoutTemplateNestedInput = {
+    create?: XOR<PlatformCampaignStepCreateWithoutTemplateInput, PlatformCampaignStepUncheckedCreateWithoutTemplateInput> | PlatformCampaignStepCreateWithoutTemplateInput[] | PlatformCampaignStepUncheckedCreateWithoutTemplateInput[]
+    connectOrCreate?: PlatformCampaignStepCreateOrConnectWithoutTemplateInput | PlatformCampaignStepCreateOrConnectWithoutTemplateInput[]
+    upsert?: PlatformCampaignStepUpsertWithWhereUniqueWithoutTemplateInput | PlatformCampaignStepUpsertWithWhereUniqueWithoutTemplateInput[]
+    createMany?: PlatformCampaignStepCreateManyTemplateInputEnvelope
+    set?: PlatformCampaignStepWhereUniqueInput | PlatformCampaignStepWhereUniqueInput[]
+    disconnect?: PlatformCampaignStepWhereUniqueInput | PlatformCampaignStepWhereUniqueInput[]
+    delete?: PlatformCampaignStepWhereUniqueInput | PlatformCampaignStepWhereUniqueInput[]
+    connect?: PlatformCampaignStepWhereUniqueInput | PlatformCampaignStepWhereUniqueInput[]
+    update?: PlatformCampaignStepUpdateWithWhereUniqueWithoutTemplateInput | PlatformCampaignStepUpdateWithWhereUniqueWithoutTemplateInput[]
+    updateMany?: PlatformCampaignStepUpdateManyWithWhereWithoutTemplateInput | PlatformCampaignStepUpdateManyWithWhereWithoutTemplateInput[]
+    deleteMany?: PlatformCampaignStepScalarWhereInput | PlatformCampaignStepScalarWhereInput[]
+  }
+
+  export type PlatformCampaignStepUncheckedUpdateManyWithoutTemplateNestedInput = {
+    create?: XOR<PlatformCampaignStepCreateWithoutTemplateInput, PlatformCampaignStepUncheckedCreateWithoutTemplateInput> | PlatformCampaignStepCreateWithoutTemplateInput[] | PlatformCampaignStepUncheckedCreateWithoutTemplateInput[]
+    connectOrCreate?: PlatformCampaignStepCreateOrConnectWithoutTemplateInput | PlatformCampaignStepCreateOrConnectWithoutTemplateInput[]
+    upsert?: PlatformCampaignStepUpsertWithWhereUniqueWithoutTemplateInput | PlatformCampaignStepUpsertWithWhereUniqueWithoutTemplateInput[]
+    createMany?: PlatformCampaignStepCreateManyTemplateInputEnvelope
+    set?: PlatformCampaignStepWhereUniqueInput | PlatformCampaignStepWhereUniqueInput[]
+    disconnect?: PlatformCampaignStepWhereUniqueInput | PlatformCampaignStepWhereUniqueInput[]
+    delete?: PlatformCampaignStepWhereUniqueInput | PlatformCampaignStepWhereUniqueInput[]
+    connect?: PlatformCampaignStepWhereUniqueInput | PlatformCampaignStepWhereUniqueInput[]
+    update?: PlatformCampaignStepUpdateWithWhereUniqueWithoutTemplateInput | PlatformCampaignStepUpdateWithWhereUniqueWithoutTemplateInput[]
+    updateMany?: PlatformCampaignStepUpdateManyWithWhereWithoutTemplateInput | PlatformCampaignStepUpdateManyWithWhereWithoutTemplateInput[]
+    deleteMany?: PlatformCampaignStepScalarWhereInput | PlatformCampaignStepScalarWhereInput[]
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -71540,37 +71914,39 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type TenantAdminTemporaryPasswordCreateWithoutCreatorInput = {
+  export type VerificationTokenCreateWithoutCreatorInput = {
     id?: string
-    userId: string
-    userEmail: string
-    encryptedPassword: string
-    expiresAt: Date | string
+    identifier: string
+    token: string
+    expires: Date | string
+    type: string
+    userId?: string | null
     isUsed?: boolean
     usedAt?: Date | string | null
     createdAt?: Date | string
-    tenant: TenantCreateNestedOneWithoutTemporaryPasswordsInput
+    tenant?: TenantCreateNestedOneWithoutVerificationTokensInput
   }
 
-  export type TenantAdminTemporaryPasswordUncheckedCreateWithoutCreatorInput = {
+  export type VerificationTokenUncheckedCreateWithoutCreatorInput = {
     id?: string
-    tenantId: string
-    userId: string
-    userEmail: string
-    encryptedPassword: string
-    expiresAt: Date | string
+    identifier: string
+    token: string
+    expires: Date | string
+    type: string
+    tenantId?: string | null
+    userId?: string | null
     isUsed?: boolean
     usedAt?: Date | string | null
     createdAt?: Date | string
   }
 
-  export type TenantAdminTemporaryPasswordCreateOrConnectWithoutCreatorInput = {
-    where: TenantAdminTemporaryPasswordWhereUniqueInput
-    create: XOR<TenantAdminTemporaryPasswordCreateWithoutCreatorInput, TenantAdminTemporaryPasswordUncheckedCreateWithoutCreatorInput>
+  export type VerificationTokenCreateOrConnectWithoutCreatorInput = {
+    where: VerificationTokenWhereUniqueInput
+    create: XOR<VerificationTokenCreateWithoutCreatorInput, VerificationTokenUncheckedCreateWithoutCreatorInput>
   }
 
-  export type TenantAdminTemporaryPasswordCreateManyCreatorInputEnvelope = {
-    data: TenantAdminTemporaryPasswordCreateManyCreatorInput | TenantAdminTemporaryPasswordCreateManyCreatorInput[]
+  export type VerificationTokenCreateManyCreatorInputEnvelope = {
+    data: VerificationTokenCreateManyCreatorInput | VerificationTokenCreateManyCreatorInput[]
     skipDuplicates?: boolean
   }
 
@@ -71635,7 +72011,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutAdminInput
     apiKeys?: SuperAdminAPIKeyCreateNestedManyWithoutCreatorInput
     databaseConfigChanges?: DatabaseConfigHistoryCreateNestedManyWithoutChangedByUserInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutCreatorInput
+    createdVerificationTokens?: VerificationTokenCreateNestedManyWithoutCreatorInput
     platformIntegrations?: PlatformIntegrationCreateNestedManyWithoutCreatorInput
     createdByAdmin?: SuperAdminCreateNestedOneWithoutCreatedAdminsInput
     sessions?: SuperAdminSessionCreateNestedManyWithoutUserInput
@@ -71659,7 +72035,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutAdminInput
     apiKeys?: SuperAdminAPIKeyUncheckedCreateNestedManyWithoutCreatorInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutCreatorInput
+    createdVerificationTokens?: VerificationTokenUncheckedCreateNestedManyWithoutCreatorInput
     platformIntegrations?: PlatformIntegrationUncheckedCreateNestedManyWithoutCreatorInput
     sessions?: SuperAdminSessionUncheckedCreateNestedManyWithoutUserInput
   }
@@ -71686,7 +72062,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutAdminInput
     apiKeys?: SuperAdminAPIKeyCreateNestedManyWithoutCreatorInput
     databaseConfigChanges?: DatabaseConfigHistoryCreateNestedManyWithoutChangedByUserInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutCreatorInput
+    createdVerificationTokens?: VerificationTokenCreateNestedManyWithoutCreatorInput
     platformIntegrations?: PlatformIntegrationCreateNestedManyWithoutCreatorInput
     createdAdmins?: SuperAdminCreateNestedManyWithoutCreatedByAdminInput
     sessions?: SuperAdminSessionCreateNestedManyWithoutUserInput
@@ -71709,7 +72085,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutAdminInput
     apiKeys?: SuperAdminAPIKeyUncheckedCreateNestedManyWithoutCreatorInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutCreatorInput
+    createdVerificationTokens?: VerificationTokenUncheckedCreateNestedManyWithoutCreatorInput
     platformIntegrations?: PlatformIntegrationUncheckedCreateNestedManyWithoutCreatorInput
     createdAdmins?: SuperAdminUncheckedCreateNestedManyWithoutCreatedByAdminInput
     sessions?: SuperAdminSessionUncheckedCreateNestedManyWithoutUserInput
@@ -71865,36 +72241,37 @@ export namespace Prisma {
     timestamp?: DateTimeFilter<"DatabaseConfigHistory"> | Date | string
   }
 
-  export type TenantAdminTemporaryPasswordUpsertWithWhereUniqueWithoutCreatorInput = {
-    where: TenantAdminTemporaryPasswordWhereUniqueInput
-    update: XOR<TenantAdminTemporaryPasswordUpdateWithoutCreatorInput, TenantAdminTemporaryPasswordUncheckedUpdateWithoutCreatorInput>
-    create: XOR<TenantAdminTemporaryPasswordCreateWithoutCreatorInput, TenantAdminTemporaryPasswordUncheckedCreateWithoutCreatorInput>
+  export type VerificationTokenUpsertWithWhereUniqueWithoutCreatorInput = {
+    where: VerificationTokenWhereUniqueInput
+    update: XOR<VerificationTokenUpdateWithoutCreatorInput, VerificationTokenUncheckedUpdateWithoutCreatorInput>
+    create: XOR<VerificationTokenCreateWithoutCreatorInput, VerificationTokenUncheckedCreateWithoutCreatorInput>
   }
 
-  export type TenantAdminTemporaryPasswordUpdateWithWhereUniqueWithoutCreatorInput = {
-    where: TenantAdminTemporaryPasswordWhereUniqueInput
-    data: XOR<TenantAdminTemporaryPasswordUpdateWithoutCreatorInput, TenantAdminTemporaryPasswordUncheckedUpdateWithoutCreatorInput>
+  export type VerificationTokenUpdateWithWhereUniqueWithoutCreatorInput = {
+    where: VerificationTokenWhereUniqueInput
+    data: XOR<VerificationTokenUpdateWithoutCreatorInput, VerificationTokenUncheckedUpdateWithoutCreatorInput>
   }
 
-  export type TenantAdminTemporaryPasswordUpdateManyWithWhereWithoutCreatorInput = {
-    where: TenantAdminTemporaryPasswordScalarWhereInput
-    data: XOR<TenantAdminTemporaryPasswordUpdateManyMutationInput, TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutCreatorInput>
+  export type VerificationTokenUpdateManyWithWhereWithoutCreatorInput = {
+    where: VerificationTokenScalarWhereInput
+    data: XOR<VerificationTokenUpdateManyMutationInput, VerificationTokenUncheckedUpdateManyWithoutCreatorInput>
   }
 
-  export type TenantAdminTemporaryPasswordScalarWhereInput = {
-    AND?: TenantAdminTemporaryPasswordScalarWhereInput | TenantAdminTemporaryPasswordScalarWhereInput[]
-    OR?: TenantAdminTemporaryPasswordScalarWhereInput[]
-    NOT?: TenantAdminTemporaryPasswordScalarWhereInput | TenantAdminTemporaryPasswordScalarWhereInput[]
-    id?: StringFilter<"TenantAdminTemporaryPassword"> | string
-    tenantId?: StringFilter<"TenantAdminTemporaryPassword"> | string
-    userId?: StringFilter<"TenantAdminTemporaryPassword"> | string
-    userEmail?: StringFilter<"TenantAdminTemporaryPassword"> | string
-    encryptedPassword?: StringFilter<"TenantAdminTemporaryPassword"> | string
-    expiresAt?: DateTimeFilter<"TenantAdminTemporaryPassword"> | Date | string
-    isUsed?: BoolFilter<"TenantAdminTemporaryPassword"> | boolean
-    usedAt?: DateTimeNullableFilter<"TenantAdminTemporaryPassword"> | Date | string | null
-    createdAt?: DateTimeFilter<"TenantAdminTemporaryPassword"> | Date | string
-    createdBy?: StringFilter<"TenantAdminTemporaryPassword"> | string
+  export type VerificationTokenScalarWhereInput = {
+    AND?: VerificationTokenScalarWhereInput | VerificationTokenScalarWhereInput[]
+    OR?: VerificationTokenScalarWhereInput[]
+    NOT?: VerificationTokenScalarWhereInput | VerificationTokenScalarWhereInput[]
+    id?: StringFilter<"VerificationToken"> | string
+    identifier?: StringFilter<"VerificationToken"> | string
+    token?: StringFilter<"VerificationToken"> | string
+    expires?: DateTimeFilter<"VerificationToken"> | Date | string
+    type?: StringFilter<"VerificationToken"> | string
+    tenantId?: StringNullableFilter<"VerificationToken"> | string | null
+    userId?: StringNullableFilter<"VerificationToken"> | string | null
+    isUsed?: BoolFilter<"VerificationToken"> | boolean
+    usedAt?: DateTimeNullableFilter<"VerificationToken"> | Date | string | null
+    createdAt?: DateTimeFilter<"VerificationToken"> | Date | string
+    createdBy?: StringNullableFilter<"VerificationToken"> | string | null
   }
 
   export type PlatformIntegrationUpsertWithWhereUniqueWithoutCreatorInput = {
@@ -71962,7 +72339,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutAdminNestedInput
     apiKeys?: SuperAdminAPIKeyUpdateManyWithoutCreatorNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUpdateManyWithoutChangedByUserNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutCreatorNestedInput
+    createdVerificationTokens?: VerificationTokenUpdateManyWithoutCreatorNestedInput
     platformIntegrations?: PlatformIntegrationUpdateManyWithoutCreatorNestedInput
     createdByAdmin?: SuperAdminUpdateOneWithoutCreatedAdminsNestedInput
     sessions?: SuperAdminSessionUpdateManyWithoutUserNestedInput
@@ -71986,7 +72363,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutAdminNestedInput
     apiKeys?: SuperAdminAPIKeyUncheckedUpdateManyWithoutCreatorNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutCreatorNestedInput
+    createdVerificationTokens?: VerificationTokenUncheckedUpdateManyWithoutCreatorNestedInput
     platformIntegrations?: PlatformIntegrationUncheckedUpdateManyWithoutCreatorNestedInput
     sessions?: SuperAdminSessionUncheckedUpdateManyWithoutUserNestedInput
   }
@@ -72081,7 +72458,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutAdminInput
     apiKeys?: SuperAdminAPIKeyCreateNestedManyWithoutCreatorInput
     databaseConfigChanges?: DatabaseConfigHistoryCreateNestedManyWithoutChangedByUserInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutCreatorInput
+    createdVerificationTokens?: VerificationTokenCreateNestedManyWithoutCreatorInput
     platformIntegrations?: PlatformIntegrationCreateNestedManyWithoutCreatorInput
     createdByAdmin?: SuperAdminCreateNestedOneWithoutCreatedAdminsInput
     createdAdmins?: SuperAdminCreateNestedManyWithoutCreatedByAdminInput
@@ -72105,7 +72482,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutAdminInput
     apiKeys?: SuperAdminAPIKeyUncheckedCreateNestedManyWithoutCreatorInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutCreatorInput
+    createdVerificationTokens?: VerificationTokenUncheckedCreateNestedManyWithoutCreatorInput
     platformIntegrations?: PlatformIntegrationUncheckedCreateNestedManyWithoutCreatorInput
     createdAdmins?: SuperAdminUncheckedCreateNestedManyWithoutCreatedByAdminInput
   }
@@ -72175,7 +72552,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutAdminNestedInput
     apiKeys?: SuperAdminAPIKeyUpdateManyWithoutCreatorNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUpdateManyWithoutChangedByUserNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutCreatorNestedInput
+    createdVerificationTokens?: VerificationTokenUpdateManyWithoutCreatorNestedInput
     platformIntegrations?: PlatformIntegrationUpdateManyWithoutCreatorNestedInput
     createdByAdmin?: SuperAdminUpdateOneWithoutCreatedAdminsNestedInput
     createdAdmins?: SuperAdminUpdateManyWithoutCreatedByAdminNestedInput
@@ -72199,7 +72576,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutAdminNestedInput
     apiKeys?: SuperAdminAPIKeyUncheckedUpdateManyWithoutCreatorNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutCreatorNestedInput
+    createdVerificationTokens?: VerificationTokenUncheckedUpdateManyWithoutCreatorNestedInput
     platformIntegrations?: PlatformIntegrationUncheckedUpdateManyWithoutCreatorNestedInput
     createdAdmins?: SuperAdminUncheckedUpdateManyWithoutCreatedByAdminNestedInput
   }
@@ -72604,37 +72981,39 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type TenantAdminTemporaryPasswordCreateWithoutTenantInput = {
+  export type VerificationTokenCreateWithoutTenantInput = {
     id?: string
-    userId: string
-    userEmail: string
-    encryptedPassword: string
-    expiresAt: Date | string
+    identifier: string
+    token: string
+    expires: Date | string
+    type: string
+    userId?: string | null
     isUsed?: boolean
     usedAt?: Date | string | null
     createdAt?: Date | string
-    creator: SuperAdminCreateNestedOneWithoutTemporaryPasswordsInput
+    creator?: SuperAdminCreateNestedOneWithoutCreatedVerificationTokensInput
   }
 
-  export type TenantAdminTemporaryPasswordUncheckedCreateWithoutTenantInput = {
+  export type VerificationTokenUncheckedCreateWithoutTenantInput = {
     id?: string
-    userId: string
-    userEmail: string
-    encryptedPassword: string
-    expiresAt: Date | string
+    identifier: string
+    token: string
+    expires: Date | string
+    type: string
+    userId?: string | null
     isUsed?: boolean
     usedAt?: Date | string | null
     createdAt?: Date | string
-    createdBy: string
+    createdBy?: string | null
   }
 
-  export type TenantAdminTemporaryPasswordCreateOrConnectWithoutTenantInput = {
-    where: TenantAdminTemporaryPasswordWhereUniqueInput
-    create: XOR<TenantAdminTemporaryPasswordCreateWithoutTenantInput, TenantAdminTemporaryPasswordUncheckedCreateWithoutTenantInput>
+  export type VerificationTokenCreateOrConnectWithoutTenantInput = {
+    where: VerificationTokenWhereUniqueInput
+    create: XOR<VerificationTokenCreateWithoutTenantInput, VerificationTokenUncheckedCreateWithoutTenantInput>
   }
 
-  export type TenantAdminTemporaryPasswordCreateManyTenantInputEnvelope = {
-    data: TenantAdminTemporaryPasswordCreateManyTenantInput | TenantAdminTemporaryPasswordCreateManyTenantInput[]
+  export type VerificationTokenCreateManyTenantInputEnvelope = {
+    data: VerificationTokenCreateManyTenantInput | VerificationTokenCreateManyTenantInput[]
     skipDuplicates?: boolean
   }
 
@@ -72805,7 +73184,7 @@ export namespace Prisma {
     metrics?: TenantMetricsCreateNestedOneWithoutTenantInput
     specialties?: TenantSpecialtyCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryCreateNestedManyWithoutTenantInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutTenantInput
+    verificationTokens?: VerificationTokenCreateNestedManyWithoutTenantInput
     messagingConfig?: MessagingProviderConfigCreateNestedOneWithoutTenantInput
     billingProfile?: BillingProfileCreateNestedOneWithoutTenantInput
     invoices?: PlatformInvoiceCreateNestedManyWithoutTenantInput
@@ -72876,7 +73255,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUncheckedCreateNestedOneWithoutTenantInput
     specialties?: TenantSpecialtyUncheckedCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutTenantInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutTenantInput
+    verificationTokens?: VerificationTokenUncheckedCreateNestedManyWithoutTenantInput
     messagingConfig?: MessagingProviderConfigUncheckedCreateNestedOneWithoutTenantInput
     billingProfile?: BillingProfileUncheckedCreateNestedOneWithoutTenantInput
     invoices?: PlatformInvoiceUncheckedCreateNestedManyWithoutTenantInput
@@ -72950,7 +73329,7 @@ export namespace Prisma {
     metrics?: TenantMetricsCreateNestedOneWithoutTenantInput
     specialties?: TenantSpecialtyCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryCreateNestedManyWithoutTenantInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutTenantInput
+    verificationTokens?: VerificationTokenCreateNestedManyWithoutTenantInput
     messagingConfig?: MessagingProviderConfigCreateNestedOneWithoutTenantInput
     billingProfile?: BillingProfileCreateNestedOneWithoutTenantInput
     invoices?: PlatformInvoiceCreateNestedManyWithoutTenantInput
@@ -73020,7 +73399,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUncheckedCreateNestedOneWithoutTenantInput
     specialties?: TenantSpecialtyUncheckedCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutTenantInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutTenantInput
+    verificationTokens?: VerificationTokenUncheckedCreateNestedManyWithoutTenantInput
     messagingConfig?: MessagingProviderConfigUncheckedCreateNestedOneWithoutTenantInput
     billingProfile?: BillingProfileUncheckedCreateNestedOneWithoutTenantInput
     invoices?: PlatformInvoiceUncheckedCreateNestedManyWithoutTenantInput
@@ -73305,20 +73684,20 @@ export namespace Prisma {
     data: XOR<DatabaseConfigHistoryUpdateManyMutationInput, DatabaseConfigHistoryUncheckedUpdateManyWithoutTenantInput>
   }
 
-  export type TenantAdminTemporaryPasswordUpsertWithWhereUniqueWithoutTenantInput = {
-    where: TenantAdminTemporaryPasswordWhereUniqueInput
-    update: XOR<TenantAdminTemporaryPasswordUpdateWithoutTenantInput, TenantAdminTemporaryPasswordUncheckedUpdateWithoutTenantInput>
-    create: XOR<TenantAdminTemporaryPasswordCreateWithoutTenantInput, TenantAdminTemporaryPasswordUncheckedCreateWithoutTenantInput>
+  export type VerificationTokenUpsertWithWhereUniqueWithoutTenantInput = {
+    where: VerificationTokenWhereUniqueInput
+    update: XOR<VerificationTokenUpdateWithoutTenantInput, VerificationTokenUncheckedUpdateWithoutTenantInput>
+    create: XOR<VerificationTokenCreateWithoutTenantInput, VerificationTokenUncheckedCreateWithoutTenantInput>
   }
 
-  export type TenantAdminTemporaryPasswordUpdateWithWhereUniqueWithoutTenantInput = {
-    where: TenantAdminTemporaryPasswordWhereUniqueInput
-    data: XOR<TenantAdminTemporaryPasswordUpdateWithoutTenantInput, TenantAdminTemporaryPasswordUncheckedUpdateWithoutTenantInput>
+  export type VerificationTokenUpdateWithWhereUniqueWithoutTenantInput = {
+    where: VerificationTokenWhereUniqueInput
+    data: XOR<VerificationTokenUpdateWithoutTenantInput, VerificationTokenUncheckedUpdateWithoutTenantInput>
   }
 
-  export type TenantAdminTemporaryPasswordUpdateManyWithWhereWithoutTenantInput = {
-    where: TenantAdminTemporaryPasswordScalarWhereInput
-    data: XOR<TenantAdminTemporaryPasswordUpdateManyMutationInput, TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutTenantInput>
+  export type VerificationTokenUpdateManyWithWhereWithoutTenantInput = {
+    where: VerificationTokenScalarWhereInput
+    data: XOR<VerificationTokenUpdateManyMutationInput, VerificationTokenUncheckedUpdateManyWithoutTenantInput>
   }
 
   export type MessagingProviderConfigUpsertWithoutTenantInput = {
@@ -73502,7 +73881,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUpdateOneWithoutTenantNestedInput
     specialties?: TenantSpecialtyUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUpdateManyWithoutTenantNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutTenantNestedInput
+    verificationTokens?: VerificationTokenUpdateManyWithoutTenantNestedInput
     messagingConfig?: MessagingProviderConfigUpdateOneWithoutTenantNestedInput
     billingProfile?: BillingProfileUpdateOneWithoutTenantNestedInput
     invoices?: PlatformInvoiceUpdateManyWithoutTenantNestedInput
@@ -73573,7 +73952,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUncheckedUpdateOneWithoutTenantNestedInput
     specialties?: TenantSpecialtyUncheckedUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedUpdateManyWithoutTenantNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutTenantNestedInput
+    verificationTokens?: VerificationTokenUncheckedUpdateManyWithoutTenantNestedInput
     messagingConfig?: MessagingProviderConfigUncheckedUpdateOneWithoutTenantNestedInput
     billingProfile?: BillingProfileUncheckedUpdateOneWithoutTenantNestedInput
     invoices?: PlatformInvoiceUncheckedUpdateManyWithoutTenantNestedInput
@@ -74071,7 +74450,7 @@ export namespace Prisma {
     metrics?: TenantMetricsCreateNestedOneWithoutTenantInput
     specialties?: TenantSpecialtyCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryCreateNestedManyWithoutTenantInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutTenantInput
+    verificationTokens?: VerificationTokenCreateNestedManyWithoutTenantInput
     messagingConfig?: MessagingProviderConfigCreateNestedOneWithoutTenantInput
     billingProfile?: BillingProfileCreateNestedOneWithoutTenantInput
     invoices?: PlatformInvoiceCreateNestedManyWithoutTenantInput
@@ -74142,7 +74521,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUncheckedCreateNestedOneWithoutTenantInput
     specialties?: TenantSpecialtyUncheckedCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutTenantInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutTenantInput
+    verificationTokens?: VerificationTokenUncheckedCreateNestedManyWithoutTenantInput
     messagingConfig?: MessagingProviderConfigUncheckedCreateNestedOneWithoutTenantInput
     billingProfile?: BillingProfileUncheckedCreateNestedOneWithoutTenantInput
     invoices?: PlatformInvoiceUncheckedCreateNestedManyWithoutTenantInput
@@ -74297,7 +74676,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUpdateOneWithoutTenantNestedInput
     specialties?: TenantSpecialtyUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUpdateManyWithoutTenantNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutTenantNestedInput
+    verificationTokens?: VerificationTokenUpdateManyWithoutTenantNestedInput
     messagingConfig?: MessagingProviderConfigUpdateOneWithoutTenantNestedInput
     billingProfile?: BillingProfileUpdateOneWithoutTenantNestedInput
     invoices?: PlatformInvoiceUpdateManyWithoutTenantNestedInput
@@ -74368,7 +74747,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUncheckedUpdateOneWithoutTenantNestedInput
     specialties?: TenantSpecialtyUncheckedUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedUpdateManyWithoutTenantNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutTenantNestedInput
+    verificationTokens?: VerificationTokenUncheckedUpdateManyWithoutTenantNestedInput
     messagingConfig?: MessagingProviderConfigUncheckedUpdateOneWithoutTenantNestedInput
     billingProfile?: BillingProfileUncheckedUpdateOneWithoutTenantNestedInput
     invoices?: PlatformInvoiceUncheckedUpdateManyWithoutTenantNestedInput
@@ -75129,7 +75508,7 @@ export namespace Prisma {
     metrics?: TenantMetricsCreateNestedOneWithoutTenantInput
     specialties?: TenantSpecialtyCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryCreateNestedManyWithoutTenantInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutTenantInput
+    verificationTokens?: VerificationTokenCreateNestedManyWithoutTenantInput
     messagingConfig?: MessagingProviderConfigCreateNestedOneWithoutTenantInput
     billingProfile?: BillingProfileCreateNestedOneWithoutTenantInput
     invoices?: PlatformInvoiceCreateNestedManyWithoutTenantInput
@@ -75200,7 +75579,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUncheckedCreateNestedOneWithoutTenantInput
     specialties?: TenantSpecialtyUncheckedCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutTenantInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutTenantInput
+    verificationTokens?: VerificationTokenUncheckedCreateNestedManyWithoutTenantInput
     messagingConfig?: MessagingProviderConfigUncheckedCreateNestedOneWithoutTenantInput
     billingProfile?: BillingProfileUncheckedCreateNestedOneWithoutTenantInput
     invoices?: PlatformInvoiceUncheckedCreateNestedManyWithoutTenantInput
@@ -75334,7 +75713,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUpdateOneWithoutTenantNestedInput
     specialties?: TenantSpecialtyUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUpdateManyWithoutTenantNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutTenantNestedInput
+    verificationTokens?: VerificationTokenUpdateManyWithoutTenantNestedInput
     messagingConfig?: MessagingProviderConfigUpdateOneWithoutTenantNestedInput
     billingProfile?: BillingProfileUpdateOneWithoutTenantNestedInput
     invoices?: PlatformInvoiceUpdateManyWithoutTenantNestedInput
@@ -75405,7 +75784,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUncheckedUpdateOneWithoutTenantNestedInput
     specialties?: TenantSpecialtyUncheckedUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedUpdateManyWithoutTenantNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutTenantNestedInput
+    verificationTokens?: VerificationTokenUncheckedUpdateManyWithoutTenantNestedInput
     messagingConfig?: MessagingProviderConfigUncheckedUpdateOneWithoutTenantNestedInput
     billingProfile?: BillingProfileUncheckedUpdateOneWithoutTenantNestedInput
     invoices?: PlatformInvoiceUncheckedUpdateManyWithoutTenantNestedInput
@@ -75537,7 +75916,7 @@ export namespace Prisma {
     activityLogs?: TenantActivityLogCreateNestedManyWithoutTenantInput
     metrics?: TenantMetricsCreateNestedOneWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryCreateNestedManyWithoutTenantInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutTenantInput
+    verificationTokens?: VerificationTokenCreateNestedManyWithoutTenantInput
     messagingConfig?: MessagingProviderConfigCreateNestedOneWithoutTenantInput
     billingProfile?: BillingProfileCreateNestedOneWithoutTenantInput
     invoices?: PlatformInvoiceCreateNestedManyWithoutTenantInput
@@ -75608,7 +75987,7 @@ export namespace Prisma {
     activityLogs?: TenantActivityLogUncheckedCreateNestedManyWithoutTenantInput
     metrics?: TenantMetricsUncheckedCreateNestedOneWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutTenantInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutTenantInput
+    verificationTokens?: VerificationTokenUncheckedCreateNestedManyWithoutTenantInput
     messagingConfig?: MessagingProviderConfigUncheckedCreateNestedOneWithoutTenantInput
     billingProfile?: BillingProfileUncheckedCreateNestedOneWithoutTenantInput
     invoices?: PlatformInvoiceUncheckedCreateNestedManyWithoutTenantInput
@@ -75724,7 +76103,7 @@ export namespace Prisma {
     activityLogs?: TenantActivityLogUpdateManyWithoutTenantNestedInput
     metrics?: TenantMetricsUpdateOneWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUpdateManyWithoutTenantNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutTenantNestedInput
+    verificationTokens?: VerificationTokenUpdateManyWithoutTenantNestedInput
     messagingConfig?: MessagingProviderConfigUpdateOneWithoutTenantNestedInput
     billingProfile?: BillingProfileUpdateOneWithoutTenantNestedInput
     invoices?: PlatformInvoiceUpdateManyWithoutTenantNestedInput
@@ -75795,7 +76174,7 @@ export namespace Prisma {
     activityLogs?: TenantActivityLogUncheckedUpdateManyWithoutTenantNestedInput
     metrics?: TenantMetricsUncheckedUpdateOneWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedUpdateManyWithoutTenantNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutTenantNestedInput
+    verificationTokens?: VerificationTokenUncheckedUpdateManyWithoutTenantNestedInput
     messagingConfig?: MessagingProviderConfigUncheckedUpdateOneWithoutTenantNestedInput
     billingProfile?: BillingProfileUncheckedUpdateOneWithoutTenantNestedInput
     invoices?: PlatformInvoiceUncheckedUpdateManyWithoutTenantNestedInput
@@ -75818,7 +76197,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     apiKeys?: SuperAdminAPIKeyCreateNestedManyWithoutCreatorInput
     databaseConfigChanges?: DatabaseConfigHistoryCreateNestedManyWithoutChangedByUserInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutCreatorInput
+    createdVerificationTokens?: VerificationTokenCreateNestedManyWithoutCreatorInput
     platformIntegrations?: PlatformIntegrationCreateNestedManyWithoutCreatorInput
     createdByAdmin?: SuperAdminCreateNestedOneWithoutCreatedAdminsInput
     createdAdmins?: SuperAdminCreateNestedManyWithoutCreatedByAdminInput
@@ -75842,7 +76221,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     apiKeys?: SuperAdminAPIKeyUncheckedCreateNestedManyWithoutCreatorInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutCreatorInput
+    createdVerificationTokens?: VerificationTokenUncheckedCreateNestedManyWithoutCreatorInput
     platformIntegrations?: PlatformIntegrationUncheckedCreateNestedManyWithoutCreatorInput
     createdAdmins?: SuperAdminUncheckedCreateNestedManyWithoutCreatedByAdminInput
     sessions?: SuperAdminSessionUncheckedCreateNestedManyWithoutUserInput
@@ -75880,7 +76259,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     apiKeys?: SuperAdminAPIKeyUpdateManyWithoutCreatorNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUpdateManyWithoutChangedByUserNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutCreatorNestedInput
+    createdVerificationTokens?: VerificationTokenUpdateManyWithoutCreatorNestedInput
     platformIntegrations?: PlatformIntegrationUpdateManyWithoutCreatorNestedInput
     createdByAdmin?: SuperAdminUpdateOneWithoutCreatedAdminsNestedInput
     createdAdmins?: SuperAdminUpdateManyWithoutCreatedByAdminNestedInput
@@ -75904,7 +76283,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     apiKeys?: SuperAdminAPIKeyUncheckedUpdateManyWithoutCreatorNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutCreatorNestedInput
+    createdVerificationTokens?: VerificationTokenUncheckedUpdateManyWithoutCreatorNestedInput
     platformIntegrations?: PlatformIntegrationUncheckedUpdateManyWithoutCreatorNestedInput
     createdAdmins?: SuperAdminUncheckedUpdateManyWithoutCreatedByAdminNestedInput
     sessions?: SuperAdminSessionUncheckedUpdateManyWithoutUserNestedInput
@@ -75972,7 +76351,7 @@ export namespace Prisma {
     activityLogs?: TenantActivityLogCreateNestedManyWithoutTenantInput
     specialties?: TenantSpecialtyCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryCreateNestedManyWithoutTenantInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutTenantInput
+    verificationTokens?: VerificationTokenCreateNestedManyWithoutTenantInput
     messagingConfig?: MessagingProviderConfigCreateNestedOneWithoutTenantInput
     billingProfile?: BillingProfileCreateNestedOneWithoutTenantInput
     invoices?: PlatformInvoiceCreateNestedManyWithoutTenantInput
@@ -76043,7 +76422,7 @@ export namespace Prisma {
     activityLogs?: TenantActivityLogUncheckedCreateNestedManyWithoutTenantInput
     specialties?: TenantSpecialtyUncheckedCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutTenantInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutTenantInput
+    verificationTokens?: VerificationTokenUncheckedCreateNestedManyWithoutTenantInput
     messagingConfig?: MessagingProviderConfigUncheckedCreateNestedOneWithoutTenantInput
     billingProfile?: BillingProfileUncheckedCreateNestedOneWithoutTenantInput
     invoices?: PlatformInvoiceUncheckedCreateNestedManyWithoutTenantInput
@@ -76128,7 +76507,7 @@ export namespace Prisma {
     activityLogs?: TenantActivityLogUpdateManyWithoutTenantNestedInput
     specialties?: TenantSpecialtyUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUpdateManyWithoutTenantNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutTenantNestedInput
+    verificationTokens?: VerificationTokenUpdateManyWithoutTenantNestedInput
     messagingConfig?: MessagingProviderConfigUpdateOneWithoutTenantNestedInput
     billingProfile?: BillingProfileUpdateOneWithoutTenantNestedInput
     invoices?: PlatformInvoiceUpdateManyWithoutTenantNestedInput
@@ -76199,7 +76578,7 @@ export namespace Prisma {
     activityLogs?: TenantActivityLogUncheckedUpdateManyWithoutTenantNestedInput
     specialties?: TenantSpecialtyUncheckedUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedUpdateManyWithoutTenantNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutTenantNestedInput
+    verificationTokens?: VerificationTokenUncheckedUpdateManyWithoutTenantNestedInput
     messagingConfig?: MessagingProviderConfigUncheckedUpdateOneWithoutTenantNestedInput
     billingProfile?: BillingProfileUncheckedUpdateOneWithoutTenantNestedInput
     invoices?: PlatformInvoiceUncheckedUpdateManyWithoutTenantNestedInput
@@ -76268,7 +76647,7 @@ export namespace Prisma {
     metrics?: TenantMetricsCreateNestedOneWithoutTenantInput
     specialties?: TenantSpecialtyCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryCreateNestedManyWithoutTenantInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutTenantInput
+    verificationTokens?: VerificationTokenCreateNestedManyWithoutTenantInput
     messagingConfig?: MessagingProviderConfigCreateNestedOneWithoutTenantInput
     billingProfile?: BillingProfileCreateNestedOneWithoutTenantInput
     invoices?: PlatformInvoiceCreateNestedManyWithoutTenantInput
@@ -76339,7 +76718,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUncheckedCreateNestedOneWithoutTenantInput
     specialties?: TenantSpecialtyUncheckedCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutTenantInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutTenantInput
+    verificationTokens?: VerificationTokenUncheckedCreateNestedManyWithoutTenantInput
     messagingConfig?: MessagingProviderConfigUncheckedCreateNestedOneWithoutTenantInput
     billingProfile?: BillingProfileUncheckedCreateNestedOneWithoutTenantInput
     invoices?: PlatformInvoiceUncheckedCreateNestedManyWithoutTenantInput
@@ -76424,7 +76803,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUpdateOneWithoutTenantNestedInput
     specialties?: TenantSpecialtyUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUpdateManyWithoutTenantNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutTenantNestedInput
+    verificationTokens?: VerificationTokenUpdateManyWithoutTenantNestedInput
     messagingConfig?: MessagingProviderConfigUpdateOneWithoutTenantNestedInput
     billingProfile?: BillingProfileUpdateOneWithoutTenantNestedInput
     invoices?: PlatformInvoiceUpdateManyWithoutTenantNestedInput
@@ -76495,7 +76874,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUncheckedUpdateOneWithoutTenantNestedInput
     specialties?: TenantSpecialtyUncheckedUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedUpdateManyWithoutTenantNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutTenantNestedInput
+    verificationTokens?: VerificationTokenUncheckedUpdateManyWithoutTenantNestedInput
     messagingConfig?: MessagingProviderConfigUncheckedUpdateOneWithoutTenantNestedInput
     billingProfile?: BillingProfileUncheckedUpdateOneWithoutTenantNestedInput
     invoices?: PlatformInvoiceUncheckedUpdateManyWithoutTenantNestedInput
@@ -76564,7 +76943,7 @@ export namespace Prisma {
     metrics?: TenantMetricsCreateNestedOneWithoutTenantInput
     specialties?: TenantSpecialtyCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryCreateNestedManyWithoutTenantInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutTenantInput
+    verificationTokens?: VerificationTokenCreateNestedManyWithoutTenantInput
     messagingConfig?: MessagingProviderConfigCreateNestedOneWithoutTenantInput
     billingProfile?: BillingProfileCreateNestedOneWithoutTenantInput
     invoices?: PlatformInvoiceCreateNestedManyWithoutTenantInput
@@ -76635,7 +77014,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUncheckedCreateNestedOneWithoutTenantInput
     specialties?: TenantSpecialtyUncheckedCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutTenantInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutTenantInput
+    verificationTokens?: VerificationTokenUncheckedCreateNestedManyWithoutTenantInput
     messagingConfig?: MessagingProviderConfigUncheckedCreateNestedOneWithoutTenantInput
     billingProfile?: BillingProfileUncheckedCreateNestedOneWithoutTenantInput
     invoices?: PlatformInvoiceUncheckedCreateNestedManyWithoutTenantInput
@@ -76720,7 +77099,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUpdateOneWithoutTenantNestedInput
     specialties?: TenantSpecialtyUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUpdateManyWithoutTenantNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutTenantNestedInput
+    verificationTokens?: VerificationTokenUpdateManyWithoutTenantNestedInput
     messagingConfig?: MessagingProviderConfigUpdateOneWithoutTenantNestedInput
     billingProfile?: BillingProfileUpdateOneWithoutTenantNestedInput
     invoices?: PlatformInvoiceUpdateManyWithoutTenantNestedInput
@@ -76791,7 +77170,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUncheckedUpdateOneWithoutTenantNestedInput
     specialties?: TenantSpecialtyUncheckedUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedUpdateManyWithoutTenantNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutTenantNestedInput
+    verificationTokens?: VerificationTokenUncheckedUpdateManyWithoutTenantNestedInput
     messagingConfig?: MessagingProviderConfigUncheckedUpdateOneWithoutTenantNestedInput
     billingProfile?: BillingProfileUncheckedUpdateOneWithoutTenantNestedInput
     invoices?: PlatformInvoiceUncheckedUpdateManyWithoutTenantNestedInput
@@ -76860,7 +77239,7 @@ export namespace Prisma {
     metrics?: TenantMetricsCreateNestedOneWithoutTenantInput
     specialties?: TenantSpecialtyCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryCreateNestedManyWithoutTenantInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutTenantInput
+    verificationTokens?: VerificationTokenCreateNestedManyWithoutTenantInput
     messagingConfig?: MessagingProviderConfigCreateNestedOneWithoutTenantInput
     billingProfile?: BillingProfileCreateNestedOneWithoutTenantInput
     invoices?: PlatformInvoiceCreateNestedManyWithoutTenantInput
@@ -76931,7 +77310,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUncheckedCreateNestedOneWithoutTenantInput
     specialties?: TenantSpecialtyUncheckedCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutTenantInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutTenantInput
+    verificationTokens?: VerificationTokenUncheckedCreateNestedManyWithoutTenantInput
     messagingConfig?: MessagingProviderConfigUncheckedCreateNestedOneWithoutTenantInput
     billingProfile?: BillingProfileUncheckedCreateNestedOneWithoutTenantInput
     invoices?: PlatformInvoiceUncheckedCreateNestedManyWithoutTenantInput
@@ -77016,7 +77395,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUpdateOneWithoutTenantNestedInput
     specialties?: TenantSpecialtyUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUpdateManyWithoutTenantNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutTenantNestedInput
+    verificationTokens?: VerificationTokenUpdateManyWithoutTenantNestedInput
     messagingConfig?: MessagingProviderConfigUpdateOneWithoutTenantNestedInput
     billingProfile?: BillingProfileUpdateOneWithoutTenantNestedInput
     invoices?: PlatformInvoiceUpdateManyWithoutTenantNestedInput
@@ -77087,7 +77466,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUncheckedUpdateOneWithoutTenantNestedInput
     specialties?: TenantSpecialtyUncheckedUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedUpdateManyWithoutTenantNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutTenantNestedInput
+    verificationTokens?: VerificationTokenUncheckedUpdateManyWithoutTenantNestedInput
     messagingConfig?: MessagingProviderConfigUncheckedUpdateOneWithoutTenantNestedInput
     billingProfile?: BillingProfileUncheckedUpdateOneWithoutTenantNestedInput
     invoices?: PlatformInvoiceUncheckedUpdateManyWithoutTenantNestedInput
@@ -77110,7 +77489,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     auditLogs?: AuditLogCreateNestedManyWithoutAdminInput
     databaseConfigChanges?: DatabaseConfigHistoryCreateNestedManyWithoutChangedByUserInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutCreatorInput
+    createdVerificationTokens?: VerificationTokenCreateNestedManyWithoutCreatorInput
     platformIntegrations?: PlatformIntegrationCreateNestedManyWithoutCreatorInput
     createdByAdmin?: SuperAdminCreateNestedOneWithoutCreatedAdminsInput
     createdAdmins?: SuperAdminCreateNestedManyWithoutCreatedByAdminInput
@@ -77134,7 +77513,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutAdminInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutCreatorInput
+    createdVerificationTokens?: VerificationTokenUncheckedCreateNestedManyWithoutCreatorInput
     platformIntegrations?: PlatformIntegrationUncheckedCreateNestedManyWithoutCreatorInput
     createdAdmins?: SuperAdminUncheckedCreateNestedManyWithoutCreatedByAdminInput
     sessions?: SuperAdminSessionUncheckedCreateNestedManyWithoutUserInput
@@ -77202,7 +77581,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     auditLogs?: AuditLogUpdateManyWithoutAdminNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUpdateManyWithoutChangedByUserNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutCreatorNestedInput
+    createdVerificationTokens?: VerificationTokenUpdateManyWithoutCreatorNestedInput
     platformIntegrations?: PlatformIntegrationUpdateManyWithoutCreatorNestedInput
     createdByAdmin?: SuperAdminUpdateOneWithoutCreatedAdminsNestedInput
     createdAdmins?: SuperAdminUpdateManyWithoutCreatedByAdminNestedInput
@@ -77226,7 +77605,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     auditLogs?: AuditLogUncheckedUpdateManyWithoutAdminNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutCreatorNestedInput
+    createdVerificationTokens?: VerificationTokenUncheckedUpdateManyWithoutCreatorNestedInput
     platformIntegrations?: PlatformIntegrationUncheckedUpdateManyWithoutCreatorNestedInput
     createdAdmins?: SuperAdminUncheckedUpdateManyWithoutCreatedByAdminNestedInput
     sessions?: SuperAdminSessionUncheckedUpdateManyWithoutUserNestedInput
@@ -77388,7 +77767,7 @@ export namespace Prisma {
     activityLogs?: TenantActivityLogCreateNestedManyWithoutTenantInput
     metrics?: TenantMetricsCreateNestedOneWithoutTenantInput
     specialties?: TenantSpecialtyCreateNestedManyWithoutTenantInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutTenantInput
+    verificationTokens?: VerificationTokenCreateNestedManyWithoutTenantInput
     messagingConfig?: MessagingProviderConfigCreateNestedOneWithoutTenantInput
     billingProfile?: BillingProfileCreateNestedOneWithoutTenantInput
     invoices?: PlatformInvoiceCreateNestedManyWithoutTenantInput
@@ -77459,7 +77838,7 @@ export namespace Prisma {
     activityLogs?: TenantActivityLogUncheckedCreateNestedManyWithoutTenantInput
     metrics?: TenantMetricsUncheckedCreateNestedOneWithoutTenantInput
     specialties?: TenantSpecialtyUncheckedCreateNestedManyWithoutTenantInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutTenantInput
+    verificationTokens?: VerificationTokenUncheckedCreateNestedManyWithoutTenantInput
     messagingConfig?: MessagingProviderConfigUncheckedCreateNestedOneWithoutTenantInput
     billingProfile?: BillingProfileUncheckedCreateNestedOneWithoutTenantInput
     invoices?: PlatformInvoiceUncheckedCreateNestedManyWithoutTenantInput
@@ -77487,7 +77866,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     auditLogs?: AuditLogCreateNestedManyWithoutAdminInput
     apiKeys?: SuperAdminAPIKeyCreateNestedManyWithoutCreatorInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutCreatorInput
+    createdVerificationTokens?: VerificationTokenCreateNestedManyWithoutCreatorInput
     platformIntegrations?: PlatformIntegrationCreateNestedManyWithoutCreatorInput
     createdByAdmin?: SuperAdminCreateNestedOneWithoutCreatedAdminsInput
     createdAdmins?: SuperAdminCreateNestedManyWithoutCreatedByAdminInput
@@ -77511,7 +77890,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutAdminInput
     apiKeys?: SuperAdminAPIKeyUncheckedCreateNestedManyWithoutCreatorInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutCreatorInput
+    createdVerificationTokens?: VerificationTokenUncheckedCreateNestedManyWithoutCreatorInput
     platformIntegrations?: PlatformIntegrationUncheckedCreateNestedManyWithoutCreatorInput
     createdAdmins?: SuperAdminUncheckedCreateNestedManyWithoutCreatedByAdminInput
     sessions?: SuperAdminSessionUncheckedCreateNestedManyWithoutUserInput
@@ -77595,7 +77974,7 @@ export namespace Prisma {
     activityLogs?: TenantActivityLogUpdateManyWithoutTenantNestedInput
     metrics?: TenantMetricsUpdateOneWithoutTenantNestedInput
     specialties?: TenantSpecialtyUpdateManyWithoutTenantNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutTenantNestedInput
+    verificationTokens?: VerificationTokenUpdateManyWithoutTenantNestedInput
     messagingConfig?: MessagingProviderConfigUpdateOneWithoutTenantNestedInput
     billingProfile?: BillingProfileUpdateOneWithoutTenantNestedInput
     invoices?: PlatformInvoiceUpdateManyWithoutTenantNestedInput
@@ -77666,7 +78045,7 @@ export namespace Prisma {
     activityLogs?: TenantActivityLogUncheckedUpdateManyWithoutTenantNestedInput
     metrics?: TenantMetricsUncheckedUpdateOneWithoutTenantNestedInput
     specialties?: TenantSpecialtyUncheckedUpdateManyWithoutTenantNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutTenantNestedInput
+    verificationTokens?: VerificationTokenUncheckedUpdateManyWithoutTenantNestedInput
     messagingConfig?: MessagingProviderConfigUncheckedUpdateOneWithoutTenantNestedInput
     billingProfile?: BillingProfileUncheckedUpdateOneWithoutTenantNestedInput
     invoices?: PlatformInvoiceUncheckedUpdateManyWithoutTenantNestedInput
@@ -77700,7 +78079,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     auditLogs?: AuditLogUpdateManyWithoutAdminNestedInput
     apiKeys?: SuperAdminAPIKeyUpdateManyWithoutCreatorNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutCreatorNestedInput
+    createdVerificationTokens?: VerificationTokenUpdateManyWithoutCreatorNestedInput
     platformIntegrations?: PlatformIntegrationUpdateManyWithoutCreatorNestedInput
     createdByAdmin?: SuperAdminUpdateOneWithoutCreatedAdminsNestedInput
     createdAdmins?: SuperAdminUpdateManyWithoutCreatedByAdminNestedInput
@@ -77724,13 +78103,13 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     auditLogs?: AuditLogUncheckedUpdateManyWithoutAdminNestedInput
     apiKeys?: SuperAdminAPIKeyUncheckedUpdateManyWithoutCreatorNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutCreatorNestedInput
+    createdVerificationTokens?: VerificationTokenUncheckedUpdateManyWithoutCreatorNestedInput
     platformIntegrations?: PlatformIntegrationUncheckedUpdateManyWithoutCreatorNestedInput
     createdAdmins?: SuperAdminUncheckedUpdateManyWithoutCreatedByAdminNestedInput
     sessions?: SuperAdminSessionUncheckedUpdateManyWithoutUserNestedInput
   }
 
-  export type TenantCreateWithoutTemporaryPasswordsInput = {
+  export type TenantCreateWithoutVerificationTokensInput = {
     id?: string
     name: string
     type: string
@@ -77800,7 +78179,7 @@ export namespace Prisma {
     childTenants?: TenantCreateNestedManyWithoutParentTenantInput
   }
 
-  export type TenantUncheckedCreateWithoutTemporaryPasswordsInput = {
+  export type TenantUncheckedCreateWithoutVerificationTokensInput = {
     id?: string
     name: string
     type: string
@@ -77870,12 +78249,12 @@ export namespace Prisma {
     childTenants?: TenantUncheckedCreateNestedManyWithoutParentTenantInput
   }
 
-  export type TenantCreateOrConnectWithoutTemporaryPasswordsInput = {
+  export type TenantCreateOrConnectWithoutVerificationTokensInput = {
     where: TenantWhereUniqueInput
-    create: XOR<TenantCreateWithoutTemporaryPasswordsInput, TenantUncheckedCreateWithoutTemporaryPasswordsInput>
+    create: XOR<TenantCreateWithoutVerificationTokensInput, TenantUncheckedCreateWithoutVerificationTokensInput>
   }
 
-  export type SuperAdminCreateWithoutTemporaryPasswordsInput = {
+  export type SuperAdminCreateWithoutCreatedVerificationTokensInput = {
     id?: string
     email: string
     password: string
@@ -77898,7 +78277,7 @@ export namespace Prisma {
     sessions?: SuperAdminSessionCreateNestedManyWithoutUserInput
   }
 
-  export type SuperAdminUncheckedCreateWithoutTemporaryPasswordsInput = {
+  export type SuperAdminUncheckedCreateWithoutCreatedVerificationTokensInput = {
     id?: string
     email: string
     password: string
@@ -77921,23 +78300,23 @@ export namespace Prisma {
     sessions?: SuperAdminSessionUncheckedCreateNestedManyWithoutUserInput
   }
 
-  export type SuperAdminCreateOrConnectWithoutTemporaryPasswordsInput = {
+  export type SuperAdminCreateOrConnectWithoutCreatedVerificationTokensInput = {
     where: SuperAdminWhereUniqueInput
-    create: XOR<SuperAdminCreateWithoutTemporaryPasswordsInput, SuperAdminUncheckedCreateWithoutTemporaryPasswordsInput>
+    create: XOR<SuperAdminCreateWithoutCreatedVerificationTokensInput, SuperAdminUncheckedCreateWithoutCreatedVerificationTokensInput>
   }
 
-  export type TenantUpsertWithoutTemporaryPasswordsInput = {
-    update: XOR<TenantUpdateWithoutTemporaryPasswordsInput, TenantUncheckedUpdateWithoutTemporaryPasswordsInput>
-    create: XOR<TenantCreateWithoutTemporaryPasswordsInput, TenantUncheckedCreateWithoutTemporaryPasswordsInput>
+  export type TenantUpsertWithoutVerificationTokensInput = {
+    update: XOR<TenantUpdateWithoutVerificationTokensInput, TenantUncheckedUpdateWithoutVerificationTokensInput>
+    create: XOR<TenantCreateWithoutVerificationTokensInput, TenantUncheckedCreateWithoutVerificationTokensInput>
     where?: TenantWhereInput
   }
 
-  export type TenantUpdateToOneWithWhereWithoutTemporaryPasswordsInput = {
+  export type TenantUpdateToOneWithWhereWithoutVerificationTokensInput = {
     where?: TenantWhereInput
-    data: XOR<TenantUpdateWithoutTemporaryPasswordsInput, TenantUncheckedUpdateWithoutTemporaryPasswordsInput>
+    data: XOR<TenantUpdateWithoutVerificationTokensInput, TenantUncheckedUpdateWithoutVerificationTokensInput>
   }
 
-  export type TenantUpdateWithoutTemporaryPasswordsInput = {
+  export type TenantUpdateWithoutVerificationTokensInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     type?: StringFieldUpdateOperationsInput | string
@@ -78007,7 +78386,7 @@ export namespace Prisma {
     childTenants?: TenantUpdateManyWithoutParentTenantNestedInput
   }
 
-  export type TenantUncheckedUpdateWithoutTemporaryPasswordsInput = {
+  export type TenantUncheckedUpdateWithoutVerificationTokensInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     type?: StringFieldUpdateOperationsInput | string
@@ -78077,18 +78456,18 @@ export namespace Prisma {
     childTenants?: TenantUncheckedUpdateManyWithoutParentTenantNestedInput
   }
 
-  export type SuperAdminUpsertWithoutTemporaryPasswordsInput = {
-    update: XOR<SuperAdminUpdateWithoutTemporaryPasswordsInput, SuperAdminUncheckedUpdateWithoutTemporaryPasswordsInput>
-    create: XOR<SuperAdminCreateWithoutTemporaryPasswordsInput, SuperAdminUncheckedCreateWithoutTemporaryPasswordsInput>
+  export type SuperAdminUpsertWithoutCreatedVerificationTokensInput = {
+    update: XOR<SuperAdminUpdateWithoutCreatedVerificationTokensInput, SuperAdminUncheckedUpdateWithoutCreatedVerificationTokensInput>
+    create: XOR<SuperAdminCreateWithoutCreatedVerificationTokensInput, SuperAdminUncheckedCreateWithoutCreatedVerificationTokensInput>
     where?: SuperAdminWhereInput
   }
 
-  export type SuperAdminUpdateToOneWithWhereWithoutTemporaryPasswordsInput = {
+  export type SuperAdminUpdateToOneWithWhereWithoutCreatedVerificationTokensInput = {
     where?: SuperAdminWhereInput
-    data: XOR<SuperAdminUpdateWithoutTemporaryPasswordsInput, SuperAdminUncheckedUpdateWithoutTemporaryPasswordsInput>
+    data: XOR<SuperAdminUpdateWithoutCreatedVerificationTokensInput, SuperAdminUncheckedUpdateWithoutCreatedVerificationTokensInput>
   }
 
-  export type SuperAdminUpdateWithoutTemporaryPasswordsInput = {
+  export type SuperAdminUpdateWithoutCreatedVerificationTokensInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -78111,7 +78490,7 @@ export namespace Prisma {
     sessions?: SuperAdminSessionUpdateManyWithoutUserNestedInput
   }
 
-  export type SuperAdminUncheckedUpdateWithoutTemporaryPasswordsInput = {
+  export type SuperAdminUncheckedUpdateWithoutCreatedVerificationTokensInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     password?: StringFieldUpdateOperationsInput | string
@@ -78151,7 +78530,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutAdminInput
     apiKeys?: SuperAdminAPIKeyCreateNestedManyWithoutCreatorInput
     databaseConfigChanges?: DatabaseConfigHistoryCreateNestedManyWithoutChangedByUserInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutCreatorInput
+    createdVerificationTokens?: VerificationTokenCreateNestedManyWithoutCreatorInput
     createdByAdmin?: SuperAdminCreateNestedOneWithoutCreatedAdminsInput
     createdAdmins?: SuperAdminCreateNestedManyWithoutCreatedByAdminInput
     sessions?: SuperAdminSessionCreateNestedManyWithoutUserInput
@@ -78175,7 +78554,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutAdminInput
     apiKeys?: SuperAdminAPIKeyUncheckedCreateNestedManyWithoutCreatorInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutChangedByUserInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutCreatorInput
+    createdVerificationTokens?: VerificationTokenUncheckedCreateNestedManyWithoutCreatorInput
     createdAdmins?: SuperAdminUncheckedCreateNestedManyWithoutCreatedByAdminInput
     sessions?: SuperAdminSessionUncheckedCreateNestedManyWithoutUserInput
   }
@@ -78213,7 +78592,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutAdminNestedInput
     apiKeys?: SuperAdminAPIKeyUpdateManyWithoutCreatorNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUpdateManyWithoutChangedByUserNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutCreatorNestedInput
+    createdVerificationTokens?: VerificationTokenUpdateManyWithoutCreatorNestedInput
     createdByAdmin?: SuperAdminUpdateOneWithoutCreatedAdminsNestedInput
     createdAdmins?: SuperAdminUpdateManyWithoutCreatedByAdminNestedInput
     sessions?: SuperAdminSessionUpdateManyWithoutUserNestedInput
@@ -78237,7 +78616,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutAdminNestedInput
     apiKeys?: SuperAdminAPIKeyUncheckedUpdateManyWithoutCreatorNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutCreatorNestedInput
+    createdVerificationTokens?: VerificationTokenUncheckedUpdateManyWithoutCreatorNestedInput
     createdAdmins?: SuperAdminUncheckedUpdateManyWithoutCreatedByAdminNestedInput
     sessions?: SuperAdminSessionUncheckedUpdateManyWithoutUserNestedInput
   }
@@ -78305,7 +78684,7 @@ export namespace Prisma {
     metrics?: TenantMetricsCreateNestedOneWithoutTenantInput
     specialties?: TenantSpecialtyCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryCreateNestedManyWithoutTenantInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutTenantInput
+    verificationTokens?: VerificationTokenCreateNestedManyWithoutTenantInput
     billingProfile?: BillingProfileCreateNestedOneWithoutTenantInput
     invoices?: PlatformInvoiceCreateNestedManyWithoutTenantInput
     parentTenant?: TenantCreateNestedOneWithoutChildTenantsInput
@@ -78376,7 +78755,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUncheckedCreateNestedOneWithoutTenantInput
     specialties?: TenantSpecialtyUncheckedCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutTenantInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutTenantInput
+    verificationTokens?: VerificationTokenUncheckedCreateNestedManyWithoutTenantInput
     billingProfile?: BillingProfileUncheckedCreateNestedOneWithoutTenantInput
     invoices?: PlatformInvoiceUncheckedCreateNestedManyWithoutTenantInput
     childTenants?: TenantUncheckedCreateNestedManyWithoutParentTenantInput
@@ -78461,7 +78840,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUpdateOneWithoutTenantNestedInput
     specialties?: TenantSpecialtyUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUpdateManyWithoutTenantNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutTenantNestedInput
+    verificationTokens?: VerificationTokenUpdateManyWithoutTenantNestedInput
     billingProfile?: BillingProfileUpdateOneWithoutTenantNestedInput
     invoices?: PlatformInvoiceUpdateManyWithoutTenantNestedInput
     parentTenant?: TenantUpdateOneWithoutChildTenantsNestedInput
@@ -78532,7 +78911,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUncheckedUpdateOneWithoutTenantNestedInput
     specialties?: TenantSpecialtyUncheckedUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedUpdateManyWithoutTenantNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutTenantNestedInput
+    verificationTokens?: VerificationTokenUncheckedUpdateManyWithoutTenantNestedInput
     billingProfile?: BillingProfileUncheckedUpdateOneWithoutTenantNestedInput
     invoices?: PlatformInvoiceUncheckedUpdateManyWithoutTenantNestedInput
     childTenants?: TenantUncheckedUpdateManyWithoutParentTenantNestedInput
@@ -78601,7 +78980,7 @@ export namespace Prisma {
     metrics?: TenantMetricsCreateNestedOneWithoutTenantInput
     specialties?: TenantSpecialtyCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryCreateNestedManyWithoutTenantInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutTenantInput
+    verificationTokens?: VerificationTokenCreateNestedManyWithoutTenantInput
     messagingConfig?: MessagingProviderConfigCreateNestedOneWithoutTenantInput
     invoices?: PlatformInvoiceCreateNestedManyWithoutTenantInput
     parentTenant?: TenantCreateNestedOneWithoutChildTenantsInput
@@ -78672,7 +79051,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUncheckedCreateNestedOneWithoutTenantInput
     specialties?: TenantSpecialtyUncheckedCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutTenantInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutTenantInput
+    verificationTokens?: VerificationTokenUncheckedCreateNestedManyWithoutTenantInput
     messagingConfig?: MessagingProviderConfigUncheckedCreateNestedOneWithoutTenantInput
     invoices?: PlatformInvoiceUncheckedCreateNestedManyWithoutTenantInput
     childTenants?: TenantUncheckedCreateNestedManyWithoutParentTenantInput
@@ -78757,7 +79136,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUpdateOneWithoutTenantNestedInput
     specialties?: TenantSpecialtyUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUpdateManyWithoutTenantNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutTenantNestedInput
+    verificationTokens?: VerificationTokenUpdateManyWithoutTenantNestedInput
     messagingConfig?: MessagingProviderConfigUpdateOneWithoutTenantNestedInput
     invoices?: PlatformInvoiceUpdateManyWithoutTenantNestedInput
     parentTenant?: TenantUpdateOneWithoutChildTenantsNestedInput
@@ -78828,7 +79207,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUncheckedUpdateOneWithoutTenantNestedInput
     specialties?: TenantSpecialtyUncheckedUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedUpdateManyWithoutTenantNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutTenantNestedInput
+    verificationTokens?: VerificationTokenUncheckedUpdateManyWithoutTenantNestedInput
     messagingConfig?: MessagingProviderConfigUncheckedUpdateOneWithoutTenantNestedInput
     invoices?: PlatformInvoiceUncheckedUpdateManyWithoutTenantNestedInput
     childTenants?: TenantUncheckedUpdateManyWithoutParentTenantNestedInput
@@ -78897,7 +79276,7 @@ export namespace Prisma {
     metrics?: TenantMetricsCreateNestedOneWithoutTenantInput
     specialties?: TenantSpecialtyCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryCreateNestedManyWithoutTenantInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordCreateNestedManyWithoutTenantInput
+    verificationTokens?: VerificationTokenCreateNestedManyWithoutTenantInput
     messagingConfig?: MessagingProviderConfigCreateNestedOneWithoutTenantInput
     billingProfile?: BillingProfileCreateNestedOneWithoutTenantInput
     parentTenant?: TenantCreateNestedOneWithoutChildTenantsInput
@@ -78968,7 +79347,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUncheckedCreateNestedOneWithoutTenantInput
     specialties?: TenantSpecialtyUncheckedCreateNestedManyWithoutTenantInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedCreateNestedManyWithoutTenantInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedCreateNestedManyWithoutTenantInput
+    verificationTokens?: VerificationTokenUncheckedCreateNestedManyWithoutTenantInput
     messagingConfig?: MessagingProviderConfigUncheckedCreateNestedOneWithoutTenantInput
     billingProfile?: BillingProfileUncheckedCreateNestedOneWithoutTenantInput
     childTenants?: TenantUncheckedCreateNestedManyWithoutParentTenantInput
@@ -79081,7 +79460,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUpdateOneWithoutTenantNestedInput
     specialties?: TenantSpecialtyUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUpdateManyWithoutTenantNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutTenantNestedInput
+    verificationTokens?: VerificationTokenUpdateManyWithoutTenantNestedInput
     messagingConfig?: MessagingProviderConfigUpdateOneWithoutTenantNestedInput
     billingProfile?: BillingProfileUpdateOneWithoutTenantNestedInput
     parentTenant?: TenantUpdateOneWithoutChildTenantsNestedInput
@@ -79152,7 +79531,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUncheckedUpdateOneWithoutTenantNestedInput
     specialties?: TenantSpecialtyUncheckedUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedUpdateManyWithoutTenantNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutTenantNestedInput
+    verificationTokens?: VerificationTokenUncheckedUpdateManyWithoutTenantNestedInput
     messagingConfig?: MessagingProviderConfigUncheckedUpdateOneWithoutTenantNestedInput
     billingProfile?: BillingProfileUncheckedUpdateOneWithoutTenantNestedInput
     childTenants?: TenantUncheckedUpdateManyWithoutParentTenantNestedInput
@@ -79407,7 +79786,8 @@ export namespace Prisma {
 
   export type PlatformCampaignMessageCreateWithoutCampaignInput = {
     id?: string
-    tenantId: string
+    tenantId?: string | null
+    leadId?: string | null
     recipientEmail: string
     recipientName: string
     channel: string
@@ -79425,7 +79805,8 @@ export namespace Prisma {
 
   export type PlatformCampaignMessageUncheckedCreateWithoutCampaignInput = {
     id?: string
-    tenantId: string
+    tenantId?: string | null
+    leadId?: string | null
     recipientEmail: string
     recipientName: string
     channel: string
@@ -79460,6 +79841,7 @@ export namespace Prisma {
     content: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    template?: CommunicationTemplateCreateNestedOneWithoutCampaignStepsInput
   }
 
   export type PlatformCampaignStepUncheckedCreateWithoutCampaignInput = {
@@ -79469,6 +79851,7 @@ export namespace Prisma {
     type?: string
     subject?: string | null
     content: string
+    templateId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -79537,7 +79920,8 @@ export namespace Prisma {
     NOT?: PlatformCampaignMessageScalarWhereInput | PlatformCampaignMessageScalarWhereInput[]
     id?: StringFilter<"PlatformCampaignMessage"> | string
     campaignId?: StringFilter<"PlatformCampaignMessage"> | string
-    tenantId?: StringFilter<"PlatformCampaignMessage"> | string
+    tenantId?: StringNullableFilter<"PlatformCampaignMessage"> | string | null
+    leadId?: StringNullableFilter<"PlatformCampaignMessage"> | string | null
     recipientEmail?: StringFilter<"PlatformCampaignMessage"> | string
     recipientName?: StringFilter<"PlatformCampaignMessage"> | string
     channel?: StringFilter<"PlatformCampaignMessage"> | string
@@ -79580,6 +79964,7 @@ export namespace Prisma {
     type?: StringFilter<"PlatformCampaignStep"> | string
     subject?: StringNullableFilter<"PlatformCampaignStep"> | string | null
     content?: StringFilter<"PlatformCampaignStep"> | string
+    templateId?: StringNullableFilter<"PlatformCampaignStep"> | string | null
     createdAt?: DateTimeFilter<"PlatformCampaignStep"> | Date | string
     updatedAt?: DateTimeFilter<"PlatformCampaignStep"> | Date | string
   }
@@ -79615,12 +80000,58 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"PlatformCampaignEnrollment"> | Date | string
   }
 
+  export type CommunicationTemplateCreateWithoutCampaignStepsInput = {
+    id?: string
+    name: string
+    type: string
+    category: string
+    language?: string
+    subject?: string | null
+    content: string
+    header?: string | null
+    footer?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    variables?: CommunicationTemplateCreatevariablesInput | string[]
+    description?: string | null
+    isSystem?: boolean
+    isShared?: boolean
+    isRecommended?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CommunicationTemplateUncheckedCreateWithoutCampaignStepsInput = {
+    id?: string
+    name: string
+    type: string
+    category: string
+    language?: string
+    subject?: string | null
+    content: string
+    header?: string | null
+    footer?: string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    variables?: CommunicationTemplateCreatevariablesInput | string[]
+    description?: string | null
+    isSystem?: boolean
+    isShared?: boolean
+    isRecommended?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CommunicationTemplateCreateOrConnectWithoutCampaignStepsInput = {
+    where: CommunicationTemplateWhereUniqueInput
+    create: XOR<CommunicationTemplateCreateWithoutCampaignStepsInput, CommunicationTemplateUncheckedCreateWithoutCampaignStepsInput>
+  }
+
   export type PlatformCampaignCreateWithoutStepsInput = {
     id?: string
     name: string
     description?: string | null
     type: string
     status: string
+    targetType?: string
     targetAudience: JsonNullValueInput | InputJsonValue
     channels?: PlatformCampaignCreatechannelsInput | string[]
     startDate: Date | string
@@ -79650,6 +80081,7 @@ export namespace Prisma {
     description?: string | null
     type: string
     status: string
+    targetType?: string
     targetAudience: JsonNullValueInput | InputJsonValue
     channels?: PlatformCampaignCreatechannelsInput | string[]
     startDate: Date | string
@@ -79678,6 +80110,57 @@ export namespace Prisma {
     create: XOR<PlatformCampaignCreateWithoutStepsInput, PlatformCampaignUncheckedCreateWithoutStepsInput>
   }
 
+  export type CommunicationTemplateUpsertWithoutCampaignStepsInput = {
+    update: XOR<CommunicationTemplateUpdateWithoutCampaignStepsInput, CommunicationTemplateUncheckedUpdateWithoutCampaignStepsInput>
+    create: XOR<CommunicationTemplateCreateWithoutCampaignStepsInput, CommunicationTemplateUncheckedCreateWithoutCampaignStepsInput>
+    where?: CommunicationTemplateWhereInput
+  }
+
+  export type CommunicationTemplateUpdateToOneWithWhereWithoutCampaignStepsInput = {
+    where?: CommunicationTemplateWhereInput
+    data: XOR<CommunicationTemplateUpdateWithoutCampaignStepsInput, CommunicationTemplateUncheckedUpdateWithoutCampaignStepsInput>
+  }
+
+  export type CommunicationTemplateUpdateWithoutCampaignStepsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    language?: StringFieldUpdateOperationsInput | string
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    header?: NullableStringFieldUpdateOperationsInput | string | null
+    footer?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    variables?: CommunicationTemplateUpdatevariablesInput | string[]
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isSystem?: BoolFieldUpdateOperationsInput | boolean
+    isShared?: BoolFieldUpdateOperationsInput | boolean
+    isRecommended?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CommunicationTemplateUncheckedUpdateWithoutCampaignStepsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    language?: StringFieldUpdateOperationsInput | string
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    header?: NullableStringFieldUpdateOperationsInput | string | null
+    footer?: NullableStringFieldUpdateOperationsInput | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    variables?: CommunicationTemplateUpdatevariablesInput | string[]
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isSystem?: BoolFieldUpdateOperationsInput | boolean
+    isShared?: BoolFieldUpdateOperationsInput | boolean
+    isRecommended?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type PlatformCampaignUpsertWithoutStepsInput = {
     update: XOR<PlatformCampaignUpdateWithoutStepsInput, PlatformCampaignUncheckedUpdateWithoutStepsInput>
     create: XOR<PlatformCampaignCreateWithoutStepsInput, PlatformCampaignUncheckedCreateWithoutStepsInput>
@@ -79695,6 +80178,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     type?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    targetType?: StringFieldUpdateOperationsInput | string
     targetAudience?: JsonNullValueInput | InputJsonValue
     channels?: PlatformCampaignUpdatechannelsInput | string[]
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -79724,6 +80208,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     type?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    targetType?: StringFieldUpdateOperationsInput | string
     targetAudience?: JsonNullValueInput | InputJsonValue
     channels?: PlatformCampaignUpdatechannelsInput | string[]
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -79753,6 +80238,7 @@ export namespace Prisma {
     description?: string | null
     type: string
     status: string
+    targetType?: string
     targetAudience: JsonNullValueInput | InputJsonValue
     channels?: PlatformCampaignCreatechannelsInput | string[]
     startDate: Date | string
@@ -79782,6 +80268,7 @@ export namespace Prisma {
     description?: string | null
     type: string
     status: string
+    targetType?: string
     targetAudience: JsonNullValueInput | InputJsonValue
     channels?: PlatformCampaignCreatechannelsInput | string[]
     startDate: Date | string
@@ -79827,6 +80314,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     type?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    targetType?: StringFieldUpdateOperationsInput | string
     targetAudience?: JsonNullValueInput | InputJsonValue
     channels?: PlatformCampaignUpdatechannelsInput | string[]
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -79856,6 +80344,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     type?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    targetType?: StringFieldUpdateOperationsInput | string
     targetAudience?: JsonNullValueInput | InputJsonValue
     channels?: PlatformCampaignUpdatechannelsInput | string[]
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -79885,6 +80374,7 @@ export namespace Prisma {
     description?: string | null
     type: string
     status: string
+    targetType?: string
     targetAudience: JsonNullValueInput | InputJsonValue
     channels?: PlatformCampaignCreatechannelsInput | string[]
     startDate: Date | string
@@ -79914,6 +80404,7 @@ export namespace Prisma {
     description?: string | null
     type: string
     status: string
+    targetType?: string
     targetAudience: JsonNullValueInput | InputJsonValue
     channels?: PlatformCampaignCreatechannelsInput | string[]
     startDate: Date | string
@@ -79959,6 +80450,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     type?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    targetType?: StringFieldUpdateOperationsInput | string
     targetAudience?: JsonNullValueInput | InputJsonValue
     channels?: PlatformCampaignUpdatechannelsInput | string[]
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -79988,6 +80480,7 @@ export namespace Prisma {
     description?: NullableStringFieldUpdateOperationsInput | string | null
     type?: StringFieldUpdateOperationsInput | string
     status?: StringFieldUpdateOperationsInput | string
+    targetType?: StringFieldUpdateOperationsInput | string
     targetAudience?: JsonNullValueInput | InputJsonValue
     channels?: PlatformCampaignUpdatechannelsInput | string[]
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -80212,6 +80705,56 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type PlatformCampaignStepCreateWithoutTemplateInput = {
+    id?: string
+    stepOrder: number
+    delayMinutes?: number
+    type?: string
+    subject?: string | null
+    content: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    campaign: PlatformCampaignCreateNestedOneWithoutStepsInput
+  }
+
+  export type PlatformCampaignStepUncheckedCreateWithoutTemplateInput = {
+    id?: string
+    campaignId: string
+    stepOrder: number
+    delayMinutes?: number
+    type?: string
+    subject?: string | null
+    content: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PlatformCampaignStepCreateOrConnectWithoutTemplateInput = {
+    where: PlatformCampaignStepWhereUniqueInput
+    create: XOR<PlatformCampaignStepCreateWithoutTemplateInput, PlatformCampaignStepUncheckedCreateWithoutTemplateInput>
+  }
+
+  export type PlatformCampaignStepCreateManyTemplateInputEnvelope = {
+    data: PlatformCampaignStepCreateManyTemplateInput | PlatformCampaignStepCreateManyTemplateInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PlatformCampaignStepUpsertWithWhereUniqueWithoutTemplateInput = {
+    where: PlatformCampaignStepWhereUniqueInput
+    update: XOR<PlatformCampaignStepUpdateWithoutTemplateInput, PlatformCampaignStepUncheckedUpdateWithoutTemplateInput>
+    create: XOR<PlatformCampaignStepCreateWithoutTemplateInput, PlatformCampaignStepUncheckedCreateWithoutTemplateInput>
+  }
+
+  export type PlatformCampaignStepUpdateWithWhereUniqueWithoutTemplateInput = {
+    where: PlatformCampaignStepWhereUniqueInput
+    data: XOR<PlatformCampaignStepUpdateWithoutTemplateInput, PlatformCampaignStepUncheckedUpdateWithoutTemplateInput>
+  }
+
+  export type PlatformCampaignStepUpdateManyWithWhereWithoutTemplateInput = {
+    where: PlatformCampaignStepScalarWhereInput
+    data: XOR<PlatformCampaignStepUpdateManyMutationInput, PlatformCampaignStepUncheckedUpdateManyWithoutTemplateInput>
+  }
+
   export type SubscriptionPlanCreateManyOrganizationTypeInput = {
     id?: string
     name: string
@@ -80340,13 +80883,14 @@ export namespace Prisma {
     timestamp?: Date | string
   }
 
-  export type TenantAdminTemporaryPasswordCreateManyCreatorInput = {
+  export type VerificationTokenCreateManyCreatorInput = {
     id?: string
-    tenantId: string
-    userId: string
-    userEmail: string
-    encryptedPassword: string
-    expiresAt: Date | string
+    identifier: string
+    token: string
+    expires: Date | string
+    type: string
+    tenantId?: string | null
+    userId?: string | null
     isUsed?: boolean
     usedAt?: Date | string | null
     createdAt?: Date | string
@@ -80506,37 +81050,40 @@ export namespace Prisma {
     timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type TenantAdminTemporaryPasswordUpdateWithoutCreatorInput = {
+  export type VerificationTokenUpdateWithoutCreatorInput = {
     id?: StringFieldUpdateOperationsInput | string
-    userId?: StringFieldUpdateOperationsInput | string
-    userEmail?: StringFieldUpdateOperationsInput | string
-    encryptedPassword?: StringFieldUpdateOperationsInput | string
-    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    identifier?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    expires?: DateTimeFieldUpdateOperationsInput | Date | string
+    type?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
     isUsed?: BoolFieldUpdateOperationsInput | boolean
     usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    tenant?: TenantUpdateOneRequiredWithoutTemporaryPasswordsNestedInput
+    tenant?: TenantUpdateOneWithoutVerificationTokensNestedInput
   }
 
-  export type TenantAdminTemporaryPasswordUncheckedUpdateWithoutCreatorInput = {
+  export type VerificationTokenUncheckedUpdateWithoutCreatorInput = {
     id?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
-    userId?: StringFieldUpdateOperationsInput | string
-    userEmail?: StringFieldUpdateOperationsInput | string
-    encryptedPassword?: StringFieldUpdateOperationsInput | string
-    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    identifier?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    expires?: DateTimeFieldUpdateOperationsInput | Date | string
+    type?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
     isUsed?: BoolFieldUpdateOperationsInput | boolean
     usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutCreatorInput = {
+  export type VerificationTokenUncheckedUpdateManyWithoutCreatorInput = {
     id?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
-    userId?: StringFieldUpdateOperationsInput | string
-    userEmail?: StringFieldUpdateOperationsInput | string
-    encryptedPassword?: StringFieldUpdateOperationsInput | string
-    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    identifier?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    expires?: DateTimeFieldUpdateOperationsInput | Date | string
+    type?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
     isUsed?: BoolFieldUpdateOperationsInput | boolean
     usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -80610,7 +81157,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutAdminNestedInput
     apiKeys?: SuperAdminAPIKeyUpdateManyWithoutCreatorNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUpdateManyWithoutChangedByUserNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutCreatorNestedInput
+    createdVerificationTokens?: VerificationTokenUpdateManyWithoutCreatorNestedInput
     platformIntegrations?: PlatformIntegrationUpdateManyWithoutCreatorNestedInput
     createdAdmins?: SuperAdminUpdateManyWithoutCreatedByAdminNestedInput
     sessions?: SuperAdminSessionUpdateManyWithoutUserNestedInput
@@ -80633,7 +81180,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutAdminNestedInput
     apiKeys?: SuperAdminAPIKeyUncheckedUpdateManyWithoutCreatorNestedInput
     databaseConfigChanges?: DatabaseConfigHistoryUncheckedUpdateManyWithoutChangedByUserNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutCreatorNestedInput
+    createdVerificationTokens?: VerificationTokenUncheckedUpdateManyWithoutCreatorNestedInput
     platformIntegrations?: PlatformIntegrationUncheckedUpdateManyWithoutCreatorNestedInput
     createdAdmins?: SuperAdminUncheckedUpdateManyWithoutCreatedByAdminNestedInput
     sessions?: SuperAdminSessionUncheckedUpdateManyWithoutUserNestedInput
@@ -80818,16 +81365,17 @@ export namespace Prisma {
     timestamp?: Date | string
   }
 
-  export type TenantAdminTemporaryPasswordCreateManyTenantInput = {
+  export type VerificationTokenCreateManyTenantInput = {
     id?: string
-    userId: string
-    userEmail: string
-    encryptedPassword: string
-    expiresAt: Date | string
+    identifier: string
+    token: string
+    expires: Date | string
+    type: string
+    userId?: string | null
     isUsed?: boolean
     usedAt?: Date | string | null
     createdAt?: Date | string
-    createdBy: string
+    createdBy?: string | null
   }
 
   export type PlatformInvoiceCreateManyTenantInput = {
@@ -81104,40 +81652,43 @@ export namespace Prisma {
     timestamp?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type TenantAdminTemporaryPasswordUpdateWithoutTenantInput = {
+  export type VerificationTokenUpdateWithoutTenantInput = {
     id?: StringFieldUpdateOperationsInput | string
-    userId?: StringFieldUpdateOperationsInput | string
-    userEmail?: StringFieldUpdateOperationsInput | string
-    encryptedPassword?: StringFieldUpdateOperationsInput | string
-    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    identifier?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    expires?: DateTimeFieldUpdateOperationsInput | Date | string
+    type?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
     isUsed?: BoolFieldUpdateOperationsInput | boolean
     usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    creator?: SuperAdminUpdateOneRequiredWithoutTemporaryPasswordsNestedInput
+    creator?: SuperAdminUpdateOneWithoutCreatedVerificationTokensNestedInput
   }
 
-  export type TenantAdminTemporaryPasswordUncheckedUpdateWithoutTenantInput = {
+  export type VerificationTokenUncheckedUpdateWithoutTenantInput = {
     id?: StringFieldUpdateOperationsInput | string
-    userId?: StringFieldUpdateOperationsInput | string
-    userEmail?: StringFieldUpdateOperationsInput | string
-    encryptedPassword?: StringFieldUpdateOperationsInput | string
-    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    identifier?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    expires?: DateTimeFieldUpdateOperationsInput | Date | string
+    type?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
     isUsed?: BoolFieldUpdateOperationsInput | boolean
     usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdBy?: StringFieldUpdateOperationsInput | string
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
-  export type TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutTenantInput = {
+  export type VerificationTokenUncheckedUpdateManyWithoutTenantInput = {
     id?: StringFieldUpdateOperationsInput | string
-    userId?: StringFieldUpdateOperationsInput | string
-    userEmail?: StringFieldUpdateOperationsInput | string
-    encryptedPassword?: StringFieldUpdateOperationsInput | string
-    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    identifier?: StringFieldUpdateOperationsInput | string
+    token?: StringFieldUpdateOperationsInput | string
+    expires?: DateTimeFieldUpdateOperationsInput | Date | string
+    type?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
     isUsed?: BoolFieldUpdateOperationsInput | boolean
     usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdBy?: StringFieldUpdateOperationsInput | string
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type PlatformInvoiceUpdateWithoutTenantInput = {
@@ -81256,7 +81807,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUpdateOneWithoutTenantNestedInput
     specialties?: TenantSpecialtyUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUpdateManyWithoutTenantNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUpdateManyWithoutTenantNestedInput
+    verificationTokens?: VerificationTokenUpdateManyWithoutTenantNestedInput
     messagingConfig?: MessagingProviderConfigUpdateOneWithoutTenantNestedInput
     billingProfile?: BillingProfileUpdateOneWithoutTenantNestedInput
     invoices?: PlatformInvoiceUpdateManyWithoutTenantNestedInput
@@ -81326,7 +81877,7 @@ export namespace Prisma {
     metrics?: TenantMetricsUncheckedUpdateOneWithoutTenantNestedInput
     specialties?: TenantSpecialtyUncheckedUpdateManyWithoutTenantNestedInput
     databaseConfigHistory?: DatabaseConfigHistoryUncheckedUpdateManyWithoutTenantNestedInput
-    temporaryPasswords?: TenantAdminTemporaryPasswordUncheckedUpdateManyWithoutTenantNestedInput
+    verificationTokens?: VerificationTokenUncheckedUpdateManyWithoutTenantNestedInput
     messagingConfig?: MessagingProviderConfigUncheckedUpdateOneWithoutTenantNestedInput
     billingProfile?: BillingProfileUncheckedUpdateOneWithoutTenantNestedInput
     invoices?: PlatformInvoiceUncheckedUpdateManyWithoutTenantNestedInput
@@ -81894,7 +82445,8 @@ export namespace Prisma {
 
   export type PlatformCampaignMessageCreateManyCampaignInput = {
     id?: string
-    tenantId: string
+    tenantId?: string | null
+    leadId?: string | null
     recipientEmail: string
     recipientName: string
     channel: string
@@ -81917,6 +82469,7 @@ export namespace Prisma {
     type?: string
     subject?: string | null
     content: string
+    templateId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -81934,7 +82487,8 @@ export namespace Prisma {
 
   export type PlatformCampaignMessageUpdateWithoutCampaignInput = {
     id?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    leadId?: NullableStringFieldUpdateOperationsInput | string | null
     recipientEmail?: StringFieldUpdateOperationsInput | string
     recipientName?: StringFieldUpdateOperationsInput | string
     channel?: StringFieldUpdateOperationsInput | string
@@ -81952,7 +82506,8 @@ export namespace Prisma {
 
   export type PlatformCampaignMessageUncheckedUpdateWithoutCampaignInput = {
     id?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    leadId?: NullableStringFieldUpdateOperationsInput | string | null
     recipientEmail?: StringFieldUpdateOperationsInput | string
     recipientName?: StringFieldUpdateOperationsInput | string
     channel?: StringFieldUpdateOperationsInput | string
@@ -81970,7 +82525,8 @@ export namespace Prisma {
 
   export type PlatformCampaignMessageUncheckedUpdateManyWithoutCampaignInput = {
     id?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
+    tenantId?: NullableStringFieldUpdateOperationsInput | string | null
+    leadId?: NullableStringFieldUpdateOperationsInput | string | null
     recipientEmail?: StringFieldUpdateOperationsInput | string
     recipientName?: StringFieldUpdateOperationsInput | string
     channel?: StringFieldUpdateOperationsInput | string
@@ -81995,6 +82551,7 @@ export namespace Prisma {
     content?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    template?: CommunicationTemplateUpdateOneWithoutCampaignStepsNestedInput
   }
 
   export type PlatformCampaignStepUncheckedUpdateWithoutCampaignInput = {
@@ -82004,6 +82561,7 @@ export namespace Prisma {
     type?: StringFieldUpdateOperationsInput | string
     subject?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
+    templateId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -82015,6 +82573,7 @@ export namespace Prisma {
     type?: StringFieldUpdateOperationsInput | string
     subject?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
+    templateId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -82088,6 +82647,54 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type PlatformCampaignStepCreateManyTemplateInput = {
+    id?: string
+    campaignId: string
+    stepOrder: number
+    delayMinutes?: number
+    type?: string
+    subject?: string | null
+    content: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PlatformCampaignStepUpdateWithoutTemplateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    stepOrder?: IntFieldUpdateOperationsInput | number
+    delayMinutes?: IntFieldUpdateOperationsInput | number
+    type?: StringFieldUpdateOperationsInput | string
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    campaign?: PlatformCampaignUpdateOneRequiredWithoutStepsNestedInput
+  }
+
+  export type PlatformCampaignStepUncheckedUpdateWithoutTemplateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    campaignId?: StringFieldUpdateOperationsInput | string
+    stepOrder?: IntFieldUpdateOperationsInput | number
+    delayMinutes?: IntFieldUpdateOperationsInput | number
+    type?: StringFieldUpdateOperationsInput | string
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlatformCampaignStepUncheckedUpdateManyWithoutTemplateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    campaignId?: StringFieldUpdateOperationsInput | string
+    stepOrder?: IntFieldUpdateOperationsInput | number
+    delayMinutes?: IntFieldUpdateOperationsInput | number
+    type?: StringFieldUpdateOperationsInput | string
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
 
 
   /**
@@ -82153,6 +82760,10 @@ export namespace Prisma {
      * @deprecated Use PlatformLeadCountOutputTypeDefaultArgs instead
      */
     export type PlatformLeadCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PlatformLeadCountOutputTypeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use CommunicationTemplateCountOutputTypeDefaultArgs instead
+     */
+    export type CommunicationTemplateCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = CommunicationTemplateCountOutputTypeDefaultArgs<ExtArgs>
     /**
      * @deprecated Use OrganizationTypeDefaultArgs instead
      */
@@ -82278,9 +82889,9 @@ export namespace Prisma {
      */
     export type DatabaseConfigHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = DatabaseConfigHistoryDefaultArgs<ExtArgs>
     /**
-     * @deprecated Use TenantAdminTemporaryPasswordDefaultArgs instead
+     * @deprecated Use VerificationTokenDefaultArgs instead
      */
-    export type TenantAdminTemporaryPasswordArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = TenantAdminTemporaryPasswordDefaultArgs<ExtArgs>
+    export type VerificationTokenArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = VerificationTokenDefaultArgs<ExtArgs>
     /**
      * @deprecated Use PlatformIntegrationDefaultArgs instead
      */
@@ -82338,9 +82949,9 @@ export namespace Prisma {
      */
     export type LeadImportBatchArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = LeadImportBatchDefaultArgs<ExtArgs>
     /**
-     * @deprecated Use GlobalWhatsAppTemplateDefaultArgs instead
+     * @deprecated Use CommunicationTemplateDefaultArgs instead
      */
-    export type GlobalWhatsAppTemplateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = GlobalWhatsAppTemplateDefaultArgs<ExtArgs>
+    export type CommunicationTemplateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = CommunicationTemplateDefaultArgs<ExtArgs>
 
   /**
    * Batch Payload for updateMany & deleteMany & createMany

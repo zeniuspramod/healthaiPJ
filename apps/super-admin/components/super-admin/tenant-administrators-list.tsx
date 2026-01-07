@@ -82,11 +82,6 @@ export function TenantAdministratorsList({
   const [loadingDetails, setLoadingDetails] = useState<string | null>(null)
   const [deleteAdmin, setDeleteAdmin] = useState<TenantAdministrator | null>(null)
   const [isDeleting, setIsDeleting] = useState(false)
-  const [viewPasswordAdmin, setViewPasswordAdmin] = useState<TenantAdministrator | null>(null)
-  const [passwordInfo, setPasswordInfo] = useState<any>(null)
-  const [isLoadingPassword, setIsLoadingPassword] = useState(false)
-  const [showPassword, setShowPassword] = useState(false)
-  const [enhancedResetAdmin, setEnhancedResetAdmin] = useState<TenantAdministrator | null>(null)
 
   useEffect(() => {
     fetchAdministrators()
@@ -223,34 +218,6 @@ export function TenantAdministratorsList({
       })
     } finally {
       setIsDeleting(false)
-    }
-  }
-
-  const handleViewPassword = async (admin: TenantAdministrator) => {
-    setViewPasswordAdmin(admin)
-    setIsLoadingPassword(true)
-    setShowPassword(false)
-
-    try {
-      const response = await fetch(`/api/tenants/${tenantId}/admins/${admin.id}/password`)
-
-      if (!response.ok) {
-        const error = await response.json()
-        throw new Error(error.error?.message || "Failed to fetch password information")
-      }
-
-      const data = await response.json()
-      setPasswordInfo(data)
-    } catch (error) {
-      console.error("Error fetching password info:", error)
-      toast({
-        title: "Error",
-        description: error instanceof Error ? error.message : "Failed to fetch password information",
-        variant: "destructive",
-      })
-      setViewPasswordAdmin(null)
-    } finally {
-      setIsLoadingPassword(false)
     }
   }
 
@@ -411,49 +378,17 @@ export function TenantAdministratorsList({
                         <TableCell className="text-right">
                           <div className="flex items-center gap-1 justify-end">
                             <Button
+                              disabled={admin.status.toLowerCase() !== "active"}
                               variant="ghost"
                               size="sm"
                               onClick={(e) => {
                                 e.stopPropagation()
-                                handleViewPassword(admin)
+                                setResettingAdmin(admin)
                               }}
-                              title="View password information"
+                              title="Reset Password (Email)"
                             >
-                              <Eye className="h-4 w-4" />
+                              <RotateCcw className="h-4 w-4" />
                             </Button>
-
-                            <Select
-                              disabled={admin.status.toLowerCase() !== "active"}
-                              onValueChange={(value: string) => {
-                                if (value === "quick-reset") {
-                                  setResettingAdmin(admin)
-                                } else if (value === "advanced-reset") {
-                                  setEnhancedResetAdmin(admin)
-                                }
-                              }}
-                            >
-                              <SelectTrigger className="h-8 w-auto min-w-[120px] border-0 bg-transparent hover:bg-muted/50">
-                                <div className="flex items-center gap-1">
-                                  <RotateCcw className="h-4 w-4" />
-                                  <span className="text-xs">Reset</span>
-                                  <ChevronDown className="h-3 w-3" />
-                                </div>
-                              </SelectTrigger>
-                              <SelectContent align="end" className="z-50">
-                                <SelectItem value="quick-reset">
-                                  <div className="flex items-center gap-2">
-                                    <Mail className="h-4 w-4" />
-                                    <span>Quick Reset (Email)</span>
-                                  </div>
-                                </SelectItem>
-                                <SelectItem value="advanced-reset">
-                                  <div className="flex items-center gap-2">
-                                    <Shield className="h-4 w-4" />
-                                    <span>Advanced Reset</span>
-                                  </div>
-                                </SelectItem>
-                              </SelectContent>
-                            </Select>
 
                             {admin.status.toLowerCase() === "active" ? (
                               <Button
@@ -738,139 +673,7 @@ export function TenantAdministratorsList({
         </AlertDialogContent>
       </AlertDialog>
 
-      {/* View Password Information Dialog */}
-      <AlertDialog
-        open={!!viewPasswordAdmin}
-        onOpenChange={(open: boolean) => !open && setViewPasswordAdmin(null)}
-      >
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Password Information</AlertDialogTitle>
-            <AlertDialogDescription>
-              Password details for {viewPasswordAdmin?.name}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
 
-          {isLoadingPassword ? (
-            <div className="flex items-center justify-center py-8">
-              <Loader2 className="h-6 w-6 animate-spin text-secondary" />
-              <span className="ml-2 text-sm text-muted-foreground">
-                Loading password information...
-              </span>
-            </div>
-          ) : passwordInfo ? (
-            <div className="space-y-4">
-              <div className="p-4 bg-muted/20 rounded-lg">
-                <div className="space-y-3">
-                  <div>
-                    <label className="text-sm font-medium text-muted-foreground">Administrator</label>
-                    <p className="text-sm">{passwordInfo.adminName}</p>
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium text-muted-foreground">Email</label>
-                    <p className="text-sm">{passwordInfo.adminEmail}</p>
-                  </div>
-
-                  {passwordInfo.hasTemporaryPassword ? (
-                    <>
-                      <div>
-                        <label className="text-sm font-medium text-muted-foreground">Temporary Password</label>
-                        <div className="flex items-center gap-2 mt-1">
-                          <code className="text-sm bg-background px-2 py-1 rounded border font-mono">
-                            {showPassword ? passwordInfo.temporaryPassword : '••••••••••••••••'}
-                          </code>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => setShowPassword(!showPassword)}
-                          >
-                            {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                          </Button>
-                        </div>
-                      </div>
-                      <div>
-                        <label className="text-sm font-medium text-muted-foreground">Expires At</label>
-                        <p className="text-sm">
-                          {passwordInfo.passwordExpiresAt ?
-                            format(new Date(passwordInfo.passwordExpiresAt), "MMM d, yyyy 'at' h:mm a") :
-                            'Not set'
-                          }
-                        </p>
-                      </div>
-                      {passwordInfo.isExpired && (
-                        <div className="flex items-center gap-2 text-red-600">
-                          <AlertCircle className="h-4 w-4" />
-                          <span className="text-sm">This temporary password has expired</span>
-                        </div>
-                      )}
-                    </>
-                  ) : (
-                    <div className="text-center py-4">
-                      <Shield className="h-8 w-8 text-muted-foreground mx-auto mb-2" />
-                      <p className="text-sm text-muted-foreground">
-                        No temporary password information available.
-                      </p>
-                      <p className="text-xs text-muted-foreground mt-1">
-                        The administrator has likely already set their own password.
-                      </p>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {!passwordInfo.hasTemporaryPassword && (
-                <div className="text-center">
-                  <div className="flex gap-2 justify-center">
-                    <Button
-                      onClick={() => {
-                        setViewPasswordAdmin(null)
-                        if (viewPasswordAdmin) {
-                          setResettingAdmin(viewPasswordAdmin)
-                        }
-                      }}
-                      variant="outline"
-                      size="sm"
-                    >
-                      <Mail className="h-4 w-4 mr-2" />
-                      Quick Reset
-                    </Button>
-                    <Button
-                      onClick={() => {
-                        setViewPasswordAdmin(null)
-                        if (viewPasswordAdmin) {
-                          setEnhancedResetAdmin(viewPasswordAdmin)
-                        }
-                      }}
-                      className="bg-[#FF6B35] hover:bg-[#FF6B35]/90"
-                      size="sm"
-                    >
-                      <Shield className="h-4 w-4 mr-2" />
-                      Advanced Reset
-                    </Button>
-                  </div>
-                </div>
-              )}
-            </div>
-          ) : null}
-
-          <AlertDialogFooter>
-            <AlertDialogCancel>Close</AlertDialogCancel>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-
-      {/* Enhanced Password Reset Dialog */}
-      <TenantAdminPasswordResetDialog
-        open={!!enhancedResetAdmin}
-        onOpenChange={(open: boolean) => !open && setEnhancedResetAdmin(null)}
-        admin={enhancedResetAdmin}
-        tenantId={tenantId}
-        tenantName={tenantName}
-        onSuccess={() => {
-          setEnhancedResetAdmin(null)
-          fetchAdministrators()
-        }}
-      />
     </>
   )
 }

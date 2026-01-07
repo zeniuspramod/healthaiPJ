@@ -46,3 +46,26 @@ export async function POST(req: NextRequest) {
         )
     }
 }
+
+export async function PUT(req: NextRequest) {
+    try {
+        const session = await getCurrentUser()
+        if (!session) {
+            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+        }
+
+        const body = await req.json()
+        const { id, data } = body
+
+        if (!id || !data) {
+            return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
+        }
+
+        const lead = await PlatformLeadService.updateLead(id, data)
+
+        return NextResponse.json({ lead })
+    } catch (error) {
+        console.error('[API] Error updating lead:', error)
+        return NextResponse.json({ error: 'Failed to update lead' }, { status: 500 })
+    }
+}

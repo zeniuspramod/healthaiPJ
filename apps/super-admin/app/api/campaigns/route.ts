@@ -36,6 +36,9 @@ export async function POST(req: NextRequest) {
 
         const campaign = await PlatformCampaignService.createCampaign({
             ...body,
+            startDate: new Date(body.startDate),
+            endDate: body.endDate ? new Date(body.endDate) : undefined,
+            targetType: body.targetType || 'tenant',
             createdBy: session.user?.id || 'system'
         })
 

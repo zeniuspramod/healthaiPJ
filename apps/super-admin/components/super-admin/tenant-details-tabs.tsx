@@ -110,6 +110,7 @@ export function TenantDetailsTabs({ tenant, onRefresh }: TenantDetailsTabsProps)
           tenantId={tenant.id}
           tenantName={tenant.name}
           deploymentModel={tenant.deploymentModel || "shared"}
+          country={tenant.country || "USA"}
         />
       </TabsContent>
 

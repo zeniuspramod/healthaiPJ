@@ -10,9 +10,10 @@ interface AdministratorsTabProps {
   tenantId: string
   tenantName: string
   deploymentModel?: string
+  country?: string
 }
 
-export function AdministratorsTab({ tenantId, tenantName, deploymentModel = "shared" }: AdministratorsTabProps) {
+export function AdministratorsTab({ tenantId, tenantName, deploymentModel = "shared", country = "USA" }: AdministratorsTabProps) {
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false)
   const [refreshKey, setRefreshKey] = useState(0)
 
@@ -51,6 +52,7 @@ export function AdministratorsTab({ tenantId, tenantName, deploymentModel = "sha
         tenantId={tenantId}
         tenantName={tenantName}
         deploymentModel={deploymentModel}
+        country={country}
         onSuccess={handleAdminCreated}
       />
     </div>

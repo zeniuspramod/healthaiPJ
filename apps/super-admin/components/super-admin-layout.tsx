@@ -99,7 +99,7 @@ export function SuperAdminLayout({ children }: SuperAdminLayoutProps) {
     { name: 'Subscriptions', href: '/subscriptions', icon: CreditCard },
     { name: 'Licenses', href: '/licenses', icon: Shield },
     { name: 'Integrations', href: '/integrations', icon: Package },
-    { name: 'WhatsApp Templates', href: '/whatsapp-templates', icon: MessageSquare },
+    { name: 'Communication Templates', href: '/communication-templates', icon: MessageSquare },
     { name: 'Analytics', href: '/analytics/tenants', icon: Activity },
     { name: 'Audit Logs', href: '/audit-logs', icon: FileText },
     { name: 'Settings', href: '/settings', icon: Settings },
