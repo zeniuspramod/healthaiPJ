@@ -1,5 +1,6 @@
 import { managementDb, ManagementTypes } from '@healthai/database'
 import bcrypt from 'bcryptjs'
+import crypto from 'crypto'
 
 export type AuthIdentity = ManagementTypes.AuthIdentity
 
@@ -73,6 +74,53 @@ export class AuthIdentityService {
         return managementDb.authIdentity.update({
             where: { email },
             data
+        })
+    }
+
+    /**
+     * Update password helper (Hashes and updates)
+     */
+    static async updatePassword(email: string, passwordPlain: string): Promise<void> {
+        const passwordHash = await bcrypt.hash(passwordPlain, 12)
+        await managementDb.authIdentity.update({
+            where: { email },
+            data: {
+                passwordHash,
+                updatedAt: new Date()
+            }
+        })
+    }
+
+    /**
+     * Generate a secure random activation token
+     */
+    static generateActivationToken(): string {
+        return crypto.randomBytes(32).toString('hex')
+    }
+
+    /**
+     * Store a verification token for activation or password reset
+     */
+    static async storeVerificationToken(
+        email: string,
+        token: string,
+        expiresAt: Date,
+        type: 'ACTIVATION' | 'RESET_PASSWORD' = 'ACTIVATION',
+        tenantId?: string,
+        createdBy?: string
+    ): Promise<void> {
+        // Hash the token
+        const tokenHash = crypto.createHash('sha256').update(token).digest('hex')
+
+        await managementDb.verificationToken.create({
+            data: {
+                identifier: email,
+                token: tokenHash,
+                expires: expiresAt,
+                type,
+                tenantId,
+                createdBy // Optional
+            }
         })
     }
 }

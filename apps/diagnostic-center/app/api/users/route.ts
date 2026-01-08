@@ -4,7 +4,7 @@ import { UserService } from '@healthai/services'
 
 export async function GET(req: NextRequest) {
     const user = await getCurrentUser()
-    if ( !user) {
+    if (!user) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
@@ -24,18 +24,20 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
     const user = await getCurrentUser()
-    if ( !user) {
+    if (!user) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
     try {
         const body = await req.json()
-        const user = await UserService.createUser({
+        const { password, ...details } = body
+
+        const createdUser = await UserService.createUser({
             tenantId: user.tenantId,
-            ...body
+            ...details
         })
 
-        return NextResponse.json(user)
+        return NextResponse.json(createdUser)
     } catch (error: any) {
         console.error('Error creating user:', error)
         return new NextResponse(error.message, { status: 500 })

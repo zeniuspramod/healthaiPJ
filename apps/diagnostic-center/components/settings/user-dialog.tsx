@@ -35,7 +35,7 @@ const userSchema = z.object({
     firstName: z.string().min(2, "First name must be at least 2 characters"),
     lastName: z.string().min(2, "Last name must be at least 2 characters"),
     email: z.string().email("Invalid email address"),
-    password: z.string().min(6, "Password must be at least 6 characters").optional(),
+    // Password removed - activation flow
     role: z.string().min(1, "Role is required"),
     phone: z.string().min(10, "Phone number must be at least 10 digits"),
     specialty: z.string().optional(),
@@ -75,13 +75,8 @@ export function UserDialog({ trigger, onSuccess, mode = "create", user }: UserDi
             const url = mode === "edit" ? `/api/users/${user.id}` : "/api/users"
             const method = mode === "edit" ? "PATCH" : "POST"
 
-            // Allow optional password only in edit mode
-            if (mode === "create" && !data.password) {
-                // If checking logic was strict, we'd fail, but schema allows optional.
-                // However, backend requires it logic-wise or generates one.
-                // We'll let backend generate if not provided, or enforce here if needed.
-                // For now assuming backend generation handling or client providing it.
-            }
+            // Password logic removed
+
 
             const res = await fetch(url, {
                 method,
@@ -171,21 +166,7 @@ export function UserDialog({ trigger, onSuccess, mode = "create", user }: UserDi
                             )}
                         />
 
-                        {mode === "create" && (
-                            <FormField
-                                control={form.control}
-                                name="password"
-                                render={({ field }) => (
-                                    <FormItem>
-                                        <FormLabel>Password</FormLabel>
-                                        <FormControl>
-                                            <Input type="password" placeholder="******" {...field} />
-                                        </FormControl>
-                                        <FormMessage />
-                                    </FormItem>
-                                )}
-                            />
-                        )}
+
 
                         <div className="grid grid-cols-2 gap-4">
                             <FormField

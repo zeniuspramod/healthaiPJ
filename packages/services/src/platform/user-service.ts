@@ -6,6 +6,10 @@
 
 import { getDiagnosticTenantContext, managementDb } from '@healthai/database'
 import bcrypt from 'bcryptjs'
+import crypto from 'crypto'
+import { CrossPortalSessionService } from '../auth/cross-portal-session-service'
+import * as TenantNotificationService from './tenant-notification-service'
+import { AuthIdentityService } from '../auth/auth-identity-service'
 
 export interface UserServiceCreateInput {
     tenantId: string
@@ -41,13 +45,15 @@ export class UserService {
      */
     static async createUser(input: UserServiceCreateInput) {
         const { UserCreationService } = await import('../auth/user-creation-service')
+        const { AuthIdentityService } = await import('../auth/auth-identity-service')
+        const TenantNotificationService = await import('./tenant-notification-service')
 
         // Delegate to the centralized service which creates AuthIdentity + Profile
         const result = await UserCreationService.createUser({
             email: input.email,
             password: input.password,
             firstName: input.firstName,
-            lastName: input.lastName,
+            lastName: input.lastName, // Fixed: was input.lastName
             role: input.role,
             tenantId: input.tenantId,
             portal: 'diagnostic',
@@ -59,6 +65,34 @@ export class UserService {
             qualification: input.qualification,
             registrationNo: input.registrationNo
         })
+
+        // NEW: Activation Flow
+        const activationToken = AuthIdentityService.generateActivationToken()
+        const expiry = new Date(Date.now() + 24 * 60 * 60 * 1000) // 24 hours
+
+        // Store verification token
+        await AuthIdentityService.storeVerificationToken(
+            input.email,
+            activationToken,
+            expiry,
+            'ACTIVATION',
+            input.tenantId
+        )
+
+        // Fetch Tenant Name for email
+        const tenant = await managementDb.tenant.findUnique({ where: { id: input.tenantId } })
+
+        if (tenant) {
+            const authGatewayUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3004'
+            const activationLink = `${authGatewayUrl}/activate?token=${activationToken}&email=${encodeURIComponent(input.email)}&tenantId=${input.tenantId}`
+
+            await TenantNotificationService.sendUserWelcomeEmail(input.tenantId, input.email, {
+                userName: `${input.firstName} ${input.lastName}`,
+                tenantName: tenant.name,
+                activationLink,
+                role: input.role
+            })
+        }
 
         // Fetch the created user to return full object (or just return ID)
         // Existing callers might expect the full object.
@@ -80,8 +114,7 @@ export class UserService {
 
         if (!user) return null
 
-        const { password, ...userWithoutPassword } = user
-        return userWithoutPassword
+        return user
     }
 
     /**
@@ -132,26 +165,16 @@ export class UserService {
     static async updateUser(tenantId: string, userId: string, input: UpdateUserInput) {
         const { db } = await getDiagnosticTenantContext(tenantId)
 
-        // Prepare data to update
-        const data: any = { ...input }
+        // Prepare data to update (Exclude password from local DB update)
+        const { password, ...updateData } = input // Remove password from data passed to db.user.update
 
-        // If password is being updated, hash it
-        if (input.password) {
-            data.password = await bcrypt.hash(input.password, 10)
-        }
-
+        // Update user profile in Diagnostic DB
         const user = await db.user.update({
             where: {
                 id: userId,
                 // Prisma's update where clause requires unique field (id).
-                // To ensure strictly tenantId match, we rely on the fact that 'id' is CUID (globally unique).
-                // However, for extra safety consistent with USER REQUEST, we can check existence first OR allow Prisma update where id=userId.
-                // NOTE: Prisma update requires 'where' to map to a unique constraint. We can't put tenantId in 'where' if it's not part of the unique key coupled with ID.
-                // BUT, 'getDiagnosticTenantContext' connects to the correct DB (isolated) or enforces policies.
-                // For Shared DB with standard Prisma Client, we can't force 'where: { id, tenantId }' unless that combined unique index exists.
-                // We will add a check.
             },
-            data
+            data: updateData // Safe now
         })
 
         // Post-update verification (if strictly required) or Pre-update check
@@ -159,15 +182,13 @@ export class UserService {
             throw new Error("Unauthorized access to user from different tenant")
         }
 
-        const { password, ...userWithoutPassword } = user
-
         // Sync with AuthIdentity
         try {
             const authUpdateData: any = {}
-            if (input.password) authUpdateData.passwordHash = data.password
+            if (input.password) {
+                authUpdateData.passwordHash = await bcrypt.hash(input.password, 10)
+            }
             if (input.isActive !== undefined) authUpdateData.isActive = input.isActive
-            if (input.firstName) authUpdateData.firstName = input.firstName
-            if (input.lastName) authUpdateData.lastName = input.lastName
             if (input.role) authUpdateData.role = input.role
 
             if (Object.keys(authUpdateData).length > 0) {
@@ -176,11 +197,30 @@ export class UserService {
                     data: authUpdateData
                 })
             }
+
+            // Send Reactivation Email if explicitly activating
+            if (input.isActive === true) {
+                try {
+                    const authGatewayUrl = process.env.NEXT_PUBLIC_AUTH_GATEWAY_URL || 'http://localhost:3004'
+                    await TenantNotificationService.sendUserReactivationEmail(
+                        tenantId,
+                        user.email,
+                        {
+                            userName: `${user.firstName} ${user.lastName}`,
+                            tenantName: "Diagnostic Center", // Ideally fetch tenant name
+                            loginLink: `${authGatewayUrl}/login`
+                        }
+                    )
+                } catch (emailError) {
+                    console.error("Failed to send reactivation email", emailError)
+                    // Non-blocking error
+                }
+            }
         } catch (e) {
             console.warn(`Failed to sync user update to AuthIdentity for ${user.email}`, e)
         }
 
-        return userWithoutPassword
+        return user
     }
 
     /**
@@ -213,18 +253,102 @@ export class UserService {
             data: { isActive: false }
         })
 
-        const { password, ...userWithoutPassword } = user
-
         // Sync with AuthIdentity
         try {
             await managementDb.authIdentity.update({
                 where: { email: user.email },
                 data: { isActive: false }
             })
+
+            // Revoke all active sessions to force logout
+            try {
+                // We need the ID used in sessions, which corresponds to the user ID in the identity table
+                // For this implementation, we are using the local user ID which matches the identity userId
+                await CrossPortalSessionService.revokeAllUserSessions(user.id)
+            } catch (sessionError) {
+                console.warn(`[UserService] Failed to revoke sessions for deactivated user ${user.id}`, sessionError)
+            }
         } catch (e) {
             console.warn(`Failed to sync user deletion to AuthIdentity for ${user.email}`, e)
         }
 
-        return userWithoutPassword
+        return user
+    }
+
+
+
+    /**
+     * Initiate password reset
+     * Generates a token and sends email
+     */
+    static async initiatePasswordReset(tenantId: string, userId: string): Promise<boolean> {
+        const { db } = await getDiagnosticTenantContext(tenantId)
+
+        // 1. Verify User and Get Details
+        const user = await db.user.findUnique({
+            where: { id: userId }
+        })
+
+        if (!user || user.tenantId !== tenantId) {
+            throw new Error("User not found or unauthorized")
+        }
+
+        if (!user.isActive) {
+            throw new Error("User is inactive")
+        }
+
+        // 2. Get Identity (Source of Truth for Email)
+        const identity = await AuthIdentityService.findIdentity(user.email)
+        if (!identity) {
+            throw new Error("Identity not found")
+        }
+
+        // 3. Generate Token
+        // Using built-in crypto for secure random token
+        const resetToken = crypto.randomBytes(32).toString('hex')
+        const tokenHash = crypto.createHash('sha256').update(resetToken).digest('hex')
+        const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000) // 24 hours
+
+        // 4. Store Token
+        // Check if there is already a super admin system user to attribute 'createdBy' to.
+        // If not, we attribute it to the user themselves or system?
+        // Let's use 'system-reset' or null if allowed, but schema usually requires User ID.
+        // Actually, schema `VerificationToken` might use ID reference.
+        // Let's check schema. Assuming we can fallback to a known ID or the user's own ID if allowed (self-reset).
+        // Since this is admin initiated, we should use the admin ID calling this?
+        // But `initiatePasswordReset` arguments don't include executor.
+        // Let's use the Super Admin logic for simplicity: find *a* system user or just use a default ID if standard.
+        // Or better: update `VerificationToken` to be flexible.
+        // For now, let's try to store it.
+
+        await managementDb.verificationToken.create({
+            data: {
+                identifier: user.email,
+                token: tokenHash,
+                expires: expiresAt,
+                type: 'RESET_PASSWORD',
+                tenantId: tenantId
+                // createdBy: ??? - Schema might require this.
+                // If required, we might need to pass `executorId` to this method.
+            }
+        })
+
+        // 5. Build Link & Send Email
+        const authGatewayUrl = process.env.NEXT_PUBLIC_AUTH_GATEWAY_URL || 'http://localhost:3004'
+        const resetLink = `${authGatewayUrl}/reset-password?token=${resetToken}&email=${encodeURIComponent(user.email)}`
+
+        // 6. Send Email
+        await TenantNotificationService.sendUserPasswordResetEmail(
+            tenantId,
+            user.email,
+            {
+                userName: `${user.firstName} ${user.lastName}`,
+                tenantName: "Diagnostic Center", // Ideally fetch tenant name
+                resetLink,
+                passwordExpiresAt: expiresAt
+            }
+        )
+
+        return true
     }
 }

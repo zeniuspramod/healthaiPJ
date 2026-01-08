@@ -35,7 +35,7 @@ export class CampaignTriggerService {
             // Determine target ID (Tenant ID usually)
             const targetId = payload.id // Assuming payload is Tenant object or has ID
 
-            await PlatformCampaignService.enrollTenantInCampaign(campaign.id, targetId)
+            await PlatformCampaignService.enrollInCampaign(campaign.id, targetId, 'tenant')
         }
     }
 }

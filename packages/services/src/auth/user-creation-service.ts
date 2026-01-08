@@ -32,7 +32,26 @@ export class UserCreationService {
         // 1. Validate if Identity already exists
         const existing = await AuthIdentityService.findIdentity(input.email)
         if (existing) {
-            throw new Error(`User with email ${input.email} already exists`)
+            if (existing.isActive) {
+                throw new Error(`User with email ${input.email} already exists`)
+            }
+
+            // Reactivation Flow
+            console.log(`[UserCreation] Reactivating user ${input.email}`)
+            await managementDb.authIdentity.update({
+                where: { email: input.email },
+                data: {
+                    isActive: true,
+                    role: input.role
+                }
+            })
+
+            // Update Target DB Profile
+            if (existing.userId) {
+                await this.reactivateProfile(input, existing.userId)
+            }
+
+            return { identityId: existing.id, userId: existing.userId || '' }
         }
 
         let identityId: string | null = null
@@ -90,7 +109,7 @@ export class UserCreationService {
             const admin = await managementDb.superAdmin.create({
                 data: {
                     email: input.email,
-                    password: 'REMOVED_IN_PHASE_3', // Temporary Legacy
+                    // password removed
                     firstName: input.firstName,
                     lastName: input.lastName,
                     role: input.role,
@@ -106,7 +125,7 @@ export class UserCreationService {
             const user = await db.user.create({
                 data: {
                     email: input.email,
-                    password: 'REMOVED_IN_PHASE_3',
+                    // password removed
                     firstName: input.firstName,
                     lastName: input.lastName,
                     role: input.role,
@@ -135,13 +154,13 @@ export class UserCreationService {
             const user = await db.user.create({
                 data: {
                     email: input.email,
-                    password: 'REMOVED_IN_PHASE_3',
+                    // password removed
                     firstName: input.firstName,
                     lastName: input.lastName,
                     role: input.role,
                     tenantId: input.tenantId,
                     phone: input.phone || '',
-                    patientId: input.patientId, // Added Link
+                    patientId: input.patientId || null, // Added Link
                     isActive: true
                     // Note: Patient specific fields might be in a separate table, handled by caller?
                     // Verify this assumption later.
@@ -151,6 +170,36 @@ export class UserCreationService {
         }
 
         throw new Error('Invalid Target for User Creation')
+
+    }
+
+    private static async reactivateProfile(input: CreateUserInput, userId: string) {
+        try {
+            if (input.portal === 'super_admin') {
+                await managementDb.superAdmin.update({
+                    where: { id: userId },
+                    data: { isActive: true }
+                })
+            } else if (input.portal === 'diagnostic' && input.tenantId) {
+                const { db } = await getDiagnosticTenantContext(input.tenantId)
+                // Use updateMany to safely handle potential ID mismatches by ensuring email matches too, or just simple update
+                // Relying on ID from identity
+                await db.user.update({
+                    where: { id: userId },
+                    data: { isActive: true }
+                })
+            } else if (input.tenantId) {
+                const { db } = await getTenantContext(input.tenantId)
+                await db.user.update({
+                    where: { id: userId },
+                    data: { isActive: true }
+                })
+            }
+        } catch (error) {
+            console.warn(`[UserCreation] Failed to reactivate profile for ${input.email} (ID: ${userId})`, error)
+            // Non-blocking? If profile is missing (hard deleted) but identity exists, we might need to recreate profile?
+            // For now, assuming soft-delete consistency.
+        }
     }
 
     private static async rollbackProfile(input: CreateUserInput, userId: string) {

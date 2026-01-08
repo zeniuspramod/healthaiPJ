@@ -37,7 +37,7 @@ export function SubscriptionDistributionChart({
                     cx="50%"
                     cy="50%"
                     labelLine={false}
-                    label={({ name, percentage }) => `${name} (${percentage}%)`}
+                    label={({ name, percentage }: any) => `${name} (${percentage}%)`}
                     outerRadius={80}
                     fill="#8884d8"
                     dataKey="value"
@@ -46,7 +46,7 @@ export function SubscriptionDistributionChart({
                         <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                     ))}
                 </Pie>
-                <Tooltip formatter={(value: number) => `${value} subscriptions`} />
+                <Tooltip formatter={(value: any) => `${value} subscriptions`} />
                 <Legend />
             </PieChart>
         </ResponsiveContainer>

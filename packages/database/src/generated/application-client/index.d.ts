@@ -8872,7 +8872,6 @@ export namespace Prisma {
     tenantId: string | null
     patientId: string | null
     email: string | null
-    password: string | null
     firstName: string | null
     lastName: string | null
     role: string | null
@@ -8888,7 +8887,6 @@ export namespace Prisma {
     tenantId: string | null
     patientId: string | null
     email: string | null
-    password: string | null
     firstName: string | null
     lastName: string | null
     role: string | null
@@ -8904,7 +8902,6 @@ export namespace Prisma {
     tenantId: number
     patientId: number
     email: number
-    password: number
     firstName: number
     lastName: number
     role: number
@@ -8922,7 +8919,6 @@ export namespace Prisma {
     tenantId?: true
     patientId?: true
     email?: true
-    password?: true
     firstName?: true
     lastName?: true
     role?: true
@@ -8938,7 +8934,6 @@ export namespace Prisma {
     tenantId?: true
     patientId?: true
     email?: true
-    password?: true
     firstName?: true
     lastName?: true
     role?: true
@@ -8954,7 +8949,6 @@ export namespace Prisma {
     tenantId?: true
     patientId?: true
     email?: true
-    password?: true
     firstName?: true
     lastName?: true
     role?: true
@@ -9043,7 +9037,6 @@ export namespace Prisma {
     tenantId: string
     patientId: string | null
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -9076,7 +9069,6 @@ export namespace Prisma {
     tenantId?: boolean
     patientId?: boolean
     email?: boolean
-    password?: boolean
     firstName?: boolean
     lastName?: boolean
     role?: boolean
@@ -9107,7 +9099,6 @@ export namespace Prisma {
     tenantId?: boolean
     patientId?: boolean
     email?: boolean
-    password?: boolean
     firstName?: boolean
     lastName?: boolean
     role?: boolean
@@ -9124,7 +9115,6 @@ export namespace Prisma {
     tenantId?: boolean
     patientId?: boolean
     email?: boolean
-    password?: boolean
     firstName?: boolean
     lastName?: boolean
     role?: boolean
@@ -9179,7 +9169,6 @@ export namespace Prisma {
       tenantId: string
       patientId: string | null
       email: string
-      password: string
       firstName: string
       lastName: string
       role: string
@@ -9599,7 +9588,6 @@ export namespace Prisma {
     readonly tenantId: FieldRef<"User", 'String'>
     readonly patientId: FieldRef<"User", 'String'>
     readonly email: FieldRef<"User", 'String'>
-    readonly password: FieldRef<"User", 'String'>
     readonly firstName: FieldRef<"User", 'String'>
     readonly lastName: FieldRef<"User", 'String'>
     readonly role: FieldRef<"User", 'String'>
@@ -81133,7 +81121,6 @@ export namespace Prisma {
     tenantId: 'tenantId',
     patientId: 'patientId',
     email: 'email',
-    password: 'password',
     firstName: 'firstName',
     lastName: 'lastName',
     role: 'role',
@@ -82652,7 +82639,6 @@ export namespace Prisma {
     tenantId?: StringFilter<"User"> | string
     patientId?: StringNullableFilter<"User"> | string | null
     email?: StringFilter<"User"> | string
-    password?: StringFilter<"User"> | string
     firstName?: StringFilter<"User"> | string
     lastName?: StringFilter<"User"> | string
     role?: StringFilter<"User"> | string
@@ -82682,7 +82668,6 @@ export namespace Prisma {
     tenantId?: SortOrder
     patientId?: SortOrderInput | SortOrder
     email?: SortOrder
-    password?: SortOrder
     firstName?: SortOrder
     lastName?: SortOrder
     role?: SortOrder
@@ -82715,7 +82700,6 @@ export namespace Prisma {
     OR?: UserWhereInput[]
     NOT?: UserWhereInput | UserWhereInput[]
     tenantId?: StringFilter<"User"> | string
-    password?: StringFilter<"User"> | string
     firstName?: StringFilter<"User"> | string
     lastName?: StringFilter<"User"> | string
     role?: StringFilter<"User"> | string
@@ -82745,7 +82729,6 @@ export namespace Prisma {
     tenantId?: SortOrder
     patientId?: SortOrderInput | SortOrder
     email?: SortOrder
-    password?: SortOrder
     firstName?: SortOrder
     lastName?: SortOrder
     role?: SortOrder
@@ -82767,7 +82750,6 @@ export namespace Prisma {
     tenantId?: StringWithAggregatesFilter<"User"> | string
     patientId?: StringNullableWithAggregatesFilter<"User"> | string | null
     email?: StringWithAggregatesFilter<"User"> | string
-    password?: StringWithAggregatesFilter<"User"> | string
     firstName?: StringWithAggregatesFilter<"User"> | string
     lastName?: StringWithAggregatesFilter<"User"> | string
     role?: StringWithAggregatesFilter<"User"> | string
@@ -89412,7 +89394,6 @@ export namespace Prisma {
     id?: string
     tenantId: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -89442,7 +89423,6 @@ export namespace Prisma {
     tenantId: string
     patientId?: string | null
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -89470,7 +89450,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -89500,7 +89479,6 @@ export namespace Prisma {
     tenantId?: StringFieldUpdateOperationsInput | string
     patientId?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -89529,7 +89507,6 @@ export namespace Prisma {
     tenantId: string
     patientId?: string | null
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -89544,7 +89521,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -89560,7 +89536,6 @@ export namespace Prisma {
     tenantId?: StringFieldUpdateOperationsInput | string
     patientId?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -97429,7 +97404,6 @@ export namespace Prisma {
     tenantId?: SortOrder
     patientId?: SortOrder
     email?: SortOrder
-    password?: SortOrder
     firstName?: SortOrder
     lastName?: SortOrder
     role?: SortOrder
@@ -97445,7 +97419,6 @@ export namespace Prisma {
     tenantId?: SortOrder
     patientId?: SortOrder
     email?: SortOrder
-    password?: SortOrder
     firstName?: SortOrder
     lastName?: SortOrder
     role?: SortOrder
@@ -97461,7 +97434,6 @@ export namespace Prisma {
     tenantId?: SortOrder
     patientId?: SortOrder
     email?: SortOrder
-    password?: SortOrder
     firstName?: SortOrder
     lastName?: SortOrder
     role?: SortOrder
@@ -107477,7 +107449,6 @@ export namespace Prisma {
     id?: string
     tenantId: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -107506,7 +107477,6 @@ export namespace Prisma {
     tenantId: string
     patientId?: string | null
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -107581,7 +107551,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -107610,7 +107579,6 @@ export namespace Prisma {
     tenantId?: StringFieldUpdateOperationsInput | string
     patientId?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -107764,7 +107732,6 @@ export namespace Prisma {
     id?: string
     tenantId: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -107792,7 +107759,6 @@ export namespace Prisma {
     id?: string
     tenantId: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -109174,7 +109140,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -109202,7 +109167,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -112875,7 +112839,6 @@ export namespace Prisma {
     id?: string
     tenantId: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -112904,7 +112867,6 @@ export namespace Prisma {
     tenantId: string
     patientId?: string | null
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -113123,7 +113085,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -113152,7 +113113,6 @@ export namespace Prisma {
     tenantId?: StringFieldUpdateOperationsInput | string
     patientId?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -113459,7 +113419,6 @@ export namespace Prisma {
     id?: string
     tenantId: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -113488,7 +113447,6 @@ export namespace Prisma {
     tenantId: string
     patientId?: string | null
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -113676,7 +113634,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -113705,7 +113662,6 @@ export namespace Prisma {
     tenantId?: StringFieldUpdateOperationsInput | string
     patientId?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -113871,7 +113827,6 @@ export namespace Prisma {
     id?: string
     tenantId: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -113900,7 +113855,6 @@ export namespace Prisma {
     tenantId: string
     patientId?: string | null
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -114088,7 +114042,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -114117,7 +114070,6 @@ export namespace Prisma {
     tenantId?: StringFieldUpdateOperationsInput | string
     patientId?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -114629,7 +114581,6 @@ export namespace Prisma {
     id?: string
     tenantId: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -114658,7 +114609,6 @@ export namespace Prisma {
     tenantId: string
     patientId?: string | null
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -114936,7 +114886,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -114965,7 +114914,6 @@ export namespace Prisma {
     tenantId?: StringFieldUpdateOperationsInput | string
     patientId?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -115827,7 +115775,6 @@ export namespace Prisma {
     id?: string
     tenantId: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -115856,7 +115803,6 @@ export namespace Prisma {
     tenantId: string
     patientId?: string | null
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -116044,7 +115990,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -116073,7 +116018,6 @@ export namespace Prisma {
     tenantId?: StringFieldUpdateOperationsInput | string
     patientId?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -116654,7 +116598,6 @@ export namespace Prisma {
     id?: string
     tenantId: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -116683,7 +116626,6 @@ export namespace Prisma {
     tenantId: string
     patientId?: string | null
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -116912,7 +116854,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -116941,7 +116882,6 @@ export namespace Prisma {
     tenantId?: StringFieldUpdateOperationsInput | string
     patientId?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -118088,7 +118028,6 @@ export namespace Prisma {
     id?: string
     tenantId: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -118117,7 +118056,6 @@ export namespace Prisma {
     tenantId: string
     patientId?: string | null
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -118337,7 +118275,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -118366,7 +118303,6 @@ export namespace Prisma {
     tenantId?: StringFieldUpdateOperationsInput | string
     patientId?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -119587,7 +119523,6 @@ export namespace Prisma {
     id?: string
     tenantId: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -119616,7 +119551,6 @@ export namespace Prisma {
     tenantId: string
     patientId?: string | null
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -119681,7 +119615,6 @@ export namespace Prisma {
     id?: string
     tenantId: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -119710,7 +119643,6 @@ export namespace Prisma {
     tenantId: string
     patientId?: string | null
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -119898,7 +119830,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -119927,7 +119858,6 @@ export namespace Prisma {
     tenantId?: StringFieldUpdateOperationsInput | string
     patientId?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -120004,7 +119934,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -120033,7 +119962,6 @@ export namespace Prisma {
     tenantId?: StringFieldUpdateOperationsInput | string
     patientId?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -121196,7 +121124,6 @@ export namespace Prisma {
     id?: string
     tenantId: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -121225,7 +121152,6 @@ export namespace Prisma {
     tenantId: string
     patientId?: string | null
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -121468,7 +121394,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -121497,7 +121422,6 @@ export namespace Prisma {
     tenantId?: StringFieldUpdateOperationsInput | string
     patientId?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -121700,7 +121624,6 @@ export namespace Prisma {
     id?: string
     tenantId: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -121729,7 +121652,6 @@ export namespace Prisma {
     tenantId: string
     patientId?: string | null
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -121829,7 +121751,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -121858,7 +121779,6 @@ export namespace Prisma {
     tenantId?: StringFieldUpdateOperationsInput | string
     patientId?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -124580,7 +124500,6 @@ export namespace Prisma {
     id?: string
     tenantId: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -124609,7 +124528,6 @@ export namespace Prisma {
     tenantId: string
     patientId?: string | null
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -124797,7 +124715,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -124826,7 +124743,6 @@ export namespace Prisma {
     tenantId?: StringFieldUpdateOperationsInput | string
     patientId?: NullableStringFieldUpdateOperationsInput | string | null
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string

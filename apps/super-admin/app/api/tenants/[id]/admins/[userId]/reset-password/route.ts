@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { withSuperAdmin } from '@/lib/super-admin-auth'
-import { TenantAdminPasswordService } from '@/lib/services/tenant-admin-password-service'
+
 import { AuditService } from '@healthai/services'
 
 /**
@@ -47,28 +47,17 @@ export const POST = withSuperAdmin(async (request: NextRequest, context: any) =>
       )
     }
 
-    // Use the enhanced tenant admin password service
-    const result = await TenantAdminPasswordService.resetTenantAdminPassword(
-      tenantId,
-      userId,
-      {
-        generatePassword,
-        customPassword,
-        sendEmail
-      }
-    )
-
-    if (!result.success) {
-      return NextResponse.json(
+    // Use the shared administrator provisioning service
+    const result = await import('@healthai/services').then(m =>
+      m.AdministratorProvisioningService.resetTenantAdminPassword(
+        tenantId,
+        userId,
         {
-          error: {
-            code: "RESET_FAILED",
-            message: result.error || "Failed to reset password",
-          },
-        },
-        { status: 400 }
+          generate: generatePassword,
+          custom: customPassword
+        }
       )
-    }
+    )
 
     // Log the action
     await AuditService.logSuperAdminAction(
@@ -81,7 +70,6 @@ export const POST = withSuperAdmin(async (request: NextRequest, context: any) =>
         afterState: {
           tenantId,
           passwordGenerated: generatePassword,
-          emailSent: result.emailSent,
           resetMethod: generatePassword ? 'generated' : 'custom'
         },
         ipAddress: request.headers.get('x-forwarded-for') || undefined,
@@ -93,12 +81,10 @@ export const POST = withSuperAdmin(async (request: NextRequest, context: any) =>
     // Prepare response based on email sending
     const response: any = {
       success: true,
-      emailSent: result.emailSent,
-      password: result.password,
-      message: result.emailSent
-        ? 'Password reset successfully. New password sent via email.'
-        : 'Password reset successfully.',
-      note: 'You can copy the new password below.'
+      emailSent: result.temporaryPassword && result.temporaryPassword.startsWith('http') ? true : false, // In new logic, link means email sent/initiated
+      password: result.temporaryPassword, // This might be a link or a password string depending on logic
+      message: 'Password reset successfully.',
+      note: result.temporaryPassword.startsWith('http') ? 'Activation link sent.' : 'Use the provided password.'
     }
 
     return NextResponse.json(response)

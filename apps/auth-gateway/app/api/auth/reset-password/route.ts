@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { AuthIdentityService } from '@healthai/services'
+import { managementDb } from '@healthai/database' // Import DB for token lookup
 import { z } from 'zod'
 import jwt from 'jsonwebtoken'
+import crypto from 'crypto' // Import crypto for hashing
 
 const resetSchema = z.object({
     token: z.string().min(1, 'Token is required'),
@@ -24,25 +26,45 @@ export async function POST(req: NextRequest) {
 
         const { token, password } = validation.data
 
-        // 1. Verify Token
+        let email: string | null = null
+
+        // 2a. Try JWT Verification
         let decoded: any
         try {
             decoded = jwt.verify(token, JWT_SECRET)
+            if (decoded.purpose === 'reset_password' && decoded.email) {
+                email = decoded.email
+            }
         } catch (err) {
+            // Not a JWT or invalid - proceed to check Opaque Token
+        }
+
+        // 2b. If not JWT, check Opaque Token (Admin Initiated)
+        if (!email) {
+            const tokenHash = crypto.createHash('sha256').update(token).digest('hex')
+
+            const verificationRecord = await managementDb.verificationToken.findFirst({
+                where: {
+                    token: tokenHash,
+                    type: 'RESET_PASSWORD',
+                    expires: { gt: new Date() }
+                }
+            })
+
+            if (verificationRecord) {
+                email = verificationRecord.identifier
+
+                // Optional: Validated token, we should probably invalidate it AFTER successful password reset
+                // But we can store the ID to delete later
+            }
+        }
+
+        if (!email) {
             return NextResponse.json(
                 { success: false, error: 'Invalid or expired reset token' },
                 { status: 400 }
             )
         }
-
-        if (decoded.purpose !== 'reset_password' || !decoded.email) {
-            return NextResponse.json(
-                { success: false, error: 'Invalid token purpose' },
-                { status: 400 }
-            )
-        }
-
-        const email = decoded.email
 
         // 2. Identity Check
         const identity = await AuthIdentityService.findIdentity(email)
@@ -65,10 +87,23 @@ export async function POST(req: NextRequest) {
 
         await AuthIdentityService.updateIdentity(email, {
             passwordHash,
-            // Optionally, reset MFA or failed attempts? 
             failedLoginAttempts: 0,
             lockedUntil: null
         })
+
+        // 4. Invalidate Token (if it was opaque)
+        // We hash again to find it to delete
+        const tokenHash = crypto.createHash('sha256').update(token).digest('hex')
+        try {
+            await managementDb.verificationToken.deleteMany({
+                where: {
+                    token: tokenHash,
+                    type: 'RESET_PASSWORD'
+                }
+            })
+        } catch (e) {
+            // Ignore if it wasn't there (JWT case)
+        }
 
         console.log(`[Auth Gateway] Password Reset Successful for ${email}`)
 

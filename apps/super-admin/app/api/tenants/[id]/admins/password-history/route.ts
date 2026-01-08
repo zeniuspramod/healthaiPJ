@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { withSuperAdmin } from '@/lib/super-admin-auth'
-import { TenantAdminPasswordService } from '@/lib/services/tenant-admin-password-service'
+
 
 /**
  * GET /api/tenants/[id]/admins/password-history
@@ -28,11 +28,34 @@ export const GET = withSuperAdmin(async (request: NextRequest, context: any) => 
     const { searchParams } = new URL(request.url)
     const userId = searchParams.get('userId')
 
-    // Get password reset history
-    const history = await TenantAdminPasswordService.getPasswordResetHistory(
-      tenantId,
-      userId || undefined
-    )
+    // Get password reset history from AuditService
+    const { AuditService } = await import('@healthai/services')
+
+    // Determine filters
+    const filters: any = {
+      action: 'reset_tenant_administrator_password',
+      entityType: 'tenant_administrator'
+    }
+
+    if (userId) {
+      filters.entityId = userId
+    }
+
+    // Fetch logs (using a reasonable limit, e.g. 50 most recent)
+    const { logs } = await AuditService.getLogs({
+      ...filters,
+      page: 1,
+      pageSize: 50
+    })
+
+    // Map logs to history format expected by frontend
+    const history = logs.map(log => ({
+      id: log.id,
+      adminName: log.admin ? `${log.admin.firstName} ${log.admin.lastName}` : 'Unknown',
+      actionStr: 'Password Reset', // Simplified label
+      createdAt: log.createdAt,
+      method: (log.afterState as any)?.resetMethod || 'unknown'
+    }))
 
     return NextResponse.json({
       history,

@@ -239,7 +239,7 @@ export class RevenueAnalyticsService extends BaseAnalyticsService {
                 const planMap = new Map(plans.map((p) => [p.id, p.name]))
 
                 const byPlanFormatted = byPlan.map((p) => ({
-                    planName: planMap.get(p.planId) || 'Unknown',
+                    planName: p.planId ? (planMap.get(p.planId) || 'Unknown') : 'Unknown',
                     count: p._count,
                     revenue: this.round(p._sum.price || 0),
                 }))

@@ -43,7 +43,8 @@ export function CreateTenantAdminDialog({
     email: "",
     phone: "",
   })
-  // Removed password state
+  // Removed password state (kept for copy functionality)
+  const [copiedPassword, setCopiedPassword] = useState(false)
   const [createdAdmin, setCreatedAdmin] = useState<any>(null)
   const [error, setError] = useState<string | null>(null)
   const [isDatabaseError, setIsDatabaseError] = useState(false)

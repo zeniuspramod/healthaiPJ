@@ -19,10 +19,29 @@ async function main() {
       email: 'superadmin@healthai.com',
       firstName: 'Super',
       lastName: 'Admin',
-      password: hashedPassword,
+      // password removed
       isActive: true,
     },
   })
+
+  // Create generic AuthIdentity for logging in
+  await prisma.authIdentity.upsert({
+    where: { email: 'superadmin@healthai.com' },
+    update: {
+      passwordHash: hashedPassword,
+    },
+    create: {
+      email: 'superadmin@healthai.com',
+      userId: superAdmin.id,
+      role: 'super_admin',
+      portal: 'super_admin',
+      tenantId: null,
+      passwordHash: hashedPassword,
+      isActive: true,
+      isEmailVerified: true
+    }
+  })
+
   console.log('✅ Super Admin created:', superAdmin.email)
 
   // ============================================

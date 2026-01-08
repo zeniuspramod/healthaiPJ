@@ -1198,7 +1198,7 @@ model User {
   
   // Authentication
   email           String   @unique
-  password        String
+
   
   // Personal
   firstName       String

@@ -21,7 +21,7 @@ import { CreateSpecialtyDialog } from "@/components/super-admin/create-specialty
 import { EditSpecialtyDialog } from "@/components/super-admin/edit-specialty-dialog"
 import { useRouter, useSearchParams } from "next/navigation"
 
-function SpecialtiesPage() {
+function SpecialtiesContent() {
   const { toast } = useToast()
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -373,6 +373,19 @@ function SpecialtiesPage() {
         </AlertDialogContent>
       </AlertDialog>
     </SuperAdminLayout>
+  )
+}
+
+
+function SpecialtiesPage() {
+  return (
+    <Suspense fallback={
+      <div className="flex h-screen w-full items-center justify-center">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
+    }>
+      <SpecialtiesContent />
+    </Suspense>
   )
 }
 

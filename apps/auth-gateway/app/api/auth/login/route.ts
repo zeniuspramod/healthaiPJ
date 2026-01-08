@@ -99,7 +99,9 @@ export async function POST(req: NextRequest) {
                 success: false,
                 error: error.message === 'Invalid credentials'
                     ? 'Invalid email or password'
-                    : 'An error occurred. Please try again.'
+                    : error.message === 'Account is disabled'
+                        ? 'Your account has been deactivated. Please contact your administrator.'
+                        : 'An error occurred. Please try again.'
             },
             { status: 401 }
         )

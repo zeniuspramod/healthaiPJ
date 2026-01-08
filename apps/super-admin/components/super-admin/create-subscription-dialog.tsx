@@ -54,6 +54,7 @@ export function CreateSubscriptionDialog({
   // Data Sources
   const [licenseTypes, setLicenseTypes] = useState<any[]>([])
   const [countries, setCountries] = useState<any[]>([])
+  const [organizationTypes, setOrganizationTypes] = useState<any[]>([])
 
   // Selection State
   const [selectedLicenses, setSelectedLicenses] = useState<string[]>([])
@@ -62,6 +63,7 @@ export function CreateSubscriptionDialog({
   // Loading State
   const [isLoadingLicenses, setIsLoadingLicenses] = useState(false)
   const [isLoadingCountries, setIsLoadingCountries] = useState(false)
+  const [isLoadingOrgTypes, setIsLoadingOrgTypes] = useState(false)
   const [licenseError, setLicenseError] = useState<string | null>(null)
 
   // Form Data
@@ -70,6 +72,7 @@ export function CreateSubscriptionDialog({
     description: "",
     planType: "basic",
     billingCycle: "monthly",
+    organizationTypeId: null as string | null,
   })
 
   // Pricing State (Default: Global USD)
@@ -82,6 +85,7 @@ export function CreateSubscriptionDialog({
     if (open) {
       loadLicenses();
       loadCountries();
+      loadOrganizationTypes();
     }
   }, [open])
 
@@ -114,6 +118,17 @@ export function CreateSubscriptionDialog({
       })
       .catch(err => console.error("Failed to load countries:", err))
       .finally(() => setIsLoadingCountries(false))
+  }
+
+  const loadOrganizationTypes = () => {
+    setIsLoadingOrgTypes(true)
+    fetch("/api/master/organization-types")
+      .then(res => res.json())
+      .then(data => {
+        setOrganizationTypes(data || []);
+      })
+      .catch(err => console.error("Failed to load organization types:", err))
+      .finally(() => setIsLoadingOrgTypes(false))
   }
 
   const handleLicenseToggle = (licenseTypeId: string, hasQuantity: boolean) => {
@@ -174,6 +189,7 @@ export function CreateSubscriptionDialog({
       // Construct Payload
       const payload = {
         ...formData,
+        organizationTypeId: formData.organizationTypeId || null,
         pricing: pricing.map(p => ({
           countryCode: p.countryCode === '' ? null : p.countryCode, // Handle 'Global' UI selection
           currency: p.currency,
@@ -210,6 +226,7 @@ export function CreateSubscriptionDialog({
         description: "",
         planType: "basic",
         billingCycle: "monthly",
+        organizationTypeId: null,
       })
       setSelectedLicenses([])
       setLicenseQuantities({})
@@ -271,6 +288,32 @@ export function CreateSubscriptionDialog({
                     placeholder="Brief description"
                   />
                 </div>
+
+                {/* Organization Type */}
+                <div className="space-y-2 col-span-2">
+                  <Label htmlFor="organizationType">Organization Type</Label>
+                  <Select
+                    value={formData.organizationTypeId || 'global'}
+                    onValueChange={(value) => setFormData({ ...formData, organizationTypeId: value === 'global' ? null : value })}
+                    disabled={isLoadingOrgTypes}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder={isLoadingOrgTypes ? "Loading..." : "Select organization type"} />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="global">Global (All Organization Types)</SelectItem>
+                      {organizationTypes.map((type) => (
+                        <SelectItem key={type.id} value={type.id}>
+                          {type.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <p className="text-xs text-muted-foreground">
+                    Leave as "Global" to make this plan available to all organization types, or select a specific type to restrict it.
+                  </p>
+                </div>
+
                 <div className="space-y-2">
                   <Label htmlFor="planType">Plan Type</Label>
                   <Select

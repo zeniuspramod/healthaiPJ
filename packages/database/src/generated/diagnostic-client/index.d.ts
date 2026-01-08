@@ -39763,7 +39763,6 @@ export namespace Prisma {
     id: string | null
     tenantId: string | null
     email: string | null
-    password: string | null
     firstName: string | null
     lastName: string | null
     phone: string | null
@@ -39782,7 +39781,6 @@ export namespace Prisma {
     id: string | null
     tenantId: string | null
     email: string | null
-    password: string | null
     firstName: string | null
     lastName: string | null
     phone: string | null
@@ -39801,7 +39799,6 @@ export namespace Prisma {
     id: number
     tenantId: number
     email: number
-    password: number
     firstName: number
     lastName: number
     phone: number
@@ -39824,7 +39821,6 @@ export namespace Prisma {
     id?: true
     tenantId?: true
     email?: true
-    password?: true
     firstName?: true
     lastName?: true
     phone?: true
@@ -39843,7 +39839,6 @@ export namespace Prisma {
     id?: true
     tenantId?: true
     email?: true
-    password?: true
     firstName?: true
     lastName?: true
     phone?: true
@@ -39862,7 +39857,6 @@ export namespace Prisma {
     id?: true
     tenantId?: true
     email?: true
-    password?: true
     firstName?: true
     lastName?: true
     phone?: true
@@ -39956,7 +39950,6 @@ export namespace Prisma {
     id: string
     tenantId: string
     email: string
-    password: string
     firstName: string
     lastName: string
     phone: string
@@ -39994,7 +39987,6 @@ export namespace Prisma {
     id?: boolean
     tenantId?: boolean
     email?: boolean
-    password?: boolean
     firstName?: boolean
     lastName?: boolean
     phone?: boolean
@@ -40019,7 +40011,6 @@ export namespace Prisma {
     id?: boolean
     tenantId?: boolean
     email?: boolean
-    password?: boolean
     firstName?: boolean
     lastName?: boolean
     phone?: boolean
@@ -40040,7 +40031,6 @@ export namespace Prisma {
     id?: boolean
     tenantId?: boolean
     email?: boolean
-    password?: boolean
     firstName?: boolean
     lastName?: boolean
     phone?: boolean
@@ -40076,7 +40066,6 @@ export namespace Prisma {
       id: string
       tenantId: string
       email: string
-      password: string
       firstName: string
       lastName: string
       phone: string
@@ -40490,7 +40479,6 @@ export namespace Prisma {
     readonly id: FieldRef<"User", 'String'>
     readonly tenantId: FieldRef<"User", 'String'>
     readonly email: FieldRef<"User", 'String'>
-    readonly password: FieldRef<"User", 'String'>
     readonly firstName: FieldRef<"User", 'String'>
     readonly lastName: FieldRef<"User", 'String'>
     readonly phone: FieldRef<"User", 'String'>
@@ -60914,7 +60902,6 @@ export namespace Prisma {
     id: 'id',
     tenantId: 'tenantId',
     email: 'email',
-    password: 'password',
     firstName: 'firstName',
     lastName: 'lastName',
     phone: 'phone',
@@ -65072,7 +65059,6 @@ export namespace Prisma {
     id?: StringFilter<"User"> | string
     tenantId?: StringFilter<"User"> | string
     email?: StringFilter<"User"> | string
-    password?: StringFilter<"User"> | string
     firstName?: StringFilter<"User"> | string
     lastName?: StringFilter<"User"> | string
     phone?: StringFilter<"User"> | string
@@ -65096,7 +65082,6 @@ export namespace Prisma {
     id?: SortOrder
     tenantId?: SortOrder
     email?: SortOrder
-    password?: SortOrder
     firstName?: SortOrder
     lastName?: SortOrder
     phone?: SortOrder
@@ -65123,7 +65108,6 @@ export namespace Prisma {
     OR?: UserWhereInput[]
     NOT?: UserWhereInput | UserWhereInput[]
     tenantId?: StringFilter<"User"> | string
-    password?: StringFilter<"User"> | string
     firstName?: StringFilter<"User"> | string
     lastName?: StringFilter<"User"> | string
     phone?: StringFilter<"User"> | string
@@ -65147,7 +65131,6 @@ export namespace Prisma {
     id?: SortOrder
     tenantId?: SortOrder
     email?: SortOrder
-    password?: SortOrder
     firstName?: SortOrder
     lastName?: SortOrder
     phone?: SortOrder
@@ -65174,7 +65157,6 @@ export namespace Prisma {
     id?: StringWithAggregatesFilter<"User"> | string
     tenantId?: StringWithAggregatesFilter<"User"> | string
     email?: StringWithAggregatesFilter<"User"> | string
-    password?: StringWithAggregatesFilter<"User"> | string
     firstName?: StringWithAggregatesFilter<"User"> | string
     lastName?: StringWithAggregatesFilter<"User"> | string
     phone?: StringWithAggregatesFilter<"User"> | string
@@ -71454,7 +71436,6 @@ export namespace Prisma {
     id?: string
     tenantId: string
     email: string
-    password: string
     firstName: string
     lastName: string
     phone: string
@@ -71478,7 +71459,6 @@ export namespace Prisma {
     id?: string
     tenantId: string
     email: string
-    password: string
     firstName: string
     lastName: string
     phone: string
@@ -71502,7 +71482,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -71526,7 +71505,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -71550,7 +71528,6 @@ export namespace Prisma {
     id?: string
     tenantId: string
     email: string
-    password: string
     firstName: string
     lastName: string
     phone: string
@@ -71571,7 +71548,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -71592,7 +71568,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -76860,7 +76835,6 @@ export namespace Prisma {
     id?: SortOrder
     tenantId?: SortOrder
     email?: SortOrder
-    password?: SortOrder
     firstName?: SortOrder
     lastName?: SortOrder
     phone?: SortOrder
@@ -76881,7 +76855,6 @@ export namespace Prisma {
     id?: SortOrder
     tenantId?: SortOrder
     email?: SortOrder
-    password?: SortOrder
     firstName?: SortOrder
     lastName?: SortOrder
     phone?: SortOrder
@@ -76900,7 +76873,6 @@ export namespace Prisma {
     id?: SortOrder
     tenantId?: SortOrder
     email?: SortOrder
-    password?: SortOrder
     firstName?: SortOrder
     lastName?: SortOrder
     phone?: SortOrder
@@ -82927,7 +82899,6 @@ export namespace Prisma {
     id?: string
     tenantId: string
     email: string
-    password: string
     firstName: string
     lastName: string
     phone: string
@@ -82950,7 +82921,6 @@ export namespace Prisma {
     id?: string
     tenantId: string
     email: string
-    password: string
     firstName: string
     lastName: string
     phone: string
@@ -83054,7 +83024,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -83077,7 +83046,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -88562,7 +88530,6 @@ export namespace Prisma {
     id?: string
     tenantId: string
     email: string
-    password: string
     firstName: string
     lastName: string
     phone: string
@@ -88585,7 +88552,6 @@ export namespace Prisma {
     id?: string
     tenantId: string
     email: string
-    password: string
     firstName: string
     lastName: string
     phone: string
@@ -88656,7 +88622,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -88679,7 +88644,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -88829,7 +88793,6 @@ export namespace Prisma {
     id?: string
     tenantId: string
     email: string
-    password: string
     firstName: string
     lastName: string
     phone: string
@@ -88852,7 +88815,6 @@ export namespace Prisma {
     id?: string
     tenantId: string
     email: string
-    password: string
     firstName: string
     lastName: string
     phone: string
@@ -88891,7 +88853,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
@@ -88914,7 +88875,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string

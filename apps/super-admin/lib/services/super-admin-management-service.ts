@@ -154,7 +154,7 @@ export class SuperAdminManagementService {
           firstName: request.firstName,
           lastName: request.lastName,
           phone: request.phone,
-          password: hashedPassword,
+          // password removed - using AuthIdentity
           isActive: true
         }
       })
@@ -315,6 +315,10 @@ export class SuperAdminManagementService {
         })
       } else {
         // Create missing identity
+        // Note: We cannot recover the old password hash as it was removed from SuperAdmin table.
+        // We set a random password so the account exists, but user must reset password to login.
+        const randomPwd = await PasswordManagementService.hashPassword(PasswordManagementService.generateSuperAdminPassword())
+
         await this.prisma.authIdentity.create({
           data: {
             email: currentAdmin.email,
@@ -322,7 +326,7 @@ export class SuperAdminManagementService {
             role: 'super_admin',
             portal: 'super_admin',
             tenantId: null,
-            passwordHash: currentAdmin.password,
+            passwordHash: randomPwd,
             isActive: isActive,
             isEmailVerified: true
           }
@@ -425,13 +429,8 @@ export class SuperAdminManagementService {
         }
       }
 
-      // Update the password
-      await this.prisma.superAdmin.update({
-        where: { id: adminId },
-        data: {
-          password: hashedPassword
-        }
-      })
+      // Update the password - only in AuthIdentity
+      // await this.prisma.superAdmin.update(...) - REMOVED
 
       // Sync with AuthIdentity
       await this.prisma.authIdentity.update({
@@ -681,10 +680,22 @@ export class SuperAdminManagementService {
         }
       }
 
+      // Get AuthIdentity for password verification
+      const identity = await this.prisma.authIdentity.findUnique({
+        where: { email: admin.email }
+      })
+
+      if (!identity || !identity.passwordHash) {
+        return {
+          success: false,
+          error: 'Identity record not found or invalid'
+        }
+      }
+
       // Verify current password
       const isCurrentPasswordValid = await PasswordManagementService.verifyPassword(
         currentPassword,
-        admin.password
+        identity.passwordHash
       )
 
       if (!isCurrentPasswordValid) {
@@ -706,13 +717,8 @@ export class SuperAdminManagementService {
       // Hash new password
       const hashedPassword = await PasswordManagementService.hashPassword(newPassword)
 
-      // Update password
-      await this.prisma.superAdmin.update({
-        where: { id: adminId },
-        data: {
-          password: hashedPassword
-        }
-      })
+      // Update password - only in AuthIdentity
+      // await this.prisma.superAdmin.update(...) - REMOVED
 
       // Sync with AuthIdentity
       await this.prisma.authIdentity.update({

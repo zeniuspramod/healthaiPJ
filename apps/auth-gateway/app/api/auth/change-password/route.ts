@@ -39,83 +39,46 @@ export async function POST(req: NextRequest) {
         const { currentPassword, newPassword } = validation.data
 
         // 4. Verify current password and update
+        // 4. Verify current password and update
+        // All users (including Super Admin) now use AuthIdentity for password storage
+        const authIdentity = await managementDb.authIdentity.findUnique({
+            where: { email: session.email }
+        })
+
+        if (!authIdentity || !authIdentity.passwordHash) {
+            return NextResponse.json(
+                { success: false, error: 'User identity not found' },
+                { status: 404 }
+            )
+        }
+
+        // Verify current password
+        const isValid = await bcrypt.compare(currentPassword, authIdentity.passwordHash)
+        if (!isValid) {
+            return NextResponse.json(
+                { success: false, error: 'Current password is incorrect' },
+                { status: 401 }
+            )
+        }
+
+        // Update password in AuthIdentity
+        const hashedPassword = await bcrypt.hash(newPassword, 10)
+
+        await managementDb.authIdentity.update({
+            where: { email: session.email },
+            data: {
+                passwordHash: hashedPassword,
+                // If it's a super admin, we might want to update passwordChangedAt on the profile too
+                // but strictly speaking AuthIdentity is the source of truth for the password itself
+            }
+        })
+
+        // Optional: Update metadata on specific profile tables if needed
         if (session.targetPortal === 'super_admin') {
-            // Super admin - update in management database
-            const superAdmin = await managementDb.superAdmin.findUnique({
-                where: { id: session.userId }
-            })
-
-            if (!superAdmin) {
-                return NextResponse.json(
-                    { success: false, error: 'User not found' },
-                    { status: 404 }
-                )
-            }
-
-            // Verify current password
-            const isValid = await bcrypt.compare(currentPassword, superAdmin.password)
-            if (!isValid) {
-                return NextResponse.json(
-                    { success: false, error: 'Current password is incorrect' },
-                    { status: 401 }
-                )
-            }
-
-            // Update password
             await managementDb.superAdmin.update({
                 where: { id: session.userId },
-                data: {
-                    password: await bcrypt.hash(newPassword, 10),
-                    passwordChangedAt: new Date()
-                }
+                data: { passwordChangedAt: new Date() }
             })
-        } else {
-            // Regular user - update in application database
-            if (!session.tenantId) {
-                return NextResponse.json(
-                    { success: false, error: 'Tenant not found' },
-                    { status: 404 }
-                )
-            }
-
-            const connection = await DatabaseIsolationService.getTenantDatabaseConnection(session.tenantId)
-            const db = new ApplicationClient({
-                datasources: { db: { url: connection.connectionString } }
-            })
-
-            try {
-                const user = await db.user.findUnique({
-                    where: { id: session.userId }
-                })
-
-                if (!user) {
-                    return NextResponse.json(
-                        { success: false, error: 'User not found' },
-                        { status: 404 }
-                    )
-                }
-
-                // Verify current password
-                const isValid = await bcrypt.compare(currentPassword, user.password)
-                if (!isValid) {
-                    return NextResponse.json(
-                        { success: false, error: 'Current password is incorrect' },
-                        { status: 401 }
-                    )
-                }
-
-                // Update password
-                await db.user.update({
-                    where: { id: session.userId },
-                    data: {
-                        password: await bcrypt.hash(newPassword, 10)
-                    }
-                })
-            } finally {
-                if (session.deploymentModel === 'isolated') {
-                    await db.$disconnect()
-                }
-            }
         }
 
         // 5. Revoke all user sessions (force re-login)

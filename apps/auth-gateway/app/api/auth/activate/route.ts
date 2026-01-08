@@ -41,18 +41,18 @@ export async function POST(req: NextRequest) {
         // 2. Hash New Password
         const hashedPassword = await bcrypt.hash(password, 12)
 
-        // 3. Update User Password in Target Database
+        // 3. Update User Status in Target Database (Set active)
         if (verificationRecord.tenantId) {
-            await AdministratorProvisioningService.setPassword(
+            await AdministratorProvisioningService.activateAdmin(
                 verificationRecord.tenantId,
-                email,
-                hashedPassword
+                email
             )
         } else {
             // Super Admin (No tenantId)
+            // Just ensure account is active (password is managed by AuthIdentity)
             await managementDb.superAdmin.update({
                 where: { email: email },
-                data: { password: hashedPassword }
+                data: { isActive: true }
             })
         }
 

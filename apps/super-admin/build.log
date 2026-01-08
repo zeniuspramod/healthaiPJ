@@ -1,0 +1,16 @@
+﻿
+> super-admin-portal@0.1.0 build
+> next build
+
+   Γû▓ Next.js 16.0.8 (Turbopack)
+   - Environments: .env
+
+   Creating an optimized production build ...
+ Γ£ô Compiled successfully in 27.6s
+   Running TypeScript ...
+   Collecting page data using 7 workers ...
+Prisma client imported: [33mtrue[39m
+   Generating static pages using 7 workers (0/92) ...
+   Generating static pages using 7 workers (23/92) 
+   Generating static pages using 7 workers (46/92) 
+   Generating static pages using 7 workers (69/92) 

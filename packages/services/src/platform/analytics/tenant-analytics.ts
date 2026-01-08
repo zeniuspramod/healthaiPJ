@@ -290,7 +290,7 @@ export class TenantAnalyticsService extends BaseAnalyticsService {
                 })
 
                 const tenantsWithHealth = tenants.map((tenant) => {
-                    const metrics = tenant.metrics?.[0] || null
+                    const metrics = tenant.metrics || null
                     const healthScore = this.calculateTenantHealthScore(tenant, metrics)
 
                     let riskLevel: 'low' | 'medium' | 'high' | 'critical'

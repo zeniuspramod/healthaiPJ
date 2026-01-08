@@ -188,7 +188,6 @@ exports.Prisma.TenantConfigScalarFieldEnum = {
 exports.Prisma.SuperAdminScalarFieldEnum = {
   id: 'id',
   email: 'email',
-  password: 'password',
   firstName: 'firstName',
   lastName: 'lastName',
   role: 'role',

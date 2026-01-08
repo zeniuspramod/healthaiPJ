@@ -222,7 +222,7 @@ export function TemplateEditorPanel({ template, onSave, onDelete, isSubmitting, 
                                             <Label>Message Content</Label>
                                         )}
                                     </div>
-                                    <Button variant="ghost" size="xs" className="h-7 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100" onClick={() => setIsAIOpen(true)}>
+                                    <Button variant="ghost" size="sm" className="h-7 text-xs text-blue-600 bg-blue-50 hover:bg-blue-100" onClick={() => setIsAIOpen(true)}>
                                         <Mic className="h-3 w-3 mr-1" /> AI Generate
                                     </Button>
                                 </CardHeader>

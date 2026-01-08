@@ -643,7 +643,7 @@ export default function LeadDetailsPage() {
                                             </Select>
 
                                             <Select value={newActivity.outcome} onValueChange={v => setNewActivity({ ...newActivity, outcome: v })}>
-                                                <SelectTrigger placeholder="Outcome (optional)">
+                                                <SelectTrigger>
                                                     <SelectValue placeholder="Select Outcome" />
                                                 </SelectTrigger>
                                                 <SelectContent>

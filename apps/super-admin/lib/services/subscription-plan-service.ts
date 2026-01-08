@@ -166,16 +166,16 @@ export class SubscriptionPlanService {
      * Get all subscription plans with optional filtering
      * Requirements: 4.2, 7.1, 9.1
      */
-    /**
-     * Get all subscription plans with optional filtering
-     * Requirements: 4.2, 7.1, 9.1
-     */
     static async getAll(options?: { available?: boolean, organizationTypeId?: string }) {
         const where: any = {}
 
         // Filter by Organization Type
+        // Include both organization-specific plans AND global plans (organizationTypeId = null)
         if (options?.organizationTypeId) {
-            where.organizationTypeId = options.organizationTypeId
+            where.OR = [
+                { organizationTypeId: options.organizationTypeId },
+                { organizationTypeId: null }
+            ]
         }
 
         // If filtering for available (unassigned) plans
@@ -204,6 +204,7 @@ export class SubscriptionPlanService {
         const plans = await prisma.subscriptionPlan.findMany({
             where,
             include: {
+                organizationType: true,
                 pricing: true,
                 licenseTypes: {
                     include: {

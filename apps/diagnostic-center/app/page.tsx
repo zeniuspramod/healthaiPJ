@@ -6,6 +6,9 @@ import { headers } from "next/headers"
 
 import { getCurrentUser } from "@/lib/auth"
 
+// Force dynamic rendering since we use headers() for auth and subdomain detection
+export const dynamic = 'force-dynamic'
+
 export default async function Home() {
     let session = null
 

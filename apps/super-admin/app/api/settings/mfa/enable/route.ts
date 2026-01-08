@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
         const validation = enableSchema.safeParse(body)
 
         if (!validation.success) {
-            return new NextResponse(validation.error.errors[0].message, { status: 400 })
+            return new NextResponse(validation.error.issues[0].message, { status: 400 })
         }
 
         const { token, secret } = validation.data

@@ -67,7 +67,7 @@ export function RevenueTrendChart({ data, loading }: RevenueTrendChartProps) {
                         border: '1px solid #e5e7eb',
                         borderRadius: '6px',
                     }}
-                    formatter={(value: number) => formatCurrency(value)}
+                    formatter={(value: any) => formatCurrency(value)}
                 />
                 <Legend />
                 <Line

@@ -12,13 +12,23 @@ import type { ResendConfig, SendGridConfig, EmailOptions } from '@healthai/integ
  * Email configuration for Super Admin Portal
  */
 import { PlatformIntegrationService } from './platform-integration-service'
+import { IntegrationResolver } from '../integrations/integration-resolver'
 
 /**
- * Send email using configured provider
+ * Send email using effective provider (Tenant specific or Platform default)
  */
-async function sendEmail(options: EmailOptions): Promise<{ success: boolean; error?: string }> {
+async function sendEmail(options: EmailOptions, tenantId?: string): Promise<{ success: boolean; error?: string }> {
     try {
-        const result = await PlatformIntegrationService.sendEmail(options)
+        let result;
+
+        if (tenantId) {
+            // Use IntegrationResolver to find the best provider for this tenant
+            const provider = await IntegrationResolver.resolveEmailProvider(tenantId)
+            result = await provider.sendEmail(options)
+        } else {
+            // Use Platform Default directly
+            result = await PlatformIntegrationService.sendEmail(options)
+        }
 
         if (result.success) {
             console.log(`[EMAIL] Successfully sent email to ${options.to}`)
@@ -57,7 +67,7 @@ export async function sendTenantAdminWelcomeEmail(
             to: adminEmail,
             subject,
             html,
-        })
+        }, tenantId)
 
         if (result.success) {
             console.log(`[NOTIFICATION] Welcome email sent successfully to ${adminEmail}`)
@@ -97,7 +107,7 @@ export async function sendTenantAdminPasswordResetEmail(
             to: adminEmail,
             subject,
             html,
-        })
+        }, tenantId)
 
         if (result.success) {
             console.log(`[NOTIFICATION] Password reset email sent successfully to ${adminEmail}`)
@@ -108,6 +118,156 @@ export async function sendTenantAdminPasswordResetEmail(
         return result
     } catch (error) {
         console.error('Error sending tenant admin password reset email:', error)
+        return { success: false, error: error instanceof Error ? error.message : 'Unknown error' }
+    }
+}
+
+/**
+ * Send welcome email to new user (Diagnostic/Patient)
+ */
+export async function sendUserWelcomeEmail(
+    tenantId: string,
+    userEmail: string,
+    details: {
+        userName: string
+        tenantName: string
+        activationLink: string
+        role: string
+    }
+) {
+    try {
+        console.log(`[NOTIFICATION] Sending user welcome email: ${userEmail}`)
+        console.log(`  Tenant: ${details.tenantName}`)
+        console.log(`  Role: ${details.role}`)
+
+        const subject = `Welcome to ${details.tenantName} - Activate Your Account`
+        const html = createUserWelcomeTemplate(details)
+
+        const result = await sendEmail({
+            to: userEmail,
+            subject,
+            html,
+        }, tenantId)
+
+        if (result.success) {
+            console.log(`[NOTIFICATION] User welcome email sent successfully to ${userEmail}`)
+        } else {
+            console.error(`[NOTIFICATION] Failed to send user welcome email to ${userEmail}:`, result.error)
+        }
+
+        return result
+    } catch (error) {
+        console.error('Error sending user welcome email:', error)
+        return { success: false, error: error instanceof Error ? error.message : 'Unknown error' }
+    }
+}
+
+
+/**
+ * Send password reset email to user (Staff/Doctor/Patient)
+ */
+export async function sendUserPasswordResetEmail(
+    tenantId: string,
+    userEmail: string,
+    resetDetails: {
+        userName: string
+        tenantName: string
+        resetLink: string
+        passwordExpiresAt: Date
+    }
+) {
+    try {
+        console.log(`[NOTIFICATION] Sending password reset email to user: ${userEmail}`)
+        console.log(`  Tenant: ${resetDetails.tenantName}`)
+        console.log(`  User: ${resetDetails.userName}`)
+
+        const subject = `Password Reset - ${resetDetails.tenantName} Account`
+        const html = createPasswordResetTemplate({
+            adminName: resetDetails.userName, // Reusing template field 'adminName' as generic 'name'
+            tenantName: resetDetails.tenantName,
+            resetLink: resetDetails.resetLink,
+            passwordExpiresAt: resetDetails.passwordExpiresAt
+        })
+
+        const result = await sendEmail({
+            to: userEmail,
+            subject,
+            html,
+        }, tenantId)
+
+        if (result.success) {
+            console.log(`[NOTIFICATION] Password reset email sent successfully to ${userEmail}`)
+        } else {
+            console.error(`[NOTIFICATION] Failed to send password reset email to ${userEmail}:`, result.error)
+        }
+
+        return result
+    } catch (error) {
+        console.error('Error sending user password reset email:', error)
+        return { success: false, error: error instanceof Error ? error.message : 'Unknown error' }
+    }
+}
+
+
+/**
+ * Send account reactivation email
+ */
+export async function sendUserReactivationEmail(
+    tenantId: string,
+    userEmail: string,
+    details: {
+        userName: string
+        tenantName: string
+        loginLink: string
+    }
+) {
+    try {
+        console.log(`[NOTIFICATION] Sending reactivation email to user: ${userEmail}`)
+
+        const subject = `Account Reactivated - ${details.tenantName}`
+        const html = `
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #eee; border-radius: 5px; }
+        .header { background-color: #2e7d32; color: white; padding: 15px; text-align: center; border-radius: 5px 5px 0 0; }
+        .content { padding: 20px; }
+        .button { display: inline-block; padding: 10px 20px; background-color: #2e7d32; color: white; text-decoration: none; border-radius: 5px; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>Account Reactivated</h2>
+        </div>
+        <div class="content">
+            <p>Hello ${details.userName},</p>
+            <p>Your account at <strong>${details.tenantName}</strong> has been reactivated by an administrator.</p>
+            <p>You can now log in using your existing credentials.</p>
+            <p>If you have forgotten your password, you can use the "Forgot Password" feature on the login page.</p>
+            
+            <a href="${details.loginLink}" class="button">Log In Now</a>
+            
+            <p style="margin-top: 30px; font-size: 0.9em; color: #666;">
+                If you did not request this reactivation, please contact your administrator immediately.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
+`
+
+        const result = await sendEmail({
+            to: userEmail,
+            subject,
+            html,
+        }, tenantId)
+
+        return result
+    } catch (error) {
+        console.error('Error sending user reactivation email:', error)
         return { success: false, error: error instanceof Error ? error.message : 'Unknown error' }
     }
 }
@@ -187,6 +347,8 @@ function createTenantAdminWelcomeTemplate(credentials: {
 </html>
     `
 }
+
+
 
 /**
  * Create HTML template for Super Admin welcome email
@@ -499,4 +661,69 @@ export async function sendIntegrationAssignmentEmail(
         console.error('Error sending integration assignment email:', error)
         return { success: false, error }
     }
+}
+
+/**
+ * Create HTML template for user welcome email
+ */
+function createUserWelcomeTemplate(details: {
+    userName: string
+    tenantName: string
+    activationLink: string
+    role: string
+}): string {
+    return `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to ${details.tenantName}</title>
+</head>
+<body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
+    <div style="background: linear-gradient(135deg, #1E3A5F 0%, #2C5F8D 100%); padding: 30px; text-align: center; border-radius: 10px 10px 0 0;">
+        <h1 style="color: white; margin: 0; font-size: 28px;">Welcome to HealthAI</h1>
+        <p style="color: #E0E7FF; margin: 10px 0 0 0; font-size: 16px;">${details.tenantName}</p>
+    </div>
+    
+    <div style="background: #f9f9f9; padding: 30px; border-radius: 0 0 10px 10px; border: 1px solid #e0e0e0;">
+        <p style="font-size: 16px; margin-bottom: 20px;">Dear ${details.userName},</p>
+        
+        <p style="font-size: 16px; margin-bottom: 20px;">
+            Your account has been created successfully at <strong>${details.tenantName}</strong>. You have been assigned the role of <strong>${details.role}</strong>.
+        </p>
+        
+        <div style="background: white; padding: 25px; border-radius: 8px; margin: 25px 0; border-left: 4px solid #FF6B35;">
+            <h2 style="color: #1E3A5F; margin-top: 0; font-size: 20px;">Activate Your Account</h2>
+            <p style="margin: 10px 0;">Please click the button below to set your password and activate your account.</p>
+        </div>
+        
+        <div style="background: #e7f3ff; border: 1px solid #2196F3; padding: 15px; border-radius: 5px; margin: 25px 0;">
+            <p style="color: #0c5460; margin: 0;">
+                <strong>⚠️ Security Notice</strong><br>
+                This activation link is valid for 24 hours.
+            </p>
+        </div>
+        
+        <div style="text-align: center; margin: 30px 0;">
+            <a href="${details.activationLink}" style="display: inline-block; background: #FF6B35; color: white; padding: 15px 40px; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 16px;">Activate Account</a>
+        </div>
+        
+        <p style="font-size: 14px; color: #666; margin-top: 30px;">
+            If you have trouble clicking the button, verify the link is valid or contact your administrator.
+        </p>
+        
+        <p style="font-size: 14px; color: #666; margin-top: 20px;">
+            Best regards,<br>
+            <strong>The Team at ${details.tenantName}</strong>
+        </p>
+    </div>
+    
+    <div style="text-align: center; padding: 20px; color: #999; font-size: 12px;">
+        <p>This is an automated message. Please do not reply to this email.</p>
+        <p>© ${new Date().getFullYear()} HealthAI. All rights reserved.</p>
+    </div>
+</body>
+</html>
+    `
 }

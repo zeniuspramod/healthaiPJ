@@ -1,5 +1,5 @@
 import { getDiagnosticTenantContext } from '@healthai/database'
-import type { PrismaClient as DiagnosticClient } from '@prisma/client' // Use generic if specific not available, or infer
+//import type { PrismaClient as DiagnosticClient } from '@prisma/client' // Use generic if specific not available, or infer
 // Actually, since I cannot easily import the generated client types from the monorepo structure in this file without relative paths, 
 // I will use `any` for the client type in the signature or better, rely on inference where possible, but for static methods I need types.
 // I can infer it:
@@ -50,8 +50,8 @@ export class SeedService {
             try {
                 await prisma.equipment.upsert({
                     where: { code: item.code },
-                    update: { ...item, tenantId },
-                    create: { ...item, tenantId }
+                    update: { ...item, tenantId } as any,
+                    create: { ...item, tenantId } as any
                 })
                 count++
             } catch (error) {
@@ -68,8 +68,8 @@ export class SeedService {
             try {
                 await prisma.imagingService.upsert({
                     where: { code: service.code },
-                    update: { ...service, tenantId },
-                    create: { ...service, tenantId }
+                    update: { ...service, tenantId } as any,
+                    create: { ...service, tenantId } as any
                 })
                 count++
             } catch (error) {
@@ -88,8 +88,8 @@ export class SeedService {
             try {
                 await prisma.labTest.upsert({
                     where: { code: test.code },
-                    update: { ...test, tenantId },
-                    create: { ...test, tenantId }
+                    update: { ...test, tenantId } as any,
+                    create: { ...test, tenantId } as any
                 })
                 testCount++
             } catch (error) {

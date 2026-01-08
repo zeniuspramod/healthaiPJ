@@ -8,7 +8,7 @@ import { PlatformIntegrationService } from '@healthai/services'
  */
 export async function DELETE(
     request: NextRequest,
-    context: { params: { id: string } }
+    context: { params: Promise<{ id: string }> }
 ) {
     try {
         const session = await getCurrentUser()

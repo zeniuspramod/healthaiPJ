@@ -1,0 +1,14 @@
+
+# Auth & Security Code Owners
+# These files are critical for platform security. Changes require review from the Security Architect.
+
+# Core Auth Service Logic
+packages/services/src/auth/ @VijenderJain
+packages/services/src/platform/user-service.ts @VijenderJain
+
+# Auth Gateway Application
+apps/auth-gateway/ @VijenderJain
+
+# Security Documentation
+documentation/Platform_Standards.md @VijenderJain
+.github/CODEOWNERS @VijenderJain

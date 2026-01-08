@@ -151,7 +151,7 @@ export function TemplateListSidebar({
                     itemName="items"
                     onPageChange={onPageChange}
                     onPageSizeChange={onPageSizeChange}
-                    compact={true} // Assuming compact mode exists or standard is small enough
+
                 />
             </div>
         </div>

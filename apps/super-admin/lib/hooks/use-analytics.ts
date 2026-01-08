@@ -38,7 +38,7 @@ export interface AnalyticsData {
 
 export function useAnalytics(timeRange: number = 30) {
   const { data, error, isLoading, mutate } = useSWR<AnalyticsData>(
-    `/api/analytics?timeRange=${timeRange}`,
+    `/api/analytics/dashboard/overview?timeRange=${timeRange}`,
     fetcher,
     {
       refreshInterval: 60000, // Refresh every minute

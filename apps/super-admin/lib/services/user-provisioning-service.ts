@@ -66,9 +66,8 @@ export class UserProvisioningService {
         const loginUrl = tenant.tenantApiUrl || process.env.TENANT_PORTAL_URL || 'http://localhost:3001'
         await sendTenantAdminWelcomeEmail(data.tenantId, data.email, {
             email: data.email,
-            password: data.password,
+            activationLink: loginUrl, // Using login URL as activation link for now
             tenantName: tenant.name,
-            loginUrl,
         })
 
         // Return mock user object

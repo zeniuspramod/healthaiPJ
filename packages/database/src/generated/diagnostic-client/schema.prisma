@@ -1196,8 +1196,7 @@ model User {
   tenantId String
 
   // Authentication
-  email    String @unique
-  password String
+  email String @unique
 
   // Personal
   firstName String

@@ -53,10 +53,11 @@ export function DatabaseConfigStep({ data, onChange }: StepProps) {
       setPlansError(null);
       try {
         const queryParams = new URLSearchParams();
-        // Don't filter by 'available' - show all plans for tenant creation
-        // Multiple tenants can use the same plan
-        // If we want to filter by org type, we can:
-        // if (data.organizationTypeId) queryParams.set('organizationTypeId', data.organizationTypeId);
+
+        // Filter by organization type to show only relevant plans
+        if (data.organizationTypeId) {
+          queryParams.set('organizationTypeId', data.organizationTypeId);
+        }
 
         const response = await fetch(`/api/subscription-plans?${queryParams.toString()}`);
         if (!response.ok) throw new Error('Failed to fetch subscription plans');
@@ -72,7 +73,7 @@ export function DatabaseConfigStep({ data, onChange }: StepProps) {
     };
 
     fetchSubscriptionPlans();
-  }, []);
+  }, [data.organizationTypeId]);
 
   // Debounced subdomain availability check
   const checkAvailability = useCallback(

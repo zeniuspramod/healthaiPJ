@@ -10353,7 +10353,6 @@ export namespace Prisma {
   export type SuperAdminMinAggregateOutputType = {
     id: string | null
     email: string | null
-    password: string | null
     firstName: string | null
     lastName: string | null
     role: string | null
@@ -10370,7 +10369,6 @@ export namespace Prisma {
   export type SuperAdminMaxAggregateOutputType = {
     id: string | null
     email: string | null
-    password: string | null
     firstName: string | null
     lastName: string | null
     role: string | null
@@ -10387,7 +10385,6 @@ export namespace Prisma {
   export type SuperAdminCountAggregateOutputType = {
     id: number
     email: number
-    password: number
     firstName: number
     lastName: number
     role: number
@@ -10406,7 +10403,6 @@ export namespace Prisma {
   export type SuperAdminMinAggregateInputType = {
     id?: true
     email?: true
-    password?: true
     firstName?: true
     lastName?: true
     role?: true
@@ -10423,7 +10419,6 @@ export namespace Prisma {
   export type SuperAdminMaxAggregateInputType = {
     id?: true
     email?: true
-    password?: true
     firstName?: true
     lastName?: true
     role?: true
@@ -10440,7 +10435,6 @@ export namespace Prisma {
   export type SuperAdminCountAggregateInputType = {
     id?: true
     email?: true
-    password?: true
     firstName?: true
     lastName?: true
     role?: true
@@ -10530,7 +10524,6 @@ export namespace Prisma {
   export type SuperAdminGroupByOutputType = {
     id: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role: string
@@ -10564,7 +10557,6 @@ export namespace Prisma {
   export type SuperAdminSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     email?: boolean
-    password?: boolean
     firstName?: boolean
     lastName?: boolean
     role?: boolean
@@ -10590,7 +10582,6 @@ export namespace Prisma {
   export type SuperAdminSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     email?: boolean
-    password?: boolean
     firstName?: boolean
     lastName?: boolean
     role?: boolean
@@ -10608,7 +10599,6 @@ export namespace Prisma {
   export type SuperAdminSelectScalar = {
     id?: boolean
     email?: boolean
-    password?: boolean
     firstName?: boolean
     lastName?: boolean
     role?: boolean
@@ -10652,7 +10642,6 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: string
       email: string
-      password: string
       firstName: string
       lastName: string
       role: string
@@ -11067,7 +11056,6 @@ export namespace Prisma {
   interface SuperAdminFieldRefs {
     readonly id: FieldRef<"SuperAdmin", 'String'>
     readonly email: FieldRef<"SuperAdmin", 'String'>
-    readonly password: FieldRef<"SuperAdmin", 'String'>
     readonly firstName: FieldRef<"SuperAdmin", 'String'>
     readonly lastName: FieldRef<"SuperAdmin", 'String'>
     readonly role: FieldRef<"SuperAdmin", 'String'>
@@ -55186,7 +55174,6 @@ export namespace Prisma {
   export const SuperAdminScalarFieldEnum: {
     id: 'id',
     email: 'email',
-    password: 'password',
     firstName: 'firstName',
     lastName: 'lastName',
     role: 'role',
@@ -56498,7 +56485,6 @@ export namespace Prisma {
     NOT?: SuperAdminWhereInput | SuperAdminWhereInput[]
     id?: StringFilter<"SuperAdmin"> | string
     email?: StringFilter<"SuperAdmin"> | string
-    password?: StringFilter<"SuperAdmin"> | string
     firstName?: StringFilter<"SuperAdmin"> | string
     lastName?: StringFilter<"SuperAdmin"> | string
     role?: StringFilter<"SuperAdmin"> | string
@@ -56523,7 +56509,6 @@ export namespace Prisma {
   export type SuperAdminOrderByWithRelationInput = {
     id?: SortOrder
     email?: SortOrder
-    password?: SortOrder
     firstName?: SortOrder
     lastName?: SortOrder
     role?: SortOrder
@@ -56551,7 +56536,6 @@ export namespace Prisma {
     AND?: SuperAdminWhereInput | SuperAdminWhereInput[]
     OR?: SuperAdminWhereInput[]
     NOT?: SuperAdminWhereInput | SuperAdminWhereInput[]
-    password?: StringFilter<"SuperAdmin"> | string
     firstName?: StringFilter<"SuperAdmin"> | string
     lastName?: StringFilter<"SuperAdmin"> | string
     role?: StringFilter<"SuperAdmin"> | string
@@ -56576,7 +56560,6 @@ export namespace Prisma {
   export type SuperAdminOrderByWithAggregationInput = {
     id?: SortOrder
     email?: SortOrder
-    password?: SortOrder
     firstName?: SortOrder
     lastName?: SortOrder
     role?: SortOrder
@@ -56599,7 +56582,6 @@ export namespace Prisma {
     NOT?: SuperAdminScalarWhereWithAggregatesInput | SuperAdminScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"SuperAdmin"> | string
     email?: StringWithAggregatesFilter<"SuperAdmin"> | string
-    password?: StringWithAggregatesFilter<"SuperAdmin"> | string
     firstName?: StringWithAggregatesFilter<"SuperAdmin"> | string
     lastName?: StringWithAggregatesFilter<"SuperAdmin"> | string
     role?: StringWithAggregatesFilter<"SuperAdmin"> | string
@@ -61084,7 +61066,6 @@ export namespace Prisma {
   export type SuperAdminCreateInput = {
     id?: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role?: string
@@ -61108,7 +61089,6 @@ export namespace Prisma {
   export type SuperAdminUncheckedCreateInput = {
     id?: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role?: string
@@ -61132,7 +61112,6 @@ export namespace Prisma {
   export type SuperAdminUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -61156,7 +61135,6 @@ export namespace Prisma {
   export type SuperAdminUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -61180,7 +61158,6 @@ export namespace Prisma {
   export type SuperAdminCreateManyInput = {
     id?: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role?: string
@@ -61197,7 +61174,6 @@ export namespace Prisma {
   export type SuperAdminUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -61213,7 +61189,6 @@ export namespace Prisma {
   export type SuperAdminUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -66426,7 +66401,6 @@ export namespace Prisma {
   export type SuperAdminCountOrderByAggregateInput = {
     id?: SortOrder
     email?: SortOrder
-    password?: SortOrder
     firstName?: SortOrder
     lastName?: SortOrder
     role?: SortOrder
@@ -66443,7 +66417,6 @@ export namespace Prisma {
   export type SuperAdminMaxOrderByAggregateInput = {
     id?: SortOrder
     email?: SortOrder
-    password?: SortOrder
     firstName?: SortOrder
     lastName?: SortOrder
     role?: SortOrder
@@ -66460,7 +66433,6 @@ export namespace Prisma {
   export type SuperAdminMinOrderByAggregateInput = {
     id?: SortOrder
     email?: SortOrder
-    password?: SortOrder
     firstName?: SortOrder
     lastName?: SortOrder
     role?: SortOrder
@@ -71997,7 +71969,6 @@ export namespace Prisma {
   export type SuperAdminCreateWithoutCreatedAdminsInput = {
     id?: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role?: string
@@ -72020,7 +71991,6 @@ export namespace Prisma {
   export type SuperAdminUncheckedCreateWithoutCreatedAdminsInput = {
     id?: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role?: string
@@ -72048,7 +72018,6 @@ export namespace Prisma {
   export type SuperAdminCreateWithoutCreatedByAdminInput = {
     id?: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role?: string
@@ -72071,7 +72040,6 @@ export namespace Prisma {
   export type SuperAdminUncheckedCreateWithoutCreatedByAdminInput = {
     id?: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role?: string
@@ -72325,7 +72293,6 @@ export namespace Prisma {
   export type SuperAdminUpdateWithoutCreatedAdminsInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -72348,7 +72315,6 @@ export namespace Prisma {
   export type SuperAdminUncheckedUpdateWithoutCreatedAdminsInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -72390,7 +72356,6 @@ export namespace Prisma {
     NOT?: SuperAdminScalarWhereInput | SuperAdminScalarWhereInput[]
     id?: StringFilter<"SuperAdmin"> | string
     email?: StringFilter<"SuperAdmin"> | string
-    password?: StringFilter<"SuperAdmin"> | string
     firstName?: StringFilter<"SuperAdmin"> | string
     lastName?: StringFilter<"SuperAdmin"> | string
     role?: StringFilter<"SuperAdmin"> | string
@@ -72444,7 +72409,6 @@ export namespace Prisma {
   export type SuperAdminCreateWithoutSessionsInput = {
     id?: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role?: string
@@ -72467,7 +72431,6 @@ export namespace Prisma {
   export type SuperAdminUncheckedCreateWithoutSessionsInput = {
     id?: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role?: string
@@ -72538,7 +72501,6 @@ export namespace Prisma {
   export type SuperAdminUpdateWithoutSessionsInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -72561,7 +72523,6 @@ export namespace Prisma {
   export type SuperAdminUncheckedUpdateWithoutSessionsInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -76184,7 +76145,6 @@ export namespace Prisma {
   export type SuperAdminCreateWithoutAuditLogsInput = {
     id?: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role?: string
@@ -76207,7 +76167,6 @@ export namespace Prisma {
   export type SuperAdminUncheckedCreateWithoutAuditLogsInput = {
     id?: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role?: string
@@ -76246,7 +76205,6 @@ export namespace Prisma {
   export type SuperAdminUpdateWithoutAuditLogsInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -76269,7 +76227,6 @@ export namespace Prisma {
   export type SuperAdminUncheckedUpdateWithoutAuditLogsInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -77476,7 +77433,6 @@ export namespace Prisma {
   export type SuperAdminCreateWithoutApiKeysInput = {
     id?: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role?: string
@@ -77499,7 +77455,6 @@ export namespace Prisma {
   export type SuperAdminUncheckedCreateWithoutApiKeysInput = {
     id?: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role?: string
@@ -77568,7 +77523,6 @@ export namespace Prisma {
   export type SuperAdminUpdateWithoutApiKeysInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -77591,7 +77545,6 @@ export namespace Prisma {
   export type SuperAdminUncheckedUpdateWithoutApiKeysInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -77853,7 +77806,6 @@ export namespace Prisma {
   export type SuperAdminCreateWithoutDatabaseConfigChangesInput = {
     id?: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role?: string
@@ -77876,7 +77828,6 @@ export namespace Prisma {
   export type SuperAdminUncheckedCreateWithoutDatabaseConfigChangesInput = {
     id?: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role?: string
@@ -78066,7 +78017,6 @@ export namespace Prisma {
   export type SuperAdminUpdateWithoutDatabaseConfigChangesInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -78089,7 +78039,6 @@ export namespace Prisma {
   export type SuperAdminUncheckedUpdateWithoutDatabaseConfigChangesInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -78257,7 +78206,6 @@ export namespace Prisma {
   export type SuperAdminCreateWithoutCreatedVerificationTokensInput = {
     id?: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role?: string
@@ -78280,7 +78228,6 @@ export namespace Prisma {
   export type SuperAdminUncheckedCreateWithoutCreatedVerificationTokensInput = {
     id?: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role?: string
@@ -78470,7 +78417,6 @@ export namespace Prisma {
   export type SuperAdminUpdateWithoutCreatedVerificationTokensInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -78493,7 +78439,6 @@ export namespace Prisma {
   export type SuperAdminUncheckedUpdateWithoutCreatedVerificationTokensInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -78516,7 +78461,6 @@ export namespace Prisma {
   export type SuperAdminCreateWithoutPlatformIntegrationsInput = {
     id?: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role?: string
@@ -78539,7 +78483,6 @@ export namespace Prisma {
   export type SuperAdminUncheckedCreateWithoutPlatformIntegrationsInput = {
     id?: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role?: string
@@ -78578,7 +78521,6 @@ export namespace Prisma {
   export type SuperAdminUpdateWithoutPlatformIntegrationsInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -78601,7 +78543,6 @@ export namespace Prisma {
   export type SuperAdminUncheckedUpdateWithoutPlatformIntegrationsInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -80916,7 +80857,6 @@ export namespace Prisma {
   export type SuperAdminCreateManyCreatedByAdminInput = {
     id?: string
     email: string
-    password: string
     firstName: string
     lastName: string
     role?: string
@@ -81143,7 +81083,6 @@ export namespace Prisma {
   export type SuperAdminUpdateWithoutCreatedByAdminInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -81166,7 +81105,6 @@ export namespace Prisma {
   export type SuperAdminUncheckedUpdateWithoutCreatedByAdminInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
@@ -81189,7 +81127,6 @@ export namespace Prisma {
   export type SuperAdminUncheckedUpdateManyWithoutCreatedByAdminInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: StringFieldUpdateOperationsInput | string
     firstName?: StringFieldUpdateOperationsInput | string
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string

@@ -97,7 +97,9 @@ Code reuse is strictly enforced via these packages. Ad-hoc utility copying is **
     *   **Stores:** `email`, `passwordHash`, `mfaSecret`, `tenantId`, `portal`.
 *   **Rule:** This is the **ONLY** place passwords are stored.
 *   **No Lazy Lookup:** We do **NOT** search tenant DBs for users at login.
+*   **No Lazy Lookup:** We do **NOT** search tenant DBs for users at login.
 *   **Strict Transaction:** Creating a user requires writing to `AuthIdentity` **AND** the Target Profile table in a single logical transaction (or strict rollback).
+*   **Database Schema Rule:** `User`, `SuperAdmin`, and `Doctor` models must **NOT** contain a `password` field. All password storage is exclusively in `AuthIdentity`.
 
 ### 3.2 Multi-Tenancy: "Identity is King"
 *   **Resolution:** Identity determines the Tenant. We do **NOT** rely on Subdomain for Authentication.
@@ -128,6 +130,10 @@ Code reuse is strictly enforced via these packages. Ad-hoc utility copying is **
 *   **Routing:** App Router (`app/`).
 *   **Fetching:** Server Actions or API Routes.
 *   **State:** Server Components by default. Use `use client` only for interactivity.
+*   **Routing:** App Router (`app/`).
+*   **Fetching:** Server Actions or API Routes.
+*   **State:** Server Components by default. Use `use client` only for interactivity.
+*   **Client Components:** Any component using `useSearchParams` must be wrapped in a `<Suspense>` boundary to prevent build failures.
 *   **Forms:** use `react-hook-form` + `zod`.
 
 ### 4.3 Backend (Node/TS)
@@ -144,4 +150,34 @@ Before merging any PR, ask:
 *   [ ] Did I create a new UI component instead of using `@healthai/ui`? -> **Don't.**
 *   [ ] Did I write a raw Prisma query in a UI component? -> **Move to Service.**
 *   [ ] Did I add a column to User in App/Diag schema that belongs in `AuthIdentity`? -> **Stop.**
+*   [ ] Did I add a column to User in App/Diag schema that belongs in `AuthIdentity`? -> **Stop.**
 *   [ ] Did I assume all tenants share one DB? -> **Fix for Isolation.**
+
+---
+
+## 6. AI Agent Prompting Guide
+
+When working with AI coding assistants, copy and paste this section to ensure they adhere to platform standards.
+
+### System Prompt / Context for AI
+
+```markdown
+**You are working on the HealthAI Platform.**
+
+**Code Standards:**
+1.  **Strict TypeScript:** No `any`. Use strict interfaces for all API payloads and responses.
+2.  **Zero Legacy Identity:** Passwords live ONLY in the `AuthIdentity` table (Management DB). Do not ever read/write `password` to `User` or `SuperAdmin` models.
+3.  **Service Layer:** Business logic goes in `packages/services`. Do not write raw Prisma queries in Next.js API routes or Components.
+4.  **Zod Validation:** All API endpoints must validate inputs using Zod.
+5.  **Build Verification:** After generating code, ALWAYS expect to run `npm run build` to verify type safety.
+6.  **Next.js Rules:** Wrap `useSearchParams` in `<Suspense>`. Use `next/image` only with explicit domain config.
+
+**Architecture:**
+-   **Super Admin:** `apps/super-admin` (Management DB)
+-   **Tenant App:** `apps/tenant` (Hybrid: Shared Tenant DB OR Isolated DB)
+-   **Diagnostic:** `apps/diagnostic-center` (Diagnostic DB)
+-   **Auth Gateway:** `apps/auth-gateway` (Centralized Auth)
+
+**Current Task:**
+[Insert your specific task here]
+```
