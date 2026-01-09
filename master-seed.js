@@ -229,13 +229,13 @@ async function main() {
     const sap = await prisma.superAdmin.upsert({
         where: { email: 'superadmin@healthai.com' },
         update: {
-            password: hashedPassword,
+            // password: hashedPassword,
             isActive: true,
             role: 'super_admin'
         },
         create: {
             email: 'superadmin@healthai.com',
-            password: hashedPassword,
+            //  password: hashedPassword,
             firstName: 'Super',
             lastName: 'Admin',
             role: 'super_admin',
@@ -273,7 +273,7 @@ async function main() {
             create: {
                 id: 'system-service',
                 email: 'system@healthai.platform',
-                password: await bcrypt.hash('system-service-secure-key-123', 10),
+                // password: await bcrypt.hash('system-service-secure-key-123', 10),
                 firstName: 'System',
                 lastName: 'Service',
                 role: 'super_admin',
@@ -287,7 +287,7 @@ async function main() {
             update: { isActive: true },
             create: {
                 email: 'system@healthai.platform',
-                password: await bcrypt.hash('system-service-secure-key-123', 10),
+                //  password: await bcrypt.hash('system-service-secure-key-123', 10),
                 firstName: 'System',
                 lastName: 'Service',
                 role: 'super_admin',

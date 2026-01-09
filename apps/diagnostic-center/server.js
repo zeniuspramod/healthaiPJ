@@ -1,3 +1,6 @@
+process.env.TURBOPACK = '0'
+process.env.NEXT_PRIVATE_TURBOPACK = '0'
+
 const { createServer } = require('http')
 const { parse } = require('url')
 const next = require('next')
@@ -7,7 +10,7 @@ const dev = process.env.NODE_ENV !== 'production'
 const hostname = 'localhost'
 const port = parseInt(process.env.PORT || '3003', 10)
 
-const app = next({ dev, hostname, port })
+const app = next({ dev, hostname, port, turbopack: false })
 const handle = app.getRequestHandler()
 
 app.prepare().then(() => {
