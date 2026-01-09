@@ -62,6 +62,7 @@ model User {
   lastName  String
   role      String   // admin, doctor, nurse, receptionist, patient, surgeon
   phone     String
+  password  String?  // Legacy field, required by DB constraint but not used for auth (AuthIdentity used instead)
   avatar    String?
   isActive  Boolean  @default(true)
   createdAt DateTime @default(now())

@@ -175,28 +175,7 @@ export class TenantService {
                 }
             }
 
-            // 3. Create Initial Administrator (if provided or found in data)
-            const adminToCreate = initialAdmin || (administrators && administrators.length > 0 ? administrators[0] : undefined)
-
-            if (adminToCreate) {
-                console.log(`[TENANT SERVICE] Creating initial administrator: ${adminToCreate.email}`)
-                try {
-                    await AdministratorProvisioningService.createAdministrator(tenant.id, {
-                        firstName: adminToCreate.firstName,
-                        lastName: adminToCreate.lastName,
-                        email: adminToCreate.email,
-                        role: 'admin',
-                        passwordMethod: 'generate'
-                    })
-
-                    console.log(`[TENANT SERVICE] Initial administrator created`)
-                } catch (adminError) {
-                    console.error(`[TENANT SERVICE] Failed to create initial administrator:`, adminError)
-                    // Log error but don't fail the whole process
-                }
-            }
-
-            // 4. Seed Tenant Configuration (Localization)
+            // 3. Seed Tenant Configuration (Localization)
             try {
                 console.log(`[TENANT SERVICE] Seeding tenant configuration for: ${tenant.id}`)
 
@@ -289,6 +268,29 @@ export class TenantService {
                 console.error(`[TENANT SERVICE] Failed to seed tenant configuration:`, configError)
                 // This is not critical for creation, but important for app function
             }
+
+            // 4. Create Initial Administrator (if provided or found in data)
+            const adminToCreate = initialAdmin || (administrators && administrators.length > 0 ? administrators[0] : undefined)
+
+            if (adminToCreate) {
+                console.log(`[TENANT SERVICE] Creating initial administrator: ${adminToCreate.email}`)
+                try {
+                    await AdministratorProvisioningService.createAdministrator(tenant.id, {
+                        firstName: adminToCreate.firstName,
+                        lastName: adminToCreate.lastName,
+                        email: adminToCreate.email,
+                        role: 'admin',
+                        passwordMethod: 'generate'
+                    })
+
+                    console.log(`[TENANT SERVICE] Initial administrator created`)
+                } catch (adminError) {
+                    console.error(`[TENANT SERVICE] Failed to create initial administrator:`, adminError)
+                    // Log error but don't fail the whole process
+                }
+            }
+
+
 
             return tenant
         } catch (error) {

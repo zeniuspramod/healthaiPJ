@@ -122,6 +122,19 @@ export class UserCreationService {
         // Diagnostic User Profile
         if (input.portal === 'diagnostic' && input.tenantId) {
             const { db } = await getDiagnosticTenantContext(input.tenantId)
+
+            // Check if user already exists in diagnostic DB to avoid unique constraint error
+            const existingUser = await db.user.findUnique({
+                where: { email: input.email }
+            })
+
+            if (existingUser) {
+                console.log(`[UserCreation] User ${input.email} already exists in diagnostic DB. Linking to existing profile.`)
+                // Ensure the existing user has the correct tenant and optional fields? 
+                // For now, valid assumption is to return the ID for linking.
+                return existingUser.id
+            }
+
             const user = await db.user.create({
                 data: {
                     email: input.email,
@@ -145,6 +158,17 @@ export class UserCreationService {
         if (input.tenantId) {
             const { db } = await getTenantContext(input.tenantId)
 
+            // Check if user already exists in application DB to avoid unique constraint error
+            const existingUser = await db.user.findUnique({
+                where: { email: input.email }
+            })
+
+            if (existingUser) {
+                console.log(`[UserCreation] User ${input.email} already exists in application DB. Linking to existing profile.`)
+                // Return existing ID
+                return existingUser.id
+            }
+
             // Role 'patient' might need creation in `Patient` table too?
             // Existing logic usually does `db.patient.create` and `db.user.create` in transaction.
             // For now, we focus on the `User` table part which is what AuthIdentity links to.
@@ -154,7 +178,7 @@ export class UserCreationService {
             const user = await db.user.create({
                 data: {
                     email: input.email,
-                    // password removed
+                    password: 'placeholder_legacy_pwd', // Satisfy DB constraint
                     firstName: input.firstName,
                     lastName: input.lastName,
                     role: input.role,

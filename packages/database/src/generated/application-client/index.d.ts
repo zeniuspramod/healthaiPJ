@@ -8876,6 +8876,7 @@ export namespace Prisma {
     lastName: string | null
     role: string | null
     phone: string | null
+    password: string | null
     avatar: string | null
     isActive: boolean | null
     createdAt: Date | null
@@ -8891,6 +8892,7 @@ export namespace Prisma {
     lastName: string | null
     role: string | null
     phone: string | null
+    password: string | null
     avatar: string | null
     isActive: boolean | null
     createdAt: Date | null
@@ -8906,6 +8908,7 @@ export namespace Prisma {
     lastName: number
     role: number
     phone: number
+    password: number
     avatar: number
     isActive: number
     createdAt: number
@@ -8923,6 +8926,7 @@ export namespace Prisma {
     lastName?: true
     role?: true
     phone?: true
+    password?: true
     avatar?: true
     isActive?: true
     createdAt?: true
@@ -8938,6 +8942,7 @@ export namespace Prisma {
     lastName?: true
     role?: true
     phone?: true
+    password?: true
     avatar?: true
     isActive?: true
     createdAt?: true
@@ -8953,6 +8958,7 @@ export namespace Prisma {
     lastName?: true
     role?: true
     phone?: true
+    password?: true
     avatar?: true
     isActive?: true
     createdAt?: true
@@ -9041,6 +9047,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password: string | null
     avatar: string | null
     isActive: boolean
     createdAt: Date
@@ -9073,6 +9080,7 @@ export namespace Prisma {
     lastName?: boolean
     role?: boolean
     phone?: boolean
+    password?: boolean
     avatar?: boolean
     isActive?: boolean
     createdAt?: boolean
@@ -9103,6 +9111,7 @@ export namespace Prisma {
     lastName?: boolean
     role?: boolean
     phone?: boolean
+    password?: boolean
     avatar?: boolean
     isActive?: boolean
     createdAt?: boolean
@@ -9119,6 +9128,7 @@ export namespace Prisma {
     lastName?: boolean
     role?: boolean
     phone?: boolean
+    password?: boolean
     avatar?: boolean
     isActive?: boolean
     createdAt?: boolean
@@ -9173,6 +9183,7 @@ export namespace Prisma {
       lastName: string
       role: string
       phone: string
+      password: string | null
       avatar: string | null
       isActive: boolean
       createdAt: Date
@@ -9592,6 +9603,7 @@ export namespace Prisma {
     readonly lastName: FieldRef<"User", 'String'>
     readonly role: FieldRef<"User", 'String'>
     readonly phone: FieldRef<"User", 'String'>
+    readonly password: FieldRef<"User", 'String'>
     readonly avatar: FieldRef<"User", 'String'>
     readonly isActive: FieldRef<"User", 'Boolean'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
@@ -81125,6 +81137,7 @@ export namespace Prisma {
     lastName: 'lastName',
     role: 'role',
     phone: 'phone',
+    password: 'password',
     avatar: 'avatar',
     isActive: 'isActive',
     createdAt: 'createdAt',
@@ -82643,6 +82656,7 @@ export namespace Prisma {
     lastName?: StringFilter<"User"> | string
     role?: StringFilter<"User"> | string
     phone?: StringFilter<"User"> | string
+    password?: StringNullableFilter<"User"> | string | null
     avatar?: StringNullableFilter<"User"> | string | null
     isActive?: BoolFilter<"User"> | boolean
     createdAt?: DateTimeFilter<"User"> | Date | string
@@ -82672,6 +82686,7 @@ export namespace Prisma {
     lastName?: SortOrder
     role?: SortOrder
     phone?: SortOrder
+    password?: SortOrderInput | SortOrder
     avatar?: SortOrderInput | SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
@@ -82704,6 +82719,7 @@ export namespace Prisma {
     lastName?: StringFilter<"User"> | string
     role?: StringFilter<"User"> | string
     phone?: StringFilter<"User"> | string
+    password?: StringNullableFilter<"User"> | string | null
     avatar?: StringNullableFilter<"User"> | string | null
     isActive?: BoolFilter<"User"> | boolean
     createdAt?: DateTimeFilter<"User"> | Date | string
@@ -82733,6 +82749,7 @@ export namespace Prisma {
     lastName?: SortOrder
     role?: SortOrder
     phone?: SortOrder
+    password?: SortOrderInput | SortOrder
     avatar?: SortOrderInput | SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
@@ -82754,6 +82771,7 @@ export namespace Prisma {
     lastName?: StringWithAggregatesFilter<"User"> | string
     role?: StringWithAggregatesFilter<"User"> | string
     phone?: StringWithAggregatesFilter<"User"> | string
+    password?: StringNullableWithAggregatesFilter<"User"> | string | null
     avatar?: StringNullableWithAggregatesFilter<"User"> | string | null
     isActive?: BoolWithAggregatesFilter<"User"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -89398,6 +89416,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password?: string | null
     avatar?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -89427,6 +89446,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password?: string | null
     avatar?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -89454,6 +89474,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -89483,6 +89504,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -89511,6 +89533,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password?: string | null
     avatar?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -89525,6 +89548,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -89540,6 +89564,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -97408,6 +97433,7 @@ export namespace Prisma {
     lastName?: SortOrder
     role?: SortOrder
     phone?: SortOrder
+    password?: SortOrder
     avatar?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
@@ -97423,6 +97449,7 @@ export namespace Prisma {
     lastName?: SortOrder
     role?: SortOrder
     phone?: SortOrder
+    password?: SortOrder
     avatar?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
@@ -97438,6 +97465,7 @@ export namespace Prisma {
     lastName?: SortOrder
     role?: SortOrder
     phone?: SortOrder
+    password?: SortOrder
     avatar?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
@@ -107453,6 +107481,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password?: string | null
     avatar?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -107481,6 +107510,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password?: string | null
     avatar?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -107555,6 +107585,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -107583,6 +107614,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -107736,6 +107768,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password?: string | null
     avatar?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -107763,6 +107796,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password?: string | null
     avatar?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -109144,6 +109178,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -109171,6 +109206,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -112843,6 +112879,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password?: string | null
     avatar?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -112871,6 +112908,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password?: string | null
     avatar?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -113089,6 +113127,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -113117,6 +113156,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -113423,6 +113463,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password?: string | null
     avatar?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -113451,6 +113492,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password?: string | null
     avatar?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -113638,6 +113680,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -113666,6 +113709,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -113831,6 +113875,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password?: string | null
     avatar?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -113859,6 +113904,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password?: string | null
     avatar?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -114046,6 +114092,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -114074,6 +114121,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -114585,6 +114633,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password?: string | null
     avatar?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -114613,6 +114662,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password?: string | null
     avatar?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -114890,6 +114940,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -114918,6 +114969,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -115779,6 +115831,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password?: string | null
     avatar?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -115807,6 +115860,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password?: string | null
     avatar?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -115994,6 +116048,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -116022,6 +116077,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -116602,6 +116658,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password?: string | null
     avatar?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -116630,6 +116687,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password?: string | null
     avatar?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -116858,6 +116916,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -116886,6 +116945,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -118032,6 +118092,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password?: string | null
     avatar?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -118060,6 +118121,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password?: string | null
     avatar?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -118279,6 +118341,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -118307,6 +118370,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -119527,6 +119591,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password?: string | null
     avatar?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -119555,6 +119620,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password?: string | null
     avatar?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -119619,6 +119685,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password?: string | null
     avatar?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -119647,6 +119714,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password?: string | null
     avatar?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -119834,6 +119902,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -119862,6 +119931,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -119938,6 +120008,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -119966,6 +120037,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -121128,6 +121200,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password?: string | null
     avatar?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -121156,6 +121229,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password?: string | null
     avatar?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -121398,6 +121472,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -121426,6 +121501,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -121628,6 +121704,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password?: string | null
     avatar?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -121656,6 +121733,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password?: string | null
     avatar?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -121755,6 +121833,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -121783,6 +121862,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -124504,6 +124584,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password?: string | null
     avatar?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -124532,6 +124613,7 @@ export namespace Prisma {
     lastName: string
     role: string
     phone: string
+    password?: string | null
     avatar?: string | null
     isActive?: boolean
     createdAt?: Date | string
@@ -124719,6 +124801,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -124747,6 +124830,7 @@ export namespace Prisma {
     lastName?: StringFieldUpdateOperationsInput | string
     role?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
