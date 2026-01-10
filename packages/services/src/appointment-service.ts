@@ -594,4 +594,47 @@ export class AppointmentService {
 
         return { appointments: appointments as unknown as Appointment[], total, page, limit, totalPages: Math.ceil(total / limit) }
     }
+    /**
+     * Confirms an appointment (Voice Agent)
+     */
+    async confirmAppointment(appointmentId: string): Promise<Appointment> {
+        const appointment = await this.db.appointment.update({
+            where: { id: appointmentId, tenantId: this.tenantId },
+            data: { status: 'confirmed', updatedAt: new Date() },
+            include: { doctor: true, patient: true }
+        });
+        return appointment as unknown as Appointment;
+    }
+
+    /**
+     * Find active appointment by patient phone number (for Voice Agent identification)
+     * Checks for appointments in the next 24-48 hours usually
+     */
+    async findActiveAppointmentByPhone(phoneNumber: string): Promise<Appointment | null> {
+        // Find patient first
+        const patient = await this.db.patient.findFirst({
+            where: {
+                phone: phoneNumber,
+                tenantId: this.tenantId
+            }
+        });
+
+        if (!patient) return null;
+
+        // Find upcoming appointment
+        const appointment = await this.db.appointment.findFirst({
+            where: {
+                patientId: patient.id,
+                tenantId: this.tenantId,
+                status: { in: ['scheduled'] },
+                appointmentDate: {
+                    gte: new Date(), // Future only
+                }
+            },
+            orderBy: { appointmentDate: 'asc' },
+            include: { doctor: true, patient: true }
+        });
+
+        return appointment as unknown as Appointment | null;
+    }
 }

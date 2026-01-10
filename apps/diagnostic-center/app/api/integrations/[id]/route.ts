@@ -4,8 +4,9 @@ import { getDiagnosticTenantContext } from '@healthai/database'
 
 export async function GET(
     req: NextRequest,
-    { params }: { params: { id: string } }
+    props: { params: Promise<{ id: string }> }
 ) {
+    const params = await props.params;
     const user = await getCurrentUser()
     if (!user?.tenantId) {
         return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -25,7 +26,30 @@ export async function GET(
             return NextResponse.json({ error: 'Integration not found' }, { status: 404 })
         }
 
-        return NextResponse.json({ integration })
+        // Fetch assignment details from Application DB (since it's not in Diagnostic DB relations)
+        let assignment = null;
+        if (integration.assignmentId) {
+            try {
+                const { getApplicationClient } = await import('@healthai/database')
+                const appDb = getApplicationClient()
+
+                assignment = await appDb.integrationAssignment.findUnique({
+                    where: { id: integration.assignmentId },
+                    include: {
+                        template: true
+                    }
+                })
+            } catch (error) {
+                console.error('Failed to fetch assignment details:', error)
+            }
+        }
+
+        return NextResponse.json({
+            integration: {
+                ...integration,
+                assignment
+            }
+        })
     } catch (error) {
         console.error('[INTEGRATION_GET]', error)
         return NextResponse.json({ error: 'Internal error' }, { status: 500 })
@@ -34,8 +58,9 @@ export async function GET(
 
 export async function PATCH(
     req: NextRequest,
-    { params }: { params: { id: string } }
+    props: { params: Promise<{ id: string }> }
 ) {
+    const params = await props.params;
     const user = await getCurrentUser()
     if (!user?.tenantId) {
         return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -70,8 +95,9 @@ export async function PATCH(
 
 export async function DELETE(
     req: NextRequest,
-    { params }: { params: { id: string } }
+    props: { params: Promise<{ id: string }> }
 ) {
+    const params = await props.params;
     const user = await getCurrentUser()
     if (!user?.tenantId) {
         return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })

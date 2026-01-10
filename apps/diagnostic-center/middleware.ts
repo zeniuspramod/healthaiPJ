@@ -5,7 +5,7 @@ export async function middleware(request: NextRequest) {
     const { pathname } = request.nextUrl
 
     // Public routes
-    const publicRoutes = ['/auth/callback', '/api/auth/callback', '/login']
+    const publicRoutes = ['/auth/callback', '/api/auth/callback', '/login', '/api/voice/']
     if (publicRoutes.some(route => pathname.startsWith(route))) {
         return NextResponse.next()
     }

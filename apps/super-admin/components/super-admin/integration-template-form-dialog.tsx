@@ -124,6 +124,7 @@ export function IntegrationTemplateFormDialog({
     { value: "llm", label: "LLM" },
     { value: "sms", label: "SMS" },
     { value: "email", label: "Email" },
+    { value: "voice", label: "Voice" },
     { value: "video", label: "Video" },
     { value: "messaging", label: "Messaging" },
     { value: "payment", label: "Payment" },

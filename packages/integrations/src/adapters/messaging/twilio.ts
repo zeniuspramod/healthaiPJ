@@ -170,6 +170,20 @@ export class TwilioProvider {
             }
         }
     }
+    /**
+     * Create TwiML for Voice Stream
+     * Used to connect a call to a WebSocket stream (e.g. for Voice AI)
+     */
+    createVoiceStreamResponse(streamUrl: string): string {
+        return `<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+    <Connect>
+        <Stream url="${streamUrl}">
+            <Parameter name="a" value="b" />
+        </Stream>
+    </Connect>
+</Response>`;
+    }
 }
 
 /**

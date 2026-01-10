@@ -42,19 +42,61 @@ export async function GET(req: NextRequest) {
             // Transform to match frontend expectations
             const available = availableIntegrations
                 .filter(ai => !ai.isConfigured) // Only show unconfigured ones
-                .map(ai => ({
-                    assignmentId: ai.assignment.id,
-                    templateId: ai.template.id,
-                    templateName: ai.template.name,
-                    templateProvider: ai.template.provider,
-                    templateCategory: ai.template.category,
-                    templateDescription: ai.template.description,
-                    configFields: ai.template.configSchema,
-                    source: ai.source,
-                    isDeprecated: ai.template.isDeprecated,
-                    deprecationReason: ai.template.deprecationReason,
-                    recommendedAlternative: ai.template.recommendedAlternative,
-                }))
+                .map(ai => {
+                    let configFields = ai.template.configSchema;
+
+                    // Normalize configSchema to array format
+                    if (configFields && !Array.isArray(configFields) && typeof configFields === 'object') {
+                        // Inherit from JSON Schema format
+                        const schema = configFields as any;
+                        if (schema.properties) {
+                            configFields = Object.keys(schema.properties).map(key => {
+                                const prop = schema.properties[key];
+                                return {
+                                    key: key,
+                                    label: prop.title || prop.label || key, // Fallback to key
+                                    type: prop.format === 'password' || key.toLowerCase().includes('key') || key.toLowerCase().includes('secret') ? 'password' : (prop.type || 'text'),
+                                    required: schema.required ? schema.required.includes(key) : false,
+                                    placeholder: prop.description || '', // Use description as placeholder if no explicit placeholder
+                                    description: prop.description
+                                };
+                            });
+                        } else {
+                            // Handle direct Key-Value object format (Super Admin style)
+                            configFields = Object.entries(schema).map(([key, config]: [string, any]) => ({
+                                key: key,
+                                label: config.label || key,
+                                type: config.type === 'secret' ? 'password' :
+                                    config.type === 'select' ? 'select' :
+                                        config.type === 'number' ? 'number' :
+                                            config.type === 'url' ? 'url' : 'text',
+                                required: config.required || false,
+                                placeholder: config.helpText || config.placeholder || '',
+                                description: config.helpText || config.description || '',
+                                options: config.options // Preserve options for select types
+                            }));
+                        }
+                    }
+
+                    // Fallback if still not an array (e.g. empty or malformed)
+                    if (!Array.isArray(configFields)) {
+                        configFields = [];
+                    }
+
+                    return {
+                        assignmentId: ai.assignment.id,
+                        templateId: ai.template.id,
+                        templateName: ai.template.name,
+                        templateProvider: ai.template.provider,
+                        templateCategory: ai.template.category,
+                        templateDescription: ai.template.description,
+                        configFields: configFields,
+                        source: ai.source,
+                        isDeprecated: ai.template.isDeprecated,
+                        deprecationReason: ai.template.deprecationReason,
+                        recommendedAlternative: ai.template.recommendedAlternative,
+                    };
+                })
 
             return NextResponse.json({
                 integrations,
@@ -98,7 +140,8 @@ export async function POST(req: NextRequest) {
         const integration = await IntegrationConfigurationService.configureIntegration(
             user.tenantId,
             assignmentId,
-            config
+            config,
+            { dbClient: db } // Pass diagnostic context DB
         )
 
         // Update additional fields if provided

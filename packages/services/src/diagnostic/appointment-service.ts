@@ -336,4 +336,35 @@ export class AppointmentService {
 
         return appointment
     }
+    /**
+     * Find active appointment by phone number (Voice Agent)
+     */
+    static async findActiveAppointmentByPhone(tenantId: string, phone: string) {
+        const { db } = await getDiagnosticTenantContext(tenantId)
+
+        // Find patient first (optional, but appointment links to patient)
+        // Or search appointments where patient.phone matches
+        // Prisma relation filtering:
+        const appointment = await db.appointment.findFirst({
+            where: {
+                tenantId,
+                status: { in: ['scheduled', 'confirmed'] },
+                patient: {
+                    phone: phone
+                },
+                appointmentDate: {
+                    gte: new Date()
+                }
+            },
+            include: {
+                patient: true,
+                // doctor: true // Diagnostic Appointment might verify if 'doctor' relation exists or is just doctorId
+            },
+            orderBy: {
+                appointmentDate: 'asc'
+            }
+        })
+
+        return appointment
+    }
 }

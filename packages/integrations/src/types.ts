@@ -171,3 +171,81 @@ export interface IntegrationTemplate {
     configFields: ConfigField[]
     documentation?: string
 }
+
+// ============================================
+// VOICE PROVIDER TYPES
+// ============================================
+
+export interface VoiceProviderConfig {
+    provider: string // 'deepgram', 'openai-realtime', 'google-realtime', 'exotel'
+    apiKey: string
+    [key: string]: any // Provider-specific config
+}
+
+export interface VoiceCallConfig {
+    systemPrompt: string
+    voiceId: string
+    greeting?: string
+    tools?: string[]
+    language?: string
+}
+
+export interface VoiceCallSession {
+    sessionId: string
+    websocketUrl: string
+    authToken?: string
+    metadata?: Record<string, any>
+}
+
+export interface VoiceProviderCapabilities {
+    supportsStreaming: boolean
+    supportsInterruption: boolean
+    supportsFunctionCalling: boolean
+    supportsMultipleVoices: boolean
+    supportsCustomLLM: boolean
+    maxConcurrentCalls?: number
+}
+
+export interface VoiceOption {
+    id: string
+    name: string
+    language: string
+    gender?: 'male' | 'female' | 'neutral'
+    preview?: string // URL to audio sample
+}
+
+export interface AuthMethod {
+    type: 'header' | 'subprotocol'
+    value: string | string[]
+}
+
+// Provider-specific config interfaces for Voice
+export interface DeepgramVoiceConfig {
+    provider: 'deepgram'
+    apiKey: string
+    model?: string // 'nova-2', 'nova-3'
+    llmProvider?: 'openai' | 'anthropic' | 'google'
+    llmModel?: string
+}
+
+export interface OpenAIRealtimeConfig {
+    provider: 'openai-realtime'
+    apiKey: string
+    model?: string // 'gpt-4o-realtime-preview'
+    voice?: string // 'alloy', 'echo', 'fable', 'onyx', 'nova', 'shimmer'
+}
+
+export interface GoogleRealtimeConfig {
+    provider: 'google-realtime'
+    apiKey: string
+    projectId: string
+    model?: string
+}
+
+export interface ExotelConfig {
+    provider: 'exotel'
+    apiKey: string
+    apiToken: string
+    sid: string
+    appId: string
+}

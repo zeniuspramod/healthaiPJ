@@ -408,19 +408,32 @@ export default function IntegrationsPage() {
                                                     className="flex-1 bg-transparent"
                                                     onClick={async () => {
                                                         setLoadingConfig(integration.id)
+                                                        // TEMPORARILY set from list, will update after fetch
                                                         setSelectedIntegration(integration)
 
                                                         try {
                                                             const res = await fetch(`/api/integrations/${integration.id}`)
                                                             if (res.ok) {
                                                                 const data = await res.json()
-                                                                const decryptedConfig = data.integration?.config || {}
+                                                                // CRITICAL: Update with full details including assignment/template schema
+                                                                setSelectedIntegration(data.integration)
+
+                                                                const rawConfig = data.integration?.config
+                                                                let decryptedConfig = rawConfig || {}
+                                                                if (typeof rawConfig === 'string') {
+                                                                    try {
+                                                                        decryptedConfig = JSON.parse(rawConfig)
+                                                                    } catch (e) {
+                                                                        console.error("Failed to parse config JSON", e)
+                                                                        decryptedConfig = {}
+                                                                    }
+                                                                }
 
                                                                 const initialFormData: Record<string, any> = {
-                                                                    name: integration.name,
-                                                                    status: integration.status,
-                                                                    isPrimary: integration.isPrimary,
-                                                                    priority: integration.priority,
+                                                                    name: data.integration.name,
+                                                                    status: data.integration.status,
+                                                                    isPrimary: data.integration.isPrimary,
+                                                                    priority: data.integration.priority,
                                                                 }
 
                                                                 Object.keys(decryptedConfig).forEach(key => {
@@ -616,21 +629,64 @@ export default function IntegrationsPage() {
                                 </SelectContent>
                             </Select>
                         </div>
-                        {Object.keys(formData).filter(key => key.startsWith('config_')).map((key) => {
-                            const configKey = key.replace('config_', '')
+
+                        {/* Dynamic Config Fields based on Template Schema */}
+                        {(() => {
+                            // Extract schema safely
+                            let configFields = selectedIntegration?.assignment?.template?.configSchema;
+
+                            // Normalize schema if needed (reuse logic from API or simplify)
+                            if (configFields && !Array.isArray(configFields) && typeof configFields === 'object') {
+                                const schema = configFields;
+                                if (schema.properties) {
+                                    configFields = Object.keys(schema.properties).map(key => ({
+                                        key,
+                                        label: schema.properties[key].title || key,
+                                        type: schema.properties[key].format === 'password' || key.toLowerCase().includes('key') ? 'password' : 'text',
+                                        description: schema.properties[key].description
+                                    }));
+                                } else {
+                                    configFields = Object.entries(schema).map(([key, val]: [string, any]) => ({
+                                        key,
+                                        label: val.label || key,
+                                        type: val.type === 'secret' ? 'password' : 'text',
+                                        description: val.description
+                                    }));
+                                }
+                            }
+
+                            if (Array.isArray(configFields)) {
+                                return configFields.map((field: any) => {
+                                    const formKey = `config_${field.key}`;
+                                    return (
+                                        <div key={field.key}>
+                                            <Label htmlFor={formKey}>{field.label}</Label>
+                                            <Input
+                                                id={formKey}
+                                                type={field.type === 'password' ? 'password' : 'text'}
+                                                value={formData[formKey] || ''}
+                                                onChange={(e) => setFormData({ ...formData, [formKey]: e.target.value })}
+                                                placeholder={field.type === 'password' ? "Leave blank to keep current value" : ""}
+                                            />
+                                            {field.description && (
+                                                <p className="text-xs text-muted-foreground mt-1">{field.description}</p>
+                                            )}
+                                        </div>
+                                    )
+                                })
+                            }
+
+                            // Fallback if schema is missing (display warning instead of 318 fields)
                             return (
-                                <div key={key}>
-                                    <Label htmlFor={key}>{configKey}</Label>
-                                    <Input
-                                        id={key}
-                                        type="password"
-                                        value={formData[key] || ''}
-                                        onChange={(e) => setFormData({ ...formData, [key]: e.target.value })}
-                                        placeholder="Leave blank to keep current value"
-                                    />
-                                </div>
+                                <Alert variant="destructive">
+                                    <AlertCircle className="h-4 w-4" />
+                                    <AlertDescription>
+                                        Configuration schema not found. Cannot edit specific fields.
+                                    </AlertDescription>
+                                </Alert>
                             )
-                        })}
+                        })()}
+
                     </div>
                     <DialogFooter>
                         <Button variant="outline" onClick={() => setConfigDialogOpen(false)}>

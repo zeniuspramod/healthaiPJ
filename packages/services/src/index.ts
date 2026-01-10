@@ -61,6 +61,15 @@ export * from './integrations/integration-configuration-service'
 export * from './integrations/integration-inheritance-service'
 export * from './integrations/encryption'
 
+// Voice Agent Services
+export * from './voice-agent/orchestrator'
+export * from './voice-agent/tool-registry'
+export * from './voice-agent/tools'
+export * from './voice-agent/browser-voice-test-orchestrator'
+
+// Omni-Channel Agent Services
+export * from './omni-agent'
+
 // Re-export Integration Adapters & Types from @healthai/integrations
 export * from '@healthai/integrations'
 
@@ -86,6 +95,7 @@ export * from './diagnostic/imaging-order-service'
 export { SlotGenerationService } from './diagnostic/slot-generation-service'
 export { HolidayService } from './diagnostic/holiday-service'
 export { ScheduleService } from './diagnostic/schedule-service'
+export { SlotTemplateService } from './diagnostic/slot-template-service'
 // Server-only (BullMQ uses Node.js child_process)
 // export { MessageQueueService } from './diagnostic/message-queue-service'
 // export { ReminderService } from './diagnostic/reminder-service'

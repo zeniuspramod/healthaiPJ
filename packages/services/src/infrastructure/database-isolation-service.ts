@@ -119,8 +119,8 @@ export class DatabaseIsolationService {
         tenantType: string
     ): Promise<ManagementTypes.DatabaseInstance> {
         // Generate unique database name - FIXED: removed trailing space
-        const databaseName = `tenant_${tenantId.toLowerCase().replace(/-/g, '_')} `
-        const username = `user_${tenantId.substring(0, 8)} `
+        const databaseName = `tenant_${tenantId.toLowerCase().replace(/-/g, '_')}`
+        const username = `user_${tenantId.substring(0, 8)}`
         const password = this.generateSecurePassword()
         const encryptedPassword = this.encryptPassword(password)
 

@@ -8,6 +8,7 @@
         "clean": "rm -rf .turbo node_modules"
     },
     "dependencies": {
+        "@deepgram/sdk": "^4.11.3",
         "@healthai/database": "*",
         "zod": "^3.22.4"
     },

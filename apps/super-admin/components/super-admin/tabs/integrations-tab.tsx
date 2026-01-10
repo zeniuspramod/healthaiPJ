@@ -14,6 +14,7 @@ import {
   Switch,
   Badge,
   useToast,
+  Pagination,
 } from "@healthai/ui"
 import { useState, useEffect } from "react"
 import { Loader2, Plug, Share2, Package } from "lucide-react"
@@ -29,23 +30,37 @@ export function IntegrationsTab({ tenantId }: IntegrationsTabProps) {
   const [isLoading, setIsLoading] = useState(false)
   const [togglingId, setTogglingId] = useState<string | null>(null)
 
+  // Pagination state
+  const [page, setPage] = useState(1)
+  const [pageSize, setPageSize] = useState(10)
+  const [total, setTotal] = useState(0)
+  const [totalPages, setTotalPages] = useState(0)
+
   useEffect(() => {
     if (tenantId) {
       fetchData()
     }
-  }, [tenantId])
+  }, [tenantId, page, pageSize])
 
   const fetchData = async () => {
     try {
       setIsLoading(true)
 
-      // Fetch all templates (excluding deprecated ones)
-      const templatesResponse = await fetch('/api/integration-templates?isDeprecated=false')
+      // Fetch templates with pagination
+      const queryParams = new URLSearchParams({
+        isDeprecated: 'false',
+        page: page.toString(),
+        pageSize: pageSize.toString(),
+      })
+
+      const templatesResponse = await fetch(`/api/integration-templates?${queryParams.toString()}`)
       if (!templatesResponse.ok) {
         throw new Error(`Failed to fetch templates: ${templatesResponse.statusText} `)
       }
       const templatesData = await templatesResponse.json()
       setAllTemplates(templatesData.templates || [])
+      setTotal(templatesData.total || 0)
+      setTotalPages(templatesData.pagination?.totalPages || 0)
 
       // Fetch assignments
       const assignmentsResponse = await fetch(`/api/integration-assignments?tenantId=${tenantId}`)
@@ -131,67 +146,89 @@ export function IntegrationsTab({ tenantId }: IntegrationsTabProps) {
     }
   }
 
+  const handlePageChange = (newPage: number) => {
+    setPage(newPage)
+  }
+
+  const handlePageSizeChange = (newPageSize: number) => {
+    setPageSize(newPageSize)
+    setPage(1)
+  }
+
   return (
     <div className="space-y-4">
       <Card>
         <CardHeader>
-          <CardTitle className="text-[#1E3A5F]">Integration Templates</CardTitle>
+          <CardTitle className="text-[#1E3A5F]">Integration Templates ({total})</CardTitle>
           <CardDescription>
             Toggle integrations on/off to assign or unassign them for this tenant
           </CardDescription>
         </CardHeader>
         <CardContent>
-          {isLoading ? (
+          {isLoading && allTemplates.length === 0 ? (
             <div className="flex items-center justify-center py-8">
               <Loader2 className="h-6 w-6 animate-spin text-[#FF6B35]" />
             </div>
           ) : allTemplates.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {allTemplates.map((template) => {
-                const assigned = isAssigned(template.id)
-                const assignment = getAssignment(template.id)
-                const isToggling = togglingId === template.id
+            <div className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {allTemplates.map((template) => {
+                  const assigned = isAssigned(template.id)
+                  const assignment = getAssignment(template.id)
+                  const isToggling = togglingId === template.id
 
-                return (
-                  <div
-                    key={template.id}
-                    className={`flex items-center justify-between p-3 border rounded-lg transition-colors ${assigned ? 'bg-green-50 border-green-200' : 'bg-gray-50 hover:bg-gray-100'
-                      }`}
-                  >
-                    <div className="flex items-center gap-3 flex-1 min-w-0">
-                      <Plug className="h-5 w-5 text-[#FF6B35] flex-shrink-0" />
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-2 mb-1">
-                          <p className="font-medium text-[#1E3A5F] truncate">{template.name}</p>
-                          {assigned && assignment?.isShared && (
-                            <Badge variant="outline" className="bg-blue-50 text-blue-700 text-xs flex-shrink-0">
-                              <Share2 className="h-3 w-3 mr-1" />
-                              Shared
+                  return (
+                    <div
+                      key={template.id}
+                      className={`flex items-center justify-between p-3 border rounded-lg transition-colors ${assigned ? 'bg-green-50 border-green-200' : 'bg-gray-50 hover:bg-gray-100'
+                        }`}
+                    >
+                      <div className="flex items-center gap-3 flex-1 min-w-0">
+                        <Plug className="h-5 w-5 text-[#FF6B35] flex-shrink-0" />
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-2 mb-1">
+                            <p className="font-medium text-[#1E3A5F] truncate">{template.name}</p>
+                            {assigned && assignment?.isShared && (
+                              <Badge variant="outline" className="bg-blue-50 text-blue-700 text-xs flex-shrink-0">
+                                <Share2 className="h-3 w-3 mr-1" />
+                                Shared
+                              </Badge>
+                            )}
+                          </div>
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <code className="text-xs bg-white px-1.5 py-0.5 rounded border">
+                              {template.provider}
+                            </code>
+                            <Badge variant="outline" className="text-xs">
+                              {template.category}
                             </Badge>
-                          )}
-                        </div>
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <code className="text-xs bg-white px-1.5 py-0.5 rounded border">
-                            {template.provider}
-                          </code>
-                          <Badge variant="outline" className="text-xs">
-                            {template.category}
-                          </Badge>
+                          </div>
                         </div>
                       </div>
+                      <div className="flex items-center gap-2 ml-2 flex-shrink-0">
+                        {isToggling && <Loader2 className="h-4 w-4 animate-spin text-[#FF6B35]" />}
+                        <Switch
+                          checked={assigned}
+                          onCheckedChange={(checked) => handleToggle(template.id, checked)}
+                          disabled={isToggling}
+                          className="data-[state=checked]:bg-[#FF6B35] data-[state=unchecked]:bg-gray-300"
+                        />
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2 ml-2 flex-shrink-0">
-                      {isToggling && <Loader2 className="h-4 w-4 animate-spin text-[#FF6B35]" />}
-                      <Switch
-                        checked={assigned}
-                        onCheckedChange={(checked) => handleToggle(template.id, checked)}
-                        disabled={isToggling}
-                        className="data-[state=checked]:bg-[#FF6B35] data-[state=unchecked]:bg-gray-300"
-                      />
-                    </div>
-                  </div>
-                )
-              })}
+                  )
+                })}
+              </div>
+
+              <Pagination
+                currentPage={page}
+                totalPages={totalPages}
+                pageSize={pageSize}
+                pageSizeOptions={[10, 25, 50, 100]}
+                total={total}
+                itemName="templates"
+                onPageChange={handlePageChange}
+                onPageSizeChange={handlePageSizeChange}
+              />
             </div>
           ) : (
             <div className="text-center py-8">

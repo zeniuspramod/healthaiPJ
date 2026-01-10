@@ -4,21 +4,23 @@ import { getDiagnosticTenantContext } from '@healthai/database'
 
 export async function POST(
     req: NextRequest,
-    { params }: { params: { id: string } }
+    props: { params: Promise<{ id: string }> }
 ) {
+    const params = await props.params;
     const user = await getCurrentUser()
     if (!user?.tenantId) {
         return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
     try {
-        // Note: We don't actually need db here, just tenantId for the service
+        const { db } = await getDiagnosticTenantContext(user.tenantId)
         const { IntegrationConfigurationService } = await import('@healthai/services')
 
         const result = await IntegrationConfigurationService.testIntegration(
             params.id,
             user.id,
-            'tenant_admin'
+            'tenant_admin',
+            { dbClient: db }
         )
 
         return NextResponse.json({ result })

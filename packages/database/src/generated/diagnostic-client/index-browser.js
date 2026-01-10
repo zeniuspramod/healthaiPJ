@@ -144,6 +144,102 @@ exports.Prisma.TenantConfigScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.VoiceAgentConfigScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  isActive: 'isActive',
+  agentName: 'agentName',
+  systemPrompt: 'systemPrompt',
+  voiceId: 'voiceId',
+  allowedTools: 'allowedTools',
+  firstMessage: 'firstMessage',
+  updatedAt: 'updatedAt',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.AgentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  name: 'name',
+  slug: 'slug',
+  description: 'description',
+  agentType: 'agentType',
+  channels: 'channels',
+  voiceConfig: 'voiceConfig',
+  chatConfig: 'chatConfig',
+  whatsappConfig: 'whatsappConfig',
+  emailConfig: 'emailConfig',
+  llmConfig: 'llmConfig',
+  systemPrompt: 'systemPrompt',
+  allowedTools: 'allowedTools',
+  isRouter: 'isRouter',
+  routingRules: 'routingRules',
+  maxTurns: 'maxTurns',
+  fallbackMessage: 'fallbackMessage',
+  isOutbound: 'isOutbound',
+  isActive: 'isActive',
+  priority: 'priority',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.AgentHandoffScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  fromAgentId: 'fromAgentId',
+  toAgentId: 'toAgentId',
+  intent: 'intent',
+  keywords: 'keywords',
+  confidence: 'confidence',
+  handoffMessage: 'handoffMessage',
+  returnToMaster: 'returnToMaster',
+  isActive: 'isActive',
+  priority: 'priority',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ConversationScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  channel: 'channel',
+  channelId: 'channelId',
+  userId: 'userId',
+  contactPhone: 'contactPhone',
+  contactEmail: 'contactEmail',
+  contactName: 'contactName',
+  agentId: 'agentId',
+  agentPath: 'agentPath',
+  campaignId: 'campaignId',
+  status: 'status',
+  direction: 'direction',
+  duration: 'duration',
+  messageCount: 'messageCount',
+  outcome: 'outcome',
+  sentiment: 'sentiment',
+  summary: 'summary',
+  provider: 'provider',
+  providerId: 'providerId',
+  estimatedCost: 'estimatedCost',
+  metadata: 'metadata',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt'
+};
+
+exports.Prisma.ConversationMessageScalarFieldEnum = {
+  id: 'id',
+  conversationId: 'conversationId',
+  role: 'role',
+  content: 'content',
+  contentType: 'contentType',
+  channel: 'channel',
+  channelData: 'channelData',
+  toolCalls: 'toolCalls',
+  toolResults: 'toolResults',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.PatientScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -838,6 +934,7 @@ exports.Prisma.CampaignScalarFieldEnum = {
   targetAudience: 'targetAudience',
   estimatedReach: 'estimatedReach',
   channels: 'channels',
+  agentId: 'agentId',
   startDate: 'startDate',
   endDate: 'endDate',
   status: 'status',
@@ -845,6 +942,7 @@ exports.Prisma.CampaignScalarFieldEnum = {
   smsTemplate: 'smsTemplate',
   emailSubject: 'emailSubject',
   emailTemplate: 'emailTemplate',
+  voiceScript: 'voiceScript',
   offerType: 'offerType',
   offerValue: 'offerValue',
   offerCode: 'offerCode',
@@ -854,6 +952,10 @@ exports.Prisma.CampaignScalarFieldEnum = {
   clickedCount: 'clickedCount',
   convertedCount: 'convertedCount',
   revenue: 'revenue',
+  voiceCallCount: 'voiceCallCount',
+  voiceAnswered: 'voiceAnswered',
+  voiceCompleted: 'voiceCompleted',
+  voiceDuration: 'voiceDuration',
   createdBy: 'createdBy',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1145,6 +1247,11 @@ exports.EquipmentStatus = exports.$Enums.EquipmentStatus = {
 
 exports.Prisma.ModelName = {
   TenantConfig: 'TenantConfig',
+  VoiceAgentConfig: 'VoiceAgentConfig',
+  Agent: 'Agent',
+  AgentHandoff: 'AgentHandoff',
+  Conversation: 'Conversation',
+  ConversationMessage: 'ConversationMessage',
   Patient: 'Patient',
   LabTest: 'LabTest',
   TestParameter: 'TestParameter',

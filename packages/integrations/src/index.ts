@@ -25,5 +25,8 @@ export * from './adapters/analytics'
 // Insurance
 export * from './adapters/insurance'
 
+// Voice
+export * from './adapters/voice'
+
 // Types
 export * from './types'

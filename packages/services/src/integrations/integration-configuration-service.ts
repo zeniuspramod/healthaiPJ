@@ -61,10 +61,11 @@ export class IntegrationConfigurationService {
     static async configureIntegration(
         tenantId: string,
         assignmentId: string,
-        config: Record<string, any>
+        config: Record<string, any>,
+        options?: { dbClient?: any }
     ): Promise<ApplicationTypes.Integration> {
         const managementClient = getManagementClient()
-        const applicationClient = getApplicationClient()
+        const applicationClient = options?.dbClient || getApplicationClient()
 
         // Fetch assignment directly from management DB
         const assignment = await managementClient.integrationAssignment.findUnique({
@@ -192,9 +193,10 @@ export class IntegrationConfigurationService {
     static async testIntegration(
         integrationId: string,
         adminId?: string,
-        adminType: 'super_admin' | 'tenant_admin' = 'tenant_admin'
+        adminType: 'super_admin' | 'tenant_admin' = 'tenant_admin',
+        options?: { dbClient?: any }
     ): Promise<TestConnectionResult> {
-        const applicationClient = getApplicationClient()
+        const applicationClient = options?.dbClient || getApplicationClient()
         const startTime = Date.now()
 
         const integration = await applicationClient.integration.findUnique({

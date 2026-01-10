@@ -166,6 +166,7 @@ const IntegrationsContent = () => {
       llm: 'bg-purple-100 text-purple-800',
       sms: 'bg-blue-100 text-blue-800',
       email: 'bg-green-100 text-green-800',
+      voice: 'bg-indigo-100 text-indigo-800',
       video: 'bg-red-100 text-red-800',
       payment: 'bg-yellow-100 text-yellow-800',
     }
@@ -208,6 +209,7 @@ const IntegrationsContent = () => {
                 <SelectItem value="llm">LLM</SelectItem>
                 <SelectItem value="sms">SMS</SelectItem>
                 <SelectItem value="email">Email</SelectItem>
+                <SelectItem value="voice">Voice</SelectItem>
                 <SelectItem value="video">Video</SelectItem>
                 <SelectItem value="payment">Payment</SelectItem>
               </SelectContent>

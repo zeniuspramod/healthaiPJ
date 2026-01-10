@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { getCurrentUser } from "@/lib/auth"
-import { SlotManagementService } from "@healthai/services"
+import { SlotManagementService, SlotTemplateService } from "@healthai/services"
 
 // GET /api/schedules/templates - List slot templates
 export async function GET(req: NextRequest) {

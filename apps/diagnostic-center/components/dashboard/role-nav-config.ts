@@ -20,7 +20,9 @@ import {
     Megaphone,
     UserCheck,
     Link2,
-    MessageSquare
+    MessageSquare,
+    Mic,
+    BarChart3
 } from 'lucide-react'
 
 // Define navigation items interface
@@ -52,6 +54,9 @@ export const roleNavConfig: Record<string, NavItem[]> = {
         { href: '/dashboard/campaigns', title: 'Campaigns', icon: Megaphone, label: 'Campaigns' },
         { href: '/dashboard/leads', title: 'Leads', icon: UserCheck, label: 'Leads' },
         { href: '/dashboard/integrations', title: 'Integrations', icon: Link2, label: 'Integrations' },
+        { href: '/dashboard/agents', title: 'AI Agents', icon: Mic, label: 'AI Agents' },
+        { href: '/dashboard/agents/conversations', title: 'Conversations', icon: MessageSquare, label: 'Conversations' },
+        { href: '/dashboard/agents/analytics', title: 'Agent Analytics', icon: BarChart3, label: 'Agent Analytics' },
         { href: '/dashboard/settings/tests', title: 'Lab Tests', icon: TestTube, label: 'Lab Tests' },
         { href: '/dashboard/settings/imaging', title: 'Imaging Services', icon: Activity, label: 'Imaging Services' },
         { href: '/dashboard/settings/equipment', title: 'Equipment', icon: Settings, label: 'Equipment' },

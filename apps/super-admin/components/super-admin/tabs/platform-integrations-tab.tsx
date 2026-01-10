@@ -40,7 +40,8 @@ import {
     Package,
     Trash2,
     Zap,
-    Power
+    Power,
+    Mic
 } from 'lucide-react'
 import { useIntegrations, IntegrationTemplate } from '@/lib/hooks/use-integrations'
 
@@ -71,6 +72,7 @@ const CATEGORY_ICONS: Record<string, any> = {
     payment: CreditCard,
     analytics: BarChart3,
     storage: HardDrive,
+    voice: Mic,
     video: Video,
     llm: Bot,
     insurance: Shield,
@@ -83,6 +85,7 @@ const CATEGORY_LABELS: Record<string, { title: string, description: string }> = 
     payment: { title: 'Payment', description: 'Process subscription payments from tenants' },
     analytics: { title: 'Analytics', description: 'Track platform usage and metrics' },
     storage: { title: 'Storage', description: 'Manage document and file storage' },
+    voice: { title: 'Voice', description: 'Voice agents and telephony' },
     video: { title: 'Video', description: 'Video conferencing and telehealth' },
     llm: { title: 'LLM', description: 'AI and Large Language Model integrations' },
     insurance: { title: 'Insurance', description: 'Insurance eligibility and claims' },
