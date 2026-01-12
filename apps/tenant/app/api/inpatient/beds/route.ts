@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import { auth } from "@/auth"
-import prisma from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 import { withLicense } from "@/lib/middleware/license-validation"
 
 export const GET = withLicense('inpatient', async (req: Request) => {
@@ -10,12 +10,15 @@ export const GET = withLicense('inpatient', async (req: Request) => {
             return new NextResponse("Unauthorized", { status: 401 })
         }
 
+        const tenantId = session.user.tenantId
+        const prisma = await getDbClient(tenantId)
+
         const { searchParams } = new URL(req.url)
         const wardId = searchParams.get("wardId")
         const status = searchParams.get("status")
 
         const where: any = {
-            tenantId: session.user.tenantId,
+            tenantId: tenantId,
         }
 
         if (wardId && wardId !== "all") {
@@ -50,6 +53,9 @@ export const POST = withLicense('inpatient', async (req: Request) => {
             return new NextResponse("Unauthorized", { status: 401 })
         }
 
+        const tenantId = session.user.tenantId
+        const prisma = await getDbClient(tenantId)
+
         const body = await req.json()
         const { wardId, bedNumber, dailyRate, features } = body
 
@@ -59,7 +65,7 @@ export const POST = withLicense('inpatient', async (req: Request) => {
 
         const bed = await prisma.bed.create({
             data: {
-                tenantId: session.user.tenantId,
+                tenantId: tenantId,
                 wardId,
                 bedNumber,
                 status: "available",

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import { auth } from "@/auth"
-import prisma from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 import { withLicense } from "@/lib/middleware/license-validation"
 
 export const GET = withLicense('inpatient', async (

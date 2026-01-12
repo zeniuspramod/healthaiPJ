@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import { auth } from "@/auth"
-import prisma from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 import { withLicense } from "@/lib/middleware/license-validation"
 
 export const GET = withLicense('inpatient', async (
@@ -14,9 +14,13 @@ export const GET = withLicense('inpatient', async (
             return new NextResponse("Unauthorized", { status: 401 })
         }
 
+        const tenantId = session.user.tenantId
+        const prisma = await getDbClient(tenantId)
+
         const ward = await prisma.ward.findUnique({
             where: {
                 id: id,
+                tenantId: tenantId,
             },
             include: {
                 beds: {
@@ -59,6 +63,9 @@ export const PATCH = withLicense('inpatient', async (
             return new NextResponse("Unauthorized", { status: 401 })
         }
 
+        const tenantId = session.user.tenantId
+        const prisma = await getDbClient(tenantId)
+
         const body = await req.json()
         const { name, type, floor, capacity, nurseInCharge, phone } = body
 
@@ -66,6 +73,7 @@ export const PATCH = withLicense('inpatient', async (
         const existingWard = await prisma.ward.findUnique({
             where: {
                 id: id,
+                tenantId: tenantId,
             },
         })
 
@@ -82,7 +90,7 @@ export const PATCH = withLicense('inpatient', async (
         if (name && name !== existingWard.name) {
             const duplicateWard = await prisma.ward.findFirst({
                 where: {
-                    tenantId: session.user.tenantId,
+                    tenantId: tenantId,
                     name: name,
                     id: {
                         not: id,
@@ -98,6 +106,7 @@ export const PATCH = withLicense('inpatient', async (
         const ward = await prisma.ward.update({
             where: {
                 id: id,
+                tenantId: tenantId,
             },
             data: {
                 ...(name && { name }),
@@ -140,10 +149,14 @@ export const DELETE = withLicense('inpatient', async (
             return new NextResponse("Unauthorized", { status: 401 })
         }
 
+        const tenantId = session.user.tenantId
+        const prisma = await getDbClient(tenantId)
+
         // Check if ward has occupied beds
         const ward = await prisma.ward.findUnique({
             where: {
                 id: id,
+                tenantId: tenantId,
             },
             include: {
                 beds: true,
@@ -167,7 +180,10 @@ export const DELETE = withLicense('inpatient', async (
 
         // Delete ward (beds will be cascade deleted based on schema)
         await prisma.ward.delete({
-            where: { id: id },
+            where: { 
+                id: id,
+                tenantId: tenantId,
+            },
         })
 
         return NextResponse.json({ success: true })

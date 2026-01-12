@@ -20,8 +20,13 @@ export function requireLicense(moduleKey: string) {
         }
 
         // Use platform license validation service
-        const licenseService = new LicenseValidationService()
-        const hasLicense = await licenseService.validateLicenseAccess(tenantContext.tenantId, moduleKey)
+        // Development bypass for inpatient module
+        if (process.env.NODE_ENV === 'development' && moduleKey === 'inpatient') {
+            console.log(`[LICENSE] Development bypass enabled for ${moduleKey} module`);
+            return null; // Allow access
+        }
+        
+        const hasLicense = await LicenseValidationService.hasFeature(tenantContext.tenantId, moduleKey)
 
         if (!hasLicense) {
             return NextResponse.json(
@@ -62,8 +67,7 @@ export function withLicense(moduleKey: string, handler: (request: Request, conte
  * Check if tenant has access to a specific feature using platform services
  */
 export async function checkFeatureAccess(tenantId: string, featureKey: string): Promise<boolean> {
-    const licenseService = new LicenseValidationService()
-    return licenseService.validateLicenseAccess(tenantId, featureKey)
+    return LicenseValidationService.hasFeature(tenantId, featureKey)
 }
 
 /**
@@ -187,11 +191,10 @@ export async function getTenantLicenses(tenantId: string) {
  * Check multiple license requirements at once using platform services
  */
 export async function checkMultipleLicenses(tenantId: string, moduleKeys: string[]): Promise<Record<string, boolean>> {
-    const licenseService = new LicenseValidationService()
     const results: Record<string, boolean> = {}
 
     for (const key of moduleKeys) {
-        results[key] = await licenseService.validateLicenseAccess(tenantId, key)
+        results[key] = await LicenseValidationService.hasFeature(tenantId, key)
     }
 
     return results

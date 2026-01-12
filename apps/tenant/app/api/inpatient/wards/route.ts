@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import { auth } from "@/auth"
-import prisma from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 import { withLicense } from "@/lib/middleware/license-validation"
 
 export const GET = withLicense('inpatient', async (req: Request) => {
@@ -10,9 +10,12 @@ export const GET = withLicense('inpatient', async (req: Request) => {
             return new NextResponse("Unauthorized", { status: 401 })
         }
 
+        const tenantId = session.user.tenantId
+        const prisma = await getDbClient(tenantId)
+
         const wards = await prisma.ward.findMany({
             where: {
-                tenantId: session.user.tenantId,
+                tenantId: tenantId,
             },
             include: {
                 beds: {
@@ -46,6 +49,9 @@ export const POST = withLicense('inpatient', async (req: Request) => {
             return new NextResponse("Unauthorized", { status: 401 })
         }
 
+        const tenantId = session.user.tenantId
+        const prisma = await getDbClient(tenantId)
+
         const body = await req.json()
         const { name, type, floor, capacity, nurseInCharge, phone, defaultDailyRate, amenities } = body
 
@@ -56,7 +62,7 @@ export const POST = withLicense('inpatient', async (req: Request) => {
         // Check for duplicate ward name
         const existingWard = await prisma.ward.findFirst({
             where: {
-                tenantId: session.user.tenantId,
+                tenantId: tenantId,
                 name: name,
             },
         })
@@ -67,7 +73,7 @@ export const POST = withLicense('inpatient', async (req: Request) => {
 
         const ward = await prisma.ward.create({
             data: {
-                tenantId: session.user.tenantId,
+                tenantId: tenantId,
                 name,
                 type,
                 floor: parseInt(floor),
@@ -85,7 +91,7 @@ export const POST = withLicense('inpatient', async (req: Request) => {
             bedPromises.push(
                 prisma.bed.create({
                     data: {
-                        tenantId: session.user.tenantId,
+                        tenantId: tenantId,
                         wardId: ward.id,
                         bedNumber: `${ward.name.substring(0, 3).toUpperCase()}-${i.toString().padStart(2, "0")}`,
                         status: "available",
