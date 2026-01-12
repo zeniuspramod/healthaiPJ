@@ -1,6 +1,0 @@
-[dotenv@17.2.3] injecting env (9) from apps\tenant\.env -- tip: 🗂️ backup and recover secrets: https://dotenvx.com/ops
---- ENV CHECK ---
-NEXTAUTH_URL: undefined
-PORT: Not Set (Default 3000)
-NEXTAUTH_SECRET Length: undefined
-❌ NEXTAUTH_SECRET is MISSING!

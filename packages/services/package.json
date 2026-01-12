@@ -19,6 +19,7 @@
         "clean": "rm -rf .turbo node_modules"
     },
     "dependencies": {
+        "@healthai/config": "*",
         "@healthai/database": "*",
         "@prisma/client": "^5.22.0",
         "@types/papaparse": "^5.5.2",

@@ -178,16 +178,8 @@ export class AuthIdentityService {
             data: {
                 mfaEnabled: false,
                 mfaSecret: null,
+                backupCodes: [],
                 updatedAt: new Date()
-            }
-        })
-
-        // Also remove backup codes
-        await managementDb.mfaBackupCode.deleteMany({
-            where: {
-                authIdentity: {
-                    email
-                }
             }
         })
     }
@@ -196,27 +188,16 @@ export class AuthIdentityService {
      * Store backup codes for a user
      */
     static async storeBackupCodes(email: string, codes: string[]): Promise<void> {
-        const identity = await this.findIdentity(email)
-        if (!identity) {
-            throw new Error('Identity not found')
-        }
-
-        // Delete existing backup codes
-        await managementDb.mfaBackupCode.deleteMany({
-            where: { authIdentityId: identity.id }
-        })
-
-        // Hash and store new backup codes
         const hashedCodes = await Promise.all(
-            codes.map(async (code) => ({
-                authIdentityId: identity.id,
-                codeHash: await bcrypt.hash(code, 12),
-                isUsed: false
-            }))
+            codes.map(code => bcrypt.hash(code, 12))
         )
 
-        await managementDb.mfaBackupCode.createMany({
-            data: hashedCodes
+        await managementDb.authIdentity.update({
+            where: { email },
+            data: {
+                backupCodes: hashedCodes,
+                updatedAt: new Date()
+            }
         })
     }
 
@@ -225,24 +206,17 @@ export class AuthIdentityService {
      */
     static async verifyBackupCode(email: string, code: string): Promise<boolean> {
         const identity = await this.findIdentity(email)
-        if (!identity) {
+        if (!identity || !identity.backupCodes || identity.backupCodes.length === 0) {
             return false
         }
 
-        const backupCodes = await managementDb.mfaBackupCode.findMany({
-            where: {
-                authIdentityId: identity.id,
-                isUsed: false
-            }
-        })
-
-        for (const backupCode of backupCodes) {
-            const isValid = await bcrypt.compare(code, backupCode.codeHash)
-            if (isValid) {
-                // Mark as used
-                await managementDb.mfaBackupCode.update({
-                    where: { id: backupCode.id },
-                    data: { isUsed: true }
+        for (const hashedCode of identity.backupCodes) {
+            if (await bcrypt.compare(code, hashedCode)) {
+                // Remove used code
+                const newCodes = identity.backupCodes.filter(c => c !== hashedCode)
+                await managementDb.authIdentity.update({
+                    where: { id: identity.id },
+                    data: { backupCodes: newCodes }
                 })
                 return true
             }

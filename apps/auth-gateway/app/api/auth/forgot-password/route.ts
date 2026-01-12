@@ -1,18 +1,62 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { AuthIdentityService, PlatformIntegrationService } from '@healthai/services'
+import { AuthIdentityService, PlatformIntegrationService, RateLimiter } from '@healthai/services'
+import { ServiceURLs } from '@healthai/config'
 import { z } from 'zod'
 import jwt from 'jsonwebtoken'
+import crypto from 'crypto'
 
-const forgotSchema = z.object({
+// Rate limiter: 3 forgot-password requests per 5 minutes per IP
+const forgotPasswordRateLimiter = new RateLimiter({
+    maxRequests: 3,
+    windowMs: 5 * 60 * 1000, // 5 minutes
+})
+
+const forgotPasswordSchema = z.object({
     email: z.string().email('Invalid email address')
 })
 
-const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret-do-not-use-in-prod'
+const JWT_SECRET = process.env.JWT_SECRET as string
+if (!JWT_SECRET) {
+    throw new Error(
+        '❌ JWT_SECRET environment variable is required for password reset functionality.\n' +
+        'Add it to your .env file with a secure random value.\n' +
+        'Example: JWT_SECRET=your-secure-random-secret-here'
+    )
+}
 
 export async function POST(req: NextRequest) {
     try {
+        // Rate limiting check
+        const ip = req.headers.get('x-forwarded-for')?.split(',')[0].trim()
+            || req.headers.get('x-real-ip')
+            || 'unknown'
+
+        const rateLimit = forgotPasswordRateLimiter.check(ip)
+
+        if (!rateLimit.allowed) {
+            const resetIn = Math.ceil((rateLimit.resetAt - Date.now()) / 1000)
+            console.log(`[Auth Gateway] Forgot password rate limit exceeded for IP: ${ip}`)
+
+            return NextResponse.json(
+                {
+                    success: false,
+                    error: `Too many password reset requests. Please try again in ${Math.ceil(resetIn / 60)} minutes.`
+                },
+                {
+                    status: 429,
+                    headers: {
+                        'X-RateLimit-Limit': '3',
+                        'X-RateLimit-Remaining': '0',
+                        'X-RateLimit-Reset': rateLimit.resetAt.toString(),
+                        'Retry-After': resetIn.toString(),
+                    }
+                }
+            )
+        }
+
+        // Validate request body
         const body = await req.json()
-        const validation = forgotSchema.safeParse(body)
+        const validation = forgotPasswordSchema.safeParse(body)
 
         if (!validation.success) {
             return NextResponse.json(
@@ -44,7 +88,7 @@ export async function POST(req: NextRequest) {
         )
 
         // 3. Send Email via Platform Integration
-        const resetLink = `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3004'}/reset-password?token=${token}`
+        const resetLink = `${ServiceURLs.authGateway.public}/reset-password?token=${token}`
 
         try {
             await PlatformIntegrationService.sendEmail({

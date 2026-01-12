@@ -1,4 +1,0 @@
-[dotenv@17.2.3] injecting env (0) from apps\tenant\.env -- tip: ⚙️  suppress all logs with { quiet: true }
-Checking users in: postgresql://postgres:zenius@123@localhost:5432/healthai_tenant_patient?schema=public
-Users found: 1
-- pramod.joshi@zeniusit.com (Tenant: cmk6tvpcd0000k4ertdctyw07, Role: admin, Active: true)

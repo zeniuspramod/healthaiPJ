@@ -6,6 +6,7 @@ import { createDailyProvider, createResendProvider, createSendGridProvider } fro
 import { decryptConfig } from './integrations/encryption'
 import type { DailyConfig, ResendConfig, SendGridConfig } from '@healthai/integrations'
 import { generateIcs } from './utils/calendar'
+import { ServiceURLs } from '@healthai/config'
 
 /**
  * Create a telehealth session with Daily.co
@@ -176,7 +177,7 @@ export async function sendTelehealthInvitation(appointmentId: string, tenantId: 
         })
 
         // Create joining link (this would be the actual app URL in production)
-        const joiningLink = `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/dashboard/telehealth/${appointmentId}`
+        const joiningLink = `${ServiceURLs.tenant.public}/dashboard/telehealth/${appointmentId}`
 
         // Generate ICS file
         const icsContent = generateIcs({

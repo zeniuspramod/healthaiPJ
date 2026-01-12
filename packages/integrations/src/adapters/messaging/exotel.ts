@@ -1,14 +1,4 @@
-import type { TestConnectionResult, HealthCheckResult } from "../../types"
-
-/**
- * Exotel Configuration
- */
-export interface ExotelConfig {
-    apiKey: string
-    apiToken: string
-    accountSid: string
-    callerId: string
-}
+import type { TestConnectionResult, HealthCheckResult, ExotelConfig } from "../../types"
 
 /**
  * Exotel Provider Integration

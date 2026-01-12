@@ -584,7 +584,7 @@ export class DatabaseIsolationService {
 
             const env = {
                 ...process.env,
-                DATABASE_URL: connectionString,
+                APPLICATION_DATABASE_URL: connectionString,
                 // CRITICAL FIX: Ensure specific schema env vars also point to the isolated DB
                 // otherwise Prisma will use the shared DB URL from process.env
                 DIAGNOSTIC_DATABASE_URL: connectionString,
@@ -828,10 +828,10 @@ export class DatabaseIsolationService {
 
         if (portal === 'diagnostic') {
             // Use diagnostic shared database
-            connectionString = process.env.DIAGNOSTIC_DATABASE_URL || process.env.DATABASE_URL || ''
+            connectionString = process.env.DIAGNOSTIC_DATABASE_URL || process.env.APPLICATION_DATABASE_URL || ''
         } else {
             // Use application shared database (tenant/patient portals)
-            connectionString = process.env.DATABASE_URL || ''
+            connectionString = process.env.APPLICATION_DATABASE_URL || ''
         }
 
         return {

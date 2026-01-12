@@ -1,0 +1,220 @@
+Phase 0 Guardrails - Task List
+Status: ✅ COMPLETE
+Date: January 12, 2026
+
+✅ Completed Tasks
+1. Root ESLint Configuration
+ Created 
+
+.eslintrc.js
+ with Platform Standards enforcement
+ Service layer pattern enforcement (no direct DB access)
+ Hardcoded URL prevention
+ Strict TypeScript (no any types)
+ Password field prevention (AuthIdentity only)
+ Exceptions for super-admin, tests, scripts, seeds
+2. Dependencies Installed
+ @typescript-eslint/eslint-plugin
+ @typescript-eslint/parser
+ eslint
+ eslint-config-next
+ husky
+ lint-staged
+ vitest
+ @vitest/ui
+3. Package.json Scripts
+ npm run lint - Run ESLint
+ npm run lint:fix - Auto-fix issues
+ npm run type-check - TypeScript check
+ npm run test - Run tests
+ npm run test:watch - Watch mode
+ npm run test:coverage - Coverage report
+4. Pre-commit Hooks
+ Husky installed
+ Pre-commit hook created
+ Lint-staged configured
+ Auto-runs on git commit
+5. Documentation
+ ADR-001: Service Layer Pattern
+ Phase 0 Implementation Plan
+ Phase 0 Completion Walkthrough
+ Non-Technical Founder Guide
+ Safe Cleanup Strategy
+6. Configuration Files
+ 
+
+.eslintrc.js
+ - ESLint rules
+ 
+
+.lintstagedrc.json
+ - Lint-staged config
+ 
+
+tsconfig.json
+ - Root TypeScript config
+ 
+
+.husky/pre-commit
+ - Pre-commit hook
+📋 Immediate Next Steps (This Week)
+Step 1: Test the Guardrails
+# Test that ESLint catches violations
+cd c:\Apps\healthai-platform
+# Run lint (will show existing violations)
+npm run lint
+# Expected: Many errors (that's OK - we'll fix them systematically)
+Step 2: Count Existing Violations
+# Count hardcoded URLs
+grep -r "localhost:[0-9]" apps/ packages/ --include="*.ts" --include="*.tsx" --exclude="*.test.ts" | wc -l
+# Count direct DB imports  
+grep -r "import.*managementDb" apps/ --include="*.ts" | wc -l
+# Count any types
+grep -r ": any" apps/ packages/ --include="*.ts" --include="*.tsx" | wc -l
+# Count TODO comments
+grep -r "TODO\|FIXME\|HACK" apps/ packages/ --include="*.ts" --include="*.tsx" | wc -l
+Step 3: Document Baseline
+Create a baseline document:
+
+## Technical Debt Baseline (January 12, 2026)
+### Violations Found
+- Hardcoded URLs: [COUNT]
+- Direct DB imports: [COUNT]
+- Any types: [COUNT]
+- TODO comments: [COUNT]
+### Target (After Cleanup)
+- Hardcoded URLs: 0
+- Direct DB imports: 0 (except super-admin)
+- Any types: 0
+- TODO comments: 0 (all converted to GitHub issues)
+### Estimated Cleanup Time
+- Phase 1 Pilot: 1 week
+- Phase 2 Cleanup: 25-30 weeks
+- Total: 26-31 weeks
+🎯 Phase 1 Pilot (Next Week)
+Goal
+Test the cleanup process on ONE small, safe change
+
+Task
+Remove one hardcoded URL from super-admin middleware
+
+Steps
+ Write test for current behavior
+ Make the change (replace hardcoded URL with env var)
+ Verify tests pass
+ Verify ESLint passes
+ Test manually in browser
+ Commit (pre-commit hook runs automatically)
+ Monitor for 24 hours
+ Document lessons learned
+Success Criteria
+✅ Change works correctly
+✅ No regressions
+✅ ESLint passes
+✅ Tests pass
+✅ Process documented
+🚀 How to Use the Guardrails
+For You (Non-Technical Founder)
+Daily Workflow:
+
+AI generates code
+You run: npm run lint
+If errors → AI must fix
+If clean → Test manually
+Commit (hooks run automatically)
+Checklist Before Accepting AI Code:
+
+ npm run lint passes
+ npm run type-check passes
+ Manual testing confirms it works
+ You understand what changed
+For AI Agents
+Prompt Template:
+
+You are working on HealthAI Platform.
+CRITICAL RULES:
+1. No direct database imports (use service layer)
+2. No hardcoded URLs (use environment variables)
+3. No `any` types (use proper TypeScript)
+4. No TODO comments (create GitHub issues)
+5. Write tests BEFORE making changes
+Before submitting code:
+- Run: npm run lint
+- Run: npm run type-check
+- All must pass
+Task: [specific task]
+📊 Metrics to Track
+Weekly
+ Violations fixed this week
+ New violations introduced (should be 0)
+ Test coverage %
+ Code reduction (lines removed)
+Monthly
+ Total violations remaining
+ Progress toward targets
+ Velocity (violations/week)
+ Quality incidents
+⚠️ Red Flags
+Stop Immediately If:
+❌ ESLint shows NEW violations
+❌ Tests fail after changes
+❌ App doesn't work after changes
+❌ AI can't explain what changed
+Get Expert Help If:
+⚠️ Changes are >100 lines
+⚠️ Database schema changes needed
+⚠️ Authentication flow changes needed
+⚠️ Tests keep failing
+🎉 Success Indicators
+You'll know Phase 0 is working when:
+
+✅ ESLint catches new violations before commit
+✅ Pre-commit hooks prevent bad code
+✅ AI agents follow the rules
+✅ No new technical debt is created
+✅ Cleanup proceeds safely
+📝 Notes
+What's Different Now
+Before Phase 0:
+
+No automated checks
+AI could write any code
+Technical debt accumulated
+No safety net
+After Phase 0:
+
+ESLint enforces standards
+Pre-commit hooks catch issues
+AI must follow rules
+Safe to clean up debt
+Key Files Created
+
+.eslintrc.js
+ - The enforcer
+
+.husky/pre-commit
+ - The gatekeeper
+
+documentation/adr/ADR-001-service-layer-pattern.md
+ - The guide
+Phase 0 documentation - The manual
+🔄 Next Actions
+Today
+Run npm run lint to see violations
+Count violations (use grep commands above)
+Document baseline
+This Week
+Test guardrails thoroughly
+Plan Phase 1 pilot task
+Create GitHub issues for violations
+Next Week
+Execute Phase 1 pilot
+Verify process works
+Adjust if needed
+Begin Phase 2 systematic cleanup
+✨ Remember
+Phase 0 is your safety net.
+
+It prevents new debt while you clean up old debt. Without it, you'd be fighting a losing battle - fixing old issues while AI creates new ones.
+
+Now you can clean up systematically and safely! 🚀

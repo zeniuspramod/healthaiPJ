@@ -1,3 +1,4 @@
+import './env-loader' // Load root .env file
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {

@@ -8,6 +8,7 @@ import { AdministratorProvisioningService } from './administrator-provisioning-s
 import { sendTenantAdminWelcomeEmail, sendTenantAdminPasswordResetEmail, sendTenantStatusChangeEmail } from './tenant-notification-service'
 import { LicenseValidationService } from './license-validation-service'
 import { CampaignTriggerService } from './campaign-trigger-service'
+import { ServiceURLs } from '@healthai/config'
 
 // Types
 type Tenant = ManagementTypes.Tenant
@@ -180,7 +181,7 @@ export class TenantService {
                             tenantId: tenant.id,
                             tenantName: tenant.name,
                             deploymentModel: tenant.deploymentModel,
-                            superAdminApiUrl: process.env.SUPER_ADMIN_API_BASE_URL || 'http://localhost:3000/api',
+                            superAdminApiUrl: ServiceURLs.superAdmin.api,
                             superAdminApiKey: 'encrypted_placeholder',
                             timezone,
                             workingHoursStart: '09:00',
@@ -231,7 +232,7 @@ export class TenantService {
                             tenantId: tenant.id,
                             tenantName: tenant.name,
                             deploymentModel: tenant.deploymentModel,
-                            superAdminApiUrl: process.env.SUPER_ADMIN_API_BASE_URL || 'http://localhost:3000/api',
+                            superAdminApiUrl: ServiceURLs.superAdmin.api,
                             superAdminApiKey: 'encrypted_placeholder',
                             timezone,
                             workingHoursStart: '09:00',

@@ -82,11 +82,13 @@ export async function POST(req: NextRequest) {
             userAgent: req.headers.get('user-agent') || undefined
         })
 
-        const redirectUrlWithToken = `${resolution.redirectUrl}?token=${session.sessionToken}`
+        // Generate Exchange Code
+        const exchangeCode = await CrossPortalSessionService.createExchangeCode(session.sessionToken)
+        const redirectUrlWithCode = `${resolution.redirectUrl}?code=${exchangeCode}`
 
         const response = NextResponse.json({
             success: true,
-            redirectUrl: redirectUrlWithToken,
+            redirectUrl: redirectUrlWithCode,
             user: {
                 id: resolution.userId,
                 email: resolution.email,

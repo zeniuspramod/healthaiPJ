@@ -1,12 +1,36 @@
 
 import { NextRequest, NextResponse } from 'next/server'
-import { managementDb } from '@healthai/database'
-import { AdministratorProvisioningService } from '@healthai/services'
+import {
+    AdministratorProvisioningService,
+    VerificationTokenService,
+    SuperAdminService,
+    AuthIdentityService,
+    TenantService,
+    RateLimiter
+} from '@healthai/services'
+import { ServiceURLs } from '@healthai/config'
 import bcrypt from 'bcryptjs'
 import crypto from 'crypto'
 
+// Rate limiter: 5 activation attempts per minute per IP
+const activateRateLimiter = new RateLimiter({
+    maxRequests: 5,
+    windowMs: 60 * 1000, // 1 minute
+})
+
 export async function POST(req: NextRequest) {
     try {
+        // 1. Rate Limiting Check
+        const ip = req.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown'
+        const rateLimit = activateRateLimiter.check(ip)
+
+        if (!rateLimit.allowed) {
+            return NextResponse.json(
+                { success: false, error: 'Too many activation attempts. Please try again later.' },
+                { status: 429 }
+            )
+        }
+
         const body = await req.json()
         const { token, email, password, tenantId } = body
 
@@ -20,16 +44,10 @@ export async function POST(req: NextRequest) {
         // 1. Verify Token
         const tokenHash = crypto.createHash('sha256').update(token).digest('hex')
 
-        const verificationRecord = await managementDb.verificationToken.findFirst({
-            where: {
-                identifier: email,
-                token: tokenHash,
-                isUsed: false,
-                expires: {
-                    gt: new Date()
-                }
-            }
-        })
+        const verificationRecord = await VerificationTokenService.findValidToken(
+            tokenHash,
+            email
+        )
 
         if (!verificationRecord) {
             return NextResponse.json(
@@ -50,38 +68,25 @@ export async function POST(req: NextRequest) {
         } else {
             // Super Admin (No tenantId)
             // Just ensure account is active (password is managed by AuthIdentity)
-            await managementDb.superAdmin.update({
-                where: { email: email },
-                data: { isActive: true }
-            })
+            await SuperAdminService.activateSuperAdmin(email)
         }
 
         // 4. Update AuthIdentity (Centralized Auth)
-        await managementDb.authIdentity.update({
-            where: { email: email },
-            data: {
-                passwordHash: hashedPassword,
-                isEmailVerified: true,
-                isActive: true
-            }
+        await AuthIdentityService.updateIdentity(email, {
+            passwordHash: hashedPassword,
+            isEmailVerified: true,
+            isActive: true
         })
 
         // 5. Mark Token as Used
-        await managementDb.verificationToken.update({
-            where: { id: verificationRecord.id },
-            data: {
-                isUsed: true,
-                usedAt: new Date()
-            }
-        })
+        await VerificationTokenService.markAsUsed(verificationRecord.id)
 
         // 6. Return Redirect URL
         let redirectUrl = '/'
         if (verificationRecord.tenantId) {
-            const tenant = await managementDb.tenant.findUnique({
-                where: { id: verificationRecord.tenantId },
-                select: { tenantPortalUrl: true, type: true }
-            })
+            // Replaced direct DB access with TenantService
+            const tenant = await TenantService.getTenant(verificationRecord.tenantId)
+
             if (tenant) {
                 // Priority:
                 // 1. Tenant-specific URL (custom domain)
@@ -90,13 +95,13 @@ export async function POST(req: NextRequest) {
                 if (tenant.tenantPortalUrl) {
                     redirectUrl = tenant.tenantPortalUrl
                 } else if (tenant.type === 'diagnostic_center') {
-                    redirectUrl = process.env.DIAGNOSTIC_PORTAL_URL || 'http://localhost:3003'
+                    redirectUrl = ServiceURLs.diagnostic.public
                 } else {
-                    redirectUrl = process.env.TENANT_PORTAL_URL || 'http://localhost:3001'
+                    redirectUrl = ServiceURLs.tenant.public
                 }
             }
         } else {
-            redirectUrl = process.env.SUPER_ADMIN_URL || 'http://localhost:3000'
+            redirectUrl = ServiceURLs.superAdmin.public
         }
 
         return NextResponse.json({

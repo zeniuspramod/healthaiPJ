@@ -3,25 +3,23 @@ import { NextRequest, NextResponse } from 'next/server'
 import { cookies } from 'next/headers'
 import { CrossPortalSessionService } from '@healthai/services'
 
-export async function GET(req: NextRequest) {
-    const searchParams = req.nextUrl.searchParams
-    const token = searchParams.get('token')
+export async function GET(request: NextRequest) {
+    const searchParams = request.nextUrl.searchParams
+    const code = searchParams.get('code')
 
-    if (!token) {
-        return NextResponse.redirect(new URL('/login?error=missing_token', req.url))
+    const authGatewayUrl = process.env.NEXT_PUBLIC_AUTH_GATEWAY_URL || 'http://localhost:3004'
+
+    if (!code) {
+        return NextResponse.redirect(new URL(`${authGatewayUrl}/login?error=missing_code`, request.url))
     }
 
     try {
-        console.log(`[Diagnostic Callback] Processing token: ${token.substring(0, 10)}...`)
+        // Exchange code for session token
+        const sessionToken = await CrossPortalSessionService.exchangeCodeForSession(code)
 
-        // Exchange token for session cookie
-        // 1. Validate token with Redis/DB via shared service
-        // Note: validateSession throws if invalid
-        const sessionData = await CrossPortalSessionService.validateSession(token)
-
-        if (!sessionData) {
-            console.error('[Diagnostic Callback] Invalid or expired token')
-            return NextResponse.redirect(new URL('/login?error=invalid_token', req.url))
+        if (!sessionToken) {
+            console.error('[Auth Callback] Invalid or expired exchange code')
+            return NextResponse.redirect(new URL(`${authGatewayUrl}/login?error=invalid_code`, request.url))
         }
 
         console.log(`[Diagnostic Callback] Token valid. data:`, sessionData)

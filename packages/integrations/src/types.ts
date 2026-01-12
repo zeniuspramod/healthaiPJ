@@ -246,6 +246,7 @@ export interface ExotelConfig {
     provider: 'exotel'
     apiKey: string
     apiToken: string
-    sid: string
+    accountSid: string
     appId: string
+    callerId: string
 }

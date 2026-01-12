@@ -1,6 +1,0 @@
-[dotenv@17.2.3] injecting env (0) from apps\tenant\.env -- tip: ✅ audit secrets and track compliance: https://dotenvx.com/ops
---- DEBUG LOGIN SCRIPT ---
-Tenant: cmk6tvpcd0000k4ertdctyw07
-Checking Management DB License access...
-Management DB URL: postgresql://postgres:zenius@123@localhost:5432/healthai_super_admin?schema=public
-Licenses found: 0

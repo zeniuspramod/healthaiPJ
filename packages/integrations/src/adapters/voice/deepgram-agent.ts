@@ -7,6 +7,9 @@
 
 export {
     DeepgramAgentClient,
-    DeepgramAgentConfig,
     createDeepgramAgentClient
+} from './deepgram-provider'
+
+export type {
+    DeepgramAgentConfig
 } from './deepgram-provider'

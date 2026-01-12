@@ -1281,7 +1281,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "C:\\Apps\\healthai-platform\\packages\\database\\src\\generated\\diagnostic-client",
+      "value": "C:\\Apps\\healthai\\healthai-platform\\packages\\database\\src\\generated\\diagnostic-client",
       "fromEnvVar": null
     },
     "config": {
@@ -1295,7 +1295,7 @@ const config = {
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "C:\\Apps\\healthai-platform\\packages\\database\\prisma\\diagnostic\\schema.prisma",
+    "sourceFilePath": "C:\\Apps\\healthai\\healthai-platform\\packages\\database\\prisma\\diagnostic\\schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {

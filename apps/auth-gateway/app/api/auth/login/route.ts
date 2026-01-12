@@ -1,15 +1,53 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { UserResolverService, CrossPortalSessionService } from '@healthai/services'
 import { z } from 'zod'
+import { UserResolverService, CrossPortalSessionService, RateLimiter } from '@healthai/services'
+
+// Rate limiter: 5 login attempts per minute per IP
+const loginRateLimiter = new RateLimiter({
+    maxRequests: 5,
+    windowMs: 60 * 1000, // 1 minute
+})
 
 const loginSchema = z.object({
-    email: z.string().email('Invalid email address'),
-    password: z.string().min(1, 'Password is required')
+    email: z.string().email(),
+    password: z.string().min(1)
 })
 
 export async function POST(req: NextRequest) {
     try {
-        // 1. Validate request body
+        // ═══════════════════════════════════════════════════════════
+        // 1. RATE LIMITING CHECK
+        // ═══════════════════════════════════════════════════════════
+        const ip = req.headers.get('x-forwarded-for')?.split(',')[0].trim()
+            || req.headers.get('x-real-ip')
+            || 'unknown'
+
+        const rateLimit = loginRateLimiter.check(ip)
+
+        if (!rateLimit.allowed) {
+            const resetIn = Math.ceil((rateLimit.resetAt - Date.now()) / 1000)
+            console.log(`[Auth Gateway] Rate limit exceeded for IP: ${ip}`)
+
+            return NextResponse.json(
+                {
+                    success: false,
+                    error: `Too many login attempts. Please try again in ${resetIn} seconds.`
+                },
+                {
+                    status: 429,
+                    headers: {
+                        'X-RateLimit-Limit': '5',
+                        'X-RateLimit-Remaining': '0',
+                        'X-RateLimit-Reset': rateLimit.resetAt.toString(),
+                        'Retry-After': resetIn.toString(),
+                    }
+                }
+            )
+        }
+
+        // ═══════════════════════════════════════════════════════════
+        // 2. VALIDATE REQUEST BODY
+        // ═══════════════════════════════════════════════════════════
         const body = await req.json()
         const validation = loginSchema.safeParse(body)
 
@@ -49,8 +87,7 @@ export async function POST(req: NextRequest) {
         }
 
         // 4. Create cross-portal session (No MFA or MFA not enabled)
-        const sessionService = CrossPortalSessionService
-        const session = await sessionService.createSession({
+        const session = await CrossPortalSessionService.createSession({
             userId: resolution.userId,
             email: resolution.email,
             role: resolution.role,
@@ -59,14 +96,18 @@ export async function POST(req: NextRequest) {
             deploymentModel: resolution.deploymentModel,
             databaseUrl: resolution.databaseUrl,
             targetPortal: resolution.targetPortal,
+            firstName: resolution.firstName,      // ✅ Store profile data
+            lastName: resolution.lastName,        // ✅ Store profile data
+            tenantName: resolution.tenantName,    // ✅ Store profile data
             ipAddress: req.headers.get('x-forwarded-for') || req.headers.get('x-real-ip') || undefined,
             userAgent: req.headers.get('user-agent') || undefined
         })
 
-        // 5. Append token to redirect URL for cross-domain authentication
-        const redirectUrlWithToken = `${resolution.redirectUrl}?token=${session.sessionToken}`
+        // Generate Exchange Code
+        const exchangeCode = await CrossPortalSessionService.createExchangeCode(session.sessionToken)
+        const redirectUrlWithCode = `${resolution.redirectUrl}?code=${exchangeCode}`
 
-        // 6. Set session cookie (for same-domain requests)
+        // 5. Set session cookie (for same-domain requests)
         const response = NextResponse.json({
             success: true,
             redirectUrl: redirectUrlWithToken,

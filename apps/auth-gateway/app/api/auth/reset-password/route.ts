@@ -1,21 +1,63 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { AuthIdentityService } from '@healthai/services'
-import { managementDb } from '@healthai/database' // Import DB for token lookup
+import { AuthIdentityService, VerificationTokenService, RateLimiter } from '@healthai/services'
 import { z } from 'zod'
 import jwt from 'jsonwebtoken'
-import crypto from 'crypto' // Import crypto for hashing
+import crypto from 'crypto'
 
-const resetSchema = z.object({
-    token: z.string().min(1, 'Token is required'),
-    password: z.string().min(8, 'Password must be at least 8 characters')
+// Rate limiter: 5 reset-password attempts per minute per IP
+const resetPasswordRateLimiter = new RateLimiter({
+    maxRequests: 5,
+    windowMs: 60 * 1000, // 1 minute
 })
 
-const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret-do-not-use-in-prod'
+const resetPasswordSchema = z.object({
+    token: z.string(),
+    password: z.string().min(8)
+})
+
+// JWT_SECRET is required for password reset token verification
+const JWT_SECRET = process.env.JWT_SECRET as string
+if (!JWT_SECRET) {
+    throw new Error(
+        '❌ JWT_SECRET environment variable is required for password reset functionality.\n' +
+        'Add it to your .env file with a secure random value.\n' +
+        'Example: JWT_SECRET=your-secure-random-secret-here'
+    )
+}
 
 export async function POST(req: NextRequest) {
     try {
+        // Rate limiting check
+        const ip = req.headers.get('x-forwarded-for')?.split(',')[0].trim()
+            || req.headers.get('x-real-ip')
+            || 'unknown'
+
+        const rateLimit = resetPasswordRateLimiter.check(ip)
+
+        if (!rateLimit.allowed) {
+            const resetIn = Math.ceil((rateLimit.resetAt - Date.now()) / 1000)
+            console.log(`[Auth Gateway] Reset password rate limit exceeded for IP: ${ip}`)
+
+            return NextResponse.json(
+                {
+                    success: false,
+                    error: `Too many password reset attempts. Please try again in ${resetIn} seconds.`
+                },
+                {
+                    status: 429,
+                    headers: {
+                        'X-RateLimit-Limit': '5',
+                        'X-RateLimit-Remaining': '0',
+                        'X-RateLimit-Reset': rateLimit.resetAt.toString(),
+                        'Retry-After': resetIn.toString(),
+                    }
+                }
+            )
+        }
+
+        // Validate request body
         const body = await req.json()
-        const validation = resetSchema.safeParse(body)
+        const validation = resetPasswordSchema.safeParse(body)
 
         if (!validation.success) {
             return NextResponse.json(
@@ -43,19 +85,14 @@ export async function POST(req: NextRequest) {
         if (!email) {
             const tokenHash = crypto.createHash('sha256').update(token).digest('hex')
 
-            const verificationRecord = await managementDb.verificationToken.findFirst({
-                where: {
-                    token: tokenHash,
-                    type: 'RESET_PASSWORD',
-                    expires: { gt: new Date() }
-                }
-            })
+            const verificationRecord = await VerificationTokenService.findValidToken(
+                tokenHash,
+                undefined,
+                'RESET_PASSWORD'
+            )
 
             if (verificationRecord) {
                 email = verificationRecord.identifier
-
-                // Optional: Validated token, we should probably invalidate it AFTER successful password reset
-                // But we can store the ID to delete later
             }
         }
 
@@ -92,15 +129,9 @@ export async function POST(req: NextRequest) {
         })
 
         // 4. Invalidate Token (if it was opaque)
-        // We hash again to find it to delete
         const tokenHash = crypto.createHash('sha256').update(token).digest('hex')
         try {
-            await managementDb.verificationToken.deleteMany({
-                where: {
-                    token: tokenHash,
-                    type: 'RESET_PASSWORD'
-                }
-            })
+            await VerificationTokenService.invalidateToken(tokenHash, 'RESET_PASSWORD')
         } catch (e) {
             // Ignore if it wasn't there (JWT case)
         }

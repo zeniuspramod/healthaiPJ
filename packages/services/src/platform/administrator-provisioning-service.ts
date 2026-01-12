@@ -13,6 +13,7 @@ import { sendTenantAdminWelcomeEmail, sendTenantAdminPasswordResetEmail } from '
 import { Client } from 'pg'
 import crypto from 'crypto'
 import bcrypt from 'bcryptjs'
+import { ServiceURLs } from '@healthai/config'
 
 export interface CreateAdministratorDto {
     firstName: string
@@ -202,7 +203,7 @@ export class AdministratorProvisioningService {
             }
 
             const tenant = result[0]
-            const loginUrl = tenant.tenantPortalUrl || process.env.TENANT_PORTAL_URL || 'http://localhost:3001'
+            const loginUrl = tenant.tenantPortalUrl || ServiceURLs.tenant.public
 
             await sendTenantAdminWelcomeEmail(tenantId, email, {
                 email,
@@ -240,7 +241,7 @@ export class AdministratorProvisioningService {
             }
 
             const tenant = result[0]
-            const loginUrl = tenant.tenantPortalUrl || process.env.TENANT_PORTAL_URL || 'http://localhost:3001'
+            const loginUrl = tenant.tenantPortalUrl || ServiceURLs.tenant.public
 
             await sendTenantAdminPasswordResetEmail(tenantId, email, {
                 adminName: `${firstName} ${lastName}`,
@@ -322,7 +323,7 @@ export class AdministratorProvisioningService {
 
             if (adminData.passwordMethod !== 'manual' && activationToken) {
                 // Construct Activation Link matching plan
-                const authGatewayUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3004'
+                const authGatewayUrl = ServiceURLs.authGateway.public
                 const activationLink = `${authGatewayUrl}/activate?token=${activationToken}&email=${encodeURIComponent(adminData.email)}&tenantId=${tenantId}`
 
                 // Send welcome email with activation link
@@ -610,7 +611,7 @@ export class AdministratorProvisioningService {
             }
 
             // Construct Reset Link
-            const authGatewayUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3004'
+            const authGatewayUrl = ServiceURLs.authGateway.public
             const resetLink = `${authGatewayUrl}/activate?token=${resetToken}&email=${encodeURIComponent(user.email)}&tenantId=${tenantId}&type=reset`
 
             // Send password reset email
@@ -1408,7 +1409,7 @@ export class AdministratorProvisioningService {
                                 tenantId: tenant.id,
                                 tenantName: tenant.name,
                                 deploymentModel: tenant.deploymentModel,
-                                superAdminApiUrl: process.env.SUPER_ADMIN_API_BASE_URL || 'http://localhost:3000/api',
+                                superAdminApiUrl: ServiceURLs.superAdmin.api,
                                 superAdminApiKey: 'encrypted_placeholder',
                                 timezone: tenant.timezone || 'Asia/Kolkata',
                                 workingHoursStart: '09:00',
@@ -1455,7 +1456,7 @@ export class AdministratorProvisioningService {
                                 tenantId: tenant.id,
                                 tenantName: tenant.name,
                                 deploymentModel: tenant.deploymentModel,
-                                superAdminApiUrl: process.env.SUPER_ADMIN_API_BASE_URL || 'http://localhost:3000/api',
+                                superAdminApiUrl: ServiceURLs.superAdmin.api,
                                 superAdminApiKey: 'encrypted_placeholder',
                                 timezone: tenant.timezone || 'UTC',
                                 workingHoursStart: '09:00',

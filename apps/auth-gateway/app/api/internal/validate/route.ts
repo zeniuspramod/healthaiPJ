@@ -34,28 +34,23 @@ export async function GET(req: NextRequest) {
         console.log(`[Auth Gateway] Validating token: ${token.substring(0, 10)}...`)
         const sessionService = CrossPortalSessionService
         const session = await sessionService.validateSession(token)
+
+        if (!session) {
+            return NextResponse.json(
+                { valid: false, error: 'Invalid or expired session' },
+                { status: 401 }
+            )
+        }
+
         console.log(`[Auth Gateway] Session valid for user: ${session.email}`)
 
-        // Enrich with user info from UserResolverService
-        const { UserResolverService } = await import('@healthai/services')
-        let enrichedUser = {
-            firstName: '',
-            lastName: '',
-            tenantName: null as string | null
+        // ✅ Use cached profile data from session (eliminates 30-40s getUserDetails() call)
+        const enrichedUser = {
+            firstName: session.firstName || '',
+            lastName: session.lastName || '',
+            tenantName: session.tenantName || null
         }
-
-        try {
-            console.log('[Auth Gateway] Fetching enriched user details...')
-            enrichedUser = await UserResolverService.getUserDetails(
-                session.userId,
-                session.targetPortal,
-                session.tenantId
-            )
-            console.log('[Auth Gateway] User details enriched successfully')
-        } catch (enrichError) {
-            console.warn('[Auth Gateway] Failed to enrich session with user details:', enrichError)
-            // Non-fatal, continue with basic session info
-        }
+        console.log('[Auth Gateway] Using cached user details from session')
 
         return NextResponse.json({
             valid: true,

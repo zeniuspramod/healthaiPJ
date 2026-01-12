@@ -6,6 +6,7 @@
 import { managementDb, ApplicationClient, getTenantContext, getDiagnosticTenantContext, ManagementTypes } from '@healthai/database'
 import { DatabaseIsolationService } from '../infrastructure/database-isolation-service'
 import { AuthIdentityService } from './auth-identity-service'
+import { ServiceURLs } from '@healthai/config'
 
 export interface UserResolution {
     userId: string
@@ -181,45 +182,32 @@ export class UserResolverService {
             if (tenantId) {
                 const tenant = await managementDb.tenant.findUnique({
                     where: { id: tenantId },
-                    select: { name: true, deploymentModel: true, dedicatedDatabaseUrl: true }
+                    select: { name: true }
                 })
                 if (tenant) {
                     result.tenantName = tenant.name
                 }
             }
 
-            // 3. Application/Diagnostic User
+
+            // 3. Application/Diagnostic User - ✅ OPTIMIZED: Use connection pooling
             if (tenantId) {
-                const connection = await DatabaseIsolationService.getTenantDatabaseConnection(tenantId, portal)
+                // ✅ Use existing pooled connection instead of creating new client
+                const context = (portal === 'diagnostic' || portal === 'diagnostic_center'
+                    ? await getDiagnosticTenantContext(tenantId)
+                    : await getTenantContext(tenantId)) as any
 
-                let db: any
+                const user = await context.db.user.findUnique({
+                    where: { id: userId },
+                    select: { firstName: true, lastName: true }
+                })
 
-                if (portal === 'diagnostic' || portal === 'diagnostic_center') {
-                    const { DiagnosticClient } = await import('@healthai/database')
-                    db = new DiagnosticClient({
-                        datasources: { db: { url: connection.connectionString } }
-                    })
-                } else {
-                    db = new ApplicationClient({
-                        datasources: { db: { url: connection.connectionString } }
-                    })
+                if (user) {
+                    result.firstName = user.firstName
+                    result.lastName = user.lastName
                 }
 
-                try {
-                    const user = await db.user.findUnique({
-                        where: { id: userId },
-                        select: { firstName: true, lastName: true }
-                    })
-
-                    if (user) {
-                        result.firstName = user.firstName
-                        result.lastName = user.lastName
-                    }
-                } finally {
-                    if (connection.type === 'dedicated') {
-                        await db.$disconnect()
-                    }
-                }
+                // ✅ No disconnect needed - connection pool handles it
             }
 
             return result
@@ -230,14 +218,16 @@ export class UserResolverService {
     }
 
     /**
-    * Build redirect URL based on target portal
-    */
+     * Build redirect URL based on target portal
+     */
     private static buildRedirectUrl(portal: string): string {
+        // ✅ Use ServiceURLs from config instead of hardcoded URLs
         const baseUrls: Record<string, string> = {
-            super_admin: process.env.SUPER_ADMIN_URL || 'http://localhost:3000',
-            tenant: process.env.TENANT_PORTAL_URL || 'http://localhost:3001',
-            patient: process.env.PATIENT_PORTAL_URL || 'http://localhost:3002',
-            diagnostic: process.env.DIAGNOSTIC_PORTAL_URL || 'http://localhost:3003'
+            super_admin: ServiceURLs.superAdmin.public,
+            tenant: ServiceURLs.tenant.public,
+            patient: ServiceURLs.patient.public,
+            diagnostic: ServiceURLs.diagnostic.public,
+            diagnostic_center: ServiceURLs.diagnostic.public
         }
 
         return `${baseUrls[portal]}/api/auth/callback`

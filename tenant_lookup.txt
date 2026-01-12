@@ -1,8 +1,0 @@
-[dotenv@17.2.3] injecting env (0) from apps\tenant\.env -- tip: ✅ audit secrets and track compliance: https://dotenvx.com/ops
---- DEBUG TENANT LOOKUP ---
-Management DB URL: postgresql://postgres:zenius@123@localhost:5432/healthai_super_admin?schema=public
-Looking up tenant: cmk6tvpcd0000k4ertdctyw07
-✅ Tenant Found!
-Type: hospital
-Deployment: shared
-Tenant is HOSPITAL/CLINIC. Should use Application DB.

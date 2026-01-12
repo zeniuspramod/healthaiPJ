@@ -15,6 +15,9 @@ export interface CrossPortalCreateSessionParams {
     deploymentModel: string | null
     databaseUrl: string | null
     targetPortal: string
+    firstName?: string
+    lastName?: string
+    tenantName?: string | null
     ipAddress?: string
     userAgent?: string
     deviceFingerprint?: string
@@ -31,6 +34,9 @@ export interface CrossPortalSessionData {
     deploymentModel: string | null
     databaseUrl: string | null
     targetPortal: string
+    firstName?: string
+    lastName?: string
+    tenantName?: string | null
     expiresAt: Date
     lastActivityAt: Date
     createdAt: Date
@@ -55,6 +61,9 @@ export class CrossPortalSessionService {
                 deploymentModel: params.deploymentModel,
                 databaseUrl: params.databaseUrl,
                 targetPortal: params.targetPortal,
+                firstName: params.firstName || null,
+                lastName: params.lastName || null,
+                tenantName: params.tenantName || null,
                 ipAddress: params.ipAddress || null,
                 userAgent: params.userAgent || null,
                 deviceFingerprint: params.deviceFingerprint || null,
@@ -75,6 +84,9 @@ export class CrossPortalSessionService {
             deploymentModel: session.deploymentModel,
             databaseUrl: session.databaseUrl,
             targetPortal: session.targetPortal,
+            firstName: session.firstName || undefined,
+            lastName: session.lastName || undefined,
+            tenantName: session.tenantName || undefined,
             expiresAt: session.expiresAt,
             lastActivityAt: session.lastActivityAt,
             createdAt: session.createdAt
@@ -115,6 +127,9 @@ export class CrossPortalSessionService {
                 deploymentModel: session.deploymentModel,
                 databaseUrl: session.databaseUrl,
                 targetPortal: session.targetPortal,
+                firstName: session.firstName || undefined,
+                lastName: session.lastName || undefined,
+                tenantName: session.tenantName || undefined,
                 expiresAt: session.expiresAt,
                 lastActivityAt: session.lastActivityAt,
                 createdAt: session.createdAt
@@ -187,6 +202,9 @@ export class CrossPortalSessionService {
             deploymentModel: session.deploymentModel,
             databaseUrl: session.databaseUrl,
             targetPortal: session.targetPortal,
+            firstName: session.firstName || undefined,
+            lastName: session.lastName || undefined,
+            tenantName: session.tenantName || undefined,
             expiresAt: session.expiresAt,
             lastActivityAt: session.lastActivityAt,
             createdAt: session.createdAt
@@ -198,5 +216,55 @@ export class CrossPortalSessionService {
      */
     private static generateToken(): string {
         return crypto.randomBytes(32).toString('hex')
+    }
+
+    /**
+     * Create an exchange code for a session token
+     * This code is short-lived and one-time use
+     */
+    static async createExchangeCode(sessionToken: string): Promise<string> {
+        const code = crypto.randomBytes(32).toString('hex')
+        const hashedCode = crypto.createHash('sha256').update(code).digest('hex')
+
+        // Expires in 30 seconds
+        const expires = new Date(Date.now() + 30 * 1000)
+
+        await managementDb.verificationToken.create({
+            data: {
+                identifier: sessionToken, // Store session token in identifier
+                token: hashedCode,        // Store hashed code in token
+                type: 'SESSION_EXCHANGE',
+                expires
+            }
+        })
+
+        return code
+    }
+
+    /**
+     * Exchange a code for a session token
+     */
+    static async exchangeCodeForSession(code: string): Promise<string | null> {
+        const hashedCode = crypto.createHash('sha256').update(code).digest('hex')
+
+        const record = await managementDb.verificationToken.findFirst({
+            where: {
+                token: hashedCode,
+                type: 'SESSION_EXCHANGE',
+                expires: { gt: new Date() },
+                isUsed: false
+            }
+        })
+
+        if (!record) {
+            return null
+        }
+
+        // Mark as used / delete
+        await managementDb.verificationToken.delete({
+            where: { id: record.id }
+        })
+
+        return record.identifier
     }
 }

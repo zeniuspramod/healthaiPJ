@@ -10,7 +10,7 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
+  url      = env("APPLICATION_DATABASE_URL")
 }
 
 // ============================================
@@ -58,7 +58,11 @@ model User {
   lastName  String
   role      String // admin, doctor, nurse, receptionist, patient, surgeon
   phone     String
-  password  String? // Legacy field, required by DB constraint but not used for auth (AuthIdentity used instead)
+  // DEPRECATED: Password field is no longer used for authentication
+  // All authentication is handled via AuthIdentity table in super admin database
+  // This field is maintained for backward compatibility during migration period only
+  // New users should NOT have passwords set in this field - always null
+  password  String? // @deprecated - Use AuthIdentity.passwordHash in super admin database instead
   avatar    String?
   isActive  Boolean  @default(true)
   createdAt DateTime @default(now())

@@ -23,6 +23,13 @@ export * from './auth/cross-portal-session-service'
 export * from './auth/auth-identity-service'
 export * from './auth/mfa-service'
 export * from './auth/password-migration-service'
+export * from './auth/verification-token-service'
+
+// Security Services
+export * from './security/rate-limiter'
+
+// Admin Services
+export * from './admin/super-admin-service'
 
 // Platform Services (Server-Safe)
 export * from './platform/tenant-service'

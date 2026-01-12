@@ -10,6 +10,7 @@ import crypto from 'crypto'
 import { CrossPortalSessionService } from '../auth/cross-portal-session-service'
 import * as TenantNotificationService from './tenant-notification-service'
 import { AuthIdentityService } from '../auth/auth-identity-service'
+import { ServiceURLs } from '@healthai/config'
 
 export interface UserServiceCreateInput {
     tenantId: string
@@ -84,7 +85,7 @@ export class UserService {
         const tenant = await managementDb.tenant.findUnique({ where: { id: input.tenantId } })
 
         if (tenant) {
-            const authGatewayUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3004'
+            const authGatewayUrl = ServiceURLs.authGateway.public
             const activationLink = `${authGatewayUrl}/activate?token=${activationToken}&email=${encodeURIComponent(input.email)}&tenantId=${input.tenantId}`
 
             await TenantNotificationService.sendUserWelcomeEmail(input.tenantId, input.email, {
@@ -197,7 +198,7 @@ export class UserService {
             // Send Reactivation Email if explicitly activating
             if (input.isActive === true) {
                 try {
-                    const authGatewayUrl = process.env.NEXT_PUBLIC_AUTH_GATEWAY_URL || 'http://localhost:3004'
+                    const authGatewayUrl = ServiceURLs.authGateway.public
                     await TenantNotificationService.sendUserReactivationEmail(
                         tenantId,
                         user.email,
@@ -330,7 +331,7 @@ export class UserService {
         })
 
         // 5. Build Link & Send Email
-        const authGatewayUrl = process.env.NEXT_PUBLIC_AUTH_GATEWAY_URL || 'http://localhost:3004'
+        const authGatewayUrl = ServiceURLs.authGateway.public
         const resetLink = `${authGatewayUrl}/reset-password?token=${resetToken}&email=${encodeURIComponent(user.email)}`
 
         // 6. Send Email

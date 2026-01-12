@@ -15715,6 +15715,9 @@ export namespace Prisma {
     deploymentModel: string | null
     databaseUrl: string | null
     targetPortal: string | null
+    firstName: string | null
+    lastName: string | null
+    tenantName: string | null
     ipAddress: string | null
     userAgent: string | null
     deviceFingerprint: string | null
@@ -15734,6 +15737,9 @@ export namespace Prisma {
     deploymentModel: string | null
     databaseUrl: string | null
     targetPortal: string | null
+    firstName: string | null
+    lastName: string | null
+    tenantName: string | null
     ipAddress: string | null
     userAgent: string | null
     deviceFingerprint: string | null
@@ -15753,6 +15759,9 @@ export namespace Prisma {
     deploymentModel: number
     databaseUrl: number
     targetPortal: number
+    firstName: number
+    lastName: number
+    tenantName: number
     ipAddress: number
     userAgent: number
     deviceFingerprint: number
@@ -15774,6 +15783,9 @@ export namespace Prisma {
     deploymentModel?: true
     databaseUrl?: true
     targetPortal?: true
+    firstName?: true
+    lastName?: true
+    tenantName?: true
     ipAddress?: true
     userAgent?: true
     deviceFingerprint?: true
@@ -15793,6 +15805,9 @@ export namespace Prisma {
     deploymentModel?: true
     databaseUrl?: true
     targetPortal?: true
+    firstName?: true
+    lastName?: true
+    tenantName?: true
     ipAddress?: true
     userAgent?: true
     deviceFingerprint?: true
@@ -15812,6 +15827,9 @@ export namespace Prisma {
     deploymentModel?: true
     databaseUrl?: true
     targetPortal?: true
+    firstName?: true
+    lastName?: true
+    tenantName?: true
     ipAddress?: true
     userAgent?: true
     deviceFingerprint?: true
@@ -15904,6 +15922,9 @@ export namespace Prisma {
     deploymentModel: string | null
     databaseUrl: string | null
     targetPortal: string
+    firstName: string | null
+    lastName: string | null
+    tenantName: string | null
     ipAddress: string | null
     userAgent: string | null
     deviceFingerprint: string | null
@@ -15940,6 +15961,9 @@ export namespace Prisma {
     deploymentModel?: boolean
     databaseUrl?: boolean
     targetPortal?: boolean
+    firstName?: boolean
+    lastName?: boolean
+    tenantName?: boolean
     ipAddress?: boolean
     userAgent?: boolean
     deviceFingerprint?: boolean
@@ -15959,6 +15983,9 @@ export namespace Prisma {
     deploymentModel?: boolean
     databaseUrl?: boolean
     targetPortal?: boolean
+    firstName?: boolean
+    lastName?: boolean
+    tenantName?: boolean
     ipAddress?: boolean
     userAgent?: boolean
     deviceFingerprint?: boolean
@@ -15978,6 +16005,9 @@ export namespace Prisma {
     deploymentModel?: boolean
     databaseUrl?: boolean
     targetPortal?: boolean
+    firstName?: boolean
+    lastName?: boolean
+    tenantName?: boolean
     ipAddress?: boolean
     userAgent?: boolean
     deviceFingerprint?: boolean
@@ -16001,6 +16031,9 @@ export namespace Prisma {
       deploymentModel: string | null
       databaseUrl: string | null
       targetPortal: string
+      firstName: string | null
+      lastName: string | null
+      tenantName: string | null
       ipAddress: string | null
       userAgent: string | null
       deviceFingerprint: string | null
@@ -16410,6 +16443,9 @@ export namespace Prisma {
     readonly deploymentModel: FieldRef<"CrossPortalSession", 'String'>
     readonly databaseUrl: FieldRef<"CrossPortalSession", 'String'>
     readonly targetPortal: FieldRef<"CrossPortalSession", 'String'>
+    readonly firstName: FieldRef<"CrossPortalSession", 'String'>
+    readonly lastName: FieldRef<"CrossPortalSession", 'String'>
+    readonly tenantName: FieldRef<"CrossPortalSession", 'String'>
     readonly ipAddress: FieldRef<"CrossPortalSession", 'String'>
     readonly userAgent: FieldRef<"CrossPortalSession", 'String'>
     readonly deviceFingerprint: FieldRef<"CrossPortalSession", 'String'>
@@ -55245,6 +55281,9 @@ export namespace Prisma {
     deploymentModel: 'deploymentModel',
     databaseUrl: 'databaseUrl',
     targetPortal: 'targetPortal',
+    firstName: 'firstName',
+    lastName: 'lastName',
+    tenantName: 'tenantName',
     ipAddress: 'ipAddress',
     userAgent: 'userAgent',
     deviceFingerprint: 'deviceFingerprint',
@@ -56971,6 +57010,9 @@ export namespace Prisma {
     deploymentModel?: StringNullableFilter<"CrossPortalSession"> | string | null
     databaseUrl?: StringNullableFilter<"CrossPortalSession"> | string | null
     targetPortal?: StringFilter<"CrossPortalSession"> | string
+    firstName?: StringNullableFilter<"CrossPortalSession"> | string | null
+    lastName?: StringNullableFilter<"CrossPortalSession"> | string | null
+    tenantName?: StringNullableFilter<"CrossPortalSession"> | string | null
     ipAddress?: StringNullableFilter<"CrossPortalSession"> | string | null
     userAgent?: StringNullableFilter<"CrossPortalSession"> | string | null
     deviceFingerprint?: StringNullableFilter<"CrossPortalSession"> | string | null
@@ -56990,6 +57032,9 @@ export namespace Prisma {
     deploymentModel?: SortOrderInput | SortOrder
     databaseUrl?: SortOrderInput | SortOrder
     targetPortal?: SortOrder
+    firstName?: SortOrderInput | SortOrder
+    lastName?: SortOrderInput | SortOrder
+    tenantName?: SortOrderInput | SortOrder
     ipAddress?: SortOrderInput | SortOrder
     userAgent?: SortOrderInput | SortOrder
     deviceFingerprint?: SortOrderInput | SortOrder
@@ -57012,6 +57057,9 @@ export namespace Prisma {
     deploymentModel?: StringNullableFilter<"CrossPortalSession"> | string | null
     databaseUrl?: StringNullableFilter<"CrossPortalSession"> | string | null
     targetPortal?: StringFilter<"CrossPortalSession"> | string
+    firstName?: StringNullableFilter<"CrossPortalSession"> | string | null
+    lastName?: StringNullableFilter<"CrossPortalSession"> | string | null
+    tenantName?: StringNullableFilter<"CrossPortalSession"> | string | null
     ipAddress?: StringNullableFilter<"CrossPortalSession"> | string | null
     userAgent?: StringNullableFilter<"CrossPortalSession"> | string | null
     deviceFingerprint?: StringNullableFilter<"CrossPortalSession"> | string | null
@@ -57031,6 +57079,9 @@ export namespace Prisma {
     deploymentModel?: SortOrderInput | SortOrder
     databaseUrl?: SortOrderInput | SortOrder
     targetPortal?: SortOrder
+    firstName?: SortOrderInput | SortOrder
+    lastName?: SortOrderInput | SortOrder
+    tenantName?: SortOrderInput | SortOrder
     ipAddress?: SortOrderInput | SortOrder
     userAgent?: SortOrderInput | SortOrder
     deviceFingerprint?: SortOrderInput | SortOrder
@@ -57056,6 +57107,9 @@ export namespace Prisma {
     deploymentModel?: StringNullableWithAggregatesFilter<"CrossPortalSession"> | string | null
     databaseUrl?: StringNullableWithAggregatesFilter<"CrossPortalSession"> | string | null
     targetPortal?: StringWithAggregatesFilter<"CrossPortalSession"> | string
+    firstName?: StringNullableWithAggregatesFilter<"CrossPortalSession"> | string | null
+    lastName?: StringNullableWithAggregatesFilter<"CrossPortalSession"> | string | null
+    tenantName?: StringNullableWithAggregatesFilter<"CrossPortalSession"> | string | null
     ipAddress?: StringNullableWithAggregatesFilter<"CrossPortalSession"> | string | null
     userAgent?: StringNullableWithAggregatesFilter<"CrossPortalSession"> | string | null
     deviceFingerprint?: StringNullableWithAggregatesFilter<"CrossPortalSession"> | string | null
@@ -61637,6 +61691,9 @@ export namespace Prisma {
     deploymentModel?: string | null
     databaseUrl?: string | null
     targetPortal: string
+    firstName?: string | null
+    lastName?: string | null
+    tenantName?: string | null
     ipAddress?: string | null
     userAgent?: string | null
     deviceFingerprint?: string | null
@@ -61656,6 +61713,9 @@ export namespace Prisma {
     deploymentModel?: string | null
     databaseUrl?: string | null
     targetPortal: string
+    firstName?: string | null
+    lastName?: string | null
+    tenantName?: string | null
     ipAddress?: string | null
     userAgent?: string | null
     deviceFingerprint?: string | null
@@ -61675,6 +61735,9 @@ export namespace Prisma {
     deploymentModel?: NullableStringFieldUpdateOperationsInput | string | null
     databaseUrl?: NullableStringFieldUpdateOperationsInput | string | null
     targetPortal?: StringFieldUpdateOperationsInput | string
+    firstName?: NullableStringFieldUpdateOperationsInput | string | null
+    lastName?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantName?: NullableStringFieldUpdateOperationsInput | string | null
     ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
     userAgent?: NullableStringFieldUpdateOperationsInput | string | null
     deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
@@ -61694,6 +61757,9 @@ export namespace Prisma {
     deploymentModel?: NullableStringFieldUpdateOperationsInput | string | null
     databaseUrl?: NullableStringFieldUpdateOperationsInput | string | null
     targetPortal?: StringFieldUpdateOperationsInput | string
+    firstName?: NullableStringFieldUpdateOperationsInput | string | null
+    lastName?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantName?: NullableStringFieldUpdateOperationsInput | string | null
     ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
     userAgent?: NullableStringFieldUpdateOperationsInput | string | null
     deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
@@ -61713,6 +61779,9 @@ export namespace Prisma {
     deploymentModel?: string | null
     databaseUrl?: string | null
     targetPortal: string
+    firstName?: string | null
+    lastName?: string | null
+    tenantName?: string | null
     ipAddress?: string | null
     userAgent?: string | null
     deviceFingerprint?: string | null
@@ -61732,6 +61801,9 @@ export namespace Prisma {
     deploymentModel?: NullableStringFieldUpdateOperationsInput | string | null
     databaseUrl?: NullableStringFieldUpdateOperationsInput | string | null
     targetPortal?: StringFieldUpdateOperationsInput | string
+    firstName?: NullableStringFieldUpdateOperationsInput | string | null
+    lastName?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantName?: NullableStringFieldUpdateOperationsInput | string | null
     ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
     userAgent?: NullableStringFieldUpdateOperationsInput | string | null
     deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
@@ -61751,6 +61823,9 @@ export namespace Prisma {
     deploymentModel?: NullableStringFieldUpdateOperationsInput | string | null
     databaseUrl?: NullableStringFieldUpdateOperationsInput | string | null
     targetPortal?: StringFieldUpdateOperationsInput | string
+    firstName?: NullableStringFieldUpdateOperationsInput | string | null
+    lastName?: NullableStringFieldUpdateOperationsInput | string | null
+    tenantName?: NullableStringFieldUpdateOperationsInput | string | null
     ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
     userAgent?: NullableStringFieldUpdateOperationsInput | string | null
     deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
@@ -66661,6 +66736,9 @@ export namespace Prisma {
     deploymentModel?: SortOrder
     databaseUrl?: SortOrder
     targetPortal?: SortOrder
+    firstName?: SortOrder
+    lastName?: SortOrder
+    tenantName?: SortOrder
     ipAddress?: SortOrder
     userAgent?: SortOrder
     deviceFingerprint?: SortOrder
@@ -66680,6 +66758,9 @@ export namespace Prisma {
     deploymentModel?: SortOrder
     databaseUrl?: SortOrder
     targetPortal?: SortOrder
+    firstName?: SortOrder
+    lastName?: SortOrder
+    tenantName?: SortOrder
     ipAddress?: SortOrder
     userAgent?: SortOrder
     deviceFingerprint?: SortOrder
@@ -66699,6 +66780,9 @@ export namespace Prisma {
     deploymentModel?: SortOrder
     databaseUrl?: SortOrder
     targetPortal?: SortOrder
+    firstName?: SortOrder
+    lastName?: SortOrder
+    tenantName?: SortOrder
     ipAddress?: SortOrder
     userAgent?: SortOrder
     deviceFingerprint?: SortOrder

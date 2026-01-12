@@ -7,7 +7,7 @@ import { PrismaClient as DiagnosticClient } from './src/generated/diagnostic-cli
 export const managementDb = new ManagementClient({
     datasources: {
         db: {
-            url: process.env.MANAGEMENT_DATABASE_URL || process.env.DATABASE_URL
+            url: process.env.MANAGEMENT_DATABASE_URL || process.env.APPLICATION_DATABASE_URL
         }
     }
 });
@@ -18,7 +18,7 @@ export const managementDb = new ManagementClient({
 export const sharedApplicationDb = new ApplicationClient({
     datasources: {
         db: {
-            url: process.env.DATABASE_URL
+            url: process.env.APPLICATION_DATABASE_URL
         }
     }
 });
@@ -29,7 +29,7 @@ export const sharedApplicationDb = new ApplicationClient({
 export const sharedDiagnosticDb = new DiagnosticClient({
     datasources: {
         db: {
-            url: process.env.DIAGNOSTIC_DATABASE_URL || process.env.DATABASE_URL
+            url: process.env.DIAGNOSTIC_DATABASE_URL || process.env.APPLICATION_DATABASE_URL
         }
     }
 });
