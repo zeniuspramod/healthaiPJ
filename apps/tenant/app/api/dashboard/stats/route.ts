@@ -155,7 +155,7 @@ export async function GET(request: NextRequest) {
 
         // Calculate subscription data with days remaining
         let subscriptionData = null
-        if (activeSubscription) {
+        if (activeSubscription && activeSubscription.plan) {
             const now = new Date()
             const endDate = new Date(activeSubscription.endDate)
             const daysRemaining = Math.ceil((endDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24))

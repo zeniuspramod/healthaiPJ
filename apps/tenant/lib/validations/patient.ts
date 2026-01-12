@@ -34,26 +34,26 @@ export const createPatientSchema = z.object({
     mrn: z.string().regex(/^[A-Z0-9]{3}-\d{6}$/, "Invalid MRN format. Expected: XXX-NNNNNN").optional(),
 
     // Personal Information
-    firstName: z.string().transform(val => val.trim()).min(2, "First name must be at least 2 characters"),
-    lastName: z.string().transform(val => val.trim()).min(2, "Last name must be at least 2 characters"),
+    firstName: z.string().min(2, "First name must be at least 2 characters").transform(val => val.trim()),
+    lastName: z.string().min(2, "Last name must be at least 2 characters").transform(val => val.trim()),
     dateOfBirth: z.string().or(z.date()),
     gender: z.enum(["male", "female", "other"]),
-    email: z.string().transform(val => val.trim()).email("Invalid email address"),
+    email: z.string().email("Invalid email address").transform(val => val.trim()),
     phone: z.string()
         .transform(val => val.trim())
         .transform(normalizePhoneNumber)
         .refine(val => isValidPhoneNumber(val), {
             message: "Invalid phone number format. Examples: +91 9876543210, (555) 123-4567, 555-123-4567"
         }),
-    address: z.string().transform(val => val.trim()).min(5, "Address must be at least 5 characters"),
+    address: z.string().min(5, "Address must be at least 5 characters").transform(val => val.trim()),
     city: z.string().transform(val => val.trim()).optional(),
     state: z.string().transform(val => val.trim()).optional(),
     zipCode: z.string().transform(val => val.trim()).optional(),
     country: z.string().transform(val => val.trim()).optional(),
 
     // Emergency Contact
-    emergencyContactName: z.string().transform(val => val.trim()).min(2, "Contact name is required"),
-    emergencyContactRelationship: z.string().transform(val => val.trim()).min(2, "Relationship is required"),
+    emergencyContactName: z.string().min(2, "Contact name is required").transform(val => val.trim()),
+    emergencyContactRelationship: z.string().min(2, "Relationship is required").transform(val => val.trim()),
     emergencyContactPhone: z.string()
         .transform(val => val.trim())
         .transform(normalizePhoneNumber)
@@ -62,17 +62,17 @@ export const createPatientSchema = z.object({
         }),
 
     // Medical & Insurance
-    bloodType: z.string().transform(val => val?.trim()).optional(),
+    bloodType: z.string().optional().transform(val => val?.trim()),
     allergies: z.array(z.string()).default([]),
     familyHistory: z.array(z.object({
         relative: z.string().transform(val => val.trim()),
         condition: z.string().transform(val => val.trim()),
-        notes: z.string().transform(val => val?.trim()).optional()
+        notes: z.string().optional().transform(val => val?.trim())
     })).optional().default([]),
 
-    insuranceProvider: z.string().transform(val => val?.trim()).optional(),
-    insurancePolicyNumber: z.string().transform(val => val?.trim()).optional(),
-    insuranceGroupNumber: z.string().transform(val => val?.trim()).optional(),
+    insuranceProvider: z.string().optional().transform(val => val?.trim()),
+    insurancePolicyNumber: z.string().optional().transform(val => val?.trim()),
+    insuranceGroupNumber: z.string().optional().transform(val => val?.trim()),
 
     // Nested relations
     conditions: z.array(z.object({
@@ -113,11 +113,11 @@ export const createPatientSchema = z.object({
     })).optional().default([]),
 
     // Next-Gen Profile Fields
-    primaryLanguage: z.string().transform(val => val?.trim()).optional(),
-    photoUrl: z.string().transform(val => val?.trim()).optional(),
-    advanceDirectives: z.string().transform(val => val?.trim()).optional(),
-    preferredCommunicationMethod: z.string().transform(val => val?.trim()).optional(),
-    communicationChannel: z.string().transform(val => val?.trim()).optional(),
+    primaryLanguage: z.string().optional().transform(val => val?.trim()),
+    photoUrl: z.string().optional().transform(val => val?.trim()),
+    advanceDirectives: z.string().optional().transform(val => val?.trim()),
+    preferredCommunicationMethod: z.string().optional().transform(val => val?.trim()),
+    communicationChannel: z.string().optional().transform(val => val?.trim()),
 
     lifestyle: z.object({
         dietaryHabits: z.string().optional(),
