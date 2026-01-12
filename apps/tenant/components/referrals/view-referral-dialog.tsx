@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import {
     Dialog,
@@ -161,4 +161,3 @@ export function ViewReferralDialog({
         </Dialog>
     )
 }
-

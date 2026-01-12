@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createHash } from 'crypto'
+import { getConfig } from '../config/environment'
 
 /**
  * External API Authentication Middleware
@@ -78,7 +79,8 @@ function validateApiKey(providedKey: string | null): 'super-admin' | 'patient-po
   }
 
   // Get expected API keys from environment
-  const superAdminApiKey = process.env.SUPER_ADMIN_API_KEY
+  const config = getConfig()
+  const superAdminApiKey = config.platform.superAdminApiKey
   const patientPortalApiKey = process.env.PATIENT_PORTAL_API_KEY
 
   if (!superAdminApiKey) {

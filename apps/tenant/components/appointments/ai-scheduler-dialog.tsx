@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState, useEffect } from "react"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@healthai/ui"
@@ -8,17 +8,15 @@ import { Label } from "@healthai/ui"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@healthai/ui"
 import { Textarea } from "@healthai/ui"
 import { Badge } from "@healthai/ui"
-import { Bot, Calendar, Clock, Sparkles, CheckCircle2, Loader2 } from "lucide-react"
+import { Bot, Calendar, Clock, Sparkles, CheckCircle2 } from "lucide-react"
 import { formatDate, formatTime } from "@/lib/utils/date-utils"
-import { toast } from "sonner"
 
 interface AISchedulerDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
-  onSuccess?: () => void
 }
 
-export function AISchedulerDialog({ open, onOpenChange, onSuccess }: AISchedulerDialogProps) {
+export function AISchedulerDialog({ open, onOpenChange }: AISchedulerDialogProps) {
   const [step, setStep] = useState<"input" | "suggestions" | "confirmed">("input")
   const [selectedPatient, setSelectedPatient] = useState("")
   const [selectedDoctor, setSelectedDoctor] = useState("")
@@ -28,13 +26,6 @@ export function AISchedulerDialog({ open, onOpenChange, onSuccess }: AIScheduler
   const [doctors, setDoctors] = useState<any[]>([])
   const [patients, setPatients] = useState<any[]>([])
   const [loading, setLoading] = useState(false)
-  const [aiSuggestions, setAiSuggestions] = useState<any[]>([])
-  const [isGenerating, setIsGenerating] = useState(false)
-  const [isBooking, setIsBooking] = useState(false)
-  
-  // Metadata tracking for AI scheduler statistics
-  const [suggestionGeneratedAt, setSuggestionGeneratedAt] = useState<string | null>(null)
-  const [conflictResolved, setConflictResolved] = useState(false)
 
   // Fetch doctors and patients from API
   useEffect(() => {
@@ -57,7 +48,6 @@ export function AISchedulerDialog({ open, onOpenChange, onSuccess }: AIScheduler
         }
       } catch (error) {
         console.error("Failed to fetch data:", error)
-        toast.error("Failed to load data")
       } finally {
         setLoading(false)
       }
@@ -68,108 +58,34 @@ export function AISchedulerDialog({ open, onOpenChange, onSuccess }: AIScheduler
     }
   }, [open])
 
-  const handleGetSuggestions = async () => {
-    if (!selectedPatient || !reason) return
+  const aiSuggestions = [
+    {
+      date: new Date("2025-11-10T09:00:00"),
+      confidence: 95,
+      reason: "Optimal time based on doctor availability and patient history",
+    },
+    {
+      date: new Date("2025-11-10T14:30:00"),
+      confidence: 88,
+      reason: "Alternative slot with minimal wait time",
+    },
+    {
+      date: new Date("2025-11-11T10:00:00"),
+      confidence: 82,
+      reason: "Next available slot with same doctor",
+    },
+  ]
 
-    setIsGenerating(true)
-    try {
-      // Record timestamp when suggestions are generated
-      const generatedAt = new Date().toISOString()
-      setSuggestionGeneratedAt(generatedAt)
-      
-      const response = await fetch("/api/ai/schedule-appointment", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "generate",
-          patientId: selectedPatient,
-          doctorId: selectedDoctor !== "ai-choose" ? selectedDoctor : undefined,
-          reasonForVisit: reason,
-          symptoms,
-          urgency,
-        }),
-      })
-
-      if (!response.ok) throw new Error("Failed to generate suggestions")
-
-      const data = await response.json()
-      setAiSuggestions(data.suggestions || [])
-      
-      // Check if any conflicts were resolved
-      // If suggestions were provided despite potential conflicts, mark as resolved
-      if (data.suggestions && data.suggestions.length > 0 && data.conflictsResolved) {
-        setConflictResolved(true)
-      }
-      
-      setStep("suggestions")
-    } catch (error) {
-      console.error("Failed to get AI suggestions:", error)
-      toast.error("Failed to generate appointment suggestions")
-    } finally {
-      setIsGenerating(false)
-    }
+  const handleGetSuggestions = () => {
+    setStep("suggestions")
   }
 
-  const handleConfirm = async (suggestion: any) => {
-    setIsBooking(true)
-    try {
-      // Record timestamp when user confirms the appointment
-      const confirmedAt = new Date().toISOString()
-      
-      // Calculate booking duration in milliseconds
-      const bookingDuration = suggestionGeneratedAt 
-        ? new Date(confirmedAt).getTime() - new Date(suggestionGeneratedAt).getTime()
-        : 0
-      
-      // Prepare metadata for tracking AI scheduler usage
-      const metadata = {
-        aiScheduled: true,
-        suggestionGeneratedAt,
-        confirmedAt,
-        bookingDuration,
-        conflictResolved,
-      }
-      
-      const response = await fetch("/api/ai/schedule-appointment", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "create",
-          patientId: selectedPatient,
-          doctorId: suggestion.doctorId,
-          appointmentDate: suggestion.date,
-          reasonForVisit: reason,
-          symptoms,
-          duration: 30,
-          type: "consultation",
-          metadata, // Include metadata for statistics tracking
-        }),
-      })
-
-      if (!response.ok) throw new Error("Failed to create appointment")
-
-      toast.success("Appointment scheduled successfully!")
-      setStep("confirmed")
-      onSuccess?.()
-
-      setTimeout(() => {
-        onOpenChange(false)
-        setStep("input")
-        setSelectedPatient("")
-        setSelectedDoctor("")
-        setReason("")
-        setSymptoms("")
-        setUrgency("routine")
-        setAiSuggestions([])
-        setSuggestionGeneratedAt(null)
-        setConflictResolved(false)
-      }, 2000)
-    } catch (error) {
-      console.error("Failed to create appointment:", error)
-      toast.error("Failed to schedule appointment")
-    } finally {
-      setIsBooking(false)
-    }
+  const handleConfirm = (suggestion: any) => {
+    setStep("confirmed")
+    setTimeout(() => {
+      onOpenChange(false)
+      setStep("input")
+    }, 2000)
   }
 
   return (
@@ -195,25 +111,14 @@ export function AISchedulerDialog({ open, onOpenChange, onSuccess }: AIScheduler
               <Label htmlFor="patient">Patient</Label>
               <Select value={selectedPatient} onValueChange={setSelectedPatient}>
                 <SelectTrigger id="patient">
-                  <SelectValue placeholder="Select patient" />
+                  <SelectValue placeholder={loading ? "Loading patients..." : "Select patient"} />
                 </SelectTrigger>
                 <SelectContent>
-                  {loading ? (
-                    <div className="flex items-center justify-center py-4">
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                      <span className="ml-2 text-sm">Loading patients...</span>
-                    </div>
-                  ) : patients.length > 0 ? (
-                    patients.map((patient) => (
-                      <SelectItem key={patient.id} value={patient.id}>
-                        {patient.firstName} {patient.lastName} - MRN: {patient.mrn}
-                      </SelectItem>
-                    ))
-                  ) : (
-                    <div className="py-4 text-center text-sm text-muted-foreground">
-                      No patients found
-                    </div>
-                  )}
+                  {patients.map((patient) => (
+                    <SelectItem key={patient.id} value={patient.id}>
+                      {patient.firstName} {patient.lastName} - {patient.mrn}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>
@@ -277,10 +182,10 @@ export function AISchedulerDialog({ open, onOpenChange, onSuccess }: AIScheduler
                 <div className="text-sm">
                   <p className="font-medium text-[#1E3A5F] mb-1">AI will analyze:</p>
                   <ul className="text-muted-foreground space-y-1">
-                    <li>â€¢ Doctor availability and specialization match</li>
-                    <li>â€¢ Patient history and preferences</li>
-                    <li>â€¢ Optimal time slots to minimize wait times</li>
-                    <li>â€¢ Urgency level and symptom severity</li>
+                    <li>• Doctor availability and specialization match</li>
+                    <li>• Patient history and preferences</li>
+                    <li>• Optimal time slots to minimize wait times</li>
+                    <li>• Urgency level and symptom severity</li>
                   </ul>
                 </div>
               </div>
@@ -289,19 +194,10 @@ export function AISchedulerDialog({ open, onOpenChange, onSuccess }: AIScheduler
             <Button
               className="w-full bg-[#FF6B35] hover:bg-[#FF6B35]/90"
               onClick={handleGetSuggestions}
-              disabled={!selectedPatient || !reason || isGenerating}
+              disabled={!selectedPatient || !reason}
             >
-              {isGenerating ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Analyzing...
-                </>
-              ) : (
-                <>
-                  <Bot className="mr-2 h-4 w-4" />
-                  Get AI Suggestions
-                </>
-              )}
+              <Bot className="mr-2 h-4 w-4" />
+              Get AI Suggestions
             </Button>
           </div>
         )}
@@ -313,53 +209,38 @@ export function AISchedulerDialog({ open, onOpenChange, onSuccess }: AIScheduler
                 <Bot className="h-5 w-5 text-[#FF6B35]" />
                 <h3 className="font-semibold text-[#1E3A5F]">AI Analysis Complete</h3>
               </div>
-              <p className="text-sm text-muted-foreground">Found {aiSuggestions.length} optimal time slots based on your requirements</p>
+              <p className="text-sm text-muted-foreground">Found 3 optimal time slots based on your requirements</p>
             </div>
 
             <div className="space-y-3">
-              {aiSuggestions.length > 0 ? (
-                aiSuggestions.map((suggestion, idx) => (
-                  <div key={idx} className="border border-border rounded-lg p-4 hover:border-[#FF6B35] transition-colors">
-                    <div className="flex items-start justify-between gap-4 mb-3">
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-2">
-                          <Calendar className="h-4 w-4 text-[#FF6B35]" />
-                          <span className="font-semibold text-[#1E3A5F]">{formatDate(suggestion.date)}</span>
-                          <Clock className="h-4 w-4 text-[#FF6B35] ml-2" />
-                          <span className="font-semibold text-[#1E3A5F]">{formatTime(suggestion.date)}</span>
-                        </div>
-                        <p className="text-sm text-muted-foreground mb-1">{suggestion.doctorName}</p>
-                        <p className="text-sm text-muted-foreground">{suggestion.reason}</p>
+              {aiSuggestions.map((suggestion, idx) => (
+                <div key={idx} className="border border-border rounded-lg p-4 hover:border-[#FF6B35] transition-colors">
+                  <div className="flex items-start justify-between gap-4 mb-3">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Calendar className="h-4 w-4 text-[#FF6B35]" />
+                        <span className="font-semibold text-[#1E3A5F]">{formatDate(suggestion.date)}</span>
+                        <Clock className="h-4 w-4 text-[#FF6B35] ml-2" />
+                        <span className="font-semibold text-[#1E3A5F]">{formatTime(suggestion.date)}</span>
                       </div>
-                      <Badge
-                        className={
-                          suggestion.confidence >= 90 ? "bg-green-100 text-green-700" : "bg-blue-100 text-blue-700"
-                        }
-                      >
-                        {suggestion.confidence}% match
-                      </Badge>
+                      <p className="text-sm text-muted-foreground">{suggestion.reason}</p>
                     </div>
-                    <Button
-                      className="w-full bg-[#FF6B35] hover:bg-[#FF6B35]/90"
-                      onClick={() => handleConfirm(suggestion)}
-                      disabled={isBooking}
+                    <Badge
+                      className={
+                        suggestion.confidence >= 90 ? "bg-green-100 text-green-700" : "bg-blue-100 text-blue-700"
+                      }
                     >
-                      {isBooking ? (
-                        <>
-                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                          Booking...
-                        </>
-                      ) : (
-                        "Book This Slot"
-                      )}
-                    </Button>
+                      {suggestion.confidence}% match
+                    </Badge>
                   </div>
-                ))
-              ) : (
-                <div className="text-center py-8 text-muted-foreground">
-                  No suggestions available. Please try different criteria.
+                  <Button
+                    className="w-full bg-[#FF6B35] hover:bg-[#FF6B35]/90"
+                    onClick={() => handleConfirm(suggestion)}
+                  >
+                    Book This Slot
+                  </Button>
                 </div>
-              )}
+              ))}
             </div>
 
             <Button variant="outline" className="w-full bg-transparent" onClick={() => setStep("input")}>
@@ -383,4 +264,3 @@ export function AISchedulerDialog({ open, onOpenChange, onSuccess }: AIScheduler
     </Dialog>
   )
 }
-

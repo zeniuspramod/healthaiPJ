@@ -148,13 +148,11 @@ export async function POST(request: NextRequest) {
         const body = await request.json()
         const validatedData = createStaffSchema.parse(body)
 
-        // Check if email already exists
-        const existingUser = await prisma.user.findUnique({
-            where: { email: validatedData.email }
-        })
-
-        if (existingUser) {
-            return errorResponse('Email already exists', 400, 'EMAIL_EXISTS')
+        // Check platform-wide email uniqueness using unified validation
+        try {
+            await UserCreationService.validateEmailUniqueness(validatedData.email)
+        } catch (error: any) {
+            return errorResponse(error.message, 400, 'EMAIL_EXISTS')
         }
 
         // Hash password (UserCreationService does this, but we'll let it handle it)

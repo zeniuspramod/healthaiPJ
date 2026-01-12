@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState, useEffect } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
@@ -37,10 +37,9 @@ interface Reminder {
 
 interface ReminderListProps {
     patientId: string
-    embedded?: boolean
 }
 
-export function ReminderList({ patientId, embedded = false }: ReminderListProps) {
+export function ReminderList({ patientId }: ReminderListProps) {
     const [reminders, setReminders] = useState<Reminder[]>([])
     const [loading, setLoading] = useState(true)
     const [isDialogOpen, setIsDialogOpen] = useState(false)
@@ -319,22 +318,17 @@ export function ReminderList({ patientId, embedded = false }: ReminderListProps)
         </div>
     )
 
-    const Wrapper = embedded ? "div" : Card
-    const wrapperProps = embedded ? { className: "space-y-4" } : {}
-
     return (
         <>
-            <Wrapper {...wrapperProps}>
-                <div className={`flex flex-row items-center justify-between ${embedded ? 'mb-4' : 'p-6 pb-2'}`}>
-                    {!embedded && (
-                        <h3 className="text-base font-medium flex items-center gap-2">
-                            <Bell className="h-4 w-4" />
-                            Reminders
-                        </h3>
-                    )}
+            <Card>
+                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                    <CardTitle className="text-base font-medium flex items-center gap-2">
+                        <Bell className="h-4 w-4" />
+                        Reminders
+                    </CardTitle>
                     <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
                         <DialogTrigger asChild>
-                            <Button variant="outline" size="sm" className={embedded ? "w-full" : ""}>
+                            <Button variant="outline" size="sm">
                                 <Plus className="h-4 w-4 mr-2" />
                                 Add Reminder
                             </Button>
@@ -347,9 +341,8 @@ export function ReminderList({ patientId, embedded = false }: ReminderListProps)
                             <Button onClick={handleCreateReminder}>Create Reminder</Button>
                         </DialogContent>
                     </Dialog>
-                </div>
-
-                <div className={embedded ? "" : "p-6 pt-0"}>
+                </CardHeader>
+                <CardContent>
                     {loading ? (
                         <div className="text-center py-4">Loading reminders...</div>
                     ) : reminders.length > 0 ? (
@@ -406,8 +399,8 @@ export function ReminderList({ patientId, embedded = false }: ReminderListProps)
                             <p>No active reminders</p>
                         </div>
                     )}
-                </div>
-            </Wrapper>
+                </CardContent>
+            </Card>
 
             {/* Edit Reminder Dialog */}
             <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
@@ -445,4 +438,3 @@ export function ReminderList({ patientId, embedded = false }: ReminderListProps)
         </>
     )
 }
-

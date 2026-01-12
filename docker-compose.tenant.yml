@@ -1,0 +1,167 @@
+# ============================================
+# HEALTHAI PLATFORM - TENANT PORTAL COMPOSE
+# Platform-compatible deployment configuration
+# ============================================
+
+version: '3.8'
+
+services:
+  # Tenant Portal Application
+  tenant-portal:
+    build:
+      context: .
+      dockerfile: apps/tenant/Dockerfile
+    ports:
+      - "${TENANT_PORTAL_PORT:-3001}:3001"
+    environment:
+      # Database Configuration
+      - MANAGEMENT_DATABASE_URL=${MANAGEMENT_DATABASE_URL}
+      - DATABASE_URL=${DATABASE_URL}
+      - DIAGNOSTIC_DATABASE_URL=${DIAGNOSTIC_DATABASE_URL}
+      - DATABASE_ENCRYPTION_KEY=${DATABASE_ENCRYPTION_KEY}
+      
+      # Auth Configuration
+      - AUTH_GATEWAY_URL=${AUTH_GATEWAY_URL}
+      - SESSION_SECRET=${SESSION_SECRET}
+      - NEXTAUTH_SECRET=${NEXTAUTH_SECRET}
+      - NEXTAUTH_URL=${NEXTAUTH_URL}
+      
+      # Platform Configuration
+      - SUPER_ADMIN_API_BASE_URL=${SUPER_ADMIN_API_BASE_URL}
+      - SUPER_ADMIN_API_KEY=${SUPER_ADMIN_API_KEY}
+      - TENANT_ID=${TENANT_ID}
+      - TENANT_NAME=${TENANT_NAME}
+      - NEXT_PUBLIC_APP_URL=${NEXT_PUBLIC_APP_URL}
+      
+      # Redis Configuration
+      - REDIS_HOST=${REDIS_HOST:-redis}
+      - REDIS_PORT=${REDIS_PORT:-6379}
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      
+      # Healthcare Configuration
+      - NEXT_PUBLIC_JITSI_DOMAIN=${NEXT_PUBLIC_JITSI_DOMAIN}
+      - MATCHING_ALGORITHM_THRESHOLD=${MATCHING_ALGORITHM_THRESHOLD:-0.8}
+      
+      # Payment Configuration
+      - PAYMENT_GATEWAY_PROVIDER=${PAYMENT_GATEWAY_PROVIDER:-razorpay}
+      - DEFAULT_CURRENCY=${DEFAULT_CURRENCY:-INR}
+      - CURRENCY_SYMBOL=${CURRENCY_SYMBOL:-₹}
+      - TAX_ENABLED=${TAX_ENABLED:-false}
+      - TAX_RATE=${TAX_RATE:-0}
+      - NEXT_PUBLIC_RAZORPAY_KEY_ID=${NEXT_PUBLIC_RAZORPAY_KEY_ID}
+      - RAZORPAY_API_KEY=${RAZORPAY_API_KEY}
+      - RAZORPAY_SECRET_KEY=${RAZORPAY_SECRET_KEY}
+      - RAZORPAY_TEST_MODE=${RAZORPAY_TEST_MODE:-true}
+      
+      # Build Configuration
+      - NODE_ENV=production
+      - BUILD_RESILIENCE_ENABLED=${BUILD_RESILIENCE_ENABLED:-true}
+    depends_on:
+      - postgres
+      - redis
+      - auth-gateway
+    restart: unless-stopped
+    networks:
+      - healthai-network
+    volumes:
+      - tenant-logs:/app/logs
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.tenant-portal.rule=Host(`tenant.${DOMAIN:-localhost}`)"
+      - "traefik.http.services.tenant-portal.loadbalancer.server.port=3001"
+
+  # Auth Gateway (if not running separately)
+  auth-gateway:
+    image: healthai/auth-gateway:latest
+    ports:
+      - "${AUTH_GATEWAY_PORT:-3004}:3004"
+    environment:
+      - REDIS_HOST=${REDIS_HOST:-redis}
+      - REDIS_PORT=${REDIS_PORT:-6379}
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - SESSION_SECRET=${SESSION_SECRET}
+      - MANAGEMENT_DATABASE_URL=${MANAGEMENT_DATABASE_URL}
+    depends_on:
+      - redis
+      - postgres
+    restart: unless-stopped
+    networks:
+      - healthai-network
+
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=${POSTGRES_DB:-healthai_platform}
+      - POSTGRES_USER=${POSTGRES_USER:-healthai}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./packages/database/prisma/migrations:/docker-entrypoint-initdb.d
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    restart: unless-stopped
+    networks:
+      - healthai-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-healthai}"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    environment:
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    networks:
+      - healthai-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    command: >
+      sh -c "
+        if [ -n \"$$REDIS_PASSWORD\" ]; then
+          redis-server --requirepass $$REDIS_PASSWORD
+        else
+          redis-server
+        fi
+      "
+
+  # Reverse Proxy (Optional)
+  traefik:
+    image: traefik:v3.0
+    command:
+      - "--api.insecure=true"
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--entrypoints.web.address=:80"
+      - "--entrypoints.websecure.address=:443"
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8080:8080"  # Traefik dashboard
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - healthai-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  tenant-logs:
+    driver: local
+
+networks:
+  healthai-network:
+    driver: bridge

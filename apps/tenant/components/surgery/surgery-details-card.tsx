@@ -1,5 +1,6 @@
-﻿"use client"
+"use client"
 
+import { useState } from "react"
 import {
     Card,
     CardContent,
@@ -9,6 +10,14 @@ import {
 } from "@healthai/ui"
 import { Badge } from "@healthai/ui"
 import { Separator } from "@healthai/ui"
+import { Button } from "@healthai/ui"
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@healthai/ui"
 import {
     Clock,
     User,
@@ -18,8 +27,11 @@ import {
     CheckCircle2,
     XCircle,
     Timer,
+    Pencil,
 } from "lucide-react"
 import { format } from "date-fns"
+import { toast } from "sonner"
+import { updateSurgery } from "@/lib/hooks/use-surgeries"
 
 interface SurgeryDetailsCardProps {
     surgery: {
@@ -43,9 +55,12 @@ interface SurgeryDetailsCardProps {
             role: string
         }>
     }
+    onEdit?: () => void
+    onStatusChange?: () => void
 }
 
-export function SurgeryDetailsCard({ surgery }: SurgeryDetailsCardProps) {
+export function SurgeryDetailsCard({ surgery, onEdit, onStatusChange }: SurgeryDetailsCardProps) {
+    const [isUpdatingStatus, setIsUpdatingStatus] = useState(false)
     const getStatusIcon = (status: string) => {
         switch (status) {
             case "completed":
@@ -70,21 +85,63 @@ export function SurgeryDetailsCard({ surgery }: SurgeryDetailsCardProps) {
         }
     }
 
+    const handleStatusChange = async (newStatus: string) => {
+        setIsUpdatingStatus(true)
+        try {
+            await updateSurgery(surgery.id, { status: newStatus as "scheduled" | "in-progress" | "completed" | "cancelled" })
+            toast.success("Surgery status updated successfully")
+            onStatusChange?.()
+        } catch (error) {
+            toast.error("Failed to update surgery status")
+            console.error(error)
+        } finally {
+            setIsUpdatingStatus(false)
+        }
+    }
+
     return (
         <Card>
             <CardHeader>
                 <div className="flex items-start justify-between">
-                    <div className="space-y-1">
+                    <div className="space-y-1 flex-1">
                         <CardTitle className="text-xl">{surgery.procedure}</CardTitle>
                         <CardDescription className="flex items-center gap-2">
                             <User className="h-4 w-4" />
                             {surgery.patientName}
                         </CardDescription>
                     </div>
-                    <Badge variant="outline" className={getPriorityColor(surgery.priority)}>
-                        {surgery.priority}
-                    </Badge>
+                    <div className="flex items-center gap-2">
+                        <Badge variant="outline" className={getPriorityColor(surgery.priority)}>
+                            {surgery.priority}
+                        </Badge>
+                        {onEdit && (
+                            <Button variant="outline" size="sm" onClick={onEdit}>
+                                <Pencil className="h-4 w-4 mr-2" />
+                                Edit
+                            </Button>
+                        )}
+                    </div>
                 </div>
+                {onStatusChange && (
+                    <div className="mt-4 flex items-center gap-2">
+                        <span className="text-sm font-medium">Status:</span>
+                        <Select
+                            value={surgery.status}
+                            onValueChange={handleStatusChange}
+                            disabled={isUpdatingStatus}
+                        >
+                            <SelectTrigger className="w-[180px]">
+                                <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="scheduled">Scheduled</SelectItem>
+                                <SelectItem value="in-progress">In Progress</SelectItem>
+                                <SelectItem value="completed">Completed</SelectItem>
+                                <SelectItem value="cancelled">Cancelled</SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </div>
+                )}
             </CardHeader>
             <CardContent className="space-y-6">
                 <div className="flex items-center justify-between rounded-lg border p-4">
@@ -177,4 +234,3 @@ export function SurgeryDetailsCard({ surgery }: SurgeryDetailsCardProps) {
         </Card>
     )
 }
-

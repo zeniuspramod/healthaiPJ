@@ -1,5 +1,7 @@
 import { managementDb, ApplicationClient, getTenantContext, getDiagnosticTenantContext, ManagementTypes } from '@healthai/database'
 import { AuthIdentityService } from './auth-identity-service'
+import { UserValidationService } from '../validation/user-validation-service'
+import bcrypt from 'bcryptjs'
 
 export interface CreateUserInput {
     email: string
@@ -22,18 +24,19 @@ export interface CreateUserInput {
 export class UserCreationService {
     /**
      * Orchestrates the creation of a user:
-     * 1. Creates AuthIdentity (Management DB)
-     * 2. Creates Profile (Target DB)
-     * 3. Rollbacks Identity if Profile creation fails (Best Effort Transaction)
+     * 1. Validates platform-wide email uniqueness
+     * 2. Creates Profile (Target DB) without password fields
+     * 3. Creates AuthIdentity (Management DB) with proper linking
+     * 4. Rollbacks Profile if Identity creation fails (Best Effort Transaction)
      */
     static async createUser(input: CreateUserInput): Promise<{ identityId: string, userId: string }> {
         console.log(`[UserCreation] Starting creation for ${input.email} in ${input.portal}`)
 
-        // 1. Validate if Identity already exists
+        // 1. Validate platform-wide email uniqueness at AuthIdentity level
         const existing = await AuthIdentityService.findIdentity(input.email)
         if (existing) {
             if (existing.isActive) {
-                throw new Error(`User with email ${input.email} already exists`)
+                throw new Error(`User with email ${input.email} already exists across the platform`)
             }
 
             // Reactivation Flow
@@ -109,7 +112,7 @@ export class UserCreationService {
             const admin = await managementDb.superAdmin.create({
                 data: {
                     email: input.email,
-                    // password removed
+                    // password explicitly excluded - handled by AuthIdentity
                     firstName: input.firstName,
                     lastName: input.lastName,
                     role: input.role,
@@ -122,10 +125,21 @@ export class UserCreationService {
         // Diagnostic User Profile
         if (input.portal === 'diagnostic' && input.tenantId) {
             const { db } = await getDiagnosticTenantContext(input.tenantId)
+
+            // Check if user already exists in diagnostic DB to avoid unique constraint error
+            const existingUser = await db.user.findUnique({
+                where: { email: input.email }
+            })
+
+            if (existingUser) {
+                console.log(`[UserCreation] User ${input.email} already exists in diagnostic DB. Linking to existing profile.`)
+                return existingUser.id
+            }
+
             const user = await db.user.create({
                 data: {
                     email: input.email,
-                    // password removed
+                    // password explicitly excluded - handled by AuthIdentity
                     firstName: input.firstName,
                     lastName: input.lastName,
                     role: input.role,
@@ -145,32 +159,39 @@ export class UserCreationService {
         if (input.tenantId) {
             const { db } = await getTenantContext(input.tenantId)
 
-            // Role 'patient' might need creation in `Patient` table too?
-            // Existing logic usually does `db.patient.create` and `db.user.create` in transaction.
-            // For now, we focus on the `User` table part which is what AuthIdentity links to.
-            // If the caller needs to create a Patient record, they should wrap calls or we expand this service.
-            // For now, let's assume this service creates the `User` record.
+            // Check if user already exists in application DB to avoid unique constraint error
+            const existingUser = await db.user.findUnique({
+                where: { email: input.email }
+            })
+
+            if (existingUser) {
+                console.log(`[UserCreation] User ${input.email} already exists in application DB. Linking to existing profile.`)
+                return existingUser.id
+            }
+
+            // Prepare and validate user data to ensure no password is set
+            const userData = {
+                email: input.email,
+                firstName: input.firstName,
+                lastName: input.lastName,
+                role: input.role,
+                tenantId: input.tenantId,
+                phone: input.phone || '',
+                patientId: input.patientId || null,
+                isActive: true
+                // password field explicitly excluded
+            }
+            
+            // Validate user data follows authentication architecture requirements
+            UserValidationService.validateUserCreation(userData)
 
             const user = await db.user.create({
-                data: {
-                    email: input.email,
-                    // password removed
-                    firstName: input.firstName,
-                    lastName: input.lastName,
-                    role: input.role,
-                    tenantId: input.tenantId,
-                    phone: input.phone || '',
-                    patientId: input.patientId || null, // Added Link
-                    isActive: true
-                    // Note: Patient specific fields might be in a separate table, handled by caller?
-                    // Verify this assumption later.
-                }
+                data: userData
             })
             return user.id
         }
 
         throw new Error('Invalid Target for User Creation')
-
     }
 
     private static async reactivateProfile(input: CreateUserInput, userId: string) {
@@ -216,6 +237,17 @@ export class UserCreationService {
         } catch (error) {
             console.error(`[UserCreation] CRITICAL: Failed to rollback profile ${userId} for ${input.email}`, error)
             // Alerting should happen here
+        }
+    }
+
+    /**
+     * Validates platform-wide email uniqueness
+     * This ensures duplicate emails are rejected across all portals
+     */
+    static async validateEmailUniqueness(email: string): Promise<void> {
+        const existing = await AuthIdentityService.findIdentity(email)
+        if (existing && existing.isActive) {
+            throw new Error(`Email ${email} is already registered on the platform`)
         }
     }
 

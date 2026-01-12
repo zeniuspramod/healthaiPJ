@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import * as React from "react"
 import { Button } from "@healthai/ui"
@@ -128,4 +128,3 @@ export function StaffFilters({
         </div>
     )
 }
-

@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState } from "react"
 import { Calendar } from "@healthai/ui"
@@ -12,7 +12,8 @@ import {
 import { Badge } from "@healthai/ui"
 import { ScrollArea } from "@healthai/ui"
 import { format } from "date-fns"
-import { Clock, User, Stethoscope } from "lucide-react"
+import { Clock, User, Stethoscope, Pencil } from "lucide-react"
+import { Button } from "@healthai/ui"
 
 interface Surgery {
     id: string
@@ -29,12 +30,14 @@ interface SurgeryCalendarProps {
     surgeries: Surgery[]
     onSelectDate: (date: Date | undefined) => void
     selectedDate: Date | undefined
+    onEditSurgery?: (surgery: Surgery) => void
 }
 
 export function SurgeryCalendar({
     surgeries,
     onSelectDate,
     selectedDate,
+    onEditSurgery,
 }: SurgeryCalendarProps) {
     const getDayContent = (day: Date) => {
         const daySurgeries = surgeries.filter(
@@ -123,7 +126,7 @@ export function SurgeryCalendar({
                                         key={surgery.id}
                                         className="flex items-start justify-between rounded-lg border border-[#E2E8F0] p-3 hover:border-[#FF6B35] transition-colors"
                                     >
-                                        <div className="space-y-1.5">
+                                        <div className="space-y-1.5 flex-1">
                                             <div className="flex items-center gap-2">
                                                 <h4 className="font-semibold text-[#1E3A5F]">{surgery.procedure}</h4>
                                                 <Badge
@@ -148,6 +151,16 @@ export function SurgeryCalendar({
                                                 </div>
                                             </div>
                                         </div>
+                                        {onEditSurgery && (
+                                            <Button
+                                                variant="ghost"
+                                                size="sm"
+                                                onClick={() => onEditSurgery(surgery)}
+                                                className="ml-2"
+                                            >
+                                                <Pencil className="h-4 w-4" />
+                                            </Button>
+                                        )}
                                     </div>
                                 ))}
                             </div>
@@ -162,4 +175,3 @@ export function SurgeryCalendar({
         </div>
     )
 }
-

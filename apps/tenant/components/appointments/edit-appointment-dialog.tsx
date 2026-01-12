@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState, useEffect } from "react"
 import { format } from "date-fns"
@@ -59,12 +59,12 @@ export function EditAppointmentDialog({
     // Initialize form when appointment changes
     useEffect(() => {
         if (appointment) {
-            const appointmentDate = new Date(appointment.appointmentDate)
+            const appointmentDate = new Date(appointment.scheduledDate)
             setDate(appointmentDate)
             setTime(format(appointmentDate, "HH:mm"))
             setDuration(appointment.duration.toString())
             setType(appointment.type)
-            setReasonForVisit(appointment.reasonForVisit)
+            setReasonForVisit(appointment.reason)
             setNotes(appointment.notes || "")
             setRoomNumber((appointment as any).roomNumber || "")
         }
@@ -82,10 +82,10 @@ export function EditAppointmentDialog({
             appointmentDate.setHours(parseInt(hours), parseInt(minutes), 0, 0)
 
             await updateAppointment(appointment.id, {
-                appointmentDate: appointmentDate.toISOString(),
+                scheduledDate: appointmentDate,
                 duration: parseInt(duration),
                 type,
-                reasonForVisit,
+                reason: reasonForVisit,
                 notes: notes || undefined,
                 roomNumber: roomNumber || undefined,
             })
@@ -270,4 +270,3 @@ export function EditAppointmentDialog({
         </Dialog>
     )
 }
-

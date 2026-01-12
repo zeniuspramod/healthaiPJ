@@ -1,4 +1,4 @@
-﻿import { Patient } from "@/lib/types"
+import { Patient } from "@/lib/types"
 import { Avatar, AvatarFallback, AvatarImage } from "@healthai/ui"
 import { Button } from "@healthai/ui"
 import { Badge } from "@healthai/ui"
@@ -42,17 +42,17 @@ export function ProfileHeader({ patient, onEdit }: ProfileHeaderProps) {
                                 </div>
                                 <p className="text-muted-foreground mt-1 flex items-center gap-2">
                                     <span>{calculateAge(new Date(patient.dateOfBirth))} years old</span>
-                                    <span>â€¢</span>
+                                    <span>•</span>
                                     <span className="capitalize">{patient.gender}</span>
                                     {patient.bloodType && (
                                         <>
-                                            <span>â€¢</span>
+                                            <span>•</span>
                                             <span>Blood Type: {patient.bloodType}</span>
                                         </>
                                     )}
                                     {patient.primaryLanguage && (
                                         <>
-                                            <span>â€¢</span>
+                                            <span>•</span>
                                             <span>{patient.primaryLanguage}</span>
                                         </>
                                     )}
@@ -122,4 +122,3 @@ export function ProfileHeader({ patient, onEdit }: ProfileHeaderProps) {
         </Card>
     )
 }
-

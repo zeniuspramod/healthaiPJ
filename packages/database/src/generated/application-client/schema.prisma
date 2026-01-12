@@ -1,6 +1,7 @@
-// Application Database Schema (Data Plane)
+// Application Database Schema (Data Plane) - MERGED VERSION
 // Contains Users, Patients, Medical Records, Clinical Data
 // This schema applies to BOTH Shared and Isolated Databases.
+// Merged from existing tenant portal (primary) and platform models
 
 generator client {
   provider = "prisma-client-js"
@@ -35,11 +36,6 @@ model TenantConfig {
   workingHoursEnd     String @default("17:00")
   appointmentDuration Int    @default(30)
 
-  // Localization settings
-  currency            String @default("USD")
-  dateFormat          String @default("MM/DD/YYYY")
-  systemOfMeasurement String @default("metric")
-
   // Cached License Data (refreshed periodically)
   cachedLicenses      Json? // LicenseType[]
   cachedIntegrations  Json? // IntegrationConfig[]
@@ -62,6 +58,7 @@ model User {
   lastName  String
   role      String // admin, doctor, nurse, receptionist, patient, surgeon
   phone     String
+  password  String? // Legacy field, required by DB constraint but not used for auth (AuthIdentity used instead)
   avatar    String?
   isActive  Boolean  @default(true)
   createdAt DateTime @default(now())
@@ -82,6 +79,7 @@ model User {
   surgeryTeamMembers  SurgeryTeamMember[] @relation("SurgeryTeam")
   staffMember         StaffMember?
   clinicalDecisions   ClinicalDecision[]
+  recordedLifestyles  LifestyleHistory[]
 
   @@index([tenantId])
   @@index([patientId])
@@ -319,11 +317,13 @@ model LifestyleHistory {
   recordedBy         String
   createdAt          DateTime @default(now())
 
-  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  patient  Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  recorder User    @relation(fields: [recordedBy], references: [id])
 
   @@index([patientId])
   @@index([tenantId])
   @@index([recordedAt])
+  @@index([recordedBy])
   @@map("lifestyle_history")
 }
 
@@ -876,10 +876,6 @@ model ImagingOrder {
 }
 
 // ============================================
-// PHARMACY
-// ============================================
-
-// ============================================
 // QUEUE MANAGEMENT (QMS)
 // ============================================
 
@@ -908,6 +904,10 @@ model QueueToken {
   @@index([generatedAt])
   @@map("queue_tokens")
 }
+
+// ============================================
+// PHARMACY
+// ============================================
 
 model Medication {
   id                 String              @id @default(cuid())

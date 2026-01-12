@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import * as React from "react"
 import { format } from "date-fns"
@@ -159,4 +159,3 @@ export function AppointmentFilters({
         </div>
     )
 }
-

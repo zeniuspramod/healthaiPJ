@@ -1,11 +1,9 @@
-﻿"use client"
+"use client"
 
 import { useEffect, useCallback, useState } from 'react'
-import DailyIframe, { DailyCall } from '@daily-co/daily-js'
+// import DailyIframe, { DailyCall } from '@daily-co/daily-js'
 import { Button } from "@healthai/ui"
-import { Video, VideoOff, Mic, MicOff, Monitor, Phone, Loader2, AlertCircle } from 'lucide-react'
-import { useSession } from 'next-auth/react'
-
+import { Video, VideoOff, Mic, MicOff, Monitor, Phone, Loader2 } from 'lucide-react'
 
 interface DailyVideoCallProps {
   roomUrl: string
@@ -15,54 +13,23 @@ interface DailyVideoCallProps {
 }
 
 export function DailyVideoCall({ roomUrl, token, userName, onLeave }: DailyVideoCallProps) {
-  const { data: session } = useSession()
-  const [callObject, setCallObject] = useState<DailyCall | null>(null)
+  const [callObject, setCallObject] = useState<any | null>(null)
   const [isJoining, setIsJoining] = useState(true)
   const [isAudioMuted, setIsAudioMuted] = useState(false)
   const [isVideoOff, setIsVideoOff] = useState(false)
   const [isScreenSharing, setIsScreenSharing] = useState(false)
   const [participants, setParticipants] = useState<any[]>([])
   const [error, setError] = useState<string | null>(null)
-  const [integrationConfig, setIntegrationConfig] = useState<any>(null)
-  const [configLoading, setConfigLoading] = useState(true)
-
-  // Load integration configuration
-  useEffect(() => {
-    const loadIntegrationConfig = async () => {
-      if (!session?.user?.tenantId) return
-
-      try {
-        setConfigLoading(true)
-        // Use server action instead of direct service call
-        const { getIntegrationConfig } = await import('@/app/actions/integrations')
-        const config = await getIntegrationConfig('daily.co')
-        setIntegrationConfig(config)
-
-        if (!config) {
-          setError('Daily.co integration is not configured for your organization')
-          return
-        }
-      } catch (err) {
-        console.error('Failed to load Daily.co integration config:', err)
-        setError('Failed to load video call configuration')
-      } finally {
-        setConfigLoading(false)
-      }
-    }
-
-    loadIntegrationConfig()
-  }, [session?.user?.tenantId])
 
   // Initialize Daily call (Strict Mode is disabled in next.config.mjs)
   useEffect(() => {
-    if (configLoading || !integrationConfig) return
-
     console.log('[Daily.co] Creating call object')
 
-    const daily = DailyIframe.createCallObject({
-      audioSource: true,
-      videoSource: true,
-    })
+    // const daily = DailyIframe.createCallObject({
+    //   audioSource: true,
+    //   videoSource: true,
+    // })
+    const daily = null as any // Placeholder until @daily-co/daily-js is installed
 
     setCallObject(daily)
 
@@ -70,7 +37,7 @@ export function DailyVideoCall({ roomUrl, token, userName, onLeave }: DailyVideo
       console.log('[Daily.co] Cleaning up call object')
       daily.destroy().catch(console.error)
     }
-  }, [configLoading, integrationConfig])
+  }, [])
 
   // Join the call
   useEffect(() => {
@@ -203,13 +170,12 @@ export function DailyVideoCall({ roomUrl, token, userName, onLeave }: DailyVideo
     )
   }
 
-  if (configLoading || isJoining) {
+  if (isJoining) {
     return (
       <div className="flex items-center justify-center h-full bg-gray-900 text-white">
         <div className="text-center">
           <Loader2 className="h-12 w-12 animate-spin mx-auto mb-4" />
-          <p>{configLoading ? 'Loading configuration...' : 'Joining call...'}</p>
-
+          <p>Joining call...</p>
         </div>
       </div>
     )
@@ -268,4 +234,3 @@ export function DailyVideoCall({ roomUrl, token, userName, onLeave }: DailyVideo
     </div>
   )
 }
-

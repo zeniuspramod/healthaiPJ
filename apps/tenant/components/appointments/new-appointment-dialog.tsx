@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState, useEffect } from "react"
 import { useForm } from "react-hook-form"
@@ -61,26 +61,23 @@ export function NewAppointmentDialog({ open: controlledOpen, onOpenChange, defau
         return `${year}-${month}-${day}T${hours}:${minutes}`
     }
 
-    const form = useForm<CreateAppointmentInput>({
-        // @ts-ignore
+    const form = useForm({
         resolver: zodResolver(createAppointmentSchema),
         defaultValues: {
             patientId: "",
             doctorId: "",
-            type: "consultation",
-            appointmentDate: defaultDate ? formatDateForInput(defaultDate) : formatDateForInput(new Date()),
+            type: "in-person" as const,
+            scheduledDate: defaultDate ? formatDateForInput(defaultDate) : formatDateForInput(new Date()),
             duration: 30,
-            reasonForVisit: "",
+            reason: "",
             notes: "",
-            labTestId: undefined,
-            labPackageId: undefined,
         },
     })
 
     // Update form when defaultDate changes
     useEffect(() => {
         if (defaultDate) {
-            form.setValue("appointmentDate", formatDateForInput(defaultDate))
+            form.setValue("scheduledDate", formatDateForInput(defaultDate))
         }
     }, [defaultDate, form])
 
@@ -90,7 +87,7 @@ export function NewAppointmentDialog({ open: controlledOpen, onOpenChange, defau
             // Ensure date is Date object
             const formattedData = {
                 ...data,
-                appointmentDate: new Date(data.appointmentDate),
+                scheduledDate: new Date(data.scheduledDate),
             }
 
             await createAppointment(formattedData)
@@ -125,12 +122,12 @@ export function NewAppointmentDialog({ open: controlledOpen, onOpenChange, defau
                     </DialogDescription>
                 </DialogHeader>
 
-                <form onSubmit={form.handleSubmit(onSubmit as any)} className="space-y-4 py-4">
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 py-4">
                     <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-2">
                             <Label htmlFor="patient">Patient</Label>
                             <Select
-                                onValueChange={(value: string) => form.setValue("patientId", value)}
+                                onValueChange={(value) => form.setValue("patientId", value)}
                                 defaultValue={form.getValues("patientId")}
                             >
                                 <SelectTrigger>
@@ -152,7 +149,7 @@ export function NewAppointmentDialog({ open: controlledOpen, onOpenChange, defau
                         <div className="space-y-2">
                             <Label htmlFor="doctor">Doctor</Label>
                             <Select
-                                onValueChange={(value: string) => form.setValue("doctorId", value)}
+                                onValueChange={(value) => form.setValue("doctorId", value)}
                                 defaultValue={form.getValues("doctorId")}
                             >
                                 <SelectTrigger>
@@ -178,10 +175,10 @@ export function NewAppointmentDialog({ open: controlledOpen, onOpenChange, defau
                             <Input
                                 id="date"
                                 type="datetime-local"
-                                {...form.register("appointmentDate")}
+                                {...form.register("scheduledDate")}
                             />
-                            {form.formState.errors.appointmentDate && (
-                                <p className="text-sm text-destructive">{form.formState.errors.appointmentDate.message as string}</p>
+                            {form.formState.errors.scheduledDate && (
+                                <p className="text-sm text-destructive">{form.formState.errors.scheduledDate.message as string}</p>
                             )}
                         </div>
 
@@ -214,11 +211,10 @@ export function NewAppointmentDialog({ open: controlledOpen, onOpenChange, defau
                                 <SelectValue placeholder="Select type" />
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="consultation">Consultation</SelectItem>
+                                <SelectItem value="in-person">In-Person</SelectItem>
                                 <SelectItem value="telehealth">Telehealth</SelectItem>
                                 <SelectItem value="follow-up">Follow-up</SelectItem>
-                                <SelectItem value="procedure">Procedure</SelectItem>
-                                <SelectItem value="surgery">Surgery</SelectItem>
+                                <SelectItem value="emergency">Emergency</SelectItem>
                             </SelectContent>
                         </Select>
                     </div>
@@ -228,10 +224,10 @@ export function NewAppointmentDialog({ open: controlledOpen, onOpenChange, defau
                         <Input
                             id="reason"
                             placeholder="e.g. Annual checkup, Fever, etc."
-                            {...form.register("reasonForVisit")}
+                            {...form.register("reason")}
                         />
-                        {form.formState.errors.reasonForVisit && (
-                            <p className="text-sm text-destructive">{form.formState.errors.reasonForVisit.message}</p>
+                        {form.formState.errors.reason && (
+                            <p className="text-sm text-destructive">{form.formState.errors.reason.message}</p>
                         )}
                     </div>
 
@@ -264,4 +260,3 @@ export function NewAppointmentDialog({ open: controlledOpen, onOpenChange, defau
         </Dialog>
     )
 }
-

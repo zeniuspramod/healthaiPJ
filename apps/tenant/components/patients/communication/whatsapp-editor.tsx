@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState, useEffect } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
@@ -70,7 +70,7 @@ export function WhatsAppEditor({ patient, initialContent = "", onSend }: WhatsAp
         setMessage(message + emoji)
     }
 
-    const commonEmojis = ["ðŸ‘‹", "ðŸ˜Š", "ðŸ‘", "â¤ï¸", "ðŸŽ‰", "ðŸ’Š", "ðŸ¥", "ðŸ“…", "âœ…", "âš ï¸"]
+    const commonEmojis = ["👋", "😊", "👍", "❤️", "🎉", "💊", "🏥", "📅", "✅", "⚠️"]
 
     return (
         <Card className="h-full flex flex-col">
@@ -124,7 +124,7 @@ export function WhatsAppEditor({ patient, initialContent = "", onSend }: WhatsAp
                         {attachments.length > 0 && (
                             <div className="mt-2 pt-2 border-t">
                                 <p className="text-xs text-muted-foreground">
-                                    ðŸ“Ž {attachments.length} attachment(s)
+                                    📎 {attachments.length} attachment(s)
                                 </p>
                             </div>
                         )}
@@ -164,4 +164,3 @@ export function WhatsAppEditor({ patient, initialContent = "", onSend }: WhatsAp
         </Card>
     )
 }
-

@@ -12,7 +12,7 @@
 "use client"
 
 import { useState, useEffect } from 'react'
-import { useSession } from 'next-auth/react'
+import { useAuth } from '@/lib/auth-context'
 import { dbConnectionManager } from '@/lib/services/database-connection-manager'
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { Button } from "@healthai/ui"
@@ -24,13 +24,13 @@ interface DatabaseConnectionExampleProps {
 }
 
 export function DatabaseConnectionExample({ showExample = false }: DatabaseConnectionExampleProps) {
-  const { data: session } = useSession()
+  const { user } = useAuth()
   const [connectionInfo, setConnectionInfo] = useState<any>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   const testConnection = async () => {
-    if (!session?.user?.tenantId) {
+    if (!user?.tenantId) {
       setError('No tenant ID found in session')
       return
     }
@@ -40,10 +40,10 @@ export function DatabaseConnectionExample({ showExample = false }: DatabaseConne
       setError(null)
 
       // Get database connection for the tenant
-      const connection = await dbConnectionManager.getConnection(session.user.tenantId)
+      const connection = await dbConnectionManager.getConnection(user.tenantId)
       
       // Test the connection
-      const testResult = await dbConnectionManager.testConnection(session.user.tenantId)
+      const testResult = await dbConnectionManager.testConnection(user.tenantId)
       
       // Get connection statistics
       const stats = dbConnectionManager.getConnectionStats()
@@ -64,20 +64,20 @@ export function DatabaseConnectionExample({ showExample = false }: DatabaseConne
 
   // Example of how to use the database connection in a component
   const exampleDatabaseQuery = async () => {
-    if (!session?.user?.tenantId) return
+    if (!user?.tenantId) return
 
     try {
       // Get the database client for this tenant
-      const client = await dbConnectionManager.getClient(session.user.tenantId)
+      const client = await dbConnectionManager.getClient(user.tenantId)
       
       // Check if tenant filtering is required
-      const requiresFilter = await dbConnectionManager.requiresTenantFilter(session.user.tenantId)
+      const requiresFilter = await dbConnectionManager.requiresTenantFilter(user.tenantId)
       
       if (requiresFilter) {
         // For shared deployments: ALWAYS include tenantId filter
         const patients = await client.patient.findMany({
           where: {
-            tenantId: session.user.tenantId, // REQUIRED for shared deployments
+            tenantId: user.tenantId, // REQUIRED for shared deployments
           },
           take: 10,
         })
@@ -125,7 +125,7 @@ export function DatabaseConnectionExample({ showExample = false }: DatabaseConne
         <div className="flex gap-2">
           <Button 
             onClick={testConnection} 
-            disabled={loading || !session?.user?.tenantId}
+            disabled={loading || !user?.tenantId}
             size="sm"
           >
             {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
@@ -133,7 +133,7 @@ export function DatabaseConnectionExample({ showExample = false }: DatabaseConne
           </Button>
           <Button 
             onClick={exampleDatabaseQuery} 
-            disabled={loading || !session?.user?.tenantId}
+            disabled={loading || !user?.tenantId}
             variant="outline"
             size="sm"
           >

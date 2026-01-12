@@ -1,11 +1,13 @@
-﻿"use client"
+"use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import * as z from "zod"
 import { format } from "date-fns"
 import { Calendar as CalendarIcon, Loader2 } from "lucide-react"
+import { toast } from "sonner"
+import useSWR from "swr"
 
 import { Button } from "@healthai/ui"
 import {
@@ -15,7 +17,6 @@ import {
     DialogFooter,
     DialogHeader,
     DialogTitle,
-    DialogTrigger,
 } from "@healthai/ui"
 import {
     Form,
@@ -44,9 +45,7 @@ import { cn } from "@/lib/utils"
 import { createSurgerySchema } from "@/lib/validations/surgery"
 import { usePatients } from "@/lib/hooks/use-patients"
 import { useOperationTheaters } from "@/lib/hooks/use-operation-theaters"
-import { createSurgery } from "@/lib/hooks/use-surgeries"
-import { toast } from "sonner"
-import useSWR from "swr"
+import { createSurgery, updateSurgery } from "@/lib/hooks/use-surgeries"
 
 const fetcher = (url: string) => fetch(url).then((res) => res.json())
 
@@ -54,12 +53,16 @@ interface ScheduleSurgeryDialogProps {
     open: boolean
     onOpenChange: (open: boolean) => void
     onSuccess?: () => void
+    initialData?: any
+    surgeryId?: string
 }
 
 export function ScheduleSurgeryDialog({
     open,
     onOpenChange,
     onSuccess,
+    initialData,
+    surgeryId,
 }: ScheduleSurgeryDialogProps) {
     const [isLoading, setIsLoading] = useState(false)
 
@@ -72,27 +75,60 @@ export function ScheduleSurgeryDialog({
 
     const { theaters } = useOperationTheaters()
 
-    const form = useForm<z.infer<typeof createSurgerySchema>>({
-        // @ts-ignore
+    const form = useForm({
         resolver: zodResolver(createSurgerySchema),
         defaultValues: {
-            surgeryType: "elective",
-            priority: "routine",
-            estimatedDuration: 60,
+            surgeryType: initialData?.surgeryType || "elective",
+            priority: initialData?.priority || "routine",
+            estimatedDuration: initialData?.estimatedDuration || 60,
+            patientId: initialData?.patientId || "",
+            surgeonId: initialData?.surgeonId || "",
+            procedure: initialData?.procedure || "",
+            scheduledDate: initialData?.scheduledDate ? new Date(initialData.scheduledDate) : undefined,
+            operationTheaterId: initialData?.operationTheaterId || "",
+            preOpNotes: initialData?.preOpNotes || "",
         },
     })
+
+    // Reset form when initialData changes
+    useEffect(() => {
+        if (open && initialData) {
+            form.reset({
+                surgeryType: initialData.surgeryType,
+                priority: initialData.priority,
+                estimatedDuration: initialData.estimatedDuration,
+                patientId: initialData.patientId,
+                surgeonId: initialData.surgeonId,
+                procedure: initialData.procedure,
+                scheduledDate: new Date(initialData.scheduledDate),
+                operationTheaterId: initialData.operationTheaterId,
+                preOpNotes: initialData.preOpNotes || "",
+            })
+        } else if (open && !initialData) {
+            form.reset({
+                surgeryType: "elective",
+                priority: "routine",
+                estimatedDuration: 60,
+            })
+        }
+    }, [open, initialData, form])
 
     async function onSubmit(values: z.infer<typeof createSurgerySchema>) {
         setIsLoading(true)
         try {
-            await createSurgery(values)
-            toast.success("Surgery scheduled successfully")
+            if (surgeryId) {
+                await updateSurgery(surgeryId, values)
+                toast.success("Surgery updated successfully")
+            } else {
+                await createSurgery(values)
+                toast.success("Surgery scheduled successfully")
+            }
             onSuccess?.()
             onOpenChange(false)
-            form.reset()
+            if (!surgeryId) form.reset()
         } catch (error) {
             console.error(error)
-            toast.error(error instanceof Error ? error.message : "Failed to schedule surgery")
+            toast.error(error instanceof Error ? error.message : "Failed to save surgery")
         } finally {
             setIsLoading(false)
         }
@@ -102,16 +138,16 @@ export function ScheduleSurgeryDialog({
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="sm:max-w-[600px]">
                 <DialogHeader>
-                    <DialogTitle>Schedule Surgery</DialogTitle>
+                    <DialogTitle>{surgeryId ? "Edit Surgery" : "Schedule Surgery"}</DialogTitle>
                     <DialogDescription>
-                        Create a new surgery schedule. Click save when you're done.
+                        {surgeryId ? "Update surgery details." : "Create a new surgery schedule."} Click save when you're done.
                     </DialogDescription>
                 </DialogHeader>
                 <Form {...form}>
-                    <form onSubmit={form.handleSubmit(onSubmit as any)} className="space-y-4">
+                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
                         <div className="grid grid-cols-2 gap-4">
                             <FormField
-                                control={form.control as any}
+                                control={form.control}
                                 name="patientId"
                                 render={({ field }) => (
                                     <FormItem>
@@ -138,7 +174,7 @@ export function ScheduleSurgeryDialog({
                                 )}
                             />
                             <FormField
-                                control={form.control as any}
+                                control={form.control}
                                 name="surgeonId"
                                 render={({ field }) => (
                                     <FormItem>
@@ -167,7 +203,7 @@ export function ScheduleSurgeryDialog({
                         </div>
 
                         <FormField
-                            control={form.control as any}
+                            control={form.control}
                             name="procedure"
                             render={({ field }) => (
                                 <FormItem>
@@ -182,7 +218,7 @@ export function ScheduleSurgeryDialog({
 
                         <div className="grid grid-cols-2 gap-4">
                             <FormField
-                                control={form.control as any}
+                                control={form.control}
                                 name="scheduledDate"
                                 render={({ field }) => (
                                     <FormItem className="flex flex-col">
@@ -209,10 +245,10 @@ export function ScheduleSurgeryDialog({
                                             <PopoverContent className="w-auto p-0" align="start">
                                                 <Calendar
                                                     mode="single"
-                                                    selected={field.value}
+                                                    selected={field.value ? (field.value instanceof Date ? field.value : new Date(field.value)) : undefined}
                                                     onSelect={field.onChange}
                                                     disabled={(date) =>
-                                                        date < new Date()
+                                                        date < new Date(new Date().setHours(0, 0, 0, 0))
                                                     }
                                                     initialFocus
                                                 />
@@ -223,7 +259,7 @@ export function ScheduleSurgeryDialog({
                                 )}
                             />
                             <FormField
-                                control={form.control as any}
+                                control={form.control}
                                 name="operationTheaterId"
                                 render={({ field }) => (
                                     <FormItem>
@@ -253,7 +289,7 @@ export function ScheduleSurgeryDialog({
 
                         <div className="grid grid-cols-3 gap-4">
                             <FormField
-                                control={form.control as any}
+                                control={form.control}
                                 name="surgeryType"
                                 render={({ field }) => (
                                     <FormItem>
@@ -278,7 +314,7 @@ export function ScheduleSurgeryDialog({
                                 )}
                             />
                             <FormField
-                                control={form.control as any}
+                                control={form.control}
                                 name="priority"
                                 render={({ field }) => (
                                     <FormItem>
@@ -303,7 +339,7 @@ export function ScheduleSurgeryDialog({
                                 )}
                             />
                             <FormField
-                                control={form.control as any}
+                                control={form.control}
                                 name="estimatedDuration"
                                 render={({ field }) => (
                                     <FormItem>
@@ -322,7 +358,7 @@ export function ScheduleSurgeryDialog({
                         </div>
 
                         <FormField
-                            control={form.control as any}
+                            control={form.control}
                             name="preOpNotes"
                             render={({ field }) => (
                                 <FormItem>
@@ -358,4 +394,3 @@ export function ScheduleSurgeryDialog({
         </Dialog>
     )
 }
-

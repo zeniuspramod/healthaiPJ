@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState } from "react"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@healthai/ui"
@@ -166,4 +166,3 @@ export function SendMessageDialog({ open, onOpenChange }: SendMessageDialogProps
     </Dialog>
   )
 }
-

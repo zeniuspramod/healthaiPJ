@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState } from "react"
 import { Patient } from "@/lib/types"
@@ -99,4 +99,3 @@ export function CommunicationHubEnhanced({ patient }: CommunicationHubEnhancedPr
         </div>
     )
 }
-

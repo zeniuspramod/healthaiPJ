@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState } from "react"
 import { Button } from "@healthai/ui"
@@ -73,4 +73,3 @@ export function ComposeMessage({ receiverId, onSend }: ComposeMessageProps) {
         </div>
     )
 }
-

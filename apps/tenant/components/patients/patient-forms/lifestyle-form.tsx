@@ -1,4 +1,4 @@
-﻿import { Label } from "@healthai/ui"
+import { Label } from "@healthai/ui"
 import { Input } from "@healthai/ui"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@healthai/ui"
 import { Textarea } from "@healthai/ui"
@@ -197,4 +197,3 @@ export function LifestyleForm({ formData, setFormData }: any) {
         </div>
     )
 }
-

@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { Button } from "@healthai/ui"
@@ -20,7 +20,7 @@ interface LabOrder {
     id: string
     orderDate: Date | string
     status: string
-    doctor?: {
+    doctor: {
         firstName: string
         lastName: string
     }
@@ -71,19 +71,18 @@ export function LabResultsList({ labOrders }: LabResultsListProps) {
                                             </div>
                                             <div>
                                                 <div className="font-medium">
-                                                    {order.results && order.results.length > 0
+                                                    {order.results.length > 0
                                                         ? order.results.map(r => r.testName).join(", ")
                                                         : "Lab Order #" + order.id.substring(0, 8)}
                                                 </div>
                                                 <div className="text-sm text-muted-foreground">
-                                                    Ordered on {formatDateTime(new Date(order.orderDate))}
-                                                    {order.doctor ? ` by Dr. ${order.doctor.firstName} ${order.doctor.lastName}` : ''}
+                                                    Ordered on {formatDateTime(new Date(order.orderDate))} by Dr. {order.doctor.firstName} {order.doctor.lastName}
                                                 </div>
                                                 <div className="flex gap-2 mt-2">
                                                     <Badge variant={order.status === 'completed' ? 'default' : 'secondary'}>
                                                         {order.status}
                                                     </Badge>
-                                                    {order.results && order.results.length > 0 && (
+                                                    {order.results.length > 0 && (
                                                         <Badge variant="outline" className="text-green-600 border-green-200 bg-green-50">
                                                             {order.results.length} Result{order.results.length !== 1 ? 's' : ''}
                                                         </Badge>
@@ -91,16 +90,9 @@ export function LabResultsList({ labOrders }: LabResultsListProps) {
                                                 </div>
                                             </div>
                                         </div>
-                                        <div className="flex gap-2">
-                                            <Button variant="ghost" size="icon" onClick={() => window.open(`/dashboard/lab-results/${order.id}`, '_blank')}>
-                                                <FileText className="h-4 w-4" />
-                                                <span className="sr-only">View</span>
-                                            </Button>
-                                            <Button variant="ghost" size="icon" onClick={() => alert("Downloading result...")}>
-                                                <Download className="h-4 w-4" />
-                                                <span className="sr-only">Download</span>
-                                            </Button>
-                                        </div>
+                                        <Button variant="ghost" size="icon">
+                                            <Download className="h-4 w-4" />
+                                        </Button>
                                     </div>
                                 ))}
                             </div>
@@ -120,4 +112,3 @@ export function LabResultsList({ labOrders }: LabResultsListProps) {
         </Card>
     )
 }
-

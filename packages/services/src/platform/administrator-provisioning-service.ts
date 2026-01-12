@@ -293,6 +293,9 @@ export class AdministratorProvisioningService {
 
             console.log(`[ADMIN PROVISIONING] Creating admin user for tenant: ${tenantId} (type: ${tenant.type})`)
 
+            // Checks (Self-healing): Ensure Tenant Config exists in target DB
+            await this.ensureTenantConfiguration(tenantId, tenant.type)
+
             // Use UserCreationService for centralized Identity + Profile creation
             const { UserCreationService } = await import('../auth/user-creation-service')
 
@@ -1354,4 +1357,126 @@ export class AdministratorProvisioningService {
             }
         }
     }
+    /**
+      * Ensure Tenant Configuration exists in target database
+      * Self-healing mechanism for foreign key constraints
+      */
+    private static async ensureTenantConfiguration(tenantId: string, tenantType: string): Promise<void> {
+        console.log(`[ADMIN PROVISIONING] Ensuring tenant configuration exists for ${tenantId} (Type: ${tenantType})`)
+        try {
+            // Dynamic import to avoid circular dependencies if any
+            const { getTenantContext, getDiagnosticTenantContext } = await import('@healthai/database')
+
+            // Fetch tenant details for config seeding
+            const tenant = await managementDb.tenant.findUnique({
+                where: { id: tenantId }
+            })
+
+            if (!tenant) {
+                console.error(`[ADMIN PROVISIONING] Tenant ${tenantId} not found in Management DB`)
+                throw new Error(`Tenant ${tenantId} not found`)
+            }
+
+            if (tenantType === 'diagnostic_center') {
+                const { db } = await getDiagnosticTenantContext(tenantId)
+
+                // Safe check using findUnique
+                // Note: We must explicitly select fields to avoid querying non-existent columns
+                const exists = await db.tenantConfig.findUnique({
+                    where: { tenantId },
+                    select: {
+                        id: true,
+                        tenantId: true,
+                        tenantName: true,
+                        deploymentModel: true,
+                        superAdminApiUrl: true,
+                        superAdminApiKey: true,
+                        timezone: true,
+                        workingHoursStart: true,
+                        workingHoursEnd: true,
+                        createdAt: true,
+                        updatedAt: true
+                    }
+                })
+
+                if (!exists) {
+                    console.log(`[ADMIN PROVISIONING] Configuration missing, creating for Diagnostic Center...`)
+                    try {
+                        // Create with only essential fields that definitely exist in the schema
+                        await db.tenantConfig.create({
+                            data: {
+                                tenantId: tenant.id,
+                                tenantName: tenant.name,
+                                deploymentModel: tenant.deploymentModel,
+                                superAdminApiUrl: process.env.SUPER_ADMIN_API_BASE_URL || 'http://localhost:3000/api',
+                                superAdminApiKey: 'encrypted_placeholder',
+                                timezone: tenant.timezone || 'Asia/Kolkata',
+                                workingHoursStart: '09:00',
+                                workingHoursEnd: '17:00'
+                            },
+                            select: { id: true }
+                        })
+                        console.log(`[ADMIN PROVISIONING] Diagnostic Center configuration created successfully.`)
+                    } catch (createError) {
+                        console.error(`[ADMIN PROVISIONING] Failed to create Diagnostic Config:`, createError)
+                        throw createError
+                    }
+                } else {
+                    console.log(`[ADMIN PROVISIONING] Diagnostic Center configuration already exists.`)
+                }
+            } else {
+                // Application DB
+                const { db } = await getTenantContext(tenantId)
+                // Note: We must explicitly select fields to avoid querying non-existent columns
+                const exists = await db.tenantConfig.findUnique({
+                    where: { tenantId },
+                    select: {
+                        id: true,
+                        tenantId: true,
+                        tenantName: true,
+                        deploymentModel: true,
+                        superAdminApiUrl: true,
+                        superAdminApiKey: true,
+                        timezone: true,
+                        workingHoursStart: true,
+                        workingHoursEnd: true,
+                        appointmentDuration: true,
+                        createdAt: true,
+                        updatedAt: true
+                    }
+                })
+
+                if (!exists) {
+                    console.log(`[ADMIN PROVISIONING] Configuration missing, creating for Hospital/Shared Tenant...`)
+                    try {
+                        // Create with only essential fields that definitely exist in the schema
+                        await db.tenantConfig.create({
+                            data: {
+                                tenantId: tenant.id,
+                                tenantName: tenant.name,
+                                deploymentModel: tenant.deploymentModel,
+                                superAdminApiUrl: process.env.SUPER_ADMIN_API_BASE_URL || 'http://localhost:3000/api',
+                                superAdminApiKey: 'encrypted_placeholder',
+                                timezone: tenant.timezone || 'UTC',
+                                workingHoursStart: '09:00',
+                                workingHoursEnd: '17:00',
+                                appointmentDuration: 30
+                            },
+                            select: { id: true }
+                        })
+                        console.log(`[ADMIN PROVISIONING] Hospital/Shared Tenant configuration created successfully.`)
+                    } catch (createError) {
+                        console.error(`[ADMIN PROVISIONING] Failed to create Tenant Config:`, createError)
+                        throw createError
+                    }
+                } else {
+                    console.log(`[ADMIN PROVISIONING] Hospital/Shared Tenant configuration already exists.`)
+                }
+            }
+        } catch (error) {
+            console.error(`[ADMIN PROVISIONING] Critical Error in ensureTenantConfiguration:`, error)
+            throw error
+        }
+    }
+
 }

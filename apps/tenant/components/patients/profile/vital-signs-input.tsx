@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
@@ -118,7 +118,7 @@ export function VitalSignsInput({ patientId, onSuccess }: VitalSignsInputProps) 
 
                         {/* Temperature */}
                         <div className="space-y-2">
-                            <Label htmlFor="temperature">Temperature (Â°C)</Label>
+                            <Label htmlFor="temperature">Temperature (°C)</Label>
                             <Input
                                 id="temperature"
                                 type="number"
@@ -217,4 +217,3 @@ export function VitalSignsInput({ patientId, onSuccess }: VitalSignsInputProps) 
         </Card>
     )
 }
-

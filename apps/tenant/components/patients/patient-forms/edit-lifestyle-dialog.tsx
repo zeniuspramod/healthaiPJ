@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState } from "react"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@healthai/ui"
@@ -172,4 +172,3 @@ export function EditLifestyleDialog({ patientId, data, open: controlledOpen, onO
         </Dialog>
     )
 }
-

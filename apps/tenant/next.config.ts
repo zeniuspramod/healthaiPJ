@@ -1,10 +1,60 @@
 import type { NextConfig } from "next";
+import { validateConfig } from './lib/config/environment'
 
-console.log('MANAGEMENT_DATABASE_URL defined:', !!process.env.MANAGEMENT_DATABASE_URL);
+// Validate configuration on startup
+const configValidation = validateConfig()
+if (!configValidation.valid) {
+  console.error('❌ Configuration validation failed:')
+  configValidation.errors.forEach(error => console.error(`  - ${error}`))
+  if (process.env.NODE_ENV === 'production') {
+    process.exit(1)
+  }
+} else {
+  console.log('✅ Configuration validation passed')
+}
+
 const nextConfig: NextConfig = {
   transpilePackages: ['@healthai/database', '@healthai/services', '@healthai/ui'],
-  /* config options here */
-  // reactCompiler: true,
+  reactCompiler: true,
+  
+  // Production optimizations
+  output: 'standalone',
+  
+  // Security headers for production
+  async headers() {
+    if (process.env.NODE_ENV === 'production') {
+      return [
+        {
+          source: '/(.*)',
+          headers: [
+            {
+              key: 'X-Frame-Options',
+              value: 'DENY',
+            },
+            {
+              key: 'X-Content-Type-Options',
+              value: 'nosniff',
+            },
+            {
+              key: 'Referrer-Policy',
+              value: 'origin-when-cross-origin',
+            },
+            {
+              key: 'Permissions-Policy',
+              value: 'camera=(), microphone=(), geolocation=()',
+            },
+          ],
+        },
+      ];
+    }
+    return [];
+  },
+  
+  // Optimize for Windows file system
+  ...(process.platform === 'win32' && {
+    poweredByHeader: false,
+    compress: false,
+  }),
 };
 
 export default nextConfig;

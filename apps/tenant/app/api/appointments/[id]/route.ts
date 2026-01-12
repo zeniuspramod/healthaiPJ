@@ -144,6 +144,27 @@ export async function PUT(
             // Continue even if notification fails
         }
 
+        // Send WhatsApp notifications (async, don't block response)
+        try {
+            const { PatientCommsService } = await import('@healthai/services')
+            if (updatedAppointment) {
+                const appointmentData = {
+                    appointmentDate: updatedAppointment.appointmentDate,
+                    type: updatedAppointment.type,
+                    doctorName: updatedAppointment.doctor?.firstName ? `${updatedAppointment.doctor.firstName} ${updatedAppointment.doctor.lastName}` : undefined
+                }
+
+                if (validatedData.status === 'cancelled') {
+                    PatientCommsService.sendAppointmentCancellation(session.user.tenantId, updatedAppointment.patient, appointmentData).catch(console.error)
+                } else if (validatedData.appointmentDate) {
+                    // Date/time changed - send confirmation for new time
+                    PatientCommsService.sendAppointmentConfirmation(session.user.tenantId, updatedAppointment.patient, appointmentData).catch(console.error)
+                }
+            }
+        } catch (e) {
+            console.error("Failed to send WhatsApp notification", e)
+        }
+
         return successResponse(updatedAppointment)
     } catch (error) {
         return handleApiError(error)

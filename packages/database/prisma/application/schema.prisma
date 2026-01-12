@@ -1,6 +1,7 @@
-// Application Database Schema (Data Plane)
+// Application Database Schema (Data Plane) - MERGED VERSION
 // Contains Users, Patients, Medical Records, Clinical Data
 // This schema applies to BOTH Shared and Isolated Databases.
+// Merged from existing tenant portal (primary) and platform models
 
 generator client {
   provider = "prisma-client-js"
@@ -35,11 +36,6 @@ model TenantConfig {
   workingHoursEnd      String   @default("17:00")
   appointmentDuration  Int      @default(30)
   
-  // Localization settings
-  currency             String   @default("USD")
-  dateFormat           String   @default("MM/DD/YYYY")
-  systemOfMeasurement  String   @default("metric")
-  
   // Cached License Data (refreshed periodically)
   cachedLicenses       Json?    // LicenseType[]
   cachedIntegrations   Json?    // IntegrationConfig[]
@@ -62,6 +58,11 @@ model User {
   lastName  String
   role      String   // admin, doctor, nurse, receptionist, patient, surgeon
   phone     String
+  // DEPRECATED: Password field is no longer used for authentication
+  // All authentication is handled via AuthIdentity table in super admin database
+  // This field is maintained for backward compatibility during migration period only
+  // New users should NOT have passwords set in this field - always null
+  password  String?  // @deprecated - Use AuthIdentity.passwordHash in super admin database instead
   avatar    String?
   isActive  Boolean  @default(true)
   createdAt DateTime @default(now())
@@ -82,6 +83,7 @@ model User {
   surgeryTeamMembers  SurgeryTeamMember[] @relation("SurgeryTeam")
   staffMember         StaffMember?
   clinicalDecisions   ClinicalDecision[]
+  recordedLifestyles  LifestyleHistory[]
 
   @@index([tenantId])
   @@index([patientId])
@@ -179,7 +181,6 @@ model SecurityEvent {
   @@index([timestamp])
   @@map("security_events")
 }
-
 // ============================================
 // PATIENT MANAGEMENT
 // ============================================
@@ -261,7 +262,6 @@ model Patient {
   @@index([email])
   @@map("patients")
 }
-
 model Condition {
   id            String    @id @default(cuid())
   tenantId      String
@@ -320,10 +320,12 @@ model LifestyleHistory {
   createdAt          DateTime @default(now())
 
   patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  recorder User    @relation(fields: [recordedBy], references: [id])
 
   @@index([patientId])
   @@index([tenantId])
   @@index([recordedAt])
+  @@index([recordedBy])
   @@map("lifestyle_history")
 }
 
@@ -370,7 +372,6 @@ model PatientDocument {
   @@index([tenantId])
   @@map("patient_documents")
 }
-
 // ============================================
 // INPATIENT MANAGEMENT
 // ============================================
@@ -478,7 +479,6 @@ model BedAssignment {
   @@index([bedId])
   @@map("bed_assignments")
 }
-
 // ============================================
 // OUTPATIENT MANAGEMENT
 // ============================================
@@ -572,7 +572,6 @@ model TelehealthSession {
   @@index([appointmentId])
   @@map("telehealth_sessions")
 }
-
 // ============================================
 // MEDICAL RECORDS & TREATMENT
 // ============================================
@@ -624,7 +623,6 @@ model TreatmentPlan {
   @@index([doctorId])
   @@map("treatment_plans")
 }
-
 // ============================================
 // LABORATORY & DIAGNOSTICS
 // ============================================
@@ -744,7 +742,6 @@ model ChatSession {
   @@unique([tenantId, userPhone, channel])
   @@map("chat_sessions")
 }
-
 model LabOrder {
   id             String    @id @default(cuid())
   tenantId       String
@@ -874,11 +871,6 @@ model ImagingOrder {
   @@index([status])
   @@map("imaging_orders")
 }
-
-// ============================================
-// PHARMACY
-// ============================================
-
 // ============================================
 // QUEUE MANAGEMENT (QMS)
 // ============================================
@@ -908,6 +900,10 @@ model QueueToken {
   @@index([generatedAt])
   @@map("queue_tokens")
 }
+
+// ============================================
+// PHARMACY
+// ============================================
 
 model Medication {
   id           String   @id @default(cuid())
@@ -981,7 +977,6 @@ model StockMovement {
   @@index([medicationId])
   @@map("stock_movements")
 }
-
 // ============================================
 // BILLING & INVOICING
 // ============================================
@@ -1069,7 +1064,6 @@ model Payment {
   @@index([paymentDate])
   @@map("payments")
 }
-
 // ============================================
 // STAFF MANAGEMENT
 // ============================================
@@ -1214,7 +1208,6 @@ model Shift {
   @@index([shiftDate])
   @@map("shifts")
 }
-
 // ============================================
 // TRIAGE & REFERRALS
 // ============================================
@@ -1282,7 +1275,6 @@ model Referral {
   @@index([commissionStatus])
   @@map("referrals")
 }
-
 // ============================================
 // COMMUNICATIONS
 // ============================================
@@ -1383,7 +1375,6 @@ model SurveyAnswer {
   @@index([questionId])
   @@map("survey_answers")
 }
-
 // ============================================
 // SURGERY & OT MANAGEMENT
 // ============================================
@@ -1457,7 +1448,6 @@ model SurgeryTeamMember {
   @@index([userId])
   @@map("surgery_team_members")
 }
-
 // ============================================
 // NEXT-GEN PATIENT PROFILE
 // ============================================
@@ -1630,7 +1620,6 @@ model VitalSign {
   @@index([tenantId])
   @@map("vital_signs")
 }
-
 // ============================================
 // AI GOVERNANCE & AGENTS
 // ============================================

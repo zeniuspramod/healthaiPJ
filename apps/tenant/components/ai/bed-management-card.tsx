@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState, useEffect } from "react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@healthai/ui"
@@ -53,7 +53,7 @@ export function BedManagementCard({ patientId, targetBedId, patientTags, onAssig
                 <div className="flex justify-between items-start">
                     <div>
                         <CardTitle className="flex items-center gap-2 text-base">
-                            ðŸ›ï¸ AI Bed Assignment Check
+                            🛏️ AI Bed Assignment Check
                         </CardTitle>
                     </div>
                     <Badge variant={isAllowed ? "outline" : "destructive"}>
@@ -88,4 +88,3 @@ export function BedManagementCard({ patientId, targetBedId, patientTags, onAssig
         </Card>
     )
 }
-

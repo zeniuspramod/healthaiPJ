@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState } from "react"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@healthai/ui"
@@ -163,4 +163,3 @@ export function NewPrescriptionDialog({ open, onOpenChange, patientId, onSuccess
         </Dialog>
     )
 }
-

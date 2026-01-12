@@ -21,6 +21,7 @@ export interface CreateSessionParams {
     userAgent?: string
     deviceFingerprint?: string
     mfaVerified?: boolean
+    tenantType?: 'hospital' | 'clinic' | 'practice' | 'diagnostic_center'
 }
 
 export interface SessionData {

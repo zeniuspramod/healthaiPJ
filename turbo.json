@@ -25,6 +25,26 @@
         },
         "db:push": {
             "cache": false
+        },
+        "validate-config": {
+            "cache": false
+        },
+        "deploy": {
+            "dependsOn": [
+                "validate-config",
+                "build"
+            ],
+            "cache": false
+        },
+        "test": {
+            "dependsOn": [
+                "^build"
+            ]
+        },
+        "test:run": {
+            "dependsOn": [
+                "^build"
+            ]
         }
     }
 }

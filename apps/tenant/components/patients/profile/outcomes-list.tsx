@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
@@ -82,4 +82,3 @@ export function OutcomesList({ surveyResponses }: OutcomesListProps) {
         </>
     )
 }
-

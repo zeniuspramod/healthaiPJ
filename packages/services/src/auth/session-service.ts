@@ -151,6 +151,8 @@ export class SessionService {
     private async cacheSession(session: SessionData): Promise<void> {
         try {
             const redis = getRedisClient()
+            if (redis.status !== 'ready') return
+
             const ttl = Math.floor((session.expiresAt.getTime() - Date.now()) / 1000)
 
             if (ttl > 0) {
@@ -169,6 +171,8 @@ export class SessionService {
     private async getCachedSession(sessionToken: string): Promise<SessionData | null> {
         try {
             const redis = getRedisClient()
+            if (redis.status !== 'ready') return null
+
             const cached = await redis.get(`session:${sessionToken}`)
 
             if (cached) {
@@ -184,6 +188,8 @@ export class SessionService {
     private async invalidateSessionCache(sessionToken: string): Promise<void> {
         try {
             const redis = getRedisClient()
+            if (redis.status !== 'ready') return
+
             await redis.del(`session:${sessionToken}`)
             console.log(`Debug: Invalidated Redis cache for token: ${sessionToken.substring(0, 10)}...`)
         } catch (error) {

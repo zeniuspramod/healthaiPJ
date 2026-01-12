@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts'
 import { format } from 'date-fns'
@@ -113,7 +113,7 @@ export function LabResultsChart({ labOrders }: LabResultsChartProps) {
                                 <YAxis fontSize={12} />
                                 <Tooltip
                                     labelFormatter={(label) => format(new Date(label), 'MMM d, yyyy')}
-                                    formatter={(value: number) => [`${value} ${chartData[0]?.unit || ''}`, selectedParameter]}
+                                    formatter={(value: number | undefined) => [`${value || 0} ${chartData[0]?.unit || ''}`, selectedParameter]}
                                     contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
                                 />
                                 <Legend />
@@ -138,4 +138,3 @@ export function LabResultsChart({ labOrders }: LabResultsChartProps) {
         </Card>
     )
 }
-

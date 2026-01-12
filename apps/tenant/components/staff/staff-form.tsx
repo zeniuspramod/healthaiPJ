@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState, useEffect } from "react"
 import { useForm } from "react-hook-form"
@@ -46,8 +46,7 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
     const [isLoading, setIsLoading] = useState(false)
     const [activeTab, setActiveTab] = useState("personal")
 
-    const form = useForm<CreateStaffInput>({
-        // @ts-ignore
+    const form = useForm({
         resolver: zodResolver(createStaffSchema),
         defaultValues: {
             email: "",
@@ -86,20 +85,20 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
                     lastName: staffToEdit.user.lastName,
                     role: staffToEdit.user.role as any,
                     phone: staffToEdit.user.phone || "",
-                    department: staffToEdit.departmentId,
-                    position: staffToEdit.position || "",
+                    department: staffToEdit.department,
+                    position: staffToEdit.position,
                     specialization: staffToEdit.specialization || "",
-                    experience: staffToEdit.experience ? Number(staffToEdit.experience) : 0,
-                    joinDate: staffToEdit.joinDate ? new Date(staffToEdit.joinDate).toISOString().split("T")[0] : new Date().toISOString().split("T")[0],
+                    experience: staffToEdit.experience,
+                    joinDate: new Date(staffToEdit.joinDate).toISOString().split("T")[0],
                     employmentType: staffToEdit.employmentType as any,
-                    emergencyContactName: staffToEdit.emergencyContactName || "",
-                    emergencyContactRelationship: staffToEdit.emergencyContactRelationship || "",
-                    emergencyContactPhone: staffToEdit.emergencyContactPhone || "",
-                    address: staffToEdit.address || "",
-                    dateOfBirth: staffToEdit.dateOfBirth ? new Date(staffToEdit.dateOfBirth).toISOString().split("T")[0] : "",
-                    qualifications: (staffToEdit.qualifications as any) || [],
-                    skills: (staffToEdit.skills as any) || [],
-                    languages: (staffToEdit.languages as any) || ["English"],
+                    emergencyContactName: staffToEdit.emergencyContactName,
+                    emergencyContactRelationship: staffToEdit.emergencyContactRelationship,
+                    emergencyContactPhone: staffToEdit.emergencyContactPhone,
+                    address: staffToEdit.address,
+                    dateOfBirth: new Date(staffToEdit.dateOfBirth).toISOString().split("T")[0],
+                    qualifications: staffToEdit.qualifications,
+                    skills: staffToEdit.skills,
+                    languages: staffToEdit.languages,
                 })
             } else {
                 form.reset({
@@ -164,7 +163,7 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
 
                 <div className="flex-1 overflow-hidden">
                     <Form {...form}>
-                        <form onSubmit={form.handleSubmit(onSubmit as any)} className="h-full">
+                        <form onSubmit={form.handleSubmit(onSubmit)} className="h-full">
                             <Tabs value={activeTab} onValueChange={setActiveTab} className="h-full flex flex-col">
                                 <TabsList className="mx-6 mt-4 grid w-auto grid-cols-4 bg-muted/50">
                                     <TabsTrigger value="personal" className="gap-2">
@@ -190,7 +189,7 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
                                     <TabsContent value="personal" className="mt-0 space-y-4">
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                             <FormField
-                                                control={form.control as any}
+                                                control={form.control}
                                                 name="firstName"
                                                 render={({ field }) => (
                                                     <FormItem>
@@ -203,7 +202,7 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
                                                 )}
                                             />
                                             <FormField
-                                                control={form.control as any}
+                                                control={form.control}
                                                 name="lastName"
                                                 render={({ field }) => (
                                                     <FormItem>
@@ -216,7 +215,7 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
                                                 )}
                                             />
                                             <FormField
-                                                control={form.control as any}
+                                                control={form.control}
                                                 name="email"
                                                 render={({ field }) => (
                                                     <FormItem>
@@ -230,7 +229,7 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
                                             />
                                             {!staffToEdit && (
                                                 <FormField
-                                                    control={form.control as any}
+                                                    control={form.control}
                                                     name="password"
                                                     render={({ field }) => (
                                                         <FormItem>
@@ -244,7 +243,7 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
                                                 />
                                             )}
                                             <FormField
-                                                control={form.control as any}
+                                                control={form.control}
                                                 name="phone"
                                                 render={({ field }) => (
                                                     <FormItem>
@@ -257,7 +256,7 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
                                                 )}
                                             />
                                             <FormField
-                                                control={form.control as any}
+                                                control={form.control}
                                                 name="dateOfBirth"
                                                 render={({ field }) => (
                                                     <FormItem>
@@ -270,7 +269,7 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
                                                 )}
                                             />
                                             <FormField
-                                                control={form.control as any}
+                                                control={form.control}
                                                 name="bloodType"
                                                 render={({ field }) => (
                                                     <FormItem>
@@ -297,7 +296,7 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
                                                 )}
                                             />
                                             <FormField
-                                                control={form.control as any}
+                                                control={form.control}
                                                 name="address"
                                                 render={({ field }) => (
                                                     <FormItem className="col-span-2">
@@ -316,7 +315,7 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
                                     <TabsContent value="professional" className="mt-0 space-y-4">
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                             <FormField
-                                                control={form.control as any}
+                                                control={form.control}
                                                 name="role"
                                                 render={({ field }) => (
                                                     <FormItem>
@@ -340,7 +339,7 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
                                                 )}
                                             />
                                             <FormField
-                                                control={form.control as any}
+                                                control={form.control}
                                                 name="department"
                                                 render={({ field }) => (
                                                     <FormItem>
@@ -370,7 +369,7 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
                                                 )}
                                             />
                                             <FormField
-                                                control={form.control as any}
+                                                control={form.control}
                                                 name="position"
                                                 render={({ field }) => (
                                                     <FormItem>
@@ -383,7 +382,7 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
                                                 )}
                                             />
                                             <FormField
-                                                control={form.control as any}
+                                                control={form.control}
                                                 name="specialization"
                                                 render={({ field }) => (
                                                     <FormItem>
@@ -396,7 +395,7 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
                                                 )}
                                             />
                                             <FormField
-                                                control={form.control as any}
+                                                control={form.control}
                                                 name="experience"
                                                 render={({ field }) => (
                                                     <FormItem>
@@ -409,7 +408,7 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
                                                 )}
                                             />
                                             <FormField
-                                                control={form.control as any}
+                                                control={form.control}
                                                 name="licenseNumber"
                                                 render={({ field }) => (
                                                     <FormItem>
@@ -422,7 +421,7 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
                                                 )}
                                             />
                                             <FormField
-                                                control={form.control as any}
+                                                control={form.control}
                                                 name="licenseExpiry"
                                                 render={({ field }) => (
                                                     <FormItem>
@@ -441,7 +440,7 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
                                     <TabsContent value="employment" className="mt-0 space-y-4">
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                             <FormField
-                                                control={form.control as any}
+                                                control={form.control}
                                                 name="employmentType"
                                                 render={({ field }) => (
                                                     <FormItem>
@@ -464,7 +463,7 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
                                                 )}
                                             />
                                             <FormField
-                                                control={form.control as any}
+                                                control={form.control}
                                                 name="joinDate"
                                                 render={({ field }) => (
                                                     <FormItem>
@@ -477,7 +476,7 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
                                                 )}
                                             />
                                             <FormField
-                                                control={form.control as any}
+                                                control={form.control}
                                                 name="salary"
                                                 render={({ field }) => (
                                                     <FormItem>
@@ -496,7 +495,7 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
                                     <TabsContent value="emergency" className="mt-0 space-y-4">
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                             <FormField
-                                                control={form.control as any}
+                                                control={form.control}
                                                 name="emergencyContactName"
                                                 render={({ field }) => (
                                                     <FormItem>
@@ -509,7 +508,7 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
                                                 )}
                                             />
                                             <FormField
-                                                control={form.control as any}
+                                                control={form.control}
                                                 name="emergencyContactRelationship"
                                                 render={({ field }) => (
                                                     <FormItem>
@@ -522,7 +521,7 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
                                                 )}
                                             />
                                             <FormField
-                                                control={form.control as any}
+                                                control={form.control}
                                                 name="emergencyContactPhone"
                                                 render={({ field }) => (
                                                     <FormItem>
@@ -576,7 +575,7 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
                                 Next
                             </Button>
                         ) : (
-                            <Button onClick={form.handleSubmit(onSubmit as any)} disabled={isLoading}>
+                            <Button onClick={form.handleSubmit(onSubmit)} disabled={isLoading}>
                                 {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                                 {staffToEdit ? "Update Staff" : "Add Staff"}
                             </Button>
@@ -587,4 +586,3 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
         </Dialog>
     )
 }
-

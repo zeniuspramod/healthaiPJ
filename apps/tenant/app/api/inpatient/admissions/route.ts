@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import { auth } from "@/auth"
-import prisma from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 import { BedAllocationService } from "@/lib/services/bed-allocation-service"
 import { withLicense } from "@/lib/middleware/license-validation"
 
@@ -11,12 +11,15 @@ export const GET = withLicense('inpatient', async (req: Request) => {
             return new NextResponse("Unauthorized", { status: 401 })
         }
 
+        const tenantId = session.user.tenantId
+        const prisma = await getDbClient(tenantId)
+
         const { searchParams } = new URL(req.url)
         const status = searchParams.get("status")
         const wardId = searchParams.get("wardId")
 
         const where: any = {
-            tenantId: session.user.tenantId,
+            tenantId: tenantId,
         }
 
         if (status && status !== "all") {
@@ -78,6 +81,9 @@ export const POST = withLicense('inpatient', async (req: Request) => {
             return new NextResponse("Unauthorized", { status: 401 })
         }
 
+        const tenantId = session.user.tenantId
+        const prisma = await getDbClient(tenantId)
+
         const body = await req.json()
         const {
             patientId,
@@ -109,7 +115,7 @@ export const POST = withLicense('inpatient', async (req: Request) => {
         const existingAdmission = await prisma.admission.findFirst({
             where: {
                 patientId,
-                tenantId: session.user.tenantId,
+                tenantId: tenantId,
                 status: {
                     not: "discharged",
                 },
@@ -126,7 +132,7 @@ export const POST = withLicense('inpatient', async (req: Request) => {
         const result = await prisma.$transaction(async (tx) => {
             const admission = await tx.admission.create({
                 data: {
-                    tenantId: session.user.tenantId,
+                    tenantId: tenantId,
                     patientId,
                     doctorId,
                     admissionDate: new Date(admissionDate),
@@ -151,7 +157,10 @@ export const POST = withLicense('inpatient', async (req: Request) => {
             if (bedId) {
                 // Check if bed is available
                 const bed = await tx.bed.findUnique({
-                    where: { id: bedId },
+                    where: { 
+                        id: bedId,
+                        tenantId: tenantId,
+                    },
                 })
 
                 if (!bed) {
@@ -165,14 +174,14 @@ export const POST = withLicense('inpatient', async (req: Request) => {
                 // Assign the specified bed
                 assignedBed = await bedAllocationService.assignBedInTransaction(
                     tx,
-                    session.user.tenantId,
+                    tenantId,
                     admission.id,
                     bedId
                 )
             } else {
                 // Automatic bed allocation using AI agent
                 const allocationResult = await bedAllocationService.allocateBed({
-                    tenantId: session.user.tenantId,
+                    tenantId: tenantId,
                     patientId,
                     admissionId: admission.id,
                     wardType,
@@ -184,7 +193,7 @@ export const POST = withLicense('inpatient', async (req: Request) => {
                     // Assign the AI-recommended bed
                     assignedBed = await bedAllocationService.assignBedInTransaction(
                         tx,
-                        session.user.tenantId,
+                        tenantId,
                         admission.id,
                         allocationResult.bedId
                     )
@@ -198,7 +207,10 @@ export const POST = withLicense('inpatient', async (req: Request) => {
 
             // Fetch doctor information
             const doctor = await tx.user.findUnique({
-                where: { id: doctorId },
+                where: { 
+                    id: doctorId,
+                    tenantId: tenantId,
+                },
                 select: {
                     id: true,
                     firstName: true,
@@ -208,7 +220,10 @@ export const POST = withLicense('inpatient', async (req: Request) => {
 
             // Fetch the assigned bed with ward info
             const bedWithWard = await tx.bed.findUnique({
-                where: { id: assignedBed.id },
+                where: { 
+                    id: assignedBed.id,
+                    tenantId: tenantId,
+                },
                 include: {
                     ward: true,
                 },

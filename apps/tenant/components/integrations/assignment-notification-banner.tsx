@@ -1,12 +1,10 @@
-﻿"use client"
+"use client"
 
 import { useState, useEffect } from "react"
 import { Alert, AlertDescription } from "@healthai/ui"
 import { Button } from "@healthai/ui"
-import { X, Info, ExternalLink, AlertCircle } from "lucide-react"
+import { X, Info, ExternalLink } from "lucide-react"
 import Link from "next/link"
-import { useSession } from "next-auth/react"
-
 
 interface AssignmentNotification {
   id: string
@@ -17,60 +15,35 @@ interface AssignmentNotification {
 }
 
 export function AssignmentNotificationBanner() {
-  const { data: session } = useSession()
   const [notifications, setNotifications] = useState<AssignmentNotification[]>([])
   const [dismissed, setDismissed] = useState<Set<string>>(new Set())
-  const [cacheWarning, setCacheWarning] = useState<string | null>(null)
 
   useEffect(() => {
-    if (!session?.user?.tenantId) return
-
-    const checkForNewAssignments = async () => {
-      try {
-        const { getIntegrationStatus } = await import('@/app/actions/integrations')
-        const status = await getIntegrationStatus()
-
-        // Check if integration cache is stale and show warning
-        // Note: Server action currently returns isStale: false placeholder
-        // future improvement: enhance server action to return actual age
-
-        if (status.isStale && status.cacheAge && status.cacheAge > 5 * 60 * 1000) {
-          const minutes = Math.floor(status.cacheAge / 1000 / 60)
-          setCacheWarning(`Integration data is ${minutes} minutes old. Some features may not reflect recent changes.`)
-        } else {
-          setCacheWarning(null)
+    // In a real implementation, this would fetch from an API
+    // For now, we'll check localStorage for recent assignments
+    const checkForNewAssignments = () => {
+      const recentAssignments = localStorage.getItem("recentIntegrationAssignments")
+      if (recentAssignments) {
+        try {
+          const assignments = JSON.parse(recentAssignments)
+          setNotifications(assignments.filter((a: AssignmentNotification) => !a.read))
+        } catch (error) {
+          console.error("Failed to parse recent assignments:", error)
         }
-
-        // Get cached integrations from server action
-        const cachedIntegrations = status.cachedIntegrations
-
-        // For now, we'll still check localStorage for recent assignments
-        // In a real implementation, this would be replaced with API calls
-        const recentAssignments = localStorage.getItem("recentIntegrationAssignments")
-        if (recentAssignments) {
-          try {
-            const assignments = JSON.parse(recentAssignments)
-            setNotifications(assignments.filter((a: AssignmentNotification) => !a.read))
-          } catch (error) {
-            console.error("Failed to parse recent assignments:", error)
-          }
-        }
-      } catch (error) {
-        console.error("Failed to check integration assignments:", error)
       }
     }
 
     checkForNewAssignments()
-
+    
     // Check periodically for new assignments
     const interval = setInterval(checkForNewAssignments, 30000) // Every 30 seconds
-
+    
     return () => clearInterval(interval)
-  }, [session?.user?.tenantId])
+  }, [])
 
   const handleDismiss = (notificationId: string) => {
     setDismissed(prev => new Set(prev).add(notificationId))
-
+    
     // Mark as read in localStorage
     const recentAssignments = localStorage.getItem("recentIntegrationAssignments")
     if (recentAssignments) {
@@ -88,33 +61,12 @@ export function AssignmentNotificationBanner() {
 
   const visibleNotifications = notifications.filter(n => !dismissed.has(n.id))
 
-  if (visibleNotifications.length === 0 && !cacheWarning) {
+  if (visibleNotifications.length === 0) {
     return null
   }
 
   return (
     <div className="space-y-2 mb-4">
-      {/* Cache warning banner */}
-      {cacheWarning && (
-        <Alert className="bg-yellow-50 border-yellow-200">
-          <AlertCircle className="h-4 w-4 text-yellow-600" />
-          <AlertDescription className="flex items-start justify-between gap-4">
-            <div className="flex-1">
-              <p className="text-sm text-yellow-800">{cacheWarning}</p>
-            </div>
-            <Button
-              variant="ghost"
-              size="sm"
-              className="h-6 w-6 p-0 text-yellow-600 hover:text-yellow-700 hover:bg-yellow-100"
-              onClick={() => setCacheWarning(null)}
-            >
-              <X className="h-4 w-4" />
-            </Button>
-          </AlertDescription>
-        </Alert>
-      )}
-
-      {/* Integration assignment notifications */}
       {visibleNotifications.map((notification) => (
         <Alert key={notification.id} className="bg-blue-50 border-blue-200">
           <Info className="h-4 w-4 text-blue-600" />

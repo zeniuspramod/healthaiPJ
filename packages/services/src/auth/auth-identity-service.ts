@@ -35,6 +35,7 @@ export class AuthIdentityService {
 
     /**
      * Create a new Auth Identity (Strict Transaction Component)
+     * Enforces platform-wide email uniqueness
      */
     static async createIdentity(data: {
         email: string
@@ -47,6 +48,12 @@ export class AuthIdentityService {
         lastName?: string
     }): Promise<AuthIdentity> {
         const { email, password, userId, tenantId, portal, role } = data
+
+        // Enforce platform-wide email uniqueness
+        const existing = await this.findIdentity(email)
+        if (existing) {
+            throw new Error(`Email ${email} is already registered on the platform`)
+        }
 
         // Hash password if provided
         let passwordHash = undefined
@@ -122,5 +129,125 @@ export class AuthIdentityService {
                 createdBy // Optional
             }
         })
+    }
+
+    /**
+     * Store MFA secret for a user (temporarily during setup)
+     */
+    static async storeMfaSecret(email: string, secret: string, enabled: boolean = false): Promise<void> {
+        await managementDb.authIdentity.update({
+            where: { email },
+            data: {
+                mfaSecret: secret,
+                mfaEnabled: enabled,
+                updatedAt: new Date()
+            }
+        })
+    }
+
+    /**
+     * Get MFA secret for a user
+     */
+    static async getMfaSecret(email: string): Promise<string | null> {
+        const identity = await managementDb.authIdentity.findUnique({
+            where: { email },
+            select: { mfaSecret: true }
+        })
+        return identity?.mfaSecret || null
+    }
+
+    /**
+     * Enable MFA for a user
+     */
+    static async enableMfa(email: string): Promise<void> {
+        await managementDb.authIdentity.update({
+            where: { email },
+            data: {
+                mfaEnabled: true,
+                updatedAt: new Date()
+            }
+        })
+    }
+
+    /**
+     * Disable MFA for a user
+     */
+    static async disableMfa(email: string): Promise<void> {
+        await managementDb.authIdentity.update({
+            where: { email },
+            data: {
+                mfaEnabled: false,
+                mfaSecret: null,
+                updatedAt: new Date()
+            }
+        })
+
+        // Also remove backup codes
+        await managementDb.mfaBackupCode.deleteMany({
+            where: {
+                authIdentity: {
+                    email
+                }
+            }
+        })
+    }
+
+    /**
+     * Store backup codes for a user
+     */
+    static async storeBackupCodes(email: string, codes: string[]): Promise<void> {
+        const identity = await this.findIdentity(email)
+        if (!identity) {
+            throw new Error('Identity not found')
+        }
+
+        // Delete existing backup codes
+        await managementDb.mfaBackupCode.deleteMany({
+            where: { authIdentityId: identity.id }
+        })
+
+        // Hash and store new backup codes
+        const hashedCodes = await Promise.all(
+            codes.map(async (code) => ({
+                authIdentityId: identity.id,
+                codeHash: await bcrypt.hash(code, 12),
+                isUsed: false
+            }))
+        )
+
+        await managementDb.mfaBackupCode.createMany({
+            data: hashedCodes
+        })
+    }
+
+    /**
+     * Verify and consume a backup code
+     */
+    static async verifyBackupCode(email: string, code: string): Promise<boolean> {
+        const identity = await this.findIdentity(email)
+        if (!identity) {
+            return false
+        }
+
+        const backupCodes = await managementDb.mfaBackupCode.findMany({
+            where: {
+                authIdentityId: identity.id,
+                isUsed: false
+            }
+        })
+
+        for (const backupCode of backupCodes) {
+            const isValid = await bcrypt.compare(code, backupCode.codeHash)
+            if (isValid) {
+                // Mark as used
+                await managementDb.mfaBackupCode.update({
+                    where: { id: backupCode.id },
+                    data: { isUsed: true }
+                })
+                return true
+            }
+        }
+
+        return false
     }
 }

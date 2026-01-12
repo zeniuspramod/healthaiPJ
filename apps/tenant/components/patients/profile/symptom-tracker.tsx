@@ -1,4 +1,4 @@
-﻿import { Patient } from "@/lib/types"
+import { Patient } from "@/lib/types"
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { Activity, TrendingUp, AlertCircle, Calendar } from "lucide-react"
 import { formatDate } from "@/lib/utils/date-utils"
@@ -9,7 +9,7 @@ interface SymptomTrackerProps {
 }
 
 export function SymptomTracker({ patient }: SymptomTrackerProps) {
-    const logs = patient.symptomLogs || []
+    const logs = (patient as any).symptomLogs || []
 
     return (
         <Card className="h-full">
@@ -27,7 +27,7 @@ export function SymptomTracker({ patient }: SymptomTrackerProps) {
                     </div>
                 ) : (
                     <div className="space-y-4">
-                        {logs.slice(0, 5).map((log) => (
+                        {logs.slice(0, 5).map((log: any) => (
                             <div key={log.id} className="flex items-start gap-3 pb-3 border-b last:border-0 last:pb-0">
                                 <div className={`
                   h-8 w-8 rounded-full flex items-center justify-center shrink-0
@@ -59,4 +59,3 @@ export function SymptomTracker({ patient }: SymptomTrackerProps) {
         </Card>
     )
 }
-

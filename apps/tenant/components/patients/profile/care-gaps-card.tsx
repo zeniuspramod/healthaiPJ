@@ -1,4 +1,4 @@
-﻿import { Patient } from "@/lib/types"
+import { Patient } from "@/lib/types"
 import { ReminderList } from "@/components/reminders/reminder-list"
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { AlertCircle, CheckCircle, Clock, Bell } from "lucide-react"
@@ -51,11 +51,10 @@ export function CareGapsCard({ patient }: CareGapsCardProps) {
                     </TabsContent>
 
                     <TabsContent value="reminders" className="space-y-3">
-                        <ReminderList patientId={patient.id} embedded={true} />
+                        <ReminderList patientId={patient.id} />
                     </TabsContent>
                 </Tabs>
             </CardContent>
         </Card>
     )
 }
-

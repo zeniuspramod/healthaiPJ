@@ -96,11 +96,38 @@ export async function POST(request: NextRequest) {
 
         // Get tenant configuration for MRN generation (passed to service)
         const { TenantConfigService } = await import('@healthai/services')
-        const tenantConfig = await TenantConfigService.getConfig(tenantId)
+        let tenantConfig = await TenantConfigService.getConfig(tenantId)
 
+        // If tenant config doesn't exist, create a minimal one for development
         if (!tenantConfig) {
-            const { errorResponse } = await import('@/lib/api-utils')
-            return errorResponse('Tenant configuration not found', 404, 'TENANT_CONFIG_NOT_FOUND')
+            console.log(`[PATIENT API] Tenant configuration not found for ${tenantId}, creating minimal config...`)
+            
+            try {
+                // Create minimal tenant configuration using session data
+                const createConfigData = {
+                    tenantId: tenantId,
+                    tenantName: session.user.tenantName || 'Default Tenant',
+                    deploymentModel: (session.user.deploymentModel as 'shared' | 'isolated') || 'shared',
+                    superAdminApiUrl: process.env.SUPER_ADMIN_API_URL || 'http://localhost:3000',
+                    superAdminApiKey: process.env.SUPER_ADMIN_API_KEY || 'dev-key',
+                    timezone: 'UTC',
+                    workingHoursStart: '09:00',
+                    workingHoursEnd: '17:00',
+                    appointmentDuration: 30,
+                    databaseConnectionString: null
+                }
+                
+                tenantConfig = await TenantConfigService.createConfig(createConfigData)
+                console.log(`[PATIENT API] Created tenant configuration for ${tenantId}`)
+            } catch (createError) {
+                console.error(`[PATIENT API] Failed to create tenant configuration:`, createError)
+                
+                // Fallback: use session data directly
+                tenantConfig = {
+                    tenantName: session.user.tenantName || 'Default Tenant'
+                } as any
+                console.log(`[PATIENT API] Using fallback tenant name: ${tenantConfig.tenantName}`)
+            }
         }
 
         const tenantName = tenantConfig.tenantName

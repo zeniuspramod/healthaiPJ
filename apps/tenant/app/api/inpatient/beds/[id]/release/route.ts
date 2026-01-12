@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import { auth } from "@/auth"
-import prisma from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 
 export async function POST(
     req: Request,
@@ -13,11 +13,14 @@ export async function POST(
             return new NextResponse("Unauthorized", { status: 401 })
         }
 
+        const tenantId = session.user.tenantId
+        const prisma = await getDbClient(tenantId)
+
         // Get bed with current assignment
         const bed = await prisma.bed.findUnique({
             where: {
                 id: params.id,
-                tenantId: session.user.tenantId,
+                tenantId: tenantId,
             },
             include: {
                 assignments: {
@@ -42,19 +45,28 @@ export async function POST(
 
             // Update bed assignment
             await tx.bedAssignment.update({
-                where: { id: assignment.id },
+                where: { 
+                    id: assignment.id,
+                    tenantId: tenantId,
+                },
                 data: { releasedDate: new Date() },
             })
 
             // Update bed status
             await tx.bed.update({
-                where: { id: params.id },
+                where: { 
+                    id: params.id,
+                    tenantId: tenantId,
+                },
                 data: { status: "available" },
             })
 
             // Update ward occupancy
             await tx.ward.update({
-                where: { id: bed.wardId },
+                where: { 
+                    id: bed.wardId,
+                    tenantId: tenantId,
+                },
                 data: { occupiedBeds: { decrement: 1 } },
             })
 

@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { Plus } from "lucide-react"
@@ -164,7 +164,7 @@ export function CalendarWeekView({ startDate, appointments, onAppointmentClick, 
                 </CardContent>
             </Card>
 
-            {showNewAppointment && (
+            {showNewAppointment && selectedSlot && (
                 <NewAppointmentDialog
                     open={showNewAppointment}
                     onOpenChange={setShowNewAppointment}
@@ -175,4 +175,3 @@ export function CalendarWeekView({ startDate, appointments, onAppointmentClick, 
         </>
     )
 }
-

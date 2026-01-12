@@ -1,4 +1,5 @@
-﻿"use client"
+
+"use client"
 
 import type React from "react"
 import {
@@ -73,7 +74,8 @@ interface NavSection {
 }
 
 export function DashboardLayout({ children }: DashboardLayoutProps) {
-  const { user, logout, hasRole } = useAuth()
+  const { user, logout, hasRole, hasLicense } = useAuth()
+  const { config } = useTenantConfig()
   const pathname = usePathname()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false)
@@ -93,90 +95,91 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
       name: "Patient Care",
       items: [
         { name: "Dashboard", href: "/dashboard", icon: BarChart3, roles: ["admin", "doctor", "nurse", "receptionist"] },
+        { name: "Dashboard Laboratory", href: "/dashboard/laboratory/analytics", icon: BarChart3, roles: ["admin", "doctor", "nurse", "receptionist"], license: 'module_laboratory' },
         {
           name: "Patients",
           href: "/dashboard/patients",
           icon: Users,
-          roles: ["admin", "doctor", "nurse", "receptionist"],
+          roles: ["admin", "doctor", "nurse", "receptionist"]
         },
         {
           name: "Appointments",
           href: "/dashboard/appointments",
           icon: Calendar,
           roles: ["admin", "doctor", "nurse", "receptionist"],
+          license: 'module_patient_care'
         },
-        { name: "Triage", href: "/dashboard/triage", icon: AlertTriangle, roles: ["admin", "doctor", "nurse"], license: "module_triage" },
-        { name: "Referrals", href: "/dashboard/referrals", icon: UserPlus, roles: ["admin", "doctor", "nurse"], license: "module_referrals" },
+        { name: "Triage", href: "/dashboard/triage", icon: AlertTriangle, roles: ["admin", "doctor", "nurse"], license: 'module_patient_care' },
+        { name: "Referrals", href: "/dashboard/referrals", icon: UserPlus, roles: ["admin", "doctor", "nurse"], license: 'module_patient_care' },
       ],
     },
     {
       name: "Clinical Operations",
       items: [
-        { name: "Inpatient", href: "/dashboard/inpatient", icon: Building2, roles: ["admin", "doctor", "nurse"], license: "module_inpatient_admission" },
+        { name: "Inpatient", href: "/dashboard/inpatient", icon: Building2, roles: ["admin", "doctor", "nurse"] },
         {
           name: "Outpatient",
           href: "/dashboard/outpatient",
           icon: Stethoscope,
-          roles: ["admin", "doctor", "nurse", "receptionist"],
-          license: "module_outpatient"
+          roles: ["admin", "doctor", "nurse", "receptionist"]
         },
-        { name: "Medical Records", href: "/dashboard/records", icon: FileText, roles: ["admin", "doctor", "nurse"] },
+        { name: "Medical Records", href: "/dashboard/records", icon: FileText, roles: ["admin", "doctor", "nurse"]},
         {
           name: "Treatment Plans",
           href: "/dashboard/treatment-plans",
           icon: ClipboardList,
-          roles: ["admin", "doctor", "nurse"],
-          license: "module_treatment_plans"
+          roles: ["admin", "doctor", "nurse"]//,
+        //  license: 'module_clinical_operations'
         },
         {
           name: "Surgery",
           href: "/dashboard/surgery",
           icon: Scissors,
           roles: ["admin", "doctor", "nurse"],
-          license: "module_surgery"
+         // license: 'module_clinical_operations'
         },
       ],
     },
     {
       name: "Diagnostics & Pharmacy",
       items: [
-        { name: "Laboratory", href: "/dashboard/laboratory", icon: FlaskConical, roles: ["admin", "doctor", "nurse"], license: "module_laboratory" },
-        { name: "Pharmacy", href: "/dashboard/pharmacy", icon: Pill, roles: ["admin", "doctor", "nurse"], license: "module_pharmacy" },
+        { name: "Laboratory", href: "/dashboard/laboratory", icon: FlaskConical, roles: ["admin", "doctor", "nurse"]},
+        { name: "Pharmacy", href: "/dashboard/pharmacy", icon: Pill, roles: ["admin", "doctor", "nurse"] },
       ],
     },
     {
       name: "Telehealth & Communication",
       items: [
-        { name: "Telehealth", href: "/dashboard/telehealth", icon: Video, roles: ["admin", "doctor"], license: "module_telehealth" },
+        { name: "Telehealth", href: "/dashboard/telehealth", icon: Video, roles: ["admin", "doctor"] },
         {
           name: "Communications",
           href: "/dashboard/communications",
           icon: MessageSquare,
           roles: ["admin", "receptionist"],
-          license: "module_communication"
+          license: 'module_communication'
         },
-        { name: "Voice Agent", href: "/dashboard/voice-agent", icon: Phone, roles: ["admin", "receptionist"], license: "module_voice_agent" },
+        { name: "Voice Agent", href: "/dashboard/voice-agent", icon: Phone, roles: ["admin", "receptionist"] },
       ],
     },
     {
       name: "AI & Analytics",
       items: [
-        { name: "AI Assistant", href: "/dashboard/ai-assistant", icon: Bot, roles: ["admin", "doctor", "nurse"], license: "module_ai_assistant" },
-        { name: "Clinical AI", href: "/dashboard/clinical-ai", icon: Brain, roles: ["admin", "doctor", "nurse"], license: "module_clinical_ai" },
-        { name: "Analytics", href: "/dashboard/analytics", icon: Activity, roles: ["admin", "doctor"], license: "module_analytics" },
-        { name: "Surveys", href: "/dashboard/surveys", icon: ClipboardCheck, roles: ["admin", "doctor", "nurse"], license: "module_surveys" },
+        { name: "AI Assistant", href: "/dashboard/ai-assistant", icon: Bot, roles: ["admin", "doctor", "nurse"] },
+        { name: "Clinical AI", href: "/dashboard/clinical-ai", icon: Brain, roles: ["admin", "doctor", "nurse"]},
+        { name: "Analytics", href: "/dashboard/analytics", icon: Activity, roles: ["admin", "doctor"]},
+        { name: "Surveys", href: "/dashboard/surveys", icon: ClipboardCheck, roles: ["admin", "doctor", "nurse"] },
       ],
     },
     {
       name: "Medical Devices",
       items: [
-        { name: "Devices", href: "/dashboard/devices", icon: Cpu, roles: ["admin", "doctor", "nurse"], license: "module_devices" },
-        { name: "Specialists", href: "/dashboard/specialists", icon: UserCog, roles: ["admin", "doctor", "nurse"], license: "module_specialists" },
+        { name: "Devices", href: "/dashboard/devices", icon: Cpu, roles: ["admin", "doctor", "nurse"] },
+        { name: "Specialists", href: "/dashboard/specialists", icon: UserCog, roles: ["admin", "doctor", "nurse"] },
       ],
     },
     {
       name: "Billing & Finance",
-      items: [{ name: "Billing", href: "/dashboard/billing", icon: DollarSign, roles: ["admin", "receptionist"], license: "module_billing" }],
+      items: [{ name: "Billing", href: "/dashboard/billing", icon: DollarSign, roles: ["admin", "receptionist"] }],
     },
     {
       name: "Administration",
@@ -189,32 +192,19 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
     },
   ]
 
-  const { config } = useTenantConfig()
   const modules = config?.modules
 
   const filteredSections = navigationSections
-    .map((section) => {
-      // Filter items based on roles AND modules
-      let items = section.items.filter((item) => {
-        // 1. Role Check
-        const hasRoleAccess = hasRole(item.roles as any)
-        if (!hasRoleAccess) return false
-
-        // 2. Module/License Check
-        if (item.license) {
-          // Use the license key as-is (e.g., "module_laboratory")
-          // No transformation needed - keys now match the format from super-admin API
-          return modules?.includes(item.license)
-        }
-
+    .map((section) => ({
+      ...section,
+      items: section.items.filter((item) => {
+        // Role check
+        if (!hasRole(item.roles as any)) return false
+        // Module/License check
+        if (item.license && !modules?.includes(item.license)) return false
         return true
-      })
-
-      return {
-        ...section,
-        items
-      }
-    })
+      }),
+    }))
     .filter((section) => section.items.length > 0)
 
   const toggleSection = (sectionName: string) => {
@@ -247,7 +237,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
               </div>
               <div className="hidden sm:block">
                 <h1 className="text-lg font-bold text-[#1E3A5F]">Zenius HealthAI</h1>
-                <p className="text-xs text-muted-foreground">{config?.tenantName || 'Loading...'}</p>
+                <p className="text-xs text-muted-foreground">{user?.tenantName || 'Healthcare Portal'}</p>
               </div>
             </Link>
           </div>
@@ -258,12 +248,12 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
                 <Button variant="ghost" className="flex items-center gap-2">
                   <Avatar className="h-8 w-8 bg-[#FF6B35]">
                     <AvatarFallback className="bg-[#FF6B35] text-white text-sm">
-                      {getInitials(user.firstName, user.lastName)}
+                      {getInitials(user.firstName || user.name.split(' ')[0] || '', user.lastName || user.name.split(' ')[1] || '')}
                     </AvatarFallback>
                   </Avatar>
                   <div className="hidden md:block text-left">
                     <p className="text-sm font-medium">
-                      {user.firstName} {user.lastName}
+                      {user.firstName && user.lastName ? `${user.firstName} ${user.lastName}` : user.name}
                     </p>
                     <p className="text-xs text-muted-foreground capitalize">{user.role}</p>
                   </div>
@@ -411,4 +401,3 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
     </div>
   )
 }
-

@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState, useEffect } from "react"
 import { useForm } from "react-hook-form"
@@ -52,7 +52,6 @@ export function NewReferralDialog({ onSuccess }: NewReferralDialogProps) {
     const [loadingPatients, setLoadingPatients] = useState(false)
 
     const form = useForm<CreateReferralInput>({
-        // @ts-ignore
         resolver: zodResolver(createReferralSchema),
         defaultValues: {
             priority: "routine",
@@ -255,4 +254,3 @@ export function NewReferralDialog({ onSuccess }: NewReferralDialogProps) {
         </Dialog>
     )
 }
-

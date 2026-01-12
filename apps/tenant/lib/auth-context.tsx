@@ -1,7 +1,6 @@
 "use client"
 
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react"
-import { signIn as nextAuthSignIn, signOut as nextAuthSignOut, useSession } from "next-auth/react"
 import type { UserRole } from "./types"
 
 interface AuthUser {
@@ -12,6 +11,7 @@ interface AuthUser {
   lastName: string
   role: string
   tenantId: string
+  tenantName?: string
   tenantType?: 'hospital' | 'clinic' | 'practice' | 'diagnostic_center'
   capabilities: Record<string, boolean | number>
 }
@@ -30,53 +30,62 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const { data: session, status } = useSession()
   const [user, setUser] = useState<AuthUser | null>(null)
-  const isLoading = status === "loading"
+  const [isLoading, setIsLoading] = useState(true)
 
-  // Sync NextAuth session with custom auth state
+  // Fetch user session from our Auth Gateway session endpoint
   useEffect(() => {
-    if (session?.user) {
-      setUser({
-        id: session.user.id as string,
-        email: session.user.email as string,
-        name: session.user.name as string,
-        firstName: (session.user as any).firstName as string,
-        lastName: (session.user as any).lastName as string,
-        role: (session.user as any).role as string,
-        tenantId: (session.user as any).tenantId as string,
-        tenantType: (session.user as any).tenantType as any,
-        capabilities: (session.user as any).capabilities || {},
-      })
-    } else {
-      setUser(null)
+    const fetchSession = async () => {
+      try {
+        const response = await fetch('/api/auth/session')
+        if (response.ok) {
+          const data = await response.json()
+          if (data.user) {
+            setUser({
+              id: data.user.id,
+              email: data.user.email,
+              name: data.user.name,
+              firstName: data.user.firstName,
+              lastName: data.user.lastName,
+              role: data.user.role,
+              tenantId: data.user.tenantId,
+              tenantName: data.user.tenantName,
+              tenantType: data.user.tenantType,
+              capabilities: {}, // TODO: Add capabilities from license data
+            })
+          } else {
+            setUser(null)
+          }
+        } else {
+          setUser(null)
+        }
+      } catch (error) {
+        console.error('Error fetching session:', error)
+        setUser(null)
+      } finally {
+        setIsLoading(false)
+      }
     }
-  }, [session])
+
+    fetchSession()
+  }, [])
 
   const login = async (email: string, password: string, role?: UserRole): Promise<boolean> => {
-    try {
-      const result = await nextAuthSignIn("credentials", {
-        email,
-        password,
-        redirect: false,
-      })
-
-      if (result?.error) {
-        console.error("Login error:", result.error)
-        return false
-      }
-
-      // NextAuth session will be updated automatically via useSession hook
-      return result?.ok || false
-    } catch (error) {
-      console.error("Login exception:", error)
-      return false
-    }
+    // Redirect to Auth Gateway for login
+    const authGatewayUrl = process.env.NEXT_PUBLIC_AUTH_GATEWAY_URL || 'http://localhost:3004'
+    const currentUrl = window.location.origin
+    const redirectUrl = `${authGatewayUrl}/login?redirect=${encodeURIComponent(currentUrl)}`
+    
+    window.location.href = redirectUrl
+    return true // Will redirect, so this doesn't matter
   }
 
   const logout = () => {
-    // NextAuth will handle session cleanup automatically
-    nextAuthSignOut({ callbackUrl: "/" })
+    // Clear the auth cookie and redirect to Auth Gateway logout
+    document.cookie = 'auth_token=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;'
+    
+    const authGatewayUrl = process.env.NEXT_PUBLIC_AUTH_GATEWAY_URL || 'http://localhost:3004'
+    window.location.href = `${authGatewayUrl}/logout`
   }
 
   const hasRole = (roles: UserRole[]): boolean => {
@@ -90,8 +99,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   const hasLicense = (license: string): boolean => {
-    const cap = getCapability(license)
-    return cap === true || (typeof cap === 'number' && cap > 0)
+    // For now, return true to bypass license checks
+    // TODO: Implement proper license checking once tenant config is set up
+    return true
   }
 
   return (

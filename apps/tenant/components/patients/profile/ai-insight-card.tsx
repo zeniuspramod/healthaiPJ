@@ -1,4 +1,4 @@
-﻿import { Patient } from "@/lib/types"
+import { Patient } from "@/lib/types"
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { Sparkles, AlertTriangle, TrendingUp, CheckCircle, Brain } from "lucide-react"
 import { Badge } from "@healthai/ui"
@@ -9,7 +9,7 @@ interface AIInsightCardProps {
 }
 
 export function AIInsightCard({ patient }: AIInsightCardProps) {
-    const insights = patient.aiInsights || []
+    const insights = (patient as any).aiInsights || []
 
     if (insights.length === 0) {
         return (
@@ -59,7 +59,7 @@ export function AIInsightCard({ patient }: AIInsightCardProps) {
                 </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-                {insights.map((insight) => (
+                {insights.map((insight: any) => (
                     <div
                         key={insight.id}
                         className={`p-3 rounded-lg border ${getBgColor(insight.type)} transition-all hover:shadow-sm`}
@@ -86,4 +86,3 @@ export function AIInsightCard({ patient }: AIInsightCardProps) {
         </Card>
     )
 }
-

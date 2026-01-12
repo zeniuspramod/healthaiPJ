@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState } from "react"
 import {
@@ -42,7 +42,7 @@ export function AppointmentsTable({ appointments, onViewDetails }: AppointmentsT
 
     switch (sortField) {
       case "date":
-        comparison = new Date(a.appointmentDate).getTime() - new Date(b.appointmentDate).getTime()
+        comparison = new Date(a.scheduledDate).getTime() - new Date(b.scheduledDate).getTime()
         break
       case "patient":
         comparison = `${a.patient.lastName} ${a.patient.firstName}`.localeCompare(
@@ -122,9 +122,9 @@ export function AppointmentsTable({ appointments, onViewDetails }: AppointmentsT
                   <div className="text-xs text-muted-foreground">{appointment.doctor.firstName}</div>
                 </TableCell>
                 <TableCell>
-                  <div>{formatDate(appointment.appointmentDate)}</div>
+                  <div>{formatDate(appointment.scheduledDate)}</div>
                   <div className="text-xs text-muted-foreground">
-                    {formatTime(appointment.appointmentDate)} ({appointment.duration}min)
+                    {formatTime(appointment.scheduledDate)} ({appointment.duration}min)
                   </div>
                 </TableCell>
                 <TableCell>
@@ -137,8 +137,8 @@ export function AppointmentsTable({ appointments, onViewDetails }: AppointmentsT
                   <Badge className={getStatusColor(appointment.status)}>{appointment.status}</Badge>
                 </TableCell>
                 <TableCell>
-                  <div className="max-w-[200px] truncate" title={appointment.reasonForVisit}>
-                    {appointment.reasonForVisit}
+                  <div className="max-w-[200px] truncate" title={appointment.reason}>
+                    {appointment.reason}
                   </div>
                 </TableCell>
                 <TableCell className="text-right">
@@ -161,4 +161,3 @@ export function AppointmentsTable({ appointments, onViewDetails }: AppointmentsT
     </div>
   )
 }
-

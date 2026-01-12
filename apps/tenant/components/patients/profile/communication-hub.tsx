@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from "react"
+import { useState, useEffect } from "react"
 import { Patient } from "@/lib/types"
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { MessageSquare, Mail, Phone, Send, Inbox } from "lucide-react"
@@ -126,4 +126,3 @@ export function CommunicationHub({ patient }: CommunicationHubProps) {
         </Card>
     )
 }
-

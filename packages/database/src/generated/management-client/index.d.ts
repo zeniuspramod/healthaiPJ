@@ -9280,9 +9280,6 @@ export namespace Prisma {
     workingHoursStart: string | null
     workingHoursEnd: string | null
     appointmentDuration: number | null
-    currency: string | null
-    dateFormat: string | null
-    systemOfMeasurement: string | null
     lastLicenseSync: Date | null
     lastIntegrationSync: Date | null
     createdAt: Date | null
@@ -9301,9 +9298,6 @@ export namespace Prisma {
     workingHoursStart: string | null
     workingHoursEnd: string | null
     appointmentDuration: number | null
-    currency: string | null
-    dateFormat: string | null
-    systemOfMeasurement: string | null
     lastLicenseSync: Date | null
     lastIntegrationSync: Date | null
     createdAt: Date | null
@@ -9322,9 +9316,6 @@ export namespace Prisma {
     workingHoursStart: number
     workingHoursEnd: number
     appointmentDuration: number
-    currency: number
-    dateFormat: number
-    systemOfMeasurement: number
     moduleOverrides: number
     cachedLicenses: number
     cachedIntegrations: number
@@ -9356,9 +9347,6 @@ export namespace Prisma {
     workingHoursStart?: true
     workingHoursEnd?: true
     appointmentDuration?: true
-    currency?: true
-    dateFormat?: true
-    systemOfMeasurement?: true
     lastLicenseSync?: true
     lastIntegrationSync?: true
     createdAt?: true
@@ -9377,9 +9365,6 @@ export namespace Prisma {
     workingHoursStart?: true
     workingHoursEnd?: true
     appointmentDuration?: true
-    currency?: true
-    dateFormat?: true
-    systemOfMeasurement?: true
     lastLicenseSync?: true
     lastIntegrationSync?: true
     createdAt?: true
@@ -9398,9 +9383,6 @@ export namespace Prisma {
     workingHoursStart?: true
     workingHoursEnd?: true
     appointmentDuration?: true
-    currency?: true
-    dateFormat?: true
-    systemOfMeasurement?: true
     moduleOverrides?: true
     cachedLicenses?: true
     cachedIntegrations?: true
@@ -9509,9 +9491,6 @@ export namespace Prisma {
     workingHoursStart: string
     workingHoursEnd: string
     appointmentDuration: number
-    currency: string
-    dateFormat: string
-    systemOfMeasurement: string
     moduleOverrides: JsonValue | null
     cachedLicenses: JsonValue | null
     cachedIntegrations: JsonValue | null
@@ -9552,9 +9531,6 @@ export namespace Prisma {
     workingHoursStart?: boolean
     workingHoursEnd?: boolean
     appointmentDuration?: boolean
-    currency?: boolean
-    dateFormat?: boolean
-    systemOfMeasurement?: boolean
     moduleOverrides?: boolean
     cachedLicenses?: boolean
     cachedIntegrations?: boolean
@@ -9576,9 +9552,6 @@ export namespace Prisma {
     workingHoursStart?: boolean
     workingHoursEnd?: boolean
     appointmentDuration?: boolean
-    currency?: boolean
-    dateFormat?: boolean
-    systemOfMeasurement?: boolean
     moduleOverrides?: boolean
     cachedLicenses?: boolean
     cachedIntegrations?: boolean
@@ -9600,9 +9573,6 @@ export namespace Prisma {
     workingHoursStart?: boolean
     workingHoursEnd?: boolean
     appointmentDuration?: boolean
-    currency?: boolean
-    dateFormat?: boolean
-    systemOfMeasurement?: boolean
     moduleOverrides?: boolean
     cachedLicenses?: boolean
     cachedIntegrations?: boolean
@@ -9628,9 +9598,6 @@ export namespace Prisma {
       workingHoursStart: string
       workingHoursEnd: string
       appointmentDuration: number
-      currency: string
-      dateFormat: string
-      systemOfMeasurement: string
       moduleOverrides: Prisma.JsonValue | null
       cachedLicenses: Prisma.JsonValue | null
       cachedIntegrations: Prisma.JsonValue | null
@@ -10042,9 +10009,6 @@ export namespace Prisma {
     readonly workingHoursStart: FieldRef<"TenantConfig", 'String'>
     readonly workingHoursEnd: FieldRef<"TenantConfig", 'String'>
     readonly appointmentDuration: FieldRef<"TenantConfig", 'Int'>
-    readonly currency: FieldRef<"TenantConfig", 'String'>
-    readonly dateFormat: FieldRef<"TenantConfig", 'String'>
-    readonly systemOfMeasurement: FieldRef<"TenantConfig", 'String'>
     readonly moduleOverrides: FieldRef<"TenantConfig", 'Json'>
     readonly cachedLicenses: FieldRef<"TenantConfig", 'Json'>
     readonly cachedIntegrations: FieldRef<"TenantConfig", 'Json'>
@@ -55156,9 +55120,6 @@ export namespace Prisma {
     workingHoursStart: 'workingHoursStart',
     workingHoursEnd: 'workingHoursEnd',
     appointmentDuration: 'appointmentDuration',
-    currency: 'currency',
-    dateFormat: 'dateFormat',
-    systemOfMeasurement: 'systemOfMeasurement',
     moduleOverrides: 'moduleOverrides',
     cachedLicenses: 'cachedLicenses',
     cachedIntegrations: 'cachedIntegrations',
@@ -56360,9 +56321,6 @@ export namespace Prisma {
     workingHoursStart?: StringFilter<"TenantConfig"> | string
     workingHoursEnd?: StringFilter<"TenantConfig"> | string
     appointmentDuration?: IntFilter<"TenantConfig"> | number
-    currency?: StringFilter<"TenantConfig"> | string
-    dateFormat?: StringFilter<"TenantConfig"> | string
-    systemOfMeasurement?: StringFilter<"TenantConfig"> | string
     moduleOverrides?: JsonNullableFilter<"TenantConfig">
     cachedLicenses?: JsonNullableFilter<"TenantConfig">
     cachedIntegrations?: JsonNullableFilter<"TenantConfig">
@@ -56384,9 +56342,6 @@ export namespace Prisma {
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
     appointmentDuration?: SortOrder
-    currency?: SortOrder
-    dateFormat?: SortOrder
-    systemOfMeasurement?: SortOrder
     moduleOverrides?: SortOrderInput | SortOrder
     cachedLicenses?: SortOrderInput | SortOrder
     cachedIntegrations?: SortOrderInput | SortOrder
@@ -56411,9 +56366,6 @@ export namespace Prisma {
     workingHoursStart?: StringFilter<"TenantConfig"> | string
     workingHoursEnd?: StringFilter<"TenantConfig"> | string
     appointmentDuration?: IntFilter<"TenantConfig"> | number
-    currency?: StringFilter<"TenantConfig"> | string
-    dateFormat?: StringFilter<"TenantConfig"> | string
-    systemOfMeasurement?: StringFilter<"TenantConfig"> | string
     moduleOverrides?: JsonNullableFilter<"TenantConfig">
     cachedLicenses?: JsonNullableFilter<"TenantConfig">
     cachedIntegrations?: JsonNullableFilter<"TenantConfig">
@@ -56435,9 +56387,6 @@ export namespace Prisma {
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
     appointmentDuration?: SortOrder
-    currency?: SortOrder
-    dateFormat?: SortOrder
-    systemOfMeasurement?: SortOrder
     moduleOverrides?: SortOrderInput | SortOrder
     cachedLicenses?: SortOrderInput | SortOrder
     cachedIntegrations?: SortOrderInput | SortOrder
@@ -56467,9 +56416,6 @@ export namespace Prisma {
     workingHoursStart?: StringWithAggregatesFilter<"TenantConfig"> | string
     workingHoursEnd?: StringWithAggregatesFilter<"TenantConfig"> | string
     appointmentDuration?: IntWithAggregatesFilter<"TenantConfig"> | number
-    currency?: StringWithAggregatesFilter<"TenantConfig"> | string
-    dateFormat?: StringWithAggregatesFilter<"TenantConfig"> | string
-    systemOfMeasurement?: StringWithAggregatesFilter<"TenantConfig"> | string
     moduleOverrides?: JsonNullableWithAggregatesFilter<"TenantConfig">
     cachedLicenses?: JsonNullableWithAggregatesFilter<"TenantConfig">
     cachedIntegrations?: JsonNullableWithAggregatesFilter<"TenantConfig">
@@ -60907,9 +60853,6 @@ export namespace Prisma {
     workingHoursStart?: string
     workingHoursEnd?: string
     appointmentDuration?: number
-    currency?: string
-    dateFormat?: string
-    systemOfMeasurement?: string
     moduleOverrides?: NullableJsonNullValueInput | InputJsonValue
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
@@ -60931,9 +60874,6 @@ export namespace Prisma {
     workingHoursStart?: string
     workingHoursEnd?: string
     appointmentDuration?: number
-    currency?: string
-    dateFormat?: string
-    systemOfMeasurement?: string
     moduleOverrides?: NullableJsonNullValueInput | InputJsonValue
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
@@ -60955,9 +60895,6 @@ export namespace Prisma {
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
     appointmentDuration?: IntFieldUpdateOperationsInput | number
-    currency?: StringFieldUpdateOperationsInput | string
-    dateFormat?: StringFieldUpdateOperationsInput | string
-    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     moduleOverrides?: NullableJsonNullValueInput | InputJsonValue
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
@@ -60979,9 +60916,6 @@ export namespace Prisma {
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
     appointmentDuration?: IntFieldUpdateOperationsInput | number
-    currency?: StringFieldUpdateOperationsInput | string
-    dateFormat?: StringFieldUpdateOperationsInput | string
-    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     moduleOverrides?: NullableJsonNullValueInput | InputJsonValue
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
@@ -61003,9 +60937,6 @@ export namespace Prisma {
     workingHoursStart?: string
     workingHoursEnd?: string
     appointmentDuration?: number
-    currency?: string
-    dateFormat?: string
-    systemOfMeasurement?: string
     moduleOverrides?: NullableJsonNullValueInput | InputJsonValue
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
@@ -61027,9 +60958,6 @@ export namespace Prisma {
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
     appointmentDuration?: IntFieldUpdateOperationsInput | number
-    currency?: StringFieldUpdateOperationsInput | string
-    dateFormat?: StringFieldUpdateOperationsInput | string
-    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     moduleOverrides?: NullableJsonNullValueInput | InputJsonValue
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
@@ -61051,9 +60979,6 @@ export namespace Prisma {
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
     appointmentDuration?: IntFieldUpdateOperationsInput | number
-    currency?: StringFieldUpdateOperationsInput | string
-    dateFormat?: StringFieldUpdateOperationsInput | string
-    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     moduleOverrides?: NullableJsonNullValueInput | InputJsonValue
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
@@ -66226,9 +66151,6 @@ export namespace Prisma {
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
     appointmentDuration?: SortOrder
-    currency?: SortOrder
-    dateFormat?: SortOrder
-    systemOfMeasurement?: SortOrder
     moduleOverrides?: SortOrder
     cachedLicenses?: SortOrder
     cachedIntegrations?: SortOrder
@@ -66254,9 +66176,6 @@ export namespace Prisma {
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
     appointmentDuration?: SortOrder
-    currency?: SortOrder
-    dateFormat?: SortOrder
-    systemOfMeasurement?: SortOrder
     lastLicenseSync?: SortOrder
     lastIntegrationSync?: SortOrder
     createdAt?: SortOrder
@@ -66275,9 +66194,6 @@ export namespace Prisma {
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
     appointmentDuration?: SortOrder
-    currency?: SortOrder
-    dateFormat?: SortOrder
-    systemOfMeasurement?: SortOrder
     lastLicenseSync?: SortOrder
     lastIntegrationSync?: SortOrder
     createdAt?: SortOrder

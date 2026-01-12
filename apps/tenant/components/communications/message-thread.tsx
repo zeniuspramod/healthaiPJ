@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useEffect, useRef } from "react"
 import { Card, CardContent } from "@healthai/ui"
@@ -67,4 +67,3 @@ export function MessageThread({ messages, currentUserId }: MessageThreadProps) {
         </div>
     )
 }
-

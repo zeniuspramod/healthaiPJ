@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from "react"
+import { useState, useEffect } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { Button } from "@healthai/ui"
 import { Input } from "@healthai/ui"
@@ -219,4 +219,3 @@ export function EmailEditor({ patient, initialContent = "", onSend }: EmailEdito
         </Card>
     )
 }
-

@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState, useEffect } from "react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@healthai/ui"
@@ -77,7 +77,7 @@ export function EDTriageCard({ patientId, vitals, chiefComplaint, onAccept }: ED
                 <div className="flex justify-between items-start">
                     <div>
                         <CardTitle className="flex items-center gap-2 text-lg">
-                            ðŸš‘ AI Triage Recommendation
+                            🚑 AI Triage Recommendation
                         </CardTitle>
                         <CardDescription>
                             Confidence: {Math.round((confidenceScore || 0) * 100)}% | Model: {data.metadata?.agentVersion}
@@ -108,7 +108,7 @@ export function EDTriageCard({ patientId, vitals, chiefComplaint, onAccept }: ED
                 <Collapsible>
                     <CollapsibleTrigger asChild>
                         <Button variant="ghost" size="sm" className="w-full flex justify-between">
-                            <span>ðŸ” View Contributing Factors</span>
+                            <span>🔍 View Contributing Factors</span>
                             <ChevronDown className="h-4 w-4" />
                         </Button>
                     </CollapsibleTrigger>
@@ -138,4 +138,3 @@ export function EDTriageCard({ patientId, vitals, chiefComplaint, onAccept }: ED
         </Card>
     )
 }
-

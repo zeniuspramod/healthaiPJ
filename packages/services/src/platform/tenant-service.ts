@@ -127,7 +127,137 @@ export class TenantService {
                 console.error('[TENANT SERVICE] Failed to trigger manual automations:', triggerError)
             }
 
-            // 1.5. Create subscription if plan was selected
+            // 1.5. Seed Tenant Configuration (MUST happen before subscription creation)
+            // This is required because subscription creation tries to refresh licenses,
+            // which needs the tenant config to exist
+            try {
+                console.log(`[TENANT SERVICE] Seeding tenant configuration for: ${tenant.id}`)
+
+                // Determine timezone based on country
+                let timezone = tenant.timezone || 'UTC'
+
+                // Simple mapping (expand as needed)
+                const countryUpper = tenant.country?.toUpperCase() || 'USA'
+
+                if (countryUpper === 'INDIA' || countryUpper === 'IN') {
+                    if (!tenant.timezone) timezone = 'Asia/Kolkata'
+                } else if (countryUpper === 'UK' || countryUpper === 'UNITED KINGDOM' || countryUpper === 'GB') {
+                    if (!tenant.timezone) timezone = 'Europe/London'
+                }
+
+                // Check if this is a diagnostic center - use diagnostic DB
+                if (tenant.type === 'diagnostic_center') {
+                    console.log(`[TENANT SERVICE] Provisioning diagnostic center configuration`)
+                    const { getDiagnosticTenantContext } = await import('@healthai/database')
+
+                    // Connect to diagnostic DB
+                    const diagnosticContext = await getDiagnosticTenantContext(tenant.id)
+
+                    // Check if config already exists
+                    // Note: We must explicitly select fields to avoid querying non-existent columns
+                    const existingConfig = await diagnosticContext.db.tenantConfig.findUnique({
+                        where: { tenantId: tenant.id },
+                        select: {
+                            id: true,
+                            tenantId: true,
+                            tenantName: true,
+                            deploymentModel: true,
+                            superAdminApiUrl: true,
+                            superAdminApiKey: true,
+                            timezone: true,
+                            workingHoursStart: true,
+                            workingHoursEnd: true,
+                            createdAt: true,
+                            updatedAt: true
+                        }
+                    })
+
+                    console.log(`[TENANT SERVICE] Existing config check:`, existingConfig ? 'Found' : 'Not found')
+
+                    if (!existingConfig) {
+                        // Create with only essential fields that exist in the database
+                        const configData = {
+                            tenantId: tenant.id,
+                            tenantName: tenant.name,
+                            deploymentModel: tenant.deploymentModel,
+                            superAdminApiUrl: process.env.SUPER_ADMIN_API_BASE_URL || 'http://localhost:3000/api',
+                            superAdminApiKey: 'encrypted_placeholder',
+                            timezone,
+                            workingHoursStart: '09:00',
+                            workingHoursEnd: '17:00'
+                        }
+
+                        console.log(`[TENANT SERVICE] Creating diagnostic config with data:`, JSON.stringify(configData, null, 2))
+
+                        const createdConfig = await diagnosticContext.db.tenantConfig.create({
+                            data: configData,
+                            select: { id: true }
+                        })
+
+                        console.log(`[TENANT SERVICE] Diagnostic center configuration created successfully:`, createdConfig.id)
+                    } else {
+                        console.log(`[TENANT SERVICE] Diagnostic center configuration already exists, skipping creation`)
+                    }
+                } else {
+                    // Hospital/Clinic - use Application DB
+                    console.log(`[TENANT SERVICE] Provisioning hospital/clinic configuration`)
+                    const context = await getTenantContext(tenant.id)
+
+                    // Check if config already exists
+                    // Note: We must explicitly select fields to avoid querying non-existent columns
+                    const existingConfig = await context.db.tenantConfig.findUnique({
+                        where: { tenantId: tenant.id },
+                        select: {
+                            id: true,
+                            tenantId: true,
+                            tenantName: true,
+                            deploymentModel: true,
+                            superAdminApiUrl: true,
+                            superAdminApiKey: true,
+                            timezone: true,
+                            workingHoursStart: true,
+                            workingHoursEnd: true,
+                            appointmentDuration: true,
+                            createdAt: true,
+                            updatedAt: true
+                        }
+                    })
+
+                    console.log(`[TENANT SERVICE] Existing config check:`, existingConfig ? 'Found' : 'Not found')
+
+                    if (!existingConfig) {
+                        // Create with only essential fields that exist in the database
+                        const configData = {
+                            tenantId: tenant.id,
+                            tenantName: tenant.name,
+                            deploymentModel: tenant.deploymentModel,
+                            superAdminApiUrl: process.env.SUPER_ADMIN_API_BASE_URL || 'http://localhost:3000/api',
+                            superAdminApiKey: 'encrypted_placeholder',
+                            timezone,
+                            workingHoursStart: '09:00',
+                            workingHoursEnd: '17:00',
+                            appointmentDuration: tenant.appointmentDuration || 30
+                        }
+
+                        console.log(`[TENANT SERVICE] Creating tenant config with data:`, JSON.stringify(configData, null, 2))
+
+                        const createdConfig = await context.db.tenantConfig.create({
+                            data: configData,
+                            select: { id: true }
+                        })
+
+                        console.log(`[TENANT SERVICE] Tenant configuration created successfully:`, createdConfig.id)
+                    } else {
+                        console.log(`[TENANT SERVICE] Tenant configuration already exists, skipping creation`)
+                    }
+                }
+            } catch (configError) {
+                console.error(`[TENANT SERVICE] Failed to seed tenant configuration:`, configError)
+                console.error(`[TENANT SERVICE] Error details:`, JSON.stringify(configError, Object.getOwnPropertyNames(configError)))
+                // This is not critical for creation, but important for app function
+            }
+
+            // 2. Create subscription if plan was selected
             if (subscriptionPlan) {
                 console.log(`[TENANT SERVICE] Creating subscription for tenant: ${tenant.id}`)
                 try {
@@ -139,7 +269,7 @@ export class TenantService {
                 }
             }
 
-            // 2. Provision Database (if isolated)
+            // 3. Provision Database (if isolated)
             if (tenant.deploymentModel === 'isolated') {
                 console.log(`[TENANT SERVICE] Provisioning isolated database for tenant: ${tenant.id}`)
                 try {
@@ -175,7 +305,7 @@ export class TenantService {
                 }
             }
 
-            // 3. Create Initial Administrator (if provided or found in data)
+            // 4. Create Initial Administrator (if provided or found in data)
             const adminToCreate = initialAdmin || (administrators && administrators.length > 0 ? administrators[0] : undefined)
 
             if (adminToCreate) {
@@ -196,99 +326,7 @@ export class TenantService {
                 }
             }
 
-            // 4. Seed Tenant Configuration (Localization)
-            try {
-                console.log(`[TENANT SERVICE] Seeding tenant configuration for: ${tenant.id}`)
 
-                // Determine localization defaults based on country
-                let currency = 'USD'
-                let dateFormat = 'MM/DD/YYYY'
-                let systemOfMeasurement = 'metric'
-                let timezone = tenant.timezone || 'UTC'
-
-                // Simple mapping (expand as needed)
-                const countryUpper = tenant.country?.toUpperCase() || 'USA'
-
-                if (countryUpper === 'INDIA' || countryUpper === 'IN') {
-                    currency = 'INR'
-                    dateFormat = 'DD/MM/YYYY'
-                    systemOfMeasurement = 'metric'
-                    if (!tenant.timezone) timezone = 'Asia/Kolkata'
-                } else if (countryUpper === 'UK' || countryUpper === 'UNITED KINGDOM' || countryUpper === 'GB') {
-                    currency = 'GBP'
-                    dateFormat = 'DD/MM/YYYY'
-                    systemOfMeasurement = 'metric'
-                    if (!tenant.timezone) timezone = 'Europe/London'
-                } else if (countryUpper === 'AUSTRALIA' || countryUpper === 'AU') {
-                    currency = 'AUD'
-                    dateFormat = 'DD/MM/YYYY'
-                    systemOfMeasurement = 'metric'
-                } else if (countryUpper === 'CANADA' || countryUpper === 'CA') {
-                    currency = 'CAD'
-                    dateFormat = 'YYYY-MM-DD'
-                    systemOfMeasurement = 'metric'
-                }
-
-                // Check if this is a diagnostic center - use diagnostic DB
-                if (tenant.type === 'diagnostic_center') {
-                    console.log(`[TENANT SERVICE] Provisioning diagnostic center configuration`)
-                    const { getDiagnosticTenantContext } = await import('@healthai/database')
-
-                    // Connect to diagnostic DB
-                    const diagnosticContext = await getDiagnosticTenantContext(tenant.id)
-
-                    // Check if config already exists
-                    const existingConfig = await diagnosticContext.db.tenantConfig.findUnique({
-                        where: { tenantId: tenant.id }
-                    })
-
-                    if (!existingConfig) {
-                        await diagnosticContext.db.tenantConfig.create({
-                            data: {
-                                tenantId: tenant.id,
-                                tenantName: tenant.name,
-                                deploymentModel: tenant.deploymentModel,
-                                superAdminApiUrl: process.env.SUPER_ADMIN_API_BASE_URL || 'http://localhost:3000/api',
-                                superAdminApiKey: 'encrypted_placeholder', // Should be properly handled
-                                currency,
-                                dateFormat,
-                                systemOfMeasurement,
-                                timezone
-                            }
-                        })
-                        console.log(`[TENANT SERVICE] Diagnostic center configuration seeded with currency: ${currency}`)
-                    }
-                } else {
-                    // Hospital/Clinic - use Application DB
-                    const context = await getTenantContext(tenant.id)
-
-                    // Check if config already exists
-                    const existingConfig = await context.db.tenantConfig.findUnique({
-                        where: { tenantId: tenant.id }
-                    })
-
-                    if (!existingConfig) {
-                        await context.db.tenantConfig.create({
-                            data: {
-                                tenantId: tenant.id,
-                                tenantName: tenant.name,
-                                deploymentModel: tenant.deploymentModel,
-                                superAdminApiUrl: process.env.SUPER_ADMIN_API_BASE_URL || 'http://localhost:3000/api',
-                                superAdminApiKey: 'encrypted_placeholder', // Should be properly handled
-                                currency,
-                                dateFormat,
-                                systemOfMeasurement,
-                                timezone,
-                                appointmentDuration: tenant.appointmentDuration
-                            }
-                        })
-                        console.log(`[TENANT SERVICE] Tenant configuration seeded with currency: ${currency}`)
-                    }
-                }
-            } catch (configError) {
-                console.error(`[TENANT SERVICE] Failed to seed tenant configuration:`, configError)
-                // This is not critical for creation, but important for app function
-            }
 
             return tenant
         } catch (error) {

@@ -84,39 +84,44 @@ export class CrossPortalSessionService {
     /**
      * Validate session token
      */
-    static async validateSession(sessionToken: string): Promise<CrossPortalSessionData> {
-        const session = await managementDb.crossPortalSession.findUnique({
-            where: { sessionToken }
-        })
+    static async validateSession(sessionToken: string): Promise<CrossPortalSessionData | null> {
+        try {
+            const session = await managementDb.crossPortalSession.findUnique({
+                where: { sessionToken }
+            })
 
-        if (!session) {
-            throw new Error('Invalid session')
-        }
+            if (!session) {
+                return null
+            }
 
-        if (session.expiresAt < new Date()) {
-            throw new Error('Session expired')
-        }
+            if (session.expiresAt < new Date()) {
+                return null
+            }
 
-        // Update last activity
-        await managementDb.crossPortalSession.update({
-            where: { id: session.id },
-            data: { lastActivityAt: new Date() }
-        })
+            // Update last activity
+            await managementDb.crossPortalSession.update({
+                where: { id: session.id },
+                data: { lastActivityAt: new Date() }
+            })
 
-        return {
-            id: session.id,
-            sessionToken: session.sessionToken,
-            userId: session.userId,
-            email: session.email,
-            role: session.role,
-            tenantId: session.tenantId,
-            tenantType: session.tenantType,
-            deploymentModel: session.deploymentModel,
-            databaseUrl: session.databaseUrl,
-            targetPortal: session.targetPortal,
-            expiresAt: session.expiresAt,
-            lastActivityAt: session.lastActivityAt,
-            createdAt: session.createdAt
+            return {
+                id: session.id,
+                sessionToken: session.sessionToken,
+                userId: session.userId,
+                email: session.email,
+                role: session.role,
+                tenantId: session.tenantId,
+                tenantType: session.tenantType,
+                deploymentModel: session.deploymentModel,
+                databaseUrl: session.databaseUrl,
+                targetPortal: session.targetPortal,
+                expiresAt: session.expiresAt,
+                lastActivityAt: session.lastActivityAt,
+                createdAt: session.createdAt
+            }
+        } catch (error) {
+            console.error('[CrossPortalSessionService] Error validating session:', error)
+            return null
         }
     }
 

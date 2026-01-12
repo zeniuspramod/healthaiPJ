@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@healthai/ui"
 import { Button } from "@healthai/ui"
@@ -145,4 +145,3 @@ export function MessageTemplatesDialog({ open, onOpenChange }: MessageTemplatesD
     </Dialog>
   )
 }
-

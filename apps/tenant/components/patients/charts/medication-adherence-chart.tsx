@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@healthai/ui"
@@ -221,4 +221,3 @@ export function MedicationAdherenceChart({ data, medications }: MedicationAdhere
         </Card>
     )
 }
-
