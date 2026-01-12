@@ -1,0 +1,2067 @@
+// Diagnostic Center Database Schema
+// Contains: Patients, Lab Tests, Appointments, Imaging, Consultations
+// This schema is for STANDALONE diagnostic centers
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../src/generated/diagnostic-client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DIAGNOSTIC_DATABASE_URL")
+}
+
+// ============================================
+// TENANT CONFIGURATION
+// ============================================
+
+model TenantConfig {
+  id         String @id @default(cuid())
+  tenantId   String @unique
+  tenantName String
+
+  // Deployment Model Configuration
+  deploymentModel          String  @default("shared") // shared, isolated
+  databaseConnectionString String? // For isolated deployments (encrypted)
+
+  // Super Admin API Configuration
+  superAdminApiUrl String
+  superAdminApiKey String // Encrypted
+
+  // Local Settings
+  timezone          String @default("UTC")
+  workingHoursStart String @default("09:00")
+  workingHoursEnd   String @default("17:00")
+
+  // Localization settings
+  currency            String @default("INR")
+  dateFormat          String @default("DD/MM/YYYY")
+  systemOfMeasurement String @default("metric")
+
+  // Cached License Data (refreshed periodically)
+  cachedLicenses      Json? // LicenseType[]
+  cachedIntegrations  Json? // IntegrationConfig[]
+  lastLicenseSync     DateTime?
+  lastIntegrationSync DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("tenant_config")
+}
+
+model VoiceAgentConfig {
+  id           String  @id @default(cuid())
+  tenantId     String  @unique
+  isActive     Boolean @default(false)
+  agentName    String  @default("HealthAI Assistant")
+  systemPrompt String  @db.Text // "You are a helpful assistant..."
+  voiceId      String  @default("aura-asteria-en")
+  allowedTools Json    @default("[]") // ["checkAvailability", "confirmAppointment"]
+
+  firstMessage String? @default("Hello! How can I help you today?")
+
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+
+  // Relations
+  @@index([tenantId])
+  @@map("voice_agent_configs")
+}
+
+// ============================================
+// OMNI-CHANNEL AGENT SYSTEM
+// ============================================
+
+model Agent {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Agent Identity
+  name        String // "Customer Support Agent"
+  slug        String // "support-agent"
+  description String? @db.Text
+  agentType   String // "master", "specialized", "outbound"
+
+  // Supported Channels
+  channels String[] // ["voice", "chat", "whatsapp", "email"]
+
+  // Channel-Specific Configurations (JSON for flexibility)
+  voiceConfig    Json? // { providerId, voiceId, greeting, language }
+  chatConfig     Json? // { greeting, avatar, theme }
+  whatsappConfig Json? // { greeting, templates }
+  emailConfig    Json? // { signature, autoReply }
+
+  // LLM Configuration (for non-voice channels)
+  llmConfig Json? // { provider: "openai"|"anthropic", integrationId, model, temperature, maxTokens }
+
+  // Core Agent Configuration (Channel-Independent)
+  systemPrompt String @db.Text
+  allowedTools Json   @default("[]")
+
+  // Routing (for master agents)
+  isRouter     Boolean @default(false)
+  routingRules Json? // Intent classification rules
+
+  // Conversation Settings
+  maxTurns        Int?    @default(50)
+  fallbackMessage String?
+
+  // Outbound Settings
+  isOutbound Boolean @default(false)
+
+  // Status
+  isActive Boolean @default(true)
+  priority Int     @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  handoffs         AgentHandoff[] @relation("FromAgent")
+  receivedHandoffs AgentHandoff[] @relation("ToAgent")
+  conversations    Conversation[]
+  campaigns        Campaign[]
+
+  @@unique([tenantId, slug])
+  @@index([tenantId, agentType])
+  @@index([tenantId, isActive])
+  @@map("agents")
+}
+
+model AgentHandoff {
+  id       String @id @default(cuid())
+  tenantId String
+
+  fromAgentId String
+  fromAgent   Agent  @relation("FromAgent", fields: [fromAgentId], references: [id], onDelete: Cascade)
+
+  toAgentId String
+  toAgent   Agent  @relation("ToAgent", fields: [toAgentId], references: [id], onDelete: Cascade)
+
+  // Handoff Conditions (Channel-Independent)
+  intent     String? // "book_appointment", "billing_inquiry"
+  keywords   String[] // Trigger words
+  confidence Float    @default(0.7)
+
+  // Handoff Behavior
+  handoffMessage String? // "Let me connect you to our specialist"
+  returnToMaster Boolean @default(true)
+
+  isActive Boolean @default(true)
+  priority Int     @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+  @@index([fromAgentId])
+  @@index([toAgentId])
+  @@map("agent_handoffs")
+}
+
+model Conversation {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Channel Info
+  channel   String // "voice", "chat", "whatsapp", "email", "sms"
+  channelId String? // External ID (callSid, chatId, whatsappId)
+
+  // Participant Info
+  userId       String? // If authenticated user
+  contactPhone String?
+  contactEmail String?
+  contactName  String?
+
+  // Agent Assignment
+  agentId   String?
+  agent     Agent?  @relation(fields: [agentId], references: [id])
+  agentPath Json? // [agentId1, agentId2] if handoffs occurred
+
+  // Campaign (for outbound)
+  campaignId String?
+
+  // Conversation State
+  status    String // "active", "completed", "abandoned", "transferred"
+  direction String // "inbound", "outbound"
+
+  // Outcome
+  duration     Int? // seconds (for voice/chat)
+  messageCount Int     @default(0)
+  outcome      Json? // Structured outcome data
+  sentiment    String? // "positive", "neutral", "negative"
+
+  // Content
+  summary String? @db.Text
+
+  // Provider Info (for voice)
+  provider   String? // "deepgram", "openai-realtime" (for voice channel)
+  providerId String? // Integration ID used
+
+  // Cost Tracking
+  estimatedCost Float?
+
+  // Metadata
+  metadata Json?
+
+  startedAt   DateTime  @default(now())
+  completedAt DateTime?
+
+  // Relations
+  messages ConversationMessage[]
+
+  @@index([tenantId, channel])
+  @@index([tenantId, status])
+  @@index([tenantId, startedAt])
+  @@index([agentId])
+  @@index([campaignId])
+  @@index([channelId])
+  @@index([contactPhone])
+  @@index([contactEmail])
+  @@map("conversations")
+}
+
+model ConversationMessage {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  // Message Content
+  role        String // "user", "agent", "system"
+  content     String @db.Text
+  contentType String @default("text") // "text", "audio", "image", "file", "location"
+
+  // Channel-Specific Data
+  channel     String // "voice", "chat", "whatsapp", "email"
+  channelData Json? // Channel-specific metadata (e.g., audio duration, file URL)
+
+  // Tool Calls (for agent messages with function calling)
+  toolCalls   Json?
+  toolResults Json?
+
+  // Metadata
+  metadata Json?
+
+  createdAt DateTime @default(now())
+
+  @@index([conversationId])
+  @@index([createdAt])
+  @@map("conversation_messages")
+}
+
+// ============================================
+// PATIENT MANAGEMENT
+// ============================================
+
+model Patient {
+  id       String @id @default(cuid())
+  tenantId String
+  mrn      String @unique
+
+  // Demographics
+  firstName   String
+  lastName    String
+  dateOfBirth DateTime? // Made optional - can use age instead
+  age         Int? // Added - alternative to dateOfBirth
+  gender      String
+  phone       String
+  email       String?
+
+  // India-specific
+  aadharNumber String?
+  abhaId       String? @unique
+  abhaAddress  String?
+
+  // Address - All optional
+  addressLine1 String?
+  addressLine2 String?
+  city         String?
+  state        String?
+  pincode      String?
+
+  // Medical
+  bloodGroup String?
+  allergies  String?
+
+  // Pediatric-specific
+  guardianName     String?
+  guardianPhone    String?
+  guardianRelation String?
+
+  // Communication Consent
+  whatsappConsent     Boolean   @default(false)
+  whatsappConsentDate DateTime?
+
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  appointments  Appointment[]
+  labOrders     LabOrder[]
+  labResults    LabResult[]
+  imagingOrders ImagingOrder[]
+  consultations Consultation[]
+
+  @@index([tenantId])
+  @@index([phone])
+  @@index([abhaId])
+  @@map("patients")
+}
+
+// ============================================
+// TEST CATALOG
+// ============================================
+
+model LabTest {
+  id       String @id @default(cuid())
+  tenantId String
+
+  code        String  @unique
+  name        String
+  category    String // Biochemistry, Hematology, Microbiology, etc.
+  subCategory String?
+
+  // Pricing
+  mrp                  Float
+  b2bPrice             Float? // For hospital tie-ups
+  homeCollectionCharge Float  @default(0)
+
+  // Technical
+  sampleType     String // Blood, Urine, Stool, etc.
+  sampleVolume   String? // "5ml", "10ml"
+  container      String? // "Purple top", "Red top"
+  turnaroundTime Int // Hours
+  methodology    String? // "ELISA", "CLIA", "PCR"
+
+  // Clinical
+  normalRangeMale   String?
+  normalRangeFemale String?
+  normalRangeChild  String?
+  unit              String?
+  criticalValueMin  Float?
+  criticalValueMax  Float?
+
+  // Compliance (India-specific)
+  nablAccredited   Boolean @default(false)
+  nablScopeNumber  String?
+  capAccredited    Boolean @default(false)
+  ayushmanEligible Boolean @default(false)
+
+  // Billing
+  gstRate Float   @default(5.0)
+  hsnCode String?
+
+  // Flags
+  requiresFasting Boolean @default(false)
+  requiresConsent Boolean @default(false)
+  isActive        Boolean @default(true)
+
+  // Equipment
+  equipmentId String?
+
+  instructions String? @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  equipment  Equipment?        @relation(fields: [equipmentId], references: [id])
+  packages   TestPackageItem[]
+  qcRecords  QualityControl[]
+  orderItems LabOrderItem[]
+  parameters TestParameter[]
+
+  @@index([tenantId])
+  @@index([category])
+  @@map("lab_tests")
+}
+
+// ============================================
+// TEST PARAMETERS
+// ============================================
+
+model TestParameter {
+  id       String @id @default(cuid())
+  tenantId String
+  testId   String
+
+  // Parameter details
+  code         String // "HGB", "WBC", "CHOL"
+  name         String // "Hemoglobin", "White Blood Cell Count"
+  displayOrder Int    @default(0)
+
+  // Data type and validation
+  dataType String // "numeric", "text", "boolean", "select"
+  unit     String? // "g/dL", "cells/μL", "mg/dL"
+
+  // For numeric parameters
+  minValue      Float?
+  maxValue      Float?
+  decimalPlaces Int    @default(2)
+
+  // For select parameters
+  allowedValues String? // JSON array: ["Positive", "Negative"]
+
+  // Grouping
+  groupName String? // "Complete Blood Count", "Lipid Panel"
+
+  // Flags
+  isMandatory Boolean @default(true)
+  isCritical  Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  test            LabTest                       @relation(fields: [testId], references: [id], onDelete: Cascade)
+  referenceRanges TestParameterReferenceRange[]
+
+  @@unique([testId, code])
+  @@index([tenantId])
+  @@index([testId])
+  @@map("test_parameters")
+}
+
+model TestParameterReferenceRange {
+  id          String @id @default(cuid())
+  parameterId String
+
+  // Demographics
+  gender String? // "male", "female", null for both
+  ageMin Int? // Age in years
+  ageMax Int?
+
+  // Range values
+  minValue  Float?
+  maxValue  Float?
+  textValue String? // For non-numeric ranges
+
+  // Interpretation
+  interpretation String? // "Normal", "Low", "High"
+
+  createdAt DateTime @default(now())
+
+  parameter TestParameter @relation(fields: [parameterId], references: [id], onDelete: Cascade)
+
+  @@index([parameterId])
+  @@map("test_parameter_reference_ranges")
+}
+
+model TestPackage {
+  id       String @id @default(cuid())
+  tenantId String
+
+  code        String  @unique
+  name        String
+  description String? @db.Text
+  category    String // "Health Checkup", "Diabetes", "Thyroid"
+
+  // Pricing
+  mrp             Float
+  individualPrice Float // Sum of all test prices
+  discountedPrice Float?
+  discountPercent Float  @default(0)
+  b2bPrice        Float?
+
+  // Flags
+  isActive    Boolean @default(true)
+  isCorporate Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  tests      TestPackageItem[]
+  orders     LabOrder[]
+  orderItems LabOrderItem[]
+
+  @@index([tenantId])
+  @@map("test_packages")
+}
+
+model TestPackageItem {
+  id        String @id @default(cuid())
+  packageId String
+  testId    String
+
+  package TestPackage @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  test    LabTest     @relation(fields: [testId], references: [id], onDelete: Cascade)
+
+  @@unique([packageId, testId])
+  @@map("test_package_items")
+}
+
+// ============================================
+// APPOINTMENT MANAGEMENT
+// ============================================
+
+model AppointmentSlot {
+  id       String @id @default(cuid())
+  tenantId String
+
+  serviceType String // "lab_test", "sonography", "xray", "consultation"
+  doctorId    String? // For consultations
+  roomId      String?
+
+  date      DateTime
+  startTime String // "09:00"
+  endTime   String // "09:30"
+  duration  Int // Minutes
+
+  maxBookings     Int @default(1)
+  currentBookings Int @default(0)
+
+  // NEW: Generation tracking
+  generatedFrom String? // 'manual', 'template', 'user_schedule'
+  templateId    String? // Reference to SlotTemplate if auto-generated
+  userId        String? // Reference to User if generated from their schedule
+  isOverride    Boolean @default(false) // Manual override of auto-generated slot
+
+  isActive Boolean @default(true)
+
+  // Relations
+  appointments Appointment[]
+  template     SlotTemplate? @relation(fields: [templateId], references: [id])
+  user         User?         @relation(fields: [userId], references: [id])
+
+  @@index([tenantId])
+  @@index([date])
+  @@index([serviceType])
+  @@index([templateId])
+  @@index([userId])
+  @@map("appointment_slots")
+}
+
+model Appointment {
+  id                String @id @default(cuid())
+  tenantId          String
+  appointmentNumber String @unique
+
+  // Patient
+  patientId String
+
+  // Scheduling
+  slotId          String?
+  appointmentDate DateTime
+  appointmentTime String
+
+  // Appointment Classification
+  appointmentType String @default("scheduled") // "walk_in", "scheduled", "emergency", "follow_up"
+
+  // Service
+  serviceType String // "lab", "imaging", "consultation", "procedure"
+  serviceId   String? // Links to ImagingOrder, LabOrder, or ConsultationId
+
+  // Provider
+  doctorId     String?
+  technicianId String?
+
+  // Status
+  status String // "scheduled", "confirmed", "in_progress", "completed", "cancelled", "no_show"
+
+  // Notes
+  chiefComplaint String? @db.Text
+  clinicalNotes  String? @db.Text
+
+  // Reminders
+  reminderSent   Boolean   @default(false)
+  reminderSentAt DateTime?
+
+  // Timestamps
+  checkedInAt        DateTime?
+  completedAt        DateTime?
+  cancelledAt        DateTime?
+  cancellationReason String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  patient Patient          @relation(fields: [patientId], references: [id])
+  slot    AppointmentSlot? @relation(fields: [slotId], references: [id])
+
+  @@index([tenantId])
+  @@index([patientId])
+  @@index([appointmentDate])
+  @@index([status])
+  @@index([appointmentType])
+  @@index([serviceType])
+  @@map("appointments")
+}
+
+// ============================================
+// LAB ORDER MANAGEMENT
+// ============================================
+
+model LabOrder {
+  id          String @id @default(cuid())
+  tenantId    String
+  orderNumber String @unique
+
+  // Patient
+  patientId String
+
+  // Source
+  sourceType          String // "walk_in", "home_collection", "hospital_referral", "corporate"
+  referringProviderId String?
+  referringHospitalId String? // External hospital tenant ID
+  corporateId         String?
+
+  // Collection
+  collectionMode     String // "walk_in", "home_collection"
+  collectionAddress  String?
+  collectionDate     DateTime?
+  collectionTimeSlot String?
+  phlebotomistId     String?
+  routeId            String?
+
+  // Sample
+  barcodeNumber     String?   @unique
+  sampleCollectedAt DateTime?
+  sampleReceivedAt  DateTime?
+
+  // Processing
+  status   String // "pending", "collected", "processing", "completed", "cancelled"
+  priority String @default("routine") // "routine", "urgent", "stat"
+
+  // Compliance
+  consentSigned  Boolean @default(false)
+  aadharVerified Boolean @default(false)
+
+  // Billing
+  totalAmount    Float
+  discountAmount Float  @default(0)
+  gstAmount      Float
+  netAmount      Float
+  paymentStatus  String // "pending", "paid", "partial"
+
+  // Queue Management
+  queueToken String? @unique
+
+  // Workflow Timestamps (for analytics and TAT tracking)
+  checkedInAt               DateTime? // When patient checked in/registered
+  queueJoinedAt             DateTime? // When added to processing queue
+  sampleCollectionStartedAt DateTime? // When sample collection begins
+  processingStartedAt       DateTime? // When lab processing begins
+  processingCompletedAt     DateTime? // When lab processing completes
+  resultsVerifiedAt         DateTime? // When results verified by pathologist
+  resultsReleasedAt         DateTime? // When results released to patient
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  patient              Patient               @relation(fields: [patientId], references: [id])
+  referringProvider    ReferringProvider?    @relation(fields: [referringProviderId], references: [id])
+  package              TestPackage?          @relation(fields: [packageId], references: [id])
+  items                LabOrderItem[]
+  samples              SampleTracking[]
+  results              LabResult[]
+  discountApplications DiscountApplication[]
+
+  // Package
+  packageId String?
+
+  @@index([tenantId])
+  @@index([patientId])
+  @@index([status])
+  @@index([orderNumber])
+  @@map("lab_orders")
+}
+
+model LabOrderItem {
+  id      String @id @default(cuid())
+  orderId String
+
+  itemType  String // "test", "package"
+  testId    String?
+  packageId String?
+
+  name  String
+  price Float
+
+  order   LabOrder     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  test    LabTest?     @relation(fields: [testId], references: [id])
+  package TestPackage? @relation(fields: [packageId], references: [id])
+
+  @@index([orderId])
+  @@map("lab_order_items")
+}
+
+// ============================================
+// SAMPLE TRACKING
+// ============================================
+
+model SampleTracking {
+  id       String @id @default(cuid())
+  tenantId String
+  orderId  String
+
+  barcodeNumber String  @unique
+  sampleType    String
+  containerType String?
+
+  // Lifecycle
+  collectedAt DateTime?
+  collectedBy String?
+  receivedAt  DateTime?
+  receivedBy  String?
+  processedAt DateTime?
+  processedBy String?
+
+  // Quality
+  status          String // "collected", "received", "rejected", "processed"
+  rejectionReason String?
+  temperature     Float?
+  storageLocation String?
+
+  // Compliance
+  chainOfCustody Json? // Audit trail
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  order LabOrder @relation(fields: [orderId], references: [id])
+
+  @@index([tenantId])
+  @@index([orderId])
+  @@index([barcodeNumber])
+  @@map("sample_tracking")
+}
+
+// ============================================
+// QUALITY CONTROL
+// ============================================
+
+model QualityControl {
+  id       String @id @default(cuid())
+  tenantId String
+  testId   String
+
+  qcDate    DateTime @default(now())
+  qcLevel   String // "L1", "L2", "L3"
+  lotNumber String?
+
+  expectedValue Float
+  observedValue Float
+  unit          String?
+
+  withinRange Boolean
+  deviation   Float? // Percentage
+
+  performedBy  String
+  instrumentId String?
+
+  notes String? @db.Text
+
+  test LabTest @relation(fields: [testId], references: [id])
+
+  @@index([tenantId])
+  @@index([testId])
+  @@index([qcDate])
+  @@map("quality_control")
+}
+
+// ============================================
+// LAB RESULTS
+// ============================================
+
+model LabResult {
+  id        String @id @default(cuid())
+  tenantId  String
+  orderId   String
+  patientId String
+
+  reportNumber String   @unique
+  reportDate   DateTime @default(now())
+
+  status String // "draft", "verified", "released"
+
+  // Verification
+  verifiedBy String?
+  verifiedAt DateTime?
+
+  // Delivery
+  deliveryMode String? // "whatsapp", "sms", "email", "portal"
+  deliveredAt  DateTime?
+
+  // Critical values
+  hasCriticalValues  Boolean   @default(false)
+  criticalNotifiedAt DateTime?
+
+  // Attachments
+  pdfUrl String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  order   LabOrder           @relation(fields: [orderId], references: [id])
+  patient Patient            @relation(fields: [patientId], references: [id])
+  items   LabResultItem[]
+  history LabResultHistory[]
+
+  @@index([tenantId])
+  @@index([orderId])
+  @@index([patientId])
+  @@map("lab_results")
+}
+
+model LabResultItem {
+  id          String  @id @default(cuid())
+  resultId    String
+  testId      String
+  parameterId String? // Link to parameter definition
+
+  testName    String
+  parameter   String // Keep for backward compatibility
+  value       String
+  unit        String?
+  normalRange String?
+  flag        String? // "H", "L", "HH", "LL"
+
+  isCritical Boolean @default(false)
+
+  result LabResult @relation(fields: [resultId], references: [id], onDelete: Cascade)
+
+  @@index([resultId])
+  @@map("lab_result_items")
+}
+
+model LabResultHistory {
+  id       String @id @default(cuid())
+  resultId String
+
+  status         String // The status at this point in history
+  previousStatus String?
+
+  changedBy String? // User ID or Name
+  reason    String? @db.Text
+
+  createdAt DateTime @default(now())
+
+  result LabResult @relation(fields: [resultId], references: [id], onDelete: Cascade)
+
+  @@index([resultId])
+  @@map("lab_result_history")
+}
+
+// ============================================
+// IMAGING SERVICES
+// ============================================
+
+model ImagingService {
+  id       String @id @default(cuid())
+  tenantId String
+
+  code        String  @unique
+  name        String
+  category    String // "sonography", "xray", "ct", "mri"
+  subCategory String? // "obstetric", "abdominal", "chest_xray"
+
+  // Pricing
+  mrp      Float
+  b2bPrice Float?
+
+  // Scheduling
+  duration            Int // Minutes
+  requiresAppointment Boolean @default(true)
+
+  // Technical
+  requiresContrast Boolean @default(false)
+  requiresFasting  Boolean @default(false)
+  preparation      String? @db.Text
+
+  // Compliance
+  requiresConsent   Boolean @default(false)
+  radiationExposure String? // "None", "Low", "Medium", "High"
+
+  // Equipment
+  equipmentId    String?
+  turnaroundTime Int     @default(24) // Hours
+
+  isActive Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  equipment  Equipment?         @relation(fields: [equipmentId], references: [id])
+  orders     ImagingOrder[]
+  orderItems ImagingOrderItem[]
+
+  @@index([tenantId])
+  @@index([category])
+  @@map("imaging_services")
+}
+
+model ImagingOrder {
+  id          String @id @default(cuid())
+  tenantId    String
+  orderNumber String @unique
+
+  // Patient
+  patientId String
+
+  // Service
+  serviceId   String
+  serviceName String
+  category    String // "sonography", "xray"
+
+  // Clinical
+  clinicalIndication  String  @db.Text
+  referringProviderId String?
+
+  // Scheduling
+  appointmentId String?
+  scheduledDate DateTime?
+
+  // Processing
+  status   String // "scheduled", "in_progress", "completed", "cancelled"
+  priority String @default("routine")
+
+  // Results
+  findings      String?   @db.Text
+  impression    String?   @db.Text
+  radiologistId String?
+  reportedAt    DateTime?
+
+  // Images
+  dicomUrl     String?
+  imageUrls    Json? // Array of image URLs
+  reportPdfUrl String?
+
+  // Billing
+  amount        Float
+  paymentStatus String
+
+  // Queue Management
+  queueToken String? @unique
+
+  // Workflow Timestamps (for analytics and TAT tracking)
+  checkedInAt        DateTime? // When patient checked in/registered
+  queueJoinedAt      DateTime? // When added to imaging queue
+  imagingStartedAt   DateTime? // When imaging procedure begins
+  imagingCompletedAt DateTime? // When imaging procedure completes
+  reportStartedAt    DateTime? // When radiologist starts report
+  // reportedAt already exists above (line 710)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  patient           Patient               @relation(fields: [patientId], references: [id])
+  service           ImagingService        @relation(fields: [serviceId], references: [id])
+  referringProvider ReferringProvider?    @relation(fields: [referringProviderId], references: [id])
+  items             ImagingOrderItem[]
+  history           ImagingOrderHistory[]
+
+  @@index([tenantId])
+  @@index([patientId])
+  @@index([status])
+  @@map("imaging_orders")
+}
+
+model ImagingOrderItem {
+  id             String @id @default(cuid())
+  imagingOrderId String
+
+  serviceId   String
+  serviceName String
+  category    String
+  price       Float
+
+  imagingOrder ImagingOrder   @relation(fields: [imagingOrderId], references: [id], onDelete: Cascade)
+  service      ImagingService @relation(fields: [serviceId], references: [id])
+
+  @@index([imagingOrderId])
+  @@map("imaging_order_items")
+}
+
+model ImagingOrderHistory {
+  id      String @id @default(cuid())
+  orderId String
+
+  status         String // The status at this point in history
+  previousStatus String?
+
+  changedBy String? // User ID or Name
+  reason    String? @db.Text
+
+  createdAt DateTime @default(now())
+
+  order ImagingOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@map("imaging_order_history")
+}
+
+// ============================================
+// CONSULTATION SERVICES
+// ============================================
+
+model ConsultationService {
+  id       String @id @default(cuid())
+  tenantId String
+
+  name      String // "Pediatric Consultation", "Psychology Session"
+  specialty String // "pediatrics", "psychology", "general"
+
+  // Pricing
+  consultationFee Float
+  followUpFee     Float?
+
+  // Scheduling
+  duration Int // Minutes
+
+  isActive Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  consultations Consultation[]
+
+  @@index([tenantId])
+  @@map("consultation_services")
+}
+
+model Consultation {
+  id                 String @id @default(cuid())
+  tenantId           String
+  consultationNumber String @unique
+
+  // Patient
+  patientId String
+
+  // Service
+  serviceId String
+  doctorId  String
+
+  // Type
+  consultationType String // "new", "follow_up", "emergency"
+
+  // Scheduling
+  appointmentId    String?
+  consultationDate DateTime
+
+  // Clinical
+  chiefComplaint String  @db.Text
+  history        String? @db.Text
+  examination    String? @db.Text
+  diagnosis      String? @db.Text
+  treatment      String? @db.Text
+
+  // Vitals (for pediatric)
+  height        Float?
+  weight        Float?
+  temperature   Float?
+  bloodPressure String?
+
+  // Follow-up
+  followUpRequired Boolean   @default(false)
+  followUpDate     DateTime?
+
+  // Billing
+  fee           Float
+  paymentStatus String
+
+  status String // "scheduled", "in_progress", "completed", "cancelled"
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  patient       Patient             @relation(fields: [patientId], references: [id])
+  service       ConsultationService @relation(fields: [serviceId], references: [id])
+  prescriptions Prescription[]
+
+  @@index([tenantId])
+  @@index([patientId])
+  @@index([consultationDate])
+  @@map("consultations")
+}
+
+model Prescription {
+  id             String @id @default(cuid())
+  consultationId String
+
+  medicationName String
+  dosage         String
+  frequency      String
+  duration       String
+  instructions   String? @db.Text
+
+  consultation Consultation @relation(fields: [consultationId], references: [id], onDelete: Cascade)
+
+  @@index([consultationId])
+  @@map("prescriptions")
+}
+
+// ============================================
+// DISCOUNT MANAGEMENT
+// ============================================
+
+model Discount {
+  id       String @id @default(cuid())
+  tenantId String
+
+  name            String
+  code            String       @unique
+  type            DiscountType
+  value           Float
+  minOrderValue   Float?
+  applicableTests String[] // Test IDs or ["ALL"]
+
+  validFrom          DateTime
+  validTo            DateTime
+  isActive           Boolean  @default(true)
+  maxUsagePerPatient Int?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  applications DiscountApplication[]
+
+  @@index([tenantId])
+  @@index([isActive])
+  @@index([validFrom, validTo])
+  @@map("discounts")
+}
+
+model DiscountApplication {
+  id          String   @id @default(cuid())
+  discountId  String
+  orderId     String
+  patientId   String
+  amountSaved Float
+  appliedAt   DateTime @default(now())
+
+  discount Discount @relation(fields: [discountId], references: [id])
+  order    LabOrder @relation(fields: [orderId], references: [id])
+
+  @@index([discountId])
+  @@index([orderId])
+  @@index([patientId])
+  @@map("discount_applications")
+}
+
+enum DiscountType {
+  PERCENTAGE
+  FLAT
+  PACKAGE
+  REFERRAL
+  SEASONAL
+}
+
+// ============================================
+// PAYMENT MANAGEMENT
+// ============================================
+
+model Payment {
+  id            String  @id @default(cuid())
+  tenantId      String
+  orderId       String?
+  appointmentId String?
+  patientId     String
+
+  totalAmount   Float
+  paidAmount    Float
+  balanceAmount Float         @default(0)
+  paymentMethod PaymentMethod
+  paymentStatus PaymentStatus
+
+  // UPI specific
+  upiTransactionId String?
+  upiId            String?
+
+  // Card specific
+  cardLast4 String?
+  cardType  String? // "credit", "debit"
+
+  // Cash specific
+  cashReceived Float?
+  changeGiven  Float?
+
+  collectedBy   String // User ID
+  collectedAt   DateTime @default(now())
+  receiptNumber String   @unique
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+  @@index([orderId])
+  @@index([appointmentId])
+  @@index([patientId])
+  @@index([paymentStatus])
+  @@index([receiptNumber])
+  @@map("payments")
+}
+
+enum PaymentMethod {
+  CASH
+  CARD
+  UPI
+  PARTIAL
+}
+
+enum PaymentStatus {
+  PENDING
+  PARTIAL
+  PAID
+  REFUNDED
+}
+
+// ============================================
+// EQUIPMENT & MACHINE MANAGEMENT
+// ============================================
+
+model Equipment {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Basic Info
+  name         String // "Hematology Analyzer", "Biochemistry Analyzer"
+  code         String? @unique
+  type         String // "lab_machine", "imaging_machine", "analyzer", "centrifuge", "microscope", "xray", "ct", "mri", "ultrasound"
+  manufacturer String?
+  model        String?
+  serialNumber String?
+
+  // Availability
+  availableFrom    String? // "08:00"
+  availableTo      String? // "20:00"
+  maintenanceSlots String[] @default([]) // ["12:00-12:30", "18:00-18:30"]
+
+  // Capacity
+  maxCapacity Int @default(1) // Max concurrent samples
+  currentLoad Int @default(0)
+
+  // Status & Maintenance
+  status          EquipmentStatus @default(ACTIVE)
+  purchaseDate    DateTime?
+  warrantyExpiry  DateTime?
+  lastServiceDate DateTime?
+  nextServiceDate DateTime?
+
+  // Location
+  location   String?
+  department String?
+
+  // Calibration
+  requiresCalibration  Boolean   @default(false)
+  calibrationFrequency Int? // Days
+  lastCalibrationDate  DateTime?
+
+  notes    String? @db.Text
+  isActive Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  slots           SlotAvailability[]
+  labTests        LabTest[]
+  imagingServices ImagingService[]
+
+  @@index([tenantId])
+  @@index([type])
+  @@index([status])
+  @@map("equipment")
+}
+
+enum EquipmentStatus {
+  ACTIVE
+  MAINTENANCE
+  OFFLINE
+}
+
+// ============================================
+// DYNAMIC SLOT MANAGEMENT
+// ============================================
+
+model SlotAvailability {
+  id       String @id @default(cuid())
+  tenantId String
+
+  date      DateTime
+  startTime String // "08:00"
+  endTime   String // "08:30"
+
+  // Machine/Resource
+  machineId String?
+
+  // Capacity
+  maxCapacity     Int
+  currentBookings Int     @default(0)
+  isAvailable     Boolean @default(true)
+
+  // Constraints
+  requiresFasting Boolean  @default(false)
+  testTypes       String[] // ["CBC", "Lipid"]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  equipment Equipment? @relation(fields: [machineId], references: [id])
+
+  @@unique([tenantId, date, startTime, machineId])
+  @@index([tenantId])
+  @@index([date])
+  @@index([isAvailable])
+  @@map("slot_availability")
+}
+
+// ============================================
+// B2B OPERATIONS
+// ============================================
+
+model ReferringProvider {
+  id       String @id @default(cuid())
+  tenantId String
+
+  type  String // "doctor", "hospital", "clinic"
+  name  String
+  phone String
+  email String?
+
+  // Hospital details (if type = hospital)
+  hospitalName String?
+  hospitalId   String? // External tenant ID if using our platform
+
+  // Address
+  address String?
+  city    String?
+  state   String?
+
+  // Commission
+  commissionType  String // "percentage", "fixed"
+  commissionValue Float
+
+  // Banking
+  bankName      String?
+  accountNumber String?
+  ifscCode      String?
+  panNumber     String?
+
+  isActive Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  orders        LabOrder[]
+  imagingOrders ImagingOrder[]
+  commissions   CommissionLedger[]
+
+  @@index([tenantId])
+  @@index([phone])
+  @@map("referring_providers")
+}
+
+model CommissionLedger {
+  id         String  @id @default(cuid())
+  tenantId   String
+  providerId String
+  orderId    String?
+
+  month            String // "2025-01"
+  orderAmount      Float
+  commissionAmount Float
+  tdsAmount        Float  @default(0)
+  netPayable       Float
+
+  status         String // "pending", "paid"
+  paidAt         DateTime?
+  paymentMode    String?
+  transactionRef String?
+
+  createdAt DateTime @default(now())
+
+  provider ReferringProvider @relation(fields: [providerId], references: [id])
+
+  @@index([tenantId])
+  @@index([providerId])
+  @@index([month])
+  @@map("commission_ledger")
+}
+
+// ============================================
+// USER MANAGEMENT (Unified: Authentication + Professional Details)
+// ============================================
+
+model User {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Authentication
+  email String @unique
+
+  // Personal
+  firstName String
+  lastName  String
+  phone     String
+  avatar    String?
+
+  // Role & Status
+  role     String // "admin", "doctor", "radiologist", "technician", "phlebotomist", "receptionist"
+  isActive Boolean @default(true)
+
+  // Professional Details (Staff-related)
+  staffType      String? // Same as role for simplicity
+  specialty      String? // "pediatrics", "radiology", "sonography", "pathology", "biochemistry"
+  qualification  String?
+  registrationNo String? // Medical council registration
+
+  // Relations
+  schedules     UserSchedule[]    @relation("UserSchedules")
+  assignedSlots AppointmentSlot[]
+  sessions      UserSession[] // Session management
+
+  // Scheduling (Legacy - will be deprecated in favor of UserSchedule model)
+  workingDays  Json? // ["monday", "tuesday", ...]
+  workingHours Json? // { "start": "09:00", "end": "17:00" }
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+  @@index([email])
+  @@index([role])
+  @@map("users")
+}
+
+// ============================================
+// SESSION MANAGEMENT
+// ============================================
+
+model UserSession {
+  id           String  @id @default(cuid())
+  tenantId     String // For multi-tenancy
+  userId       String
+  portal       String // 'diagnostic_center'
+  sessionToken String  @unique
+  refreshToken String? @unique
+
+  // Metadata
+  ipAddress         String?
+  userAgent         String?
+  deviceFingerprint String?
+
+  // Status
+  isActive      Boolean   @default(true)
+  isRevoked     Boolean   @default(false)
+  revokedAt     DateTime?
+  revokedBy     String?
+  revokedReason String?
+
+  // Timestamps
+  createdAt      DateTime @default(now())
+  lastActivityAt DateTime @default(now())
+  expiresAt      DateTime
+
+  // Relations
+  user       User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  activities UserSessionActivity[]
+
+  @@index([tenantId])
+  @@index([userId])
+  @@index([sessionToken])
+  @@index([portal])
+  @@index([isActive, expiresAt])
+  @@map("user_sessions")
+}
+
+model UserSessionActivity {
+  id         String   @id @default(cuid())
+  sessionId  String
+  action     String // login, api_call, logout, token_refresh
+  endpoint   String?
+  method     String? // GET, POST, etc.
+  ipAddress  String?
+  userAgent  String?
+  statusCode Int?
+  timestamp  DateTime @default(now())
+
+  session UserSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId])
+  @@index([timestamp])
+  @@map("user_session_activities")
+}
+
+model SecurityEvent {
+  id       String  @id @default(cuid())
+  tenantId String
+  userId   String?
+  portal   String // 'diagnostic_center'
+
+  // Event details
+  eventType   String // failed_login, session_hijack, suspicious_activity
+  severity    String // low, medium, high, critical
+  description String
+  metadata    Json?
+
+  // Context
+  ipAddress String?
+  userAgent String?
+
+  // Resolution
+  resolved   Boolean   @default(false)
+  resolvedAt DateTime?
+  resolvedBy String?
+
+  timestamp DateTime @default(now())
+
+  @@index([tenantId])
+  @@index([userId])
+  @@index([portal])
+  @@index([eventType])
+  @@index([timestamp])
+  @@map("security_events")
+}
+
+// ============================================
+// SCHEDULE MANAGEMENT
+// ============================================
+
+model UserSchedule {
+  id       String @id @default(cuid())
+  tenantId String
+  userId   String
+
+  // Schedule Type
+  scheduleType String // 'regular', 'temporary', 'override'
+
+  // Date Range
+  effectiveFrom DateTime
+  effectiveTo   DateTime?
+
+  // Weekly Pattern
+  dayOfWeek Int // 0-6 (Sunday-Saturday)
+  startTime String // "09:00"
+  endTime   String // "17:00"
+
+  // Break Times (JSON)
+  breaks Json? // [{ startTime: "12:00", endTime: "13:00", type: "lunch" }]
+
+  // Service Types
+  serviceTypes String[] // ['lab_test', 'consultation', 'sonography']
+
+  // Status
+  isActive Boolean @default(true)
+
+  // Relations
+  user User @relation("UserSchedules", fields: [userId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId, userId, effectiveFrom])
+  @@index([tenantId, dayOfWeek, isActive])
+  @@map("user_schedules")
+}
+
+model Holiday {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Holiday Details
+  name        String // "New Year", "Diwali", "Maintenance Day"
+  description String?
+
+  // Date Range
+  startDate DateTime
+  endDate   DateTime
+
+  // Type
+  holidayType String // 'public_holiday', 'facility_closure', 'maintenance'
+
+  // Recurrence (for annual holidays)
+  isRecurring       Boolean @default(false)
+  recurrencePattern Json? // { type: 'yearly', month: 1, day: 1 }
+
+  // Affected Services
+  affectedServices String[] // [] = all, or specific services
+
+  // Status
+  isActive Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId, startDate, endDate])
+  @@index([tenantId, isActive])
+  @@map("holidays")
+}
+
+model SlotTemplate {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Template Details
+  name        String // "Standard Lab Test Slots", "Express Consultation"
+  description String?
+
+  // Service Configuration
+  serviceType String // 'lab_test', 'consultation', etc.
+
+  // Slot Configuration
+  duration    Int // minutes (30, 45, 60)
+  bufferTime  Int @default(0) // minutes between slots
+  maxBookings Int @default(1) // capacity per slot
+
+  // Time Ranges (when to generate slots)
+  timeRanges Json // [{ startTime: "09:00", endTime: "12:00" }]
+
+  // Days of Week
+  daysOfWeek Int[] // [1,2,3,4,5] for Mon-Fri
+
+  // Auto-generation Settings
+  autoGenerate      Boolean @default(false)
+  generateDaysAhead Int     @default(30) // Generate slots 30 days in advance
+
+  // Status
+  isActive  Boolean @default(true)
+  isDefault Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  generatedSlots AppointmentSlot[]
+
+  @@index([tenantId, serviceType, isActive])
+  @@map("slot_templates")
+}
+
+// ============================================
+// CAMPAIGNS (Diagnostic Centers)
+// ============================================
+
+model Campaign {
+  id       String @id @default(cuid())
+  tenantId String
+
+  name        String
+  description String? @db.Text
+  type        String // promotional, educational, seasonal, birthday
+  objective   String // patient_acquisition, appointment_booking, test_promotion
+
+  targetAudience Json
+  estimatedReach Int?
+
+  channels String[] // voice, whatsapp, sms, email, chat
+
+  // Agent Assignment (for voice/chat channels)
+  agentId String?
+  agent   Agent?  @relation(fields: [agentId], references: [id])
+
+  startDate DateTime
+  endDate   DateTime?
+  status    String // draft, scheduled, active, paused, completed
+
+  // Channel Templates
+  whatsappTemplate String? @db.Text
+  smsTemplate      String? @db.Text
+  emailSubject     String?
+  emailTemplate    String? @db.Text
+  voiceScript      String? @db.Text // For voice campaigns
+
+  offerType  String?
+  offerValue String?
+  offerCode  String?
+
+  // General Metrics
+  sentCount      Int   @default(0)
+  deliveredCount Int   @default(0)
+  openedCount    Int   @default(0)
+  clickedCount   Int   @default(0)
+  convertedCount Int   @default(0)
+  revenue        Float @default(0)
+
+  // Voice Channel Metrics
+  voiceCallCount Int @default(0)
+  voiceAnswered  Int @default(0)
+  voiceCompleted Int @default(0)
+  voiceDuration  Int @default(0) // Total seconds
+
+  createdBy String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  messages CampaignMessage[]
+
+  @@index([tenantId, status])
+  @@index([type])
+  @@index([agentId])
+  @@map("campaigns")
+}
+
+model CampaignMessage {
+  id         String @id @default(cuid())
+  tenantId   String
+  campaignId String
+
+  recipientType String // patient, lead
+  recipientId   String
+  recipientName String
+  phone         String?
+  email         String?
+
+  channel String
+  content String @db.Text
+
+  status String // queued, sent, delivered, read, clicked, failed
+
+  scheduledAt  DateTime?
+  sentAt       DateTime?
+  deliveredAt  DateTime?
+  readAt       DateTime?
+  clickedAt    DateTime?
+  failedAt     DateTime?
+  errorMessage String?
+
+  externalId String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+
+  @@index([campaignId])
+  @@index([tenantId, status])
+  @@index([recipientId])
+  @@map("campaign_messages")
+}
+
+// ============================================
+// LEADS (Diagnostic Centers)
+// ============================================
+
+model Lead {
+  id       String @id @default(cuid())
+  tenantId String
+
+  firstName      String
+  lastName       String
+  phone          String
+  email          String?
+  whatsappNumber String?
+
+  age     Int?
+  gender  String?
+  city    String?
+  pincode String?
+
+  source        String // whatsapp_bot, website, walk_in, phone, referral, campaign
+  sourceDetails Json?
+  status        String // new, contacted, interested, appointment_booked, converted, lost
+  score         Int    @default(0)
+
+  interestedTests    String[]
+  interestedPackages String[]
+  preferredDate      DateTime?
+  preferredTime      String?
+  budget             String?
+
+  assignedTo String?
+  assignedAt DateTime?
+
+  convertedToPatient Boolean   @default(false)
+  patientId          String?   @unique
+  convertedAt        DateTime?
+
+  whatsappConsent Boolean @default(false)
+  smsConsent      Boolean @default(false)
+  emailConsent    Boolean @default(false)
+
+  lastContactedAt DateTime?
+  nextFollowUpAt  DateTime?
+  notes           String?   @db.Text
+
+  // Import Tracking
+  importBatchId String?
+  importedAt    DateTime?
+  importedBy    String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  activities LeadActivity[]
+
+  @@index([tenantId, status])
+  @@index([phone])
+  @@index([source])
+  @@index([score])
+  @@index([importBatchId])
+  @@map("leads")
+}
+
+model LeadActivity {
+  id       String @id @default(cuid())
+  tenantId String
+  leadId   String
+
+  type        String // whatsapp, sms, call, email, note
+  direction   String // inbound, outbound
+  content     String? @db.Text
+  outcome     String?
+  performedBy String?
+
+  createdAt DateTime @default(now())
+
+  lead Lead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+
+  @@index([leadId])
+  @@index([tenantId])
+  @@map("lead_activities")
+}
+
+model LeadImportBatch {
+  id             String   @id @default(cuid())
+  tenantId       String
+  fileName       String
+  totalRows      Int
+  successCount   Int      @default(0)
+  errorCount     Int      @default(0)
+  duplicateCount Int      @default(0)
+  errors         Json? // Array of error details
+  importedBy     String
+  createdAt      DateTime @default(now())
+
+  @@index([tenantId])
+  @@map("lead_import_batches")
+}
+
+// ============================================
+// WHATSAPP BOT
+// ============================================
+
+model WhatsAppConversation {
+  id       String @id @default(cuid())
+  tenantId String
+
+  phoneNumber String
+  patientId   String?
+  leadId      String?
+
+  sessionId String @unique
+  state     String // greeting, main_menu, booking_test, checking_results
+  context   Json?
+
+  isActive      Boolean  @default(true)
+  lastMessageAt DateTime @default(now())
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  messages WhatsAppMessage[]
+
+  @@unique([tenantId, phoneNumber])
+  @@index([tenantId, isActive])
+  @@map("whatsapp_conversations")
+}
+
+model WhatsAppMessage {
+  id             String @id @default(cuid())
+  conversationId String
+
+  direction   String // inbound, outbound
+  messageType String // text, image, document, template, interactive
+  content     String  @db.Text
+  mediaUrl    String?
+
+  waMessageId String? @unique
+  waStatus    String? // sent, delivered, read, failed
+
+  detectedIntent String?
+  confidence     Float?
+  entities       Json?
+
+  timestamp DateTime @default(now())
+
+  conversation WhatsAppConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId])
+  @@index([direction])
+  @@map("whatsapp_messages")
+}
+
+model WhatsAppTemplate {
+  id       String @id @default(cuid())
+  tenantId String
+
+  name     String
+  category String
+  language String @default("en")
+
+  header  String?
+  body    String  @db.Text
+  footer  String?
+  buttons Json?
+
+  // Button configuration (Phase 1)
+  buttonType String? // 'quick_reply', 'call_to_action', 'none'
+
+  // Rich text formatting (Phase 1)
+  useRichFormatting Boolean @default(true)
+
+  globalTemplateId String?
+  isCustom         Boolean @default(false)
+
+  variables String[]
+
+  waTemplateId String?
+  waStatus     String? // pending, approved, rejected
+
+  includeClinicName Boolean @default(true)
+  includeLocation   Boolean @default(true)
+  customSignature   String?
+
+  isActive Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tenantId, name])
+  @@index([tenantId, category])
+  @@map("whatsapp_templates")
+}
+
+// ============================================
+// ENHANCED REMINDERS
+// ============================================
+
+model ScheduledReminder {
+  id       String @id @default(cuid())
+  tenantId String
+
+  patientId String
+
+  type  String // appointment, result_ready, follow_up, payment_due
+  title String
+
+  channels String[]
+
+  whatsappContent String? @db.Text
+  smsContent      String? @db.Text
+  emailSubject    String?
+  emailContent    String? @db.Text
+
+  scheduledAt DateTime
+  sentAt      DateTime?
+
+  status String // pending, sent, failed, cancelled
+
+  deliveryStatus Json?
+
+  appointmentId  String?
+  labOrderId     String?
+  imagingOrderId String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId, status])
+  @@index([patientId])
+  @@index([scheduledAt])
+  @@map("scheduled_reminders")
+}
+
+// ============================================
+// MESSAGE QUEUE
+// ============================================
+
+model MessageQueue {
+  id       String @id @default(cuid())
+  tenantId String
+
+  recipientType String
+  recipientId   String
+  phone         String?
+  email         String?
+
+  channel     String // whatsapp, sms, email
+  messageType String // transactional, promotional, reminder
+  subject     String?
+  content     String  @db.Text
+
+  priority Int @default(5)
+
+  scheduledAt DateTime @default(now())
+
+  status      String // queued, processing, sent, failed, cancelled
+  attempts    Int    @default(0)
+  maxAttempts Int    @default(3)
+
+  sentAt       DateTime?
+  deliveredAt  DateTime?
+  failedAt     DateTime?
+  errorMessage String?
+
+  externalId String?
+  campaignId String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId, status])
+  @@index([scheduledAt])
+  @@index([priority])
+  @@map("message_queue")
+}
+
+// ============================================
+// INTEGRATION MANAGEMENT
+// ============================================
+
+model Integration {
+  id                     String    @id @default(cuid())
+  tenantId               String
+  name                   String
+  provider               String
+  category               String
+  status                 String    @default("inactive")
+  isPrimary              Boolean   @default(false)
+  priority               Int       @default(0)
+  config                 Json
+  metadata               Json?
+  healthStatus           String?
+  lastHealthCheck        DateTime?
+  usageStats             Json?
+  assignmentId           String?
+  isOverride             Boolean   @default(false)
+  overridesIntegrationId String?
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+
+  // No relation to Tenant in Diagnostic Schema
+
+  @@unique([tenantId, provider, name])
+  @@index([tenantId, category])
+  @@index([tenantId, isPrimary])
+  @@index([assignmentId])
+  @@index([isOverride])
+  @@map("integrations")
+}
+
+model IntegrationLog {
+  id            String   @id @default(cuid())
+  tenantId      String
+  integrationId String?
+  provider      String
+  category      String
+  action        String
+  status        String
+  requestData   Json?
+  responseData  Json?
+  errorMessage  String?
+  duration      Int?
+  createdAt     DateTime @default(now())
+
+  @@index([tenantId, provider])
+  @@index([createdAt])
+  @@map("integration_logs")
+}
