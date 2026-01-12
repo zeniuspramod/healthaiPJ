@@ -1,20 +1,27 @@
-import { NextResponse, NextRequest } from 'next/server'
-import { getTenantContext } from './tenant-isolation'
-import { LicenseValidationService, getManagementClient } from '@healthai/services'
+/**
+ * Platform-Compatible License Validation Middleware
+ * Uses the healthai-platform's unified license validation system
+ */
+
+import { NextResponse } from 'next/server'
+import { getPlatformTenantContext } from './tenant-isolation'
+import { LicenseValidationService, managementDb } from '@healthai/services'
+import { getTenantContext as platformGetTenantContext } from '@healthai/database'
 
 /**
- * Middleware to require a specific license for route access
+ * Platform-compatible middleware to require a specific license for route access
  */
 export function requireLicense(moduleKey: string) {
     return async (request: Request, context?: any) => {
-        const tenantContext = await getTenantContext()
+        const tenantContext = await getPlatformTenantContext()
 
         if (!tenantContext) {
             return NextResponse.json({ error: { code: 'UNAUTHORIZED', message: 'Authentication required' } }, { status: 401 })
         }
 
-        // Check if tenant has the required license
-        const hasLicense = await LicenseValidationService.hasFeature(tenantContext.tenantId, moduleKey)
+        // Use platform license validation service
+        const licenseService = new LicenseValidationService()
+        const hasLicense = await licenseService.validateLicenseAccess(tenantContext.tenantId, moduleKey)
 
         if (!hasLicense) {
             return NextResponse.json(
@@ -35,10 +42,10 @@ export function requireLicense(moduleKey: string) {
 }
 
 /**
- * Higher-order function to protect routes with license requirement
+ * Higher-order function to protect routes with license requirement using platform services
  */
-export function withLicense(moduleKey: string, handler: (request: NextRequest, context?: any) => Promise<Response>) {
-    return async (request: NextRequest, routeContext?: any) => {
+export function withLicense(moduleKey: string, handler: (request: Request, context?: any) => Promise<Response>) {
+    return async (request: Request, routeContext?: any) => {
         const licenseCheck = await requireLicense(moduleKey)(request, routeContext)
 
         if (licenseCheck) {
@@ -52,14 +59,15 @@ export function withLicense(moduleKey: string, handler: (request: NextRequest, c
 }
 
 /**
- * Check if tenant has access to a specific feature
+ * Check if tenant has access to a specific feature using platform services
  */
 export async function checkFeatureAccess(tenantId: string, featureKey: string): Promise<boolean> {
-    return LicenseValidationService.hasFeature(tenantId, featureKey)
+    const licenseService = new LicenseValidationService()
+    return licenseService.validateLicenseAccess(tenantId, featureKey)
 }
 
 /**
- * Enforce quantity limits for capacity-based licenses (e.g., user seats)
+ * Enforce quantity limits for capacity-based licenses using platform management database
  */
 export async function enforceQuantityLimits(tenantId: string, resourceType: 'users' | 'storage' | 'api_calls'): Promise<{
     allowed: boolean
@@ -67,72 +75,95 @@ export async function enforceQuantityLimits(tenantId: string, resourceType: 'use
     limit: number
     message?: string
 }> {
-    const managementClient = getManagementClient()
-    const { getApplicationClient } = await import('@healthai/services') // avoid circular if needed or just import top level
-
-    // Get limits from Management DB
-    const tenant = await managementClient.tenant.findUnique({
+    // Get tenant info from platform management database
+    const tenant = await managementDb.tenant.findUnique({
         where: { id: tenantId },
         include: {
-            // metrics: true, // Assuming metrics are in Management DB? If not, remove
-        },
+            subscription: {
+                include: {
+                    subscriptionLicenses: {
+                        where: {
+                            isActive: true,
+                            OR: [
+                                { expiresAt: null },
+                                { expiresAt: { gt: new Date() } }
+                            ]
+                        },
+                        include: {
+                            licenseType: true
+                        }
+                    }
+                }
+            }
+        }
     })
 
-    if (!tenant) {
+    if (!tenant || !tenant.subscription) {
         return {
             allowed: false,
             current: 0,
             limit: 0,
-            message: 'Tenant not found',
+            message: 'Tenant or subscription not found',
         }
     }
 
-    let current = 0
-    let limit = 0
-    let message = undefined
+    // Get limits from active licenses
+    const activeLicenses = tenant.subscription.subscriptionLicenses
+    let userLimit = 5 // Default limit
+    let storageLimit = 1000 // Default 1GB in MB
+    let apiLimit = 10000 // Default 10k calls per day
+
+    // Find the highest limits from active licenses
+    for (const license of activeLicenses) {
+        const licenseType = license.licenseType
+        if (licenseType.maxUsers && licenseType.maxUsers > userLimit) {
+            userLimit = licenseType.maxUsers
+        }
+        if (licenseType.storageQuotaMB && licenseType.storageQuotaMB > storageLimit) {
+            storageLimit = licenseType.storageQuotaMB
+        }
+        if (licenseType.apiRateLimit && licenseType.apiRateLimit > apiLimit) {
+            apiLimit = licenseType.apiRateLimit
+        }
+    }
 
     switch (resourceType) {
         case 'users':
-            // Get user count from Application DB
-            const appClient = getApplicationClient()
-            // Note: ApplicationClient returns shared client, we need to filter by tenantId
-            const userCount = await appClient.user.count({
-                where: {
+            // Count active users in the tenant
+            const { db } = await platformGetTenantContext(tenantId)
+            const currentUsers = await db.user.count({
+                where: { 
                     tenantId,
-                    isActive: true
+                    isActive: true 
                 }
             })
 
-            current = userCount
-            limit = tenant.maxUsers
-
-            if (current >= limit) {
-                message = 'User seat limit reached. Please upgrade your plan.'
+            return {
+                allowed: currentUsers < userLimit,
+                current: currentUsers,
+                limit: userLimit,
+                message: currentUsers >= userLimit ? 'User seat limit reached. Please upgrade your plan.' : undefined,
             }
-            break
 
         case 'storage':
-            // Storage metrics usually come from an external service or stored in TenantMetrics
-            // Assuming TenantMetrics is in Management DB linked to Tenant?
-            // If `metrics` relation exists on Tenant in Management Schema:
-            // const metrics = await managementClient.tenantMetrics.findUnique({ where: { tenantId } })
-            // For now, defaulting to 0 as placeholder if not implemented
-            current = 0 // tenant.metrics?.storageUsedMB || 0
-            limit = tenant.storageQuotaMB
-
-            if (current >= limit) {
-                message = 'Storage quota exceeded. Please upgrade your plan.'
+            // TODO: Implement storage tracking when tenant metrics are available
+            const currentStorage = 0 // Would come from tenant metrics
+            return {
+                allowed: currentStorage < storageLimit,
+                current: currentStorage,
+                limit: storageLimit,
+                message: currentStorage >= storageLimit ? 'Storage quota exceeded. Please upgrade your plan.' : undefined,
             }
-            break
 
         case 'api_calls':
-            current = 0 // tenant.metrics?.apiCallsToday || 0
-            limit = tenant.apiRateLimit
-
-            if (current >= limit) {
-                message = 'API rate limit exceeded. Please try again later or upgrade your plan.'
+            // TODO: Implement API call tracking when tenant metrics are available
+            const currentApiCalls = 0 // Would come from tenant metrics
+            return {
+                allowed: currentApiCalls < apiLimit,
+                current: currentApiCalls,
+                limit: apiLimit,
+                message: currentApiCalls >= apiLimit ? 'API rate limit exceeded. Please try again later or upgrade your plan.' : undefined,
             }
-            break
 
         default:
             return {
@@ -142,31 +173,42 @@ export async function enforceQuantityLimits(tenantId: string, resourceType: 'use
                 message: 'Unknown resource type',
             }
     }
-
-    return {
-        allowed: current < limit,
-        current,
-        limit,
-        message
-    }
 }
 
 /**
- * Get all active licenses for a tenant
+ * Get all active licenses for a tenant using platform services
  */
 export async function getTenantLicenses(tenantId: string) {
-    return LicenseValidationService.getActiveLicenses(tenantId)
+    const licenseService = new LicenseValidationService()
+    return licenseService.getTenantLicenses(tenantId)
 }
 
 /**
- * Check multiple license requirements at once
+ * Check multiple license requirements at once using platform services
  */
 export async function checkMultipleLicenses(tenantId: string, moduleKeys: string[]): Promise<Record<string, boolean>> {
+    const licenseService = new LicenseValidationService()
     const results: Record<string, boolean> = {}
 
     for (const key of moduleKeys) {
-        results[key] = await LicenseValidationService.hasFeature(tenantId, key)
+        results[key] = await licenseService.validateLicenseAccess(tenantId, key)
     }
 
     return results
+}
+
+/**
+ * Extract license context from request headers (set by middleware)
+ */
+export function getLicenseContextFromHeaders(request: Request): string[] {
+    const licensesHeader = request.headers.get('x-tenant-licenses')
+    if (!licensesHeader) {
+        return []
+    }
+    
+    try {
+        return JSON.parse(licensesHeader)
+    } catch {
+        return []
+    }
 }

@@ -1158,7 +1158,7 @@ ENCRYPTION_KEY=<32-byte-hex-key>
 
 ```env
 # Database
-DATABASE_URL=postgresql://user:pass@localhost:5432/healthai_shared
+DATABASE_URL=postgresql://user:pass@localhost:5432/healthai_tenant_patient
 MANAGEMENT_DATABASE_URL=postgresql://user:pass@localhost:5432/healthai_management
 
 # Auth
@@ -1180,7 +1180,7 @@ GEMINI_API_KEY=<gemini_api_key>
 
 ```env
 # Database
-DATABASE_URL=postgresql://user:pass@localhost:5432/healthai_shared
+DATABASE_URL=postgresql://user:pass@localhost:5432/healthai_tenant_patient
 
 # Auth
 NEXTAUTH_SECRET=<secret>

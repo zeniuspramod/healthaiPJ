@@ -33,7 +33,8 @@ export interface UpdateUserInput {
     specialty?: string
     qualification?: string
     registrationNo?: string
-    password?: string
+    // DEPRECATED: Password updates should be handled via AuthIdentity service
+    // password field removed from User table operations
 }
 
 export class UserService {
@@ -165,16 +166,14 @@ export class UserService {
     static async updateUser(tenantId: string, userId: string, input: UpdateUserInput) {
         const { db } = await getDiagnosticTenantContext(tenantId)
 
-        // Prepare data to update (Exclude password from local DB update)
-        const { password, ...updateData } = input // Remove password from data passed to db.user.update
-
         // Update user profile in Diagnostic DB
+        // Note: Password updates are no longer handled here - use AuthIdentityService instead
         const user = await db.user.update({
             where: {
                 id: userId,
                 // Prisma's update where clause requires unique field (id).
             },
-            data: updateData // Safe now
+            data: input // All fields are safe now that password is removed
         })
 
         // Post-update verification (if strictly required) or Pre-update check
@@ -182,12 +181,9 @@ export class UserService {
             throw new Error("Unauthorized access to user from different tenant")
         }
 
-        // Sync with AuthIdentity
+        // Sync with AuthIdentity (excluding password - use AuthIdentityService.updatePassword instead)
         try {
             const authUpdateData: any = {}
-            if (input.password) {
-                authUpdateData.passwordHash = await bcrypt.hash(input.password, 10)
-            }
             if (input.isActive !== undefined) authUpdateData.isActive = input.isActive
             if (input.role) authUpdateData.role = input.role
 

@@ -76,12 +76,14 @@ export class SuperAdminApiClient {
 
     /**
      * Create SuperAdminApiClient from tenant configuration
+     * Returns null if tenant configuration is not found
      */
-    static async fromTenantConfig(tenantId: string): Promise<SuperAdminApiClient> {
+    static async fromTenantConfig(tenantId: string): Promise<SuperAdminApiClient | null> {
         const config = await TenantConfigService.getConfig(tenantId)
 
         if (!config) {
-            throw new Error(`Tenant configuration not found for tenant: ${tenantId}`)
+            console.warn(`[SuperAdminApiClient] Tenant configuration not found for tenant: ${tenantId}`)
+            return null
         }
 
         return new SuperAdminApiClient(config.superAdminApiUrl, config.superAdminApiKey)
@@ -408,6 +410,11 @@ export async function getSuperAdminApiClient(tenantId: string): Promise<SuperAdm
 
     // Create new client and cache it
     const client = await SuperAdminApiClient.fromTenantConfig(tenantId)
+
+    if (!client) {
+        throw new Error(`Cannot create SuperAdminApiClient: Tenant configuration not found for tenant ${tenantId}`)
+    }
+
     clientCache.set(tenantId, client)
 
     return client

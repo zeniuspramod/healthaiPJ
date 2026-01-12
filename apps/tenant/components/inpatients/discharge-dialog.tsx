@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState } from "react"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@healthai/ui"
@@ -128,4 +128,3 @@ export function DischargeDialog({
         </Dialog>
     )
 }
-

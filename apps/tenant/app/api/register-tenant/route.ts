@@ -1,4 +1,11 @@
 import { NextResponse } from 'next/server'
+import { 
+    getEnvironmentConfig, 
+    logError, 
+    logInfo, 
+    createErrorResponse, 
+    createSuccessResponse 
+} from "@/lib/utils/api-utils"
 
 export async function POST(request: Request) {
     try {
@@ -54,26 +61,30 @@ export async function POST(request: Request) {
             adminContactTitle: 'Administrator',
         }
 
-        const superAdminUrl = process.env.SUPER_ADMIN_API_BASE_URL || 'http://localhost:3000/api'
-        const superAdminKey = process.env.SUPER_ADMIN_API_KEY || 'development-super-admin-key'
+        // Get environment configuration
+        const envConfig = getEnvironmentConfig()
 
         // 2. Call Super Admin API
-        const response = await fetch(`${superAdminUrl}/tenants`, {
+        const response = await fetch(`${envConfig.superAdminApiUrl}/tenants`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'x-super-admin-key': superAdminKey
+                'x-super-admin-key': envConfig.superAdminApiKey
             },
             body: JSON.stringify(tenantPayload)
         })
 
         // Check response type
         const contentType = response.headers.get('content-type')
-        console.log('Super Admin Response Status:', response.status)
-        console.log('Super Admin Response Content-Type:', contentType)
+        
+        await logInfo('TENANT_REGISTRATION_REQUEST', 'Tenant registration request sent to super admin', {
+            tenantName: tenant.name,
+            adminEmail: admin.email,
+            status: response.status,
+            contentType,
+        })
 
         const responseText = await response.text()
-        console.log('Super Admin Response Body Preview:', responseText.substring(0, 500))
 
         if (!response.ok) {
             let errorMessage = 'Failed to register tenant'
@@ -83,7 +94,15 @@ export async function POST(request: Request) {
                 errorMessage = errorJson.error?.message || errorMessage
             } catch (e) {
                 // If not JSON, use text or generic message
-                console.error('Failed to parse error response as JSON. It is likely HTML.')
+                await logError('TENANT_REGISTRATION_PARSE_ERROR', 
+                    'Failed to parse error response as JSON. It is likely HTML.', 
+                    { 
+                        responseText: responseText.substring(0, 200),
+                        status: response.status,
+                        contentType,
+                    }
+                )
+                
                 if (responseText.includes('<!DOCTYPE html>')) {
                     errorMessage = `Server returned HTML (Login Page or Error Page). Status: ${response.status}`
                 } else {
@@ -91,27 +110,42 @@ export async function POST(request: Request) {
                 }
             }
 
-            return NextResponse.json(
-                { error: errorMessage },
-                { status: response.status }
-            )
+            await logError('TENANT_REGISTRATION_FAILED', errorMessage, {
+                tenantName: tenantPayload.tenant?.name,
+                adminEmail: tenantPayload.admin?.email,
+                status: response.status,
+                errorMessage,
+            })
+
+            return createErrorResponse(errorMessage, response.status)
         }
 
         const result = JSON.parse(responseText)
 
+        // Log successful registration
+        await logInfo('TENANT_REGISTRATION_SUCCESS', 'Tenant registered successfully', {
+            tenantId: result.id,
+            tenantName: tenantPayload.tenant?.name,
+            adminEmail: tenantPayload.admin?.email,
+        })
+
         // 3. Return success
-        return NextResponse.json({
-            success: true,
+        return createSuccessResponse({
             tenantId: result.id,
             message: 'Tenant registered successfully'
         })
 
     } catch (error: any) {
-        console.error('Registration error details:', error)
-        console.error('Registration error stack:', error.stack)
-        return NextResponse.json(
-            { error: `Internal server error during registration: ${error.message}` },
-            { status: 500 }
+        await logError('TENANT_REGISTRATION_ERROR', error, {
+            tenantName: body?.organization?.name,
+            adminEmail: body?.admin?.email,
+            errorMessage: error.message,
+            errorStack: error.stack,
+        })
+        
+        return createErrorResponse(
+            `Internal server error during registration: ${error.message}`,
+            500
         )
     }
 }

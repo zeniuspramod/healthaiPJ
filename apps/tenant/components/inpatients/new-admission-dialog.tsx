@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState } from "react"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@healthai/ui"
@@ -9,10 +9,9 @@ import { Textarea } from "@healthai/ui"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@healthai/ui"
 import { Calendar } from "@healthai/ui"
 import { Popover, PopoverContent, PopoverTrigger } from "@healthai/ui"
-import { CalendarIcon, Loader2, AlertCircle } from "lucide-react"
+import { CalendarIcon, Loader2 } from "lucide-react"
 import { format } from "date-fns"
 import { toast } from "sonner"
-import { useLicenseValidation } from "@/lib/hooks/use-license-validation"
 
 interface NewAdmissionDialogProps {
     open: boolean
@@ -44,9 +43,6 @@ export function NewAdmissionDialog({
         admissionDate: new Date(),
         estimatedDischargeDate: null as Date | null,
     })
-
-    // License validation for inpatient feature
-    const { hasFeature: hasInpatient, isLoading: licenseLoading, warningMessage } = useLicenseValidation('inpatient')
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
@@ -102,17 +98,6 @@ export function NewAdmissionDialog({
                     <DialogTitle>New Patient Admission</DialogTitle>
                     <DialogDescription>
                         Admit a new patient to the hospital. Fill in all required information.
-                        {!hasInpatient && !licenseLoading && (
-                            <div className="mt-2 p-2 bg-red-50 border border-red-200 rounded text-sm text-red-800">
-                                Inpatient features are not available in your current plan.
-                            </div>
-                        )}
-                        {warningMessage && (
-                            <div className="mt-2 p-2 bg-yellow-50 border border-yellow-200 rounded text-sm text-yellow-800 flex items-center gap-2">
-                                <AlertCircle className="h-4 w-4" />
-                                {warningMessage}
-                            </div>
-                        )}
                     </DialogDescription>
                 </DialogHeader>
 
@@ -123,7 +108,7 @@ export function NewAdmissionDialog({
                             <Label htmlFor="patient">Patient *</Label>
                             <Select
                                 value={formData.patientId}
-                                onValueChange={(value: string) => setFormData({ ...formData, patientId: value })}
+                                onValueChange={(value) => setFormData({ ...formData, patientId: value })}
                                 required
                             >
                                 <SelectTrigger>
@@ -144,7 +129,7 @@ export function NewAdmissionDialog({
                             <Label htmlFor="doctor">Attending Doctor *</Label>
                             <Select
                                 value={formData.doctorId}
-                                onValueChange={(value: string) => setFormData({ ...formData, doctorId: value })}
+                                onValueChange={(value) => setFormData({ ...formData, doctorId: value })}
                                 required
                             >
                                 <SelectTrigger>
@@ -167,7 +152,7 @@ export function NewAdmissionDialog({
                             <Label htmlFor="admissionType">Admission Type *</Label>
                             <Select
                                 value={formData.admissionType}
-                                onValueChange={(value: string) => setFormData({ ...formData, admissionType: value })}
+                                onValueChange={(value) => setFormData({ ...formData, admissionType: value })}
                                 required
                             >
                                 <SelectTrigger>
@@ -243,7 +228,7 @@ export function NewAdmissionDialog({
                             <Label htmlFor="bed">Assign Bed (Optional)</Label>
                             <Select
                                 value={formData.bedId || undefined}
-                                onValueChange={(value: string) => setFormData({ ...formData, bedId: value })}
+                                onValueChange={(value) => setFormData({ ...formData, bedId: value })}
                             >
                                 <SelectTrigger>
                                     <SelectValue placeholder="No bed assignment (optional)" />
@@ -308,9 +293,9 @@ export function NewAdmissionDialog({
                         <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={loading}>
                             Cancel
                         </Button>
-                        <Button type="submit" disabled={loading || licenseLoading || (!hasInpatient && !licenseLoading)}>
+                        <Button type="submit" disabled={loading}>
                             {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                            {licenseLoading ? 'Validating...' : 'Create Admission'}
+                            Create Admission
                         </Button>
                     </DialogFooter>
                 </form>
@@ -318,4 +303,3 @@ export function NewAdmissionDialog({
         </Dialog>
     )
 }
-

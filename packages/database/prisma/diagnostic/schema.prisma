@@ -35,9 +35,9 @@ model TenantConfig {
   workingHoursEnd      String   @default("17:00")
   
   // Localization settings
-  currency             String   @default("INR")
-  dateFormat           String   @default("DD/MM/YYYY")
-  systemOfMeasurement  String   @default("metric")
+  // currency             String   @default("INR")
+  // dateFormat           String   @default("DD/MM/YYYY")
+  // systemOfMeasurement  String   @default("metric")
   
   // Cached License Data (refreshed periodically)
   cachedLicenses       Json?    // LicenseType[]

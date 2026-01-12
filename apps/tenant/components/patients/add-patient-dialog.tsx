@@ -1,4 +1,4 @@
-﻿import { useState } from "react"
+import { useState } from "react"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@healthai/ui"
 import { Button } from "@healthai/ui"
 import { UserPlus, Loader2 } from "lucide-react"
@@ -25,6 +25,11 @@ export function AddPatientDialog({ onSuccess }: { onSuccess?: () => void }) {
     phone: "",
     email: "",
     address: "",
+    city: "",
+    state: "",
+    zipCode: "",
+    country: "",
+    preferredCommunicationMethod: "",
     bloodType: "",
     emergencyContactName: "",
     emergencyContactPhone: "",
@@ -34,15 +39,37 @@ export function AddPatientDialog({ onSuccess }: { onSuccess?: () => void }) {
     documents: [],
     consents: [],
     lifestyle: {},
-    socialDeterminants: {}
+    socialDeterminants: {},
+    allergies: [],
+    familyHistory: [],
+    mentalHealthAssessments: [],
+    careGaps: [],
+    journeyStages: [],
+    symptomLogs: [],
+    reminders: []
   })
 
+  // Validation
   const handleSubmit = async () => {
-    // Basic validation for required fields
-    if (!formData.firstName || !formData.lastName || !formData.dateOfBirth || !formData.phone) {
-      toast.error("Please fill in all required personal information.")
-      setActiveTab("personal")
-      return
+    const requiredFields = [
+      { key: 'firstName', label: 'First Name', tab: 'personal' },
+      { key: 'lastName', label: 'Last Name', tab: 'personal' },
+      { key: 'dateOfBirth', label: 'Date of Birth', tab: 'personal' },
+      { key: 'gender', label: 'Gender', tab: 'personal' },
+      { key: 'phone', label: 'Phone Number', tab: 'personal' },
+      { key: 'email', label: 'Email', tab: 'personal' },
+      { key: 'address', label: 'Address', tab: 'personal' },
+      { key: 'emergencyContactName', label: 'Emergency Contact Name', tab: 'personal' },
+      { key: 'emergencyContactPhone', label: 'Emergency Contact Phone', tab: 'personal' },
+      { key: 'emergencyContactRelationship', label: 'Emergency Contact Relationship', tab: 'personal' },
+    ]
+
+    for (const field of requiredFields) {
+      if (!formData[field.key as keyof typeof formData]) {
+        toast.error(`${field.label} is required.`)
+        setActiveTab(field.tab)
+        return
+      }
     }
 
     setIsSubmitting(true)
@@ -62,6 +89,11 @@ export function AddPatientDialog({ onSuccess }: { onSuccess?: () => void }) {
         phone: "",
         email: "",
         address: "",
+        city: "",
+        state: "",
+        zipCode: "",
+        country: "",
+        preferredCommunicationMethod: "",
         bloodType: "",
         emergencyContactName: "",
         emergencyContactPhone: "",
@@ -71,7 +103,14 @@ export function AddPatientDialog({ onSuccess }: { onSuccess?: () => void }) {
         documents: [],
         consents: [],
         lifestyle: {},
-        socialDeterminants: {}
+        socialDeterminants: {},
+        allergies: [],
+        familyHistory: [],
+        mentalHealthAssessments: [],
+        careGaps: [],
+        journeyStages: [],
+        symptomLogs: [],
+        reminders: []
       })
       setActiveTab("personal")
 
@@ -182,4 +221,3 @@ export function AddPatientDialog({ onSuccess }: { onSuccess?: () => void }) {
     </Dialog>
   )
 }
-

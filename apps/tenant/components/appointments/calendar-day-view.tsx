@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { Button } from "@healthai/ui"
@@ -35,7 +35,7 @@ export function CalendarDayView({ date, appointments, onAppointmentClick, onAppo
 
     const getAppointmentsForSlot = (hour: number, minute: number) => {
         return appointments.filter(apt => {
-            const aptDate = new Date(apt.appointmentDate)
+            const aptDate = new Date(apt.scheduledDate)
             const aptHour = aptDate.getHours()
             const aptMinute = aptDate.getMinutes()
 
@@ -123,7 +123,7 @@ export function CalendarDayView({ date, appointments, onAppointmentClick, onAppo
                                                                         {apt.reason || 'No reason specified'}
                                                                     </div>
                                                                     <div className="text-xs text-muted-foreground mt-1">
-                                                                        {formatTime(apt.appointmentDate)} â€¢ {apt.duration}min
+                                                                        {formatTime(apt.scheduledDate)} • {apt.duration}min
                                                                     </div>
                                                                 </div>
                                                                 <div className="flex-shrink-0">
@@ -152,15 +152,14 @@ export function CalendarDayView({ date, appointments, onAppointmentClick, onAppo
                 </CardContent>
             </Card>
 
-            {showNewAppointment && (
+            {showNewAppointment && date && (
                 <NewAppointmentDialog
                     open={showNewAppointment}
                     onOpenChange={setShowNewAppointment}
-                    defaultDate={getDefaultDate()}
+                    defaultDate={date}
                     onAppointmentCreated={onAppointmentChange}
                 />
             )}
         </>
     )
 }
-

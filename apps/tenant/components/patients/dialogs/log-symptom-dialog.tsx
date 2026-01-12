@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState } from "react"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@healthai/ui"
@@ -153,4 +153,3 @@ export function LogSymptomDialog({ open, onOpenChange, patientId, onSuccess }: L
         </Dialog>
     )
 }
-

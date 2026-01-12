@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState, useEffect } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
@@ -126,4 +126,3 @@ export function UpcomingAppointmentsCard({ patientId }: UpcomingAppointmentsCard
         </Card>
     )
 }
-

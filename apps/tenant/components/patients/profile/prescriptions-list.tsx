@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
@@ -25,7 +25,7 @@ interface PrescriptionOrder {
     id: string
     prescriptionDate: Date | string
     status: string
-    medications: Prescription[]
+    prescription_medications: Prescription[]
 }
 
 interface PrescriptionsListProps {
@@ -43,19 +43,15 @@ export function PrescriptionsList({ prescriptions, patientId, onRefresh }: Presc
         }
     }
 
-    // Convert prescription orders to medication format
-    const allMedications = prescriptions.map(order => ({
-        id: order.id,
-        medicationName: (order as any).medicationName || 'Unknown Medication',
-        dosage: (order as any).dosage || 'N/A',
-        frequency: (order as any).frequency || 'N/A',
-        instructions: (order as any).instructions || '',
-        duration: (order as any).duration,
-        quantity: (order as any).quantity,
-        prescriptionDate: (order as any).prescribedDate || order.prescriptionDate,
-        orderStatus: order.status,
-        orderId: order.id
-    }))
+    // Flatten all medications from all prescription orders
+    const allMedications = prescriptions.flatMap(order =>
+        (order.prescription_medications || []).map(med => ({
+            ...med,
+            prescriptionDate: order.prescriptionDate,
+            orderStatus: order.status,
+            orderId: order.id
+        }))
+    )
 
     // Mock adherence data for demonstration
     const generateMockAdherenceData = () => {
@@ -182,4 +178,3 @@ export function PrescriptionsList({ prescriptions, patientId, onRefresh }: Presc
         </>
     )
 }
-

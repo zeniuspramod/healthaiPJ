@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState } from "react"
 import { Popover, PopoverContent, PopoverTrigger } from "@healthai/ui"
@@ -76,7 +76,7 @@ export function AppointmentQuickView({ appointment, children, onEdit, onDelete }
                             </div>
                             <div className="flex items-center gap-2 text-sm">
                                 <Clock className="h-4 w-4 text-muted-foreground" />
-                                <span>{formatTime(appointment.scheduledDate)} â€¢ {appointment.duration} min</span>
+                                <span>{formatTime(appointment.scheduledDate)} • {appointment.duration} min</span>
                             </div>
                             <div className="flex items-center gap-2 text-sm">
                                 <User className="h-4 w-4 text-muted-foreground" />
@@ -151,4 +151,3 @@ export function AppointmentQuickView({ appointment, children, onEdit, onDelete }
         </>
     )
 }
-

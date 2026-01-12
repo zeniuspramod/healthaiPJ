@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useEffect, useState } from "react"
 import {
@@ -118,8 +118,10 @@ export function OutpatientQueue() {
                                     </Badge>
                                 </TableCell>
                                 <TableCell>
-                                    <Button size="sm" variant="outline">
-                                        Start Consult
+                                    <Button size="sm" variant="outline" asChild>
+                                        <a href={`/dashboard/clinical/outpatient/${item.id}`}>
+                                            Start Consult
+                                        </a>
                                     </Button>
                                 </TableCell>
                             </TableRow>
@@ -137,4 +139,3 @@ export function OutpatientQueue() {
         </Card>
     )
 }
-

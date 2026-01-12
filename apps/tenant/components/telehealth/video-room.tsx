@@ -1,11 +1,11 @@
-﻿'use client'
+'use client'
 
 import { useEffect, useRef, useState } from 'react'
 import { Button } from "@healthai/ui"
 import { Card, CardContent } from "@healthai/ui"
-import { Loader2, Video, VideoOff, AlertCircle, Lock } from 'lucide-react'
+import { Loader2, Video, VideoOff, AlertCircle } from 'lucide-react'
 import { toast } from 'sonner'
-import { useLicenseValidation } from '@/lib/hooks/use-license-validation'
+import { JITSI_DOMAIN } from '@/lib/jitsi/utils'
 
 interface VideoRoomProps {
     appointmentId: string
@@ -26,9 +26,6 @@ export function VideoRoom({ appointmentId, accessToken, onLeave }: VideoRoomProp
     const [error, setError] = useState<string | null>(null)
     const [joined, setJoined] = useState(false)
     const [meetingInfo, setMeetingInfo] = useState<any>(null)
-    
-    // License validation for telehealth feature
-    const { hasFeature: hasTelehealth, isLoading: licenseLoading, error: licenseError, warningMessage } = useLicenseValidation('telehealth')
 
     useEffect(() => {
         loadJitsiScript()
@@ -47,9 +44,9 @@ export function VideoRoom({ appointmentId, accessToken, onLeave }: VideoRoomProp
             return
         }
 
-        // Load Jitsi script
+        // Load Jitsi script from Cognitosphere
         const script = document.createElement('script')
-        script.src = 'https://meet.jit.si/external_api.js'
+        script.src = `https://${JITSI_DOMAIN}/external_api.js`
         script.async = true
         script.onload = () => initializeJitsi()
         script.onerror = () => {
@@ -74,6 +71,20 @@ export function VideoRoom({ appointmentId, accessToken, onLeave }: VideoRoomProp
                 const errorData = await response.json().catch(() => ({ error: 'Unknown error' }))
                 const errorMessage = errorData.details || errorData.error || 'Failed to get meeting information'
                 console.error('API Error Response:', errorData)
+
+                // Log debug information if available
+                if (errorData.debug) {
+                    console.error('🔍 Authorization Debug Info:')
+                    console.error('  User ID:', errorData.debug.userId)
+                    console.error('  User Role:', errorData.debug.userRole)
+                    console.error('  Doctor ID:', errorData.debug.doctorId)
+                    console.error('  Patient ID:', errorData.debug.patientId)
+                    console.error('  Is Assigned Doctor:', errorData.debug.isAssignedDoctor)
+                    console.error('  Is Any Doctor:', errorData.debug.isAnyDoctor)
+                    console.error('  Is Patient:', errorData.debug.isPatient)
+                    console.error('  Is Admin:', errorData.debug.isAdmin)
+                }
+
                 throw new Error(errorMessage)
             }
 
@@ -84,8 +95,8 @@ export function VideoRoom({ appointmentId, accessToken, onLeave }: VideoRoomProp
                 throw new Error('Video container not ready')
             }
 
-            // Initialize Jitsi Meet
-            const jitsiAPI = new window.JitsiMeetExternalAPI('meet.jit.si', {
+            // Initialize Jitsi Meet with configured domain
+            const jitsiAPI = new window.JitsiMeetExternalAPI(JITSI_DOMAIN, {
                 roomName: data.meetingId,
                 parentNode: jitsiContainer.current,
                 userInfo: {
@@ -123,7 +134,7 @@ export function VideoRoom({ appointmentId, accessToken, onLeave }: VideoRoomProp
 
             // Event listeners
             jitsiAPI.addEventListener('videoConferenceJoined', async () => {
-                console.log('âœ… Joined video conference')
+                console.log('✅ Joined video conference')
                 setLoading(false)
                 setJoined(true)
                 toast.success('Connected to video call')
@@ -139,7 +150,7 @@ export function VideoRoom({ appointmentId, accessToken, onLeave }: VideoRoomProp
             })
 
             jitsiAPI.addEventListener('videoConferenceLeft', async () => {
-                console.log('ðŸ‘‹ Left video conference')
+                console.log('👋 Left video conference')
                 setJoined(false)
 
                 // Mark session as ended
@@ -161,7 +172,7 @@ export function VideoRoom({ appointmentId, accessToken, onLeave }: VideoRoomProp
             })
 
             jitsiAPI.addEventListener('readyToClose', () => {
-                console.log('ðŸšª Ready to close')
+                console.log('🚪 Ready to close')
                 jitsiAPI.dispose()
                 if (onLeave) {
                     onLeave()
@@ -169,18 +180,18 @@ export function VideoRoom({ appointmentId, accessToken, onLeave }: VideoRoomProp
             })
 
             jitsiAPI.addEventListener('participantJoined', (participant: any) => {
-                console.log('ðŸ‘¤ Participant joined:', participant.displayName)
+                console.log('👤 Participant joined:', participant.displayName)
                 toast.success(`${participant.displayName} joined the call`)
             })
 
             jitsiAPI.addEventListener('participantLeft', (participant: any) => {
-                console.log('ðŸ‘¤ Participant left:', participant.displayName)
+                console.log('👤 Participant left:', participant.displayName)
                 toast.info(`${participant.displayName} left the call`)
             })
 
             setApi(jitsiAPI)
         } catch (err: any) {
-            console.error('âŒ Error initializing Jitsi:', err)
+            console.error('❌ Error initializing Jitsi:', err)
             setError(err.message || 'Failed to initialize video room')
             setLoading(false)
             toast.error(err.message || 'Failed to start video call')
@@ -191,26 +202,6 @@ export function VideoRoom({ appointmentId, accessToken, onLeave }: VideoRoomProp
         if (api) {
             api.executeCommand('hangup')
         }
-    }
-
-    // Show license error if telehealth feature is not available
-    if (licenseError || (!licenseLoading && !hasTelehealth)) {
-        return (
-            <Card className="w-full h-screen flex items-center justify-center bg-background">
-                <CardContent className="text-center max-w-md">
-                    <div className="bg-destructive/10 p-4 rounded-full w-20 h-20 mx-auto mb-6 flex items-center justify-center">
-                        <Lock className="h-10 w-10 text-destructive" />
-                    </div>
-                    <h3 className="text-xl font-semibold mb-2">Telehealth Not Available</h3>
-                    <p className="text-muted-foreground mb-6">
-                        {licenseError || 'Your current subscription does not include telehealth features. Please contact your administrator to upgrade your plan.'}
-                    </p>
-                    <Button onClick={onLeave} variant="outline">
-                        Go Back
-                    </Button>
-                </CardContent>
-            </Card>
-        )
     }
 
     if (error) {
@@ -237,28 +228,13 @@ export function VideoRoom({ appointmentId, accessToken, onLeave }: VideoRoomProp
 
     return (
         <div className="relative w-full h-screen bg-black">
-            {/* License warning banner */}
-            {warningMessage && (
-                <div className="absolute top-0 left-0 right-0 z-30 bg-yellow-500 text-black px-4 py-2 text-sm">
-                    <div className="flex items-center gap-2">
-                        <AlertCircle className="h-4 w-4" />
-                        <span>{warningMessage}</span>
-                    </div>
-                </div>
-            )}
-            
-            {(loading || licenseLoading) && (
+            {loading && (
                 <div className="absolute inset-0 flex items-center justify-center bg-background z-10">
                     <div className="text-center max-w-md px-4">
                         <Loader2 className="h-16 w-16 animate-spin text-primary mx-auto mb-6" />
-                        <h3 className="text-xl font-semibold mb-2">
-                            {licenseLoading ? 'Validating License...' : 'Connecting to Video Room'}
-                        </h3>
+                        <h3 className="text-xl font-semibold mb-2">Connecting to Video Room</h3>
                         <p className="text-muted-foreground mb-4">
-                            {licenseLoading 
-                                ? 'Checking telehealth permissions...'
-                                : 'Please allow camera and microphone access when prompted'
-                            }
+                            Please allow camera and microphone access when prompted
                         </p>
                         {meetingInfo && (
                             <div className="bg-muted p-4 rounded-lg text-sm text-left">
@@ -290,4 +266,3 @@ export function VideoRoom({ appointmentId, accessToken, onLeave }: VideoRoomProp
         </div>
     )
 }
-

@@ -11,15 +11,21 @@
         "db:push:management": "prisma db push --schema=./prisma/management/schema.prisma",
         "db:push:application": "prisma db push --schema=./prisma/application/schema.prisma",
         "db:push:diagnostic": "prisma db push --schema=./prisma/diagnostic/schema.prisma",
-        "db:studio": "prisma studio"
+        "db:studio": "prisma studio",
+        "test": "vitest --run",
+        "test:watch": "vitest",
+        "test:integration": "vitest --run tests/integration"
     },
     "dependencies": {
-        "@prisma/client": "^5.22.0"
+        "@prisma/client": "^5.22.0",
+        "@healthai/services": "*"
     },
     "devDependencies": {
         "bcryptjs": "^2.4.3",
         "prisma": "^5.22.0",
         "typescript": "^5.7.2",
-        "@healthai/tsconfig": "*"
+        "@healthai/tsconfig": "*",
+        "vitest": "^1.6.0",
+        "@vitest/coverage-v8": "^1.6.0"
     }
 }

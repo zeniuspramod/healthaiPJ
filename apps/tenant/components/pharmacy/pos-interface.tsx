@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState, useEffect } from "react"
 import { Button } from "@healthai/ui"
@@ -26,8 +26,7 @@ import {
     SelectValue,
 } from "@healthai/ui"
 import { useToast } from "@healthai/ui"
-import { Search, ShoppingCart, Trash2, Lock, AlertCircle } from "lucide-react"
-import { useLicenseValidation } from "@/lib/hooks/use-license-validation"
+import { Search, ShoppingCart, Trash2 } from "lucide-react"
 
 interface Medication {
     id: string
@@ -47,9 +46,6 @@ export function POSInterface() {
     const [search, setSearch] = useState("")
     const [patientId, setPatientId] = useState("")
     const [loading, setLoading] = useState(false)
-    
-    // License validation for pharmacy feature
-    const { hasFeature: hasPharmacy, isLoading: licenseLoading, warningMessage } = useLicenseValidation('pharmacy')
 
     useEffect(() => {
         fetchMedications()
@@ -146,36 +142,8 @@ export function POSInterface() {
         }
     }
 
-    // Show license error if pharmacy feature is not available
-    if (!hasPharmacy && !licenseLoading) {
-        return (
-            <Card className="w-full">
-                <CardContent className="flex flex-col items-center justify-center py-12">
-                    <div className="bg-destructive/10 p-4 rounded-full w-20 h-20 mb-6 flex items-center justify-center">
-                        <Lock className="h-10 w-10 text-destructive" />
-                    </div>
-                    <h3 className="text-xl font-semibold mb-2">Pharmacy POS Not Available</h3>
-                    <p className="text-muted-foreground text-center max-w-md">
-                        Your current subscription does not include pharmacy POS features. Please contact your administrator to upgrade your plan.
-                    </p>
-                </CardContent>
-            </Card>
-        )
-    }
-
     return (
-        <div className="space-y-4">
-            {/* License warning banner */}
-            {warningMessage && (
-                <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-                    <div className="flex items-center gap-2 text-yellow-800">
-                        <AlertCircle className="h-4 w-4" />
-                        <span className="text-sm">{warningMessage}</span>
-                    </div>
-                </div>
-            )}
-            
-            <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
             <Card className="h-[600px] flex flex-col">
                 <CardHeader>
                     <CardTitle>Select Medications</CardTitle>
@@ -269,15 +237,13 @@ export function POSInterface() {
                         className="w-full"
                         size="lg"
                         onClick={handleCheckout}
-                        disabled={cart.length === 0 || loading || licenseLoading}
+                        disabled={cart.length === 0 || loading}
                     >
                         <ShoppingCart className="mr-2 h-4 w-4" />
-                        {loading ? "Processing..." : licenseLoading ? "Loading..." : "Complete Sale"}
+                        {loading ? "Processing..." : "Complete Sale"}
                     </Button>
                 </CardFooter>
             </Card>
-            </div>
         </div>
     )
 }
-

@@ -1,4 +1,4 @@
-﻿import { Button } from "@healthai/ui"
+import { Button } from "@healthai/ui"
 import { Input } from "@healthai/ui"
 import { Label } from "@healthai/ui"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@healthai/ui"
@@ -136,4 +136,3 @@ export function ConsentForm({ formData, setFormData }: ConsentFormProps) {
         </div>
     )
 }
-

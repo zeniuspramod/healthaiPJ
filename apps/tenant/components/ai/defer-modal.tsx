@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState } from "react"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@healthai/ui"
@@ -28,7 +28,7 @@ export function DeferModal({ isOpen, onClose, onConfirm }: DeferModalProps) {
         <Dialog open={isOpen} onOpenChange={onClose}>
             <DialogContent className="sm:max-w-[500px]">
                 <DialogHeader>
-                    <DialogTitle>â¸ï¸ Defer Discharge Planning</DialogTitle>
+                    <DialogTitle>⏸️ Defer Discharge Planning</DialogTitle>
                     <DialogDescription>
                         Pause AI recommendations for this patient. Monitoring will continue.
                     </DialogDescription>
@@ -90,4 +90,3 @@ export function DeferModal({ isOpen, onClose, onConfirm }: DeferModalProps) {
         </Dialog>
     )
 }
-

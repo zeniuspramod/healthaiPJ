@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState, useEffect } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
@@ -197,4 +197,3 @@ export function MessageInbox({ patient, onSelectMessage }: MessageInboxProps) {
         </Card>
     )
 }
-

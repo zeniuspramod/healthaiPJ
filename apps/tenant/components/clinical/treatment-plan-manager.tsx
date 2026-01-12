@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useEffect, useState } from "react"
 import {
@@ -9,9 +9,10 @@ import {
     CardTitle,
 } from "@healthai/ui"
 import { Badge } from "@healthai/ui"
-import { Button } from "@healthai/ui"
 import { Progress } from "@healthai/ui"
-import { CheckCircle2, Circle, Plus } from "lucide-react"
+import { CheckCircle2, Circle } from "lucide-react"
+import { NewTreatmentPlanDialog } from "@/components/treatment-plans/new-treatment-plan-dialog"
+import { TreatmentPlanDetails } from "@/components/clinical/treatment-plan-details"
 
 interface TreatmentGoal {
     id: string
@@ -26,7 +27,7 @@ interface TreatmentPlan {
     diagnosis: string
     startDate: string
     status: string
-    goals: TreatmentGoal[]
+    treatment_goals: TreatmentGoal[]
 }
 
 interface TreatmentPlanManagerProps {
@@ -36,6 +37,27 @@ interface TreatmentPlanManagerProps {
 export function TreatmentPlanManager({ patientId }: TreatmentPlanManagerProps) {
     const [plans, setPlans] = useState<TreatmentPlan[]>([])
     const [loading, setLoading] = useState(true)
+    const [selectedPlanId, setSelectedPlanId] = useState<string | null>(null)
+    const [patients, setPatients] = useState<Array<{
+        id: string
+        firstName: string
+        lastName: string
+        mrn: string
+    }>>([])
+    const [doctors, setDoctors] = useState<Array<{
+        id: string
+        firstName: string
+        lastName: string
+    }>>([])
+    const [medications, setMedications] = useState<Array<{
+        id: string
+        name: string
+        dosageForm: string
+    }>>([])
+
+    useEffect(() => {
+        fetchInitialData()
+    }, [])
 
     useEffect(() => {
         if (patientId) {
@@ -43,16 +65,62 @@ export function TreatmentPlanManager({ patientId }: TreatmentPlanManagerProps) {
         }
     }, [patientId])
 
+    const fetchInitialData = async () => {
+        try {
+            // Fetch patients
+            const patientsRes = await fetch('/api/patients?limit=1000')
+            if (patientsRes.ok) {
+                const response = await patientsRes.json()
+                const patientsData = response.data || response
+                setPatients(Array.isArray(patientsData) ? patientsData : [])
+            }
+
+            // Fetch doctors
+            const doctorsRes = await fetch('/api/users?role=doctor')
+            if (doctorsRes.ok) {
+                const doctorsData = await doctorsRes.json()
+                setDoctors(doctorsData)
+            }
+
+            // Fetch medications
+            const medicationsRes = await fetch('/api/pharmacy/medications?status=in-stock')
+            if (medicationsRes.ok) {
+                const medicationsData = await medicationsRes.json()
+                setMedications(medicationsData)
+            }
+        } catch (error) {
+            console.error("Failed to fetch initial data", error)
+        }
+    }
+
     const fetchPlans = async () => {
+        if (!patientId) return
+
+        setLoading(true)
         try {
             const res = await fetch(`/api/clinical/plans?patientId=${patientId}`)
-            const data = await res.json()
-            setPlans(data)
+            if (res.ok) {
+                const data = await res.json()
+                setPlans(data.data || data)
+            }
         } catch (error) {
             console.error("Failed to fetch treatment plans", error)
         } finally {
             setLoading(false)
         }
+    }
+
+    if (selectedPlanId) {
+        return (
+            <TreatmentPlanDetails
+                planId={selectedPlanId}
+                onBack={() => setSelectedPlanId(null)}
+                onUpdate={() => {
+                    fetchPlans()
+                    setSelectedPlanId(null)
+                }}
+            />
+        )
     }
 
     if (loading) {
@@ -63,13 +131,20 @@ export function TreatmentPlanManager({ patientId }: TreatmentPlanManagerProps) {
         <div className="space-y-6">
             <div className="flex justify-between items-center">
                 <h3 className="text-lg font-medium">Active Plans</h3>
-                <Button size="sm">
-                    <Plus className="mr-2 h-4 w-4" /> New Plan
-                </Button>
+                <NewTreatmentPlanDialog
+                    patients={patients}
+                    doctors={doctors}
+                    medications={medications}
+                    onPlanCreated={fetchPlans}
+                />
             </div>
 
             {plans.map((plan) => (
-                <Card key={plan.id}>
+                <Card
+                    key={plan.id}
+                    className="cursor-pointer hover:bg-accent/50 transition-colors"
+                    onClick={() => setSelectedPlanId(plan.id)}
+                >
                     <CardHeader>
                         <div className="flex justify-between items-start">
                             <div>
@@ -84,7 +159,7 @@ export function TreatmentPlanManager({ patientId }: TreatmentPlanManagerProps) {
                     <CardContent>
                         <div className="space-y-4">
                             <h4 className="text-sm font-semibold">Goals</h4>
-                            {plan.goals.map((goal) => (
+                            {plan.treatment_goals?.slice(0, 3).map((goal: any) => (
                                 <div key={goal.id} className="space-y-2">
                                     <div className="flex justify-between text-sm">
                                         <span className="flex items-center">
@@ -102,6 +177,11 @@ export function TreatmentPlanManager({ patientId }: TreatmentPlanManagerProps) {
                                     <Progress value={goal.progress} className="h-2" />
                                 </div>
                             ))}
+                            {(plan.treatment_goals?.length || 0) > 3 && (
+                                <p className="text-xs text-muted-foreground text-center">
+                                    + {(plan.treatment_goals?.length || 0) - 3} more goals
+                                </p>
+                            )}
                         </div>
                     </CardContent>
                 </Card>
@@ -114,4 +194,3 @@ export function TreatmentPlanManager({ patientId }: TreatmentPlanManagerProps) {
         </div>
     )
 }
-

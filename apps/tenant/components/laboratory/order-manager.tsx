@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useEffect, useState } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@healthai/ui"
@@ -23,8 +23,7 @@ import {
     DialogTitle,
     DialogTrigger,
 } from "@healthai/ui"
-import { FlaskConical, Plus, Search, AlertCircle, CheckCircle, Lock } from "lucide-react"
-import { useLicenseValidation } from "@/lib/hooks/use-license-validation"
+import { FlaskConical, Plus, Search, AlertCircle, CheckCircle } from "lucide-react"
 
 interface LabTest {
     id: string
@@ -65,9 +64,6 @@ export function LabOrderManager() {
     const [searchQuery, setSearchQuery] = useState("")
     const [selectedCategory, setSelectedCategory] = useState("all")
     const [isDialogOpen, setIsDialogOpen] = useState(false)
-    
-    // License validation for laboratory feature
-    const { hasFeature: hasLaboratory, isLoading: licenseLoading, warningMessage } = useLicenseValidation('laboratory')
 
     // New order form state
     const [newOrder, setNewOrder] = useState({
@@ -158,35 +154,8 @@ export function LabOrderManager() {
         }
     }
 
-    // Show license error if laboratory feature is not available
-    if (!hasLaboratory && !licenseLoading) {
-        return (
-            <Card className="w-full">
-                <CardContent className="flex flex-col items-center justify-center py-12">
-                    <div className="bg-destructive/10 p-4 rounded-full w-20 h-20 mb-6 flex items-center justify-center">
-                        <Lock className="h-10 w-10 text-destructive" />
-                    </div>
-                    <h3 className="text-xl font-semibold mb-2">Laboratory Features Not Available</h3>
-                    <p className="text-muted-foreground text-center max-w-md">
-                        Your current subscription does not include laboratory management features. Please contact your administrator to upgrade your plan.
-                    </p>
-                </CardContent>
-            </Card>
-        )
-    }
-
     return (
         <div className="space-y-6">
-            {/* License warning banner */}
-            {warningMessage && (
-                <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-                    <div className="flex items-center gap-2 text-yellow-800">
-                        <AlertCircle className="h-4 w-4" />
-                        <span className="text-sm">{warningMessage}</span>
-                    </div>
-                </div>
-            )}
-            
             {/* Header */}
             <div className="flex items-center justify-between">
                 <div>
@@ -195,9 +164,9 @@ export function LabOrderManager() {
                 </div>
                 <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
                     <DialogTrigger asChild>
-                        <Button disabled={licenseLoading}>
+                        <Button>
                             <Plus className="mr-2 h-4 w-4" />
-                            {licenseLoading ? 'Loading...' : 'New Lab Order'}
+                            New Lab Order
                         </Button>
                     </DialogTrigger>
                     <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
@@ -263,7 +232,7 @@ export function LabOrderManager() {
                                                 <div>
                                                     <div className="font-medium">{test.name}</div>
                                                     <div className="text-sm text-muted-foreground">
-                                                        {test.code} â€¢ {test.category} â€¢ ${test.price}
+                                                        {test.code} • {test.category} • ${test.price}
                                                     </div>
                                                 </div>
                                                 {newOrder.tests.includes(test.id) && <CheckCircle className="h-5 w-5 text-primary" />}
@@ -323,4 +292,3 @@ export function LabOrderManager() {
         </div>
     )
 }
-

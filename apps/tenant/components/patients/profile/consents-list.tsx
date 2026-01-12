@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { Button } from "@healthai/ui"
@@ -70,4 +70,3 @@ export function ConsentsList({ consents }: ConsentsListProps) {
         </div>
     )
 }
-

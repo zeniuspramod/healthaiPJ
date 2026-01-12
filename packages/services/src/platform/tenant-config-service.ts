@@ -68,6 +68,25 @@ export class TenantConfigService {
         // @ts-ignore - tenantConfig is in management schema
         const config = await managementDb.tenantConfig.findUnique({
             where: { tenantId },
+            select: {
+                id: true,
+                tenantId: true,
+                tenantName: true,
+                deploymentModel: true,
+                databaseConnectionString: true,
+                superAdminApiUrl: true,
+                superAdminApiKey: true,
+                timezone: true,
+                workingHoursStart: true,
+                workingHoursEnd: true,
+                appointmentDuration: true,
+                cachedLicenses: true,
+                cachedIntegrations: true,
+                lastLicenseSync: true,
+                lastIntegrationSync: true,
+                createdAt: true,
+                updatedAt: true
+            }
         })
 
         if (config) {
@@ -109,6 +128,25 @@ export class TenantConfigService {
                         // @ts-ignore
                         const isolatedConfig = await isolatedClient.tenantConfig.findUnique({
                             where: { tenantId },
+                            select: {
+                                id: true,
+                                tenantId: true,
+                                tenantName: true,
+                                deploymentModel: true,
+                                databaseConnectionString: true,
+                                superAdminApiUrl: true,
+                                superAdminApiKey: true,
+                                timezone: true,
+                                workingHoursStart: true,
+                                workingHoursEnd: true,
+                                appointmentDuration: true,
+                                cachedLicenses: true,
+                                cachedIntegrations: true,
+                                lastLicenseSync: true,
+                                lastIntegrationSync: true,
+                                createdAt: true,
+                                updatedAt: true
+                            }
                         })
 
                         if (isolatedConfig) {
@@ -168,6 +206,25 @@ export class TenantConfigService {
                 workingHoursEnd: data.workingHoursEnd || '17:00',
                 appointmentDuration: data.appointmentDuration || 30,
             },
+            select: {
+                id: true,
+                tenantId: true,
+                tenantName: true,
+                deploymentModel: true,
+                databaseConnectionString: true,
+                superAdminApiUrl: true,
+                superAdminApiKey: true,
+                timezone: true,
+                workingHoursStart: true,
+                workingHoursEnd: true,
+                appointmentDuration: true,
+                cachedLicenses: true,
+                cachedIntegrations: true,
+                lastLicenseSync: true,
+                lastIntegrationSync: true,
+                createdAt: true,
+                updatedAt: true
+            }
         })
 
         const decryptedConfig = {
@@ -200,7 +257,8 @@ export class TenantConfigService {
                             workingHoursStart: data.workingHoursStart || '09:00',
                             workingHoursEnd: data.workingHoursEnd || '17:00',
                             appointmentDuration: data.appointmentDuration || 30,
-                        }
+                        },
+                        select: { id: true } // Minimal select to avoid schema mismatch
                     })
                     console.log(`[TenantConfig] Successfully wrote redundant config to isolated DB`)
                 } catch (isolatedError) {
@@ -239,6 +297,25 @@ export class TenantConfigService {
         const config = await managementDb.tenantConfig.update({
             where: { tenantId },
             data: updateData,
+            select: {
+                id: true,
+                tenantId: true,
+                tenantName: true,
+                deploymentModel: true,
+                databaseConnectionString: true,
+                superAdminApiUrl: true,
+                superAdminApiKey: true,
+                timezone: true,
+                workingHoursStart: true,
+                workingHoursEnd: true,
+                appointmentDuration: true,
+                cachedLicenses: true,
+                cachedIntegrations: true,
+                lastLicenseSync: true,
+                lastIntegrationSync: true,
+                createdAt: true,
+                updatedAt: true
+            }
         })
 
         return {
@@ -289,6 +366,7 @@ export class TenantConfigService {
                 cachedLicenses: licenses,
                 lastLicenseSync: new Date(),
             },
+            select: { id: true }
         })
     }
 
@@ -309,6 +387,7 @@ export class TenantConfigService {
                 cachedIntegrations: integrations,
                 lastIntegrationSync: new Date(),
             },
+            select: { id: true }
         })
     }
 

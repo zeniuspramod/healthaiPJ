@@ -1,11 +1,12 @@
 import { db } from "@/lib/db";
 import { unstable_cache } from "next/cache";
 import { ManagementClient } from "@healthai/database";
+import { getDatabaseConfig } from '../config/environment'
 
 const managementDb = new ManagementClient({
     datasources: {
         db: {
-            url: process.env.MANAGEMENT_DATABASE_URL || process.env.DATABASE_URL
+            url: getDatabaseConfig('management')
         }
     }
 });

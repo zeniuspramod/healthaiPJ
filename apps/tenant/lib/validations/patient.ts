@@ -4,40 +4,75 @@ import { z } from 'zod'
  * Patient validation schemas
  */
 
+/**
+ * Normalize phone number by removing all non-digit characters except leading +
+ */
+const normalizePhoneNumber = (phone: string): string => {
+  if (!phone) return phone;
+  // Keep leading + and remove all other non-digit characters
+  return phone.replace(/(?!^\+)\D/g, '');
+}
+
+/**
+ * Validate if a normalized phone number is in a valid format
+ */
+const isValidPhoneNumber = (phone: string): boolean => {
+  if (!phone) return false;
+  
+  const patterns = [
+    /^\+\d{10,15}$/, // International format: +919876543210
+    /^\d{10}$/, // US format: 9876543210
+    /^\d{11}$/, // With country code: 19876543210
+    /^0\d{10}$/, // Indian format: 09876543210
+  ];
+  
+  return patterns.some(pattern => pattern.test(phone));
+}
+
 export const createPatientSchema = z.object({
     // Medical Record Number (optional - auto-generated if not provided)
     mrn: z.string().regex(/^[A-Z0-9]{3}-\d{6}$/, "Invalid MRN format. Expected: XXX-NNNNNN").optional(),
 
     // Personal Information
-    firstName: z.string().min(2, "First name must be at least 2 characters"),
-    lastName: z.string().min(2, "Last name must be at least 2 characters"),
+    firstName: z.string().transform(val => val.trim()).min(2, "First name must be at least 2 characters"),
+    lastName: z.string().transform(val => val.trim()).min(2, "Last name must be at least 2 characters"),
     dateOfBirth: z.string().or(z.date()),
     gender: z.enum(["male", "female", "other"]),
-    email: z.string().email("Invalid email address"),
-    phone: z.string().regex(/^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/, "Invalid phone number format"),
-    address: z.string().min(5, "Address must be at least 5 characters"),
-    city: z.string().optional(),
-    state: z.string().optional(),
-    zipCode: z.string().optional(),
-    country: z.string().optional(),
+    email: z.string().transform(val => val.trim()).email("Invalid email address"),
+    phone: z.string()
+        .transform(val => val.trim())
+        .transform(normalizePhoneNumber)
+        .refine(val => isValidPhoneNumber(val), {
+            message: "Invalid phone number format. Examples: +91 9876543210, (555) 123-4567, 555-123-4567"
+        }),
+    address: z.string().transform(val => val.trim()).min(5, "Address must be at least 5 characters"),
+    city: z.string().transform(val => val.trim()).optional(),
+    state: z.string().transform(val => val.trim()).optional(),
+    zipCode: z.string().transform(val => val.trim()).optional(),
+    country: z.string().transform(val => val.trim()).optional(),
 
     // Emergency Contact
-    emergencyContactName: z.string().min(2, "Contact name is required"),
-    emergencyContactRelationship: z.string().min(2, "Relationship is required"),
-    emergencyContactPhone: z.string().min(10, "Valid phone number is required"),
+    emergencyContactName: z.string().transform(val => val.trim()).min(2, "Contact name is required"),
+    emergencyContactRelationship: z.string().transform(val => val.trim()).min(2, "Relationship is required"),
+    emergencyContactPhone: z.string()
+        .transform(val => val.trim())
+        .transform(normalizePhoneNumber)
+        .refine(val => isValidPhoneNumber(val), {
+            message: "Invalid emergency contact phone format. Examples: +91 9876543210, (555) 123-4567"
+        }),
 
     // Medical & Insurance
-    bloodType: z.string().optional(),
+    bloodType: z.string().transform(val => val?.trim()).optional(),
     allergies: z.array(z.string()).default([]),
     familyHistory: z.array(z.object({
-        relative: z.string(),
-        condition: z.string(),
-        notes: z.string().optional()
+        relative: z.string().transform(val => val.trim()),
+        condition: z.string().transform(val => val.trim()),
+        notes: z.string().transform(val => val?.trim()).optional()
     })).optional().default([]),
 
-    insuranceProvider: z.string().optional(),
-    insurancePolicyNumber: z.string().optional(),
-    insuranceGroupNumber: z.string().optional(),
+    insuranceProvider: z.string().transform(val => val?.trim()).optional(),
+    insurancePolicyNumber: z.string().transform(val => val?.trim()).optional(),
+    insuranceGroupNumber: z.string().transform(val => val?.trim()).optional(),
 
     // Nested relations
     conditions: z.array(z.object({
@@ -78,11 +113,11 @@ export const createPatientSchema = z.object({
     })).optional().default([]),
 
     // Next-Gen Profile Fields
-    primaryLanguage: z.string().optional(),
-    photoUrl: z.string().optional(),
-    advanceDirectives: z.string().optional(),
-    preferredCommunicationMethod: z.string().optional(),
-    communicationChannel: z.string().optional(),
+    primaryLanguage: z.string().transform(val => val?.trim()).optional(),
+    photoUrl: z.string().transform(val => val?.trim()).optional(),
+    advanceDirectives: z.string().transform(val => val?.trim()).optional(),
+    preferredCommunicationMethod: z.string().transform(val => val?.trim()).optional(),
+    communicationChannel: z.string().transform(val => val?.trim()).optional(),
 
     lifestyle: z.object({
         dietaryHabits: z.string().optional(),

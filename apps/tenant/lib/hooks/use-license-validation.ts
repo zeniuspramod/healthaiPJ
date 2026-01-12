@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useSession } from 'next-auth/react'
+import { useAuth } from '@/lib/auth-context'
 import { LicenseType } from '@healthai/services'
 import {
   getActiveLicensesWithMetadataAction,
@@ -23,7 +23,7 @@ interface UseLicenseValidationResult {
  * Hook to validate if the current tenant has access to a specific feature
  */
 export function useLicenseValidation(featureKey: string): UseLicenseValidationResult {
-  const { data: session } = useSession()
+  const { user } = useAuth()
   const [hasFeature, setHasFeature] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -31,7 +31,7 @@ export function useLicenseValidation(featureKey: string): UseLicenseValidationRe
   const [warningMessage, setWarningMessage] = useState<string | null>(null)
 
   const checkLicense = async () => {
-    if (!session?.user?.tenantId) {
+    if (!user?.tenantId) {
       setError('No tenant ID found in session')
       setIsLoading(false)
       return
@@ -41,11 +41,11 @@ export function useLicenseValidation(featureKey: string): UseLicenseValidationRe
       setIsLoading(true)
       setError(null)
 
-      const result = await getActiveLicensesWithMetadataAction(session.user.tenantId)
+      const result = await getActiveLicensesWithMetadataAction(user.tenantId)
       setValidationResult(result)
 
       // Also fetch warning message
-      const warning = await getStaleWarningMessageAction(session.user.tenantId)
+      const warning = await getStaleWarningMessageAction(user.tenantId)
       setWarningMessage(warning)
 
       const hasAccess = result.licenses.some(license =>
@@ -67,10 +67,10 @@ export function useLicenseValidation(featureKey: string): UseLicenseValidationRe
   }
 
   const refresh = async () => {
-    if (!session?.user?.tenantId) return
+    if (!user?.tenantId) return
 
     try {
-      await forceRefreshLicensesAction(session.user.tenantId)
+      await forceRefreshLicensesAction(user.tenantId)
       await checkLicense()
     } catch (err) {
       console.error('Failed to refresh licenses:', err)
@@ -78,10 +78,10 @@ export function useLicenseValidation(featureKey: string): UseLicenseValidationRe
   }
 
   useEffect(() => {
-    if (session?.user?.tenantId) {
+    if (user?.tenantId) {
       checkLicense()
     }
-  }, [session?.user?.tenantId, featureKey])
+  }, [user?.tenantId, featureKey])
 
   return {
     hasFeature,
@@ -99,7 +99,7 @@ export function useLicenseValidation(featureKey: string): UseLicenseValidationRe
  * Hook to get all active licenses for the current tenant
  */
 export function useActiveLicenses() {
-  const { data: session } = useSession()
+  const { user } = useAuth()
   const [licenses, setLicenses] = useState<any[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -107,7 +107,7 @@ export function useActiveLicenses() {
   const [warningMessage, setWarningMessage] = useState<string | null>(null)
 
   const fetchLicenses = async () => {
-    if (!session?.user?.tenantId) {
+    if (!user?.tenantId) {
       setError('No tenant ID found in session')
       setIsLoading(false)
       return
@@ -117,11 +117,11 @@ export function useActiveLicenses() {
       setIsLoading(true)
       setError(null)
 
-      const result = await getActiveLicensesWithMetadataAction(session.user.tenantId)
+      const result = await getActiveLicensesWithMetadataAction(user.tenantId)
       setValidationResult(result)
       setLicenses(result.licenses)
 
-      const warning = await getStaleWarningMessageAction(session.user.tenantId)
+      const warning = await getStaleWarningMessageAction(user.tenantId)
       setWarningMessage(warning)
     } catch (err) {
       console.error('Failed to fetch licenses:', err)
@@ -133,10 +133,10 @@ export function useActiveLicenses() {
   }
 
   const refresh = async () => {
-    if (!session?.user?.tenantId) return
+    if (!user?.tenantId) return
 
     try {
-      await forceRefreshLicensesAction(session.user.tenantId)
+      await forceRefreshLicensesAction(user.tenantId)
       await fetchLicenses()
     } catch (err) {
       console.error('Failed to refresh licenses:', err)
@@ -144,10 +144,10 @@ export function useActiveLicenses() {
   }
 
   useEffect(() => {
-    if (session?.user?.tenantId) {
+    if (user?.tenantId) {
       fetchLicenses()
     }
-  }, [session?.user?.tenantId])
+  }, [user?.tenantId])
 
   return {
     licenses,

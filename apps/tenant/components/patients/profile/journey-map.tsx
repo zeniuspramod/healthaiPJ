@@ -1,4 +1,4 @@
-﻿import { Patient } from "@/lib/types"
+import { Patient } from "@/lib/types"
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { Map, CheckCircle, Circle, ArrowRight, Flag } from "lucide-react"
 import { formatDate } from "@/lib/utils/date-utils"
@@ -8,7 +8,7 @@ interface PatientJourneyMapProps {
 }
 
 export function PatientJourneyMap({ patient }: PatientJourneyMapProps) {
-    const stages = patient.journeyStages || []
+    const stages = (patient as any).journeyStages || []
 
     if (stages.length === 0) {
         return (
@@ -45,7 +45,7 @@ export function PatientJourneyMap({ patient }: PatientJourneyMapProps) {
                     {/* Connecting Line */}
                     <div className="absolute top-4 left-0 w-full h-0.5 bg-slate-200 -z-10"></div>
 
-                    {sortedStages.map((stage, idx) => {
+                    {sortedStages.map((stage: any, idx: number) => {
                         const isActive = stage.status === 'active'
                         const isCompleted = stage.status === 'completed'
 
@@ -73,4 +73,3 @@ export function PatientJourneyMap({ patient }: PatientJourneyMapProps) {
         </Card>
     )
 }
-

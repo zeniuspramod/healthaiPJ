@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState } from "react"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@healthai/ui"
@@ -10,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Edit, Loader2 } from "lucide-react"
 import { updatePatient } from "@/lib/hooks/use-patients"
 import { toast } from "sonner"
-import type { Patient } from "@/lib/types"
+import type { Patient } from "@prisma/client"
 
 interface EditPatientDialogProps {
     patient: Patient
@@ -43,6 +43,7 @@ export function EditPatientDialog({ patient, onSuccess, open: controlledOpen, on
         emergencyContactPhone: patient.emergencyContactPhone,
         emergencyContactRelationship: patient.emergencyContactRelationship,
         communicationChannel: patient.communicationChannel || "",
+        familyHistory: JSON.stringify(patient.familyHistory || []),
     })
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -50,9 +51,20 @@ export function EditPatientDialog({ patient, onSuccess, open: controlledOpen, on
         setIsSubmitting(true)
 
         try {
+            let parsedFamilyHistory = []
+            try {
+                parsedFamilyHistory = JSON.parse(formData.familyHistory || "[]")
+            } catch (e) {
+                console.error("Invalid JSON for family history", e)
+                // You might want to show an error to the user here
+            }
+
+            const { familyHistory, ...rest } = formData
+
             await updatePatient(patient.id, {
-                ...formData,
+                ...rest,
                 dateOfBirth: new Date(formData.dateOfBirth),
+                familyHistory: parsedFamilyHistory,
             })
             toast.success("Patient updated successfully!")
             setOpen(false)
@@ -120,7 +132,7 @@ export function EditPatientDialog({ patient, onSuccess, open: controlledOpen, on
                             </div>
                             <div className="space-y-2">
                                 <Label htmlFor="gender">Gender *</Label>
-                                <Select value={formData.gender} onValueChange={(value: string) => setFormData({ ...formData, gender: value as "male" | "female" | "other" })}>
+                                <Select value={formData.gender} onValueChange={(value) => setFormData({ ...formData, gender: value as "male" | "female" | "other" })}>
                                     <SelectTrigger>
                                         <SelectValue placeholder="Select gender" />
                                     </SelectTrigger>
@@ -209,7 +221,7 @@ export function EditPatientDialog({ patient, onSuccess, open: controlledOpen, on
                             <Label htmlFor="bloodType">Blood Type</Label>
                             <Select
                                 value={formData.bloodType}
-                                onValueChange={(value: string) => setFormData({ ...formData, bloodType: value })}
+                                onValueChange={(value) => setFormData({ ...formData, bloodType: value })}
                             >
                                 <SelectTrigger>
                                     <SelectValue placeholder="Select blood type" />
@@ -231,7 +243,7 @@ export function EditPatientDialog({ patient, onSuccess, open: controlledOpen, on
                             <Label htmlFor="communicationChannel">Preferred Communication Channel</Label>
                             <Select
                                 value={formData.communicationChannel}
-                                onValueChange={(value: string) => setFormData({ ...formData, communicationChannel: value })}
+                                onValueChange={(value) => setFormData({ ...formData, communicationChannel: value })}
                             >
                                 <SelectTrigger>
                                     <SelectValue placeholder="Select channel" />
@@ -302,4 +314,3 @@ export function EditPatientDialog({ patient, onSuccess, open: controlledOpen, on
         </Dialog>
     )
 }
-

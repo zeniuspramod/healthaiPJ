@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState } from "react"
 import { Card, CardContent, CardHeader } from "@healthai/ui"
@@ -142,4 +142,3 @@ export function EnhancedCalendar({ appointments, onAppointmentClick, onAppointme
         </div>
     )
 }
-

@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState, useEffect } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
@@ -127,7 +127,7 @@ export function SMSEditor({ patient, initialContent = "", onSend }: SMSEditorPro
 
                 <div className="flex items-center gap-2 pt-2 border-t">
                     <div className="flex-1 text-xs text-muted-foreground">
-                        ðŸ’¡ Keep messages concise for better delivery rates
+                        💡 Keep messages concise for better delivery rates
                     </div>
                     <Button
                         onClick={handleSend}
@@ -142,4 +142,3 @@ export function SMSEditor({ patient, initialContent = "", onSend }: SMSEditorPro
         </Card>
     )
 }
-

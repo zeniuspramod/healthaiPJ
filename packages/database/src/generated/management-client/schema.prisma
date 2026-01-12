@@ -91,9 +91,9 @@ model TenantConfig {
   appointmentDuration Int    @default(30)
 
   // Localization settings
-  currency            String @default("USD")
-  dateFormat          String @default("MM/DD/YYYY")
-  systemOfMeasurement String @default("metric")
+  // currency             String   @default("USD")
+  // dateFormat           String   @default("MM/DD/YYYY")
+  // systemOfMeasurement  String   @default("metric")
 
   // Cached License Data (refreshed periodically)
   moduleOverrides     Json? // Emergency one-off overrides

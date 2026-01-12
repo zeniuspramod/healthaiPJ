@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState, useEffect } from "react"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@healthai/ui"
@@ -326,4 +326,3 @@ export function AdmissionDetailsDialog({
         </Dialog>
     )
 }
-

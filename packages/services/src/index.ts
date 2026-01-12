@@ -22,6 +22,7 @@ export * from './auth/session-service'
 export * from './auth/cross-portal-session-service'
 export * from './auth/auth-identity-service'
 export * from './auth/mfa-service'
+export * from './auth/password-migration-service'
 
 // Platform Services (Server-Safe)
 export * from './platform/tenant-service'

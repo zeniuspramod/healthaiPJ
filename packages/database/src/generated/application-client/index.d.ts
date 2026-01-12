@@ -6703,6 +6703,7 @@ export namespace Prisma {
     surgeries: number
     surgeryTeamMembers: number
     clinicalDecisions: number
+    recordedLifestyles: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6718,6 +6719,7 @@ export namespace Prisma {
     surgeries?: boolean | UserCountOutputTypeCountSurgeriesArgs
     surgeryTeamMembers?: boolean | UserCountOutputTypeCountSurgeryTeamMembersArgs
     clinicalDecisions?: boolean | UserCountOutputTypeCountClinicalDecisionsArgs
+    recordedLifestyles?: boolean | UserCountOutputTypeCountRecordedLifestylesArgs
   }
 
   // Custom InputTypes
@@ -6813,6 +6815,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountClinicalDecisionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ClinicalDecisionWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountRecordedLifestylesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LifestyleHistoryWhereInput
   }
 
 
@@ -7805,9 +7814,6 @@ export namespace Prisma {
     workingHoursStart: string | null
     workingHoursEnd: string | null
     appointmentDuration: number | null
-    currency: string | null
-    dateFormat: string | null
-    systemOfMeasurement: string | null
     lastLicenseSync: Date | null
     lastIntegrationSync: Date | null
     createdAt: Date | null
@@ -7826,9 +7832,6 @@ export namespace Prisma {
     workingHoursStart: string | null
     workingHoursEnd: string | null
     appointmentDuration: number | null
-    currency: string | null
-    dateFormat: string | null
-    systemOfMeasurement: string | null
     lastLicenseSync: Date | null
     lastIntegrationSync: Date | null
     createdAt: Date | null
@@ -7847,9 +7850,6 @@ export namespace Prisma {
     workingHoursStart: number
     workingHoursEnd: number
     appointmentDuration: number
-    currency: number
-    dateFormat: number
-    systemOfMeasurement: number
     cachedLicenses: number
     cachedIntegrations: number
     lastLicenseSync: number
@@ -7880,9 +7880,6 @@ export namespace Prisma {
     workingHoursStart?: true
     workingHoursEnd?: true
     appointmentDuration?: true
-    currency?: true
-    dateFormat?: true
-    systemOfMeasurement?: true
     lastLicenseSync?: true
     lastIntegrationSync?: true
     createdAt?: true
@@ -7901,9 +7898,6 @@ export namespace Prisma {
     workingHoursStart?: true
     workingHoursEnd?: true
     appointmentDuration?: true
-    currency?: true
-    dateFormat?: true
-    systemOfMeasurement?: true
     lastLicenseSync?: true
     lastIntegrationSync?: true
     createdAt?: true
@@ -7922,9 +7916,6 @@ export namespace Prisma {
     workingHoursStart?: true
     workingHoursEnd?: true
     appointmentDuration?: true
-    currency?: true
-    dateFormat?: true
-    systemOfMeasurement?: true
     cachedLicenses?: true
     cachedIntegrations?: true
     lastLicenseSync?: true
@@ -8032,9 +8023,6 @@ export namespace Prisma {
     workingHoursStart: string
     workingHoursEnd: string
     appointmentDuration: number
-    currency: string
-    dateFormat: string
-    systemOfMeasurement: string
     cachedLicenses: JsonValue | null
     cachedIntegrations: JsonValue | null
     lastLicenseSync: Date | null
@@ -8074,9 +8062,6 @@ export namespace Prisma {
     workingHoursStart?: boolean
     workingHoursEnd?: boolean
     appointmentDuration?: boolean
-    currency?: boolean
-    dateFormat?: boolean
-    systemOfMeasurement?: boolean
     cachedLicenses?: boolean
     cachedIntegrations?: boolean
     lastLicenseSync?: boolean
@@ -8097,9 +8082,6 @@ export namespace Prisma {
     workingHoursStart?: boolean
     workingHoursEnd?: boolean
     appointmentDuration?: boolean
-    currency?: boolean
-    dateFormat?: boolean
-    systemOfMeasurement?: boolean
     cachedLicenses?: boolean
     cachedIntegrations?: boolean
     lastLicenseSync?: boolean
@@ -8120,9 +8102,6 @@ export namespace Prisma {
     workingHoursStart?: boolean
     workingHoursEnd?: boolean
     appointmentDuration?: boolean
-    currency?: boolean
-    dateFormat?: boolean
-    systemOfMeasurement?: boolean
     cachedLicenses?: boolean
     cachedIntegrations?: boolean
     lastLicenseSync?: boolean
@@ -8147,9 +8126,6 @@ export namespace Prisma {
       workingHoursStart: string
       workingHoursEnd: string
       appointmentDuration: number
-      currency: string
-      dateFormat: string
-      systemOfMeasurement: string
       cachedLicenses: Prisma.JsonValue | null
       cachedIntegrations: Prisma.JsonValue | null
       lastLicenseSync: Date | null
@@ -8560,9 +8536,6 @@ export namespace Prisma {
     readonly workingHoursStart: FieldRef<"TenantConfig", 'String'>
     readonly workingHoursEnd: FieldRef<"TenantConfig", 'String'>
     readonly appointmentDuration: FieldRef<"TenantConfig", 'Int'>
-    readonly currency: FieldRef<"TenantConfig", 'String'>
-    readonly dateFormat: FieldRef<"TenantConfig", 'String'>
-    readonly systemOfMeasurement: FieldRef<"TenantConfig", 'String'>
     readonly cachedLicenses: FieldRef<"TenantConfig", 'Json'>
     readonly cachedIntegrations: FieldRef<"TenantConfig", 'Json'>
     readonly lastLicenseSync: FieldRef<"TenantConfig", 'DateTime'>
@@ -9099,6 +9072,7 @@ export namespace Prisma {
     surgeryTeamMembers?: boolean | User$surgeryTeamMembersArgs<ExtArgs>
     staffMember?: boolean | User$staffMemberArgs<ExtArgs>
     clinicalDecisions?: boolean | User$clinicalDecisionsArgs<ExtArgs>
+    recordedLifestyles?: boolean | User$recordedLifestylesArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -9150,6 +9124,7 @@ export namespace Prisma {
     surgeryTeamMembers?: boolean | User$surgeryTeamMembersArgs<ExtArgs>
     staffMember?: boolean | User$staffMemberArgs<ExtArgs>
     clinicalDecisions?: boolean | User$clinicalDecisionsArgs<ExtArgs>
+    recordedLifestyles?: boolean | User$recordedLifestylesArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -9173,6 +9148,7 @@ export namespace Prisma {
       surgeryTeamMembers: Prisma.$SurgeryTeamMemberPayload<ExtArgs>[]
       staffMember: Prisma.$StaffMemberPayload<ExtArgs> | null
       clinicalDecisions: Prisma.$ClinicalDecisionPayload<ExtArgs>[]
+      recordedLifestyles: Prisma.$LifestyleHistoryPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -9566,6 +9542,7 @@ export namespace Prisma {
     surgeryTeamMembers<T extends User$surgeryTeamMembersArgs<ExtArgs> = {}>(args?: Subset<T, User$surgeryTeamMembersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SurgeryTeamMemberPayload<ExtArgs>, T, "findMany"> | Null>
     staffMember<T extends User$staffMemberArgs<ExtArgs> = {}>(args?: Subset<T, User$staffMemberArgs<ExtArgs>>): Prisma__StaffMemberClient<$Result.GetResult<Prisma.$StaffMemberPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     clinicalDecisions<T extends User$clinicalDecisionsArgs<ExtArgs> = {}>(args?: Subset<T, User$clinicalDecisionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClinicalDecisionPayload<ExtArgs>, T, "findMany"> | Null>
+    recordedLifestyles<T extends User$recordedLifestylesArgs<ExtArgs> = {}>(args?: Subset<T, User$recordedLifestylesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LifestyleHistoryPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -10193,6 +10170,26 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ClinicalDecisionScalarFieldEnum | ClinicalDecisionScalarFieldEnum[]
+  }
+
+  /**
+   * User.recordedLifestyles
+   */
+  export type User$recordedLifestylesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LifestyleHistory
+     */
+    select?: LifestyleHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LifestyleHistoryInclude<ExtArgs> | null
+    where?: LifestyleHistoryWhereInput
+    orderBy?: LifestyleHistoryOrderByWithRelationInput | LifestyleHistoryOrderByWithRelationInput[]
+    cursor?: LifestyleHistoryWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LifestyleHistoryScalarFieldEnum | LifestyleHistoryScalarFieldEnum[]
   }
 
   /**
@@ -17590,6 +17587,7 @@ export namespace Prisma {
     recordedBy?: boolean
     createdAt?: boolean
     patient?: boolean | PatientDefaultArgs<ExtArgs>
+    recorder?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["lifestyleHistory"]>
 
   export type LifestyleHistorySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -17607,6 +17605,7 @@ export namespace Prisma {
     recordedBy?: boolean
     createdAt?: boolean
     patient?: boolean | PatientDefaultArgs<ExtArgs>
+    recorder?: boolean | UserDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["lifestyleHistory"]>
 
   export type LifestyleHistorySelectScalar = {
@@ -17627,15 +17626,18 @@ export namespace Prisma {
 
   export type LifestyleHistoryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     patient?: boolean | PatientDefaultArgs<ExtArgs>
+    recorder?: boolean | UserDefaultArgs<ExtArgs>
   }
   export type LifestyleHistoryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     patient?: boolean | PatientDefaultArgs<ExtArgs>
+    recorder?: boolean | UserDefaultArgs<ExtArgs>
   }
 
   export type $LifestyleHistoryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "LifestyleHistory"
     objects: {
       patient: Prisma.$PatientPayload<ExtArgs>
+      recorder: Prisma.$UserPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -18016,6 +18018,7 @@ export namespace Prisma {
   export interface Prisma__LifestyleHistoryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     patient<T extends PatientDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PatientDefaultArgs<ExtArgs>>): Prisma__PatientClient<$Result.GetResult<Prisma.$PatientPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    recorder<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -81114,9 +81117,6 @@ export namespace Prisma {
     workingHoursStart: 'workingHoursStart',
     workingHoursEnd: 'workingHoursEnd',
     appointmentDuration: 'appointmentDuration',
-    currency: 'currency',
-    dateFormat: 'dateFormat',
-    systemOfMeasurement: 'systemOfMeasurement',
     cachedLicenses: 'cachedLicenses',
     cachedIntegrations: 'cachedIntegrations',
     lastLicenseSync: 'lastLicenseSync',
@@ -82530,9 +82530,6 @@ export namespace Prisma {
     workingHoursStart?: StringFilter<"TenantConfig"> | string
     workingHoursEnd?: StringFilter<"TenantConfig"> | string
     appointmentDuration?: IntFilter<"TenantConfig"> | number
-    currency?: StringFilter<"TenantConfig"> | string
-    dateFormat?: StringFilter<"TenantConfig"> | string
-    systemOfMeasurement?: StringFilter<"TenantConfig"> | string
     cachedLicenses?: JsonNullableFilter<"TenantConfig">
     cachedIntegrations?: JsonNullableFilter<"TenantConfig">
     lastLicenseSync?: DateTimeNullableFilter<"TenantConfig"> | Date | string | null
@@ -82553,9 +82550,6 @@ export namespace Prisma {
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
     appointmentDuration?: SortOrder
-    currency?: SortOrder
-    dateFormat?: SortOrder
-    systemOfMeasurement?: SortOrder
     cachedLicenses?: SortOrderInput | SortOrder
     cachedIntegrations?: SortOrderInput | SortOrder
     lastLicenseSync?: SortOrderInput | SortOrder
@@ -82579,9 +82573,6 @@ export namespace Prisma {
     workingHoursStart?: StringFilter<"TenantConfig"> | string
     workingHoursEnd?: StringFilter<"TenantConfig"> | string
     appointmentDuration?: IntFilter<"TenantConfig"> | number
-    currency?: StringFilter<"TenantConfig"> | string
-    dateFormat?: StringFilter<"TenantConfig"> | string
-    systemOfMeasurement?: StringFilter<"TenantConfig"> | string
     cachedLicenses?: JsonNullableFilter<"TenantConfig">
     cachedIntegrations?: JsonNullableFilter<"TenantConfig">
     lastLicenseSync?: DateTimeNullableFilter<"TenantConfig"> | Date | string | null
@@ -82602,9 +82593,6 @@ export namespace Prisma {
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
     appointmentDuration?: SortOrder
-    currency?: SortOrder
-    dateFormat?: SortOrder
-    systemOfMeasurement?: SortOrder
     cachedLicenses?: SortOrderInput | SortOrder
     cachedIntegrations?: SortOrderInput | SortOrder
     lastLicenseSync?: SortOrderInput | SortOrder
@@ -82633,9 +82621,6 @@ export namespace Prisma {
     workingHoursStart?: StringWithAggregatesFilter<"TenantConfig"> | string
     workingHoursEnd?: StringWithAggregatesFilter<"TenantConfig"> | string
     appointmentDuration?: IntWithAggregatesFilter<"TenantConfig"> | number
-    currency?: StringWithAggregatesFilter<"TenantConfig"> | string
-    dateFormat?: StringWithAggregatesFilter<"TenantConfig"> | string
-    systemOfMeasurement?: StringWithAggregatesFilter<"TenantConfig"> | string
     cachedLicenses?: JsonNullableWithAggregatesFilter<"TenantConfig">
     cachedIntegrations?: JsonNullableWithAggregatesFilter<"TenantConfig">
     lastLicenseSync?: DateTimeNullableWithAggregatesFilter<"TenantConfig"> | Date | string | null
@@ -82675,6 +82660,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberListRelationFilter
     staffMember?: XOR<StaffMemberNullableRelationFilter, StaffMemberWhereInput> | null
     clinicalDecisions?: ClinicalDecisionListRelationFilter
+    recordedLifestyles?: LifestyleHistoryListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -82705,6 +82691,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberOrderByRelationAggregateInput
     staffMember?: StaffMemberOrderByWithRelationInput
     clinicalDecisions?: ClinicalDecisionOrderByRelationAggregateInput
+    recordedLifestyles?: LifestyleHistoryOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -82738,6 +82725,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberListRelationFilter
     staffMember?: XOR<StaffMemberNullableRelationFilter, StaffMemberWhereInput> | null
     clinicalDecisions?: ClinicalDecisionListRelationFilter
+    recordedLifestyles?: LifestyleHistoryListRelationFilter
   }, "id" | "patientId" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -83554,6 +83542,7 @@ export namespace Prisma {
     recordedBy?: StringFilter<"LifestyleHistory"> | string
     createdAt?: DateTimeFilter<"LifestyleHistory"> | Date | string
     patient?: XOR<PatientRelationFilter, PatientWhereInput>
+    recorder?: XOR<UserRelationFilter, UserWhereInput>
   }
 
   export type LifestyleHistoryOrderByWithRelationInput = {
@@ -83571,6 +83560,7 @@ export namespace Prisma {
     recordedBy?: SortOrder
     createdAt?: SortOrder
     patient?: PatientOrderByWithRelationInput
+    recorder?: UserOrderByWithRelationInput
   }
 
   export type LifestyleHistoryWhereUniqueInput = Prisma.AtLeast<{
@@ -83591,6 +83581,7 @@ export namespace Prisma {
     recordedBy?: StringFilter<"LifestyleHistory"> | string
     createdAt?: DateTimeFilter<"LifestyleHistory"> | Date | string
     patient?: XOR<PatientRelationFilter, PatientWhereInput>
+    recorder?: XOR<UserRelationFilter, UserWhereInput>
   }, "id">
 
   export type LifestyleHistoryOrderByWithAggregationInput = {
@@ -89259,9 +89250,6 @@ export namespace Prisma {
     workingHoursStart?: string
     workingHoursEnd?: string
     appointmentDuration?: number
-    currency?: string
-    dateFormat?: string
-    systemOfMeasurement?: string
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: Date | string | null
@@ -89282,9 +89270,6 @@ export namespace Prisma {
     workingHoursStart?: string
     workingHoursEnd?: string
     appointmentDuration?: number
-    currency?: string
-    dateFormat?: string
-    systemOfMeasurement?: string
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: Date | string | null
@@ -89305,9 +89290,6 @@ export namespace Prisma {
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
     appointmentDuration?: IntFieldUpdateOperationsInput | number
-    currency?: StringFieldUpdateOperationsInput | string
-    dateFormat?: StringFieldUpdateOperationsInput | string
-    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -89328,9 +89310,6 @@ export namespace Prisma {
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
     appointmentDuration?: IntFieldUpdateOperationsInput | number
-    currency?: StringFieldUpdateOperationsInput | string
-    dateFormat?: StringFieldUpdateOperationsInput | string
-    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -89351,9 +89330,6 @@ export namespace Prisma {
     workingHoursStart?: string
     workingHoursEnd?: string
     appointmentDuration?: number
-    currency?: string
-    dateFormat?: string
-    systemOfMeasurement?: string
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: Date | string | null
@@ -89374,9 +89350,6 @@ export namespace Prisma {
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
     appointmentDuration?: IntFieldUpdateOperationsInput | number
-    currency?: StringFieldUpdateOperationsInput | string
-    dateFormat?: StringFieldUpdateOperationsInput | string
-    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -89397,9 +89370,6 @@ export namespace Prisma {
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
     appointmentDuration?: IntFieldUpdateOperationsInput | number
-    currency?: StringFieldUpdateOperationsInput | string
-    dateFormat?: StringFieldUpdateOperationsInput | string
-    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -89435,6 +89405,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberCreateNestedManyWithoutUserInput
     staffMember?: StaffMemberCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -89464,6 +89435,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedCreateNestedManyWithoutUserInput
     staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
   }
 
   export type UserUpdateInput = {
@@ -89493,6 +89465,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -89522,6 +89495,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -90512,9 +90486,9 @@ export namespace Prisma {
     alcoholConsumption?: string | null
     stressLevel?: string | null
     notes?: string | null
-    recordedBy: string
     createdAt?: Date | string
     patient: PatientCreateNestedOneWithoutLifestyleHistoryInput
+    recorder: UserCreateNestedOneWithoutRecordedLifestylesInput
   }
 
   export type LifestyleHistoryUncheckedCreateInput = {
@@ -90544,9 +90518,9 @@ export namespace Prisma {
     alcoholConsumption?: NullableStringFieldUpdateOperationsInput | string | null
     stressLevel?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
-    recordedBy?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     patient?: PatientUpdateOneRequiredWithoutLifestyleHistoryNestedInput
+    recorder?: UserUpdateOneRequiredWithoutRecordedLifestylesNestedInput
   }
 
   export type LifestyleHistoryUncheckedUpdateInput = {
@@ -90592,7 +90566,6 @@ export namespace Prisma {
     alcoholConsumption?: NullableStringFieldUpdateOperationsInput | string | null
     stressLevel?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
-    recordedBy?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -97133,9 +97106,6 @@ export namespace Prisma {
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
     appointmentDuration?: SortOrder
-    currency?: SortOrder
-    dateFormat?: SortOrder
-    systemOfMeasurement?: SortOrder
     cachedLicenses?: SortOrder
     cachedIntegrations?: SortOrder
     lastLicenseSync?: SortOrder
@@ -97160,9 +97130,6 @@ export namespace Prisma {
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
     appointmentDuration?: SortOrder
-    currency?: SortOrder
-    dateFormat?: SortOrder
-    systemOfMeasurement?: SortOrder
     lastLicenseSync?: SortOrder
     lastIntegrationSync?: SortOrder
     createdAt?: SortOrder
@@ -97181,9 +97148,6 @@ export namespace Prisma {
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
     appointmentDuration?: SortOrder
-    currency?: SortOrder
-    dateFormat?: SortOrder
-    systemOfMeasurement?: SortOrder
     lastLicenseSync?: SortOrder
     lastIntegrationSync?: SortOrder
     createdAt?: SortOrder
@@ -97380,6 +97344,12 @@ export namespace Prisma {
     none?: ClinicalDecisionWhereInput
   }
 
+  export type LifestyleHistoryListRelationFilter = {
+    every?: LifestyleHistoryWhereInput
+    some?: LifestyleHistoryWhereInput
+    none?: LifestyleHistoryWhereInput
+  }
+
   export type AppointmentOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -97421,6 +97391,10 @@ export namespace Prisma {
   }
 
   export type ClinicalDecisionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type LifestyleHistoryOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -97811,12 +97785,6 @@ export namespace Prisma {
     none?: VitalSignWhereInput
   }
 
-  export type LifestyleHistoryListRelationFilter = {
-    every?: LifestyleHistoryWhereInput
-    some?: LifestyleHistoryWhereInput
-    none?: LifestyleHistoryWhereInput
-  }
-
   export type PaymentListRelationFilter = {
     every?: PaymentWhereInput
     some?: PaymentWhereInput
@@ -97898,10 +97866,6 @@ export namespace Prisma {
   }
 
   export type VitalSignOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type LifestyleHistoryOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -101630,6 +101594,13 @@ export namespace Prisma {
     connect?: ClinicalDecisionWhereUniqueInput | ClinicalDecisionWhereUniqueInput[]
   }
 
+  export type LifestyleHistoryCreateNestedManyWithoutRecorderInput = {
+    create?: XOR<LifestyleHistoryCreateWithoutRecorderInput, LifestyleHistoryUncheckedCreateWithoutRecorderInput> | LifestyleHistoryCreateWithoutRecorderInput[] | LifestyleHistoryUncheckedCreateWithoutRecorderInput[]
+    connectOrCreate?: LifestyleHistoryCreateOrConnectWithoutRecorderInput | LifestyleHistoryCreateOrConnectWithoutRecorderInput[]
+    createMany?: LifestyleHistoryCreateManyRecorderInputEnvelope
+    connect?: LifestyleHistoryWhereUniqueInput | LifestyleHistoryWhereUniqueInput[]
+  }
+
   export type AppointmentUncheckedCreateNestedManyWithoutDoctorInput = {
     create?: XOR<AppointmentCreateWithoutDoctorInput, AppointmentUncheckedCreateWithoutDoctorInput> | AppointmentCreateWithoutDoctorInput[] | AppointmentUncheckedCreateWithoutDoctorInput[]
     connectOrCreate?: AppointmentCreateOrConnectWithoutDoctorInput | AppointmentCreateOrConnectWithoutDoctorInput[]
@@ -101718,6 +101689,13 @@ export namespace Prisma {
     connectOrCreate?: ClinicalDecisionCreateOrConnectWithoutClinicianInput | ClinicalDecisionCreateOrConnectWithoutClinicianInput[]
     createMany?: ClinicalDecisionCreateManyClinicianInputEnvelope
     connect?: ClinicalDecisionWhereUniqueInput | ClinicalDecisionWhereUniqueInput[]
+  }
+
+  export type LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput = {
+    create?: XOR<LifestyleHistoryCreateWithoutRecorderInput, LifestyleHistoryUncheckedCreateWithoutRecorderInput> | LifestyleHistoryCreateWithoutRecorderInput[] | LifestyleHistoryUncheckedCreateWithoutRecorderInput[]
+    connectOrCreate?: LifestyleHistoryCreateOrConnectWithoutRecorderInput | LifestyleHistoryCreateOrConnectWithoutRecorderInput[]
+    createMany?: LifestyleHistoryCreateManyRecorderInputEnvelope
+    connect?: LifestyleHistoryWhereUniqueInput | LifestyleHistoryWhereUniqueInput[]
   }
 
   export type BoolFieldUpdateOperationsInput = {
@@ -101912,6 +101890,20 @@ export namespace Prisma {
     deleteMany?: ClinicalDecisionScalarWhereInput | ClinicalDecisionScalarWhereInput[]
   }
 
+  export type LifestyleHistoryUpdateManyWithoutRecorderNestedInput = {
+    create?: XOR<LifestyleHistoryCreateWithoutRecorderInput, LifestyleHistoryUncheckedCreateWithoutRecorderInput> | LifestyleHistoryCreateWithoutRecorderInput[] | LifestyleHistoryUncheckedCreateWithoutRecorderInput[]
+    connectOrCreate?: LifestyleHistoryCreateOrConnectWithoutRecorderInput | LifestyleHistoryCreateOrConnectWithoutRecorderInput[]
+    upsert?: LifestyleHistoryUpsertWithWhereUniqueWithoutRecorderInput | LifestyleHistoryUpsertWithWhereUniqueWithoutRecorderInput[]
+    createMany?: LifestyleHistoryCreateManyRecorderInputEnvelope
+    set?: LifestyleHistoryWhereUniqueInput | LifestyleHistoryWhereUniqueInput[]
+    disconnect?: LifestyleHistoryWhereUniqueInput | LifestyleHistoryWhereUniqueInput[]
+    delete?: LifestyleHistoryWhereUniqueInput | LifestyleHistoryWhereUniqueInput[]
+    connect?: LifestyleHistoryWhereUniqueInput | LifestyleHistoryWhereUniqueInput[]
+    update?: LifestyleHistoryUpdateWithWhereUniqueWithoutRecorderInput | LifestyleHistoryUpdateWithWhereUniqueWithoutRecorderInput[]
+    updateMany?: LifestyleHistoryUpdateManyWithWhereWithoutRecorderInput | LifestyleHistoryUpdateManyWithWhereWithoutRecorderInput[]
+    deleteMany?: LifestyleHistoryScalarWhereInput | LifestyleHistoryScalarWhereInput[]
+  }
+
   export type AppointmentUncheckedUpdateManyWithoutDoctorNestedInput = {
     create?: XOR<AppointmentCreateWithoutDoctorInput, AppointmentUncheckedCreateWithoutDoctorInput> | AppointmentCreateWithoutDoctorInput[] | AppointmentUncheckedCreateWithoutDoctorInput[]
     connectOrCreate?: AppointmentCreateOrConnectWithoutDoctorInput | AppointmentCreateOrConnectWithoutDoctorInput[]
@@ -102088,6 +102080,20 @@ export namespace Prisma {
     update?: ClinicalDecisionUpdateWithWhereUniqueWithoutClinicianInput | ClinicalDecisionUpdateWithWhereUniqueWithoutClinicianInput[]
     updateMany?: ClinicalDecisionUpdateManyWithWhereWithoutClinicianInput | ClinicalDecisionUpdateManyWithWhereWithoutClinicianInput[]
     deleteMany?: ClinicalDecisionScalarWhereInput | ClinicalDecisionScalarWhereInput[]
+  }
+
+  export type LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput = {
+    create?: XOR<LifestyleHistoryCreateWithoutRecorderInput, LifestyleHistoryUncheckedCreateWithoutRecorderInput> | LifestyleHistoryCreateWithoutRecorderInput[] | LifestyleHistoryUncheckedCreateWithoutRecorderInput[]
+    connectOrCreate?: LifestyleHistoryCreateOrConnectWithoutRecorderInput | LifestyleHistoryCreateOrConnectWithoutRecorderInput[]
+    upsert?: LifestyleHistoryUpsertWithWhereUniqueWithoutRecorderInput | LifestyleHistoryUpsertWithWhereUniqueWithoutRecorderInput[]
+    createMany?: LifestyleHistoryCreateManyRecorderInputEnvelope
+    set?: LifestyleHistoryWhereUniqueInput | LifestyleHistoryWhereUniqueInput[]
+    disconnect?: LifestyleHistoryWhereUniqueInput | LifestyleHistoryWhereUniqueInput[]
+    delete?: LifestyleHistoryWhereUniqueInput | LifestyleHistoryWhereUniqueInput[]
+    connect?: LifestyleHistoryWhereUniqueInput | LifestyleHistoryWhereUniqueInput[]
+    update?: LifestyleHistoryUpdateWithWhereUniqueWithoutRecorderInput | LifestyleHistoryUpdateWithWhereUniqueWithoutRecorderInput[]
+    updateMany?: LifestyleHistoryUpdateManyWithWhereWithoutRecorderInput | LifestyleHistoryUpdateManyWithWhereWithoutRecorderInput[]
+    deleteMany?: LifestyleHistoryScalarWhereInput | LifestyleHistoryScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutSessionsInput = {
@@ -103567,12 +103573,26 @@ export namespace Prisma {
     connect?: PatientWhereUniqueInput
   }
 
+  export type UserCreateNestedOneWithoutRecordedLifestylesInput = {
+    create?: XOR<UserCreateWithoutRecordedLifestylesInput, UserUncheckedCreateWithoutRecordedLifestylesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutRecordedLifestylesInput
+    connect?: UserWhereUniqueInput
+  }
+
   export type PatientUpdateOneRequiredWithoutLifestyleHistoryNestedInput = {
     create?: XOR<PatientCreateWithoutLifestyleHistoryInput, PatientUncheckedCreateWithoutLifestyleHistoryInput>
     connectOrCreate?: PatientCreateOrConnectWithoutLifestyleHistoryInput
     upsert?: PatientUpsertWithoutLifestyleHistoryInput
     connect?: PatientWhereUniqueInput
     update?: XOR<XOR<PatientUpdateToOneWithWhereWithoutLifestyleHistoryInput, PatientUpdateWithoutLifestyleHistoryInput>, PatientUncheckedUpdateWithoutLifestyleHistoryInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutRecordedLifestylesNestedInput = {
+    create?: XOR<UserCreateWithoutRecordedLifestylesInput, UserUncheckedCreateWithoutRecordedLifestylesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutRecordedLifestylesInput
+    upsert?: UserUpsertWithoutRecordedLifestylesInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutRecordedLifestylesInput, UserUpdateWithoutRecordedLifestylesInput>, UserUncheckedUpdateWithoutRecordedLifestylesInput>
   }
 
   export type PatientCreateNestedOneWithoutConsentsInput = {
@@ -106808,6 +106828,46 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type LifestyleHistoryCreateWithoutRecorderInput = {
+    id?: string
+    tenantId: string
+    recordedAt?: Date | string
+    dietaryHabits?: string | null
+    exerciseFrequency?: string | null
+    sleepDuration?: string | null
+    smokingStatus?: string | null
+    alcoholConsumption?: string | null
+    stressLevel?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    patient: PatientCreateNestedOneWithoutLifestyleHistoryInput
+  }
+
+  export type LifestyleHistoryUncheckedCreateWithoutRecorderInput = {
+    id?: string
+    tenantId: string
+    patientId: string
+    recordedAt?: Date | string
+    dietaryHabits?: string | null
+    exerciseFrequency?: string | null
+    sleepDuration?: string | null
+    smokingStatus?: string | null
+    alcoholConsumption?: string | null
+    stressLevel?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type LifestyleHistoryCreateOrConnectWithoutRecorderInput = {
+    where: LifestyleHistoryWhereUniqueInput
+    create: XOR<LifestyleHistoryCreateWithoutRecorderInput, LifestyleHistoryUncheckedCreateWithoutRecorderInput>
+  }
+
+  export type LifestyleHistoryCreateManyRecorderInputEnvelope = {
+    data: LifestyleHistoryCreateManyRecorderInput | LifestyleHistoryCreateManyRecorderInput[]
+    skipDuplicates?: boolean
+  }
+
   export type PatientUpsertWithoutUserInput = {
     update: XOR<PatientUpdateWithoutUserInput, PatientUncheckedUpdateWithoutUserInput>
     create: XOR<PatientCreateWithoutUserInput, PatientUncheckedCreateWithoutUserInput>
@@ -107473,6 +107533,41 @@ export namespace Prisma {
     decisionMadeAt?: DateTimeNullableFilter<"ClinicalDecision"> | Date | string | null
   }
 
+  export type LifestyleHistoryUpsertWithWhereUniqueWithoutRecorderInput = {
+    where: LifestyleHistoryWhereUniqueInput
+    update: XOR<LifestyleHistoryUpdateWithoutRecorderInput, LifestyleHistoryUncheckedUpdateWithoutRecorderInput>
+    create: XOR<LifestyleHistoryCreateWithoutRecorderInput, LifestyleHistoryUncheckedCreateWithoutRecorderInput>
+  }
+
+  export type LifestyleHistoryUpdateWithWhereUniqueWithoutRecorderInput = {
+    where: LifestyleHistoryWhereUniqueInput
+    data: XOR<LifestyleHistoryUpdateWithoutRecorderInput, LifestyleHistoryUncheckedUpdateWithoutRecorderInput>
+  }
+
+  export type LifestyleHistoryUpdateManyWithWhereWithoutRecorderInput = {
+    where: LifestyleHistoryScalarWhereInput
+    data: XOR<LifestyleHistoryUpdateManyMutationInput, LifestyleHistoryUncheckedUpdateManyWithoutRecorderInput>
+  }
+
+  export type LifestyleHistoryScalarWhereInput = {
+    AND?: LifestyleHistoryScalarWhereInput | LifestyleHistoryScalarWhereInput[]
+    OR?: LifestyleHistoryScalarWhereInput[]
+    NOT?: LifestyleHistoryScalarWhereInput | LifestyleHistoryScalarWhereInput[]
+    id?: StringFilter<"LifestyleHistory"> | string
+    tenantId?: StringFilter<"LifestyleHistory"> | string
+    patientId?: StringFilter<"LifestyleHistory"> | string
+    recordedAt?: DateTimeFilter<"LifestyleHistory"> | Date | string
+    dietaryHabits?: StringNullableFilter<"LifestyleHistory"> | string | null
+    exerciseFrequency?: StringNullableFilter<"LifestyleHistory"> | string | null
+    sleepDuration?: StringNullableFilter<"LifestyleHistory"> | string | null
+    smokingStatus?: StringNullableFilter<"LifestyleHistory"> | string | null
+    alcoholConsumption?: StringNullableFilter<"LifestyleHistory"> | string | null
+    stressLevel?: StringNullableFilter<"LifestyleHistory"> | string | null
+    notes?: StringNullableFilter<"LifestyleHistory"> | string | null
+    recordedBy?: StringFilter<"LifestyleHistory"> | string
+    createdAt?: DateTimeFilter<"LifestyleHistory"> | Date | string
+  }
+
   export type UserCreateWithoutSessionsInput = {
     id?: string
     tenantId: string
@@ -107499,6 +107594,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberCreateNestedManyWithoutUserInput
     staffMember?: StaffMemberCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
   }
 
   export type UserUncheckedCreateWithoutSessionsInput = {
@@ -107527,6 +107623,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedCreateNestedManyWithoutUserInput
     staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
   }
 
   export type UserCreateOrConnectWithoutSessionsInput = {
@@ -107603,6 +107700,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -107631,6 +107729,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
   }
 
   export type UserSessionActivityUpsertWithWhereUniqueWithoutSessionInput = {
@@ -107786,6 +107885,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberCreateNestedManyWithoutUserInput
     staffMember?: StaffMemberCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
   }
 
   export type UserUncheckedCreateWithoutPatientInput = {
@@ -107814,6 +107914,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedCreateNestedManyWithoutUserInput
     staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
   }
 
   export type UserCreateOrConnectWithoutPatientInput = {
@@ -109002,8 +109103,8 @@ export namespace Prisma {
     alcoholConsumption?: string | null
     stressLevel?: string | null
     notes?: string | null
-    recordedBy: string
     createdAt?: Date | string
+    recorder: UserCreateNestedOneWithoutRecordedLifestylesInput
   }
 
   export type LifestyleHistoryUncheckedCreateWithoutPatientInput = {
@@ -109196,6 +109297,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPatientInput = {
@@ -109224,6 +109326,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
   }
 
   export type ConditionUpsertWithWhereUniqueWithoutPatientInput = {
@@ -110059,25 +110162,6 @@ export namespace Prisma {
     data: XOR<LifestyleHistoryUpdateManyMutationInput, LifestyleHistoryUncheckedUpdateManyWithoutPatientInput>
   }
 
-  export type LifestyleHistoryScalarWhereInput = {
-    AND?: LifestyleHistoryScalarWhereInput | LifestyleHistoryScalarWhereInput[]
-    OR?: LifestyleHistoryScalarWhereInput[]
-    NOT?: LifestyleHistoryScalarWhereInput | LifestyleHistoryScalarWhereInput[]
-    id?: StringFilter<"LifestyleHistory"> | string
-    tenantId?: StringFilter<"LifestyleHistory"> | string
-    patientId?: StringFilter<"LifestyleHistory"> | string
-    recordedAt?: DateTimeFilter<"LifestyleHistory"> | Date | string
-    dietaryHabits?: StringNullableFilter<"LifestyleHistory"> | string | null
-    exerciseFrequency?: StringNullableFilter<"LifestyleHistory"> | string | null
-    sleepDuration?: StringNullableFilter<"LifestyleHistory"> | string | null
-    smokingStatus?: StringNullableFilter<"LifestyleHistory"> | string | null
-    alcoholConsumption?: StringNullableFilter<"LifestyleHistory"> | string | null
-    stressLevel?: StringNullableFilter<"LifestyleHistory"> | string | null
-    notes?: StringNullableFilter<"LifestyleHistory"> | string | null
-    recordedBy?: StringFilter<"LifestyleHistory"> | string
-    createdAt?: DateTimeFilter<"LifestyleHistory"> | Date | string
-  }
-
   export type ClinicalDecisionUpsertWithWhereUniqueWithoutPatientInput = {
     where: ClinicalDecisionWhereUniqueInput
     update: XOR<ClinicalDecisionUpdateWithoutPatientInput, ClinicalDecisionUncheckedUpdateWithoutPatientInput>
@@ -110871,6 +110955,69 @@ export namespace Prisma {
     create: XOR<PatientCreateWithoutLifestyleHistoryInput, PatientUncheckedCreateWithoutLifestyleHistoryInput>
   }
 
+  export type UserCreateWithoutRecordedLifestylesInput = {
+    id?: string
+    tenantId: string
+    email: string
+    firstName: string
+    lastName: string
+    role: string
+    phone: string
+    password?: string | null
+    avatar?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    patient?: PatientCreateNestedOneWithoutUserInput
+    appointments?: AppointmentCreateNestedManyWithoutDoctorInput
+    medicalRecords?: MedicalRecordCreateNestedManyWithoutDoctorInput
+    treatmentPlans?: TreatmentPlanCreateNestedManyWithoutDoctorInput
+    labOrders?: LabOrderCreateNestedManyWithoutDoctorInput
+    imagingOrders?: ImagingOrderCreateNestedManyWithoutDoctorInput
+    prescriptionOrders?: PrescriptionOrderCreateNestedManyWithoutDoctorInput
+    sessions?: UserSessionCreateNestedManyWithoutUserInput
+    referrals?: ReferralCreateNestedManyWithoutReferringDoctorInput
+    specialistReferrals?: ReferralCreateNestedManyWithoutSpecialistInput
+    surgeries?: SurgeryCreateNestedManyWithoutSurgeonInput
+    surgeryTeamMembers?: SurgeryTeamMemberCreateNestedManyWithoutUserInput
+    staffMember?: StaffMemberCreateNestedOneWithoutUserInput
+    clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
+  }
+
+  export type UserUncheckedCreateWithoutRecordedLifestylesInput = {
+    id?: string
+    tenantId: string
+    patientId?: string | null
+    email: string
+    firstName: string
+    lastName: string
+    role: string
+    phone: string
+    password?: string | null
+    avatar?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    appointments?: AppointmentUncheckedCreateNestedManyWithoutDoctorInput
+    medicalRecords?: MedicalRecordUncheckedCreateNestedManyWithoutDoctorInput
+    treatmentPlans?: TreatmentPlanUncheckedCreateNestedManyWithoutDoctorInput
+    labOrders?: LabOrderUncheckedCreateNestedManyWithoutDoctorInput
+    imagingOrders?: ImagingOrderUncheckedCreateNestedManyWithoutDoctorInput
+    prescriptionOrders?: PrescriptionOrderUncheckedCreateNestedManyWithoutDoctorInput
+    sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
+    referrals?: ReferralUncheckedCreateNestedManyWithoutReferringDoctorInput
+    specialistReferrals?: ReferralUncheckedCreateNestedManyWithoutSpecialistInput
+    surgeries?: SurgeryUncheckedCreateNestedManyWithoutSurgeonInput
+    surgeryTeamMembers?: SurgeryTeamMemberUncheckedCreateNestedManyWithoutUserInput
+    staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
+    clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
+  }
+
+  export type UserCreateOrConnectWithoutRecordedLifestylesInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutRecordedLifestylesInput, UserUncheckedCreateWithoutRecordedLifestylesInput>
+  }
+
   export type PatientUpsertWithoutLifestyleHistoryInput = {
     update: XOR<PatientUpdateWithoutLifestyleHistoryInput, PatientUncheckedUpdateWithoutLifestyleHistoryInput>
     create: XOR<PatientCreateWithoutLifestyleHistoryInput, PatientUncheckedCreateWithoutLifestyleHistoryInput>
@@ -111014,6 +111161,75 @@ export namespace Prisma {
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutPatientNestedInput
     payments?: PaymentUncheckedUpdateManyWithoutPatientNestedInput
     queueTokens?: QueueTokenUncheckedUpdateManyWithoutPatientNestedInput
+  }
+
+  export type UserUpsertWithoutRecordedLifestylesInput = {
+    update: XOR<UserUpdateWithoutRecordedLifestylesInput, UserUncheckedUpdateWithoutRecordedLifestylesInput>
+    create: XOR<UserCreateWithoutRecordedLifestylesInput, UserUncheckedCreateWithoutRecordedLifestylesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutRecordedLifestylesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutRecordedLifestylesInput, UserUncheckedUpdateWithoutRecordedLifestylesInput>
+  }
+
+  export type UserUpdateWithoutRecordedLifestylesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    patient?: PatientUpdateOneWithoutUserNestedInput
+    appointments?: AppointmentUpdateManyWithoutDoctorNestedInput
+    medicalRecords?: MedicalRecordUpdateManyWithoutDoctorNestedInput
+    treatmentPlans?: TreatmentPlanUpdateManyWithoutDoctorNestedInput
+    labOrders?: LabOrderUpdateManyWithoutDoctorNestedInput
+    imagingOrders?: ImagingOrderUpdateManyWithoutDoctorNestedInput
+    prescriptionOrders?: PrescriptionOrderUpdateManyWithoutDoctorNestedInput
+    sessions?: UserSessionUpdateManyWithoutUserNestedInput
+    referrals?: ReferralUpdateManyWithoutReferringDoctorNestedInput
+    specialistReferrals?: ReferralUpdateManyWithoutSpecialistNestedInput
+    surgeries?: SurgeryUpdateManyWithoutSurgeonNestedInput
+    surgeryTeamMembers?: SurgeryTeamMemberUpdateManyWithoutUserNestedInput
+    staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
+    clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutRecordedLifestylesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    patientId?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    appointments?: AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
+    medicalRecords?: MedicalRecordUncheckedUpdateManyWithoutDoctorNestedInput
+    treatmentPlans?: TreatmentPlanUncheckedUpdateManyWithoutDoctorNestedInput
+    labOrders?: LabOrderUncheckedUpdateManyWithoutDoctorNestedInput
+    imagingOrders?: ImagingOrderUncheckedUpdateManyWithoutDoctorNestedInput
+    prescriptionOrders?: PrescriptionOrderUncheckedUpdateManyWithoutDoctorNestedInput
+    sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
+    referrals?: ReferralUncheckedUpdateManyWithoutReferringDoctorNestedInput
+    specialistReferrals?: ReferralUncheckedUpdateManyWithoutSpecialistNestedInput
+    surgeries?: SurgeryUncheckedUpdateManyWithoutSurgeonNestedInput
+    surgeryTeamMembers?: SurgeryTeamMemberUncheckedUpdateManyWithoutUserNestedInput
+    staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
+    clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
   }
 
   export type PatientCreateWithoutConsentsInput = {
@@ -112897,6 +113113,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberCreateNestedManyWithoutUserInput
     staffMember?: StaffMemberCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
   }
 
   export type UserUncheckedCreateWithoutAppointmentsInput = {
@@ -112925,6 +113142,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedCreateNestedManyWithoutUserInput
     staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
   }
 
   export type UserCreateOrConnectWithoutAppointmentsInput = {
@@ -113145,6 +113363,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAppointmentsInput = {
@@ -113173,6 +113392,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
   }
 
   export type TelehealthSessionUpsertWithoutAppointmentInput = {
@@ -113481,6 +113701,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberCreateNestedManyWithoutUserInput
     staffMember?: StaffMemberCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
   }
 
   export type UserUncheckedCreateWithoutMedicalRecordsInput = {
@@ -113509,6 +113730,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedCreateNestedManyWithoutUserInput
     staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
   }
 
   export type UserCreateOrConnectWithoutMedicalRecordsInput = {
@@ -113698,6 +113920,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMedicalRecordsInput = {
@@ -113726,6 +113949,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
   }
 
   export type PatientCreateWithoutTreatmentPlansInput = {
@@ -113893,6 +114117,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberCreateNestedManyWithoutUserInput
     staffMember?: StaffMemberCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
   }
 
   export type UserUncheckedCreateWithoutTreatmentPlansInput = {
@@ -113921,6 +114146,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedCreateNestedManyWithoutUserInput
     staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
   }
 
   export type UserCreateOrConnectWithoutTreatmentPlansInput = {
@@ -114110,6 +114336,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTreatmentPlansInput = {
@@ -114138,6 +114365,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
   }
 
   export type LabPackageCreateWithoutTestsInput = {
@@ -114651,6 +114879,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberCreateNestedManyWithoutUserInput
     staffMember?: StaffMemberCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
   }
 
   export type UserUncheckedCreateWithoutLabOrdersInput = {
@@ -114679,6 +114908,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedCreateNestedManyWithoutUserInput
     staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
   }
 
   export type UserCreateOrConnectWithoutLabOrdersInput = {
@@ -114958,6 +115188,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
   }
 
   export type UserUncheckedUpdateWithoutLabOrdersInput = {
@@ -114986,6 +115217,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
   }
 
   export type LabSampleUpsertWithWhereUniqueWithoutLabOrderInput = {
@@ -115849,6 +116081,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberCreateNestedManyWithoutUserInput
     staffMember?: StaffMemberCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
   }
 
   export type UserUncheckedCreateWithoutImagingOrdersInput = {
@@ -115877,6 +116110,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedCreateNestedManyWithoutUserInput
     staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
   }
 
   export type UserCreateOrConnectWithoutImagingOrdersInput = {
@@ -116066,6 +116300,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
   }
 
   export type UserUncheckedUpdateWithoutImagingOrdersInput = {
@@ -116094,6 +116329,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
   }
 
   export type PatientCreateWithoutQueueTokensInput = {
@@ -116676,6 +116912,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberCreateNestedManyWithoutUserInput
     staffMember?: StaffMemberCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
   }
 
   export type UserUncheckedCreateWithoutPrescriptionOrdersInput = {
@@ -116704,6 +116941,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedCreateNestedManyWithoutUserInput
     staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
   }
 
   export type UserCreateOrConnectWithoutPrescriptionOrdersInput = {
@@ -116934,6 +117172,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPrescriptionOrdersInput = {
@@ -116962,6 +117201,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
   }
 
   export type MedicationUpsertWithoutPrescriptionOrdersInput = {
@@ -118110,6 +118350,7 @@ export namespace Prisma {
     surgeries?: SurgeryCreateNestedManyWithoutSurgeonInput
     surgeryTeamMembers?: SurgeryTeamMemberCreateNestedManyWithoutUserInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
   }
 
   export type UserUncheckedCreateWithoutStaffMemberInput = {
@@ -118138,6 +118379,7 @@ export namespace Prisma {
     surgeries?: SurgeryUncheckedCreateNestedManyWithoutSurgeonInput
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedCreateNestedManyWithoutUserInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
   }
 
   export type UserCreateOrConnectWithoutStaffMemberInput = {
@@ -118359,6 +118601,7 @@ export namespace Prisma {
     surgeries?: SurgeryUpdateManyWithoutSurgeonNestedInput
     surgeryTeamMembers?: SurgeryTeamMemberUpdateManyWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
   }
 
   export type UserUncheckedUpdateWithoutStaffMemberInput = {
@@ -118387,6 +118630,7 @@ export namespace Prisma {
     surgeries?: SurgeryUncheckedUpdateManyWithoutSurgeonNestedInput
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedUpdateManyWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
   }
 
   export type ShiftUpsertWithWhereUniqueWithoutStaffInput = {
@@ -119609,6 +119853,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberCreateNestedManyWithoutUserInput
     staffMember?: StaffMemberCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
   }
 
   export type UserUncheckedCreateWithoutReferralsInput = {
@@ -119637,6 +119882,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedCreateNestedManyWithoutUserInput
     staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
   }
 
   export type UserCreateOrConnectWithoutReferralsInput = {
@@ -119703,6 +119949,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberCreateNestedManyWithoutUserInput
     staffMember?: StaffMemberCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
   }
 
   export type UserUncheckedCreateWithoutSpecialistReferralsInput = {
@@ -119731,6 +119978,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedCreateNestedManyWithoutUserInput
     staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
   }
 
   export type UserCreateOrConnectWithoutSpecialistReferralsInput = {
@@ -119920,6 +120168,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
   }
 
   export type UserUncheckedUpdateWithoutReferralsInput = {
@@ -119948,6 +120197,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
   }
 
   export type ReferringProviderUpsertWithoutReferralsInput = {
@@ -120026,6 +120276,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSpecialistReferralsInput = {
@@ -120054,6 +120305,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
   }
 
   export type PatientCreateWithoutMessagesInput = {
@@ -121218,6 +121470,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberCreateNestedManyWithoutUserInput
     staffMember?: StaffMemberCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
   }
 
   export type UserUncheckedCreateWithoutSurgeriesInput = {
@@ -121246,6 +121499,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedCreateNestedManyWithoutUserInput
     staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
   }
 
   export type UserCreateOrConnectWithoutSurgeriesInput = {
@@ -121490,6 +121744,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSurgeriesInput = {
@@ -121518,6 +121773,7 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
   }
 
   export type OperationTheaterUpsertWithoutSurgeriesInput = {
@@ -121722,6 +121978,7 @@ export namespace Prisma {
     surgeries?: SurgeryCreateNestedManyWithoutSurgeonInput
     staffMember?: StaffMemberCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
   }
 
   export type UserUncheckedCreateWithoutSurgeryTeamMembersInput = {
@@ -121750,6 +122007,7 @@ export namespace Prisma {
     surgeries?: SurgeryUncheckedCreateNestedManyWithoutSurgeonInput
     staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
   }
 
   export type UserCreateOrConnectWithoutSurgeryTeamMembersInput = {
@@ -121851,6 +122109,7 @@ export namespace Prisma {
     surgeries?: SurgeryUpdateManyWithoutSurgeonNestedInput
     staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSurgeryTeamMembersInput = {
@@ -121879,6 +122138,7 @@ export namespace Prisma {
     surgeries?: SurgeryUncheckedUpdateManyWithoutSurgeonNestedInput
     staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
   }
 
   export type PatientCreateWithoutLifestyleInput = {
@@ -124602,6 +124862,7 @@ export namespace Prisma {
     surgeries?: SurgeryCreateNestedManyWithoutSurgeonInput
     surgeryTeamMembers?: SurgeryTeamMemberCreateNestedManyWithoutUserInput
     staffMember?: StaffMemberCreateNestedOneWithoutUserInput
+    recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
   }
 
   export type UserUncheckedCreateWithoutClinicalDecisionsInput = {
@@ -124630,6 +124891,7 @@ export namespace Prisma {
     surgeries?: SurgeryUncheckedCreateNestedManyWithoutSurgeonInput
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedCreateNestedManyWithoutUserInput
     staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
+    recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
   }
 
   export type UserCreateOrConnectWithoutClinicalDecisionsInput = {
@@ -124819,6 +125081,7 @@ export namespace Prisma {
     surgeries?: SurgeryUpdateManyWithoutSurgeonNestedInput
     surgeryTeamMembers?: SurgeryTeamMemberUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
+    recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClinicalDecisionsInput = {
@@ -124847,6 +125110,7 @@ export namespace Prisma {
     surgeries?: SurgeryUncheckedUpdateManyWithoutSurgeonNestedInput
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
+    recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
   }
 
   export type AppointmentCreateManyDoctorInput = {
@@ -125070,6 +125334,21 @@ export namespace Prisma {
     modificationDetails?: string | null
     createdAt?: Date | string
     decisionMadeAt?: Date | string | null
+  }
+
+  export type LifestyleHistoryCreateManyRecorderInput = {
+    id?: string
+    tenantId: string
+    patientId: string
+    recordedAt?: Date | string
+    dietaryHabits?: string | null
+    exerciseFrequency?: string | null
+    sleepDuration?: string | null
+    smokingStatus?: string | null
+    alcoholConsumption?: string | null
+    stressLevel?: string | null
+    notes?: string | null
+    createdAt?: Date | string
   }
 
   export type AppointmentUpdateWithoutDoctorInput = {
@@ -125749,6 +126028,51 @@ export namespace Prisma {
     modificationDetails?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     decisionMadeAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type LifestyleHistoryUpdateWithoutRecorderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dietaryHabits?: NullableStringFieldUpdateOperationsInput | string | null
+    exerciseFrequency?: NullableStringFieldUpdateOperationsInput | string | null
+    sleepDuration?: NullableStringFieldUpdateOperationsInput | string | null
+    smokingStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholConsumption?: NullableStringFieldUpdateOperationsInput | string | null
+    stressLevel?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    patient?: PatientUpdateOneRequiredWithoutLifestyleHistoryNestedInput
+  }
+
+  export type LifestyleHistoryUncheckedUpdateWithoutRecorderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    patientId?: StringFieldUpdateOperationsInput | string
+    recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dietaryHabits?: NullableStringFieldUpdateOperationsInput | string | null
+    exerciseFrequency?: NullableStringFieldUpdateOperationsInput | string | null
+    sleepDuration?: NullableStringFieldUpdateOperationsInput | string | null
+    smokingStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholConsumption?: NullableStringFieldUpdateOperationsInput | string | null
+    stressLevel?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LifestyleHistoryUncheckedUpdateManyWithoutRecorderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    patientId?: StringFieldUpdateOperationsInput | string
+    recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dietaryHabits?: NullableStringFieldUpdateOperationsInput | string | null
+    exerciseFrequency?: NullableStringFieldUpdateOperationsInput | string | null
+    sleepDuration?: NullableStringFieldUpdateOperationsInput | string | null
+    smokingStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholConsumption?: NullableStringFieldUpdateOperationsInput | string | null
+    stressLevel?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type UserSessionActivityCreateManySessionInput = {
@@ -127564,8 +127888,8 @@ export namespace Prisma {
     alcoholConsumption?: NullableStringFieldUpdateOperationsInput | string | null
     stressLevel?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
-    recordedBy?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    recorder?: UserUpdateOneRequiredWithoutRecordedLifestylesNestedInput
   }
 
   export type LifestyleHistoryUncheckedUpdateWithoutPatientInput = {

@@ -41,4 +41,103 @@ export class PatientCommsService {
             console.error("[COMMS] Failed to send queue token", e)
         }
     }
+
+    static async sendAppointmentConfirmation(tenantId: string, patient: { phone: string, firstName: string }, appointment: { appointmentDate: Date, type: string, doctorName?: string }) {
+        if (!patient.phone) return
+
+        try {
+            const provider = await this.getWhatsAppProvider(tenantId)
+            if (!provider) return
+
+            const appointmentTime = appointment.appointmentDate.toLocaleString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            })
+
+            const doctorInfo = appointment.doctorName ? ` with Dr. ${appointment.doctorName}` : ''
+            const message = `Hi ${patient.firstName}, your ${appointment.type} appointment${doctorInfo} is confirmed for ${appointmentTime}. Please arrive 15 minutes early.`
+            
+            await provider.sendMessage(patient.phone, message)
+            console.log(`[COMMS] Sent appointment confirmation to ${patient.phone}`)
+        } catch (e) {
+            console.error("[COMMS] Failed to send appointment confirmation", e)
+        }
+    }
+
+    static async sendAppointmentReminder(tenantId: string, patient: { phone: string, firstName: string }, appointment: { appointmentDate: Date, type: string, doctorName?: string }) {
+        if (!patient.phone) return
+
+        try {
+            const provider = await this.getWhatsAppProvider(tenantId)
+            if (!provider) return
+
+            const appointmentTime = appointment.appointmentDate.toLocaleString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            })
+
+            const doctorInfo = appointment.doctorName ? ` with Dr. ${appointment.doctorName}` : ''
+            const message = `Reminder: ${patient.firstName}, you have a ${appointment.type} appointment${doctorInfo} tomorrow at ${appointmentTime}. Please arrive 15 minutes early.`
+            
+            await provider.sendMessage(patient.phone, message)
+            console.log(`[COMMS] Sent appointment reminder to ${patient.phone}`)
+        } catch (e) {
+            console.error("[COMMS] Failed to send appointment reminder", e)
+        }
+    }
+
+    static async sendAppointmentCancellation(tenantId: string, patient: { phone: string, firstName: string }, appointment: { appointmentDate: Date, type: string, doctorName?: string }) {
+        if (!patient.phone) return
+
+        try {
+            const provider = await this.getWhatsAppProvider(tenantId)
+            if (!provider) return
+
+            const appointmentTime = appointment.appointmentDate.toLocaleString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            })
+
+            const doctorInfo = appointment.doctorName ? ` with Dr. ${appointment.doctorName}` : ''
+            const message = `Hi ${patient.firstName}, your ${appointment.type} appointment${doctorInfo} scheduled for ${appointmentTime} has been cancelled. Please contact us to reschedule.`
+            
+            await provider.sendMessage(patient.phone, message)
+            console.log(`[COMMS] Sent appointment cancellation to ${patient.phone}`)
+        } catch (e) {
+            console.error("[COMMS] Failed to send appointment cancellation", e)
+        }
+    }
+
+    static async sendTelehealthLink(tenantId: string, patient: { phone: string, firstName: string }, appointment: { appointmentDate: Date, type: string, telehealthLink?: string }) {
+        if (!patient.phone || !appointment.telehealthLink) return
+
+        try {
+            const provider = await this.getWhatsAppProvider(tenantId)
+            if (!provider) return
+
+            const appointmentTime = appointment.appointmentDate.toLocaleString('en-US', {
+                hour: '2-digit',
+                minute: '2-digit'
+            })
+
+            const message = `Hi ${patient.firstName}, your telehealth appointment is starting at ${appointmentTime}. Join here: ${appointment.telehealthLink}`
+            
+            await provider.sendMessage(patient.phone, message)
+            console.log(`[COMMS] Sent telehealth link to ${patient.phone}`)
+        } catch (e) {
+            console.error("[COMMS] Failed to send telehealth link", e)
+        }
+    }
 }

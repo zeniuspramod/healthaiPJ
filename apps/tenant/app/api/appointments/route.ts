@@ -156,13 +156,25 @@ export async function POST(request: NextRequest) {
         try {
             console.log('📧 Sending appointment confirmation email...')
 
-
             const { AppointmentNotificationService } = await import('@healthai/services')
             await AppointmentNotificationService.sendAppointmentConfirmationEmail(appointment.id, tenantId)
             console.log('✅ Appointment confirmation email sent')
         } catch (emailError: any) {
             console.error('❌ Error sending appointment confirmation:', emailError.message)
             // Don't fail appointment creation if email fails
+        }
+
+        // Send WhatsApp confirmation (async, don't block response)
+        try {
+            const { PatientCommsService } = await import('@healthai/services')
+            const appointmentData = {
+                appointmentDate: appointment.appointmentDate,
+                type: appointment.type,
+                doctorName: appointment.doctor?.firstName ? `${appointment.doctor.firstName} ${appointment.doctor.lastName}` : undefined
+            }
+            PatientCommsService.sendAppointmentConfirmation(tenantId, appointment.patient, appointmentData).catch(console.error)
+        } catch (e) {
+            console.error("Failed to send WhatsApp confirmation", e)
         }
 
         // If telehealth appointment, create session and send invitation

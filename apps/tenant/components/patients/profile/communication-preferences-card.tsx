@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { MessageSquare, Phone, Mail, Globe, Clock, Edit } from "lucide-react"
@@ -89,4 +89,3 @@ export function CommunicationPreferencesCard({ patient, onRefresh }: Communicati
         </>
     )
 }
-

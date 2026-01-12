@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState, useEffect } from "react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@healthai/ui"
@@ -57,7 +57,7 @@ export function DischargePlanCard({ patientId }: DischargePlanCardProps) {
                 <div className="flex justify-between items-start">
                     <div>
                         <CardTitle className="flex items-center gap-2">
-                            ðŸ¤– AI Discharge Recommendation
+                            🤖 AI Discharge Recommendation
                             {status === "DEFERRED" && <Badge variant="secondary">Paused</Badge>}
                         </CardTitle>
                         <CardDescription>
@@ -98,7 +98,7 @@ export function DischargePlanCard({ patientId }: DischargePlanCardProps) {
                         <Collapsible>
                             <CollapsibleTrigger asChild>
                                 <Button variant="ghost" size="sm" className="w-full flex justify-between">
-                                    <span>ðŸ’¡ View Clinical Rationale & Factors</span>
+                                    <span>💡 View Clinical Rationale & Factors</span>
                                     <ChevronDown className="h-4 w-4" />
                                 </Button>
                             </CollapsibleTrigger>
@@ -130,8 +130,8 @@ export function DischargePlanCard({ patientId }: DischargePlanCardProps) {
             {status !== "DEFERRED" && (
                 <CardFooter className="flex justify-between gap-2 border-t pt-4">
                     <div className="flex gap-2">
-                        <Button variant="default" size="sm">âœ“ Accept Plan</Button>
-                        <Button variant="outline" size="sm">âœï¸ Modify</Button>
+                        <Button variant="default" size="sm">✓ Accept Plan</Button>
+                        <Button variant="outline" size="sm">✏️ Modify</Button>
                     </div>
                     <div className="flex gap-2">
                         <Button
@@ -140,10 +140,10 @@ export function DischargePlanCard({ patientId }: DischargePlanCardProps) {
                             className="text-yellow-700 bg-yellow-100 hover:bg-yellow-200"
                             onClick={() => setIsDeferOpen(true)}
                         >
-                            â¸ï¸ Defer
+                            ⏸️ Defer
                         </Button>
                         <Button variant="ghost" size="sm" className="text-red-600 hover:text-red-700 hover:bg-red-50">
-                            âŒ Decline
+                            ❌ Decline
                         </Button>
                     </div>
                 </CardFooter>
@@ -157,4 +157,3 @@ export function DischargePlanCard({ patientId }: DischargePlanCardProps) {
         </Card>
     )
 }
-

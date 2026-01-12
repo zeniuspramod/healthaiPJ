@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@healthai/ui"
 import { Badge } from "@healthai/ui"
@@ -92,4 +92,3 @@ export function ViewSurveyDialog({ open, onOpenChange, surveyResponse }: ViewSur
         </Dialog>
     )
 }
-

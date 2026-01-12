@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState } from "react"
 import { Button } from "@healthai/ui"
@@ -22,8 +22,7 @@ import {
 } from "@healthai/ui"
 import { Textarea } from "@healthai/ui"
 import { useToast } from "@healthai/ui"
-import { PackagePlus, Lock } from "lucide-react"
-import { useLicenseValidation } from "@/lib/hooks/use-license-validation"
+import { PackagePlus } from "lucide-react"
 
 interface StockManagerProps {
     medicationId: string
@@ -44,9 +43,6 @@ export function StockManager({
     const [type, setType] = useState("purchase")
     const [quantity, setQuantity] = useState("")
     const [notes, setNotes] = useState("")
-    
-    // License validation for pharmacy feature
-    const { hasFeature: hasPharmacy, isLoading: licenseLoading, warningMessage } = useLicenseValidation('pharmacy')
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
@@ -90,22 +86,12 @@ export function StockManager({
         }
     }
 
-    // Don't render if pharmacy feature is not available
-    if (!hasPharmacy && !licenseLoading) {
-        return (
-            <Button variant="outline" size="sm" disabled title="Pharmacy features not available in your current plan">
-                <Lock className="mr-2 h-4 w-4" />
-                Manage Stock
-            </Button>
-        )
-    }
-
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
-                <Button variant="outline" size="sm" disabled={licenseLoading}>
+                <Button variant="outline" size="sm">
                     <PackagePlus className="mr-2 h-4 w-4" />
-                    {licenseLoading ? 'Loading...' : 'Manage Stock'}
+                    Manage Stock
                 </Button>
             </DialogTrigger>
             <DialogContent className="sm:max-w-[425px]">
@@ -113,11 +99,6 @@ export function StockManager({
                     <DialogTitle>Manage Stock</DialogTitle>
                     <DialogDescription>
                         Update stock levels for {medicationName}. Current stock: {currentStock}
-                        {warningMessage && (
-                            <div className="mt-2 p-2 bg-yellow-50 border border-yellow-200 rounded text-sm text-yellow-800">
-                                {warningMessage}
-                            </div>
-                        )}
                     </DialogDescription>
                 </DialogHeader>
                 <form onSubmit={handleSubmit}>
@@ -175,4 +156,3 @@ export function StockManager({
         </Dialog>
     )
 }
-

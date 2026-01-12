@@ -1,4 +1,4 @@
-﻿import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { Activity, Moon, Cigarette, Wine, Apple, Brain } from "lucide-react"
 import { EditLifestyleDialog } from "../patient-forms/edit-lifestyle-dialog"
 
@@ -47,5 +47,4 @@ export function LifestyleCard({ patientId, data, onUpdate }: LifestyleCardProps)
         </Card>
     )
 }
-
 

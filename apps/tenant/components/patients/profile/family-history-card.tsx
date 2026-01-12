@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { Users, AlertCircle } from "lucide-react"
@@ -89,4 +89,3 @@ export function FamilyHistoryCard({ familyHistory, patientId, onRefresh }: Famil
         </>
     )
 }
-

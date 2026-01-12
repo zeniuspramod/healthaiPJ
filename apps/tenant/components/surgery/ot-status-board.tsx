@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import {
     Card,
@@ -141,4 +141,3 @@ export function OTStatusBoard({ theaters }: OTStatusBoardProps) {
         </Card>
     )
 }
-

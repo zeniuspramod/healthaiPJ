@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useState } from "react"
 import { useForm } from "react-hook-form"
@@ -35,14 +35,11 @@ export function AssessmentForm({ patientId, onSuccess }: AssessmentFormProps) {
     const [loading, setLoading] = useState(false)
 
     const form = useForm<TriageAssessmentFormValues>({
-        // @ts-ignore
         resolver: zodResolver(triageAssessmentSchema),
         defaultValues: {
             patientId: patientId || "",
             chiefComplaint: "",
             triageLevel: "",
-            painLevel: "",
-            consciousLevel: "",
             temperature: "",
             bloodPressure: "",
             heartRate: "",
@@ -120,45 +117,6 @@ export function AssessmentForm({ patientId, onSuccess }: AssessmentFormProps) {
                     )}
                 />
 
-                <div className="grid grid-cols-2 gap-4">
-                    <FormField
-                        control={form.control}
-                        name="painLevel"
-                        render={({ field }) => (
-                            <FormItem>
-                                <FormLabel>Pain Level (1-10)</FormLabel>
-                                <FormControl>
-                                    <Input type="number" min="1" max="10" {...field} />
-                                </FormControl>
-                                <FormMessage />
-                            </FormItem>
-                        )}
-                    />
-                    <FormField
-                        control={form.control}
-                        name="consciousLevel"
-                        render={({ field }) => (
-                            <FormItem>
-                                <FormLabel>Conscious Level</FormLabel>
-                                <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                    <FormControl>
-                                        <SelectTrigger>
-                                            <SelectValue placeholder="Select level" />
-                                        </SelectTrigger>
-                                    </FormControl>
-                                    <SelectContent>
-                                        <SelectItem value="Alert">Alert</SelectItem>
-                                        <SelectItem value="Verbal">Verbal</SelectItem>
-                                        <SelectItem value="Pain">Pain</SelectItem>
-                                        <SelectItem value="Unresponsive">Unresponsive</SelectItem>
-                                    </SelectContent>
-                                </Select>
-                                <FormMessage />
-                            </FormItem>
-                        )}
-                    />
-                </div>
-
                 <FormField
                     control={form.control}
                     name="triageLevel"
@@ -190,7 +148,7 @@ export function AssessmentForm({ patientId, onSuccess }: AssessmentFormProps) {
                         name="temperature"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel>Temperature (Â°C)</FormLabel>
+                                <FormLabel>Temperature (°C)</FormLabel>
                                 <FormControl>
                                     <Input type="number" step="0.1" {...field} />
                                 </FormControl>
@@ -260,4 +218,3 @@ export function AssessmentForm({ patientId, onSuccess }: AssessmentFormProps) {
         </Form>
     )
 }
-

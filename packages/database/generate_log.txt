@@ -1,0 +1,6 @@
+Environment variables loaded from .env
+Prisma schema loaded from prisma\application\schema.prisma
+Error: 
+EPERM: operation not permitted, rename 'C:\Users\pramo\OneDrive - Zenius IT Services Private Limited\healthai\healthai-platform\packages\database\src\generated\application-client\query_engine-windows.dll.node.tmp25808' -> 'C:\Users\pramo\OneDrive - Zenius IT Services Private Limited\healthai\healthai-platform\packages\database\src\generated\application-client\query_engine-windows.dll.node'
+
+

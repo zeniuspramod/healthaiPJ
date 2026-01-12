@@ -1,4 +1,4 @@
-﻿import { Patient } from "@/lib/types"
+import { Patient } from "@/lib/types"
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { Activity, Calendar, FileText, Stethoscope, Syringe, AlertCircle } from "lucide-react"
 import { formatDate } from "@/lib/utils/date-utils"
@@ -11,7 +11,7 @@ interface ClinicalTimelineProps {
 export function ClinicalTimeline({ patient }: ClinicalTimelineProps) {
     // Combine different events into a single timeline
     const events = [
-        ...(patient.medicalRecords || []).map(r => ({
+        ...((patient as any).medicalRecords || []).map((r: any) => ({
             id: r.id,
             date: new Date(r.visitDate),
             type: "visit",
@@ -21,7 +21,7 @@ export function ClinicalTimeline({ patient }: ClinicalTimelineProps) {
             color: "text-blue-500",
             bg: "bg-blue-50"
         })),
-        ...(patient.surgeries || []).map(s => ({
+        ...((patient as any).surgeries || []).map((s: any) => ({
             id: s.id,
             date: new Date(s.scheduledDate),
             type: "surgery",
@@ -31,7 +31,7 @@ export function ClinicalTimeline({ patient }: ClinicalTimelineProps) {
             color: "text-red-500",
             bg: "bg-red-50"
         })),
-        ...(patient.conditions || []).map(c => ({
+        ...((patient as any).conditions || []).map((c: any) => ({
             id: c.id,
             date: c.diagnosedDate ? new Date(c.diagnosedDate) : new Date(c.createdAt),
             type: "condition",
@@ -90,4 +90,3 @@ export function ClinicalTimeline({ patient }: ClinicalTimelineProps) {
         </Card>
     )
 }
-

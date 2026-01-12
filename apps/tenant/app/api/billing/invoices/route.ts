@@ -19,7 +19,7 @@ const createInvoiceSchema = z.object({
 })
 
 // POST /api/billing/invoices
-export const POST = withLicense('laboratory', async (request: NextRequest) => {
+export const POST = withLicense('laboratory', async (request: Request) => {
     try {
         const session = await auth()
         if (!session?.user) {

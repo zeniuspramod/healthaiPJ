@@ -4,7 +4,7 @@
  */
 
 import crypto from 'crypto'
-import { getDiagnosticTenantContext } from '@healthai/database'
+import { getDiagnosticTenantContext, getTenantContext, managementDb } from '@healthai/database'
 import type {
     PortalAdapter,
     CreateSessionParams,
@@ -22,7 +22,8 @@ export class TenantAdapter implements PortalAdapter {
             throw new Error('tenantId is required for tenant portal')
         }
 
-        const { db } = await getDiagnosticTenantContext(params.tenantId)
+        // Determine correct DB context
+        const db = await this.getDb(params.tenantId, params.tenantType)
 
         const sessionToken = this.generateToken()
         const refreshToken = this.generateToken()
@@ -87,7 +88,7 @@ export class TenantAdapter implements PortalAdapter {
             throw new Error('tenantId is required for tenant portal')
         }
 
-        const { db } = await getDiagnosticTenantContext(tenantId)
+        const db = await this.getDb(tenantId)
 
         const session = await db.userSession.findUnique({
             where: { sessionToken },
@@ -130,7 +131,7 @@ export class TenantAdapter implements PortalAdapter {
             throw new Error('tenantId is required for tenant portal')
         }
 
-        const { db } = await getDiagnosticTenantContext(tenantId)
+        const db = await this.getDb(tenantId)
 
         await db.userSession.update({
             where: { id: sessionId },
@@ -148,7 +149,7 @@ export class TenantAdapter implements PortalAdapter {
             throw new Error('tenantId is required for tenant portal')
         }
 
-        const { db } = await getDiagnosticTenantContext(tenantId)
+        const db = await this.getDb(tenantId)
 
         const sessions = await db.userSession.findMany({
             where: {
@@ -170,7 +171,7 @@ export class TenantAdapter implements PortalAdapter {
             throw new Error('tenantId is required for tenant portal')
         }
 
-        const { db } = await getDiagnosticTenantContext(tenantId)
+        const db = await this.getDb(tenantId)
 
         const session = await db.userSession.findUnique({
             where: { refreshToken },
@@ -226,7 +227,7 @@ export class TenantAdapter implements PortalAdapter {
             throw new Error('tenantId is required for tenant portal')
         }
 
-        const { db } = await getDiagnosticTenantContext(tenantId)
+        const db = await this.getDb(tenantId)
 
         await db.userSession.update({
             where: { id: sessionId },
@@ -242,7 +243,7 @@ export class TenantAdapter implements PortalAdapter {
             return
         }
 
-        const { db } = await getDiagnosticTenantContext(tenantId)
+        const db = await this.getDb(tenantId)
 
         await db.userSessionActivity.create({
             data: {
@@ -279,6 +280,27 @@ export class TenantAdapter implements PortalAdapter {
                 role: session.user.role,
                 isActive: session.user.isActive
             }
+        }
+    }
+    private async getDb(tenantId: string, typeHint?: string): Promise<any> {
+        // Use type hint if provided to avoid extra query
+        let type = typeHint
+
+        if (!type) {
+            const tenant = await managementDb.tenant.findUnique({
+                where: { id: tenantId },
+                select: { type: true }
+            })
+            if (!tenant) throw new Error(`Tenant ${tenantId} not found`)
+            type = tenant.type
+        }
+
+        if (type === 'diagnostic_center') {
+            const { db } = await getDiagnosticTenantContext(tenantId)
+            return db
+        } else {
+            const { db } = await getTenantContext(tenantId)
+            return db
         }
     }
 }

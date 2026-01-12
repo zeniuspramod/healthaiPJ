@@ -1,0 +1,171 @@
+{
+  "timestamp": "2026-01-10T19:31:41.535Z",
+  "environment": "development",
+  "overallStatus": "NOT_READY",
+  "checks": [
+    {
+      "category": "Environment",
+      "check": "Node.js Version",
+      "status": "PASSED",
+      "details": "Node.js v22.11.0 is supported",
+      "critical": false
+    },
+    {
+      "category": "Environment",
+      "check": "Environment Variables",
+      "status": "PASSED",
+      "details": "All required environment variables are set",
+      "critical": true
+    },
+    {
+      "category": "Environment",
+      "check": "Production Mode",
+      "status": "WARNING",
+      "details": "Running in development mode",
+      "critical": false,
+      "recommendation": "Set NODE_ENV=production for production deployment"
+    },
+    {
+      "category": "Database",
+      "check": "Management DB Connection",
+      "status": "PASSED",
+      "details": "Connected in 73ms",
+      "critical": true
+    },
+    {
+      "category": "Database",
+      "check": "Tenant DB Connections",
+      "status": "PASSED",
+      "details": "All 1 tenant databases accessible",
+      "critical": true
+    },
+    {
+      "category": "Services",
+      "check": "AuthIdentityService",
+      "status": "PASSED",
+      "details": "AuthIdentityService is accessible",
+      "critical": true
+    },
+    {
+      "category": "Services",
+      "check": "PasswordMigrationService",
+      "status": "PASSED",
+      "details": "Migration service accessible, found 0 tenants needing migration",
+      "critical": true
+    },
+    {
+      "category": "Migration",
+      "check": "Migration Scope",
+      "status": "PASSED",
+      "details": "No tenants require migration",
+      "critical": false
+    },
+    {
+      "category": "Migration",
+      "check": "Validation Method",
+      "status": "PASSED",
+      "details": "Migration validation method works",
+      "critical": false
+    },
+    {
+      "category": "Authentication",
+      "check": "AuthIdentity Schema",
+      "status": "PASSED",
+      "details": "AuthIdentity table has all required fields",
+      "critical": true
+    },
+    {
+      "category": "Authentication",
+      "check": "Authentication Services",
+      "status": "FAILED",
+      "details": "Authentication validation failed: PrismaClientKnownRequestError: \nInvalid `prisma.$queryRaw()` invocation:\n\n\nRaw query failed. Code: `42P01`. Message: `relation \"AuthIdentity\" does not exist`",
+      "critical": true
+    },
+    {
+      "category": "Data Integrity",
+      "check": "Data Integrity",
+      "status": "FAILED",
+      "details": "Data integrity check failed: PrismaClientKnownRequestError: \nInvalid `prisma.$queryRaw()` invocation:\n\n\nRaw query failed. Code: `42P01`. Message: `relation \"AuthIdentity\" does not exist`",
+      "critical": false
+    },
+    {
+      "category": "Tenants",
+      "check": "Active Tenants",
+      "status": "PASSED",
+      "details": "Found 1 active tenants",
+      "critical": false
+    },
+    {
+      "category": "Tenants",
+      "check": "Tenant Configuration",
+      "status": "FAILED",
+      "details": "Tenant validation failed: PrismaClientValidationError: \nInvalid `managementDb.tenant.count()` invocation in\nC:\\Users\\pramo\\OneDrive - Zenius IT Services Private Limited\\healthai\\healthai-platform\\apps\\tenant\\scripts\\validate-production-readiness.ts:390:58\n\n  387 this.addCheck('Tenants', 'Active Tenants', 'PASSED', `Found ${activeTenants} active tenants`, false)\n  388 \n  389 // Check tenant database URLs\n→ 390 const tenantsWithoutDb = await managementDb.tenant.count({\n        select: {\n          _count: {\n            select: {\n              _all: true\n            }\n          }\n        },\n        where: {\n          status: \"active\",\n          OR: [\n            {\n              databaseUrl: null\n            },\n            {\n              databaseUrl: \"\"\n            }\n          ]\n        }\n      })\n\nUnknown argument `databaseUrl`. Did you mean `databasePort`? Available options are marked with ?.",
+      "critical": true
+    },
+    {
+      "category": "Capacity",
+      "check": "Memory Usage",
+      "status": "PASSED",
+      "details": "Memory usage: 37MB/70MB",
+      "critical": false
+    },
+    {
+      "category": "Capacity",
+      "check": "Database Connections",
+      "status": "PASSED",
+      "details": "Active connections: 1",
+      "critical": false
+    },
+    {
+      "category": "Backup",
+      "check": "Database Backup",
+      "status": "WARNING",
+      "details": "Backup system validation not implemented",
+      "critical": false,
+      "recommendation": "Ensure database backups are configured and tested"
+    },
+    {
+      "category": "Backup",
+      "check": "Application Backup",
+      "status": "WARNING",
+      "details": "Application backup validation not implemented",
+      "critical": false,
+      "recommendation": "Ensure application state can be restored"
+    },
+    {
+      "category": "Security",
+      "check": "Encryption Key",
+      "status": "PASSED",
+      "details": "Database encryption key is configured",
+      "critical": true
+    },
+    {
+      "category": "Security",
+      "check": "Session Secret",
+      "status": "PASSED",
+      "details": "Session secret is configured",
+      "critical": true
+    },
+    {
+      "category": "Security",
+      "check": "NextAuth Secret",
+      "status": "PASSED",
+      "details": "NextAuth secret is configured",
+      "critical": true
+    }
+  ],
+  "summary": {
+    "totalChecks": 21,
+    "passed": 15,
+    "failed": 3,
+    "warnings": 3,
+    "criticalFailures": 2
+  },
+  "recommendations": [
+    "❌ System is NOT READY for production migration",
+    "Resolve all critical failures before proceeding",
+    "Monitor system closely during migration",
+    "Ensure backup and rollback procedures are tested",
+    "Have support team on standby during migration"
+  ]
+}

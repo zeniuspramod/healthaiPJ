@@ -2,10 +2,10 @@ import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
 /**
- * Middleware for Super Admin Portal
+ * Proxy for Super Admin Portal (Next.js 16 compatible)
  * Validates Auth Gateway sessions
  */
-export async function middleware(request: NextRequest) {
+export default async function proxy(request: NextRequest) {
     const { pathname } = request.nextUrl
 
     // Public routes that don't require authentication
@@ -65,7 +65,7 @@ export async function middleware(request: NextRequest) {
             throw error
         }
 
-        console.error('[Middleware] Error validating auth gateway session:', error)
+        console.error('[Proxy] Error validating auth gateway session:', error)
         const publicAuthGatewayUrl = process.env.NEXT_PUBLIC_AUTH_GATEWAY_URL || 'http://localhost:3004'
         return NextResponse.redirect(new URL(`${publicAuthGatewayUrl}/login?error=session_error`, request.url))
     }
