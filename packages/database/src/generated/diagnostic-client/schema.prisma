@@ -35,9 +35,9 @@ model TenantConfig {
   workingHoursEnd   String @default("17:00")
 
   // Localization settings
-  // currency             String   @default("INR")
-  // dateFormat           String   @default("DD/MM/YYYY")
-  // systemOfMeasurement  String   @default("metric")
+  currency            String @default("INR")
+  dateFormat          String @default("DD/MM/YYYY")
+  systemOfMeasurement String @default("metric")
 
   // Cached License Data (refreshed periodically)
   cachedLicenses      Json? // LicenseType[]
@@ -49,6 +49,206 @@ model TenantConfig {
   updatedAt DateTime @updatedAt
 
   @@map("tenant_config")
+}
+
+model VoiceAgentConfig {
+  id           String  @id @default(cuid())
+  tenantId     String  @unique
+  isActive     Boolean @default(false)
+  agentName    String  @default("HealthAI Assistant")
+  systemPrompt String  @db.Text // "You are a helpful assistant..."
+  voiceId      String  @default("aura-asteria-en")
+  allowedTools Json    @default("[]") // ["checkAvailability", "confirmAppointment"]
+
+  firstMessage String? @default("Hello! How can I help you today?")
+
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+
+  // Relations
+  @@index([tenantId])
+  @@map("voice_agent_configs")
+}
+
+// ============================================
+// OMNI-CHANNEL AGENT SYSTEM
+// ============================================
+
+model Agent {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Agent Identity
+  name        String // "Customer Support Agent"
+  slug        String // "support-agent"
+  description String? @db.Text
+  agentType   String // "master", "specialized", "outbound"
+
+  // Supported Channels
+  channels String[] // ["voice", "chat", "whatsapp", "email"]
+
+  // Channel-Specific Configurations (JSON for flexibility)
+  voiceConfig    Json? // { providerId, voiceId, greeting, language }
+  chatConfig     Json? // { greeting, avatar, theme }
+  whatsappConfig Json? // { greeting, templates }
+  emailConfig    Json? // { signature, autoReply }
+
+  // LLM Configuration (for non-voice channels)
+  llmConfig Json? // { provider: "openai"|"anthropic", integrationId, model, temperature, maxTokens }
+
+  // Core Agent Configuration (Channel-Independent)
+  systemPrompt String @db.Text
+  allowedTools Json   @default("[]")
+
+  // Routing (for master agents)
+  isRouter     Boolean @default(false)
+  routingRules Json? // Intent classification rules
+
+  // Conversation Settings
+  maxTurns        Int?    @default(50)
+  fallbackMessage String?
+
+  // Outbound Settings
+  isOutbound Boolean @default(false)
+
+  // Status
+  isActive Boolean @default(true)
+  priority Int     @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  handoffs         AgentHandoff[] @relation("FromAgent")
+  receivedHandoffs AgentHandoff[] @relation("ToAgent")
+  conversations    Conversation[]
+  campaigns        Campaign[]
+
+  @@unique([tenantId, slug])
+  @@index([tenantId, agentType])
+  @@index([tenantId, isActive])
+  @@map("agents")
+}
+
+model AgentHandoff {
+  id       String @id @default(cuid())
+  tenantId String
+
+  fromAgentId String
+  fromAgent   Agent  @relation("FromAgent", fields: [fromAgentId], references: [id], onDelete: Cascade)
+
+  toAgentId String
+  toAgent   Agent  @relation("ToAgent", fields: [toAgentId], references: [id], onDelete: Cascade)
+
+  // Handoff Conditions (Channel-Independent)
+  intent     String? // "book_appointment", "billing_inquiry"
+  keywords   String[] // Trigger words
+  confidence Float    @default(0.7)
+
+  // Handoff Behavior
+  handoffMessage String? // "Let me connect you to our specialist"
+  returnToMaster Boolean @default(true)
+
+  isActive Boolean @default(true)
+  priority Int     @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+  @@index([fromAgentId])
+  @@index([toAgentId])
+  @@map("agent_handoffs")
+}
+
+model Conversation {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Channel Info
+  channel   String // "voice", "chat", "whatsapp", "email", "sms"
+  channelId String? // External ID (callSid, chatId, whatsappId)
+
+  // Participant Info
+  userId       String? // If authenticated user
+  contactPhone String?
+  contactEmail String?
+  contactName  String?
+
+  // Agent Assignment
+  agentId   String?
+  agent     Agent?  @relation(fields: [agentId], references: [id])
+  agentPath Json? // [agentId1, agentId2] if handoffs occurred
+
+  // Campaign (for outbound)
+  campaignId String?
+
+  // Conversation State
+  status    String // "active", "completed", "abandoned", "transferred"
+  direction String // "inbound", "outbound"
+
+  // Outcome
+  duration     Int? // seconds (for voice/chat)
+  messageCount Int     @default(0)
+  outcome      Json? // Structured outcome data
+  sentiment    String? // "positive", "neutral", "negative"
+
+  // Content
+  summary String? @db.Text
+
+  // Provider Info (for voice)
+  provider   String? // "deepgram", "openai-realtime" (for voice channel)
+  providerId String? // Integration ID used
+
+  // Cost Tracking
+  estimatedCost Float?
+
+  // Metadata
+  metadata Json?
+
+  startedAt   DateTime  @default(now())
+  completedAt DateTime?
+
+  // Relations
+  messages ConversationMessage[]
+
+  @@index([tenantId, channel])
+  @@index([tenantId, status])
+  @@index([tenantId, startedAt])
+  @@index([agentId])
+  @@index([campaignId])
+  @@index([channelId])
+  @@index([contactPhone])
+  @@index([contactEmail])
+  @@map("conversations")
+}
+
+model ConversationMessage {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  // Message Content
+  role        String // "user", "agent", "system"
+  content     String @db.Text
+  contentType String @default("text") // "text", "audio", "image", "file", "location"
+
+  // Channel-Specific Data
+  channel     String // "voice", "chat", "whatsapp", "email"
+  channelData Json? // Channel-specific metadata (e.g., audio duration, file URL)
+
+  // Tool Calls (for agent messages with function calling)
+  toolCalls   Json?
+  toolResults Json?
+
+  // Metadata
+  metadata Json?
+
+  createdAt DateTime @default(now())
+
+  @@index([conversationId])
+  @@index([createdAt])
+  @@map("conversation_messages")
 }
 
 // ============================================
@@ -1452,27 +1652,40 @@ model Campaign {
   targetAudience Json
   estimatedReach Int?
 
-  channels String[] // whatsapp, sms, email
+  channels String[] // voice, whatsapp, sms, email, chat
+
+  // Agent Assignment (for voice/chat channels)
+  agentId String?
+  agent   Agent?  @relation(fields: [agentId], references: [id])
 
   startDate DateTime
   endDate   DateTime?
   status    String // draft, scheduled, active, paused, completed
 
+  // Channel Templates
   whatsappTemplate String? @db.Text
   smsTemplate      String? @db.Text
   emailSubject     String?
   emailTemplate    String? @db.Text
+  voiceScript      String? @db.Text // For voice campaigns
 
   offerType  String?
   offerValue String?
   offerCode  String?
 
+  // General Metrics
   sentCount      Int   @default(0)
   deliveredCount Int   @default(0)
   openedCount    Int   @default(0)
   clickedCount   Int   @default(0)
   convertedCount Int   @default(0)
   revenue        Float @default(0)
+
+  // Voice Channel Metrics
+  voiceCallCount Int @default(0)
+  voiceAnswered  Int @default(0)
+  voiceCompleted Int @default(0)
+  voiceDuration  Int @default(0) // Total seconds
 
   createdBy String
   createdAt DateTime @default(now())
@@ -1482,6 +1695,7 @@ model Campaign {
 
   @@index([tenantId, status])
   @@index([type])
+  @@index([agentId])
   @@map("campaigns")
 }
 

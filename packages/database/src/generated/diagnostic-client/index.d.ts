@@ -19,6 +19,31 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
  */
 export type TenantConfig = $Result.DefaultSelection<Prisma.$TenantConfigPayload>
 /**
+ * Model VoiceAgentConfig
+ * 
+ */
+export type VoiceAgentConfig = $Result.DefaultSelection<Prisma.$VoiceAgentConfigPayload>
+/**
+ * Model Agent
+ * 
+ */
+export type Agent = $Result.DefaultSelection<Prisma.$AgentPayload>
+/**
+ * Model AgentHandoff
+ * 
+ */
+export type AgentHandoff = $Result.DefaultSelection<Prisma.$AgentHandoffPayload>
+/**
+ * Model Conversation
+ * 
+ */
+export type Conversation = $Result.DefaultSelection<Prisma.$ConversationPayload>
+/**
+ * Model ConversationMessage
+ * 
+ */
+export type ConversationMessage = $Result.DefaultSelection<Prisma.$ConversationMessagePayload>
+/**
  * Model Patient
  * 
  */
@@ -452,6 +477,56 @@ export class PrismaClient<
     * ```
     */
   get tenantConfig(): Prisma.TenantConfigDelegate<ExtArgs>;
+
+  /**
+   * `prisma.voiceAgentConfig`: Exposes CRUD operations for the **VoiceAgentConfig** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more VoiceAgentConfigs
+    * const voiceAgentConfigs = await prisma.voiceAgentConfig.findMany()
+    * ```
+    */
+  get voiceAgentConfig(): Prisma.VoiceAgentConfigDelegate<ExtArgs>;
+
+  /**
+   * `prisma.agent`: Exposes CRUD operations for the **Agent** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Agents
+    * const agents = await prisma.agent.findMany()
+    * ```
+    */
+  get agent(): Prisma.AgentDelegate<ExtArgs>;
+
+  /**
+   * `prisma.agentHandoff`: Exposes CRUD operations for the **AgentHandoff** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AgentHandoffs
+    * const agentHandoffs = await prisma.agentHandoff.findMany()
+    * ```
+    */
+  get agentHandoff(): Prisma.AgentHandoffDelegate<ExtArgs>;
+
+  /**
+   * `prisma.conversation`: Exposes CRUD operations for the **Conversation** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Conversations
+    * const conversations = await prisma.conversation.findMany()
+    * ```
+    */
+  get conversation(): Prisma.ConversationDelegate<ExtArgs>;
+
+  /**
+   * `prisma.conversationMessage`: Exposes CRUD operations for the **ConversationMessage** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ConversationMessages
+    * const conversationMessages = await prisma.conversationMessage.findMany()
+    * ```
+    */
+  get conversationMessage(): Prisma.ConversationMessageDelegate<ExtArgs>;
 
   /**
    * `prisma.patient`: Exposes CRUD operations for the **Patient** model.
@@ -1374,6 +1449,11 @@ export namespace Prisma {
 
   export const ModelName: {
     TenantConfig: 'TenantConfig',
+    VoiceAgentConfig: 'VoiceAgentConfig',
+    Agent: 'Agent',
+    AgentHandoff: 'AgentHandoff',
+    Conversation: 'Conversation',
+    ConversationMessage: 'ConversationMessage',
     Patient: 'Patient',
     LabTest: 'LabTest',
     TestParameter: 'TestParameter',
@@ -1437,7 +1517,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "tenantConfig" | "patient" | "labTest" | "testParameter" | "testParameterReferenceRange" | "testPackage" | "testPackageItem" | "appointmentSlot" | "appointment" | "labOrder" | "labOrderItem" | "sampleTracking" | "qualityControl" | "labResult" | "labResultItem" | "labResultHistory" | "imagingService" | "imagingOrder" | "imagingOrderItem" | "imagingOrderHistory" | "consultationService" | "consultation" | "prescription" | "discount" | "discountApplication" | "payment" | "equipment" | "slotAvailability" | "referringProvider" | "commissionLedger" | "user" | "userSession" | "userSessionActivity" | "securityEvent" | "userSchedule" | "holiday" | "slotTemplate" | "campaign" | "campaignMessage" | "lead" | "leadActivity" | "leadImportBatch" | "whatsAppConversation" | "whatsAppMessage" | "whatsAppTemplate" | "scheduledReminder" | "messageQueue" | "integration" | "integrationLog"
+      modelProps: "tenantConfig" | "voiceAgentConfig" | "agent" | "agentHandoff" | "conversation" | "conversationMessage" | "patient" | "labTest" | "testParameter" | "testParameterReferenceRange" | "testPackage" | "testPackageItem" | "appointmentSlot" | "appointment" | "labOrder" | "labOrderItem" | "sampleTracking" | "qualityControl" | "labResult" | "labResultItem" | "labResultHistory" | "imagingService" | "imagingOrder" | "imagingOrderItem" | "imagingOrderHistory" | "consultationService" | "consultation" | "prescription" | "discount" | "discountApplication" | "payment" | "equipment" | "slotAvailability" | "referringProvider" | "commissionLedger" | "user" | "userSession" | "userSessionActivity" | "securityEvent" | "userSchedule" | "holiday" | "slotTemplate" | "campaign" | "campaignMessage" | "lead" | "leadActivity" | "leadImportBatch" | "whatsAppConversation" | "whatsAppMessage" | "whatsAppTemplate" | "scheduledReminder" | "messageQueue" | "integration" | "integrationLog"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1508,6 +1588,356 @@ export namespace Prisma {
           count: {
             args: Prisma.TenantConfigCountArgs<ExtArgs>
             result: $Utils.Optional<TenantConfigCountAggregateOutputType> | number
+          }
+        }
+      }
+      VoiceAgentConfig: {
+        payload: Prisma.$VoiceAgentConfigPayload<ExtArgs>
+        fields: Prisma.VoiceAgentConfigFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.VoiceAgentConfigFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VoiceAgentConfigPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.VoiceAgentConfigFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VoiceAgentConfigPayload>
+          }
+          findFirst: {
+            args: Prisma.VoiceAgentConfigFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VoiceAgentConfigPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.VoiceAgentConfigFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VoiceAgentConfigPayload>
+          }
+          findMany: {
+            args: Prisma.VoiceAgentConfigFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VoiceAgentConfigPayload>[]
+          }
+          create: {
+            args: Prisma.VoiceAgentConfigCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VoiceAgentConfigPayload>
+          }
+          createMany: {
+            args: Prisma.VoiceAgentConfigCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.VoiceAgentConfigCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VoiceAgentConfigPayload>[]
+          }
+          delete: {
+            args: Prisma.VoiceAgentConfigDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VoiceAgentConfigPayload>
+          }
+          update: {
+            args: Prisma.VoiceAgentConfigUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VoiceAgentConfigPayload>
+          }
+          deleteMany: {
+            args: Prisma.VoiceAgentConfigDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.VoiceAgentConfigUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.VoiceAgentConfigUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VoiceAgentConfigPayload>
+          }
+          aggregate: {
+            args: Prisma.VoiceAgentConfigAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateVoiceAgentConfig>
+          }
+          groupBy: {
+            args: Prisma.VoiceAgentConfigGroupByArgs<ExtArgs>
+            result: $Utils.Optional<VoiceAgentConfigGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.VoiceAgentConfigCountArgs<ExtArgs>
+            result: $Utils.Optional<VoiceAgentConfigCountAggregateOutputType> | number
+          }
+        }
+      }
+      Agent: {
+        payload: Prisma.$AgentPayload<ExtArgs>
+        fields: Prisma.AgentFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AgentFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AgentFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentPayload>
+          }
+          findFirst: {
+            args: Prisma.AgentFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AgentFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentPayload>
+          }
+          findMany: {
+            args: Prisma.AgentFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentPayload>[]
+          }
+          create: {
+            args: Prisma.AgentCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentPayload>
+          }
+          createMany: {
+            args: Prisma.AgentCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AgentCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentPayload>[]
+          }
+          delete: {
+            args: Prisma.AgentDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentPayload>
+          }
+          update: {
+            args: Prisma.AgentUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentPayload>
+          }
+          deleteMany: {
+            args: Prisma.AgentDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AgentUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.AgentUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentPayload>
+          }
+          aggregate: {
+            args: Prisma.AgentAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAgent>
+          }
+          groupBy: {
+            args: Prisma.AgentGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AgentGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AgentCountArgs<ExtArgs>
+            result: $Utils.Optional<AgentCountAggregateOutputType> | number
+          }
+        }
+      }
+      AgentHandoff: {
+        payload: Prisma.$AgentHandoffPayload<ExtArgs>
+        fields: Prisma.AgentHandoffFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AgentHandoffFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentHandoffPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AgentHandoffFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentHandoffPayload>
+          }
+          findFirst: {
+            args: Prisma.AgentHandoffFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentHandoffPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AgentHandoffFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentHandoffPayload>
+          }
+          findMany: {
+            args: Prisma.AgentHandoffFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentHandoffPayload>[]
+          }
+          create: {
+            args: Prisma.AgentHandoffCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentHandoffPayload>
+          }
+          createMany: {
+            args: Prisma.AgentHandoffCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AgentHandoffCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentHandoffPayload>[]
+          }
+          delete: {
+            args: Prisma.AgentHandoffDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentHandoffPayload>
+          }
+          update: {
+            args: Prisma.AgentHandoffUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentHandoffPayload>
+          }
+          deleteMany: {
+            args: Prisma.AgentHandoffDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AgentHandoffUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.AgentHandoffUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AgentHandoffPayload>
+          }
+          aggregate: {
+            args: Prisma.AgentHandoffAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAgentHandoff>
+          }
+          groupBy: {
+            args: Prisma.AgentHandoffGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AgentHandoffGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AgentHandoffCountArgs<ExtArgs>
+            result: $Utils.Optional<AgentHandoffCountAggregateOutputType> | number
+          }
+        }
+      }
+      Conversation: {
+        payload: Prisma.$ConversationPayload<ExtArgs>
+        fields: Prisma.ConversationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ConversationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ConversationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationPayload>
+          }
+          findFirst: {
+            args: Prisma.ConversationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ConversationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationPayload>
+          }
+          findMany: {
+            args: Prisma.ConversationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationPayload>[]
+          }
+          create: {
+            args: Prisma.ConversationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationPayload>
+          }
+          createMany: {
+            args: Prisma.ConversationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ConversationCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationPayload>[]
+          }
+          delete: {
+            args: Prisma.ConversationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationPayload>
+          }
+          update: {
+            args: Prisma.ConversationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationPayload>
+          }
+          deleteMany: {
+            args: Prisma.ConversationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ConversationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.ConversationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationPayload>
+          }
+          aggregate: {
+            args: Prisma.ConversationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateConversation>
+          }
+          groupBy: {
+            args: Prisma.ConversationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ConversationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ConversationCountArgs<ExtArgs>
+            result: $Utils.Optional<ConversationCountAggregateOutputType> | number
+          }
+        }
+      }
+      ConversationMessage: {
+        payload: Prisma.$ConversationMessagePayload<ExtArgs>
+        fields: Prisma.ConversationMessageFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ConversationMessageFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationMessagePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ConversationMessageFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationMessagePayload>
+          }
+          findFirst: {
+            args: Prisma.ConversationMessageFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationMessagePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ConversationMessageFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationMessagePayload>
+          }
+          findMany: {
+            args: Prisma.ConversationMessageFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationMessagePayload>[]
+          }
+          create: {
+            args: Prisma.ConversationMessageCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationMessagePayload>
+          }
+          createMany: {
+            args: Prisma.ConversationMessageCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ConversationMessageCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationMessagePayload>[]
+          }
+          delete: {
+            args: Prisma.ConversationMessageDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationMessagePayload>
+          }
+          update: {
+            args: Prisma.ConversationMessageUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationMessagePayload>
+          }
+          deleteMany: {
+            args: Prisma.ConversationMessageDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ConversationMessageUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.ConversationMessageUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationMessagePayload>
+          }
+          aggregate: {
+            args: Prisma.ConversationMessageAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateConversationMessage>
+          }
+          groupBy: {
+            args: Prisma.ConversationMessageGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ConversationMessageGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ConversationMessageCountArgs<ExtArgs>
+            result: $Utils.Optional<ConversationMessageCountAggregateOutputType> | number
           }
         }
       }
@@ -5028,6 +5458,95 @@ export namespace Prisma {
 
 
   /**
+   * Count Type AgentCountOutputType
+   */
+
+  export type AgentCountOutputType = {
+    handoffs: number
+    receivedHandoffs: number
+    conversations: number
+    campaigns: number
+  }
+
+  export type AgentCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    handoffs?: boolean | AgentCountOutputTypeCountHandoffsArgs
+    receivedHandoffs?: boolean | AgentCountOutputTypeCountReceivedHandoffsArgs
+    conversations?: boolean | AgentCountOutputTypeCountConversationsArgs
+    campaigns?: boolean | AgentCountOutputTypeCountCampaignsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * AgentCountOutputType without action
+   */
+  export type AgentCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentCountOutputType
+     */
+    select?: AgentCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * AgentCountOutputType without action
+   */
+  export type AgentCountOutputTypeCountHandoffsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AgentHandoffWhereInput
+  }
+
+  /**
+   * AgentCountOutputType without action
+   */
+  export type AgentCountOutputTypeCountReceivedHandoffsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AgentHandoffWhereInput
+  }
+
+  /**
+   * AgentCountOutputType without action
+   */
+  export type AgentCountOutputTypeCountConversationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ConversationWhereInput
+  }
+
+  /**
+   * AgentCountOutputType without action
+   */
+  export type AgentCountOutputTypeCountCampaignsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CampaignWhereInput
+  }
+
+
+  /**
+   * Count Type ConversationCountOutputType
+   */
+
+  export type ConversationCountOutputType = {
+    messages: number
+  }
+
+  export type ConversationCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    messages?: boolean | ConversationCountOutputTypeCountMessagesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ConversationCountOutputType without action
+   */
+  export type ConversationCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationCountOutputType
+     */
+    select?: ConversationCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ConversationCountOutputType without action
+   */
+  export type ConversationCountOutputTypeCountMessagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ConversationMessageWhereInput
+  }
+
+
+  /**
    * Count Type PatientCountOutputType
    */
 
@@ -5861,6 +6380,9 @@ export namespace Prisma {
     timezone: string | null
     workingHoursStart: string | null
     workingHoursEnd: string | null
+    currency: string | null
+    dateFormat: string | null
+    systemOfMeasurement: string | null
     lastLicenseSync: Date | null
     lastIntegrationSync: Date | null
     createdAt: Date | null
@@ -5878,6 +6400,9 @@ export namespace Prisma {
     timezone: string | null
     workingHoursStart: string | null
     workingHoursEnd: string | null
+    currency: string | null
+    dateFormat: string | null
+    systemOfMeasurement: string | null
     lastLicenseSync: Date | null
     lastIntegrationSync: Date | null
     createdAt: Date | null
@@ -5895,6 +6420,9 @@ export namespace Prisma {
     timezone: number
     workingHoursStart: number
     workingHoursEnd: number
+    currency: number
+    dateFormat: number
+    systemOfMeasurement: number
     cachedLicenses: number
     cachedIntegrations: number
     lastLicenseSync: number
@@ -5916,6 +6444,9 @@ export namespace Prisma {
     timezone?: true
     workingHoursStart?: true
     workingHoursEnd?: true
+    currency?: true
+    dateFormat?: true
+    systemOfMeasurement?: true
     lastLicenseSync?: true
     lastIntegrationSync?: true
     createdAt?: true
@@ -5933,6 +6464,9 @@ export namespace Prisma {
     timezone?: true
     workingHoursStart?: true
     workingHoursEnd?: true
+    currency?: true
+    dateFormat?: true
+    systemOfMeasurement?: true
     lastLicenseSync?: true
     lastIntegrationSync?: true
     createdAt?: true
@@ -5950,6 +6484,9 @@ export namespace Prisma {
     timezone?: true
     workingHoursStart?: true
     workingHoursEnd?: true
+    currency?: true
+    dateFormat?: true
+    systemOfMeasurement?: true
     cachedLicenses?: true
     cachedIntegrations?: true
     lastLicenseSync?: true
@@ -6042,6 +6579,9 @@ export namespace Prisma {
     timezone: string
     workingHoursStart: string
     workingHoursEnd: string
+    currency: string
+    dateFormat: string
+    systemOfMeasurement: string
     cachedLicenses: JsonValue | null
     cachedIntegrations: JsonValue | null
     lastLicenseSync: Date | null
@@ -6078,6 +6618,9 @@ export namespace Prisma {
     timezone?: boolean
     workingHoursStart?: boolean
     workingHoursEnd?: boolean
+    currency?: boolean
+    dateFormat?: boolean
+    systemOfMeasurement?: boolean
     cachedLicenses?: boolean
     cachedIntegrations?: boolean
     lastLicenseSync?: boolean
@@ -6097,6 +6640,9 @@ export namespace Prisma {
     timezone?: boolean
     workingHoursStart?: boolean
     workingHoursEnd?: boolean
+    currency?: boolean
+    dateFormat?: boolean
+    systemOfMeasurement?: boolean
     cachedLicenses?: boolean
     cachedIntegrations?: boolean
     lastLicenseSync?: boolean
@@ -6116,6 +6662,9 @@ export namespace Prisma {
     timezone?: boolean
     workingHoursStart?: boolean
     workingHoursEnd?: boolean
+    currency?: boolean
+    dateFormat?: boolean
+    systemOfMeasurement?: boolean
     cachedLicenses?: boolean
     cachedIntegrations?: boolean
     lastLicenseSync?: boolean
@@ -6139,6 +6688,9 @@ export namespace Prisma {
       timezone: string
       workingHoursStart: string
       workingHoursEnd: string
+      currency: string
+      dateFormat: string
+      systemOfMeasurement: string
       cachedLicenses: Prisma.JsonValue | null
       cachedIntegrations: Prisma.JsonValue | null
       lastLicenseSync: Date | null
@@ -6548,6 +7100,9 @@ export namespace Prisma {
     readonly timezone: FieldRef<"TenantConfig", 'String'>
     readonly workingHoursStart: FieldRef<"TenantConfig", 'String'>
     readonly workingHoursEnd: FieldRef<"TenantConfig", 'String'>
+    readonly currency: FieldRef<"TenantConfig", 'String'>
+    readonly dateFormat: FieldRef<"TenantConfig", 'String'>
+    readonly systemOfMeasurement: FieldRef<"TenantConfig", 'String'>
     readonly cachedLicenses: FieldRef<"TenantConfig", 'Json'>
     readonly cachedIntegrations: FieldRef<"TenantConfig", 'Json'>
     readonly lastLicenseSync: FieldRef<"TenantConfig", 'DateTime'>
@@ -6839,6 +7394,5472 @@ export namespace Prisma {
      * Select specific fields to fetch from the TenantConfig
      */
     select?: TenantConfigSelect<ExtArgs> | null
+  }
+
+
+  /**
+   * Model VoiceAgentConfig
+   */
+
+  export type AggregateVoiceAgentConfig = {
+    _count: VoiceAgentConfigCountAggregateOutputType | null
+    _min: VoiceAgentConfigMinAggregateOutputType | null
+    _max: VoiceAgentConfigMaxAggregateOutputType | null
+  }
+
+  export type VoiceAgentConfigMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    isActive: boolean | null
+    agentName: string | null
+    systemPrompt: string | null
+    voiceId: string | null
+    firstMessage: string | null
+    updatedAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type VoiceAgentConfigMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    isActive: boolean | null
+    agentName: string | null
+    systemPrompt: string | null
+    voiceId: string | null
+    firstMessage: string | null
+    updatedAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type VoiceAgentConfigCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    isActive: number
+    agentName: number
+    systemPrompt: number
+    voiceId: number
+    allowedTools: number
+    firstMessage: number
+    updatedAt: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type VoiceAgentConfigMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    isActive?: true
+    agentName?: true
+    systemPrompt?: true
+    voiceId?: true
+    firstMessage?: true
+    updatedAt?: true
+    createdAt?: true
+  }
+
+  export type VoiceAgentConfigMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    isActive?: true
+    agentName?: true
+    systemPrompt?: true
+    voiceId?: true
+    firstMessage?: true
+    updatedAt?: true
+    createdAt?: true
+  }
+
+  export type VoiceAgentConfigCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    isActive?: true
+    agentName?: true
+    systemPrompt?: true
+    voiceId?: true
+    allowedTools?: true
+    firstMessage?: true
+    updatedAt?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type VoiceAgentConfigAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which VoiceAgentConfig to aggregate.
+     */
+    where?: VoiceAgentConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VoiceAgentConfigs to fetch.
+     */
+    orderBy?: VoiceAgentConfigOrderByWithRelationInput | VoiceAgentConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: VoiceAgentConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VoiceAgentConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VoiceAgentConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned VoiceAgentConfigs
+    **/
+    _count?: true | VoiceAgentConfigCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: VoiceAgentConfigMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: VoiceAgentConfigMaxAggregateInputType
+  }
+
+  export type GetVoiceAgentConfigAggregateType<T extends VoiceAgentConfigAggregateArgs> = {
+        [P in keyof T & keyof AggregateVoiceAgentConfig]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateVoiceAgentConfig[P]>
+      : GetScalarType<T[P], AggregateVoiceAgentConfig[P]>
+  }
+
+
+
+
+  export type VoiceAgentConfigGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: VoiceAgentConfigWhereInput
+    orderBy?: VoiceAgentConfigOrderByWithAggregationInput | VoiceAgentConfigOrderByWithAggregationInput[]
+    by: VoiceAgentConfigScalarFieldEnum[] | VoiceAgentConfigScalarFieldEnum
+    having?: VoiceAgentConfigScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: VoiceAgentConfigCountAggregateInputType | true
+    _min?: VoiceAgentConfigMinAggregateInputType
+    _max?: VoiceAgentConfigMaxAggregateInputType
+  }
+
+  export type VoiceAgentConfigGroupByOutputType = {
+    id: string
+    tenantId: string
+    isActive: boolean
+    agentName: string
+    systemPrompt: string
+    voiceId: string
+    allowedTools: JsonValue
+    firstMessage: string | null
+    updatedAt: Date
+    createdAt: Date
+    _count: VoiceAgentConfigCountAggregateOutputType | null
+    _min: VoiceAgentConfigMinAggregateOutputType | null
+    _max: VoiceAgentConfigMaxAggregateOutputType | null
+  }
+
+  type GetVoiceAgentConfigGroupByPayload<T extends VoiceAgentConfigGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<VoiceAgentConfigGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof VoiceAgentConfigGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], VoiceAgentConfigGroupByOutputType[P]>
+            : GetScalarType<T[P], VoiceAgentConfigGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type VoiceAgentConfigSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    isActive?: boolean
+    agentName?: boolean
+    systemPrompt?: boolean
+    voiceId?: boolean
+    allowedTools?: boolean
+    firstMessage?: boolean
+    updatedAt?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["voiceAgentConfig"]>
+
+  export type VoiceAgentConfigSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    isActive?: boolean
+    agentName?: boolean
+    systemPrompt?: boolean
+    voiceId?: boolean
+    allowedTools?: boolean
+    firstMessage?: boolean
+    updatedAt?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["voiceAgentConfig"]>
+
+  export type VoiceAgentConfigSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    isActive?: boolean
+    agentName?: boolean
+    systemPrompt?: boolean
+    voiceId?: boolean
+    allowedTools?: boolean
+    firstMessage?: boolean
+    updatedAt?: boolean
+    createdAt?: boolean
+  }
+
+
+  export type $VoiceAgentConfigPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "VoiceAgentConfig"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      isActive: boolean
+      agentName: string
+      systemPrompt: string
+      voiceId: string
+      allowedTools: Prisma.JsonValue
+      firstMessage: string | null
+      updatedAt: Date
+      createdAt: Date
+    }, ExtArgs["result"]["voiceAgentConfig"]>
+    composites: {}
+  }
+
+  type VoiceAgentConfigGetPayload<S extends boolean | null | undefined | VoiceAgentConfigDefaultArgs> = $Result.GetResult<Prisma.$VoiceAgentConfigPayload, S>
+
+  type VoiceAgentConfigCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<VoiceAgentConfigFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: VoiceAgentConfigCountAggregateInputType | true
+    }
+
+  export interface VoiceAgentConfigDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['VoiceAgentConfig'], meta: { name: 'VoiceAgentConfig' } }
+    /**
+     * Find zero or one VoiceAgentConfig that matches the filter.
+     * @param {VoiceAgentConfigFindUniqueArgs} args - Arguments to find a VoiceAgentConfig
+     * @example
+     * // Get one VoiceAgentConfig
+     * const voiceAgentConfig = await prisma.voiceAgentConfig.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends VoiceAgentConfigFindUniqueArgs>(args: SelectSubset<T, VoiceAgentConfigFindUniqueArgs<ExtArgs>>): Prisma__VoiceAgentConfigClient<$Result.GetResult<Prisma.$VoiceAgentConfigPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one VoiceAgentConfig that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {VoiceAgentConfigFindUniqueOrThrowArgs} args - Arguments to find a VoiceAgentConfig
+     * @example
+     * // Get one VoiceAgentConfig
+     * const voiceAgentConfig = await prisma.voiceAgentConfig.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends VoiceAgentConfigFindUniqueOrThrowArgs>(args: SelectSubset<T, VoiceAgentConfigFindUniqueOrThrowArgs<ExtArgs>>): Prisma__VoiceAgentConfigClient<$Result.GetResult<Prisma.$VoiceAgentConfigPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first VoiceAgentConfig that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VoiceAgentConfigFindFirstArgs} args - Arguments to find a VoiceAgentConfig
+     * @example
+     * // Get one VoiceAgentConfig
+     * const voiceAgentConfig = await prisma.voiceAgentConfig.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends VoiceAgentConfigFindFirstArgs>(args?: SelectSubset<T, VoiceAgentConfigFindFirstArgs<ExtArgs>>): Prisma__VoiceAgentConfigClient<$Result.GetResult<Prisma.$VoiceAgentConfigPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first VoiceAgentConfig that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VoiceAgentConfigFindFirstOrThrowArgs} args - Arguments to find a VoiceAgentConfig
+     * @example
+     * // Get one VoiceAgentConfig
+     * const voiceAgentConfig = await prisma.voiceAgentConfig.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends VoiceAgentConfigFindFirstOrThrowArgs>(args?: SelectSubset<T, VoiceAgentConfigFindFirstOrThrowArgs<ExtArgs>>): Prisma__VoiceAgentConfigClient<$Result.GetResult<Prisma.$VoiceAgentConfigPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more VoiceAgentConfigs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VoiceAgentConfigFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all VoiceAgentConfigs
+     * const voiceAgentConfigs = await prisma.voiceAgentConfig.findMany()
+     * 
+     * // Get first 10 VoiceAgentConfigs
+     * const voiceAgentConfigs = await prisma.voiceAgentConfig.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const voiceAgentConfigWithIdOnly = await prisma.voiceAgentConfig.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends VoiceAgentConfigFindManyArgs>(args?: SelectSubset<T, VoiceAgentConfigFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VoiceAgentConfigPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a VoiceAgentConfig.
+     * @param {VoiceAgentConfigCreateArgs} args - Arguments to create a VoiceAgentConfig.
+     * @example
+     * // Create one VoiceAgentConfig
+     * const VoiceAgentConfig = await prisma.voiceAgentConfig.create({
+     *   data: {
+     *     // ... data to create a VoiceAgentConfig
+     *   }
+     * })
+     * 
+     */
+    create<T extends VoiceAgentConfigCreateArgs>(args: SelectSubset<T, VoiceAgentConfigCreateArgs<ExtArgs>>): Prisma__VoiceAgentConfigClient<$Result.GetResult<Prisma.$VoiceAgentConfigPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many VoiceAgentConfigs.
+     * @param {VoiceAgentConfigCreateManyArgs} args - Arguments to create many VoiceAgentConfigs.
+     * @example
+     * // Create many VoiceAgentConfigs
+     * const voiceAgentConfig = await prisma.voiceAgentConfig.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends VoiceAgentConfigCreateManyArgs>(args?: SelectSubset<T, VoiceAgentConfigCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many VoiceAgentConfigs and returns the data saved in the database.
+     * @param {VoiceAgentConfigCreateManyAndReturnArgs} args - Arguments to create many VoiceAgentConfigs.
+     * @example
+     * // Create many VoiceAgentConfigs
+     * const voiceAgentConfig = await prisma.voiceAgentConfig.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many VoiceAgentConfigs and only return the `id`
+     * const voiceAgentConfigWithIdOnly = await prisma.voiceAgentConfig.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends VoiceAgentConfigCreateManyAndReturnArgs>(args?: SelectSubset<T, VoiceAgentConfigCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VoiceAgentConfigPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a VoiceAgentConfig.
+     * @param {VoiceAgentConfigDeleteArgs} args - Arguments to delete one VoiceAgentConfig.
+     * @example
+     * // Delete one VoiceAgentConfig
+     * const VoiceAgentConfig = await prisma.voiceAgentConfig.delete({
+     *   where: {
+     *     // ... filter to delete one VoiceAgentConfig
+     *   }
+     * })
+     * 
+     */
+    delete<T extends VoiceAgentConfigDeleteArgs>(args: SelectSubset<T, VoiceAgentConfigDeleteArgs<ExtArgs>>): Prisma__VoiceAgentConfigClient<$Result.GetResult<Prisma.$VoiceAgentConfigPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one VoiceAgentConfig.
+     * @param {VoiceAgentConfigUpdateArgs} args - Arguments to update one VoiceAgentConfig.
+     * @example
+     * // Update one VoiceAgentConfig
+     * const voiceAgentConfig = await prisma.voiceAgentConfig.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends VoiceAgentConfigUpdateArgs>(args: SelectSubset<T, VoiceAgentConfigUpdateArgs<ExtArgs>>): Prisma__VoiceAgentConfigClient<$Result.GetResult<Prisma.$VoiceAgentConfigPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more VoiceAgentConfigs.
+     * @param {VoiceAgentConfigDeleteManyArgs} args - Arguments to filter VoiceAgentConfigs to delete.
+     * @example
+     * // Delete a few VoiceAgentConfigs
+     * const { count } = await prisma.voiceAgentConfig.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends VoiceAgentConfigDeleteManyArgs>(args?: SelectSubset<T, VoiceAgentConfigDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more VoiceAgentConfigs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VoiceAgentConfigUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many VoiceAgentConfigs
+     * const voiceAgentConfig = await prisma.voiceAgentConfig.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends VoiceAgentConfigUpdateManyArgs>(args: SelectSubset<T, VoiceAgentConfigUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one VoiceAgentConfig.
+     * @param {VoiceAgentConfigUpsertArgs} args - Arguments to update or create a VoiceAgentConfig.
+     * @example
+     * // Update or create a VoiceAgentConfig
+     * const voiceAgentConfig = await prisma.voiceAgentConfig.upsert({
+     *   create: {
+     *     // ... data to create a VoiceAgentConfig
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the VoiceAgentConfig we want to update
+     *   }
+     * })
+     */
+    upsert<T extends VoiceAgentConfigUpsertArgs>(args: SelectSubset<T, VoiceAgentConfigUpsertArgs<ExtArgs>>): Prisma__VoiceAgentConfigClient<$Result.GetResult<Prisma.$VoiceAgentConfigPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of VoiceAgentConfigs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VoiceAgentConfigCountArgs} args - Arguments to filter VoiceAgentConfigs to count.
+     * @example
+     * // Count the number of VoiceAgentConfigs
+     * const count = await prisma.voiceAgentConfig.count({
+     *   where: {
+     *     // ... the filter for the VoiceAgentConfigs we want to count
+     *   }
+     * })
+    **/
+    count<T extends VoiceAgentConfigCountArgs>(
+      args?: Subset<T, VoiceAgentConfigCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], VoiceAgentConfigCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a VoiceAgentConfig.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VoiceAgentConfigAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends VoiceAgentConfigAggregateArgs>(args: Subset<T, VoiceAgentConfigAggregateArgs>): Prisma.PrismaPromise<GetVoiceAgentConfigAggregateType<T>>
+
+    /**
+     * Group by VoiceAgentConfig.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VoiceAgentConfigGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends VoiceAgentConfigGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: VoiceAgentConfigGroupByArgs['orderBy'] }
+        : { orderBy?: VoiceAgentConfigGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, VoiceAgentConfigGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetVoiceAgentConfigGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the VoiceAgentConfig model
+   */
+  readonly fields: VoiceAgentConfigFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for VoiceAgentConfig.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__VoiceAgentConfigClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the VoiceAgentConfig model
+   */ 
+  interface VoiceAgentConfigFieldRefs {
+    readonly id: FieldRef<"VoiceAgentConfig", 'String'>
+    readonly tenantId: FieldRef<"VoiceAgentConfig", 'String'>
+    readonly isActive: FieldRef<"VoiceAgentConfig", 'Boolean'>
+    readonly agentName: FieldRef<"VoiceAgentConfig", 'String'>
+    readonly systemPrompt: FieldRef<"VoiceAgentConfig", 'String'>
+    readonly voiceId: FieldRef<"VoiceAgentConfig", 'String'>
+    readonly allowedTools: FieldRef<"VoiceAgentConfig", 'Json'>
+    readonly firstMessage: FieldRef<"VoiceAgentConfig", 'String'>
+    readonly updatedAt: FieldRef<"VoiceAgentConfig", 'DateTime'>
+    readonly createdAt: FieldRef<"VoiceAgentConfig", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * VoiceAgentConfig findUnique
+   */
+  export type VoiceAgentConfigFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VoiceAgentConfig
+     */
+    select?: VoiceAgentConfigSelect<ExtArgs> | null
+    /**
+     * Filter, which VoiceAgentConfig to fetch.
+     */
+    where: VoiceAgentConfigWhereUniqueInput
+  }
+
+  /**
+   * VoiceAgentConfig findUniqueOrThrow
+   */
+  export type VoiceAgentConfigFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VoiceAgentConfig
+     */
+    select?: VoiceAgentConfigSelect<ExtArgs> | null
+    /**
+     * Filter, which VoiceAgentConfig to fetch.
+     */
+    where: VoiceAgentConfigWhereUniqueInput
+  }
+
+  /**
+   * VoiceAgentConfig findFirst
+   */
+  export type VoiceAgentConfigFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VoiceAgentConfig
+     */
+    select?: VoiceAgentConfigSelect<ExtArgs> | null
+    /**
+     * Filter, which VoiceAgentConfig to fetch.
+     */
+    where?: VoiceAgentConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VoiceAgentConfigs to fetch.
+     */
+    orderBy?: VoiceAgentConfigOrderByWithRelationInput | VoiceAgentConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for VoiceAgentConfigs.
+     */
+    cursor?: VoiceAgentConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VoiceAgentConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VoiceAgentConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of VoiceAgentConfigs.
+     */
+    distinct?: VoiceAgentConfigScalarFieldEnum | VoiceAgentConfigScalarFieldEnum[]
+  }
+
+  /**
+   * VoiceAgentConfig findFirstOrThrow
+   */
+  export type VoiceAgentConfigFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VoiceAgentConfig
+     */
+    select?: VoiceAgentConfigSelect<ExtArgs> | null
+    /**
+     * Filter, which VoiceAgentConfig to fetch.
+     */
+    where?: VoiceAgentConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VoiceAgentConfigs to fetch.
+     */
+    orderBy?: VoiceAgentConfigOrderByWithRelationInput | VoiceAgentConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for VoiceAgentConfigs.
+     */
+    cursor?: VoiceAgentConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VoiceAgentConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VoiceAgentConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of VoiceAgentConfigs.
+     */
+    distinct?: VoiceAgentConfigScalarFieldEnum | VoiceAgentConfigScalarFieldEnum[]
+  }
+
+  /**
+   * VoiceAgentConfig findMany
+   */
+  export type VoiceAgentConfigFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VoiceAgentConfig
+     */
+    select?: VoiceAgentConfigSelect<ExtArgs> | null
+    /**
+     * Filter, which VoiceAgentConfigs to fetch.
+     */
+    where?: VoiceAgentConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VoiceAgentConfigs to fetch.
+     */
+    orderBy?: VoiceAgentConfigOrderByWithRelationInput | VoiceAgentConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing VoiceAgentConfigs.
+     */
+    cursor?: VoiceAgentConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VoiceAgentConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VoiceAgentConfigs.
+     */
+    skip?: number
+    distinct?: VoiceAgentConfigScalarFieldEnum | VoiceAgentConfigScalarFieldEnum[]
+  }
+
+  /**
+   * VoiceAgentConfig create
+   */
+  export type VoiceAgentConfigCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VoiceAgentConfig
+     */
+    select?: VoiceAgentConfigSelect<ExtArgs> | null
+    /**
+     * The data needed to create a VoiceAgentConfig.
+     */
+    data: XOR<VoiceAgentConfigCreateInput, VoiceAgentConfigUncheckedCreateInput>
+  }
+
+  /**
+   * VoiceAgentConfig createMany
+   */
+  export type VoiceAgentConfigCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many VoiceAgentConfigs.
+     */
+    data: VoiceAgentConfigCreateManyInput | VoiceAgentConfigCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * VoiceAgentConfig createManyAndReturn
+   */
+  export type VoiceAgentConfigCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VoiceAgentConfig
+     */
+    select?: VoiceAgentConfigSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many VoiceAgentConfigs.
+     */
+    data: VoiceAgentConfigCreateManyInput | VoiceAgentConfigCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * VoiceAgentConfig update
+   */
+  export type VoiceAgentConfigUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VoiceAgentConfig
+     */
+    select?: VoiceAgentConfigSelect<ExtArgs> | null
+    /**
+     * The data needed to update a VoiceAgentConfig.
+     */
+    data: XOR<VoiceAgentConfigUpdateInput, VoiceAgentConfigUncheckedUpdateInput>
+    /**
+     * Choose, which VoiceAgentConfig to update.
+     */
+    where: VoiceAgentConfigWhereUniqueInput
+  }
+
+  /**
+   * VoiceAgentConfig updateMany
+   */
+  export type VoiceAgentConfigUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update VoiceAgentConfigs.
+     */
+    data: XOR<VoiceAgentConfigUpdateManyMutationInput, VoiceAgentConfigUncheckedUpdateManyInput>
+    /**
+     * Filter which VoiceAgentConfigs to update
+     */
+    where?: VoiceAgentConfigWhereInput
+  }
+
+  /**
+   * VoiceAgentConfig upsert
+   */
+  export type VoiceAgentConfigUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VoiceAgentConfig
+     */
+    select?: VoiceAgentConfigSelect<ExtArgs> | null
+    /**
+     * The filter to search for the VoiceAgentConfig to update in case it exists.
+     */
+    where: VoiceAgentConfigWhereUniqueInput
+    /**
+     * In case the VoiceAgentConfig found by the `where` argument doesn't exist, create a new VoiceAgentConfig with this data.
+     */
+    create: XOR<VoiceAgentConfigCreateInput, VoiceAgentConfigUncheckedCreateInput>
+    /**
+     * In case the VoiceAgentConfig was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<VoiceAgentConfigUpdateInput, VoiceAgentConfigUncheckedUpdateInput>
+  }
+
+  /**
+   * VoiceAgentConfig delete
+   */
+  export type VoiceAgentConfigDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VoiceAgentConfig
+     */
+    select?: VoiceAgentConfigSelect<ExtArgs> | null
+    /**
+     * Filter which VoiceAgentConfig to delete.
+     */
+    where: VoiceAgentConfigWhereUniqueInput
+  }
+
+  /**
+   * VoiceAgentConfig deleteMany
+   */
+  export type VoiceAgentConfigDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which VoiceAgentConfigs to delete
+     */
+    where?: VoiceAgentConfigWhereInput
+  }
+
+  /**
+   * VoiceAgentConfig without action
+   */
+  export type VoiceAgentConfigDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VoiceAgentConfig
+     */
+    select?: VoiceAgentConfigSelect<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Agent
+   */
+
+  export type AggregateAgent = {
+    _count: AgentCountAggregateOutputType | null
+    _avg: AgentAvgAggregateOutputType | null
+    _sum: AgentSumAggregateOutputType | null
+    _min: AgentMinAggregateOutputType | null
+    _max: AgentMaxAggregateOutputType | null
+  }
+
+  export type AgentAvgAggregateOutputType = {
+    maxTurns: number | null
+    priority: number | null
+  }
+
+  export type AgentSumAggregateOutputType = {
+    maxTurns: number | null
+    priority: number | null
+  }
+
+  export type AgentMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    name: string | null
+    slug: string | null
+    description: string | null
+    agentType: string | null
+    systemPrompt: string | null
+    isRouter: boolean | null
+    maxTurns: number | null
+    fallbackMessage: string | null
+    isOutbound: boolean | null
+    isActive: boolean | null
+    priority: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AgentMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    name: string | null
+    slug: string | null
+    description: string | null
+    agentType: string | null
+    systemPrompt: string | null
+    isRouter: boolean | null
+    maxTurns: number | null
+    fallbackMessage: string | null
+    isOutbound: boolean | null
+    isActive: boolean | null
+    priority: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AgentCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    name: number
+    slug: number
+    description: number
+    agentType: number
+    channels: number
+    voiceConfig: number
+    chatConfig: number
+    whatsappConfig: number
+    emailConfig: number
+    llmConfig: number
+    systemPrompt: number
+    allowedTools: number
+    isRouter: number
+    routingRules: number
+    maxTurns: number
+    fallbackMessage: number
+    isOutbound: number
+    isActive: number
+    priority: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type AgentAvgAggregateInputType = {
+    maxTurns?: true
+    priority?: true
+  }
+
+  export type AgentSumAggregateInputType = {
+    maxTurns?: true
+    priority?: true
+  }
+
+  export type AgentMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    name?: true
+    slug?: true
+    description?: true
+    agentType?: true
+    systemPrompt?: true
+    isRouter?: true
+    maxTurns?: true
+    fallbackMessage?: true
+    isOutbound?: true
+    isActive?: true
+    priority?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AgentMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    name?: true
+    slug?: true
+    description?: true
+    agentType?: true
+    systemPrompt?: true
+    isRouter?: true
+    maxTurns?: true
+    fallbackMessage?: true
+    isOutbound?: true
+    isActive?: true
+    priority?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AgentCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    name?: true
+    slug?: true
+    description?: true
+    agentType?: true
+    channels?: true
+    voiceConfig?: true
+    chatConfig?: true
+    whatsappConfig?: true
+    emailConfig?: true
+    llmConfig?: true
+    systemPrompt?: true
+    allowedTools?: true
+    isRouter?: true
+    routingRules?: true
+    maxTurns?: true
+    fallbackMessage?: true
+    isOutbound?: true
+    isActive?: true
+    priority?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type AgentAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Agent to aggregate.
+     */
+    where?: AgentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Agents to fetch.
+     */
+    orderBy?: AgentOrderByWithRelationInput | AgentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AgentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Agents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Agents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Agents
+    **/
+    _count?: true | AgentCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: AgentAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AgentSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AgentMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AgentMaxAggregateInputType
+  }
+
+  export type GetAgentAggregateType<T extends AgentAggregateArgs> = {
+        [P in keyof T & keyof AggregateAgent]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAgent[P]>
+      : GetScalarType<T[P], AggregateAgent[P]>
+  }
+
+
+
+
+  export type AgentGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AgentWhereInput
+    orderBy?: AgentOrderByWithAggregationInput | AgentOrderByWithAggregationInput[]
+    by: AgentScalarFieldEnum[] | AgentScalarFieldEnum
+    having?: AgentScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AgentCountAggregateInputType | true
+    _avg?: AgentAvgAggregateInputType
+    _sum?: AgentSumAggregateInputType
+    _min?: AgentMinAggregateInputType
+    _max?: AgentMaxAggregateInputType
+  }
+
+  export type AgentGroupByOutputType = {
+    id: string
+    tenantId: string
+    name: string
+    slug: string
+    description: string | null
+    agentType: string
+    channels: string[]
+    voiceConfig: JsonValue | null
+    chatConfig: JsonValue | null
+    whatsappConfig: JsonValue | null
+    emailConfig: JsonValue | null
+    llmConfig: JsonValue | null
+    systemPrompt: string
+    allowedTools: JsonValue
+    isRouter: boolean
+    routingRules: JsonValue | null
+    maxTurns: number | null
+    fallbackMessage: string | null
+    isOutbound: boolean
+    isActive: boolean
+    priority: number
+    createdAt: Date
+    updatedAt: Date
+    _count: AgentCountAggregateOutputType | null
+    _avg: AgentAvgAggregateOutputType | null
+    _sum: AgentSumAggregateOutputType | null
+    _min: AgentMinAggregateOutputType | null
+    _max: AgentMaxAggregateOutputType | null
+  }
+
+  type GetAgentGroupByPayload<T extends AgentGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AgentGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AgentGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AgentGroupByOutputType[P]>
+            : GetScalarType<T[P], AgentGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AgentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    name?: boolean
+    slug?: boolean
+    description?: boolean
+    agentType?: boolean
+    channels?: boolean
+    voiceConfig?: boolean
+    chatConfig?: boolean
+    whatsappConfig?: boolean
+    emailConfig?: boolean
+    llmConfig?: boolean
+    systemPrompt?: boolean
+    allowedTools?: boolean
+    isRouter?: boolean
+    routingRules?: boolean
+    maxTurns?: boolean
+    fallbackMessage?: boolean
+    isOutbound?: boolean
+    isActive?: boolean
+    priority?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    handoffs?: boolean | Agent$handoffsArgs<ExtArgs>
+    receivedHandoffs?: boolean | Agent$receivedHandoffsArgs<ExtArgs>
+    conversations?: boolean | Agent$conversationsArgs<ExtArgs>
+    campaigns?: boolean | Agent$campaignsArgs<ExtArgs>
+    _count?: boolean | AgentCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["agent"]>
+
+  export type AgentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    name?: boolean
+    slug?: boolean
+    description?: boolean
+    agentType?: boolean
+    channels?: boolean
+    voiceConfig?: boolean
+    chatConfig?: boolean
+    whatsappConfig?: boolean
+    emailConfig?: boolean
+    llmConfig?: boolean
+    systemPrompt?: boolean
+    allowedTools?: boolean
+    isRouter?: boolean
+    routingRules?: boolean
+    maxTurns?: boolean
+    fallbackMessage?: boolean
+    isOutbound?: boolean
+    isActive?: boolean
+    priority?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["agent"]>
+
+  export type AgentSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    name?: boolean
+    slug?: boolean
+    description?: boolean
+    agentType?: boolean
+    channels?: boolean
+    voiceConfig?: boolean
+    chatConfig?: boolean
+    whatsappConfig?: boolean
+    emailConfig?: boolean
+    llmConfig?: boolean
+    systemPrompt?: boolean
+    allowedTools?: boolean
+    isRouter?: boolean
+    routingRules?: boolean
+    maxTurns?: boolean
+    fallbackMessage?: boolean
+    isOutbound?: boolean
+    isActive?: boolean
+    priority?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type AgentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    handoffs?: boolean | Agent$handoffsArgs<ExtArgs>
+    receivedHandoffs?: boolean | Agent$receivedHandoffsArgs<ExtArgs>
+    conversations?: boolean | Agent$conversationsArgs<ExtArgs>
+    campaigns?: boolean | Agent$campaignsArgs<ExtArgs>
+    _count?: boolean | AgentCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type AgentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $AgentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Agent"
+    objects: {
+      handoffs: Prisma.$AgentHandoffPayload<ExtArgs>[]
+      receivedHandoffs: Prisma.$AgentHandoffPayload<ExtArgs>[]
+      conversations: Prisma.$ConversationPayload<ExtArgs>[]
+      campaigns: Prisma.$CampaignPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      name: string
+      slug: string
+      description: string | null
+      agentType: string
+      channels: string[]
+      voiceConfig: Prisma.JsonValue | null
+      chatConfig: Prisma.JsonValue | null
+      whatsappConfig: Prisma.JsonValue | null
+      emailConfig: Prisma.JsonValue | null
+      llmConfig: Prisma.JsonValue | null
+      systemPrompt: string
+      allowedTools: Prisma.JsonValue
+      isRouter: boolean
+      routingRules: Prisma.JsonValue | null
+      maxTurns: number | null
+      fallbackMessage: string | null
+      isOutbound: boolean
+      isActive: boolean
+      priority: number
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["agent"]>
+    composites: {}
+  }
+
+  type AgentGetPayload<S extends boolean | null | undefined | AgentDefaultArgs> = $Result.GetResult<Prisma.$AgentPayload, S>
+
+  type AgentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<AgentFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: AgentCountAggregateInputType | true
+    }
+
+  export interface AgentDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Agent'], meta: { name: 'Agent' } }
+    /**
+     * Find zero or one Agent that matches the filter.
+     * @param {AgentFindUniqueArgs} args - Arguments to find a Agent
+     * @example
+     * // Get one Agent
+     * const agent = await prisma.agent.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AgentFindUniqueArgs>(args: SelectSubset<T, AgentFindUniqueArgs<ExtArgs>>): Prisma__AgentClient<$Result.GetResult<Prisma.$AgentPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one Agent that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {AgentFindUniqueOrThrowArgs} args - Arguments to find a Agent
+     * @example
+     * // Get one Agent
+     * const agent = await prisma.agent.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AgentFindUniqueOrThrowArgs>(args: SelectSubset<T, AgentFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AgentClient<$Result.GetResult<Prisma.$AgentPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first Agent that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgentFindFirstArgs} args - Arguments to find a Agent
+     * @example
+     * // Get one Agent
+     * const agent = await prisma.agent.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AgentFindFirstArgs>(args?: SelectSubset<T, AgentFindFirstArgs<ExtArgs>>): Prisma__AgentClient<$Result.GetResult<Prisma.$AgentPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first Agent that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgentFindFirstOrThrowArgs} args - Arguments to find a Agent
+     * @example
+     * // Get one Agent
+     * const agent = await prisma.agent.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AgentFindFirstOrThrowArgs>(args?: SelectSubset<T, AgentFindFirstOrThrowArgs<ExtArgs>>): Prisma__AgentClient<$Result.GetResult<Prisma.$AgentPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more Agents that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgentFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Agents
+     * const agents = await prisma.agent.findMany()
+     * 
+     * // Get first 10 Agents
+     * const agents = await prisma.agent.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const agentWithIdOnly = await prisma.agent.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AgentFindManyArgs>(args?: SelectSubset<T, AgentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AgentPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a Agent.
+     * @param {AgentCreateArgs} args - Arguments to create a Agent.
+     * @example
+     * // Create one Agent
+     * const Agent = await prisma.agent.create({
+     *   data: {
+     *     // ... data to create a Agent
+     *   }
+     * })
+     * 
+     */
+    create<T extends AgentCreateArgs>(args: SelectSubset<T, AgentCreateArgs<ExtArgs>>): Prisma__AgentClient<$Result.GetResult<Prisma.$AgentPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many Agents.
+     * @param {AgentCreateManyArgs} args - Arguments to create many Agents.
+     * @example
+     * // Create many Agents
+     * const agent = await prisma.agent.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AgentCreateManyArgs>(args?: SelectSubset<T, AgentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Agents and returns the data saved in the database.
+     * @param {AgentCreateManyAndReturnArgs} args - Arguments to create many Agents.
+     * @example
+     * // Create many Agents
+     * const agent = await prisma.agent.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Agents and only return the `id`
+     * const agentWithIdOnly = await prisma.agent.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AgentCreateManyAndReturnArgs>(args?: SelectSubset<T, AgentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AgentPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a Agent.
+     * @param {AgentDeleteArgs} args - Arguments to delete one Agent.
+     * @example
+     * // Delete one Agent
+     * const Agent = await prisma.agent.delete({
+     *   where: {
+     *     // ... filter to delete one Agent
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AgentDeleteArgs>(args: SelectSubset<T, AgentDeleteArgs<ExtArgs>>): Prisma__AgentClient<$Result.GetResult<Prisma.$AgentPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one Agent.
+     * @param {AgentUpdateArgs} args - Arguments to update one Agent.
+     * @example
+     * // Update one Agent
+     * const agent = await prisma.agent.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AgentUpdateArgs>(args: SelectSubset<T, AgentUpdateArgs<ExtArgs>>): Prisma__AgentClient<$Result.GetResult<Prisma.$AgentPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more Agents.
+     * @param {AgentDeleteManyArgs} args - Arguments to filter Agents to delete.
+     * @example
+     * // Delete a few Agents
+     * const { count } = await prisma.agent.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AgentDeleteManyArgs>(args?: SelectSubset<T, AgentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Agents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgentUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Agents
+     * const agent = await prisma.agent.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AgentUpdateManyArgs>(args: SelectSubset<T, AgentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Agent.
+     * @param {AgentUpsertArgs} args - Arguments to update or create a Agent.
+     * @example
+     * // Update or create a Agent
+     * const agent = await prisma.agent.upsert({
+     *   create: {
+     *     // ... data to create a Agent
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Agent we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AgentUpsertArgs>(args: SelectSubset<T, AgentUpsertArgs<ExtArgs>>): Prisma__AgentClient<$Result.GetResult<Prisma.$AgentPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of Agents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgentCountArgs} args - Arguments to filter Agents to count.
+     * @example
+     * // Count the number of Agents
+     * const count = await prisma.agent.count({
+     *   where: {
+     *     // ... the filter for the Agents we want to count
+     *   }
+     * })
+    **/
+    count<T extends AgentCountArgs>(
+      args?: Subset<T, AgentCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AgentCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Agent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AgentAggregateArgs>(args: Subset<T, AgentAggregateArgs>): Prisma.PrismaPromise<GetAgentAggregateType<T>>
+
+    /**
+     * Group by Agent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgentGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AgentGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AgentGroupByArgs['orderBy'] }
+        : { orderBy?: AgentGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AgentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAgentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Agent model
+   */
+  readonly fields: AgentFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Agent.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AgentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    handoffs<T extends Agent$handoffsArgs<ExtArgs> = {}>(args?: Subset<T, Agent$handoffsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AgentHandoffPayload<ExtArgs>, T, "findMany"> | Null>
+    receivedHandoffs<T extends Agent$receivedHandoffsArgs<ExtArgs> = {}>(args?: Subset<T, Agent$receivedHandoffsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AgentHandoffPayload<ExtArgs>, T, "findMany"> | Null>
+    conversations<T extends Agent$conversationsArgs<ExtArgs> = {}>(args?: Subset<T, Agent$conversationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findMany"> | Null>
+    campaigns<T extends Agent$campaignsArgs<ExtArgs> = {}>(args?: Subset<T, Agent$campaignsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CampaignPayload<ExtArgs>, T, "findMany"> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Agent model
+   */ 
+  interface AgentFieldRefs {
+    readonly id: FieldRef<"Agent", 'String'>
+    readonly tenantId: FieldRef<"Agent", 'String'>
+    readonly name: FieldRef<"Agent", 'String'>
+    readonly slug: FieldRef<"Agent", 'String'>
+    readonly description: FieldRef<"Agent", 'String'>
+    readonly agentType: FieldRef<"Agent", 'String'>
+    readonly channels: FieldRef<"Agent", 'String[]'>
+    readonly voiceConfig: FieldRef<"Agent", 'Json'>
+    readonly chatConfig: FieldRef<"Agent", 'Json'>
+    readonly whatsappConfig: FieldRef<"Agent", 'Json'>
+    readonly emailConfig: FieldRef<"Agent", 'Json'>
+    readonly llmConfig: FieldRef<"Agent", 'Json'>
+    readonly systemPrompt: FieldRef<"Agent", 'String'>
+    readonly allowedTools: FieldRef<"Agent", 'Json'>
+    readonly isRouter: FieldRef<"Agent", 'Boolean'>
+    readonly routingRules: FieldRef<"Agent", 'Json'>
+    readonly maxTurns: FieldRef<"Agent", 'Int'>
+    readonly fallbackMessage: FieldRef<"Agent", 'String'>
+    readonly isOutbound: FieldRef<"Agent", 'Boolean'>
+    readonly isActive: FieldRef<"Agent", 'Boolean'>
+    readonly priority: FieldRef<"Agent", 'Int'>
+    readonly createdAt: FieldRef<"Agent", 'DateTime'>
+    readonly updatedAt: FieldRef<"Agent", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Agent findUnique
+   */
+  export type AgentFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Agent
+     */
+    select?: AgentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentInclude<ExtArgs> | null
+    /**
+     * Filter, which Agent to fetch.
+     */
+    where: AgentWhereUniqueInput
+  }
+
+  /**
+   * Agent findUniqueOrThrow
+   */
+  export type AgentFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Agent
+     */
+    select?: AgentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentInclude<ExtArgs> | null
+    /**
+     * Filter, which Agent to fetch.
+     */
+    where: AgentWhereUniqueInput
+  }
+
+  /**
+   * Agent findFirst
+   */
+  export type AgentFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Agent
+     */
+    select?: AgentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentInclude<ExtArgs> | null
+    /**
+     * Filter, which Agent to fetch.
+     */
+    where?: AgentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Agents to fetch.
+     */
+    orderBy?: AgentOrderByWithRelationInput | AgentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Agents.
+     */
+    cursor?: AgentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Agents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Agents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Agents.
+     */
+    distinct?: AgentScalarFieldEnum | AgentScalarFieldEnum[]
+  }
+
+  /**
+   * Agent findFirstOrThrow
+   */
+  export type AgentFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Agent
+     */
+    select?: AgentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentInclude<ExtArgs> | null
+    /**
+     * Filter, which Agent to fetch.
+     */
+    where?: AgentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Agents to fetch.
+     */
+    orderBy?: AgentOrderByWithRelationInput | AgentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Agents.
+     */
+    cursor?: AgentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Agents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Agents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Agents.
+     */
+    distinct?: AgentScalarFieldEnum | AgentScalarFieldEnum[]
+  }
+
+  /**
+   * Agent findMany
+   */
+  export type AgentFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Agent
+     */
+    select?: AgentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentInclude<ExtArgs> | null
+    /**
+     * Filter, which Agents to fetch.
+     */
+    where?: AgentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Agents to fetch.
+     */
+    orderBy?: AgentOrderByWithRelationInput | AgentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Agents.
+     */
+    cursor?: AgentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Agents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Agents.
+     */
+    skip?: number
+    distinct?: AgentScalarFieldEnum | AgentScalarFieldEnum[]
+  }
+
+  /**
+   * Agent create
+   */
+  export type AgentCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Agent
+     */
+    select?: AgentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Agent.
+     */
+    data: XOR<AgentCreateInput, AgentUncheckedCreateInput>
+  }
+
+  /**
+   * Agent createMany
+   */
+  export type AgentCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Agents.
+     */
+    data: AgentCreateManyInput | AgentCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Agent createManyAndReturn
+   */
+  export type AgentCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Agent
+     */
+    select?: AgentSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many Agents.
+     */
+    data: AgentCreateManyInput | AgentCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Agent update
+   */
+  export type AgentUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Agent
+     */
+    select?: AgentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Agent.
+     */
+    data: XOR<AgentUpdateInput, AgentUncheckedUpdateInput>
+    /**
+     * Choose, which Agent to update.
+     */
+    where: AgentWhereUniqueInput
+  }
+
+  /**
+   * Agent updateMany
+   */
+  export type AgentUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Agents.
+     */
+    data: XOR<AgentUpdateManyMutationInput, AgentUncheckedUpdateManyInput>
+    /**
+     * Filter which Agents to update
+     */
+    where?: AgentWhereInput
+  }
+
+  /**
+   * Agent upsert
+   */
+  export type AgentUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Agent
+     */
+    select?: AgentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Agent to update in case it exists.
+     */
+    where: AgentWhereUniqueInput
+    /**
+     * In case the Agent found by the `where` argument doesn't exist, create a new Agent with this data.
+     */
+    create: XOR<AgentCreateInput, AgentUncheckedCreateInput>
+    /**
+     * In case the Agent was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AgentUpdateInput, AgentUncheckedUpdateInput>
+  }
+
+  /**
+   * Agent delete
+   */
+  export type AgentDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Agent
+     */
+    select?: AgentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentInclude<ExtArgs> | null
+    /**
+     * Filter which Agent to delete.
+     */
+    where: AgentWhereUniqueInput
+  }
+
+  /**
+   * Agent deleteMany
+   */
+  export type AgentDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Agents to delete
+     */
+    where?: AgentWhereInput
+  }
+
+  /**
+   * Agent.handoffs
+   */
+  export type Agent$handoffsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentHandoff
+     */
+    select?: AgentHandoffSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentHandoffInclude<ExtArgs> | null
+    where?: AgentHandoffWhereInput
+    orderBy?: AgentHandoffOrderByWithRelationInput | AgentHandoffOrderByWithRelationInput[]
+    cursor?: AgentHandoffWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AgentHandoffScalarFieldEnum | AgentHandoffScalarFieldEnum[]
+  }
+
+  /**
+   * Agent.receivedHandoffs
+   */
+  export type Agent$receivedHandoffsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentHandoff
+     */
+    select?: AgentHandoffSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentHandoffInclude<ExtArgs> | null
+    where?: AgentHandoffWhereInput
+    orderBy?: AgentHandoffOrderByWithRelationInput | AgentHandoffOrderByWithRelationInput[]
+    cursor?: AgentHandoffWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AgentHandoffScalarFieldEnum | AgentHandoffScalarFieldEnum[]
+  }
+
+  /**
+   * Agent.conversations
+   */
+  export type Agent$conversationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Conversation
+     */
+    select?: ConversationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationInclude<ExtArgs> | null
+    where?: ConversationWhereInput
+    orderBy?: ConversationOrderByWithRelationInput | ConversationOrderByWithRelationInput[]
+    cursor?: ConversationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ConversationScalarFieldEnum | ConversationScalarFieldEnum[]
+  }
+
+  /**
+   * Agent.campaigns
+   */
+  export type Agent$campaignsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Campaign
+     */
+    select?: CampaignSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CampaignInclude<ExtArgs> | null
+    where?: CampaignWhereInput
+    orderBy?: CampaignOrderByWithRelationInput | CampaignOrderByWithRelationInput[]
+    cursor?: CampaignWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CampaignScalarFieldEnum | CampaignScalarFieldEnum[]
+  }
+
+  /**
+   * Agent without action
+   */
+  export type AgentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Agent
+     */
+    select?: AgentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AgentHandoff
+   */
+
+  export type AggregateAgentHandoff = {
+    _count: AgentHandoffCountAggregateOutputType | null
+    _avg: AgentHandoffAvgAggregateOutputType | null
+    _sum: AgentHandoffSumAggregateOutputType | null
+    _min: AgentHandoffMinAggregateOutputType | null
+    _max: AgentHandoffMaxAggregateOutputType | null
+  }
+
+  export type AgentHandoffAvgAggregateOutputType = {
+    confidence: number | null
+    priority: number | null
+  }
+
+  export type AgentHandoffSumAggregateOutputType = {
+    confidence: number | null
+    priority: number | null
+  }
+
+  export type AgentHandoffMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    fromAgentId: string | null
+    toAgentId: string | null
+    intent: string | null
+    confidence: number | null
+    handoffMessage: string | null
+    returnToMaster: boolean | null
+    isActive: boolean | null
+    priority: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AgentHandoffMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    fromAgentId: string | null
+    toAgentId: string | null
+    intent: string | null
+    confidence: number | null
+    handoffMessage: string | null
+    returnToMaster: boolean | null
+    isActive: boolean | null
+    priority: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AgentHandoffCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    fromAgentId: number
+    toAgentId: number
+    intent: number
+    keywords: number
+    confidence: number
+    handoffMessage: number
+    returnToMaster: number
+    isActive: number
+    priority: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type AgentHandoffAvgAggregateInputType = {
+    confidence?: true
+    priority?: true
+  }
+
+  export type AgentHandoffSumAggregateInputType = {
+    confidence?: true
+    priority?: true
+  }
+
+  export type AgentHandoffMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    fromAgentId?: true
+    toAgentId?: true
+    intent?: true
+    confidence?: true
+    handoffMessage?: true
+    returnToMaster?: true
+    isActive?: true
+    priority?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AgentHandoffMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    fromAgentId?: true
+    toAgentId?: true
+    intent?: true
+    confidence?: true
+    handoffMessage?: true
+    returnToMaster?: true
+    isActive?: true
+    priority?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AgentHandoffCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    fromAgentId?: true
+    toAgentId?: true
+    intent?: true
+    keywords?: true
+    confidence?: true
+    handoffMessage?: true
+    returnToMaster?: true
+    isActive?: true
+    priority?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type AgentHandoffAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AgentHandoff to aggregate.
+     */
+    where?: AgentHandoffWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AgentHandoffs to fetch.
+     */
+    orderBy?: AgentHandoffOrderByWithRelationInput | AgentHandoffOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AgentHandoffWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AgentHandoffs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AgentHandoffs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AgentHandoffs
+    **/
+    _count?: true | AgentHandoffCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: AgentHandoffAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AgentHandoffSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AgentHandoffMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AgentHandoffMaxAggregateInputType
+  }
+
+  export type GetAgentHandoffAggregateType<T extends AgentHandoffAggregateArgs> = {
+        [P in keyof T & keyof AggregateAgentHandoff]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAgentHandoff[P]>
+      : GetScalarType<T[P], AggregateAgentHandoff[P]>
+  }
+
+
+
+
+  export type AgentHandoffGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AgentHandoffWhereInput
+    orderBy?: AgentHandoffOrderByWithAggregationInput | AgentHandoffOrderByWithAggregationInput[]
+    by: AgentHandoffScalarFieldEnum[] | AgentHandoffScalarFieldEnum
+    having?: AgentHandoffScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AgentHandoffCountAggregateInputType | true
+    _avg?: AgentHandoffAvgAggregateInputType
+    _sum?: AgentHandoffSumAggregateInputType
+    _min?: AgentHandoffMinAggregateInputType
+    _max?: AgentHandoffMaxAggregateInputType
+  }
+
+  export type AgentHandoffGroupByOutputType = {
+    id: string
+    tenantId: string
+    fromAgentId: string
+    toAgentId: string
+    intent: string | null
+    keywords: string[]
+    confidence: number
+    handoffMessage: string | null
+    returnToMaster: boolean
+    isActive: boolean
+    priority: number
+    createdAt: Date
+    updatedAt: Date
+    _count: AgentHandoffCountAggregateOutputType | null
+    _avg: AgentHandoffAvgAggregateOutputType | null
+    _sum: AgentHandoffSumAggregateOutputType | null
+    _min: AgentHandoffMinAggregateOutputType | null
+    _max: AgentHandoffMaxAggregateOutputType | null
+  }
+
+  type GetAgentHandoffGroupByPayload<T extends AgentHandoffGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AgentHandoffGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AgentHandoffGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AgentHandoffGroupByOutputType[P]>
+            : GetScalarType<T[P], AgentHandoffGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AgentHandoffSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    fromAgentId?: boolean
+    toAgentId?: boolean
+    intent?: boolean
+    keywords?: boolean
+    confidence?: boolean
+    handoffMessage?: boolean
+    returnToMaster?: boolean
+    isActive?: boolean
+    priority?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    fromAgent?: boolean | AgentDefaultArgs<ExtArgs>
+    toAgent?: boolean | AgentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["agentHandoff"]>
+
+  export type AgentHandoffSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    fromAgentId?: boolean
+    toAgentId?: boolean
+    intent?: boolean
+    keywords?: boolean
+    confidence?: boolean
+    handoffMessage?: boolean
+    returnToMaster?: boolean
+    isActive?: boolean
+    priority?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    fromAgent?: boolean | AgentDefaultArgs<ExtArgs>
+    toAgent?: boolean | AgentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["agentHandoff"]>
+
+  export type AgentHandoffSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    fromAgentId?: boolean
+    toAgentId?: boolean
+    intent?: boolean
+    keywords?: boolean
+    confidence?: boolean
+    handoffMessage?: boolean
+    returnToMaster?: boolean
+    isActive?: boolean
+    priority?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type AgentHandoffInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    fromAgent?: boolean | AgentDefaultArgs<ExtArgs>
+    toAgent?: boolean | AgentDefaultArgs<ExtArgs>
+  }
+  export type AgentHandoffIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    fromAgent?: boolean | AgentDefaultArgs<ExtArgs>
+    toAgent?: boolean | AgentDefaultArgs<ExtArgs>
+  }
+
+  export type $AgentHandoffPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AgentHandoff"
+    objects: {
+      fromAgent: Prisma.$AgentPayload<ExtArgs>
+      toAgent: Prisma.$AgentPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      fromAgentId: string
+      toAgentId: string
+      intent: string | null
+      keywords: string[]
+      confidence: number
+      handoffMessage: string | null
+      returnToMaster: boolean
+      isActive: boolean
+      priority: number
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["agentHandoff"]>
+    composites: {}
+  }
+
+  type AgentHandoffGetPayload<S extends boolean | null | undefined | AgentHandoffDefaultArgs> = $Result.GetResult<Prisma.$AgentHandoffPayload, S>
+
+  type AgentHandoffCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<AgentHandoffFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: AgentHandoffCountAggregateInputType | true
+    }
+
+  export interface AgentHandoffDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AgentHandoff'], meta: { name: 'AgentHandoff' } }
+    /**
+     * Find zero or one AgentHandoff that matches the filter.
+     * @param {AgentHandoffFindUniqueArgs} args - Arguments to find a AgentHandoff
+     * @example
+     * // Get one AgentHandoff
+     * const agentHandoff = await prisma.agentHandoff.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AgentHandoffFindUniqueArgs>(args: SelectSubset<T, AgentHandoffFindUniqueArgs<ExtArgs>>): Prisma__AgentHandoffClient<$Result.GetResult<Prisma.$AgentHandoffPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one AgentHandoff that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {AgentHandoffFindUniqueOrThrowArgs} args - Arguments to find a AgentHandoff
+     * @example
+     * // Get one AgentHandoff
+     * const agentHandoff = await prisma.agentHandoff.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AgentHandoffFindUniqueOrThrowArgs>(args: SelectSubset<T, AgentHandoffFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AgentHandoffClient<$Result.GetResult<Prisma.$AgentHandoffPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first AgentHandoff that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgentHandoffFindFirstArgs} args - Arguments to find a AgentHandoff
+     * @example
+     * // Get one AgentHandoff
+     * const agentHandoff = await prisma.agentHandoff.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AgentHandoffFindFirstArgs>(args?: SelectSubset<T, AgentHandoffFindFirstArgs<ExtArgs>>): Prisma__AgentHandoffClient<$Result.GetResult<Prisma.$AgentHandoffPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first AgentHandoff that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgentHandoffFindFirstOrThrowArgs} args - Arguments to find a AgentHandoff
+     * @example
+     * // Get one AgentHandoff
+     * const agentHandoff = await prisma.agentHandoff.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AgentHandoffFindFirstOrThrowArgs>(args?: SelectSubset<T, AgentHandoffFindFirstOrThrowArgs<ExtArgs>>): Prisma__AgentHandoffClient<$Result.GetResult<Prisma.$AgentHandoffPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more AgentHandoffs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgentHandoffFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AgentHandoffs
+     * const agentHandoffs = await prisma.agentHandoff.findMany()
+     * 
+     * // Get first 10 AgentHandoffs
+     * const agentHandoffs = await prisma.agentHandoff.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const agentHandoffWithIdOnly = await prisma.agentHandoff.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AgentHandoffFindManyArgs>(args?: SelectSubset<T, AgentHandoffFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AgentHandoffPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a AgentHandoff.
+     * @param {AgentHandoffCreateArgs} args - Arguments to create a AgentHandoff.
+     * @example
+     * // Create one AgentHandoff
+     * const AgentHandoff = await prisma.agentHandoff.create({
+     *   data: {
+     *     // ... data to create a AgentHandoff
+     *   }
+     * })
+     * 
+     */
+    create<T extends AgentHandoffCreateArgs>(args: SelectSubset<T, AgentHandoffCreateArgs<ExtArgs>>): Prisma__AgentHandoffClient<$Result.GetResult<Prisma.$AgentHandoffPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many AgentHandoffs.
+     * @param {AgentHandoffCreateManyArgs} args - Arguments to create many AgentHandoffs.
+     * @example
+     * // Create many AgentHandoffs
+     * const agentHandoff = await prisma.agentHandoff.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AgentHandoffCreateManyArgs>(args?: SelectSubset<T, AgentHandoffCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AgentHandoffs and returns the data saved in the database.
+     * @param {AgentHandoffCreateManyAndReturnArgs} args - Arguments to create many AgentHandoffs.
+     * @example
+     * // Create many AgentHandoffs
+     * const agentHandoff = await prisma.agentHandoff.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AgentHandoffs and only return the `id`
+     * const agentHandoffWithIdOnly = await prisma.agentHandoff.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AgentHandoffCreateManyAndReturnArgs>(args?: SelectSubset<T, AgentHandoffCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AgentHandoffPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a AgentHandoff.
+     * @param {AgentHandoffDeleteArgs} args - Arguments to delete one AgentHandoff.
+     * @example
+     * // Delete one AgentHandoff
+     * const AgentHandoff = await prisma.agentHandoff.delete({
+     *   where: {
+     *     // ... filter to delete one AgentHandoff
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AgentHandoffDeleteArgs>(args: SelectSubset<T, AgentHandoffDeleteArgs<ExtArgs>>): Prisma__AgentHandoffClient<$Result.GetResult<Prisma.$AgentHandoffPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one AgentHandoff.
+     * @param {AgentHandoffUpdateArgs} args - Arguments to update one AgentHandoff.
+     * @example
+     * // Update one AgentHandoff
+     * const agentHandoff = await prisma.agentHandoff.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AgentHandoffUpdateArgs>(args: SelectSubset<T, AgentHandoffUpdateArgs<ExtArgs>>): Prisma__AgentHandoffClient<$Result.GetResult<Prisma.$AgentHandoffPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more AgentHandoffs.
+     * @param {AgentHandoffDeleteManyArgs} args - Arguments to filter AgentHandoffs to delete.
+     * @example
+     * // Delete a few AgentHandoffs
+     * const { count } = await prisma.agentHandoff.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AgentHandoffDeleteManyArgs>(args?: SelectSubset<T, AgentHandoffDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AgentHandoffs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgentHandoffUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AgentHandoffs
+     * const agentHandoff = await prisma.agentHandoff.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AgentHandoffUpdateManyArgs>(args: SelectSubset<T, AgentHandoffUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one AgentHandoff.
+     * @param {AgentHandoffUpsertArgs} args - Arguments to update or create a AgentHandoff.
+     * @example
+     * // Update or create a AgentHandoff
+     * const agentHandoff = await prisma.agentHandoff.upsert({
+     *   create: {
+     *     // ... data to create a AgentHandoff
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AgentHandoff we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AgentHandoffUpsertArgs>(args: SelectSubset<T, AgentHandoffUpsertArgs<ExtArgs>>): Prisma__AgentHandoffClient<$Result.GetResult<Prisma.$AgentHandoffPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of AgentHandoffs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgentHandoffCountArgs} args - Arguments to filter AgentHandoffs to count.
+     * @example
+     * // Count the number of AgentHandoffs
+     * const count = await prisma.agentHandoff.count({
+     *   where: {
+     *     // ... the filter for the AgentHandoffs we want to count
+     *   }
+     * })
+    **/
+    count<T extends AgentHandoffCountArgs>(
+      args?: Subset<T, AgentHandoffCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AgentHandoffCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AgentHandoff.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgentHandoffAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AgentHandoffAggregateArgs>(args: Subset<T, AgentHandoffAggregateArgs>): Prisma.PrismaPromise<GetAgentHandoffAggregateType<T>>
+
+    /**
+     * Group by AgentHandoff.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AgentHandoffGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AgentHandoffGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AgentHandoffGroupByArgs['orderBy'] }
+        : { orderBy?: AgentHandoffGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AgentHandoffGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAgentHandoffGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AgentHandoff model
+   */
+  readonly fields: AgentHandoffFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AgentHandoff.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AgentHandoffClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    fromAgent<T extends AgentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AgentDefaultArgs<ExtArgs>>): Prisma__AgentClient<$Result.GetResult<Prisma.$AgentPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    toAgent<T extends AgentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AgentDefaultArgs<ExtArgs>>): Prisma__AgentClient<$Result.GetResult<Prisma.$AgentPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AgentHandoff model
+   */ 
+  interface AgentHandoffFieldRefs {
+    readonly id: FieldRef<"AgentHandoff", 'String'>
+    readonly tenantId: FieldRef<"AgentHandoff", 'String'>
+    readonly fromAgentId: FieldRef<"AgentHandoff", 'String'>
+    readonly toAgentId: FieldRef<"AgentHandoff", 'String'>
+    readonly intent: FieldRef<"AgentHandoff", 'String'>
+    readonly keywords: FieldRef<"AgentHandoff", 'String[]'>
+    readonly confidence: FieldRef<"AgentHandoff", 'Float'>
+    readonly handoffMessage: FieldRef<"AgentHandoff", 'String'>
+    readonly returnToMaster: FieldRef<"AgentHandoff", 'Boolean'>
+    readonly isActive: FieldRef<"AgentHandoff", 'Boolean'>
+    readonly priority: FieldRef<"AgentHandoff", 'Int'>
+    readonly createdAt: FieldRef<"AgentHandoff", 'DateTime'>
+    readonly updatedAt: FieldRef<"AgentHandoff", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AgentHandoff findUnique
+   */
+  export type AgentHandoffFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentHandoff
+     */
+    select?: AgentHandoffSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentHandoffInclude<ExtArgs> | null
+    /**
+     * Filter, which AgentHandoff to fetch.
+     */
+    where: AgentHandoffWhereUniqueInput
+  }
+
+  /**
+   * AgentHandoff findUniqueOrThrow
+   */
+  export type AgentHandoffFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentHandoff
+     */
+    select?: AgentHandoffSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentHandoffInclude<ExtArgs> | null
+    /**
+     * Filter, which AgentHandoff to fetch.
+     */
+    where: AgentHandoffWhereUniqueInput
+  }
+
+  /**
+   * AgentHandoff findFirst
+   */
+  export type AgentHandoffFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentHandoff
+     */
+    select?: AgentHandoffSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentHandoffInclude<ExtArgs> | null
+    /**
+     * Filter, which AgentHandoff to fetch.
+     */
+    where?: AgentHandoffWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AgentHandoffs to fetch.
+     */
+    orderBy?: AgentHandoffOrderByWithRelationInput | AgentHandoffOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AgentHandoffs.
+     */
+    cursor?: AgentHandoffWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AgentHandoffs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AgentHandoffs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AgentHandoffs.
+     */
+    distinct?: AgentHandoffScalarFieldEnum | AgentHandoffScalarFieldEnum[]
+  }
+
+  /**
+   * AgentHandoff findFirstOrThrow
+   */
+  export type AgentHandoffFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentHandoff
+     */
+    select?: AgentHandoffSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentHandoffInclude<ExtArgs> | null
+    /**
+     * Filter, which AgentHandoff to fetch.
+     */
+    where?: AgentHandoffWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AgentHandoffs to fetch.
+     */
+    orderBy?: AgentHandoffOrderByWithRelationInput | AgentHandoffOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AgentHandoffs.
+     */
+    cursor?: AgentHandoffWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AgentHandoffs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AgentHandoffs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AgentHandoffs.
+     */
+    distinct?: AgentHandoffScalarFieldEnum | AgentHandoffScalarFieldEnum[]
+  }
+
+  /**
+   * AgentHandoff findMany
+   */
+  export type AgentHandoffFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentHandoff
+     */
+    select?: AgentHandoffSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentHandoffInclude<ExtArgs> | null
+    /**
+     * Filter, which AgentHandoffs to fetch.
+     */
+    where?: AgentHandoffWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AgentHandoffs to fetch.
+     */
+    orderBy?: AgentHandoffOrderByWithRelationInput | AgentHandoffOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AgentHandoffs.
+     */
+    cursor?: AgentHandoffWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AgentHandoffs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AgentHandoffs.
+     */
+    skip?: number
+    distinct?: AgentHandoffScalarFieldEnum | AgentHandoffScalarFieldEnum[]
+  }
+
+  /**
+   * AgentHandoff create
+   */
+  export type AgentHandoffCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentHandoff
+     */
+    select?: AgentHandoffSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentHandoffInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AgentHandoff.
+     */
+    data: XOR<AgentHandoffCreateInput, AgentHandoffUncheckedCreateInput>
+  }
+
+  /**
+   * AgentHandoff createMany
+   */
+  export type AgentHandoffCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AgentHandoffs.
+     */
+    data: AgentHandoffCreateManyInput | AgentHandoffCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AgentHandoff createManyAndReturn
+   */
+  export type AgentHandoffCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentHandoff
+     */
+    select?: AgentHandoffSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many AgentHandoffs.
+     */
+    data: AgentHandoffCreateManyInput | AgentHandoffCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentHandoffIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AgentHandoff update
+   */
+  export type AgentHandoffUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentHandoff
+     */
+    select?: AgentHandoffSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentHandoffInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AgentHandoff.
+     */
+    data: XOR<AgentHandoffUpdateInput, AgentHandoffUncheckedUpdateInput>
+    /**
+     * Choose, which AgentHandoff to update.
+     */
+    where: AgentHandoffWhereUniqueInput
+  }
+
+  /**
+   * AgentHandoff updateMany
+   */
+  export type AgentHandoffUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AgentHandoffs.
+     */
+    data: XOR<AgentHandoffUpdateManyMutationInput, AgentHandoffUncheckedUpdateManyInput>
+    /**
+     * Filter which AgentHandoffs to update
+     */
+    where?: AgentHandoffWhereInput
+  }
+
+  /**
+   * AgentHandoff upsert
+   */
+  export type AgentHandoffUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentHandoff
+     */
+    select?: AgentHandoffSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentHandoffInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AgentHandoff to update in case it exists.
+     */
+    where: AgentHandoffWhereUniqueInput
+    /**
+     * In case the AgentHandoff found by the `where` argument doesn't exist, create a new AgentHandoff with this data.
+     */
+    create: XOR<AgentHandoffCreateInput, AgentHandoffUncheckedCreateInput>
+    /**
+     * In case the AgentHandoff was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AgentHandoffUpdateInput, AgentHandoffUncheckedUpdateInput>
+  }
+
+  /**
+   * AgentHandoff delete
+   */
+  export type AgentHandoffDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentHandoff
+     */
+    select?: AgentHandoffSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentHandoffInclude<ExtArgs> | null
+    /**
+     * Filter which AgentHandoff to delete.
+     */
+    where: AgentHandoffWhereUniqueInput
+  }
+
+  /**
+   * AgentHandoff deleteMany
+   */
+  export type AgentHandoffDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AgentHandoffs to delete
+     */
+    where?: AgentHandoffWhereInput
+  }
+
+  /**
+   * AgentHandoff without action
+   */
+  export type AgentHandoffDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AgentHandoff
+     */
+    select?: AgentHandoffSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentHandoffInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Conversation
+   */
+
+  export type AggregateConversation = {
+    _count: ConversationCountAggregateOutputType | null
+    _avg: ConversationAvgAggregateOutputType | null
+    _sum: ConversationSumAggregateOutputType | null
+    _min: ConversationMinAggregateOutputType | null
+    _max: ConversationMaxAggregateOutputType | null
+  }
+
+  export type ConversationAvgAggregateOutputType = {
+    duration: number | null
+    messageCount: number | null
+    estimatedCost: number | null
+  }
+
+  export type ConversationSumAggregateOutputType = {
+    duration: number | null
+    messageCount: number | null
+    estimatedCost: number | null
+  }
+
+  export type ConversationMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    channel: string | null
+    channelId: string | null
+    userId: string | null
+    contactPhone: string | null
+    contactEmail: string | null
+    contactName: string | null
+    agentId: string | null
+    campaignId: string | null
+    status: string | null
+    direction: string | null
+    duration: number | null
+    messageCount: number | null
+    sentiment: string | null
+    summary: string | null
+    provider: string | null
+    providerId: string | null
+    estimatedCost: number | null
+    startedAt: Date | null
+    completedAt: Date | null
+  }
+
+  export type ConversationMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    channel: string | null
+    channelId: string | null
+    userId: string | null
+    contactPhone: string | null
+    contactEmail: string | null
+    contactName: string | null
+    agentId: string | null
+    campaignId: string | null
+    status: string | null
+    direction: string | null
+    duration: number | null
+    messageCount: number | null
+    sentiment: string | null
+    summary: string | null
+    provider: string | null
+    providerId: string | null
+    estimatedCost: number | null
+    startedAt: Date | null
+    completedAt: Date | null
+  }
+
+  export type ConversationCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    channel: number
+    channelId: number
+    userId: number
+    contactPhone: number
+    contactEmail: number
+    contactName: number
+    agentId: number
+    agentPath: number
+    campaignId: number
+    status: number
+    direction: number
+    duration: number
+    messageCount: number
+    outcome: number
+    sentiment: number
+    summary: number
+    provider: number
+    providerId: number
+    estimatedCost: number
+    metadata: number
+    startedAt: number
+    completedAt: number
+    _all: number
+  }
+
+
+  export type ConversationAvgAggregateInputType = {
+    duration?: true
+    messageCount?: true
+    estimatedCost?: true
+  }
+
+  export type ConversationSumAggregateInputType = {
+    duration?: true
+    messageCount?: true
+    estimatedCost?: true
+  }
+
+  export type ConversationMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    channel?: true
+    channelId?: true
+    userId?: true
+    contactPhone?: true
+    contactEmail?: true
+    contactName?: true
+    agentId?: true
+    campaignId?: true
+    status?: true
+    direction?: true
+    duration?: true
+    messageCount?: true
+    sentiment?: true
+    summary?: true
+    provider?: true
+    providerId?: true
+    estimatedCost?: true
+    startedAt?: true
+    completedAt?: true
+  }
+
+  export type ConversationMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    channel?: true
+    channelId?: true
+    userId?: true
+    contactPhone?: true
+    contactEmail?: true
+    contactName?: true
+    agentId?: true
+    campaignId?: true
+    status?: true
+    direction?: true
+    duration?: true
+    messageCount?: true
+    sentiment?: true
+    summary?: true
+    provider?: true
+    providerId?: true
+    estimatedCost?: true
+    startedAt?: true
+    completedAt?: true
+  }
+
+  export type ConversationCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    channel?: true
+    channelId?: true
+    userId?: true
+    contactPhone?: true
+    contactEmail?: true
+    contactName?: true
+    agentId?: true
+    agentPath?: true
+    campaignId?: true
+    status?: true
+    direction?: true
+    duration?: true
+    messageCount?: true
+    outcome?: true
+    sentiment?: true
+    summary?: true
+    provider?: true
+    providerId?: true
+    estimatedCost?: true
+    metadata?: true
+    startedAt?: true
+    completedAt?: true
+    _all?: true
+  }
+
+  export type ConversationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Conversation to aggregate.
+     */
+    where?: ConversationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Conversations to fetch.
+     */
+    orderBy?: ConversationOrderByWithRelationInput | ConversationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ConversationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Conversations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Conversations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Conversations
+    **/
+    _count?: true | ConversationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ConversationAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ConversationSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ConversationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ConversationMaxAggregateInputType
+  }
+
+  export type GetConversationAggregateType<T extends ConversationAggregateArgs> = {
+        [P in keyof T & keyof AggregateConversation]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateConversation[P]>
+      : GetScalarType<T[P], AggregateConversation[P]>
+  }
+
+
+
+
+  export type ConversationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ConversationWhereInput
+    orderBy?: ConversationOrderByWithAggregationInput | ConversationOrderByWithAggregationInput[]
+    by: ConversationScalarFieldEnum[] | ConversationScalarFieldEnum
+    having?: ConversationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ConversationCountAggregateInputType | true
+    _avg?: ConversationAvgAggregateInputType
+    _sum?: ConversationSumAggregateInputType
+    _min?: ConversationMinAggregateInputType
+    _max?: ConversationMaxAggregateInputType
+  }
+
+  export type ConversationGroupByOutputType = {
+    id: string
+    tenantId: string
+    channel: string
+    channelId: string | null
+    userId: string | null
+    contactPhone: string | null
+    contactEmail: string | null
+    contactName: string | null
+    agentId: string | null
+    agentPath: JsonValue | null
+    campaignId: string | null
+    status: string
+    direction: string
+    duration: number | null
+    messageCount: number
+    outcome: JsonValue | null
+    sentiment: string | null
+    summary: string | null
+    provider: string | null
+    providerId: string | null
+    estimatedCost: number | null
+    metadata: JsonValue | null
+    startedAt: Date
+    completedAt: Date | null
+    _count: ConversationCountAggregateOutputType | null
+    _avg: ConversationAvgAggregateOutputType | null
+    _sum: ConversationSumAggregateOutputType | null
+    _min: ConversationMinAggregateOutputType | null
+    _max: ConversationMaxAggregateOutputType | null
+  }
+
+  type GetConversationGroupByPayload<T extends ConversationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ConversationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ConversationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ConversationGroupByOutputType[P]>
+            : GetScalarType<T[P], ConversationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ConversationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    channel?: boolean
+    channelId?: boolean
+    userId?: boolean
+    contactPhone?: boolean
+    contactEmail?: boolean
+    contactName?: boolean
+    agentId?: boolean
+    agentPath?: boolean
+    campaignId?: boolean
+    status?: boolean
+    direction?: boolean
+    duration?: boolean
+    messageCount?: boolean
+    outcome?: boolean
+    sentiment?: boolean
+    summary?: boolean
+    provider?: boolean
+    providerId?: boolean
+    estimatedCost?: boolean
+    metadata?: boolean
+    startedAt?: boolean
+    completedAt?: boolean
+    agent?: boolean | Conversation$agentArgs<ExtArgs>
+    messages?: boolean | Conversation$messagesArgs<ExtArgs>
+    _count?: boolean | ConversationCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["conversation"]>
+
+  export type ConversationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    channel?: boolean
+    channelId?: boolean
+    userId?: boolean
+    contactPhone?: boolean
+    contactEmail?: boolean
+    contactName?: boolean
+    agentId?: boolean
+    agentPath?: boolean
+    campaignId?: boolean
+    status?: boolean
+    direction?: boolean
+    duration?: boolean
+    messageCount?: boolean
+    outcome?: boolean
+    sentiment?: boolean
+    summary?: boolean
+    provider?: boolean
+    providerId?: boolean
+    estimatedCost?: boolean
+    metadata?: boolean
+    startedAt?: boolean
+    completedAt?: boolean
+    agent?: boolean | Conversation$agentArgs<ExtArgs>
+  }, ExtArgs["result"]["conversation"]>
+
+  export type ConversationSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    channel?: boolean
+    channelId?: boolean
+    userId?: boolean
+    contactPhone?: boolean
+    contactEmail?: boolean
+    contactName?: boolean
+    agentId?: boolean
+    agentPath?: boolean
+    campaignId?: boolean
+    status?: boolean
+    direction?: boolean
+    duration?: boolean
+    messageCount?: boolean
+    outcome?: boolean
+    sentiment?: boolean
+    summary?: boolean
+    provider?: boolean
+    providerId?: boolean
+    estimatedCost?: boolean
+    metadata?: boolean
+    startedAt?: boolean
+    completedAt?: boolean
+  }
+
+  export type ConversationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    agent?: boolean | Conversation$agentArgs<ExtArgs>
+    messages?: boolean | Conversation$messagesArgs<ExtArgs>
+    _count?: boolean | ConversationCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type ConversationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    agent?: boolean | Conversation$agentArgs<ExtArgs>
+  }
+
+  export type $ConversationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Conversation"
+    objects: {
+      agent: Prisma.$AgentPayload<ExtArgs> | null
+      messages: Prisma.$ConversationMessagePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      channel: string
+      channelId: string | null
+      userId: string | null
+      contactPhone: string | null
+      contactEmail: string | null
+      contactName: string | null
+      agentId: string | null
+      agentPath: Prisma.JsonValue | null
+      campaignId: string | null
+      status: string
+      direction: string
+      duration: number | null
+      messageCount: number
+      outcome: Prisma.JsonValue | null
+      sentiment: string | null
+      summary: string | null
+      provider: string | null
+      providerId: string | null
+      estimatedCost: number | null
+      metadata: Prisma.JsonValue | null
+      startedAt: Date
+      completedAt: Date | null
+    }, ExtArgs["result"]["conversation"]>
+    composites: {}
+  }
+
+  type ConversationGetPayload<S extends boolean | null | undefined | ConversationDefaultArgs> = $Result.GetResult<Prisma.$ConversationPayload, S>
+
+  type ConversationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<ConversationFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: ConversationCountAggregateInputType | true
+    }
+
+  export interface ConversationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Conversation'], meta: { name: 'Conversation' } }
+    /**
+     * Find zero or one Conversation that matches the filter.
+     * @param {ConversationFindUniqueArgs} args - Arguments to find a Conversation
+     * @example
+     * // Get one Conversation
+     * const conversation = await prisma.conversation.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ConversationFindUniqueArgs>(args: SelectSubset<T, ConversationFindUniqueArgs<ExtArgs>>): Prisma__ConversationClient<$Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one Conversation that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {ConversationFindUniqueOrThrowArgs} args - Arguments to find a Conversation
+     * @example
+     * // Get one Conversation
+     * const conversation = await prisma.conversation.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ConversationFindUniqueOrThrowArgs>(args: SelectSubset<T, ConversationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ConversationClient<$Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first Conversation that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationFindFirstArgs} args - Arguments to find a Conversation
+     * @example
+     * // Get one Conversation
+     * const conversation = await prisma.conversation.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ConversationFindFirstArgs>(args?: SelectSubset<T, ConversationFindFirstArgs<ExtArgs>>): Prisma__ConversationClient<$Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first Conversation that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationFindFirstOrThrowArgs} args - Arguments to find a Conversation
+     * @example
+     * // Get one Conversation
+     * const conversation = await prisma.conversation.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ConversationFindFirstOrThrowArgs>(args?: SelectSubset<T, ConversationFindFirstOrThrowArgs<ExtArgs>>): Prisma__ConversationClient<$Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more Conversations that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Conversations
+     * const conversations = await prisma.conversation.findMany()
+     * 
+     * // Get first 10 Conversations
+     * const conversations = await prisma.conversation.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const conversationWithIdOnly = await prisma.conversation.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ConversationFindManyArgs>(args?: SelectSubset<T, ConversationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a Conversation.
+     * @param {ConversationCreateArgs} args - Arguments to create a Conversation.
+     * @example
+     * // Create one Conversation
+     * const Conversation = await prisma.conversation.create({
+     *   data: {
+     *     // ... data to create a Conversation
+     *   }
+     * })
+     * 
+     */
+    create<T extends ConversationCreateArgs>(args: SelectSubset<T, ConversationCreateArgs<ExtArgs>>): Prisma__ConversationClient<$Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many Conversations.
+     * @param {ConversationCreateManyArgs} args - Arguments to create many Conversations.
+     * @example
+     * // Create many Conversations
+     * const conversation = await prisma.conversation.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ConversationCreateManyArgs>(args?: SelectSubset<T, ConversationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Conversations and returns the data saved in the database.
+     * @param {ConversationCreateManyAndReturnArgs} args - Arguments to create many Conversations.
+     * @example
+     * // Create many Conversations
+     * const conversation = await prisma.conversation.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Conversations and only return the `id`
+     * const conversationWithIdOnly = await prisma.conversation.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ConversationCreateManyAndReturnArgs>(args?: SelectSubset<T, ConversationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a Conversation.
+     * @param {ConversationDeleteArgs} args - Arguments to delete one Conversation.
+     * @example
+     * // Delete one Conversation
+     * const Conversation = await prisma.conversation.delete({
+     *   where: {
+     *     // ... filter to delete one Conversation
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ConversationDeleteArgs>(args: SelectSubset<T, ConversationDeleteArgs<ExtArgs>>): Prisma__ConversationClient<$Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one Conversation.
+     * @param {ConversationUpdateArgs} args - Arguments to update one Conversation.
+     * @example
+     * // Update one Conversation
+     * const conversation = await prisma.conversation.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ConversationUpdateArgs>(args: SelectSubset<T, ConversationUpdateArgs<ExtArgs>>): Prisma__ConversationClient<$Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more Conversations.
+     * @param {ConversationDeleteManyArgs} args - Arguments to filter Conversations to delete.
+     * @example
+     * // Delete a few Conversations
+     * const { count } = await prisma.conversation.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ConversationDeleteManyArgs>(args?: SelectSubset<T, ConversationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Conversations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Conversations
+     * const conversation = await prisma.conversation.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ConversationUpdateManyArgs>(args: SelectSubset<T, ConversationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Conversation.
+     * @param {ConversationUpsertArgs} args - Arguments to update or create a Conversation.
+     * @example
+     * // Update or create a Conversation
+     * const conversation = await prisma.conversation.upsert({
+     *   create: {
+     *     // ... data to create a Conversation
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Conversation we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ConversationUpsertArgs>(args: SelectSubset<T, ConversationUpsertArgs<ExtArgs>>): Prisma__ConversationClient<$Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of Conversations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationCountArgs} args - Arguments to filter Conversations to count.
+     * @example
+     * // Count the number of Conversations
+     * const count = await prisma.conversation.count({
+     *   where: {
+     *     // ... the filter for the Conversations we want to count
+     *   }
+     * })
+    **/
+    count<T extends ConversationCountArgs>(
+      args?: Subset<T, ConversationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ConversationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Conversation.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ConversationAggregateArgs>(args: Subset<T, ConversationAggregateArgs>): Prisma.PrismaPromise<GetConversationAggregateType<T>>
+
+    /**
+     * Group by Conversation.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ConversationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ConversationGroupByArgs['orderBy'] }
+        : { orderBy?: ConversationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ConversationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetConversationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Conversation model
+   */
+  readonly fields: ConversationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Conversation.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ConversationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    agent<T extends Conversation$agentArgs<ExtArgs> = {}>(args?: Subset<T, Conversation$agentArgs<ExtArgs>>): Prisma__AgentClient<$Result.GetResult<Prisma.$AgentPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    messages<T extends Conversation$messagesArgs<ExtArgs> = {}>(args?: Subset<T, Conversation$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConversationMessagePayload<ExtArgs>, T, "findMany"> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Conversation model
+   */ 
+  interface ConversationFieldRefs {
+    readonly id: FieldRef<"Conversation", 'String'>
+    readonly tenantId: FieldRef<"Conversation", 'String'>
+    readonly channel: FieldRef<"Conversation", 'String'>
+    readonly channelId: FieldRef<"Conversation", 'String'>
+    readonly userId: FieldRef<"Conversation", 'String'>
+    readonly contactPhone: FieldRef<"Conversation", 'String'>
+    readonly contactEmail: FieldRef<"Conversation", 'String'>
+    readonly contactName: FieldRef<"Conversation", 'String'>
+    readonly agentId: FieldRef<"Conversation", 'String'>
+    readonly agentPath: FieldRef<"Conversation", 'Json'>
+    readonly campaignId: FieldRef<"Conversation", 'String'>
+    readonly status: FieldRef<"Conversation", 'String'>
+    readonly direction: FieldRef<"Conversation", 'String'>
+    readonly duration: FieldRef<"Conversation", 'Int'>
+    readonly messageCount: FieldRef<"Conversation", 'Int'>
+    readonly outcome: FieldRef<"Conversation", 'Json'>
+    readonly sentiment: FieldRef<"Conversation", 'String'>
+    readonly summary: FieldRef<"Conversation", 'String'>
+    readonly provider: FieldRef<"Conversation", 'String'>
+    readonly providerId: FieldRef<"Conversation", 'String'>
+    readonly estimatedCost: FieldRef<"Conversation", 'Float'>
+    readonly metadata: FieldRef<"Conversation", 'Json'>
+    readonly startedAt: FieldRef<"Conversation", 'DateTime'>
+    readonly completedAt: FieldRef<"Conversation", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Conversation findUnique
+   */
+  export type ConversationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Conversation
+     */
+    select?: ConversationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationInclude<ExtArgs> | null
+    /**
+     * Filter, which Conversation to fetch.
+     */
+    where: ConversationWhereUniqueInput
+  }
+
+  /**
+   * Conversation findUniqueOrThrow
+   */
+  export type ConversationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Conversation
+     */
+    select?: ConversationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationInclude<ExtArgs> | null
+    /**
+     * Filter, which Conversation to fetch.
+     */
+    where: ConversationWhereUniqueInput
+  }
+
+  /**
+   * Conversation findFirst
+   */
+  export type ConversationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Conversation
+     */
+    select?: ConversationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationInclude<ExtArgs> | null
+    /**
+     * Filter, which Conversation to fetch.
+     */
+    where?: ConversationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Conversations to fetch.
+     */
+    orderBy?: ConversationOrderByWithRelationInput | ConversationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Conversations.
+     */
+    cursor?: ConversationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Conversations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Conversations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Conversations.
+     */
+    distinct?: ConversationScalarFieldEnum | ConversationScalarFieldEnum[]
+  }
+
+  /**
+   * Conversation findFirstOrThrow
+   */
+  export type ConversationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Conversation
+     */
+    select?: ConversationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationInclude<ExtArgs> | null
+    /**
+     * Filter, which Conversation to fetch.
+     */
+    where?: ConversationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Conversations to fetch.
+     */
+    orderBy?: ConversationOrderByWithRelationInput | ConversationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Conversations.
+     */
+    cursor?: ConversationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Conversations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Conversations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Conversations.
+     */
+    distinct?: ConversationScalarFieldEnum | ConversationScalarFieldEnum[]
+  }
+
+  /**
+   * Conversation findMany
+   */
+  export type ConversationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Conversation
+     */
+    select?: ConversationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationInclude<ExtArgs> | null
+    /**
+     * Filter, which Conversations to fetch.
+     */
+    where?: ConversationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Conversations to fetch.
+     */
+    orderBy?: ConversationOrderByWithRelationInput | ConversationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Conversations.
+     */
+    cursor?: ConversationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Conversations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Conversations.
+     */
+    skip?: number
+    distinct?: ConversationScalarFieldEnum | ConversationScalarFieldEnum[]
+  }
+
+  /**
+   * Conversation create
+   */
+  export type ConversationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Conversation
+     */
+    select?: ConversationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Conversation.
+     */
+    data: XOR<ConversationCreateInput, ConversationUncheckedCreateInput>
+  }
+
+  /**
+   * Conversation createMany
+   */
+  export type ConversationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Conversations.
+     */
+    data: ConversationCreateManyInput | ConversationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Conversation createManyAndReturn
+   */
+  export type ConversationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Conversation
+     */
+    select?: ConversationSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many Conversations.
+     */
+    data: ConversationCreateManyInput | ConversationCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Conversation update
+   */
+  export type ConversationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Conversation
+     */
+    select?: ConversationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Conversation.
+     */
+    data: XOR<ConversationUpdateInput, ConversationUncheckedUpdateInput>
+    /**
+     * Choose, which Conversation to update.
+     */
+    where: ConversationWhereUniqueInput
+  }
+
+  /**
+   * Conversation updateMany
+   */
+  export type ConversationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Conversations.
+     */
+    data: XOR<ConversationUpdateManyMutationInput, ConversationUncheckedUpdateManyInput>
+    /**
+     * Filter which Conversations to update
+     */
+    where?: ConversationWhereInput
+  }
+
+  /**
+   * Conversation upsert
+   */
+  export type ConversationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Conversation
+     */
+    select?: ConversationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Conversation to update in case it exists.
+     */
+    where: ConversationWhereUniqueInput
+    /**
+     * In case the Conversation found by the `where` argument doesn't exist, create a new Conversation with this data.
+     */
+    create: XOR<ConversationCreateInput, ConversationUncheckedCreateInput>
+    /**
+     * In case the Conversation was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ConversationUpdateInput, ConversationUncheckedUpdateInput>
+  }
+
+  /**
+   * Conversation delete
+   */
+  export type ConversationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Conversation
+     */
+    select?: ConversationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationInclude<ExtArgs> | null
+    /**
+     * Filter which Conversation to delete.
+     */
+    where: ConversationWhereUniqueInput
+  }
+
+  /**
+   * Conversation deleteMany
+   */
+  export type ConversationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Conversations to delete
+     */
+    where?: ConversationWhereInput
+  }
+
+  /**
+   * Conversation.agent
+   */
+  export type Conversation$agentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Agent
+     */
+    select?: AgentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentInclude<ExtArgs> | null
+    where?: AgentWhereInput
+  }
+
+  /**
+   * Conversation.messages
+   */
+  export type Conversation$messagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationMessage
+     */
+    select?: ConversationMessageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationMessageInclude<ExtArgs> | null
+    where?: ConversationMessageWhereInput
+    orderBy?: ConversationMessageOrderByWithRelationInput | ConversationMessageOrderByWithRelationInput[]
+    cursor?: ConversationMessageWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ConversationMessageScalarFieldEnum | ConversationMessageScalarFieldEnum[]
+  }
+
+  /**
+   * Conversation without action
+   */
+  export type ConversationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Conversation
+     */
+    select?: ConversationSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ConversationMessage
+   */
+
+  export type AggregateConversationMessage = {
+    _count: ConversationMessageCountAggregateOutputType | null
+    _min: ConversationMessageMinAggregateOutputType | null
+    _max: ConversationMessageMaxAggregateOutputType | null
+  }
+
+  export type ConversationMessageMinAggregateOutputType = {
+    id: string | null
+    conversationId: string | null
+    role: string | null
+    content: string | null
+    contentType: string | null
+    channel: string | null
+    createdAt: Date | null
+  }
+
+  export type ConversationMessageMaxAggregateOutputType = {
+    id: string | null
+    conversationId: string | null
+    role: string | null
+    content: string | null
+    contentType: string | null
+    channel: string | null
+    createdAt: Date | null
+  }
+
+  export type ConversationMessageCountAggregateOutputType = {
+    id: number
+    conversationId: number
+    role: number
+    content: number
+    contentType: number
+    channel: number
+    channelData: number
+    toolCalls: number
+    toolResults: number
+    metadata: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type ConversationMessageMinAggregateInputType = {
+    id?: true
+    conversationId?: true
+    role?: true
+    content?: true
+    contentType?: true
+    channel?: true
+    createdAt?: true
+  }
+
+  export type ConversationMessageMaxAggregateInputType = {
+    id?: true
+    conversationId?: true
+    role?: true
+    content?: true
+    contentType?: true
+    channel?: true
+    createdAt?: true
+  }
+
+  export type ConversationMessageCountAggregateInputType = {
+    id?: true
+    conversationId?: true
+    role?: true
+    content?: true
+    contentType?: true
+    channel?: true
+    channelData?: true
+    toolCalls?: true
+    toolResults?: true
+    metadata?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type ConversationMessageAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ConversationMessage to aggregate.
+     */
+    where?: ConversationMessageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConversationMessages to fetch.
+     */
+    orderBy?: ConversationMessageOrderByWithRelationInput | ConversationMessageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ConversationMessageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConversationMessages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConversationMessages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ConversationMessages
+    **/
+    _count?: true | ConversationMessageCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ConversationMessageMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ConversationMessageMaxAggregateInputType
+  }
+
+  export type GetConversationMessageAggregateType<T extends ConversationMessageAggregateArgs> = {
+        [P in keyof T & keyof AggregateConversationMessage]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateConversationMessage[P]>
+      : GetScalarType<T[P], AggregateConversationMessage[P]>
+  }
+
+
+
+
+  export type ConversationMessageGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ConversationMessageWhereInput
+    orderBy?: ConversationMessageOrderByWithAggregationInput | ConversationMessageOrderByWithAggregationInput[]
+    by: ConversationMessageScalarFieldEnum[] | ConversationMessageScalarFieldEnum
+    having?: ConversationMessageScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ConversationMessageCountAggregateInputType | true
+    _min?: ConversationMessageMinAggregateInputType
+    _max?: ConversationMessageMaxAggregateInputType
+  }
+
+  export type ConversationMessageGroupByOutputType = {
+    id: string
+    conversationId: string
+    role: string
+    content: string
+    contentType: string
+    channel: string
+    channelData: JsonValue | null
+    toolCalls: JsonValue | null
+    toolResults: JsonValue | null
+    metadata: JsonValue | null
+    createdAt: Date
+    _count: ConversationMessageCountAggregateOutputType | null
+    _min: ConversationMessageMinAggregateOutputType | null
+    _max: ConversationMessageMaxAggregateOutputType | null
+  }
+
+  type GetConversationMessageGroupByPayload<T extends ConversationMessageGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ConversationMessageGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ConversationMessageGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ConversationMessageGroupByOutputType[P]>
+            : GetScalarType<T[P], ConversationMessageGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ConversationMessageSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    conversationId?: boolean
+    role?: boolean
+    content?: boolean
+    contentType?: boolean
+    channel?: boolean
+    channelData?: boolean
+    toolCalls?: boolean
+    toolResults?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    conversation?: boolean | ConversationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["conversationMessage"]>
+
+  export type ConversationMessageSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    conversationId?: boolean
+    role?: boolean
+    content?: boolean
+    contentType?: boolean
+    channel?: boolean
+    channelData?: boolean
+    toolCalls?: boolean
+    toolResults?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+    conversation?: boolean | ConversationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["conversationMessage"]>
+
+  export type ConversationMessageSelectScalar = {
+    id?: boolean
+    conversationId?: boolean
+    role?: boolean
+    content?: boolean
+    contentType?: boolean
+    channel?: boolean
+    channelData?: boolean
+    toolCalls?: boolean
+    toolResults?: boolean
+    metadata?: boolean
+    createdAt?: boolean
+  }
+
+  export type ConversationMessageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    conversation?: boolean | ConversationDefaultArgs<ExtArgs>
+  }
+  export type ConversationMessageIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    conversation?: boolean | ConversationDefaultArgs<ExtArgs>
+  }
+
+  export type $ConversationMessagePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ConversationMessage"
+    objects: {
+      conversation: Prisma.$ConversationPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      conversationId: string
+      role: string
+      content: string
+      contentType: string
+      channel: string
+      channelData: Prisma.JsonValue | null
+      toolCalls: Prisma.JsonValue | null
+      toolResults: Prisma.JsonValue | null
+      metadata: Prisma.JsonValue | null
+      createdAt: Date
+    }, ExtArgs["result"]["conversationMessage"]>
+    composites: {}
+  }
+
+  type ConversationMessageGetPayload<S extends boolean | null | undefined | ConversationMessageDefaultArgs> = $Result.GetResult<Prisma.$ConversationMessagePayload, S>
+
+  type ConversationMessageCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<ConversationMessageFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: ConversationMessageCountAggregateInputType | true
+    }
+
+  export interface ConversationMessageDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ConversationMessage'], meta: { name: 'ConversationMessage' } }
+    /**
+     * Find zero or one ConversationMessage that matches the filter.
+     * @param {ConversationMessageFindUniqueArgs} args - Arguments to find a ConversationMessage
+     * @example
+     * // Get one ConversationMessage
+     * const conversationMessage = await prisma.conversationMessage.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ConversationMessageFindUniqueArgs>(args: SelectSubset<T, ConversationMessageFindUniqueArgs<ExtArgs>>): Prisma__ConversationMessageClient<$Result.GetResult<Prisma.$ConversationMessagePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one ConversationMessage that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {ConversationMessageFindUniqueOrThrowArgs} args - Arguments to find a ConversationMessage
+     * @example
+     * // Get one ConversationMessage
+     * const conversationMessage = await prisma.conversationMessage.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ConversationMessageFindUniqueOrThrowArgs>(args: SelectSubset<T, ConversationMessageFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ConversationMessageClient<$Result.GetResult<Prisma.$ConversationMessagePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first ConversationMessage that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationMessageFindFirstArgs} args - Arguments to find a ConversationMessage
+     * @example
+     * // Get one ConversationMessage
+     * const conversationMessage = await prisma.conversationMessage.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ConversationMessageFindFirstArgs>(args?: SelectSubset<T, ConversationMessageFindFirstArgs<ExtArgs>>): Prisma__ConversationMessageClient<$Result.GetResult<Prisma.$ConversationMessagePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first ConversationMessage that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationMessageFindFirstOrThrowArgs} args - Arguments to find a ConversationMessage
+     * @example
+     * // Get one ConversationMessage
+     * const conversationMessage = await prisma.conversationMessage.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ConversationMessageFindFirstOrThrowArgs>(args?: SelectSubset<T, ConversationMessageFindFirstOrThrowArgs<ExtArgs>>): Prisma__ConversationMessageClient<$Result.GetResult<Prisma.$ConversationMessagePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more ConversationMessages that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationMessageFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ConversationMessages
+     * const conversationMessages = await prisma.conversationMessage.findMany()
+     * 
+     * // Get first 10 ConversationMessages
+     * const conversationMessages = await prisma.conversationMessage.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const conversationMessageWithIdOnly = await prisma.conversationMessage.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ConversationMessageFindManyArgs>(args?: SelectSubset<T, ConversationMessageFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConversationMessagePayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a ConversationMessage.
+     * @param {ConversationMessageCreateArgs} args - Arguments to create a ConversationMessage.
+     * @example
+     * // Create one ConversationMessage
+     * const ConversationMessage = await prisma.conversationMessage.create({
+     *   data: {
+     *     // ... data to create a ConversationMessage
+     *   }
+     * })
+     * 
+     */
+    create<T extends ConversationMessageCreateArgs>(args: SelectSubset<T, ConversationMessageCreateArgs<ExtArgs>>): Prisma__ConversationMessageClient<$Result.GetResult<Prisma.$ConversationMessagePayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many ConversationMessages.
+     * @param {ConversationMessageCreateManyArgs} args - Arguments to create many ConversationMessages.
+     * @example
+     * // Create many ConversationMessages
+     * const conversationMessage = await prisma.conversationMessage.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ConversationMessageCreateManyArgs>(args?: SelectSubset<T, ConversationMessageCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ConversationMessages and returns the data saved in the database.
+     * @param {ConversationMessageCreateManyAndReturnArgs} args - Arguments to create many ConversationMessages.
+     * @example
+     * // Create many ConversationMessages
+     * const conversationMessage = await prisma.conversationMessage.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ConversationMessages and only return the `id`
+     * const conversationMessageWithIdOnly = await prisma.conversationMessage.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ConversationMessageCreateManyAndReturnArgs>(args?: SelectSubset<T, ConversationMessageCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConversationMessagePayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a ConversationMessage.
+     * @param {ConversationMessageDeleteArgs} args - Arguments to delete one ConversationMessage.
+     * @example
+     * // Delete one ConversationMessage
+     * const ConversationMessage = await prisma.conversationMessage.delete({
+     *   where: {
+     *     // ... filter to delete one ConversationMessage
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ConversationMessageDeleteArgs>(args: SelectSubset<T, ConversationMessageDeleteArgs<ExtArgs>>): Prisma__ConversationMessageClient<$Result.GetResult<Prisma.$ConversationMessagePayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one ConversationMessage.
+     * @param {ConversationMessageUpdateArgs} args - Arguments to update one ConversationMessage.
+     * @example
+     * // Update one ConversationMessage
+     * const conversationMessage = await prisma.conversationMessage.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ConversationMessageUpdateArgs>(args: SelectSubset<T, ConversationMessageUpdateArgs<ExtArgs>>): Prisma__ConversationMessageClient<$Result.GetResult<Prisma.$ConversationMessagePayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more ConversationMessages.
+     * @param {ConversationMessageDeleteManyArgs} args - Arguments to filter ConversationMessages to delete.
+     * @example
+     * // Delete a few ConversationMessages
+     * const { count } = await prisma.conversationMessage.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ConversationMessageDeleteManyArgs>(args?: SelectSubset<T, ConversationMessageDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ConversationMessages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationMessageUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ConversationMessages
+     * const conversationMessage = await prisma.conversationMessage.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ConversationMessageUpdateManyArgs>(args: SelectSubset<T, ConversationMessageUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one ConversationMessage.
+     * @param {ConversationMessageUpsertArgs} args - Arguments to update or create a ConversationMessage.
+     * @example
+     * // Update or create a ConversationMessage
+     * const conversationMessage = await prisma.conversationMessage.upsert({
+     *   create: {
+     *     // ... data to create a ConversationMessage
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ConversationMessage we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ConversationMessageUpsertArgs>(args: SelectSubset<T, ConversationMessageUpsertArgs<ExtArgs>>): Prisma__ConversationMessageClient<$Result.GetResult<Prisma.$ConversationMessagePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of ConversationMessages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationMessageCountArgs} args - Arguments to filter ConversationMessages to count.
+     * @example
+     * // Count the number of ConversationMessages
+     * const count = await prisma.conversationMessage.count({
+     *   where: {
+     *     // ... the filter for the ConversationMessages we want to count
+     *   }
+     * })
+    **/
+    count<T extends ConversationMessageCountArgs>(
+      args?: Subset<T, ConversationMessageCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ConversationMessageCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ConversationMessage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationMessageAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ConversationMessageAggregateArgs>(args: Subset<T, ConversationMessageAggregateArgs>): Prisma.PrismaPromise<GetConversationMessageAggregateType<T>>
+
+    /**
+     * Group by ConversationMessage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationMessageGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ConversationMessageGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ConversationMessageGroupByArgs['orderBy'] }
+        : { orderBy?: ConversationMessageGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ConversationMessageGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetConversationMessageGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ConversationMessage model
+   */
+  readonly fields: ConversationMessageFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ConversationMessage.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ConversationMessageClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    conversation<T extends ConversationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ConversationDefaultArgs<ExtArgs>>): Prisma__ConversationClient<$Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ConversationMessage model
+   */ 
+  interface ConversationMessageFieldRefs {
+    readonly id: FieldRef<"ConversationMessage", 'String'>
+    readonly conversationId: FieldRef<"ConversationMessage", 'String'>
+    readonly role: FieldRef<"ConversationMessage", 'String'>
+    readonly content: FieldRef<"ConversationMessage", 'String'>
+    readonly contentType: FieldRef<"ConversationMessage", 'String'>
+    readonly channel: FieldRef<"ConversationMessage", 'String'>
+    readonly channelData: FieldRef<"ConversationMessage", 'Json'>
+    readonly toolCalls: FieldRef<"ConversationMessage", 'Json'>
+    readonly toolResults: FieldRef<"ConversationMessage", 'Json'>
+    readonly metadata: FieldRef<"ConversationMessage", 'Json'>
+    readonly createdAt: FieldRef<"ConversationMessage", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ConversationMessage findUnique
+   */
+  export type ConversationMessageFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationMessage
+     */
+    select?: ConversationMessageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationMessageInclude<ExtArgs> | null
+    /**
+     * Filter, which ConversationMessage to fetch.
+     */
+    where: ConversationMessageWhereUniqueInput
+  }
+
+  /**
+   * ConversationMessage findUniqueOrThrow
+   */
+  export type ConversationMessageFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationMessage
+     */
+    select?: ConversationMessageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationMessageInclude<ExtArgs> | null
+    /**
+     * Filter, which ConversationMessage to fetch.
+     */
+    where: ConversationMessageWhereUniqueInput
+  }
+
+  /**
+   * ConversationMessage findFirst
+   */
+  export type ConversationMessageFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationMessage
+     */
+    select?: ConversationMessageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationMessageInclude<ExtArgs> | null
+    /**
+     * Filter, which ConversationMessage to fetch.
+     */
+    where?: ConversationMessageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConversationMessages to fetch.
+     */
+    orderBy?: ConversationMessageOrderByWithRelationInput | ConversationMessageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ConversationMessages.
+     */
+    cursor?: ConversationMessageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConversationMessages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConversationMessages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ConversationMessages.
+     */
+    distinct?: ConversationMessageScalarFieldEnum | ConversationMessageScalarFieldEnum[]
+  }
+
+  /**
+   * ConversationMessage findFirstOrThrow
+   */
+  export type ConversationMessageFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationMessage
+     */
+    select?: ConversationMessageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationMessageInclude<ExtArgs> | null
+    /**
+     * Filter, which ConversationMessage to fetch.
+     */
+    where?: ConversationMessageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConversationMessages to fetch.
+     */
+    orderBy?: ConversationMessageOrderByWithRelationInput | ConversationMessageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ConversationMessages.
+     */
+    cursor?: ConversationMessageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConversationMessages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConversationMessages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ConversationMessages.
+     */
+    distinct?: ConversationMessageScalarFieldEnum | ConversationMessageScalarFieldEnum[]
+  }
+
+  /**
+   * ConversationMessage findMany
+   */
+  export type ConversationMessageFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationMessage
+     */
+    select?: ConversationMessageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationMessageInclude<ExtArgs> | null
+    /**
+     * Filter, which ConversationMessages to fetch.
+     */
+    where?: ConversationMessageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConversationMessages to fetch.
+     */
+    orderBy?: ConversationMessageOrderByWithRelationInput | ConversationMessageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ConversationMessages.
+     */
+    cursor?: ConversationMessageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConversationMessages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConversationMessages.
+     */
+    skip?: number
+    distinct?: ConversationMessageScalarFieldEnum | ConversationMessageScalarFieldEnum[]
+  }
+
+  /**
+   * ConversationMessage create
+   */
+  export type ConversationMessageCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationMessage
+     */
+    select?: ConversationMessageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationMessageInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ConversationMessage.
+     */
+    data: XOR<ConversationMessageCreateInput, ConversationMessageUncheckedCreateInput>
+  }
+
+  /**
+   * ConversationMessage createMany
+   */
+  export type ConversationMessageCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ConversationMessages.
+     */
+    data: ConversationMessageCreateManyInput | ConversationMessageCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ConversationMessage createManyAndReturn
+   */
+  export type ConversationMessageCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationMessage
+     */
+    select?: ConversationMessageSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many ConversationMessages.
+     */
+    data: ConversationMessageCreateManyInput | ConversationMessageCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationMessageIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ConversationMessage update
+   */
+  export type ConversationMessageUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationMessage
+     */
+    select?: ConversationMessageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationMessageInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ConversationMessage.
+     */
+    data: XOR<ConversationMessageUpdateInput, ConversationMessageUncheckedUpdateInput>
+    /**
+     * Choose, which ConversationMessage to update.
+     */
+    where: ConversationMessageWhereUniqueInput
+  }
+
+  /**
+   * ConversationMessage updateMany
+   */
+  export type ConversationMessageUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ConversationMessages.
+     */
+    data: XOR<ConversationMessageUpdateManyMutationInput, ConversationMessageUncheckedUpdateManyInput>
+    /**
+     * Filter which ConversationMessages to update
+     */
+    where?: ConversationMessageWhereInput
+  }
+
+  /**
+   * ConversationMessage upsert
+   */
+  export type ConversationMessageUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationMessage
+     */
+    select?: ConversationMessageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationMessageInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ConversationMessage to update in case it exists.
+     */
+    where: ConversationMessageWhereUniqueInput
+    /**
+     * In case the ConversationMessage found by the `where` argument doesn't exist, create a new ConversationMessage with this data.
+     */
+    create: XOR<ConversationMessageCreateInput, ConversationMessageUncheckedCreateInput>
+    /**
+     * In case the ConversationMessage was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ConversationMessageUpdateInput, ConversationMessageUncheckedUpdateInput>
+  }
+
+  /**
+   * ConversationMessage delete
+   */
+  export type ConversationMessageDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationMessage
+     */
+    select?: ConversationMessageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationMessageInclude<ExtArgs> | null
+    /**
+     * Filter which ConversationMessage to delete.
+     */
+    where: ConversationMessageWhereUniqueInput
+  }
+
+  /**
+   * ConversationMessage deleteMany
+   */
+  export type ConversationMessageDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ConversationMessages to delete
+     */
+    where?: ConversationMessageWhereInput
+  }
+
+  /**
+   * ConversationMessage without action
+   */
+  export type ConversationMessageDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationMessage
+     */
+    select?: ConversationMessageSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationMessageInclude<ExtArgs> | null
   }
 
 
@@ -47120,6 +53141,10 @@ export namespace Prisma {
     clickedCount: number | null
     convertedCount: number | null
     revenue: number | null
+    voiceCallCount: number | null
+    voiceAnswered: number | null
+    voiceCompleted: number | null
+    voiceDuration: number | null
   }
 
   export type CampaignSumAggregateOutputType = {
@@ -47130,6 +53155,10 @@ export namespace Prisma {
     clickedCount: number | null
     convertedCount: number | null
     revenue: number | null
+    voiceCallCount: number | null
+    voiceAnswered: number | null
+    voiceCompleted: number | null
+    voiceDuration: number | null
   }
 
   export type CampaignMinAggregateOutputType = {
@@ -47140,6 +53169,7 @@ export namespace Prisma {
     type: string | null
     objective: string | null
     estimatedReach: number | null
+    agentId: string | null
     startDate: Date | null
     endDate: Date | null
     status: string | null
@@ -47147,6 +53177,7 @@ export namespace Prisma {
     smsTemplate: string | null
     emailSubject: string | null
     emailTemplate: string | null
+    voiceScript: string | null
     offerType: string | null
     offerValue: string | null
     offerCode: string | null
@@ -47156,6 +53187,10 @@ export namespace Prisma {
     clickedCount: number | null
     convertedCount: number | null
     revenue: number | null
+    voiceCallCount: number | null
+    voiceAnswered: number | null
+    voiceCompleted: number | null
+    voiceDuration: number | null
     createdBy: string | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -47169,6 +53204,7 @@ export namespace Prisma {
     type: string | null
     objective: string | null
     estimatedReach: number | null
+    agentId: string | null
     startDate: Date | null
     endDate: Date | null
     status: string | null
@@ -47176,6 +53212,7 @@ export namespace Prisma {
     smsTemplate: string | null
     emailSubject: string | null
     emailTemplate: string | null
+    voiceScript: string | null
     offerType: string | null
     offerValue: string | null
     offerCode: string | null
@@ -47185,6 +53222,10 @@ export namespace Prisma {
     clickedCount: number | null
     convertedCount: number | null
     revenue: number | null
+    voiceCallCount: number | null
+    voiceAnswered: number | null
+    voiceCompleted: number | null
+    voiceDuration: number | null
     createdBy: string | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -47200,6 +53241,7 @@ export namespace Prisma {
     targetAudience: number
     estimatedReach: number
     channels: number
+    agentId: number
     startDate: number
     endDate: number
     status: number
@@ -47207,6 +53249,7 @@ export namespace Prisma {
     smsTemplate: number
     emailSubject: number
     emailTemplate: number
+    voiceScript: number
     offerType: number
     offerValue: number
     offerCode: number
@@ -47216,6 +53259,10 @@ export namespace Prisma {
     clickedCount: number
     convertedCount: number
     revenue: number
+    voiceCallCount: number
+    voiceAnswered: number
+    voiceCompleted: number
+    voiceDuration: number
     createdBy: number
     createdAt: number
     updatedAt: number
@@ -47231,6 +53278,10 @@ export namespace Prisma {
     clickedCount?: true
     convertedCount?: true
     revenue?: true
+    voiceCallCount?: true
+    voiceAnswered?: true
+    voiceCompleted?: true
+    voiceDuration?: true
   }
 
   export type CampaignSumAggregateInputType = {
@@ -47241,6 +53292,10 @@ export namespace Prisma {
     clickedCount?: true
     convertedCount?: true
     revenue?: true
+    voiceCallCount?: true
+    voiceAnswered?: true
+    voiceCompleted?: true
+    voiceDuration?: true
   }
 
   export type CampaignMinAggregateInputType = {
@@ -47251,6 +53306,7 @@ export namespace Prisma {
     type?: true
     objective?: true
     estimatedReach?: true
+    agentId?: true
     startDate?: true
     endDate?: true
     status?: true
@@ -47258,6 +53314,7 @@ export namespace Prisma {
     smsTemplate?: true
     emailSubject?: true
     emailTemplate?: true
+    voiceScript?: true
     offerType?: true
     offerValue?: true
     offerCode?: true
@@ -47267,6 +53324,10 @@ export namespace Prisma {
     clickedCount?: true
     convertedCount?: true
     revenue?: true
+    voiceCallCount?: true
+    voiceAnswered?: true
+    voiceCompleted?: true
+    voiceDuration?: true
     createdBy?: true
     createdAt?: true
     updatedAt?: true
@@ -47280,6 +53341,7 @@ export namespace Prisma {
     type?: true
     objective?: true
     estimatedReach?: true
+    agentId?: true
     startDate?: true
     endDate?: true
     status?: true
@@ -47287,6 +53349,7 @@ export namespace Prisma {
     smsTemplate?: true
     emailSubject?: true
     emailTemplate?: true
+    voiceScript?: true
     offerType?: true
     offerValue?: true
     offerCode?: true
@@ -47296,6 +53359,10 @@ export namespace Prisma {
     clickedCount?: true
     convertedCount?: true
     revenue?: true
+    voiceCallCount?: true
+    voiceAnswered?: true
+    voiceCompleted?: true
+    voiceDuration?: true
     createdBy?: true
     createdAt?: true
     updatedAt?: true
@@ -47311,6 +53378,7 @@ export namespace Prisma {
     targetAudience?: true
     estimatedReach?: true
     channels?: true
+    agentId?: true
     startDate?: true
     endDate?: true
     status?: true
@@ -47318,6 +53386,7 @@ export namespace Prisma {
     smsTemplate?: true
     emailSubject?: true
     emailTemplate?: true
+    voiceScript?: true
     offerType?: true
     offerValue?: true
     offerCode?: true
@@ -47327,6 +53396,10 @@ export namespace Prisma {
     clickedCount?: true
     convertedCount?: true
     revenue?: true
+    voiceCallCount?: true
+    voiceAnswered?: true
+    voiceCompleted?: true
+    voiceDuration?: true
     createdBy?: true
     createdAt?: true
     updatedAt?: true
@@ -47429,6 +53502,7 @@ export namespace Prisma {
     targetAudience: JsonValue
     estimatedReach: number | null
     channels: string[]
+    agentId: string | null
     startDate: Date
     endDate: Date | null
     status: string
@@ -47436,6 +53510,7 @@ export namespace Prisma {
     smsTemplate: string | null
     emailSubject: string | null
     emailTemplate: string | null
+    voiceScript: string | null
     offerType: string | null
     offerValue: string | null
     offerCode: string | null
@@ -47445,6 +53520,10 @@ export namespace Prisma {
     clickedCount: number
     convertedCount: number
     revenue: number
+    voiceCallCount: number
+    voiceAnswered: number
+    voiceCompleted: number
+    voiceDuration: number
     createdBy: string
     createdAt: Date
     updatedAt: Date
@@ -47479,6 +53558,7 @@ export namespace Prisma {
     targetAudience?: boolean
     estimatedReach?: boolean
     channels?: boolean
+    agentId?: boolean
     startDate?: boolean
     endDate?: boolean
     status?: boolean
@@ -47486,6 +53566,7 @@ export namespace Prisma {
     smsTemplate?: boolean
     emailSubject?: boolean
     emailTemplate?: boolean
+    voiceScript?: boolean
     offerType?: boolean
     offerValue?: boolean
     offerCode?: boolean
@@ -47495,9 +53576,14 @@ export namespace Prisma {
     clickedCount?: boolean
     convertedCount?: boolean
     revenue?: boolean
+    voiceCallCount?: boolean
+    voiceAnswered?: boolean
+    voiceCompleted?: boolean
+    voiceDuration?: boolean
     createdBy?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    agent?: boolean | Campaign$agentArgs<ExtArgs>
     messages?: boolean | Campaign$messagesArgs<ExtArgs>
     _count?: boolean | CampaignCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["campaign"]>
@@ -47512,6 +53598,7 @@ export namespace Prisma {
     targetAudience?: boolean
     estimatedReach?: boolean
     channels?: boolean
+    agentId?: boolean
     startDate?: boolean
     endDate?: boolean
     status?: boolean
@@ -47519,6 +53606,7 @@ export namespace Prisma {
     smsTemplate?: boolean
     emailSubject?: boolean
     emailTemplate?: boolean
+    voiceScript?: boolean
     offerType?: boolean
     offerValue?: boolean
     offerCode?: boolean
@@ -47528,9 +53616,14 @@ export namespace Prisma {
     clickedCount?: boolean
     convertedCount?: boolean
     revenue?: boolean
+    voiceCallCount?: boolean
+    voiceAnswered?: boolean
+    voiceCompleted?: boolean
+    voiceDuration?: boolean
     createdBy?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    agent?: boolean | Campaign$agentArgs<ExtArgs>
   }, ExtArgs["result"]["campaign"]>
 
   export type CampaignSelectScalar = {
@@ -47543,6 +53636,7 @@ export namespace Prisma {
     targetAudience?: boolean
     estimatedReach?: boolean
     channels?: boolean
+    agentId?: boolean
     startDate?: boolean
     endDate?: boolean
     status?: boolean
@@ -47550,6 +53644,7 @@ export namespace Prisma {
     smsTemplate?: boolean
     emailSubject?: boolean
     emailTemplate?: boolean
+    voiceScript?: boolean
     offerType?: boolean
     offerValue?: boolean
     offerCode?: boolean
@@ -47559,20 +53654,28 @@ export namespace Prisma {
     clickedCount?: boolean
     convertedCount?: boolean
     revenue?: boolean
+    voiceCallCount?: boolean
+    voiceAnswered?: boolean
+    voiceCompleted?: boolean
+    voiceDuration?: boolean
     createdBy?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
   export type CampaignInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    agent?: boolean | Campaign$agentArgs<ExtArgs>
     messages?: boolean | Campaign$messagesArgs<ExtArgs>
     _count?: boolean | CampaignCountOutputTypeDefaultArgs<ExtArgs>
   }
-  export type CampaignIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type CampaignIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    agent?: boolean | Campaign$agentArgs<ExtArgs>
+  }
 
   export type $CampaignPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Campaign"
     objects: {
+      agent: Prisma.$AgentPayload<ExtArgs> | null
       messages: Prisma.$CampaignMessagePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -47585,6 +53688,7 @@ export namespace Prisma {
       targetAudience: Prisma.JsonValue
       estimatedReach: number | null
       channels: string[]
+      agentId: string | null
       startDate: Date
       endDate: Date | null
       status: string
@@ -47592,6 +53696,7 @@ export namespace Prisma {
       smsTemplate: string | null
       emailSubject: string | null
       emailTemplate: string | null
+      voiceScript: string | null
       offerType: string | null
       offerValue: string | null
       offerCode: string | null
@@ -47601,6 +53706,10 @@ export namespace Prisma {
       clickedCount: number
       convertedCount: number
       revenue: number
+      voiceCallCount: number
+      voiceAnswered: number
+      voiceCompleted: number
+      voiceDuration: number
       createdBy: string
       createdAt: Date
       updatedAt: Date
@@ -47968,6 +54077,7 @@ export namespace Prisma {
    */
   export interface Prisma__CampaignClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    agent<T extends Campaign$agentArgs<ExtArgs> = {}>(args?: Subset<T, Campaign$agentArgs<ExtArgs>>): Prisma__AgentClient<$Result.GetResult<Prisma.$AgentPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     messages<T extends Campaign$messagesArgs<ExtArgs> = {}>(args?: Subset<T, Campaign$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CampaignMessagePayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -48007,6 +54117,7 @@ export namespace Prisma {
     readonly targetAudience: FieldRef<"Campaign", 'Json'>
     readonly estimatedReach: FieldRef<"Campaign", 'Int'>
     readonly channels: FieldRef<"Campaign", 'String[]'>
+    readonly agentId: FieldRef<"Campaign", 'String'>
     readonly startDate: FieldRef<"Campaign", 'DateTime'>
     readonly endDate: FieldRef<"Campaign", 'DateTime'>
     readonly status: FieldRef<"Campaign", 'String'>
@@ -48014,6 +54125,7 @@ export namespace Prisma {
     readonly smsTemplate: FieldRef<"Campaign", 'String'>
     readonly emailSubject: FieldRef<"Campaign", 'String'>
     readonly emailTemplate: FieldRef<"Campaign", 'String'>
+    readonly voiceScript: FieldRef<"Campaign", 'String'>
     readonly offerType: FieldRef<"Campaign", 'String'>
     readonly offerValue: FieldRef<"Campaign", 'String'>
     readonly offerCode: FieldRef<"Campaign", 'String'>
@@ -48023,6 +54135,10 @@ export namespace Prisma {
     readonly clickedCount: FieldRef<"Campaign", 'Int'>
     readonly convertedCount: FieldRef<"Campaign", 'Int'>
     readonly revenue: FieldRef<"Campaign", 'Float'>
+    readonly voiceCallCount: FieldRef<"Campaign", 'Int'>
+    readonly voiceAnswered: FieldRef<"Campaign", 'Int'>
+    readonly voiceCompleted: FieldRef<"Campaign", 'Int'>
+    readonly voiceDuration: FieldRef<"Campaign", 'Int'>
     readonly createdBy: FieldRef<"Campaign", 'String'>
     readonly createdAt: FieldRef<"Campaign", 'DateTime'>
     readonly updatedAt: FieldRef<"Campaign", 'DateTime'>
@@ -48247,6 +54363,10 @@ export namespace Prisma {
      */
     data: CampaignCreateManyInput | CampaignCreateManyInput[]
     skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CampaignIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -48337,6 +54457,21 @@ export namespace Prisma {
      * Filter which Campaigns to delete
      */
     where?: CampaignWhereInput
+  }
+
+  /**
+   * Campaign.agent
+   */
+  export type Campaign$agentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Agent
+     */
+    select?: AgentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AgentInclude<ExtArgs> | null
+    where?: AgentWhereInput
   }
 
   /**
@@ -60198,6 +66333,9 @@ export namespace Prisma {
     timezone: 'timezone',
     workingHoursStart: 'workingHoursStart',
     workingHoursEnd: 'workingHoursEnd',
+    currency: 'currency',
+    dateFormat: 'dateFormat',
+    systemOfMeasurement: 'systemOfMeasurement',
     cachedLicenses: 'cachedLicenses',
     cachedIntegrations: 'cachedIntegrations',
     lastLicenseSync: 'lastLicenseSync',
@@ -60207,6 +66345,117 @@ export namespace Prisma {
   };
 
   export type TenantConfigScalarFieldEnum = (typeof TenantConfigScalarFieldEnum)[keyof typeof TenantConfigScalarFieldEnum]
+
+
+  export const VoiceAgentConfigScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    isActive: 'isActive',
+    agentName: 'agentName',
+    systemPrompt: 'systemPrompt',
+    voiceId: 'voiceId',
+    allowedTools: 'allowedTools',
+    firstMessage: 'firstMessage',
+    updatedAt: 'updatedAt',
+    createdAt: 'createdAt'
+  };
+
+  export type VoiceAgentConfigScalarFieldEnum = (typeof VoiceAgentConfigScalarFieldEnum)[keyof typeof VoiceAgentConfigScalarFieldEnum]
+
+
+  export const AgentScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    name: 'name',
+    slug: 'slug',
+    description: 'description',
+    agentType: 'agentType',
+    channels: 'channels',
+    voiceConfig: 'voiceConfig',
+    chatConfig: 'chatConfig',
+    whatsappConfig: 'whatsappConfig',
+    emailConfig: 'emailConfig',
+    llmConfig: 'llmConfig',
+    systemPrompt: 'systemPrompt',
+    allowedTools: 'allowedTools',
+    isRouter: 'isRouter',
+    routingRules: 'routingRules',
+    maxTurns: 'maxTurns',
+    fallbackMessage: 'fallbackMessage',
+    isOutbound: 'isOutbound',
+    isActive: 'isActive',
+    priority: 'priority',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type AgentScalarFieldEnum = (typeof AgentScalarFieldEnum)[keyof typeof AgentScalarFieldEnum]
+
+
+  export const AgentHandoffScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    fromAgentId: 'fromAgentId',
+    toAgentId: 'toAgentId',
+    intent: 'intent',
+    keywords: 'keywords',
+    confidence: 'confidence',
+    handoffMessage: 'handoffMessage',
+    returnToMaster: 'returnToMaster',
+    isActive: 'isActive',
+    priority: 'priority',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type AgentHandoffScalarFieldEnum = (typeof AgentHandoffScalarFieldEnum)[keyof typeof AgentHandoffScalarFieldEnum]
+
+
+  export const ConversationScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    channel: 'channel',
+    channelId: 'channelId',
+    userId: 'userId',
+    contactPhone: 'contactPhone',
+    contactEmail: 'contactEmail',
+    contactName: 'contactName',
+    agentId: 'agentId',
+    agentPath: 'agentPath',
+    campaignId: 'campaignId',
+    status: 'status',
+    direction: 'direction',
+    duration: 'duration',
+    messageCount: 'messageCount',
+    outcome: 'outcome',
+    sentiment: 'sentiment',
+    summary: 'summary',
+    provider: 'provider',
+    providerId: 'providerId',
+    estimatedCost: 'estimatedCost',
+    metadata: 'metadata',
+    startedAt: 'startedAt',
+    completedAt: 'completedAt'
+  };
+
+  export type ConversationScalarFieldEnum = (typeof ConversationScalarFieldEnum)[keyof typeof ConversationScalarFieldEnum]
+
+
+  export const ConversationMessageScalarFieldEnum: {
+    id: 'id',
+    conversationId: 'conversationId',
+    role: 'role',
+    content: 'content',
+    contentType: 'contentType',
+    channel: 'channel',
+    channelData: 'channelData',
+    toolCalls: 'toolCalls',
+    toolResults: 'toolResults',
+    metadata: 'metadata',
+    createdAt: 'createdAt'
+  };
+
+  export type ConversationMessageScalarFieldEnum = (typeof ConversationMessageScalarFieldEnum)[keyof typeof ConversationMessageScalarFieldEnum]
 
 
   export const PatientScalarFieldEnum: {
@@ -61011,6 +67260,7 @@ export namespace Prisma {
     targetAudience: 'targetAudience',
     estimatedReach: 'estimatedReach',
     channels: 'channels',
+    agentId: 'agentId',
     startDate: 'startDate',
     endDate: 'endDate',
     status: 'status',
@@ -61018,6 +67268,7 @@ export namespace Prisma {
     smsTemplate: 'smsTemplate',
     emailSubject: 'emailSubject',
     emailTemplate: 'emailTemplate',
+    voiceScript: 'voiceScript',
     offerType: 'offerType',
     offerValue: 'offerValue',
     offerCode: 'offerCode',
@@ -61027,6 +67278,10 @@ export namespace Prisma {
     clickedCount: 'clickedCount',
     convertedCount: 'convertedCount',
     revenue: 'revenue',
+    voiceCallCount: 'voiceCallCount',
+    voiceAnswered: 'voiceAnswered',
+    voiceCompleted: 'voiceCompleted',
+    voiceDuration: 'voiceDuration',
     createdBy: 'createdBy',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
@@ -61384,6 +67639,13 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Boolean'
+   */
+  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+  /**
    * Reference to a field of type 'Int'
    */
   export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -61394,13 +67656,6 @@ export namespace Prisma {
    * Reference to a field of type 'Int[]'
    */
   export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'Boolean'
-   */
-  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -61491,6 +67746,9 @@ export namespace Prisma {
     timezone?: StringFilter<"TenantConfig"> | string
     workingHoursStart?: StringFilter<"TenantConfig"> | string
     workingHoursEnd?: StringFilter<"TenantConfig"> | string
+    currency?: StringFilter<"TenantConfig"> | string
+    dateFormat?: StringFilter<"TenantConfig"> | string
+    systemOfMeasurement?: StringFilter<"TenantConfig"> | string
     cachedLicenses?: JsonNullableFilter<"TenantConfig">
     cachedIntegrations?: JsonNullableFilter<"TenantConfig">
     lastLicenseSync?: DateTimeNullableFilter<"TenantConfig"> | Date | string | null
@@ -61510,6 +67768,9 @@ export namespace Prisma {
     timezone?: SortOrder
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
+    currency?: SortOrder
+    dateFormat?: SortOrder
+    systemOfMeasurement?: SortOrder
     cachedLicenses?: SortOrderInput | SortOrder
     cachedIntegrations?: SortOrderInput | SortOrder
     lastLicenseSync?: SortOrderInput | SortOrder
@@ -61532,6 +67793,9 @@ export namespace Prisma {
     timezone?: StringFilter<"TenantConfig"> | string
     workingHoursStart?: StringFilter<"TenantConfig"> | string
     workingHoursEnd?: StringFilter<"TenantConfig"> | string
+    currency?: StringFilter<"TenantConfig"> | string
+    dateFormat?: StringFilter<"TenantConfig"> | string
+    systemOfMeasurement?: StringFilter<"TenantConfig"> | string
     cachedLicenses?: JsonNullableFilter<"TenantConfig">
     cachedIntegrations?: JsonNullableFilter<"TenantConfig">
     lastLicenseSync?: DateTimeNullableFilter<"TenantConfig"> | Date | string | null
@@ -61551,6 +67815,9 @@ export namespace Prisma {
     timezone?: SortOrder
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
+    currency?: SortOrder
+    dateFormat?: SortOrder
+    systemOfMeasurement?: SortOrder
     cachedLicenses?: SortOrderInput | SortOrder
     cachedIntegrations?: SortOrderInput | SortOrder
     lastLicenseSync?: SortOrderInput | SortOrder
@@ -61576,12 +67843,589 @@ export namespace Prisma {
     timezone?: StringWithAggregatesFilter<"TenantConfig"> | string
     workingHoursStart?: StringWithAggregatesFilter<"TenantConfig"> | string
     workingHoursEnd?: StringWithAggregatesFilter<"TenantConfig"> | string
+    currency?: StringWithAggregatesFilter<"TenantConfig"> | string
+    dateFormat?: StringWithAggregatesFilter<"TenantConfig"> | string
+    systemOfMeasurement?: StringWithAggregatesFilter<"TenantConfig"> | string
     cachedLicenses?: JsonNullableWithAggregatesFilter<"TenantConfig">
     cachedIntegrations?: JsonNullableWithAggregatesFilter<"TenantConfig">
     lastLicenseSync?: DateTimeNullableWithAggregatesFilter<"TenantConfig"> | Date | string | null
     lastIntegrationSync?: DateTimeNullableWithAggregatesFilter<"TenantConfig"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"TenantConfig"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"TenantConfig"> | Date | string
+  }
+
+  export type VoiceAgentConfigWhereInput = {
+    AND?: VoiceAgentConfigWhereInput | VoiceAgentConfigWhereInput[]
+    OR?: VoiceAgentConfigWhereInput[]
+    NOT?: VoiceAgentConfigWhereInput | VoiceAgentConfigWhereInput[]
+    id?: StringFilter<"VoiceAgentConfig"> | string
+    tenantId?: StringFilter<"VoiceAgentConfig"> | string
+    isActive?: BoolFilter<"VoiceAgentConfig"> | boolean
+    agentName?: StringFilter<"VoiceAgentConfig"> | string
+    systemPrompt?: StringFilter<"VoiceAgentConfig"> | string
+    voiceId?: StringFilter<"VoiceAgentConfig"> | string
+    allowedTools?: JsonFilter<"VoiceAgentConfig">
+    firstMessage?: StringNullableFilter<"VoiceAgentConfig"> | string | null
+    updatedAt?: DateTimeFilter<"VoiceAgentConfig"> | Date | string
+    createdAt?: DateTimeFilter<"VoiceAgentConfig"> | Date | string
+  }
+
+  export type VoiceAgentConfigOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    isActive?: SortOrder
+    agentName?: SortOrder
+    systemPrompt?: SortOrder
+    voiceId?: SortOrder
+    allowedTools?: SortOrder
+    firstMessage?: SortOrderInput | SortOrder
+    updatedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type VoiceAgentConfigWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenantId?: string
+    AND?: VoiceAgentConfigWhereInput | VoiceAgentConfigWhereInput[]
+    OR?: VoiceAgentConfigWhereInput[]
+    NOT?: VoiceAgentConfigWhereInput | VoiceAgentConfigWhereInput[]
+    isActive?: BoolFilter<"VoiceAgentConfig"> | boolean
+    agentName?: StringFilter<"VoiceAgentConfig"> | string
+    systemPrompt?: StringFilter<"VoiceAgentConfig"> | string
+    voiceId?: StringFilter<"VoiceAgentConfig"> | string
+    allowedTools?: JsonFilter<"VoiceAgentConfig">
+    firstMessage?: StringNullableFilter<"VoiceAgentConfig"> | string | null
+    updatedAt?: DateTimeFilter<"VoiceAgentConfig"> | Date | string
+    createdAt?: DateTimeFilter<"VoiceAgentConfig"> | Date | string
+  }, "id" | "tenantId">
+
+  export type VoiceAgentConfigOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    isActive?: SortOrder
+    agentName?: SortOrder
+    systemPrompt?: SortOrder
+    voiceId?: SortOrder
+    allowedTools?: SortOrder
+    firstMessage?: SortOrderInput | SortOrder
+    updatedAt?: SortOrder
+    createdAt?: SortOrder
+    _count?: VoiceAgentConfigCountOrderByAggregateInput
+    _max?: VoiceAgentConfigMaxOrderByAggregateInput
+    _min?: VoiceAgentConfigMinOrderByAggregateInput
+  }
+
+  export type VoiceAgentConfigScalarWhereWithAggregatesInput = {
+    AND?: VoiceAgentConfigScalarWhereWithAggregatesInput | VoiceAgentConfigScalarWhereWithAggregatesInput[]
+    OR?: VoiceAgentConfigScalarWhereWithAggregatesInput[]
+    NOT?: VoiceAgentConfigScalarWhereWithAggregatesInput | VoiceAgentConfigScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"VoiceAgentConfig"> | string
+    tenantId?: StringWithAggregatesFilter<"VoiceAgentConfig"> | string
+    isActive?: BoolWithAggregatesFilter<"VoiceAgentConfig"> | boolean
+    agentName?: StringWithAggregatesFilter<"VoiceAgentConfig"> | string
+    systemPrompt?: StringWithAggregatesFilter<"VoiceAgentConfig"> | string
+    voiceId?: StringWithAggregatesFilter<"VoiceAgentConfig"> | string
+    allowedTools?: JsonWithAggregatesFilter<"VoiceAgentConfig">
+    firstMessage?: StringNullableWithAggregatesFilter<"VoiceAgentConfig"> | string | null
+    updatedAt?: DateTimeWithAggregatesFilter<"VoiceAgentConfig"> | Date | string
+    createdAt?: DateTimeWithAggregatesFilter<"VoiceAgentConfig"> | Date | string
+  }
+
+  export type AgentWhereInput = {
+    AND?: AgentWhereInput | AgentWhereInput[]
+    OR?: AgentWhereInput[]
+    NOT?: AgentWhereInput | AgentWhereInput[]
+    id?: StringFilter<"Agent"> | string
+    tenantId?: StringFilter<"Agent"> | string
+    name?: StringFilter<"Agent"> | string
+    slug?: StringFilter<"Agent"> | string
+    description?: StringNullableFilter<"Agent"> | string | null
+    agentType?: StringFilter<"Agent"> | string
+    channels?: StringNullableListFilter<"Agent">
+    voiceConfig?: JsonNullableFilter<"Agent">
+    chatConfig?: JsonNullableFilter<"Agent">
+    whatsappConfig?: JsonNullableFilter<"Agent">
+    emailConfig?: JsonNullableFilter<"Agent">
+    llmConfig?: JsonNullableFilter<"Agent">
+    systemPrompt?: StringFilter<"Agent"> | string
+    allowedTools?: JsonFilter<"Agent">
+    isRouter?: BoolFilter<"Agent"> | boolean
+    routingRules?: JsonNullableFilter<"Agent">
+    maxTurns?: IntNullableFilter<"Agent"> | number | null
+    fallbackMessage?: StringNullableFilter<"Agent"> | string | null
+    isOutbound?: BoolFilter<"Agent"> | boolean
+    isActive?: BoolFilter<"Agent"> | boolean
+    priority?: IntFilter<"Agent"> | number
+    createdAt?: DateTimeFilter<"Agent"> | Date | string
+    updatedAt?: DateTimeFilter<"Agent"> | Date | string
+    handoffs?: AgentHandoffListRelationFilter
+    receivedHandoffs?: AgentHandoffListRelationFilter
+    conversations?: ConversationListRelationFilter
+    campaigns?: CampaignListRelationFilter
+  }
+
+  export type AgentOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    slug?: SortOrder
+    description?: SortOrderInput | SortOrder
+    agentType?: SortOrder
+    channels?: SortOrder
+    voiceConfig?: SortOrderInput | SortOrder
+    chatConfig?: SortOrderInput | SortOrder
+    whatsappConfig?: SortOrderInput | SortOrder
+    emailConfig?: SortOrderInput | SortOrder
+    llmConfig?: SortOrderInput | SortOrder
+    systemPrompt?: SortOrder
+    allowedTools?: SortOrder
+    isRouter?: SortOrder
+    routingRules?: SortOrderInput | SortOrder
+    maxTurns?: SortOrderInput | SortOrder
+    fallbackMessage?: SortOrderInput | SortOrder
+    isOutbound?: SortOrder
+    isActive?: SortOrder
+    priority?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    handoffs?: AgentHandoffOrderByRelationAggregateInput
+    receivedHandoffs?: AgentHandoffOrderByRelationAggregateInput
+    conversations?: ConversationOrderByRelationAggregateInput
+    campaigns?: CampaignOrderByRelationAggregateInput
+  }
+
+  export type AgentWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenantId_slug?: AgentTenantIdSlugCompoundUniqueInput
+    AND?: AgentWhereInput | AgentWhereInput[]
+    OR?: AgentWhereInput[]
+    NOT?: AgentWhereInput | AgentWhereInput[]
+    tenantId?: StringFilter<"Agent"> | string
+    name?: StringFilter<"Agent"> | string
+    slug?: StringFilter<"Agent"> | string
+    description?: StringNullableFilter<"Agent"> | string | null
+    agentType?: StringFilter<"Agent"> | string
+    channels?: StringNullableListFilter<"Agent">
+    voiceConfig?: JsonNullableFilter<"Agent">
+    chatConfig?: JsonNullableFilter<"Agent">
+    whatsappConfig?: JsonNullableFilter<"Agent">
+    emailConfig?: JsonNullableFilter<"Agent">
+    llmConfig?: JsonNullableFilter<"Agent">
+    systemPrompt?: StringFilter<"Agent"> | string
+    allowedTools?: JsonFilter<"Agent">
+    isRouter?: BoolFilter<"Agent"> | boolean
+    routingRules?: JsonNullableFilter<"Agent">
+    maxTurns?: IntNullableFilter<"Agent"> | number | null
+    fallbackMessage?: StringNullableFilter<"Agent"> | string | null
+    isOutbound?: BoolFilter<"Agent"> | boolean
+    isActive?: BoolFilter<"Agent"> | boolean
+    priority?: IntFilter<"Agent"> | number
+    createdAt?: DateTimeFilter<"Agent"> | Date | string
+    updatedAt?: DateTimeFilter<"Agent"> | Date | string
+    handoffs?: AgentHandoffListRelationFilter
+    receivedHandoffs?: AgentHandoffListRelationFilter
+    conversations?: ConversationListRelationFilter
+    campaigns?: CampaignListRelationFilter
+  }, "id" | "tenantId_slug">
+
+  export type AgentOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    slug?: SortOrder
+    description?: SortOrderInput | SortOrder
+    agentType?: SortOrder
+    channels?: SortOrder
+    voiceConfig?: SortOrderInput | SortOrder
+    chatConfig?: SortOrderInput | SortOrder
+    whatsappConfig?: SortOrderInput | SortOrder
+    emailConfig?: SortOrderInput | SortOrder
+    llmConfig?: SortOrderInput | SortOrder
+    systemPrompt?: SortOrder
+    allowedTools?: SortOrder
+    isRouter?: SortOrder
+    routingRules?: SortOrderInput | SortOrder
+    maxTurns?: SortOrderInput | SortOrder
+    fallbackMessage?: SortOrderInput | SortOrder
+    isOutbound?: SortOrder
+    isActive?: SortOrder
+    priority?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: AgentCountOrderByAggregateInput
+    _avg?: AgentAvgOrderByAggregateInput
+    _max?: AgentMaxOrderByAggregateInput
+    _min?: AgentMinOrderByAggregateInput
+    _sum?: AgentSumOrderByAggregateInput
+  }
+
+  export type AgentScalarWhereWithAggregatesInput = {
+    AND?: AgentScalarWhereWithAggregatesInput | AgentScalarWhereWithAggregatesInput[]
+    OR?: AgentScalarWhereWithAggregatesInput[]
+    NOT?: AgentScalarWhereWithAggregatesInput | AgentScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Agent"> | string
+    tenantId?: StringWithAggregatesFilter<"Agent"> | string
+    name?: StringWithAggregatesFilter<"Agent"> | string
+    slug?: StringWithAggregatesFilter<"Agent"> | string
+    description?: StringNullableWithAggregatesFilter<"Agent"> | string | null
+    agentType?: StringWithAggregatesFilter<"Agent"> | string
+    channels?: StringNullableListFilter<"Agent">
+    voiceConfig?: JsonNullableWithAggregatesFilter<"Agent">
+    chatConfig?: JsonNullableWithAggregatesFilter<"Agent">
+    whatsappConfig?: JsonNullableWithAggregatesFilter<"Agent">
+    emailConfig?: JsonNullableWithAggregatesFilter<"Agent">
+    llmConfig?: JsonNullableWithAggregatesFilter<"Agent">
+    systemPrompt?: StringWithAggregatesFilter<"Agent"> | string
+    allowedTools?: JsonWithAggregatesFilter<"Agent">
+    isRouter?: BoolWithAggregatesFilter<"Agent"> | boolean
+    routingRules?: JsonNullableWithAggregatesFilter<"Agent">
+    maxTurns?: IntNullableWithAggregatesFilter<"Agent"> | number | null
+    fallbackMessage?: StringNullableWithAggregatesFilter<"Agent"> | string | null
+    isOutbound?: BoolWithAggregatesFilter<"Agent"> | boolean
+    isActive?: BoolWithAggregatesFilter<"Agent"> | boolean
+    priority?: IntWithAggregatesFilter<"Agent"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"Agent"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Agent"> | Date | string
+  }
+
+  export type AgentHandoffWhereInput = {
+    AND?: AgentHandoffWhereInput | AgentHandoffWhereInput[]
+    OR?: AgentHandoffWhereInput[]
+    NOT?: AgentHandoffWhereInput | AgentHandoffWhereInput[]
+    id?: StringFilter<"AgentHandoff"> | string
+    tenantId?: StringFilter<"AgentHandoff"> | string
+    fromAgentId?: StringFilter<"AgentHandoff"> | string
+    toAgentId?: StringFilter<"AgentHandoff"> | string
+    intent?: StringNullableFilter<"AgentHandoff"> | string | null
+    keywords?: StringNullableListFilter<"AgentHandoff">
+    confidence?: FloatFilter<"AgentHandoff"> | number
+    handoffMessage?: StringNullableFilter<"AgentHandoff"> | string | null
+    returnToMaster?: BoolFilter<"AgentHandoff"> | boolean
+    isActive?: BoolFilter<"AgentHandoff"> | boolean
+    priority?: IntFilter<"AgentHandoff"> | number
+    createdAt?: DateTimeFilter<"AgentHandoff"> | Date | string
+    updatedAt?: DateTimeFilter<"AgentHandoff"> | Date | string
+    fromAgent?: XOR<AgentRelationFilter, AgentWhereInput>
+    toAgent?: XOR<AgentRelationFilter, AgentWhereInput>
+  }
+
+  export type AgentHandoffOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    fromAgentId?: SortOrder
+    toAgentId?: SortOrder
+    intent?: SortOrderInput | SortOrder
+    keywords?: SortOrder
+    confidence?: SortOrder
+    handoffMessage?: SortOrderInput | SortOrder
+    returnToMaster?: SortOrder
+    isActive?: SortOrder
+    priority?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    fromAgent?: AgentOrderByWithRelationInput
+    toAgent?: AgentOrderByWithRelationInput
+  }
+
+  export type AgentHandoffWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: AgentHandoffWhereInput | AgentHandoffWhereInput[]
+    OR?: AgentHandoffWhereInput[]
+    NOT?: AgentHandoffWhereInput | AgentHandoffWhereInput[]
+    tenantId?: StringFilter<"AgentHandoff"> | string
+    fromAgentId?: StringFilter<"AgentHandoff"> | string
+    toAgentId?: StringFilter<"AgentHandoff"> | string
+    intent?: StringNullableFilter<"AgentHandoff"> | string | null
+    keywords?: StringNullableListFilter<"AgentHandoff">
+    confidence?: FloatFilter<"AgentHandoff"> | number
+    handoffMessage?: StringNullableFilter<"AgentHandoff"> | string | null
+    returnToMaster?: BoolFilter<"AgentHandoff"> | boolean
+    isActive?: BoolFilter<"AgentHandoff"> | boolean
+    priority?: IntFilter<"AgentHandoff"> | number
+    createdAt?: DateTimeFilter<"AgentHandoff"> | Date | string
+    updatedAt?: DateTimeFilter<"AgentHandoff"> | Date | string
+    fromAgent?: XOR<AgentRelationFilter, AgentWhereInput>
+    toAgent?: XOR<AgentRelationFilter, AgentWhereInput>
+  }, "id">
+
+  export type AgentHandoffOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    fromAgentId?: SortOrder
+    toAgentId?: SortOrder
+    intent?: SortOrderInput | SortOrder
+    keywords?: SortOrder
+    confidence?: SortOrder
+    handoffMessage?: SortOrderInput | SortOrder
+    returnToMaster?: SortOrder
+    isActive?: SortOrder
+    priority?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: AgentHandoffCountOrderByAggregateInput
+    _avg?: AgentHandoffAvgOrderByAggregateInput
+    _max?: AgentHandoffMaxOrderByAggregateInput
+    _min?: AgentHandoffMinOrderByAggregateInput
+    _sum?: AgentHandoffSumOrderByAggregateInput
+  }
+
+  export type AgentHandoffScalarWhereWithAggregatesInput = {
+    AND?: AgentHandoffScalarWhereWithAggregatesInput | AgentHandoffScalarWhereWithAggregatesInput[]
+    OR?: AgentHandoffScalarWhereWithAggregatesInput[]
+    NOT?: AgentHandoffScalarWhereWithAggregatesInput | AgentHandoffScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AgentHandoff"> | string
+    tenantId?: StringWithAggregatesFilter<"AgentHandoff"> | string
+    fromAgentId?: StringWithAggregatesFilter<"AgentHandoff"> | string
+    toAgentId?: StringWithAggregatesFilter<"AgentHandoff"> | string
+    intent?: StringNullableWithAggregatesFilter<"AgentHandoff"> | string | null
+    keywords?: StringNullableListFilter<"AgentHandoff">
+    confidence?: FloatWithAggregatesFilter<"AgentHandoff"> | number
+    handoffMessage?: StringNullableWithAggregatesFilter<"AgentHandoff"> | string | null
+    returnToMaster?: BoolWithAggregatesFilter<"AgentHandoff"> | boolean
+    isActive?: BoolWithAggregatesFilter<"AgentHandoff"> | boolean
+    priority?: IntWithAggregatesFilter<"AgentHandoff"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"AgentHandoff"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"AgentHandoff"> | Date | string
+  }
+
+  export type ConversationWhereInput = {
+    AND?: ConversationWhereInput | ConversationWhereInput[]
+    OR?: ConversationWhereInput[]
+    NOT?: ConversationWhereInput | ConversationWhereInput[]
+    id?: StringFilter<"Conversation"> | string
+    tenantId?: StringFilter<"Conversation"> | string
+    channel?: StringFilter<"Conversation"> | string
+    channelId?: StringNullableFilter<"Conversation"> | string | null
+    userId?: StringNullableFilter<"Conversation"> | string | null
+    contactPhone?: StringNullableFilter<"Conversation"> | string | null
+    contactEmail?: StringNullableFilter<"Conversation"> | string | null
+    contactName?: StringNullableFilter<"Conversation"> | string | null
+    agentId?: StringNullableFilter<"Conversation"> | string | null
+    agentPath?: JsonNullableFilter<"Conversation">
+    campaignId?: StringNullableFilter<"Conversation"> | string | null
+    status?: StringFilter<"Conversation"> | string
+    direction?: StringFilter<"Conversation"> | string
+    duration?: IntNullableFilter<"Conversation"> | number | null
+    messageCount?: IntFilter<"Conversation"> | number
+    outcome?: JsonNullableFilter<"Conversation">
+    sentiment?: StringNullableFilter<"Conversation"> | string | null
+    summary?: StringNullableFilter<"Conversation"> | string | null
+    provider?: StringNullableFilter<"Conversation"> | string | null
+    providerId?: StringNullableFilter<"Conversation"> | string | null
+    estimatedCost?: FloatNullableFilter<"Conversation"> | number | null
+    metadata?: JsonNullableFilter<"Conversation">
+    startedAt?: DateTimeFilter<"Conversation"> | Date | string
+    completedAt?: DateTimeNullableFilter<"Conversation"> | Date | string | null
+    agent?: XOR<AgentNullableRelationFilter, AgentWhereInput> | null
+    messages?: ConversationMessageListRelationFilter
+  }
+
+  export type ConversationOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    channel?: SortOrder
+    channelId?: SortOrderInput | SortOrder
+    userId?: SortOrderInput | SortOrder
+    contactPhone?: SortOrderInput | SortOrder
+    contactEmail?: SortOrderInput | SortOrder
+    contactName?: SortOrderInput | SortOrder
+    agentId?: SortOrderInput | SortOrder
+    agentPath?: SortOrderInput | SortOrder
+    campaignId?: SortOrderInput | SortOrder
+    status?: SortOrder
+    direction?: SortOrder
+    duration?: SortOrderInput | SortOrder
+    messageCount?: SortOrder
+    outcome?: SortOrderInput | SortOrder
+    sentiment?: SortOrderInput | SortOrder
+    summary?: SortOrderInput | SortOrder
+    provider?: SortOrderInput | SortOrder
+    providerId?: SortOrderInput | SortOrder
+    estimatedCost?: SortOrderInput | SortOrder
+    metadata?: SortOrderInput | SortOrder
+    startedAt?: SortOrder
+    completedAt?: SortOrderInput | SortOrder
+    agent?: AgentOrderByWithRelationInput
+    messages?: ConversationMessageOrderByRelationAggregateInput
+  }
+
+  export type ConversationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ConversationWhereInput | ConversationWhereInput[]
+    OR?: ConversationWhereInput[]
+    NOT?: ConversationWhereInput | ConversationWhereInput[]
+    tenantId?: StringFilter<"Conversation"> | string
+    channel?: StringFilter<"Conversation"> | string
+    channelId?: StringNullableFilter<"Conversation"> | string | null
+    userId?: StringNullableFilter<"Conversation"> | string | null
+    contactPhone?: StringNullableFilter<"Conversation"> | string | null
+    contactEmail?: StringNullableFilter<"Conversation"> | string | null
+    contactName?: StringNullableFilter<"Conversation"> | string | null
+    agentId?: StringNullableFilter<"Conversation"> | string | null
+    agentPath?: JsonNullableFilter<"Conversation">
+    campaignId?: StringNullableFilter<"Conversation"> | string | null
+    status?: StringFilter<"Conversation"> | string
+    direction?: StringFilter<"Conversation"> | string
+    duration?: IntNullableFilter<"Conversation"> | number | null
+    messageCount?: IntFilter<"Conversation"> | number
+    outcome?: JsonNullableFilter<"Conversation">
+    sentiment?: StringNullableFilter<"Conversation"> | string | null
+    summary?: StringNullableFilter<"Conversation"> | string | null
+    provider?: StringNullableFilter<"Conversation"> | string | null
+    providerId?: StringNullableFilter<"Conversation"> | string | null
+    estimatedCost?: FloatNullableFilter<"Conversation"> | number | null
+    metadata?: JsonNullableFilter<"Conversation">
+    startedAt?: DateTimeFilter<"Conversation"> | Date | string
+    completedAt?: DateTimeNullableFilter<"Conversation"> | Date | string | null
+    agent?: XOR<AgentNullableRelationFilter, AgentWhereInput> | null
+    messages?: ConversationMessageListRelationFilter
+  }, "id">
+
+  export type ConversationOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    channel?: SortOrder
+    channelId?: SortOrderInput | SortOrder
+    userId?: SortOrderInput | SortOrder
+    contactPhone?: SortOrderInput | SortOrder
+    contactEmail?: SortOrderInput | SortOrder
+    contactName?: SortOrderInput | SortOrder
+    agentId?: SortOrderInput | SortOrder
+    agentPath?: SortOrderInput | SortOrder
+    campaignId?: SortOrderInput | SortOrder
+    status?: SortOrder
+    direction?: SortOrder
+    duration?: SortOrderInput | SortOrder
+    messageCount?: SortOrder
+    outcome?: SortOrderInput | SortOrder
+    sentiment?: SortOrderInput | SortOrder
+    summary?: SortOrderInput | SortOrder
+    provider?: SortOrderInput | SortOrder
+    providerId?: SortOrderInput | SortOrder
+    estimatedCost?: SortOrderInput | SortOrder
+    metadata?: SortOrderInput | SortOrder
+    startedAt?: SortOrder
+    completedAt?: SortOrderInput | SortOrder
+    _count?: ConversationCountOrderByAggregateInput
+    _avg?: ConversationAvgOrderByAggregateInput
+    _max?: ConversationMaxOrderByAggregateInput
+    _min?: ConversationMinOrderByAggregateInput
+    _sum?: ConversationSumOrderByAggregateInput
+  }
+
+  export type ConversationScalarWhereWithAggregatesInput = {
+    AND?: ConversationScalarWhereWithAggregatesInput | ConversationScalarWhereWithAggregatesInput[]
+    OR?: ConversationScalarWhereWithAggregatesInput[]
+    NOT?: ConversationScalarWhereWithAggregatesInput | ConversationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Conversation"> | string
+    tenantId?: StringWithAggregatesFilter<"Conversation"> | string
+    channel?: StringWithAggregatesFilter<"Conversation"> | string
+    channelId?: StringNullableWithAggregatesFilter<"Conversation"> | string | null
+    userId?: StringNullableWithAggregatesFilter<"Conversation"> | string | null
+    contactPhone?: StringNullableWithAggregatesFilter<"Conversation"> | string | null
+    contactEmail?: StringNullableWithAggregatesFilter<"Conversation"> | string | null
+    contactName?: StringNullableWithAggregatesFilter<"Conversation"> | string | null
+    agentId?: StringNullableWithAggregatesFilter<"Conversation"> | string | null
+    agentPath?: JsonNullableWithAggregatesFilter<"Conversation">
+    campaignId?: StringNullableWithAggregatesFilter<"Conversation"> | string | null
+    status?: StringWithAggregatesFilter<"Conversation"> | string
+    direction?: StringWithAggregatesFilter<"Conversation"> | string
+    duration?: IntNullableWithAggregatesFilter<"Conversation"> | number | null
+    messageCount?: IntWithAggregatesFilter<"Conversation"> | number
+    outcome?: JsonNullableWithAggregatesFilter<"Conversation">
+    sentiment?: StringNullableWithAggregatesFilter<"Conversation"> | string | null
+    summary?: StringNullableWithAggregatesFilter<"Conversation"> | string | null
+    provider?: StringNullableWithAggregatesFilter<"Conversation"> | string | null
+    providerId?: StringNullableWithAggregatesFilter<"Conversation"> | string | null
+    estimatedCost?: FloatNullableWithAggregatesFilter<"Conversation"> | number | null
+    metadata?: JsonNullableWithAggregatesFilter<"Conversation">
+    startedAt?: DateTimeWithAggregatesFilter<"Conversation"> | Date | string
+    completedAt?: DateTimeNullableWithAggregatesFilter<"Conversation"> | Date | string | null
+  }
+
+  export type ConversationMessageWhereInput = {
+    AND?: ConversationMessageWhereInput | ConversationMessageWhereInput[]
+    OR?: ConversationMessageWhereInput[]
+    NOT?: ConversationMessageWhereInput | ConversationMessageWhereInput[]
+    id?: StringFilter<"ConversationMessage"> | string
+    conversationId?: StringFilter<"ConversationMessage"> | string
+    role?: StringFilter<"ConversationMessage"> | string
+    content?: StringFilter<"ConversationMessage"> | string
+    contentType?: StringFilter<"ConversationMessage"> | string
+    channel?: StringFilter<"ConversationMessage"> | string
+    channelData?: JsonNullableFilter<"ConversationMessage">
+    toolCalls?: JsonNullableFilter<"ConversationMessage">
+    toolResults?: JsonNullableFilter<"ConversationMessage">
+    metadata?: JsonNullableFilter<"ConversationMessage">
+    createdAt?: DateTimeFilter<"ConversationMessage"> | Date | string
+    conversation?: XOR<ConversationRelationFilter, ConversationWhereInput>
+  }
+
+  export type ConversationMessageOrderByWithRelationInput = {
+    id?: SortOrder
+    conversationId?: SortOrder
+    role?: SortOrder
+    content?: SortOrder
+    contentType?: SortOrder
+    channel?: SortOrder
+    channelData?: SortOrderInput | SortOrder
+    toolCalls?: SortOrderInput | SortOrder
+    toolResults?: SortOrderInput | SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    conversation?: ConversationOrderByWithRelationInput
+  }
+
+  export type ConversationMessageWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ConversationMessageWhereInput | ConversationMessageWhereInput[]
+    OR?: ConversationMessageWhereInput[]
+    NOT?: ConversationMessageWhereInput | ConversationMessageWhereInput[]
+    conversationId?: StringFilter<"ConversationMessage"> | string
+    role?: StringFilter<"ConversationMessage"> | string
+    content?: StringFilter<"ConversationMessage"> | string
+    contentType?: StringFilter<"ConversationMessage"> | string
+    channel?: StringFilter<"ConversationMessage"> | string
+    channelData?: JsonNullableFilter<"ConversationMessage">
+    toolCalls?: JsonNullableFilter<"ConversationMessage">
+    toolResults?: JsonNullableFilter<"ConversationMessage">
+    metadata?: JsonNullableFilter<"ConversationMessage">
+    createdAt?: DateTimeFilter<"ConversationMessage"> | Date | string
+    conversation?: XOR<ConversationRelationFilter, ConversationWhereInput>
+  }, "id">
+
+  export type ConversationMessageOrderByWithAggregationInput = {
+    id?: SortOrder
+    conversationId?: SortOrder
+    role?: SortOrder
+    content?: SortOrder
+    contentType?: SortOrder
+    channel?: SortOrder
+    channelData?: SortOrderInput | SortOrder
+    toolCalls?: SortOrderInput | SortOrder
+    toolResults?: SortOrderInput | SortOrder
+    metadata?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: ConversationMessageCountOrderByAggregateInput
+    _max?: ConversationMessageMaxOrderByAggregateInput
+    _min?: ConversationMessageMinOrderByAggregateInput
+  }
+
+  export type ConversationMessageScalarWhereWithAggregatesInput = {
+    AND?: ConversationMessageScalarWhereWithAggregatesInput | ConversationMessageScalarWhereWithAggregatesInput[]
+    OR?: ConversationMessageScalarWhereWithAggregatesInput[]
+    NOT?: ConversationMessageScalarWhereWithAggregatesInput | ConversationMessageScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ConversationMessage"> | string
+    conversationId?: StringWithAggregatesFilter<"ConversationMessage"> | string
+    role?: StringWithAggregatesFilter<"ConversationMessage"> | string
+    content?: StringWithAggregatesFilter<"ConversationMessage"> | string
+    contentType?: StringWithAggregatesFilter<"ConversationMessage"> | string
+    channel?: StringWithAggregatesFilter<"ConversationMessage"> | string
+    channelData?: JsonNullableWithAggregatesFilter<"ConversationMessage">
+    toolCalls?: JsonNullableWithAggregatesFilter<"ConversationMessage">
+    toolResults?: JsonNullableWithAggregatesFilter<"ConversationMessage">
+    metadata?: JsonNullableWithAggregatesFilter<"ConversationMessage">
+    createdAt?: DateTimeWithAggregatesFilter<"ConversationMessage"> | Date | string
   }
 
   export type PatientWhereInput = {
@@ -65730,6 +72574,7 @@ export namespace Prisma {
     targetAudience?: JsonFilter<"Campaign">
     estimatedReach?: IntNullableFilter<"Campaign"> | number | null
     channels?: StringNullableListFilter<"Campaign">
+    agentId?: StringNullableFilter<"Campaign"> | string | null
     startDate?: DateTimeFilter<"Campaign"> | Date | string
     endDate?: DateTimeNullableFilter<"Campaign"> | Date | string | null
     status?: StringFilter<"Campaign"> | string
@@ -65737,6 +72582,7 @@ export namespace Prisma {
     smsTemplate?: StringNullableFilter<"Campaign"> | string | null
     emailSubject?: StringNullableFilter<"Campaign"> | string | null
     emailTemplate?: StringNullableFilter<"Campaign"> | string | null
+    voiceScript?: StringNullableFilter<"Campaign"> | string | null
     offerType?: StringNullableFilter<"Campaign"> | string | null
     offerValue?: StringNullableFilter<"Campaign"> | string | null
     offerCode?: StringNullableFilter<"Campaign"> | string | null
@@ -65746,9 +72592,14 @@ export namespace Prisma {
     clickedCount?: IntFilter<"Campaign"> | number
     convertedCount?: IntFilter<"Campaign"> | number
     revenue?: FloatFilter<"Campaign"> | number
+    voiceCallCount?: IntFilter<"Campaign"> | number
+    voiceAnswered?: IntFilter<"Campaign"> | number
+    voiceCompleted?: IntFilter<"Campaign"> | number
+    voiceDuration?: IntFilter<"Campaign"> | number
     createdBy?: StringFilter<"Campaign"> | string
     createdAt?: DateTimeFilter<"Campaign"> | Date | string
     updatedAt?: DateTimeFilter<"Campaign"> | Date | string
+    agent?: XOR<AgentNullableRelationFilter, AgentWhereInput> | null
     messages?: CampaignMessageListRelationFilter
   }
 
@@ -65762,6 +72613,7 @@ export namespace Prisma {
     targetAudience?: SortOrder
     estimatedReach?: SortOrderInput | SortOrder
     channels?: SortOrder
+    agentId?: SortOrderInput | SortOrder
     startDate?: SortOrder
     endDate?: SortOrderInput | SortOrder
     status?: SortOrder
@@ -65769,6 +72621,7 @@ export namespace Prisma {
     smsTemplate?: SortOrderInput | SortOrder
     emailSubject?: SortOrderInput | SortOrder
     emailTemplate?: SortOrderInput | SortOrder
+    voiceScript?: SortOrderInput | SortOrder
     offerType?: SortOrderInput | SortOrder
     offerValue?: SortOrderInput | SortOrder
     offerCode?: SortOrderInput | SortOrder
@@ -65778,9 +72631,14 @@ export namespace Prisma {
     clickedCount?: SortOrder
     convertedCount?: SortOrder
     revenue?: SortOrder
+    voiceCallCount?: SortOrder
+    voiceAnswered?: SortOrder
+    voiceCompleted?: SortOrder
+    voiceDuration?: SortOrder
     createdBy?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    agent?: AgentOrderByWithRelationInput
     messages?: CampaignMessageOrderByRelationAggregateInput
   }
 
@@ -65797,6 +72655,7 @@ export namespace Prisma {
     targetAudience?: JsonFilter<"Campaign">
     estimatedReach?: IntNullableFilter<"Campaign"> | number | null
     channels?: StringNullableListFilter<"Campaign">
+    agentId?: StringNullableFilter<"Campaign"> | string | null
     startDate?: DateTimeFilter<"Campaign"> | Date | string
     endDate?: DateTimeNullableFilter<"Campaign"> | Date | string | null
     status?: StringFilter<"Campaign"> | string
@@ -65804,6 +72663,7 @@ export namespace Prisma {
     smsTemplate?: StringNullableFilter<"Campaign"> | string | null
     emailSubject?: StringNullableFilter<"Campaign"> | string | null
     emailTemplate?: StringNullableFilter<"Campaign"> | string | null
+    voiceScript?: StringNullableFilter<"Campaign"> | string | null
     offerType?: StringNullableFilter<"Campaign"> | string | null
     offerValue?: StringNullableFilter<"Campaign"> | string | null
     offerCode?: StringNullableFilter<"Campaign"> | string | null
@@ -65813,9 +72673,14 @@ export namespace Prisma {
     clickedCount?: IntFilter<"Campaign"> | number
     convertedCount?: IntFilter<"Campaign"> | number
     revenue?: FloatFilter<"Campaign"> | number
+    voiceCallCount?: IntFilter<"Campaign"> | number
+    voiceAnswered?: IntFilter<"Campaign"> | number
+    voiceCompleted?: IntFilter<"Campaign"> | number
+    voiceDuration?: IntFilter<"Campaign"> | number
     createdBy?: StringFilter<"Campaign"> | string
     createdAt?: DateTimeFilter<"Campaign"> | Date | string
     updatedAt?: DateTimeFilter<"Campaign"> | Date | string
+    agent?: XOR<AgentNullableRelationFilter, AgentWhereInput> | null
     messages?: CampaignMessageListRelationFilter
   }, "id">
 
@@ -65829,6 +72694,7 @@ export namespace Prisma {
     targetAudience?: SortOrder
     estimatedReach?: SortOrderInput | SortOrder
     channels?: SortOrder
+    agentId?: SortOrderInput | SortOrder
     startDate?: SortOrder
     endDate?: SortOrderInput | SortOrder
     status?: SortOrder
@@ -65836,6 +72702,7 @@ export namespace Prisma {
     smsTemplate?: SortOrderInput | SortOrder
     emailSubject?: SortOrderInput | SortOrder
     emailTemplate?: SortOrderInput | SortOrder
+    voiceScript?: SortOrderInput | SortOrder
     offerType?: SortOrderInput | SortOrder
     offerValue?: SortOrderInput | SortOrder
     offerCode?: SortOrderInput | SortOrder
@@ -65845,6 +72712,10 @@ export namespace Prisma {
     clickedCount?: SortOrder
     convertedCount?: SortOrder
     revenue?: SortOrder
+    voiceCallCount?: SortOrder
+    voiceAnswered?: SortOrder
+    voiceCompleted?: SortOrder
+    voiceDuration?: SortOrder
     createdBy?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -65868,6 +72739,7 @@ export namespace Prisma {
     targetAudience?: JsonWithAggregatesFilter<"Campaign">
     estimatedReach?: IntNullableWithAggregatesFilter<"Campaign"> | number | null
     channels?: StringNullableListFilter<"Campaign">
+    agentId?: StringNullableWithAggregatesFilter<"Campaign"> | string | null
     startDate?: DateTimeWithAggregatesFilter<"Campaign"> | Date | string
     endDate?: DateTimeNullableWithAggregatesFilter<"Campaign"> | Date | string | null
     status?: StringWithAggregatesFilter<"Campaign"> | string
@@ -65875,6 +72747,7 @@ export namespace Prisma {
     smsTemplate?: StringNullableWithAggregatesFilter<"Campaign"> | string | null
     emailSubject?: StringNullableWithAggregatesFilter<"Campaign"> | string | null
     emailTemplate?: StringNullableWithAggregatesFilter<"Campaign"> | string | null
+    voiceScript?: StringNullableWithAggregatesFilter<"Campaign"> | string | null
     offerType?: StringNullableWithAggregatesFilter<"Campaign"> | string | null
     offerValue?: StringNullableWithAggregatesFilter<"Campaign"> | string | null
     offerCode?: StringNullableWithAggregatesFilter<"Campaign"> | string | null
@@ -65884,6 +72757,10 @@ export namespace Prisma {
     clickedCount?: IntWithAggregatesFilter<"Campaign"> | number
     convertedCount?: IntWithAggregatesFilter<"Campaign"> | number
     revenue?: FloatWithAggregatesFilter<"Campaign"> | number
+    voiceCallCount?: IntWithAggregatesFilter<"Campaign"> | number
+    voiceAnswered?: IntWithAggregatesFilter<"Campaign"> | number
+    voiceCompleted?: IntWithAggregatesFilter<"Campaign"> | number
+    voiceDuration?: IntWithAggregatesFilter<"Campaign"> | number
     createdBy?: StringWithAggregatesFilter<"Campaign"> | string
     createdAt?: DateTimeWithAggregatesFilter<"Campaign"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Campaign"> | Date | string
@@ -67197,6 +74074,9 @@ export namespace Prisma {
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: Date | string | null
@@ -67216,6 +74096,9 @@ export namespace Prisma {
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: Date | string | null
@@ -67235,6 +74118,9 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -67254,6 +74140,9 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -67273,6 +74162,9 @@ export namespace Prisma {
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: Date | string | null
@@ -67292,6 +74184,9 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -67311,12 +74206,703 @@ export namespace Prisma {
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastIntegrationSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VoiceAgentConfigCreateInput = {
+    id?: string
+    tenantId: string
+    isActive?: boolean
+    agentName?: string
+    systemPrompt: string
+    voiceId?: string
+    allowedTools?: JsonNullValueInput | InputJsonValue
+    firstMessage?: string | null
+    updatedAt?: Date | string
+    createdAt?: Date | string
+  }
+
+  export type VoiceAgentConfigUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    isActive?: boolean
+    agentName?: string
+    systemPrompt: string
+    voiceId?: string
+    allowedTools?: JsonNullValueInput | InputJsonValue
+    firstMessage?: string | null
+    updatedAt?: Date | string
+    createdAt?: Date | string
+  }
+
+  export type VoiceAgentConfigUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    agentName?: StringFieldUpdateOperationsInput | string
+    systemPrompt?: StringFieldUpdateOperationsInput | string
+    voiceId?: StringFieldUpdateOperationsInput | string
+    allowedTools?: JsonNullValueInput | InputJsonValue
+    firstMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VoiceAgentConfigUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    agentName?: StringFieldUpdateOperationsInput | string
+    systemPrompt?: StringFieldUpdateOperationsInput | string
+    voiceId?: StringFieldUpdateOperationsInput | string
+    allowedTools?: JsonNullValueInput | InputJsonValue
+    firstMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VoiceAgentConfigCreateManyInput = {
+    id?: string
+    tenantId: string
+    isActive?: boolean
+    agentName?: string
+    systemPrompt: string
+    voiceId?: string
+    allowedTools?: JsonNullValueInput | InputJsonValue
+    firstMessage?: string | null
+    updatedAt?: Date | string
+    createdAt?: Date | string
+  }
+
+  export type VoiceAgentConfigUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    agentName?: StringFieldUpdateOperationsInput | string
+    systemPrompt?: StringFieldUpdateOperationsInput | string
+    voiceId?: StringFieldUpdateOperationsInput | string
+    allowedTools?: JsonNullValueInput | InputJsonValue
+    firstMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VoiceAgentConfigUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    agentName?: StringFieldUpdateOperationsInput | string
+    systemPrompt?: StringFieldUpdateOperationsInput | string
+    voiceId?: StringFieldUpdateOperationsInput | string
+    allowedTools?: JsonNullValueInput | InputJsonValue
+    firstMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AgentCreateInput = {
+    id?: string
+    tenantId: string
+    name: string
+    slug: string
+    description?: string | null
+    agentType: string
+    channels?: AgentCreatechannelsInput | string[]
+    voiceConfig?: NullableJsonNullValueInput | InputJsonValue
+    chatConfig?: NullableJsonNullValueInput | InputJsonValue
+    whatsappConfig?: NullableJsonNullValueInput | InputJsonValue
+    emailConfig?: NullableJsonNullValueInput | InputJsonValue
+    llmConfig?: NullableJsonNullValueInput | InputJsonValue
+    systemPrompt: string
+    allowedTools?: JsonNullValueInput | InputJsonValue
+    isRouter?: boolean
+    routingRules?: NullableJsonNullValueInput | InputJsonValue
+    maxTurns?: number | null
+    fallbackMessage?: string | null
+    isOutbound?: boolean
+    isActive?: boolean
+    priority?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    handoffs?: AgentHandoffCreateNestedManyWithoutFromAgentInput
+    receivedHandoffs?: AgentHandoffCreateNestedManyWithoutToAgentInput
+    conversations?: ConversationCreateNestedManyWithoutAgentInput
+    campaigns?: CampaignCreateNestedManyWithoutAgentInput
+  }
+
+  export type AgentUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    name: string
+    slug: string
+    description?: string | null
+    agentType: string
+    channels?: AgentCreatechannelsInput | string[]
+    voiceConfig?: NullableJsonNullValueInput | InputJsonValue
+    chatConfig?: NullableJsonNullValueInput | InputJsonValue
+    whatsappConfig?: NullableJsonNullValueInput | InputJsonValue
+    emailConfig?: NullableJsonNullValueInput | InputJsonValue
+    llmConfig?: NullableJsonNullValueInput | InputJsonValue
+    systemPrompt: string
+    allowedTools?: JsonNullValueInput | InputJsonValue
+    isRouter?: boolean
+    routingRules?: NullableJsonNullValueInput | InputJsonValue
+    maxTurns?: number | null
+    fallbackMessage?: string | null
+    isOutbound?: boolean
+    isActive?: boolean
+    priority?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    handoffs?: AgentHandoffUncheckedCreateNestedManyWithoutFromAgentInput
+    receivedHandoffs?: AgentHandoffUncheckedCreateNestedManyWithoutToAgentInput
+    conversations?: ConversationUncheckedCreateNestedManyWithoutAgentInput
+    campaigns?: CampaignUncheckedCreateNestedManyWithoutAgentInput
+  }
+
+  export type AgentUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    agentType?: StringFieldUpdateOperationsInput | string
+    channels?: AgentUpdatechannelsInput | string[]
+    voiceConfig?: NullableJsonNullValueInput | InputJsonValue
+    chatConfig?: NullableJsonNullValueInput | InputJsonValue
+    whatsappConfig?: NullableJsonNullValueInput | InputJsonValue
+    emailConfig?: NullableJsonNullValueInput | InputJsonValue
+    llmConfig?: NullableJsonNullValueInput | InputJsonValue
+    systemPrompt?: StringFieldUpdateOperationsInput | string
+    allowedTools?: JsonNullValueInput | InputJsonValue
+    isRouter?: BoolFieldUpdateOperationsInput | boolean
+    routingRules?: NullableJsonNullValueInput | InputJsonValue
+    maxTurns?: NullableIntFieldUpdateOperationsInput | number | null
+    fallbackMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    isOutbound?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    handoffs?: AgentHandoffUpdateManyWithoutFromAgentNestedInput
+    receivedHandoffs?: AgentHandoffUpdateManyWithoutToAgentNestedInput
+    conversations?: ConversationUpdateManyWithoutAgentNestedInput
+    campaigns?: CampaignUpdateManyWithoutAgentNestedInput
+  }
+
+  export type AgentUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    agentType?: StringFieldUpdateOperationsInput | string
+    channels?: AgentUpdatechannelsInput | string[]
+    voiceConfig?: NullableJsonNullValueInput | InputJsonValue
+    chatConfig?: NullableJsonNullValueInput | InputJsonValue
+    whatsappConfig?: NullableJsonNullValueInput | InputJsonValue
+    emailConfig?: NullableJsonNullValueInput | InputJsonValue
+    llmConfig?: NullableJsonNullValueInput | InputJsonValue
+    systemPrompt?: StringFieldUpdateOperationsInput | string
+    allowedTools?: JsonNullValueInput | InputJsonValue
+    isRouter?: BoolFieldUpdateOperationsInput | boolean
+    routingRules?: NullableJsonNullValueInput | InputJsonValue
+    maxTurns?: NullableIntFieldUpdateOperationsInput | number | null
+    fallbackMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    isOutbound?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    handoffs?: AgentHandoffUncheckedUpdateManyWithoutFromAgentNestedInput
+    receivedHandoffs?: AgentHandoffUncheckedUpdateManyWithoutToAgentNestedInput
+    conversations?: ConversationUncheckedUpdateManyWithoutAgentNestedInput
+    campaigns?: CampaignUncheckedUpdateManyWithoutAgentNestedInput
+  }
+
+  export type AgentCreateManyInput = {
+    id?: string
+    tenantId: string
+    name: string
+    slug: string
+    description?: string | null
+    agentType: string
+    channels?: AgentCreatechannelsInput | string[]
+    voiceConfig?: NullableJsonNullValueInput | InputJsonValue
+    chatConfig?: NullableJsonNullValueInput | InputJsonValue
+    whatsappConfig?: NullableJsonNullValueInput | InputJsonValue
+    emailConfig?: NullableJsonNullValueInput | InputJsonValue
+    llmConfig?: NullableJsonNullValueInput | InputJsonValue
+    systemPrompt: string
+    allowedTools?: JsonNullValueInput | InputJsonValue
+    isRouter?: boolean
+    routingRules?: NullableJsonNullValueInput | InputJsonValue
+    maxTurns?: number | null
+    fallbackMessage?: string | null
+    isOutbound?: boolean
+    isActive?: boolean
+    priority?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AgentUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    agentType?: StringFieldUpdateOperationsInput | string
+    channels?: AgentUpdatechannelsInput | string[]
+    voiceConfig?: NullableJsonNullValueInput | InputJsonValue
+    chatConfig?: NullableJsonNullValueInput | InputJsonValue
+    whatsappConfig?: NullableJsonNullValueInput | InputJsonValue
+    emailConfig?: NullableJsonNullValueInput | InputJsonValue
+    llmConfig?: NullableJsonNullValueInput | InputJsonValue
+    systemPrompt?: StringFieldUpdateOperationsInput | string
+    allowedTools?: JsonNullValueInput | InputJsonValue
+    isRouter?: BoolFieldUpdateOperationsInput | boolean
+    routingRules?: NullableJsonNullValueInput | InputJsonValue
+    maxTurns?: NullableIntFieldUpdateOperationsInput | number | null
+    fallbackMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    isOutbound?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AgentUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    agentType?: StringFieldUpdateOperationsInput | string
+    channels?: AgentUpdatechannelsInput | string[]
+    voiceConfig?: NullableJsonNullValueInput | InputJsonValue
+    chatConfig?: NullableJsonNullValueInput | InputJsonValue
+    whatsappConfig?: NullableJsonNullValueInput | InputJsonValue
+    emailConfig?: NullableJsonNullValueInput | InputJsonValue
+    llmConfig?: NullableJsonNullValueInput | InputJsonValue
+    systemPrompt?: StringFieldUpdateOperationsInput | string
+    allowedTools?: JsonNullValueInput | InputJsonValue
+    isRouter?: BoolFieldUpdateOperationsInput | boolean
+    routingRules?: NullableJsonNullValueInput | InputJsonValue
+    maxTurns?: NullableIntFieldUpdateOperationsInput | number | null
+    fallbackMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    isOutbound?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AgentHandoffCreateInput = {
+    id?: string
+    tenantId: string
+    intent?: string | null
+    keywords?: AgentHandoffCreatekeywordsInput | string[]
+    confidence?: number
+    handoffMessage?: string | null
+    returnToMaster?: boolean
+    isActive?: boolean
+    priority?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    fromAgent: AgentCreateNestedOneWithoutHandoffsInput
+    toAgent: AgentCreateNestedOneWithoutReceivedHandoffsInput
+  }
+
+  export type AgentHandoffUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    fromAgentId: string
+    toAgentId: string
+    intent?: string | null
+    keywords?: AgentHandoffCreatekeywordsInput | string[]
+    confidence?: number
+    handoffMessage?: string | null
+    returnToMaster?: boolean
+    isActive?: boolean
+    priority?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AgentHandoffUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    intent?: NullableStringFieldUpdateOperationsInput | string | null
+    keywords?: AgentHandoffUpdatekeywordsInput | string[]
+    confidence?: FloatFieldUpdateOperationsInput | number
+    handoffMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    returnToMaster?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    fromAgent?: AgentUpdateOneRequiredWithoutHandoffsNestedInput
+    toAgent?: AgentUpdateOneRequiredWithoutReceivedHandoffsNestedInput
+  }
+
+  export type AgentHandoffUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    fromAgentId?: StringFieldUpdateOperationsInput | string
+    toAgentId?: StringFieldUpdateOperationsInput | string
+    intent?: NullableStringFieldUpdateOperationsInput | string | null
+    keywords?: AgentHandoffUpdatekeywordsInput | string[]
+    confidence?: FloatFieldUpdateOperationsInput | number
+    handoffMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    returnToMaster?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AgentHandoffCreateManyInput = {
+    id?: string
+    tenantId: string
+    fromAgentId: string
+    toAgentId: string
+    intent?: string | null
+    keywords?: AgentHandoffCreatekeywordsInput | string[]
+    confidence?: number
+    handoffMessage?: string | null
+    returnToMaster?: boolean
+    isActive?: boolean
+    priority?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AgentHandoffUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    intent?: NullableStringFieldUpdateOperationsInput | string | null
+    keywords?: AgentHandoffUpdatekeywordsInput | string[]
+    confidence?: FloatFieldUpdateOperationsInput | number
+    handoffMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    returnToMaster?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AgentHandoffUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    fromAgentId?: StringFieldUpdateOperationsInput | string
+    toAgentId?: StringFieldUpdateOperationsInput | string
+    intent?: NullableStringFieldUpdateOperationsInput | string | null
+    keywords?: AgentHandoffUpdatekeywordsInput | string[]
+    confidence?: FloatFieldUpdateOperationsInput | number
+    handoffMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    returnToMaster?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ConversationCreateInput = {
+    id?: string
+    tenantId: string
+    channel: string
+    channelId?: string | null
+    userId?: string | null
+    contactPhone?: string | null
+    contactEmail?: string | null
+    contactName?: string | null
+    agentPath?: NullableJsonNullValueInput | InputJsonValue
+    campaignId?: string | null
+    status: string
+    direction: string
+    duration?: number | null
+    messageCount?: number
+    outcome?: NullableJsonNullValueInput | InputJsonValue
+    sentiment?: string | null
+    summary?: string | null
+    provider?: string | null
+    providerId?: string | null
+    estimatedCost?: number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    startedAt?: Date | string
+    completedAt?: Date | string | null
+    agent?: AgentCreateNestedOneWithoutConversationsInput
+    messages?: ConversationMessageCreateNestedManyWithoutConversationInput
+  }
+
+  export type ConversationUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    channel: string
+    channelId?: string | null
+    userId?: string | null
+    contactPhone?: string | null
+    contactEmail?: string | null
+    contactName?: string | null
+    agentId?: string | null
+    agentPath?: NullableJsonNullValueInput | InputJsonValue
+    campaignId?: string | null
+    status: string
+    direction: string
+    duration?: number | null
+    messageCount?: number
+    outcome?: NullableJsonNullValueInput | InputJsonValue
+    sentiment?: string | null
+    summary?: string | null
+    provider?: string | null
+    providerId?: string | null
+    estimatedCost?: number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    startedAt?: Date | string
+    completedAt?: Date | string | null
+    messages?: ConversationMessageUncheckedCreateNestedManyWithoutConversationInput
+  }
+
+  export type ConversationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    channelId?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    contactName?: NullableStringFieldUpdateOperationsInput | string | null
+    agentPath?: NullableJsonNullValueInput | InputJsonValue
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    direction?: StringFieldUpdateOperationsInput | string
+    duration?: NullableIntFieldUpdateOperationsInput | number | null
+    messageCount?: IntFieldUpdateOperationsInput | number
+    outcome?: NullableJsonNullValueInput | InputJsonValue
+    sentiment?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedCost?: NullableFloatFieldUpdateOperationsInput | number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    agent?: AgentUpdateOneWithoutConversationsNestedInput
+    messages?: ConversationMessageUpdateManyWithoutConversationNestedInput
+  }
+
+  export type ConversationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    channelId?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    contactName?: NullableStringFieldUpdateOperationsInput | string | null
+    agentId?: NullableStringFieldUpdateOperationsInput | string | null
+    agentPath?: NullableJsonNullValueInput | InputJsonValue
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    direction?: StringFieldUpdateOperationsInput | string
+    duration?: NullableIntFieldUpdateOperationsInput | number | null
+    messageCount?: IntFieldUpdateOperationsInput | number
+    outcome?: NullableJsonNullValueInput | InputJsonValue
+    sentiment?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedCost?: NullableFloatFieldUpdateOperationsInput | number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    messages?: ConversationMessageUncheckedUpdateManyWithoutConversationNestedInput
+  }
+
+  export type ConversationCreateManyInput = {
+    id?: string
+    tenantId: string
+    channel: string
+    channelId?: string | null
+    userId?: string | null
+    contactPhone?: string | null
+    contactEmail?: string | null
+    contactName?: string | null
+    agentId?: string | null
+    agentPath?: NullableJsonNullValueInput | InputJsonValue
+    campaignId?: string | null
+    status: string
+    direction: string
+    duration?: number | null
+    messageCount?: number
+    outcome?: NullableJsonNullValueInput | InputJsonValue
+    sentiment?: string | null
+    summary?: string | null
+    provider?: string | null
+    providerId?: string | null
+    estimatedCost?: number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    startedAt?: Date | string
+    completedAt?: Date | string | null
+  }
+
+  export type ConversationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    channelId?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    contactName?: NullableStringFieldUpdateOperationsInput | string | null
+    agentPath?: NullableJsonNullValueInput | InputJsonValue
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    direction?: StringFieldUpdateOperationsInput | string
+    duration?: NullableIntFieldUpdateOperationsInput | number | null
+    messageCount?: IntFieldUpdateOperationsInput | number
+    outcome?: NullableJsonNullValueInput | InputJsonValue
+    sentiment?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedCost?: NullableFloatFieldUpdateOperationsInput | number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ConversationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    channelId?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    contactName?: NullableStringFieldUpdateOperationsInput | string | null
+    agentId?: NullableStringFieldUpdateOperationsInput | string | null
+    agentPath?: NullableJsonNullValueInput | InputJsonValue
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    direction?: StringFieldUpdateOperationsInput | string
+    duration?: NullableIntFieldUpdateOperationsInput | number | null
+    messageCount?: IntFieldUpdateOperationsInput | number
+    outcome?: NullableJsonNullValueInput | InputJsonValue
+    sentiment?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedCost?: NullableFloatFieldUpdateOperationsInput | number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ConversationMessageCreateInput = {
+    id?: string
+    role: string
+    content: string
+    contentType?: string
+    channel: string
+    channelData?: NullableJsonNullValueInput | InputJsonValue
+    toolCalls?: NullableJsonNullValueInput | InputJsonValue
+    toolResults?: NullableJsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    conversation: ConversationCreateNestedOneWithoutMessagesInput
+  }
+
+  export type ConversationMessageUncheckedCreateInput = {
+    id?: string
+    conversationId: string
+    role: string
+    content: string
+    contentType?: string
+    channel: string
+    channelData?: NullableJsonNullValueInput | InputJsonValue
+    toolCalls?: NullableJsonNullValueInput | InputJsonValue
+    toolResults?: NullableJsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type ConversationMessageUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    contentType?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    channelData?: NullableJsonNullValueInput | InputJsonValue
+    toolCalls?: NullableJsonNullValueInput | InputJsonValue
+    toolResults?: NullableJsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    conversation?: ConversationUpdateOneRequiredWithoutMessagesNestedInput
+  }
+
+  export type ConversationMessageUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    contentType?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    channelData?: NullableJsonNullValueInput | InputJsonValue
+    toolCalls?: NullableJsonNullValueInput | InputJsonValue
+    toolResults?: NullableJsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ConversationMessageCreateManyInput = {
+    id?: string
+    conversationId: string
+    role: string
+    content: string
+    contentType?: string
+    channel: string
+    channelData?: NullableJsonNullValueInput | InputJsonValue
+    toolCalls?: NullableJsonNullValueInput | InputJsonValue
+    toolResults?: NullableJsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type ConversationMessageUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    contentType?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    channelData?: NullableJsonNullValueInput | InputJsonValue
+    toolCalls?: NullableJsonNullValueInput | InputJsonValue
+    toolResults?: NullableJsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ConversationMessageUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    contentType?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    channelData?: NullableJsonNullValueInput | InputJsonValue
+    toolCalls?: NullableJsonNullValueInput | InputJsonValue
+    toolResults?: NullableJsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PatientCreateInput = {
@@ -72238,6 +79824,7 @@ export namespace Prisma {
     smsTemplate?: string | null
     emailSubject?: string | null
     emailTemplate?: string | null
+    voiceScript?: string | null
     offerType?: string | null
     offerValue?: string | null
     offerCode?: string | null
@@ -72247,9 +79834,14 @@ export namespace Prisma {
     clickedCount?: number
     convertedCount?: number
     revenue?: number
+    voiceCallCount?: number
+    voiceAnswered?: number
+    voiceCompleted?: number
+    voiceDuration?: number
     createdBy: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    agent?: AgentCreateNestedOneWithoutCampaignsInput
     messages?: CampaignMessageCreateNestedManyWithoutCampaignInput
   }
 
@@ -72263,6 +79855,7 @@ export namespace Prisma {
     targetAudience: JsonNullValueInput | InputJsonValue
     estimatedReach?: number | null
     channels?: CampaignCreatechannelsInput | string[]
+    agentId?: string | null
     startDate: Date | string
     endDate?: Date | string | null
     status: string
@@ -72270,6 +79863,7 @@ export namespace Prisma {
     smsTemplate?: string | null
     emailSubject?: string | null
     emailTemplate?: string | null
+    voiceScript?: string | null
     offerType?: string | null
     offerValue?: string | null
     offerCode?: string | null
@@ -72279,6 +79873,10 @@ export namespace Prisma {
     clickedCount?: number
     convertedCount?: number
     revenue?: number
+    voiceCallCount?: number
+    voiceAnswered?: number
+    voiceCompleted?: number
+    voiceDuration?: number
     createdBy: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -72302,6 +79900,7 @@ export namespace Prisma {
     smsTemplate?: NullableStringFieldUpdateOperationsInput | string | null
     emailSubject?: NullableStringFieldUpdateOperationsInput | string | null
     emailTemplate?: NullableStringFieldUpdateOperationsInput | string | null
+    voiceScript?: NullableStringFieldUpdateOperationsInput | string | null
     offerType?: NullableStringFieldUpdateOperationsInput | string | null
     offerValue?: NullableStringFieldUpdateOperationsInput | string | null
     offerCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -72311,9 +79910,14 @@ export namespace Prisma {
     clickedCount?: IntFieldUpdateOperationsInput | number
     convertedCount?: IntFieldUpdateOperationsInput | number
     revenue?: FloatFieldUpdateOperationsInput | number
+    voiceCallCount?: IntFieldUpdateOperationsInput | number
+    voiceAnswered?: IntFieldUpdateOperationsInput | number
+    voiceCompleted?: IntFieldUpdateOperationsInput | number
+    voiceDuration?: IntFieldUpdateOperationsInput | number
     createdBy?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    agent?: AgentUpdateOneWithoutCampaignsNestedInput
     messages?: CampaignMessageUpdateManyWithoutCampaignNestedInput
   }
 
@@ -72327,6 +79931,7 @@ export namespace Prisma {
     targetAudience?: JsonNullValueInput | InputJsonValue
     estimatedReach?: NullableIntFieldUpdateOperationsInput | number | null
     channels?: CampaignUpdatechannelsInput | string[]
+    agentId?: NullableStringFieldUpdateOperationsInput | string | null
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
@@ -72334,6 +79939,7 @@ export namespace Prisma {
     smsTemplate?: NullableStringFieldUpdateOperationsInput | string | null
     emailSubject?: NullableStringFieldUpdateOperationsInput | string | null
     emailTemplate?: NullableStringFieldUpdateOperationsInput | string | null
+    voiceScript?: NullableStringFieldUpdateOperationsInput | string | null
     offerType?: NullableStringFieldUpdateOperationsInput | string | null
     offerValue?: NullableStringFieldUpdateOperationsInput | string | null
     offerCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -72343,6 +79949,10 @@ export namespace Prisma {
     clickedCount?: IntFieldUpdateOperationsInput | number
     convertedCount?: IntFieldUpdateOperationsInput | number
     revenue?: FloatFieldUpdateOperationsInput | number
+    voiceCallCount?: IntFieldUpdateOperationsInput | number
+    voiceAnswered?: IntFieldUpdateOperationsInput | number
+    voiceCompleted?: IntFieldUpdateOperationsInput | number
+    voiceDuration?: IntFieldUpdateOperationsInput | number
     createdBy?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -72359,6 +79969,7 @@ export namespace Prisma {
     targetAudience: JsonNullValueInput | InputJsonValue
     estimatedReach?: number | null
     channels?: CampaignCreatechannelsInput | string[]
+    agentId?: string | null
     startDate: Date | string
     endDate?: Date | string | null
     status: string
@@ -72366,6 +79977,7 @@ export namespace Prisma {
     smsTemplate?: string | null
     emailSubject?: string | null
     emailTemplate?: string | null
+    voiceScript?: string | null
     offerType?: string | null
     offerValue?: string | null
     offerCode?: string | null
@@ -72375,6 +79987,10 @@ export namespace Prisma {
     clickedCount?: number
     convertedCount?: number
     revenue?: number
+    voiceCallCount?: number
+    voiceAnswered?: number
+    voiceCompleted?: number
+    voiceDuration?: number
     createdBy: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -72397,6 +80013,7 @@ export namespace Prisma {
     smsTemplate?: NullableStringFieldUpdateOperationsInput | string | null
     emailSubject?: NullableStringFieldUpdateOperationsInput | string | null
     emailTemplate?: NullableStringFieldUpdateOperationsInput | string | null
+    voiceScript?: NullableStringFieldUpdateOperationsInput | string | null
     offerType?: NullableStringFieldUpdateOperationsInput | string | null
     offerValue?: NullableStringFieldUpdateOperationsInput | string | null
     offerCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -72406,6 +80023,10 @@ export namespace Prisma {
     clickedCount?: IntFieldUpdateOperationsInput | number
     convertedCount?: IntFieldUpdateOperationsInput | number
     revenue?: FloatFieldUpdateOperationsInput | number
+    voiceCallCount?: IntFieldUpdateOperationsInput | number
+    voiceAnswered?: IntFieldUpdateOperationsInput | number
+    voiceCompleted?: IntFieldUpdateOperationsInput | number
+    voiceDuration?: IntFieldUpdateOperationsInput | number
     createdBy?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -72421,6 +80042,7 @@ export namespace Prisma {
     targetAudience?: JsonNullValueInput | InputJsonValue
     estimatedReach?: NullableIntFieldUpdateOperationsInput | number | null
     channels?: CampaignUpdatechannelsInput | string[]
+    agentId?: NullableStringFieldUpdateOperationsInput | string | null
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
@@ -72428,6 +80050,7 @@ export namespace Prisma {
     smsTemplate?: NullableStringFieldUpdateOperationsInput | string | null
     emailSubject?: NullableStringFieldUpdateOperationsInput | string | null
     emailTemplate?: NullableStringFieldUpdateOperationsInput | string | null
+    voiceScript?: NullableStringFieldUpdateOperationsInput | string | null
     offerType?: NullableStringFieldUpdateOperationsInput | string | null
     offerValue?: NullableStringFieldUpdateOperationsInput | string | null
     offerCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -72437,6 +80060,10 @@ export namespace Prisma {
     clickedCount?: IntFieldUpdateOperationsInput | number
     convertedCount?: IntFieldUpdateOperationsInput | number
     revenue?: FloatFieldUpdateOperationsInput | number
+    voiceCallCount?: IntFieldUpdateOperationsInput | number
+    voiceAnswered?: IntFieldUpdateOperationsInput | number
+    voiceCompleted?: IntFieldUpdateOperationsInput | number
+    voiceDuration?: IntFieldUpdateOperationsInput | number
     createdBy?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -74126,6 +81753,9 @@ export namespace Prisma {
     timezone?: SortOrder
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
+    currency?: SortOrder
+    dateFormat?: SortOrder
+    systemOfMeasurement?: SortOrder
     cachedLicenses?: SortOrder
     cachedIntegrations?: SortOrder
     lastLicenseSync?: SortOrder
@@ -74145,6 +81775,9 @@ export namespace Prisma {
     timezone?: SortOrder
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
+    currency?: SortOrder
+    dateFormat?: SortOrder
+    systemOfMeasurement?: SortOrder
     lastLicenseSync?: SortOrder
     lastIntegrationSync?: SortOrder
     createdAt?: SortOrder
@@ -74162,6 +81795,9 @@ export namespace Prisma {
     timezone?: SortOrder
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
+    currency?: SortOrder
+    dateFormat?: SortOrder
+    systemOfMeasurement?: SortOrder
     lastLicenseSync?: SortOrder
     lastIntegrationSync?: SortOrder
     createdAt?: SortOrder
@@ -74257,6 +81893,111 @@ export namespace Prisma {
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
+  export type BoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+  export type JsonFilter<$PrismaModel = never> = 
+    | PatchUndefined<
+        Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type VoiceAgentConfigCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    isActive?: SortOrder
+    agentName?: SortOrder
+    systemPrompt?: SortOrder
+    voiceId?: SortOrder
+    allowedTools?: SortOrder
+    firstMessage?: SortOrder
+    updatedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type VoiceAgentConfigMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    isActive?: SortOrder
+    agentName?: SortOrder
+    systemPrompt?: SortOrder
+    voiceId?: SortOrder
+    firstMessage?: SortOrder
+    updatedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type VoiceAgentConfigMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    isActive?: SortOrder
+    agentName?: SortOrder
+    systemPrompt?: SortOrder
+    voiceId?: SortOrder
+    firstMessage?: SortOrder
+    updatedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
+  }
+  export type JsonWithAggregatesFilter<$PrismaModel = never> = 
+    | PatchUndefined<
+        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedJsonFilter<$PrismaModel>
+    _max?: NestedJsonFilter<$PrismaModel>
+  }
+
+  export type StringNullableListFilter<$PrismaModel = never> = {
+    equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    has?: string | StringFieldRefInput<$PrismaModel> | null
+    hasEvery?: string[] | ListStringFieldRefInput<$PrismaModel>
+    hasSome?: string[] | ListStringFieldRefInput<$PrismaModel>
+    isEmpty?: boolean
+  }
+
   export type IntNullableFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
     in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
@@ -74268,9 +82009,410 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
-  export type BoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
+  export type IntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
+  }
+
+  export type AgentHandoffListRelationFilter = {
+    every?: AgentHandoffWhereInput
+    some?: AgentHandoffWhereInput
+    none?: AgentHandoffWhereInput
+  }
+
+  export type ConversationListRelationFilter = {
+    every?: ConversationWhereInput
+    some?: ConversationWhereInput
+    none?: ConversationWhereInput
+  }
+
+  export type CampaignListRelationFilter = {
+    every?: CampaignWhereInput
+    some?: CampaignWhereInput
+    none?: CampaignWhereInput
+  }
+
+  export type AgentHandoffOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ConversationOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CampaignOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AgentTenantIdSlugCompoundUniqueInput = {
+    tenantId: string
+    slug: string
+  }
+
+  export type AgentCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    slug?: SortOrder
+    description?: SortOrder
+    agentType?: SortOrder
+    channels?: SortOrder
+    voiceConfig?: SortOrder
+    chatConfig?: SortOrder
+    whatsappConfig?: SortOrder
+    emailConfig?: SortOrder
+    llmConfig?: SortOrder
+    systemPrompt?: SortOrder
+    allowedTools?: SortOrder
+    isRouter?: SortOrder
+    routingRules?: SortOrder
+    maxTurns?: SortOrder
+    fallbackMessage?: SortOrder
+    isOutbound?: SortOrder
+    isActive?: SortOrder
+    priority?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AgentAvgOrderByAggregateInput = {
+    maxTurns?: SortOrder
+    priority?: SortOrder
+  }
+
+  export type AgentMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    slug?: SortOrder
+    description?: SortOrder
+    agentType?: SortOrder
+    systemPrompt?: SortOrder
+    isRouter?: SortOrder
+    maxTurns?: SortOrder
+    fallbackMessage?: SortOrder
+    isOutbound?: SortOrder
+    isActive?: SortOrder
+    priority?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AgentMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    name?: SortOrder
+    slug?: SortOrder
+    description?: SortOrder
+    agentType?: SortOrder
+    systemPrompt?: SortOrder
+    isRouter?: SortOrder
+    maxTurns?: SortOrder
+    fallbackMessage?: SortOrder
+    isOutbound?: SortOrder
+    isActive?: SortOrder
+    priority?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AgentSumOrderByAggregateInput = {
+    maxTurns?: SortOrder
+    priority?: SortOrder
+  }
+
+  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type IntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
+  export type FloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
+  export type AgentRelationFilter = {
+    is?: AgentWhereInput
+    isNot?: AgentWhereInput
+  }
+
+  export type AgentHandoffCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    fromAgentId?: SortOrder
+    toAgentId?: SortOrder
+    intent?: SortOrder
+    keywords?: SortOrder
+    confidence?: SortOrder
+    handoffMessage?: SortOrder
+    returnToMaster?: SortOrder
+    isActive?: SortOrder
+    priority?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AgentHandoffAvgOrderByAggregateInput = {
+    confidence?: SortOrder
+    priority?: SortOrder
+  }
+
+  export type AgentHandoffMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    fromAgentId?: SortOrder
+    toAgentId?: SortOrder
+    intent?: SortOrder
+    confidence?: SortOrder
+    handoffMessage?: SortOrder
+    returnToMaster?: SortOrder
+    isActive?: SortOrder
+    priority?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AgentHandoffMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    fromAgentId?: SortOrder
+    toAgentId?: SortOrder
+    intent?: SortOrder
+    confidence?: SortOrder
+    handoffMessage?: SortOrder
+    returnToMaster?: SortOrder
+    isActive?: SortOrder
+    priority?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AgentHandoffSumOrderByAggregateInput = {
+    confidence?: SortOrder
+    priority?: SortOrder
+  }
+
+  export type FloatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedFloatFilter<$PrismaModel>
+    _min?: NestedFloatFilter<$PrismaModel>
+    _max?: NestedFloatFilter<$PrismaModel>
+  }
+
+  export type FloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type AgentNullableRelationFilter = {
+    is?: AgentWhereInput | null
+    isNot?: AgentWhereInput | null
+  }
+
+  export type ConversationMessageListRelationFilter = {
+    every?: ConversationMessageWhereInput
+    some?: ConversationMessageWhereInput
+    none?: ConversationMessageWhereInput
+  }
+
+  export type ConversationMessageOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ConversationCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    channel?: SortOrder
+    channelId?: SortOrder
+    userId?: SortOrder
+    contactPhone?: SortOrder
+    contactEmail?: SortOrder
+    contactName?: SortOrder
+    agentId?: SortOrder
+    agentPath?: SortOrder
+    campaignId?: SortOrder
+    status?: SortOrder
+    direction?: SortOrder
+    duration?: SortOrder
+    messageCount?: SortOrder
+    outcome?: SortOrder
+    sentiment?: SortOrder
+    summary?: SortOrder
+    provider?: SortOrder
+    providerId?: SortOrder
+    estimatedCost?: SortOrder
+    metadata?: SortOrder
+    startedAt?: SortOrder
+    completedAt?: SortOrder
+  }
+
+  export type ConversationAvgOrderByAggregateInput = {
+    duration?: SortOrder
+    messageCount?: SortOrder
+    estimatedCost?: SortOrder
+  }
+
+  export type ConversationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    channel?: SortOrder
+    channelId?: SortOrder
+    userId?: SortOrder
+    contactPhone?: SortOrder
+    contactEmail?: SortOrder
+    contactName?: SortOrder
+    agentId?: SortOrder
+    campaignId?: SortOrder
+    status?: SortOrder
+    direction?: SortOrder
+    duration?: SortOrder
+    messageCount?: SortOrder
+    sentiment?: SortOrder
+    summary?: SortOrder
+    provider?: SortOrder
+    providerId?: SortOrder
+    estimatedCost?: SortOrder
+    startedAt?: SortOrder
+    completedAt?: SortOrder
+  }
+
+  export type ConversationMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    channel?: SortOrder
+    channelId?: SortOrder
+    userId?: SortOrder
+    contactPhone?: SortOrder
+    contactEmail?: SortOrder
+    contactName?: SortOrder
+    agentId?: SortOrder
+    campaignId?: SortOrder
+    status?: SortOrder
+    direction?: SortOrder
+    duration?: SortOrder
+    messageCount?: SortOrder
+    sentiment?: SortOrder
+    summary?: SortOrder
+    provider?: SortOrder
+    providerId?: SortOrder
+    estimatedCost?: SortOrder
+    startedAt?: SortOrder
+    completedAt?: SortOrder
+  }
+
+  export type ConversationSumOrderByAggregateInput = {
+    duration?: SortOrder
+    messageCount?: SortOrder
+    estimatedCost?: SortOrder
+  }
+
+  export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedFloatNullableFilter<$PrismaModel>
+    _min?: NestedFloatNullableFilter<$PrismaModel>
+    _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+
+  export type ConversationRelationFilter = {
+    is?: ConversationWhereInput
+    isNot?: ConversationWhereInput
+  }
+
+  export type ConversationMessageCountOrderByAggregateInput = {
+    id?: SortOrder
+    conversationId?: SortOrder
+    role?: SortOrder
+    content?: SortOrder
+    contentType?: SortOrder
+    channel?: SortOrder
+    channelData?: SortOrder
+    toolCalls?: SortOrder
+    toolResults?: SortOrder
+    metadata?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ConversationMessageMaxOrderByAggregateInput = {
+    id?: SortOrder
+    conversationId?: SortOrder
+    role?: SortOrder
+    content?: SortOrder
+    contentType?: SortOrder
+    channel?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ConversationMessageMinOrderByAggregateInput = {
+    id?: SortOrder
+    conversationId?: SortOrder
+    role?: SortOrder
+    content?: SortOrder
+    contentType?: SortOrder
+    channel?: SortOrder
+    createdAt?: SortOrder
   }
 
   export type AppointmentListRelationFilter = {
@@ -74422,63 +82564,6 @@ export namespace Prisma {
 
   export type PatientSumOrderByAggregateInput = {
     age?: SortOrder
-  }
-
-  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedIntNullableFilter<$PrismaModel>
-    _max?: NestedIntNullableFilter<$PrismaModel>
-  }
-
-  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
-  }
-
-  export type FloatFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatFilter<$PrismaModel> | number
-  }
-
-  export type FloatNullableFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
-  }
-
-  export type IntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
   }
 
   export type EquipmentNullableRelationFilter = {
@@ -74652,54 +82737,6 @@ export namespace Prisma {
     criticalValueMin?: SortOrder
     criticalValueMax?: SortOrder
     gstRate?: SortOrder
-  }
-
-  export type FloatWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedFloatFilter<$PrismaModel>
-    _min?: NestedFloatFilter<$PrismaModel>
-    _max?: NestedFloatFilter<$PrismaModel>
-  }
-
-  export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedFloatNullableFilter<$PrismaModel>
-    _min?: NestedFloatNullableFilter<$PrismaModel>
-    _max?: NestedFloatNullableFilter<$PrismaModel>
-  }
-
-  export type IntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
   }
 
   export type LabTestRelationFilter = {
@@ -76109,14 +84146,6 @@ export namespace Prisma {
     not?: NestedEnumDiscountTypeFilter<$PrismaModel> | $Enums.DiscountType
   }
 
-  export type StringNullableListFilter<$PrismaModel = never> = {
-    equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    has?: string | StringFieldRefInput<$PrismaModel> | null
-    hasEvery?: string[] | ListStringFieldRefInput<$PrismaModel>
-    hasSome?: string[] | ListStringFieldRefInput<$PrismaModel>
-    isEmpty?: boolean
-  }
-
   export type DiscountCountOrderByAggregateInput = {
     id?: SortOrder
     tenantId?: SortOrder
@@ -77074,28 +85103,6 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
-  export type JsonFilter<$PrismaModel = never> = 
-    | PatchUndefined<
-        Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-  }
 
   export type IntNullableListFilter<$PrismaModel = never> = {
     equals?: number[] | ListIntFieldRefInput<$PrismaModel> | null
@@ -77173,31 +85180,6 @@ export namespace Prisma {
     daysOfWeek?: SortOrder
     generateDaysAhead?: SortOrder
   }
-  export type JsonWithAggregatesFilter<$PrismaModel = never> = 
-    | PatchUndefined<
-        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedJsonFilter<$PrismaModel>
-    _max?: NestedJsonFilter<$PrismaModel>
-  }
 
   export type CampaignMessageListRelationFilter = {
     every?: CampaignMessageWhereInput
@@ -77219,6 +85201,7 @@ export namespace Prisma {
     targetAudience?: SortOrder
     estimatedReach?: SortOrder
     channels?: SortOrder
+    agentId?: SortOrder
     startDate?: SortOrder
     endDate?: SortOrder
     status?: SortOrder
@@ -77226,6 +85209,7 @@ export namespace Prisma {
     smsTemplate?: SortOrder
     emailSubject?: SortOrder
     emailTemplate?: SortOrder
+    voiceScript?: SortOrder
     offerType?: SortOrder
     offerValue?: SortOrder
     offerCode?: SortOrder
@@ -77235,6 +85219,10 @@ export namespace Prisma {
     clickedCount?: SortOrder
     convertedCount?: SortOrder
     revenue?: SortOrder
+    voiceCallCount?: SortOrder
+    voiceAnswered?: SortOrder
+    voiceCompleted?: SortOrder
+    voiceDuration?: SortOrder
     createdBy?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -77248,6 +85236,10 @@ export namespace Prisma {
     clickedCount?: SortOrder
     convertedCount?: SortOrder
     revenue?: SortOrder
+    voiceCallCount?: SortOrder
+    voiceAnswered?: SortOrder
+    voiceCompleted?: SortOrder
+    voiceDuration?: SortOrder
   }
 
   export type CampaignMaxOrderByAggregateInput = {
@@ -77258,6 +85250,7 @@ export namespace Prisma {
     type?: SortOrder
     objective?: SortOrder
     estimatedReach?: SortOrder
+    agentId?: SortOrder
     startDate?: SortOrder
     endDate?: SortOrder
     status?: SortOrder
@@ -77265,6 +85258,7 @@ export namespace Prisma {
     smsTemplate?: SortOrder
     emailSubject?: SortOrder
     emailTemplate?: SortOrder
+    voiceScript?: SortOrder
     offerType?: SortOrder
     offerValue?: SortOrder
     offerCode?: SortOrder
@@ -77274,6 +85268,10 @@ export namespace Prisma {
     clickedCount?: SortOrder
     convertedCount?: SortOrder
     revenue?: SortOrder
+    voiceCallCount?: SortOrder
+    voiceAnswered?: SortOrder
+    voiceCompleted?: SortOrder
+    voiceDuration?: SortOrder
     createdBy?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -77287,6 +85285,7 @@ export namespace Prisma {
     type?: SortOrder
     objective?: SortOrder
     estimatedReach?: SortOrder
+    agentId?: SortOrder
     startDate?: SortOrder
     endDate?: SortOrder
     status?: SortOrder
@@ -77294,6 +85293,7 @@ export namespace Prisma {
     smsTemplate?: SortOrder
     emailSubject?: SortOrder
     emailTemplate?: SortOrder
+    voiceScript?: SortOrder
     offerType?: SortOrder
     offerValue?: SortOrder
     offerCode?: SortOrder
@@ -77303,6 +85303,10 @@ export namespace Prisma {
     clickedCount?: SortOrder
     convertedCount?: SortOrder
     revenue?: SortOrder
+    voiceCallCount?: SortOrder
+    voiceAnswered?: SortOrder
+    voiceCompleted?: SortOrder
+    voiceDuration?: SortOrder
     createdBy?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -77316,6 +85320,10 @@ export namespace Prisma {
     clickedCount?: SortOrder
     convertedCount?: SortOrder
     revenue?: SortOrder
+    voiceCallCount?: SortOrder
+    voiceAnswered?: SortOrder
+    voiceCompleted?: SortOrder
+    voiceDuration?: SortOrder
   }
 
   export type CampaignRelationFilter = {
@@ -78096,6 +86104,328 @@ export namespace Prisma {
     set?: Date | string
   }
 
+  export type BoolFieldUpdateOperationsInput = {
+    set?: boolean
+  }
+
+  export type AgentCreatechannelsInput = {
+    set: string[]
+  }
+
+  export type AgentHandoffCreateNestedManyWithoutFromAgentInput = {
+    create?: XOR<AgentHandoffCreateWithoutFromAgentInput, AgentHandoffUncheckedCreateWithoutFromAgentInput> | AgentHandoffCreateWithoutFromAgentInput[] | AgentHandoffUncheckedCreateWithoutFromAgentInput[]
+    connectOrCreate?: AgentHandoffCreateOrConnectWithoutFromAgentInput | AgentHandoffCreateOrConnectWithoutFromAgentInput[]
+    createMany?: AgentHandoffCreateManyFromAgentInputEnvelope
+    connect?: AgentHandoffWhereUniqueInput | AgentHandoffWhereUniqueInput[]
+  }
+
+  export type AgentHandoffCreateNestedManyWithoutToAgentInput = {
+    create?: XOR<AgentHandoffCreateWithoutToAgentInput, AgentHandoffUncheckedCreateWithoutToAgentInput> | AgentHandoffCreateWithoutToAgentInput[] | AgentHandoffUncheckedCreateWithoutToAgentInput[]
+    connectOrCreate?: AgentHandoffCreateOrConnectWithoutToAgentInput | AgentHandoffCreateOrConnectWithoutToAgentInput[]
+    createMany?: AgentHandoffCreateManyToAgentInputEnvelope
+    connect?: AgentHandoffWhereUniqueInput | AgentHandoffWhereUniqueInput[]
+  }
+
+  export type ConversationCreateNestedManyWithoutAgentInput = {
+    create?: XOR<ConversationCreateWithoutAgentInput, ConversationUncheckedCreateWithoutAgentInput> | ConversationCreateWithoutAgentInput[] | ConversationUncheckedCreateWithoutAgentInput[]
+    connectOrCreate?: ConversationCreateOrConnectWithoutAgentInput | ConversationCreateOrConnectWithoutAgentInput[]
+    createMany?: ConversationCreateManyAgentInputEnvelope
+    connect?: ConversationWhereUniqueInput | ConversationWhereUniqueInput[]
+  }
+
+  export type CampaignCreateNestedManyWithoutAgentInput = {
+    create?: XOR<CampaignCreateWithoutAgentInput, CampaignUncheckedCreateWithoutAgentInput> | CampaignCreateWithoutAgentInput[] | CampaignUncheckedCreateWithoutAgentInput[]
+    connectOrCreate?: CampaignCreateOrConnectWithoutAgentInput | CampaignCreateOrConnectWithoutAgentInput[]
+    createMany?: CampaignCreateManyAgentInputEnvelope
+    connect?: CampaignWhereUniqueInput | CampaignWhereUniqueInput[]
+  }
+
+  export type AgentHandoffUncheckedCreateNestedManyWithoutFromAgentInput = {
+    create?: XOR<AgentHandoffCreateWithoutFromAgentInput, AgentHandoffUncheckedCreateWithoutFromAgentInput> | AgentHandoffCreateWithoutFromAgentInput[] | AgentHandoffUncheckedCreateWithoutFromAgentInput[]
+    connectOrCreate?: AgentHandoffCreateOrConnectWithoutFromAgentInput | AgentHandoffCreateOrConnectWithoutFromAgentInput[]
+    createMany?: AgentHandoffCreateManyFromAgentInputEnvelope
+    connect?: AgentHandoffWhereUniqueInput | AgentHandoffWhereUniqueInput[]
+  }
+
+  export type AgentHandoffUncheckedCreateNestedManyWithoutToAgentInput = {
+    create?: XOR<AgentHandoffCreateWithoutToAgentInput, AgentHandoffUncheckedCreateWithoutToAgentInput> | AgentHandoffCreateWithoutToAgentInput[] | AgentHandoffUncheckedCreateWithoutToAgentInput[]
+    connectOrCreate?: AgentHandoffCreateOrConnectWithoutToAgentInput | AgentHandoffCreateOrConnectWithoutToAgentInput[]
+    createMany?: AgentHandoffCreateManyToAgentInputEnvelope
+    connect?: AgentHandoffWhereUniqueInput | AgentHandoffWhereUniqueInput[]
+  }
+
+  export type ConversationUncheckedCreateNestedManyWithoutAgentInput = {
+    create?: XOR<ConversationCreateWithoutAgentInput, ConversationUncheckedCreateWithoutAgentInput> | ConversationCreateWithoutAgentInput[] | ConversationUncheckedCreateWithoutAgentInput[]
+    connectOrCreate?: ConversationCreateOrConnectWithoutAgentInput | ConversationCreateOrConnectWithoutAgentInput[]
+    createMany?: ConversationCreateManyAgentInputEnvelope
+    connect?: ConversationWhereUniqueInput | ConversationWhereUniqueInput[]
+  }
+
+  export type CampaignUncheckedCreateNestedManyWithoutAgentInput = {
+    create?: XOR<CampaignCreateWithoutAgentInput, CampaignUncheckedCreateWithoutAgentInput> | CampaignCreateWithoutAgentInput[] | CampaignUncheckedCreateWithoutAgentInput[]
+    connectOrCreate?: CampaignCreateOrConnectWithoutAgentInput | CampaignCreateOrConnectWithoutAgentInput[]
+    createMany?: CampaignCreateManyAgentInputEnvelope
+    connect?: CampaignWhereUniqueInput | CampaignWhereUniqueInput[]
+  }
+
+  export type AgentUpdatechannelsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type IntFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type AgentHandoffUpdateManyWithoutFromAgentNestedInput = {
+    create?: XOR<AgentHandoffCreateWithoutFromAgentInput, AgentHandoffUncheckedCreateWithoutFromAgentInput> | AgentHandoffCreateWithoutFromAgentInput[] | AgentHandoffUncheckedCreateWithoutFromAgentInput[]
+    connectOrCreate?: AgentHandoffCreateOrConnectWithoutFromAgentInput | AgentHandoffCreateOrConnectWithoutFromAgentInput[]
+    upsert?: AgentHandoffUpsertWithWhereUniqueWithoutFromAgentInput | AgentHandoffUpsertWithWhereUniqueWithoutFromAgentInput[]
+    createMany?: AgentHandoffCreateManyFromAgentInputEnvelope
+    set?: AgentHandoffWhereUniqueInput | AgentHandoffWhereUniqueInput[]
+    disconnect?: AgentHandoffWhereUniqueInput | AgentHandoffWhereUniqueInput[]
+    delete?: AgentHandoffWhereUniqueInput | AgentHandoffWhereUniqueInput[]
+    connect?: AgentHandoffWhereUniqueInput | AgentHandoffWhereUniqueInput[]
+    update?: AgentHandoffUpdateWithWhereUniqueWithoutFromAgentInput | AgentHandoffUpdateWithWhereUniqueWithoutFromAgentInput[]
+    updateMany?: AgentHandoffUpdateManyWithWhereWithoutFromAgentInput | AgentHandoffUpdateManyWithWhereWithoutFromAgentInput[]
+    deleteMany?: AgentHandoffScalarWhereInput | AgentHandoffScalarWhereInput[]
+  }
+
+  export type AgentHandoffUpdateManyWithoutToAgentNestedInput = {
+    create?: XOR<AgentHandoffCreateWithoutToAgentInput, AgentHandoffUncheckedCreateWithoutToAgentInput> | AgentHandoffCreateWithoutToAgentInput[] | AgentHandoffUncheckedCreateWithoutToAgentInput[]
+    connectOrCreate?: AgentHandoffCreateOrConnectWithoutToAgentInput | AgentHandoffCreateOrConnectWithoutToAgentInput[]
+    upsert?: AgentHandoffUpsertWithWhereUniqueWithoutToAgentInput | AgentHandoffUpsertWithWhereUniqueWithoutToAgentInput[]
+    createMany?: AgentHandoffCreateManyToAgentInputEnvelope
+    set?: AgentHandoffWhereUniqueInput | AgentHandoffWhereUniqueInput[]
+    disconnect?: AgentHandoffWhereUniqueInput | AgentHandoffWhereUniqueInput[]
+    delete?: AgentHandoffWhereUniqueInput | AgentHandoffWhereUniqueInput[]
+    connect?: AgentHandoffWhereUniqueInput | AgentHandoffWhereUniqueInput[]
+    update?: AgentHandoffUpdateWithWhereUniqueWithoutToAgentInput | AgentHandoffUpdateWithWhereUniqueWithoutToAgentInput[]
+    updateMany?: AgentHandoffUpdateManyWithWhereWithoutToAgentInput | AgentHandoffUpdateManyWithWhereWithoutToAgentInput[]
+    deleteMany?: AgentHandoffScalarWhereInput | AgentHandoffScalarWhereInput[]
+  }
+
+  export type ConversationUpdateManyWithoutAgentNestedInput = {
+    create?: XOR<ConversationCreateWithoutAgentInput, ConversationUncheckedCreateWithoutAgentInput> | ConversationCreateWithoutAgentInput[] | ConversationUncheckedCreateWithoutAgentInput[]
+    connectOrCreate?: ConversationCreateOrConnectWithoutAgentInput | ConversationCreateOrConnectWithoutAgentInput[]
+    upsert?: ConversationUpsertWithWhereUniqueWithoutAgentInput | ConversationUpsertWithWhereUniqueWithoutAgentInput[]
+    createMany?: ConversationCreateManyAgentInputEnvelope
+    set?: ConversationWhereUniqueInput | ConversationWhereUniqueInput[]
+    disconnect?: ConversationWhereUniqueInput | ConversationWhereUniqueInput[]
+    delete?: ConversationWhereUniqueInput | ConversationWhereUniqueInput[]
+    connect?: ConversationWhereUniqueInput | ConversationWhereUniqueInput[]
+    update?: ConversationUpdateWithWhereUniqueWithoutAgentInput | ConversationUpdateWithWhereUniqueWithoutAgentInput[]
+    updateMany?: ConversationUpdateManyWithWhereWithoutAgentInput | ConversationUpdateManyWithWhereWithoutAgentInput[]
+    deleteMany?: ConversationScalarWhereInput | ConversationScalarWhereInput[]
+  }
+
+  export type CampaignUpdateManyWithoutAgentNestedInput = {
+    create?: XOR<CampaignCreateWithoutAgentInput, CampaignUncheckedCreateWithoutAgentInput> | CampaignCreateWithoutAgentInput[] | CampaignUncheckedCreateWithoutAgentInput[]
+    connectOrCreate?: CampaignCreateOrConnectWithoutAgentInput | CampaignCreateOrConnectWithoutAgentInput[]
+    upsert?: CampaignUpsertWithWhereUniqueWithoutAgentInput | CampaignUpsertWithWhereUniqueWithoutAgentInput[]
+    createMany?: CampaignCreateManyAgentInputEnvelope
+    set?: CampaignWhereUniqueInput | CampaignWhereUniqueInput[]
+    disconnect?: CampaignWhereUniqueInput | CampaignWhereUniqueInput[]
+    delete?: CampaignWhereUniqueInput | CampaignWhereUniqueInput[]
+    connect?: CampaignWhereUniqueInput | CampaignWhereUniqueInput[]
+    update?: CampaignUpdateWithWhereUniqueWithoutAgentInput | CampaignUpdateWithWhereUniqueWithoutAgentInput[]
+    updateMany?: CampaignUpdateManyWithWhereWithoutAgentInput | CampaignUpdateManyWithWhereWithoutAgentInput[]
+    deleteMany?: CampaignScalarWhereInput | CampaignScalarWhereInput[]
+  }
+
+  export type AgentHandoffUncheckedUpdateManyWithoutFromAgentNestedInput = {
+    create?: XOR<AgentHandoffCreateWithoutFromAgentInput, AgentHandoffUncheckedCreateWithoutFromAgentInput> | AgentHandoffCreateWithoutFromAgentInput[] | AgentHandoffUncheckedCreateWithoutFromAgentInput[]
+    connectOrCreate?: AgentHandoffCreateOrConnectWithoutFromAgentInput | AgentHandoffCreateOrConnectWithoutFromAgentInput[]
+    upsert?: AgentHandoffUpsertWithWhereUniqueWithoutFromAgentInput | AgentHandoffUpsertWithWhereUniqueWithoutFromAgentInput[]
+    createMany?: AgentHandoffCreateManyFromAgentInputEnvelope
+    set?: AgentHandoffWhereUniqueInput | AgentHandoffWhereUniqueInput[]
+    disconnect?: AgentHandoffWhereUniqueInput | AgentHandoffWhereUniqueInput[]
+    delete?: AgentHandoffWhereUniqueInput | AgentHandoffWhereUniqueInput[]
+    connect?: AgentHandoffWhereUniqueInput | AgentHandoffWhereUniqueInput[]
+    update?: AgentHandoffUpdateWithWhereUniqueWithoutFromAgentInput | AgentHandoffUpdateWithWhereUniqueWithoutFromAgentInput[]
+    updateMany?: AgentHandoffUpdateManyWithWhereWithoutFromAgentInput | AgentHandoffUpdateManyWithWhereWithoutFromAgentInput[]
+    deleteMany?: AgentHandoffScalarWhereInput | AgentHandoffScalarWhereInput[]
+  }
+
+  export type AgentHandoffUncheckedUpdateManyWithoutToAgentNestedInput = {
+    create?: XOR<AgentHandoffCreateWithoutToAgentInput, AgentHandoffUncheckedCreateWithoutToAgentInput> | AgentHandoffCreateWithoutToAgentInput[] | AgentHandoffUncheckedCreateWithoutToAgentInput[]
+    connectOrCreate?: AgentHandoffCreateOrConnectWithoutToAgentInput | AgentHandoffCreateOrConnectWithoutToAgentInput[]
+    upsert?: AgentHandoffUpsertWithWhereUniqueWithoutToAgentInput | AgentHandoffUpsertWithWhereUniqueWithoutToAgentInput[]
+    createMany?: AgentHandoffCreateManyToAgentInputEnvelope
+    set?: AgentHandoffWhereUniqueInput | AgentHandoffWhereUniqueInput[]
+    disconnect?: AgentHandoffWhereUniqueInput | AgentHandoffWhereUniqueInput[]
+    delete?: AgentHandoffWhereUniqueInput | AgentHandoffWhereUniqueInput[]
+    connect?: AgentHandoffWhereUniqueInput | AgentHandoffWhereUniqueInput[]
+    update?: AgentHandoffUpdateWithWhereUniqueWithoutToAgentInput | AgentHandoffUpdateWithWhereUniqueWithoutToAgentInput[]
+    updateMany?: AgentHandoffUpdateManyWithWhereWithoutToAgentInput | AgentHandoffUpdateManyWithWhereWithoutToAgentInput[]
+    deleteMany?: AgentHandoffScalarWhereInput | AgentHandoffScalarWhereInput[]
+  }
+
+  export type ConversationUncheckedUpdateManyWithoutAgentNestedInput = {
+    create?: XOR<ConversationCreateWithoutAgentInput, ConversationUncheckedCreateWithoutAgentInput> | ConversationCreateWithoutAgentInput[] | ConversationUncheckedCreateWithoutAgentInput[]
+    connectOrCreate?: ConversationCreateOrConnectWithoutAgentInput | ConversationCreateOrConnectWithoutAgentInput[]
+    upsert?: ConversationUpsertWithWhereUniqueWithoutAgentInput | ConversationUpsertWithWhereUniqueWithoutAgentInput[]
+    createMany?: ConversationCreateManyAgentInputEnvelope
+    set?: ConversationWhereUniqueInput | ConversationWhereUniqueInput[]
+    disconnect?: ConversationWhereUniqueInput | ConversationWhereUniqueInput[]
+    delete?: ConversationWhereUniqueInput | ConversationWhereUniqueInput[]
+    connect?: ConversationWhereUniqueInput | ConversationWhereUniqueInput[]
+    update?: ConversationUpdateWithWhereUniqueWithoutAgentInput | ConversationUpdateWithWhereUniqueWithoutAgentInput[]
+    updateMany?: ConversationUpdateManyWithWhereWithoutAgentInput | ConversationUpdateManyWithWhereWithoutAgentInput[]
+    deleteMany?: ConversationScalarWhereInput | ConversationScalarWhereInput[]
+  }
+
+  export type CampaignUncheckedUpdateManyWithoutAgentNestedInput = {
+    create?: XOR<CampaignCreateWithoutAgentInput, CampaignUncheckedCreateWithoutAgentInput> | CampaignCreateWithoutAgentInput[] | CampaignUncheckedCreateWithoutAgentInput[]
+    connectOrCreate?: CampaignCreateOrConnectWithoutAgentInput | CampaignCreateOrConnectWithoutAgentInput[]
+    upsert?: CampaignUpsertWithWhereUniqueWithoutAgentInput | CampaignUpsertWithWhereUniqueWithoutAgentInput[]
+    createMany?: CampaignCreateManyAgentInputEnvelope
+    set?: CampaignWhereUniqueInput | CampaignWhereUniqueInput[]
+    disconnect?: CampaignWhereUniqueInput | CampaignWhereUniqueInput[]
+    delete?: CampaignWhereUniqueInput | CampaignWhereUniqueInput[]
+    connect?: CampaignWhereUniqueInput | CampaignWhereUniqueInput[]
+    update?: CampaignUpdateWithWhereUniqueWithoutAgentInput | CampaignUpdateWithWhereUniqueWithoutAgentInput[]
+    updateMany?: CampaignUpdateManyWithWhereWithoutAgentInput | CampaignUpdateManyWithWhereWithoutAgentInput[]
+    deleteMany?: CampaignScalarWhereInput | CampaignScalarWhereInput[]
+  }
+
+  export type AgentHandoffCreatekeywordsInput = {
+    set: string[]
+  }
+
+  export type AgentCreateNestedOneWithoutHandoffsInput = {
+    create?: XOR<AgentCreateWithoutHandoffsInput, AgentUncheckedCreateWithoutHandoffsInput>
+    connectOrCreate?: AgentCreateOrConnectWithoutHandoffsInput
+    connect?: AgentWhereUniqueInput
+  }
+
+  export type AgentCreateNestedOneWithoutReceivedHandoffsInput = {
+    create?: XOR<AgentCreateWithoutReceivedHandoffsInput, AgentUncheckedCreateWithoutReceivedHandoffsInput>
+    connectOrCreate?: AgentCreateOrConnectWithoutReceivedHandoffsInput
+    connect?: AgentWhereUniqueInput
+  }
+
+  export type AgentHandoffUpdatekeywordsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type FloatFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type AgentUpdateOneRequiredWithoutHandoffsNestedInput = {
+    create?: XOR<AgentCreateWithoutHandoffsInput, AgentUncheckedCreateWithoutHandoffsInput>
+    connectOrCreate?: AgentCreateOrConnectWithoutHandoffsInput
+    upsert?: AgentUpsertWithoutHandoffsInput
+    connect?: AgentWhereUniqueInput
+    update?: XOR<XOR<AgentUpdateToOneWithWhereWithoutHandoffsInput, AgentUpdateWithoutHandoffsInput>, AgentUncheckedUpdateWithoutHandoffsInput>
+  }
+
+  export type AgentUpdateOneRequiredWithoutReceivedHandoffsNestedInput = {
+    create?: XOR<AgentCreateWithoutReceivedHandoffsInput, AgentUncheckedCreateWithoutReceivedHandoffsInput>
+    connectOrCreate?: AgentCreateOrConnectWithoutReceivedHandoffsInput
+    upsert?: AgentUpsertWithoutReceivedHandoffsInput
+    connect?: AgentWhereUniqueInput
+    update?: XOR<XOR<AgentUpdateToOneWithWhereWithoutReceivedHandoffsInput, AgentUpdateWithoutReceivedHandoffsInput>, AgentUncheckedUpdateWithoutReceivedHandoffsInput>
+  }
+
+  export type AgentCreateNestedOneWithoutConversationsInput = {
+    create?: XOR<AgentCreateWithoutConversationsInput, AgentUncheckedCreateWithoutConversationsInput>
+    connectOrCreate?: AgentCreateOrConnectWithoutConversationsInput
+    connect?: AgentWhereUniqueInput
+  }
+
+  export type ConversationMessageCreateNestedManyWithoutConversationInput = {
+    create?: XOR<ConversationMessageCreateWithoutConversationInput, ConversationMessageUncheckedCreateWithoutConversationInput> | ConversationMessageCreateWithoutConversationInput[] | ConversationMessageUncheckedCreateWithoutConversationInput[]
+    connectOrCreate?: ConversationMessageCreateOrConnectWithoutConversationInput | ConversationMessageCreateOrConnectWithoutConversationInput[]
+    createMany?: ConversationMessageCreateManyConversationInputEnvelope
+    connect?: ConversationMessageWhereUniqueInput | ConversationMessageWhereUniqueInput[]
+  }
+
+  export type ConversationMessageUncheckedCreateNestedManyWithoutConversationInput = {
+    create?: XOR<ConversationMessageCreateWithoutConversationInput, ConversationMessageUncheckedCreateWithoutConversationInput> | ConversationMessageCreateWithoutConversationInput[] | ConversationMessageUncheckedCreateWithoutConversationInput[]
+    connectOrCreate?: ConversationMessageCreateOrConnectWithoutConversationInput | ConversationMessageCreateOrConnectWithoutConversationInput[]
+    createMany?: ConversationMessageCreateManyConversationInputEnvelope
+    connect?: ConversationMessageWhereUniqueInput | ConversationMessageWhereUniqueInput[]
+  }
+
+  export type NullableFloatFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type AgentUpdateOneWithoutConversationsNestedInput = {
+    create?: XOR<AgentCreateWithoutConversationsInput, AgentUncheckedCreateWithoutConversationsInput>
+    connectOrCreate?: AgentCreateOrConnectWithoutConversationsInput
+    upsert?: AgentUpsertWithoutConversationsInput
+    disconnect?: AgentWhereInput | boolean
+    delete?: AgentWhereInput | boolean
+    connect?: AgentWhereUniqueInput
+    update?: XOR<XOR<AgentUpdateToOneWithWhereWithoutConversationsInput, AgentUpdateWithoutConversationsInput>, AgentUncheckedUpdateWithoutConversationsInput>
+  }
+
+  export type ConversationMessageUpdateManyWithoutConversationNestedInput = {
+    create?: XOR<ConversationMessageCreateWithoutConversationInput, ConversationMessageUncheckedCreateWithoutConversationInput> | ConversationMessageCreateWithoutConversationInput[] | ConversationMessageUncheckedCreateWithoutConversationInput[]
+    connectOrCreate?: ConversationMessageCreateOrConnectWithoutConversationInput | ConversationMessageCreateOrConnectWithoutConversationInput[]
+    upsert?: ConversationMessageUpsertWithWhereUniqueWithoutConversationInput | ConversationMessageUpsertWithWhereUniqueWithoutConversationInput[]
+    createMany?: ConversationMessageCreateManyConversationInputEnvelope
+    set?: ConversationMessageWhereUniqueInput | ConversationMessageWhereUniqueInput[]
+    disconnect?: ConversationMessageWhereUniqueInput | ConversationMessageWhereUniqueInput[]
+    delete?: ConversationMessageWhereUniqueInput | ConversationMessageWhereUniqueInput[]
+    connect?: ConversationMessageWhereUniqueInput | ConversationMessageWhereUniqueInput[]
+    update?: ConversationMessageUpdateWithWhereUniqueWithoutConversationInput | ConversationMessageUpdateWithWhereUniqueWithoutConversationInput[]
+    updateMany?: ConversationMessageUpdateManyWithWhereWithoutConversationInput | ConversationMessageUpdateManyWithWhereWithoutConversationInput[]
+    deleteMany?: ConversationMessageScalarWhereInput | ConversationMessageScalarWhereInput[]
+  }
+
+  export type ConversationMessageUncheckedUpdateManyWithoutConversationNestedInput = {
+    create?: XOR<ConversationMessageCreateWithoutConversationInput, ConversationMessageUncheckedCreateWithoutConversationInput> | ConversationMessageCreateWithoutConversationInput[] | ConversationMessageUncheckedCreateWithoutConversationInput[]
+    connectOrCreate?: ConversationMessageCreateOrConnectWithoutConversationInput | ConversationMessageCreateOrConnectWithoutConversationInput[]
+    upsert?: ConversationMessageUpsertWithWhereUniqueWithoutConversationInput | ConversationMessageUpsertWithWhereUniqueWithoutConversationInput[]
+    createMany?: ConversationMessageCreateManyConversationInputEnvelope
+    set?: ConversationMessageWhereUniqueInput | ConversationMessageWhereUniqueInput[]
+    disconnect?: ConversationMessageWhereUniqueInput | ConversationMessageWhereUniqueInput[]
+    delete?: ConversationMessageWhereUniqueInput | ConversationMessageWhereUniqueInput[]
+    connect?: ConversationMessageWhereUniqueInput | ConversationMessageWhereUniqueInput[]
+    update?: ConversationMessageUpdateWithWhereUniqueWithoutConversationInput | ConversationMessageUpdateWithWhereUniqueWithoutConversationInput[]
+    updateMany?: ConversationMessageUpdateManyWithWhereWithoutConversationInput | ConversationMessageUpdateManyWithWhereWithoutConversationInput[]
+    deleteMany?: ConversationMessageScalarWhereInput | ConversationMessageScalarWhereInput[]
+  }
+
+  export type ConversationCreateNestedOneWithoutMessagesInput = {
+    create?: XOR<ConversationCreateWithoutMessagesInput, ConversationUncheckedCreateWithoutMessagesInput>
+    connectOrCreate?: ConversationCreateOrConnectWithoutMessagesInput
+    connect?: ConversationWhereUniqueInput
+  }
+
+  export type ConversationUpdateOneRequiredWithoutMessagesNestedInput = {
+    create?: XOR<ConversationCreateWithoutMessagesInput, ConversationUncheckedCreateWithoutMessagesInput>
+    connectOrCreate?: ConversationCreateOrConnectWithoutMessagesInput
+    upsert?: ConversationUpsertWithoutMessagesInput
+    connect?: ConversationWhereUniqueInput
+    update?: XOR<XOR<ConversationUpdateToOneWithWhereWithoutMessagesInput, ConversationUpdateWithoutMessagesInput>, ConversationUncheckedUpdateWithoutMessagesInput>
+  }
+
   export type AppointmentCreateNestedManyWithoutPatientInput = {
     create?: XOR<AppointmentCreateWithoutPatientInput, AppointmentUncheckedCreateWithoutPatientInput> | AppointmentCreateWithoutPatientInput[] | AppointmentUncheckedCreateWithoutPatientInput[]
     connectOrCreate?: AppointmentCreateOrConnectWithoutPatientInput | AppointmentCreateOrConnectWithoutPatientInput[]
@@ -78164,18 +86494,6 @@ export namespace Prisma {
     connectOrCreate?: ConsultationCreateOrConnectWithoutPatientInput | ConsultationCreateOrConnectWithoutPatientInput[]
     createMany?: ConsultationCreateManyPatientInputEnvelope
     connect?: ConsultationWhereUniqueInput | ConsultationWhereUniqueInput[]
-  }
-
-  export type NullableIntFieldUpdateOperationsInput = {
-    set?: number | null
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
-  }
-
-  export type BoolFieldUpdateOperationsInput = {
-    set?: boolean
   }
 
   export type AppointmentUpdateManyWithoutPatientNestedInput = {
@@ -78378,30 +86696,6 @@ export namespace Prisma {
     connectOrCreate?: TestParameterCreateOrConnectWithoutTestInput | TestParameterCreateOrConnectWithoutTestInput[]
     createMany?: TestParameterCreateManyTestInputEnvelope
     connect?: TestParameterWhereUniqueInput | TestParameterWhereUniqueInput[]
-  }
-
-  export type FloatFieldUpdateOperationsInput = {
-    set?: number
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
-  }
-
-  export type NullableFloatFieldUpdateOperationsInput = {
-    set?: number | null
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
-  }
-
-  export type IntFieldUpdateOperationsInput = {
-    set?: number
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
   }
 
   export type EquipmentUpdateOneWithoutLabTestsNestedInput = {
@@ -80356,6 +88650,12 @@ export namespace Prisma {
     set: string[]
   }
 
+  export type AgentCreateNestedOneWithoutCampaignsInput = {
+    create?: XOR<AgentCreateWithoutCampaignsInput, AgentUncheckedCreateWithoutCampaignsInput>
+    connectOrCreate?: AgentCreateOrConnectWithoutCampaignsInput
+    connect?: AgentWhereUniqueInput
+  }
+
   export type CampaignMessageCreateNestedManyWithoutCampaignInput = {
     create?: XOR<CampaignMessageCreateWithoutCampaignInput, CampaignMessageUncheckedCreateWithoutCampaignInput> | CampaignMessageCreateWithoutCampaignInput[] | CampaignMessageUncheckedCreateWithoutCampaignInput[]
     connectOrCreate?: CampaignMessageCreateOrConnectWithoutCampaignInput | CampaignMessageCreateOrConnectWithoutCampaignInput[]
@@ -80373,6 +88673,16 @@ export namespace Prisma {
   export type CampaignUpdatechannelsInput = {
     set?: string[]
     push?: string | string[]
+  }
+
+  export type AgentUpdateOneWithoutCampaignsNestedInput = {
+    create?: XOR<AgentCreateWithoutCampaignsInput, AgentUncheckedCreateWithoutCampaignsInput>
+    connectOrCreate?: AgentCreateOrConnectWithoutCampaignsInput
+    upsert?: AgentUpsertWithoutCampaignsInput
+    disconnect?: AgentWhereInput | boolean
+    delete?: AgentWhereInput | boolean
+    connect?: AgentWhereUniqueInput
+    update?: XOR<XOR<AgentUpdateToOneWithWhereWithoutCampaignsInput, AgentUpdateWithoutCampaignsInput>, AgentUncheckedUpdateWithoutCampaignsInput>
   }
 
   export type CampaignMessageUpdateManyWithoutCampaignNestedInput = {
@@ -80726,6 +89036,36 @@ export namespace Prisma {
     not?: NestedBoolFilter<$PrismaModel> | boolean
   }
 
+  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
+  }
+  export type NestedJsonFilter<$PrismaModel = never> = 
+    | PatchUndefined<
+        Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
   export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
     in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
@@ -80753,12 +89093,20 @@ export namespace Prisma {
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
 
-  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
     _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
   }
 
   export type NestedFloatFilter<$PrismaModel = never> = {
@@ -80802,22 +89150,6 @@ export namespace Prisma {
     _sum?: NestedFloatNullableFilter<$PrismaModel>
     _min?: NestedFloatNullableFilter<$PrismaModel>
     _max?: NestedFloatNullableFilter<$PrismaModel>
-  }
-
-  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
   }
 
   export type NestedEnumDiscountTypeFilter<$PrismaModel = never> = {
@@ -80887,27 +89219,975 @@ export namespace Prisma {
     _min?: NestedEnumEquipmentStatusFilter<$PrismaModel>
     _max?: NestedEnumEquipmentStatusFilter<$PrismaModel>
   }
-  export type NestedJsonFilter<$PrismaModel = never> = 
-    | PatchUndefined<
-        Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
-        Required<NestedJsonFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
 
-  export type NestedJsonFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  export type AgentHandoffCreateWithoutFromAgentInput = {
+    id?: string
+    tenantId: string
+    intent?: string | null
+    keywords?: AgentHandoffCreatekeywordsInput | string[]
+    confidence?: number
+    handoffMessage?: string | null
+    returnToMaster?: boolean
+    isActive?: boolean
+    priority?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    toAgent: AgentCreateNestedOneWithoutReceivedHandoffsInput
+  }
+
+  export type AgentHandoffUncheckedCreateWithoutFromAgentInput = {
+    id?: string
+    tenantId: string
+    toAgentId: string
+    intent?: string | null
+    keywords?: AgentHandoffCreatekeywordsInput | string[]
+    confidence?: number
+    handoffMessage?: string | null
+    returnToMaster?: boolean
+    isActive?: boolean
+    priority?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AgentHandoffCreateOrConnectWithoutFromAgentInput = {
+    where: AgentHandoffWhereUniqueInput
+    create: XOR<AgentHandoffCreateWithoutFromAgentInput, AgentHandoffUncheckedCreateWithoutFromAgentInput>
+  }
+
+  export type AgentHandoffCreateManyFromAgentInputEnvelope = {
+    data: AgentHandoffCreateManyFromAgentInput | AgentHandoffCreateManyFromAgentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AgentHandoffCreateWithoutToAgentInput = {
+    id?: string
+    tenantId: string
+    intent?: string | null
+    keywords?: AgentHandoffCreatekeywordsInput | string[]
+    confidence?: number
+    handoffMessage?: string | null
+    returnToMaster?: boolean
+    isActive?: boolean
+    priority?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    fromAgent: AgentCreateNestedOneWithoutHandoffsInput
+  }
+
+  export type AgentHandoffUncheckedCreateWithoutToAgentInput = {
+    id?: string
+    tenantId: string
+    fromAgentId: string
+    intent?: string | null
+    keywords?: AgentHandoffCreatekeywordsInput | string[]
+    confidence?: number
+    handoffMessage?: string | null
+    returnToMaster?: boolean
+    isActive?: boolean
+    priority?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AgentHandoffCreateOrConnectWithoutToAgentInput = {
+    where: AgentHandoffWhereUniqueInput
+    create: XOR<AgentHandoffCreateWithoutToAgentInput, AgentHandoffUncheckedCreateWithoutToAgentInput>
+  }
+
+  export type AgentHandoffCreateManyToAgentInputEnvelope = {
+    data: AgentHandoffCreateManyToAgentInput | AgentHandoffCreateManyToAgentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ConversationCreateWithoutAgentInput = {
+    id?: string
+    tenantId: string
+    channel: string
+    channelId?: string | null
+    userId?: string | null
+    contactPhone?: string | null
+    contactEmail?: string | null
+    contactName?: string | null
+    agentPath?: NullableJsonNullValueInput | InputJsonValue
+    campaignId?: string | null
+    status: string
+    direction: string
+    duration?: number | null
+    messageCount?: number
+    outcome?: NullableJsonNullValueInput | InputJsonValue
+    sentiment?: string | null
+    summary?: string | null
+    provider?: string | null
+    providerId?: string | null
+    estimatedCost?: number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    startedAt?: Date | string
+    completedAt?: Date | string | null
+    messages?: ConversationMessageCreateNestedManyWithoutConversationInput
+  }
+
+  export type ConversationUncheckedCreateWithoutAgentInput = {
+    id?: string
+    tenantId: string
+    channel: string
+    channelId?: string | null
+    userId?: string | null
+    contactPhone?: string | null
+    contactEmail?: string | null
+    contactName?: string | null
+    agentPath?: NullableJsonNullValueInput | InputJsonValue
+    campaignId?: string | null
+    status: string
+    direction: string
+    duration?: number | null
+    messageCount?: number
+    outcome?: NullableJsonNullValueInput | InputJsonValue
+    sentiment?: string | null
+    summary?: string | null
+    provider?: string | null
+    providerId?: string | null
+    estimatedCost?: number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    startedAt?: Date | string
+    completedAt?: Date | string | null
+    messages?: ConversationMessageUncheckedCreateNestedManyWithoutConversationInput
+  }
+
+  export type ConversationCreateOrConnectWithoutAgentInput = {
+    where: ConversationWhereUniqueInput
+    create: XOR<ConversationCreateWithoutAgentInput, ConversationUncheckedCreateWithoutAgentInput>
+  }
+
+  export type ConversationCreateManyAgentInputEnvelope = {
+    data: ConversationCreateManyAgentInput | ConversationCreateManyAgentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CampaignCreateWithoutAgentInput = {
+    id?: string
+    tenantId: string
+    name: string
+    description?: string | null
+    type: string
+    objective: string
+    targetAudience: JsonNullValueInput | InputJsonValue
+    estimatedReach?: number | null
+    channels?: CampaignCreatechannelsInput | string[]
+    startDate: Date | string
+    endDate?: Date | string | null
+    status: string
+    whatsappTemplate?: string | null
+    smsTemplate?: string | null
+    emailSubject?: string | null
+    emailTemplate?: string | null
+    voiceScript?: string | null
+    offerType?: string | null
+    offerValue?: string | null
+    offerCode?: string | null
+    sentCount?: number
+    deliveredCount?: number
+    openedCount?: number
+    clickedCount?: number
+    convertedCount?: number
+    revenue?: number
+    voiceCallCount?: number
+    voiceAnswered?: number
+    voiceCompleted?: number
+    voiceDuration?: number
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    messages?: CampaignMessageCreateNestedManyWithoutCampaignInput
+  }
+
+  export type CampaignUncheckedCreateWithoutAgentInput = {
+    id?: string
+    tenantId: string
+    name: string
+    description?: string | null
+    type: string
+    objective: string
+    targetAudience: JsonNullValueInput | InputJsonValue
+    estimatedReach?: number | null
+    channels?: CampaignCreatechannelsInput | string[]
+    startDate: Date | string
+    endDate?: Date | string | null
+    status: string
+    whatsappTemplate?: string | null
+    smsTemplate?: string | null
+    emailSubject?: string | null
+    emailTemplate?: string | null
+    voiceScript?: string | null
+    offerType?: string | null
+    offerValue?: string | null
+    offerCode?: string | null
+    sentCount?: number
+    deliveredCount?: number
+    openedCount?: number
+    clickedCount?: number
+    convertedCount?: number
+    revenue?: number
+    voiceCallCount?: number
+    voiceAnswered?: number
+    voiceCompleted?: number
+    voiceDuration?: number
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    messages?: CampaignMessageUncheckedCreateNestedManyWithoutCampaignInput
+  }
+
+  export type CampaignCreateOrConnectWithoutAgentInput = {
+    where: CampaignWhereUniqueInput
+    create: XOR<CampaignCreateWithoutAgentInput, CampaignUncheckedCreateWithoutAgentInput>
+  }
+
+  export type CampaignCreateManyAgentInputEnvelope = {
+    data: CampaignCreateManyAgentInput | CampaignCreateManyAgentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AgentHandoffUpsertWithWhereUniqueWithoutFromAgentInput = {
+    where: AgentHandoffWhereUniqueInput
+    update: XOR<AgentHandoffUpdateWithoutFromAgentInput, AgentHandoffUncheckedUpdateWithoutFromAgentInput>
+    create: XOR<AgentHandoffCreateWithoutFromAgentInput, AgentHandoffUncheckedCreateWithoutFromAgentInput>
+  }
+
+  export type AgentHandoffUpdateWithWhereUniqueWithoutFromAgentInput = {
+    where: AgentHandoffWhereUniqueInput
+    data: XOR<AgentHandoffUpdateWithoutFromAgentInput, AgentHandoffUncheckedUpdateWithoutFromAgentInput>
+  }
+
+  export type AgentHandoffUpdateManyWithWhereWithoutFromAgentInput = {
+    where: AgentHandoffScalarWhereInput
+    data: XOR<AgentHandoffUpdateManyMutationInput, AgentHandoffUncheckedUpdateManyWithoutFromAgentInput>
+  }
+
+  export type AgentHandoffScalarWhereInput = {
+    AND?: AgentHandoffScalarWhereInput | AgentHandoffScalarWhereInput[]
+    OR?: AgentHandoffScalarWhereInput[]
+    NOT?: AgentHandoffScalarWhereInput | AgentHandoffScalarWhereInput[]
+    id?: StringFilter<"AgentHandoff"> | string
+    tenantId?: StringFilter<"AgentHandoff"> | string
+    fromAgentId?: StringFilter<"AgentHandoff"> | string
+    toAgentId?: StringFilter<"AgentHandoff"> | string
+    intent?: StringNullableFilter<"AgentHandoff"> | string | null
+    keywords?: StringNullableListFilter<"AgentHandoff">
+    confidence?: FloatFilter<"AgentHandoff"> | number
+    handoffMessage?: StringNullableFilter<"AgentHandoff"> | string | null
+    returnToMaster?: BoolFilter<"AgentHandoff"> | boolean
+    isActive?: BoolFilter<"AgentHandoff"> | boolean
+    priority?: IntFilter<"AgentHandoff"> | number
+    createdAt?: DateTimeFilter<"AgentHandoff"> | Date | string
+    updatedAt?: DateTimeFilter<"AgentHandoff"> | Date | string
+  }
+
+  export type AgentHandoffUpsertWithWhereUniqueWithoutToAgentInput = {
+    where: AgentHandoffWhereUniqueInput
+    update: XOR<AgentHandoffUpdateWithoutToAgentInput, AgentHandoffUncheckedUpdateWithoutToAgentInput>
+    create: XOR<AgentHandoffCreateWithoutToAgentInput, AgentHandoffUncheckedCreateWithoutToAgentInput>
+  }
+
+  export type AgentHandoffUpdateWithWhereUniqueWithoutToAgentInput = {
+    where: AgentHandoffWhereUniqueInput
+    data: XOR<AgentHandoffUpdateWithoutToAgentInput, AgentHandoffUncheckedUpdateWithoutToAgentInput>
+  }
+
+  export type AgentHandoffUpdateManyWithWhereWithoutToAgentInput = {
+    where: AgentHandoffScalarWhereInput
+    data: XOR<AgentHandoffUpdateManyMutationInput, AgentHandoffUncheckedUpdateManyWithoutToAgentInput>
+  }
+
+  export type ConversationUpsertWithWhereUniqueWithoutAgentInput = {
+    where: ConversationWhereUniqueInput
+    update: XOR<ConversationUpdateWithoutAgentInput, ConversationUncheckedUpdateWithoutAgentInput>
+    create: XOR<ConversationCreateWithoutAgentInput, ConversationUncheckedCreateWithoutAgentInput>
+  }
+
+  export type ConversationUpdateWithWhereUniqueWithoutAgentInput = {
+    where: ConversationWhereUniqueInput
+    data: XOR<ConversationUpdateWithoutAgentInput, ConversationUncheckedUpdateWithoutAgentInput>
+  }
+
+  export type ConversationUpdateManyWithWhereWithoutAgentInput = {
+    where: ConversationScalarWhereInput
+    data: XOR<ConversationUpdateManyMutationInput, ConversationUncheckedUpdateManyWithoutAgentInput>
+  }
+
+  export type ConversationScalarWhereInput = {
+    AND?: ConversationScalarWhereInput | ConversationScalarWhereInput[]
+    OR?: ConversationScalarWhereInput[]
+    NOT?: ConversationScalarWhereInput | ConversationScalarWhereInput[]
+    id?: StringFilter<"Conversation"> | string
+    tenantId?: StringFilter<"Conversation"> | string
+    channel?: StringFilter<"Conversation"> | string
+    channelId?: StringNullableFilter<"Conversation"> | string | null
+    userId?: StringNullableFilter<"Conversation"> | string | null
+    contactPhone?: StringNullableFilter<"Conversation"> | string | null
+    contactEmail?: StringNullableFilter<"Conversation"> | string | null
+    contactName?: StringNullableFilter<"Conversation"> | string | null
+    agentId?: StringNullableFilter<"Conversation"> | string | null
+    agentPath?: JsonNullableFilter<"Conversation">
+    campaignId?: StringNullableFilter<"Conversation"> | string | null
+    status?: StringFilter<"Conversation"> | string
+    direction?: StringFilter<"Conversation"> | string
+    duration?: IntNullableFilter<"Conversation"> | number | null
+    messageCount?: IntFilter<"Conversation"> | number
+    outcome?: JsonNullableFilter<"Conversation">
+    sentiment?: StringNullableFilter<"Conversation"> | string | null
+    summary?: StringNullableFilter<"Conversation"> | string | null
+    provider?: StringNullableFilter<"Conversation"> | string | null
+    providerId?: StringNullableFilter<"Conversation"> | string | null
+    estimatedCost?: FloatNullableFilter<"Conversation"> | number | null
+    metadata?: JsonNullableFilter<"Conversation">
+    startedAt?: DateTimeFilter<"Conversation"> | Date | string
+    completedAt?: DateTimeNullableFilter<"Conversation"> | Date | string | null
+  }
+
+  export type CampaignUpsertWithWhereUniqueWithoutAgentInput = {
+    where: CampaignWhereUniqueInput
+    update: XOR<CampaignUpdateWithoutAgentInput, CampaignUncheckedUpdateWithoutAgentInput>
+    create: XOR<CampaignCreateWithoutAgentInput, CampaignUncheckedCreateWithoutAgentInput>
+  }
+
+  export type CampaignUpdateWithWhereUniqueWithoutAgentInput = {
+    where: CampaignWhereUniqueInput
+    data: XOR<CampaignUpdateWithoutAgentInput, CampaignUncheckedUpdateWithoutAgentInput>
+  }
+
+  export type CampaignUpdateManyWithWhereWithoutAgentInput = {
+    where: CampaignScalarWhereInput
+    data: XOR<CampaignUpdateManyMutationInput, CampaignUncheckedUpdateManyWithoutAgentInput>
+  }
+
+  export type CampaignScalarWhereInput = {
+    AND?: CampaignScalarWhereInput | CampaignScalarWhereInput[]
+    OR?: CampaignScalarWhereInput[]
+    NOT?: CampaignScalarWhereInput | CampaignScalarWhereInput[]
+    id?: StringFilter<"Campaign"> | string
+    tenantId?: StringFilter<"Campaign"> | string
+    name?: StringFilter<"Campaign"> | string
+    description?: StringNullableFilter<"Campaign"> | string | null
+    type?: StringFilter<"Campaign"> | string
+    objective?: StringFilter<"Campaign"> | string
+    targetAudience?: JsonFilter<"Campaign">
+    estimatedReach?: IntNullableFilter<"Campaign"> | number | null
+    channels?: StringNullableListFilter<"Campaign">
+    agentId?: StringNullableFilter<"Campaign"> | string | null
+    startDate?: DateTimeFilter<"Campaign"> | Date | string
+    endDate?: DateTimeNullableFilter<"Campaign"> | Date | string | null
+    status?: StringFilter<"Campaign"> | string
+    whatsappTemplate?: StringNullableFilter<"Campaign"> | string | null
+    smsTemplate?: StringNullableFilter<"Campaign"> | string | null
+    emailSubject?: StringNullableFilter<"Campaign"> | string | null
+    emailTemplate?: StringNullableFilter<"Campaign"> | string | null
+    voiceScript?: StringNullableFilter<"Campaign"> | string | null
+    offerType?: StringNullableFilter<"Campaign"> | string | null
+    offerValue?: StringNullableFilter<"Campaign"> | string | null
+    offerCode?: StringNullableFilter<"Campaign"> | string | null
+    sentCount?: IntFilter<"Campaign"> | number
+    deliveredCount?: IntFilter<"Campaign"> | number
+    openedCount?: IntFilter<"Campaign"> | number
+    clickedCount?: IntFilter<"Campaign"> | number
+    convertedCount?: IntFilter<"Campaign"> | number
+    revenue?: FloatFilter<"Campaign"> | number
+    voiceCallCount?: IntFilter<"Campaign"> | number
+    voiceAnswered?: IntFilter<"Campaign"> | number
+    voiceCompleted?: IntFilter<"Campaign"> | number
+    voiceDuration?: IntFilter<"Campaign"> | number
+    createdBy?: StringFilter<"Campaign"> | string
+    createdAt?: DateTimeFilter<"Campaign"> | Date | string
+    updatedAt?: DateTimeFilter<"Campaign"> | Date | string
+  }
+
+  export type AgentCreateWithoutHandoffsInput = {
+    id?: string
+    tenantId: string
+    name: string
+    slug: string
+    description?: string | null
+    agentType: string
+    channels?: AgentCreatechannelsInput | string[]
+    voiceConfig?: NullableJsonNullValueInput | InputJsonValue
+    chatConfig?: NullableJsonNullValueInput | InputJsonValue
+    whatsappConfig?: NullableJsonNullValueInput | InputJsonValue
+    emailConfig?: NullableJsonNullValueInput | InputJsonValue
+    llmConfig?: NullableJsonNullValueInput | InputJsonValue
+    systemPrompt: string
+    allowedTools?: JsonNullValueInput | InputJsonValue
+    isRouter?: boolean
+    routingRules?: NullableJsonNullValueInput | InputJsonValue
+    maxTurns?: number | null
+    fallbackMessage?: string | null
+    isOutbound?: boolean
+    isActive?: boolean
+    priority?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    receivedHandoffs?: AgentHandoffCreateNestedManyWithoutToAgentInput
+    conversations?: ConversationCreateNestedManyWithoutAgentInput
+    campaigns?: CampaignCreateNestedManyWithoutAgentInput
+  }
+
+  export type AgentUncheckedCreateWithoutHandoffsInput = {
+    id?: string
+    tenantId: string
+    name: string
+    slug: string
+    description?: string | null
+    agentType: string
+    channels?: AgentCreatechannelsInput | string[]
+    voiceConfig?: NullableJsonNullValueInput | InputJsonValue
+    chatConfig?: NullableJsonNullValueInput | InputJsonValue
+    whatsappConfig?: NullableJsonNullValueInput | InputJsonValue
+    emailConfig?: NullableJsonNullValueInput | InputJsonValue
+    llmConfig?: NullableJsonNullValueInput | InputJsonValue
+    systemPrompt: string
+    allowedTools?: JsonNullValueInput | InputJsonValue
+    isRouter?: boolean
+    routingRules?: NullableJsonNullValueInput | InputJsonValue
+    maxTurns?: number | null
+    fallbackMessage?: string | null
+    isOutbound?: boolean
+    isActive?: boolean
+    priority?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    receivedHandoffs?: AgentHandoffUncheckedCreateNestedManyWithoutToAgentInput
+    conversations?: ConversationUncheckedCreateNestedManyWithoutAgentInput
+    campaigns?: CampaignUncheckedCreateNestedManyWithoutAgentInput
+  }
+
+  export type AgentCreateOrConnectWithoutHandoffsInput = {
+    where: AgentWhereUniqueInput
+    create: XOR<AgentCreateWithoutHandoffsInput, AgentUncheckedCreateWithoutHandoffsInput>
+  }
+
+  export type AgentCreateWithoutReceivedHandoffsInput = {
+    id?: string
+    tenantId: string
+    name: string
+    slug: string
+    description?: string | null
+    agentType: string
+    channels?: AgentCreatechannelsInput | string[]
+    voiceConfig?: NullableJsonNullValueInput | InputJsonValue
+    chatConfig?: NullableJsonNullValueInput | InputJsonValue
+    whatsappConfig?: NullableJsonNullValueInput | InputJsonValue
+    emailConfig?: NullableJsonNullValueInput | InputJsonValue
+    llmConfig?: NullableJsonNullValueInput | InputJsonValue
+    systemPrompt: string
+    allowedTools?: JsonNullValueInput | InputJsonValue
+    isRouter?: boolean
+    routingRules?: NullableJsonNullValueInput | InputJsonValue
+    maxTurns?: number | null
+    fallbackMessage?: string | null
+    isOutbound?: boolean
+    isActive?: boolean
+    priority?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    handoffs?: AgentHandoffCreateNestedManyWithoutFromAgentInput
+    conversations?: ConversationCreateNestedManyWithoutAgentInput
+    campaigns?: CampaignCreateNestedManyWithoutAgentInput
+  }
+
+  export type AgentUncheckedCreateWithoutReceivedHandoffsInput = {
+    id?: string
+    tenantId: string
+    name: string
+    slug: string
+    description?: string | null
+    agentType: string
+    channels?: AgentCreatechannelsInput | string[]
+    voiceConfig?: NullableJsonNullValueInput | InputJsonValue
+    chatConfig?: NullableJsonNullValueInput | InputJsonValue
+    whatsappConfig?: NullableJsonNullValueInput | InputJsonValue
+    emailConfig?: NullableJsonNullValueInput | InputJsonValue
+    llmConfig?: NullableJsonNullValueInput | InputJsonValue
+    systemPrompt: string
+    allowedTools?: JsonNullValueInput | InputJsonValue
+    isRouter?: boolean
+    routingRules?: NullableJsonNullValueInput | InputJsonValue
+    maxTurns?: number | null
+    fallbackMessage?: string | null
+    isOutbound?: boolean
+    isActive?: boolean
+    priority?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    handoffs?: AgentHandoffUncheckedCreateNestedManyWithoutFromAgentInput
+    conversations?: ConversationUncheckedCreateNestedManyWithoutAgentInput
+    campaigns?: CampaignUncheckedCreateNestedManyWithoutAgentInput
+  }
+
+  export type AgentCreateOrConnectWithoutReceivedHandoffsInput = {
+    where: AgentWhereUniqueInput
+    create: XOR<AgentCreateWithoutReceivedHandoffsInput, AgentUncheckedCreateWithoutReceivedHandoffsInput>
+  }
+
+  export type AgentUpsertWithoutHandoffsInput = {
+    update: XOR<AgentUpdateWithoutHandoffsInput, AgentUncheckedUpdateWithoutHandoffsInput>
+    create: XOR<AgentCreateWithoutHandoffsInput, AgentUncheckedCreateWithoutHandoffsInput>
+    where?: AgentWhereInput
+  }
+
+  export type AgentUpdateToOneWithWhereWithoutHandoffsInput = {
+    where?: AgentWhereInput
+    data: XOR<AgentUpdateWithoutHandoffsInput, AgentUncheckedUpdateWithoutHandoffsInput>
+  }
+
+  export type AgentUpdateWithoutHandoffsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    agentType?: StringFieldUpdateOperationsInput | string
+    channels?: AgentUpdatechannelsInput | string[]
+    voiceConfig?: NullableJsonNullValueInput | InputJsonValue
+    chatConfig?: NullableJsonNullValueInput | InputJsonValue
+    whatsappConfig?: NullableJsonNullValueInput | InputJsonValue
+    emailConfig?: NullableJsonNullValueInput | InputJsonValue
+    llmConfig?: NullableJsonNullValueInput | InputJsonValue
+    systemPrompt?: StringFieldUpdateOperationsInput | string
+    allowedTools?: JsonNullValueInput | InputJsonValue
+    isRouter?: BoolFieldUpdateOperationsInput | boolean
+    routingRules?: NullableJsonNullValueInput | InputJsonValue
+    maxTurns?: NullableIntFieldUpdateOperationsInput | number | null
+    fallbackMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    isOutbound?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    receivedHandoffs?: AgentHandoffUpdateManyWithoutToAgentNestedInput
+    conversations?: ConversationUpdateManyWithoutAgentNestedInput
+    campaigns?: CampaignUpdateManyWithoutAgentNestedInput
+  }
+
+  export type AgentUncheckedUpdateWithoutHandoffsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    agentType?: StringFieldUpdateOperationsInput | string
+    channels?: AgentUpdatechannelsInput | string[]
+    voiceConfig?: NullableJsonNullValueInput | InputJsonValue
+    chatConfig?: NullableJsonNullValueInput | InputJsonValue
+    whatsappConfig?: NullableJsonNullValueInput | InputJsonValue
+    emailConfig?: NullableJsonNullValueInput | InputJsonValue
+    llmConfig?: NullableJsonNullValueInput | InputJsonValue
+    systemPrompt?: StringFieldUpdateOperationsInput | string
+    allowedTools?: JsonNullValueInput | InputJsonValue
+    isRouter?: BoolFieldUpdateOperationsInput | boolean
+    routingRules?: NullableJsonNullValueInput | InputJsonValue
+    maxTurns?: NullableIntFieldUpdateOperationsInput | number | null
+    fallbackMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    isOutbound?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    receivedHandoffs?: AgentHandoffUncheckedUpdateManyWithoutToAgentNestedInput
+    conversations?: ConversationUncheckedUpdateManyWithoutAgentNestedInput
+    campaigns?: CampaignUncheckedUpdateManyWithoutAgentNestedInput
+  }
+
+  export type AgentUpsertWithoutReceivedHandoffsInput = {
+    update: XOR<AgentUpdateWithoutReceivedHandoffsInput, AgentUncheckedUpdateWithoutReceivedHandoffsInput>
+    create: XOR<AgentCreateWithoutReceivedHandoffsInput, AgentUncheckedCreateWithoutReceivedHandoffsInput>
+    where?: AgentWhereInput
+  }
+
+  export type AgentUpdateToOneWithWhereWithoutReceivedHandoffsInput = {
+    where?: AgentWhereInput
+    data: XOR<AgentUpdateWithoutReceivedHandoffsInput, AgentUncheckedUpdateWithoutReceivedHandoffsInput>
+  }
+
+  export type AgentUpdateWithoutReceivedHandoffsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    agentType?: StringFieldUpdateOperationsInput | string
+    channels?: AgentUpdatechannelsInput | string[]
+    voiceConfig?: NullableJsonNullValueInput | InputJsonValue
+    chatConfig?: NullableJsonNullValueInput | InputJsonValue
+    whatsappConfig?: NullableJsonNullValueInput | InputJsonValue
+    emailConfig?: NullableJsonNullValueInput | InputJsonValue
+    llmConfig?: NullableJsonNullValueInput | InputJsonValue
+    systemPrompt?: StringFieldUpdateOperationsInput | string
+    allowedTools?: JsonNullValueInput | InputJsonValue
+    isRouter?: BoolFieldUpdateOperationsInput | boolean
+    routingRules?: NullableJsonNullValueInput | InputJsonValue
+    maxTurns?: NullableIntFieldUpdateOperationsInput | number | null
+    fallbackMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    isOutbound?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    handoffs?: AgentHandoffUpdateManyWithoutFromAgentNestedInput
+    conversations?: ConversationUpdateManyWithoutAgentNestedInput
+    campaigns?: CampaignUpdateManyWithoutAgentNestedInput
+  }
+
+  export type AgentUncheckedUpdateWithoutReceivedHandoffsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    agentType?: StringFieldUpdateOperationsInput | string
+    channels?: AgentUpdatechannelsInput | string[]
+    voiceConfig?: NullableJsonNullValueInput | InputJsonValue
+    chatConfig?: NullableJsonNullValueInput | InputJsonValue
+    whatsappConfig?: NullableJsonNullValueInput | InputJsonValue
+    emailConfig?: NullableJsonNullValueInput | InputJsonValue
+    llmConfig?: NullableJsonNullValueInput | InputJsonValue
+    systemPrompt?: StringFieldUpdateOperationsInput | string
+    allowedTools?: JsonNullValueInput | InputJsonValue
+    isRouter?: BoolFieldUpdateOperationsInput | boolean
+    routingRules?: NullableJsonNullValueInput | InputJsonValue
+    maxTurns?: NullableIntFieldUpdateOperationsInput | number | null
+    fallbackMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    isOutbound?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    handoffs?: AgentHandoffUncheckedUpdateManyWithoutFromAgentNestedInput
+    conversations?: ConversationUncheckedUpdateManyWithoutAgentNestedInput
+    campaigns?: CampaignUncheckedUpdateManyWithoutAgentNestedInput
+  }
+
+  export type AgentCreateWithoutConversationsInput = {
+    id?: string
+    tenantId: string
+    name: string
+    slug: string
+    description?: string | null
+    agentType: string
+    channels?: AgentCreatechannelsInput | string[]
+    voiceConfig?: NullableJsonNullValueInput | InputJsonValue
+    chatConfig?: NullableJsonNullValueInput | InputJsonValue
+    whatsappConfig?: NullableJsonNullValueInput | InputJsonValue
+    emailConfig?: NullableJsonNullValueInput | InputJsonValue
+    llmConfig?: NullableJsonNullValueInput | InputJsonValue
+    systemPrompt: string
+    allowedTools?: JsonNullValueInput | InputJsonValue
+    isRouter?: boolean
+    routingRules?: NullableJsonNullValueInput | InputJsonValue
+    maxTurns?: number | null
+    fallbackMessage?: string | null
+    isOutbound?: boolean
+    isActive?: boolean
+    priority?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    handoffs?: AgentHandoffCreateNestedManyWithoutFromAgentInput
+    receivedHandoffs?: AgentHandoffCreateNestedManyWithoutToAgentInput
+    campaigns?: CampaignCreateNestedManyWithoutAgentInput
+  }
+
+  export type AgentUncheckedCreateWithoutConversationsInput = {
+    id?: string
+    tenantId: string
+    name: string
+    slug: string
+    description?: string | null
+    agentType: string
+    channels?: AgentCreatechannelsInput | string[]
+    voiceConfig?: NullableJsonNullValueInput | InputJsonValue
+    chatConfig?: NullableJsonNullValueInput | InputJsonValue
+    whatsappConfig?: NullableJsonNullValueInput | InputJsonValue
+    emailConfig?: NullableJsonNullValueInput | InputJsonValue
+    llmConfig?: NullableJsonNullValueInput | InputJsonValue
+    systemPrompt: string
+    allowedTools?: JsonNullValueInput | InputJsonValue
+    isRouter?: boolean
+    routingRules?: NullableJsonNullValueInput | InputJsonValue
+    maxTurns?: number | null
+    fallbackMessage?: string | null
+    isOutbound?: boolean
+    isActive?: boolean
+    priority?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    handoffs?: AgentHandoffUncheckedCreateNestedManyWithoutFromAgentInput
+    receivedHandoffs?: AgentHandoffUncheckedCreateNestedManyWithoutToAgentInput
+    campaigns?: CampaignUncheckedCreateNestedManyWithoutAgentInput
+  }
+
+  export type AgentCreateOrConnectWithoutConversationsInput = {
+    where: AgentWhereUniqueInput
+    create: XOR<AgentCreateWithoutConversationsInput, AgentUncheckedCreateWithoutConversationsInput>
+  }
+
+  export type ConversationMessageCreateWithoutConversationInput = {
+    id?: string
+    role: string
+    content: string
+    contentType?: string
+    channel: string
+    channelData?: NullableJsonNullValueInput | InputJsonValue
+    toolCalls?: NullableJsonNullValueInput | InputJsonValue
+    toolResults?: NullableJsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type ConversationMessageUncheckedCreateWithoutConversationInput = {
+    id?: string
+    role: string
+    content: string
+    contentType?: string
+    channel: string
+    channelData?: NullableJsonNullValueInput | InputJsonValue
+    toolCalls?: NullableJsonNullValueInput | InputJsonValue
+    toolResults?: NullableJsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type ConversationMessageCreateOrConnectWithoutConversationInput = {
+    where: ConversationMessageWhereUniqueInput
+    create: XOR<ConversationMessageCreateWithoutConversationInput, ConversationMessageUncheckedCreateWithoutConversationInput>
+  }
+
+  export type ConversationMessageCreateManyConversationInputEnvelope = {
+    data: ConversationMessageCreateManyConversationInput | ConversationMessageCreateManyConversationInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AgentUpsertWithoutConversationsInput = {
+    update: XOR<AgentUpdateWithoutConversationsInput, AgentUncheckedUpdateWithoutConversationsInput>
+    create: XOR<AgentCreateWithoutConversationsInput, AgentUncheckedCreateWithoutConversationsInput>
+    where?: AgentWhereInput
+  }
+
+  export type AgentUpdateToOneWithWhereWithoutConversationsInput = {
+    where?: AgentWhereInput
+    data: XOR<AgentUpdateWithoutConversationsInput, AgentUncheckedUpdateWithoutConversationsInput>
+  }
+
+  export type AgentUpdateWithoutConversationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    agentType?: StringFieldUpdateOperationsInput | string
+    channels?: AgentUpdatechannelsInput | string[]
+    voiceConfig?: NullableJsonNullValueInput | InputJsonValue
+    chatConfig?: NullableJsonNullValueInput | InputJsonValue
+    whatsappConfig?: NullableJsonNullValueInput | InputJsonValue
+    emailConfig?: NullableJsonNullValueInput | InputJsonValue
+    llmConfig?: NullableJsonNullValueInput | InputJsonValue
+    systemPrompt?: StringFieldUpdateOperationsInput | string
+    allowedTools?: JsonNullValueInput | InputJsonValue
+    isRouter?: BoolFieldUpdateOperationsInput | boolean
+    routingRules?: NullableJsonNullValueInput | InputJsonValue
+    maxTurns?: NullableIntFieldUpdateOperationsInput | number | null
+    fallbackMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    isOutbound?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    handoffs?: AgentHandoffUpdateManyWithoutFromAgentNestedInput
+    receivedHandoffs?: AgentHandoffUpdateManyWithoutToAgentNestedInput
+    campaigns?: CampaignUpdateManyWithoutAgentNestedInput
+  }
+
+  export type AgentUncheckedUpdateWithoutConversationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    agentType?: StringFieldUpdateOperationsInput | string
+    channels?: AgentUpdatechannelsInput | string[]
+    voiceConfig?: NullableJsonNullValueInput | InputJsonValue
+    chatConfig?: NullableJsonNullValueInput | InputJsonValue
+    whatsappConfig?: NullableJsonNullValueInput | InputJsonValue
+    emailConfig?: NullableJsonNullValueInput | InputJsonValue
+    llmConfig?: NullableJsonNullValueInput | InputJsonValue
+    systemPrompt?: StringFieldUpdateOperationsInput | string
+    allowedTools?: JsonNullValueInput | InputJsonValue
+    isRouter?: BoolFieldUpdateOperationsInput | boolean
+    routingRules?: NullableJsonNullValueInput | InputJsonValue
+    maxTurns?: NullableIntFieldUpdateOperationsInput | number | null
+    fallbackMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    isOutbound?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    handoffs?: AgentHandoffUncheckedUpdateManyWithoutFromAgentNestedInput
+    receivedHandoffs?: AgentHandoffUncheckedUpdateManyWithoutToAgentNestedInput
+    campaigns?: CampaignUncheckedUpdateManyWithoutAgentNestedInput
+  }
+
+  export type ConversationMessageUpsertWithWhereUniqueWithoutConversationInput = {
+    where: ConversationMessageWhereUniqueInput
+    update: XOR<ConversationMessageUpdateWithoutConversationInput, ConversationMessageUncheckedUpdateWithoutConversationInput>
+    create: XOR<ConversationMessageCreateWithoutConversationInput, ConversationMessageUncheckedCreateWithoutConversationInput>
+  }
+
+  export type ConversationMessageUpdateWithWhereUniqueWithoutConversationInput = {
+    where: ConversationMessageWhereUniqueInput
+    data: XOR<ConversationMessageUpdateWithoutConversationInput, ConversationMessageUncheckedUpdateWithoutConversationInput>
+  }
+
+  export type ConversationMessageUpdateManyWithWhereWithoutConversationInput = {
+    where: ConversationMessageScalarWhereInput
+    data: XOR<ConversationMessageUpdateManyMutationInput, ConversationMessageUncheckedUpdateManyWithoutConversationInput>
+  }
+
+  export type ConversationMessageScalarWhereInput = {
+    AND?: ConversationMessageScalarWhereInput | ConversationMessageScalarWhereInput[]
+    OR?: ConversationMessageScalarWhereInput[]
+    NOT?: ConversationMessageScalarWhereInput | ConversationMessageScalarWhereInput[]
+    id?: StringFilter<"ConversationMessage"> | string
+    conversationId?: StringFilter<"ConversationMessage"> | string
+    role?: StringFilter<"ConversationMessage"> | string
+    content?: StringFilter<"ConversationMessage"> | string
+    contentType?: StringFilter<"ConversationMessage"> | string
+    channel?: StringFilter<"ConversationMessage"> | string
+    channelData?: JsonNullableFilter<"ConversationMessage">
+    toolCalls?: JsonNullableFilter<"ConversationMessage">
+    toolResults?: JsonNullableFilter<"ConversationMessage">
+    metadata?: JsonNullableFilter<"ConversationMessage">
+    createdAt?: DateTimeFilter<"ConversationMessage"> | Date | string
+  }
+
+  export type ConversationCreateWithoutMessagesInput = {
+    id?: string
+    tenantId: string
+    channel: string
+    channelId?: string | null
+    userId?: string | null
+    contactPhone?: string | null
+    contactEmail?: string | null
+    contactName?: string | null
+    agentPath?: NullableJsonNullValueInput | InputJsonValue
+    campaignId?: string | null
+    status: string
+    direction: string
+    duration?: number | null
+    messageCount?: number
+    outcome?: NullableJsonNullValueInput | InputJsonValue
+    sentiment?: string | null
+    summary?: string | null
+    provider?: string | null
+    providerId?: string | null
+    estimatedCost?: number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    startedAt?: Date | string
+    completedAt?: Date | string | null
+    agent?: AgentCreateNestedOneWithoutConversationsInput
+  }
+
+  export type ConversationUncheckedCreateWithoutMessagesInput = {
+    id?: string
+    tenantId: string
+    channel: string
+    channelId?: string | null
+    userId?: string | null
+    contactPhone?: string | null
+    contactEmail?: string | null
+    contactName?: string | null
+    agentId?: string | null
+    agentPath?: NullableJsonNullValueInput | InputJsonValue
+    campaignId?: string | null
+    status: string
+    direction: string
+    duration?: number | null
+    messageCount?: number
+    outcome?: NullableJsonNullValueInput | InputJsonValue
+    sentiment?: string | null
+    summary?: string | null
+    provider?: string | null
+    providerId?: string | null
+    estimatedCost?: number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    startedAt?: Date | string
+    completedAt?: Date | string | null
+  }
+
+  export type ConversationCreateOrConnectWithoutMessagesInput = {
+    where: ConversationWhereUniqueInput
+    create: XOR<ConversationCreateWithoutMessagesInput, ConversationUncheckedCreateWithoutMessagesInput>
+  }
+
+  export type ConversationUpsertWithoutMessagesInput = {
+    update: XOR<ConversationUpdateWithoutMessagesInput, ConversationUncheckedUpdateWithoutMessagesInput>
+    create: XOR<ConversationCreateWithoutMessagesInput, ConversationUncheckedCreateWithoutMessagesInput>
+    where?: ConversationWhereInput
+  }
+
+  export type ConversationUpdateToOneWithWhereWithoutMessagesInput = {
+    where?: ConversationWhereInput
+    data: XOR<ConversationUpdateWithoutMessagesInput, ConversationUncheckedUpdateWithoutMessagesInput>
+  }
+
+  export type ConversationUpdateWithoutMessagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    channelId?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    contactName?: NullableStringFieldUpdateOperationsInput | string | null
+    agentPath?: NullableJsonNullValueInput | InputJsonValue
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    direction?: StringFieldUpdateOperationsInput | string
+    duration?: NullableIntFieldUpdateOperationsInput | number | null
+    messageCount?: IntFieldUpdateOperationsInput | number
+    outcome?: NullableJsonNullValueInput | InputJsonValue
+    sentiment?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedCost?: NullableFloatFieldUpdateOperationsInput | number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    agent?: AgentUpdateOneWithoutConversationsNestedInput
+  }
+
+  export type ConversationUncheckedUpdateWithoutMessagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    channelId?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    contactName?: NullableStringFieldUpdateOperationsInput | string | null
+    agentId?: NullableStringFieldUpdateOperationsInput | string | null
+    agentPath?: NullableJsonNullValueInput | InputJsonValue
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    direction?: StringFieldUpdateOperationsInput | string
+    duration?: NullableIntFieldUpdateOperationsInput | number | null
+    messageCount?: IntFieldUpdateOperationsInput | number
+    outcome?: NullableJsonNullValueInput | InputJsonValue
+    sentiment?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedCost?: NullableFloatFieldUpdateOperationsInput | number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type AppointmentCreateWithoutPatientInput = {
@@ -88873,6 +98153,69 @@ export namespace Prisma {
     data: XOR<AppointmentSlotUpdateManyMutationInput, AppointmentSlotUncheckedUpdateManyWithoutTemplateInput>
   }
 
+  export type AgentCreateWithoutCampaignsInput = {
+    id?: string
+    tenantId: string
+    name: string
+    slug: string
+    description?: string | null
+    agentType: string
+    channels?: AgentCreatechannelsInput | string[]
+    voiceConfig?: NullableJsonNullValueInput | InputJsonValue
+    chatConfig?: NullableJsonNullValueInput | InputJsonValue
+    whatsappConfig?: NullableJsonNullValueInput | InputJsonValue
+    emailConfig?: NullableJsonNullValueInput | InputJsonValue
+    llmConfig?: NullableJsonNullValueInput | InputJsonValue
+    systemPrompt: string
+    allowedTools?: JsonNullValueInput | InputJsonValue
+    isRouter?: boolean
+    routingRules?: NullableJsonNullValueInput | InputJsonValue
+    maxTurns?: number | null
+    fallbackMessage?: string | null
+    isOutbound?: boolean
+    isActive?: boolean
+    priority?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    handoffs?: AgentHandoffCreateNestedManyWithoutFromAgentInput
+    receivedHandoffs?: AgentHandoffCreateNestedManyWithoutToAgentInput
+    conversations?: ConversationCreateNestedManyWithoutAgentInput
+  }
+
+  export type AgentUncheckedCreateWithoutCampaignsInput = {
+    id?: string
+    tenantId: string
+    name: string
+    slug: string
+    description?: string | null
+    agentType: string
+    channels?: AgentCreatechannelsInput | string[]
+    voiceConfig?: NullableJsonNullValueInput | InputJsonValue
+    chatConfig?: NullableJsonNullValueInput | InputJsonValue
+    whatsappConfig?: NullableJsonNullValueInput | InputJsonValue
+    emailConfig?: NullableJsonNullValueInput | InputJsonValue
+    llmConfig?: NullableJsonNullValueInput | InputJsonValue
+    systemPrompt: string
+    allowedTools?: JsonNullValueInput | InputJsonValue
+    isRouter?: boolean
+    routingRules?: NullableJsonNullValueInput | InputJsonValue
+    maxTurns?: number | null
+    fallbackMessage?: string | null
+    isOutbound?: boolean
+    isActive?: boolean
+    priority?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    handoffs?: AgentHandoffUncheckedCreateNestedManyWithoutFromAgentInput
+    receivedHandoffs?: AgentHandoffUncheckedCreateNestedManyWithoutToAgentInput
+    conversations?: ConversationUncheckedCreateNestedManyWithoutAgentInput
+  }
+
+  export type AgentCreateOrConnectWithoutCampaignsInput = {
+    where: AgentWhereUniqueInput
+    create: XOR<AgentCreateWithoutCampaignsInput, AgentUncheckedCreateWithoutCampaignsInput>
+  }
+
   export type CampaignMessageCreateWithoutCampaignInput = {
     id?: string
     tenantId: string
@@ -88927,6 +98270,75 @@ export namespace Prisma {
   export type CampaignMessageCreateManyCampaignInputEnvelope = {
     data: CampaignMessageCreateManyCampaignInput | CampaignMessageCreateManyCampaignInput[]
     skipDuplicates?: boolean
+  }
+
+  export type AgentUpsertWithoutCampaignsInput = {
+    update: XOR<AgentUpdateWithoutCampaignsInput, AgentUncheckedUpdateWithoutCampaignsInput>
+    create: XOR<AgentCreateWithoutCampaignsInput, AgentUncheckedCreateWithoutCampaignsInput>
+    where?: AgentWhereInput
+  }
+
+  export type AgentUpdateToOneWithWhereWithoutCampaignsInput = {
+    where?: AgentWhereInput
+    data: XOR<AgentUpdateWithoutCampaignsInput, AgentUncheckedUpdateWithoutCampaignsInput>
+  }
+
+  export type AgentUpdateWithoutCampaignsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    agentType?: StringFieldUpdateOperationsInput | string
+    channels?: AgentUpdatechannelsInput | string[]
+    voiceConfig?: NullableJsonNullValueInput | InputJsonValue
+    chatConfig?: NullableJsonNullValueInput | InputJsonValue
+    whatsappConfig?: NullableJsonNullValueInput | InputJsonValue
+    emailConfig?: NullableJsonNullValueInput | InputJsonValue
+    llmConfig?: NullableJsonNullValueInput | InputJsonValue
+    systemPrompt?: StringFieldUpdateOperationsInput | string
+    allowedTools?: JsonNullValueInput | InputJsonValue
+    isRouter?: BoolFieldUpdateOperationsInput | boolean
+    routingRules?: NullableJsonNullValueInput | InputJsonValue
+    maxTurns?: NullableIntFieldUpdateOperationsInput | number | null
+    fallbackMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    isOutbound?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    handoffs?: AgentHandoffUpdateManyWithoutFromAgentNestedInput
+    receivedHandoffs?: AgentHandoffUpdateManyWithoutToAgentNestedInput
+    conversations?: ConversationUpdateManyWithoutAgentNestedInput
+  }
+
+  export type AgentUncheckedUpdateWithoutCampaignsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    agentType?: StringFieldUpdateOperationsInput | string
+    channels?: AgentUpdatechannelsInput | string[]
+    voiceConfig?: NullableJsonNullValueInput | InputJsonValue
+    chatConfig?: NullableJsonNullValueInput | InputJsonValue
+    whatsappConfig?: NullableJsonNullValueInput | InputJsonValue
+    emailConfig?: NullableJsonNullValueInput | InputJsonValue
+    llmConfig?: NullableJsonNullValueInput | InputJsonValue
+    systemPrompt?: StringFieldUpdateOperationsInput | string
+    allowedTools?: JsonNullValueInput | InputJsonValue
+    isRouter?: BoolFieldUpdateOperationsInput | boolean
+    routingRules?: NullableJsonNullValueInput | InputJsonValue
+    maxTurns?: NullableIntFieldUpdateOperationsInput | number | null
+    fallbackMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    isOutbound?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    handoffs?: AgentHandoffUncheckedUpdateManyWithoutFromAgentNestedInput
+    receivedHandoffs?: AgentHandoffUncheckedUpdateManyWithoutToAgentNestedInput
+    conversations?: ConversationUncheckedUpdateManyWithoutAgentNestedInput
   }
 
   export type CampaignMessageUpsertWithWhereUniqueWithoutCampaignInput = {
@@ -88989,6 +98401,7 @@ export namespace Prisma {
     smsTemplate?: string | null
     emailSubject?: string | null
     emailTemplate?: string | null
+    voiceScript?: string | null
     offerType?: string | null
     offerValue?: string | null
     offerCode?: string | null
@@ -88998,9 +98411,14 @@ export namespace Prisma {
     clickedCount?: number
     convertedCount?: number
     revenue?: number
+    voiceCallCount?: number
+    voiceAnswered?: number
+    voiceCompleted?: number
+    voiceDuration?: number
     createdBy: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    agent?: AgentCreateNestedOneWithoutCampaignsInput
   }
 
   export type CampaignUncheckedCreateWithoutMessagesInput = {
@@ -89013,6 +98431,7 @@ export namespace Prisma {
     targetAudience: JsonNullValueInput | InputJsonValue
     estimatedReach?: number | null
     channels?: CampaignCreatechannelsInput | string[]
+    agentId?: string | null
     startDate: Date | string
     endDate?: Date | string | null
     status: string
@@ -89020,6 +98439,7 @@ export namespace Prisma {
     smsTemplate?: string | null
     emailSubject?: string | null
     emailTemplate?: string | null
+    voiceScript?: string | null
     offerType?: string | null
     offerValue?: string | null
     offerCode?: string | null
@@ -89029,6 +98449,10 @@ export namespace Prisma {
     clickedCount?: number
     convertedCount?: number
     revenue?: number
+    voiceCallCount?: number
+    voiceAnswered?: number
+    voiceCompleted?: number
+    voiceDuration?: number
     createdBy: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -89067,6 +98491,7 @@ export namespace Prisma {
     smsTemplate?: NullableStringFieldUpdateOperationsInput | string | null
     emailSubject?: NullableStringFieldUpdateOperationsInput | string | null
     emailTemplate?: NullableStringFieldUpdateOperationsInput | string | null
+    voiceScript?: NullableStringFieldUpdateOperationsInput | string | null
     offerType?: NullableStringFieldUpdateOperationsInput | string | null
     offerValue?: NullableStringFieldUpdateOperationsInput | string | null
     offerCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -89076,9 +98501,14 @@ export namespace Prisma {
     clickedCount?: IntFieldUpdateOperationsInput | number
     convertedCount?: IntFieldUpdateOperationsInput | number
     revenue?: FloatFieldUpdateOperationsInput | number
+    voiceCallCount?: IntFieldUpdateOperationsInput | number
+    voiceAnswered?: IntFieldUpdateOperationsInput | number
+    voiceCompleted?: IntFieldUpdateOperationsInput | number
+    voiceDuration?: IntFieldUpdateOperationsInput | number
     createdBy?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    agent?: AgentUpdateOneWithoutCampaignsNestedInput
   }
 
   export type CampaignUncheckedUpdateWithoutMessagesInput = {
@@ -89091,6 +98521,7 @@ export namespace Prisma {
     targetAudience?: JsonNullValueInput | InputJsonValue
     estimatedReach?: NullableIntFieldUpdateOperationsInput | number | null
     channels?: CampaignUpdatechannelsInput | string[]
+    agentId?: NullableStringFieldUpdateOperationsInput | string | null
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: StringFieldUpdateOperationsInput | string
@@ -89098,6 +98529,7 @@ export namespace Prisma {
     smsTemplate?: NullableStringFieldUpdateOperationsInput | string | null
     emailSubject?: NullableStringFieldUpdateOperationsInput | string | null
     emailTemplate?: NullableStringFieldUpdateOperationsInput | string | null
+    voiceScript?: NullableStringFieldUpdateOperationsInput | string | null
     offerType?: NullableStringFieldUpdateOperationsInput | string | null
     offerValue?: NullableStringFieldUpdateOperationsInput | string | null
     offerCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -89107,6 +98539,10 @@ export namespace Prisma {
     clickedCount?: IntFieldUpdateOperationsInput | number
     convertedCount?: IntFieldUpdateOperationsInput | number
     revenue?: FloatFieldUpdateOperationsInput | number
+    voiceCallCount?: IntFieldUpdateOperationsInput | number
+    voiceAnswered?: IntFieldUpdateOperationsInput | number
+    voiceCompleted?: IntFieldUpdateOperationsInput | number
+    voiceDuration?: IntFieldUpdateOperationsInput | number
     createdBy?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -89493,6 +98929,430 @@ export namespace Prisma {
     lastMessageAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AgentHandoffCreateManyFromAgentInput = {
+    id?: string
+    tenantId: string
+    toAgentId: string
+    intent?: string | null
+    keywords?: AgentHandoffCreatekeywordsInput | string[]
+    confidence?: number
+    handoffMessage?: string | null
+    returnToMaster?: boolean
+    isActive?: boolean
+    priority?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AgentHandoffCreateManyToAgentInput = {
+    id?: string
+    tenantId: string
+    fromAgentId: string
+    intent?: string | null
+    keywords?: AgentHandoffCreatekeywordsInput | string[]
+    confidence?: number
+    handoffMessage?: string | null
+    returnToMaster?: boolean
+    isActive?: boolean
+    priority?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ConversationCreateManyAgentInput = {
+    id?: string
+    tenantId: string
+    channel: string
+    channelId?: string | null
+    userId?: string | null
+    contactPhone?: string | null
+    contactEmail?: string | null
+    contactName?: string | null
+    agentPath?: NullableJsonNullValueInput | InputJsonValue
+    campaignId?: string | null
+    status: string
+    direction: string
+    duration?: number | null
+    messageCount?: number
+    outcome?: NullableJsonNullValueInput | InputJsonValue
+    sentiment?: string | null
+    summary?: string | null
+    provider?: string | null
+    providerId?: string | null
+    estimatedCost?: number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    startedAt?: Date | string
+    completedAt?: Date | string | null
+  }
+
+  export type CampaignCreateManyAgentInput = {
+    id?: string
+    tenantId: string
+    name: string
+    description?: string | null
+    type: string
+    objective: string
+    targetAudience: JsonNullValueInput | InputJsonValue
+    estimatedReach?: number | null
+    channels?: CampaignCreatechannelsInput | string[]
+    startDate: Date | string
+    endDate?: Date | string | null
+    status: string
+    whatsappTemplate?: string | null
+    smsTemplate?: string | null
+    emailSubject?: string | null
+    emailTemplate?: string | null
+    voiceScript?: string | null
+    offerType?: string | null
+    offerValue?: string | null
+    offerCode?: string | null
+    sentCount?: number
+    deliveredCount?: number
+    openedCount?: number
+    clickedCount?: number
+    convertedCount?: number
+    revenue?: number
+    voiceCallCount?: number
+    voiceAnswered?: number
+    voiceCompleted?: number
+    voiceDuration?: number
+    createdBy: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AgentHandoffUpdateWithoutFromAgentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    intent?: NullableStringFieldUpdateOperationsInput | string | null
+    keywords?: AgentHandoffUpdatekeywordsInput | string[]
+    confidence?: FloatFieldUpdateOperationsInput | number
+    handoffMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    returnToMaster?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    toAgent?: AgentUpdateOneRequiredWithoutReceivedHandoffsNestedInput
+  }
+
+  export type AgentHandoffUncheckedUpdateWithoutFromAgentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    toAgentId?: StringFieldUpdateOperationsInput | string
+    intent?: NullableStringFieldUpdateOperationsInput | string | null
+    keywords?: AgentHandoffUpdatekeywordsInput | string[]
+    confidence?: FloatFieldUpdateOperationsInput | number
+    handoffMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    returnToMaster?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AgentHandoffUncheckedUpdateManyWithoutFromAgentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    toAgentId?: StringFieldUpdateOperationsInput | string
+    intent?: NullableStringFieldUpdateOperationsInput | string | null
+    keywords?: AgentHandoffUpdatekeywordsInput | string[]
+    confidence?: FloatFieldUpdateOperationsInput | number
+    handoffMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    returnToMaster?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AgentHandoffUpdateWithoutToAgentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    intent?: NullableStringFieldUpdateOperationsInput | string | null
+    keywords?: AgentHandoffUpdatekeywordsInput | string[]
+    confidence?: FloatFieldUpdateOperationsInput | number
+    handoffMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    returnToMaster?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    fromAgent?: AgentUpdateOneRequiredWithoutHandoffsNestedInput
+  }
+
+  export type AgentHandoffUncheckedUpdateWithoutToAgentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    fromAgentId?: StringFieldUpdateOperationsInput | string
+    intent?: NullableStringFieldUpdateOperationsInput | string | null
+    keywords?: AgentHandoffUpdatekeywordsInput | string[]
+    confidence?: FloatFieldUpdateOperationsInput | number
+    handoffMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    returnToMaster?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AgentHandoffUncheckedUpdateManyWithoutToAgentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    fromAgentId?: StringFieldUpdateOperationsInput | string
+    intent?: NullableStringFieldUpdateOperationsInput | string | null
+    keywords?: AgentHandoffUpdatekeywordsInput | string[]
+    confidence?: FloatFieldUpdateOperationsInput | number
+    handoffMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    returnToMaster?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    priority?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ConversationUpdateWithoutAgentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    channelId?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    contactName?: NullableStringFieldUpdateOperationsInput | string | null
+    agentPath?: NullableJsonNullValueInput | InputJsonValue
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    direction?: StringFieldUpdateOperationsInput | string
+    duration?: NullableIntFieldUpdateOperationsInput | number | null
+    messageCount?: IntFieldUpdateOperationsInput | number
+    outcome?: NullableJsonNullValueInput | InputJsonValue
+    sentiment?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedCost?: NullableFloatFieldUpdateOperationsInput | number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    messages?: ConversationMessageUpdateManyWithoutConversationNestedInput
+  }
+
+  export type ConversationUncheckedUpdateWithoutAgentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    channelId?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    contactName?: NullableStringFieldUpdateOperationsInput | string | null
+    agentPath?: NullableJsonNullValueInput | InputJsonValue
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    direction?: StringFieldUpdateOperationsInput | string
+    duration?: NullableIntFieldUpdateOperationsInput | number | null
+    messageCount?: IntFieldUpdateOperationsInput | number
+    outcome?: NullableJsonNullValueInput | InputJsonValue
+    sentiment?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedCost?: NullableFloatFieldUpdateOperationsInput | number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    messages?: ConversationMessageUncheckedUpdateManyWithoutConversationNestedInput
+  }
+
+  export type ConversationUncheckedUpdateManyWithoutAgentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    channelId?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    contactEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    contactName?: NullableStringFieldUpdateOperationsInput | string | null
+    agentPath?: NullableJsonNullValueInput | InputJsonValue
+    campaignId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    direction?: StringFieldUpdateOperationsInput | string
+    duration?: NullableIntFieldUpdateOperationsInput | number | null
+    messageCount?: IntFieldUpdateOperationsInput | number
+    outcome?: NullableJsonNullValueInput | InputJsonValue
+    sentiment?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    provider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    estimatedCost?: NullableFloatFieldUpdateOperationsInput | number | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type CampaignUpdateWithoutAgentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    objective?: StringFieldUpdateOperationsInput | string
+    targetAudience?: JsonNullValueInput | InputJsonValue
+    estimatedReach?: NullableIntFieldUpdateOperationsInput | number | null
+    channels?: CampaignUpdatechannelsInput | string[]
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    whatsappTemplate?: NullableStringFieldUpdateOperationsInput | string | null
+    smsTemplate?: NullableStringFieldUpdateOperationsInput | string | null
+    emailSubject?: NullableStringFieldUpdateOperationsInput | string | null
+    emailTemplate?: NullableStringFieldUpdateOperationsInput | string | null
+    voiceScript?: NullableStringFieldUpdateOperationsInput | string | null
+    offerType?: NullableStringFieldUpdateOperationsInput | string | null
+    offerValue?: NullableStringFieldUpdateOperationsInput | string | null
+    offerCode?: NullableStringFieldUpdateOperationsInput | string | null
+    sentCount?: IntFieldUpdateOperationsInput | number
+    deliveredCount?: IntFieldUpdateOperationsInput | number
+    openedCount?: IntFieldUpdateOperationsInput | number
+    clickedCount?: IntFieldUpdateOperationsInput | number
+    convertedCount?: IntFieldUpdateOperationsInput | number
+    revenue?: FloatFieldUpdateOperationsInput | number
+    voiceCallCount?: IntFieldUpdateOperationsInput | number
+    voiceAnswered?: IntFieldUpdateOperationsInput | number
+    voiceCompleted?: IntFieldUpdateOperationsInput | number
+    voiceDuration?: IntFieldUpdateOperationsInput | number
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    messages?: CampaignMessageUpdateManyWithoutCampaignNestedInput
+  }
+
+  export type CampaignUncheckedUpdateWithoutAgentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    objective?: StringFieldUpdateOperationsInput | string
+    targetAudience?: JsonNullValueInput | InputJsonValue
+    estimatedReach?: NullableIntFieldUpdateOperationsInput | number | null
+    channels?: CampaignUpdatechannelsInput | string[]
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    whatsappTemplate?: NullableStringFieldUpdateOperationsInput | string | null
+    smsTemplate?: NullableStringFieldUpdateOperationsInput | string | null
+    emailSubject?: NullableStringFieldUpdateOperationsInput | string | null
+    emailTemplate?: NullableStringFieldUpdateOperationsInput | string | null
+    voiceScript?: NullableStringFieldUpdateOperationsInput | string | null
+    offerType?: NullableStringFieldUpdateOperationsInput | string | null
+    offerValue?: NullableStringFieldUpdateOperationsInput | string | null
+    offerCode?: NullableStringFieldUpdateOperationsInput | string | null
+    sentCount?: IntFieldUpdateOperationsInput | number
+    deliveredCount?: IntFieldUpdateOperationsInput | number
+    openedCount?: IntFieldUpdateOperationsInput | number
+    clickedCount?: IntFieldUpdateOperationsInput | number
+    convertedCount?: IntFieldUpdateOperationsInput | number
+    revenue?: FloatFieldUpdateOperationsInput | number
+    voiceCallCount?: IntFieldUpdateOperationsInput | number
+    voiceAnswered?: IntFieldUpdateOperationsInput | number
+    voiceCompleted?: IntFieldUpdateOperationsInput | number
+    voiceDuration?: IntFieldUpdateOperationsInput | number
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    messages?: CampaignMessageUncheckedUpdateManyWithoutCampaignNestedInput
+  }
+
+  export type CampaignUncheckedUpdateManyWithoutAgentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: StringFieldUpdateOperationsInput | string
+    objective?: StringFieldUpdateOperationsInput | string
+    targetAudience?: JsonNullValueInput | InputJsonValue
+    estimatedReach?: NullableIntFieldUpdateOperationsInput | number | null
+    channels?: CampaignUpdatechannelsInput | string[]
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    whatsappTemplate?: NullableStringFieldUpdateOperationsInput | string | null
+    smsTemplate?: NullableStringFieldUpdateOperationsInput | string | null
+    emailSubject?: NullableStringFieldUpdateOperationsInput | string | null
+    emailTemplate?: NullableStringFieldUpdateOperationsInput | string | null
+    voiceScript?: NullableStringFieldUpdateOperationsInput | string | null
+    offerType?: NullableStringFieldUpdateOperationsInput | string | null
+    offerValue?: NullableStringFieldUpdateOperationsInput | string | null
+    offerCode?: NullableStringFieldUpdateOperationsInput | string | null
+    sentCount?: IntFieldUpdateOperationsInput | number
+    deliveredCount?: IntFieldUpdateOperationsInput | number
+    openedCount?: IntFieldUpdateOperationsInput | number
+    clickedCount?: IntFieldUpdateOperationsInput | number
+    convertedCount?: IntFieldUpdateOperationsInput | number
+    revenue?: FloatFieldUpdateOperationsInput | number
+    voiceCallCount?: IntFieldUpdateOperationsInput | number
+    voiceAnswered?: IntFieldUpdateOperationsInput | number
+    voiceCompleted?: IntFieldUpdateOperationsInput | number
+    voiceDuration?: IntFieldUpdateOperationsInput | number
+    createdBy?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ConversationMessageCreateManyConversationInput = {
+    id?: string
+    role: string
+    content: string
+    contentType?: string
+    channel: string
+    channelData?: NullableJsonNullValueInput | InputJsonValue
+    toolCalls?: NullableJsonNullValueInput | InputJsonValue
+    toolResults?: NullableJsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+  }
+
+  export type ConversationMessageUpdateWithoutConversationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    contentType?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    channelData?: NullableJsonNullValueInput | InputJsonValue
+    toolCalls?: NullableJsonNullValueInput | InputJsonValue
+    toolResults?: NullableJsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ConversationMessageUncheckedUpdateWithoutConversationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    contentType?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    channelData?: NullableJsonNullValueInput | InputJsonValue
+    toolCalls?: NullableJsonNullValueInput | InputJsonValue
+    toolResults?: NullableJsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ConversationMessageUncheckedUpdateManyWithoutConversationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    contentType?: StringFieldUpdateOperationsInput | string
+    channel?: StringFieldUpdateOperationsInput | string
+    channelData?: NullableJsonNullValueInput | InputJsonValue
+    toolCalls?: NullableJsonNullValueInput | InputJsonValue
+    toolResults?: NullableJsonNullValueInput | InputJsonValue
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AppointmentCreateManyPatientInput = {
@@ -92561,6 +102421,14 @@ export namespace Prisma {
    * Aliases for legacy arg types
    */
     /**
+     * @deprecated Use AgentCountOutputTypeDefaultArgs instead
+     */
+    export type AgentCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = AgentCountOutputTypeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use ConversationCountOutputTypeDefaultArgs instead
+     */
+    export type ConversationCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ConversationCountOutputTypeDefaultArgs<ExtArgs>
+    /**
      * @deprecated Use PatientCountOutputTypeDefaultArgs instead
      */
     export type PatientCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PatientCountOutputTypeDefaultArgs<ExtArgs>
@@ -92644,6 +102512,26 @@ export namespace Prisma {
      * @deprecated Use TenantConfigDefaultArgs instead
      */
     export type TenantConfigArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = TenantConfigDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use VoiceAgentConfigDefaultArgs instead
+     */
+    export type VoiceAgentConfigArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = VoiceAgentConfigDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use AgentDefaultArgs instead
+     */
+    export type AgentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = AgentDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use AgentHandoffDefaultArgs instead
+     */
+    export type AgentHandoffArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = AgentHandoffDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use ConversationDefaultArgs instead
+     */
+    export type ConversationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ConversationDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use ConversationMessageDefaultArgs instead
+     */
+    export type ConversationMessageArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ConversationMessageDefaultArgs<ExtArgs>
     /**
      * @deprecated Use PatientDefaultArgs instead
      */
