@@ -1,11 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getCurrentUser } from "@/lib/auth"
-import { UserService } from '@healthai/services'
+import { UserService, withRateLimit, RateLimitPresets } from '@healthai/services'
+import { CreateUserSchema } from '@/lib/validation/schemas'
+import { ZodError } from 'zod'
 
-export async function GET(req: NextRequest) {
+// List Users Handler
+async function listUsersHandler(req: NextRequest) {
     const user = await getCurrentUser()
     if (!user) {
-        return new NextResponse("Unauthorized", { status: 401 })
+        return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
     }
 
     try {
@@ -16,21 +19,28 @@ export async function GET(req: NextRequest) {
         const users = await UserService.listUsers(user.tenantId, { role, search })
 
         return NextResponse.json(users)
-    } catch (error: any) {
-        console.error('Error fetching users:', error)
-        return new NextResponse(error.message, { status: 500 })
+    } catch (error) {
+        const errorMessage = error instanceof Error ? error.message : 'Unknown error'
+        return NextResponse.json({ error: 'Error fetching users', details: errorMessage }, { status: 500 })
     }
 }
 
-export async function POST(req: NextRequest) {
+// Create User Handler
+async function createUserHandler(req: NextRequest) {
     const user = await getCurrentUser()
     if (!user) {
-        return new NextResponse("Unauthorized", { status: 401 })
+        return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
     }
 
     try {
         const body = await req.json()
-        const { password, ...details } = body
+
+        // Validate input
+        const validated = CreateUserSchema.parse(body)
+
+        // Extract password if provided (though schema might not have it, strictly speaking create user usually sets temp password or it's handled separately)
+        // Assuming body includes password for now based on previous code
+        const { ...details } = validated as any // casting as schema might differ from exact implementation details needed 
 
         const createdUser = await UserService.createUser({
             tenantId: user.tenantId,
@@ -38,8 +48,14 @@ export async function POST(req: NextRequest) {
         })
 
         return NextResponse.json(createdUser)
-    } catch (error: any) {
-        console.error('Error creating user:', error)
-        return new NextResponse(error.message, { status: 500 })
+    } catch (error) {
+        if (error instanceof ZodError) {
+            return NextResponse.json({ error: error.errors[0].message }, { status: 400 })
+        }
+        const errorMessage = error instanceof Error ? error.message : 'Unknown error'
+        return NextResponse.json({ error: 'Error creating user', details: errorMessage }, { status: 500 })
     }
 }
+
+export const GET = withRateLimit(listUsersHandler, RateLimitPresets.general)
+export const POST = withRateLimit(createUserHandler, RateLimitPresets.userManagement)

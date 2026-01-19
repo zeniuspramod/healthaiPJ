@@ -1,14 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { AgentService } from '@healthai/services'
+import { AgentService, withRateLimit, RateLimitPresets } from '@healthai/services'
 import { getCurrentUser } from '@/lib/auth'
 import { z } from 'zod'
+
+export const dynamic = 'force-dynamic'
 
 type RouteContext = {
     params: Promise<{ id: string }>
 }
 
 // GET /api/agents/[id] - Get single agent
-export async function GET(
+async function getAgentHandler(
     request: NextRequest,
     context: RouteContext
 ) {
@@ -23,17 +25,17 @@ export async function GET(
         const agent = await AgentService.getAgentById(user.tenantId, id)
 
         return NextResponse.json({ agent })
-    } catch (error: any) {
-        console.error('[API] Error fetching agent:', error)
+    } catch (error) {
+        const errorMessage = error instanceof Error ? error.message : 'Failed to fetch agent'
         return NextResponse.json(
-            { error: error.message || 'Failed to fetch agent' },
+            { error: errorMessage },
             { status: 500 }
         )
     }
 }
 
 // PATCH /api/agents/[id] - Update agent
-export async function PATCH(
+async function updateAgentHandler(
     request: NextRequest,
     context: RouteContext
 ) {
@@ -81,9 +83,7 @@ export async function PATCH(
         const agent = await AgentService.updateAgent(user.tenantId, id, data)
 
         return NextResponse.json({ agent })
-    } catch (error: any) {
-        console.error('[API] Error updating agent:', error)
-
+    } catch (error) {
         if (error instanceof z.ZodError) {
             return NextResponse.json(
                 { error: 'Validation error', details: error.errors },
@@ -91,15 +91,16 @@ export async function PATCH(
             )
         }
 
+        const errorMessage = error instanceof Error ? error.message : 'Failed to update agent'
         return NextResponse.json(
-            { error: error.message || 'Failed to update agent' },
+            { error: errorMessage },
             { status: 500 }
         )
     }
 }
 
 // DELETE /api/agents/[id] - Delete agent (soft delete)
-export async function DELETE(
+async function deleteAgentHandler(
     request: NextRequest,
     context: RouteContext
 ) {
@@ -114,11 +115,15 @@ export async function DELETE(
         await AgentService.deleteAgent(user.tenantId, id)
 
         return NextResponse.json({ success: true })
-    } catch (error: any) {
-        console.error('[API] Error deleting agent:', error)
+    } catch (error) {
+        const errorMessage = error instanceof Error ? error.message : 'Failed to delete agent'
         return NextResponse.json(
-            { error: error.message || 'Failed to delete agent' },
+            { error: errorMessage },
             { status: 500 }
         )
     }
 }
+
+export const GET = withRateLimit(getAgentHandler, RateLimitPresets.general)
+export const PATCH = withRateLimit(updateAgentHandler, RateLimitPresets.general)
+export const DELETE = withRateLimit(deleteAgentHandler, RateLimitPresets.general)

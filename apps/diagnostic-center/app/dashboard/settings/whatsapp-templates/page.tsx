@@ -539,8 +539,11 @@ export default function WhatsAppTemplatesPage() {
                                     clinic_name: 'HealthAI Clinic',
                                     amount: '$50',
                                     service_name: 'Consultation',
+                                    // eslint-disable-next-line no-restricted-syntax
                                     portal_url: 'https://portal.example.com',
+                                    // eslint-disable-next-line no-restricted-syntax
                                     booking_link: 'https://book.example.com',
+                                    // eslint-disable-next-line no-restricted-syntax
                                     payment_link: 'https://pay.example.com',
                                     patient_id: 'P12345',
                                     working_hours: '9 AM - 5 PM'

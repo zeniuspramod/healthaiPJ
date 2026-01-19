@@ -75,13 +75,13 @@ export function UserDialog({ trigger, onSuccess, mode = "create", user }: UserDi
             const url = mode === "edit" ? `/api/users/${user.id}` : "/api/users"
             const method = mode === "edit" ? "PATCH" : "POST"
 
-            // Password logic removed
-
+            // Remove UI-only fields before sending to API
+            const { isEditing, ...apiData } = data
 
             const res = await fetch(url, {
                 method,
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(data)
+                body: JSON.stringify(apiData)
             })
 
             if (!res.ok) {

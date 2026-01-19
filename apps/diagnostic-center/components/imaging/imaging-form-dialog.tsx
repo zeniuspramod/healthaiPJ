@@ -30,7 +30,8 @@ export function ImagingFormDialog({ open, onOpenChange, service, onSave }: Imagi
         subCategory: "",
         mrp: "",
         b2bPrice: "",
-        duration: "",
+        duration: "", // DEPRECATED: Use testingDuration
+        testingDuration: "30",
         turnaroundTime: "",
         equipmentId: "",
         requiresFasting: false,
@@ -41,6 +42,9 @@ export function ImagingFormDialog({ open, onOpenChange, service, onSave }: Imagi
         gstRate: "5",
         hsnCode: "",
         isActive: true,
+        // Scheduling Constraints (NEW)
+        morningOnly: false,
+        capacityWeight: "2",
     })
 
     useEffect(() => {
@@ -58,7 +62,8 @@ export function ImagingFormDialog({ open, onOpenChange, service, onSave }: Imagi
                 subCategory: service.subCategory || "",
                 mrp: service.mrp?.toString() || "",
                 b2bPrice: service.b2bPrice?.toString() || "",
-                duration: service.duration?.toString() || "",
+                duration: service.duration?.toString() || service.testingDuration?.toString() || "",
+                testingDuration: service.testingDuration?.toString() || service.duration?.toString() || "30",
                 turnaroundTime: service.turnaroundTime?.toString() || "",
                 equipmentId: service.equipmentId || "",
                 requiresFasting: service.requiresFasting || false,
@@ -69,6 +74,9 @@ export function ImagingFormDialog({ open, onOpenChange, service, onSave }: Imagi
                 gstRate: service.gstRate?.toString() || "5",
                 hsnCode: service.hsnCode || "",
                 isActive: service.isActive ?? true,
+                // Scheduling Constraints
+                morningOnly: service.morningOnly || false,
+                capacityWeight: service.capacityWeight?.toString() || "2",
             })
         } else {
             setFormData({
@@ -79,6 +87,7 @@ export function ImagingFormDialog({ open, onOpenChange, service, onSave }: Imagi
                 mrp: "",
                 b2bPrice: "",
                 duration: "",
+                testingDuration: "30",
                 turnaroundTime: "",
                 equipmentId: "",
                 requiresFasting: false,
@@ -89,6 +98,8 @@ export function ImagingFormDialog({ open, onOpenChange, service, onSave }: Imagi
                 gstRate: "5",
                 hsnCode: "",
                 isActive: true,
+                morningOnly: false,
+                capacityWeight: "2",
             })
         }
     }, [service, open])
@@ -124,10 +135,13 @@ export function ImagingFormDialog({ open, onOpenChange, service, onSave }: Imagi
                 ...formData,
                 mrp: parseFloat(formData.mrp) || 0,
                 b2bPrice: formData.b2bPrice ? parseFloat(formData.b2bPrice) : null,
-                duration: parseInt(formData.duration) || 30,
+                duration: parseInt(formData.testingDuration) || 30, // Keep for backward compat
+                testingDuration: parseInt(formData.testingDuration) || 30,
                 turnaroundTime: parseInt(formData.turnaroundTime) || 24,
                 gstRate: parseFloat(formData.gstRate) || 5,
                 equipmentId: formData.equipmentId || null,
+                // Scheduling Constraints
+                capacityWeight: parseInt(formData.capacityWeight) || 2,
             }
 
             const url = service ? `/api/imaging/${service.id}` : "/api/imaging"
@@ -258,22 +272,30 @@ export function ImagingFormDialog({ open, onOpenChange, service, onSave }: Imagi
                     {/* Technical */}
                     <div className="grid grid-cols-3 gap-4">
                         <div className="space-y-2">
-                            <Label>Duration (minutes)</Label>
+                            <Label>Testing Duration (minutes)</Label>
                             <Input
                                 type="number"
                                 placeholder="30"
-                                value={formData.duration}
-                                onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
+                                value={formData.testingDuration}
+                                onChange={(e) => setFormData({ ...formData, testingDuration: e.target.value, duration: e.target.value })}
                             />
+                            <p className="text-xs text-muted-foreground">
+                                Time to perform imaging
+                            </p>
                         </div>
                         <div className="space-y-2">
-                            <Label>Turnaround Time (hours)</Label>
+                            <Label>Capacity Weight (1-10)</Label>
                             <Input
                                 type="number"
-                                placeholder="24"
-                                value={formData.turnaroundTime}
-                                onChange={(e) => setFormData({ ...formData, turnaroundTime: e.target.value })}
+                                placeholder="2"
+                                min="1"
+                                max="10"
+                                value={formData.capacityWeight}
+                                onChange={(e) => setFormData({ ...formData, capacityWeight: e.target.value })}
                             />
+                            <p className="text-xs text-muted-foreground">
+                                Capacity units consumed
+                            </p>
                         </div>
                         <div className="space-y-2">
                             <Label>Radiation Exposure</Label>
@@ -321,10 +343,24 @@ export function ImagingFormDialog({ open, onOpenChange, service, onSave }: Imagi
                     {/* Flags */}
                     <div className="space-y-4">
                         <div className="flex items-center justify-between">
-                            <Label>Requires Fasting</Label>
+                            <div>
+                                <Label>Requires Fasting</Label>
+                                <p className="text-xs text-muted-foreground">Patient must fast before scan</p>
+                            </div>
                             <Switch
                                 checked={formData.requiresFasting}
                                 onCheckedChange={(checked) => setFormData({ ...formData, requiresFasting: checked })}
+                            />
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                            <div>
+                                <Label>Morning Only</Label>
+                                <p className="text-xs text-muted-foreground">Restrict to morning slots (before 12 PM)</p>
+                            </div>
+                            <Switch
+                                checked={formData.morningOnly}
+                                onCheckedChange={(checked) => setFormData({ ...formData, morningOnly: checked })}
                             />
                         </div>
 

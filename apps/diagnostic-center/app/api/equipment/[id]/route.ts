@@ -1,98 +1,88 @@
 import { NextRequest, NextResponse } from "next/server"
 import { getCurrentUser } from '@/lib/auth'
+import { EquipmentService } from '@healthai/services'
+import { withRateLimit, RateLimitPresets } from "@healthai/services"
+import { UpdateEquipmentSchema, validateRequest } from "@/lib/validation/equipment-schemas"
 
-import { getDiagnosticTenantContext } from "@healthai/database"
+export const dynamic = 'force-dynamic'
 
+/**
+ * PUT /api/equipment/[id]
+ * Update equipment
+ * 
+ * @param request - Request object
+ * @param params - Route parameters
+ * @returns Updated equipment
+ */
 export async function PUT(
     request: NextRequest,
-    { params }: { params: { id: string } }
-) {
+    { params }: { params: Promise<{ id: string }> }
+): Promise<NextResponse> {
     try {
         const user = await getCurrentUser()
         if (!user?.tenantId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
+        const { id } = await params
         const body = await request.json()
-        const {
-            name,
-            code,
-            type,
-            manufacturer,
-            model,
-            serialNumber,
-            status,
-            location,
-            department,
-            purchaseDate,
-            warrantyExpiry,
-            lastServiceDate,
-            nextServiceDate,
-            requiresCalibration,
-            calibrationFrequency,
-            lastCalibrationDate,
-            notes,
-            isActive,
-        } = body
 
-        const { db } = await getDiagnosticTenantContext(user.tenantId)
+        // Validate request body
+        const validation = validateRequest(UpdateEquipmentSchema, body)
+        if (!validation.success) {
+            return NextResponse.json({ error: validation.error }, { status: 400 })
+        }
 
-        const equipment = await db.equipment.update({
-            where: { id: params.id },
-            data: {
-                name,
-                code: code || null,
-                type,
-                manufacturer: manufacturer || null,
-                model: model || null,
-                serialNumber: serialNumber || null,
-                status: status || "ACTIVE",
-                location: location || null,
-                department: department || null,
-                purchaseDate: purchaseDate ? new Date(purchaseDate) : null,
-                warrantyExpiry: warrantyExpiry ? new Date(warrantyExpiry) : null,
-                lastServiceDate: lastServiceDate ? new Date(lastServiceDate) : null,
-                nextServiceDate: nextServiceDate ? new Date(nextServiceDate) : null,
-                requiresCalibration: requiresCalibration || false,
-                calibrationFrequency: calibrationFrequency || null,
-                lastCalibrationDate: lastCalibrationDate ? new Date(lastCalibrationDate) : null,
-                notes: notes || null,
-                isActive: isActive ?? true,
-            },
-        })
+        const equipment = await EquipmentService.update(user.tenantId, id, validation.data)
 
         return NextResponse.json(equipment)
-    } catch (error: any) {
-        console.error("Error updating equipment:", error)
+    } catch (error: unknown) {
+        const errorMessage = error instanceof Error ? error.message : 'Unknown error'
+        console.error('[Equipment API] Failed to update equipment', {
+            error: errorMessage,
+            tenantId: (await getCurrentUser())?.tenantId
+        })
         return NextResponse.json(
-            { error: error.message || "Failed to update equipment" },
+            { error: errorMessage },
             { status: 500 }
         )
     }
 }
 
+
+/**
+ * DELETE /api/equipment/[id]
+ * Delete equipment
+ * 
+ * @param request - Request object
+ * @param params - Route parameters
+ * @returns Success response
+ */
 export async function DELETE(
     request: NextRequest,
-    { params }: { params: { id: string } }
-) {
+    { params }: { params: Promise<{ id: string }> }
+): Promise<NextResponse> {
     try {
         const user = await getCurrentUser()
         if (!user?.tenantId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
-        const { db } = await getDiagnosticTenantContext(user.tenantId)
+        const { id } = await params
 
-        await db.equipment.delete({
-            where: { id: params.id },
-        })
+        await EquipmentService.delete(user.tenantId, id)
 
         return NextResponse.json({ success: true })
-    } catch (error: any) {
-        console.error("Error deleting equipment:", error)
+    } catch (error: unknown) {
+        const errorMessage = error instanceof Error ? error.message : 'Unknown error'
+        console.error('[Equipment API] Failed to delete equipment', {
+            error: errorMessage,
+            tenantId: (await getCurrentUser())?.tenantId
+        })
         return NextResponse.json(
-            { error: error.message || "Failed to delete equipment" },
+            { error: errorMessage },
             { status: 500 }
         )
     }
 }
+

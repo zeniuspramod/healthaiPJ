@@ -43,6 +43,10 @@ export function EquipmentFormDialog({ open, onOpenChange, equipment, onSave }: E
         requiresCalibration: false,
         calibrationFrequency: "",
         lastCalibrationDate: undefined as Date | undefined,
+        availableFrom: "",
+        availableTo: "",
+        maintenanceSlots: [] as string[],
+        maxCapacity: "1",
         notes: "",
         isActive: true,
     })
@@ -66,6 +70,10 @@ export function EquipmentFormDialog({ open, onOpenChange, equipment, onSave }: E
                 requiresCalibration: equipment.requiresCalibration || false,
                 calibrationFrequency: equipment.calibrationFrequency?.toString() || "",
                 lastCalibrationDate: equipment.lastCalibrationDate,
+                availableFrom: equipment.availableFrom || "",
+                availableTo: equipment.availableTo || "",
+                maintenanceSlots: equipment.maintenanceSlots || [],
+                maxCapacity: equipment.maxCapacity?.toString() || "1",
                 notes: equipment.notes || "",
                 isActive: equipment.isActive ?? true,
             })
@@ -87,6 +95,10 @@ export function EquipmentFormDialog({ open, onOpenChange, equipment, onSave }: E
                 requiresCalibration: false,
                 calibrationFrequency: "",
                 lastCalibrationDate: undefined,
+                availableFrom: "",
+                availableTo: "",
+                maintenanceSlots: [],
+                maxCapacity: "1",
                 notes: "",
                 isActive: true,
             })
@@ -108,6 +120,10 @@ export function EquipmentFormDialog({ open, onOpenChange, equipment, onSave }: E
             const payload = {
                 ...formData,
                 calibrationFrequency: formData.calibrationFrequency ? parseInt(formData.calibrationFrequency) : null,
+                maxCapacity: formData.maxCapacity ? parseInt(formData.maxCapacity) : 1,
+                availableFrom: formData.availableFrom || null,
+                availableTo: formData.availableTo || null,
+                maintenanceSlots: formData.maintenanceSlots || []
             }
 
             const url = equipment ? `/api/equipment/${equipment.id}` : "/api/equipment"
@@ -351,6 +367,46 @@ export function EquipmentFormDialog({ open, onOpenChange, equipment, onSave }: E
                                 </div>
                             </div>
                         )}
+                    </div>
+
+                    {/* Availability & Capacity */}
+                    <div className="space-y-4 border-t pt-4">
+                        <h3 className="font-semibold text-sm">Availability & Capacity</h3>
+
+                        <div className="grid grid-cols-2 gap-4">
+                            <div className="space-y-2">
+                                <Label>Available From</Label>
+                                <Input
+                                    type="time"
+                                    value={formData.availableFrom}
+                                    onChange={(e) => setFormData({ ...formData, availableFrom: e.target.value })}
+                                    placeholder="08:00"
+                                />
+                            </div>
+                            <div className="space-y-2">
+                                <Label>Available To</Label>
+                                <Input
+                                    type="time"
+                                    value={formData.availableTo}
+                                    onChange={(e) => setFormData({ ...formData, availableTo: e.target.value })}
+                                    placeholder="20:00"
+                                />
+                            </div>
+                        </div>
+
+                        <div className="space-y-2">
+                            <Label>Max Capacity</Label>
+                            <Input
+                                type="number"
+                                min="1"
+                                value={formData.maxCapacity}
+                                onChange={(e) => setFormData({ ...formData, maxCapacity: e.target.value })}
+                                placeholder="1"
+                            />
+                            <p className="text-xs text-muted-foreground">
+                                Maximum number of concurrent tests/procedures
+                            </p>
+                        </div>
                     </div>
 
                     {/* Notes */}

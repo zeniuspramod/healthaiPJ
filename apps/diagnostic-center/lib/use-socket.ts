@@ -3,10 +3,17 @@
 import { useEffect, useState } from "react"
 import { io, Socket } from "socket.io-client"
 
+interface User {
+    id: string
+    tenantId: string
+    email: string
+    role: string
+}
+
 let socket: Socket | null = null
 
 export function useSocket() {
-    const [user, setUser] = useState<any>(null)
+    const [user, setUser] = useState<User | null>(null)
     const [isConnected, setIsConnected] = useState(false)
 
     // Fetch user
@@ -28,7 +35,6 @@ export function useSocket() {
             })
 
             socket.on("connect", () => {
-                console.log("Socket connected")
                 setIsConnected(true)
 
                 // Join tenant room
@@ -38,7 +44,6 @@ export function useSocket() {
             })
 
             socket.on("disconnect", () => {
-                console.log("Socket disconnected")
                 setIsConnected(false)
             })
         }
@@ -51,7 +56,7 @@ export function useSocket() {
     return { socket, isConnected }
 }
 
-export function useQueueUpdates(callback: (data: any) => void) {
+export function useQueueUpdates<T = unknown>(callback: (data: T) => void) {
     const { socket, isConnected } = useSocket()
 
     useEffect(() => {
@@ -65,9 +70,9 @@ export function useQueueUpdates(callback: (data: any) => void) {
     }, [socket, isConnected, callback])
 }
 
-export function useNotifications(callback: (notification: any) => void) {
+export function useNotifications<T = unknown>(callback: (notification: T) => void) {
     const { socket, isConnected } = useSocket()
-    const [user, setUser] = useState<any>(null)
+    const [user, setUser] = useState<User | null>(null)
 
     // Fetch user
     useEffect(() => {
@@ -89,7 +94,7 @@ export function useNotifications(callback: (notification: any) => void) {
     }, [socket, isConnected, user?.id, callback])
 }
 
-export function useResultUpdates(callback: (data: any) => void) {
+export function useResultUpdates<T = unknown>(callback: (data: T) => void) {
     const { socket, isConnected } = useSocket()
 
     useEffect(() => {

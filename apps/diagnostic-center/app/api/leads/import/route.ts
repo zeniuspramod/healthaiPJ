@@ -61,6 +61,7 @@ export async function POST(req: NextRequest) {
                     ...lead,
                     phone: CSVImportService.normalizePhone(lead.phone),
                     whatsappNumber: lead.phone ? CSVImportService.normalizePhone(lead.phone) : undefined,
+                    age: lead.age ? parseInt(lead.age, 10) : undefined,
                     interestedTests: lead.interestedTests ? lead.interestedTests.split(',').map((t: string) => t.trim()) : [],
                     interestedPackages: [],
                     source: 'manual_upload',

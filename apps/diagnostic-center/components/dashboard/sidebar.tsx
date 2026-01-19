@@ -4,14 +4,84 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
-import { Button, Dialog, DialogContent, DialogTrigger } from "@healthai/ui"
-import { Menu, LogOut } from "lucide-react"
-import { getNavItemsForRole } from "./role-nav-config"
+import { Button, Sheet, SheetContent, SheetTrigger, SheetTitle } from "@healthai/ui"
+import { Menu, LogOut, ChevronDown, ChevronRight } from "lucide-react"
+import { getNavItemsForRole, NavItem } from "./role-nav-config"
 import { useState } from "react"
 import { useDashboard } from "./dashboard-context"
+import { ServiceURLs } from "@healthai/config"
 
 interface SidebarProps extends React.HTMLAttributes<HTMLDivElement> {
     className?: string
+}
+
+function NavItemComponent({ item, pathname, expandedGroups, toggleGroup }: {
+    item: NavItem
+    pathname: string | null
+    expandedGroups: Set<string>
+    toggleGroup: (href: string) => void
+}) {
+    const hasChildren = item.children && item.children.length > 0
+    const isExpanded = expandedGroups.has(item.href)
+
+    // Check if any child is active
+    const isChildActive = hasChildren && item.children?.some(child =>
+        pathname === child.href || pathname?.startsWith(child.href + '/')
+    )
+
+    if (hasChildren) {
+        return (
+            <div>
+                <Button
+                    variant="ghost"
+                    className={cn(
+                        "w-full justify-start",
+                        isChildActive && "bg-secondary"
+                    )}
+                    onClick={() => toggleGroup(item.href)}
+                >
+                    <item.icon className="mr-2 h-4 w-4" />
+                    <span className="flex-1 text-left">{item.label}</span>
+                    {isExpanded ? (
+                        <ChevronDown className="h-4 w-4" />
+                    ) : (
+                        <ChevronRight className="h-4 w-4" />
+                    )}
+                </Button>
+
+                {isExpanded && (
+                    <div className="ml-4 mt-1 space-y-1">
+                        {item.children?.map((child) => (
+                            <Button
+                                key={child.href}
+                                variant={pathname === child.href || pathname?.startsWith(child.href + '/') ? "secondary" : "ghost"}
+                                className="w-full justify-start text-sm"
+                                asChild
+                            >
+                                <Link href={child.href}>
+                                    <child.icon className="mr-2 h-3 w-3" />
+                                    {child.label}
+                                </Link>
+                            </Button>
+                        ))}
+                    </div>
+                )}
+            </div>
+        )
+    }
+
+    return (
+        <Button
+            variant={pathname === item.href || pathname?.startsWith(item.href + '/') ? "secondary" : "ghost"}
+            className="w-full justify-start"
+            asChild
+        >
+            <Link href={item.href}>
+                <item.icon className="mr-2 h-4 w-4" />
+                {item.label}
+            </Link>
+        </Button>
+    )
 }
 
 export function Sidebar({ className }: SidebarProps) {
@@ -19,6 +89,21 @@ export function Sidebar({ className }: SidebarProps) {
     const pathname = usePathname()
     const role = user?.role
     const navItems = getNavItemsForRole(role)
+
+    // State to track which groups are expanded
+    const [expandedGroups, setExpandedGroups] = useState<Set<string>>(new Set(['#patient-care', '#operations']))
+
+    const toggleGroup = (href: string) => {
+        setExpandedGroups(prev => {
+            const next = new Set(prev)
+            if (next.has(href)) {
+                next.delete(href)
+            } else {
+                next.add(href)
+            }
+            return next
+        })
+    }
 
     if (isLoading) {
         return (
@@ -41,20 +126,15 @@ export function Sidebar({ className }: SidebarProps) {
         <div className={cn("pb-12 h-screen border-r bg-card hidden lg:block w-64 overflow-y-auto", className)}>
             <div className="space-y-4 py-4 h-full flex flex-col">
                 <div className="px-3 py-2 flex-1 overflow-y-auto">
-
                     <div className="space-y-1">
                         {navItems.map((item) => (
-                            <Button
+                            <NavItemComponent
                                 key={item.href}
-                                variant={pathname === item.href || pathname?.startsWith(item.href + '/') ? "secondary" : "ghost"}
-                                className="w-full justify-start"
-                                asChild
-                            >
-                                <Link href={item.href}>
-                                    <item.icon className="mr-2 h-4 w-4" />
-                                    {item.label}
-                                </Link>
-                            </Button>
+                                item={item}
+                                pathname={pathname}
+                                expandedGroups={expandedGroups}
+                                toggleGroup={toggleGroup}
+                            />
                         ))}
                     </div>
                 </div>
@@ -74,9 +154,22 @@ export function MobileSidebar() {
     const role = user?.role
     const navItems = getNavItemsForRole(role)
     const pathname = usePathname()
+    const [expandedGroups, setExpandedGroups] = useState<Set<string>>(new Set(['#patient-care', '#operations']))
+
+    const toggleGroup = (href: string) => {
+        setExpandedGroups(prev => {
+            const next = new Set(prev)
+            if (next.has(href)) {
+                next.delete(href)
+            } else {
+                next.add(href)
+            }
+            return next
+        })
+    }
 
     const handleLogout = async () => {
-        const authGatewayUrl = process.env.NEXT_PUBLIC_AUTH_GATEWAY_URL || 'http://localhost:3004'
+        const authGatewayUrl = ServiceURLs.authGateway.public
 
         try {
             await fetch(`${authGatewayUrl}/api/auth/logout`, {
@@ -90,37 +183,31 @@ export function MobileSidebar() {
         }
     }
 
-    // Using Dialog as fallback for Sheet
     return (
-        <Dialog open={open} onOpenChange={setOpen}>
-            <DialogTrigger asChild>
+        <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger asChild>
                 <Button variant="ghost" className="lg:hidden" size="icon">
                     <Menu className="h-6 w-6" />
                     <span className="sr-only">Toggle Menu</span>
                 </Button>
-            </DialogTrigger>
-            <DialogContent className="p-0 w-[85vw] max-w-xs h-full absolute left-0 top-0 border-r data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left duration-200">
-                <div className="space-y-4 py-4 h-full flex flex-col bg-background">
+            </SheetTrigger>
+            <SheetContent side="left" className="w-[85vw] max-w-xs p-0">
+                <div className="space-y-4 py-4 h-full flex flex-col">
                     <div className="px-3 py-2">
-                        <h2 className="mb-2 px-4 text-lg font-semibold tracking-tight">
+                        <SheetTitle className="mb-2 px-4 text-lg font-semibold tracking-tight">
                             Diagnostic Center
-                        </h2>
+                        </SheetTitle>
                     </div>
                     <div className="px-3 py-2 flex-1 overflow-y-auto">
                         <div className="space-y-1">
                             {navItems.map((item) => (
-                                <Button
+                                <NavItemComponent
                                     key={item.href}
-                                    variant={pathname === item.href ? "secondary" : "ghost"}
-                                    className="w-full justify-start"
-                                    onClick={() => setOpen(false)}
-                                    asChild
-                                >
-                                    <Link href={item.href}>
-                                        <item.icon className="mr-2 h-4 w-4" />
-                                        {item.label}
-                                    </Link>
-                                </Button>
+                                    item={item}
+                                    pathname={pathname}
+                                    expandedGroups={expandedGroups}
+                                    toggleGroup={toggleGroup}
+                                />
                             ))}
                         </div>
                     </div>
@@ -135,8 +222,8 @@ export function MobileSidebar() {
                         </Button>
                     </div>
                 </div>
-            </DialogContent>
-        </Dialog>
+            </SheetContent>
+        </Sheet>
     )
 }
 

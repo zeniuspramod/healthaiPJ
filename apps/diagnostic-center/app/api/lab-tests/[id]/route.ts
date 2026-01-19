@@ -5,13 +5,15 @@ import { getDiagnosticTenantContext } from "@healthai/database"
 
 export async function PUT(
     request: NextRequest,
-    { params }: { params: { id: string } }
+    context: { params: Promise<{ id: string }> }
 ) {
     try {
         const user = await getCurrentUser()
         if (!user?.tenantId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
+
+        const { id } = await context.params // ✅ Await params!
 
         const body = await request.json()
         const {
@@ -48,7 +50,7 @@ export async function PUT(
         const { db } = await getDiagnosticTenantContext(user.tenantId)
 
         const test = await db.labTest.update({
-            where: { id: params.id },
+            where: { id }, // ✅ Now id is defined!
             data: {
                 code,
                 name,
@@ -93,7 +95,7 @@ export async function PUT(
 
 export async function DELETE(
     request: NextRequest,
-    { params }: { params: { id: string } }
+    context: { params: Promise<{ id: string }> }
 ) {
     try {
         const user = await getCurrentUser()
@@ -101,10 +103,12 @@ export async function DELETE(
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
+        const { id } = await context.params // ✅ Await params!
+
         const { db } = await getDiagnosticTenantContext(user.tenantId)
 
         await db.labTest.delete({
-            where: { id: params.id },
+            where: { id }, // ✅ Now id is defined!
         })
 
         return NextResponse.json({ success: true })

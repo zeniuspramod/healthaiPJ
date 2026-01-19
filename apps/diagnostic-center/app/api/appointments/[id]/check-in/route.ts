@@ -1,11 +1,10 @@
 
 import { NextRequest, NextResponse } from "next/server"
 import { getCurrentUser } from "@/lib/auth"
-import { DiagnosticAppointmentService as AppointmentService } from "@healthai/services"
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
     const user = await getCurrentUser()
-    if ( !user || !user.tenantId) {
+    if (!user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
@@ -42,7 +41,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
         if (!labOrderId && tests.length > 0) {
             const labOrder = await LabOrderService.createOrder(user.tenantId, {
                 patientId: appointment.patientId,
-                sourceType: 'appointment',
+                sourceType: 'walk_in', // Changed from 'appointment' to valid enum
                 collectionMode: 'walk_in',
                 collectionDate: new Date(),
                 items: tests.map((t: any) => ({
@@ -62,7 +61,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
                     tenantId: user.tenantId,
                     orderNumber,
                     patientId: appointment.patientId,
-                    sourceType: 'appointment',
+                    sourceType: 'walk_in', // Changed from 'appointment' to valid enum
                     collectionMode: 'walk_in',
                     status: 'pending',
                     priority: 'normal',

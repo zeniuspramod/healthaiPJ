@@ -1,17 +1,17 @@
 
 import { NextRequest, NextResponse } from "next/server"
 import { getCurrentUser } from "@/lib/auth"
-import { DiagnosticAppointmentService as AppointmentService } from "@healthai/services"
+import { UnifiedAppointmentService, withRateLimit, RateLimitPresets } from "@healthai/services"
 
-export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+async function postHandler(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
     const user = await getCurrentUser()
-    if ( !user || !user.tenantId) {
+    if (!user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
     try {
         const { id } = await params
-        const appointment = await AppointmentService.confirmAppointment(
+        const appointment = await UnifiedAppointmentService.confirmAppointment(
             user.tenantId,
             id
         )
@@ -26,3 +26,5 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
         return new NextResponse(error.message, { status: 500 })
     }
 }
+
+export const POST = withRateLimit(postHandler, RateLimitPresets.userManagement)

@@ -21,25 +21,21 @@ export async function GET(request: NextRequest) {
             return NextResponse.redirect(new URL(`${authGatewayUrl}/login?error=invalid_code`, request.url))
         }
 
-        console.log(`[Tenant Callback] Token valid. data:`, sessionData)
+        // Create response with redirect
+        const response = NextResponse.redirect(new URL('/dashboard', request.url))
 
-        // 2. Set session cookie
-        const cookieStore = await cookies()
-        cookieStore.set('auth_token', sessionData.sessionToken, {
+        // Set cookie
+        response.cookies.set('auth_token', sessionToken, {
             httpOnly: true,
             secure: process.env.NODE_ENV === 'production',
             sameSite: 'lax',
+            maxAge: 60 * 60 * 24 * 7, // 7 days
             path: '/',
-            expires: new Date(sessionData.expiresAt)
         })
 
-        console.log('[Tenant Callback] Session cookie set. Redirecting to dashboard.')
-
-        // 3. Redirect to dashboard
-        return NextResponse.redirect(new URL('/dashboard', req.url))
-
+        return response
     } catch (error) {
-        console.error('[Tenant Callback] Error processing callback:', error)
-        return NextResponse.redirect(new URL('/login?error=callback_failed', req.url))
+        console.error('[Auth Callback] Error exchanging code:', error)
+        return NextResponse.redirect(new URL(`${authGatewayUrl}/login?error=server_error`, request.url))
     }
 }

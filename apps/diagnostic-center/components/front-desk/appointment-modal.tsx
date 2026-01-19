@@ -10,13 +10,20 @@ import { toast } from "sonner"
 import { PatientLookup } from "./patient-lookup"
 import { TestSelection } from "./test-selection"
 import { SlotSelection } from "./slot-selection"
+import { BookingTypeSelector } from "./booking-type-selector"
+import { PaymentCollection } from "./payment-collection"
+import { AddressConfirmation } from "./address-confirmation"
+import { HomeSlotSelection } from "./home-slot-selection"
 
 export function AppointmentModal({ children }: { children: React.ReactNode }) {
     const [open, setOpen] = useState(false)
-    const [step, setStep] = useState(1) // 1: Patient, 2: Tests, 3: Slot, 4: Success
+    const [step, setStep] = useState(0) // 0: Booking Type, 1: Patient, 2: Tests, 3: Slot, 4: Success
+    const [bookingType, setBookingType] = useState<'walk_in' | 'scheduled' | 'home_collection' | null>(null)
     const [patient, setPatient] = useState<any>(null)
     const [tests, setTests] = useState<any[]>([])
     const [slot, setSlot] = useState<any>(null)
+    const [payment, setPayment] = useState<any>(null)
+    const [collectionAddress, setCollectionAddress] = useState<any>(null)
     const [appointmentType, setAppointmentType] = useState<string>('scheduled')
     const [isSubmitting, setIsSubmitting] = useState(false)
     const [appointmentNumber, setAppointmentNumber] = useState("")
@@ -36,7 +43,16 @@ export function AppointmentModal({ children }: { children: React.ReactNode }) {
                     patient,
                     tests,
                     slot,
-                    appointmentType
+                    bookingType, // NEW: Send booking type
+                    payment: bookingType === 'walk_in' ? payment : undefined, // NEW: Only send payment for walk-in
+                    appointmentType,
+                    // Home Collection Fields
+                    collectionAddress: collectionAddress ? `${collectionAddress.addressLine1}, ${collectionAddress.city}, ${collectionAddress.state}` : undefined,
+                    collectionPincode: collectionAddress?.pincode,
+                    collectionLandmark: collectionAddress?.landmark,
+                    homeCollectionSlotId: bookingType === 'home_collection' ? slot?.slotId : undefined,
+                    // For scheduled/walk-in, slot contains capacityBlockId if needed (often inside slot object)
+                    capacityBlockId: bookingType !== 'home_collection' ? slot?.capacityBlockId : undefined
                 })
             })
 
@@ -60,17 +76,38 @@ export function AppointmentModal({ children }: { children: React.ReactNode }) {
         setOpen(false)
         // Reset state after animation
         setTimeout(() => {
-            setStep(1)
+            setStep(0)
+            setBookingType(null)
             setPatient(null)
             setTests([])
             setSlot(null)
+            setPayment(null)
+            setCollectionAddress(null)
             setAppointmentType('scheduled')
             setAppointmentNumber("")
         }, 300)
     }
 
+    const handleChangeBookingType = () => {
+        // Go back to step 0 but keep patient and tests
+        setStep(0)
+        setBookingType(null)
+        setSlot(null)
+        setPayment(null)
+        setCollectionAddress(null)
+    }
+
     const renderStep = () => {
         switch (step) {
+            case 0:
+                return (
+                    <BookingTypeSelector
+                        onSelect={(type) => {
+                            setBookingType(type)
+                            handleNext()
+                        }}
+                    />
+                )
             case 1:
                 return (
                     <PatientLookup
@@ -87,32 +124,41 @@ export function AppointmentModal({ children }: { children: React.ReactNode }) {
                             onSelectionChange={setTests}
                         />
 
-                        {/* Appointment Type Selector */}
-                        <div className="space-y-2 pt-4 border-t">
-                            <Label htmlFor="appointmentType" className="text-sm font-medium">
-                                Appointment Type
-                            </Label>
-                            <Select value={appointmentType} onValueChange={setAppointmentType}>
-                                <SelectTrigger id="appointmentType">
-                                    <SelectValue placeholder="Select type" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="scheduled">Scheduled</SelectItem>
-                                    <SelectItem value="emergency">Emergency</SelectItem>
-                                    <SelectItem value="follow_up">Follow-up</SelectItem>
-                                </SelectContent>
-                            </Select>
-                            <p className="text-xs text-muted-foreground">
-                                Select appointment type for reporting and priority handling
-                            </p>
-                        </div>
+                        {/* Appointment Type Selector - Only for Scheduled/Home Collection */}
+                        {bookingType !== 'walk_in' && (
+                            <div className="space-y-2 pt-4 border-t">
+                                <Label htmlFor="appointmentType" className="text-sm font-medium">
+                                    Appointment Type
+                                </Label>
+                                <Select value={appointmentType} onValueChange={setAppointmentType}>
+                                    <SelectTrigger id="appointmentType">
+                                        <SelectValue placeholder="Select type" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="scheduled">Scheduled</SelectItem>
+                                        <SelectItem value="emergency">Emergency</SelectItem>
+                                        <SelectItem value="follow_up">Follow-up</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                                <p className="text-xs text-muted-foreground">
+                                    Select appointment type for reporting and priority handling
+                                </p>
+                            </div>
+                        )}
 
                         <div className="flex gap-2 pt-4">
                             <Button variant="outline" onClick={handleBack} className="flex-1">
                                 Back
                             </Button>
                             <Button
-                                onClick={handleNext}
+                                onClick={() => {
+                                    // Walk-in requires payment before slot
+                                    if (bookingType === 'walk_in') {
+                                        handleNext() // Go to payment step
+                                    } else {
+                                        handleNext() // Go to slot selection
+                                    }
+                                }}
                                 disabled={tests.length === 0}
                                 className="flex-1"
                             >
@@ -123,39 +169,140 @@ export function AppointmentModal({ children }: { children: React.ReactNode }) {
                     </div>
                 )
             case 3:
-                return (
-                    <div className="space-y-4">
-                        <SlotSelection
-                            testIds={tests.map(t => t.id)}
-                            onSlotSelect={(s) => {
-                                setSlot(s)
-                            }}
-                        />
-                        <div className="flex gap-2 pt-4 border-t">
-                            <Button variant="outline" onClick={handleBack} className="flex-1">
-                                Back
-                            </Button>
-                            <Button
-                                onClick={handleSubmit}
-                                disabled={!slot || isSubmitting}
-                                className="flex-1"
-                            >
-                                {isSubmitting ? (
-                                    <>
-                                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                        Booking...
-                                    </>
-                                ) : (
-                                    <>
-                                        <Check className="mr-2 h-4 w-4" />
-                                        Confirm Booking
-                                    </>
-                                )}
-                            </Button>
+                // Conditional: Payment for walk-in, Address for home collection, Slot for scheduled
+                if (bookingType === 'walk_in') {
+                    // Walk-in: Show payment
+                    return (
+                        <div className="space-y-4">
+                            <PaymentCollection
+                                amount={totalAmount}
+                                testIds={tests.map(t => t.id)}
+                                onPaymentComplete={(paymentDetails) => {
+                                    setPayment(paymentDetails)
+                                }}
+                            />
+                            <div className="flex gap-2 pt-4 border-t">
+                                <Button variant="outline" onClick={handleBack} className="flex-1">
+                                    Back
+                                </Button>
+                                <Button
+                                    onClick={handleSubmit}
+                                    disabled={!payment || isSubmitting}
+                                    className="flex-1"
+                                >
+                                    {isSubmitting ? (
+                                        <>
+                                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                                            Booking...
+                                        </>
+                                    ) : (
+                                        <>
+                                            <Check className="mr-2 h-4 w-4" />
+                                            Confirm Booking
+                                        </>
+                                    )}
+                                </Button>
+                            </div>
                         </div>
-                    </div>
-                )
+                    )
+                } else if (bookingType === 'home_collection') {
+                    // Home Collection: Show address confirmation
+                    return (
+                        <div className="space-y-4">
+                            <AddressConfirmation
+                                patient={patient}
+                                onConfirm={(address) => {
+                                    setCollectionAddress(address)
+                                }}
+                            />
+                            <div className="flex gap-2 pt-4 border-t">
+                                <Button variant="outline" onClick={handleBack} className="flex-1">
+                                    Back
+                                </Button>
+                                <Button
+                                    onClick={handleNext}
+                                    disabled={!collectionAddress}
+                                    className="flex-1"
+                                >
+                                    Next
+                                    <ArrowRight className="ml-2 h-4 w-4" />
+                                </Button>
+                            </div>
+                        </div>
+                    )
+                } else {
+                    // Scheduled: Show slot selection
+                    return (
+                        <div className="space-y-4">
+                            <SlotSelection
+                                testIds={tests.map(t => t.id)}
+                                onSlotSelect={(s) => {
+                                    setSlot(s)
+                                }}
+                            />
+                            <div className="flex gap-2 pt-4 border-t">
+                                <Button variant="outline" onClick={handleBack} className="flex-1">
+                                    Back
+                                </Button>
+                                <Button
+                                    onClick={handleSubmit}
+                                    disabled={!slot || isSubmitting}
+                                    className="flex-1"
+                                >
+                                    {isSubmitting ? (
+                                        <>
+                                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                                            Booking...
+                                        </>
+                                    ) : (
+                                        <>
+                                            <Check className="mr-2 h-4 w-4" />
+                                            Confirm Booking
+                                        </>
+                                    )}
+                                </Button>
+                            </div>
+                        </div>
+                    )
+                }
             case 4:
+                // Home collection needs slot selection after address
+                if (bookingType === 'home_collection') {
+                    return (
+                        <div className="space-y-4">
+                            <HomeSlotSelection
+                                pincode={collectionAddress?.pincode}
+                                onSlotSelect={(s) => {
+                                    setSlot(s)
+                                }}
+                            />
+                            <div className="flex gap-2 pt-4 border-t">
+                                <Button variant="outline" onClick={handleBack} className="flex-1">
+                                    Back
+                                </Button>
+                                <Button
+                                    onClick={handleSubmit}
+                                    disabled={!slot || isSubmitting}
+                                    className="flex-1"
+                                >
+                                    {isSubmitting ? (
+                                        <>
+                                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                                            Booking...
+                                        </>
+                                    ) : (
+                                        <>
+                                            <Check className="mr-2 h-4 w-4" />
+                                            Confirm Booking
+                                        </>
+                                    )}
+                                </Button>
+                            </div>
+                        </div>
+                    )
+                }
+            // Fallthrough for walk-in and scheduled success (step 4)
+            case 5: // Success step for home collection (after address and slot)
                 return (
                     <div className="text-center py-8 space-y-4">
                         <div className="mx-auto w-16 h-16 bg-green-100 rounded-full flex items-center justify-center">
@@ -202,9 +349,15 @@ export function AppointmentModal({ children }: { children: React.ReactNode }) {
 
     const getStepTitle = () => {
         switch (step) {
+            case 0: return "Select Booking Type"
             case 1: return "Select Patient"
             case 2: return "Select Tests"
-            case 3: return "Select Slot"
+            case 3:
+                if (bookingType === 'walk_in') {
+                    return "Collect Payment"
+                } else {
+                    return "Select Slot"
+                }
             case 4: return "Appointment Confirmed"
             default: return "Book Appointment"
         }
@@ -217,16 +370,27 @@ export function AppointmentModal({ children }: { children: React.ReactNode }) {
             </DialogTrigger>
             <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
-                    <DialogTitle className="flex items-center gap-2">
-                        <Calendar className="h-5 w-5" />
-                        {getStepTitle()}
+                    <DialogTitle className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                            <Calendar className="h-5 w-5" />
+                            {getStepTitle()}
+                        </div>
+                        {bookingType && step > 0 && step < 4 && (
+                            <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={handleChangeBookingType}
+                            >
+                                Change Booking Type
+                            </Button>
+                        )}
                     </DialogTitle>
                 </DialogHeader>
 
                 {/* Progress Indicator */}
                 {step < 4 && (
                     <div className="flex items-center gap-2 mb-4">
-                        {[1, 2, 3].map((s) => (
+                        {[0, 1, 2, 3].map((s) => (
                             <div key={s} className="flex-1">
                                 <div className={`h-2 rounded-full ${s <= step ? 'bg-primary' : 'bg-muted'}`} />
                             </div>

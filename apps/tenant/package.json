@@ -87,7 +87,6 @@
     "zod": "^4.1.13"
   },
   "devDependencies": {
-    "@healthai/eslint-config": "*",
     "@healthai/tsconfig": "*",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.1.5",

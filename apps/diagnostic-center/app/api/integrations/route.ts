@@ -10,9 +10,7 @@ export async function GET(req: NextRequest) {
     }
 
     try {
-        console.log('[INTEGRATIONS_GET] Getting context for tenant:', user.tenantId)
         const context = await getDiagnosticTenantContext(user.tenantId)
-        console.log('[INTEGRATIONS_GET] Context received:', { hasDb: !!context.db, isIsolated: context.isIsolated })
 
         const { db } = context
 
@@ -21,7 +19,6 @@ export async function GET(req: NextRequest) {
 
         // Fetch configured integrations from diagnostic database
         // Note: Integration model is now available in diagnostic schema
-        console.log('[INTEGRATIONS_GET] Calling db.integration.findMany')
         const integrations = await db.integration.findMany({
             where: {
                 tenantId: user.tenantId,

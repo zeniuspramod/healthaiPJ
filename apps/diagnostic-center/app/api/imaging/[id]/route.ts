@@ -1,17 +1,19 @@
 import { NextRequest, NextResponse } from "next/server"
 import { getCurrentUser } from '@/lib/auth'
-
+import { withRateLimit, RateLimitPresets } from "@healthai/services"
 import { getDiagnosticTenantContext } from "@healthai/database"
 
-export async function PUT(
+async function putHandler(
     request: NextRequest,
-    { params }: { params: { id: string } }
-) {
+    context: { params: Promise<{ id: string }> }
+): Promise<NextResponse> {
     try {
         const user = await getCurrentUser()
         if (!user?.tenantId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
+
+        const { id } = await context.params // ✅ Await params!
 
         const body = await request.json()
         const {
@@ -37,7 +39,7 @@ export async function PUT(
         const { db } = await getDiagnosticTenantContext(user.tenantId)
 
         const service = await db.imagingService.update({
-            where: { id: params.id },
+            where: { id }, // ✅ Now id is defined!
             data: {
                 code,
                 name,
@@ -47,7 +49,12 @@ export async function PUT(
                 b2bPrice: b2bPrice || null,
                 duration: duration || 30,
                 turnaroundTime: turnaroundTime || 24,
-                equipmentId: equipmentId || null,
+                // ✅ Use equipment relation instead of equipmentId
+                ...(equipmentId ? {
+                    equipment: { connect: { id: equipmentId } }
+                } : {
+                    equipment: { disconnect: true }
+                }),
                 requiresFasting: requiresFasting || false,
                 requiresContrast: requiresContrast || false,
                 requiresConsent: requiresConsent || false,
@@ -69,20 +76,22 @@ export async function PUT(
     }
 }
 
-export async function DELETE(
+async function deleteHandler(
     request: NextRequest,
-    { params }: { params: { id: string } }
-) {
+    context: { params: Promise<{ id: string }> }
+): Promise<NextResponse> {
     try {
         const user = await getCurrentUser()
         if (!user?.tenantId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
+        const { id } = await context.params // ✅ Await params!
+
         const { db } = await getDiagnosticTenantContext(user.tenantId)
 
         await db.imagingService.delete({
-            where: { id: params.id },
+            where: { id }, // ✅ Now id is defined!
         })
 
         return NextResponse.json({ success: true })
@@ -94,3 +103,6 @@ export async function DELETE(
         )
     }
 }
+
+export const PUT = withRateLimit(putHandler, RateLimitPresets.sensitive)
+export const DELETE = withRateLimit(deleteHandler, RateLimitPresets.sensitive)

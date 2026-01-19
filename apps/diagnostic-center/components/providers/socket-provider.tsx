@@ -42,12 +42,10 @@ export function SocketProvider({ children }: { children: ReactNode }) {
         })
 
         socketInstance.on("connect", () => {
-            console.log("Socket connected")
             setConnected(true)
         })
 
         socketInstance.on("disconnect", () => {
-            console.log("Socket disconnected")
             setConnected(false)
         })
 

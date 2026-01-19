@@ -1,10 +1,11 @@
 'use client'
 
 import { useEffect } from 'react'
+import { ServiceURLs } from '@healthai/config'
 
 export default function LoginPage() {
     useEffect(() => {
-        const authGatewayUrl = process.env.NEXT_PUBLIC_AUTH_GATEWAY_URL || 'http://localhost:3004'
+        const authGatewayUrl = ServiceURLs.authGateway.public
         window.location.href = `${authGatewayUrl}/login`
     }, [])
 

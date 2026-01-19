@@ -8,7 +8,7 @@ import {
     BrowserVoiceTestOrchestrator,
     ToolRegistry,
     createTools,
-    DiagnosticAppointmentService,
+    UnifiedAppointmentService,
     IntegrationConfigurationService,
     decryptConfig
 } from '@healthai/services'
@@ -122,20 +122,30 @@ app.prepare().then(() => {
                 // Initialize Services for this connection
                 const { db } = await getDiagnosticTenantContext(tenantId)
 
-                // Create Adapter for Voice Tools
+                // Voice Agent Adapter
+                // Uses generic slot method for initial availability check
+                // Can be enhanced to ask for test type first for better filtering
                 const appointmentServiceAdapter = {
                     getAvailableSlots: async (doctorId: string, date: Date) => {
-                        return DiagnosticAppointmentService.getAvailableSlots(tenantId!, {
-                            serviceType: 'consultation',
-                            date: date,
-                            doctorId: doctorId
-                        })
+                        // Use generic method - returns all available capacity blocks
+                        const slots = await UnifiedAppointmentService.getAvailableSlotsGeneric(
+                            tenantId!,
+                            'consultation', // Default to consultation for voice agent
+                            date,
+                            doctorId
+                        )
+                        // Transform to format expected by voice tools
+                        return slots.map(slot => ({
+                            start: new Date(`${date.toISOString().split('T')[0]}T${slot.time}`),
+                            available: slot.available,
+                            capacityBlockId: slot.capacityBlockId
+                        }))
                     },
                     confirmAppointment: async (appointmentId: string) => {
-                        return DiagnosticAppointmentService.confirmAppointment(tenantId!, appointmentId)
+                        return UnifiedAppointmentService.confirmAppointment(tenantId!, appointmentId)
                     },
                     findActiveAppointmentByPhone: async (phoneNumber: string) => {
-                        return DiagnosticAppointmentService.findActiveAppointmentByPhone(tenantId!, phoneNumber)
+                        return UnifiedAppointmentService.findActiveAppointmentByPhone(tenantId!, phoneNumber)
                     }
                 }
 
@@ -271,9 +281,29 @@ app.prepare().then(() => {
 
             console.log('[VoiceTest Server] Using provider:', voiceProvider.getProviderName())
 
-            // Initialize ToolRegistry
-            const appointmentService = new DiagnosticAppointmentService(db)
-            const toolDefinitions = createTools(appointmentService)
+            // Voice Test Adapter
+            const appointmentServiceAdapter = {
+                getAvailableSlots: async (doctorId: string, date: Date) => {
+                    const slots = await UnifiedAppointmentService.getAvailableSlotsGeneric(
+                        tenantId,
+                        'consultation',
+                        date,
+                        doctorId
+                    )
+                    return slots.map(slot => ({
+                        start: new Date(`${date.toISOString().split('T')[0]}T${slot.time}`),
+                        available: slot.available,
+                        capacityBlockId: slot.capacityBlockId
+                    }))
+                },
+                confirmAppointment: async (appointmentId: string) => {
+                    return UnifiedAppointmentService.confirmAppointment(tenantId, appointmentId)
+                },
+                findActiveAppointmentByPhone: async (phoneNumber: string) => {
+                    return UnifiedAppointmentService.findActiveAppointmentByPhone(tenantId, phoneNumber)
+                }
+            }
+            const toolDefinitions = createTools(appointmentServiceAdapter)
             const toolRegistry = new ToolRegistry()
 
             // Only register allowed tools or all tools? 

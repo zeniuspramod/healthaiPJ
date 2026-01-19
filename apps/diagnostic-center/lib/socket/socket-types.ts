@@ -3,20 +3,66 @@
  * TypeScript definitions for all Socket.IO events in the diagnostic center
  */
 
+// ==================== Base Types ====================
+
+export interface QueueItem {
+    id: string
+    patientName: string
+    mrn: string
+    status: string
+    priority?: string
+    timestamp: string
+}
+
+export interface VerificationResult {
+    id: string
+    orderId: string
+    patientName: string
+    testName: string
+    status: string
+    isCritical?: boolean
+    timestamp: string
+}
+
+export interface SampleDetails {
+    barcodeNumber: string
+    collectedBy: string
+    collectionTime: string
+    notes?: string
+}
+
+export interface DashboardStats {
+    totalPatients: number
+    todayAppointments: number
+    pendingResults: number
+    revenue: number
+}
+
+export interface Appointment {
+    id: string
+    appointmentNumber: string
+    patientId: string
+    patientName: string
+    date: string
+    time: string
+    status: string
+    serviceType: string
+}
+
 // ==================== Queue Events ====================
 
 export interface QueueUpdatedEvent {
-    queue: any[]
+    queue: QueueItem[]
     timestamp: string
 }
 
 export interface QueueItemAddedEvent {
-    item: any
+    item: QueueItem
     timestamp: string
 }
 
 export interface QueueItemUpdatedEvent {
-    item: any
+    item: QueueItem
     timestamp: string
 }
 
@@ -28,7 +74,7 @@ export interface QueueItemRemovedEvent {
 // ==================== Verification Events ====================
 
 export interface VerificationNewEvent {
-    result: any
+    result: VerificationResult
     timestamp: string
 }
 
@@ -38,7 +84,7 @@ export interface VerificationCompletedEvent {
 }
 
 export interface VerificationCriticalEvent {
-    result: any
+    result: VerificationResult
     timestamp: string
 }
 
@@ -46,7 +92,7 @@ export interface VerificationCriticalEvent {
 
 export interface SampleCollectedEvent {
     queueId: string
-    sampleDetails: any
+    sampleDetails: SampleDetails
     timestamp: string
 }
 
@@ -58,7 +104,7 @@ export interface ResultsEnteredEvent {
 // ==================== Dashboard Events ====================
 
 export interface StatsUpdatedEvent {
-    stats: any
+    stats: DashboardStats
     timestamp: string
 }
 
@@ -91,12 +137,12 @@ export interface PersonalNotificationEvent {
 // ==================== Appointment Events ====================
 
 export interface AppointmentCreatedEvent {
-    appointment: any
+    appointment: Appointment
     timestamp: string
 }
 
 export interface AppointmentUpdatedEvent {
-    appointment: any
+    appointment: Appointment
     timestamp: string
 }
 

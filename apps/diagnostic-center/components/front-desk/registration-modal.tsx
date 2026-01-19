@@ -2,14 +2,14 @@
 
 import { useState } from "react"
 import {
-    Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter
+    Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter,
+    toast
 } from "@healthai/ui"
 import { Button } from "@healthai/ui"
 import { ArrowRight, Check, Printer, UserPlus, Loader2 } from "lucide-react"
 import { PatientLookup } from "./patient-lookup"
 import { TestSelection } from "./test-selection"
 import { PaymentCollection } from "./payment-collection"
-import { useToast } from "@healthai/ui"
 
 export function RegistrationModal({ children }: { children: React.ReactNode }) {
     const [open, setOpen] = useState(false)
@@ -45,14 +45,21 @@ export function RegistrationModal({ children }: { children: React.ReactNode }) {
                 })
             })
 
-            if (!res.ok) throw new Error("Registration failed")
+            if (!res.ok) {
+                const errorData = await res.json().catch(() => ({ message: "Registration failed" }))
+                throw new Error(errorData.message || errorData.error || "Registration failed")
+            }
 
             const data = await res.json()
             setGeneratedToken(data.queueToken)
             setStep(4)
-        } catch (error) {
+        } catch (error: any) {
             console.error("Registration error:", error)
-            // toast({ title: "Error", description: "Registration failed. Please try again.", variant: "destructive" })
+            toast({
+                title: "Registration Failed",
+                description: error.message || "An unexpected error occurred. Please try again.",
+                variant: "destructive"
+            })
         } finally {
             setIsSubmitting(false)
         }
@@ -68,11 +75,20 @@ export function RegistrationModal({ children }: { children: React.ReactNode }) {
     }
 
     return (
-        <Dialog open={open} onOpenChange={setOpen}>
+        <Dialog open={open} onOpenChange={setOpen} modal={false}>
             <DialogTrigger asChild>
                 {children}
             </DialogTrigger>
-            <DialogContent className="sm:max-w-[700px] h-[90vh] sm:h-auto overflow-hidden flex flex-col p-0 gap-0">
+            <DialogContent
+                className="sm:max-w-[700px] h-[90vh] sm:h-auto flex flex-col p-0 gap-0"
+                onInteractOutside={(e) => {
+                    // Don't close dialog when clicking on popover content
+                    const target = e.target as HTMLElement;
+                    if (target.closest('[data-radix-popper-content-wrapper]')) {
+                        e.preventDefault();
+                    }
+                }}
+            >
                 <DialogHeader className="p-6 border-b">
                     <DialogTitle className="flex items-center gap-2">
                         {step === 1 && "Identify Patient"}

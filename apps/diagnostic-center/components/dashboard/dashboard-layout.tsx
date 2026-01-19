@@ -6,10 +6,10 @@
 'use client'
 
 import { ReactNode, useState, useEffect } from 'react'
-import { useRouter } from 'next/navigation'
+import { ServiceURLs } from '@healthai/config'
 
 import { DashboardProvider } from './dashboard-context'
-import { Sidebar, MobileSidebar } from './sidebar'
+import { Sidebar } from './sidebar'
 import { Header } from './header'
 import { SocketProvider } from '../providers/socket-provider'
 
@@ -18,7 +18,6 @@ interface DashboardLayoutProps {
 }
 
 export function DashboardLayout({ children }: DashboardLayoutProps) {
-    const router = useRouter()
     const [user, setUser] = useState<any>(null)
     const [isLoading, setIsLoading] = useState(true)
 
@@ -33,21 +32,6 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
             })
             .catch(() => setIsLoading(false))
     }, [])
-
-    const handleLogout = async () => {
-        const authGatewayUrl = process.env.NEXT_PUBLIC_AUTH_GATEWAY_URL || 'http://localhost:3004'
-
-        try {
-            await fetch(`${authGatewayUrl}/api/auth/logout`, {
-                method: 'POST',
-                credentials: 'include',
-            })
-        } catch (error) {
-            console.error('Logout error:', error)
-        }
-
-        window.location.href = `${authGatewayUrl}/login`
-    }
 
     if (isLoading) {
         return (

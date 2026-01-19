@@ -28,11 +28,26 @@ export class CSVImportService {
         file: File | string,
         config: CSVImportConfig
     ): Promise<CSVParseResult<T>> {
-        return new Promise((resolve, reject) => {
+        return new Promise(async (resolve, reject) => {
             const errors: CSVImportError[] = []
             const validData: T[] = []
 
-            Papa.parse(file, {
+            // If file is a File object (from FormData), read its content first
+            let fileContent: string
+            if (typeof file === 'string') {
+                fileContent = file
+            } else {
+                // Read File object content as text
+                try {
+                    fileContent = await file.text()
+                } catch (error) {
+                    const errorMessage = error instanceof Error ? error.message : 'Unknown error'
+                    reject(new Error(`Failed to read file: ${errorMessage}`))
+                    return
+                }
+            }
+
+            Papa.parse(fileContent, {
                 header: true,
                 skipEmptyLines: true,
                 transformHeader: (header: string) => {
@@ -65,7 +80,7 @@ export class CSVImportService {
                         totalRows
                     })
                 },
-                error: (error) => {
+                error: (error: Error) => {
                     reject(new Error(`CSV parsing failed: ${error.message}`))
                 }
             })

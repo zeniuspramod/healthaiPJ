@@ -1,27 +1,27 @@
 
 import { NextRequest, NextResponse } from "next/server"
 import { getCurrentUser } from "@/lib/auth"
-import { DiagnosticAppointmentService as AppointmentService } from "@healthai/services"
+import { UnifiedAppointmentService, withRateLimit, RateLimitPresets } from "@healthai/services"
 
-export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+async function postHandler(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
     const user = await getCurrentUser()
-    if ( !user || !user.tenantId) {
+    if (!user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
     try {
         const { id } = await params
         const body = await req.json()
-        const { newSlotId, newDate, newTime } = body
+        const { newCapacityBlockId, newDate, newTime } = body
 
-        if (!newSlotId || !newDate || !newTime) {
-            return new NextResponse("Missing required fields", { status: 400 })
+        if (!newCapacityBlockId || !newDate || !newTime) {
+            return new NextResponse("Missing required fields: newCapacityBlockId, newDate, newTime", { status: 400 })
         }
 
-        const appointment = await AppointmentService.rescheduleAppointment(
+        const appointment = await UnifiedAppointmentService.rescheduleAppointment(
             user.tenantId,
             id,
-            newSlotId,
+            newCapacityBlockId,
             new Date(newDate),
             newTime
         )
@@ -36,3 +36,5 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
         return new NextResponse(error.message, { status: 500 })
     }
 }
+
+export const POST = withRateLimit(postHandler, RateLimitPresets.userManagement)

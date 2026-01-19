@@ -1,8 +1,6 @@
 
 import { NextRequest, NextResponse } from 'next/server'
-import { cookies } from 'next/headers'
-import { managementDb } from '@healthai/database'
-import { CrossPortalSessionService } from '@healthai/services'
+import { AuthIdentityService, CrossPortalSessionService } from '@healthai/services'
 
 export async function GET(req: NextRequest) {
     try {
@@ -16,14 +14,8 @@ export async function GET(req: NextRequest) {
             return NextResponse.json({ error: 'Invalid session' }, { status: 401 })
         }
 
-        const user = await managementDb.authIdentity.findUnique({
-            where: {
-                email: session.email
-            },
-            select: {
-                mfaEnabled: true
-            }
-        })
+        // Get user identity using service layer
+        const user = await AuthIdentityService.findIdentity(session.email)
 
         if (!user) {
             return NextResponse.json({ error: 'User not found' }, { status: 404 })
@@ -32,7 +24,9 @@ export async function GET(req: NextRequest) {
         return NextResponse.json({ enabled: user.mfaEnabled })
 
     } catch (error) {
-        console.error('MFA status error', error)
+        if (error instanceof Error) {
+            return NextResponse.json({ error: error.message }, { status: 500 })
+        }
         return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 })
     }
 }

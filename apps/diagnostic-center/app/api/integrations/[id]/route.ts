@@ -13,7 +13,7 @@ export async function GET(
     }
 
     try {
-        const { db } = await getDiagnosticTenantContext(user.tenantId)
+        const { db, management } = await getDiagnosticTenantContext(user.tenantId)
 
         const integration = await db.integration.findUnique({
             where: {
@@ -26,14 +26,11 @@ export async function GET(
             return NextResponse.json({ error: 'Integration not found' }, { status: 404 })
         }
 
-        // Fetch assignment details from Application DB (since it's not in Diagnostic DB relations)
+        // Fetch assignment details from Management DB
         let assignment = null;
         if (integration.assignmentId) {
             try {
-                const { getApplicationClient } = await import('@healthai/database')
-                const appDb = getApplicationClient()
-
-                assignment = await appDb.integrationAssignment.findUnique({
+                assignment = await management.integrationAssignment.findUnique({
                     where: { id: integration.assignmentId },
                     include: {
                         template: true

@@ -1,14 +1,15 @@
 import { NextRequest, NextResponse } from "next/server"
 import { getCurrentUser } from '@/lib/auth'
 
-import { DiscountService } from "@healthai/services"
+import { DiscountService, withRateLimit, RateLimitPresets } from "@healthai/services"
 import { getDiagnosticTenantContext } from "@healthai/database"
 
-export async function PUT(
+async function putHandler(
     request: NextRequest,
-    { params }: { params: { id: string } }
+    context: { params: Promise<{ id: string }> }
 ) {
     try {
+        const { id } = await context.params
         const user = await getCurrentUser()
         if (!user?.tenantId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
@@ -20,7 +21,7 @@ export async function PUT(
         const { db } = await getDiagnosticTenantContext(user.tenantId)
         const discountService = new DiscountService(db)
 
-        const updatedDiscount = await discountService.updateDiscount(params.id, {
+        const updatedDiscount = await discountService.updateDiscount(id, {
             name,
             type,
             value,
@@ -42,11 +43,12 @@ export async function PUT(
     }
 }
 
-export async function DELETE(
+async function deleteHandler(
     request: NextRequest,
-    { params }: { params: { id: string } }
+    context: { params: Promise<{ id: string }> }
 ) {
     try {
+        const { id } = await context.params
         const user = await getCurrentUser()
         if (!user?.tenantId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
@@ -55,7 +57,7 @@ export async function DELETE(
         const { db } = await getDiagnosticTenantContext(user.tenantId)
         const discountService = new DiscountService(db)
 
-        await discountService.deleteDiscount(params.id)
+        await discountService.deleteDiscount(id)
 
         return NextResponse.json({ success: true })
     } catch (error: any) {
@@ -66,3 +68,7 @@ export async function DELETE(
         )
     }
 }
+
+// Apply rate limiting: 100 requests per 15 minutes for general CRUD operations
+export const PUT = withRateLimit(putHandler, RateLimitPresets.general)
+export const DELETE = withRateLimit(deleteHandler, RateLimitPresets.general)

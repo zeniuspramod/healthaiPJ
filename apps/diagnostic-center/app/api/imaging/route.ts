@@ -2,8 +2,10 @@ import { NextRequest, NextResponse } from "next/server"
 import { getCurrentUser } from '@/lib/auth'
 
 import { getDiagnosticTenantContext } from "@healthai/database"
+import { withRateLimit, RateLimitPresets } from "@healthai/services"
+import { CreateImagingServiceSchema, validateRequest } from "@/lib/validation/schemas"
 
-export async function GET(request: NextRequest) {
+async function getHandler(request: NextRequest) {
     try {
         const user = await getCurrentUser()
         if (!user?.tenantId) {
@@ -40,7 +42,7 @@ export async function GET(request: NextRequest) {
     }
 }
 
-export async function POST(request: NextRequest) {
+async function postHandler(request: NextRequest) {
     try {
         const user = await getCurrentUser()
         if (!user?.tenantId) {
@@ -48,64 +50,33 @@ export async function POST(request: NextRequest) {
         }
 
         const body = await request.json()
-        const {
-            code,
-            name,
-            category,
-            subCategory,
-            mrp,
-            b2bPrice,
-            duration,
-            turnaroundTime,
-            equipmentId,
-            requiresFasting,
-            requiresContrast,
-            requiresConsent,
-            radiationExposure,
-            preparation,
-            gstRate,
-            hsnCode,
-            isActive,
-        } = body
 
-        if (!code || !name || !category) {
-            return NextResponse.json(
-                { error: "Code, name, and category are required" },
-                { status: 400 }
-            )
+        // Validate request body
+        const validation = validateRequest(CreateImagingServiceSchema, body)
+        if (!validation.success) {
+            return NextResponse.json({ error: validation.error }, { status: 400 })
         }
 
+        const data = validation.data
         const { db } = await getDiagnosticTenantContext(user.tenantId)
 
         const service = await db.imagingService.create({
             data: {
                 tenantId: user.tenantId,
-                code,
-                name,
-                category,
-                subCategory: subCategory || null,
-                mrp,
-                b2bPrice: b2bPrice || null,
-                duration: duration || 30,
-                turnaroundTime: turnaroundTime || 24,
-                equipmentId: equipmentId || null,
-                requiresFasting: requiresFasting || false,
-                requiresContrast: requiresContrast || false,
-                requiresConsent: requiresConsent || false,
-                radiationExposure: radiationExposure || null,
-                preparation: preparation || null,
-                gstRate: gstRate || 5,
-                hsnCode: hsnCode || null,
-                isActive: isActive ?? true,
+                ...data
             },
         })
 
         return NextResponse.json(service, { status: 201 })
-    } catch (error: any) {
+    } catch (error) {
         console.error("Error creating imaging service:", error)
         return NextResponse.json(
-            { error: error.message || "Failed to create imaging service" },
+            { error: "Failed to create imaging service" },
             { status: 500 }
         )
     }
 }
+
+export const GET = withRateLimit(getHandler, RateLimitPresets.common)
+export const POST = withRateLimit(postHandler, RateLimitPresets.sensitive)
+

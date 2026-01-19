@@ -2,13 +2,16 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getCurrentUser } from '@/lib/auth'
 import { z } from 'zod'
 import { getDiagnosticTenantContext } from '@healthai/database'
+import { withRateLimit, RateLimitPresets } from '@healthai/services'
+
+export const dynamic = 'force-dynamic'
 
 type RouteContext = {
     params: Promise<{ id: string; handoffId: string }>
 }
 
 // PATCH /api/agents/[id]/handoffs/[handoffId] - Update handoff rule
-export async function PATCH(
+async function updateHandoffHandler(
     request: NextRequest,
     context: RouteContext
 ) {
@@ -68,9 +71,7 @@ export async function PATCH(
         })
 
         return NextResponse.json({ handoff })
-    } catch (error: any) {
-        console.error('[API] Error updating handoff:', error)
-
+    } catch (error) {
         if (error instanceof z.ZodError) {
             return NextResponse.json(
                 { error: 'Validation error', details: error.errors },
@@ -78,15 +79,16 @@ export async function PATCH(
             )
         }
 
+        const errorMessage = error instanceof Error ? error.message : 'Failed to update handoff'
         return NextResponse.json(
-            { error: error.message || 'Failed to update handoff' },
+            { error: errorMessage },
             { status: 500 }
         )
     }
 }
 
 // DELETE /api/agents/[id]/handoffs/[handoffId] - Delete handoff rule
-export async function DELETE(
+async function deleteHandoffHandler(
     request: NextRequest,
     context: RouteContext
 ) {
@@ -119,11 +121,14 @@ export async function DELETE(
         })
 
         return NextResponse.json({ success: true })
-    } catch (error: any) {
-        console.error('[API] Error deleting handoff:', error)
+    } catch (error) {
+        const errorMessage = error instanceof Error ? error.message : 'Failed to delete handoff'
         return NextResponse.json(
-            { error: error.message || 'Failed to delete handoff' },
+            { error: errorMessage },
             { status: 500 }
         )
     }
 }
+
+export const PATCH = withRateLimit(updateHandoffHandler, RateLimitPresets.general)
+export const DELETE = withRateLimit(deleteHandoffHandler, RateLimitPresets.general)

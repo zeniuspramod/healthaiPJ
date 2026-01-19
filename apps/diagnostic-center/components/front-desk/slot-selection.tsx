@@ -4,7 +4,7 @@ import { useState, useEffect } from "react"
 import { Calendar as CalendarIcon, Clock, Sun, Moon, Coffee, Loader2 } from "lucide-react"
 import { Button, Calendar as CalendarComponent } from "@healthai/ui"
 import { Popover, PopoverContent, PopoverTrigger } from "@healthai/ui"
-import { format, addDays } from "date-fns"
+import { format } from "date-fns"
 import { cn } from "@/lib/utils"
 import { toast } from "sonner"
 
@@ -19,11 +19,13 @@ interface Slot {
         current: number
         remaining: number
     }
+    capacityBlockId?: string
+    hourBlock?: string
 }
 
 interface SlotSelectionProps {
     testIds: string[]
-    onSlotSelect: (slot: { date: Date, slotId: string, startTime: string }) => void
+    onSlotSelect: (slot: { date: Date, slotId: string, startTime: string, capacityBlockId?: string }) => void
 }
 
 export function SlotSelection({ testIds, onSlotSelect }: SlotSelectionProps) {
@@ -31,17 +33,29 @@ export function SlotSelection({ testIds, onSlotSelect }: SlotSelectionProps) {
     const [slots, setSlots] = useState<Slot[]>([])
     const [selectedSlotId, setSelectedSlotId] = useState<string | null>(null)
     const [loading, setLoading] = useState(false)
+    const [calendarOpen, setCalendarOpen] = useState(false)
 
     // Fetch real slots from API
     useEffect(() => {
         const fetchSlots = async () => {
             setLoading(true)
             try {
-                const res = await fetch(`/api/schedules/available?date=${date.toISOString()}&serviceType=lab_test`)
+                // Format date as YYYY-MM-DD to avoid timezone issues
+                const year = date.getFullYear()
+                const month = String(date.getMonth() + 1).padStart(2, '0')
+                const day = String(date.getDate()).padStart(2, '0')
+                const dateStr = `${year}-${month}-${day}`
+
+                console.log('Fetching slots for date:', dateStr)
+                const res = await fetch(`/api/schedules/available?date=${dateStr}&serviceType=lab_test`)
+
                 if (res.ok) {
                     const data = await res.json()
+                    console.log('Fetched slots:', data)
                     setSlots(data)
                 } else {
+                    const errorText = await res.text()
+                    console.error('Failed to fetch slots:', errorText)
                     toast.error('Failed to load available slots')
                 }
             } catch (error) {
@@ -60,8 +74,16 @@ export function SlotSelection({ testIds, onSlotSelect }: SlotSelectionProps) {
         onSlotSelect({
             date,
             slotId: slot.id,
-            startTime: slot.startTime
+            startTime: slot.startTime,
+            capacityBlockId: slot.capacityBlockId
         })
+    }
+
+    const handleDateSelect = (newDate: Date | undefined) => {
+        if (newDate) {
+            setDate(newDate)
+            setCalendarOpen(false) // Close calendar after selection
+        }
     }
 
     // Check if any selected test requires fasting (Mock logic)
@@ -70,7 +92,7 @@ export function SlotSelection({ testIds, onSlotSelect }: SlotSelectionProps) {
     return (
         <div className="space-y-4">
             <div className="flex items-center gap-4">
-                <Popover>
+                <Popover open={calendarOpen} onOpenChange={setCalendarOpen} modal={false}>
                     <PopoverTrigger asChild>
                         <Button
                             variant={"outline"}
@@ -83,11 +105,14 @@ export function SlotSelection({ testIds, onSlotSelect }: SlotSelectionProps) {
                             {date ? format(date, "PPP") : <span>Pick a date</span>}
                         </Button>
                     </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0" align="start">
+                    <PopoverContent
+                        className="w-auto p-0"
+                        align="start"
+                    >
                         <CalendarComponent
                             mode="single"
                             selected={date}
-                            onSelect={(d) => d && setDate(d)}
+                            onSelect={handleDateSelect}
                             disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
                             initialFocus
                         />
@@ -107,10 +132,16 @@ export function SlotSelection({ testIds, onSlotSelect }: SlotSelectionProps) {
                     Array(8).fill(0).map((_, i) => (
                         <div key={i} className="h-12 bg-muted rounded animate-pulse" />
                     ))
+                ) : slots.length === 0 ? (
+                    <div className="col-span-full text-center py-8 text-muted-foreground">
+                        <p>No slots available for this date</p>
+                        <p className="text-xs mt-2">Please select a different date or create capacity blocks</p>
+                    </div>
                 ) : (
                     slots.map((slot) => {
                         const isSelected = selectedSlotId === slot.id
                         const isMorning = parseInt(slot.startTime) < 12
+                        const isLowCapacity = slot.capacity && slot.capacity.remaining <= 3 && slot.capacity.remaining > 0
 
                         return (
                             <div
@@ -129,14 +160,19 @@ export function SlotSelection({ testIds, onSlotSelect }: SlotSelectionProps) {
                                     {isMorning ? <Sun className="h-3 w-3" /> : <Moon className="h-3 w-3" />}
                                     {slot.startTime}
                                 </div>
-                                {slot.available && (
+                                {slot.available && slot.capacity && (
                                     <div className="text-[10px] sm:text-xs opacity-80 mt-1">
-                                        Available
+                                        {slot.capacity.remaining}/{slot.capacity.max}
+                                    </div>
+                                )}
+                                {isLowCapacity && (
+                                    <div className="text-[10px] text-orange-600 font-medium">
+                                        Only {slot.capacity!.remaining} left
                                     </div>
                                 )}
                                 {!slot.available && (
                                     <div className="text-[10px] sm:text-xs opacity-80 mt-1 font-medium text-destructive">
-                                        Booked
+                                        Full
                                     </div>
                                 )}
 
@@ -157,7 +193,7 @@ export function SlotSelection({ testIds, onSlotSelect }: SlotSelectionProps) {
                     <div className="w-3 h-3 border rounded bg-primary" /> Selected
                 </div>
                 <div className="flex items-center gap-1">
-                    <div className="w-3 h-3 border rounded bg-muted/50" /> Booked
+                    <div className="w-3 h-3 border rounded bg-muted/50" /> Full
                 </div>
                 {requiresFasting && (
                     <div className="flex items-center gap-1">

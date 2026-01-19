@@ -35,9 +35,6 @@ export async function GET(
             return new Response('No voice provider configured', { status: 400 })
         }
 
-        console.log(`[VoiceTest] Starting test session for agent: ${agent.name}`)
-        console.log(`[VoiceTest] Provider: ${voiceProvider.config.provider}`)
-
         // For now, we'll implement Deepgram
         // TODO: Add OpenAI Realtime and Exotel support
         if (voiceProvider.config.provider !== 'deepgram') {
@@ -60,15 +57,13 @@ export async function GET(
             sample_rate: 24000
         })
 
-        console.log('[VoiceTest] Deepgram connection established')
-
         // Handle Deepgram events
         dgConnection.on('open', () => {
-            console.log('[VoiceTest] Deepgram connection opened')
+            // Connection opened
         })
 
         dgConnection.on('close', () => {
-            console.log('[VoiceTest] Deepgram connection closed')
+            // Connection closed
         })
 
         dgConnection.on('error', (error) => {

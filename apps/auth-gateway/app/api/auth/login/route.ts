@@ -110,7 +110,7 @@ export async function POST(req: NextRequest) {
         // 5. Set session cookie (for same-domain requests)
         const response = NextResponse.json({
             success: true,
-            redirectUrl: redirectUrlWithToken,
+            redirectUrl: redirectUrlWithCode,
             user: {
                 id: resolution.userId,
                 email: resolution.email,

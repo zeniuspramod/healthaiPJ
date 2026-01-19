@@ -1,5 +1,5 @@
 import { getDiagnosticTenantContext } from '@healthai/database'
-import type { DiagnosticTypes } from '@healthai/database'
+import { DiagnosticTypes } from '@healthai/database'
 
 /**
  * Input types for Agent operations
@@ -10,21 +10,21 @@ export type CreateAgentInput = {
     description?: string
     agentType: 'master' | 'specialized' | 'outbound'
     channels: string[]
-    voiceConfig?: Record<string, any>
-    chatConfig?: Record<string, any>
-    whatsappConfig?: Record<string, any>
-    emailConfig?: Record<string, any>
+    voiceConfig?: Record<string, any> | null
+    chatConfig?: Record<string, any> | null
+    whatsappConfig?: Record<string, any> | null
+    emailConfig?: Record<string, any> | null
     llmConfig?: {
         provider: 'openai' | 'anthropic'
         integrationId: string
         model: string
         temperature?: number
         maxTokens?: number
-    }
+    } | null
     systemPrompt: string
     allowedTools?: string[]
     isRouter?: boolean
-    routingRules?: Record<string, any>
+    routingRules?: Record<string, any> | null
     maxTurns?: number
     fallbackMessage?: string
     isOutbound?: boolean
@@ -32,6 +32,15 @@ export type CreateAgentInput = {
 }
 
 export type UpdateAgentInput = Partial<CreateAgentInput>
+
+/**
+ * Helper function to convert null to Prisma.JsonNull for JSON fields
+ * Prisma requires JsonNull instead of TypeScript's null for JSON fields
+ */
+function toJsonValue<T>(value: T | null | undefined): T | typeof DiagnosticTypes.Prisma.JsonNull | undefined {
+    if (value === null) return DiagnosticTypes.Prisma.JsonNull
+    return value
+}
 
 /**
  * AgentService - Manages omni-channel agents
@@ -192,15 +201,15 @@ export class AgentService {
                 description: data.description,
                 agentType: data.agentType,
                 channels: data.channels,
-                voiceConfig: data.voiceConfig,
-                chatConfig: data.chatConfig,
-                whatsappConfig: data.whatsappConfig,
-                emailConfig: data.emailConfig,
-                llmConfig: data.llmConfig,
+                voiceConfig: toJsonValue(data.voiceConfig),
+                chatConfig: toJsonValue(data.chatConfig),
+                whatsappConfig: toJsonValue(data.whatsappConfig),
+                emailConfig: toJsonValue(data.emailConfig),
+                llmConfig: toJsonValue(data.llmConfig),
                 systemPrompt: data.systemPrompt,
                 allowedTools: data.allowedTools || [],
                 isRouter: data.isRouter || false,
-                routingRules: data.routingRules,
+                routingRules: toJsonValue(data.routingRules),
                 maxTurns: data.maxTurns || 50,
                 fallbackMessage: data.fallbackMessage,
                 isOutbound: data.isOutbound || false,
@@ -247,11 +256,19 @@ export class AgentService {
             }
         }
 
-        // Update agent
+        // Update agent - convert null to Prisma.JsonNull for JSON fields
+        const updateData: any = { ...data }
+        if ('voiceConfig' in updateData) updateData.voiceConfig = toJsonValue(updateData.voiceConfig)
+        if ('chatConfig' in updateData) updateData.chatConfig = toJsonValue(updateData.chatConfig)
+        if ('whatsappConfig' in updateData) updateData.whatsappConfig = toJsonValue(updateData.whatsappConfig)
+        if ('emailConfig' in updateData) updateData.emailConfig = toJsonValue(updateData.emailConfig)
+        if ('llmConfig' in updateData) updateData.llmConfig = toJsonValue(updateData.llmConfig)
+        if ('routingRules' in updateData) updateData.routingRules = toJsonValue(updateData.routingRules)
+
         const agent = await db.agent.update({
             where: { id: agentId },
             data: {
-                ...data,
+                ...updateData,
                 updatedAt: new Date()
             }
         })

@@ -1,4 +1,5 @@
 import type { TestConnectionResult, HealthCheckResult } from "../../types"
+import { ExternalAPIURLs } from "@healthai/config"
 
 /**
  * Google Meet Configuration
@@ -43,8 +44,8 @@ export class GoogleMeetProvider {
 
             const payload = {
                 iss: this.config.serviceAccountEmail,
-                scope: "https://www.googleapis.com/auth/calendar",
-                aud: "https://oauth2.googleapis.com/token",
+                scope: ExternalAPIURLs.google.scopes.calendar,
+                aud: ExternalAPIURLs.google.oauth,
                 exp: now + 3600,
                 iat: now,
             }
@@ -65,7 +66,7 @@ export class GoogleMeetProvider {
             const jwt = `${signatureInput}.${signatureEncoded}`
 
             // Exchange JWT for access token
-            const response = await fetch("https://oauth2.googleapis.com/token", {
+            const response = await fetch(ExternalAPIURLs.google.oauth, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/x-www-form-urlencoded",
@@ -106,7 +107,7 @@ export class GoogleMeetProvider {
 
             // Test with getting calendar details
             const response = await fetch(
-                `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(this.config.calendarId)}`,
+                `${ExternalAPIURLs.google.calendar}/calendars/${encodeURIComponent(this.config.calendarId)}`,
                 {
                     method: "GET",
                     headers: {
@@ -202,7 +203,7 @@ export class GoogleMeetProvider {
             }
 
             const response = await fetch(
-                `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(this.config.calendarId)}/events?conferenceDataVersion=1`,
+                `${ExternalAPIURLs.google.calendar}/calendars/${encodeURIComponent(this.config.calendarId)}/events?conferenceDataVersion=1`,
                 {
                     method: "POST",
                     headers: {
@@ -245,7 +246,7 @@ export class GoogleMeetProvider {
             const token = await this.getAccessToken()
 
             const response = await fetch(
-                `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(this.config.calendarId)}/events/${eventId}`,
+                `${ExternalAPIURLs.google.calendar}/calendars/${encodeURIComponent(this.config.calendarId)}/events/${eventId}`,
                 {
                     method: "GET",
                     headers: {
@@ -284,7 +285,7 @@ export class GoogleMeetProvider {
             const token = await this.getAccessToken()
 
             const response = await fetch(
-                `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(this.config.calendarId)}/events/${eventId}`,
+                `${ExternalAPIURLs.google.calendar}/calendars/${encodeURIComponent(this.config.calendarId)}/events/${eventId}`,
                 {
                     method: "DELETE",
                     headers: {

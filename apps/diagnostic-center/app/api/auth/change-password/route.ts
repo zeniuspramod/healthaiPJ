@@ -1,15 +1,18 @@
-
 import { NextRequest, NextResponse } from 'next/server'
-import { cookies } from 'next/headers'
 import {
     CrossPortalSessionService,
     AuthIdentityService,
-    UserService
+    UserService,
+    withRateLimit,
+    RateLimitPresets
 } from '@healthai/services'
 import { getDiagnosticTenantContext } from '@healthai/database'
+import { ChangePasswordSchema } from '@/lib/validation/schemas'
+import { ZodError } from 'zod'
 
-export async function POST(req: NextRequest) {
+async function changePasswordHandler(req: NextRequest) {
     try {
+        // 1. Authenticate user
         const authToken = req.cookies.get('auth_token')?.value
         if (!authToken) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
@@ -20,32 +23,25 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ error: 'Invalid session' }, { status: 401 })
         }
 
-        const { currentPassword, newPassword, confirmPassword } = await req.json()
+        // 2. Validate request body
+        const body = await req.json()
+        const validated = ChangePasswordSchema.parse(body)
 
-        if (!currentPassword || !newPassword || !confirmPassword) {
-            return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
-        }
-
-        if (newPassword !== confirmPassword) {
-            return NextResponse.json({ error: 'New passwords do not match' }, { status: 400 })
-        }
-
-        // 1. Verify Current Password
-        // Find Identity by Email first
+        // 3. Verify current password
         const identity = await AuthIdentityService.findIdentity(session.email)
         if (!identity) {
             return NextResponse.json({ error: 'Identity not found' }, { status: 404 })
         }
 
-        const isValid = await AuthIdentityService.verifyPassword(identity, currentPassword)
+        const isValid = await AuthIdentityService.verifyPassword(identity, validated.currentPassword)
         if (!isValid) {
-            return NextResponse.json({ error: 'Incorrect current password' }, { status: 400 })
+            return NextResponse.json({ error: 'Current password is incorrect' }, { status: 401 })
         }
 
-        // 2. Hash New Password
-        const passwordHash = await UserService.hashPassword(newPassword)
+        // 4. Hash new password
+        const passwordHash = await UserService.hashPassword(validated.newPassword)
 
-        // 3. Update Diagnostic DB (User table)
+        // 5. Update Diagnostic DB (User table)
         try {
             const diagnosticDb = getDiagnosticTenantContext(session.tenantId)
             await diagnosticDb.user.update({
@@ -53,19 +49,38 @@ export async function POST(req: NextRequest) {
                 data: { password: passwordHash }
             })
         } catch (dbError) {
-            console.error('Failed to update Diagnostic DB password', dbError)
+            const errorMessage = dbError instanceof Error ? dbError.message : 'Unknown error'
+            return NextResponse.json(
+                { error: 'Failed to update password in diagnostic database', details: errorMessage },
+                { status: 500 }
+            )
         }
 
-        // 4. Update Central AuthIdentity (Management DB)
+        // 6. Update Central AuthIdentity (Management DB)
         await AuthIdentityService.updateIdentity(session.email, { passwordHash })
 
-        // 5. Revoke sessions log
-        console.log(`Password changed for user ${session.email}`)
-
-        return NextResponse.json({ success: true })
+        return NextResponse.json({
+            message: 'Password changed successfully'
+        })
 
     } catch (error) {
-        console.error('Change password error', error)
-        return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 })
+        // Handle validation errors
+        if (error instanceof ZodError) {
+            const firstError = error.errors[0]
+            return NextResponse.json(
+                { error: firstError.message },
+                { status: 400 }
+            )
+        }
+
+        // Handle other errors
+        const errorMessage = error instanceof Error ? error.message : 'Internal server error'
+        return NextResponse.json(
+            { error: 'Failed to change password', details: errorMessage },
+            { status: 500 }
+        )
     }
 }
+
+// Apply rate limiting: 5 requests per 15 minutes for auth endpoints
+export const POST = withRateLimit(changePasswordHandler, RateLimitPresets.auth)

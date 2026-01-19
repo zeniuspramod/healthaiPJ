@@ -100,8 +100,8 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
                 gstin: billingProfile?.taxId || ''
             }
         })
-    } catch (error: any) {
-        console.error("Error fetching report:", error)
-        return new NextResponse(error.message, { status: 500 })
+    } catch (error) {
+        const message = error instanceof Error ? error.message : 'Unknown error'
+        return new NextResponse(message, { status: 500 })
     }
 }

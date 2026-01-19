@@ -1,14 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { AgentService } from '@healthai/services'
+import { AgentService, withRateLimit, RateLimitPresets } from '@healthai/services'
 import { getCurrentUser } from '@/lib/auth'
 import { z } from 'zod'
+
+export const dynamic = 'force-dynamic'
 
 type RouteContext = {
     params: Promise<{ id: string }>
 }
 
 // GET /api/agents/[id]/handoffs - Get handoff rules for agent
-export async function GET(
+async function getHandoffsHandler(
     request: NextRequest,
     context: RouteContext
 ) {
@@ -23,17 +25,17 @@ export async function GET(
         const handoffs = await AgentService.getHandoffRules(user.tenantId, id)
 
         return NextResponse.json({ handoffs })
-    } catch (error: any) {
-        console.error('[API] Error fetching handoffs:', error)
+    } catch (error) {
+        const errorMessage = error instanceof Error ? error.message : 'Failed to fetch handoffs'
         return NextResponse.json(
-            { error: error.message || 'Failed to fetch handoffs' },
+            { error: errorMessage },
             { status: 500 }
         )
     }
 }
 
 // POST /api/agents/[id]/handoffs - Create handoff rule
-export async function POST(
+async function createHandoffHandler(
     request: NextRequest,
     context: RouteContext
 ) {
@@ -66,9 +68,7 @@ export async function POST(
         })
 
         return NextResponse.json({ handoff }, { status: 201 })
-    } catch (error: any) {
-        console.error('[API] Error creating handoff:', error)
-
+    } catch (error) {
         if (error instanceof z.ZodError) {
             return NextResponse.json(
                 { error: 'Validation error', details: error.errors },
@@ -76,9 +76,13 @@ export async function POST(
             )
         }
 
+        const errorMessage = error instanceof Error ? error.message : 'Failed to create handoff'
         return NextResponse.json(
-            { error: error.message || 'Failed to create handoff' },
+            { error: errorMessage },
             { status: 500 }
         )
     }
 }
+
+export const GET = withRateLimit(getHandoffsHandler, RateLimitPresets.general)
+export const POST = withRateLimit(createHandoffHandler, RateLimitPresets.general)

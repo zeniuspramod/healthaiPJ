@@ -54,6 +54,11 @@ export function TestFormDialog({ open, onOpenChange, test, onSave }: TestFormDia
         requiresConsent: false,
         instructions: "",
         isActive: true,
+        // Scheduling Constraints (NEW - from TestConstraint merge)
+        testingDuration: "10",
+        fastingHours: "",
+        morningOnly: false,
+        capacityWeight: "1",
     })
 
     useEffect(() => {
@@ -93,6 +98,11 @@ export function TestFormDialog({ open, onOpenChange, test, onSave }: TestFormDia
                 requiresConsent: test.requiresConsent || false,
                 instructions: test.instructions || "",
                 isActive: test.isActive ?? true,
+                // Scheduling Constraints
+                testingDuration: test.testingDuration?.toString() || "10",
+                fastingHours: test.fastingHours?.toString() || "",
+                morningOnly: test.morningOnly || false,
+                capacityWeight: test.capacityWeight?.toString() || "1",
             })
         } else {
             setFormData({
@@ -124,6 +134,10 @@ export function TestFormDialog({ open, onOpenChange, test, onSave }: TestFormDia
                 requiresConsent: false,
                 instructions: "",
                 isActive: true,
+                testingDuration: "10",
+                fastingHours: "",
+                morningOnly: false,
+                capacityWeight: "1",
             })
         }
     }, [test, open])
@@ -162,6 +176,10 @@ export function TestFormDialog({ open, onOpenChange, test, onSave }: TestFormDia
                 criticalValueMax: formData.criticalValueMax ? parseFloat(formData.criticalValueMax) : null,
                 gstRate: parseFloat(formData.gstRate) || 5,
                 equipmentId: formData.equipmentId || null,
+                // Scheduling Constraints
+                testingDuration: parseInt(formData.testingDuration) || 10,
+                fastingHours: formData.fastingHours ? parseInt(formData.fastingHours) : null,
+                capacityWeight: parseInt(formData.capacityWeight) || 1,
             }
 
             const url = test ? `/api/lab-tests/${test.id}` : "/api/lab-tests"
@@ -201,10 +219,11 @@ export function TestFormDialog({ open, onOpenChange, test, onSave }: TestFormDia
                 </DialogHeader>
 
                 <Tabs defaultValue="basic" className="w-full">
-                    <TabsList className="grid w-full grid-cols-5">
+                    <TabsList className="grid w-full grid-cols-6">
                         <TabsTrigger value="basic">Basic</TabsTrigger>
                         <TabsTrigger value="pricing">Pricing</TabsTrigger>
                         <TabsTrigger value="technical">Technical</TabsTrigger>
+                        <TabsTrigger value="scheduling">Scheduling</TabsTrigger>
                         <TabsTrigger value="parameters">Parameters</TabsTrigger>
                         <TabsTrigger value="compliance">Compliance</TabsTrigger>
                     </TabsList>
@@ -383,6 +402,76 @@ export function TestFormDialog({ open, onOpenChange, test, onSave }: TestFormDia
                                     </SelectContent>
                                 </Select>
                             </div>
+                        </div>
+                    </TabsContent>
+
+                    <TabsContent value="scheduling" className="space-y-4">
+                        <div className="grid grid-cols-2 gap-4">
+                            <div className="space-y-2">
+                                <Label>Testing Duration (minutes)</Label>
+                                <Input
+                                    type="number"
+                                    placeholder="10"
+                                    value={formData.testingDuration}
+                                    onChange={(e) => setFormData({ ...formData, testingDuration: e.target.value })}
+                                />
+                                <p className="text-xs text-muted-foreground">
+                                    Time to collect sample (distinct from TAT)
+                                </p>
+                            </div>
+                            <div className="space-y-2">
+                                <Label>Capacity Weight (1-10)</Label>
+                                <Input
+                                    type="number"
+                                    placeholder="1"
+                                    min="1"
+                                    max="10"
+                                    value={formData.capacityWeight}
+                                    onChange={(e) => setFormData({ ...formData, capacityWeight: e.target.value })}
+                                />
+                                <p className="text-xs text-muted-foreground">
+                                    How many capacity units this test consumes
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                            <div>
+                                <Label>Requires Fasting</Label>
+                                <p className="text-xs text-muted-foreground">Patient must fast before test</p>
+                            </div>
+                            <Switch
+                                checked={formData.requiresFasting}
+                                onCheckedChange={(checked) => setFormData({ ...formData, requiresFasting: checked })}
+                            />
+                        </div>
+
+                        {formData.requiresFasting && (
+                            <div className="space-y-2 ml-6">
+                                <Label>Fasting Hours</Label>
+                                <Input
+                                    type="number"
+                                    placeholder="8"
+                                    min="1"
+                                    max="24"
+                                    value={formData.fastingHours}
+                                    onChange={(e) => setFormData({ ...formData, fastingHours: e.target.value })}
+                                />
+                                <p className="text-xs text-muted-foreground">
+                                    Number of hours patient must fast
+                                </p>
+                            </div>
+                        )}
+
+                        <div className="flex items-center justify-between">
+                            <div>
+                                <Label>Morning Only</Label>
+                                <p className="text-xs text-muted-foreground">Restrict to morning slots (before 12 PM)</p>
+                            </div>
+                            <Switch
+                                checked={formData.morningOnly}
+                                onCheckedChange={(checked) => setFormData({ ...formData, morningOnly: checked })}
+                            />
                         </div>
                     </TabsContent>
 

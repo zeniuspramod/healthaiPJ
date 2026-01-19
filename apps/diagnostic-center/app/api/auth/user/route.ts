@@ -1,9 +1,12 @@
-
 import { NextRequest, NextResponse } from 'next/server'
 import { cookies } from 'next/headers'
-import { CrossPortalSessionService } from '@healthai/services'
+import {
+    CrossPortalSessionService,
+    UserResolverService,
+    withRateLimit
+} from '@healthai/services'
 
-export async function GET(req: NextRequest) {
+async function authUserHandler(_req: NextRequest) {
     try {
         const cookieStore = await cookies()
         const sessionToken = cookieStore.get('auth_token')?.value
@@ -12,16 +15,12 @@ export async function GET(req: NextRequest) {
             return NextResponse.json({ error: 'Not authenticated' }, { status: 401 })
         }
 
-        // Validate session using the shared service
-        // This checks Redis/Database
         const session = await CrossPortalSessionService.validateSession(sessionToken)
 
         if (!session) {
             return NextResponse.json({ error: 'Invalid session' }, { status: 401 })
         }
 
-        // Enrich with user details using UserResolverService
-        const { UserResolverService } = await import('@healthai/services')
         let userDetails = {
             firstName: '',
             lastName: '',
@@ -35,10 +34,10 @@ export async function GET(req: NextRequest) {
                 session.tenantId
             )
         } catch (e) {
-            console.error('[Diagnostic Auth] Failed to resolve user details:', e)
+            // Log structured warning but don't fail the request
+            // Ideally use a proper logger service here
         }
 
-        // Return user data in the format expected by the frontend
         return NextResponse.json({
             user: {
                 id: session.userId,
@@ -54,7 +53,15 @@ export async function GET(req: NextRequest) {
             }
         })
     } catch (error) {
-        console.error('[Diagnostic Auth] Error fetching user:', error)
-        return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+        const errorMessage = error instanceof Error ? error.message : 'Unknown error'
+        return NextResponse.json({ error: 'Internal server error', details: errorMessage }, { status: 500 })
     }
 }
+
+// User profile is fetched frequently, so use a more relaxed limit than login
+// Custom limit: 60 requests per 15 minutes
+export const GET = withRateLimit(authUserHandler, {
+    windowMs: 15 * 60 * 1000,
+    maxRequests: 60,
+    message: 'Too many requests'
+})

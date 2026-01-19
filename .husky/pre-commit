@@ -1,0 +1,18 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+# Phase 1: Lenient pre-commit hooks
+# - Formats code automatically
+# - Shows ESLint warnings (max 10 allowed)
+# - Prevents most new violations without blocking workflow
+
+echo "🔍 Running pre-commit checks..."
+echo ""
+
+npx lint-staged
+
+echo ""
+echo "✅ Pre-commit checks complete!"
+echo ""
+echo "ℹ️  Phase 1: Lenient mode (max 10 ESLint warnings allowed)"
+echo "   As technical debt is cleaned up, we'll gradually reduce this to 0"

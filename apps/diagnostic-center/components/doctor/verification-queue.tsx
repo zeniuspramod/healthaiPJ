@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Card, CardContent, CardHeader, CardTitle, Badge, Button } from "@healthai/ui"
+import { Card, CardContent, Badge, Button } from "@healthai/ui"
 import { Microscope, FileCheck, Clock, AlertTriangle } from "lucide-react"
 import { VerificationModal } from "./verification-modal"
 import { useVerificationUpdates } from "@/lib/socket/use-socket-events"
@@ -127,6 +127,7 @@ function UserIcon({ className }: { className?: string }) {
     return (
         <svg
             className={className}
+            // eslint-disable-next-line no-restricted-syntax
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
             fill="none"

@@ -9,16 +9,20 @@ export async function POST(req: NextRequest) {
         const calledTo = formData.get('To')?.toString();
         const caller = formData.get('From')?.toString();
 
-        // We need to determine the Tenant based on the called phone number.
-        // For this PoC, we will assume a fixed Tenant ID or fetch it from a mapping.
-        // In a real scenario, we would lookup the TenantConfig by 'phoneNumber' if we stored it there.
-        // Let's assume we are passing tenantId via a query param to the webhook or using a default for dev.
-        // Or we assume the 'Host' header tells us the tenant context if using subdomains.
+        // Check for tenantId in headers (from middleware) or query params
+        const headersList = req.headers;
+        const tenantIdFromHeader = headersList.get('x-tenant-id');
+        const searchParams = req.nextUrl.searchParams;
+        const tenantIdFromQuery = searchParams.get('tenantId');
 
-        // For testing, let's look for a dummy header or just 'default'
-        // REALITY CHECK: Twilio webhook comes from Twilio, so no subdomain context.
-        // MUST look up tenant by Phone Number.
-        const tenantId = "cmk3nicog00025yk8l6rwpvxr"; // HARDCODED FOR DEV/POC - Replace with lookup
+        const tenantId = tenantIdFromHeader || tenantIdFromQuery;
+
+        if (!tenantId) {
+            console.error('[Webhook] Missing tenantId in request');
+            return new NextResponse(`<Response><Say>System configuration error. Tenant ID missing.</Say></Response>`, {
+                headers: { 'Content-Type': 'text/xml' }
+            });
+        }
 
         const { db } = await getDiagnosticTenantContext(tenantId);
 
@@ -69,9 +73,6 @@ export async function POST(req: NextRequest) {
         </Stream>
     </Connect>
 </Response>`;
-
-        console.log('[Webhook] Generated Stream URL:', streamUrl);
-        console.log('[Webhook] Generated TwiML:', twiml);
 
         return new NextResponse(twiml, {
             headers: { 'Content-Type': 'text/xml' }

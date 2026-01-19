@@ -6,24 +6,8 @@ import { Button } from '@healthai/ui'
 import { Badge } from '@healthai/ui'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@healthai/ui'
 import { Input } from '@healthai/ui'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@healthai/ui'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@healthai/ui'
 import { LeadImportDialog } from '@healthai/ui'
-import {
-    Search,
-    Filter,
-    UserPlus,
-    Phone,
-    Mail,
-    Calendar,
-    TrendingUp,
-    Users,
-    Target,
-    Star,
-    MessageSquare,
-    Loader2,
-    CheckCircle2
-} from 'lucide-react'
+import { Search, Phone, Mail } from 'lucide-react'
 import { toast } from 'sonner'
 
 interface Lead {
@@ -67,7 +51,7 @@ export function LeadManagement() {
     }
 
     const getStatusBadge = (status: string) => {
-        const variants: Record<string, any> = {
+        const variants: Record<string, 'default' | 'secondary'> = {
             new: 'default',
             contacted: 'secondary',
             interested: 'default',

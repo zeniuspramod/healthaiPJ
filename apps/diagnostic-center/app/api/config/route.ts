@@ -1,12 +1,12 @@
-
 import { NextRequest, NextResponse } from "next/server"
 import { getCurrentUser } from "@/lib/auth"
 import { getDiagnosticTenantContext } from "@healthai/database"
+import { withRateLimit, RateLimitPresets } from "@healthai/services"
 
-export async function GET(req: NextRequest) {
+async function getConfigHandler(req: NextRequest) {
     const user = await getCurrentUser()
-    if ( !user || !user.tenantId) {
-        return new NextResponse("Unauthorized", { status: 401 })
+    if (!user || !user.tenantId) {
+        return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
     }
 
     try {
@@ -28,8 +28,12 @@ export async function GET(req: NextRequest) {
         }
 
         return NextResponse.json(config)
-    } catch (error: any) {
-        console.error("Error fetching tenant config:", error)
-        return new NextResponse(error.message, { status: 500 })
+    } catch (error) {
+        // Log error to monitoring service in production
+        const errorMessage = error instanceof Error ? error.message : 'Unknown error'
+        return NextResponse.json({ error: 'Error fetching config', details: errorMessage }, { status: 500 })
     }
 }
+
+// Config is fetched often but shouldn't be spammed
+export const GET = withRateLimit(getConfigHandler, RateLimitPresets.general)

@@ -299,8 +299,12 @@ exports.Prisma.LabTestScalarFieldEnum = {
   gstRate: 'gstRate',
   hsnCode: 'hsnCode',
   requiresFasting: 'requiresFasting',
+  fastingHours: 'fastingHours',
+  morningOnly: 'morningOnly',
   requiresConsent: 'requiresConsent',
   isActive: 'isActive',
+  testingDuration: 'testingDuration',
+  capacityWeight: 'capacityWeight',
   equipmentId: 'equipmentId',
   instructions: 'instructions',
   createdAt: 'createdAt',
@@ -383,17 +387,85 @@ exports.Prisma.AppointmentSlotScalarFieldEnum = {
   isActive: 'isActive'
 };
 
+exports.Prisma.CapacityBlockScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  serviceType: 'serviceType',
+  date: 'date',
+  hourBlock: 'hourBlock',
+  totalCapacity: 'totalCapacity',
+  scheduledCount: 'scheduledCount',
+  walkinCount: 'walkinCount',
+  availableCapacity: 'availableCapacity',
+  equipmentId: 'equipmentId',
+  roomId: 'roomId',
+  status: 'status',
+  blockReason: 'blockReason',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.HomeCollectionSlotScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  areaCode: 'areaCode',
+  areaName: 'areaName',
+  date: 'date',
+  timeWindow: 'timeWindow',
+  maxCollections: 'maxCollections',
+  bookedCount: 'bookedCount',
+  routeId: 'routeId',
+  phlebotomistId: 'phlebotomistId',
+  routeStatus: 'routeStatus',
+  estimatedStartTime: 'estimatedStartTime',
+  estimatedEndTime: 'estimatedEndTime',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ServiceableAreaScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  pincode: 'pincode',
+  areaName: 'areaName',
+  city: 'city',
+  state: 'state',
+  isActive: 'isActive',
+  homeCollectionFee: 'homeCollectionFee',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.AppointmentScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
   appointmentNumber: 'appointmentNumber',
   patientId: 'patientId',
-  slotId: 'slotId',
+  patientPhone: 'patientPhone',
+  bookingType: 'bookingType',
+  capacityBlockId: 'capacityBlockId',
+  capacityWeight: 'capacityWeight',
   appointmentDate: 'appointmentDate',
   appointmentTime: 'appointmentTime',
+  homeCollectionSlotId: 'homeCollectionSlotId',
+  collectionAddress: 'collectionAddress',
+  collectionLandmark: 'collectionLandmark',
+  collectionPincode: 'collectionPincode',
   appointmentType: 'appointmentType',
   serviceType: 'serviceType',
   serviceId: 'serviceId',
+  bookingSource: 'bookingSource',
+  testsConfirmed: 'testsConfirmed',
+  paymentRequired: 'paymentRequired',
+  patientNotes: 'patientNotes',
+  totalAmount: 'totalAmount',
+  advanceAmount: 'advanceAmount',
+  paidAmount: 'paidAmount',
+  balanceAmount: 'balanceAmount',
+  paymentStatus: 'paymentStatus',
+  paymentTiming: 'paymentTiming',
   doctorId: 'doctorId',
   technicianId: 'technicianId',
   status: 'status',
@@ -406,7 +478,8 @@ exports.Prisma.AppointmentScalarFieldEnum = {
   cancelledAt: 'cancelledAt',
   cancellationReason: 'cancellationReason',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  appointmentSlotId: 'appointmentSlotId'
 };
 
 exports.Prisma.LabOrderScalarFieldEnum = {
@@ -550,15 +623,19 @@ exports.Prisma.ImagingServiceScalarFieldEnum = {
   subCategory: 'subCategory',
   mrp: 'mrp',
   b2bPrice: 'b2bPrice',
-  duration: 'duration',
+  gstRate: 'gstRate',
+  hsnCode: 'hsnCode',
+  testingDuration: 'testingDuration',
   requiresAppointment: 'requiresAppointment',
   requiresContrast: 'requiresContrast',
   requiresFasting: 'requiresFasting',
+  morningOnly: 'morningOnly',
   preparation: 'preparation',
   requiresConsent: 'requiresConsent',
   radiationExposure: 'radiationExposure',
   equipmentId: 'equipmentId',
   turnaroundTime: 'turnaroundTime',
+  capacityWeight: 'capacityWeight',
   isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -743,6 +820,121 @@ exports.Prisma.EquipmentScalarFieldEnum = {
   lastCalibrationDate: 'lastCalibrationDate',
   notes: 'notes',
   isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.InventoryItemScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  name: 'name',
+  sku: 'sku',
+  category: 'category',
+  subcategory: 'subcategory',
+  description: 'description',
+  currentStock: 'currentStock',
+  minStock: 'minStock',
+  maxStock: 'maxStock',
+  unit: 'unit',
+  unitPrice: 'unitPrice',
+  gstRate: 'gstRate',
+  hsnCode: 'hsnCode',
+  batchTracking: 'batchTracking',
+  expiryTracking: 'expiryTracking',
+  isActive: 'isActive',
+  vendorId: 'vendorId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.InventoryBatchScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  inventoryItemId: 'inventoryItemId',
+  batchNumber: 'batchNumber',
+  lotNumber: 'lotNumber',
+  quantity: 'quantity',
+  remainingQuantity: 'remainingQuantity',
+  manufacturingDate: 'manufacturingDate',
+  expiryDate: 'expiryDate',
+  unitCost: 'unitCost',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.StockMovementScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  inventoryItemId: 'inventoryItemId',
+  batchId: 'batchId',
+  type: 'type',
+  quantity: 'quantity',
+  referenceType: 'referenceType',
+  referenceId: 'referenceId',
+  reason: 'reason',
+  notes: 'notes',
+  performedBy: 'performedBy',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.VendorScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  name: 'name',
+  code: 'code',
+  contactPerson: 'contactPerson',
+  email: 'email',
+  phone: 'phone',
+  address: 'address',
+  city: 'city',
+  state: 'state',
+  pincode: 'pincode',
+  gstNumber: 'gstNumber',
+  panNumber: 'panNumber',
+  creditDays: 'creditDays',
+  paymentTerms: 'paymentTerms',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.PurchaseOrderScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  poNumber: 'poNumber',
+  vendorId: 'vendorId',
+  orderDate: 'orderDate',
+  expectedDeliveryDate: 'expectedDeliveryDate',
+  status: 'status',
+  subtotal: 'subtotal',
+  cgst: 'cgst',
+  sgst: 'sgst',
+  igst: 'igst',
+  total: 'total',
+  deliveryAddress: 'deliveryAddress',
+  approvedBy: 'approvedBy',
+  approvedAt: 'approvedAt',
+  receivedBy: 'receivedBy',
+  receivedAt: 'receivedAt',
+  grnNumber: 'grnNumber',
+  notes: 'notes',
+  createdBy: 'createdBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.PurchaseOrderItemScalarFieldEnum = {
+  id: 'id',
+  purchaseOrderId: 'purchaseOrderId',
+  inventoryItemId: 'inventoryItemId',
+  quantity: 'quantity',
+  unitPrice: 'unitPrice',
+  gstRate: 'gstRate',
+  amount: 'amount',
+  gstAmount: 'gstAmount',
+  totalAmount: 'totalAmount',
+  receivedQuantity: 'receivedQuantity',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -1259,6 +1451,9 @@ exports.Prisma.ModelName = {
   TestPackage: 'TestPackage',
   TestPackageItem: 'TestPackageItem',
   AppointmentSlot: 'AppointmentSlot',
+  CapacityBlock: 'CapacityBlock',
+  HomeCollectionSlot: 'HomeCollectionSlot',
+  ServiceableArea: 'ServiceableArea',
   Appointment: 'Appointment',
   LabOrder: 'LabOrder',
   LabOrderItem: 'LabOrderItem',
@@ -1278,6 +1473,12 @@ exports.Prisma.ModelName = {
   DiscountApplication: 'DiscountApplication',
   Payment: 'Payment',
   Equipment: 'Equipment',
+  InventoryItem: 'InventoryItem',
+  InventoryBatch: 'InventoryBatch',
+  StockMovement: 'StockMovement',
+  Vendor: 'Vendor',
+  PurchaseOrder: 'PurchaseOrder',
+  PurchaseOrderItem: 'PurchaseOrderItem',
   SlotAvailability: 'SlotAvailability',
   ReferringProvider: 'ReferringProvider',
   CommissionLedger: 'CommissionLedger',

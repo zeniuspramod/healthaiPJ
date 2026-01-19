@@ -2,9 +2,9 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Card, CardContent, CardHeader, CardTitle, Badge, Button, Input } from "@healthai/ui"
+import { Card, CardContent, CardHeader, Badge, Button, Input } from "@healthai/ui"
 import { UserDialog } from "@/components/settings/user-dialog"
-import { Search, MoreVertical, Edit, Shield, Mail, Phone, Trash2, Key, RefreshCcw } from "lucide-react"
+import { Search, Edit, Mail, Phone, Trash2, Key, RefreshCcw } from "lucide-react"
 import {
     Table,
     TableBody,
@@ -92,9 +92,10 @@ export default function UsersPage() {
             toast.success("User deactivated successfully")
             setUsers(users.map(u => u.id === userToDelete.id ? { ...u, isActive: false } : u))
             setUserToDelete(null)
-        } catch (error: any) {
+        } catch (error) {
             console.error(error)
-            toast.error(error.message || "Failed to delete user")
+            const errorMessage = error instanceof Error ? error.message : "Failed to delete user"
+            toast.error(errorMessage)
         } finally {
             setDeleteLoading(false)
         }
@@ -119,9 +120,10 @@ export default function UsersPage() {
             toast.success("User reactivated successfully")
             setUsers(users.map(u => u.id === userToReactivate.id ? { ...u, isActive: true } : u))
             setUserToReactivate(null)
-        } catch (error: any) {
+        } catch (error) {
             console.error(error)
-            toast.error(error.message || "Failed to reactivate user")
+            const errorMessage = error instanceof Error ? error.message : "Failed to reactivate user"
+            toast.error(errorMessage)
         } finally {
             setReactivateLoading(false)
         }
@@ -144,9 +146,10 @@ export default function UsersPage() {
             const data = await res.json()
             toast.success(data.message || "Password reset email sent")
             setUserToReset(null)
-        } catch (error: any) {
+        } catch (error) {
             console.error(error)
-            toast.error(error.message || "Failed to initiate password reset")
+            const errorMessage = error instanceof Error ? error.message : "Failed to initiate password reset"
+            toast.error(errorMessage)
         } finally {
             setResetLoading(false)
         }
@@ -182,42 +185,40 @@ export default function UsersPage() {
                 </CardHeader>
                 <CardContent>
                     <div className="rounded-md border">
-                        {/* Fallback table if UI package table not ready, assuming standard HTML table structure for now via classNames if needed, 
-                             but using assumed shadcn components based on previous context */}
-                        <table className="w-full caption-bottom text-sm">
-                            <thead className="[&_tr]:border-b">
-                                <tr className="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
-                                    <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">User</th>
-                                    <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Role</th>
-                                    <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Contact</th>
-                                    <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Status</th>
-                                    <th className="h-12 px-4 text-right align-middle font-medium text-muted-foreground">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody className="[&_tr:last-child]:border-0">
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead>User</TableHead>
+                                    <TableHead>Role</TableHead>
+                                    <TableHead>Contact</TableHead>
+                                    <TableHead>Status</TableHead>
+                                    <TableHead className="text-right">Actions</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
                                 {loading ? (
-                                    <tr>
-                                        <td colSpan={5} className="p-4 text-center">Loading...</td>
-                                    </tr>
+                                    <TableRow>
+                                        <TableCell colSpan={5} className="text-center">Loading...</TableCell>
+                                    </TableRow>
                                 ) : users.length === 0 ? (
-                                    <tr>
-                                        <td colSpan={5} className="p-4 text-center">No users found</td>
-                                    </tr>
+                                    <TableRow>
+                                        <TableCell colSpan={5} className="text-center">No users found</TableCell>
+                                    </TableRow>
                                 ) : (
                                     users.map((user) => (
-                                        <tr key={user.id} className="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
-                                            <td className="p-4 align-middle">
+                                        <TableRow key={user.id}>
+                                            <TableCell>
                                                 <div className="flex flex-col">
                                                     <span className="font-medium">{user.firstName} {user.lastName}</span>
                                                     <span className="text-xs text-muted-foreground">{user.specialty}</span>
                                                 </div>
-                                            </td>
-                                            <td className="p-4 align-middle">
+                                            </TableCell>
+                                            <TableCell>
                                                 <Badge variant="outline" className="capitalize">
                                                     {user.role}
                                                 </Badge>
-                                            </td>
-                                            <td className="p-4 align-middle">
+                                            </TableCell>
+                                            <TableCell>
                                                 <div className="flex flex-col text-sm">
                                                     <div className="flex items-center gap-1">
                                                         <Mail className="h-3 w-3 text-muted-foreground" />
@@ -228,13 +229,13 @@ export default function UsersPage() {
                                                         {user.phone}
                                                     </div>
                                                 </div>
-                                            </td>
-                                            <td className="p-4 align-middle">
+                                            </TableCell>
+                                            <TableCell>
                                                 <Badge variant={user.isActive ? "default" : "secondary"}>
                                                     {user.isActive ? "Active" : "Inactive"}
                                                 </Badge>
-                                            </td>
-                                            <td className="p-4 align-middle text-right">
+                                            </TableCell>
+                                            <TableCell className="text-right">
                                                 <div className="flex items-center justify-end gap-2">
                                                     {/* Edit Button */}
                                                     <UserDialog
@@ -281,12 +282,12 @@ export default function UsersPage() {
                                                         </Button>
                                                     )}
                                                 </div>
-                                            </td>
-                                        </tr>
+                                            </TableCell>
+                                        </TableRow>
                                     ))
                                 )}
-                            </tbody>
-                        </table>
+                            </TableBody>
+                        </Table>
                     </div>
                 </CardContent>
             </Card>

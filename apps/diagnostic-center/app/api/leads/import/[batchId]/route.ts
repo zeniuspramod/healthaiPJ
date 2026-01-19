@@ -1,18 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getCurrentUser } from "@/lib/auth"
-import { LeadService } from '@healthai/services'
+import { LeadService, withRateLimit, RateLimitPresets } from '@healthai/services'
 
-export async function GET(
+async function getHandler(
     req: NextRequest,
-    { params }: { params: { batchId: string } }
+    context: { params: Promise<{ batchId: string }> }
 ) {
     try {
+        const { batchId } = await context.params
         const user = await getCurrentUser()
         if (!user?.tenantId) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
         }
 
-        const batch = await LeadService.getImportBatch(user.tenantId, params.batchId)
+        const batch = await LeadService.getImportBatch(user.tenantId, batchId)
 
         if (!batch) {
             return NextResponse.json({ error: 'Batch not found' }, { status: 404 })
@@ -27,3 +28,6 @@ export async function GET(
         )
     }
 }
+
+// Apply rate limiting: 100 requests per 15 minutes for general API access
+export const GET = withRateLimit(getHandler, RateLimitPresets.general)

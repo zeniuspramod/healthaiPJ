@@ -124,7 +124,7 @@ export async function GET(request: NextRequest) {
                 name: true,
                 category: true,
                 mrp: true,
-                duration: true,
+                testingDuration: true,
             },
             orderBy: {
                 name: 'asc',
@@ -137,7 +137,7 @@ export async function GET(request: NextRequest) {
             name: img.name,
             code: img.code,
             price: img.mrp,
-            tat: `${img.duration}min`,
+            tat: `${img.testingDuration}min`,
             category: img.category,
         }))
 

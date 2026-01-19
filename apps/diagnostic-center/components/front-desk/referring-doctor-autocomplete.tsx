@@ -98,7 +98,7 @@ export function ReferringDoctorAutocomplete({ onSelect, selectedProvider }: Refe
 
     return (
         <div className="space-y-2">
-            <Popover open={open} onOpenChange={setOpen}>
+            <Popover open={open} onOpenChange={setOpen} modal={true}>
                 <PopoverTrigger asChild>
                     <Button
                         variant="outline"
@@ -122,7 +122,18 @@ export function ReferringDoctorAutocomplete({ onSelect, selectedProvider }: Refe
                         <Search className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                     </Button>
                 </PopoverTrigger>
-                <PopoverContent className="w-[400px] p-0" align="start">
+                <PopoverContent
+                    className="w-[400px] p-0"
+                    align="start"
+                    onOpenAutoFocus={(e) => {
+                        // Prevent default auto-focus behavior and manually focus the input
+                        e.preventDefault();
+                        const input = e.currentTarget.querySelector('input');
+                        if (input) {
+                            setTimeout(() => input.focus(), 0);
+                        }
+                    }}
+                >
                     <Command shouldFilter={false}>
                         <CommandInput
                             placeholder="Type doctor name (min 3 letters)..."

@@ -9,13 +9,13 @@ import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
-    DropdownMenuLabel,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from "@healthai/ui"
 import { LogOut, Shield } from "lucide-react"
 import { useDashboard } from "./dashboard-context"
 import { MobileSidebar } from "./sidebar"
+import { ServiceURLs } from "@healthai/config"
 
 function getInitials(name: string): string {
     const parts = name.split(' ')
@@ -29,17 +29,19 @@ export function Header() {
     const { user, tenantName, isLoading } = useDashboard()
 
     const handleLogout = async () => {
-        const authGatewayUrl = process.env.NEXT_PUBLIC_AUTH_GATEWAY_URL || 'http://localhost:3004'
-
         try {
-            await fetch(`${authGatewayUrl}/api/auth/logout`, {
+            const authGatewayUrl = ServiceURLs.authGateway.public
+
+            const response = await fetch(`${authGatewayUrl}/api/auth/logout`, {
                 method: 'POST',
                 credentials: 'include'
             })
+
             window.location.href = `${authGatewayUrl}/login`
         } catch (error) {
-            console.error('Logout failed:', error)
-            window.location.href = `${authGatewayUrl}/login`
+            console.error('[Logout] Error:', error)
+            // Show error message to user instead of hardcoded fallback
+            alert('Logout failed. Please try refreshing the page or contact support.')
         }
     }
 

@@ -1,19 +1,20 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { CampaignService } from '@healthai/services'
+import { CampaignService, withRateLimit, RateLimitPresets } from '@healthai/services'
 import { getDiagnosticTenantContext } from '@/lib/middleware/tenant-context'
 
-export async function POST(
+async function postHandler(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  context: { params: Promise<{ id: string }> }
 ) {
   try {
-    const context = await getDiagnosticTenantContext()
+    const { id } = await context.params
+    const tenantContext = await getDiagnosticTenantContext()
 
-    if (!context) {
+    if (!tenantContext) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const result = await CampaignService.executeCampaign(context.tenantId, params.id)
+    const result = await CampaignService.executeCampaign(tenantContext.tenantId, id)
 
     return NextResponse.json({
       success: true,
@@ -27,3 +28,6 @@ export async function POST(
     )
   }
 }
+
+// Apply rate limiting: 10 campaign executions per 15 minutes
+export const POST = withRateLimit(postHandler, RateLimitPresets.userManagement)

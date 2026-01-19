@@ -1,5 +1,6 @@
 import { createClient, DeepgramClient } from "@deepgram/sdk"
 import { BaseVoiceProvider } from './base-provider'
+import { ExternalAPIURLs } from '@healthai/config'
 import type {
     DeepgramVoiceConfig,
     VoiceCallConfig,
@@ -41,7 +42,7 @@ export class DeepgramVoiceProvider extends BaseVoiceProvider {
      * Get WebSocket URL for Deepgram Voice Agent API
      */
     public getAgentUrl(): string {
-        return "wss://agent.deepgram.com/v1/agent/converse"
+        return ExternalAPIURLs.deepgram.agent
     }
 
     /**
@@ -136,7 +137,7 @@ export class DeepgramVoiceProvider extends BaseVoiceProvider {
         const startTime = Date.now()
 
         try {
-            const response = await fetch('https://api.deepgram.com/v1/projects', {
+            const response = await fetch(`${ExternalAPIURLs.deepgram.api}/projects`, {
                 headers: { 'Authorization': `Token ${this.apiKey}` }
             })
 

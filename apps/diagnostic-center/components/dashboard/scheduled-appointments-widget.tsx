@@ -3,14 +3,16 @@
 import { useState, useEffect } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { Button, Badge } from "@healthai/ui"
-import { Calendar, Clock, User, DollarSign, CheckCircle, CalendarIcon } from "lucide-react"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@healthai/ui"
+import { Calendar, CalendarIcon, CheckCircle, RotateCcw, XCircle, Loader2 } from "lucide-react"
 import { format } from "date-fns"
 import { toast } from "sonner"
 import { Popover, PopoverContent, PopoverTrigger } from "@healthai/ui"
 import { Calendar as CalendarComponent } from "@healthai/ui"
 import { cn } from "@/lib/utils"
 import { CheckInDialog } from "./check-in-dialog"
-import { PaymentDialog } from "./payment-dialog"
+import { RescheduleAppointmentDialog } from "../appointments/reschedule-appointment-dialog"
+import { CancelAppointmentDialog } from "../appointments/cancel-appointment-dialog"
 
 interface ScheduledAppointment {
     id: string
@@ -33,7 +35,8 @@ export function ScheduledAppointmentsWidget() {
     const [appointments, setAppointments] = useState<ScheduledAppointment[]>([])
     const [loading, setLoading] = useState(true)
     const [checkInDialogOpen, setCheckInDialogOpen] = useState(false)
-    const [paymentDialogOpen, setPaymentDialogOpen] = useState(false)
+    const [rescheduleDialogOpen, setRescheduleDialogOpen] = useState(false)
+    const [cancelDialogOpen, setCancelDialogOpen] = useState(false)
     const [selectedAppointment, setSelectedAppointment] = useState<ScheduledAppointment | null>(null)
     const [selectedDate, setSelectedDate] = useState<Date>(new Date())
 
@@ -45,8 +48,7 @@ export function ScheduledAppointmentsWidget() {
         setLoading(true)
         try {
             const dateParam = format(selectedDate, 'yyyy-MM-dd')
-            // Fetch both scheduled and confirmed appointments
-            const res = await fetch(`/api/appointments?date=${dateParam}&limit=10`)
+            const res = await fetch(`/api/appointments?date=${dateParam}&limit=20`)
             if (res.ok) {
                 const data = await res.json()
                 setAppointments(data)
@@ -64,21 +66,21 @@ export function ScheduledAppointmentsWidget() {
         setCheckInDialogOpen(true)
     }
 
-    const handlePayment = (appointment: ScheduledAppointment) => {
+    const handleReschedule = (appointment: ScheduledAppointment) => {
         setSelectedAppointment(appointment)
-        setPaymentDialogOpen(true)
+        setRescheduleDialogOpen(true)
     }
 
-    const handleCheckInSuccess = () => {
+    const handleCancel = (appointment: ScheduledAppointment) => {
+        setSelectedAppointment(appointment)
+        setCancelDialogOpen(true)
+    }
+
+    const handleSuccess = () => {
         setCheckInDialogOpen(false)
+        setRescheduleDialogOpen(false)
+        setCancelDialogOpen(false)
         fetchScheduledAppointments()
-        toast.success('Patient checked in successfully')
-    }
-
-    const handlePaymentSuccess = () => {
-        setPaymentDialogOpen(false)
-        fetchScheduledAppointments()
-        toast.success('Payment collected successfully')
     }
 
     return (
@@ -122,72 +124,81 @@ export function ScheduledAppointmentsWidget() {
                     {loading ? (
                         <div className="space-y-3">
                             {[1, 2, 3].map((i) => (
-                                <div key={i} className="h-20 bg-muted rounded animate-pulse" />
+                                <div key={i} className="h-16 bg-muted rounded animate-pulse" />
                             ))}
                         </div>
                     ) : appointments.length === 0 ? (
                         <div className="text-center py-8 text-muted-foreground">
-                            No scheduled appointments for today
+                            No scheduled appointments for {format(selectedDate, "PPP")}
                         </div>
                     ) : (
-                        <div className="space-y-3">
-                            {appointments.map((appointment) => (
-                                <div
-                                    key={appointment.id}
-                                    className="border rounded-lg p-4 hover:bg-muted/50 transition-colors"
-                                >
-                                    <div className="flex items-start justify-between mb-3">
-                                        <div className="flex-1">
-                                            <div className="flex items-center gap-2 mb-1">
-                                                <h4 className="font-semibold">
-                                                    {appointment.patient.firstName} {appointment.patient.lastName}
-                                                </h4>
+                        <div className="rounded-md border">
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead className="w-[100px]">Time</TableHead>
+                                        <TableHead>Patient Name</TableHead>
+                                        <TableHead>MRN</TableHead>
+                                        <TableHead>Phone</TableHead>
+                                        <TableHead className="text-right">Amount</TableHead>
+                                        <TableHead className="w-[140px] text-center">Actions</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {appointments.map((appointment) => (
+                                        <TableRow key={appointment.id}>
+                                            <TableCell className="font-medium">
+                                                {appointment.appointmentTime}
+                                            </TableCell>
+                                            <TableCell>
+                                                {appointment.patient.firstName} {appointment.patient.lastName}
+                                            </TableCell>
+                                            <TableCell>
                                                 <Badge variant="outline" className="text-xs">
                                                     {appointment.patient.mrn}
                                                 </Badge>
-                                            </div>
-                                            <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                                                <span className="flex items-center gap-1">
-                                                    <Clock className="h-3 w-3" />
-                                                    {appointment.appointmentTime}
-                                                </span>
-                                                <span className="flex items-center gap-1">
-                                                    <User className="h-3 w-3" />
-                                                    {appointment.patient.phone}
-                                                </span>
-                                            </div>
-                                        </div>
-                                        <div className="text-right">
-                                            <div className="text-sm font-semibold">
+                                            </TableCell>
+                                            <TableCell className="text-sm text-muted-foreground">
+                                                {appointment.patient.phone}
+                                            </TableCell>
+                                            <TableCell className="text-right font-semibold">
                                                 ₹{appointment.totalAmount?.toLocaleString() || '0'}
-                                            </div>
-                                            <Badge variant="secondary" className="mt-1">
-                                                {appointment.status}
-                                            </Badge>
-                                        </div>
-                                    </div>
-
-                                    <div className="flex items-center gap-2 pt-3 border-t">
-                                        <Button
-                                            size="sm"
-                                            variant="outline"
-                                            onClick={() => handleCheckIn(appointment)}
-                                            className="flex-1"
-                                        >
-                                            <CheckCircle className="mr-2 h-4 w-4" />
-                                            Check In
-                                        </Button>
-                                        <Button
-                                            size="sm"
-                                            onClick={() => handlePayment(appointment)}
-                                            className="flex-1"
-                                        >
-                                            <DollarSign className="mr-2 h-4 w-4" />
-                                            Collect Payment
-                                        </Button>
-                                    </div>
-                                </div>
-                            ))}
+                                            </TableCell>
+                                            <TableCell>
+                                                <div className="flex items-center justify-center gap-1">
+                                                    <Button
+                                                        size="sm"
+                                                        variant="ghost"
+                                                        onClick={() => handleCheckIn(appointment)}
+                                                        className="h-8 w-8 p-0"
+                                                        title="Check In"
+                                                    >
+                                                        <CheckCircle className="h-4 w-4 text-green-600" />
+                                                    </Button>
+                                                    <Button
+                                                        size="sm"
+                                                        variant="ghost"
+                                                        onClick={() => handleReschedule(appointment)}
+                                                        className="h-8 w-8 p-0"
+                                                        title="Reschedule"
+                                                    >
+                                                        <RotateCcw className="h-4 w-4 text-blue-600" />
+                                                    </Button>
+                                                    <Button
+                                                        size="sm"
+                                                        variant="ghost"
+                                                        onClick={() => handleCancel(appointment)}
+                                                        className="h-8 w-8 p-0"
+                                                        title="Cancel"
+                                                    >
+                                                        <XCircle className="h-4 w-4 text-red-600" />
+                                                    </Button>
+                                                </div>
+                                            </TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
                         </div>
                     )}
                 </CardContent>
@@ -199,13 +210,19 @@ export function ScheduledAppointmentsWidget() {
                         open={checkInDialogOpen}
                         onOpenChange={setCheckInDialogOpen}
                         appointment={selectedAppointment}
-                        onSuccess={handleCheckInSuccess}
+                        onSuccess={handleSuccess}
                     />
-                    <PaymentDialog
-                        open={paymentDialogOpen}
-                        onOpenChange={setPaymentDialogOpen}
+                    <RescheduleAppointmentDialog
+                        open={rescheduleDialogOpen}
+                        onOpenChange={setRescheduleDialogOpen}
                         appointment={selectedAppointment}
-                        onSuccess={handlePaymentSuccess}
+                        onSuccess={handleSuccess}
+                    />
+                    <CancelAppointmentDialog
+                        open={cancelDialogOpen}
+                        onOpenChange={setCancelDialogOpen}
+                        appointment={selectedAppointment}
+                        onSuccess={handleSuccess}
                     />
                 </>
             )}

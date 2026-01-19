@@ -53,23 +53,21 @@ export function VoiceTestPanel({ agent, tenantId }: { agent: any; tenantId: stri
             setStatus('Connecting to voice server...')
 
             // Connect to voice test WebSocket to get WebRTC config
+            // eslint-disable-next-line no-restricted-syntax
             const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
             const wsUrl = `${protocol}//${window.location.host}/api/voice/test?tenantId=${tenantId}&agentId=${agent.id}`
-            console.log('[VoiceTest] Connecting to:', wsUrl)
             const ws = new WebSocket(wsUrl)
 
             ws.onopen = () => {
-                console.log('[VoiceTest] WebSocket connected')
+                setIsConnected(true)
             }
 
             ws.onmessage = async (event) => {
                 try {
                     const data = JSON.parse(event.data)
-                    console.log('[VoiceTest] Received:', data.type)
 
                     if (data.type === 'use_webrtc') {
                         // Initialize WebRTC connection to Deepgram
-                        console.log('[VoiceTest] Initializing WebRTC with Deepgram')
                         await initializeWebRTC(data.deepgramApiKey, data.agentConfig)
                     } else if (data.type === 'status') {
                         setStatus(data.message)
@@ -90,7 +88,6 @@ export function VoiceTestPanel({ agent, tenantId }: { agent: any; tenantId: stri
             }
 
             ws.onclose = () => {
-                console.log('[VoiceTest] WebSocket closed')
                 setIsConnected(false)
                 setStatus('Disconnected')
             }
@@ -127,7 +124,6 @@ export function VoiceTestPanel({ agent, tenantId }: { agent: any; tenantId: stri
 
             // Handle incoming audio
             pc.ontrack = (event) => {
-                console.log('[VoiceTest] Received remote track')
                 const remoteStream = event.streams[0]
 
                 if (!remoteAudioRef.current) {
@@ -137,7 +133,6 @@ export function VoiceTestPanel({ agent, tenantId }: { agent: any; tenantId: stri
                 remoteAudioRef.current.srcObject = remoteStream
 
                 remoteAudioRef.current.onplay = () => {
-                    console.log('[VoiceTest] Remote audio playing')
                     setIsSpeaking(true)
                 }
 
@@ -151,8 +146,6 @@ export function VoiceTestPanel({ agent, tenantId }: { agent: any; tenantId: stri
             dataChannelRef.current = dataChannel
 
             dataChannel.onopen = () => {
-                console.log('[VoiceTest] Data channel opened')
-
                 // Send Settings message
                 const settings = {
                     type: 'Settings',
@@ -191,7 +184,6 @@ export function VoiceTestPanel({ agent, tenantId }: { agent: any; tenantId: stri
                     }
                 }
 
-                console.log('[VoiceTest] Sending Settings via data channel')
                 dataChannel.send(JSON.stringify(settings))
 
                 setIsConnected(true)
@@ -207,7 +199,6 @@ export function VoiceTestPanel({ agent, tenantId }: { agent: any; tenantId: stri
             dataChannel.onmessage = (event) => {
                 try {
                     const msg = JSON.parse(event.data)
-                    console.log('[VoiceTest] Data channel message:', msg.type)
 
                     if (msg.type === 'ConversationText') {
                         const voiceMsg: VoiceMessage = {
@@ -236,6 +227,7 @@ export function VoiceTestPanel({ agent, tenantId }: { agent: any; tenantId: stri
             await pc.setLocalDescription(offer)
 
             // Send offer to Deepgram
+            // eslint-disable-next-line no-restricted-syntax
             const response = await fetch('https://agent.deepgram.com/v1/agent/webrtc', {
                 method: 'POST',
                 headers: {
@@ -257,8 +249,6 @@ export function VoiceTestPanel({ agent, tenantId }: { agent: any; tenantId: stri
             const { answer } = await response.json()
             await pc.setRemoteDescription(new RTCSessionDescription(answer))
 
-            console.log('[VoiceTest] WebRTC connection established')
-
         } catch (error) {
             console.error('[VoiceTest] WebRTC initialization error:', error)
             setIsConnecting(false)
@@ -271,8 +261,6 @@ export function VoiceTestPanel({ agent, tenantId }: { agent: any; tenantId: stri
     }
 
     const disconnect = () => {
-        console.log('[VoiceTest] Disconnecting...')
-
         if (peerConnectionRef.current) {
             peerConnectionRef.current.close()
             peerConnectionRef.current = null
@@ -374,8 +362,8 @@ export function VoiceTestPanel({ agent, tenantId }: { agent: any; tenantId: stri
                                     >
                                         <div
                                             className={`max-w-[80%] rounded-lg px-4 py-2 ${msg.role === 'user'
-                                                    ? 'bg-primary text-primary-foreground'
-                                                    : 'bg-muted'
+                                                ? 'bg-primary text-primary-foreground'
+                                                : 'bg-muted'
                                                 }`}
                                         >
                                             <div className="text-xs opacity-70 mb-1">

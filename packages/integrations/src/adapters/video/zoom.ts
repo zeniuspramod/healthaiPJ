@@ -1,4 +1,5 @@
 import type { TestConnectionResult, HealthCheckResult } from "../../types"
+import { ExternalAPIURLs } from "@healthai/config"
 
 /**
  * Zoom Configuration
@@ -16,7 +17,7 @@ export interface ZoomConfig {
  */
 export class ZoomProvider {
     private config: ZoomConfig
-    private baseUrl = "https://api.zoom.us/v2"
+    private baseUrl = ExternalAPIURLs.zoom.api
     private accessToken: string | null = null
     private tokenExpiry: number = 0
 
@@ -36,7 +37,7 @@ export class ZoomProvider {
         try {
             const auth = Buffer.from(`${this.config.clientId}:${this.config.clientSecret}`).toString("base64")
 
-            const response = await fetch(`https://zoom.us/oauth/token?grant_type=account_credentials&account_id=${this.config.accountId}`, {
+            const response = await fetch(`${ExternalAPIURLs.zoom.oauth}?grant_type=account_credentials&account_id=${this.config.accountId}`, {
                 method: "POST",
                 headers: {
                     "Authorization": `Basic ${auth}`,

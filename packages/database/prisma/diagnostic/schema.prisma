@@ -356,8 +356,14 @@ model LabTest {
 
   // Flags
   requiresFasting Boolean @default(false)
+  fastingHours    Int? // Hours of fasting required (if requiresFasting = true)
+  morningOnly     Boolean @default(false) // Restrict to morning slots (for fasting tests)
   requiresConsent Boolean @default(false)
   isActive        Boolean @default(true)
+
+  // Scheduling Constraints (NEW - from TestConstraint merge)
+  testingDuration Int @default(10) // Minutes - Time to collect sample (distinct from TAT)
+  capacityWeight  Int @default(1) // 1-10 scale - How many capacity units this test consumes
 
   // Equipment
   equipmentId String?
@@ -534,25 +540,162 @@ model AppointmentSlot {
   @@map("appointment_slots")
 }
 
+// ============================================
+// CAPACITY-BASED SCHEDULING
+// ============================================
+
+model CapacityBlock {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Service Configuration
+  serviceType String // "lab", "imaging_sonography", "imaging_xray"
+
+  // Time Window (Hourly blocks)
+  date      DateTime
+  hourBlock String // "09:00-10:00", "10:00-11:00"
+
+  // Capacity Management
+  totalCapacity     Int @default(12) // 12 patients per hour
+  scheduledCount    Int @default(0) // Pre-booked appointments
+  walkinCount       Int @default(0) // Walk-ins served
+  availableCapacity Int @default(12) // Computed: total - scheduled - walkin
+
+  // Resource Assignment (Optional)
+  equipmentId String?
+  roomId      String?
+
+  // Status and Metadata
+  status      String  @default("available") // "available", "break", "blocked", "maintenance"
+  blockReason String? // Reason for break/block (e.g., "Lunch break", "Equipment maintenance")
+
+  // Status
+  isActive Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  appointments Appointment[]
+  equipment    Equipment?    @relation(fields: [equipmentId], references: [id])
+
+  @@unique([tenantId, serviceType, date, hourBlock])
+  @@index([tenantId, date, serviceType])
+  @@index([tenantId, date, availableCapacity])
+  @@index([tenantId, status, isActive])
+  @@map("capacity_blocks")
+}
+
+model HomeCollectionSlot {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Coverage Area
+  areaCode String // Pincode or area cluster ID
+  areaName String // "Sector 62, Noida"
+
+  // Time Window (2-hour blocks)
+  date       DateTime
+  timeWindow String // "09:00-11:00", "11:00-13:00", "14:00-16:00"
+
+  // Capacity
+  maxCollections Int @default(8) // 8 collections per slot
+  bookedCount    Int @default(0)
+
+  // Route Planning
+  routeId        String?
+  phlebotomistId String?
+  routeStatus    String  @default("pending") // "pending", "planned", "in_progress", "completed"
+
+  // Estimated Timings
+  estimatedStartTime DateTime?
+  estimatedEndTime   DateTime?
+
+  isActive Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  appointments Appointment[]
+
+  @@unique([tenantId, areaCode, date, timeWindow])
+  @@index([tenantId, date, areaCode])
+  @@index([tenantId, date, bookedCount])
+  @@map("home_collection_slots")
+}
+
+model ServiceableArea {
+  id       String @id @default(cuid())
+  tenantId String
+
+  pincode  String
+  areaName String
+  city     String?
+  state    String?
+
+  isActive          Boolean @default(true)
+  homeCollectionFee Float   @default(100)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tenantId, pincode])
+  @@index([tenantId, isActive])
+  @@map("serviceable_areas")
+}
+
+// ═══════════════════════════════════════════════════════════
+// CAPACITY-BASED SCHEDULING
+// ═══════════════════════════════════════════════════════════
+
 model Appointment {
   id                String @id @default(cuid())
   tenantId          String
   appointmentNumber String @unique
 
   // Patient
-  patientId String
+  patientId    String
+  patientPhone String? // Denormalized for quick lookup
 
-  // Scheduling
-  slotId          String?
+  // Booking Type
+  bookingType String @default("scheduled") // "scheduled", "walk_in", "home_collection"
+
+  // Scheduling - Capacity-Based Only
+  capacityBlockId String? // Optional - null for Home Collection
+  capacityWeight  Int      @default(1) // Total capacity consumed by this appointment
   appointmentDate DateTime
   appointmentTime String
 
-  // Appointment Classification
+  // Home Collection
+  homeCollectionSlotId String?
+  collectionAddress    String?
+  collectionLandmark   String?
+  collectionPincode    String?
+
+  // Appointment Classification (Legacy)
   appointmentType String @default("scheduled") // "walk_in", "scheduled", "emergency", "follow_up"
 
   // Service
   serviceType String // "lab", "imaging", "consultation", "procedure"
   serviceId   String? // Links to ImagingOrder, LabOrder, or ConsultationId
+
+  // NEW: Booking metadata
+  bookingSource   String  @default("staff") // "staff", "patient_portal", "mobile_app"
+  testsConfirmed  Boolean @default(false) // true if tests selected, false if deferred
+  paymentRequired Boolean @default(true) // false if patient chose pay-at-service
+
+  // NEW: Patient notes
+  patientNotes String? @db.Text // "I need fasting tests", "Doctor will decide"
+
+  // NEW: Payment tracking
+  totalAmount   Float? // Can be null if tests not selected
+  advanceAmount Float  @default(0) // 0 if no advance paid
+  paidAmount    Float  @default(0) // Total paid so far
+  balanceAmount Float? // Remaining to be paid
+
+  paymentStatus String @default("PENDING") // PENDING, PARTIAL, PAID, REFUNDED
+  paymentTiming String @default("on_service") // "advance", "on_service"
 
   // Provider
   doctorId     String?
@@ -579,15 +722,24 @@ model Appointment {
   updatedAt DateTime @updatedAt
 
   // Relations
-  patient Patient          @relation(fields: [patientId], references: [id])
-  slot    AppointmentSlot? @relation(fields: [slotId], references: [id])
+  patient            Patient             @relation(fields: [patientId], references: [id])
+  capacityBlock      CapacityBlock?       @relation(fields: [capacityBlockId], references: [id])
+  homeCollectionSlot HomeCollectionSlot? @relation(fields: [homeCollectionSlotId], references: [id])
+  AppointmentSlot    AppointmentSlot?    @relation(fields: [appointmentSlotId], references: [id])
+  appointmentSlotId  String?
 
   @@index([tenantId])
   @@index([patientId])
+  @@index([patientPhone])
   @@index([appointmentDate])
   @@index([status])
   @@index([appointmentType])
+  @@index([bookingType])
   @@index([serviceType])
+  @@index([bookingSource])
+  @@index([paymentStatus])
+  @@index([tenantId, appointmentDate, status])
+  @@index([tenantId, bookingType, status])
   @@map("appointments")
 }
 
@@ -865,13 +1017,18 @@ model ImagingService {
   mrp      Float
   b2bPrice Float?
 
+  // Billing (Indian Compliance)
+  gstRate Float   @default(5.0)
+  hsnCode String?
+
   // Scheduling
-  duration            Int // Minutes
+  testingDuration     Int     @default(30) // Minutes - Time to perform imaging (was 'duration')
   requiresAppointment Boolean @default(true)
 
   // Technical
   requiresContrast Boolean @default(false)
   requiresFasting  Boolean @default(false)
+  morningOnly      Boolean @default(false) // Restrict to morning slots (rare for imaging)
   preparation      String? @db.Text
 
   // Compliance
@@ -880,7 +1037,10 @@ model ImagingService {
 
   // Equipment
   equipmentId    String?
-  turnaroundTime Int     @default(24) // Hours
+  turnaroundTime Int     @default(24) // Hours - Time to deliver results (TAT)
+
+  // Scheduling Constraints (NEW - from TestConstraint merge)
+  capacityWeight Int @default(2) // 1-10 scale - Imaging typically heavier than lab tests
 
   isActive Boolean @default(true)
 
@@ -1265,6 +1425,7 @@ model Equipment {
   slots           SlotAvailability[]
   labTests        LabTest[]
   imagingServices ImagingService[]
+  capacityBlocks  CapacityBlock[]
 
   @@index([tenantId])
   @@index([type])
@@ -1276,6 +1437,233 @@ enum EquipmentStatus {
   ACTIVE
   MAINTENANCE
   OFFLINE
+}
+
+// ============================================
+// INVENTORY MANAGEMENT
+// ============================================
+
+model InventoryItem {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Basic Info
+  name        String
+  sku         String // Stock Keeping Unit
+  category    String // reagent, consumable, equipment_part, general_supply
+  subcategory String?
+  description String? @db.Text
+
+  // Stock Info
+  currentStock Float  @default(0)
+  minStock     Float
+  maxStock     Float?
+  unit         String // ml, L, pieces, boxes, kg, g, etc.
+
+  // Pricing & Tax (Indian Context)
+  unitPrice Float
+  gstRate   Float // 0, 5, 12, 18, 28
+  hsnCode   String? // Harmonized System of Nomenclature (6-8 digits)
+
+  // Tracking
+  batchTracking  Boolean @default(false)
+  expiryTracking Boolean @default(false)
+
+  // Status
+  isActive Boolean @default(true)
+
+  // Relations
+  vendorId String?
+  vendor   Vendor? @relation(fields: [vendorId], references: [id])
+
+  stockMovements     StockMovement[]
+  batches            InventoryBatch[]
+  purchaseOrderItems PurchaseOrderItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tenantId, sku])
+  @@index([tenantId, category])
+  @@index([tenantId, currentStock])
+  @@map("inventory_items")
+}
+
+model InventoryBatch {
+  id       String @id @default(cuid())
+  tenantId String
+
+  inventoryItemId String
+  inventoryItem   InventoryItem @relation(fields: [inventoryItemId], references: [id], onDelete: Cascade)
+
+  batchNumber       String
+  lotNumber         String?
+  quantity          Float
+  remainingQuantity Float
+
+  manufacturingDate DateTime?
+  expiryDate        DateTime?
+
+  unitCost Float
+
+  isActive Boolean @default(true)
+
+  stockMovements StockMovement[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId, inventoryItemId])
+  @@index([tenantId, expiryDate])
+  @@index([batchNumber])
+  @@map("inventory_batches")
+}
+
+model StockMovement {
+  id       String @id @default(cuid())
+  tenantId String
+
+  inventoryItemId String
+  inventoryItem   InventoryItem @relation(fields: [inventoryItemId], references: [id])
+
+  batchId String?
+  batch   InventoryBatch? @relation(fields: [batchId], references: [id])
+
+  type     String // IN, OUT, ADJUSTMENT, WASTAGE, RETURN
+  quantity Float
+
+  // Reference (what triggered this movement)
+  referenceType String? // PURCHASE_ORDER, LAB_ORDER, IMAGING_ORDER, ADJUSTMENT
+  referenceId   String?
+
+  // Details
+  reason String?
+  notes  String? @db.Text
+
+  // User
+  performedBy String
+
+  createdAt DateTime @default(now())
+
+  @@index([tenantId, inventoryItemId])
+  @@index([tenantId, type])
+  @@index([tenantId, createdAt])
+  @@map("stock_movements")
+}
+
+model Vendor {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Basic Info
+  name          String
+  code          String
+  contactPerson String?
+  email         String?
+  phone         String?
+
+  // Address
+  address String?
+  city    String?
+  state   String?
+  pincode String?
+
+  // Tax Info (Indian Context)
+  gstNumber String? // 15 characters
+  panNumber String? // 10 characters
+
+  // Payment Terms
+  creditDays   Int     @default(0)
+  paymentTerms String?
+
+  // Status
+  isActive Boolean @default(true)
+
+  // Relations
+  inventoryItems InventoryItem[]
+  purchaseOrders PurchaseOrder[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tenantId, code])
+  @@index([tenantId, name])
+  @@map("vendors")
+}
+
+model PurchaseOrder {
+  id       String @id @default(cuid())
+  tenantId String
+
+  poNumber String @unique
+
+  vendorId String
+  vendor   Vendor @relation(fields: [vendorId], references: [id])
+
+  orderDate            DateTime  @default(now())
+  expectedDeliveryDate DateTime?
+
+  status String // DRAFT, PENDING_APPROVAL, APPROVED, SENT, RECEIVED, CANCELLED
+
+  // Amounts (Indian GST Context)
+  subtotal Float
+  cgst     Float // Central GST (for intra-state)
+  sgst     Float // State GST (for intra-state)
+  igst     Float // Integrated GST (for inter-state)
+  total    Float
+
+  // Delivery
+  deliveryAddress String?
+
+  // Approval
+  approvedBy String?
+  approvedAt DateTime?
+
+  // Receipt (GRN - Goods Receipt Note)
+  receivedBy String?
+  receivedAt DateTime?
+  grnNumber  String? // GRN-2024-001
+
+  notes String? @db.Text
+
+  items PurchaseOrderItem[]
+
+  createdBy String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId, poNumber])
+  @@index([tenantId, status])
+  @@index([tenantId, vendorId])
+  @@map("purchase_orders")
+}
+
+model PurchaseOrderItem {
+  id String @id @default(cuid())
+
+  purchaseOrderId String
+  purchaseOrder   PurchaseOrder @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
+
+  inventoryItemId String
+  inventoryItem   InventoryItem @relation(fields: [inventoryItemId], references: [id])
+
+  quantity  Float
+  unitPrice Float
+  gstRate   Float
+
+  // Calculated
+  amount      Float
+  gstAmount   Float
+  totalAmount Float
+
+  // Receipt
+  receivedQuantity Float @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([purchaseOrderId])
+  @@map("purchase_order_items")
 }
 
 // ============================================

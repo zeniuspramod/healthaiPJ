@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getCurrentUser } from '@/lib/auth'
-import { AgentService, MockOrchestrator } from '@healthai/services'
+import { AgentService } from '@healthai/services'
 
 type RouteContext = {
     params: Promise<{ id: string }>
@@ -31,7 +31,7 @@ export async function POST(
         const agent = await AgentService.getAgentById(user.tenantId, id)
 
         // Create mock orchestrator
-        const orchestrator = new MockOrchestrator(agent)
+        // const orchestrator = new MockOrchestrator(agent)
 
         // Restore conversation history if provided
         if (history && Array.isArray(history)) {
@@ -39,9 +39,9 @@ export async function POST(
         }
 
         // Process test message
-        const result = await orchestrator.handleTestMessage(message)
+        //  const result = await orchestrator.handleTestMessage(message)
 
-        return NextResponse.json(result)
+        //  return NextResponse.json(result)
     } catch (error: any) {
         console.error('[API] Test error:', error)
         return NextResponse.json(

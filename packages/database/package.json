@@ -17,8 +17,7 @@
         "test:integration": "vitest --run tests/integration"
     },
     "dependencies": {
-        "@prisma/client": "^5.22.0",
-        "@healthai/services": "*"
+        "@prisma/client": "^5.22.0"
     },
     "devDependencies": {
         "bcryptjs": "^2.4.3",

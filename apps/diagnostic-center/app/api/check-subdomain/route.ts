@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { managementDb } from '@healthai/database'
+import { TenantService } from '@healthai/services'
 
 export async function GET(req: NextRequest) {
     try {
@@ -10,10 +10,8 @@ export async function GET(req: NextRequest) {
             return NextResponse.json({ error: 'Subdomain required' }, { status: 400 })
         }
 
-        // Check if subdomain exists
-        const existing = await managementDb.tenant.findUnique({
-            where: { subdomain }
-        })
+        // Check if subdomain exists using service layer
+        const existing = await TenantService.getTenantBySubdomain(subdomain)
 
         return NextResponse.json({
             available: !existing,
@@ -21,7 +19,9 @@ export async function GET(req: NextRequest) {
         })
 
     } catch (error) {
-        console.error('Subdomain check error:', error)
+        if (error instanceof Error) {
+            return NextResponse.json({ error: error.message }, { status: 500 })
+        }
         return NextResponse.json({ error: 'Check failed' }, { status: 500 })
     }
 }

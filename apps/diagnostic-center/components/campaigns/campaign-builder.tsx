@@ -9,7 +9,7 @@ import { Textarea } from '@healthai/ui'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@healthai/ui'
 import { Checkbox } from '@healthai/ui'
 import { Badge } from '@healthai/ui'
-import { Calendar, Send, Users, Target, MessageSquare } from 'lucide-react'
+import { Send, Target, MessageSquare } from 'lucide-react'
 import { toast } from 'sonner'
 
 interface CampaignBuilderProps {
@@ -17,7 +17,7 @@ interface CampaignBuilderProps {
     onExecute?: (campaignId: string) => void
 }
 
-export function CampaignBuilder({ onSave, onExecute }: CampaignBuilderProps) {
+export function CampaignBuilder({ onSave }: CampaignBuilderProps) {
     const [loading, setLoading] = useState(false)
     const [step, setStep] = useState(1)
 

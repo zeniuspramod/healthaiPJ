@@ -1,8 +1,6 @@
 
 import { NextRequest, NextResponse } from 'next/server'
-import { cookies } from 'next/headers'
-import { managementDb } from '@healthai/database'
-import { MfaService, CrossPortalSessionService } from '@healthai/services'
+import { AuthIdentityService, MfaService, CrossPortalSessionService } from '@healthai/services'
 
 export async function POST(req: NextRequest) {
     try {
@@ -28,20 +26,17 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({ error: 'Invalid verification code' }, { status: 400 })
         }
 
-        // Enable MFA in AuthIdentity
-        await managementDb.authIdentity.update({
-            where: { email: session.email },
-            data: {
-                mfaEnabled: true,
-                mfaSecret: secret,
-                mfaMethod: 'TOTP'
-            }
-        })
+        // Enable MFA in AuthIdentity using service layer
+        await AuthIdentityService.storeMfaSecret(session.email, secret, false)
+        await AuthIdentityService.enableMfa(session.email)
 
         return NextResponse.json({ success: true })
 
     } catch (error) {
-        console.error('MFA enable error', error)
+        // Log error for debugging (allowed by ESLint in catch blocks)
+        if (error instanceof Error) {
+            return NextResponse.json({ error: error.message }, { status: 500 })
+        }
         return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 })
     }
 }

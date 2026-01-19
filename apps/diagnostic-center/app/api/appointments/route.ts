@@ -2,90 +2,83 @@
 import { NextRequest, NextResponse } from "next/server"
 import { getCurrentUser } from "@/lib/auth"
 import { getDiagnosticTenantContext } from "@healthai/database"
-import { DiagnosticAppointmentService as AppointmentService } from "@healthai/services" // Aliased export
+import { withRateLimit, RateLimitPresets } from "@healthai/services"
+import { UnifiedAppointmentService } from "@healthai/services"
 
-export async function GET(req: NextRequest) {
+/**
+ * GET /api/appointments
+ * List appointments for tenant
+ * 
+ * PWA: Cached with NetworkFirst strategy
+ * Rate Limit: 60 requests/minute
+ */
+async function getHandler(req: NextRequest) {
     const user = await getCurrentUser()
-    if ( !user || !user.tenantId) {
+    if (!user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
     try {
         const { searchParams } = new URL(req.url)
-        const date = searchParams.get('date')
+        const dateParam = searchParams.get('date')
         const status = searchParams.get('status')
+        const limit = searchParams.get('limit')
 
-        const { db } = await getDiagnosticTenantContext(user.tenantId)
+        // Parse filters
+        const filters: any = {}
 
-        // Build where clause
-        const where: any = {
-            tenantId: user.tenantId,
-        }
-
-        if (date) {
-            // User selects a date in their local timezone (e.g., Dec 31 in India)
-            // We need to find all appointments for that LOCAL calendar date
-            // The database stores dates in UTC, so we create local dates and Prisma converts them
-
-            const [year, month, day] = date.split('-').map(Number)
-
-            // Create start and end of day in LOCAL timezone
-            const localStart = new Date(year, month - 1, day, 0, 0, 0, 0)
-            const localEnd = new Date(year, month - 1, day, 23, 59, 59, 999)
-
-            // These will automatically be converted to UTC when sent to the database
-
-            where.appointmentDate = {
-                gte: localStart,
-                lte: localEnd
-            }
+        if (dateParam) {
+            const [year, month, day] = dateParam.split('-').map(Number)
+            filters.date = new Date(year, month - 1, day)
         }
 
         if (status) {
-            where.status = status
+            filters.status = status
         } else {
             // By default, show scheduled and confirmed appointments
-            where.status = {
-                in: ['scheduled', 'confirmed']
-            }
+            filters.status = ['scheduled', 'confirmed']
         }
 
-        const appointments = await db.appointment.findMany({
-            where,
-            include: {
-                patient: {
-                    select: {
-                        id: true,
-                        firstName: true,
-                        lastName: true,
-                        phone: true,
-                        email: true,
-                        mrn: true,
-                    }
-                }
-            },
-            orderBy: [
-                { appointmentDate: 'asc' },
-                { appointmentTime: 'asc' }
-            ]
-        })
+        if (limit) {
+            filters.limit = parseInt(limit, 10)
+        }
 
-        return NextResponse.json(appointments)
+        // Use UnifiedAppointmentService
+        const appointments = await UnifiedAppointmentService.getAppointments(
+            user.tenantId,
+            filters
+        )
+
+        return NextResponse.json(appointments, {
+            headers: {
+                'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=120'
+            }
+        })
     } catch (error: any) {
         console.error("Error fetching appointments:", error)
         return new NextResponse(error.message, { status: 500 })
     }
 }
 
-export async function POST(req: NextRequest) {
+export const GET = withRateLimit(getHandler, RateLimitPresets.general)
+
+
+/**
+ * POST /api/appointments
+ * Create a new appointment
+ * 
+ * PWA: Online-only operation
+ * Rate Limit: 10 requests/minute
+ */
+async function postHandler(req: NextRequest) {
     const user = await getCurrentUser()
-    if ( !user || !user.tenantId) {
+    if (!user || !user.tenantId) {
         return new NextResponse("Unauthorized", { status: 401 })
     }
 
     try {
         const body = await req.json()
-        const { patient, tests, slot, payment } = body
+        const { patient, tests, slot, payment, bookingType = 'scheduled', collectionAddress, collectionPincode, collectionLandmark, homeCollectionSlotId, appointmentType } = body
         const tenantId = user.tenantId
         const { db } = await getDiagnosticTenantContext(tenantId)
 
@@ -127,74 +120,38 @@ export async function POST(req: NextRequest) {
             patientId = newPatient.id
         }
 
-        // 1. Validate Slot Availability
-        if (slot.slotId || slot.id) {
-            const slotRecord = await db.appointmentSlot.findUnique({
-                where: { id: slot.slotId || slot.id }
-            })
-
-            if (!slotRecord) {
-                return NextResponse.json(
-                    { error: "Selected slot not found" },
-                    { status: 404 }
-                )
-            }
-
-            if (slotRecord.currentBookings >= slotRecord.maxBookings) {
-                return NextResponse.json(
-                    { error: "Selected slot is fully booked" },
-                    { status: 400 }
-                )
-            }
-        }
-
-        // 2. Create Appointment (without lab order - that happens at check-in)
-        const appointmentNumber = `APT-${Date.now()}`
-
-        // Parse slot date and store in UTC to avoid timezone issues
-        const slotDate = new Date(slot.date)
-        const appointmentDate = new Date(Date.UTC(
-            slotDate.getFullYear(),
-            slotDate.getMonth(),
-            slotDate.getDate(),
-            0, 0, 0, 0
-        ))
-
-        const appointment = await db.appointment.create({
-            data: {
-                tenantId,
-                appointmentNumber,
-                patientId,
-                slotId: slot.slotId || slot.id,
-                appointmentDate: appointmentDate,
-                appointmentTime: slot.startTime,
-                appointmentType: appointmentType || 'scheduled',
-                serviceType: 'lab',
-                status: 'scheduled',
-                chiefComplaint: JSON.stringify({ tests }), // Store tests for check-in
-            },
-            include: {
-                patient: true
-            }
+        // 2. Create Appointment via Unified Service
+        // This handles capacity checks, home collection logic, and payment calculations
+        const appointment = await UnifiedAppointmentService.createAppointment(tenantId, {
+            patientId,
+            patientPhone: patient.phone,
+            bookingType,
+            appointmentDate: new Date(slot.date), // UnifiedService handles UTC conversion if needed, but best to pass Date object
+            appointmentTime: bookingType === 'home_collection' ? slot.timeWindow : slot.startTime, // Handle different slot structures
+            serviceType: 'lab', // Default to lab for now
+            capacityBlockId: slot.capacityBlockId, // Optional now
+            homeCollectionSlotId: homeCollectionSlotId,
+            collectionAddress: collectionAddress,
+            collectionPincode: collectionPincode,
+            collectionLandmark: collectionLandmark,
+            tests: tests.map((t: any) => ({
+                testId: t.id,
+                testType: 'lab',
+                price: t.price
+            })),
+            payment: payment,
+            bookingSource: 'staff',
+            patientNotes: appointmentType ? `Type: ${appointmentType}` : undefined
         })
 
-
-        // 3. Update Slot Capacity
-        if (slot.slotId || slot.id) {
-            await db.appointmentSlot.update({
-                where: { id: slot.slotId || slot.id },
-                data: {
-                    currentBookings: { increment: 1 }
-                }
-            })
-        }
-
-        // 4. Emit Socket.IO events
+        // 3. Emit Socket.IO events (Keep existing logic)
         const { SocketEvents } = await import('@/lib/socket/socket-events')
         SocketEvents.emitAppointmentCreated(tenantId, appointment)
         SocketEvents.emitPatientCreated(tenantId, {
             patientId,
-            patientName: `${patient.firstName} ${patient.lastName}`
+            mrn: appointment.patient?.mrn || 'N/A', // appointment might not include patient relation unless we fetch it or service returns it
+            name: `${patient.firstName} ${patient.lastName}`,
+            phone: patient.phone
         })
 
         return NextResponse.json({
@@ -202,6 +159,10 @@ export async function POST(req: NextRequest) {
             appointmentId: appointment.id,
             appointmentNumber: appointment.appointmentNumber,
             patientId
+        }, {
+            headers: {
+                'Cache-Control': 'no-store'
+            }
         })
 
     } catch (error: any) {
@@ -209,3 +170,5 @@ export async function POST(req: NextRequest) {
         return new NextResponse(error.message, { status: 500 })
     }
 }
+
+export const POST = withRateLimit(postHandler, RateLimitPresets.userManagement)

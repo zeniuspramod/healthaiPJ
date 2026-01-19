@@ -10,8 +10,6 @@ export async function POST(req: NextRequest) {
     try {
         const body = await req.json()
 
-        console.log('[WhatsApp Webhook] Received:', JSON.stringify(body, null, 2))
-
         // Extract message from WhatsApp webhook payload
         const entry = body.entry?.[0]
         const change = entry?.changes?.[0]
@@ -110,7 +108,6 @@ export async function GET(req: NextRequest) {
         }
 
         if (token === verifyToken) {
-            console.log('[WhatsApp Webhook] Verified successfully')
             return new NextResponse(challenge)
         }
 

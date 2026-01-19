@@ -1,29 +1,39 @@
 import { NextRequest, NextResponse } from "next/server"
 import { getCurrentUser } from '@/lib/auth'
+import { EquipmentService } from '@healthai/services'
+import { withRateLimit, RateLimitPresets } from "@healthai/services"
+import { CreateEquipmentSchema, validateRequest } from "@/lib/validation/equipment-schemas"
 
-import { getDiagnosticTenantContext } from "@healthai/database"
+export const dynamic = 'force-dynamic'
 
-export async function GET(request: NextRequest) {
+/**
+ * GET /api/equipment
+ * List all equipment for the tenant
+ * 
+ * @returns Array of equipment
+ */
+async function getHandler(request: NextRequest): Promise<NextResponse> {
     try {
         const user = await getCurrentUser()
         if (!user?.tenantId) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
-        const { db } = await getDiagnosticTenantContext(user.tenantId)
+        const equipment = await EquipmentService.findMany(user.tenantId)
 
-        const equipment = await db.equipment.findMany({
-            where: {
-                tenantId: user.tenantId,
-            },
-            orderBy: {
-                createdAt: 'desc',
-            },
+        // Add PWA cache headers
+        return NextResponse.json(equipment, {
+            headers: {
+                'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600'
+            }
         })
-
-        return NextResponse.json(equipment)
     } catch (error) {
-        console.error("Error fetching equipment:", error)
+        const errorMessage = error instanceof Error ? error.message : 'Unknown error'
+        // Structured logging (will be replaced with proper logger)
+        console.error('[Equipment API] Failed to fetch equipment', {
+            error: errorMessage,
+            tenantId: (await getCurrentUser())?.tenantId
+        })
         return NextResponse.json(
             { error: "Failed to fetch equipment" },
             { status: 500 }
@@ -31,7 +41,14 @@ export async function GET(request: NextRequest) {
     }
 }
 
-export async function POST(request: NextRequest) {
+
+/**
+ * POST /api/equipment
+ * Create new equipment
+ * 
+ * @returns Created equipment
+ */
+async function postHandler(request: NextRequest): Promise<NextResponse> {
     try {
         const user = await getCurrentUser()
         if (!user?.tenantId) {
@@ -39,66 +56,30 @@ export async function POST(request: NextRequest) {
         }
 
         const body = await request.json()
-        const {
-            name,
-            code,
-            type,
-            manufacturer,
-            model,
-            serialNumber,
-            status,
-            location,
-            department,
-            purchaseDate,
-            warrantyExpiry,
-            lastServiceDate,
-            nextServiceDate,
-            requiresCalibration,
-            calibrationFrequency,
-            lastCalibrationDate,
-            notes,
-            isActive,
-        } = body
 
-        if (!name || !type) {
-            return NextResponse.json(
-                { error: "Name and type are required" },
-                { status: 400 }
-            )
+        // Validate request body
+        const validation = validateRequest(CreateEquipmentSchema, body)
+        if (!validation.success) {
+            return NextResponse.json({ error: validation.error }, { status: 400 })
         }
 
-        const { db } = await getDiagnosticTenantContext(user.tenantId)
-
-        const equipment = await db.equipment.create({
-            data: {
-                tenantId: user.tenantId,
-                name,
-                code: code || null,
-                type,
-                manufacturer: manufacturer || null,
-                model: model || null,
-                serialNumber: serialNumber || null,
-                status: status || "ACTIVE",
-                location: location || null,
-                department: department || null,
-                purchaseDate: purchaseDate ? new Date(purchaseDate) : null,
-                warrantyExpiry: warrantyExpiry ? new Date(warrantyExpiry) : null,
-                lastServiceDate: lastServiceDate ? new Date(lastServiceDate) : null,
-                nextServiceDate: nextServiceDate ? new Date(nextServiceDate) : null,
-                requiresCalibration: requiresCalibration || false,
-                calibrationFrequency: calibrationFrequency || null,
-                lastCalibrationDate: lastCalibrationDate ? new Date(lastCalibrationDate) : null,
-                notes: notes || null,
-                isActive: isActive ?? true,
-            },
-        })
+        const equipment = await EquipmentService.create(user.tenantId, validation.data)
 
         return NextResponse.json(equipment, { status: 201 })
-    } catch (error: any) {
-        console.error("Error creating equipment:", error)
+    } catch (error) {
+        const errorMessage = error instanceof Error ? error.message : 'Unknown error'
+        console.error('[Equipment API] Failed to create equipment', {
+            error: errorMessage,
+            tenantId: (await getCurrentUser())?.tenantId
+        })
         return NextResponse.json(
-            { error: error.message || "Failed to create equipment" },
+            { error: errorMessage },
             { status: 500 }
         )
     }
 }
+
+export const GET = withRateLimit(getHandler, RateLimitPresets.common)
+export const POST = withRateLimit(postHandler, RateLimitPresets.sensitive)
+
+

@@ -1,11 +1,12 @@
 import type { DailyConfig, TestConnectionResult, HealthCheckResult } from "../../types"
+import { ExternalAPIURLs } from "@healthai/config"
 
 /**
  * Daily.co Video Conferencing Provider Integration
  */
 export class DailyProvider {
     private config: DailyConfig
-    private baseUrl: string = "https://api.daily.co/v1"
+    private baseUrl: string = ExternalAPIURLs.daily.api
 
     constructor(config: DailyConfig) {
         this.config = config

@@ -2,6 +2,7 @@ import { Server as HTTPServer } from "http"
 import { Server as SocketIOServer } from "socket.io"
 import { getServerSession } from "next-auth"
 import { authOptions } from "@/auth"
+import { ServiceURLs } from "@healthai/config"
 
 let io: SocketIOServer | null = null
 
@@ -13,7 +14,7 @@ export function initSocketServer(httpServer: HTTPServer) {
     io = new SocketIOServer(httpServer, {
         path: "/api/socket",
         cors: {
-            origin: process.env.NEXTAUTH_URL || "http://localhost:3002",
+            origin: ServiceURLs.diagnostic.public,
             methods: ["GET", "POST"],
         },
     })
