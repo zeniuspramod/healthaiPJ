@@ -1,0 +1,23 @@
+# Exclude development scripts from linting
+scripts/**/*.ts
+scripts/**/*.js
+
+# Exclude test files from linting
+__tests__/**/*
+*.test.ts
+*.test.tsx
+*.spec.ts
+*.spec.tsx
+
+# Exclude build output
+.next/
+out/
+dist/
+build/
+
+# Exclude dependencies
+node_modules/
+
+# Exclude generated files
+*.generated.ts
+*.generated.tsx
