@@ -101,4 +101,4 @@ async function postHandler(req: NextRequest) {
   }
 }
 
-export const POST = withRateLimit(postHandler, RateLimitPresets.sensitive);
+export const POST = withRateLimit(postHandler, RateLimitPresets.userManagement);

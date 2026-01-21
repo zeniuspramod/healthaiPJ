@@ -177,7 +177,8 @@ export class UnifiedAppointmentService {
 
       await LabOrderService.createOrder(tenantId, {
         patientId: data.patientId,
-        sourceType: data.bookingType,
+        sourceType:
+          data.bookingType === "scheduled" ? "walk_in" : data.bookingType,
         collectionMode:
           data.bookingType === "home_collection"
             ? "home_collection"
@@ -305,30 +306,20 @@ export class UnifiedAppointmentService {
   }
 
   /**
-   * Generate appointment number
+   * Generate appointment number with timestamp to avoid race conditions
    */
   private static async generateAppointmentNumber(
     db: any,
     tenantId: string,
   ): Promise<string> {
-    const today = new Date();
-    const year = today.getFullYear();
-    const month = String(today.getMonth() + 1).padStart(2, "0");
-    const day = String(today.getDate()).padStart(2, "0");
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+    const timestamp = now.getTime().toString().slice(-6); // Last 6 digits of timestamp
 
-    // Count appointments today
-    const count = await db.appointment.count({
-      where: {
-        tenantId,
-        appointmentDate: {
-          gte: new Date(today.setHours(0, 0, 0, 0)),
-          lt: new Date(today.setHours(23, 59, 59, 999)),
-        },
-      },
-    });
-
-    const sequence = String(count + 1).padStart(4, "0");
-    return `APT-${year}${month}${day}-${sequence}`;
+    // Use timestamp-based number to avoid race conditions
+    return `APT-${year}${month}${day}-${timestamp}`;
   }
 
   /**
@@ -544,6 +535,7 @@ export class UnifiedAppointmentService {
       date?: Date;
       status?: string | string[];
       patientId?: string;
+      bookingType?: string | string[]; // NEW: Filter by booking type
       limit?: number;
     },
   ) {
@@ -579,6 +571,15 @@ export class UnifiedAppointmentService {
 
     if (filters?.patientId) {
       where.patientId = filters.patientId;
+    }
+
+    // NEW: Filter by booking type
+    if (filters?.bookingType) {
+      if (Array.isArray(filters.bookingType)) {
+        where.bookingType = { in: filters.bookingType };
+      } else {
+        where.bookingType = filters.bookingType;
+      }
     }
 
     const appointments = await db.appointment.findMany({

@@ -8,7 +8,8 @@ type PatientCreateData = {
   gender: "male" | "female" | "other";
   dateOfBirth?: Date | string | null;
   email?: string;
-  address?: string;
+  address?: string; // Keep for backward compatibility
+  addressLine1?: string;
   city?: string;
   state?: string;
   pincode?: string;
@@ -65,10 +66,10 @@ export class PatientService {
         gender: data.gender,
         dateOfBirth,
         email: data.email,
-        addressLine1: data.address || "",
-        city: data.city || "Unknown",
-        state: data.state || "Unknown",
-        pincode: data.pincode || "000000",
+        addressLine1: data.addressLine1 || data.address || "",
+        city: data.city || "",
+        state: data.state || "",
+        pincode: data.pincode || "",
         aadharNumber: data.aadharNumber,
         abhaId: data.abhaId,
         whatsappConsent: data.whatsappConsent || false,

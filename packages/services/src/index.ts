@@ -110,10 +110,11 @@ export { SlotGenerationService } from "./diagnostic/slot-generation-service";
 export { HolidayService } from "./diagnostic/holiday-service";
 export { ScheduleService } from "./diagnostic/schedule-service";
 export { SlotTemplateService } from "./diagnostic/slot-template-service";
-// Server-only (BullMQ uses Node.js child_process)
-// export { MessageQueueService } from './diagnostic/message-queue-service'
-// export { ReminderService } from './diagnostic/reminder-service'
-// export * from './diagnostic/queue-processor'
+// Server-only exports (safe for Next.js API routes, but NOT for client components)
+// Note: queue-processor uses BullMQ and must stay commented out
+export { MessageQueueService } from "./diagnostic/message-queue-service";
+export { ReminderService } from "./diagnostic/reminder-service";
+// export * from './diagnostic/queue-processor' // Keep commented - uses BullMQ
 export { CampaignService } from "./diagnostic/campaign-service";
 export { LeadService } from "./diagnostic/lead-service";
 export { EquipmentService } from "./diagnostic/equipment-service";

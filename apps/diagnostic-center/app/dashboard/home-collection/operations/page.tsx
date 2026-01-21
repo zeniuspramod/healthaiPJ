@@ -38,6 +38,7 @@ import {
 import { toast } from "sonner";
 import { format } from "date-fns";
 import { RouteManagementModal } from "@/components/home-collection/route-management-modal";
+import { AssignPhlebotomistModal } from "@/components/home-collection/assign-phlebotomist-modal";
 
 interface Appointment {
   id: string;
@@ -90,6 +91,7 @@ interface Phlebotomist {
   firstName: string;
   lastName: string;
   phone: string;
+  role?: string; // Optional role field for display
 }
 
 export default function HomeCollectionOperationsPage() {
@@ -123,6 +125,7 @@ export default function HomeCollectionOperationsPage() {
 
   // Modal state
   const [routeModalOpen, setRouteModalOpen] = useState(false);
+  const [assignModalOpen, setAssignModalOpen] = useState(false);
 
   useEffect(() => {
     fetchAreas();
@@ -175,14 +178,14 @@ export default function HomeCollectionOperationsPage() {
 
   const fetchPhlebotomists = async () => {
     try {
-      const res = await fetch("/api/users?role=phlebotomist");
+      const res = await fetch("/api/users?isActive=true");
       if (res.ok) {
         const data = await res.json();
-        // Filter only active phlebotomists
+        // Filter only active users (any role can collect samples)
         setPhlebotomists(data.filter((p: any) => p.isActive));
       }
     } catch (error) {
-      console.error("Error fetching phlebotomists:", error);
+      console.error("Error fetching users:", error);
     }
   };
 
@@ -190,6 +193,15 @@ export default function HomeCollectionOperationsPage() {
     if (!silent) setLoading(true);
 
     try {
+      // Validate date range
+      if (new Date(startDate) > new Date(endDate)) {
+        if (!silent) {
+          toast.error("Start date cannot be after end date");
+          setLoading(false);
+        }
+        return;
+      }
+
       const params = new URLSearchParams();
       params.append("startDate", startDate);
       params.append("endDate", endDate);
@@ -257,8 +269,7 @@ export default function HomeCollectionOperationsPage() {
       toast.error("Please select at least one appointment");
       return;
     }
-    // TODO: Open assign phlebotomist modal
-    toast.info("Assign phlebotomist feature coming soon");
+    setAssignModalOpen(true);
   };
 
   const handleCreateRoute = () => {
@@ -274,6 +285,12 @@ export default function HomeCollectionOperationsPage() {
     setSelectedAppointments(new Set());
     fetchAppointments();
     toast.success("Route created successfully");
+  };
+
+  const handleAssignmentComplete = () => {
+    // Clear selection and refresh appointments
+    setSelectedAppointments(new Set());
+    fetchAppointments();
   };
 
   // Get selected appointments for the modal
@@ -443,7 +460,7 @@ export default function HomeCollectionOperationsPage() {
             variant="outline"
           >
             <UserPlus className="mr-2 h-4 w-4" />
-            Assign Phlebotomist ({selectedAppointments.size})
+            Assign Staff ({selectedAppointments.size})
           </Button>
           <Button
             onClick={handleCreateRoute}
@@ -575,15 +592,19 @@ export default function HomeCollectionOperationsPage() {
                         </TableCell>
                         <TableCell>
                           <div className="max-w-xs">
-                            {appointment.labOrder?.items.map((item, idx) => (
+                            {appointment.labOrder?.items?.map((item, idx) => (
                               <Badge
                                 key={idx}
                                 variant="outline"
                                 className="mr-1 mb-1 text-xs"
                               >
-                                {item.test.name}
+                                {item?.test?.name || "Unknown Test"}
                               </Badge>
-                            ))}
+                            )) || (
+                              <span className="text-sm text-muted-foreground">
+                                No tests
+                              </span>
+                            )}
                           </div>
                         </TableCell>
                         <TableCell>
@@ -634,6 +655,15 @@ export default function HomeCollectionOperationsPage() {
           )}
         </CardContent>
       </Card>
+
+      {/* Assign Phlebotomist Modal */}
+      <AssignPhlebotomistModal
+        open={assignModalOpen}
+        onOpenChange={setAssignModalOpen}
+        appointments={selectedAppointmentsList}
+        phlebotomists={phlebotomists}
+        onAssignmentComplete={handleAssignmentComplete}
+      />
 
       {/* Route Management Modal */}
       <RouteManagementModal

@@ -27,7 +27,7 @@ export function AppointmentModal({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0); // 0: Booking Type, 1: Patient, 2: Tests, 3: Slot, 4: Success
   const [bookingType, setBookingType] = useState<
-    "walk_in" | "scheduled" | "home_collection" | null
+    "scheduled" | "home_collection" | null
   >(null);
   const [patient, setPatient] = useState<any>(null);
   const [tests, setTests] = useState<any[]>([]);
@@ -47,30 +47,43 @@ export function AppointmentModal({ children }: { children: React.ReactNode }) {
   const handleSubmit = async () => {
     setIsSubmitting(true);
     try {
+      // Prepare slot data based on booking type
+      let slotData: any = {};
+
+      if (bookingType === "home_collection") {
+        // Home collection: slot has date, slotId, timeWindow
+        slotData = {
+          date: slot?.date || new Date(),
+          timeWindow: slot?.timeWindow,
+          homeCollectionSlotId: slot?.slotId,
+        };
+      } else {
+        // Scheduled: slot has date, startTime, capacityBlockId
+        slotData = {
+          date: slot?.date || selectedDate,
+          startTime: slot?.startTime,
+          capacityBlockId: slot?.capacityBlockId,
+        };
+      }
+
       const res = await fetch("/api/appointments", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           patient,
           tests,
-          slot,
-          bookingType, // NEW: Send booking type
-          payment: bookingType === "walk_in" ? payment : undefined, // NEW: Only send payment for walk-in
+          slot: slotData,
+          bookingType,
           appointmentType:
-            bookingType === "scheduled" ? appointmentType : undefined, // Only send for scheduled appointments
+            bookingType === "scheduled" ? appointmentType : undefined,
           // Home Collection Fields
           collectionAddress: collectionAddress
             ? `${collectionAddress.addressLine1}, ${collectionAddress.city}, ${collectionAddress.state}`
             : undefined,
           collectionPincode: collectionAddress?.pincode,
           collectionLandmark: collectionAddress?.landmark,
-          homeCollectionSlotId:
-            bookingType === "home_collection" ? slot?.slotId : undefined,
-          // For scheduled/walk-in, slot contains capacityBlockId if needed (often inside slot object)
-          capacityBlockId:
-            bookingType !== "home_collection"
-              ? slot?.capacityBlockId
-              : undefined,
+          homeCollectionSlotId: slotData.homeCollectionSlotId,
+          capacityBlockId: slotData.capacityBlockId,
         }),
       });
 
@@ -179,14 +192,7 @@ export function AppointmentModal({ children }: { children: React.ReactNode }) {
                 Back
               </Button>
               <Button
-                onClick={() => {
-                  // Walk-in requires payment before slot
-                  if (bookingType === "walk_in") {
-                    handleNext(); // Go to payment step
-                  } else {
-                    handleNext(); // Go to slot selection
-                  }
-                }}
+                onClick={handleNext}
                 disabled={tests.length === 0}
                 className="flex-1"
               >
@@ -197,47 +203,8 @@ export function AppointmentModal({ children }: { children: React.ReactNode }) {
           </div>
         );
       case 3:
-        // Conditional: Payment for walk-in, Address for home collection, Slot for scheduled
-        if (bookingType === "walk_in") {
-          // Walk-in: Show payment
-          return (
-            <div className="space-y-4">
-              <PaymentCollection
-                amount={totalAmount}
-                testIds={tests.map((t) => t.id)}
-                onPaymentComplete={(paymentDetails) => {
-                  setPayment(paymentDetails);
-                }}
-              />
-              <div className="flex gap-2 pt-4 border-t">
-                <Button
-                  variant="outline"
-                  onClick={handleBack}
-                  className="flex-1"
-                >
-                  Back
-                </Button>
-                <Button
-                  onClick={handleSubmit}
-                  disabled={!payment || isSubmitting}
-                  className="flex-1"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Booking...
-                    </>
-                  ) : (
-                    <>
-                      <Check className="mr-2 h-4 w-4" />
-                      Confirm Booking
-                    </>
-                  )}
-                </Button>
-              </div>
-            </div>
-          );
-        } else if (bookingType === "home_collection") {
+        // Address for home collection, Slot for scheduled
+        if (bookingType === "home_collection") {
           // Home Collection: Show address confirmation
           return (
             <div className="space-y-4">
@@ -348,7 +315,7 @@ export function AppointmentModal({ children }: { children: React.ReactNode }) {
             </div>
           );
         }
-        // Fallthrough for walk-in and scheduled success (step 4)
+        // Scheduled success (step 4)
         return (
           <div className="text-center py-8 space-y-4">
             <div className="mx-auto w-16 h-16 bg-green-100 rounded-full flex items-center justify-center">
@@ -389,17 +356,9 @@ export function AppointmentModal({ children }: { children: React.ReactNode }) {
                     ₹{totalAmount.toLocaleString()}
                   </span>
                 </div>
-                {bookingType === "walk_in" ? (
-                  <div className="mt-4 p-3 bg-green-50 border border-green-200 rounded text-green-900 text-xs">
-                    <strong>Payment Received:</strong> ₹
-                    {payment?.amount?.toLocaleString() ||
-                      totalAmount.toLocaleString()}
-                  </div>
-                ) : (
-                  <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded text-blue-900 text-xs">
-                    <strong>Note:</strong> Payment will be collected at check-in
-                  </div>
-                )}
+                <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded text-blue-900 text-xs">
+                  <strong>Note:</strong> Payment will be collected at check-in
+                </div>
               </div>
             </div>
             <Button onClick={handleClose} className="w-full">
@@ -489,9 +448,7 @@ export function AppointmentModal({ children }: { children: React.ReactNode }) {
       case 2:
         return "Select Tests";
       case 3:
-        if (bookingType === "walk_in") {
-          return "Collect Payment";
-        } else if (bookingType === "home_collection") {
+        if (bookingType === "home_collection") {
           return "Collection Address";
         } else {
           return "Select Slot";
@@ -510,10 +467,19 @@ export function AppointmentModal({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={setOpen} modal={false}>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
-        <DialogHeader>
+      <DialogContent
+        className="sm:max-w-[700px] max-h-[90vh] flex flex-col p-0 gap-0"
+        onInteractOutside={(e) => {
+          // Don't close dialog when clicking on popover content
+          const target = e.target as HTMLElement;
+          if (target.closest("[data-radix-popper-content-wrapper]")) {
+            e.preventDefault();
+          }
+        }}
+      >
+        <DialogHeader className="p-6 border-b">
           <DialogTitle className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Calendar className="h-5 w-5" />
@@ -531,24 +497,26 @@ export function AppointmentModal({ children }: { children: React.ReactNode }) {
           </DialogTitle>
         </DialogHeader>
 
-        {/* Progress Indicator */}
-        {((bookingType === "home_collection" && step < 5) ||
-          (bookingType !== "home_collection" && step < 4)) && (
-          <div className="flex items-center gap-2 mb-4">
-            {Array.from(
-              { length: bookingType === "home_collection" ? 5 : 4 },
-              (_, i) => i,
-            ).map((s) => (
-              <div key={s} className="flex-1">
-                <div
-                  className={`h-2 rounded-full ${s <= step ? "bg-primary" : "bg-muted"}`}
-                />
-              </div>
-            ))}
-          </div>
-        )}
+        <div className="flex-1 overflow-y-auto p-6">
+          {/* Progress Indicator */}
+          {((bookingType === "home_collection" && step < 5) ||
+            (bookingType !== "home_collection" && step < 4)) && (
+            <div className="flex items-center gap-2 mb-4">
+              {Array.from(
+                { length: bookingType === "home_collection" ? 5 : 4 },
+                (_, i) => i,
+              ).map((s) => (
+                <div key={s} className="flex-1">
+                  <div
+                    className={`h-2 rounded-full ${s <= step ? "bg-primary" : "bg-muted"}`}
+                  />
+                </div>
+              ))}
+            </div>
+          )}
 
-        {renderStep()}
+          {renderStep()}
+        </div>
       </DialogContent>
     </Dialog>
   );

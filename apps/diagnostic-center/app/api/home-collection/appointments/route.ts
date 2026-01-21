@@ -131,7 +131,12 @@ async function getHandler(req: NextRequest) {
 
     // Phlebotomist filtering
     if (phlebotomistId) {
-      filters.phlebotomistId = phlebotomistId;
+      // Handle special value "current" to filter by logged-in user
+      if (phlebotomistId === "current") {
+        filters.phlebotomistId = user.id;
+      } else {
+        filters.phlebotomistId = phlebotomistId;
+      }
     }
 
     // Route filtering

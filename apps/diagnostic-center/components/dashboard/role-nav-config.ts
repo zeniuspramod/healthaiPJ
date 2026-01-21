@@ -77,6 +77,12 @@ export const roleNavConfig: Record<string, NavItem[]> = {
           label: "Home Collection",
         },
         {
+          href: "/dashboard/my-collections",
+          title: "My Collections",
+          icon: MapPin,
+          label: "My Collections",
+        },
+        {
           href: "/dashboard/referring-providers",
           title: "Referring Providers",
           icon: UserPlus,
@@ -235,12 +241,12 @@ export const roleNavConfig: Record<string, NavItem[]> = {
           icon: Calendar,
           label: "Capacity Management",
         },
-        {
+        /*{
           href: "/dashboard/settings/serviceable-areas",
           title: "Serviceable Areas",
           icon: MapPin,
           label: "Serviceable Areas",
-        },
+        },*/
         {
           href: "/dashboard/settings/equipment",
           title: "Equipment",
@@ -277,6 +283,12 @@ export const roleNavConfig: Record<string, NavItem[]> = {
       label: "My Appointments",
     },
     {
+      href: "/dashboard/my-collections",
+      title: "My Collections",
+      icon: MapPin,
+      label: "My Collections",
+    },
+    {
       href: "/dashboard/results",
       title: "Verification Queue",
       icon: FileText,
@@ -295,6 +307,12 @@ export const roleNavConfig: Record<string, NavItem[]> = {
       title: "Sample Collection",
       icon: TestTube,
       label: "Sample Collection",
+    },
+    {
+      href: "/dashboard/my-collections",
+      title: "My Collections",
+      icon: MapPin,
+      label: "My Collections",
     },
     {
       href: "/dashboard/results",
@@ -335,6 +353,12 @@ export const roleNavConfig: Record<string, NavItem[]> = {
       title: "Home Collection",
       icon: Home,
       label: "Home Collection",
+    },
+    {
+      href: "/dashboard/my-collections",
+      title: "My Collections",
+      icon: MapPin,
+      label: "My Collections",
     },
     {
       href: "/dashboard/orders",

@@ -4,6 +4,33 @@
 
 The Home Collection Management spec has been updated to reflect existing implementations discovered in the codebase. This document summarizes what's already built and what remains to be implemented.
 
+## 🔧 Recent Fixes
+
+### MessageQueueService Export Issue (Fixed)
+
+**Issue:** MessageQueueService was commented out in `@healthai/services` exports, causing TypeScript errors in the assign-phlebotomist endpoint.
+
+**Root Cause:** The service was incorrectly grouped with BullMQ-dependent code (queue-processor), but MessageQueueService itself only uses Prisma and is server-safe.
+
+**Fix Applied:**
+
+- Uncommented `MessageQueueService` and `ReminderService` exports in `packages/services/src/index.ts`
+- Updated comment to clarify these are safe for Next.js API routes
+- Kept `queue-processor` commented (uses BullMQ)
+- Verified no client-side imports exist
+
+**Status:** ✅ Resolved - TypeScript errors cleared
+
+**Impact:**
+
+- Phlebotomist assignment notifications can now be queued
+- Messages are stored in MessageQueue table
+- Actual WhatsApp sending requires future integration with provider
+
+**Documentation:** `.kiro/specs/home-collection-management/MESSAGE_QUEUE_SERVICE_EXPORT_ISSUE.md`
+
+---
+
 ## ✅ Already Implemented (No Work Needed)
 
 ### 1. Serviceable Area Management (Requirement 9)

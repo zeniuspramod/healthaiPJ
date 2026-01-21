@@ -199,7 +199,7 @@ export function RouteManagementModal({
   const handleCreateRoute = async () => {
     // Validation
     if (!selectedPhlebotomist) {
-      toast.error("Please select a phlebotomist");
+      toast.error("Please select a staff member");
       return;
     }
 
@@ -250,7 +250,7 @@ export function RouteManagementModal({
         <DialogHeader>
           <DialogTitle>Create Route</DialogTitle>
           <DialogDescription>
-            Assign a phlebotomist and create a route for {appointments.length}{" "}
+            Assign a staff member and create a route for {appointments.length}{" "}
             selected appointment{appointments.length !== 1 ? "s" : ""}
           </DialogDescription>
         </DialogHeader>
@@ -258,18 +258,18 @@ export function RouteManagementModal({
         <div className="space-y-6">
           {/* Phlebotomist Selection */}
           <div className="space-y-2">
-            <Label htmlFor="phlebotomist">Select Phlebotomist *</Label>
+            <Label htmlFor="phlebotomist">Select Staff Member *</Label>
             <Select
               value={selectedPhlebotomist}
               onValueChange={setSelectedPhlebotomist}
             >
               <SelectTrigger id="phlebotomist">
-                <SelectValue placeholder="Choose a phlebotomist" />
+                <SelectValue placeholder="Choose a staff member" />
               </SelectTrigger>
               <SelectContent>
                 {phlebotomists.length === 0 ? (
                   <div className="p-2 text-sm text-muted-foreground">
-                    No active phlebotomists available
+                    No active users available
                   </div>
                 ) : (
                   phlebotomists.map((phlebotomist) => (

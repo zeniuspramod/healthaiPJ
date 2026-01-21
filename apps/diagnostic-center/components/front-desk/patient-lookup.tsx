@@ -23,7 +23,11 @@ interface Patient {
   age: number;
   dateOfBirth?: string;
   email?: string;
-  address?: string;
+  address?: string; // Keep for backward compatibility
+  addressLine1?: string;
+  city?: string;
+  state?: string;
+  pincode?: string;
   aadharNumber?: string;
   abhaId?: string;
   whatsappConsent?: boolean;
@@ -135,8 +139,11 @@ export function PatientLookup({
       age: parseInt(newPatient.age) || 0,
       dateOfBirth: newPatient.dateOfBirth || undefined,
       email: newPatient.email,
-      address:
-        `${newPatient.addressLine1}, ${newPatient.city}, ${newPatient.state} - ${newPatient.pincode}`.trim(),
+      // Pass individual address fields instead of concatenated string
+      addressLine1: newPatient.addressLine1,
+      city: newPatient.city,
+      state: newPatient.state,
+      pincode: newPatient.pincode,
       whatsappConsent: newPatient.whatsappConsent,
       uhid: undefined,
     };

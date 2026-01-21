@@ -21,6 +21,7 @@ async function getHandler(req: NextRequest) {
     const { searchParams } = new URL(req.url);
     const dateParam = searchParams.get("date");
     const status = searchParams.get("status");
+    const bookingType = searchParams.get("bookingType"); // NEW: Get booking type filter
     const limit = searchParams.get("limit");
 
     // Parse filters
@@ -36,6 +37,11 @@ async function getHandler(req: NextRequest) {
     } else {
       // By default, show scheduled and confirmed appointments
       filters.status = ["scheduled", "confirmed"];
+    }
+
+    // NEW: Filter by booking type
+    if (bookingType) {
+      filters.bookingType = bookingType;
     }
 
     if (limit) {
@@ -113,7 +119,10 @@ async function postHandler(req: NextRequest) {
           gender: patient.gender,
           dateOfBirth: patient.dateOfBirth,
           email: patient.email,
-          address: patient.address,
+          addressLine1: patient.addressLine1 || patient.address,
+          city: patient.city,
+          state: patient.state,
+          pincode: patient.pincode,
         },
       );
       patientId = newPatient.id;

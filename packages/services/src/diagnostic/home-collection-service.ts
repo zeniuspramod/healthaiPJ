@@ -577,9 +577,9 @@ export class HomeCollectionService {
    *
    * @param tenantId - Tenant identifier
    * @param appointmentIds - Array of appointment IDs to assign
-   * @param phlebotomistId - ID of the phlebotomist to assign
+   * @param phlebotomistId - ID of the user to assign (any active user, not restricted to phlebotomist role)
    * @returns Number of appointments updated
-   * @throws Error if appointments not found or phlebotomist invalid
+   * @throws Error if appointments not found or user invalid
    */
   static async assignPhlebotomist(
     tenantId: string,
@@ -594,21 +594,20 @@ export class HomeCollectionService {
     }
 
     if (!phlebotomistId) {
-      throw new Error("Phlebotomist ID is required");
+      throw new Error("User ID is required");
     }
 
-    // Verify phlebotomist exists and is active
-    const phlebotomist = await db.user.findFirst({
+    // Verify user exists and is active (any role can collect samples)
+    const user = await db.user.findFirst({
       where: {
         id: phlebotomistId,
         tenantId,
-        role: "phlebotomist",
         isActive: true,
       },
     });
 
-    if (!phlebotomist) {
-      throw new Error("Phlebotomist not found or inactive");
+    if (!user) {
+      throw new Error("User not found or inactive");
     }
 
     // Fetch appointments to validate and get slot IDs
@@ -686,7 +685,7 @@ export class HomeCollectionService {
    *
    * @param tenantId - Tenant identifier
    * @param appointmentIds - Array of appointment IDs to include in route
-   * @param phlebotomistId - ID of the phlebotomist assigned to the route
+   * @param phlebotomistId - ID of the user assigned to the route (any active user, not restricted to phlebotomist role)
    * @returns Route details with routeId and updated appointments
    * @throws Error if appointments don't share area code/time window or validation fails
    */
@@ -703,21 +702,20 @@ export class HomeCollectionService {
     }
 
     if (!phlebotomistId) {
-      throw new Error("Phlebotomist ID is required");
+      throw new Error("User ID is required");
     }
 
-    // Verify phlebotomist exists and is active
-    const phlebotomist = await db.user.findFirst({
+    // Verify user exists and is active (any role can collect samples)
+    const user = await db.user.findFirst({
       where: {
         id: phlebotomistId,
         tenantId,
-        role: "phlebotomist",
         isActive: true,
       },
     });
 
-    if (!phlebotomist) {
-      throw new Error("Phlebotomist not found or inactive");
+    if (!user) {
+      throw new Error("User not found or inactive");
     }
 
     // Fetch appointments with slot details
