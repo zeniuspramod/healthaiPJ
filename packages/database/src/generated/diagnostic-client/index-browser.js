@@ -240,6 +240,25 @@ exports.Prisma.ConversationMessageScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.CountryScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  phoneCode: 'phoneCode',
+  currency: 'currency',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.StateScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  countryCode: 'countryCode',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.PatientScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -1444,6 +1463,8 @@ exports.Prisma.ModelName = {
   AgentHandoff: 'AgentHandoff',
   Conversation: 'Conversation',
   ConversationMessage: 'ConversationMessage',
+  Country: 'Country',
+  State: 'State',
   Patient: 'Patient',
   LabTest: 'LabTest',
   TestParameter: 'TestParameter',

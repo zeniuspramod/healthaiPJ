@@ -252,6 +252,37 @@ model ConversationMessage {
 }
 
 // ============================================
+// LOCATION DATA (COUNTRIES & STATES)
+// ============================================
+
+model Country {
+  id        String   @id @default(cuid())
+  code      String   @unique // ISO-2, e.g., "IN"
+  name      String
+  phoneCode String   // e.g., "+91"
+  currency  String   // Default currency, e.g., "INR"
+  states    State[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("countries")
+}
+
+model State {
+  id          String   @id @default(cuid())
+  code        String   // e.g., "KA"
+  name        String   // e.g., "Karnataka"
+  countryCode String
+  country     Country  @relation(fields: [countryCode], references: [code])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([countryCode, code])
+  @@index([countryCode])
+  @@map("states")
+}
+
+// ============================================
 // PATIENT MANAGEMENT
 // ============================================
 

@@ -30,8 +30,17 @@ interface Slot {
   hourBlock?: string;
 }
 
+interface TestItem {
+  id: string;
+  type: "TEST" | "PACKAGE" | "IMAGING";
+  requiresFasting?: boolean;
+  morningOnly?: boolean;
+}
+
 interface SlotSelectionProps {
-  testIds: string[];
+  tests: TestItem[]; // Full test objects instead of just IDs
+  selectedDate?: Date; // Optional: for controlled date from parent
+  onDateChange?: (date: Date) => void; // Optional: notify parent of date changes
   onSlotSelect: (slot: {
     date: Date;
     slotId: string;
@@ -40,12 +49,35 @@ interface SlotSelectionProps {
   }) => void;
 }
 
-export function SlotSelection({ testIds, onSlotSelect }: SlotSelectionProps) {
-  const [date, setDate] = useState<Date>(new Date());
+export function SlotSelection({
+  tests,
+  selectedDate,
+  onDateChange,
+  onSlotSelect,
+}: SlotSelectionProps) {
+  // Use controlled date if provided, otherwise use internal state
+  const [internalDate, setInternalDate] = useState<Date>(new Date());
+  const date = selectedDate ?? internalDate;
+
   const [slots, setSlots] = useState<Slot[]>([]);
   const [selectedSlotId, setSelectedSlotId] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [calendarOpen, setCalendarOpen] = useState(false);
+
+  // Determine service type from tests
+  const determineServiceType = (): "lab" | "imaging" => {
+    const hasLab = tests.some((t) => t.type === "TEST" || t.type === "PACKAGE");
+    const hasImaging = tests.some((t) => t.type === "IMAGING");
+
+    // If only imaging, return 'imaging'; otherwise default to 'lab'
+    if (hasImaging && !hasLab) {
+      return "imaging";
+    }
+    return "lab";
+  };
+
+  // Check if any test requires fasting (actual data, not mock)
+  const requiresFasting = tests.some((t) => t.requiresFasting === true);
 
   // Fetch real slots from API
   useEffect(() => {
@@ -58,15 +90,46 @@ export function SlotSelection({ testIds, onSlotSelect }: SlotSelectionProps) {
         const day = String(date.getDate()).padStart(2, "0");
         const dateStr = `${year}-${month}-${day}`;
 
-        console.info("Fetching slots for date:", dateStr);
+        // Determine service type dynamically
+        const serviceType = determineServiceType();
+
+        console.info(
+          "Fetching slots for date:",
+          dateStr,
+          "serviceType:",
+          serviceType,
+        );
         const res = await fetch(
-          `/api/schedules/available?date=${dateStr}&serviceType=lab_test`,
+          `/api/capacity/available?date=${dateStr}&serviceType=${serviceType}`,
         );
 
         if (res.ok) {
           const data = await res.json();
           console.info("Fetched slots:", data);
-          setSlots(data);
+
+          // Filter out past slots if the selected date is today
+          const isToday = new Date().toDateString() === date.toDateString();
+          if (isToday) {
+            const now = new Date();
+            const currentHour = now.getHours();
+            const currentMinute = now.getMinutes();
+            const currentTimeInMinutes = currentHour * 60 + currentMinute;
+
+            const filteredSlots = data.filter((slot: Slot) => {
+              // Parse slot start time (e.g., "09:00" or "14:30")
+              const [slotHour, slotMinute] = slot.startTime
+                .split(":")
+                .map(Number);
+              const slotTimeInMinutes = slotHour * 60 + slotMinute;
+
+              // Only show slots that are at least 30 minutes in the future
+              return slotTimeInMinutes > currentTimeInMinutes + 30;
+            });
+
+            setSlots(filteredSlots);
+          } else {
+            setSlots(data);
+          }
         } else {
           const errorText = await res.text();
           console.error("Failed to fetch slots:", errorText);
@@ -81,7 +144,7 @@ export function SlotSelection({ testIds, onSlotSelect }: SlotSelectionProps) {
     };
 
     fetchSlots();
-  }, [date, testIds]);
+  }, [date, tests]);
 
   const handleSelect = (slot: Slot) => {
     setSelectedSlotId(slot.id);
@@ -95,13 +158,15 @@ export function SlotSelection({ testIds, onSlotSelect }: SlotSelectionProps) {
 
   const handleDateSelect = (newDate: Date | undefined) => {
     if (newDate) {
-      setDate(newDate);
+      // Update internal state if uncontrolled
+      if (selectedDate === undefined) {
+        setInternalDate(newDate);
+      }
+      // Notify parent of date change
+      onDateChange?.(newDate);
       setCalendarOpen(false); // Close calendar after selection
     }
   };
-
-  // Check if any selected test requires fasting (Mock logic)
-  const requiresFasting = testIds.length > 0 && Math.random() > 0.7;
 
   return (
     <div className="space-y-4">
@@ -109,7 +174,7 @@ export function SlotSelection({ testIds, onSlotSelect }: SlotSelectionProps) {
         <Popover
           open={calendarOpen}
           onOpenChange={setCalendarOpen}
-          modal={false}
+          modal={true}
         >
           <PopoverTrigger asChild>
             <Button
@@ -123,7 +188,24 @@ export function SlotSelection({ testIds, onSlotSelect }: SlotSelectionProps) {
               {date ? format(date, "PPP") : <span>Pick a date</span>}
             </Button>
           </PopoverTrigger>
-          <PopoverContent className="w-auto p-0" align="start">
+          <PopoverContent
+            className="w-auto p-0"
+            align="start"
+            onOpenAutoFocus={(e: Event) => {
+              // Prevent default auto-focus behavior
+              e.preventDefault();
+              // Manually focus the calendar after a short delay
+              setTimeout(() => {
+                const target = e.currentTarget as HTMLElement | null;
+                if (target) {
+                  const calendar = target.querySelector('[role="grid"]');
+                  if (calendar) {
+                    (calendar as HTMLElement).focus();
+                  }
+                }
+              }, 0);
+            }}
+          >
             <CalendarComponent
               mode="single"
               selected={date}
@@ -131,7 +213,6 @@ export function SlotSelection({ testIds, onSlotSelect }: SlotSelectionProps) {
               disabled={(date) =>
                 date < new Date(new Date().setHours(0, 0, 0, 0))
               }
-              initialFocus
             />
           </PopoverContent>
         </Popover>
