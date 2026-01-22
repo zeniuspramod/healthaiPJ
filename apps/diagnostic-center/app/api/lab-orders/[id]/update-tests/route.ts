@@ -35,7 +35,7 @@ export async function PATCH(
 
     // Delete existing items
     await db.labOrderItem.deleteMany({
-      where: { labOrderId: id },
+      where: { orderId: id },
     });
 
     // Create new items
@@ -43,7 +43,7 @@ export async function PATCH(
       tests.map(async (test: any) => {
         return db.labOrderItem.create({
           data: {
-            labOrderId: id,
+            orderId: id,
             itemType: "test",
             testId: test.testId,
             name: test.name,

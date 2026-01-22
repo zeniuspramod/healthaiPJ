@@ -1,7 +1,5 @@
 import { Server as HTTPServer } from "http";
 import { Server as SocketIOServer } from "socket.io";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/auth";
 import { ServiceURLs } from "@healthai/config";
 
 let io: SocketIOServer | null = null;

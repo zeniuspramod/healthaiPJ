@@ -1,20 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
+import { getCurrentUser } from "@/lib/auth";
 import { HomeCollectionService } from "@healthai/services";
 
 export async function GET(request: NextRequest) {
   try {
-    const session = await getServerSession(authOptions);
+    const user = await getCurrentUser();
 
-    if (!session?.user) {
+    if (!user || !user.tenantId) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const homeCollectionService = new HomeCollectionService();
-
     // Get current phlebotomist's ID
-    const phlebotomistId = session.user.id;
+    const phlebotomistId = user.id;
 
     // Fetch lab orders with status="collected" that haven't been submitted yet
     // This would typically filter by:
@@ -23,8 +20,10 @@ export async function GET(request: NextRequest) {
     // - phlebotomistId = current user
     // - sampleSubmittedAt IS NULL
 
-    const samples =
-      await homeCollectionService.getPendingSamples(phlebotomistId);
+    const samples = await HomeCollectionService.getPendingSamples(
+      user.tenantId,
+      phlebotomistId,
+    );
 
     return NextResponse.json({
       samples,

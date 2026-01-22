@@ -21,9 +21,16 @@ import { toast } from "sonner";
 import { TestSelection } from "../front-desk/test-selection";
 
 interface TestItem {
-  testId: string;
+  id: string;
+  type: "TEST" | "PACKAGE" | "IMAGING";
+  testId?: string;
   name: string;
+  code: string;
   price: number;
+  tat: string;
+  category?: string;
+  requiresFasting?: boolean;
+  morningOnly?: boolean;
 }
 
 interface SampleCollectionModalProps {
@@ -90,7 +97,6 @@ export function SampleCollectionModal({
         testsModified &&
         JSON.stringify(tests) !== JSON.stringify(originalTests)
       ) {
-        console.log("Updating tests before collection:", tests);
         const updateRes = await fetch(
           `/api/lab-orders/${orderId}/update-tests`,
           {
@@ -106,7 +112,6 @@ export function SampleCollectionModal({
           throw new Error("Failed to update tests: " + errorText);
         }
 
-        console.log("Tests updated successfully");
         toast.success("Tests updated");
       }
 

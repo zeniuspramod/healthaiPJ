@@ -1,13 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
-import { prisma } from "@healthai/database";
+import { getCurrentUser } from "@/lib/auth";
+import { getDiagnosticTenantContext } from "@healthai/database";
 
 export async function POST(request: NextRequest) {
   try {
-    const session = await getServerSession(authOptions);
+    const user = await getCurrentUser();
 
-    if (!session?.user) {
+    if (!user || !user.tenantId) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
@@ -21,9 +20,13 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Get tenant-specific database context
+    const { db } = await getDiagnosticTenantContext(user.tenantId);
+
     // Find the lab order
-    const labOrder = await prisma.labOrder.findFirst({
+    const labOrder = await db.labOrder.findFirst({
       where: {
+        tenantId: user.tenantId,
         barcodeNumber,
         collectionMode: "home_collection",
       },
@@ -34,19 +37,16 @@ export async function POST(request: NextRequest) {
     }
 
     // Update lab order status to rejected
-    await prisma.labOrder.update({
+    await db.labOrder.update({
       where: { id: labOrder.id },
       data: {
         status: "rejected",
-        rejectionReason: reason,
-        rejectedAt: new Date(),
-        rejectedBy: session.user.id,
       },
     });
 
-    // Update sample tracking if exists
-    await prisma.sampleTracking.updateMany({
-      where: { labOrderId: labOrder.id },
+    // Update sample tracking with rejection details
+    await db.sampleTracking.updateMany({
+      where: { orderId: labOrder.id },
       data: {
         status: "rejected",
         rejectionReason: reason,

@@ -1,5 +1,9 @@
-import { getDiagnosticTenantContext } from "@healthai/database";
-import type { Vendor, Prisma } from "@healthai/database";
+import {
+  getDiagnosticTenantContext,
+  DiagnosticTypes,
+} from "@healthai/database";
+
+type Vendor = DiagnosticTypes.Vendor;
 
 /**
  * Vendor data for creation

@@ -43,7 +43,10 @@ export function AddressConfirmation({
   useEffect(() => {
     // If currentAddress is provided (user went back), use it
     if (currentAddress) {
-      setAddress(currentAddress);
+      setAddress({
+        ...currentAddress,
+        landmark: currentAddress.landmark || "",
+      });
     } else if (patient) {
       // Otherwise, use patient data
       const newAddress = {

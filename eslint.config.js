@@ -208,6 +208,36 @@ module.exports = [
     },
 
     // ═══════════════════════════════════════════════════════════
+    // EXCEPTION: Infrastructure & Auth Services
+    // These services legitimately need managementDb access
+    // ═══════════════════════════════════════════════════════════
+    {
+        files: [
+            'packages/services/src/infrastructure/**/*',
+            'packages/services/src/auth/**/*',
+            'packages/services/src/platform/tenant-service.ts',
+        ],
+        rules: {
+            'no-restricted-imports': 'off',
+            'no-console': 'off', // Infrastructure services need logging
+            'no-restricted-syntax': 'off', // May need password handling for migrations
+        },
+    },
+
+    // ═══════════════════════════════════════════════════════════
+    // EXCEPTION: Testing Package
+    // Needs to mock databases and use test URLs
+    // ═══════════════════════════════════════════════════════════
+    {
+        files: ['packages/testing/**/*'],
+        rules: {
+            'no-restricted-imports': 'off',
+            'no-restricted-syntax': 'off',
+            'no-console': 'off',
+        },
+    },
+
+    // ═══════════════════════════════════════════════════════════
     // EXCEPTION: Scripts
     // Allow console.log and relaxed rules
     // ═══════════════════════════════════════════════════════════

@@ -60,11 +60,20 @@ async function postHandler(request: NextRequest) {
     const data = validation.data;
     const { db } = await getDiagnosticTenantContext(user.tenantId);
 
+    // Extract equipmentId to use relation instead
+    const { equipmentId, ...restData } = data;
+    const createData: any = {
+      tenantId: user.tenantId,
+      ...restData,
+    };
+
+    // Use equipment relation if equipmentId is provided
+    if (equipmentId) {
+      createData.equipment = { connect: { id: equipmentId } };
+    }
+
     const test = await db.labTest.create({
-      data: {
-        tenantId: user.tenantId,
-        ...data,
-      },
+      data: createData,
     });
 
     return NextResponse.json(test, { status: 201 });
@@ -77,5 +86,5 @@ async function postHandler(request: NextRequest) {
   }
 }
 
-export const GET = withRateLimit(getHandler, RateLimitPresets.common);
+export const GET = withRateLimit(getHandler, RateLimitPresets.general);
 export const POST = withRateLimit(postHandler, RateLimitPresets.userManagement);

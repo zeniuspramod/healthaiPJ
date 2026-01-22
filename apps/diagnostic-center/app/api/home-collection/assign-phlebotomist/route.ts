@@ -9,12 +9,12 @@ import {
 
 /**
  * POST /api/home-collection/assign-phlebotomist
- * Assign phlebotomist to home collection appointments
+ * Assign staff member to home collection appointments
  *
  * Request Body:
  * {
  *   appointmentIds: string[] - Array of appointment IDs to assign
- *   phlebotomistId: string - ID of the phlebotomist to assign
+ *   phlebotomistId: string - ID of the staff member to assign (any active user)
  * }
  *
  * Response:
@@ -51,7 +51,7 @@ async function postHandler(req: NextRequest) {
 
     if (!phlebotomistId || typeof phlebotomistId !== "string") {
       return NextResponse.json(
-        { error: "phlebotomistId is required and must be a string" },
+        { error: "phlebotomistId is required and must be a string (user ID)" },
         { status: 400 },
       );
     }
@@ -71,7 +71,7 @@ async function postHandler(req: NextRequest) {
       const { getDiagnosticTenantContext } = await import("@healthai/database");
       const { db } = await getDiagnosticTenantContext(user.tenantId);
 
-      const phlebotomist = await db.user.findFirst({
+      const assignedUser = await db.user.findFirst({
         where: {
           id: phlebotomistId,
           tenantId: user.tenantId,
@@ -84,7 +84,7 @@ async function postHandler(req: NextRequest) {
         },
       });
 
-      if (phlebotomist && phlebotomist.phone) {
+      if (assignedUser && assignedUser.phone) {
         // Fetch appointment details for the notification
         const appointments = await db.appointment.findMany({
           where: {
@@ -119,7 +119,7 @@ async function postHandler(req: NextRequest) {
 
           // Create notification message
           const message =
-            `Hello ${phlebotomist.firstName},\n\n` +
+            `Hello ${assignedUser.firstName},\n\n` +
             `You have been assigned ${appointmentIds.length} home collection appointment${appointmentIds.length > 1 ? "s" : ""} ` +
             `for ${appointmentDate} in ${firstAppointment.homeCollectionSlot?.areaName || "your area"}.\n\n` +
             `Time: ${firstAppointment.homeCollectionSlot?.timeWindow || firstAppointment.appointmentTime}\n` +
@@ -130,7 +130,7 @@ async function postHandler(req: NextRequest) {
           await MessageQueueService.queueMessage(user.tenantId, {
             recipientType: "patient", // Using 'patient' as recipientType since 'staff' might not be supported
             recipientId: phlebotomistId,
-            phone: phlebotomist.phone,
+            phone: assignedUser.phone,
             channel: "whatsapp",
             messageType: "transactional",
             content: message,
@@ -140,17 +140,14 @@ async function postHandler(req: NextRequest) {
       }
     } catch (notificationError) {
       // Log notification error but don't fail the assignment
-      console.error(
-        "Failed to queue phlebotomist notification:",
-        notificationError,
-      );
+      console.error("Failed to queue staff notification:", notificationError);
     }
 
     // Return success response
     return NextResponse.json(
       {
         success: true,
-        message: `Successfully assigned phlebotomist to ${result.updatedCount} appointment${result.updatedCount > 1 ? "s" : ""}`,
+        message: `Successfully assigned staff member to ${result.updatedCount} appointment${result.updatedCount > 1 ? "s" : ""}`,
         updatedCount: result.updatedCount,
       },
       {
@@ -158,7 +155,7 @@ async function postHandler(req: NextRequest) {
       },
     );
   } catch (error: any) {
-    console.error("Error assigning phlebotomist:", error);
+    console.error("Error assigning staff member:", error);
     return NextResponse.json(
       { error: error.message || "Internal server error" },
       { status: 500 },
@@ -166,4 +163,4 @@ async function postHandler(req: NextRequest) {
   }
 }
 
-export const POST = withRateLimit(postHandler, RateLimitPresets.sensitive);
+export const POST = withRateLimit(postHandler, RateLimitPresets.userManagement);

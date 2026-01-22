@@ -1,59 +1,70 @@
-import { NextRequest, NextResponse } from "next/server"
-import { getCurrentUser } from '@/lib/auth'
+import { NextRequest, NextResponse } from "next/server";
+import { getCurrentUser } from "@/lib/auth";
 
-import crypto from "crypto"
-import { getDiagnosticTenantContext } from "@healthai/database"
+import crypto from "crypto";
+import { getDiagnosticTenantContext } from "@healthai/database";
 
 export async function POST(request: NextRequest) {
-    try {
-        const user = await getCurrentUser()
-        if (!user?.tenantId) {
-            return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-        }
-
-        const body = await request.json()
-        const { razorpay_order_id, razorpay_payment_id, razorpay_signature, orderId, patientId } = body
-
-        // Verify signature
-        const generatedSignature = crypto
-            .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET || "")
-            .update(`${razorpay_order_id}|${razorpay_payment_id}`)
-            .digest("hex")
-
-        if (generatedSignature !== razorpay_signature) {
-            return NextResponse.json(
-                { error: "Invalid payment signature" },
-                { status: 400 }
-            )
-        }
-
-        // Payment verified successfully
-        const { db } = await getDiagnosticTenantContext(user.tenantId)
-
-        // Update payment record
-        await db.payment.create({
-            data: {
-                tenantId: user.tenantId,
-                orderId,
-                patientId,
-                totalAmount: 0, // Will be updated from order
-                paidAmount: 0, // Will be updated from order
-                balanceAmount: 0,
-                paymentMethod: "UPI",
-                paymentStatus: "COMPLETED",
-                upiTransactionId: razorpay_payment_id,
-            },
-        })
-
-        return NextResponse.json({
-            success: true,
-            paymentId: razorpay_payment_id,
-        })
-    } catch (error: any) {
-        console.error("Error verifying payment:", error)
-        return NextResponse.json(
-            { error: error.message || "Failed to verify payment" },
-            { status: 500 }
-        )
+  try {
+    const user = await getCurrentUser();
+    if (!user?.tenantId) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
+
+    const body = await request.json();
+    const {
+      razorpay_order_id,
+      razorpay_payment_id,
+      razorpay_signature,
+      orderId,
+      patientId,
+    } = body;
+
+    // Verify signature
+    const generatedSignature = crypto
+      .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET || "")
+      .update(`${razorpay_order_id}|${razorpay_payment_id}`)
+      .digest("hex");
+
+    if (generatedSignature !== razorpay_signature) {
+      return NextResponse.json(
+        { error: "Invalid payment signature" },
+        { status: 400 },
+      );
+    }
+
+    // Payment verified successfully
+    const { db } = await getDiagnosticTenantContext(user.tenantId);
+
+    // Generate receipt number
+    const receiptNumber = `RCP-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+
+    // Update payment record
+    await db.payment.create({
+      data: {
+        tenantId: user.tenantId,
+        orderId,
+        patientId,
+        totalAmount: 0, // Will be updated from order
+        paidAmount: 0, // Will be updated from order
+        balanceAmount: 0,
+        paymentMethod: "UPI",
+        paymentStatus: "PAID",
+        upiTransactionId: razorpay_payment_id,
+        collectedBy: user.id,
+        receiptNumber,
+      },
+    });
+
+    return NextResponse.json({
+      success: true,
+      paymentId: razorpay_payment_id,
+    });
+  } catch (error: any) {
+    console.error("Error verifying payment:", error);
+    return NextResponse.json(
+      { error: error.message || "Failed to verify payment" },
+      { status: 500 },
+    );
+  }
 }

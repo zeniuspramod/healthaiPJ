@@ -1591,4 +1591,119 @@ export class HomeCollectionService {
       areaBreakdown,
     };
   }
+
+  /**
+   * Get pending samples for a phlebotomist
+   * Returns samples that have been collected but not yet submitted to the lab
+   *
+   * @param tenantId - Tenant identifier
+   * @param phlebotomistId - ID of the phlebotomist
+   * @returns Array of pending samples
+   */
+  static async getPendingSamples(
+    tenantId: string,
+    phlebotomistId: string,
+  ): Promise<
+    Array<{
+      id: string;
+      orderNumber: string;
+      barcodeNumber: string | null;
+      patientName: string;
+      collectedAt: Date | null;
+      tests: string[];
+    }>
+  > {
+    const { db } = await getDiagnosticTenantContext(tenantId);
+
+    const labOrders = await db.labOrder.findMany({
+      where: {
+        tenantId,
+        sourceType: "home_collection",
+        phlebotomistId,
+        status: "collected",
+        sampleCollectedAt: { not: null },
+        queueJoinedAt: null, // Not yet submitted (using queueJoinedAt as proxy for submittedAt)
+      },
+      include: {
+        patient: {
+          select: {
+            firstName: true,
+            lastName: true,
+          },
+        },
+        items: {
+          select: {
+            name: true,
+          },
+        },
+      },
+      orderBy: {
+        sampleCollectedAt: "desc",
+      },
+    });
+
+    return labOrders.map((order) => ({
+      id: order.id,
+      orderNumber: order.orderNumber,
+      barcodeNumber: order.barcodeNumber,
+      patientName: `${order.patient.firstName} ${order.patient.lastName}`,
+      collectedAt: order.sampleCollectedAt,
+      tests: order.items.map((item) => item.name),
+    }));
+  }
+
+  /**
+   * Get submitted samples that haven't been received yet
+   * Returns samples that have been submitted to the lab but not yet received
+   *
+   * @param tenantId - Tenant identifier
+   * @returns Array of submitted samples
+   */
+  static async getSubmittedSamples(tenantId: string): Promise<
+    Array<{
+      id: string;
+      orderNumber: string;
+      barcodeNumber: string | null;
+      patientName: string;
+      submittedAt: Date | null;
+      tests: string[];
+    }>
+  > {
+    const { db } = await getDiagnosticTenantContext(tenantId);
+
+    const labOrders = await db.labOrder.findMany({
+      where: {
+        tenantId,
+        sourceType: "home_collection",
+        status: "collected",
+        queueJoinedAt: { not: null }, // Submitted (using queueJoinedAt as proxy for submittedAt)
+        sampleReceivedAt: null, // Not yet received
+      },
+      include: {
+        patient: {
+          select: {
+            firstName: true,
+            lastName: true,
+          },
+        },
+        items: {
+          select: {
+            name: true,
+          },
+        },
+      },
+      orderBy: {
+        queueJoinedAt: "desc",
+      },
+    });
+
+    return labOrders.map((order) => ({
+      id: order.id,
+      orderNumber: order.orderNumber,
+      barcodeNumber: order.barcodeNumber,
+      patientName: `${order.patient.firstName} ${order.patient.lastName}`,
+      submittedAt: order.queueJoinedAt,
+      tests: order.items.map((item) => item.name),
+    }));
+  }
 }

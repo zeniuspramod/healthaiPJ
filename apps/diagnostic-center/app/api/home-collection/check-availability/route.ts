@@ -48,7 +48,9 @@ async function postHandler(request: NextRequest): Promise<NextResponse> {
     );
 
     // If available, get slots
-    let slots = [];
+    let slots: Awaited<
+      ReturnType<typeof HomeCollectionService.getAvailableSlots>
+    > = [];
     if (isAvailable) {
       slots = await HomeCollectionService.getAvailableSlots(
         user.tenantId,

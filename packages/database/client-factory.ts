@@ -85,7 +85,9 @@ export async function getTenantContext(
   });
 
   if (!tenant) {
-    throw new Error(`Tenant ${tenantId} not found`);
+    throw new Error(
+      `[TENANT_CONTEXT] Tenant ${tenantId} not found in management database. Please verify the tenant ID is correct.`,
+    );
   }
 
   // 2. Determine Data Plane Client
@@ -113,7 +115,7 @@ export async function getTenantContext(
 
       if (!config) {
         throw new Error(
-          `Tenant ${tenantId} is configured for ISOLATED but missing DB configuration`,
+          `[TENANT_CONTEXT] Tenant ${tenantId} is configured for ISOLATED deployment but missing database configuration. Ensure database provisioning completed successfully and connection details are stored.`,
         );
       }
 
@@ -171,7 +173,9 @@ export async function getDiagnosticTenantContext(
   });
 
   if (!tenant) {
-    throw new Error(`Tenant ${tenantId} not found`);
+    throw new Error(
+      `[DIAGNOSTIC_CONTEXT] Tenant ${tenantId} not found in management database. Please verify the tenant ID is correct.`,
+    );
   }
 
   // 2. Determine Data Plane Client
@@ -198,7 +202,7 @@ export async function getDiagnosticTenantContext(
 
       if (!config) {
         throw new Error(
-          `Tenant ${tenantId} is configured for ISOLATED but missing DB configuration`,
+          `[DIAGNOSTIC_CONTEXT] Tenant ${tenantId} is configured for ISOLATED deployment but missing database configuration. Ensure database provisioning completed successfully and connection details are stored.`,
         );
       }
 
@@ -249,14 +253,22 @@ export async function disconnectAll() {
   ]);
 
   // Disconnect tenant-specific clients
-  for (const [tenantId, client] of tenantClients.entries()) {
+  /*  for (const [tenantId, client] of tenantClients.entries()) {
+    await client.$disconnect();
+    console.log(
+      `[DB Factory] Disconnected Application client for tenant ${tenantId}`,
+    );
+  }"
+  */
+  // Disconnect tenant-specific clients
+  for (const [tenantId, client] of Array.from(tenantClients.entries())) {
     await client.$disconnect();
     console.log(
       `[DB Factory] Disconnected Application client for tenant ${tenantId}`,
     );
   }
 
-  for (const [tenantId, client] of diagnosticClients.entries()) {
+  for (const [tenantId, client] of Array.from(diagnosticClients.entries())) {
     await client.$disconnect();
     console.log(
       `[DB Factory] Disconnected Diagnostic client for tenant ${tenantId}`,

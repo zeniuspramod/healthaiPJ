@@ -84,5 +84,5 @@ async function postHandler(request: NextRequest): Promise<NextResponse> {
   }
 }
 
-export const GET = withRateLimit(getHandler, RateLimitPresets.common);
+export const GET = withRateLimit(getHandler, RateLimitPresets.general);
 export const POST = withRateLimit(postHandler, RateLimitPresets.userManagement);

@@ -12,7 +12,7 @@ import {
 import { useEffect, useState } from "react";
 
 export function ActiveQueueDisplay() {
-  const { activeQueue, loading } = useDashboard();
+  const { activeQueue, isLoading } = useDashboard();
   const [currentTime, setCurrentTime] = useState(Date.now());
 
   // Update current time every minute for real-time waiting timers
@@ -43,7 +43,7 @@ export function ActiveQueueDisplay() {
     return elapsed > 30; // Highlight if waiting more than 30 minutes
   };
 
-  if (loading) {
+  if (isLoading) {
     return (
       <Card className="h-full">
         <CardHeader>

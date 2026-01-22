@@ -153,13 +153,7 @@ async function patchHandler(req: NextRequest) {
             select: {
               timeWindow: true,
               areaName: true,
-              phlebotomist: {
-                select: {
-                  firstName: true,
-                  lastName: true,
-                  phone: true,
-                },
-              },
+              phlebotomistId: true,
             },
           },
         },
@@ -183,9 +177,7 @@ async function patchHandler(req: NextRequest) {
         // Create notification message based on status
         if (status === "en_route") {
           shouldSendNotification = true;
-          const phlebotomistName = appointment.homeCollectionSlot?.phlebotomist
-            ? `${appointment.homeCollectionSlot.phlebotomist.firstName} ${appointment.homeCollectionSlot.phlebotomist.lastName}`
-            : "our phlebotomist";
+          const phlebotomistName = "our phlebotomist";
 
           message =
             `Hello ${patientName},\n\n` +
@@ -238,16 +230,12 @@ async function patchHandler(req: NextRequest) {
 
     // Fetch lab order details for response
     let labOrder = null;
-    if (
-      updatedAppointment.labOrders &&
-      updatedAppointment.labOrders.length > 0
-    ) {
-      const firstLabOrder = updatedAppointment.labOrders[0];
+    if (updatedAppointment.labOrder) {
       labOrder = {
-        id: firstLabOrder.id,
-        orderNumber: firstLabOrder.orderNumber,
-        barcodeNumber: firstLabOrder.barcodeNumber || null,
-        status: firstLabOrder.status,
+        id: updatedAppointment.labOrder.id,
+        orderNumber: updatedAppointment.labOrder.orderNumber,
+        barcodeNumber: updatedAppointment.labOrder.barcodeNumber || null,
+        status: updatedAppointment.labOrder.status,
       };
     }
 
@@ -271,4 +259,7 @@ async function patchHandler(req: NextRequest) {
   }
 }
 
-export const PATCH = withRateLimit(patchHandler, RateLimitPresets.sensitive);
+export const PATCH = withRateLimit(
+  patchHandler,
+  RateLimitPresets.userManagement,
+);

@@ -1,13 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
-import { prisma } from "@healthai/database";
+import { getCurrentUser } from "@/lib/auth";
+import { getDiagnosticTenantContext } from "@healthai/database";
 
 export async function GET(request: NextRequest) {
   try {
-    const session = await getServerSession(authOptions);
-
-    if (!session?.user) {
+    const user = await getCurrentUser();
+    if (!user || !user.tenantId) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
@@ -21,9 +19,13 @@ export async function GET(request: NextRequest) {
       );
     }
 
+    // Get tenant-specific database context
+    const { db } = await getDiagnosticTenantContext(user.tenantId);
+
     // Check if sample has already been received
-    const labOrder = await prisma.labOrder.findFirst({
+    const labOrder = await db.labOrder.findFirst({
       where: {
+        tenantId: user.tenantId,
         barcodeNumber: barcode,
         collectionMode: "home_collection",
       },
