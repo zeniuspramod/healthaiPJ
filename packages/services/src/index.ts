@@ -100,6 +100,7 @@ export * from "./diagnostic/result-delivery-service";
 export * from "./diagnostic/package-service";
 export * from "./diagnostic/discount-service";
 export { PaymentService } from "./diagnostic/payment-service";
+export { ResultService } from "./diagnostic/result-service";
 export * from "./diagnostic/slot-management-service";
 export { QueueService } from "./diagnostic/queue-service";
 export { UserScheduleService } from "./diagnostic/user-schedule-service";
@@ -142,6 +143,15 @@ export type {
 } from "./diagnostic/capacity-service";
 export { HomeCollectionService } from "./diagnostic/home-collection-service";
 export { UnifiedAppointmentService } from "./diagnostic/unified-appointment-service";
+export { DashboardService } from "./diagnostic/dashboard-service";
+export type {
+  DashboardStats,
+  AnalyticsMetrics,
+  AppointmentStats,
+  LabOrderStats,
+  RevenueStats,
+  CommissionStats,
+} from "./diagnostic/dashboard-service";
 
 // Utils
 export * from "./utils/calendar";

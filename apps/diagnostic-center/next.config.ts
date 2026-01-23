@@ -7,7 +7,8 @@ const withPWA = withPWAInit({
   cacheOnFrontEndNav: true,
   aggressiveFrontEndNavCaching: true,
   reloadOnOnline: true,
-  disable: process.env.NODE_ENV === "development" && process.env.PWA_DEV !== "true",
+  disable:
+    process.env.NODE_ENV === "development" && process.env.PWA_DEV !== "true",
   workboxOptions: {
     disableDevLogs: true,
     runtimeCaching: [
@@ -85,14 +86,17 @@ const nextConfig: NextConfig = {
     "@healthai/services",
     "@healthai/config",
     "@healthai/integrations",
-    "@healthai/proxy"
+    "@healthai/proxy",
   ],
   // TypeScript errors are now fixed - removed ignoreBuildErrors workaround
   // Phase 1 complete: All Next.js 15+ async params issues resolved
+
+  // Webpack config required for PWA plugin (@ducanh2912/next-pwa)
+  // PWA plugins need webpack to inject service worker and workbox configurations
   webpack: (config) => {
     config.devtool = false;
     return config;
-  }
+  },
 };
 
 export default withPWA(nextConfig);

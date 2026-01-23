@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "node server.js",
-    "build": "next build --no-turbo",
+    "build": "next build",
     "start": "next start -p 3001",
     "lint": "eslint",
     "format": "prettier --write .",

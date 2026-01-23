@@ -47,13 +47,23 @@ export function initSocketServer(httpServer: HTTPServer) {
 }
 
 export function getSocketServer(): SocketIOServer | null {
-  return io;
+  // Check local io first, then fall back to global.io
+  if (io) {
+    return io;
+  }
+
+  // Check if Socket.IO was initialized in server.ts
+  if ((global as any).io) {
+    return (global as any).io;
+  }
+
+  return null;
 }
 
 // Helper functions to emit events
 export function emitQueueUpdate(tenantId: string, queueData: any) {
   if (io) {
-    io.to(`tenant:${tenantId}`).emit("queue-update", queueData);
+    io.to(`tenant:${tenantId}`).emit("queue:updated", queueData);
   }
 }
 

@@ -20,47 +20,42 @@ export interface QueueItem {
 export class QueueService {
   /**
    * Generate lab queue token (persistent) with race condition protection
+   * Uses database transaction with row locking to prevent duplicate tokens
    */
   static async generateLabToken(tenantId: string): Promise<string> {
     const { db } = await getDiagnosticTenantContext(tenantId);
 
-    // Get today's date range
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const tomorrow = new Date(today);
-    tomorrow.setDate(tomorrow.getDate() + 1);
+    // Use transaction with row locking to prevent race conditions
+    return await db.$transaction(async (tx) => {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const tomorrow = new Date(today);
+      tomorrow.setDate(tomorrow.getDate() + 1);
 
-    // Use a transaction to prevent race conditions
-    // Find the highest token number for today
-    const orders = await db.labOrder.findMany({
-      where: {
-        tenantId,
-        createdAt: {
-          gte: today,
-          lt: tomorrow,
-        },
-        queueToken: { not: null },
-      },
-      select: { queueToken: true },
-      orderBy: { createdAt: "desc" },
-    });
+      // Use FOR UPDATE to lock the last order row
+      // This prevents concurrent requests from getting the same max number
+      const lastOrder = await tx.$queryRaw<Array<{ queueToken: string }>>`
+        SELECT "queueToken"
+        FROM "lab_orders"
+        WHERE "tenantId" = ${tenantId}
+          AND "createdAt" >= ${today}
+          AND "createdAt" < ${tomorrow}
+          AND "queueToken" IS NOT NULL
+        ORDER BY "queueToken" DESC
+        LIMIT 1
+        FOR UPDATE
+      `;
 
-    // Extract all token numbers and find the maximum
-    let maxNumber = 0;
-    for (const order of orders) {
-      if (order.queueToken) {
-        const match = order.queueToken.match(/A(\d+)/);
+      let nextNumber = 1;
+      if (lastOrder.length > 0 && lastOrder[0].queueToken) {
+        const match = lastOrder[0].queueToken.match(/A(\d+)/);
         if (match) {
-          const num = parseInt(match[1]);
-          if (num > maxNumber) {
-            maxNumber = num;
-          }
+          nextNumber = parseInt(match[1]) + 1;
         }
       }
-    }
 
-    const nextNumber = maxNumber + 1;
-    return `A${nextNumber.toString().padStart(3, "0")}`;
+      return `A${nextNumber.toString().padStart(3, "0")}`;
+    });
   }
 
   /**
@@ -98,8 +93,22 @@ export class QueueService {
       throw new Error("Patient or order not found");
     }
 
-    // Generate persistent token
-    const token = await this.generateLabToken(tenantId);
+    // Check if order already has a token (avoid duplicate token assignment)
+    let token = order.queueToken;
+
+    if (!token) {
+      // Generate persistent token only if not already assigned
+      token = await this.generateLabToken(tenantId);
+
+      // Store token in database using update (not updateMany to avoid race conditions)
+      await db.labOrder.update({
+        where: { id: orderId },
+        data: {
+          queueToken: token,
+          status: "pending",
+        },
+      });
+    }
 
     const tests = order.items
       .map(
@@ -121,15 +130,6 @@ export class QueueService {
       priority: order.priority === "stat" ? "urgent" : "normal",
       timestamp: new Date(),
     };
-
-    // Store token in database
-    await db.labOrder.updateMany({
-      where: { id: orderId, tenantId },
-      data: {
-        queueToken: token,
-        status: "pending",
-      },
-    });
 
     return queueItem;
   }

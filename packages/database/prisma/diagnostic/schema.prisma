@@ -821,7 +821,8 @@ model LabOrder {
   paymentStatus  String // "pending", "paid", "partial"
 
   // Queue Management
-  queueToken String? @unique
+  queueToken String?
+  queueDate  DateTime? // Date for which the queue token is valid
 
   // Workflow Timestamps (for analytics and TAT tracking)
   checkedInAt               DateTime? // When patient checked in/registered
@@ -852,6 +853,7 @@ model LabOrder {
   @@index([patientId])
   @@index([status])
   @@index([orderNumber])
+  @@unique([tenantId, queueToken, queueDate], name: "unique_queue_token_per_day")
   @@map("lab_orders")
 }
 
@@ -962,6 +964,9 @@ model LabResult {
   reportDate   DateTime @default(now())
 
   status String // "draft", "verified", "released"
+
+  // Entry tracking
+  enteredBy String // User who entered the results
 
   // Verification
   verifiedBy String?

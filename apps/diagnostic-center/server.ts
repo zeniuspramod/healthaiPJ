@@ -35,7 +35,7 @@ app.prepare().then(() => {
 
   // Initialize Socket.IO
   const io = new SocketIOServer(httpServer, {
-    path: "/api/socket/io",
+    path: "/api/socket",
     addTrailingSlash: false,
     cors: {
       origin: process.env.NEXT_PUBLIC_APP_URL || "*",
@@ -414,7 +414,7 @@ app.prepare().then(() => {
       console.info(`
 ╔════════════════════════════════════════════════════════╗
 ║  🏥 Diagnostic Center Server                          ║
-║  ⚡ Socket.IO Active: /api/socket/io                  ║
+║  ⚡ Socket.IO Active: /api/socket                     ║
 ║  🎙️ Voice Agent Active: /api/voice/stream             ║
 ║  🧪 Voice Test Active: /api/voice/test                ║
 ╠════════════════════════════════════════════════════════╣

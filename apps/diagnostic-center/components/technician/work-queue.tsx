@@ -40,7 +40,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { SampleCollectionModal } from "./sample-collection-modal";
-import { ResultEntryModal } from "./result-entry-modal";
+import { EnhancedResultEntryModal } from "./enhanced-result-entry-modal";
 import { toast } from "sonner";
 
 interface QueueItem {
@@ -48,8 +48,11 @@ interface QueueItem {
   token: string;
   orderNumber: string;
   patientName: string;
+  patientAge: number;
+  patientGender: "male" | "female" | "other";
   mrn: string;
   tests: string[];
+  testIds: string[]; // Array of test/package IDs for EnhancedResultEntryModal
   parameters: any[]; // Store the full parameter objects for the modal
   status: "pending" | "collecting" | "collected" | "processing" | "completed";
   priority: "normal" | "urgent";
@@ -81,10 +84,53 @@ export function TechnicianWorkQueue() {
         const data = await res.json();
         const queueItems = (data || []).map((order: any) => {
           // Collect all parameters from all tests in the order
-          const allParameters = (order.items || []).flatMap(
-            (item: any) =>
-              item.test?.parameters || item.package?.parameters || [],
-          );
+          // Handle both packages (with parameters) and simple tests (test itself is the parameter)
+          const allParameters = (order.items || []).flatMap((item: any) => {
+            // Handle package items
+            if (item.package) {
+              const packageName = item.package.name || "Unknown Package";
+              const params = item.package.parameters || [];
+
+              return params.map((param: any) => ({
+                ...param,
+                testName: packageName, // Package name
+                parameterName: param.name, // Parameter name
+              }));
+            }
+
+            // Handle test items
+            if (item.test) {
+              const testName = item.test.name || "Unknown Test";
+              const params = item.test.parameters || [];
+
+              if (params.length > 0) {
+                // Test with multiple parameters
+                return params.map((param: any) => ({
+                  ...param,
+                  testName: testName, // Test name
+                  parameterName: param.name, // Parameter name
+                }));
+              } else {
+                // Simple test - the test itself is the parameter
+                return [
+                  {
+                    id: item.test.id || item.id,
+                    testName: testName,
+                    parameterName: testName, // For simple tests, parameter name = test name
+                    name: testName,
+                    unit: item.test.unit || "",
+                    referenceRange:
+                      item.test.referenceRange || item.test.normalRange || "",
+                    criticalMin: item.test.criticalValueMin,
+                    criticalMax: item.test.criticalValueMax,
+                  },
+                ];
+              }
+            }
+
+            // Fallback for unknown item types
+            return [];
+          });
 
           return {
             id: order.id,
@@ -94,10 +140,16 @@ export function TechnicianWorkQueue() {
             patientName: order.patient
               ? `${order.patient.firstName} ${order.patient.lastName}`
               : "Unknown",
+            patientAge: order.patient?.age || 0,
+            patientGender: order.patient?.gender || "other",
             tests:
               order.items?.map(
                 (item: any) =>
                   item.test?.name || item.package?.name || item.name,
+              ) || [],
+            testIds:
+              order.items?.map(
+                (item: any) => item.test?.id || item.package?.id || item.id,
               ) || [],
             parameters: allParameters,
             status: order.status,
@@ -332,11 +384,13 @@ export function TechnicianWorkQueue() {
                             </Button>
                           )
                         ) : item.status === "processing" ? (
-                          <ResultEntryModal
+                          <EnhancedResultEntryModal
                             orderId={item.id}
                             orderNumber={item.token}
                             patientName={item.patientName}
-                            tests={item.parameters}
+                            patientAge={item.patientAge}
+                            patientGender={item.patientGender}
+                            testIds={item.testIds}
                             onSuccess={fetchQueue}
                             trigger={
                               <Button

@@ -121,32 +121,18 @@ export class UnifiedAppointmentService {
       },
     });
 
-    // Reserve capacity
-    // Reserve capacity (Atomic check and update)
+    // Reserve capacity using CapacityService
     if (data.capacityBlockId) {
-      const result = await db.capacityBlock.updateMany({
-        where: {
-          id: data.capacityBlockId,
-          availableCapacity: { gte: capacityWeight }, // Ensure sufficient capacity
-        },
-        data: {
-          scheduledCount: { increment: 1 },
-          availableCapacity: { decrement: capacityWeight },
-        },
-      });
-
-      if (result.count === 0) {
-        // Determine if block exists or just full
-        const block = await db.capacityBlock.findUnique({
-          where: { id: data.capacityBlockId },
-        });
-        if (!block) {
-          throw new Error("Capacity Block not found");
-        } else {
-          throw new Error(
-            `Insufficient capacity. Required: ${capacityWeight}, Available: ${block.availableCapacity}`,
-          );
-        }
+      try {
+        await CapacityService.reserveCapacity(
+          tenantId,
+          data.capacityBlockId,
+          capacityWeight,
+        );
+      } catch (error: any) {
+        // If capacity reservation fails, delete the appointment
+        await db.appointment.delete({ where: { id: appointment.id } });
+        throw error;
       }
     }
 
@@ -159,21 +145,45 @@ export class UnifiedAppointmentService {
     if (data.tests && data.tests.length > 0) {
       const { LabOrderService } = await import("./lab-order-service");
 
-      // Fetch test names from database
-      const testIds = data.tests.map((t) => t.testId);
-      const labTests = await db.labTest.findMany({
-        where: {
-          id: { in: testIds },
-          tenantId,
-        },
-        select: {
-          id: true,
-          name: true,
-        },
-      });
+      // Separate tests and packages
+      const testItems = data.tests.filter((t) => t.testType === "test");
+      const packageItems = data.tests.filter((t) => t.testType === "package");
 
-      // Create a map for quick lookup
+      // Fetch test names from database
+      const testIds = testItems.map((t) => t.testId);
+      const packageIds = packageItems.map((t) => t.testId);
+
+      const labTests =
+        testIds.length > 0
+          ? await db.labTest.findMany({
+              where: {
+                id: { in: testIds },
+                tenantId,
+              },
+              select: {
+                id: true,
+                name: true,
+              },
+            })
+          : [];
+
+      const testPackages =
+        packageIds.length > 0
+          ? await db.testPackage.findMany({
+              where: {
+                id: { in: packageIds },
+                tenantId,
+              },
+              select: {
+                id: true,
+                name: true,
+              },
+            })
+          : [];
+
+      // Create maps for quick lookup
       const testNameMap = new Map(labTests.map((t) => [t.id, t.name]));
+      const packageNameMap = new Map(testPackages.map((p) => [p.id, p.name]));
 
       await LabOrderService.createOrder(tenantId, {
         patientId: data.patientId,
@@ -183,17 +193,30 @@ export class UnifiedAppointmentService {
           data.bookingType === "home_collection"
             ? "home_collection"
             : "walk_in",
-        items: data.tests.map((test) => ({
-          itemType: "test",
-          testId: test.testId,
-          name: testNameMap.get(test.testId) || "Unknown Test",
-          price: test.price,
-        })),
+        items: data.tests.map((test) => {
+          if (test.testType === "package") {
+            return {
+              itemType: "package" as const,
+              packageId: test.testId,
+              name: packageNameMap.get(test.testId) || "Unknown Package",
+              price: test.price,
+            };
+          } else {
+            return {
+              itemType: "test" as const,
+              testId: test.testId,
+              name: testNameMap.get(test.testId) || "Unknown Test",
+              price: test.price,
+            };
+          }
+        }),
         collectionAddress: data.collectionAddress,
         collectionDate: data.appointmentDate,
         collectionTimeSlot: data.appointmentTime,
         // Set checkedInAt for walk-in appointments (already at center)
         checkedInAt: data.bookingType === "walk_in" ? new Date() : undefined,
+        // Set queueJoinedAt for walk-in appointments
+        queueJoinedAt: data.bookingType === "walk_in" ? new Date() : undefined,
       });
     }
 
@@ -263,46 +286,39 @@ export class UnifiedAppointmentService {
             testId,
           );
 
-    // 2. Generate potential slots (9 AM - 5 PM, every 30 min)
-    const allSlots = this.generateTimeSlots(date, "09:00", "17:00", 30);
+    // 2. Get ACTUAL capacity blocks from CapacityService (single query)
+    const capacityBlocks = await CapacityService.getAvailableCapacity(
+      tenantId,
+      testType,
+      date,
+    );
 
-    // 3. Filter by test constraints
-    let availableSlots = allSlots;
-
-    // Morning only (fasting tests)
-    if (constraint?.morningOnly) {
-      availableSlots = availableSlots.filter((s) => s.time < "12:00");
-    }
-
-    // 4. Check capacity for each slot
-    const slotsWithCapacity = [];
-    for (const slot of availableSlots) {
-      const capacity = await CapacityService.getAvailableCapacity(
-        tenantId,
-        testType, // Use testType as serviceType
-        date,
-      );
-
-      // Find matching hour block
-      const matchingBlock = capacity.find(
-        (c) => c.hourBlock === slot.hourBlock,
-      );
-
-      if (
-        matchingBlock &&
-        matchingBlock.availableCapacity >= (constraint?.capacityWeight || 1)
-      ) {
-        slotsWithCapacity.push({
-          time: slot.time,
-          available: true,
-          capacityBlockId: matchingBlock.id,
-          testingDuration: constraint.testingDuration,
-          capacityNeeded: constraint.capacityWeight,
-        });
+    // 3. Filter by test constraints (in memory - fast)
+    const availableSlots = capacityBlocks.filter((block) => {
+      // Morning only check (fasting tests)
+      if (constraint?.morningOnly) {
+        const hour = parseInt(block.hourBlock.split(":")[0]);
+        if (hour >= 12) return false;
       }
-    }
 
-    return slotsWithCapacity;
+      // Capacity check
+      if (block.availableCapacity < (constraint?.capacityWeight || 1)) {
+        return false;
+      }
+
+      return block.isAvailable;
+    });
+
+    // 4. Transform to expected format
+    return availableSlots.map((block) => ({
+      time: block.hourBlock.split("-")[0].trim(),
+      hourBlock: block.hourBlock,
+      available: true,
+      capacityBlockId: block.id,
+      testingDuration: constraint?.testingDuration,
+      capacityNeeded: constraint?.capacityWeight || 1,
+      remainingCapacity: block.availableCapacity,
+    }));
   }
 
   /**
@@ -320,43 +336,6 @@ export class UnifiedAppointmentService {
 
     // Use timestamp-based number to avoid race conditions
     return `APT-${year}${month}${day}-${timestamp}`;
-  }
-
-  /**
-   * Generate time slots
-   */
-  private static generateTimeSlots(
-    date: Date,
-    startTime: string,
-    endTime: string,
-    intervalMinutes: number,
-  ): Array<{ time: string; hourBlock: string }> {
-    const slots = [];
-    const [startHour, startMin] = startTime.split(":").map(Number);
-    const [endHour, endMin] = endTime.split(":").map(Number);
-
-    let currentHour = startHour;
-    let currentMin = startMin;
-
-    while (
-      currentHour < endHour ||
-      (currentHour === endHour && currentMin < endMin)
-    ) {
-      const timeStr = `${String(currentHour).padStart(2, "0")}:${String(currentMin).padStart(2, "0")}`;
-      const hourBlockEnd =
-        currentMin + intervalMinutes >= 60 ? currentHour + 1 : currentHour;
-      const hourBlock = `${String(currentHour).padStart(2, "0")}:00-${String(hourBlockEnd).padStart(2, "0")}:00`;
-
-      slots.push({ time: timeStr, hourBlock });
-
-      currentMin += intervalMinutes;
-      if (currentMin >= 60) {
-        currentHour += 1;
-        currentMin = 0;
-      }
-    }
-
-    return slots;
   }
 
   /**
@@ -397,25 +376,22 @@ export class UnifiedAppointmentService {
       );
     }
 
-    // Release old capacity
+    // Release old capacity using CapacityService
     if (currentAppointment.capacityBlockId) {
-      await db.capacityBlock.update({
-        where: { id: currentAppointment.capacityBlockId },
-        data: {
-          scheduledCount: { decrement: 1 },
-          availableCapacity: { increment: currentAppointment.capacityWeight },
-        },
-      });
+      await CapacityService.releaseCapacity(
+        tenantId,
+        currentAppointment.capacityBlockId,
+        currentAppointment.capacityWeight,
+        true, // wasScheduled
+      );
     }
 
-    // Reserve new capacity
-    await db.capacityBlock.update({
-      where: { id: newCapacityBlockId },
-      data: {
-        scheduledCount: { increment: 1 },
-        availableCapacity: { decrement: currentAppointment.capacityWeight },
-      },
-    });
+    // Reserve new capacity using CapacityService
+    await CapacityService.reserveCapacity(
+      tenantId,
+      newCapacityBlockId,
+      currentAppointment.capacityWeight,
+    );
 
     // Update appointment
     const appointment = await db.appointment.update({
@@ -453,15 +429,14 @@ export class UnifiedAppointmentService {
       throw new Error("Appointment not found");
     }
 
-    // Release capacity
+    // Release capacity using CapacityService
     if (appointment.capacityBlockId) {
-      await db.capacityBlock.update({
-        where: { id: appointment.capacityBlockId },
-        data: {
-          scheduledCount: { decrement: 1 },
-          availableCapacity: { increment: appointment.capacityWeight },
-        },
-      });
+      await CapacityService.releaseCapacity(
+        tenantId,
+        appointment.capacityBlockId,
+        appointment.capacityWeight,
+        true, // wasScheduled
+      );
     }
 
     // Update appointment status

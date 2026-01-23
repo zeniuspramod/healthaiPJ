@@ -1,9 +1,7 @@
 {
-    "*.{ts,tsx}": [
-        "eslint --fix",
-        "prettier --write"
-    ],
-    "*.{json,md}": [
-        "prettier --write"
-    ]
+  "*.{ts,tsx}": [
+    "eslint --fix --ignore-pattern 'documentation/**'",
+    "prettier --write --ignore-path .prettierignore"
+  ],
+  "*.{json,md}": ["prettier --write --ignore-path .prettierignore"]
 }

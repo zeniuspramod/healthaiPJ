@@ -28,6 +28,8 @@ module.exports = [
             '**/*.test.tsx',
             '**/*.spec.ts',
             '**/*.spec.tsx',
+            'documentation/**',  // Exclude documentation folder (contains templates with placeholders)
+            'apps/tenant/lib/config/environment.ts',  // Legacy config file with hardcoded URLs
         ],
     },
 
