@@ -1053,33 +1053,59 @@ export class ImagingOrderService {
   ) {
     const { db } = await getDiagnosticTenantContext(tenantId);
 
-    // Verify order exists and is verified
-    const order = await db.imagingOrder.findFirst({
-      where: { id: orderId, tenantId },
+    return await db.$transaction(async (tx) => {
+      // Verify order exists and is verified
+      const order = await tx.imagingOrder.findFirst({
+        where: { id: orderId, tenantId },
+      });
+
+      if (!order) {
+        throw new Error("Imaging order not found");
+      }
+
+      if (order.status !== "verified") {
+        throw new Error("Only verified reports can be released");
+      }
+
+      // Update to released status
+      const releasedOrder = await tx.imagingOrder.update({
+        where: { id: orderId, tenantId },
+        data: {
+          status: "released",
+          updatedAt: new Date(),
+        },
+        include: {
+          patient: true,
+          items: true,
+        },
+      });
+
+      // Sync appointment status if this order is linked to an appointment
+      // Find appointment by serviceId (which links to this imaging order)
+      const appointment = await tx.appointment.findFirst({
+        where: {
+          tenantId,
+          serviceId: orderId,
+          serviceType: "imaging",
+        },
+        select: {
+          id: true,
+        },
+      });
+
+      if (appointment) {
+        const { UnifiedAppointmentService } =
+          await import("./unified-appointment-service");
+        await UnifiedAppointmentService.syncAppointmentStatusFromOrder(
+          tenantId,
+          appointment.id,
+          "released",
+          "imaging",
+        );
+      }
+
+      return releasedOrder;
     });
-
-    if (!order) {
-      throw new Error("Imaging order not found");
-    }
-
-    if (order.status !== "verified") {
-      throw new Error("Only verified reports can be released");
-    }
-
-    // Update to released status
-    const releasedOrder = await db.imagingOrder.update({
-      where: { id: orderId, tenantId },
-      data: {
-        status: "released",
-        updatedAt: new Date(),
-      },
-      include: {
-        patient: true,
-        items: true,
-      },
-    });
-
-    return releasedOrder;
   }
 
   /**

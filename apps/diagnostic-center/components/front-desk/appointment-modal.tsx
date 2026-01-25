@@ -66,25 +66,33 @@ export function AppointmentModal({ children }: { children: React.ReactNode }) {
         };
       }
 
+      const requestBody = {
+        patient,
+        tests,
+        slot: slotData,
+        bookingType,
+        appointmentType:
+          bookingType === "scheduled" ? appointmentType : undefined,
+        // Home Collection Fields
+        collectionAddress: collectionAddress
+          ? `${collectionAddress.addressLine1}, ${collectionAddress.city}, ${collectionAddress.state}`
+          : undefined,
+        collectionPincode: collectionAddress?.pincode,
+        collectionLandmark: collectionAddress?.landmark,
+        homeCollectionSlotId: slotData.homeCollectionSlotId,
+        capacityBlockId: slotData.capacityBlockId,
+      };
+
+      console.log("[AppointmentModal] Submitting appointment:", {
+        patientGender: patient?.gender,
+        patientGenderType: typeof patient?.gender,
+        fullRequestBody: requestBody,
+      });
+
       const res = await fetch("/api/appointments", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          patient,
-          tests,
-          slot: slotData,
-          bookingType,
-          appointmentType:
-            bookingType === "scheduled" ? appointmentType : undefined,
-          // Home Collection Fields
-          collectionAddress: collectionAddress
-            ? `${collectionAddress.addressLine1}, ${collectionAddress.city}, ${collectionAddress.state}`
-            : undefined,
-          collectionPincode: collectionAddress?.pincode,
-          collectionLandmark: collectionAddress?.landmark,
-          homeCollectionSlotId: slotData.homeCollectionSlotId,
-          capacityBlockId: slotData.capacityBlockId,
-        }),
+        body: JSON.stringify(requestBody),
       });
 
       if (!res.ok) {

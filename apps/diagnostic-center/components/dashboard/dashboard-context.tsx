@@ -22,6 +22,7 @@ interface DashboardContextType {
   user: any | null;
   activeQueue: any[];
   refreshQueue: () => void;
+  refreshAppointments: () => void;
   isLoading: boolean;
 }
 
@@ -37,6 +38,12 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
 
   const role = user?.role || null;
   const tenantId = user?.tenantId || null;
+
+  // Function to trigger appointment refresh via custom event
+  const refreshAppointments = useCallback(() => {
+    console.log("[Dashboard] Triggering appointment refresh via custom event");
+    window.dispatchEvent(new CustomEvent("refreshAppointments"));
+  }, []);
 
   // Fetch user info
   useEffect(() => {
@@ -138,6 +145,27 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
       refreshData(); // Refresh queue when result is released
     };
 
+    const handleAppointmentCreated = (data: any) => {
+      console.log("[Dashboard] Appointment created:", data);
+      refreshAppointments(); // Refresh appointments widget
+    };
+
+    const handleAppointmentCheckedIn = (data: any) => {
+      console.log("[Dashboard] Appointment checked in:", data);
+      refreshAppointments(); // Refresh appointments widget
+      refreshData(); // Also refresh queue
+    };
+
+    const handleAppointmentRescheduled = (data: any) => {
+      console.log("[Dashboard] Appointment rescheduled:", data);
+      refreshAppointments(); // Refresh appointments widget
+    };
+
+    const handleAppointmentCancelled = (data: any) => {
+      console.log("[Dashboard] Appointment cancelled:", data);
+      refreshAppointments(); // Refresh appointments widget
+    };
+
     // Listen for events
     socket.on("queue:updated", handleQueueUpdate);
     socket.on("queue:item:added", handleQueueItemAdded);
@@ -145,6 +173,10 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
     socket.on("queue:item:removed", handleQueueItemRemoved);
     socket.on("lab-result:verified", handleLabResultVerified);
     socket.on("lab-result:released", handleLabResultReleased);
+    socket.on("appointment:created", handleAppointmentCreated);
+    socket.on("appointment:checked-in", handleAppointmentCheckedIn);
+    socket.on("appointment:rescheduled", handleAppointmentRescheduled);
+    socket.on("appointment:cancelled", handleAppointmentCancelled);
 
     console.log(
       "[Dashboard] Socket.IO event listeners registered successfully",
@@ -158,8 +190,12 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
       socket.off("queue:item:removed", handleQueueItemRemoved);
       socket.off("lab-result:verified", handleLabResultVerified);
       socket.off("lab-result:released", handleLabResultReleased);
+      socket.off("appointment:created", handleAppointmentCreated);
+      socket.off("appointment:checked-in", handleAppointmentCheckedIn);
+      socket.off("appointment:rescheduled", handleAppointmentRescheduled);
+      socket.off("appointment:cancelled", handleAppointmentCancelled);
     };
-  }, [socket, connected, tenantId, refreshData]); // Include all dependencies
+  }, [socket, connected, tenantId, refreshData, refreshAppointments]); // Include all dependencies
 
   return (
     <DashboardContext.Provider
@@ -170,6 +206,7 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
         user,
         activeQueue,
         refreshQueue: refreshData,
+        refreshAppointments,
         isLoading,
       }}
     >

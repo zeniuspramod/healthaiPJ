@@ -553,22 +553,22 @@ This implementation plan refactors 15-20 critical APIs across four domains (Lab 
 
 ### Domain 4: Appointments Management
 
-- [ ] 19. Refactor GET /api/appointments
-  - [ ] 19.1 Analyze current implementation and document behavior
+- [x] 19. Refactor GET /api/appointments
+  - [x] 19.1 Analyze current implementation and document behavior
     - Review existing API route code
     - Check if partially using UnifiedAppointmentService
     - Document all filter parameters
     - Document response schema
     - Identify remaining database queries to extract
     - _Requirements: 4.1, 4.5, 4.1, 4.2_
-  - [ ] 19.2 Discuss with user and get approval
+  - [x] 19.2 Discuss with user and get approval
     - Present API to be refactored: GET /api/appointments
     - Describe changes: Replace raw DB queries with UnifiedAppointmentService.getAppointments
     - Identify impacted pages: Appointments list
     - **CRITICAL: STOP and wait for explicit user approval before proceeding to 19.3**
     - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
     - _Requirements: 9.2, 10.2_
-  - [ ] 19.3 Create or enhance UnifiedAppointmentService.getAppointments() method
+  - [x] 19.3 Create or enhance UnifiedAppointmentService.getAppointments() method
     - Add or enhance method in UnifiedAppointmentService
     - Accept tenant context and filter parameters
     - Implement all filtering logic
@@ -578,7 +578,7 @@ This implementation plan refactors 15-20 critical APIs across four domains (Lab 
     - **MUST follow service-template.ts structure**
     - **Include JSDoc comments as per template**
     - _Requirements: 4.1, 4.5, 4.7, 4.8, 12.1_
-  - [ ] 19.4 Update API route to use service method
+  - [x] 19.4 Update API route to use service method
     - Remove all remaining Prisma client calls
     - Call UnifiedAppointmentService.getAppointments()
     - Maintain exact request/response schemas
@@ -587,24 +587,24 @@ This implementation plan refactors 15-20 critical APIs across four domains (Lab 
     - **Use proper JSDoc comments as per template**
     - **Use NextResponse.json() with proper error objects**
     - _Requirements: 4.1, 5.1, 5.2, 5.1, 6.1_
-  - [ ] 19.5 Provide manual testing instructions and wait for approval
+  - [x] 19.5 Provide manual testing instructions and wait for approval
     - Document example requests with various filters
     - User performs testing and approves
     - _Requirements: 9.2, 10.1_
 
-- [ ] 20. Verify and enhance POST /api/appointments
-  - [ ] 20.1 Analyze current implementation
+- [x] 20. Verify and enhance POST /api/appointments
+  - [x] 20.1 Analyze current implementation
     - Check if partially using UnifiedAppointmentService
     - Document any raw DB queries that remain
     - _Requirements: 4.1, 6.1_
-  - [ ] 20.2 Discuss with user and get approval
+  - [x] 20.2 Discuss with user and get approval
     - Present analysis findings
     - Describe changes needed (if any)
     - Identify impacted pages: Appointment creation flow
     - **CRITICAL: STOP and wait for explicit user approval before proceeding to 20.3**
     - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
     - _Requirements: 9.2, 10.2_
-  - [ ] 20.3 Enhance service method if needed
+  - [x] 20.3 Enhance service method if needed
     - Complete any partial service implementation
     - Ensure transaction usage for multi-step creation
     - Support both lab order and imaging order appointments
@@ -613,32 +613,32 @@ This implementation plan refactors 15-20 critical APIs across four domains (Lab 
     - **MUST follow service-template.ts structure**
     - **Include JSDoc comments as per template**
     - _Requirements: 4.6, 4.7, 4.8, 13.7_
-  - [ ] 20.4 Update API route if needed
+  - [x] 20.4 Update API route if needed
     - Remove any remaining raw DB queries
     - **MUST follow api-template.ts structure exactly**
     - **Include all 5 sections: Type Definitions, Handler Function with 5 steps, Exports**
     - **Use proper JSDoc comments as per template**
     - **Use NextResponse.json() with proper error objects**
     - _Requirements: 5.1, 6.1_
-  - [ ] 20.5 Provide manual testing instructions and wait for approval
+  - [x] 20.5 Provide manual testing instructions and wait for approval
     - Document example creation requests for both order types
     - User performs testing and approves
     - _Requirements: 9.2, 10.1_
 
-- [ ] 21. Refactor GET /api/appointments/[id]
-  - [ ] 21.1 Analyze current implementation and document behavior
+- [x] 21. Refactor GET /api/appointments/[id]
+  - [x] 21.1 Analyze current implementation and document behavior
     - Review existing API route code
     - Document response schema with related data
     - Identify database queries to extract
     - _Requirements: 4.2, 4.2_
-  - [ ] 21.2 Discuss with user and get approval
+  - [x] 21.2 Discuss with user and get approval
     - Present API to be refactored: GET /api/appointments/[id]
     - Describe changes: Replace raw DB queries with UnifiedAppointmentService.getAppointmentById
     - Identify impacted pages: Appointment details page
     - **CRITICAL: STOP and wait for explicit user approval before proceeding to 21.3**
     - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
     - _Requirements: 9.2, 10.2_
-  - [ ] 21.3 Create UnifiedAppointmentService.getAppointmentById() method
+  - [x] 21.3 Create UnifiedAppointmentService.getAppointmentById() method
     - Add method to UnifiedAppointmentService
     - Accept tenant context and appointment ID
     - Verify tenant ownership
@@ -647,7 +647,7 @@ This implementation plan refactors 15-20 critical APIs across four domains (Lab 
     - **MUST follow service-template.ts structure**
     - **Include JSDoc comments as per template**
     - _Requirements: 4.2, 4.7, 4.8, 12.1_
-  - [ ] 21.4 Update API route to use service method
+  - [x] 21.4 Update API route to use service method
     - Remove all Prisma client calls
     - Call UnifiedAppointmentService.getAppointmentById()
     - Maintain exact response schema
@@ -656,25 +656,25 @@ This implementation plan refactors 15-20 critical APIs across four domains (Lab 
     - **Use proper JSDoc comments as per template**
     - **Use NextResponse.json() with proper error objects**
     - _Requirements: 4.2, 5.2, 5.1, 6.1_
-  - [ ] 21.5 Provide manual testing instructions and wait for approval
+  - [x] 21.5 Provide manual testing instructions and wait for approval
     - Document example requests
     - User performs testing and approves
     - _Requirements: 9.2, 10.1_
 
-- [ ] 22. Refactor PUT /api/appointments/[id]
-  - [ ] 22.1 Analyze current implementation and document behavior
+- [x] 22. Refactor PUT /api/appointments/[id]
+  - [x] 22.1 Analyze current implementation and document behavior
     - Review existing API route code
     - Document request schema and validation
     - Identify database queries to extract
     - _Requirements: 4.3, 5.1, 8.1_
-  - [ ] 22.2 Discuss with user and get approval
+  - [x] 22.2 Discuss with user and get approval
     - Present API to be refactored: PUT /api/appointments/[id]
     - Describe changes: Replace raw DB queries with UnifiedAppointmentService.updateAppointment
     - Identify impacted pages: Appointment updates
     - **CRITICAL: STOP and wait for explicit user approval before proceeding to 22.3**
     - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
     - _Requirements: 9.2, 10.2_
-  - [ ] 22.3 Create UnifiedAppointmentService.updateAppointment() method
+  - [x] 22.3 Create UnifiedAppointmentService.updateAppointment() method
     - Add method to UnifiedAppointmentService
     - Accept tenant context, appointment ID, and update data
     - Verify tenant ownership before update
@@ -683,7 +683,7 @@ This implementation plan refactors 15-20 critical APIs across four domains (Lab 
     - **MUST follow service-template.ts structure**
     - **Include JSDoc comments as per template**
     - _Requirements: 4.3, 4.6, 4.7, 4.8, 13.7_
-  - [ ] 22.4 Update API route to use service method
+  - [x] 22.4 Update API route to use service method
     - Remove all Prisma client calls
     - Call UnifiedAppointmentService.updateAppointment()
     - Maintain exact request/response schemas
@@ -692,7 +692,7 @@ This implementation plan refactors 15-20 critical APIs across four domains (Lab 
     - **Use proper JSDoc comments as per template**
     - **Use NextResponse.json() with proper error objects**
     - _Requirements: 4.3, 5.1, 5.2, 5.1, 6.1_
-  - [ ] 22.5 Provide manual testing instructions and wait for approval
+  - [x] 22.5 Provide manual testing instructions and wait for approval
     - Document example update requests
     - User performs testing and approves
     - _Requirements: 9.2, 10.1_
@@ -733,7 +733,7 @@ This implementation plan refactors 15-20 critical APIs across four domains (Lab 
     - User performs testing and approves
     - _Requirements: 9.2, 10.1_
 
-- [ ] 24. Appointments Domain Checkpoint
+- [x] 24. Appointments Domain Checkpoint
   - Verify all appointment APIs refactored
   - Verify no raw DB queries in appointment routes
   - Verify template compliance across domain

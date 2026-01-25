@@ -5,7 +5,7 @@ type PatientCreateData = {
   firstName: string;
   lastName: string;
   phone: string;
-  gender: "male" | "female" | "other";
+  gender?: "male" | "female" | "other";
   dateOfBirth?: Date | string | null;
   age?: number | null; // Added age field
   email?: string;

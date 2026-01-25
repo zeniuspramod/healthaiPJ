@@ -144,11 +144,178 @@ async function registerWalkInHandler(req: NextRequest): Promise<NextResponse> {
       );
     }
 
-    const { patient, tests, payment } = validation.data;
+    const { patient, tests, payment, appointmentId } = validation.data;
 
     // ------------------------------------------------------------------------
     // Step 3: Call Service Layer (Required - NO raw DB queries)
     // ------------------------------------------------------------------------
+
+    // If appointmentId is provided, this is a scheduled appointment check-in
+    if (appointmentId) {
+      console.log("[API] Checking in scheduled appointment:", appointmentId);
+
+      // Get the appointment to retrieve stored tests
+      const appointment = await UnifiedAppointmentService.getAppointmentById(
+        user.tenantId,
+        appointmentId,
+      );
+
+      if (!appointment) {
+        return NextResponse.json(
+          { error: "Appointment not found" },
+          { status: 404 },
+        );
+      }
+
+      // Parse stored tests from chiefComplaint
+      let storedTests: any[] = [];
+      try {
+        const parsed = JSON.parse(appointment.chiefComplaint || "{}");
+        storedTests = parsed.tests || [];
+      } catch (e) {
+        console.warn("Could not parse appointment tests:", e);
+      }
+
+      // Use provided tests if available, otherwise use stored tests
+      const testsToUse = tests.length > 0 ? tests : storedTests;
+
+      // Separate lab and imaging tests
+      const labTests = testsToUse.filter(
+        (t: any) => t.type === "TEST" || t.type === "PACKAGE",
+      );
+      const imagingTests = testsToUse.filter((t: any) => t.type === "IMAGING");
+
+      const timestamp = new Date();
+      let labOrder: any = null;
+      let imagingOrder: any = null;
+
+      // Create lab order if lab tests exist
+      if (labTests.length > 0) {
+        labOrder = await LabOrderService.createOrder(user.tenantId, {
+          patientId: appointment.patientId,
+          sourceType: "walk_in",
+          collectionMode: "walk_in",
+          collectionDate: timestamp,
+          checkedInAt: timestamp,
+          items: labTests.map((t: any) => ({
+            itemType: t.type === "PACKAGE" ? "package" : "test",
+            testId: t.type === "TEST" ? t.id : undefined,
+            packageId: t.type === "PACKAGE" ? t.id : undefined,
+            name: t.name,
+            price: t.price,
+          })),
+        });
+
+        console.log("[API] Created lab order:", labOrder.id);
+      }
+
+      // Create imaging order if imaging tests exist
+      if (imagingTests.length > 0) {
+        imagingOrder = await ImagingOrderService.createOrder(user.tenantId, {
+          patientId: appointment.patientId,
+          items: imagingTests.map((t: any) => ({
+            serviceId: t.id,
+            serviceName: t.name,
+            category: t.category || "imaging",
+            price: t.price,
+          })),
+          checkedInAt: timestamp,
+          queueJoinedAt: timestamp,
+        });
+
+        console.log("[API] Created imaging order:", imagingOrder.id);
+      }
+
+      // Update appointment status to in_progress
+      const { getDiagnosticTenantContext } = await import("@healthai/database");
+      const { db } = await getDiagnosticTenantContext(user.tenantId);
+
+      await db.appointment.update({
+        where: { id: appointmentId, tenantId: user.tenantId },
+        data: {
+          status: "in_progress",
+          checkedInAt: timestamp,
+          serviceId: labOrder?.id || imagingOrder?.id,
+          serviceType: labOrder ? "lab_test" : "imaging",
+        },
+      });
+
+      console.log("[API] Updated appointment status to in_progress");
+
+      // Emit Socket.IO events
+      SocketEvents.emitAppointmentCheckedIn(user.tenantId, {
+        ...appointment,
+        status: "in_progress",
+        checkedInAt: timestamp,
+      });
+
+      if (labOrder) {
+        SocketEvents.emitLabOrderCreated(user.tenantId, labOrder);
+        SocketEvents.emitQueueItemAdded(user.tenantId, {
+          id: labOrder.id,
+          patientName: `${patient.firstName} ${patient.lastName}`,
+          mrn: labOrder.mrn || appointment.patient?.mrn || "Pending",
+          status: labOrder.status,
+          priority: "routine",
+          timestamp: timestamp.toISOString(),
+          token: labOrder.queueToken,
+          queueToken: labOrder.queueToken,
+          orderNumber: labOrder.orderNumber,
+        });
+      }
+
+      if (imagingOrder) {
+        SocketEvents.emitImagingOrderCreated(user.tenantId, {
+          orderId: imagingOrder.id,
+          orderNumber: imagingOrder.orderNumber,
+          patientName: `${patient.firstName} ${patient.lastName}`,
+          queueToken: imagingOrder.queueToken || imagingOrder.orderNumber,
+        });
+      }
+
+      // Create payment if provided
+      if (payment && payment.amount > 0) {
+        const orderId = labOrder?.id || imagingOrder?.id;
+        if (orderId) {
+          const paymentRecord = await PaymentService.createPayment({
+            tenantId: user.tenantId,
+            orderId,
+            appointmentId,
+            patientId: appointment.patientId,
+            totalAmount: payment.amount,
+            paidAmount: payment.amount,
+            paymentMethod: payment.method,
+            collectedBy: user.id,
+            upiTransactionId:
+              payment.method === "UPI" ? payment.transactionId : undefined,
+            cardLast4:
+              payment.method === "CARD"
+                ? payment.transactionId?.slice(-4)
+                : undefined,
+            cashReceived:
+              payment.method === "CASH" ? payment.cashReceived : undefined,
+            changeGiven:
+              payment.method === "CASH" ? payment.changeGiven : undefined,
+          });
+
+          console.log("[API] Payment created:", paymentRecord.receiptNumber);
+        }
+      }
+
+      return NextResponse.json(
+        {
+          success: true,
+          patientId: appointment.patientId,
+          queueToken: labOrder?.queueToken || imagingOrder?.queueToken,
+          labOrderId: labOrder?.id,
+          imagingOrderId: imagingOrder?.id,
+          appointmentId: appointment.id,
+        },
+        { status: 200 },
+      );
+    }
+
+    // Otherwise, this is a walk-in registration (create new appointment)
 
     // Get tenant name for patient creation (if needed)
     const tenantName = "DIAG"; // Default - TODO: Get from TenantConfigService

@@ -44,15 +44,49 @@ export function RescheduleAppointmentDialog({
   const fetchAvailableSlots = async () => {
     setLoadingSlots(true);
     try {
+      // Format date as YYYY-MM-DD to avoid timezone issues (same as SlotSelection)
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      const dateStr = `${year}-${month}-${day}`;
+
       const res = await fetch(
-        `/api/schedules/available?date=${date.toISOString()}&serviceType=${appointment.serviceType}`,
+        `/api/capacity/available?date=${dateStr}&serviceType=${appointment.serviceType}`,
       );
       if (res.ok) {
         const data = await res.json();
-        setAvailableSlots(data);
+
+        // Filter out past slots if the selected date is today
+        const isToday = new Date().toDateString() === date.toDateString();
+        if (isToday) {
+          const now = new Date();
+          const currentHour = now.getHours();
+          const currentMinute = now.getMinutes();
+          const currentTimeInMinutes = currentHour * 60 + currentMinute;
+
+          const filteredSlots = data.filter((slot: any) => {
+            // Parse slot start time (e.g., "09:00" or "14:30")
+            const [slotHour, slotMinute] = slot.startTime
+              .split(":")
+              .map(Number);
+            const slotTimeInMinutes = slotHour * 60 + slotMinute;
+
+            // Only show slots that are at least 30 minutes in the future
+            return slotTimeInMinutes > currentTimeInMinutes + 30;
+          });
+
+          setAvailableSlots(filteredSlots);
+        } else {
+          setAvailableSlots(data);
+        }
+      } else {
+        const errorText = await res.text();
+        console.error("Failed to fetch slots:", errorText);
+        toast.error("Failed to load available slots");
       }
     } catch (error) {
       console.error("Error fetching slots:", error);
+      toast.error("Failed to load available slots");
     } finally {
       setLoadingSlots(false);
     }
@@ -72,7 +106,7 @@ export function RescheduleAppointmentDialog({
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            newSlotId: selectedSlot.id,
+            newCapacityBlockId: selectedSlot.capacityBlockId || selectedSlot.id,
             newDate: date.toISOString(),
             newTime: selectedSlot.startTime,
           }),
@@ -85,10 +119,13 @@ export function RescheduleAppointmentDialog({
         onOpenChange(false);
         setSelectedSlot(null);
       } else {
-        const error = await res.text();
-        toast.error(error);
+        const errorData = await res
+          .json()
+          .catch(() => ({ error: "Unknown error" }));
+        toast.error(errorData.error || "Failed to reschedule appointment");
       }
     } catch (error) {
+      console.error("Reschedule error:", error);
       toast.error("Failed to reschedule appointment");
     } finally {
       setLoading(false);

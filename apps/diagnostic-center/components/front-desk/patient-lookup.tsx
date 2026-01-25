@@ -105,22 +105,31 @@ export function PatientLookup({
       .then((data) => {
         // Handle new API response format: { patients: [], total, pageSize, currentPage }
         const patientsList = data.patients || data; // Support both old and new format
-        const patients = patientsList.map((p: any) => ({
-          id: p.id,
-          firstName: p.firstName,
-          lastName: p.lastName,
-          phone: p.phone,
-          gender: p.gender,
-          age:
-            p.age ||
-            (p.dateOfBirth
-              ? new Date().getFullYear() - new Date(p.dateOfBirth).getFullYear()
-              : 0),
-          dateOfBirth: p.dateOfBirth,
-          email: p.email,
-          address: p.addressLine1,
-          uhid: p.mrn,
-        }));
+        const patients = patientsList.map((p: any) => {
+          console.log("[PatientLookup] Mapping patient:", {
+            id: p.id,
+            name: `${p.firstName} ${p.lastName}`,
+            gender: p.gender,
+            genderType: typeof p.gender,
+          });
+          return {
+            id: p.id,
+            firstName: p.firstName,
+            lastName: p.lastName,
+            phone: p.phone,
+            gender: p.gender,
+            age:
+              p.age ||
+              (p.dateOfBirth
+                ? new Date().getFullYear() -
+                  new Date(p.dateOfBirth).getFullYear()
+                : 0),
+            dateOfBirth: p.dateOfBirth,
+            email: p.email,
+            address: p.addressLine1,
+            uhid: p.mrn,
+          };
+        });
         setResults(patients);
       })
       .catch((err) => {
@@ -461,7 +470,16 @@ export function PatientLookup({
             <div
               key={patient.id}
               className="flex items-center justify-between p-3 border rounded-lg hover:bg-muted/50 cursor-pointer transition-colors"
-              onClick={() => onSelect(patient)}
+              onClick={() => {
+                console.log("[PatientLookup] Selected patient:", {
+                  id: patient.id,
+                  name: `${patient.firstName} ${patient.lastName}`,
+                  gender: patient.gender,
+                  genderType: typeof patient.gender,
+                  fullPatient: patient,
+                });
+                onSelect(patient);
+              }}
             >
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">

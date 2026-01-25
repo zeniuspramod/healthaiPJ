@@ -747,11 +747,40 @@ export class LabOrderService {
   ) {
     const { db } = await getDiagnosticTenantContext(tenantId);
 
-    return await db.labOrder.update({
-      where: { id: orderId, tenantId },
-      data: {
-        resultsReleasedAt: new Date(),
-      },
+    return await db.$transaction(async (tx) => {
+      // Update lab order with results released timestamp
+      const updatedOrder = await tx.labOrder.update({
+        where: { id: orderId, tenantId },
+        data: {
+          resultsReleasedAt: new Date(),
+        },
+      });
+
+      // Sync appointment status if this order is linked to an appointment
+      // Find appointment by serviceId (which links to this lab order)
+      const appointment = await tx.appointment.findFirst({
+        where: {
+          tenantId,
+          serviceId: orderId,
+          serviceType: "lab",
+        },
+        select: {
+          id: true,
+        },
+      });
+
+      if (appointment) {
+        const { UnifiedAppointmentService } =
+          await import("./unified-appointment-service");
+        await UnifiedAppointmentService.syncAppointmentStatusFromOrder(
+          tenantId,
+          appointment.id,
+          "released",
+          "lab",
+        );
+      }
+
+      return updatedOrder;
     });
   }
 

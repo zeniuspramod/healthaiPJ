@@ -26,6 +26,7 @@ import { cn } from "@/lib/utils";
 import { RegistrationModal } from "../front-desk/registration-modal";
 import { RescheduleAppointmentDialog } from "../appointments/reschedule-appointment-dialog";
 import { CancelAppointmentDialog } from "../appointments/cancel-appointment-dialog";
+import { useDashboard } from "./dashboard-context";
 
 interface ScheduledAppointment {
   id: string;
@@ -37,6 +38,8 @@ interface ScheduledAppointment {
     firstName: string;
     lastName: string;
     phone: string;
+    email?: string | null;
+    gender?: string | null;
     mrn: string;
   };
   totalAmount?: number;
@@ -66,21 +69,41 @@ export function ScheduledAppointmentsWidget() {
     };
   }, []);
 
-  useEffect(() => {
-    fetchScheduledAppointments();
-  }, [selectedDate]);
-
   const fetchScheduledAppointments = async () => {
     setLoading(true);
     try {
       const dateParam = format(selectedDate, "yyyy-MM-dd");
-      // Filter by bookingType=scheduled to exclude home collection and walk-in
-      const res = await fetch(
-        `/api/appointments?date=${dateParam}&bookingType=scheduled&limit=20`,
+      console.log(
+        "[ScheduledAppointmentsWidget] Fetching appointments for date:",
+        dateParam,
       );
+      console.log(
+        "[ScheduledAppointmentsWidget] Selected date object:",
+        selectedDate,
+      );
+
+      // Filter by bookingType=scheduled and exclude cancelled appointments
+      const url = `/api/appointments?date=${dateParam}&bookingType=scheduled&status=scheduled,confirmed&limit=20`;
+      console.log("[ScheduledAppointmentsWidget] API URL:", url);
+
+      const res = await fetch(url);
       if (res.ok) {
         const data = await res.json();
+        console.log(
+          "[ScheduledAppointmentsWidget] Received appointments:",
+          data,
+        );
+        console.log(
+          "[ScheduledAppointmentsWidget] Number of appointments:",
+          data.length,
+        );
         setAppointments(data);
+      } else {
+        console.error(
+          "[ScheduledAppointmentsWidget] API error:",
+          res.status,
+          await res.text(),
+        );
       }
     } catch (error) {
       console.error("Error fetching scheduled appointments:", error);
@@ -89,6 +112,31 @@ export function ScheduledAppointmentsWidget() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchScheduledAppointments();
+  }, [selectedDate]);
+
+  // Listen for refresh events from dashboard context
+  useEffect(() => {
+    const handleRefresh = () => {
+      console.log(
+        "[ScheduledAppointmentsWidget] Received refresh event, calling fetchScheduledAppointments",
+      );
+      fetchScheduledAppointments();
+    };
+
+    window.addEventListener("refreshAppointments", handleRefresh);
+    console.log(
+      "[ScheduledAppointmentsWidget] Registered refreshAppointments event listener",
+    );
+    return () => {
+      console.log(
+        "[ScheduledAppointmentsWidget] Removing refreshAppointments event listener",
+      );
+      window.removeEventListener("refreshAppointments", handleRefresh);
+    };
+  }, [selectedDate]); // Re-subscribe when date changes
 
   const handleReschedule = (appointment: ScheduledAppointment) => {
     setSelectedAppointment(appointment);
@@ -101,6 +149,9 @@ export function ScheduledAppointmentsWidget() {
   };
 
   const handleSuccess = () => {
+    console.log(
+      "[ScheduledAppointmentsWidget] handleSuccess called - refreshing appointments",
+    );
     setRescheduleDialogOpen(false);
     setCancelDialogOpen(false);
     fetchScheduledAppointments();
@@ -116,6 +167,19 @@ export function ScheduledAppointmentsWidget() {
               Scheduled Appointments
             </CardTitle>
             <div className="flex items-center gap-2">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  console.log(
+                    "[ScheduledAppointmentsWidget] Manual refresh button clicked",
+                  );
+                  fetchScheduledAppointments();
+                }}
+                title="Refresh"
+              >
+                <RotateCcw className="h-4 w-4" />
+              </Button>
               <Popover>
                 <PopoverTrigger asChild>
                   <Button
