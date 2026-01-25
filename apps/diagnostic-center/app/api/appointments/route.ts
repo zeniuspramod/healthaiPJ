@@ -345,7 +345,7 @@ async function postHandler(req: NextRequest): Promise<NextResponse> {
           firstName: patient.firstName,
           lastName: patient.lastName,
           phone: patient.phone,
-          ...(patient.gender && { gender: patient.gender }),
+          gender: patient.gender || "other", // Default to "other" if not provided
           dateOfBirth: patient.dateOfBirth,
           email: patient.email ?? undefined,
           addressLine1: patient.addressLine1 ?? patient.address ?? undefined,

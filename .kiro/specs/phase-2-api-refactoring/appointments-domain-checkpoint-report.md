@@ -342,19 +342,24 @@ All refactored APIs maintain their exact contracts:
 
 ### ✅ Fixed Issues
 
-**Issue**: Type mismatch in POST /api/appointments
+**Issue**: Type mismatch in POST /api/appointments - gender field
 
 ```typescript
-// Issue-0: Type '"male" | "female" | "other" | null | undefined'
+// Issue: Type '"male" | "female" | "other" | null | undefined'
 // is not assignable to type '"male" | "female" | "other"'
 ```
 
-**Location**: `apps/diagnostic-center/app/api/appointments/route.ts` line ~343
+**Root Cause**:
+
+- The `gender` field in the Prisma schema is required (non-nullable)
+- The validation schema allowed `gender` to be optional/nullable
+- This created a type mismatch when creating patients
 
 **Resolution**: ✅ **FIXED**
 
-- Updated `PatientCreateData` type to make `gender` optional
-- Modified patient creation call to conditionally include gender only when present
+- Kept `PatientCreateData.gender` as required (matching database schema)
+- Updated API route to provide default value: `gender: patient.gender || "other"`
+- When gender is not provided, defaults to "other" to satisfy database constraint
 - Build now passes without errors
 
 **Status**: ✅ Resolved
