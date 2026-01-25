@@ -16,12 +16,18 @@ interface PaymentCollectionProps {
   amount: number;
   testIds?: string[];
   onPaymentComplete: (paymentDetails: any) => void;
+  showGstBreakdown?: boolean;
+  subtotal?: number;
+  gstAmount?: number;
 }
 
 export function PaymentCollection({
   amount,
   testIds = [],
   onPaymentComplete,
+  showGstBreakdown = false,
+  subtotal,
+  gstAmount,
 }: PaymentCollectionProps) {
   const [method, setMethod] = useState("CASH");
   const [cashGiven, setCashGiven] = useState("");
@@ -34,10 +40,10 @@ export function PaymentCollection({
 
   const discountAmount = appliedDiscount?.discountAmount || 0;
   const finalAmount = amount - discountAmount;
-  const changeAmount = Math.max(0, (parseInt(cashGiven) || 0) - finalAmount);
+  const changeAmount = Math.max(0, (parseFloat(cashGiven) || 0) - finalAmount);
   const isAmountValid =
     method === "CASH"
-      ? (parseInt(cashGiven) || 0) >= finalAmount
+      ? (parseFloat(cashGiven) || 0) >= finalAmount
       : !!transactionId;
 
   const applyDiscount = async () => {
@@ -94,7 +100,7 @@ export function PaymentCollection({
     originalAmount: amount,
     discountAmount,
     discountCode: appliedDiscount?.code,
-    cashGiven: method === "CASH" ? parseInt(cashGiven) : undefined,
+    cashGiven: method === "CASH" ? parseFloat(cashGiven) : undefined,
     changeReturned: method === "CASH" ? changeAmount : undefined,
     transactionId: method !== "CASH" ? transactionId : undefined,
     notes,
@@ -103,23 +109,65 @@ export function PaymentCollection({
   return (
     <div className="space-y-6">
       <div className="bg-primary/5 p-6 rounded-lg text-center">
-        <p className="text-sm text-muted-foreground uppercase tracking-wider mb-1">
-          Total Payable
-        </p>
-        {discountAmount > 0 ? (
+        {showGstBreakdown && subtotal && gstAmount ? (
           <>
-            <div className="text-2xl font-semibold text-muted-foreground line-through">
-              ₹{amount}
+            <p className="text-sm text-muted-foreground uppercase tracking-wider mb-2">
+              Amount Breakdown
+            </p>
+            <div className="space-y-1 mb-3">
+              <div className="flex justify-between text-sm">
+                <span className="text-muted-foreground">Subtotal:</span>
+                <span className="font-medium">₹{subtotal.toFixed(2)}</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span className="text-muted-foreground">GST (5%):</span>
+                <span className="font-medium">₹{gstAmount.toFixed(2)}</span>
+              </div>
             </div>
-            <div className="text-4xl font-bold text-primary">
-              ₹{finalAmount}
-            </div>
-            <div className="text-sm text-green-600 font-medium mt-1">
-              You saved ₹{discountAmount}!
+            <div className="border-t pt-2">
+              <p className="text-sm text-muted-foreground uppercase tracking-wider mb-1">
+                Total Payable
+              </p>
+              {discountAmount > 0 ? (
+                <>
+                  <div className="text-2xl font-semibold text-muted-foreground line-through">
+                    ₹{amount}
+                  </div>
+                  <div className="text-4xl font-bold text-primary">
+                    ₹{finalAmount}
+                  </div>
+                  <div className="text-sm text-green-600 font-medium mt-1">
+                    You saved ₹{discountAmount}!
+                  </div>
+                </>
+              ) : (
+                <div className="text-4xl font-bold text-primary">
+                  ₹{amount.toFixed(2)}
+                </div>
+              )}
             </div>
           </>
         ) : (
-          <div className="text-4xl font-bold text-primary">₹{amount}</div>
+          <>
+            <p className="text-sm text-muted-foreground uppercase tracking-wider mb-1">
+              Total Payable
+            </p>
+            {discountAmount > 0 ? (
+              <>
+                <div className="text-2xl font-semibold text-muted-foreground line-through">
+                  ₹{amount}
+                </div>
+                <div className="text-4xl font-bold text-primary">
+                  ₹{finalAmount}
+                </div>
+                <div className="text-sm text-green-600 font-medium mt-1">
+                  You saved ₹{discountAmount}!
+                </div>
+              </>
+            ) : (
+              <div className="text-4xl font-bold text-primary">₹{amount}</div>
+            )}
+          </>
         )}
       </div>
 
@@ -208,14 +256,16 @@ export function PaymentCollection({
                   <Calculator className="mr-2 h-4 w-4" />
                   Change to Return
                 </span>
-                <span className="text-xl font-bold">₹{changeAmount}</span>
+                <span className="text-xl font-bold">
+                  ₹{changeAmount.toFixed(2)}
+                </span>
               </div>
             )}
 
-            {(parseInt(cashGiven) || 0) < finalAmount && cashGiven !== "" && (
+            {(parseFloat(cashGiven) || 0) < finalAmount && cashGiven !== "" && (
               <div className="text-destructive text-sm font-medium">
                 Insufficient amount. Need ₹
-                {finalAmount - (parseInt(cashGiven) || 0)} more.
+                {(finalAmount - (parseFloat(cashGiven) || 0)).toFixed(2)} more.
               </div>
             )}
           </TabsContent>

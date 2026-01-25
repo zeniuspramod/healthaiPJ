@@ -1,96 +1,174 @@
-import { NextRequest, NextResponse } from "next/server"
-import { getCurrentUser } from "@/lib/auth"
-import { getDiagnosticTenantContext } from "@healthai/database"
+/**
+ * API Route: POST /api/results/[id]/reject
+ *
+ * MANDATORY: Follows api-template.ts structure
+ */
 
-export async function POST(req: NextRequest, context: { params: Promise<{ id: string }> }) {
-    const { id: resultId } = await context.params
-    const user = await getCurrentUser()
+import { NextRequest, NextResponse } from "next/server";
+import { getCurrentUser } from "@/lib/auth";
+import {
+  ResultService,
+  withRateLimit,
+  RateLimitPresets,
+} from "@healthai/services";
+import { SocketEvents } from "@/lib/socket/socket-events";
+import { z } from "zod";
 
-    if (!user || !user.tenantId) {
-        return new NextResponse("Unauthorized", { status: 401 })
+// ============================================================================
+// SECTION 1: VALIDATION SCHEMAS (Required)
+// ============================================================================
+
+/**
+ * Request validation schema
+ * Define ALL expected request fields here
+ */
+const RejectResultSchema = z.object({
+  reason: z.string().min(1, "Rejection reason is required"),
+});
+
+// ============================================================================
+// SECTION 2: TYPE DEFINITIONS (Required)
+// ============================================================================
+
+/**
+ * Route context type (for dynamic routes)
+ */
+type RouteContext = {
+  params: Promise<{
+    id: string;
+  }>;
+};
+
+// ============================================================================
+// SECTION 3: HANDLER FUNCTION (Required)
+// ============================================================================
+
+/**
+ * POST /api/results/[id]/reject
+ *
+ * Description: Reject a lab result and revert order to processing status
+ *
+ * Authentication: Required
+ * Authorization: Lab technicians, doctors, administrators
+ *
+ * Request:
+ * - Body: { reason: string }
+ * - Params: id (result ID)
+ *
+ * Response:
+ * - 200: { success: true, data: LabResult }
+ * - 400: Validation error (missing reason)
+ * - 401: Unauthorized
+ * - 404: Result not found
+ * - 500: Server error
+ *
+ * Rate Limit: 30 requests per minute
+ */
+async function rejectResultHandler(
+  req: NextRequest,
+  context: RouteContext,
+): Promise<NextResponse> {
+  // ------------------------------------------------------------------------
+  // Step 1: Authentication (Required for protected routes)
+  // ------------------------------------------------------------------------
+  const user = await getCurrentUser();
+  if (!user || !user.tenantId) {
+    return new NextResponse("Unauthorized", { status: 401 });
+  }
+
+  // ------------------------------------------------------------------------
+  // Step 2: Extract and Validate Input (Required)
+  // ------------------------------------------------------------------------
+  try {
+    // Extract URL params
+    const { id: resultId } = await context.params;
+
+    // Extract and validate request body
+    const body = await req.json();
+    const validation = RejectResultSchema.safeParse(body);
+
+    if (!validation.success) {
+      return new NextResponse(
+        validation.error.errors[0]?.message || "Validation error",
+        { status: 400 },
+      );
     }
 
-    try {
-        const { reason } = await req.json()
+    const { reason } = validation.data;
 
-        if (!reason) {
-            return new NextResponse("Rejection reason is required", { status: 400 })
-        }
+    // ------------------------------------------------------------------------
+    // Step 3: Call Service Layer (Required - NO raw DB queries)
+    // ------------------------------------------------------------------------
+    const result = await ResultService.rejectResult(
+      user.tenantId,
+      resultId,
+      user.name,
+      reason,
+    );
 
-        const tenantId = user.tenantId
-        const { db } = await getDiagnosticTenantContext(tenantId)
+    // ------------------------------------------------------------------------
+    // Step 4: Side Effects (Socket.IO event emission)
+    // ------------------------------------------------------------------------
+    SocketEvents.emitLabOrderRejected(user.tenantId, {
+      orderId: result.order.id,
+      orderNumber: result.order.orderNumber,
+      patientName: `${result.order.patient.firstName} ${result.order.patient.lastName}`,
+      reason: reason,
+    });
 
-        // Verify result exists and get order ID
-        const result = await db.labResult.findUnique({
-            where: { id: resultId },
-            include: {
-                order: {
-                    select: {
-                        id: true,
-                        orderNumber: true,
-                        patient: {
-                            select: {
-                                firstName: true,
-                                lastName: true
-                            }
-                        }
-                    }
-                }
-            }
-        })
+    // ------------------------------------------------------------------------
+    // Step 5: Return Response (Required)
+    // ------------------------------------------------------------------------
+    return NextResponse.json({
+      success: true,
+      data: result,
+    });
+  } catch (error) {
+    // ------------------------------------------------------------------------
+    // Step 6: Error Handling (Required)
+    // ------------------------------------------------------------------------
+    console.error("[API] Error rejecting result:", error);
 
-        if (!result) {
-            return new NextResponse("Result not found", { status: 404 })
-        }
+    // Handle specific error types
+    if (error instanceof Error) {
+      // Known error types
+      if (error.message.includes("not found")) {
+        return new NextResponse(error.message, { status: 404 });
+      }
 
-        // Transaction to update status and create history
-        const updatedResult = await db.$transaction(async (tx) => {
-            // 1. Create history entry
-            await tx.labResultHistory.create({
-                data: {
-                    resultId: result.id,
-                    status: 'rejected',
-                    previousStatus: result.status,
-                    changedBy: user.id, // Or name if ID not suitable, but ID is better
-                    reason: reason
-                }
-            })
-
-            // 2. Update Result status
-            const updated = await tx.labResult.update({
-                where: { id: resultId },
-                data: {
-                    status: 'rejected'
-                }
-            })
-
-            // 3. Update Order status back to processing
-            await tx.labOrder.update({
-                where: { id: result.orderId },
-                data: {
-                    status: 'processing'
-                }
-            })
-
-            return updated
-        })
-
-        // Emit Socket Event for Technician
-        const { SocketEvents } = await import('@/lib/socket/socket-events')
-        SocketEvents.emitLabOrderRejected(tenantId, {
-            orderId: result.order.id,
-            orderNumber: result.order.orderNumber,
-            patientName: `${result.order.patient.firstName} ${result.order.patient.lastName}`,
-            reason: reason
-        })
-
-        return NextResponse.json({
-            success: true,
-            data: updatedResult
-        })
-
-    } catch (error: any) {
-        console.error("Error rejecting result:", error)
-        return new NextResponse(error.message, { status: 500 })
+      // Generic error
+      return new NextResponse(error.message, { status: 500 });
     }
+
+    // Unknown error
+    return new NextResponse("Internal server error", { status: 500 });
+  }
 }
+
+// ============================================================================
+// SECTION 4: EXPORT WITH RATE LIMITING (Required)
+// ============================================================================
+
+/**
+ * Export handler with rate limiting
+ * Using userManagement preset (30 req/min) for sensitive operations
+ */
+export const POST = withRateLimit(
+  rejectResultHandler,
+  RateLimitPresets.userManagement,
+);
+
+// ============================================================================
+// TEMPLATE CHECKLIST
+// ============================================================================
+// [x] Section 1: Validation schemas defined
+// [x] Section 2: Types defined (if needed)
+// [x] Section 3: Handler function complete
+// [x] Section 4: Exported with rate limiting
+// [x] Authentication check present
+// [x] Input validation present
+// [x] Service layer used (NO raw DB)
+// [x] Error handling complete
+// [x] JSDoc comments complete
+// [x] No business logic in handler
+// [x] No raw database queries

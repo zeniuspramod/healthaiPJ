@@ -589,4 +589,27 @@ export class SocketEvents {
       `📤 [Socket] imaging-order:rejected → tenant:${tenantId} (${order.orderNumber})`,
     );
   }
+
+  /**
+   * Emit when a new imaging order is created
+   */
+  static emitImagingOrderCreated(
+    tenantId: string,
+    order: {
+      orderId: string;
+      orderNumber: string;
+      patientName: string;
+      queueToken: string;
+    },
+  ) {
+    const io = this.getIO();
+    if (!io) return;
+    io.to(`tenant:${tenantId}`).emit("imaging-order:created", {
+      ...order,
+      timestamp: new Date().toISOString(),
+    });
+    console.info(
+      `📤 [Socket] imaging-order:created → tenant:${tenantId} (${order.orderNumber})`,
+    );
+  }
 }

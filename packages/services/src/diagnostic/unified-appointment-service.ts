@@ -185,10 +185,15 @@ export class UnifiedAppointmentService {
       const testNameMap = new Map(labTests.map((t) => [t.id, t.name]));
       const packageNameMap = new Map(testPackages.map((p) => [p.id, p.name]));
 
+      // Map bookingType to sourceType
+      // "scheduled" and "walk_in" both map to "walk_in" sourceType (clinic-based)
+      // "home_collection" maps to "home_collection" sourceType
+      const sourceType =
+        data.bookingType === "home_collection" ? "home_collection" : "walk_in";
+
       await LabOrderService.createOrder(tenantId, {
         patientId: data.patientId,
-        sourceType:
-          data.bookingType === "scheduled" ? "walk_in" : data.bookingType,
+        sourceType: sourceType,
         collectionMode:
           data.bookingType === "home_collection"
             ? "home_collection"
@@ -496,6 +501,117 @@ export class UnifiedAppointmentService {
     });
 
     return appointment;
+  }
+
+  /**
+   * Check in appointment and create lab order
+   *
+   * @param tenantId - Tenant identifier
+   * @param appointmentId - Appointment ID
+   * @returns Updated appointment with lab order
+   *
+   * Business Logic:
+   * - Retrieves appointment with patient details
+   * - Parses tests from chiefComplaint field
+   * - Creates lab order (with items or empty)
+   * - Updates appointment status to in_progress
+   * - Links appointment to lab order
+   *
+   * Use Case:
+   * - Front desk checking in a patient
+   * - Walk-in patient registration
+   */
+  static async checkInAppointment(tenantId: string, appointmentId: string) {
+    const { db } = await getDiagnosticTenantContext(tenantId);
+    const { LabOrderService } = await import("./lab-order-service");
+
+    // Use transaction to ensure atomicity
+    return await db.$transaction(async (tx) => {
+      // 1. Get appointment details
+      const appointment = await tx.appointment.findUnique({
+        where: { id: appointmentId, tenantId },
+        include: {
+          patient: true,
+        },
+      });
+
+      if (!appointment) {
+        throw new Error("Appointment not found");
+      }
+
+      // 2. Parse stored tests from chiefComplaint
+      let tests: any[] = [];
+      try {
+        const parsed = JSON.parse(appointment.chiefComplaint || "{}");
+        tests = parsed.tests || [];
+      } catch (e) {
+        console.warn("Could not parse appointment tests:", e);
+      }
+
+      // 3. Create lab order with items if tests exist
+      let labOrderId = appointment.serviceId;
+
+      if (!labOrderId && tests.length > 0) {
+        const labOrder = await LabOrderService.createOrder(tenantId, {
+          patientId: appointment.patientId,
+          sourceType: "walk_in",
+          collectionMode: "walk_in",
+          collectionDate: new Date(),
+          checkedInAt: new Date(),
+          items: tests.map((t: any) => ({
+            itemType: t.type === "PACKAGE" ? "package" : "test",
+            testId: t.type === "TEST" ? t.id : undefined,
+            packageId: t.type === "PACKAGE" ? t.id : undefined,
+            name: t.name,
+            price: t.price,
+          })),
+        });
+        labOrderId = labOrder.id;
+      } else if (!labOrderId) {
+        // Fallback: Create empty order if no tests stored
+        const labOrder = await LabOrderService.createEmptyOrder(tenantId, {
+          patientId: appointment.patientId,
+          sourceType: "walk_in",
+          collectionMode: "walk_in",
+          checkedInAt: new Date(),
+        });
+        labOrderId = labOrder.id;
+      }
+
+      // 4. Update appointment with check-in and link to lab order
+      const updatedAppointment = await tx.appointment.update({
+        where: { id: appointmentId, tenantId },
+        data: {
+          status: "in_progress",
+          checkedInAt: new Date(),
+          serviceId: labOrderId,
+          serviceType: "lab_test",
+        },
+        include: {
+          patient: true,
+        },
+      });
+
+      // 5. Get lab order with details for event emission
+      const labOrder = await tx.labOrder.findUnique({
+        where: { id: labOrderId, tenantId },
+        include: {
+          patient: {
+            select: { firstName: true, lastName: true },
+          },
+          items: {
+            include: {
+              test: { select: { name: true } },
+            },
+          },
+        },
+      });
+
+      return {
+        appointment: updatedAppointment,
+        labOrder,
+      };
+    });
   }
 
   /**

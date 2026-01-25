@@ -101,6 +101,7 @@ export * from "./diagnostic/package-service";
 export * from "./diagnostic/discount-service";
 export { PaymentService } from "./diagnostic/payment-service";
 export { ResultService } from "./diagnostic/result-service";
+export { NotificationService } from "./diagnostic/notification-service";
 export * from "./diagnostic/slot-management-service";
 export { QueueService } from "./diagnostic/queue-service";
 export { UserScheduleService } from "./diagnostic/user-schedule-service";

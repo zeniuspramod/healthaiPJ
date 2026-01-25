@@ -84,162 +84,162 @@ This implementation plan refactors 15 critical API routes to use the service lay
     - Wait for user confirmation that testing is complete
     - _Requirements: 6.1 (Steps 8-10)_
 
-- [ ] 3. Refactor /api/results/[id]
-  - [ ] 3.1 Analyze API and determine service strategy
+- [x] 3. Refactor /api/results/[id]
+  - [x] 3.1 Analyze API and determine service strategy
     - Read current API implementation
     - Document current behavior
     - Confirm ResultService.getResultById method supports this API
     - _Requirements: 6.2, 9.1, 9.2, 9.3, 9.4, 9.5_
-  - [ ] 3.2 Discuss with user
+  - [x] 3.2 Discuss with user
     - Present API to be refactored: `/api/results/[id]`
     - Describe changes: Replace raw DB queries with ResultService.getResultById
     - Identify impacted pages: Result details page, result verification queue
     - Wait for explicit user approval
     - _Requirements: 6.1 (Steps 3-6)_
-  - [ ] 3.3 Refactor API route to use ResultService
+  - [x] 3.3 Refactor API route to use ResultService
     - Follow api-template.ts structure
     - Replace raw DB queries with ResultService.getResultById call
     - Maintain exact same request/response format
     - _Requirements: 1.3, 1.4, 4.4, 5.1, 5.6_
-  - [ ] 3.4 Request manual testing
+  - [x] 3.4 Request manual testing
     - Ask user to test result retrieval functionality
     - Wait for user confirmation that testing is complete
     - _Requirements: 6.1 (Steps 8-10)_
 
-- [ ] 4. Refactor /api/results/[id]/verify
-  - [ ] 4.1 Analyze API and determine service strategy
+- [x] 4. Refactor /api/results/[id]/verify
+  - [x] 4.1 Analyze API and determine service strategy
     - Read current API implementation
     - Document current behavior
     - Confirm ResultService.verifyResult method supports this API
     - _Requirements: 6.2, 9.1, 9.2, 9.3, 9.4, 9.5_
-  - [ ] 4.2 Discuss with user
+  - [x] 4.2 Discuss with user
     - Present API to be refactored: `/api/results/[id]/verify`
     - Describe changes: Replace raw DB queries with ResultService.verifyResult
     - Identify impacted pages: Result verification queue, result details page
     - Wait for explicit user approval
     - _Requirements: 6.1 (Steps 3-6)_
-  - [ ] 4.3 Refactor API route to use ResultService
+  - [x] 4.3 Refactor API route to use ResultService
     - Follow api-template.ts structure
     - Replace raw DB queries with ResultService.verifyResult call
     - Maintain exact same request/response format
     - Preserve Socket.IO event emission
     - _Requirements: 1.2, 1.4, 4.4, 5.1, 5.6_
-  - [ ] 4.4 Request manual testing
+  - [x] 4.4 Request manual testing
     - Ask user to test result verification functionality
     - Verify Socket.IO events are received
     - Wait for user confirmation that testing is complete
     - _Requirements: 6.1 (Steps 8-10)_
 
-- [ ] 5. Refactor /api/results/[id]/release
-  - [ ] 5.1 Analyze API and determine service strategy
+- [x] 5. Refactor /api/results/[id]/release
+  - [x] 5.1 Analyze API and determine service strategy
     - Read current API implementation
     - Document current behavior
     - Confirm ResultService.releaseResult method supports this API
     - _Requirements: 6.2, 9.1, 9.2, 9.3, 9.4, 9.5_
-  - [ ] 5.2 Discuss with user
+  - [x] 5.2 Discuss with user
     - Present API to be refactored: `/api/results/[id]/release`
     - Describe changes: Replace raw DB queries with ResultService.releaseResult
     - Identify impacted pages: Result details page, result list
     - Wait for explicit user approval
     - _Requirements: 6.1 (Steps 3-6)_
-  - [ ] 5.3 Refactor API route to use ResultService
+  - [x] 5.3 Refactor API route to use ResultService
     - Follow api-template.ts structure
     - Replace raw DB queries with ResultService.releaseResult call
     - Maintain exact same request/response format
     - _Requirements: 1.2, 1.4, 4.4, 5.1, 5.6_
-  - [ ] 5.4 Request manual testing
+  - [x] 5.4 Request manual testing
     - Ask user to test result release functionality
     - Wait for user confirmation that testing is complete
     - _Requirements: 6.1 (Steps 8-10)_
 
-- [ ] 6. Refactor /api/results/[id]/reject
-  - [ ] 6.1 Analyze API and determine service strategy
+- [-] 6. Refactor /api/results/[id]/reject
+  - [x] 6.1 Analyze API and determine service strategy
     - Read current API implementation
     - Document current behavior
     - Confirm ResultService.rejectResult method supports this API
     - _Requirements: 6.2, 9.1, 9.2, 9.3, 9.4, 9.5_
-  - [ ] 6.2 Discuss with user
+  - [x] 6.2 Discuss with user
     - Present API to be refactored: `/api/results/[id]/reject`
     - Describe changes: Replace raw DB queries with ResultService.rejectResult
     - Identify impacted pages: Result verification queue, result details page
     - Wait for explicit user approval
     - _Requirements: 6.1 (Steps 3-6)_
-  - [ ] 6.3 Refactor API route to use ResultService
+  - [x] 6.3 Refactor API route to use ResultService
     - Follow api-template.ts structure
     - Replace raw DB queries with ResultService.rejectResult call
     - Maintain exact same request/response format
     - _Requirements: 1.2, 1.4, 4.4, 5.1, 5.6_
-  - [ ] 6.4 Request manual testing
+  - [x] 6.4 Request manual testing
     - Ask user to test result rejection functionality
     - Wait for user confirmation that testing is complete
     - _Requirements: 6.1 (Steps 8-10)_
 
-- [ ] 7. Refactor /api/results/[id]/history
-  - [ ] 7.1 Analyze API and determine service strategy
+- [x] 7. Refactor /api/results/[id]/history
+  - [x] 7.1 Analyze API and determine service strategy
     - Read current API implementation
     - Document current behavior
     - Confirm ResultService.getResultHistory method supports this API
     - _Requirements: 6.2, 9.1, 9.2, 9.3, 9.4, 9.5_
-  - [ ] 7.2 Discuss with user
+  - [x] 7.2 Discuss with user
     - Present API to be refactored: `/api/results/[id]/history`
     - Describe changes: Replace raw DB queries with ResultService.getResultHistory
     - Identify impacted pages: Result details page, result history modal
     - Wait for explicit user approval
     - _Requirements: 6.1 (Steps 3-6)_
-  - [ ] 7.3 Refactor API route to use ResultService
+  - [x] 7.3 Refactor API route to use ResultService
     - Follow api-template.ts structure
     - Replace raw DB queries with ResultService.getResultHistory call
     - Maintain exact same request/response format
     - _Requirements: 1.3, 1.4, 4.4, 5.1, 5.6_
-  - [ ] 7.4 Request manual testing
+  - [x] 7.4 Request manual testing
     - Ask user to test result history functionality
     - Wait for user confirmation that testing is complete
     - _Requirements: 6.1 (Steps 8-10)_
 
-- [ ] 8. Refactor /api/results/verification-queue
-  - [ ] 8.1 Analyze API and determine service strategy
+- [-] 8. Refactor /api/results/verification-queue
+  - [x] 8.1 Analyze API and determine service strategy
     - Read current API implementation
     - Document current behavior
     - Confirm ResultService.getVerificationQueue method supports this API
     - _Requirements: 6.2, 9.1, 9.2, 9.3, 9.4, 9.5_
-  - [ ] 8.2 Discuss with user
+  - [x] 8.2 Discuss with user
     - Present API to be refactored: `/api/results/verification-queue`
     - Describe changes: Replace raw DB queries with ResultService.getVerificationQueue
     - Identify impacted pages: Result verification queue page
     - Wait for explicit user approval
     - _Requirements: 6.1 (Steps 3-6)_
-  - [ ] 8.3 Refactor API route to use ResultService
+  - [x] 8.3 Refactor API route to use ResultService
     - Follow api-template.ts structure
     - Replace raw DB queries with ResultService.getVerificationQueue call
     - Maintain exact same request/response format
     - _Requirements: 1.3, 1.4, 4.4, 5.1, 5.6_
-  - [ ] 8.4 Request manual testing
+  - [x] 8.4 Request manual testing
     - Ask user to test verification queue functionality
     - Wait for user confirmation that testing is complete
     - _Requirements: 6.1 (Steps 8-10)_
 
-- [ ] 9. Refactor /api/results/verify (if exists)
-  - [ ] 9.1 Check if /api/results/verify endpoint exists
+- [x] 9. Refactor /api/results/verify (if exists)
+  - [x] 9.1 Check if /api/results/verify endpoint exists
     - If exists, follow same workflow as other result APIs
     - If not exists, skip this task
     - _Requirements: 6.2_
-  - [ ] 9.2 Analyze API and determine service strategy (if exists)
+  - [x] 9.2 Analyze API and determine service strategy (if exists)
     - Read current API implementation
     - Document current behavior
     - Determine which ResultService method(s) to use
     - _Requirements: 6.2, 9.1, 9.2, 9.3, 9.4, 9.5_
-  - [ ] 9.3 Discuss with user (if exists)
+  - [x] 9.3 Discuss with user (if exists)
     - Present API to be refactored
     - Describe changes
     - Identify impacted pages
     - Wait for explicit user approval
     - _Requirements: 6.1 (Steps 3-6)_
-  - [ ] 9.4 Refactor API route to use ResultService (if exists)
+  - [x] 9.4 Refactor API route to use ResultService (if exists)
     - Follow api-template.ts structure
     - Replace raw DB queries with ResultService calls
     - Maintain exact same request/response format
     - _Requirements: 1.4, 4.4, 5.1, 5.6_
-  - [ ] 9.5 Request manual testing (if exists)
+  - [x] 9.5 Request manual testing (if exists)
     - Ask user to test functionality
     - Wait for user confirmation that testing is complete
     - _Requirements: 6.1 (Steps 8-10)_
@@ -251,95 +251,95 @@ This implementation plan refactors 15 critical API routes to use the service lay
 
 ### Phase 2: Payments (3 APIs)
 
-- [ ] 11. Enhance PaymentService
-  - [ ] 11.1 Read Prisma schema for Payment model
+- [x] 11. Enhance PaymentService
+  - [x] 11.1 Read Prisma schema for Payment model
     - Extract exact field names and types
     - Document all fields that will be used in service methods
     - _Requirements: 4.2, 8.5_
-  - [ ] 11.2 Check if PaymentService exists
+  - [x] 11.2 Check if PaymentService exists
     - Location: `packages/services/src/diagnostic/payment-service.ts`
     - If exists, enhance it; if not, create it
     - _Requirements: 6.2, 8.1_
-  - [ ] 11.3 Implement verifyRazorpayPayment method
+  - [x] 11.3 Implement verifyRazorpayPayment method
     - Use ONLY fields from Prisma schema
     - Validate Razorpay signature using HMAC SHA256
     - Generate receipt number: RCP-{timestamp}-{random}
     - Create payment record with method=UPI, status=PAID
     - _Requirements: 2.1, 2.5, 2.6, 2.7, 8.2, 8.6_
-  - [ ] 11.4 Implement reconcilePayment method
+  - [x] 11.4 Implement reconcilePayment method
     - Use ONLY fields from Prisma schema
     - Update order payment status
     - Calculate balance amount
     - _Requirements: 2.2, 2.5, 2.6, 8.2_
-  - [ ] 11.5 Implement getPaymentById method
+  - [x] 11.5 Implement getPaymentById method
     - Use ONLY fields from Prisma schema
     - Include order and patient details
     - _Requirements: 2.3, 2.5_
 
-- [ ] 12. Refactor /api/payments/verify
-  - [ ] 12.1 Analyze API and determine service strategy
+- [-] 12. Refactor /api/payments/verify
+  - [x] 12.1 Analyze API and determine service strategy
     - Read current API implementation at `apps/diagnostic-center/app/api/payments/verify/route.ts`
     - Document current behavior: Razorpay signature verification, payment creation
     - Confirm PaymentService.verifyRazorpayPayment method supports this API
     - _Requirements: 6.2, 9.1, 9.2, 9.3, 9.4, 9.5_
-  - [ ] 12.2 Discuss with user
+  - [x] 12.2 Discuss with user
     - Present API to be refactored: `/api/payments/verify`
     - Describe changes: Replace raw DB queries with PaymentService.verifyRazorpayPayment
     - Identify impacted pages: Payment verification page, order payment flow
     - Wait for explicit user approval
     - _Requirements: 6.1 (Steps 3-6)_
-  - [ ] 12.3 Refactor API route to use PaymentService
+  - [x] 12.3 Refactor API route to use PaymentService
     - Follow api-template.ts structure
     - Replace raw DB queries with PaymentService.verifyRazorpayPayment call
     - Maintain exact same request/response format
     - Preserve Razorpay signature verification logic
     - _Requirements: 2.1, 2.4, 4.4, 5.1, 5.6_
-  - [ ] 12.4 Request manual testing
+  - [x] 12.4 Request manual testing
     - Ask user to test payment verification functionality
     - Test with valid and invalid Razorpay signatures
     - Wait for user confirmation that testing is complete
     - _Requirements: 6.1 (Steps 8-10)_
 
-- [ ] 13. Refactor /api/payments/reconcile
-  - [ ] 13.1 Analyze API and determine service strategy
+- [-] 13. Refactor /api/payments/reconcile
+  - [x] 13.1 Analyze API and determine service strategy
     - Read current API implementation
     - Document current behavior
     - Confirm PaymentService.reconcilePayment method supports this API
     - _Requirements: 6.2, 9.1, 9.2, 9.3, 9.4, 9.5_
-  - [ ] 13.2 Discuss with user
+  - [x] 13.2 Discuss with user
     - Present API to be refactored: `/api/payments/reconcile`
     - Describe changes: Replace raw DB queries with PaymentService.reconcilePayment
     - Identify impacted pages: Payment reconciliation page, order details
     - Wait for explicit user approval
     - _Requirements: 6.1 (Steps 3-6)_
-  - [ ] 13.3 Refactor API route to use PaymentService
+  - [x] 13.3 Refactor API route to use PaymentService
     - Follow api-template.ts structure
     - Replace raw DB queries with PaymentService.reconcilePayment call
     - Maintain exact same request/response format
     - _Requirements: 2.2, 2.4, 4.4, 5.1, 5.6_
-  - [ ] 13.4 Request manual testing
+  - [x] 13.4 Request manual testing
     - Ask user to test payment reconciliation functionality
     - Wait for user confirmation that testing is complete
     - _Requirements: 6.1 (Steps 8-10)_
 
-- [ ] 14. Refactor /api/payments/[id]
-  - [ ] 14.1 Analyze API and determine service strategy
+- [x] 14. Refactor /api/payments/[id]
+  - [x] 14.1 Analyze API and determine service strategy
     - Read current API implementation
     - Document current behavior
     - Confirm PaymentService.getPaymentById method supports this API
     - _Requirements: 6.2, 9.1, 9.2, 9.3, 9.4, 9.5_
-  - [ ] 14.2 Discuss with user
+  - [x] 14.2 Discuss with user
     - Present API to be refactored: `/api/payments/[id]`
     - Describe changes: Replace raw DB queries with PaymentService.getPaymentById
     - Identify impacted pages: Payment details page, order details
     - Wait for explicit user approval
     - _Requirements: 6.1 (Steps 3-6)_
-  - [ ] 14.3 Refactor API route to use PaymentService
+  - [x] 14.3 Refactor API route to use PaymentService
     - Follow api-template.ts structure
     - Replace raw DB queries with PaymentService.getPaymentById call
     - Maintain exact same request/response format
     - _Requirements: 2.3, 2.4, 4.4, 5.1, 5.6_
-  - [ ] 14.4 Request manual testing
+  - [x] 14.4 Request manual testing
     - Ask user to test payment retrieval functionality
     - Wait for user confirmation that testing is complete
     - _Requirements: 6.1 (Steps 8-10)_
@@ -351,110 +351,110 @@ This implementation plan refactors 15 critical API routes to use the service lay
 
 ### Phase 3: Notifications (2 APIs + UI Integration)
 
-- [ ] 16. Add Notification model to Prisma schema
-  - [ ] 16.1 Add Notification model to diagnostic schema
+- [x] 16. Add Notification model to Prisma schema
+  - [x] 16.1 Add Notification model to diagnostic schema
     - Location: `packages/database/prisma/diagnostic/schema.prisma`
     - Add model with fields: id, tenantId, userId, type, title, message, isRead, readAt, metadata, createdAt, updatedAt
     - Add indexes: tenantId, userId, isRead
     - _Requirements: 3.5, 4.2_
-  - [ ] 16.2 Run database migration
+  - [x] 16.2 Run database migration
     - Command: `npx prisma migrate dev --name add_notifications`
     - Verify migration creates notifications table
     - _Requirements: 3.5_
 
-- [ ] 17. Create NotificationService
-  - [ ] 17.1 Create notification-service.ts file following service template
+- [x] 17. Create NotificationService
+  - [x] 17.1 Create notification-service.ts file following service template
     - Location: `packages/services/src/diagnostic/notification-service.ts`
     - Follow service-template.ts structure
     - Include JSDoc comments for all methods
     - _Requirements: 5.2, 8.1, 8.4_
-  - [ ] 17.2 Implement createNotification method
+  - [x] 17.2 Implement createNotification method
     - Use ONLY fields from Prisma schema
     - Persist to database instead of in-memory Map
     - _Requirements: 3.1, 3.5, 8.2_
-  - [ ] 17.3 Implement getNotifications method
+  - [x] 17.3 Implement getNotifications method
     - Use ONLY fields from Prisma schema
     - Support filtering by isRead status
     - Support limit parameter
     - _Requirements: 3.2, 3.5_
-  - [ ] 17.4 Implement markAsRead method
+  - [x] 17.4 Implement markAsRead method
     - Use ONLY fields from Prisma schema
     - Update isRead flag and readAt timestamp
     - _Requirements: 3.3, 3.5_
-  - [ ] 17.5 Implement markAllAsRead method
+  - [x] 17.5 Implement markAllAsRead method
     - Use ONLY fields from Prisma schema
     - Bulk update operation for all user notifications
     - Return count of updated notifications
     - _Requirements: 3.3, 3.5_
 
-- [ ] 18. Refactor /api/notifications
-  - [ ] 18.1 Analyze API and determine service strategy
+- [x] 18. Refactor /api/notifications
+  - [x] 18.1 Analyze API and determine service strategy
     - Read current API implementation at `apps/diagnostic-center/app/api/notifications/route.ts`
     - Document current behavior: in-memory Map storage, GET and POST handlers
     - Confirm NotificationService methods support this API
     - _Requirements: 6.2, 9.1, 9.2, 9.3, 9.4, 9.5_
-  - [ ] 18.2 Discuss with user
+  - [x] 18.2 Discuss with user
     - Present API to be refactored: `/api/notifications`
     - Describe changes: Replace in-memory Map with NotificationService (database-backed)
     - Identify impacted pages: NotificationCenter component in header
     - Wait for explicit user approval
     - _Requirements: 6.1 (Steps 3-6)_
-  - [ ] 18.3 Refactor GET handler to use NotificationService
+  - [x] 18.3 Refactor GET handler to use NotificationService
     - Follow api-template.ts structure
     - Replace Map.get() with NotificationService.getNotifications
     - Maintain exact same response format
     - _Requirements: 3.2, 3.4, 4.4, 5.1, 5.6_
-  - [ ] 18.4 Refactor POST handler to use NotificationService
+  - [x] 18.4 Refactor POST handler to use NotificationService
     - Follow api-template.ts structure
     - Replace Map.set() with NotificationService.createNotification
     - Maintain exact same response format
     - _Requirements: 3.1, 3.4, 4.4, 5.1, 5.6_
-  - [ ] 18.5 Remove in-memory Map from API file
+  - [x] 18.5 Remove in-memory Map from API file
     - Delete the `const notifications = new Map<string, any[]>()` line
     - Verify no references to Map remain
     - _Requirements: 3.6_
-  - [ ] 18.6 Request manual testing
+  - [x] 18.6 Request manual testing
     - Ask user to test notification creation and retrieval
     - Verify notifications persist after server restart
     - Wait for user confirmation that testing is complete
     - _Requirements: 6.1 (Steps 8-10)_
 
-- [ ] 19. Refactor /api/notifications/[id]/read
-  - [ ] 19.1 Analyze API and determine service strategy
+- [x] 19. Refactor /api/notifications/[id]/read
+  - [x] 19.1 Analyze API and determine service strategy
     - Read current API implementation
     - Document current behavior
     - Confirm NotificationService.markAsRead method supports this API
     - _Requirements: 6.2, 9.1, 9.2, 9.3, 9.4, 9.5_
-  - [ ] 19.2 Discuss with user
+  - [x] 19.2 Discuss with user
     - Present API to be refactored: `/api/notifications/[id]/read`
     - Describe changes: Replace in-memory Map update with NotificationService.markAsRead
     - Identify impacted pages: NotificationCenter component
     - Wait for explicit user approval
     - _Requirements: 6.1 (Steps 3-6)_
-  - [ ] 19.3 Refactor API route to use NotificationService
+  - [x] 19.3 Refactor API route to use NotificationService
     - Follow api-template.ts structure
     - Replace Map update with NotificationService.markAsRead call
     - Maintain exact same response format
     - _Requirements: 3.3, 3.4, 4.4, 5.1, 5.6_
-  - [ ] 19.4 Request manual testing
+  - [x] 19.4 Request manual testing
     - Ask user to test marking notifications as read
     - Verify read status persists after page refresh
     - Wait for user confirmation that testing is complete
     - _Requirements: 6.1 (Steps 8-10)_
 
-- [ ] 20. Add NotificationCenter to Header
-  - [ ] 20.1 Discuss with user
+- [-] 20. Add NotificationCenter to Header
+  - [x] 20.1 Discuss with user
     - Present UI integration task: Add NotificationCenter to Header
     - Describe changes: Import and add NotificationCenter component between tenant name and user dropdown
     - Identify impacted pages: All dashboard pages (header is global)
     - Wait for explicit user approval
     - _Requirements: 6.1 (Steps 3-6)_
-  - [ ] 20.2 Add NotificationCenter to Header component
+  - [x] 20.2 Add NotificationCenter to Header component
     - Location: `apps/diagnostic-center/components/dashboard/header.tsx`
     - Import NotificationCenter from '../notifications/notification-center'
     - Add component in header JSX between tenant name and user dropdown
     - _Requirements: 3.6_
-  - [ ] 20.3 Request manual testing
+  - [x] 20.3 Request manual testing
     - Ask user to verify bell icon appears in header
     - Test notification creation, viewing, and marking as read
     - Verify real-time notifications via Socket.IO still work
@@ -470,18 +470,18 @@ This implementation plan refactors 15 critical API routes to use the service lay
 
 ### Phase 4: Final Verification
 
-- [ ] 22. Final Review and Documentation
-  - [ ] 22.1 Review all refactored APIs
+- [x] 22. Final Review and Documentation
+  - [x] 22.1 Review all refactored APIs
     - Verify all 15 APIs use service layer
     - Verify no raw DB queries remain in API routes
     - Verify all API contracts unchanged
     - _Requirements: 1.4, 2.4, 3.4, 4.4_
-  - [ ] 22.2 Update service exports
+  - [x] 22.2 Update service exports
     - Ensure ResultService is exported from @healthai/services
     - Ensure PaymentService is exported from @healthai/services
     - Ensure NotificationService is exported from @healthai/services
     - _Requirements: 8.1_
-  - [ ] 22.3 Document refactoring completion
+  - [x] 22.3 Document refactoring completion
     - List all refactored APIs
     - Note any deviations from original plan
     - Document any issues encountered and resolved

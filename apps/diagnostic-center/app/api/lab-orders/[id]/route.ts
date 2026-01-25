@@ -1,25 +1,141 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
-import { getDiagnosticTenantContext } from "@healthai/database";
-import { LabOrderService } from "@healthai/services";
+import {
+  LabOrderService,
+  withRateLimit,
+  RateLimitPresets,
+} from "@healthai/services";
 
-export async function PATCH(
+// ============================================================================
+// SECTION 1: TYPE DEFINITIONS
+// ============================================================================
+
+/**
+ * Route context type (for dynamic routes)
+ */
+type RouteContext = {
+  params: Promise<{
+    id: string;
+  }>;
+};
+
+// ============================================================================
+// SECTION 2: HANDLER FUNCTIONS
+// ============================================================================
+
+/**
+ * GET /api/lab-orders/[id]
+ *
+ * Description: Retrieve a single lab order by ID with all related data
+ *
+ * Authentication: Required
+ * Authorization: User must belong to the same tenant as the lab order
+ *
+ * Request:
+ * - Params: id (lab order ID)
+ *
+ * Response:
+ * - 200: Lab order object with patient, items, results, and samples
+ * - 401: Unauthorized (no valid session)
+ * - 404: Lab order not found or access denied
+ * - 500: Server error
+ *
+ * Rate Limit: General (60 req/min)
+ */
+async function getLabOrderByIdHandler(
   req: NextRequest,
-  { params }: { params: Promise<{ id: string }> },
-) {
+  context: RouteContext,
+): Promise<NextResponse> {
+  // ------------------------------------------------------------------------
+  // Step 1: Authentication
+  // ------------------------------------------------------------------------
   const user = await getCurrentUser();
   if (!user || !user.tenantId) {
-    return new NextResponse("Unauthorized", { status: 401 });
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   try {
-    const { id } = await params;
+    // ------------------------------------------------------------------------
+    // Step 2: Extract and Validate Input
+    // ------------------------------------------------------------------------
+    const { id } = await context.params;
+
+    // ------------------------------------------------------------------------
+    // Step 3: Call Service Layer (NO raw DB queries)
+    // ------------------------------------------------------------------------
+    const order = await LabOrderService.getLabOrderById(user.tenantId, id);
+
+    // ------------------------------------------------------------------------
+    // Step 4: Return Response
+    // ------------------------------------------------------------------------
+    if (!order) {
+      return NextResponse.json({ error: "Order not found" }, { status: 404 });
+    }
+
+    return NextResponse.json(order, { status: 200 });
+  } catch (error) {
+    // ------------------------------------------------------------------------
+    // Step 5: Error Handling
+    // ------------------------------------------------------------------------
+    console.error("[API] Error in /api/lab-orders/[id]:", error);
+
+    if (error instanceof Error) {
+      return NextResponse.json({ error: error.message }, { status: 500 });
+    }
+
+    return NextResponse.json(
+      { error: "Internal server error" },
+      { status: 500 },
+    );
+  }
+}
+
+/**
+ * PATCH /api/lab-orders/[id]
+ *
+ * Description: Update lab order workflow status
+ *
+ * Authentication: Required
+ * Authorization: User must belong to the same tenant as the lab order
+ *
+ * Request:
+ * - Params: id (lab order ID)
+ * - Body: { action: string } (workflow action)
+ *
+ * Response:
+ * - 200: Updated lab order
+ * - 400: Invalid action
+ * - 401: Unauthorized
+ * - 500: Server error
+ *
+ * Rate Limit: General (60 req/min)
+ */
+async function updateLabOrderHandler(
+  req: NextRequest,
+  context: RouteContext,
+): Promise<NextResponse> {
+  // ------------------------------------------------------------------------
+  // Step 1: Authentication
+  // ------------------------------------------------------------------------
+  const user = await getCurrentUser();
+  if (!user || !user.tenantId) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  try {
+    // ------------------------------------------------------------------------
+    // Step 2: Extract and Validate Input
+    // ------------------------------------------------------------------------
+    const { id } = await context.params;
     const body = await req.json();
     const { action } = body;
 
     const tenantId = user.tenantId;
     const userId = user.id;
 
+    // ------------------------------------------------------------------------
+    // Step 3: Call Service Layer (NO raw DB queries)
+    // ------------------------------------------------------------------------
     let result;
 
     switch (action) {
@@ -72,7 +188,7 @@ export async function PATCH(
         break;
 
       default:
-        return new NextResponse("Invalid action", { status: 400 });
+        return NextResponse.json({ error: "Invalid action" }, { status: 400 });
     }
 
     // Emit Socket.IO event for real-time updates
@@ -93,123 +209,45 @@ export async function PATCH(
       // Don't fail the request if socket fails
     }
 
-    return NextResponse.json(result);
-  } catch (error: any) {
-    console.error("Error updating lab order:", error);
-    return new NextResponse(error.message, { status: 500 });
-  }
-}
+    // ------------------------------------------------------------------------
+    // Step 4: Return Response
+    // ------------------------------------------------------------------------
+    return NextResponse.json(result, { status: 200 });
+  } catch (error) {
+    // ------------------------------------------------------------------------
+    // Step 5: Error Handling
+    // ------------------------------------------------------------------------
+    console.error("[API] Error in /api/lab-orders/[id]:", error);
 
-export async function GET(
-  req: NextRequest,
-  { params }: { params: Promise<{ id: string }> },
-) {
-  const user = await getCurrentUser();
-  if (!user || !user.tenantId) {
-    return new NextResponse("Unauthorized", { status: 401 });
-  }
-
-  try {
-    const { id } = await params;
-    const tenantId = user.tenantId;
-    const { db } = await getDiagnosticTenantContext(tenantId);
-
-    // Fetch the lab order with all necessary relations
-    const order = await db.labOrder.findUnique({
-      where: { id, tenantId },
-      include: {
-        patient: {
-          select: {
-            id: true,
-            firstName: true,
-            lastName: true,
-            phone: true,
-            gender: true,
-            age: true,
-            mrn: true,
-          },
-        },
-        items: {
-          include: {
-            test: {
-              select: {
-                id: true,
-                name: true,
-                code: true,
-                sampleType: true,
-                criticalValueMin: true,
-                criticalValueMax: true,
-                parameters: {
-                  select: {
-                    id: true,
-                    name: true,
-                    code: true,
-                    unit: true,
-                    minValue: true,
-                    maxValue: true,
-                  },
-                },
-              },
-            },
-            package: {
-              select: {
-                id: true,
-                name: true,
-                code: true,
-                tests: {
-                  select: {
-                    test: {
-                      select: {
-                        id: true,
-                        name: true,
-                        code: true,
-                        parameters: {
-                          select: {
-                            id: true,
-                            name: true,
-                            code: true,
-                            unit: true,
-                            minValue: true,
-                            maxValue: true,
-                          },
-                        },
-                      },
-                    },
-                  },
-                },
-              },
-            },
-          },
-        },
-        results: {
-          select: {
-            id: true,
-            reportNumber: true,
-            reportDate: true,
-            status: true,
-            hasCriticalValues: true,
-          },
-        },
-        samples: {
-          select: {
-            id: true,
-            barcodeNumber: true,
-            sampleType: true,
-            status: true,
-            collectedAt: true,
-            collectedBy: true,
-          },
-        },
-      },
-    });
-
-    if (!order) {
-      return new NextResponse("Order not found", { status: 404 });
+    if (error instanceof Error) {
+      return NextResponse.json({ error: error.message }, { status: 500 });
     }
 
-    return NextResponse.json(order);
-  } catch (error: any) {
-    console.error("Error fetching lab order:", error);
-    return new NextResponse(error.message, { status: 500 });
+    return NextResponse.json(
+      { error: "Internal server error" },
+      { status: 500 },
+    );
   }
 }
+
+// ============================================================================
+// SECTION 3: EXPORTS WITH RATE LIMITING
+// ============================================================================
+
+/**
+ * Export GET handler with rate limiting
+ * Using general preset (60 req/min)
+ */
+export const GET = withRateLimit(
+  getLabOrderByIdHandler,
+  RateLimitPresets.general,
+);
+
+/**
+ * Export PATCH handler with rate limiting
+ * Using general preset (60 req/min)
+ */
+export const PATCH = withRateLimit(
+  updateLabOrderHandler,
+  RateLimitPresets.general,
+);

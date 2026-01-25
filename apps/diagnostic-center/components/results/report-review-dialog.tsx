@@ -32,16 +32,6 @@ import {
 import { toast } from "sonner";
 import { format } from "date-fns";
 import { Textarea, Badge } from "@healthai/ui";
-import {
-  AlertDialog,
-  AlertDialogContent,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogCancel,
-  AlertDialogAction,
-} from "@healthai/ui";
 
 interface ReportReviewDialogProps {
   reportId: string;
@@ -67,6 +57,13 @@ export function ReportReviewDialog({
   // Rejection State
   const [showRejectDialog, setShowRejectDialog] = useState(false);
   const [rejectionReason, setRejectionReason] = useState("");
+
+  // Cleanup rejection state when dialog closes
+  useEffect(() => {
+    if (!showRejectDialog) {
+      setRejectionReason("");
+    }
+  }, [showRejectDialog]);
 
   // History State
   const [showHistory, setShowHistory] = useState(false);
@@ -458,27 +455,43 @@ export function ReportReviewDialog({
       </Dialog>
 
       {/* Rejection Dialog */}
-      <AlertDialog open={showRejectDialog} onOpenChange={setShowRejectDialog}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>
-              Reject Report & Return to Technician
-            </AlertDialogTitle>
-            <AlertDialogDescription>
+      <Dialog
+        open={showRejectDialog}
+        onOpenChange={(open) => {
+          setShowRejectDialog(open);
+          if (!open) {
+            setRejectionReason("");
+          }
+        }}
+      >
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Reject Report & Return to Technician</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <p className="text-sm text-muted-foreground">
               This will send the order back to the "Processing" queue for the
               technician to correct or re-test. Please provide a reason.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <div className="py-2">
+            </p>
             <Textarea
               placeholder="Reason for rejection (e.g., Gross hemolysis, value mismatch...)"
               value={rejectionReason}
               onChange={(e) => setRejectionReason(e.target.value)}
               rows={3}
+              autoFocus
+              className="resize-none"
             />
           </div>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <DialogFooter className="gap-2 sm:gap-0">
+            <Button
+              variant="outline"
+              onClick={() => {
+                setShowRejectDialog(false);
+                setRejectionReason("");
+              }}
+            >
+              Cancel
+            </Button>
             <Button
               variant="destructive"
               onClick={handleReject}
@@ -487,9 +500,9 @@ export function ReportReviewDialog({
               {rejecting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               Reject Report
             </Button>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       {/* History Dialog */}
       <Dialog open={showHistory} onOpenChange={setShowHistory}>
@@ -539,7 +552,7 @@ export function ReportReviewDialog({
                       )}
                       {item.changedBy && (
                         <p className="text-xs text-muted-foreground mt-1">
-                          By: User
+                          By: {item.changedBy}
                         </p>
                       )}
                     </div>

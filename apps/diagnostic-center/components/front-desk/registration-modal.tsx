@@ -54,7 +54,10 @@ export function RegistrationModal({
 
   //  const { toast } = useToast()
 
-  const totalAmount = tests.reduce((sum, item) => sum + item.price, 0);
+  // Calculate amounts with GST (5%)
+  const subtotal = tests.reduce((sum, item) => sum + item.price, 0);
+  const gstAmount = subtotal * 0.05; // 5% GST
+  const totalAmount = subtotal + gstAmount;
 
   const handleNext = () => setStep(step + 1);
   const handleBack = () => setStep(step - 1);
@@ -121,7 +124,7 @@ export function RegistrationModal({
     <Dialog open={open} onOpenChange={setOpen} modal={false}>
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent
-        className="sm:max-w-[700px] h-[90vh] sm:h-auto flex flex-col p-0 gap-0"
+        className="sm:max-w-[700px] max-h-[90vh] flex flex-col p-0 gap-0"
         onInteractOutside={(e) => {
           // Don't close dialog when clicking on popover content
           const target = e.target as HTMLElement;
@@ -160,11 +163,16 @@ export function RegistrationModal({
             />
           )}
 
-          {step === 2 && <TestSelection onSelectionChange={setTests} />}
+          {step === 2 && (
+            <TestSelection selectedItems={tests} onSelectionChange={setTests} />
+          )}
 
           {step === 3 && (
             <PaymentCollection
               amount={totalAmount}
+              subtotal={subtotal}
+              gstAmount={gstAmount}
+              showGstBreakdown={true}
               onPaymentComplete={setPayment}
             />
           )}

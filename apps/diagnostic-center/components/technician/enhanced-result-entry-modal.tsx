@@ -130,48 +130,37 @@ export function EnhancedResultEntryModal({
         if (item.test) {
           // Handle test items
           const testParams = item.test.parameters || [];
-          testParams.forEach((param: any) => {
+
+          // If test has no parameters defined, create a synthetic parameter
+          // This handles "simple tests" where the test itself is the parameter
+          if (testParams.length === 0) {
             allParameters.push({
-              id: param.id,
-              code: param.code || param.id,
-              name: param.name,
-              dataType: "numeric", // Default to numeric
-              unit: param.unit,
-              minValue: param.minValue,
-              maxValue: param.maxValue,
+              id: item.testId || item.test.id,
+              code: item.test.code || item.test.id,
+              name: item.test.name,
+              dataType: "text",
+              unit: item.test.unit || null,
+              minValue: null,
+              maxValue: null,
               allowedValues: null,
               groupName: item.test.name,
               isMandatory: true,
               isCritical: false,
-              referenceRanges: [
-                {
-                  id: `${param.id}-ref`,
-                  ageMin: null,
-                  ageMax: null,
-                  gender: null,
-                  minValue: param.minValue,
-                  maxValue: param.maxValue,
-                  textValue: null,
-                },
-              ],
+              referenceRanges: [],
             });
-          });
-        } else if (item.package) {
-          // Handle package items - flatten all tests in the package
-          const packageTests = item.package.tests || [];
-          packageTests.forEach((pt: any) => {
-            const testParams = pt.test?.parameters || [];
+          } else {
+            // Test has parameters defined, use them
             testParams.forEach((param: any) => {
               allParameters.push({
                 id: param.id,
                 code: param.code || param.id,
                 name: param.name,
-                dataType: "numeric",
+                dataType: "numeric", // Default to numeric
                 unit: param.unit,
                 minValue: param.minValue,
                 maxValue: param.maxValue,
                 allowedValues: null,
-                groupName: pt.test.name,
+                groupName: item.test.name,
                 isMandatory: true,
                 isCritical: false,
                 referenceRanges: [
@@ -187,6 +176,58 @@ export function EnhancedResultEntryModal({
                 ],
               });
             });
+          }
+        } else if (item.package) {
+          // Handle package items - flatten all tests in the package
+          const packageTests = item.package.tests || [];
+          packageTests.forEach((pt: any) => {
+            const testParams = pt.test?.parameters || [];
+
+            // If test has no parameters defined, create a synthetic parameter
+            if (testParams.length === 0 && pt.test) {
+              allParameters.push({
+                id: pt.testId || pt.test.id,
+                code: pt.test.code || pt.test.id,
+                name: pt.test.name,
+                dataType: "text",
+                unit: pt.test.unit || null,
+                minValue: null,
+                maxValue: null,
+                allowedValues: null,
+                groupName: pt.test.name,
+                isMandatory: true,
+                isCritical: false,
+                referenceRanges: [],
+              });
+            } else {
+              // Test has parameters defined, use them
+              testParams.forEach((param: any) => {
+                allParameters.push({
+                  id: param.id,
+                  code: param.code || param.id,
+                  name: param.name,
+                  dataType: "numeric",
+                  unit: param.unit,
+                  minValue: param.minValue,
+                  maxValue: param.maxValue,
+                  allowedValues: null,
+                  groupName: pt.test.name,
+                  isMandatory: true,
+                  isCritical: false,
+                  referenceRanges: [
+                    {
+                      id: `${param.id}-ref`,
+                      ageMin: null,
+                      ageMax: null,
+                      gender: null,
+                      minValue: param.minValue,
+                      maxValue: param.maxValue,
+                      textValue: null,
+                    },
+                  ],
+                });
+              });
+            }
           });
         }
       }

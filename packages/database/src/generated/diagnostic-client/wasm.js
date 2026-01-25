@@ -686,6 +686,7 @@ exports.Prisma.ImagingOrderScalarFieldEnum = {
   amount: 'amount',
   paymentStatus: 'paymentStatus',
   queueToken: 'queueToken',
+  queueDate: 'queueDate',
   checkedInAt: 'checkedInAt',
   queueJoinedAt: 'queueJoinedAt',
   imagingStartedAt: 'imagingStartedAt',
@@ -1401,6 +1402,20 @@ exports.Prisma.IntegrationLogScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.NotificationScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  userId: 'userId',
+  type: 'type',
+  title: 'title',
+  message: 'message',
+  isRead: 'isRead',
+  readAt: 'readAt',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1523,7 +1538,8 @@ exports.Prisma.ModelName = {
   ScheduledReminder: 'ScheduledReminder',
   MessageQueue: 'MessageQueue',
   Integration: 'Integration',
-  IntegrationLog: 'IntegrationLog'
+  IntegrationLog: 'IntegrationLog',
+  Notification: 'Notification'
 };
 
 /**

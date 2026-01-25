@@ -23,6 +23,9 @@ import { PatientJourneyMap } from "@/components/patients/profile/journey-map"
 import { CommunicationHub } from "@/components/patients/profile/communication-hub"
 import { PrescriptionsList } from "@/components/patients/profile/prescriptions-list"
 import { LabResultsList } from "@/components/patients/profile/lab-results-list"
+import { LabOrdersTable } from "@/components/patients/profile/lab-orders-table"
+import { LabResultsTable } from "@/components/patients/profile/lab-results-table"
+import { AppointmentsTable } from "@/components/patients/profile/appointments-table"
 import { SymptomsList } from "@/components/patients/profile/symptoms-list"
 import { ConsentsList } from "@/components/patients/profile/consents-list"
 import { OutcomesList } from "@/components/patients/profile/outcomes-list"
@@ -71,6 +74,10 @@ export default function PatientDetailPage() {
   const medicalRecords = patient.medicalRecords || []
   const prescriptions = patient.prescriptionOrders || []
   const labOrders = patient.labOrders || []
+  const labResults = patient.labResults || []
+  const appointments = patient.appointments || []
+  const imagingOrders = patient.imagingOrders || []
+  const consultations = patient.consultations || []
   const symptomLogs = patient.symptomLogs || []
   const consents = patient.consents || []
   const surveyResponses = patient.surveyResponses || []
@@ -93,10 +100,7 @@ export default function PatientDetailPage() {
           </div>
 
           {/* Profile Header */}
-          <ProfileHeader
-            patient={patient}
-            onEdit={() => setIsEditDialogOpen(true)}
-          />
+          <ProfileHeader patient={patient} onEdit={() => setIsEditDialogOpen(true)} />
 
           <EditPatientDialog
             patient={patient as unknown as any}
@@ -107,11 +111,12 @@ export default function PatientDetailPage() {
           />
 
           <Tabs defaultValue="overview" className="space-y-4">
-            <TabsList className="grid w-full grid-cols-5 lg:w-[750px]">
+            <TabsList className="grid w-full grid-cols-6 lg:w-[900px]">
               <TabsTrigger value="overview">Overview</TabsTrigger>
-              <TabsTrigger value="clinical">Clinical</TabsTrigger>
-              <TabsTrigger value="symptoms">Symptoms & Surveys</TabsTrigger>
-              <TabsTrigger value="communication">Communication Hub</TabsTrigger>
+              <TabsTrigger value="lab-orders">Lab Orders</TabsTrigger>
+              <TabsTrigger value="results">Results & Reports</TabsTrigger>
+              <TabsTrigger value="appointments">Appointments</TabsTrigger>
+              <TabsTrigger value="communication">Communication</TabsTrigger>
               <TabsTrigger value="admin">Administrative</TabsTrigger>
             </TabsList>
 
@@ -154,97 +159,22 @@ export default function PatientDetailPage() {
               </div>
             </TabsContent>
 
-            {/* CLINICAL TAB */}
-            <TabsContent value="clinical" className="space-y-6">
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div className="lg:col-span-2 space-y-6">
-                  <Tabs defaultValue="timeline" className="w-full">
-                    <TabsList>
-                      <TabsTrigger value="timeline">Timeline</TabsTrigger>
-                      <TabsTrigger value="records">Medical Records</TabsTrigger>
-                      <TabsTrigger value="prescriptions">Prescriptions</TabsTrigger>
-                      <TabsTrigger value="labs">Lab Results</TabsTrigger>
-                    </TabsList>
-
-                    <TabsContent value="timeline" className="mt-4">
-                      <ClinicalTimeline patient={patient} />
-                    </TabsContent>
-
-                    <TabsContent value="records" className="mt-4">
-                      {medicalRecords.length > 0 ? (
-                        <div className="space-y-4">
-                          {medicalRecords.map((record: any) => (
-                            <Card key={record.id}>
-                              <CardHeader>
-                                <div className="flex items-start justify-between">
-                                  <div>
-                                    <CardTitle className="text-lg text-[#1E3A5F]">{record.chiefComplaint}</CardTitle>
-                                    <p className="text-sm text-muted-foreground mt-1">{formatDateTime(new Date(record.visitDate))}</p>
-                                  </div>
-                                  <Badge variant="outline">Visit</Badge>
-                                </div>
-                              </CardHeader>
-                              <CardContent className="space-y-4">
-                                <div className="grid gap-4 md:grid-cols-2">
-                                  <div>
-                                    <h4 className="font-semibold text-sm text-[#1E3A5F] mb-2">Symptoms</h4>
-                                    <p className="text-sm text-muted-foreground">{record.symptoms}</p>
-                                  </div>
-                                  <div>
-                                    <h4 className="font-semibold text-sm text-[#1E3A5F] mb-2">Diagnosis</h4>
-                                    <p className="text-sm">{record.diagnosis}</p>
-                                  </div>
-                                </div>
-                                <div>
-                                  <h4 className="font-semibold text-sm text-[#1E3A5F] mb-2">Treatment & Notes</h4>
-                                  <p className="text-sm text-muted-foreground">{record.treatment}</p>
-                                  {record.notes && <p className="text-sm text-muted-foreground mt-2">{record.notes}</p>}
-                                </div>
-                              </CardContent>
-                            </Card>
-                          ))}
-                        </div>
-                      ) : (
-                        <Card>
-                          <CardContent className="py-12 text-center">
-                            <FileText className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                            <p className="text-muted-foreground">No medical records found</p>
-                          </CardContent>
-                        </Card>
-                      )}
-                    </TabsContent>
-
-                    <TabsContent value="prescriptions" className="mt-4">
-                      <PrescriptionsList
-                        prescriptions={prescriptions}
-                        patientId={patient.id}
-                        onRefresh={mutate}
-                      />
-                    </TabsContent>
-
-                    <TabsContent value="labs" className="mt-4">
-                      <LabResultsList labOrders={labOrders} />
-                    </TabsContent>
-                  </Tabs>
-                </div>
-                <div>
-                  <TelehealthRecordingsCard patientId={patient.id} />
-                </div>
-              </div>
+            {/* LAB ORDERS TAB */}
+            <TabsContent value="lab-orders" className="space-y-6">
+              <LabOrdersTable labOrders={labOrders} patientId={patient.id} />
             </TabsContent>
 
-            {/* SYMPTOMS & SURVEYS TAB */}
-            <TabsContent value="symptoms" className="space-y-6">
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div className="lg:col-span-2">
-                  <SymptomsList symptomLogs={symptomLogs} patientId={patient.id} onRefresh={mutate} />
-                </div>
-                <div>
-                  <OutcomesList surveyResponses={surveyResponses} />
-                </div>
-              </div>
+            {/* RESULTS & REPORTS TAB */}
+            <TabsContent value="results" className="space-y-6">
+              <LabResultsTable labResults={labResults} patientId={patient.id} />
             </TabsContent>
 
+            {/* APPOINTMENTS TAB */}
+            <TabsContent value="appointments" className="space-y-6">
+              <AppointmentsTable appointments={appointments} patientId={patient.id} />
+            </TabsContent>
+
+            {/* CLINICAL TAB - Removed, functionality moved to specific tabs above */}
             {/* COMMUNICATION HUB TAB */}
             <TabsContent value="communication" className="space-y-6">
               <CommunicationHubEnhanced patient={patient} />
@@ -255,9 +185,7 @@ export default function PatientDetailPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <Card>
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">
-                      Insurance Information
-                    </CardTitle>
+                    <CardTitle className="text-sm font-medium">Insurance Information</CardTitle>
                     <EditInsuranceDialog
                       patientId={patient.id}
                       policies={patient.insurancePolicies || []}
@@ -297,8 +225,8 @@ export default function PatientDetailPage() {
               </div>
             </TabsContent>
           </Tabs>
-        </div >
-      </DashboardLayout >
-    </ProtectedRoute >
+        </div>
+      </DashboardLayout>
+    </ProtectedRoute>
   )
 }

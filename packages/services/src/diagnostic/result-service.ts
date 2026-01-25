@@ -122,42 +122,115 @@ export class ResultService {
         throw new Error(`Order not found: ${data.labOrderId}`);
       }
 
-      // Step 2: Generate unique report number
-      const reportNumber = `RPT-${order.orderNumber}-${Date.now().toString().slice(-6)}`;
-
-      // Step 3: Detect critical values
-      const hasCriticalValues = data.results.some((r) => r.isCritical);
-
-      // Step 4: Create lab result
-      const labResult = await tx.labResult.create({
-        data: {
-          tenantId,
-          reportNumber,
+      // Step 2: Check if there's an existing rejected result for this order
+      const existingResult = await tx.labResult.findFirst({
+        where: {
           orderId: data.labOrderId,
-          patientId: order.patientId,
-          status: "draft",
-          hasCriticalValues,
-          enteredBy: data.enteredBy,
+          tenantId,
+          status: "rejected",
+        },
+        orderBy: {
+          createdAt: "desc", // Get the most recent rejected result
         },
       });
 
-      // Step 5: Create result items
-      await tx.labResultItem.createMany({
-        data: data.results.map((r) => ({
-          resultId: labResult.id,
-          testId: r.testId || "",
-          parameterId: r.parameterId || null,
-          testName: r.testName || "Unknown Test",
-          parameter: r.parameter || r.testName || "Value",
-          value: r.value || "",
-          unit: r.unit || "",
-          normalRange: r.referenceRange || "",
-          flag: r.flag || (r.isCritical ? "critical" : "normal"),
-          isCritical: r.isCritical || r.flag?.includes("critical") || false,
-        })),
-      });
+      let labResult: any;
 
-      // Step 6: Update lab order status
+      if (existingResult) {
+        // Step 3a: Update existing rejected result
+        labResult = await tx.labResult.update({
+          where: { id: existingResult.id },
+          data: {
+            status: "draft",
+            hasCriticalValues: data.results.some((r) => r.isCritical),
+            enteredBy: data.enteredBy,
+            verifiedBy: null,
+            verifiedAt: null,
+            deliveryMode: null,
+            deliveredAt: null,
+          },
+        });
+
+        // Delete old result items
+        await tx.labResultItem.deleteMany({
+          where: { resultId: existingResult.id },
+        });
+
+        // Create new result items
+        await tx.labResultItem.createMany({
+          data: data.results.map((r) => ({
+            resultId: labResult.id,
+            testId: r.testId || "",
+            parameterId: r.parameterId || null,
+            testName: r.testName || "Unknown Test",
+            parameter: r.parameter || r.testName || "Value",
+            value: r.value || "",
+            unit: r.unit || "",
+            normalRange: r.referenceRange || "",
+            flag: r.flag || (r.isCritical ? "critical" : "normal"),
+            isCritical: r.isCritical || r.flag?.includes("critical") || false,
+          })),
+        });
+
+        // Create history record for re-entry
+        await tx.labResultHistory.create({
+          data: {
+            resultId: labResult.id,
+            status: "draft",
+            previousStatus: "rejected",
+            changedBy: data.enteredBy,
+            reason: "Results re-entered after rejection",
+          },
+        });
+      } else {
+        // Step 3b: Generate unique report number for new result
+        const reportNumber = `RPT-${order.orderNumber}-${Date.now().toString().slice(-6)}`;
+
+        // Detect critical values
+        const hasCriticalValues = data.results.some((r) => r.isCritical);
+
+        // Create new lab result
+        labResult = await tx.labResult.create({
+          data: {
+            tenantId,
+            reportNumber,
+            orderId: data.labOrderId,
+            patientId: order.patientId,
+            status: "draft",
+            hasCriticalValues,
+            enteredBy: data.enteredBy,
+          },
+        });
+
+        // Create result items
+        await tx.labResultItem.createMany({
+          data: data.results.map((r) => ({
+            resultId: labResult.id,
+            testId: r.testId || "",
+            parameterId: r.parameterId || null,
+            testName: r.testName || "Unknown Test",
+            parameter: r.parameter || r.testName || "Value",
+            value: r.value || "",
+            unit: r.unit || "",
+            normalRange: r.referenceRange || "",
+            flag: r.flag || (r.isCritical ? "critical" : "normal"),
+            isCritical: r.isCritical || r.flag?.includes("critical") || false,
+          })),
+        });
+
+        // Create initial history record
+        await tx.labResultHistory.create({
+          data: {
+            resultId: labResult.id,
+            status: "draft",
+            previousStatus: null,
+            changedBy: data.enteredBy,
+            reason: "Results entered",
+          },
+        });
+      }
+
+      // Step 4: Update lab order status
       await tx.labOrder.update({
         where: { id: data.labOrderId },
         data: {
@@ -166,7 +239,7 @@ export class ResultService {
         },
       });
 
-      // Step 7: Return result with order and patient data for Socket.IO event
+      // Step 5: Return result with order and patient data for Socket.IO event
       // Note: Socket.IO event should be emitted in API layer after this method returns
       // Event: LabOrderResultsEntered with { orderId, orderNumber, patientName }
       return {
@@ -183,11 +256,24 @@ export class ResultService {
 
   /**
    * Get a single lab result by ID
-   * Includes order, patient, and result items
+   * Includes order, patient, result items, test names, and tenant info
    *
    * @param tenantId - Tenant identifier
    * @param resultId - Result ID
-   * @returns Lab result or null
+   * @returns Lab result with full details or null
+   *
+   * Business Logic:
+   * - Fetches result with patient, order, and items
+   * - Resolves authoritative test names from LabTest table
+   * - Includes tenant configuration and billing profile
+   * - Returns structured response for report display
+   *
+   * Response Structure:
+   * {
+   *   report: LabResult with patient, order, items,
+   *   testNamesMap: Record<string, string>,
+   *   tenant: { name, address, phone, email, gstin }
+   * }
    */
   static async getResultById(
     tenantId: string,
@@ -195,16 +281,104 @@ export class ResultService {
   ): Promise<any | null> {
     const { db } = await getDiagnosticTenantContext(tenantId);
 
-    const result = await db.labResult.findUnique({
+    // Step 1: Fetch report with all details
+    const report = await db.labResult.findUnique({
       where: { id: resultId, tenantId },
       include: {
-        order: true,
-        patient: true,
-        items: true,
+        patient: {
+          select: {
+            firstName: true,
+            lastName: true,
+            mrn: true,
+            dateOfBirth: true,
+            gender: true,
+          },
+        },
+        order: {
+          select: {
+            orderNumber: true,
+            referringProvider: {
+              select: {
+                name: true,
+              },
+            },
+          },
+        },
+        items: {
+          select: {
+            id: true,
+            testId: true,
+            testName: true,
+            parameter: true,
+            value: true,
+            unit: true,
+            normalRange: true,
+            flag: true,
+            isCritical: true,
+          },
+        },
       },
     });
 
-    return result;
+    if (!report) {
+      return null;
+    }
+
+    // Step 2: Get tenant config from diagnostic database
+    const tenantConfig = await db.tenantConfig.findUnique({
+      where: { tenantId },
+      select: {
+        tenantName: true,
+      },
+    });
+
+    // Step 3: Get tenant billing profile from management database for address/GST
+    const { managementDb } = await import("@healthai/database");
+    const billingProfile = await managementDb.billingProfile.findUnique({
+      where: { tenantId },
+    });
+
+    // Step 4: Fetch authoritative Test Names using testIds from result items
+    // This fixes the issue where testName in items might be the parameter name
+    const testIds = Array.from(
+      new Set(report.items.map((item) => item.testId).filter((id) => !!id)),
+    ) as string[];
+
+    let testNamesMap: Record<string, string> = {};
+
+    if (testIds.length > 0) {
+      const labTests = await db.labTest.findMany({
+        where: { id: { in: testIds } },
+        select: { id: true, name: true },
+      });
+      testNamesMap = Object.fromEntries(labTests.map((t) => [t.id, t.name]));
+    }
+
+    // Step 5: Return structured response
+    return {
+      report,
+      testNamesMap,
+      tenant: {
+        name:
+          billingProfile?.legalName ||
+          tenantConfig?.tenantName ||
+          "Diagnostic Center", // Prefer Legal Name
+        address: billingProfile
+          ? [
+              billingProfile.addressLine1,
+              billingProfile.addressLine2,
+              billingProfile.city,
+              billingProfile.state,
+              billingProfile.postalCode,
+            ]
+              .filter(Boolean)
+              .join(", ")
+          : "",
+        phone: "",
+        email: "",
+        gstin: billingProfile?.taxId || "",
+      },
+    };
   }
 
   /**
@@ -231,28 +405,95 @@ export class ResultService {
 
   /**
    * Get verification queue
-   * Returns all results with status 'draft' that need verification
+   * Returns all results with status 'draft' or 'verified' (excludes 'released')
+   * Transforms results into verification queue format with priority and test names
    *
    * @param tenantId - Tenant identifier
-   * @returns Array of results awaiting verification
+   * @returns Array of results in verification queue format
+   *
+   * Business Logic:
+   * - Fetches results with status 'draft' OR 'verified' (excludes 'released')
+   * - Detects critical values from result items
+   * - Extracts unique test names (not parameters)
+   * - Calculates priority: "urgent" if critical values, else "normal"
+   * - Orders by updatedAt (oldest first)
+   *
+   * Response Format:
+   * {
+   *   id, reportNumber, patientName, mrn, tests[],
+   *   status, priority, submittedBy, submittedAt, hasCriticalValues
+   * }
    */
   static async getVerificationQueue(tenantId: string): Promise<any[]> {
     const { db } = await getDiagnosticTenantContext(tenantId);
 
-    const results = await db.labResult.findMany({
+    // Fetch lab results (reports) - only draft and verified (exclude released)
+    const reports = await db.labResult.findMany({
       where: {
         tenantId,
-        status: "draft",
+        status: {
+          in: ["draft", "verified"], // Exclude released
+        },
       },
       include: {
-        order: true,
-        patient: true,
-        items: true,
+        patient: {
+          select: {
+            id: true,
+            firstName: true,
+            lastName: true,
+            mrn: true,
+          },
+        },
+        order: {
+          select: {
+            orderNumber: true,
+          },
+        },
+        items: {
+          select: {
+            id: true,
+            testName: true,
+            parameter: true,
+            value: true,
+            unit: true,
+            normalRange: true,
+            flag: true,
+            isCritical: true,
+          },
+        },
       },
-      orderBy: { createdAt: "asc" },
+      orderBy: {
+        updatedAt: "asc",
+      },
     });
 
-    return results;
+    // Transform to verification queue format
+    const verificationQueue = reports.map((report) => {
+      // Check for critical values
+      const hasCriticalValues =
+        report.items?.some((item) => item.isCritical) || false;
+
+      // Get unique test names (not parameters)
+      // Group by testName and only take unique test names
+      const uniqueTestNames = Array.from(
+        new Set(report.items?.map((item) => item.testName) || []),
+      );
+
+      return {
+        id: report.id,
+        reportNumber: report.reportNumber,
+        patientName: `${report.patient.firstName} ${report.patient.lastName}`,
+        mrn: report.patient.mrn,
+        tests: uniqueTestNames,
+        status: report.status,
+        priority: hasCriticalValues ? "urgent" : "normal",
+        submittedBy: report.enteredBy || "Unknown",
+        submittedAt: report.updatedAt.toISOString(),
+        hasCriticalValues,
+      };
+    });
+
+    return verificationQueue;
   }
 
   // ==========================================================================
@@ -340,11 +581,12 @@ export class ResultService {
    * @param tenantId - Tenant identifier
    * @param resultId - Result ID
    * @param deliveryMode - Delivery mode (whatsapp, sms, email, portal)
-   * @returns Updated lab result
+   * @returns Updated lab result with order and patient details
    *
    * Business Logic:
    * - Status must be 'verified' to release
    * - Records delivery mode and timestamp
+   * - Updates LabOrder status to 'completed'
    * - Creates history record
    */
   static async releaseResult(
@@ -355,9 +597,23 @@ export class ResultService {
     const { db } = await getDiagnosticTenantContext(tenantId);
 
     return db.$transaction(async (tx) => {
-      // Step 1: Get existing result
+      // Step 1: Get existing result with order and patient details
       const existing = await tx.labResult.findUnique({
         where: { id: resultId, tenantId },
+        include: {
+          order: {
+            select: {
+              id: true,
+              orderNumber: true,
+              patient: {
+                select: {
+                  firstName: true,
+                  lastName: true,
+                },
+              },
+            },
+          },
+        },
       });
 
       if (!existing) {
@@ -380,7 +636,15 @@ export class ResultService {
         },
       });
 
-      // Step 3: Create history record
+      // Step 3: Update lab order status to completed
+      await tx.labOrder.update({
+        where: { id: existing.orderId, tenantId },
+        data: {
+          status: "completed",
+        },
+      });
+
+      // Step 4: Create history record
       await tx.labResultHistory.create({
         data: {
           resultId,
@@ -390,24 +654,33 @@ export class ResultService {
         },
       });
 
-      return updated;
+      // Return result with order and patient data for Socket.IO events
+      return {
+        ...updated,
+        order: existing.order,
+      };
     });
   }
 
   /**
    * Reject a lab result
-   * Updates status to 'draft', creates history record with reason
+   * Updates status to 'rejected', creates history record with reason, updates order status
    *
    * @param tenantId - Tenant identifier
    * @param resultId - Result ID
    * @param rejectedBy - User ID or name of rejector
    * @param reason - Rejection reason
-   * @returns Updated lab result
+   * @returns Updated lab result with order and patient data
    *
    * Business Logic:
-   * - Can reject from 'verified' status
-   * - Returns to 'draft' status for re-entry
+   * - Can reject from any status
+   * - Sets status to 'rejected'
+   * - Reverts order status to 'processing' for re-entry
    * - Records rejection reason in history
+   * - Clears verification data
+   *
+   * Side Effects:
+   * - None (Socket.IO event should be emitted in API layer)
    */
   static async rejectResult(
     tenantId: string,
@@ -418,37 +691,64 @@ export class ResultService {
     const { db } = await getDiagnosticTenantContext(tenantId);
 
     return db.$transaction(async (tx) => {
-      // Step 1: Get existing result
+      // Step 1: Get existing result with order and patient details
       const existing = await tx.labResult.findUnique({
         where: { id: resultId, tenantId },
+        include: {
+          order: {
+            select: {
+              id: true,
+              orderNumber: true,
+              patient: {
+                select: {
+                  firstName: true,
+                  lastName: true,
+                },
+              },
+            },
+          },
+        },
       });
 
       if (!existing) {
         throw new Error(`Result not found: ${resultId}`);
       }
 
-      // Step 2: Update result status
-      const updated = await tx.labResult.update({
-        where: { id: resultId, tenantId },
-        data: {
-          status: "draft",
-          verifiedBy: null,
-          verifiedAt: null,
-        },
-      });
-
-      // Step 3: Create history record
+      // Step 2: Create history record
       await tx.labResultHistory.create({
         data: {
           resultId,
-          status: "draft",
+          status: "rejected",
           previousStatus: existing.status,
           changedBy: rejectedBy,
           reason,
         },
       });
 
-      return updated;
+      // Step 3: Update result status to rejected
+      const updated = await tx.labResult.update({
+        where: { id: resultId, tenantId },
+        data: {
+          status: "rejected",
+          verifiedBy: null,
+          verifiedAt: null,
+        },
+      });
+
+      // Step 4: Update order status back to processing
+      await tx.labOrder.update({
+        where: { id: existing.orderId, tenantId },
+        data: {
+          status: "processing",
+        },
+      });
+
+      // Return result with order and patient data for Socket.IO event
+      // Event: LabOrderRejected with { orderId, orderNumber, patientName, reason }
+      return {
+        ...updated,
+        order: existing.order,
+      };
     });
   }
 }

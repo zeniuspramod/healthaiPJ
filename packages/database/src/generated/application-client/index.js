@@ -1300,7 +1300,7 @@ const config = {
   },
   "relativeEnvPaths": {
     "rootEnvPath": null,
-    "schemaEnvPath": "../../../../../.env"
+    "schemaEnvPath": "../../../.env"
   },
   "relativePath": "../../../prisma/application",
   "clientVersion": "5.22.0",
@@ -1328,8 +1328,8 @@ const fs = require('fs')
 config.dirname = __dirname
 if (!fs.existsSync(path.join(__dirname, 'schema.prisma'))) {
   const alternativePaths = [
-    "packages/database/src/generated/application-client",
-    "database/src/generated/application-client",
+    "src/generated/application-client",
+    "generated/application-client",
   ]
   
   const alternativePath = alternativePaths.find((altPath) => {
@@ -1358,7 +1358,7 @@ Object.assign(exports, Prisma)
 
 // file annotations for bundling tools to include these files
 path.join(__dirname, "query_engine-windows.dll.node");
-path.join(process.cwd(), "packages/database/src/generated/application-client/query_engine-windows.dll.node")
+path.join(process.cwd(), "src/generated/application-client/query_engine-windows.dll.node")
 // file annotations for bundling tools to include these files
 path.join(__dirname, "schema.prisma");
-path.join(process.cwd(), "packages/database/src/generated/application-client/schema.prisma")
+path.join(process.cwd(), "src/generated/application-client/schema.prisma")

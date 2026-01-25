@@ -1,120 +1,142 @@
+/**
+ * Appointment Check-in API Route
+ *
+ * FOLLOWS: api-template.ts structure
+ */
 
-import { NextRequest, NextResponse } from "next/server"
-import { getCurrentUser } from "@/lib/auth"
+import { NextRequest, NextResponse } from "next/server";
+import { getCurrentUser } from "@/lib/auth";
+import {
+  UnifiedAppointmentService,
+  withRateLimit,
+  RateLimitPresets,
+} from "@healthai/services";
 
-export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-    const user = await getCurrentUser()
-    if (!user || !user.tenantId) {
-        return new NextResponse("Unauthorized", { status: 401 })
+// ============================================================================
+// SECTION 1: TYPE DEFINITIONS (Required)
+// ============================================================================
+
+/**
+ * Route context type (for dynamic routes)
+ */
+type RouteContext = {
+  params: Promise<{
+    id: string;
+  }>;
+};
+
+// ============================================================================
+// SECTION 2: HANDLER FUNCTION (Required)
+// ============================================================================
+
+/**
+ * POST /api/appointments/[id]/check-in
+ *
+ * Description: Check in a patient for their appointment and create associated lab order
+ *
+ * Authentication: Required
+ * Authorization: Diagnostic center staff only
+ *
+ * Request:
+ * - Params: id (appointment ID)
+ *
+ * Response:
+ * - 200: Appointment checked in successfully with lab order created
+ * - 401: Unauthorized (no valid session)
+ * - 404: Appointment not found
+ * - 500: Server error
+ *
+ * Rate Limit: 60 requests per minute
+ */
+async function checkInAppointmentHandler(
+  req: NextRequest,
+  context: RouteContext,
+): Promise<NextResponse> {
+  // ------------------------------------------------------------------------
+  // Step 1: Authentication (Required for protected routes)
+  // ------------------------------------------------------------------------
+  const user = await getCurrentUser();
+  if (!user || !user.tenantId) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  // ------------------------------------------------------------------------
+  // Step 2: Extract and Validate Input (Required)
+  // ------------------------------------------------------------------------
+  try {
+    // Extract URL params
+    const { id } = await context.params;
+
+    if (!id) {
+      return NextResponse.json(
+        { error: "Appointment ID is required" },
+        { status: 400 },
+      );
     }
 
+    // ------------------------------------------------------------------------
+    // Step 3: Call Service Layer (Required - NO raw DB queries)
+    // ------------------------------------------------------------------------
+    const result = await UnifiedAppointmentService.checkInAppointment(
+      user.tenantId,
+      id,
+    );
+
+    // ------------------------------------------------------------------------
+    // Step 4: Emit Socket.IO Events (Side Effects)
+    // ------------------------------------------------------------------------
     try {
-        const { id } = await params
-        const { getDiagnosticTenantContext } = await import('@healthai/database')
-        const { LabOrderService } = await import('@healthai/services')
-        const { db } = await getDiagnosticTenantContext(user.tenantId)
+      const { SocketEvents } = await import("@/lib/socket/socket-events");
+      SocketEvents.emitAppointmentCheckedIn(user.tenantId, result.appointment);
 
-        // 1. Get appointment details
-        const appointment = await db.appointment.findUnique({
-            where: { id },
-            include: {
-                patient: true
-            }
-        })
-
-        if (!appointment) {
-            return new NextResponse("Appointment not found", { status: 404 })
-        }
-
-        // 2. Parse stored tests from chiefComplaint
-        let tests: any[] = []
-        try {
-            const parsed = JSON.parse(appointment.chiefComplaint || '{}')
-            tests = parsed.tests || []
-        } catch (e) {
-            console.warn('Could not parse appointment tests:', e)
-        }
-
-        // 3. Create lab order with items if tests exist
-        let labOrderId = appointment.serviceId
-
-        if (!labOrderId && tests.length > 0) {
-            const labOrder = await LabOrderService.createOrder(user.tenantId, {
-                patientId: appointment.patientId,
-                sourceType: 'walk_in', // Changed from 'appointment' to valid enum
-                collectionMode: 'walk_in',
-                collectionDate: new Date(),
-                items: tests.map((t: any) => ({
-                    itemType: t.type === "PACKAGE" ? "package" : "test",
-                    testId: t.type === "TEST" ? t.id : undefined,
-                    packageId: t.type === "PACKAGE" ? t.id : undefined,
-                    name: t.name,
-                    price: t.price
-                }))
-            })
-            labOrderId = labOrder.id
-        } else if (!labOrderId) {
-            // Fallback: Create empty order if no tests stored
-            const orderNumber = `LO-${Date.now()}`
-            const labOrder = await db.labOrder.create({
-                data: {
-                    tenantId: user.tenantId,
-                    orderNumber,
-                    patientId: appointment.patientId,
-                    sourceType: 'walk_in', // Changed from 'appointment' to valid enum
-                    collectionMode: 'walk_in',
-                    status: 'pending',
-                    priority: 'normal',
-                    paymentStatus: 'pending',
-                    totalAmount: 0,
-                    discountAmount: 0,
-                    gstAmount: 0,
-                    netAmount: 0
-                }
-            })
-            labOrderId = labOrder.id
-        }
-
-        // 4. Update appointment with check-in and link to lab order
-        const updatedAppointment = await db.appointment.update({
-            where: { id },
-            data: {
-                status: 'in_progress',
-                checkedInAt: new Date(),
-                serviceId: labOrderId,
-                serviceType: 'lab_test'
-            },
-            include: {
-                patient: true
-            }
-        })
-
-        // 5. Emit Socket.IO events
-        const { SocketEvents } = await import('@/lib/socket/socket-events')
-        SocketEvents.emitAppointmentCheckedIn(user.tenantId, updatedAppointment)
-
-        // Emit queue event for lab order
-        const labOrder = await db.labOrder.findUnique({
-            where: { id: labOrderId },
-            include: {
-                patient: {
-                    select: { firstName: true, lastName: true }
-                },
-                items: {
-                    include: {
-                        test: { select: { name: true } }
-                    }
-                }
-            }
-        })
-
-        if (labOrder) {
-            SocketEvents.emitLabOrderCreated(user.tenantId, labOrder)
-        }
-
-        return NextResponse.json(updatedAppointment)
-    } catch (error: any) {
-        console.error("Error checking in appointment:", error)
-        return new NextResponse(error.message, { status: 500 })
+      if (result.labOrder) {
+        SocketEvents.emitLabOrderCreated(user.tenantId, result.labOrder);
+      }
+    } catch (socketError) {
+      // Log socket errors but don't fail the request
+      console.warn("Socket.IO event emission failed:", socketError);
     }
+
+    // ------------------------------------------------------------------------
+    // Step 5: Return Response (Required)
+    // ------------------------------------------------------------------------
+    return NextResponse.json(result.appointment, { status: 200 });
+  } catch (error) {
+    // ------------------------------------------------------------------------
+    // Step 6: Error Handling (Required)
+    // ------------------------------------------------------------------------
+    console.error("[API] Error in /api/appointments/[id]/check-in:", error);
+
+    // Handle specific error types
+    if (error instanceof Error) {
+      // Not found error
+      if (error.message.includes("not found")) {
+        return NextResponse.json(
+          { error: "Appointment not found" },
+          { status: 404 },
+        );
+      }
+
+      // Generic error
+      return NextResponse.json({ error: error.message }, { status: 500 });
+    }
+
+    // Unknown error
+    return NextResponse.json(
+      { error: "Internal server error" },
+      { status: 500 },
+    );
+  }
 }
+
+// ============================================================================
+// SECTION 3: EXPORT WITH RATE LIMITING (Required)
+// ============================================================================
+
+/**
+ * Export handler with rate limiting
+ */
+export const POST = withRateLimit(
+  checkInAppointmentHandler,
+  RateLimitPresets.general,
+);

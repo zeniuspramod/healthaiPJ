@@ -283,6 +283,11 @@ model CrossPortalSession {
   databaseUrl     String? // Encrypted connection string for isolated tenants
   targetPortal    String // super_admin, tenant, patient, diagnostic
 
+  // User profile data (cached to avoid redundant getUserDetails() calls)
+  firstName  String?
+  lastName   String?
+  tenantName String?
+
   // Security metadata
   ipAddress         String?
   userAgent         String?

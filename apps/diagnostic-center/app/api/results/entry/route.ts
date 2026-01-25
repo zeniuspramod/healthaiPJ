@@ -17,11 +17,17 @@
  * - 401: Unauthorized
  * - 404: Order not found
  * - 500: Server error
+ *
+ * Rate Limit: 60 requests/minute (general)
  */
 
 import { NextRequest, NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
-import { ResultService } from "@healthai/services";
+import {
+  ResultService,
+  withRateLimit,
+  RateLimitPresets,
+} from "@healthai/services";
 import { z } from "zod";
 
 // ============================================================================
@@ -55,7 +61,7 @@ const RequestSchema = z.object({
 // SECTION 2: HANDLER FUNCTION (Required)
 // ============================================================================
 
-export async function POST(req: NextRequest) {
+async function enterResultsHandler(req: NextRequest) {
   // ------------------------------------------------------------------------
   // Step 1: Authentication (Required)
   // ------------------------------------------------------------------------
@@ -122,10 +128,24 @@ export async function POST(req: NextRequest) {
 }
 
 // ============================================================================
+// SECTION 3: EXPORT WITH RATE LIMITING (Required)
+// ============================================================================
+
+/**
+ * Export handler with rate limiting
+ * Rate limit: 60 requests/minute (general preset)
+ */
+export const POST = withRateLimit(
+  enterResultsHandler,
+  RateLimitPresets.general,
+);
+
+// ============================================================================
 // TEMPLATE CHECKLIST
 // ============================================================================
 // [x] Section 1: Validation schemas defined
 // [x] Section 2: Handler function complete
+// [x] Section 3: Exported with rate limiting
 // [x] Authentication check present
 // [x] Input validation present
 // [x] Service layer used (NO raw DB)

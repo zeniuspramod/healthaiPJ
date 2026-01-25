@@ -1115,7 +1115,7 @@ model ImagingOrder {
   scheduledDate DateTime?
 
   // Processing
-  status   String // "scheduled", "in_progress", "completed", "cancelled"
+  status   String // "scheduled", "in_progress", "draft", "verified", "released", "completed", "cancelled"
   priority String @default("routine")
 
   // Results
@@ -1134,7 +1134,8 @@ model ImagingOrder {
   paymentStatus String
 
   // Queue Management
-  queueToken String? @unique
+  queueToken String?
+  queueDate  DateTime? // Date for queue token (resets daily per tenant)
 
   // Workflow Timestamps (for analytics and TAT tracking)
   checkedInAt        DateTime? // When patient checked in/registered
@@ -1157,6 +1158,7 @@ model ImagingOrder {
   @@index([tenantId])
   @@index([patientId])
   @@index([status])
+  @@unique([tenantId, queueToken, queueDate], name: "unique_imaging_queue_token_per_day")
   @@map("imaging_orders")
 }
 
@@ -2488,4 +2490,32 @@ model IntegrationLog {
   @@index([tenantId, provider])
   @@index([createdAt])
   @@map("integration_logs")
+}
+
+// ============================================
+// NOTIFICATION MANAGEMENT
+// ============================================
+
+model Notification {
+  id       String @id @default(cuid())
+  tenantId String
+  userId   String // Recipient user ID
+
+  type    String // "info", "warning", "error", "success"
+  title   String
+  message String @db.Text
+
+  isRead Boolean   @default(false)
+  readAt DateTime?
+
+  // Optional metadata for linking to related entities
+  metadata Json? // { orderId, patientId, resultId, etc. }
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+  @@index([userId])
+  @@index([isRead])
+  @@map("notifications")
 }

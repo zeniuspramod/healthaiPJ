@@ -196,8 +196,8 @@ export class QueueService {
       orderBy: { createdAt: "asc" },
     });
 
-    return orders.map((order, index) => ({
-      token: `A${(index + 1).toString().padStart(3, "0")}`,
+    return orders.map((order) => ({
+      token: order.queueToken || "N/A",
       patientId: order.patientId,
       patientName: `${order.patient.firstName} ${order.patient.lastName}`,
       type: order.sourceType as any,

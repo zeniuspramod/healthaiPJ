@@ -103,7 +103,9 @@ export function PatientLookup({
     fetch(`/api/patients?search=${encodeURIComponent(debouncedQuery)}`)
       .then((res) => res.json())
       .then((data) => {
-        const patients = data.map((p: any) => ({
+        // Handle new API response format: { patients: [], total, pageSize, currentPage }
+        const patientsList = data.patients || data; // Support both old and new format
+        const patients = patientsList.map((p: any) => ({
           id: p.id,
           firstName: p.firstName,
           lastName: p.lastName,

@@ -11,13 +11,13 @@ This is the **MASTER PROMPT TEMPLATE** to use for all AI agent instructions. It 
 **Copy the prompt below and replace `[YOUR_INSTRUCTION]` with your specific task:**
 
 ```
-Review the prompt template at .kiro/templates/AI_AGENT_PROMPT_TEMPLATE.md and [YOUR_INSTRUCTION]
+Review the prompt template at documentation/templates/AI_AGENT_PROMPT_TEMPLATE.md and [YOUR_INSTRUCTION]
 ```
 
 **Examples:**
-- `Review the prompt template at .kiro/templates/AI_AGENT_PROMPT_TEMPLATE.md and fix the /api/tests endpoint`
-- `Review the prompt template at .kiro/templates/AI_AGENT_PROMPT_TEMPLATE.md and build a patient registration form`
-- `Review the prompt template at .kiro/templates/AI_AGENT_PROMPT_TEMPLATE.md and refactor the LabTestService`
+- `Review the prompt template at documentation/templates/AI_AGENT_PROMPT_TEMPLATE.md and fix the /api/tests endpoint`
+- `Review the prompt template at documentation/templates/AI_AGENT_PROMPT_TEMPLATE.md and build a patient registration form`
+- `Review the prompt template at documentation/templates/AI_AGENT_PROMPT_TEMPLATE.md and refactor the LabTestService`
 
 ---
 
@@ -452,14 +452,14 @@ Now execute the task: [YOUR_INSTRUCTION]
 
 ```
 TEMPLATES:
-- API → .kiro/templates/api-template.ts
-- Service → .kiro/templates/service-template.ts
-- Component → .kiro/templates/component-template.tsx
-- Integration → .kiro/templates/integration-template.ts
-- Database → .kiro/templates/database-template.ts
-- Validation → .kiro/templates/validation-template.ts
-- Types → .kiro/templates/types-template.ts
-- Test → .kiro/templates/integration-test-template.ts
+- API → documentation/templates/api-template.ts
+- Service → documentation/templates/service-template.ts
+- Component → documentation/templates/component-template.tsx
+- Integration → documentation/templates/integration-template.ts
+- Database → documentation/templates/database-template.ts
+- Validation → documentation/templates/validation-template.ts
+- Types → documentation/templates/types-template.ts
+- Test → documentation/templates/integration-test-template.ts
 
 PACKAGE RULES:
 ✅ UI: import from '@healthai/ui'
@@ -482,22 +482,22 @@ FORBIDDEN:
 
 ### Example 1: Fix an API endpoint
 ```
-Review the prompt template at .kiro/templates/AI_AGENT_PROMPT_TEMPLATE.md and fix the /api/tests endpoint to use the service layer
+Review the prompt template at documentation/templates/AI_AGENT_PROMPT_TEMPLATE.md and fix the /api/tests endpoint to use the service layer
 ```
 
 ### Example 2: Build a new feature
 ```
-Review the prompt template at .kiro/templates/AI_AGENT_PROMPT_TEMPLATE.md and build a patient registration form with validation
+Review the prompt template at documentation/templates/AI_AGENT_PROMPT_TEMPLATE.md and build a patient registration form with validation
 ```
 
 ### Example 3: Refactor existing code
 ```
-Review the prompt template at .kiro/templates/AI_AGENT_PROMPT_TEMPLATE.md and refactor the LabTestService to use transactions
+Review the prompt template at documentation/templates/AI_AGENT_PROMPT_TEMPLATE.md and refactor the LabTestService to use transactions
 ```
 
 ### Example 4: Add integration
 ```
-Review the prompt template at .kiro/templates/AI_AGENT_PROMPT_TEMPLATE.md and add Stripe payment integration
+Review the prompt template at documentation/templates/AI_AGENT_PROMPT_TEMPLATE.md and add Stripe payment integration
 ```
 
 ---

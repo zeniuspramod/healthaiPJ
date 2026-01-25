@@ -2,7 +2,7 @@
  * Walk-in Registration API
  *
  * MANDATORY: Follows API template structure
- * Template: .kiro/templates/api-template.ts
+ * Template: documentation/templates/api-template.ts
  */
 
 import { NextRequest, NextResponse } from "next/server";
@@ -11,10 +11,13 @@ import {
   UnifiedAppointmentService,
   ImagingOrderService,
   PaymentService,
+  PatientService,
+  CapacityService,
+  LabOrderService,
   withRateLimit,
   RateLimitPresets,
 } from "@healthai/services";
-import { getSocketServer } from "@/lib/socket-server";
+import { SocketEvents } from "@/lib/socket/socket-events";
 import { z } from "zod";
 
 // ============================================================================
@@ -32,12 +35,14 @@ const PatientSchema = z.object({
   gender: z.enum(["male", "female", "other"]),
   dateOfBirth: z.string().nullable().optional(),
   age: z.union([z.string(), z.number()]).optional(),
-  email: z.string().email().optional().or(z.literal("")),
+  email: z.string().email().optional().or(z.literal("")).nullable(),
   address: z.string().nullable().optional(),
   addressLine1: z.string().optional(),
   city: z.string().optional(),
   state: z.string().optional(),
   pincode: z.string().optional(),
+  aadharNumber: z.string().optional(),
+  abhaId: z.string().optional(),
   whatsappConsent: z.boolean().optional(),
   uhid: z.string().optional(),
 });
@@ -145,6 +150,51 @@ async function registerWalkInHandler(req: NextRequest): Promise<NextResponse> {
     // Step 3: Call Service Layer (Required - NO raw DB queries)
     // ------------------------------------------------------------------------
 
+    // Get tenant name for patient creation (if needed)
+    const tenantName = "DIAG"; // Default - TODO: Get from TenantConfigService
+
+    // Create patient if new (id is empty or missing)
+    let patientId = patient.id;
+    if (!patientId || patientId === "") {
+      console.log(
+        "[API] Creating new patient:",
+        patient.firstName,
+        patient.lastName,
+      );
+
+      const newPatient = await PatientService.createPatient(
+        user.tenantId,
+        tenantName,
+        {
+          firstName: patient.firstName,
+          lastName: patient.lastName,
+          phone: patient.phone,
+          email: patient.email || undefined,
+          gender: patient.gender,
+          dateOfBirth: patient.dateOfBirth || undefined,
+          age:
+            typeof patient.age === "string"
+              ? parseInt(patient.age)
+              : patient.age, // Add age field
+          addressLine1: patient.addressLine1 || patient.address || undefined,
+          city: patient.city || undefined,
+          state: patient.state || undefined,
+          pincode: patient.pincode || undefined,
+          aadharNumber: patient.aadharNumber || undefined,
+          abhaId: patient.abhaId || undefined,
+          whatsappConsent: patient.whatsappConsent || false,
+        },
+      );
+
+      patientId = newPatient.id;
+      console.log(
+        "[API] Created new patient with ID:",
+        patientId,
+        "MRN:",
+        newPatient.mrn,
+      );
+    }
+
     // Separate lab and imaging items
     const labItems = tests.filter(
       (t) => t.type === "TEST" || t.type === "PACKAGE",
@@ -166,7 +216,7 @@ async function registerWalkInHandler(req: NextRequest): Promise<NextResponse> {
       receiptNumber?: string;
     } = {
       success: true,
-      patientId: patient.id || "",
+      patientId: patientId,
       queueToken: null,
     };
 
@@ -178,50 +228,24 @@ async function registerWalkInHandler(req: NextRequest): Promise<NextResponse> {
       amount: number;
     }> = [];
 
-    // Get database context once to avoid connection leaks
-    const { getDiagnosticTenantContext } = await import("@healthai/database");
-    const { db } = await getDiagnosticTenantContext(user.tenantId);
-
-    // Helper function to find capacity block
-    const findCapacityBlock = async (serviceType: string) => {
-      const startOfDay = new Date(timestamp);
-      startOfDay.setHours(0, 0, 0, 0);
-      const endOfDay = new Date(timestamp);
-      endOfDay.setHours(23, 59, 59, 999);
-
-      const capacityBlock = await db.capacityBlock.findFirst({
-        where: {
-          tenantId: user.tenantId,
-          serviceType,
-          blockReason: null,
-          status: "available",
-          isActive: true,
-          date: {
-            gte: startOfDay,
-            lte: endOfDay,
-          },
-          hourBlock,
-          availableCapacity: { gt: 0 },
-        },
-      });
-
-      if (!capacityBlock) {
-        throw new Error(
-          `No active capacity block found for ${serviceType} at ${hourBlock}`,
-        );
-      }
-
-      return capacityBlock.id;
-    };
+    // Track lab order for Socket.IO events (needs to be in outer scope)
+    let labOrder: any = null;
 
     // Process Lab Orders
     if (labItems.length > 0) {
-      const labCapacityBlockId = await findCapacityBlock("lab");
+      // Use CapacityService to find available capacity block
+      const labCapacityBlockId =
+        await CapacityService.findAvailableCapacityBlock(
+          user.tenantId,
+          "lab",
+          timestamp,
+          hourBlock,
+        );
 
       const labAppointment = await UnifiedAppointmentService.createAppointment(
         user.tenantId,
         {
-          patientId: patient.id || "",
+          patientId: patientId,
           bookingType: "walk_in",
           appointmentDate: timestamp,
           appointmentTime: hourBlock.split("-")[0],
@@ -239,17 +263,12 @@ async function registerWalkInHandler(req: NextRequest): Promise<NextResponse> {
         },
       );
 
-      // Get the lab order created by UnifiedAppointmentService
-      const labOrder = await db.labOrder.findFirst({
-        where: {
-          tenantId: user.tenantId,
-          patientId: patient.id || "",
-          createdAt: {
-            gte: new Date(Date.now() - 5000),
-          },
-        },
-        orderBy: { createdAt: "desc" },
-      });
+      // Use LabOrderService to get the created lab order
+      labOrder = await LabOrderService.getMostRecentOrderForPatient(
+        user.tenantId,
+        patientId,
+        5, // Within last 5 seconds
+      );
 
       if (labOrder) {
         result.labOrderId = labOrder.id;
@@ -268,8 +287,14 @@ async function registerWalkInHandler(req: NextRequest): Promise<NextResponse> {
 
     // Process Imaging Orders
     if (imagingItems.length > 0) {
-      // Use 'imaging' as serviceType for capacity blocks (not imaging_xray or imaging_sonography)
-      const imagingCapacityBlockId = await findCapacityBlock("imaging");
+      // Use CapacityService to find available capacity block
+      const imagingCapacityBlockId =
+        await CapacityService.findAvailableCapacityBlock(
+          user.tenantId,
+          "imaging",
+          timestamp,
+          hourBlock,
+        );
 
       // Determine specific service type for appointment
       const isXray = imagingItems.some((t) =>
@@ -282,7 +307,7 @@ async function registerWalkInHandler(req: NextRequest): Promise<NextResponse> {
       // Create appointment WITHOUT tests (imaging orders are created separately)
       const imagingAppointment =
         await UnifiedAppointmentService.createAppointment(user.tenantId, {
-          patientId: patient.id || "",
+          patientId: patientId,
           bookingType: "walk_in",
           appointmentDate: timestamp,
           appointmentTime: hourBlock.split("-")[0],
@@ -298,7 +323,7 @@ async function registerWalkInHandler(req: NextRequest): Promise<NextResponse> {
       const imagingOrder = await ImagingOrderService.createOrder(
         user.tenantId,
         {
-          patientId: patient.id || "",
+          patientId: patientId,
           items: imagingItems.map((t) => ({
             serviceId: t.id,
             serviceName: t.name,
@@ -372,49 +397,50 @@ async function registerWalkInHandler(req: NextRequest): Promise<NextResponse> {
     // ------------------------------------------------------------------------
     // Step 4: Emit Socket.IO Events (Real-time updates)
     // ------------------------------------------------------------------------
-    const io = getSocketServer();
-    console.log("[API] Socket.IO server available:", !!io);
 
-    if (io) {
-      // Emit queue updates
-      if (result.labOrderId) {
-        console.log(
-          "[API] Emitting queue:updated event for lab order:",
-          result.labOrderId,
-        );
-        io.to(`tenant:${user.tenantId}`).emit("queue:updated", { type: "lab" });
-        io.to(`tenant:${user.tenantId}`).emit("queue:item:added", {
-          orderId: result.labOrderId,
-          token: result.queueToken,
-        });
-        console.log(
-          "[API] Emitted queue events to room:",
-          `tenant:${user.tenantId}`,
-        );
-      }
+    // Emit queue item added event for lab orders
+    if (result.labOrderId && labOrder) {
+      SocketEvents.emitQueueItemAdded(user.tenantId, {
+        id: labOrder.id,
+        patientName: `${patient.firstName} ${patient.lastName}`,
+        mrn: labOrder.mrn || "Pending",
+        status: labOrder.status,
+        priority: "routine",
+        timestamp: new Date().toISOString(),
+        token: labOrder.queueToken, // Use 'token' to match socket-types.ts
+        queueToken: labOrder.queueToken, // Keep for backward compatibility
+        orderNumber: labOrder.orderNumber,
+      });
+    }
 
-      if (result.imagingOrderId) {
-        console.log(
-          "[API] Emitting queue:updated event for imaging order:",
-          result.imagingOrderId,
-        );
-        io.to(`tenant:${user.tenantId}`).emit("queue:updated", {
-          type: "imaging",
-        });
-        io.to(`tenant:${user.tenantId}`).emit("imaging-order:created", {
-          orderId: result.imagingOrderId,
-        });
-      }
+    // Emit imaging order created event for imaging orders
+    if (result.imagingOrderId) {
+      // Fetch the created imaging order to get full details
+      const imagingOrder = await ImagingOrderService.getOrderById(
+        user.tenantId,
+        result.imagingOrderId,
+      );
 
-      // Emit patient created event if new patient
-      if (!patient.id) {
-        console.log("[API] Emitting patient:created event");
-        io.to(`tenant:${user.tenantId}`).emit("patient:created", {
-          patientId: result.patientId,
+      if (imagingOrder) {
+        SocketEvents.emitImagingOrderCreated(user.tenantId, {
+          orderId: imagingOrder.id,
+          orderNumber: imagingOrder.orderNumber,
+          patientName: imagingOrder.patient
+            ? `${imagingOrder.patient.firstName} ${imagingOrder.patient.lastName}`
+            : `${patient.firstName} ${patient.lastName}`,
+          queueToken: imagingOrder.queueToken || imagingOrder.orderNumber,
         });
       }
-    } else {
-      console.warn("[API] Socket.IO server not available - events not emitted");
+    }
+
+    // Emit patient created event if new patient
+    if (!patient.id || patient.id === "") {
+      SocketEvents.emitPatientCreated(user.tenantId, {
+        patientId: patientId,
+        mrn: "Pending", // MRN will be available after patient creation
+        name: `${patient.firstName} ${patient.lastName}`,
+        phone: patient.phone,
+      });
     }
 
     // ------------------------------------------------------------------------
@@ -484,3 +510,5 @@ export const POST = withRateLimit(
 // [x] JSDoc comments complete
 // [x] No business logic in handler
 // [x] No raw database queries
+// [x] All imports consolidated at top
+// [x] No code duplication

@@ -12,6 +12,9 @@ export interface QueueItem {
   status: string;
   priority?: string;
   timestamp: string;
+  token?: string; // Queue token (e.g., A001, A002)
+  queueToken?: string; // Alternative field name for queue token
+  orderNumber?: string; // Order number
 }
 
 export interface VerificationResult {

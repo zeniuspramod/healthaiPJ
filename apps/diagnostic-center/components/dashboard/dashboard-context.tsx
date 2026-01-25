@@ -10,9 +10,10 @@ import {
   useContext,
   useState,
   useEffect,
+  useCallback,
   ReactNode,
 } from "react";
-import { useQueueUpdates } from "@/lib/socket/use-socket-events";
+import { useSocket } from "@/components/providers/socket-provider";
 
 interface DashboardContextType {
   role: string | null;
@@ -50,51 +51,115 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
       .catch((error) => console.error("Failed to fetch user:", error));
   }, []);
 
-  const refreshData = async () => {
+  const refreshData = useCallback(async () => {
     if (!tenantId) return;
+
+    console.log("[Dashboard] Refreshing queue data for tenant:", tenantId);
 
     try {
       // Fetch Queue
       const qRes = await fetch("/api/queue/active");
       if (qRes.ok) {
         const data = await qRes.json();
+        console.log("[Dashboard] Fetched queue data:", data.queue);
         setActiveQueue(data.queue || []);
+      } else {
+        console.error("[Dashboard] Failed to fetch queue:", qRes.status);
       }
     } catch (error) {
       console.error("Failed to fetch dashboard data:", error);
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [tenantId]);
 
   // Initial data fetch
   useEffect(() => {
     refreshData();
-  }, [tenantId]);
+  }, [tenantId, refreshData]);
 
-  // Socket.IO real-time updates (replaces polling!)
-  useQueueUpdates(
-    (data) => {
-      // Always refetch when queue:updated event is received
+  // Socket.IO real-time updates - using direct socket connection like imaging queue
+  const { socket, connected } = useSocket();
+
+  useEffect(() => {
+    console.log(
+      "[Dashboard] useEffect triggered - socket:",
+      socket ? "EXISTS" : "NULL",
+      "connected:",
+      connected,
+      "tenantId:",
+      tenantId ? "EXISTS" : "NULL",
+    );
+
+    if (!socket || !connected || !tenantId) {
+      console.log(
+        "[Dashboard] Socket not ready - socket:",
+        !!socket,
+        "connected:",
+        connected,
+        "tenantId:",
+        !!tenantId,
+      );
+      return;
+    }
+
+    console.log(
+      "[Dashboard] ✅ ALL CONDITIONS MET - Setting up Socket.IO event listeners for tenant:",
+      tenantId,
+    );
+
+    const handleQueueUpdate = (data: any) => {
       console.log("[Dashboard] Queue updated event received:", data);
       refreshData();
-    },
-    (data) => {
-      // Item added - refetch to get latest queue
+    };
+
+    const handleQueueItemAdded = (data: any) => {
       console.log("[Dashboard] Queue item added:", data);
       refreshData();
-    },
-    (data) => {
-      // Item updated - refetch
+    };
+
+    const handleQueueItemUpdated = (data: any) => {
       console.log("[Dashboard] Queue item updated:", data);
       refreshData();
-    },
-    (data) => {
-      // Item removed - refetch
+    };
+
+    const handleQueueItemRemoved = (data: any) => {
       console.log("[Dashboard] Queue item removed:", data);
       refreshData();
-    },
-  );
+    };
+
+    const handleLabResultVerified = (data: any) => {
+      console.log("[Dashboard] Lab result verified:", data);
+      refreshData(); // Refresh queue when result is verified
+    };
+
+    const handleLabResultReleased = (data: any) => {
+      console.log("[Dashboard] Lab result released:", data);
+      refreshData(); // Refresh queue when result is released
+    };
+
+    // Listen for events
+    socket.on("queue:updated", handleQueueUpdate);
+    socket.on("queue:item:added", handleQueueItemAdded);
+    socket.on("queue:item:updated", handleQueueItemUpdated);
+    socket.on("queue:item:removed", handleQueueItemRemoved);
+    socket.on("lab-result:verified", handleLabResultVerified);
+    socket.on("lab-result:released", handleLabResultReleased);
+
+    console.log(
+      "[Dashboard] Socket.IO event listeners registered successfully",
+    );
+
+    return () => {
+      console.log("[Dashboard] Cleaning up Socket.IO event listeners");
+      socket.off("queue:updated", handleQueueUpdate);
+      socket.off("queue:item:added", handleQueueItemAdded);
+      socket.off("queue:item:updated", handleQueueItemUpdated);
+      socket.off("queue:item:removed", handleQueueItemRemoved);
+      socket.off("lab-result:verified", handleLabResultVerified);
+      socket.off("lab-result:released", handleLabResultReleased);
+    };
+  }, [socket, connected, tenantId, refreshData]); // Include all dependencies
 
   return (
     <DashboardContext.Provider

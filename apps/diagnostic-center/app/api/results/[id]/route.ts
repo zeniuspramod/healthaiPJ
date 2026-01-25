@@ -1,107 +1,103 @@
-import { NextRequest, NextResponse } from "next/server"
-import { getCurrentUser } from "@/lib/auth"
-import { getDiagnosticTenantContext } from "@healthai/database"
+/**
+ * API Route: GET /api/results/[id]
+ *
+ * MANDATORY: Follows api-template.ts structure
+ *
+ * Description: Get a single lab result by ID with full details
+ *
+ * Authentication: Required
+ * Authorization: Lab staff and authorized users
+ *
+ * Request:
+ * - Params: { id: string } - Result ID
+ *
+ * Response:
+ * - 200: { report: {...}, testNamesMap: {...}, tenant: {...} }
+ * - 401: Unauthorized
+ * - 403: Forbidden (tenant mismatch)
+ * - 404: Report not found
+ * - 500: Server error
+ *
+ * Rate Limit: 60 requests/minute (general)
+ */
 
-export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-    const user = await getCurrentUser()
-    if (!user || !user.tenantId) {
-        return new NextResponse("Unauthorized", { status: 401 })
+import { NextRequest, NextResponse } from "next/server";
+import { getCurrentUser } from "@/lib/auth";
+import {
+  ResultService,
+  withRateLimit,
+  RateLimitPresets,
+} from "@healthai/services";
+
+// ============================================================================
+// SECTION 1: TYPE DEFINITIONS
+// ============================================================================
+
+type RouteContext = {
+  params: Promise<{ id: string }>;
+};
+
+// ============================================================================
+// SECTION 2: HANDLER FUNCTION
+// ============================================================================
+
+async function getResultHandler(req: NextRequest, context: RouteContext) {
+  // Step 1: Authentication
+  const user = await getCurrentUser();
+  if (!user || !user.tenantId) {
+    return new NextResponse("Unauthorized", { status: 401 });
+  }
+
+  try {
+    // Step 2: Extract route parameters
+    const { id } = await context.params;
+    const tenantId = user.tenantId;
+
+    // Step 3: Service call - Get result with full details
+    const result = await ResultService.getResultById(tenantId, id);
+
+    if (!result) {
+      return new NextResponse("Report not found", { status: 404 });
     }
 
-    try {
-        const { id } = await params
-        const tenantId = user.tenantId
-        const { db } = await getDiagnosticTenantContext(tenantId)
-
-        // Fetch report with all details
-        const report = await db.labResult.findUnique({
-            where: { id },
-            include: {
-                patient: {
-                    select: {
-                        firstName: true,
-                        lastName: true,
-                        mrn: true,
-                        dateOfBirth: true,
-                        gender: true
-                    }
-                },
-                order: {
-                    select: {
-                        orderNumber: true,
-                        referringProvider: {
-                            select: {
-                                name: true
-                            }
-                        }
-                    }
-                },
-                items: {
-                    select: {
-                        id: true,
-                        testId: true,
-                        testName: true,
-                        parameter: true,
-                        value: true,
-                        unit: true,
-                        normalRange: true,
-                        flag: true,
-                        isCritical: true
-                    }
-                }
-            }
-        })
-
-        if (!report) {
-            return new NextResponse("Report not found", { status: 404 })
-        }
-
-        if (report.tenantId !== tenantId) {
-            return new NextResponse("Forbidden", { status: 403 })
-        }
-
-        // Get tenant config from diagnostic database
-        const tenantConfig = await db.tenantConfig.findUnique({
-            where: { tenantId },
-            select: {
-                tenantName: true
-            }
-        })
-
-        // Get tenant billing profile from management database for address/GST
-        const { managementDb } = await import('@healthai/database')
-        const billingProfile = await managementDb.billingProfile.findUnique({
-            where: { tenantId }
-        })
-
-        // Fetch authoritative Test Names using testIds from result items
-        // This fixes the issue where testName in items might be the parameter name
-        const testIds = Array.from(new Set(report.items.map(item => item.testId).filter(id => !!id))) as string[]
-
-        let testNamesMap: Record<string, string> = {}
-
-        if (testIds.length > 0) {
-            const labTests = await db.labTest.findMany({
-                where: { id: { in: testIds } },
-                select: { id: true, name: true }
-            })
-            testNamesMap = Object.fromEntries(labTests.map(t => [t.id, t.name]))
-        }
-
-        return NextResponse.json({
-            report,
-            testNamesMap,
-            tenant: {
-                name: billingProfile?.legalName || tenantConfig?.tenantName || 'Diagnostic Center', // Prefer Legal Name
-                address: billingProfile ?
-                    [billingProfile.addressLine1, billingProfile.addressLine2, billingProfile.city, billingProfile.state, billingProfile.postalCode].filter(Boolean).join(', ') : '',
-                phone: '',
-                email: '',
-                gstin: billingProfile?.taxId || ''
-            }
-        })
-    } catch (error) {
-        const message = error instanceof Error ? error.message : 'Unknown error'
-        return new NextResponse(message, { status: 500 })
+    // Step 4: Tenant isolation check
+    if (result.report.tenantId !== tenantId) {
+      return new NextResponse("Forbidden", { status: 403 });
     }
+
+    // Step 5: Response
+    return NextResponse.json(result);
+  } catch (error: any) {
+    console.error("Error fetching result:", error);
+
+    // Handle specific error types
+    if (error.message.includes("not found")) {
+      return new NextResponse(error.message, { status: 404 });
+    }
+
+    const message = error instanceof Error ? error.message : "Unknown error";
+    return new NextResponse(message, { status: 500 });
+  }
 }
+
+// ============================================================================
+// SECTION 3: EXPORT WITH RATE LIMITING
+// ============================================================================
+
+/**
+ * Export handler with rate limiting
+ * Rate limit: 60 requests/minute (general preset)
+ */
+export const GET = withRateLimit(getResultHandler, RateLimitPresets.general);
+
+// ============================================================================
+// TEMPLATE CHECKLIST
+// ============================================================================
+// [x] Section 1: Types defined
+// [x] Section 2: Handler function complete
+// [x] Section 3: Exported with rate limiting
+// [x] Uses service layer (no raw DB)
+// [x] Uses getDiagnosticTenantContext in service
+// [x] Validation schemas defined (N/A - GET with route param)
+// [x] Proper error handling
+// [x] API contract unchanged
