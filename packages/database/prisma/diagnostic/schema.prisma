@@ -1798,7 +1798,7 @@ model CommissionLedger {
   tdsAmount        Float  @default(0)
   netPayable       Float
 
-  status         String // "pending", "paid"
+  status         String // "pending", "payable", "paid"
   paidAt         DateTime?
   paymentMode    String?
   transactionRef String?

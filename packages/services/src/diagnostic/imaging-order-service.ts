@@ -131,6 +131,52 @@ export class ImagingOrderService {
         },
       });
 
+      // Auto-create commission ledger if referring provider is specified
+      if (data.referringProviderId) {
+        // Fetch provider commission settings
+        const provider = await tx.referringProvider.findUnique({
+          where: { id: data.referringProviderId },
+          select: {
+            commissionType: true,
+            commissionValue: true,
+          },
+        });
+
+        if (provider) {
+          // Calculate commission on totalAmount (imaging doesn't have GST breakdown)
+          let commissionAmount = 0;
+          if (provider.commissionType === "percentage") {
+            commissionAmount = (totalAmount * provider.commissionValue) / 100;
+          } else {
+            commissionAmount = provider.commissionValue;
+          }
+
+          // Calculate TDS (10%)
+          const tdsAmount = commissionAmount * 0.1;
+
+          // Calculate net payable
+          const netPayable = commissionAmount - tdsAmount;
+
+          // Get month for ledger (YYYY-MM format)
+          const month = new Date().toISOString().slice(0, 7);
+
+          // Create commission ledger entry with status "pending"
+          await tx.commissionLedger.create({
+            data: {
+              tenantId,
+              providerId: data.referringProviderId,
+              orderId: order.id,
+              month,
+              orderAmount: totalAmount,
+              commissionAmount,
+              tdsAmount,
+              netPayable,
+              status: "pending", // Order created but not released yet
+            },
+          });
+        }
+      }
+
       return order;
     });
   }
@@ -1077,6 +1123,18 @@ export class ImagingOrderService {
         include: {
           patient: true,
           items: true,
+        },
+      });
+
+      // Update commission ledger status from "pending" to "payable"
+      await tx.commissionLedger.updateMany({
+        where: {
+          tenantId,
+          orderId,
+          status: "pending",
+        },
+        data: {
+          status: "payable", // Report released, commission now payable
         },
       });
 

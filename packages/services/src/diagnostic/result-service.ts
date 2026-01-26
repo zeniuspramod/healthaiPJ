@@ -636,11 +636,24 @@ export class ResultService {
         },
       });
 
-      // Step 3: Update lab order status to completed
+      // Step 3: Update lab order status to completed and set resultsReleasedAt
       await tx.labOrder.update({
         where: { id: existing.orderId, tenantId },
         data: {
           status: "completed",
+          resultsReleasedAt: new Date(),
+        },
+      });
+
+      // Step 3.5: Update commission ledger status from "pending" to "payable"
+      await tx.commissionLedger.updateMany({
+        where: {
+          tenantId,
+          orderId: existing.orderId,
+          status: "pending",
+        },
+        data: {
+          status: "payable", // Results released, commission now payable
         },
       });
 

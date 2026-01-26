@@ -1,0 +1,1277 @@
+# Implementation Plan: Phase 3 API Refactoring and Connection Management
+
+## Overview
+
+This implementation plan addresses Phase 3 in two priority phases:
+
+**PRIORITY 1 (MUST COMPLETE FIRST)**: Connection Management - Fix the critical "too many connections" database error by implementing comprehensive connection management, monitoring, and leak detection.
+
+**PRIORITY 2**: API Refactoring - Refactor 23-27 critical APIs across five domains (Imaging Services Management, Lab Tests & Packages, Referring Providers & Vendors, Home Collection Management, and Queue Management) to use the service layer pattern.
+
+Each API follows the 10-step approval workflow with manual testing. The plan proceeds domain by domain with checkpoints for validation before moving forward. **NO API refactoring begins until Connection Management is complete and approved.**
+
+## Tasks
+
+### PRIORITY 1: Connection Management Domain (MUST COMPLETE FIRST)
+
+- [x] 1. Audit existing services for connection issues
+  - [x] 1.1 Analyze all existing service methods for connection usage patterns
+    - Review all service files in packages/services/src/
+    - Identify services creating multiple Prisma clients
+    - Identify services not using getDiagnosticTenantContext
+    - Document connection management issues found
+    - _Requirements: 17.1, 17.5, 17.6, 17.7_
+  - [x] 1.2 Discuss findings with user and get approval
+    - Present audit findings and identified issues
+    - Describe proposed fixes for each issue
+    - Wait for explicit user approval before proceeding
+    - _Requirements: 11.2_
+  - [x] 1.3 Document connection management patterns
+    - Create documentation for proper connection usage
+    - Document getDiagnosticTenantContext usage pattern
+    - Document single client per request pattern
+    - _Requirements: 19.7, 19.8, 19.9_
+
+- [x] 2. Configure Prisma connection pool limits
+  - [x] 2.1 Analyze current Prisma configuration
+    - Review Prisma schema and configuration files
+    - Document current connection pool settings
+    - Identify where connection pool is configured
+    - _Requirements: 18.1, 18.2_
+  - [x] 2.2 Discuss configuration changes with user and get approval
+    - Present current configuration
+    - Propose new configuration (max 10 connections, 20s timeout)
+    - Wait for explicit user approval before proceeding
+    - _Requirements: 11.2_
+  - [x] 2.3 Update Prisma configuration
+    - Set connection_limit to 10
+    - Set pool_timeout to 20 seconds
+    - Configure idle connection timeout
+    - Verify no multiple connection pools created
+    - _Requirements: 18.1, 18.2, 18.5, 18.7, 18.8_
+
+- [x] 3. Implement connection monitoring and health check endpoint
+  - [x] 3.1 Design connection monitoring system
+    - Design ConnectionMonitor class structure
+    - Design metrics collection approach
+    - Design health check endpoint response format
+    - _Requirements: 20.1, 20.2, 20.3, 20.4_
+  - [x] 3.2 Discuss design with user and get approval
+    - Present monitoring system design
+    - Present health check endpoint design
+    - Wait for explicit user approval before proceeding
+    - _Requirements: 11.2_
+  - [x] 3.3 Implement ConnectionMonitor class
+    - Create connection metrics tracking
+    - Implement connection lifecycle logging
+    - Track acquisition and release events
+    - Calculate utilization percentage
+    - _Requirements: 20.2, 20.3, 20.4, 20.5, 20.6_
+  - [x] 3.4 Create /api/health/connections endpoint
+    - Create API route following api-template.ts
+    - Return current connection metrics
+    - Return health status (healthy/warning/critical)
+    - Include warnings array
+    - **MUST follow api-template.ts structure exactly**
+    - _Requirements: 20.1, 20.2, 20.3, 20.4_
+  - [x] 3.5 Provide manual testing instructions and wait for approval
+    - Document how to test health endpoint
+    - Document expected metrics format
+    - User performs testing and approves
+    - _Requirements: 11.1, 11.2, 11.3_
+
+- [x] 4. Implement connection leak detection and alerting
+  - [x] 4.1 Design leak detection system
+    - Design warning threshold logic (80% utilization)
+    - Design critical threshold logic (95% utilization)
+    - Design long-held connection detection (60s)
+    - _Requirements: 21.1, 21.2, 21.3_
+  - [x] 4.2 Discuss design with user and get approval
+    - Present leak detection approach
+    - Present alerting thresholds
+    - Wait for explicit user approval before proceeding
+    - _Requirements: 11.2_
+  - [x] 4.3 Implement leak detection logic
+    - Add utilization threshold monitoring
+    - Add long-held connection detection
+    - Implement warning logging at 80%
+    - Implement critical logging at 95%
+    - Log potential leaks for connections held > 60s
+    - _Requirements: 21.1, 21.2, 21.3, 20.7_
+  - [x] 4.4 Implement connection stack trace tracking
+    - Track where connections are acquired
+    - Store stack traces for debugging
+    - Log stack traces when leaks detected
+    - _Requirements: 21.4_
+  - [x] 4.5 Provide testing instructions and wait for approval
+    - Document how to test leak detection
+    - Document how to trigger warnings
+    - User performs testing and approves
+    - _Requirements: 11.1, 11.2_
+
+- [x] 5. Fix identified connection leaks in existing services
+  - [x] 5.1 Review audit findings from task 1
+    - List all services with connection issues
+    - Prioritize fixes by severity
+    - _Requirements: 17.5, 17.6_
+  - [x] 5.2 Discuss fix plan with user and get approval
+    - Present list of services to fix
+    - Describe fix approach for each
+    - Wait for explicit user approval before proceeding
+    - _Requirements: 11.2_
+  - [x] 5.3 Fix connection issues in identified services
+    - Ensure getDiagnosticTenantContext called once per request
+    - Remove multiple Prisma client instantiations
+    - Ensure connections released on success
+    - Ensure connections released on error
+    - Update import organization (all imports at top)
+    - _Requirements: 17.1, 17.2, 17.3, 17.4, 19.1, 19.2, 19.3, 19.4_
+  - [x] 5.4 Provide testing instructions and wait for approval
+    - Document which services were fixed
+    - Document how to test each fix
+    - User performs testing and approves
+    - _Requirements: 11.1, 11.2_
+
+- [x] 6. Load test and verify zero connection leaks
+  - [x] 6.1 Design load testing approach
+    - Define load testing tool and parameters
+    - Define success criteria (zero leaks, <80% utilization)
+    - Define test duration and concurrent requests
+    - _Requirements: 25.2, 25.3, 25.4_
+  - [x] 6.2 Discuss testing plan with user and get approval
+    - Present load testing approach
+    - Present success criteria
+    - Wait for explicit user approval before proceeding
+    - _Requirements: 11.2_
+  - [x] 6.3 Execute load testing
+    - Run load test with 100 concurrent requests
+    - Monitor connection pool during test
+    - Monitor health endpoint during test
+    - Verify no "too many connections" errors
+    - _Requirements: 25.2, 25.5_
+  - [x] 6.4 Verify connection cleanup after load
+    - Wait for load test to complete
+    - Check connection count returns to baseline
+    - Verify zero leaked connections
+    - Check logs for leak warnings
+    - _Requirements: 25.3_
+  - [x] 6.5 Present results and wait for approval
+    - Document load test results
+    - Document connection metrics during test
+    - Document zero leaks verification
+    - User reviews and approves
+    - _Requirements: 11.2, 25.6_
+
+- [ ] 7. CONNECTION MANAGEMENT CHECKPOINT
+  - [ ] 7.1 Review all connection management implementations
+    - Verify connection pool configured correctly
+    - Verify health endpoint working
+    - Verify leak detection working
+    - Verify all identified leaks fixed
+    - Verify load testing passed
+    - _Requirements: 16.1_
+  - [ ] 7.2 User approval to proceed to API refactoring
+    - Present complete connection management implementation
+    - Present load test results showing zero leaks
+    - **CRITICAL: MUST get explicit user approval before proceeding to API refactoring**
+    - **DO NOT start API refactoring without approval**
+    - _Requirements: 11.2, 16.7_
+
+### PRIORITY 2: API Refactoring (Only After Connection Management Approved)
+
+### Domain 2: Imaging Services Management
+
+- [x] 8. Refactor GET /api/imaging-services
+  - [x] 8.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document all query parameters and their behaviors
+    - Document response schema and status codes
+    - Identify all database queries to extract
+    - _Requirements: 1.1, 6.1, 6.2, 8.1_
+  - [x] 8.2 Discuss with user and get approval
+    - Present API to be refactored: GET /api/imaging-services
+    - Describe changes: Replace raw DB queries with ImagingServiceManagement.getImagingServices
+    - Identify impacted pages: Imaging services catalog, settings
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 8.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 11.2_
+  - [x] 8.3 Create ImagingServiceManagement.getImagingServices() method
+    - Create new ImagingServiceManagement service class
+    - Add getImagingServices method
+    - Accept tenant context and filter parameters
+    - Implement all filtering logic from current API
+    - Use ONLY fields from Prisma schema
+    - Apply tenant isolation filtering
+    - Use single Prisma client from tenant context
+    - **MUST follow service-template.ts structure**
+    - **ALL imports at top, no code between imports**
+    - **Include JSDoc comments as per template**
+    - _Requirements: 1.1, 1.5, 1.7, 1.8, 10.1, 13.1, 14.1_
+  - [x] 8.4 Update API route to use service method
+    - Remove all Prisma client calls from route
+    - Call ImagingServiceManagement.getImagingServices()
+    - Maintain exact request/response schemas
+    - **MUST follow api-template.ts structure exactly**
+    - **ALL imports at top, no code between imports**
+    - **Include all 5 sections: Type Definitions, Handler Function with 5 steps, Exports**
+    - **Use proper JSDoc comments as per template**
+    - **Use NextResponse.json() with proper error objects**
+    - _Requirements: 1.1, 6.1, 6.2, 6.7, 6.8, 7.1, 7.2_
+  - [x] 8.5 Provide manual testing instructions
+    - Document example requests for all query parameter combinations
+    - Document expected responses
+    - Document edge cases to test
+    - _Requirements: 12.1, 12.2, 12.3, 12.4_
+  - [x] 8.6 Wait for user approval
+    - User performs manual testing
+    - User approves or requests changes
+    - _Requirements: 11.2, 11.3_
+
+- [x] 9. Refactor GET /api/imaging-services/[id]
+  - [x] 9.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document response schema and status codes
+    - Identify database queries to extract
+    - _Requirements: 1.2, 6.1, 6.2_
+  - [x] 9.2 Discuss with user and get approval
+    - Present API to be refactored: GET /api/imaging-services/[id]
+    - Describe changes: Replace raw DB queries with ImagingServiceManagement.getImagingServiceById
+    - Identify impacted pages: Imaging service details
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 9.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 11.2_
+  - [x] 9.3 Create ImagingServiceManagement.getImagingServiceById() method
+    - Add method to ImagingServiceManagement
+    - Accept tenant context and service ID
+    - Verify tenant ownership
+    - Use ONLY fields from Prisma schema
+    - Use single Prisma client from tenant context
+    - **MUST follow service-template.ts structure**
+    - **ALL imports at top, no code between imports**
+    - **Include JSDoc comments as per template**
+    - _Requirements: 1.2, 1.7, 1.8, 13.1, 14.1_
+  - [x] 9.4 Update API route to use service method
+    - Remove all Prisma client calls
+    - Call ImagingServiceManagement.getImagingServiceById()
+    - Maintain exact response schema
+    - **MUST follow api-template.ts structure exactly**
+    - **ALL imports at top, no code between imports**
+    - **Include all 5 sections: Type Definitions, Handler Function with 5 steps, Exports**
+    - **Use proper JSDoc comments as per template**
+    - **Use NextResponse.json() with proper error objects**
+    - _Requirements: 1.2, 6.1, 6.2, 6.7, 6.8, 7.1_
+  - [x] 9.5 Provide manual testing instructions and wait for approval
+    - Document example requests
+    - Document expected responses
+    - User performs testing and approves
+    - _Requirements: 11.2, 12.1, 12.2_
+
+- [x] 10. Refactor POST /api/imaging-services
+  - [x] 10.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document request schema and validation
+    - Identify database queries to extract
+    - _Requirements: 1.3, 6.1, 8.1_
+  - [x] 10.2 Discuss with user and get approval
+    - Present API to be refactored: POST /api/imaging-services
+    - Describe changes: Replace raw DB queries with ImagingServiceManagement.createImagingService
+    - Identify impacted pages: Imaging services settings
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 10.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 11.2_
+  - [x] 10.3 Create ImagingServiceManagement.createImagingService() method
+    - Add method to ImagingServiceManagement
+    - Accept tenant context and service data
+    - Use transaction if creating related records
+    - Associate with tenant context
+    - Use ONLY fields from Prisma schema
+    - Use single Prisma client from tenant context
+    - **MUST follow service-template.ts structure**
+    - **ALL imports at top, no code between imports**
+    - **Include JSDoc comments as per template**
+    - _Requirements: 1.3, 1.6, 1.7, 1.8, 13.3, 14.1, 15.4_
+  - [x] 10.4 Update API route to use service method
+    - Remove all Prisma client calls
+    - Call ImagingServiceManagement.createImagingService()
+    - Maintain exact request/response schemas
+    - **MUST follow api-template.ts structure exactly**
+    - **ALL imports at top, no code between imports**
+    - **Include all 5 sections: Type Definitions, Handler Function with 5 steps, Exports**
+    - **Use proper JSDoc comments as per template**
+    - **Use NextResponse.json() with proper error objects**
+    - _Requirements: 1.3, 6.1, 6.2, 6.7, 6.8, 7.1_
+  - [x] 10.5 Provide manual testing instructions and wait for approval
+    - Document example creation requests
+    - User performs testing and approves
+    - _Requirements: 11.2, 12.1_
+
+- [x] 11. Refactor PUT /api/imaging-services/[id]
+  - [x] 11.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document request schema and validation
+    - Identify database queries to extract
+    - _Requirements: 1.4, 6.1, 8.1_
+  - [x] 11.2 Discuss with user and get approval
+    - Present API to be refactored: PUT /api/imaging-services/[id]
+    - Describe changes: Replace raw DB queries with ImagingServiceManagement.updateImagingService
+    - Identify impacted pages: Imaging services settings
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 11.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 11.2_
+  - [x] 11.3 Create ImagingServiceManagement.updateImagingService() method
+    - Add method to ImagingServiceManagement
+    - Accept tenant context, service ID, and update data
+    - Verify tenant ownership before update
+    - Use transaction if updating related records
+    - Use ONLY fields from Prisma schema
+    - Use single Prisma client from tenant context
+    - **MUST follow service-template.ts structure**
+    - **ALL imports at top, no code between imports**
+    - **Include JSDoc comments as per template**
+    - _Requirements: 1.4, 1.6, 1.7, 1.8, 13.4, 14.1, 15.4_
+  - [x] 11.4 Update API route to use service method
+    - Remove all Prisma client calls
+    - Call ImagingServiceManagement.updateImagingService()
+    - Maintain exact request/response schemas
+    - **MUST follow api-template.ts structure exactly**
+    - **ALL imports at top, no code between imports**
+    - **Include all 5 sections: Type Definitions, Handler Function with 5 steps, Exports**
+    - **Use proper JSDoc comments as per template**
+    - **Use NextResponse.json() with proper error objects**
+    - _Requirements: 1.4, 6.1, 6.2, 6.7, 6.8, 7.1_
+  - [x] 11.5 Provide manual testing instructions and wait for approval
+    - Document example update requests
+    - User performs testing and approves
+    - _Requirements: 11.2, 12.1_
+
+- [x] 12. IMAGING SERVICES MANAGEMENT CHECKPOINT
+  - [x] 12.1 Review all refactored imaging services APIs
+    - Verify no raw DB queries in API routes
+    - Verify template compliance
+    - Verify proper import organization
+    - Verify proper connection management
+    - _Requirements: 7.1, 7.2, 16.2_
+  - [x] 12.2 User approval to proceed to next domain
+    - Present complete imaging services refactoring
+    - **CRITICAL: MUST get explicit user approval before proceeding**
+    - _Requirements: 11.2, 16.7_
+
+### Domain 3: Lab Tests & Packages Management
+
+- [x] 13. Refactor GET /api/lab-tests
+  - [x] 13.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document all query parameters and their behaviors
+    - Document response schema and status codes
+    - Identify all database queries to extract
+    - _Requirements: 2.1, 6.1, 6.2, 8.1_
+  - [x] 13.2 Discuss with user and get approval
+    - Present API to be refactored: GET /api/lab-tests
+    - Describe changes: Replace raw DB queries with LabTestService.getLabTests
+    - Identify impacted pages: Lab tests catalog, settings
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 13.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 11.2_
+  - [x] 13.3 Create LabTestService.getLabTests() method
+    - Create new LabTestService service class
+    - Add getLabTests method
+    - Accept tenant context and filter parameters
+    - Implement all filtering logic from current API
+    - Use ONLY fields from Prisma schema
+    - Apply tenant isolation filtering
+    - Use single Prisma client from tenant context
+    - **MUST follow service-template.ts structure**
+    - **ALL imports at top, no code between imports**
+    - **Include JSDoc comments as per template**
+    - _Requirements: 2.1, 2.5, 2.7, 2.8, 10.2, 13.1, 14.1_
+  - [x] 13.4 Update API route to use service method
+    - Remove all Prisma client calls from route
+    - Call LabTestService.getLabTests()
+    - Maintain exact request/response schemas
+    - **MUST follow api-template.ts structure exactly**
+    - **ALL imports at top, no code between imports**
+    - **Include all 5 sections: Type Definitions, Handler Function with 5 steps, Exports**
+    - **Use proper JSDoc comments as per template**
+    - **Use NextResponse.json() with proper error objects**
+    - _Requirements: 2.1, 6.1, 6.2, 6.7, 6.8, 7.1, 7.2_
+  - [x] 13.5 Provide manual testing instructions
+    - Document example requests for all query parameter combinations
+    - Document expected responses
+    - Document edge cases to test
+    - _Requirements: 12.1, 12.2, 12.3, 12.4_
+  - [x] 13.6 Wait for user approval
+    - User performs manual testing
+    - User approves or requests changes
+    - _Requirements: 11.2, 11.3_
+
+- [x] 14. Refactor GET /api/lab-tests/[id]
+  - [x] 14.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document response schema and status codes
+    - Identify database queries to extract
+    - _Requirements: 2.2, 6.1, 6.2_
+  - [x] 14.2 Discuss with user and get approval
+    - Present API to be refactored: GET /api/lab-tests/[id]
+    - Describe changes: Replace raw DB queries with LabTestService.getLabTestById
+    - Identify impacted pages: Lab test details
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 14.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 11.2_
+  - [x] 14.3 Create LabTestService.getLabTestById() method
+    - Add method to LabTestService
+    - Accept tenant context and test ID
+    - Verify tenant ownership
+    - Use ONLY fields from Prisma schema
+    - Use single Prisma client from tenant context
+    - **MUST follow service-template.ts structure**
+    - **ALL imports at top, no code between imports**
+    - **Include JSDoc comments as per template**
+    - _Requirements: 2.2, 2.7, 2.8, 13.1, 14.1_
+  - [x] 14.4 Update API route to use service method
+    - Remove all Prisma client calls
+    - Call LabTestService.getLabTestById()
+    - Maintain exact response schema
+    - **MUST follow api-template.ts structure exactly**
+    - **ALL imports at top, no code between imports**
+    - **Include all 5 sections: Type Definitions, Handler Function with 5 steps, Exports**
+    - **Use proper JSDoc comments as per template**
+    - **Use NextResponse.json() with proper error objects**
+    - _Requirements: 2.2, 6.1, 6.2, 6.7, 6.8, 7.1_
+  - [x] 14.5 Provide manual testing instructions and wait for approval
+    - Document example requests
+    - Document expected responses
+    - User performs testing and approves
+    - _Requirements: 11.2, 12.1, 12.2_
+
+- [x] 15. Refactor POST /api/lab-tests
+  - [x] 15.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document request schema and validation
+    - Identify database queries to extract
+    - _Requirements: 2.3, 6.1, 8.1_
+  - [x] 15.2 Discuss with user and get approval
+    - Present API to be refactored: POST /api/lab-tests
+    - Describe changes: Replace raw DB queries with LabTestService.createLabTest
+    - Identify impacted pages: Lab tests settings
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 15.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 11.2_
+  - [x] 15.3 Create LabTestService.createLabTest() method
+    - Add method to LabTestService
+    - Accept tenant context and test data
+    - Use transaction if creating related records
+    - Associate with tenant context
+    - Use ONLY fields from Prisma schema
+    - Use single Prisma client from tenant context
+    - **MUST follow service-template.ts structure**
+    - **ALL imports at top, no code between imports**
+    - **Include JSDoc comments as per template**
+    - _Requirements: 2.3, 2.6, 2.7, 2.8, 13.3, 14.1, 15.5_
+  - [x] 15.4 Update API route to use service method
+    - Remove all Prisma client calls
+    - Call LabTestService.createLabTest()
+    - Maintain exact request/response schemas
+    - **MUST follow api-template.ts structure exactly**
+    - **ALL imports at top, no code between imports**
+    - **Include all 5 sections: Type Definitions, Handler Function with 5 steps, Exports**
+    - **Use proper JSDoc comments as per template**
+    - **Use NextResponse.json() with proper error objects**
+    - _Requirements: 2.3, 6.1, 6.2, 6.7, 6.8, 7.1_
+  - [x] 15.5 Provide manual testing instructions and wait for approval
+    - Document example creation requests
+    - User performs testing and approves
+    - _Requirements: 11.2, 12.1_
+
+- [x] 16. Refactor PUT /api/lab-tests/[id]
+  - [x] 16.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document request schema and validation
+    - Identify database queries to extract
+    - _Requirements: 2.4, 6.1, 8.1_
+  - [x] 16.2 Discuss with user and get approval
+    - Present API to be refactored: PUT /api/lab-tests/[id]
+    - Describe changes: Replace raw DB queries with LabTestService.updateLabTest
+    - Identify impacted pages: Lab tests settings
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 16.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 11.2_
+  - [x] 16.3 Create LabTestService.updateLabTest() method
+    - Add method to LabTestService
+    - Accept tenant context, test ID, and update data
+    - Verify tenant ownership before update
+    - Use transaction if updating related records
+    - Use ONLY fields from Prisma schema
+    - Use single Prisma client from tenant context
+    - **MUST follow service-template.ts structure**
+    - **ALL imports at top, no code between imports**
+    - **Include JSDoc comments as per template**
+    - _Requirements: 2.4, 2.6, 2.7, 2.8, 13.4, 14.1, 15.5_
+  - [x] 16.4 Update API route to use service method
+    - Remove all Prisma client calls
+    - Call LabTestService.updateLabTest()
+    - Maintain exact request/response schemas
+    - **MUST follow api-template.ts structure exactly**
+    - **ALL imports at top, no code between imports**
+    - **Include all 5 sections: Type Definitions, Handler Function with 5 steps, Exports**
+    - **Use proper JSDoc comments as per template**
+    - **Use NextResponse.json() with proper error objects**
+    - _Requirements: 2.4, 6.1, 6.2, 6.7, 6.8, 7.1_
+  - [x] 16.5 Provide manual testing instructions and wait for approval
+    - Document example update requests
+    - User performs testing and approves
+    - _Requirements: 11.2, 12.1_
+
+- [-] 17. Refactor GET /api/packages
+  - [x] 17.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document all query parameters and their behaviors
+    - Document response schema and status codes
+    - Identify all database queries to extract
+    - _Requirements: 2.5, 6.1, 6.2, 8.1_
+  - [x] 17.2 Discuss with user and get approval
+    - Present API to be refactored: GET /api/packages
+    - Describe changes: Replace raw DB queries with PackageService.getPackages
+    - Identify impacted pages: Packages catalog, settings
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 17.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 11.2_
+  - [x] 17.3 Create PackageService.getPackages() method
+    - Create new PackageService service class
+    - Add getPackages method
+    - Accept tenant context and filter parameters
+    - Implement all filtering logic from current API
+    - Use ONLY fields from Prisma schema
+    - Apply tenant isolation filtering
+    - Use single Prisma client from tenant context
+    - **MUST follow service-template.ts structure**
+    - **ALL imports at top, no code between imports**
+    - **Include JSDoc comments as per template**
+    - _Requirements: 2.5, 2.7, 2.8, 10.3, 13.1, 14.1_
+  - [x] 17.4 Update API route to use service method
+    - Remove all Prisma client calls from route
+    - Call PackageService.getPackages()
+    - Maintain exact request/response schemas
+    - **MUST follow api-template.ts structure exactly**
+    - **ALL imports at top, no code between imports**
+    - **Include all 5 sections: Type Definitions, Handler Function with 5 steps, Exports**
+    - **Use proper JSDoc comments as per template**
+    - **Use NextResponse.json() with proper error objects**
+    - _Requirements: 2.5, 6.1, 6.2, 6.7, 6.8, 7.1, 7.2_
+  - [x] 17.5 Provide manual testing instructions
+    - Document example requests for all query parameter combinations
+    - Document expected responses
+    - Document edge cases to test
+    - _Requirements: 12.1, 12.2, 12.3, 12.4_
+  - [x] 17.6 Wait for user approval
+    - User performs manual testing
+    - User approves or requests changes
+    - _Requirements: 11.2, 11.3_
+
+- [x] 18. Refactor POST /api/packages
+  - [x] 18.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document request schema and validation
+    - Identify database queries to extract
+    - _Requirements: 2.6, 6.1, 8.1_
+  - [x] 18.2 Discuss with user and get approval
+    - Present API to be refactored: POST /api/packages
+    - Describe changes: Replace raw DB queries with PackageService.createPackage
+    - Identify impacted pages: Packages settings
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 18.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 11.2_
+  - [x] 18.3 Create PackageService.createPackage() method
+    - Add method to PackageService
+    - Accept tenant context and package data
+    - Use transaction for creating package with tests
+    - Associate with tenant context
+    - Use ONLY fields from Prisma schema
+    - Use single Prisma client from tenant context
+    - **MUST follow service-template.ts structure**
+    - **ALL imports at top, no code between imports**
+    - **Include JSDoc comments as per template**
+    - _Requirements: 2.6, 2.7, 2.8, 13.3, 14.1, 15.6_
+  - [x] 18.4 Update API route to use service method
+    - Remove all Prisma client calls
+    - Call PackageService.createPackage()
+    - Maintain exact request/response schemas
+    - **MUST follow api-template.ts structure exactly**
+    - **ALL imports at top, no code between imports**
+    - **Include all 5 sections: Type Definitions, Handler Function with 5 steps, Exports**
+    - **Use proper JSDoc comments as per template**
+    - **Use NextResponse.json() with proper error objects**
+    - _Requirements: 2.6, 6.1, 6.2, 6.7, 6.8, 7.1_
+  - [x] 18.5 Provide manual testing instructions and wait for approval
+    - Document example creation requests
+    - User performs testing and approves
+    - _Requirements: 11.2, 12.1_
+
+- [-] 19. LAB TESTS & PACKAGES CHECKPOINT
+  - [x] 19.1 Review all refactored lab tests and packages APIs
+    - Verify no raw DB queries in API routes
+    - Verify template compliance
+    - Verify proper import organization
+    - Verify proper connection management
+    - _Requirements: 7.1, 7.2, 16.3_
+  - [x] 19.2 User approval to proceed to next domain
+    - Present complete lab tests & packages refactoring
+    - **CRITICAL: MUST get explicit user approval before proceeding**
+    - _Requirements: 11.2, 16.7_
+
+### Domain 4: Referring Providers & Vendors
+
+- [-] 20. Refactor GET /api/referring-providers
+  - [x] 20.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document all query parameters and their behaviors
+    - Document response schema and status codes
+    - Identify all database queries to extract
+    - _Requirements: 3.1, 6.1, 6.2, 8.1_
+  - [x] 20.2 Discuss with user and get approval
+    - Present API to be refactored: GET /api/referring-providers
+    - Describe changes: Replace raw DB queries with ReferringProviderService.getReferringProviders
+    - Identify impacted pages: Referring providers list, settings
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 20.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 11.2_
+  - [x] 20.3 Create ReferringProviderService.getReferringProviders() method
+    - Create new ReferringProviderService service class
+    - Add getReferringProviders method
+    - Accept tenant context and filter parameters
+    - Implement all filtering logic from current API
+    - Use ONLY fields from Prisma schema
+    - Apply tenant isolation filtering
+    - Use single Prisma client from tenant context
+    - **MUST follow service-template.ts structure**
+    - **ALL imports at top, no code between imports**
+    - **Include JSDoc comments as per template**
+    - _Requirements: 3.1, 3.6, 3.9, 3.10, 10.4, 13.1, 14.1_
+  - [x] 20.4 Update API route to use service method
+    - Remove all Prisma client calls from route
+    - Call ReferringProviderService.getReferringProviders()
+    - Maintain exact request/response schemas
+    - **MUST follow api-template.ts structure exactly**
+    - **ALL imports at top, no code between imports**
+    - **Include all 5 sections: Type Definitions, Handler Function with 5 steps, Exports**
+    - **Use proper JSDoc comments as per template**
+    - **Use NextResponse.json() with proper error objects**
+    - _Requirements: 3.1, 6.1, 6.2, 6.7, 6.8, 7.1, 7.2_
+  - [x] 20.5 Provide manual testing instructions
+    - Document example requests for all query parameter combinations
+    - Document expected responses
+    - Document edge cases to test
+    - _Requirements: 12.1, 12.2, 12.3, 12.4_
+  - [x] 20.6 Wait for user approval
+    - User performs manual testing
+    - User approves or requests changes
+    - _Requirements: 11.2, 11.3_
+
+- [x] 21. Refactor POST /api/referring-providers
+  - [x] 21.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document request schema and validation
+    - Identify database queries to extract
+    - _Requirements: 3.2, 6.1, 8.1_
+  - [x] 21.2 Discuss with user and get approval
+    - Present API to be refactored: POST /api/referring-providers
+    - Describe changes: Replace raw DB queries with ReferringProviderService.createReferringProvider
+    - Identify impacted pages: Referring providers settings
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 21.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 11.2_
+  - [x] 21.3 Create ReferringProviderService.createReferringProvider() method
+    - Add method to ReferringProviderService
+    - Accept tenant context and provider data
+    - Use transaction if creating related records
+    - Associate with tenant context
+    - Use ONLY fields from Prisma schema
+    - Use single Prisma client from tenant context
+    - **MUST follow service-template.ts structure**
+    - **ALL imports at top, no code between imports**
+    - **Include JSDoc comments as per template**
+    - _Requirements: 3.2, 3.7, 3.9, 3.10, 13.3, 14.1, 15.7_
+  - [x] 21.4 Update API route to use service method
+    - Remove all Prisma client calls
+    - Call ReferringProviderService.createReferringProvider()
+    - Maintain exact request/response schemas
+    - **MUST follow api-template.ts structure exactly**
+    - **ALL imports at top, no code between imports**
+    - **Include all 5 sections: Type Definitions, Handler Function with 5 steps, Exports**
+    - **Use proper JSDoc comments as per template**
+    - **Use NextResponse.json() with proper error objects**
+    - _Requirements: 3.2, 6.1, 6.2, 6.7, 6.8, 7.1_
+  - [x] 21.5 Provide manual testing instructions and wait for approval
+    - Document example creation requests
+    - User performs testing and approves
+    - _Requirements: 11.2, 12.1_
+
+- [x] 22. Refactor PUT /api/referring-providers/[id]
+  - [x] 22.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document request schema and validation
+    - Identify database queries to extract
+    - _Requirements: 3.3, 6.1, 8.1_
+  - [x] 22.2 Discuss with user and get approval
+    - Present API to be refactored: PUT /api/referring-providers/[id]
+    - Describe changes: Replace raw DB queries with ReferringProviderService.updateReferringProvider
+    - Identify impacted pages: Referring providers settings
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 22.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 11.2_
+  - [x] 22.3 Create ReferringProviderService.updateReferringProvider() method
+    - Add method to ReferringProviderService
+    - Accept tenant context, provider ID, and update data
+    - Verify tenant ownership before update
+    - Use transaction if updating related records
+    - Use ONLY fields from Prisma schema
+    - Use single Prisma client from tenant context
+    - **MUST follow service-template.ts structure**
+    - **ALL imports at top, no code between imports**
+    - **Include JSDoc comments as per template**
+    - _Requirements: 3.3, 3.7, 3.9, 3.10, 13.4, 14.1, 15.7_
+  - [x] 22.4 Update API route to use service method
+    - Remove all Prisma client calls
+    - Call ReferringProviderService.updateReferringProvider()
+    - Maintain exact request/response schemas
+    - **MUST follow api-template.ts structure exactly**
+    - **ALL imports at top, no code between imports**
+    - **Include all 5 sections: Type Definitions, Handler Function with 5 steps, Exports**
+    - **Use proper JSDoc comments as per template**
+    - **Use NextResponse.json() with proper error objects**
+    - _Requirements: 3.3, 6.1, 6.2, 6.7, 6.8, 7.1_
+  - [x] 22.5 Provide manual testing instructions and wait for approval
+    - Document example update requests
+    - User performs testing and approves
+    - _Requirements: 11.2, 12.1_
+
+- [x] 23. Verify GET /api/vendors
+  - [x] 23.1 Analyze existing VendorService implementation
+    - Review VendorService.getVendors() method
+    - Verify it follows service-template.ts structure
+    - Verify proper connection management
+    - Verify proper import organization
+    - _Requirements: 3.4, 6.1, 10.5_
+  - [x] 23.2 Discuss findings with user and get approval
+    - Present analysis of existing implementation
+    - Describe any needed improvements
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding**
+    - _Requirements: 11.2_
+  - [x] 23.3 Enhance VendorService.getVendors() if needed
+    - Fix any template compliance issues
+    - Fix any connection management issues
+    - Fix any import organization issues
+    - _Requirements: 3.4, 6.1, 6.2, 10.5_
+  - [x] 23.4 Verify API route follows template
+    - Check API route follows api-template.ts
+    - Fix any template compliance issues
+    - _Requirements: 3.4, 6.1, 6.2_
+  - [x] 23.5 Provide testing instructions and wait for approval
+    - Document verification testing
+    - User performs testing and approves
+    - _Requirements: 11.2, 12.1_
+
+- [x] 24. Verify POST /api/vendors
+  - [x] 24.1 Analyze existing VendorService implementation
+    - Review VendorService.createVendor() method
+    - Verify it follows service-template.ts structure
+    - Verify proper connection management
+    - Verify proper import organization
+    - _Requirements: 3.5, 6.1, 10.5_
+  - [x] 24.2 Discuss findings with user and get approval
+    - Present analysis of existing implementation
+    - Describe any needed improvements
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding**
+    - _Requirements: 11.2_
+  - [x] 24.3 Enhance VendorService.createVendor() if needed
+    - Fix any template compliance issues
+    - Fix any connection management issues
+    - Fix any import organization issues
+    - _Requirements: 3.5, 6.1, 6.2, 10.5_
+  - [x] 24.4 Verify API route follows template
+    - Check API route follows api-template.ts
+    - Fix any template compliance issues
+    - _Requirements: 3.5, 6.1, 6.2_
+  - [x] 24.5 Provide testing instructions and wait for approval
+    - Document verification testing
+    - User performs testing and approves
+    - _Requirements: 11.2, 12.1_
+
+- [-] 25. REFERRING PROVIDERS & VENDORS CHECKPOINT
+  - [x] 25.1 Review all refactored/verified providers and vendors APIs
+    - Verify no raw DB queries in API routes
+    - Verify template compliance
+    - Verify proper import organization
+    - Verify proper connection management
+    - _Requirements: 7.1, 7.2, 16.4_
+  - [x] 25.2 User approval to proceed to next domain
+    - Present complete providers & vendors refactoring
+    - **CRITICAL: MUST get explicit user approval before proceeding**
+    - _Requirements: 11.2, 16.7_
+
+### Domain 5: Home Collection Management
+
+- [-] 26. Refactor GET /api/home-collection/appointments
+  - [x] 26.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document all query parameters and their behaviors
+    - Document response schema and status codes
+    - Identify all database queries to extract
+    - _Requirements: 4.1, 6.1, 6.2, 8.1_
+  - [x] 26.2 Discuss with user and get approval
+    - Present API to be refactored: GET /api/home-collection/appointments
+    - Describe changes: Replace raw DB queries with HomeCollectionService.getHomeCollectionAppointments
+    - Identify impacted pages: Home collection dashboard, appointments list
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 26.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 11.2_
+  - [ ] 26.3 Create HomeCollectionService.getHomeCollectionAppointments() method
+    - Create new HomeCollectionService service class
+    - Add getHomeCollectionAppointments method
+    - Accept tenant context and filter parameters
+    - Implement all filtering logic from current API
+    - Use ONLY fields from Prisma schema
+    - Apply tenant isolation filtering
+    - Use single Prisma client from tenant context
+    - **MUST follow service-template.ts structure**
+    - **ALL imports at top, no code between imports**
+    - **Include JSDoc comments as per template**
+    - _Requirements: 4.1, 4.6, 4.9, 4.10, 10.6, 13.1, 14.1_
+  - [ ] 26.4 Update API route to use service method
+    - Remove all Prisma client calls from route
+    - Call HomeCollectionService.getHomeCollectionAppointments()
+    - Maintain exact request/response schemas
+    - **MUST follow api-template.ts structure exactly**
+    - **ALL imports at top, no code between imports**
+    - **Include all 5 sections: Type Definitions, Handler Function with 5 steps, Exports**
+    - **Use proper JSDoc comments as per template**
+    - **Use NextResponse.json() with proper error objects**
+    - _Requirements: 4.1, 6.1, 6.2, 6.7, 6.8, 7.1, 7.2_
+  - [ ] 26.5 Provide manual testing instructions
+    - Document example requests for all query parameter combinations
+    - Document expected responses
+    - Document edge cases to test
+    - _Requirements: 12.1, 12.2, 12.3, 12.4_
+  - [ ] 26.6 Wait for user approval
+    - User performs manual testing
+    - User approves or requests changes
+    - _Requirements: 11.2, 11.3_
+
+- [ ] 27. Refactor POST /api/home-collection/assign-phlebotomist
+  - [ ] 27.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document request schema and validation
+    - Identify database queries to extract
+    - _Requirements: 4.2, 6.1, 8.1_
+  - [ ] 27.2 Discuss with user and get approval
+    - Present API to be refactored: POST /api/home-collection/assign-phlebotomist
+    - Describe changes: Replace raw DB queries with HomeCollectionService.assignPhlebotomist
+    - Identify impacted pages: Home collection assignment interface
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 27.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 11.2_
+  - [ ] 27.3 Create HomeCollectionService.assignPhlebotomist() method
+    - Add method to HomeCollectionService
+    - Accept tenant context, appointment ID, and phlebotomist ID
+    - Use transaction for assignment with related updates
+    - Verify tenant ownership
+    - Use ONLY fields from Prisma schema
+    - Use single Prisma client from tenant context
+    - **MUST follow service-template.ts structure**
+    - **ALL imports at top, no code between imports**
+    - **Include JSDoc comments as per template**
+    - _Requirements: 4.2, 4.6, 4.9, 4.10, 13.3, 14.1, 15.8_
+  - [ ] 27.4 Update API route to use service method
+    - Remove all Prisma client calls
+    - Call HomeCollectionService.assignPhlebotomist()
+    - Maintain exact request/response schemas
+    - **MUST follow api-template.ts structure exactly**
+    - **ALL imports at top, no code between imports**
+    - **Include all 5 sections: Type Definitions, Handler Function with 5 steps, Exports**
+    - **Use proper JSDoc comments as per template**
+    - **Use NextResponse.json() with proper error objects**
+    - _Requirements: 4.2, 6.1, 6.2, 6.7, 6.8, 7.1_
+  - [ ] 27.5 Provide manual testing instructions and wait for approval
+    - Document example assignment requests
+    - User performs testing and approves
+    - _Requirements: 11.2, 12.1_
+
+- [ ] 28. Refactor GET /api/home-collection/routes
+  - [ ] 28.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document all query parameters and their behaviors
+    - Document response schema and status codes
+    - Identify all database queries to extract
+    - _Requirements: 4.3, 6.1, 6.2, 8.1_
+  - [ ] 28.2 Discuss with user and get approval
+    - Present API to be refactored: GET /api/home-collection/routes
+    - Describe changes: Replace raw DB queries with HomeCollectionService.getRoutes
+    - Identify impacted pages: Route planning interface
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 28.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 11.2_
+  - [ ] 28.3 Create HomeCollectionService.getRoutes() method
+    - Add method to HomeCollectionService
+    - Accept tenant context and filter parameters
+    - Implement route calculation logic
+    - Use ONLY fields from Prisma schema
+    - Apply tenant isolation filtering
+    - Use single Prisma client from tenant context
+    - **MUST follow service-template.ts structure**
+    - **ALL imports at top, no code between imports**
+    - **Include JSDoc comments as per template**
+    - _Requirements: 4.3, 4.6, 4.9, 4.10, 13.1, 14.1_
+  - [ ] 28.4 Update API route to use service method
+    - Remove all Prisma client calls from route
+    - Call HomeCollectionService.getRoutes()
+    - Maintain exact request/response schemas
+    - **MUST follow api-template.ts structure exactly**
+    - **ALL imports at top, no code between imports**
+    - **Include all 5 sections: Type Definitions, Handler Function with 5 steps, Exports**
+    - **Use proper JSDoc comments as per template**
+    - **Use NextResponse.json() with proper error objects**
+    - _Requirements: 4.3, 6.1, 6.2, 6.7, 6.8, 7.1, 7.2_
+  - [ ] 28.5 Provide manual testing instructions
+    - Document example requests for route queries
+    - Document expected responses
+    - Document edge cases to test
+    - _Requirements: 12.1, 12.2, 12.3, 12.4_
+  - [ ] 28.6 Wait for user approval
+    - User performs manual testing
+    - User approves or requests changes
+    - _Requirements: 11.2, 11.3_
+
+- [ ] 29. Refactor POST /api/home-collection/samples
+  - [ ] 29.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document request schema and validation
+    - Identify database queries to extract
+    - _Requirements: 4.4, 6.1, 8.1_
+  - [ ] 29.2 Discuss with user and get approval
+    - Present API to be refactored: POST /api/home-collection/samples
+    - Describe changes: Replace raw DB queries with HomeCollectionService.collectSamples
+    - Identify impacted pages: Sample collection interface
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 29.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 11.2_
+  - [ ] 29.3 Create HomeCollectionService.collectSamples() method
+    - Add method to HomeCollectionService
+    - Accept tenant context and sample collection data
+    - Use transaction for sample collection with status updates
+    - Verify tenant ownership
+    - Use ONLY fields from Prisma schema
+    - Use single Prisma client from tenant context
+    - **MUST follow service-template.ts structure**
+    - **ALL imports at top, no code between imports**
+    - **Include JSDoc comments as per template**
+    - _Requirements: 4.4, 4.6, 4.9, 4.10, 13.3, 14.1, 15.8_
+  - [ ] 29.4 Update API route to use service method
+    - Remove all Prisma client calls
+    - Call HomeCollectionService.collectSamples()
+    - Maintain exact request/response schemas
+    - **MUST follow api-template.ts structure exactly**
+    - **ALL imports at top, no code between imports**
+    - **Include all 5 sections: Type Definitions, Handler Function with 5 steps, Exports**
+    - **Use proper JSDoc comments as per template**
+    - **Use NextResponse.json() with proper error objects**
+    - _Requirements: 4.4, 6.1, 6.2, 6.7, 6.8, 7.1_
+  - [ ] 29.5 Provide manual testing instructions and wait for approval
+    - Document example sample collection requests
+    - User performs testing and approves
+    - _Requirements: 11.2, 12.1_
+
+- [ ] 30. Refactor GET /api/home-collection/metrics
+  - [ ] 30.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document all query parameters and their behaviors
+    - Document response schema and status codes
+    - Identify all database queries to extract
+    - _Requirements: 4.5, 6.1, 6.2, 8.1_
+  - [ ] 30.2 Discuss with user and get approval
+    - Present API to be refactored: GET /api/home-collection/metrics
+    - Describe changes: Replace raw DB queries with HomeCollectionService.getMetrics
+    - Identify impacted pages: Home collection metrics dashboard
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 30.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 11.2_
+  - [ ] 30.3 Create HomeCollectionService.getMetrics() method
+    - Add method to HomeCollectionService
+    - Accept tenant context and date range parameters
+    - Implement metrics calculation logic
+    - Use ONLY fields from Prisma schema
+    - Apply tenant isolation filtering
+    - Use single Prisma client from tenant context
+    - **MUST follow service-template.ts structure**
+    - **ALL imports at top, no code between imports**
+    - **Include JSDoc comments as per template**
+    - _Requirements: 4.5, 4.6, 4.9, 4.10, 13.1, 14.1_
+  - [ ] 30.4 Update API route to use service method
+    - Remove all Prisma client calls from route
+    - Call HomeCollectionService.getMetrics()
+    - Maintain exact request/response schemas
+    - **MUST follow api-template.ts structure exactly**
+    - **ALL imports at top, no code between imports**
+    - **Include all 5 sections: Type Definitions, Handler Function with 5 steps, Exports**
+    - **Use proper JSDoc comments as per template**
+    - **Use NextResponse.json() with proper error objects**
+    - _Requirements: 4.5, 6.1, 6.2, 6.7, 6.8, 7.1, 7.2_
+  - [ ] 30.5 Provide manual testing instructions
+    - Document example requests for metrics queries
+    - Document expected responses
+    - Document edge cases to test
+    - _Requirements: 12.1, 12.2, 12.3, 12.4_
+  - [ ] 30.6 Wait for user approval
+    - User performs manual testing
+    - User approves or requests changes
+    - _Requirements: 11.2, 11.3_
+
+- [x] 31. HOME COLLECTION MANAGEMENT CHECKPOINT
+  - [x] 31.1 Review all refactored home collection APIs
+    - Verify no raw DB queries in API routes
+    - Verify template compliance
+    - Verify proper import organization
+    - Verify proper connection management
+    - _Requirements: 7.1, 7.2, 16.5_
+  - [x] 31.2 User approval to proceed to next domain
+    - Present complete home collection refactoring
+    - **CRITICAL: MUST get explicit user approval before proceeding**
+    - _Requirements: 11.2, 16.7_
+
+### Domain 6: Queue Management
+
+- [x] 32. Refactor GET /api/queue/active
+  - [x] 32.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document all query parameters and their behaviors
+    - Document response schema and status codes
+    - Identify all database queries to extract
+    - _Requirements: 5.1, 6.1, 6.2, 8.1_
+  - [x] 32.2 Discuss with user and get approval
+    - Present API to be refactored: GET /api/queue/active
+    - Describe changes: Replace raw DB queries with QueueService.getActiveQueue
+    - Identify impacted pages: Queue management dashboard
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 32.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 11.2_
+  - [x] 32.3 Create QueueService.getActiveQueue() method
+    - Create new QueueService service class
+    - Add getActiveQueue method
+    - Accept tenant context and filter parameters
+    - Implement all filtering logic from current API
+    - Use ONLY fields from Prisma schema
+    - Apply tenant isolation filtering
+    - Use single Prisma client from tenant context
+    - **MUST follow service-template.ts structure**
+    - **ALL imports at top, no code between imports**
+    - **Include JSDoc comments as per template**
+    - _Requirements: 5.1, 5.5, 5.8, 5.9, 10.7, 13.1, 14.1_
+  - [x] 32.4 Update API route to use service method
+    - Remove all Prisma client calls from route
+    - Call QueueService.getActiveQueue()
+    - Maintain exact request/response schemas
+    - **MUST follow api-template.ts structure exactly**
+    - **ALL imports at top, no code between imports**
+    - **Include all 5 sections: Type Definitions, Handler Function with 5 steps, Exports**
+    - **Use proper JSDoc comments as per template**
+    - **Use NextResponse.json() with proper error objects**
+    - _Requirements: 5.1, 6.1, 6.2, 6.7, 6.8, 7.1, 7.2_
+  - [x] 32.5 Provide manual testing instructions
+    - Document example requests for all query parameter combinations
+    - Document expected responses
+    - Document edge cases to test
+    - _Requirements: 12.1, 12.2, 12.3, 12.4_
+  - [x] 32.6 Wait for user approval
+    - User performs manual testing
+    - User approves or requests changes
+    - _Requirements: 11.2, 11.3_
+
+- [x] 33. Refactor POST /api/queue/register
+  - [x] 33.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document request schema and validation
+    - Identify database queries to extract
+    - _Requirements: 5.2, 6.1, 8.1_
+  - [x] 33.2 Discuss with user and get approval
+    - Present API to be refactored: POST /api/queue/register
+    - Describe changes: Replace raw DB queries with QueueService.registerPatient
+    - Identify impacted pages: Patient registration interface
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 33.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 11.2_
+  - [x] 33.3 Create QueueService.registerPatient() method
+    - Add method to QueueService
+    - Accept tenant context and patient registration data
+    - Use transaction for registration with queue entry creation
+    - Verify tenant ownership
+    - Use ONLY fields from Prisma schema
+    - Use single Prisma client from tenant context
+    - **MUST follow service-template.ts structure**
+    - **ALL imports at top, no code between imports**
+    - **Include JSDoc comments as per template**
+    - _Requirements: 5.2, 5.6, 5.8, 5.9, 13.3, 14.1, 15.9_
+  - [x] 33.4 Update API route to use service method
+    - Remove all Prisma client calls
+    - Call QueueService.registerPatient()
+    - Maintain exact request/response schemas
+    - **MUST follow api-template.ts structure exactly**
+    - **ALL imports at top, no code between imports**
+    - **Include all 5 sections: Type Definitions, Handler Function with 5 steps, Exports**
+    - **Use proper JSDoc comments as per template**
+    - **Use NextResponse.json() with proper error objects**
+    - _Requirements: 5.2, 6.1, 6.2, 6.7, 6.8, 7.1_
+  - [x] 33.5 Provide manual testing instructions and wait for approval
+    - Document example registration requests
+    - User performs testing and approves
+    - _Requirements: 11.2, 12.1_
+
+- [x] 34. Refactor POST /api/queue/collect
+  - [x] 34.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document request schema and validation
+    - Identify database queries to extract
+    - _Requirements: 5.3, 6.1, 8.1_
+  - [x] 34.2 Discuss with user and get approval
+    - Present API to be refactored: POST /api/queue/collect
+    - Describe changes: Replace raw DB queries with QueueService.collectSample
+    - Identify impacted pages: Sample collection interface
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 34.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 11.2_
+  - [x] 34.3 Create QueueService.collectSample() method
+    - Add method to QueueService
+    - Accept tenant context and sample collection data
+    - Use transaction for sample collection with queue status update
+    - Verify tenant ownership
+    - Use ONLY fields from Prisma schema
+    - Use single Prisma client from tenant context
+    - **MUST follow service-template.ts structure**
+    - **ALL imports at top, no code between imports**
+    - **Include JSDoc comments as per template**
+    - _Requirements: 5.3, 5.6, 5.8, 5.9, 13.3, 14.1, 15.9_
+  - [x] 34.4 Update API route to use service method
+    - Remove all Prisma client calls
+    - Call QueueService.collectSample()
+    - Maintain exact request/response schemas
+    - **MUST follow api-template.ts structure exactly**
+    - **ALL imports at top, no code between imports**
+    - **Include all 5 sections: Type Definitions, Handler Function with 5 steps, Exports**
+    - **Use proper JSDoc comments as per template**
+    - **Use NextResponse.json() with proper error objects**
+    - _Requirements: 5.3, 6.1, 6.2, 6.7, 6.8, 7.1_
+  - [x] 34.5 Provide manual testing instructions and wait for approval
+    - Document example sample collection requests
+    - User performs testing and approves
+    - _Requirements: 11.2, 12.1_
+
+- [x] 35. Refactor GET /api/imaging-queue
+  - [x] 35.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document all query parameters and their behaviors
+    - Document response schema and status codes
+    - Identify all database queries to extract
+    - _Requirements: 5.4, 6.1, 6.2, 8.1_
+  - [x] 35.2 Discuss with user and get approval
+    - Present API to be refactored: GET /api/imaging-queue
+    - Describe changes: Replace raw DB queries with QueueService.getImagingQueue
+    - Identify impacted pages: Imaging queue dashboard
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 35.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 11.2_
+  - [x] 35.3 Create QueueService.getImagingQueue() method
+    - Add method to QueueService
+    - Accept tenant context and filter parameters
+    - Implement all filtering logic from current API
+    - Use ONLY fields from Prisma schema
+    - Apply tenant isolation filtering
+    - Use single Prisma client from tenant context
+    - **MUST follow service-template.ts structure**
+    - **ALL imports at top, no code between imports**
+    - **Include JSDoc comments as per template**
+    - _Requirements: 5.4, 5.5, 5.8, 5.9, 13.1, 14.1_
+  - [x] 35.4 Update API route to use service method
+    - Remove all Prisma client calls from route
+    - Call QueueService.getImagingQueue()
+    - Maintain exact request/response schemas
+    - **MUST follow api-template.ts structure exactly**
+    - **ALL imports at top, no code between imports**
+    - **Include all 5 sections: Type Definitions, Handler Function with 5 steps, Exports**
+    - **Use proper JSDoc comments as per template**
+    - **Use NextResponse.json() with proper error objects**
+    - _Requirements: 5.4, 6.1, 6.2, 6.7, 6.8, 7.1, 7.2_
+  - [x] 35.5 Provide manual testing instructions
+    - Document example requests for all query parameter combinations
+    - Document expected responses
+    - Document edge cases to test
+    - _Requirements: 12.1, 12.2, 12.3, 12.4_
+  - [x] 35.6 Wait for user approval
+    - User performs manual testing
+    - User approves or requests changes
+    - _Requirements: 11.2, 11.3_
+
+- [ ] 36. QUEUE MANAGEMENT CHECKPOINT & PHASE 3 COMPLETION
+  - [ ] 36.1 Review all refactored queue management APIs
+    - Verify no raw DB queries in API routes
+    - Verify template compliance
+    - Verify proper import organization
+    - Verify proper connection management
+    - _Requirements: 7.1, 7.2, 16.6_
+  - [ ] 36.2 Final Phase 3 approval
+    - Present complete Phase 3 implementation
+    - Review connection management implementation
+    - Review all 23-27 refactored APIs
+    - Verify zero connection leaks
+    - Verify all template compliance
+    - **CRITICAL: Final user approval - Phase 3 complete!**
+    - _Requirements: 11.2, 16.7, 25.6_
+
+## Notes
+
+### Critical Workflow Rules
+
+1. **Connection Management MUST be completed first** - Tasks 1-7 must be completed and approved before starting any API refactoring
+2. **10-Step Approval Workflow** - Each API refactoring follows the same pattern:
+   - Analyze current implementation
+   - **STOP and get user approval**
+   - Create service method
+   - Update API route
+   - Provide testing instructions
+   - **STOP and wait for user approval**
+3. **No proceeding without approval** - Every task with "Discuss with user and get approval" or "Wait for user approval" requires explicit user approval before moving forward
+4. **Domain checkpoints** - After completing each domain, present all work and get approval before proceeding to next domain
+
+### Template Compliance Requirements
+
+**ALL API routes MUST:**
+
+- Follow api-template.ts structure exactly
+- Include all 5 sections: Type Definitions, Handler Function with 5 steps, Exports
+- Use proper JSDoc comments
+- Use NextResponse.json() with proper error objects
+- Have ALL imports at the top with no code between imports
+
+**ALL service methods MUST:**
+
+- Follow service-template.ts structure exactly
+- Include JSDoc comments
+- Use ONLY fields from Prisma schema
+- Use single Prisma client from tenant context (tenantContext.prisma)
+- Apply tenant isolation filtering
+- Have ALL imports at the top with no code between imports
+- NOT create new Prisma clients directly
+
+### Connection Management Requirements
+
+**ALL refactored code MUST:**
+
+- Call getDiagnosticTenantContext() exactly once per request
+- Use Prisma client from tenant context (tenantContext.prisma)
+- NOT create new PrismaClient() instances
+- Release connections properly on success and error
+- Follow proper import organization (all imports at top)
+
+### Testing Requirements
+
+- Manual testing only (no automated tests)
+- Testing instructions provided for each API
+- User performs testing and provides approval
+- Load testing for connection management
+- Zero connection leaks verified before API refactoring begins

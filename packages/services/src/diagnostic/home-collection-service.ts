@@ -676,6 +676,90 @@ export class HomeCollectionService {
   }
 
   /**
+   * Get user details for notification purposes
+   * Returns user information needed to send notifications
+   *
+   * @param tenantId - Tenant identifier
+   * @param userId - ID of the user
+   * @returns User details including phone number, or null if not found
+   */
+  static async getUserForNotification(
+    tenantId: string,
+    userId: string,
+  ): Promise<{
+    id: string;
+    firstName: string;
+    lastName: string;
+    phone: string;
+  } | null> {
+    const { db } = await getDiagnosticTenantContext(tenantId);
+
+    const user = await db.user.findFirst({
+      where: {
+        id: userId,
+        tenantId,
+      },
+      select: {
+        id: true,
+        firstName: true,
+        lastName: true,
+        phone: true,
+      },
+    });
+
+    return user;
+  }
+
+  /**
+   * Get appointment details for notification purposes
+   * Returns first appointment from a list for notification context
+   *
+   * @param tenantId - Tenant identifier
+   * @param appointmentIds - Array of appointment IDs
+   * @returns First appointment with patient and slot details, or null if not found
+   */
+  static async getAppointmentForNotification(
+    tenantId: string,
+    appointmentIds: string[],
+  ): Promise<{
+    appointmentDate: Date;
+    appointmentTime: string;
+    patient: {
+      firstName: string;
+      lastName: string;
+    };
+    homeCollectionSlot: {
+      timeWindow: string;
+      areaName: string;
+    } | null;
+  } | null> {
+    const { db } = await getDiagnosticTenantContext(tenantId);
+
+    const appointment = await db.appointment.findFirst({
+      where: {
+        id: { in: appointmentIds },
+        tenantId,
+      },
+      include: {
+        patient: {
+          select: {
+            firstName: true,
+            lastName: true,
+          },
+        },
+        homeCollectionSlot: {
+          select: {
+            timeWindow: true,
+            areaName: true,
+          },
+        },
+      },
+    });
+
+    return appointment;
+  }
+
+  /**
    * Create a route from home collection appointments
    * Validates appointments share area code and time window
    * Generates unique routeId and updates all appointments

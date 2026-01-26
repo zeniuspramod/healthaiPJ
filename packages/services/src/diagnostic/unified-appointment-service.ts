@@ -28,6 +28,7 @@ export class UnifiedAppointmentService {
       bookingSource?: "staff" | "patient_portal" | "mobile_app";
       tests?: Array<{ testId: string; testType: string; price: number }>;
       payment?: { amount: number; method: string };
+      referringProviderId?: string; // Referring provider ID
       homeCollectionSlotId?: string;
       collectionAddress?: string;
       collectionPincode?: string;
@@ -282,6 +283,7 @@ export class UnifiedAppointmentService {
             data.bookingType === "home_collection"
               ? "home_collection"
               : "walk_in",
+          referringProviderId: data.referringProviderId, // Pass referring provider ID
           items: [...testItems, ...packageItems].map((test) => {
             if (test.testType === "package") {
               return {
@@ -337,6 +339,7 @@ export class UnifiedAppointmentService {
 
         await ImagingOrderService.createOrder(tenantId, {
           patientId: data.patientId,
+          referringProviderId: data.referringProviderId, // Pass referring provider ID
           items: imagingItems.map((item) => {
             const service = imagingServiceMap.get(item.testId);
             return {

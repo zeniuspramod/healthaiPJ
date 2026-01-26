@@ -36,6 +36,10 @@ export interface CreateVendorData {
  * ```
  */
 export class VendorService {
+  // ==========================================================================
+  // READ OPERATIONS
+  // ==========================================================================
+
   /**
    * Find all vendors
    *
@@ -122,12 +126,23 @@ export class VendorService {
     });
   }
 
+  // ==========================================================================
+  // CREATE OPERATIONS
+  // ==========================================================================
+
   /**
    * Create vendor
    *
    * @param tenantId - Tenant ID
    * @param data - Vendor data
    * @returns Created vendor
+   *
+   * Business Logic:
+   * - Validates vendor code uniqueness
+   * - Validates GST number format (if provided)
+   * - Validates PAN number format (if provided)
+   * - Validates phone number format (if provided)
+   * - Validates pincode format (if provided)
    */
   static async create(
     tenantId: string,
@@ -188,6 +203,10 @@ export class VendorService {
     });
   }
 
+  // ==========================================================================
+  // UPDATE OPERATIONS
+  // ==========================================================================
+
   /**
    * Update vendor
    *
@@ -195,6 +214,13 @@ export class VendorService {
    * @param id - Vendor ID
    * @param data - Partial vendor data
    * @returns Updated vendor
+   *
+   * Business Logic:
+   * - Verifies vendor exists
+   * - Validates GST number format (if provided)
+   * - Validates PAN number format (if provided)
+   * - Validates phone number format (if provided)
+   * - Validates pincode format (if provided)
    */
   static async update(
     tenantId: string,
@@ -252,6 +278,10 @@ export class VendorService {
     });
   }
 
+  // ==========================================================================
+  // DELETE OPERATIONS
+  // ==========================================================================
+
   /**
    * Delete vendor (soft delete)
    *
@@ -274,12 +304,22 @@ export class VendorService {
     });
   }
 
+  // ==========================================================================
+  // BUSINESS LOGIC METHODS
+  // ==========================================================================
+
   /**
    * Get vendor statistics
    *
    * @param tenantId - Tenant ID
    * @param vendorId - Vendor ID
    * @returns Vendor statistics
+   *
+   * Business Logic:
+   * - Calculates total purchase orders
+   * - Calculates total purchase value
+   * - Counts pending orders
+   * - Finds last order date
    */
   static async getStatistics(
     tenantId: string,
@@ -319,6 +359,10 @@ export class VendorService {
       lastOrderDate: lastOrder?.orderDate || null,
     };
   }
+
+  // ==========================================================================
+  // HELPER METHODS (Private)
+  // ==========================================================================
 
   /**
    * Validate GST number format

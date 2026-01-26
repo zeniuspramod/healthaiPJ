@@ -159,27 +159,29 @@ export function EditPatientModal({
   // ==========================================================================
 
   /**
-   * Effect: Fetch states from API
-   * Runs: Once on component mount
+   * Effect: Fetch states from API only when dialog opens
+   * Runs: When dialog open state changes
    */
   useEffect(() => {
-    const fetchStates = async () => {
-      setLoadingStates(true);
-      try {
-        const response = await fetch("/api/states?countryCode=IN");
-        if (response.ok) {
-          const data = await response.json();
-          setStates(data);
+    if (open && states.length === 0) {
+      const fetchStates = async () => {
+        setLoadingStates(true);
+        try {
+          const response = await fetch("/api/states?countryCode=IN");
+          if (response.ok) {
+            const data = await response.json();
+            setStates(data);
+          }
+        } catch (err) {
+          console.error("[EditPatientModal] Failed to fetch states:", err);
+        } finally {
+          setLoadingStates(false);
         }
-      } catch (err) {
-        console.error("[EditPatientModal] Failed to fetch states:", err);
-      } finally {
-        setLoadingStates(false);
-      }
-    };
+      };
 
-    fetchStates();
-  }, []);
+      fetchStates();
+    }
+  }, [open]);
 
   /**
    * Effect: Reset form when patient changes

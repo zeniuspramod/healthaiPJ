@@ -12,7 +12,6 @@ import {
   DialogTrigger,
 } from "@healthai/ui";
 import { useDebounce } from "@/lib/hooks/use-debounce";
-import { ReferringDoctorAutocomplete } from "./referring-doctor-autocomplete";
 
 interface Patient {
   id: string;
@@ -65,7 +64,6 @@ export function PatientLookup({
     abhaId: "",
     whatsappConsent: false,
   });
-  const [referringProvider, setReferringProvider] = useState<any>(null);
   const [states, setStates] = useState<
     Array<{ id: string; code: string; name: string }>
   >([]);
@@ -73,24 +71,26 @@ export function PatientLookup({
 
   const debouncedQuery = useDebounce(query, 500);
 
-  // Fetch states on component mount
+  // Fetch states only when create mode is activated
   useEffect(() => {
-    const fetchStates = async () => {
-      setLoadingStates(true);
-      try {
-        const res = await fetch("/api/states?countryCode=IN");
-        if (res.ok) {
-          const data = await res.json();
-          setStates(data);
+    if (isCreateMode && states.length === 0) {
+      const fetchStates = async () => {
+        setLoadingStates(true);
+        try {
+          const res = await fetch("/api/states?countryCode=IN");
+          if (res.ok) {
+            const data = await res.json();
+            setStates(data);
+          }
+        } catch (error) {
+          console.error("Error fetching states:", error);
+        } finally {
+          setLoadingStates(false);
         }
-      } catch (error) {
-        console.error("Error fetching states:", error);
-      } finally {
-        setLoadingStates(false);
-      }
-    };
-    fetchStates();
-  }, []);
+      };
+      fetchStates();
+    }
+  }, [isCreateMode]);
 
   // Real API search
   useEffect(() => {
@@ -395,14 +395,6 @@ export function PatientLookup({
               placeholder="14-1234-5678-9012"
             />
           </div>
-        </div>
-
-        <div className="space-y-2">
-          <Label>Referring Doctor (Optional)</Label>
-          <ReferringDoctorAutocomplete
-            onSelect={setReferringProvider}
-            selectedProvider={referringProvider}
-          />
         </div>
 
         <div className="flex items-center space-x-2 p-3 bg-muted/30 rounded-lg">

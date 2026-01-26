@@ -67,49 +67,21 @@ async function postHandler(req: NextRequest) {
     // Note: In a production system, you would fetch the phlebotomist's phone number
     // and appointment details to create a personalized message
     try {
-      // Fetch phlebotomist details for notification
-      const { getDiagnosticTenantContext } = await import("@healthai/database");
-      const { db } = await getDiagnosticTenantContext(user.tenantId);
-
-      const assignedUser = await db.user.findFirst({
-        where: {
-          id: phlebotomistId,
-          tenantId: user.tenantId,
-        },
-        select: {
-          id: true,
-          firstName: true,
-          lastName: true,
-          phone: true,
-        },
-      });
+      // Fetch phlebotomist details for notification using service method
+      const assignedUser = await HomeCollectionService.getUserForNotification(
+        user.tenantId,
+        phlebotomistId,
+      );
 
       if (assignedUser && assignedUser.phone) {
-        // Fetch appointment details for the notification
-        const appointments = await db.appointment.findMany({
-          where: {
-            id: { in: appointmentIds },
-            tenantId: user.tenantId,
-          },
-          include: {
-            patient: {
-              select: {
-                firstName: true,
-                lastName: true,
-              },
-            },
-            homeCollectionSlot: {
-              select: {
-                timeWindow: true,
-                areaName: true,
-              },
-            },
-          },
-          take: 1, // Get first appointment for notification context
-        });
+        // Fetch appointment details for the notification using service method
+        const firstAppointment =
+          await HomeCollectionService.getAppointmentForNotification(
+            user.tenantId,
+            appointmentIds,
+          );
 
-        if (appointments.length > 0) {
-          const firstAppointment = appointments[0];
+        if (firstAppointment) {
           const appointmentDate =
             firstAppointment.appointmentDate.toLocaleDateString("en-IN", {
               day: "2-digit",

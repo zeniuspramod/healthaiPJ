@@ -3,19 +3,70 @@ import { PrismaClient as ApplicationClient } from "./src/generated/application-c
 import { PrismaClient as DiagnosticClient } from "./src/generated/diagnostic-client";
 
 // Connection pool configuration
+// IMPORTANT: Each Prisma client gets its own pool. With multiple clients
+// (managementDb, sharedDiagnosticDb, sharedApplicationDb, + cached tenant clients),
+// we need to balance between having enough connections and not exhausting the database.
+//
+// Calculation:
+// - managementDb: 2 connections (low usage)
+// - sharedDiagnosticDb: 5 connections (high usage)
+// - sharedApplicationDb: 5 connections (high usage)
+// - Each isolated tenant: 3 connections
+//
+// With 5 isolated tenants: 2 + 5 + 5 + (5 * 3) = 27 connections
+// Database should have max_connections >= 50 to be safe
 const CONNECTION_POOL_CONFIG = {
-  connection_limit: 10, // Limit connections per client
-  pool_timeout: 20, // Timeout for acquiring connection
+  connection_limit: 5, // Default limit per client
+  pool_timeout: 20, // Timeout for acquiring connection (seconds)
+  idle_timeout: 60, // Idle connection timeout (seconds)
 };
+
+// Smaller pool for management DB (low usage)
+const MANAGEMENT_POOL_CONFIG = {
+  connection_limit: 2,
+  pool_timeout: 20,
+  idle_timeout: 60,
+};
+
+/**
+ * Validates that a required environment variable is set
+ */
+function validateEnvVar(varName: string, value: string | undefined): string {
+  if (!value) {
+    throw new Error(
+      `[DB Factory] Missing required environment variable: ${varName}. ` +
+        `Please ensure ${varName} is set in your .env file.`,
+    );
+  }
+  return value;
+}
+
+/**
+ * Builds a PostgreSQL connection URL with connection pool parameters
+ */
+function buildConnectionUrl(
+  baseUrl: string,
+  config = CONNECTION_POOL_CONFIG,
+): string {
+  const url = new URL(baseUrl);
+  url.searchParams.set("connection_limit", config.connection_limit.toString());
+  url.searchParams.set("pool_timeout", config.pool_timeout.toString());
+  url.searchParams.set("connect_timeout", "10"); // Connection timeout
+  return url.toString();
+}
 
 // Global Management Client (Control Plane)
 // Always connects to MANAGEMENT_DATABASE_URL
 export const managementDb = new ManagementClient({
   datasources: {
     db: {
-      url:
-        process.env.MANAGEMENT_DATABASE_URL ||
-        process.env.APPLICATION_DATABASE_URL,
+      url: buildConnectionUrl(
+        validateEnvVar(
+          "MANAGEMENT_DATABASE_URL",
+          process.env.MANAGEMENT_DATABASE_URL,
+        ),
+        MANAGEMENT_POOL_CONFIG,
+      ),
     },
   },
   log: process.env.NODE_ENV === "development" ? ["error", "warn"] : ["error"],
@@ -27,7 +78,12 @@ export const managementDb = new ManagementClient({
 export const sharedApplicationDb = new ApplicationClient({
   datasources: {
     db: {
-      url: process.env.APPLICATION_DATABASE_URL,
+      url: buildConnectionUrl(
+        validateEnvVar(
+          "APPLICATION_DATABASE_URL",
+          process.env.APPLICATION_DATABASE_URL,
+        ),
+      ),
     },
   },
   log: process.env.NODE_ENV === "development" ? ["error", "warn"] : ["error"],
@@ -39,9 +95,12 @@ export const sharedApplicationDb = new ApplicationClient({
 export const sharedDiagnosticDb = new DiagnosticClient({
   datasources: {
     db: {
-      url:
-        process.env.DIAGNOSTIC_DATABASE_URL ||
-        process.env.APPLICATION_DATABASE_URL,
+      url: buildConnectionUrl(
+        validateEnvVar(
+          "DIAGNOSTIC_DATABASE_URL",
+          process.env.DIAGNOSTIC_DATABASE_URL,
+        ),
+      ),
     },
   },
   log: process.env.NODE_ENV === "development" ? ["error", "warn"] : ["error"],
@@ -127,7 +186,7 @@ export async function getTenantContext(
         : config.ssl
           ? "require"
           : "disable";
-      const url = `postgresql://${encodeURIComponent(config.username)}:${encodeURIComponent(config.password)}@${config.host}:${config.port}/${config.database}?sslmode=${sslMode}&connection_limit=5&pool_timeout=20`;
+      const url = `postgresql://${encodeURIComponent(config.username)}:${encodeURIComponent(config.password)}@${config.host}:${config.port}/${config.database}?sslmode=${sslMode}&connection_limit=${CONNECTION_POOL_CONFIG.connection_limit}&pool_timeout=${CONNECTION_POOL_CONFIG.pool_timeout}&connect_timeout=10`;
 
       dbClient = new ApplicationClient({
         datasources: {
@@ -214,7 +273,7 @@ export async function getDiagnosticTenantContext(
         : config.ssl
           ? "require"
           : "disable";
-      const url = `postgresql://${encodeURIComponent(config.username)}:${encodeURIComponent(config.password)}@${config.host}:${config.port}/${config.database}?sslmode=${sslMode}&connection_limit=5&pool_timeout=20`;
+      const url = `postgresql://${encodeURIComponent(config.username)}:${encodeURIComponent(config.password)}@${config.host}:${config.port}/${config.database}?sslmode=${sslMode}&connection_limit=${CONNECTION_POOL_CONFIG.connection_limit}&pool_timeout=${CONNECTION_POOL_CONFIG.pool_timeout}&connect_timeout=10`;
 
       dbClient = new DiagnosticClient({
         datasources: {

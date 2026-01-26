@@ -15,6 +15,7 @@ import { ArrowRight, Check, Printer, UserPlus, Loader2 } from "lucide-react";
 import { PatientLookup } from "./patient-lookup";
 import { TestSelection } from "./test-selection";
 import { PaymentCollection } from "./payment-collection";
+import { ReferringProviderSelection } from "./referring-provider-selection";
 
 interface RegistrationModalInitialData {
   patient?: any;
@@ -39,6 +40,7 @@ export function RegistrationModal({
   const [patient, setPatient] = useState<any>(initialData?.patient || null);
   const [tests, setTests] = useState<any[]>(initialData?.tests || []);
   const [payment, setPayment] = useState<any>(null);
+  const [referringProvider, setReferringProvider] = useState<any>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [generatedToken, setGeneratedToken] = useState<string | null>(null);
   const [appointmentId] = useState(initialData?.appointmentId);
@@ -65,6 +67,15 @@ export function RegistrationModal({
   const handleSubmit = async () => {
     setIsSubmitting(true);
     try {
+      console.log(
+        "[Registration Modal] Submitting with referring provider:",
+        referringProvider,
+      );
+      console.log(
+        "[Registration Modal] Referring provider ID:",
+        referringProvider?.id,
+      );
+
       const res = await fetch("/api/queue/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -77,6 +88,7 @@ export function RegistrationModal({
             cashReceived: payment?.cashReceived,
             changeGiven: payment?.changeGiven,
           },
+          referringProviderId: referringProvider?.id, // Add referring provider ID
           appointmentId, // Link to appointment if checking in scheduled appointment
         }),
       });
@@ -92,7 +104,7 @@ export function RegistrationModal({
 
       const data = await res.json();
       setGeneratedToken(data.queueToken);
-      setStep(4);
+      setStep(5);
 
       // Call onSuccess callback if provided (for scheduled check-in)
       if (onSuccess) {
@@ -116,6 +128,7 @@ export function RegistrationModal({
     setPatient(null);
     setTests([]);
     setPayment(null);
+    setReferringProvider(null);
     setGeneratedToken(null);
     setOpen(false);
   };
@@ -140,12 +153,13 @@ export function RegistrationModal({
             {step === 2 &&
               (appointmentId ? "Review & Modify Tests" : "Select Tests")}
             {step === 3 && "Collect Payment"}
-            {step === 4 &&
+            {step === 4 && "Referring Doctor"}
+            {step === 5 &&
               (appointmentId ? "Check-In Complete" : "Registration Complete")}
           </DialogTitle>
-          {step < 4 && (
+          {step < 5 && (
             <div className="flex gap-1 mt-2">
-              {[1, 2, 3].map((s) => (
+              {[1, 2, 3, 4].map((s) => (
                 <div
                   key={s}
                   className={`h-1 flex-1 rounded-full text-xs ${s <= step ? "bg-primary" : "bg-muted"}`}
@@ -178,6 +192,14 @@ export function RegistrationModal({
           )}
 
           {step === 4 && (
+            <ReferringProviderSelection
+              paidAmount={totalAmount}
+              onProviderSelect={setReferringProvider}
+              selectedProvider={referringProvider}
+            />
+          )}
+
+          {step === 5 && (
             <div className="flex flex-col items-center justify-center py-8 text-center space-y-4">
               <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center animate-in zoom-in-50 duration-300">
                 <Check className="h-10 w-10 text-green-600" />
@@ -208,7 +230,7 @@ export function RegistrationModal({
         </div>
 
         <div className="p-6 border-t bg-muted/5 flex justify-between items-center">
-          {step === 4 ? (
+          {step === 5 ? (
             <div className="flex w-full gap-3">
               <Button variant="outline" className="flex-1" onClick={reset}>
                 Close
@@ -237,7 +259,7 @@ export function RegistrationModal({
                   <span className="font-semibold">Total: ₹{totalAmount}</span>
                 )}
                 <Button
-                  onClick={step === 3 ? handleSubmit : handleNext}
+                  onClick={step === 4 ? handleSubmit : handleNext}
                   disabled={
                     (step === 1 && !patient) ||
                     (step === 2 && tests.length === 0) ||
@@ -247,8 +269,8 @@ export function RegistrationModal({
                   {isSubmitting && (
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                   )}
-                  {step === 3 ? "Confirm & Register" : "Next"}
-                  {step !== 3 && !isSubmitting && (
+                  {step === 4 ? "Confirm & Register" : "Next"}
+                  {step !== 4 && !isSubmitting && (
                     <ArrowRight className="ml-2 h-4 w-4" />
                   )}
                 </Button>

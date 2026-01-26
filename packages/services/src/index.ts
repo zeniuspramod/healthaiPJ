@@ -95,6 +95,8 @@ export { ImagingOrderService } from "./diagnostic/imaging-order-service";
 export * from "./diagnostic/imaging-service-service";
 export { PatientService } from "./diagnostic/patient-service";
 export { ReferringProviderService } from "./diagnostic/referring-provider-service";
+export { StateService } from "./diagnostic/state-service";
+export { CommissionService } from "./diagnostic/commission-service";
 export { TestParameterService } from "./diagnostic/test-parameter-service";
 export * from "./diagnostic/result-delivery-service";
 export * from "./diagnostic/package-service";
@@ -172,6 +174,7 @@ export * from "./infrastructure/shared-database-client";
 export * from "./infrastructure/database-configuration-service";
 export * from "./infrastructure/database-encryption-service";
 export * from "./infrastructure/database-isolation-service";
+export * from "./infrastructure/connection-monitor";
 
 export type Appointment = ApplicationTypes.Appointment;
 export type MedicalRecord = ApplicationTypes.MedicalRecord;

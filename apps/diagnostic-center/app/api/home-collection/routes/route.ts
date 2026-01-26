@@ -5,7 +5,6 @@ import {
   RateLimitPresets,
   HomeCollectionService,
 } from "@healthai/services";
-import { getDiagnosticTenantContext } from "@healthai/database";
 
 /**
  * POST /api/home-collection/routes
@@ -69,31 +68,8 @@ async function postHandler(req: NextRequest) {
       phlebotomistId,
     );
 
-    // Fetch full slot details including estimated times
-    const { db } = await getDiagnosticTenantContext(user.tenantId);
-    const slotIds = Array.from(
-      new Set(
-        result.appointments
-          .map((apt) => apt.homeCollectionSlot?.id)
-          .filter((id): id is string => id !== null && id !== undefined),
-      ),
-    );
-
-    const slotsWithTimes = await db.homeCollectionSlot.findMany({
-      where: {
-        id: { in: slotIds },
-        tenantId: user.tenantId,
-      },
-      select: {
-        id: true,
-        estimatedStartTime: true,
-        estimatedEndTime: true,
-      },
-    });
-
-    const slotTimesMap = new Map(slotsWithTimes.map((slot) => [slot.id, slot]));
-
     // Transform appointments to include navigation URLs and sequence numbers
+    // All slot data including estimated times is already included in the service response
     const appointmentsWithNavigation = result.appointments.map(
       (appointment, index) => {
         // Build full address string
@@ -116,20 +92,21 @@ async function postHandler(req: NextRequest) {
         const totalMinutesFromStart =
           index * minutesPerCollection + index * travelTimeMinutes;
 
-        // Get estimated start time from the slot
+        // Calculate estimated arrival based on appointment date and time window
         let estimatedArrival = "";
 
-        if (appointment.homeCollectionSlot?.id) {
-          const slotWithTimes = slotTimesMap.get(
-            appointment.homeCollectionSlot.id,
+        if (appointment.homeCollectionSlot?.timeWindow) {
+          // Parse time window to get start time (e.g., "09:00-11:00" -> "09:00")
+          const [startTimeStr] =
+            appointment.homeCollectionSlot.timeWindow.split("-");
+          const [hours, minutes] = startTimeStr.trim().split(":").map(Number);
+
+          const arrivalTime = new Date(appointment.appointmentDate);
+          arrivalTime.setHours(hours, minutes, 0, 0);
+          arrivalTime.setMinutes(
+            arrivalTime.getMinutes() + totalMinutesFromStart,
           );
-          if (slotWithTimes?.estimatedStartTime) {
-            const arrivalTime = new Date(slotWithTimes.estimatedStartTime);
-            arrivalTime.setMinutes(
-              arrivalTime.getMinutes() + totalMinutesFromStart,
-            );
-            estimatedArrival = arrivalTime.toISOString();
-          }
+          estimatedArrival = arrivalTime.toISOString();
         }
 
         // Build patient name
