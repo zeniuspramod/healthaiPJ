@@ -16,6 +16,53 @@ export interface CapacityBlockCreateInput {
 }
 
 /**
+ * Input for smart bulk creating capacity blocks with date range
+ */
+export interface SmartBulkCapacityInput {
+  startDate: Date;
+  endDate: Date;
+  totalCapacity: number;
+  serviceType: "both" | "lab" | "imaging";
+  startHour: number;
+  endHour: number;
+  skipHolidays?: boolean;
+  adjustForStaff?: boolean;
+}
+
+/**
+ * Input for creating breaks on capacity blocks
+ */
+export interface CreateBreaksInput {
+  startDate: Date;
+  endDate: Date;
+  startTime: string;
+  endTime: string;
+  serviceTypes?: string[];
+  reason?: string;
+}
+
+/**
+ * Result of creating breaks
+ */
+export interface CreateBreaksResult {
+  updated: number;
+  blocks: CapacityBlock[];
+}
+
+/**
+ * Result of smart bulk capacity block creation
+ */
+export interface SmartBulkCapacityResult {
+  success: boolean;
+  blocksCreated: number;
+  daysProcessed: number;
+  daysSkipped: number;
+  skippedDays: Array<{ date: string; reason: string }>;
+  message: string;
+  error?: string;
+}
+
+/**
  * Capacity availability information
  */
 export interface CapacityAvailability {
@@ -29,10 +76,98 @@ export interface CapacityAvailability {
 }
 
 /**
+ * Filters for querying capacity blocks
+ */
+export interface CapacityBlockFilters {
+  page?: number;
+  pageSize?: number;
+  date?: string;
+  serviceType?: string;
+  status?: string;
+}
+
+/**
+ * Paginated response for capacity blocks
+ */
+export interface CapacityBlocksResponse {
+  blocks: CapacityBlock[];
+  pagination: {
+    page: number;
+    pageSize: number;
+    total: number;
+    totalPages: number;
+  };
+}
+
+/**
  * Service for managing capacity-based scheduling
  * Follows ADR-001: Service Layer Pattern
  */
 export class CapacityService {
+  /**
+   * Get capacity blocks with pagination and filters
+   * @param tenantId - Tenant identifier
+   * @param filters - Optional filters (page, pageSize, date, serviceType, status)
+   * @returns Paginated capacity blocks
+   */
+  static async getCapacityBlocks(
+    tenantId: string,
+    filters: CapacityBlockFilters = {},
+  ): Promise<CapacityBlocksResponse> {
+    const { db } = await getDiagnosticTenantContext(tenantId);
+
+    // Extract and set defaults for pagination
+    const page = filters.page || 1;
+    const pageSize = filters.pageSize || 20;
+
+    // Build where clause
+    const where: any = {
+      tenantId,
+    };
+
+    // Date filter - create date range for full day
+    if (filters.date) {
+      const targetDate = new Date(filters.date);
+      const startOfDay = new Date(targetDate.setHours(0, 0, 0, 0));
+      const endOfDay = new Date(targetDate.setHours(23, 59, 59, 999));
+      where.date = {
+        gte: startOfDay,
+        lte: endOfDay,
+      };
+    }
+
+    // Service type filter
+    if (filters.serviceType && filters.serviceType !== "both") {
+      where.serviceType = filters.serviceType;
+    }
+
+    // Status filter
+    if (filters.status) {
+      where.status = filters.status;
+    }
+
+    // Get total count for pagination
+    const total = await db.capacityBlock.count({ where });
+
+    // Get paginated blocks
+    const blocks = await db.capacityBlock.findMany({
+      where,
+      orderBy: [{ date: "asc" }, { hourBlock: "asc" }],
+      skip: (page - 1) * pageSize,
+      take: pageSize,
+    });
+
+    return {
+      blocks,
+      pagination: {
+        page,
+        pageSize,
+        total,
+        totalPages: Math.ceil(total / pageSize),
+      },
+    };
+  }
+
   /**
    * Create capacity blocks for a date range
    * @param tenantId - Tenant identifier
@@ -51,7 +186,8 @@ export class CapacityService {
       throw new Error("Cannot create capacity blocks: input array is empty");
     }
 
-    // Validate no duplicates
+    // Validate no duplicates and collect all duplicates
+    const duplicates: string[] = [];
     for (const block of input) {
       const existing = await db.capacityBlock.findUnique({
         where: {
@@ -65,10 +201,20 @@ export class CapacityService {
       });
 
       if (existing) {
-        throw new Error(
-          `Capacity block already exists for ${block.serviceType} on ${block.date.toISOString()} at ${block.hourBlock}`,
+        const dateStr = block.date.toISOString().split("T")[0];
+        duplicates.push(
+          `${block.serviceType} on ${dateStr} at ${block.hourBlock}`,
         );
       }
+    }
+
+    if (duplicates.length > 0) {
+      const duplicateList = duplicates.slice(0, 5).join(", ");
+      const remaining =
+        duplicates.length > 5 ? ` and ${duplicates.length - 5} more` : "";
+      throw new Error(
+        `Capacity blocks already exist for: ${duplicateList}${remaining}. Please remove existing blocks or choose different dates.`,
+      );
     }
 
     // Create all blocks
@@ -327,5 +473,232 @@ export class CapacityService {
     }
 
     return capacityBlock.id;
+  }
+
+  /**
+   * Create capacity blocks with smart generation (date range, holidays, staff adjustment)
+   * @param tenantId - Tenant identifier
+   * @param input - Smart bulk capacity input with date range and options
+   * @returns Result with blocks created, days processed, and skipped days
+   * @throws Error if no blocks can be created
+   */
+  static async createCapacityBlocksWithSmartGeneration(
+    tenantId: string,
+    input: SmartBulkCapacityInput,
+  ): Promise<SmartBulkCapacityResult> {
+    const {
+      startDate,
+      endDate,
+      totalCapacity,
+      serviceType,
+      startHour,
+      endHour,
+      skipHolidays,
+      adjustForStaff,
+    } = input;
+
+    // Fetch holidays if needed
+    let holidays: any[] = [];
+    if (skipHolidays) {
+      const { HolidayService } = await import("./holiday-service");
+      holidays = await HolidayService.getHolidays(tenantId, {
+        start: startDate,
+        end: endDate,
+      });
+    }
+
+    // Generate capacity blocks for each day and hour
+    const blocks: CapacityBlockCreateInput[] = [];
+    const skippedDays: Array<{ date: Date; reason: string }> = [];
+    const currentDate = new Date(startDate);
+
+    while (currentDate <= endDate) {
+      // Check if this date is a holiday
+      const isHoliday = holidays.some((h) => {
+        const holidayStart = new Date(h.startDate);
+        const holidayEnd = new Date(h.endDate);
+        holidayStart.setHours(0, 0, 0, 0);
+        holidayEnd.setHours(23, 59, 59, 999);
+        const checkDate = new Date(currentDate);
+        checkDate.setHours(12, 0, 0, 0);
+        return checkDate >= holidayStart && checkDate <= holidayEnd;
+      });
+
+      if (isHoliday && skipHolidays) {
+        skippedDays.push({
+          date: new Date(currentDate),
+          reason: "holiday",
+        });
+        currentDate.setDate(currentDate.getDate() + 1);
+        continue;
+      }
+
+      // Calculate capacity for this date
+      let capacityForDate = totalCapacity;
+
+      if (adjustForStaff) {
+        const { UserScheduleService } = await import("./user-schedule-service");
+        const schedules = await UserScheduleService.getActiveSchedulesForDate(
+          tenantId,
+          new Date(currentDate),
+        );
+
+        // Filter by service type if not 'both'
+        let relevantSchedules = schedules;
+        if (serviceType !== "both") {
+          relevantSchedules = schedules.filter(
+            (s: any) =>
+              s.serviceTypes.length === 0 ||
+              s.serviceTypes.includes(serviceType),
+          );
+        }
+
+        const staffCount = relevantSchedules.length;
+
+        // Skip if no staff available
+        if (staffCount === 0) {
+          skippedDays.push({
+            date: new Date(currentDate),
+            reason: "no_staff",
+          });
+          currentDate.setDate(currentDate.getDate() + 1);
+          continue;
+        }
+
+        // Adjust capacity: 5 units per staff member
+        const staffBasedCapacity = staffCount * 5;
+        capacityForDate = Math.min(totalCapacity, staffBasedCapacity);
+      }
+
+      // Create blocks for configured hours
+      for (let hour = startHour; hour <= endHour; hour++) {
+        const hourBlock = `${hour.toString().padStart(2, "0")}:00-${(hour + 1).toString().padStart(2, "0")}:00`;
+
+        // Create for lab if serviceType is 'both' or 'lab'
+        if (serviceType === "both" || serviceType === "lab") {
+          blocks.push({
+            serviceType: "lab",
+            date: new Date(currentDate),
+            hourBlock,
+            totalCapacity: capacityForDate,
+          });
+        }
+
+        // Create for imaging if serviceType is 'both' or 'imaging'
+        if (serviceType === "both" || serviceType === "imaging") {
+          blocks.push({
+            serviceType: "imaging",
+            date: new Date(currentDate),
+            hourBlock,
+            totalCapacity: capacityForDate,
+          });
+        }
+      }
+
+      // Move to next day
+      currentDate.setDate(currentDate.getDate() + 1);
+    }
+
+    // Validate we have blocks to create
+    if (blocks.length === 0) {
+      return {
+        success: false,
+        blocksCreated: 0,
+        daysProcessed: 0,
+        daysSkipped: skippedDays.length,
+        skippedDays: skippedDays.map((d) => ({
+          date: d.date.toISOString().split("T")[0],
+          reason: d.reason,
+        })),
+        message:
+          skippedDays.length > 0
+            ? `All ${skippedDays.length} days were skipped. Reasons: ${skippedDays.map((d) => d.reason).join(", ")}`
+            : "No valid date range or hours specified",
+        error: "No capacity blocks to create",
+      };
+    }
+
+    // Use existing createCapacityBlocks method
+    await this.createCapacityBlocks(tenantId, blocks);
+
+    // Calculate days processed
+    const daysProcessed =
+      Math.ceil(
+        (endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24),
+      ) + 1;
+
+    return {
+      success: true,
+      blocksCreated: blocks.length,
+      daysProcessed,
+      daysSkipped: skippedDays.length,
+      skippedDays: skippedDays.map((d) => ({
+        date: d.date.toISOString().split("T")[0],
+        reason: d.reason,
+      })),
+      message:
+        `Created ${blocks.length} capacity blocks` +
+        (skippedDays.length > 0 ? `, skipped ${skippedDays.length} days` : ""),
+    };
+  }
+
+  /**
+   * Create breaks on capacity blocks for a date range
+   * @param tenantId - Tenant identifier
+   * @param input - Break creation input with date range and time
+   * @returns Result with number of blocks updated
+   */
+  static async createBreaks(
+    tenantId: string,
+    input: CreateBreaksInput,
+  ): Promise<CreateBreaksResult> {
+    const { db } = await getDiagnosticTenantContext(tenantId);
+
+    const { startDate, endDate, startTime, endTime, serviceTypes, reason } =
+      input;
+
+    // Find all matching blocks
+    const whereClause: any = {
+      tenantId,
+      date: {
+        gte: startDate,
+        lte: endDate,
+      },
+    };
+
+    // Filter by service types if specified
+    if (serviceTypes && serviceTypes.length > 0) {
+      whereClause.serviceType = { in: serviceTypes };
+    }
+
+    // Match blocks that fall within the break time range
+    // Extract hour from startTime (format: "HH:MM")
+    const startHour = startTime.substring(0, 2);
+    whereClause.hourBlock = {
+      contains: startHour,
+    };
+
+    const blocks = await db.capacityBlock.findMany({
+      where: whereClause,
+    });
+
+    // Update blocks to break status
+    const updatePromises = blocks.map((block) =>
+      db.capacityBlock.update({
+        where: { id: block.id },
+        data: {
+          status: "break",
+          blockReason: reason || "Break time",
+          isActive: false,
+        },
+      }),
+    );
+
+    const updatedBlocks = await Promise.all(updatePromises);
+
+    return {
+      updated: updatedBlocks.length,
+      blocks: updatedBlocks,
+    };
   }
 }

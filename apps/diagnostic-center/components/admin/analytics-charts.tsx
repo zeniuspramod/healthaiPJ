@@ -40,12 +40,13 @@ export function AnalyticsCharts({ dateRange }: AnalyticsChartsProps) {
         startDate: dateRange.from.toISOString(),
         endDate: dateRange.to.toISOString(),
       });
-      const res = await fetch(`/api/analytics/charts?${params}`);
+      const res = await fetch(`/api/analytics?${params}`);
       if (res.ok) {
         const data = await res.json();
-        setRevenueData(data.revenue || []);
-        setTestData(data.testsByCategory || []);
-        setPaymentData(data.paymentMethods || []);
+        // Extract chart data from the charts property
+        setRevenueData(data.charts?.revenue || []);
+        setTestData(data.charts?.testsByCategory || []);
+        setPaymentData(data.charts?.paymentMethods || []);
       }
     } catch (error) {
       console.error("Failed to fetch chart data", error);

@@ -8,6 +8,21 @@ Each API follows the 10-step approval workflow with manual testing. The plan pro
 
 Upon completion, approximately 95% of the application's APIs will use the service layer pattern.
 
+**Note on Task Details:** Tasks 1-12 (Domain 1 & 2) show the full detailed sub-task structure. All subsequent API refactoring tasks (14-41) follow the same 10-step pattern:
+
+1. Analyze current implementation
+2. Get user approval
+3. Create/enhance service method
+4. Update API route
+5. Verify no raw DB queries
+6. Verify template compliance
+7. Provide testing instructions
+8. User testing
+9. User approval
+10. Mark complete
+
+Domain checkpoints (tasks 3, 13, 19, 22, 26, 29, 34, 37, 41) follow a consistent 7-step validation pattern as shown in tasks 3 and 13.
+
 ## Tasks
 
 ### Domain 1: Analytics & Reporting (2 APIs)
@@ -19,10 +34,1530 @@ Upon completion, approximately 95% of the application's APIs will use the servic
     - Document response schema and status codes
     - Identify all database queries to extract
     - _Requirements: 1.1, 10.1, 10.2, 12.1_
-  - [ ] 1.2 Discuss with user and get approval
+  - [x] 1.2 Discuss with user and get approval
     - Present API to be refactored: GET /api/analytics
-    - Describe changes: Replace raw DB queries with AnalyticsService.getAnalytics
+    - Describe changes: Replace raw DB queries with DiagnosticAnalyticsService.getAnalytics
     - Identify impacted pages: Analytics dashboard, reports
     - **CRITICAL: STOP and wait for explicit user approval before proceeding to 1.3**
     - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
     - _Requirements: 15.2_
+  - [x] 1.3 Create DiagnosticAnalyticsService with getAnalytics method
+    - Create packages/services/src/diagnostic/diagnostic-analytics-service.ts
+    - Implement getAnalytics(tenantId, startDate, endDate) method
+    - Move all database queries from API route to service
+    - Use getDiagnosticTenantContext for tenant isolation
+    - Follow service-template.ts structure
+    - _Requirements: 1.1, 1.2, 1.3, 1.4, 12.3, 14.1, 17.1, 18.1_
+  - [x] 1.4 Update API route to use DiagnosticAnalyticsService
+    - Update apps/diagnostic-center/app/api/analytics/route.ts
+    - Import DiagnosticAnalyticsService from @healthai/services
+    - Replace all raw DB queries with service method call
+    - Maintain exact same request/response behavior
+    - Follow api-template.ts structure
+    - _Requirements: 1.1, 10.1, 10.2, 11.1, 11.2, 12.1_
+  - [ ] 1.5 Verify no raw DB queries remain
+    - Check API route has no Prisma client imports
+    - Check API route has no db.\* calls
+    - Verify all queries moved to service
+    - _Requirements: 12.1, 12.2_
+  - [ ] 1.6 Verify template compliance
+    - Verify API route follows api-template.ts
+    - Verify service follows service-template.ts
+    - Verify all imports at top of files
+    - Verify no code between imports
+    - Verify proper error handling
+    - _Requirements: 11.1, 11.2, 11.7, 11.8_
+  - [ ] 1.7 Provide manual testing instructions
+    - Document test cases for all query parameters
+    - Document expected responses
+    - Document edge cases
+    - Document error scenarios
+    - _Requirements: 16.1, 16.2, 16.3, 16.4_
+  - [ ] 1.8 User performs manual testing
+    - User executes all test cases
+    - User verifies behavior unchanged
+    - User tests edge cases
+    - _Requirements: 16.1_
+  - [ ] 1.9 User approves or requests changes
+    - User reviews implementation
+    - User approves or provides feedback
+    - If changes needed, iterate on feedback
+    - _Requirements: 15.3, 15.4_
+  - [ ] 1.10 Mark complete and proceed
+    - Update task status to completed
+    - Document any lessons learned
+    - Proceed to next API
+    - _Requirements: 15.1_
+
+- [-] 2. Refactor GET /api/dashboard/stats
+  - [x] 2.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document all query parameters and their behaviors
+    - Document response schema and status codes
+    - Identify all database queries to extract
+    - _Requirements: 1.1, 10.1, 10.2, 12.1_
+  - [x] 2.2 Discuss with user and get approval
+    - Present API to be refactored: GET /api/dashboard/stats
+    - Describe changes: Replace raw DB queries with DiagnosticAnalyticsService.getDashboardStats
+    - Identify impacted pages: Dashboard
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 2.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 15.2_
+  - [ ] 2.3 Add getDashboardStats method to DiagnosticAnalyticsService
+    - Add getDashboardStats(tenantId) method to DiagnosticAnalyticsService
+    - Move all database queries from API route to service
+    - Use getDiagnosticTenantContext for tenant isolation
+    - Follow service-template.ts structure
+    - _Requirements: 1.1, 1.2, 12.3, 14.1, 17.1, 18.1_
+  - [ ] 2.4 Update API route to use DiagnosticAnalyticsService
+    - Update apps/diagnostic-center/app/api/dashboard/stats/route.ts
+    - Import DiagnosticAnalyticsService from @healthai/services
+    - Replace all raw DB queries with service method call
+    - Maintain exact same request/response behavior
+    - Follow api-template.ts structure
+    - _Requirements: 1.1, 10.1, 10.2, 11.1, 11.2, 12.1_
+  - [ ] 2.5 Verify no raw DB queries remain
+    - Check API route has no Prisma client imports
+    - Check API route has no db.\* calls
+    - Verify all queries moved to service
+    - _Requirements: 12.1, 12.2_
+  - [ ] 2.6 Verify template compliance
+    - Verify API route follows api-template.ts
+    - Verify service follows service-template.ts
+    - Verify all imports at top of files
+    - Verify no code between imports
+    - Verify proper error handling
+    - _Requirements: 11.1, 11.2, 11.7, 11.8_
+  - [ ] 2.7 Provide manual testing instructions
+    - Document test cases for all query parameters
+    - Document expected responses
+    - Document edge cases
+    - Document error scenarios
+    - _Requirements: 16.1, 16.2, 16.3, 16.4_
+  - [ ] 2.8 User performs manual testing
+    - User executes all test cases
+    - User verifies behavior unchanged
+    - User tests edge cases
+    - _Requirements: 16.1_
+  - [ ] 2.9 User approves or requests changes
+    - User reviews implementation
+    - User approves or provides feedback
+    - If changes needed, iterate on feedback
+    - _Requirements: 15.3, 15.4_
+  - [ ] 2.10 Mark complete and proceed
+    - Update task status to completed
+    - Document any lessons learned
+    - Proceed to domain checkpoint
+    - _Requirements: 15.1_
+  - [ ] 2.4 Update API route to use AnalyticsService
+  - [ ] 2.5 Verify no raw DB queries remain
+  - [ ] 2.6 Verify template compliance
+  - [ ] 2.7 Provide manual testing instructions
+  - [ ] 2.8 User performs manual testing
+  - [ ] 2.9 User approves or requests changes
+  - [ ] 2.10 Mark complete and proceed
+
+- [ ] 3. Domain 1 Checkpoint: Analytics & Reporting
+  - [ ] 3.1 Review all refactored APIs in domain
+    - Review GET /api/analytics implementation
+    - Review GET /api/dashboard/stats implementation
+    - Verify both APIs follow same patterns
+    - _Requirements: 20.1_
+  - [ ] 3.2 Verify template compliance across domain
+    - Check all API routes follow api-template.ts
+    - Check all service methods follow service-template.ts
+    - Verify consistent error handling
+    - _Requirements: 11.1, 11.2, 11.6_
+  - [ ] 3.3 Verify no raw DB queries remain
+    - Check no Prisma imports in API routes
+    - Check no db.\* calls in API routes
+    - Verify all queries in DiagnosticAnalyticsService
+    - _Requirements: 12.1, 12.2_
+  - [ ] 3.4 Verify proper import organization
+    - Check all imports at top of files
+    - Check no code between imports
+    - Check no database initialization between imports
+    - _Requirements: 11.7, 11.8_
+  - [ ] 3.5 Verify proper connection management
+    - Verify single client per request
+    - Verify getDiagnosticTenantContext called once
+    - Verify no direct PrismaClient instantiation
+    - _Requirements: 21.1, 21.2, 21.5, 21.6, 21.7_
+  - [ ] 3.6 User performs comprehensive domain testing
+    - User tests all APIs in domain
+    - User verifies end-to-end functionality
+    - User checks for any regressions
+    - _Requirements: 20.6, 23.1_
+  - [ ] 3.7 User approves before proceeding to Domain 2
+    - User reviews domain completion
+    - User approves moving to next domain
+    - **CRITICAL: STOP and wait for approval**
+    - _Requirements: 20.10, 20.11_
+  - [ ] 3.5 Verify proper connection management
+  - [ ] 3.6 User performs comprehensive domain testing
+  - [ ] 3.7 User approves before proceeding to Domain 2
+
+### Domain 2: Capacity & Schedule Management (9 APIs)
+
+- [-] 4. Refactor GET /api/capacity
+  - [x] 4.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document all query parameters and their behaviors
+    - Document response schema and status codes
+    - Identify all database queries to extract
+    - _Requirements: 2.1, 10.1, 10.2, 12.1_
+  - [x] 4.2 Discuss with user and get approval
+    - Present API to be refactored: GET /api/capacity
+    - Describe changes: Replace raw DB queries with DiagnosticCapacityService.getCapacityBlocks
+    - Identify impacted pages: Capacity management
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 4.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 15.2_
+  - [x] 4.3 Add getCapacityBlocks method to DiagnosticCapacityService
+    - Add getCapacityBlocks(tenantId, filters) to existing DiagnosticCapacityService
+    - Move all database queries from API route to service
+    - Use getDiagnosticTenantContext for tenant isolation
+    - Follow service-template.ts structure
+    - _Requirements: 2.1, 2.10, 12.3, 14.2, 14.13, 17.1, 18.1_
+  - [x] 4.4 Update API route to use DiagnosticCapacityService
+    - Update apps/diagnostic-center/app/api/capacity/route.ts
+    - Import DiagnosticCapacityService from @healthai/services
+    - Replace all raw DB queries with service method call
+    - Maintain exact same request/response behavior
+    - Follow api-template.ts structure
+    - _Requirements: 2.1, 10.1, 10.2, 11.1, 11.2, 12.1_
+  - [x] 4.5 Verify no raw DB queries remain
+  - [x] 4.6 Verify template compliance
+  - [x] 4.7 Provide manual testing instructions
+  - [x] 4.8 User performs manual testing
+  - [x] 4.9 User approves or requests changes
+  - [ ] 4.10 Mark complete and proceed
+
+- [x] 5. Refactor POST /api/capacity
+  - [x] 5.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document all request body fields and their behaviors
+    - Document response schema and status codes
+    - Identify all database queries to extract
+    - _Requirements: 2.2, 10.1, 10.2, 12.1_
+  - [x] 5.2 Discuss with user and get approval
+    - Present API to be refactored: POST /api/capacity
+    - Describe changes: Replace raw DB queries with DiagnosticCapacityService.createCapacityBlock
+    - Identify impacted pages: Capacity management
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 5.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 15.2_
+  - [x] 5.3 Add createCapacityBlock method to DiagnosticCapacityService
+    - Add createCapacityBlock(tenantId, data) to DiagnosticCapacityService
+    - Move all database queries from API route to service
+    - Use getDiagnosticTenantContext for tenant isolation
+    - Use transactions for multi-step operations
+    - Follow service-template.ts structure
+    - _Requirements: 2.2, 2.11, 12.3, 14.2, 14.13, 17.1, 18.1, 19.5_
+  - [x] 5.4 Update API route to use DiagnosticCapacityService
+    - Update apps/diagnostic-center/app/api/capacity/route.ts (POST handler)
+    - Import DiagnosticCapacityService from @healthai/services
+    - Replace all raw DB queries with service method call
+    - Maintain exact same request/response behavior
+    - Follow api-template.ts structure
+    - _Requirements: 2.2, 10.1, 10.2, 11.1, 11.2, 12.1_
+  - [x] 5.5 Verify no raw DB queries remain
+    - Check API route has no Prisma client imports
+    - Check API route has no db.\* calls
+    - Verify all queries moved to service
+    - _Requirements: 12.1, 12.2_
+  - [x] 5.6 Verify template compliance
+    - Verify API route follows api-template.ts
+    - Verify service follows service-template.ts
+    - Verify all imports at top of files
+    - Verify no code between imports
+    - Verify proper error handling
+    - _Requirements: 11.1, 11.2, 11.7, 11.8_
+  - [x] 5.7 Provide manual testing instructions
+    - Document test cases for all request body fields
+    - Document expected responses
+    - Document edge cases
+    - Document error scenarios
+    - _Requirements: 16.1, 16.2, 16.3, 16.4_
+  - [x] 5.8 User performs manual testing
+    - User executes all test cases
+    - User verifies behavior unchanged
+    - User tests edge cases
+    - _Requirements: 16.1_
+  - [x] 5.9 User approves or requests changes
+    - User reviews implementation
+    - User approves or provides feedback
+    - If changes needed, iterate on feedback
+    - _Requirements: 15.3, 15.4_
+  - [x] 5.10 Mark complete and proceed
+    - Update task status to completed
+    - Document any lessons learned
+    - Proceed to next API
+    - _Requirements: 15.1_
+
+- [ ] 6. Refactor GET /api/capacity/[id]
+  - [ ] 6.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document path parameters and their behaviors
+    - Document response schema and status codes
+    - Identify all database queries to extract
+    - _Requirements: 2.3, 10.1, 10.2, 12.1_
+  - [ ] 6.2 Discuss with user and get approval
+    - Present API to be refactored: GET /api/capacity/[id]
+    - Describe changes: Replace raw DB queries with DiagnosticCapacityService.getCapacityBlockById
+    - Identify impacted pages: Capacity details
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 6.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 15.2_
+  - [ ] 6.3 Add getCapacityBlockById method to DiagnosticCapacityService
+    - Add getCapacityBlockById(tenantId, id) to DiagnosticCapacityService
+    - Move all database queries from API route to service
+    - Use getDiagnosticTenantContext for tenant isolation
+    - Follow service-template.ts structure
+    - _Requirements: 2.3, 12.3, 14.2, 14.13, 17.1, 17.4, 18.1_
+  - [ ] 6.4 Update API route to use DiagnosticCapacityService
+    - Update apps/diagnostic-center/app/api/capacity/[id]/route.ts (GET handler)
+    - Import DiagnosticCapacityService from @healthai/services
+    - Replace all raw DB queries with service method call
+    - Maintain exact same request/response behavior
+    - Follow api-template.ts structure
+    - _Requirements: 2.3, 10.1, 10.2, 11.1, 11.2, 12.1_
+  - [ ] 6.5 Verify no raw DB queries remain
+    - Check API route has no Prisma client imports
+    - Check API route has no db.\* calls
+    - Verify all queries moved to service
+    - _Requirements: 12.1, 12.2_
+  - [ ] 6.6 Verify template compliance
+    - Verify API route follows api-template.ts
+    - Verify service follows service-template.ts
+    - Verify all imports at top of files
+    - Verify no code between imports
+    - Verify proper error handling
+    - _Requirements: 11.1, 11.2, 11.7, 11.8_
+  - [ ] 6.7 Provide manual testing instructions
+    - Document test cases for valid and invalid IDs
+    - Document expected responses
+    - Document edge cases (not found, unauthorized)
+    - Document error scenarios
+    - _Requirements: 16.1, 16.2, 16.3, 16.4_
+  - [ ] 6.8 User performs manual testing
+    - User executes all test cases
+    - User verifies behavior unchanged
+    - User tests edge cases
+    - _Requirements: 16.1_
+  - [ ] 6.9 User approves or requests changes
+    - User reviews implementation
+    - User approves or provides feedback
+    - If changes needed, iterate on feedback
+    - _Requirements: 15.3, 15.4_
+  - [ ] 6.10 Mark complete and proceed
+    - Update task status to completed
+    - Document any lessons learned
+    - Proceed to next API
+    - _Requirements: 15.1_
+
+- [ ] 7. Refactor PUT /api/capacity/[id]
+  - [ ] 7.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document path parameters and request body fields
+    - Document response schema and status codes
+    - Identify all database queries to extract
+    - _Requirements: 2.4, 10.1, 10.2, 12.1_
+  - [ ] 7.2 Discuss with user and get approval
+    - Present API to be refactored: PUT /api/capacity/[id]
+    - Describe changes: Replace raw DB queries with DiagnosticCapacityService.updateCapacityBlock
+    - Identify impacted pages: Capacity management
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 7.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 15.2_
+  - [ ] 7.3 Add updateCapacityBlock method to DiagnosticCapacityService
+    - Add updateCapacityBlock(tenantId, id, data) to DiagnosticCapacityService
+    - Move all database queries from API route to service
+    - Use getDiagnosticTenantContext for tenant isolation
+    - Verify tenant ownership before update
+    - Use transactions for multi-step operations
+    - Follow service-template.ts structure
+    - _Requirements: 2.4, 2.11, 12.3, 14.2, 14.13, 17.1, 17.4, 18.1, 19.5_
+  - [ ] 7.4 Update API route to use DiagnosticCapacityService
+    - Update apps/diagnostic-center/app/api/capacity/[id]/route.ts (PUT handler)
+    - Import DiagnosticCapacityService from @healthai/services
+    - Replace all raw DB queries with service method call
+    - Maintain exact same request/response behavior
+    - Follow api-template.ts structure
+    - _Requirements: 2.4, 10.1, 10.2, 11.1, 11.2, 12.1_
+  - [ ] 7.5 Verify no raw DB queries remain
+    - Check API route has no Prisma client imports
+    - Check API route has no db.\* calls
+    - Verify all queries moved to service
+    - _Requirements: 12.1, 12.2_
+  - [ ] 7.6 Verify template compliance
+    - Verify API route follows api-template.ts
+    - Verify service follows service-template.ts
+    - Verify all imports at top of files
+    - Verify no code between imports
+    - Verify proper error handling
+    - _Requirements: 11.1, 11.2, 11.7, 11.8_
+  - [ ] 7.7 Provide manual testing instructions
+    - Document test cases for all update scenarios
+    - Document expected responses
+    - Document edge cases (not found, unauthorized)
+    - Document error scenarios
+    - _Requirements: 16.1, 16.2, 16.3, 16.4_
+  - [ ] 7.8 User performs manual testing
+    - User executes all test cases
+    - User verifies behavior unchanged
+    - User tests edge cases
+    - _Requirements: 16.1_
+  - [ ] 7.9 User approves or requests changes
+    - User reviews implementation
+    - User approves or provides feedback
+    - If changes needed, iterate on feedback
+    - _Requirements: 15.3, 15.4_
+  - [ ] 7.10 Mark complete and proceed
+    - Update task status to completed
+    - Document any lessons learned
+    - Proceed to next API
+    - _Requirements: 15.1_
+
+- [ ] 8. Refactor GET /api/capacity/blocks
+  - [ ] 8.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document all query parameters and their behaviors
+    - Document response schema and status codes
+    - Identify all database queries to extract
+    - _Requirements: 2.5, 10.1, 10.2, 12.1_
+  - [ ] 8.2 Discuss with user and get approval
+    - Present API to be refactored: GET /api/capacity/blocks
+    - Describe changes: Replace raw DB queries with DiagnosticCapacityService.listCapacityBlocks
+    - Identify impacted pages: Capacity blocks list
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 8.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 15.2_
+  - [ ] 8.3 Add listCapacityBlocks method to DiagnosticCapacityService
+    - Add listCapacityBlocks(tenantId, filters) to DiagnosticCapacityService
+    - Move all database queries from API route to service
+    - Use getDiagnosticTenantContext for tenant isolation
+    - Support all existing filter parameters
+    - Follow service-template.ts structure
+    - _Requirements: 2.5, 2.10, 12.3, 14.2, 14.13, 17.1, 18.1_
+  - [ ] 8.4 Update API route to use DiagnosticCapacityService
+    - Update apps/diagnostic-center/app/api/capacity/blocks/route.ts
+    - Import DiagnosticCapacityService from @healthai/services
+    - Replace all raw DB queries with service method call
+    - Maintain exact same request/response behavior
+    - Follow api-template.ts structure
+    - _Requirements: 2.5, 10.1, 10.2, 11.1, 11.2, 12.1_
+  - [ ] 8.5 Verify no raw DB queries remain
+    - Check API route has no Prisma client imports
+    - Check API route has no db.\* calls
+    - Verify all queries moved to service
+    - _Requirements: 12.1, 12.2_
+  - [ ] 8.6 Verify template compliance
+    - Verify API route follows api-template.ts
+    - Verify service follows service-template.ts
+    - Verify all imports at top of files
+    - Verify no code between imports
+    - Verify proper error handling
+    - _Requirements: 11.1, 11.2, 11.7, 11.8_
+  - [ ] 8.7 Provide manual testing instructions
+    - Document test cases for all filter combinations
+    - Document expected responses
+    - Document edge cases (empty results, pagination)
+    - Document error scenarios
+    - _Requirements: 16.1, 16.2, 16.3, 16.4_
+  - [ ] 8.8 User performs manual testing
+    - User executes all test cases
+    - User verifies behavior unchanged
+    - User tests edge cases
+    - _Requirements: 16.1_
+  - [ ] 8.9 User approves or requests changes
+    - User reviews implementation
+    - User approves or provides feedback
+    - If changes needed, iterate on feedback
+    - _Requirements: 15.3, 15.4_
+  - [ ] 8.10 Mark complete and proceed
+    - Update task status to completed
+    - Document any lessons learned
+    - Proceed to next API
+    - _Requirements: 15.1_
+
+- [x] 9. Refactor POST /api/capacity/breaks
+  - [x] 9.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document all request body fields and their behaviors
+    - Document response schema and status codes
+    - Identify all database queries to extract
+    - _Requirements: 2.6, 10.1, 10.2, 12.1_
+  - [x] 9.2 Discuss with user and get approval
+    - Present API to be refactored: POST /api/capacity/breaks
+    - Describe changes: Replace raw DB queries with DiagnosticCapacityService.createBreak
+    - Identify impacted pages: Capacity breaks management
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 9.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 15.2_
+  - [x] 9.3 Add createBreak method to DiagnosticCapacityService
+    - Add createBreak(tenantId, data) to DiagnosticCapacityService
+    - Move all database queries from API route to service
+    - Use getDiagnosticTenantContext for tenant isolation
+    - Use transactions for multi-step operations
+    - Follow service-template.ts structure
+    - _Requirements: 2.6, 2.11, 12.3, 14.2, 14.13, 17.1, 18.1, 19.5_
+  - [x] 9.4 Update API route to use DiagnosticCapacityService
+    - Update apps/diagnostic-center/app/api/capacity/breaks/route.ts
+    - Import DiagnosticCapacityService from @healthai/services
+    - Replace all raw DB queries with service method call
+    - Maintain exact same request/response behavior
+    - Follow api-template.ts structure
+    - _Requirements: 2.6, 10.1, 10.2, 11.1, 11.2, 12.1_
+  - [x] 9.5 Verify no raw DB queries remain
+    - Check API route has no Prisma client imports
+    - Check API route has no db.\* calls
+    - Verify all queries moved to service
+    - _Requirements: 12.1, 12.2_
+  - [x] 9.6 Verify template compliance
+    - Verify API route follows api-template.ts
+    - Verify service follows service-template.ts
+    - Verify all imports at top of files
+    - Verify no code between imports
+    - Verify proper error handling
+    - _Requirements: 11.1, 11.2, 11.7, 11.8_
+  - [x] 9.7 Provide manual testing instructions
+    - Document test cases for break creation
+    - Document expected responses
+    - Document edge cases (overlapping breaks, invalid times)
+    - Document error scenarios
+    - _Requirements: 16.1, 16.2, 16.3, 16.4_
+  - [x] 9.8 User performs manual testing
+    - User executes all test cases
+    - User verifies behavior unchanged
+    - User tests edge cases
+    - _Requirements: 16.1_
+  - [x] 9.9 User approves or requests changes
+    - User reviews implementation
+    - User approves or provides feedback
+    - If changes needed, iterate on feedback
+    - _Requirements: 15.3, 15.4_
+  - [x] 9.10 Mark complete and proceed
+    - Update task status to completed
+    - Document any lessons learned
+    - Proceed to next API
+    - _Requirements: 15.1_
+
+- [ ] 10. Refactor GET /api/schedules
+  - [ ] 10.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document all query parameters and their behaviors
+    - Document response schema and status codes
+    - Identify all database queries to extract
+    - _Requirements: 2.7, 10.1, 10.2, 12.1_
+  - [ ] 10.2 Discuss with user and get approval
+    - Present API to be refactored: GET /api/schedules
+    - Describe changes: Replace raw DB queries with DiagnosticScheduleService.getSchedules
+    - Identify impacted pages: Schedule management
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 10.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 15.2_
+  - [ ] 10.3 Create DiagnosticScheduleService with getSchedules method
+    - Create packages/services/src/diagnostic/diagnostic-schedule-service.ts
+    - Implement getSchedules(tenantId, filters) method
+    - Move all database queries from API route to service
+    - Use getDiagnosticTenantContext for tenant isolation
+    - Follow service-template.ts structure
+    - _Requirements: 2.7, 2.10, 12.3, 14.3, 17.1, 18.1_
+  - [ ] 10.4 Update API route to use DiagnosticScheduleService
+    - Update apps/diagnostic-center/app/api/schedules/route.ts (GET handler)
+    - Import DiagnosticScheduleService from @healthai/services
+    - Replace all raw DB queries with service method call
+    - Maintain exact same request/response behavior
+    - Follow api-template.ts structure
+    - _Requirements: 2.7, 10.1, 10.2, 11.1, 11.2, 12.1_
+  - [ ] 10.5 Verify no raw DB queries remain
+    - Check API route has no Prisma client imports
+    - Check API route has no db.\* calls
+    - Verify all queries moved to service
+    - _Requirements: 12.1, 12.2_
+  - [ ] 10.6 Verify template compliance
+    - Verify API route follows api-template.ts
+    - Verify service follows service-template.ts
+    - Verify all imports at top of files
+    - Verify no code between imports
+    - Verify proper error handling
+    - _Requirements: 11.1, 11.2, 11.7, 11.8_
+  - [ ] 10.7 Provide manual testing instructions
+    - Document test cases for all filter combinations
+    - Document expected responses
+    - Document edge cases
+    - Document error scenarios
+    - _Requirements: 16.1, 16.2, 16.3, 16.4_
+  - [ ] 10.8 User performs manual testing
+    - User executes all test cases
+    - User verifies behavior unchanged
+    - User tests edge cases
+    - _Requirements: 16.1_
+  - [ ] 10.9 User approves or requests changes
+    - User reviews implementation
+    - User approves or provides feedback
+    - If changes needed, iterate on feedback
+    - _Requirements: 15.3, 15.4_
+  - [ ] 10.10 Mark complete and proceed
+    - Update task status to completed
+    - Document any lessons learned
+    - Proceed to next API
+    - _Requirements: 15.1_
+
+- [ ] 11. Refactor POST /api/schedules
+  - [ ] 11.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document all request body fields and their behaviors
+    - Document response schema and status codes
+    - Identify all database queries to extract
+    - _Requirements: 2.8, 10.1, 10.2, 12.1_
+  - [ ] 11.2 Discuss with user and get approval
+    - Present API to be refactored: POST /api/schedules
+    - Describe changes: Replace raw DB queries with DiagnosticScheduleService.createSchedule
+    - Identify impacted pages: Schedule management
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 11.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 15.2_
+  - [ ] 11.3 Add createSchedule method to DiagnosticScheduleService
+    - Add createSchedule(tenantId, data) to DiagnosticScheduleService
+    - Move all database queries from API route to service
+    - Use getDiagnosticTenantContext for tenant isolation
+    - Use transactions for multi-step operations
+    - Follow service-template.ts structure
+    - _Requirements: 2.8, 2.11, 12.3, 14.3, 17.1, 18.1, 19.6_
+  - [ ] 11.4 Update API route to use DiagnosticScheduleService
+    - Update apps/diagnostic-center/app/api/schedules/route.ts (POST handler)
+    - Import DiagnosticScheduleService from @healthai/services
+    - Replace all raw DB queries with service method call
+    - Maintain exact same request/response behavior
+    - Follow api-template.ts structure
+    - _Requirements: 2.8, 10.1, 10.2, 11.1, 11.2, 12.1_
+  - [ ] 11.5 Verify no raw DB queries remain
+    - Check API route has no Prisma client imports
+    - Check API route has no db.\* calls
+    - Verify all queries moved to service
+    - _Requirements: 12.1, 12.2_
+  - [ ] 11.6 Verify template compliance
+    - Verify API route follows api-template.ts
+    - Verify service follows service-template.ts
+    - Verify all imports at top of files
+    - Verify no code between imports
+    - Verify proper error handling
+    - _Requirements: 11.1, 11.2, 11.7, 11.8_
+  - [ ] 11.7 Provide manual testing instructions
+    - Document test cases for schedule creation
+    - Document expected responses
+    - Document edge cases
+    - Document error scenarios
+    - _Requirements: 16.1, 16.2, 16.3, 16.4_
+  - [ ] 11.8 User performs manual testing
+    - User executes all test cases
+    - User verifies behavior unchanged
+    - User tests edge cases
+    - _Requirements: 16.1_
+  - [ ] 11.9 User approves or requests changes
+    - User reviews implementation
+    - User approves or provides feedback
+    - If changes needed, iterate on feedback
+    - _Requirements: 15.3, 15.4_
+  - [ ] 11.10 Mark complete and proceed
+    - Update task status to completed
+    - Document any lessons learned
+    - Proceed to next API
+    - _Requirements: 15.1_
+
+- [ ] 12. Refactor GET /api/schedules/[id]
+  - [ ] 12.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document path parameters and their behaviors
+    - Document response schema and status codes
+    - Identify all database queries to extract
+    - _Requirements: 2.9, 10.1, 10.2, 12.1_
+  - [ ] 12.2 Discuss with user and get approval
+    - Present API to be refactored: GET /api/schedules/[id]
+    - Describe changes: Replace raw DB queries with DiagnosticScheduleService.getScheduleById
+    - Identify impacted pages: Schedule details
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 12.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 15.2_
+  - [ ] 12.3 Add getScheduleById method to DiagnosticScheduleService
+    - Add getScheduleById(tenantId, id) to DiagnosticScheduleService
+    - Move all database queries from API route to service
+    - Use getDiagnosticTenantContext for tenant isolation
+    - Follow service-template.ts structure
+    - _Requirements: 2.9, 12.3, 14.3, 17.1, 17.4, 18.1_
+  - [ ] 12.4 Update API route to use DiagnosticScheduleService
+    - Update apps/diagnostic-center/app/api/schedules/[id]/route.ts (GET handler)
+    - Import DiagnosticScheduleService from @healthai/services
+    - Replace all raw DB queries with service method call
+    - Maintain exact same request/response behavior
+    - Follow api-template.ts structure
+    - _Requirements: 2.9, 10.1, 10.2, 11.1, 11.2, 12.1_
+  - [ ] 12.5 Verify no raw DB queries remain
+    - Check API route has no Prisma client imports
+    - Check API route has no db.\* calls
+    - Verify all queries moved to service
+    - _Requirements: 12.1, 12.2_
+  - [ ] 12.6 Verify template compliance
+    - Verify API route follows api-template.ts
+    - Verify service follows service-template.ts
+    - Verify all imports at top of files
+    - Verify no code between imports
+    - Verify proper error handling
+    - _Requirements: 11.1, 11.2, 11.7, 11.8_
+  - [ ] 12.7 Provide manual testing instructions
+    - Document test cases for valid and invalid IDs
+    - Document expected responses
+    - Document edge cases (not found, unauthorized)
+    - Document error scenarios
+    - _Requirements: 16.1, 16.2, 16.3, 16.4_
+  - [ ] 12.8 User performs manual testing
+    - User executes all test cases
+    - User verifies behavior unchanged
+    - User tests edge cases
+    - _Requirements: 16.1_
+  - [ ] 12.9 User approves or requests changes
+    - User reviews implementation
+    - User approves or provides feedback
+    - If changes needed, iterate on feedback
+    - _Requirements: 15.3, 15.4_
+  - [ ] 12.10 Mark complete and proceed
+    - Update task status to completed
+    - Document any lessons learned
+    - Proceed to domain checkpoint
+    - _Requirements: 15.1_
+
+- [ ] 13. Domain 2 Checkpoint: Capacity & Schedule Management
+  - [ ] 13.1 Review all refactored APIs in domain
+    - Review all 9 capacity and schedule APIs
+    - Verify all APIs follow same patterns
+    - Check DiagnosticCapacityService has all methods
+    - Check DiagnosticScheduleService has all methods
+    - _Requirements: 20.2_
+  - [ ] 13.2 Verify template compliance across domain
+    - Check all API routes follow api-template.ts
+    - Check all service methods follow service-template.ts
+    - Verify consistent error handling
+    - _Requirements: 11.1, 11.2, 11.6_
+  - [ ] 13.3 Verify no raw DB queries remain
+    - Check no Prisma imports in API routes
+    - Check no db.\* calls in API routes
+    - Verify all queries in services
+    - _Requirements: 12.1, 12.2_
+  - [ ] 13.4 Verify proper import organization
+    - Check all imports at top of files
+    - Check no code between imports
+    - Check no database initialization between imports
+    - _Requirements: 11.7, 11.8_
+  - [ ] 13.5 Verify proper connection management
+    - Verify single client per request
+    - Verify getDiagnosticTenantContext called once
+    - Verify no direct PrismaClient instantiation
+    - _Requirements: 21.1, 21.2, 21.5, 21.6, 21.7_
+  - [ ] 13.6 User performs comprehensive domain testing
+    - User tests all APIs in domain
+    - User verifies end-to-end functionality
+    - User checks for any regressions
+    - _Requirements: 20.6, 23.1_
+  - [ ] 13.7 User approves before proceeding to Domain 3
+    - User reviews domain completion
+    - User approves moving to next domain
+    - **CRITICAL: STOP and wait for approval**
+    - _Requirements: 20.10, 20.11_
+
+### Domain 3: Configuration & Integration (5 APIs)
+
+- [ ] 14. Refactor GET /api/config
+  - [ ] 14.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document all query parameters and their behaviors
+    - Document response schema and status codes
+    - Identify all database queries to extract
+    - _Requirements: 3.1, 10.1, 10.2, 12.1_
+  - [ ] 14.2 Discuss with user and get approval
+    - Present API to be refactored: GET /api/config
+    - Describe changes: Replace raw DB queries with DiagnosticConfigService.getConfig
+    - Identify impacted pages: Configuration settings
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 14.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 15.2_
+  - [ ] 14.3 Create DiagnosticConfigService with getConfig method
+    - Create packages/services/src/diagnostic/diagnostic-config-service.ts
+    - Implement getConfig(tenantId) method
+    - Move all database queries from API route to service
+    - Use getDiagnosticTenantContext for tenant isolation
+    - Follow service-template.ts structure
+    - _Requirements: 3.1, 3.6, 12.3, 14.4, 17.1, 18.1_
+  - [ ] 14.4 Update API route to use DiagnosticConfigService
+    - Update apps/diagnostic-center/app/api/config/route.ts (GET handler)
+    - Import DiagnosticConfigService from @healthai/services
+    - Replace all raw DB queries with service method call
+    - Maintain exact same request/response behavior
+    - Follow api-template.ts structure
+    - _Requirements: 3.1, 10.1, 10.2, 11.1, 11.2, 12.1_
+  - [ ] 14.5 Verify no raw DB queries remain
+    - Check API route has no Prisma client imports
+    - Check API route has no db.\* calls
+    - Verify all queries moved to service
+    - _Requirements: 12.1, 12.2_
+  - [ ] 14.6 Verify template compliance
+    - Verify API route follows api-template.ts
+    - Verify service follows service-template.ts
+    - Verify all imports at top of files
+    - Verify no code between imports
+    - Verify proper error handling
+    - _Requirements: 11.1, 11.2, 11.7, 11.8_
+  - [ ] 14.7 Provide manual testing instructions
+    - Document test cases for configuration retrieval
+    - Document expected responses
+    - Document edge cases
+    - Document error scenarios
+    - _Requirements: 16.1, 16.2, 16.3, 16.4_
+  - [ ] 14.8 User performs manual testing
+    - User executes all test cases
+    - User verifies behavior unchanged
+    - User tests edge cases
+    - _Requirements: 16.1_
+  - [ ] 14.9 User approves or requests changes
+    - User reviews implementation
+    - User approves or provides feedback
+    - If changes needed, iterate on feedback
+    - _Requirements: 15.3, 15.4_
+  - [ ] 14.10 Mark complete and proceed
+    - Update task status to completed
+    - Document any lessons learned
+    - Proceed to next API
+    - _Requirements: 15.1_
+
+- [ ] 15. Refactor PUT /api/config
+  - [ ] 15.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document all request body fields and their behaviors
+    - Document response schema and status codes
+    - Identify all database queries to extract
+    - _Requirements: 3.2, 10.1, 10.2, 12.1_
+  - [ ] 15.2 Discuss with user and get approval
+    - Present API to be refactored: PUT /api/config
+    - Describe changes: Replace raw DB queries with DiagnosticConfigService.updateConfig
+    - Identify impacted pages: Configuration settings
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 15.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 15.2_
+  - [ ] 15.3 Add updateConfig method to DiagnosticConfigService
+    - Add updateConfig(tenantId, data) to DiagnosticConfigService
+    - Move all database queries from API route to service
+    - Use getDiagnosticTenantContext for tenant isolation
+    - Use transactions for multi-step operations
+    - Follow service-template.ts structure
+    - _Requirements: 3.2, 3.7, 12.3, 14.4, 17.1, 17.4, 18.1, 19.7_
+  - [ ] 15.4 Update API route to use DiagnosticConfigService
+    - Update apps/diagnostic-center/app/api/config/route.ts (PUT handler)
+    - Import DiagnosticConfigService from @healthai/services
+    - Replace all raw DB queries with service method call
+    - Maintain exact same request/response behavior
+    - Follow api-template.ts structure
+    - _Requirements: 3.2, 10.1, 10.2, 11.1, 11.2, 12.1_
+  - [ ] 15.5 Verify no raw DB queries remain
+    - Check API route has no Prisma client imports
+    - Check API route has no db.\* calls
+    - Verify all queries moved to service
+    - _Requirements: 12.1, 12.2_
+  - [ ] 15.6 Verify template compliance
+    - Verify API route follows api-template.ts
+    - Verify service follows service-template.ts
+    - Verify all imports at top of files
+    - Verify no code between imports
+    - Verify proper error handling
+    - _Requirements: 11.1, 11.2, 11.7, 11.8_
+  - [ ] 15.7 Provide manual testing instructions
+    - Document test cases for configuration updates
+    - Document expected responses
+    - Document edge cases
+    - Document error scenarios
+    - _Requirements: 16.1, 16.2, 16.3, 16.4_
+  - [ ] 15.8 User performs manual testing
+    - User executes all test cases
+    - User verifies behavior unchanged
+    - User tests edge cases
+    - _Requirements: 16.1_
+  - [ ] 15.9 User approves or requests changes
+    - User reviews implementation
+    - User approves or provides feedback
+    - If changes needed, iterate on feedback
+    - _Requirements: 15.3, 15.4_
+  - [ ] 15.10 Mark complete and proceed
+    - Update task status to completed
+    - Document any lessons learned
+    - Proceed to next API
+    - _Requirements: 15.1_
+
+- [ ] 16. Refactor GET /api/integrations
+  - [ ] 16.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document all query parameters and their behaviors
+    - Document response schema and status codes
+    - Identify all database queries to extract
+    - _Requirements: 3.3, 10.1, 10.2, 12.1_
+  - [ ] 16.2 Discuss with user and get approval
+    - Present API to be refactored: GET /api/integrations
+    - Describe changes: Replace raw DB queries with DiagnosticIntegrationService.getIntegrations
+    - Identify impacted pages: Integration management
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 16.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 15.2_
+  - [ ] 16.3 Create DiagnosticIntegrationService with getIntegrations method
+    - Create packages/services/src/diagnostic/diagnostic-integration-service.ts
+    - Implement getIntegrations(tenantId, filters) method
+    - Move all database queries from API route to service
+    - Use getDiagnosticTenantContext for tenant isolation
+    - Follow service-template.ts structure
+    - _Requirements: 3.3, 3.6, 12.3, 14.5, 17.1, 18.1_
+  - [ ] 16.4 Update API route to use DiagnosticIntegrationService
+    - Update apps/diagnostic-center/app/api/integrations/route.ts (GET handler)
+    - Import DiagnosticIntegrationService from @healthai/services
+    - Replace all raw DB queries with service method call
+    - Maintain exact same request/response behavior
+    - Follow api-template.ts structure
+    - _Requirements: 3.3, 10.1, 10.2, 11.1, 11.2, 12.1_
+  - [ ] 16.5 Verify no raw DB queries remain
+    - Check API route has no Prisma client imports
+    - Check API route has no db.\* calls
+    - Verify all queries moved to service
+    - _Requirements: 12.1, 12.2_
+  - [ ] 16.6 Verify template compliance
+    - Verify API route follows api-template.ts
+    - Verify service follows service-template.ts
+    - Verify all imports at top of files
+    - Verify no code between imports
+    - Verify proper error handling
+    - _Requirements: 11.1, 11.2, 11.7, 11.8_
+  - [ ] 16.7 Provide manual testing instructions
+    - Document test cases for all filter combinations
+    - Document expected responses
+    - Document edge cases
+    - Document error scenarios
+    - _Requirements: 16.1, 16.2, 16.3, 16.4_
+  - [ ] 16.8 User performs manual testing
+    - User executes all test cases
+    - User verifies behavior unchanged
+    - User tests edge cases
+    - _Requirements: 16.1_
+  - [ ] 16.9 User approves or requests changes
+    - User reviews implementation
+    - User approves or provides feedback
+    - If changes needed, iterate on feedback
+    - _Requirements: 15.3, 15.4_
+  - [ ] 16.10 Mark complete and proceed
+    - Update task status to completed
+    - Document any lessons learned
+    - Proceed to next API
+    - _Requirements: 15.1_
+
+- [ ] 17. Refactor POST /api/integrations
+  - [ ] 17.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document all request body fields and their behaviors
+    - Document response schema and status codes
+    - Identify all database queries to extract
+    - _Requirements: 3.4, 10.1, 10.2, 12.1_
+  - [ ] 17.2 Discuss with user and get approval
+    - Present API to be refactored: POST /api/integrations
+    - Describe changes: Replace raw DB queries with DiagnosticIntegrationService.createIntegration
+    - Identify impacted pages: Integration management
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 17.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 15.2_
+  - [ ] 17.3 Add createIntegration method to DiagnosticIntegrationService
+    - Add createIntegration(tenantId, data) to DiagnosticIntegrationService
+    - Move all database queries from API route to service
+    - Use getDiagnosticTenantContext for tenant isolation
+    - Use transactions for multi-step operations
+    - Follow service-template.ts structure
+    - _Requirements: 3.4, 3.7, 12.3, 14.5, 17.1, 18.1, 19.8_
+  - [ ] 17.4 Update API route to use DiagnosticIntegrationService
+    - Update apps/diagnostic-center/app/api/integrations/route.ts (POST handler)
+    - Import DiagnosticIntegrationService from @healthai/services
+    - Replace all raw DB queries with service method call
+    - Maintain exact same request/response behavior
+    - Follow api-template.ts structure
+    - _Requirements: 3.4, 10.1, 10.2, 11.1, 11.2, 12.1_
+  - [ ] 17.5 Verify no raw DB queries remain
+    - Check API route has no Prisma client imports
+    - Check API route has no db.\* calls
+    - Verify all queries moved to service
+    - _Requirements: 12.1, 12.2_
+  - [ ] 17.6 Verify template compliance
+    - Verify API route follows api-template.ts
+    - Verify service follows service-template.ts
+    - Verify all imports at top of files
+    - Verify no code between imports
+    - Verify proper error handling
+    - _Requirements: 11.1, 11.2, 11.7, 11.8_
+  - [ ] 17.7 Provide manual testing instructions
+    - Document test cases for integration creation
+    - Document expected responses
+    - Document edge cases
+    - Document error scenarios
+    - _Requirements: 16.1, 16.2, 16.3, 16.4_
+  - [ ] 17.8 User performs manual testing
+    - User executes all test cases
+    - User verifies behavior unchanged
+    - User tests edge cases
+    - _Requirements: 16.1_
+  - [ ] 17.9 User approves or requests changes
+    - User reviews implementation
+    - User approves or provides feedback
+    - If changes needed, iterate on feedback
+    - _Requirements: 15.3, 15.4_
+  - [ ] 17.10 Mark complete and proceed
+    - Update task status to completed
+    - Document any lessons learned
+    - Proceed to next API
+    - _Requirements: 15.1_
+
+- [ ] 18. Refactor GET /api/integrations/[id]
+  - [ ] 18.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document path parameters and their behaviors
+    - Document response schema and status codes
+    - Identify all database queries to extract
+    - _Requirements: 3.5, 10.1, 10.2, 12.1_
+  - [ ] 18.2 Discuss with user and get approval
+    - Present API to be refactored: GET /api/integrations/[id]
+    - Describe changes: Replace raw DB queries with DiagnosticIntegrationService.getIntegrationById
+    - Identify impacted pages: Integration details
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 18.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 15.2_
+  - [ ] 18.3 Add getIntegrationById method to DiagnosticIntegrationService
+    - Add getIntegrationById(tenantId, id) to DiagnosticIntegrationService
+    - Move all database queries from API route to service
+    - Use getDiagnosticTenantContext for tenant isolation
+    - Follow service-template.ts structure
+    - _Requirements: 3.5, 12.3, 14.5, 17.1, 17.4, 18.1_
+  - [ ] 18.4 Update API route to use DiagnosticIntegrationService
+    - Update apps/diagnostic-center/app/api/integrations/[id]/route.ts (GET handler)
+    - Import DiagnosticIntegrationService from @healthai/services
+    - Replace all raw DB queries with service method call
+    - Maintain exact same request/response behavior
+    - Follow api-template.ts structure
+    - _Requirements: 3.5, 10.1, 10.2, 11.1, 11.2, 12.1_
+  - [ ] 18.5 Verify no raw DB queries remain
+    - Check API route has no Prisma client imports
+    - Check API route has no db.\* calls
+    - Verify all queries moved to service
+    - _Requirements: 12.1, 12.2_
+  - [ ] 18.6 Verify template compliance
+    - Verify API route follows api-template.ts
+    - Verify service follows service-template.ts
+    - Verify all imports at top of files
+    - Verify no code between imports
+    - Verify proper error handling
+    - _Requirements: 11.1, 11.2, 11.7, 11.8_
+  - [ ] 18.7 Provide manual testing instructions
+    - Document test cases for valid and invalid IDs
+    - Document expected responses
+    - Document edge cases (not found, unauthorized)
+    - Document error scenarios
+    - _Requirements: 16.1, 16.2, 16.3, 16.4_
+  - [ ] 18.8 User performs manual testing
+    - User executes all test cases
+    - User verifies behavior unchanged
+    - User tests edge cases
+    - _Requirements: 16.1_
+  - [ ] 18.9 User approves or requests changes
+    - User reviews implementation
+    - User approves or provides feedback
+    - If changes needed, iterate on feedback
+    - _Requirements: 15.3, 15.4_
+  - [ ] 18.10 Mark complete and proceed
+    - Update task status to completed
+    - Document any lessons learned
+    - Proceed to domain checkpoint
+    - _Requirements: 15.1_
+
+- [ ] 19. Domain 3 Checkpoint: Configuration & Integration
+  - [ ] 19.1 Review all refactored APIs in domain
+    - Review all 5 configuration and integration APIs
+    - Verify all APIs follow same patterns
+    - Check DiagnosticConfigService has all methods
+    - Check DiagnosticIntegrationService has all methods
+    - _Requirements: 20.3_
+  - [ ] 19.2 Verify template compliance across domain
+    - Check all API routes follow api-template.ts
+    - Check all service methods follow service-template.ts
+    - Verify consistent error handling
+    - _Requirements: 11.1, 11.2, 11.6_
+  - [ ] 19.3 Verify no raw DB queries remain
+    - Check no Prisma imports in API routes
+    - Check no db.\* calls in API routes
+    - Verify all queries in services
+    - _Requirements: 12.1, 12.2_
+  - [ ] 19.4 Verify proper import organization
+    - Check all imports at top of files
+    - Check no code between imports
+    - Check no database initialization between imports
+    - _Requirements: 11.7, 11.8_
+  - [ ] 19.5 Verify proper connection management
+    - Verify single client per request
+    - Verify getDiagnosticTenantContext called once
+    - Verify no direct PrismaClient instantiation
+    - _Requirements: 21.1, 21.2, 21.5, 21.6, 21.7_
+  - [ ] 19.6 User performs comprehensive domain testing
+    - User tests all APIs in domain
+    - User verifies end-to-end functionality
+    - User checks for any regressions
+    - _Requirements: 20.6, 23.1_
+  - [ ] 19.7 User approves before proceeding to Domain 4
+    - User reviews domain completion
+    - User approves moving to next domain
+    - **CRITICAL: STOP and wait for approval**
+    - _Requirements: 20.10, 20.11_
+
+### Domain 4: Conversation & Communication (2 APIs)
+
+- [ ] 20. Refactor GET /api/conversations
+  - [ ] 20.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document all query parameters and their behaviors
+    - Document response schema and status codes
+    - Identify all database queries to extract
+    - _Requirements: 4.1, 10.1, 10.2, 12.1_
+  - [ ] 20.2 Discuss with user and get approval
+    - Present API to be refactored: GET /api/conversations
+    - Describe changes: Replace raw DB queries with DiagnosticConversationService.getConversations
+    - Identify impacted pages: Conversation management
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 20.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 15.2_
+  - [ ] 20.3 Create DiagnosticConversationService with getConversations method
+    - Create packages/services/src/diagnostic/diagnostic-conversation-service.ts
+    - Implement getConversations(tenantId, filters) method
+    - Move all database queries from API route to service
+    - Use getDiagnosticTenantContext for tenant isolation
+    - Follow service-template.ts structure
+    - _Requirements: 4.1, 4.3, 12.3, 14.6, 17.1, 18.1_
+  - [ ] 20.4 Update API route to use DiagnosticConversationService
+    - Update apps/diagnostic-center/app/api/conversations/route.ts (GET handler)
+    - Import DiagnosticConversationService from @healthai/services
+    - Replace all raw DB queries with service method call
+    - Maintain exact same request/response behavior
+    - Follow api-template.ts structure
+    - _Requirements: 4.1, 10.1, 10.2, 11.1, 11.2, 12.1_
+  - [ ] 20.5 Verify no raw DB queries remain
+    - Check API route has no Prisma client imports
+    - Check API route has no db.\* calls
+    - Verify all queries moved to service
+    - _Requirements: 12.1, 12.2_
+  - [ ] 20.6 Verify template compliance
+    - Verify API route follows api-template.ts
+    - Verify service follows service-template.ts
+    - Verify all imports at top of files
+    - Verify no code between imports
+    - Verify proper error handling
+    - _Requirements: 11.1, 11.2, 11.7, 11.8_
+  - [ ] 20.7 Provide manual testing instructions
+    - Document test cases for all filter combinations
+    - Document expected responses
+    - Document edge cases
+    - Document error scenarios
+    - _Requirements: 16.1, 16.2, 16.3, 16.4_
+  - [ ] 20.8 User performs manual testing
+    - User executes all test cases
+    - User verifies behavior unchanged
+    - User tests edge cases
+    - _Requirements: 16.1_
+  - [ ] 20.9 User approves or requests changes
+    - User reviews implementation
+    - User approves or provides feedback
+    - If changes needed, iterate on feedback
+    - _Requirements: 15.3, 15.4_
+  - [ ] 20.10 Mark complete and proceed
+    - Update task status to completed
+    - Document any lessons learned
+    - Proceed to next API
+    - _Requirements: 15.1_
+
+- [ ] 21. Refactor POST /api/conversations
+  - [ ] 21.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document all request body fields and their behaviors
+    - Document response schema and status codes
+    - Identify all database queries to extract
+    - _Requirements: 4.2, 10.1, 10.2, 12.1_
+  - [ ] 21.2 Discuss with user and get approval
+    - Present API to be refactored: POST /api/conversations
+    - Describe changes: Replace raw DB queries with DiagnosticConversationService.createConversation
+    - Identify impacted pages: Conversation management
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 21.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 15.2_
+  - [ ] 21.3 Add createConversation method to DiagnosticConversationService
+    - Add createConversation(tenantId, data) to DiagnosticConversationService
+    - Move all database queries from API route to service
+    - Use getDiagnosticTenantContext for tenant isolation
+    - Use transactions for multi-step operations
+    - Follow service-template.ts structure
+    - _Requirements: 4.2, 4.4, 12.3, 14.6, 17.1, 18.1, 19.9_
+  - [ ] 21.4 Update API route to use DiagnosticConversationService
+    - Update apps/diagnostic-center/app/api/conversations/route.ts (POST handler)
+    - Import DiagnosticConversationService from @healthai/services
+    - Replace all raw DB queries with service method call
+    - Maintain exact same request/response behavior
+    - Follow api-template.ts structure
+    - _Requirements: 4.2, 10.1, 10.2, 11.1, 11.2, 12.1_
+  - [ ] 21.5 Verify no raw DB queries remain
+    - Check API route has no Prisma client imports
+    - Check API route has no db.\* calls
+    - Verify all queries moved to service
+    - _Requirements: 12.1, 12.2_
+  - [ ] 21.6 Verify template compliance
+    - Verify API route follows api-template.ts
+    - Verify service follows service-template.ts
+    - Verify all imports at top of files
+    - Verify no code between imports
+    - Verify proper error handling
+    - _Requirements: 11.1, 11.2, 11.7, 11.8_
+  - [ ] 21.7 Provide manual testing instructions
+    - Document test cases for conversation creation
+    - Document expected responses
+    - Document edge cases
+    - Document error scenarios
+    - _Requirements: 16.1, 16.2, 16.3, 16.4_
+  - [ ] 21.8 User performs manual testing
+    - User executes all test cases
+    - User verifies behavior unchanged
+    - User tests edge cases
+    - _Requirements: 16.1_
+  - [ ] 21.9 User approves or requests changes
+    - User reviews implementation
+    - User approves or provides feedback
+    - If changes needed, iterate on feedback
+    - _Requirements: 15.3, 15.4_
+  - [ ] 21.10 Mark complete and proceed
+    - Update task status to completed
+    - Document any lessons learned
+    - Proceed to domain checkpoint
+    - _Requirements: 15.1_
+
+- [ ] 22. Domain 4 Checkpoint: Conversation & Communication
+  - [ ] 22.1 Review all refactored APIs in domain
+    - Review all 2 conversation APIs
+    - Verify all APIs follow same patterns
+    - Check DiagnosticConversationService has all methods
+    - _Requirements: 20.4_
+  - [ ] 22.2 Verify template compliance across domain
+    - Check all API routes follow api-template.ts
+    - Check all service methods follow service-template.ts
+    - Verify consistent error handling
+    - _Requirements: 11.1, 11.2, 11.6_
+  - [ ] 22.3 Verify no raw DB queries remain
+    - Check no Prisma imports in API routes
+    - Check no db.\* calls in API routes
+    - Verify all queries in DiagnosticConversationService
+    - _Requirements: 12.1, 12.2_
+  - [ ] 22.4 Verify proper import organization
+    - Check all imports at top of files
+    - Check no code between imports
+    - Check no database initialization between imports
+    - _Requirements: 11.7, 11.8_
+  - [ ] 22.5 Verify proper connection management
+    - Verify single client per request
+    - Verify getDiagnosticTenantContext called once
+    - Verify no direct PrismaClient instantiation
+    - _Requirements: 21.1, 21.2, 21.5, 21.6, 21.7_
+  - [ ] 22.6 User performs comprehensive domain testing
+    - User tests all APIs in domain
+    - User verifies end-to-end functionality
+    - User checks for any regressions
+    - _Requirements: 20.6, 23.1_
+  - [ ] 22.7 User approves before proceeding to Domain 5
+    - User reviews domain completion
+    - User approves moving to next domain
+    - **CRITICAL: STOP and wait for approval**
+    - _Requirements: 20.10, 20.11_
+
+### Domain 5: Serviceable Areas & Geography (3 APIs)
+
+- [ ] 23. Refactor GET /api/serviceable-areas
+  - [ ] 23.1 Analyze current implementation and document behavior
+    - Review existing API route code
+    - Document all query parameters and their behaviors
+    - Document response schema and status codes
+    - Identify all database queries to extract
+    - _Requirements: 5.1, 10.1, 10.2, 12.1_
+  - [ ] 23.2 Discuss with user and get approval
+    - Present API to be refactored: GET /api/serviceable-areas
+    - Describe changes: Replace raw DB queries with DiagnosticServiceableAreaService.getServiceableAreas
+    - Identify impacted pages: Serviceable area management
+    - **CRITICAL: STOP and wait for explicit user approval before proceeding to 23.3**
+    - **DO NOT proceed to implementation without user saying "yes" or "proceed"**
+    - _Requirements: 15.2_
+  - [ ] 23.3 Create DiagnosticServiceableAreaService with getServiceableAreas method
+    - Create packages/services/src/diagnostic/diagnostic-serviceable-area-service.ts
+    - Implement getServiceableAreas(tenantId, filters) method
+    - Move all database queries from API route to service
+    - Use getDiagnosticTenantContext for tenant isolation
+    - Follow service-template.ts structure
+    - _Requirements: 5.1, 5.4, 12.3, 14.7, 17.1, 18.1_
+  - [ ] 23.4 Update API route to use DiagnosticServiceableAreaService
+    - Update apps/diagnostic-center/app/api/serviceable-areas/route.ts (GET handler)
+    - Import DiagnosticServiceableAreaService from @healthai/services
+    - Replace all raw DB queries with service method call
+    - Maintain exact same request/response behavior
+    - Follow api-template.ts structure
+    - _Requirements: 5.1, 10.1, 10.2, 11.1, 11.2, 12.1_
+  - [ ] 23.5 Verify no raw DB queries remain
+    - Check API route has no Prisma client imports
+    - Check API route has no db.\* calls
+    - Verify all queries moved to service
+    - _Requirements: 12.1, 12.2_
+  - [ ] 23.6 Verify template compliance
+    - Verify API route follows api-template.ts
+    - Verify service follows service-template.ts
+    - Verify all imports at top of files
+    - Verify no code between imports
+    - Verify proper error handling
+    - _Requirements: 11.1, 11.2, 11.7, 11.8_
+  - [ ] 23.7 Provide manual testing instructions
+    - Document test cases for all filter combinations
+    - Document expected responses
+    - Document edge cases
+    - Document error scenarios
+    - _Requirements: 16.1, 16.2, 16.3, 16.4_
+  - [ ] 23.8 User performs manual testing
+    - User executes all test cases
+    - User verifies behavior unchanged
+    - User tests edge cases
+    - _Requirements: 16.1_
+  - [ ] 23.9 User approves or requests changes
+    - User reviews implementation
+    - User approves or provides feedback
+    - If changes needed, iterate on feedback
+    - _Requirements: 15.3, 15.4_
+  - [ ] 23.10 Mark complete and proceed
+    - Update task status to completed
+    - Document any lessons learned
+    - Proceed to next API
+    - _Requirements: 15.1_
+
+- [ ] 24. Refactor POST /api/serviceable-areas
+  - [ ] 24.1 Analyze current implementation and document behavior
+  - [ ] 24.2 Discuss with user and get approval
+  - [ ] 24.3 Add createServiceableArea method to ServiceableAreaService
+  - [ ] 24.4 Update API route to use ServiceableAreaService
+  - [ ] 24.5 Verify no raw DB queries remain
+  - [ ] 24.6 Verify template compliance
+  - [ ] 24.7 Provide manual testing instructions
+  - [ ] 24.8 User performs manual testing
+  - [ ] 24.9 User approves or requests changes
+  - [ ] 24.10 Mark complete and proceed
+
+- [ ] 25. Refactor GET /api/serviceable-areas/[id]
+  - [ ] 25.1 Analyze current implementation and document behavior
+  - [ ] 25.2 Discuss with user and get approval
+  - [ ] 25.3 Add getServiceableAreaById method to ServiceableAreaService
+  - [ ] 25.4 Update API route to use ServiceableAreaService
+  - [ ] 25.5 Verify no raw DB queries remain
+  - [ ] 25.6 Verify template compliance
+  - [ ] 25.7 Provide manual testing instructions
+  - [ ] 25.8 User performs manual testing
+  - [ ] 25.9 User approves or requests changes
+  - [ ] 25.10 Mark complete and proceed
+
+- [ ] 26. Domain 5 Checkpoint: Serviceable Areas & Geography
+  - [ ] 26.1 Review all refactored APIs in domain
+  - [ ] 26.2 Verify template compliance across domain
+  - [ ] 26.3 Verify no raw DB queries remain
+  - [ ] 26.4 Verify proper import organization
+  - [ ] 26.5 Verify proper connection management
+  - [ ] 26.6 User performs comprehensive domain testing
+  - [ ] 26.7 User approves before proceeding to Domain 6
+
+### Domain 6: Test Catalog Management (2 APIs)
+
+- [ ] 27. Refactor GET /api/tests
+  - [ ] 27.1 Analyze current implementation and document behavior
+  - [ ] 27.2 Discuss with user and get approval
+  - [ ] 27.3 Create TestCatalogService with getTests method
+  - [ ] 27.4 Update API route to use TestCatalogService
+  - [ ] 27.5 Verify no raw DB queries remain
+  - [ ] 27.6 Verify template compliance
+  - [ ] 27.7 Provide manual testing instructions
+  - [ ] 27.8 User performs manual testing
+  - [ ] 27.9 User approves or requests changes
+  - [ ] 27.10 Mark complete and proceed
+
+- [ ] 28. Refactor POST /api/tests
+  - [ ] 28.1 Analyze current implementation and document behavior
+  - [ ] 28.2 Discuss with user and get approval
+  - [ ] 28.3 Add createTest method to TestCatalogService
+  - [ ] 28.4 Update API route to use TestCatalogService
+  - [ ] 28.5 Verify no raw DB queries remain
+  - [ ] 28.6 Verify template compliance
+  - [ ] 28.7 Provide manual testing instructions
+  - [ ] 28.8 User performs manual testing
+  - [ ] 28.9 User approves or requests changes
+  - [ ] 28.10 Mark complete and proceed
+
+- [ ] 29. Domain 6 Checkpoint: Test Catalog Management
+  - [ ] 29.1 Review all refactored APIs in domain
+  - [ ] 29.2 Verify template compliance across domain
+  - [ ] 29.3 Verify no raw DB queries remain
+  - [ ] 29.4 Verify proper import organization
+  - [ ] 29.5 Verify proper connection management
+  - [ ] 29.6 User performs comprehensive domain testing
+  - [ ] 29.7 User approves before proceeding to Domain 7
+
+### Domain 7: User Management (4 APIs)
+
+- [ ] 30. Refactor GET /api/users
+  - [ ] 30.1 Analyze current implementation and document behavior
+  - [ ] 30.2 Discuss with user and get approval
+  - [ ] 30.3 Create UserManagementService with getUsers method
+  - [ ] 30.4 Update API route to use UserManagementService
+  - [ ] 30.5 Verify no raw DB queries remain
+  - [ ] 30.6 Verify template compliance
+  - [ ] 30.7 Provide manual testing instructions
+  - [ ] 30.8 User performs manual testing
+  - [ ] 30.9 User approves or requests changes
+  - [ ] 30.10 Mark complete and proceed
+
+- [ ] 31. Refactor POST /api/users
+  - [ ] 31.1 Analyze current implementation and document behavior
+  - [ ] 31.2 Discuss with user and get approval
+  - [ ] 31.3 Add createUser method to UserManagementService
+  - [ ] 31.4 Update API route to use UserManagementService
+  - [ ] 31.5 Verify no raw DB queries remain
+  - [ ] 31.6 Verify template compliance
+  - [ ] 31.7 Provide manual testing instructions
+  - [ ] 31.8 User performs manual testing
+  - [ ] 31.9 User approves or requests changes
+  - [ ] 31.10 Mark complete and proceed
+
+- [ ] 32. Refactor GET /api/users/[id]
+  - [ ] 32.1 Analyze current implementation and document behavior
+  - [ ] 32.2 Discuss with user and get approval
+  - [ ] 32.3 Add getUserById method to UserManagementService
+  - [ ] 32.4 Update API route to use UserManagementService
+  - [ ] 32.5 Verify no raw DB queries remain
+  - [ ] 32.6 Verify template compliance
+  - [ ] 32.7 Provide manual testing instructions
+  - [ ] 32.8 User performs manual testing
+  - [ ] 32.9 User approves or requests changes
+  - [ ] 32.10 Mark complete and proceed
+
+- [ ] 33. Refactor PUT /api/users/[id]
+  - [ ] 33.1 Analyze current implementation and document behavior
+  - [ ] 33.2 Discuss with user and get approval
+  - [ ] 33.3 Add updateUser method to UserManagementService
+  - [ ] 33.4 Update API route to use UserManagementService
+  - [ ] 33.5 Verify no raw DB queries remain
+  - [ ] 33.6 Verify template compliance
+  - [ ] 33.7 Provide manual testing instructions
+  - [ ] 33.8 User performs manual testing
+  - [ ] 33.9 User approves or requests changes
+  - [ ] 33.10 Mark complete and proceed
+
+- [ ] 34. Domain 7 Checkpoint: User Management
+  - [ ] 34.1 Review all refactored APIs in domain
+  - [ ] 34.2 Verify template compliance across domain
+  - [ ] 34.3 Verify no raw DB queries remain
+  - [ ] 34.4 Verify proper import organization
+  - [ ] 34.5 Verify proper connection management
+  - [ ] 34.6 User performs comprehensive domain testing
+  - [ ] 34.7 User approves before proceeding to Domain 8
+
+### Domain 8: Purchase Orders (2 APIs)
+
+- [ ] 35. Refactor GET /api/purchase-orders
+  - [ ] 35.1 Analyze current implementation and document behavior
+  - [ ] 35.2 Discuss with user and get approval
+  - [ ] 35.3 Create PurchaseOrderService with getPurchaseOrders method
+  - [ ] 35.4 Update API route to use PurchaseOrderService
+  - [ ] 35.5 Verify no raw DB queries remain
+  - [ ] 35.6 Verify template compliance
+  - [ ] 35.7 Provide manual testing instructions
+  - [ ] 35.8 User performs manual testing
+  - [ ] 35.9 User approves or requests changes
+  - [ ] 35.10 Mark complete and proceed
+
+- [ ] 36. Refactor POST /api/purchase-orders
+  - [ ] 36.1 Analyze current implementation and document behavior
+  - [ ] 36.2 Discuss with user and get approval
+  - [ ] 36.3 Add createPurchaseOrder method to PurchaseOrderService
+  - [ ] 36.4 Update API route to use PurchaseOrderService
+  - [ ] 36.5 Verify no raw DB queries remain
+  - [ ] 36.6 Verify template compliance
+  - [ ] 36.7 Provide manual testing instructions
+  - [ ] 36.8 User performs manual testing
+  - [ ] 36.9 User approves or requests changes
+  - [ ] 36.10 Mark complete and proceed
+
+- [ ] 37. Domain 8 Checkpoint: Purchase Orders
+  - [ ] 37.1 Review all refactored APIs in domain
+  - [ ] 37.2 Verify template compliance across domain
+  - [ ] 37.3 Verify no raw DB queries remain
+  - [ ] 37.4 Verify proper import organization
+  - [ ] 37.5 Verify proper connection management
+  - [ ] 37.6 User performs comprehensive domain testing
+  - [ ] 37.7 User approves before proceeding to Domain 9
+
+### Domain 9: WhatsApp Templates (3 APIs)
+
+- [ ] 38. Refactor GET /api/whatsapp-templates
+  - [ ] 38.1 Analyze current implementation and document behavior
+  - [ ] 38.2 Discuss with user and get approval
+  - [ ] 38.3 Create WhatsAppTemplateService with getTemplates method
+  - [ ] 38.4 Update API route to use WhatsAppTemplateService
+  - [ ] 38.5 Verify no raw DB queries remain
+  - [ ] 38.6 Verify template compliance
+  - [ ] 38.7 Provide manual testing instructions
+  - [ ] 38.8 User performs manual testing
+  - [ ] 38.9 User approves or requests changes
+  - [ ] 38.10 Mark complete and proceed
+
+- [ ] 39. Refactor POST /api/whatsapp-templates
+  - [ ] 39.1 Analyze current implementation and document behavior
+  - [ ] 39.2 Discuss with user and get approval
+  - [ ] 39.3 Add createTemplate method to WhatsAppTemplateService
+  - [ ] 39.4 Update API route to use WhatsAppTemplateService
+  - [ ] 39.5 Verify no raw DB queries remain
+  - [ ] 39.6 Verify template compliance
+  - [ ] 39.7 Provide manual testing instructions
+  - [ ] 39.8 User performs manual testing
+  - [ ] 39.9 User approves or requests changes
+  - [ ] 39.10 Mark complete and proceed
+
+- [ ] 40. Refactor GET /api/whatsapp-templates/[id]
+  - [ ] 40.1 Analyze current implementation and document behavior
+  - [ ] 40.2 Discuss with user and get approval
+  - [ ] 40.3 Add getTemplateById method to WhatsAppTemplateService
+  - [ ] 40.4 Update API route to use WhatsAppTemplateService
+  - [ ] 40.5 Verify no raw DB queries remain
+  - [ ] 40.6 Verify template compliance
+  - [ ] 40.7 Provide manual testing instructions
+  - [ ] 40.8 User performs manual testing
+  - [ ] 40.9 User approves or requests changes
+  - [ ] 40.10 Mark complete and proceed
+
+- [ ] 41. Domain 9 Checkpoint: WhatsApp Templates
+  - [ ] 41.1 Review all refactored APIs in domain
+  - [ ] 41.2 Verify template compliance across domain
+  - [ ] 41.3 Verify no raw DB queries remain
+  - [ ] 41.4 Verify proper import organization
+  - [ ] 41.5 Verify proper connection management
+  - [ ] 41.6 User performs comprehensive domain testing
+  - [ ] 41.7 User approves before proceeding to final review
+
+### Final Phase 4 Completion
+
+- [ ] 42. Phase 4 Final Review
+  - [ ] 42.1 Review all 32 refactored APIs
+  - [ ] 42.2 Verify 100% template compliance
+  - [ ] 42.3 Verify zero raw DB queries in API routes
+  - [ ] 42.4 Verify proper connection management across all APIs
+  - [ ] 42.5 Document completion metrics
+  - [ ] 42.6 User performs final acceptance testing
+  - [ ] 42.7 Mark Phase 4 complete

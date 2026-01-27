@@ -1,78 +1,41 @@
-import { NextRequest, NextResponse } from "next/server"
-import { getCurrentUser } from "@/lib/auth"
-import { getDiagnosticTenantContext } from "@healthai/database"
-import { withRateLimit, RateLimitPresets } from "@healthai/services"
+import { NextRequest, NextResponse } from "next/server";
+import { getCurrentUser } from "@/lib/auth";
+import { CapacityService } from "@healthai/services";
+import { withRateLimit, RateLimitPresets } from "@healthai/services";
 
 /**
  * GET /api/capacity
  * List capacity blocks with pagination and filters
  */
 async function getHandler(req: NextRequest) {
-    const user = await getCurrentUser()
-    if (!user || !user.tenantId) {
-        return new NextResponse("Unauthorized", { status: 401 })
-    }
+  const user = await getCurrentUser();
+  if (!user || !user.tenantId) {
+    return new NextResponse("Unauthorized", { status: 401 });
+  }
 
-    try {
-        const { searchParams } = new URL(req.url)
-        const page = parseInt(searchParams.get('page') || '1')
-        const pageSize = parseInt(searchParams.get('pageSize') || '20')
-        const date = searchParams.get('date')
-        const serviceType = searchParams.get('serviceType')
-        const status = searchParams.get('status')
+  try {
+    const { searchParams } = new URL(req.url);
 
-        const { db } = await getDiagnosticTenantContext(user.tenantId)
+    // Extract filters from query parameters
+    const filters = {
+      page: parseInt(searchParams.get("page") || "1"),
+      pageSize: parseInt(searchParams.get("pageSize") || "20"),
+      date: searchParams.get("date") || undefined,
+      serviceType: searchParams.get("serviceType") || undefined,
+      status: searchParams.get("status") || undefined,
+    };
 
-        // Build where clause
-        const where: any = {
-            tenantId: user.tenantId,
-        }
+    // Call service method
+    const result = await CapacityService.getCapacityBlocks(
+      user.tenantId,
+      filters,
+    );
 
-        if (date) {
-            const targetDate = new Date(date)
-            const startOfDay = new Date(targetDate.setHours(0, 0, 0, 0))
-            const endOfDay = new Date(targetDate.setHours(23, 59, 59, 999))
-            where.date = {
-                gte: startOfDay,
-                lte: endOfDay
-            }
-        }
-
-        if (serviceType && serviceType !== 'both') {
-            where.serviceType = serviceType
-        }
-
-        if (status) {
-            where.status = status
-        }
-
-        // Get total count
-        const total = await db.capacityBlock.count({ where })
-
-        // Get paginated blocks
-        const blocks = await db.capacityBlock.findMany({
-            where,
-            orderBy: [
-                { date: 'asc' },
-                { hourBlock: 'asc' }
-            ],
-            skip: (page - 1) * pageSize,
-            take: pageSize
-        })
-
-        return NextResponse.json({
-            blocks,
-            pagination: {
-                page,
-                pageSize,
-                total,
-                totalPages: Math.ceil(total / pageSize)
-            }
-        })
-    } catch (error: any) {
-        console.error("Error fetching capacity blocks:", error)
-        return new NextResponse(error.message, { status: 500 })
-    }
+    return NextResponse.json(result);
+  } catch (error: any) {
+    console.error("Error fetching capacity blocks:", error);
+    return new NextResponse(error.message, { status: 500 });
+  }
 }
 
-export const GET = withRateLimit(getHandler, RateLimitPresets.general)
+export const GET = withRateLimit(getHandler, RateLimitPresets.general);

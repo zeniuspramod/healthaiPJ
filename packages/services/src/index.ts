@@ -143,6 +143,8 @@ export { CapacityService } from "./diagnostic/capacity-service";
 export type {
   CapacityBlockCreateInput,
   CapacityAvailability,
+  CapacityBlockFilters,
+  CapacityBlocksResponse,
 } from "./diagnostic/capacity-service";
 export { HomeCollectionService } from "./diagnostic/home-collection-service";
 export { UnifiedAppointmentService } from "./diagnostic/unified-appointment-service";
@@ -155,6 +157,11 @@ export type {
   RevenueStats,
   CommissionStats,
 } from "./diagnostic/dashboard-service";
+export { DiagnosticAnalyticsService } from "./diagnostic/diagnostic-analytics-service";
+export type {
+  AnalyticsFilters,
+  AnalyticsResponse,
+} from "./diagnostic/diagnostic-analytics-service";
 
 // Utils
 export * from "./utils/calendar";
