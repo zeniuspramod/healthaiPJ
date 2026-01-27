@@ -30,7 +30,7 @@ export default function AppointmentsPage() {
 
   // Calculate start/end date for filter
   const filterParams = {
-    limit: 100,
+    limit: 300,
     status: filters.status,
     type: filters.type,
     doctorId: filters.doctorId,
@@ -53,7 +53,7 @@ export default function AppointmentsPage() {
   const hasActiveFilters = Object.values(filters).some((v) => v !== undefined)
 
   const todayAppointments = appointments.filter(
-    (apt) => new Date(apt.scheduledDate).toDateString() === today.toDateString(),
+    (apt) => new Date(apt.scheduledDate).toDateString() === today.toDateString()
   )
 
   const upcomingAppointments = appointments
@@ -93,10 +93,12 @@ export default function AppointmentsPage() {
                   AI Scheduler
                 </Button>
               </FeatureGuard>
-              <NewAppointmentDialog onAppointmentCreated={() => {
-                mutate()
-                mutateStats()
-              }} />
+              <NewAppointmentDialog
+                onAppointmentCreated={() => {
+                  mutate()
+                  mutateStats()
+                }}
+              />
             </div>
           </div>
 
@@ -112,12 +114,8 @@ export default function AppointmentsPage() {
                   <div className="flex-1">
                     <div className="flex items-center justify-between mb-1">
                       <h3 className="font-semibold text-[#1E3A5F]">AI Scheduler Active</h3>
-                      {statsLoading && (
-                        <Loader2 className="h-4 w-4 animate-spin text-[#FF6B35]" />
-                      )}
-                      {statsError && (
-                        <span className="text-xs text-red-600">Unable to load statistics</span>
-                      )}
+                      {statsLoading && <Loader2 className="h-4 w-4 animate-spin text-[#FF6B35]" />}
+                      {statsError && <span className="text-xs text-red-600">Unable to load statistics</span>}
                     </div>
                     <p className="text-sm text-muted-foreground mb-3">
                       Intelligently managing appointments, optimizing schedules, and reducing no-shows
@@ -193,15 +191,14 @@ export default function AppointmentsPage() {
               onAppointmentChange={() => mutate()}
             />
           ) : view === "table" ? (
-            <AppointmentsTable
-              appointments={appointments}
-              onViewDetails={handleViewDetails}
-            />
+            <AppointmentsTable appointments={appointments} onViewDetails={handleViewDetails} />
           ) : hasActiveFilters ? (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="font-medium text-muted-foreground">Filtered Results ({appointments.length})</h3>
-                <Button variant="ghost" size="sm" onClick={() => setFilters({})}>Clear Filters</Button>
+                <Button variant="ghost" size="sm" onClick={() => setFilters({})}>
+                  Clear Filters
+                </Button>
               </div>
               {appointments.length > 0 ? (
                 appointments.map((appointment) => (
@@ -292,7 +289,7 @@ export default function AppointmentsPage() {
 
 function AppointmentCard({
   appointment,
-  onViewDetails
+  onViewDetails,
 }: {
   appointment: AppointmentWithRelations
   onViewDetails: () => void
@@ -341,8 +338,6 @@ function AppointmentCard({
                 </div>
               )}
             </div>
-
-
           </div>
 
           <div className="flex md:flex-col gap-2">
@@ -352,10 +347,14 @@ function AppointmentCard({
                 Join Call
               </Button>
             )}
-            <Button size="sm" variant="outline" onClick={(e) => {
-              e.stopPropagation()
-              onViewDetails()
-            }}>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={(e) => {
+                e.stopPropagation()
+                onViewDetails()
+              }}
+            >
               View Details
             </Button>
           </div>
@@ -364,4 +363,3 @@ function AppointmentCard({
     </Card>
   )
 }
-

@@ -14,9 +14,10 @@ import { formatDate, formatTime } from "@/lib/utils/date-utils"
 interface AISchedulerDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
+  onSuccess?: () => void
 }
 
-export function AISchedulerDialog({ open, onOpenChange }: AISchedulerDialogProps) {
+export function AISchedulerDialog({ open, onOpenChange, onSuccess }: AISchedulerDialogProps) {
   const [step, setStep] = useState<"input" | "suggestions" | "confirmed">("input")
   const [selectedPatient, setSelectedPatient] = useState("")
   const [selectedDoctor, setSelectedDoctor] = useState("")
@@ -58,19 +59,26 @@ export function AISchedulerDialog({ open, onOpenChange }: AISchedulerDialogProps
     }
   }, [open])
 
+  const getFutureDate = (days: number, hour: number, minute: number) => {
+    const date = new Date()
+    date.setDate(date.getDate() + days)
+    date.setHours(hour, minute, 0, 0)
+    return date
+  }
+
   const aiSuggestions = [
     {
-      date: new Date("2025-11-10T09:00:00"),
+      date: getFutureDate(1, 9, 0), // Tomorrow 9:00 AM
       confidence: 95,
       reason: "Optimal time based on doctor availability and patient history",
     },
     {
-      date: new Date("2025-11-10T14:30:00"),
+      date: getFutureDate(1, 14, 30), // Tomorrow 2:30 PM
       confidence: 88,
       reason: "Alternative slot with minimal wait time",
     },
     {
-      date: new Date("2025-11-11T10:00:00"),
+      date: getFutureDate(2, 10, 0), // Day after tomorrow 10:00 AM
       confidence: 82,
       reason: "Next available slot with same doctor",
     },
@@ -80,12 +88,61 @@ export function AISchedulerDialog({ open, onOpenChange }: AISchedulerDialogProps
     setStep("suggestions")
   }
 
-  const handleConfirm = (suggestion: any) => {
-    setStep("confirmed")
-    setTimeout(() => {
-      onOpenChange(false)
-      setStep("input")
-    }, 2000)
+  const handleConfirm = async (suggestion: any) => {
+    try {
+      setLoading(true)
+
+      // Determine doctor ID - if AI choose, pick first available or random for now
+      let doctorId = selectedDoctor
+      if (doctorId === "ai-choose" || !doctorId) {
+        if (doctors.length > 0) {
+          doctorId = doctors[0].id
+        } else {
+          throw new Error("No doctors available to schedule with")
+        }
+      }
+
+      const payload = {
+        patientId: selectedPatient,
+        doctorId: doctorId,
+        appointmentDate: suggestion.date,
+        type: "consultation",
+        duration: 30, // Default duration
+        reasonForVisit: reason,
+        notes: symptoms ? `Symptoms: ${symptoms}` : undefined,
+      }
+
+      const response = await fetch("/api/appointments", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      })
+
+      if (!response.ok) {
+        const errorData = await response.json()
+        throw new Error(errorData.message || "Failed to create appointment")
+      }
+
+      // Success
+      setStep("confirmed")
+      setTimeout(() => {
+        onOpenChange(false)
+        setStep("input")
+        setReason("")
+        setSymptoms("")
+        setSelectedPatient("")
+        setSelectedDoctor("")
+        onSuccess?.()
+      }, 2000)
+    } catch (error: any) {
+      console.error("Error creating appointment:", error)
+      // We don't have toast imported yet here but we should eventually
+      alert(`Failed to schedule: ${error.message}`)
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (

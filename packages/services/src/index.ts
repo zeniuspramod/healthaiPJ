@@ -93,7 +93,7 @@ export * from "./diagnostic/lab-order-service";
 export * from "./diagnostic/lab-test-service";
 export { ImagingOrderService } from "./diagnostic/imaging-order-service";
 export * from "./diagnostic/imaging-service-service";
-export { PatientService } from "./diagnostic/patient-service";
+export { PatientService as DiagnosticPatientService } from "./diagnostic/patient-service";
 export { ReferringProviderService } from "./diagnostic/referring-provider-service";
 export { StateService } from "./diagnostic/state-service";
 export { CommissionService } from "./diagnostic/commission-service";

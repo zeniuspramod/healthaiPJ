@@ -1521,7 +1521,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "C:\\Apps\\healthai\\healthai-platform\\packages\\database\\src\\generated\\diagnostic-client",
+      "value": "C:\\Users\\pramo\\OneDrive - Zenius IT Services Private Limited\\healthai\\healthai-platform_main\\healthai-platform\\packages\\database\\src\\generated\\diagnostic-client",
       "fromEnvVar": null
     },
     "config": {
@@ -1535,12 +1535,12 @@ const config = {
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "C:\\Apps\\healthai\\healthai-platform\\packages\\database\\prisma\\diagnostic\\schema.prisma",
+    "sourceFilePath": "C:\\Users\\pramo\\OneDrive - Zenius IT Services Private Limited\\healthai\\healthai-platform_main\\healthai-platform\\packages\\database\\prisma\\diagnostic\\schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {
     "rootEnvPath": null,
-    "schemaEnvPath": "../../../../../.env"
+    "schemaEnvPath": "../../../.env"
   },
   "relativePath": "../../../prisma/diagnostic",
   "clientVersion": "5.22.0",
@@ -1549,7 +1549,6 @@ const config = {
     "db"
   ],
   "activeProvider": "postgresql",
-  "postinstall": false,
   "inlineDatasources": {
     "db": {
       "url": {
@@ -1568,8 +1567,8 @@ const fs = require('fs')
 config.dirname = __dirname
 if (!fs.existsSync(path.join(__dirname, 'schema.prisma'))) {
   const alternativePaths = [
-    "packages/database/src/generated/diagnostic-client",
-    "database/src/generated/diagnostic-client",
+    "src/generated/diagnostic-client",
+    "generated/diagnostic-client",
   ]
   
   const alternativePath = alternativePaths.find((altPath) => {
@@ -1598,7 +1597,7 @@ Object.assign(exports, Prisma)
 
 // file annotations for bundling tools to include these files
 path.join(__dirname, "query_engine-windows.dll.node");
-path.join(process.cwd(), "packages/database/src/generated/diagnostic-client/query_engine-windows.dll.node")
+path.join(process.cwd(), "src/generated/diagnostic-client/query_engine-windows.dll.node")
 // file annotations for bundling tools to include these files
 path.join(__dirname, "schema.prisma");
-path.join(process.cwd(), "packages/database/src/generated/diagnostic-client/schema.prisma")
+path.join(process.cwd(), "src/generated/diagnostic-client/schema.prisma")
