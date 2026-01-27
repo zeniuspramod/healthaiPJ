@@ -22,8 +22,8 @@ Edit `.env` and set these **required** variables:
 
 ```bash
 # Database URLs
-MANAGEMENT_DATABASE_URL="postgresql://user:pass@host:5432/healthai_management"
-APPLICATION_DATABASE_URL="postgresql://user:pass@host:5432/healthai_application"
+MANAGEMENT_DATABASE_URL="postgresql://user:pass@host:5432/healthai_super_admin"
+APPLICATION_DATABASE_URL="postgresql://user:pass@host:5432/healthai_tenant_patient"
 DIAGNOSTIC_DATABASE_URL="postgresql://user:pass@host:5432/healthai_diagnostic"
 
 # Security Keys (generate with: openssl rand -base64 32)
@@ -173,10 +173,10 @@ docker-compose up -d    # Start services
 
 ```bash
 # Backup
-pg_dump -U healthai healthai_management > backup.sql
+pg_dump -U healthai healthai_super_admin > backup.sql
 
 # Restore
-psql -U healthai healthai_management < backup.sql
+psql -U healthai healthai_super_admin < backup.sql
 
 # Migrations
 cd packages/database
@@ -204,7 +204,7 @@ kill -9 $(lsof -t -i:<port>)
 
 ```bash
 # Test connection
-psql -U healthai -d healthai_management -c "SELECT 1"
+psql -U healthai -d healthai_super_admin -c "SELECT 1"
 
 # Check if PostgreSQL is running
 sudo systemctl status postgresql

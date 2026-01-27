@@ -13,8 +13,8 @@
 
 ### Database Setup
 
-- [ ] Created `healthai_management` database
-- [ ] Created `healthai_application` database
+- [ ] Created `healthai_super_admin` database
+- [ ] Created `healthai_tenant_patient` database
 - [ ] Created `healthai_diagnostic` database
 - [ ] Database user created with proper permissions
 - [ ] Database accessible from application server
@@ -299,7 +299,7 @@ curl https://patient.yourdomain.com/api/health
 ### Database Backup
 
 ```bash
-pg_dump -U healthai healthai_management > backup_$(date +%Y%m%d).sql
+pg_dump -U healthai healthai_super_admin > backup_$(date +%Y%m%d).sql
 ```
 
 ### View Resource Usage

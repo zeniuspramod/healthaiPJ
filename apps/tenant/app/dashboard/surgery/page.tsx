@@ -18,52 +18,72 @@ export default function SurgeryPage() {
   const [date, setDate] = useState<Date | undefined>(new Date())
   const [isScheduleOpen, setIsScheduleOpen] = useState(false)
 
-  const { surgeries, isLoading: isLoadingSurgeries, mutate: mutateSurgeries } = useSurgeries({
+  const {
+    surgeries,
+    isLoading: isLoadingSurgeries,
+    mutate: mutateSurgeries,
+  } = useSurgeries({
     date: date ? date.toISOString() : undefined,
   })
 
-  const { theaters, isLoading: isLoadingTheaters } = useOperationTheaters()
+  const { theaters, isLoading: isLoadingTheaters, mutate: mutateTheaters } = useOperationTheaters()
 
   // Transform surgeries data for calendar
-  const calendarSurgeries = surgeries?.map((surgery: any) => ({
-    id: surgery.id,
-    patientName: `${surgery.patient.firstName} ${surgery.patient.lastName}`,
-    procedure: surgery.procedure,
-    surgeonName: `${surgery.surgeon.firstName} ${surgery.surgeon.lastName}`,
-    scheduledDate: new Date(surgery.scheduledDate),
-    status: surgery.status,
-    startTime: surgery.startTime ? format(new Date(surgery.startTime), "HH:mm") : undefined,
-    endTime: surgery.endTime ? format(new Date(surgery.endTime), "HH:mm") : undefined,
-  })) || []
+  const calendarSurgeries =
+    surgeries?.map((surgery: any) => ({
+      id: surgery.id,
+      patientName: `${surgery.patient?.firstName || ""} ${surgery.patient?.lastName || ""}`,
+      procedure: surgery.procedure,
+      surgeonName: `${surgery.surgeon?.firstName || ""} ${surgery.surgeon?.lastName || ""}`,
+      scheduledDate: new Date(surgery.scheduledDate),
+      status: surgery.status,
+      startTime: surgery.startTime ? format(new Date(surgery.startTime), "HH:mm") : undefined,
+      endTime: surgery.endTime ? format(new Date(surgery.endTime), "HH:mm") : undefined,
+      estimatedDuration: surgery.estimatedDuration,
+      priority: surgery.priority,
+      otName: surgery.operationTheater?.name,
+      preOpNotes: surgery.preOpNotes,
+      teamMembers:
+        surgery.teamMembers?.map((tm: any) => ({
+          id: tm.id,
+          name: `${tm.user?.firstName || ""} ${tm.user?.lastName || ""}`,
+          role: tm.role,
+        })) || [],
+    })) || []
 
   // Transform theaters data for status board
-  const statusTheaters = theaters?.map((ot: any) => {
-    // Find current surgery for this OT
-    const currentSurgery = surgeries?.find((s: any) =>
-      s.operationTheaterId === ot.id && s.status === "in-progress"
-    )
+  const statusTheaters =
+    theaters?.map((ot: any) => {
+      // Find current surgery for this OT
+      const currentSurgery = Array.isArray(surgeries)
+        ? surgeries.find((s: any) => s.operationTheaterId === ot.id && s.status === "in-progress")
+        : undefined
 
-    // Find next surgery for this OT
-    const nextSurgery = surgeries?.find((s: any) =>
-      s.operationTheaterId === ot.id && s.status === "scheduled"
-    )
+      // Find next surgery for this OT
+      const nextSurgery = Array.isArray(surgeries)
+        ? surgeries.find((s: any) => s.operationTheaterId === ot.id && s.status === "scheduled")
+        : undefined
 
-    return {
-      id: ot.id,
-      name: ot.name,
-      status: ot.status,
-      currentSurgery: currentSurgery ? {
-        procedure: currentSurgery.procedure,
-        surgeonName: `${currentSurgery.surgeon.firstName} ${currentSurgery.surgeon.lastName}`,
-        startTime: currentSurgery.startTime ? format(new Date(currentSurgery.startTime), "HH:mm") : "",
-        estimatedEndTime: currentSurgery.endTime ? format(new Date(currentSurgery.endTime), "HH:mm") : "",
-      } : undefined,
-      nextSurgery: nextSurgery ? {
-        procedure: nextSurgery.procedure,
-        startTime: nextSurgery.startTime ? format(new Date(nextSurgery.startTime), "HH:mm") : "",
-      } : undefined,
-    }
-  }) || []
+      return {
+        id: ot.id,
+        name: ot.name,
+        status: ot.status,
+        currentSurgery: currentSurgery
+          ? {
+              procedure: currentSurgery.procedure,
+              surgeonName: `${currentSurgery.surgeon.firstName} ${currentSurgery.surgeon.lastName}`,
+              startTime: currentSurgery.startTime ? format(new Date(currentSurgery.startTime), "HH:mm") : "",
+              estimatedEndTime: currentSurgery.endTime ? format(new Date(currentSurgery.endTime), "HH:mm") : "",
+            }
+          : undefined,
+        nextSurgery: nextSurgery
+          ? {
+              procedure: nextSurgery.procedure,
+              startTime: nextSurgery.startTime ? format(new Date(nextSurgery.startTime), "HH:mm") : "",
+            }
+          : undefined,
+      }
+    }) || []
 
   if (isLoadingSurgeries || isLoadingTheaters) {
     return (
@@ -100,42 +120,34 @@ export default function SurgeryPage() {
             </TabsList>
 
             <TabsContent value="overview" className="space-y-4">
-              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-                {/* Stats cards can go here */}
-              </div>
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">{/* Stats cards can go here */}</div>
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
                 <div className="col-span-4">
-                  <SurgeryCalendar
-                    surgeries={calendarSurgeries}
-                    selectedDate={date}
-                    onSelectDate={setDate}
-                  />
+                  <SurgeryCalendar surgeries={calendarSurgeries} selectedDate={date} onSelectDate={setDate} />
                 </div>
                 <div className="col-span-3 space-y-4">
                   <h3 className="font-semibold text-[#1E3A5F]">Today's Schedule</h3>
                   {calendarSurgeries.length > 0 ? (
-                    calendarSurgeries.map((surgery: any) => (
-                      <SurgeryDetailsCard key={surgery.id} surgery={surgery} />
-                    ))
+                    calendarSurgeries.map((surgery: any) => <SurgeryDetailsCard key={surgery.id} surgery={surgery} />)
                   ) : (
-                    <div className="text-muted-foreground text-center py-8">
-                      No surgeries scheduled for today
-                    </div>
+                    <div className="text-muted-foreground text-center py-8">No surgeries scheduled for today</div>
                   )}
                 </div>
               </div>
             </TabsContent>
 
             <TabsContent value="calendar" className="space-y-4">
-              <SurgeryCalendar
-                surgeries={calendarSurgeries}
-                selectedDate={date}
-                onSelectDate={setDate}
-              />
+              <SurgeryCalendar surgeries={calendarSurgeries} selectedDate={date} onSelectDate={setDate} />
             </TabsContent>
 
             <TabsContent value="theaters" className="space-y-4">
-              <OTStatusBoard theaters={statusTheaters} />
+              <OTStatusBoard
+                theaters={statusTheaters}
+                onRefresh={() => {
+                  mutateTheaters()
+                  mutateSurgeries()
+                }}
+              />
             </TabsContent>
           </Tabs>
 
@@ -149,4 +161,3 @@ export default function SurgeryPage() {
     </ProtectedRoute>
   )
 }
-

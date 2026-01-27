@@ -1138,7 +1138,7 @@ return result
 
 ```env
 # Database
-MANAGEMENT_DATABASE_URL=postgresql://user:pass@localhost:5432/healthai_management
+MANAGEMENT_DATABASE_URL=postgresql://user:pass@localhost:5432/healthai_super_admin
 
 # Auth
 NEXTAUTH_SECRET=<secret>
@@ -1159,7 +1159,7 @@ ENCRYPTION_KEY=<32-byte-hex-key>
 ```env
 # Database
 DATABASE_URL=postgresql://user:pass@localhost:5432/healthai_tenant_patient
-MANAGEMENT_DATABASE_URL=postgresql://user:pass@localhost:5432/healthai_management
+MANAGEMENT_DATABASE_URL=postgresql://user:pass@localhost:5432/healthai_super_admin
 
 # Auth
 NEXTAUTH_SECRET=<secret>
