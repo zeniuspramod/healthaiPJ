@@ -1,14 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@healthai/ui"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@healthai/ui"
 import { Button } from "@healthai/ui"
 import { Badge } from "@healthai/ui"
 import { Video, ArrowUpDown } from "lucide-react"
@@ -42,7 +35,7 @@ export function AppointmentsTable({ appointments, onViewDetails }: AppointmentsT
 
     switch (sortField) {
       case "date":
-        comparison = new Date(a.scheduledDate).getTime() - new Date(b.scheduledDate).getTime()
+        comparison = new Date(a.appointmentDate).getTime() - new Date(b.appointmentDate).getTime()
         break
       case "patient":
         comparison = `${a.patient.lastName} ${a.patient.firstName}`.localeCompare(
@@ -64,12 +57,7 @@ export function AppointmentsTable({ appointments, onViewDetails }: AppointmentsT
   })
 
   const SortButton = ({ field, children }: { field: SortField; children: React.ReactNode }) => (
-    <Button
-      variant="ghost"
-      size="sm"
-      className="h-8 -ml-3 hover:bg-transparent"
-      onClick={() => handleSort(field)}
-    >
+    <Button variant="ghost" size="sm" className="h-8 -ml-3 hover:bg-transparent" onClick={() => handleSort(field)}>
       {children}
       <ArrowUpDown className="ml-2 h-4 w-4" />
     </Button>
@@ -122,9 +110,9 @@ export function AppointmentsTable({ appointments, onViewDetails }: AppointmentsT
                   <div className="text-xs text-muted-foreground">{appointment.doctor.firstName}</div>
                 </TableCell>
                 <TableCell>
-                  <div>{formatDate(appointment.scheduledDate)}</div>
+                  <div>{formatDate(appointment.appointmentDate)}</div>
                   <div className="text-xs text-muted-foreground">
-                    {formatTime(appointment.scheduledDate)} ({appointment.duration}min)
+                    {formatTime(appointment.appointmentDate)} ({appointment.duration}min)
                   </div>
                 </TableCell>
                 <TableCell>
@@ -137,8 +125,8 @@ export function AppointmentsTable({ appointments, onViewDetails }: AppointmentsT
                   <Badge className={getStatusColor(appointment.status)}>{appointment.status}</Badge>
                 </TableCell>
                 <TableCell>
-                  <div className="max-w-[200px] truncate" title={appointment.reason}>
-                    {appointment.reason}
+                  <div className="max-w-[200px] truncate" title={appointment.reasonForVisit}>
+                    {appointment.reasonForVisit}
                   </div>
                 </TableCell>
                 <TableCell className="text-right">

@@ -18,7 +18,7 @@ interface AppointmentsTableProps {
 export function AppointmentsTable({ appointments, patientId }: AppointmentsTableProps) {
   // Sort appointments by date (newest first)
   const sortedAppointments = [...appointments].sort(
-    (a, b) => new Date(b.scheduledDate).getTime() - new Date(a.scheduledDate).getTime()
+    (a, b) => new Date(b.appointmentDate).getTime() - new Date(a.appointmentDate).getTime()
   )
 
   const getStatusColor = (status: string) => {
@@ -63,7 +63,7 @@ export function AppointmentsTable({ appointments, patientId }: AppointmentsTable
                   <TableRow key={appointment.id}>
                     <TableCell>
                       <div className="flex flex-col">
-                        <span className="font-medium">{formatDateTime(new Date(appointment.scheduledDate))}</span>
+                        <span className="font-medium">{formatDateTime(new Date(appointment.appointmentDate))}</span>
                         <span className="text-xs text-muted-foreground">{appointment.duration} mins</span>
                       </div>
                     </TableCell>

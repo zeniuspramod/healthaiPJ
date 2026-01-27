@@ -183,9 +183,9 @@ export interface Appointment {
   doctorId: string
   type: AppointmentType
   status: AppointmentStatus
-  scheduledDate: Date
+  appointmentDate: Date
   duration: number // in minutes
-  reason: string
+  reasonForVisit: string
   symptoms?: string[]
   notes?: string
   roomNumber?: string

@@ -53,16 +53,16 @@ export default function AppointmentsPage() {
   const hasActiveFilters = Object.values(filters).some((v) => v !== undefined)
 
   const todayAppointments = appointments.filter(
-    (apt) => new Date(apt.scheduledDate).toDateString() === today.toDateString()
+    (apt) => new Date(apt.appointmentDate).toDateString() === today.toDateString()
   )
 
   const upcomingAppointments = appointments
-    .filter((apt) => new Date(apt.scheduledDate) > today)
-    .sort((a, b) => new Date(a.scheduledDate).getTime() - new Date(b.scheduledDate).getTime())
+    .filter((apt) => new Date(apt.appointmentDate) > today)
+    .sort((a, b) => new Date(a.appointmentDate).getTime() - new Date(b.appointmentDate).getTime())
 
   const pastAppointments = appointments
-    .filter((apt) => new Date(apt.scheduledDate) < today || apt.status === "completed")
-    .sort((a, b) => new Date(b.scheduledDate).getTime() - new Date(a.scheduledDate).getTime())
+    .filter((apt) => new Date(apt.appointmentDate) < today || apt.status === "completed")
+    .sort((a, b) => new Date(b.appointmentDate).getTime() - new Date(a.appointmentDate).getTime())
 
   return (
     <ProtectedRoute allowedRoles={["admin", "doctor", "nurse", "receptionist"]}>
@@ -320,12 +320,12 @@ function AppointmentCard({
             <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
               <div className="flex items-center gap-2 text-muted-foreground">
                 <Calendar className="h-4 w-4" />
-                <span>{formatDate(appointment.scheduledDate)}</span>
+                <span>{formatDate(appointment.appointmentDate)}</span>
               </div>
               <div className="flex items-center gap-2 text-muted-foreground">
                 <Clock className="h-4 w-4" />
                 <span>
-                  {formatTime(appointment.scheduledDate)} ({appointment.duration}min)
+                  {formatTime(appointment.appointmentDate)} ({appointment.duration}min)
                 </span>
               </div>
               <div className="flex items-center gap-2 text-muted-foreground">

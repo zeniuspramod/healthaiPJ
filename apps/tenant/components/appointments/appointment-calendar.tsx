@@ -14,7 +14,12 @@ interface AppointmentCalendarProps {
   onAppointmentChange?: () => void
 }
 
-export function AppointmentCalendar({ appointments, onDateClick, currentDate: propDate, onAppointmentChange }: AppointmentCalendarProps) {
+export function AppointmentCalendar({
+  appointments,
+  onDateClick,
+  currentDate: propDate,
+  onAppointmentChange,
+}: AppointmentCalendarProps) {
   // Use prop date if available, otherwise default to today (though it should always be passed by EnhancedCalendar)
   const currentDate = propDate || new Date()
   const [selectedDate, setSelectedDate] = useState<Date | null>(null)
@@ -24,8 +29,18 @@ export function AppointmentCalendar({ appointments, onDateClick, currentDate: pr
   const firstDayOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1).getDay()
 
   const monthNames = [
-    "January", "February", "March", "April", "May", "June",
-    "July", "August", "September", "October", "November", "December",
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
   ]
 
   // Navigation is now handled by parent EnhancedCalendar, so we don't need internal state or handlers for prev/next
@@ -45,7 +60,7 @@ export function AppointmentCalendar({ appointments, onDateClick, currentDate: pr
 
   const getAppointmentsForDay = (day: number) => {
     return appointments.filter((apt) => {
-      const aptDate = new Date(apt.scheduledDate)
+      const aptDate = new Date(apt.appointmentDate)
       return (
         aptDate.getDate() === day &&
         aptDate.getMonth() === currentDate.getMonth() &&
@@ -70,13 +85,12 @@ export function AppointmentCalendar({ appointments, onDateClick, currentDate: pr
       <div
         key={day}
         onClick={() => handleDateClick(day)}
-        className={`min-h-24 p-2 border border-border hover:bg-muted/50 transition-colors cursor-pointer group ${isToday ? "bg-[#FF6B35]/5 border-[#FF6B35]" : ""
-          }`}
+        className={`min-h-24 p-2 border border-border hover:bg-muted/50 transition-colors cursor-pointer group ${
+          isToday ? "bg-[#FF6B35]/5 border-[#FF6B35]" : ""
+        }`}
       >
         <div className="flex items-center justify-between mb-1">
-          <div className={`text-sm font-medium ${isToday ? "text-[#FF6B35]" : "text-[#1E3A5F]"}`}>
-            {day}
-          </div>
+          <div className={`text-sm font-medium ${isToday ? "text-[#FF6B35]" : "text-[#1E3A5F]"}`}>{day}</div>
           <Plus className="h-3 w-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
         </div>
         <div className="space-y-1">
@@ -86,7 +100,7 @@ export function AppointmentCalendar({ appointments, onDateClick, currentDate: pr
               onClick={(e) => e.stopPropagation()}
               className="text-xs p-1 rounded bg-[#FF6B35]/10 border border-[#FF6B35]/20 truncate hover:bg-[#FF6B35]/20 transition-colors"
             >
-              <div className="font-medium">{formatTime(apt.scheduledDate)}</div>
+              <div className="font-medium">{formatTime(apt.appointmentDate)}</div>
               <div className="text-muted-foreground truncate">
                 {apt.patient?.firstName} {apt.patient?.lastName}
               </div>
@@ -96,7 +110,7 @@ export function AppointmentCalendar({ appointments, onDateClick, currentDate: pr
             <div className="text-xs text-muted-foreground">+{dayAppointments.length - 3} more</div>
           )}
         </div>
-      </div>,
+      </div>
     )
   }
 
@@ -123,9 +137,7 @@ export function AppointmentCalendar({ appointments, onDateClick, currentDate: pr
             ))}
             {days}
           </div>
-          <p className="text-xs text-muted-foreground mt-4 text-center">
-            Click on any date to view daily schedule
-          </p>
+          <p className="text-xs text-muted-foreground mt-4 text-center">Click on any date to view daily schedule</p>
         </CardContent>
       </Card>
 
