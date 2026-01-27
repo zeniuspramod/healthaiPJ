@@ -23,11 +23,18 @@ yarn-debug.log*
 pnpm-debug.log*
 
 # local env files
-#.env*.local
-
+# Keep .env.example files but ignore all actual .env files
 .env
-.env*
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.local
+
+# Ignore all .env files in subdirectories
+**/.env
+**/.env.local
+**/.env.*.local
 # turbo
 .turbo
 package-lock.*
-packages/database/.env

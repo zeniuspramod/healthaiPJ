@@ -141,10 +141,10 @@ export { WhatsAppTemplateService } from "./diagnostic/whatsapp-template-service"
 export { SeedService } from "./diagnostic/seed-service";
 export { CapacityService } from "./diagnostic/capacity-service";
 export type {
-  CapacityBlockCreateInput,
+  CreateCapacityBlockInput,
   CapacityAvailability,
   CapacityBlockFilters,
-  CapacityBlocksResponse,
+  PaginatedCapacityBlocks,
 } from "./diagnostic/capacity-service";
 export { HomeCollectionService } from "./diagnostic/home-collection-service";
 export { UnifiedAppointmentService } from "./diagnostic/unified-appointment-service";

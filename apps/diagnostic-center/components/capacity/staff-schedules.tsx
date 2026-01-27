@@ -72,8 +72,8 @@ interface StaffSchedule {
   scheduleType: string;
   serviceTypes: string[];
   breaks?: Break[];
-  effectiveFrom?: string;
-  effectiveTo?: string | null;
+  effectiveFrom: string;
+  effectiveTo?: string;
   user?: {
     firstName: string;
     lastName: string;
@@ -86,6 +86,7 @@ interface StaffSchedule {
  * Break interface for schedule breaks
  */
 interface Break {
+  id: string;
   startTime: string;
   endTime: string;
   type: string;

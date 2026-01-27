@@ -64,7 +64,7 @@ type RouteContext = {
  */
 async function getAnalyticsHandler(
   req: NextRequest,
-  context?: RouteContext,
+  context: RouteContext,
 ): Promise<NextResponse> {
   // ------------------------------------------------------------------------
   // Step 1: Authentication (Required for protected routes)
