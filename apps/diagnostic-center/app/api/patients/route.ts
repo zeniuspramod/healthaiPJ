@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
 import {
-  PatientService,
+  DiagnosticPatientService,
   withRateLimit,
   RateLimitPresets,
 } from "@healthai/services";
@@ -84,7 +84,7 @@ async function getPatientsHandler(req: NextRequest): Promise<NextResponse> {
     // ------------------------------------------------------------------------
     // Step 3: Call Service Layer (NO raw DB queries)
     // ------------------------------------------------------------------------
-    const result = await PatientService.getPatients(user.tenantId, {
+    const result = await DiagnosticPatientService.getPatients(user.tenantId, {
       search,
       skip,
       take,

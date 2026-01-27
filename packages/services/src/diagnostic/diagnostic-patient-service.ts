@@ -26,7 +26,7 @@ type PatientUpdateData = Partial<PatientCreateData>;
  * Handles patient creation, search, and management
  * Following ADR-001: All database access through service layer
  */
-export class PatientService {
+export class DiagnosticPatientService {
   /**
    * Create new patient with auto-generated MRN
    */

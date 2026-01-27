@@ -621,7 +621,7 @@ export class QueueService {
       UnifiedAppointmentService,
       ImagingOrderService,
       PaymentService,
-      PatientService,
+      DiagnosticPatientService,
       CapacityService,
       LabOrderService,
     } = await import("../index");
@@ -766,7 +766,7 @@ export class QueueService {
     // Create patient if new (id is empty or missing)
     let patientId = patient.id;
     if (!patientId || patientId === "") {
-      const newPatient = await PatientService.createPatient(
+      const newPatient = await DiagnosticPatientService.createPatient(
         tenantId,
         tenantName,
         {

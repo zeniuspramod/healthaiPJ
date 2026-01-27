@@ -336,9 +336,9 @@ async function postHandler(req: NextRequest): Promise<NextResponse> {
       const tenantConfig = await TenantConfigService.getConfig(tenantId);
       const tenantName = tenantConfig?.tenantName || "Diagnostic Center";
 
-      // Create new patient via PatientService (ADR-001 compliant)
-      const { PatientService } = await import("@healthai/services");
-      const newPatient = await PatientService.createPatient(
+      // Create new patient via DiagnosticPatientService (ADR-001 compliant)
+      const { DiagnosticPatientService } = await import("@healthai/services");
+      const newPatient = await DiagnosticPatientService.createPatient(
         tenantId,
         tenantName,
         {

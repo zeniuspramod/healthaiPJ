@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
 import {
-  PatientService,
+  DiagnosticPatientService,
   withRateLimit,
   RateLimitPresets,
 } from "@healthai/services";
@@ -65,7 +65,10 @@ async function getPatientByIdHandler(
     // ------------------------------------------------------------------------
     // Step 3: Call Service Layer (Required - NO raw DB queries)
     // ------------------------------------------------------------------------
-    const result = await PatientService.getPatientById(user.tenantId, id);
+    const result = await DiagnosticPatientService.getPatientById(
+      user.tenantId,
+      id,
+    );
 
     // ------------------------------------------------------------------------
     // Step 4: Return Response (Required)
@@ -186,7 +189,7 @@ async function updatePatientHandler(
       updateData.email = undefined;
     }
 
-    const result = await PatientService.updatePatient(
+    const result = await DiagnosticPatientService.updatePatient(
       user.tenantId,
       id,
       updateData,
