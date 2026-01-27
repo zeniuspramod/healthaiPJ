@@ -61,10 +61,10 @@ cp .env.example .env
 
 ```bash
 # Management Database (stores tenants, auth identities, platform config)
-MANAGEMENT_DATABASE_URL="postgresql://user:password@host:5432/healthai_management"
+MANAGEMENT_DATABASE_URL="postgresql://user:password@host:5432/healthai_super_admin"
 
 # Application Database (stores tenant-specific data)
-APPLICATION_DATABASE_URL="postgresql://user:password@host:5432/healthai_application"
+APPLICATION_DATABASE_URL="postgresql://user:password@host:5432/healthai_tenant_patient"
 
 # Diagnostic Database (stores diagnostic center data)
 DIAGNOSTIC_DATABASE_URL="postgresql://user:password@host:5432/healthai_diagnostic"
@@ -130,16 +130,16 @@ NEXT_PUBLIC_PATIENT_URL="https://patient.yourdomain.com"
 psql -U postgres
 
 -- Create databases
-CREATE DATABASE healthai_management;
-CREATE DATABASE healthai_application;
+CREATE DATABASE healthai_super_admin;
+CREATE DATABASE healthai_tenant_patient;
 CREATE DATABASE healthai_diagnostic;
 
 -- Create user (if needed)
 CREATE USER healthai WITH PASSWORD 'your-secure-password';
 
 -- Grant privileges
-GRANT ALL PRIVILEGES ON DATABASE healthai_management TO healthai;
-GRANT ALL PRIVILEGES ON DATABASE healthai_application TO healthai;
+GRANT ALL PRIVILEGES ON DATABASE healthai_super_admin TO healthai;
+GRANT ALL PRIVILEGES ON DATABASE healthai_tenant_patient TO healthai;
 GRANT ALL PRIVILEGES ON DATABASE healthai_diagnostic TO healthai;
 ```
 
@@ -163,10 +163,10 @@ npm run seed
 
 ```bash
 # Check management database
-psql -U healthai -d healthai_management -c "\dt"
+psql -U healthai -d healthai_super_admin -c "\dt"
 
 # Check application database
-psql -U healthai -d healthai_application -c "\dt"
+psql -U healthai -d healthai_tenant_patient -c "\dt"
 
 # Check diagnostic database
 psql -U healthai -d healthai_diagnostic -c "\dt"
@@ -872,10 +872,10 @@ BACKUP_DIR="/backups/healthai"
 DATE=$(date +%Y%m%d_%H%M%S)
 
 # Backup management database
-pg_dump -U healthai healthai_management > "$BACKUP_DIR/management_$DATE.sql"
+pg_dump -U healthai healthai_super_admin > "$BACKUP_DIR/management_$DATE.sql"
 
 # Backup application database
-pg_dump -U healthai healthai_application > "$BACKUP_DIR/application_$DATE.sql"
+pg_dump -U healthai healthai_tenant_patient > "$BACKUP_DIR/application_$DATE.sql"
 
 # Backup diagnostic database
 pg_dump -U healthai healthai_diagnostic > "$BACKUP_DIR/diagnostic_$DATE.sql"
@@ -1020,7 +1020,7 @@ docker-compose logs <service-name>
 
 ```bash
 # Test database connection
-psql -U healthai -d healthai_management -c "SELECT 1"
+psql -U healthai -d healthai_super_admin -c "SELECT 1"
 
 # Check if database is running
 sudo systemctl status postgresql
@@ -1501,14 +1501,14 @@ fi
 
 ```bash
 # 1. Backup database BEFORE migration
-pg_dump -U healthai healthai_management > backup_before_migration.sql
+pg_dump -U healthai healthai_super_admin > backup_before_migration.sql
 
 # 2. Run migration
 cd packages/database
 npm run migrate:deploy
 
 # 3. If migration fails, restore backup
-psql -U healthai healthai_management < backup_before_migration.sql
+psql -U healthai healthai_super_admin < backup_before_migration.sql
 ```
 
 **For Breaking Changes:**

@@ -10,7 +10,7 @@ const crypto = require('crypto')
 const managementDb = new PrismaClient({
     datasources: {
         db: {
-            url: process.env.MANAGEMENT_DATABASE_URL || 'postgresql://postgres:password@localhost:5432/healthai_management'
+            url: process.env.MANAGEMENT_DATABASE_URL || 'postgresql://postgres:password@localhost:5432/healthai_super_admin'
         }
     }
 })
@@ -22,7 +22,7 @@ async function testManualSession() {
         // 1. Check if user exists in auth_identities
         const email = 'pramod.joshi@zeniusit.com'
         console.log(`1. Checking AuthIdentity for: ${email}`)
-        
+
         const identity = await managementDb.authIdentity.findUnique({
             where: { email }
         })
@@ -40,7 +40,7 @@ async function testManualSession() {
 
         // 2. Create a manual session (simulate Auth Gateway)
         console.log('\n2. Creating manual session...')
-        
+
         const sessionToken = crypto.randomBytes(32).toString('hex')
         const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000) // 24 hours
 

@@ -183,7 +183,7 @@ npm run build
 
 ```bash
 # 1. Backup database
-pg_dump -U healthai healthai_management > backup.sql
+pg_dump -U healthai healthai_super_admin > backup.sql
 
 # 2. Run migration
 cd packages/database
@@ -285,7 +285,7 @@ curl http://localhost:3004/api/health
 
 ```bash
 # Restore from backup
-psql -U healthai healthai_management < backup.sql
+psql -U healthai healthai_super_admin < backup.sql
 ```
 
 **Automated Rollback:**
@@ -419,7 +419,7 @@ pm2 restart all
 
 ```bash
 # 1. Backup
-pg_dump -U healthai healthai_management > backup.sql
+pg_dump -U healthai healthai_super_admin > backup.sql
 
 # 2. Migrate
 cd packages/database && npm run migrate:deploy && cd ../..
