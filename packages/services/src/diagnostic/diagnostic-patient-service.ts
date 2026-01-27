@@ -1,6 +1,6 @@
 import { getDiagnosticTenantContext } from "@healthai/database";
 import { generateDiagnosticMRN } from "../utils/diagnostic-mrn-generator";
-//test pramod
+
 type PatientCreateData = {
   firstName: string;
   lastName: string;
