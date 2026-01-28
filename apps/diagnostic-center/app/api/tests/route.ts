@@ -1,187 +1,106 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
-import { getDiagnosticTenantContext } from "@healthai/database";
-import { withRateLimit, RateLimitPresets } from "@healthai/services";
+import {
+  TestCatalogService,
+  withRateLimit,
+  RateLimitPresets,
+} from "@healthai/services";
+
+// ============================================================================
+// SECTION 1: VALIDATION SCHEMAS
+// ============================================================================
+
+// No request body or query parameters for this endpoint
+
+// ============================================================================
+// SECTION 2: TYPE DEFINITIONS
+// ============================================================================
+
+// No dynamic route parameters for this endpoint
+
+// ============================================================================
+// SECTION 3: HANDLER FUNCTION
+// ============================================================================
 
 /**
  * GET /api/tests
- * Fetch all tests, packages, and imaging services for tenant
+ *
+ * Description: Fetch unified test catalog including lab tests, packages, and imaging services
+ *
+ * Authentication: Required
+ * Authorization: Authenticated users with valid tenant
+ *
+ * Request:
+ * - Body: None
+ * - Query: None
+ * - Params: None
+ *
+ * Response:
+ * - 200: Array of unified test catalog items (tests, packages, imaging)
+ * - 401: Unauthorized (missing or invalid authentication)
+ * - 500: Internal server error
  *
  * PWA: Cached with NetworkFirst strategy
  * Rate Limit: 60 requests/minute
  */
-async function getHandler(request: NextRequest) {
+async function getTestsHandler(req: NextRequest): Promise<NextResponse> {
+  // ------------------------------------------------------------------------
+  // Step 1: Authentication
+  // ------------------------------------------------------------------------
+  const user = await getCurrentUser();
+  if (!user || !user.tenantId) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  // ------------------------------------------------------------------------
+  // Step 2: Extract and Validate Input
+  // ------------------------------------------------------------------------
+  // No input validation needed for this endpoint
+
   try {
-    const user = await getCurrentUser();
-    if (!user?.tenantId) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    // ------------------------------------------------------------------------
+    // Step 3: Call Service Layer (NO raw DB queries)
+    // ------------------------------------------------------------------------
+    const catalog = await TestCatalogService.getTests(user.tenantId);
+
+    // ------------------------------------------------------------------------
+    // Step 4: Return Response
+    // ------------------------------------------------------------------------
+    return NextResponse.json(catalog, {
+      status: 200,
+      headers: {
+        "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
+      },
+    });
+  } catch (error) {
+    // ------------------------------------------------------------------------
+    // Step 5: Error Handling
+    // ------------------------------------------------------------------------
+    console.error("[API] Error in /api/tests:", error);
+
+    // Handle specific error types
+    if (error instanceof Error) {
+      // Generic error
+      return NextResponse.json(
+        { error: "Internal Server Error", details: error.message },
+        { status: 500 },
+      );
     }
 
-    const { db } = await getDiagnosticTenantContext(user.tenantId);
-
-    // Fetch tests
-    const tests = await db.labTest.findMany({
-      where: {
-        tenantId: user.tenantId,
-        isActive: true,
-      },
-      select: {
-        id: true,
-        code: true,
-        name: true,
-        category: true,
-        mrp: true,
-        turnaroundTime: true,
-        requiresFasting: true,
-        morningOnly: true,
-        parameters: {
-          select: {
-            id: true,
-            name: true,
-            unit: true,
-            minValue: true,
-            maxValue: true,
-          },
-        },
-      },
-      orderBy: {
-        name: "asc",
-      },
-    });
-
-    // Fetch packages
-    const packages = await db.testPackage.findMany({
-      where: {
-        tenantId: user.tenantId,
-        isActive: true,
-      },
-      select: {
-        id: true,
-        code: true,
-        name: true,
-        category: true,
-        mrp: true,
-        discountPercent: true,
-        tests: {
-          select: {
-            test: {
-              select: {
-                name: true,
-                requiresFasting: true,
-                morningOnly: true,
-              },
-            },
-          },
-        },
-      },
-      orderBy: {
-        name: "asc",
-      },
-    });
-
-    // Format response
-    const formattedTests = tests.map((test) => {
-      // Synthesize backwards-compatible normalRange for parameters
-      const parametersWithRange =
-        test.parameters?.map((param) => {
-          let normalRange = "-";
-
-          if (param.minValue !== null && param.maxValue !== null) {
-            normalRange = `${param.minValue} - ${param.maxValue} ${param.unit || ""}`;
-          } else if (param.minValue !== null) {
-            normalRange = `> ${param.minValue} ${param.unit || ""}`;
-          } else if (param.maxValue !== null) {
-            normalRange = `< ${param.maxValue} ${param.unit || ""}`;
-          }
-
-          return {
-            ...param,
-            normalRange: normalRange.trim(),
-          };
-        }) || [];
-
-      return {
-        id: test.id,
-        type: "TEST",
-        name: test.name,
-        code: test.code,
-        price: test.mrp,
-        tat: `${test.turnaroundTime}h`,
-        category: test.category,
-        requiresFasting: test.requiresFasting,
-        morningOnly: test.morningOnly,
-        parameters: parametersWithRange,
-      };
-    });
-
-    const formattedPackages = packages.map((pkg) => {
-      // Package requires fasting if ANY test in it requires fasting
-      const requiresFasting = pkg.tests.some((t) => t.test.requiresFasting);
-      const morningOnly = pkg.tests.some((t) => t.test.morningOnly);
-
-      return {
-        id: pkg.id,
-        type: "PACKAGE",
-        name: pkg.name,
-        code: pkg.code,
-        price: pkg.mrp,
-        tat: "24h", // Default for packages
-        category: pkg.category,
-        discount: pkg.discountPercent,
-        testCount: pkg.tests.length,
-        requiresFasting,
-        morningOnly,
-      };
-    });
-
-    // Fetch imaging services
-    const imagingServices = await db.imagingService.findMany({
-      where: {
-        tenantId: user.tenantId,
-        isActive: true,
-      },
-      select: {
-        id: true,
-        code: true,
-        name: true,
-        category: true,
-        mrp: true,
-        testingDuration: true,
-        requiresFasting: true,
-        morningOnly: true,
-      },
-      orderBy: {
-        name: "asc",
-      },
-    });
-
-    const formattedImaging = imagingServices.map((img) => ({
-      id: img.id,
-      type: "IMAGING",
-      name: img.name,
-      code: img.code,
-      price: img.mrp,
-      tat: `${img.testingDuration}min`,
-      category: img.category,
-      requiresFasting: img.requiresFasting,
-      morningOnly: img.morningOnly,
-    }));
-
+    // Unknown error
     return NextResponse.json(
-      [...formattedTests, ...formattedPackages, ...formattedImaging],
-      {
-        headers: {
-          "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
-        },
-      },
-    );
-  } catch (error: any) {
-    console.error("Error fetching tests:", error);
-    return NextResponse.json(
-      { error: "Internal Server Error", details: error.message },
+      { error: "Internal server error" },
       { status: 500 },
     );
   }
 }
 
-export const GET = withRateLimit(getHandler, RateLimitPresets.general);
+// ============================================================================
+// SECTION 4: EXPORT WITH RATE LIMITING
+// ============================================================================
+
+/**
+ * Export handler with rate limiting
+ * Using general preset: 60 requests/minute
+ */
+export const GET = withRateLimit(getTestsHandler, RateLimitPresets.general);

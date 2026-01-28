@@ -162,6 +162,31 @@ export type {
   AnalyticsFilters,
   AnalyticsResponse,
 } from "./diagnostic/diagnostic-analytics-service";
+export { DiagnosticConfigService } from "./diagnostic/diagnostic-config-service";
+export type {
+  ConfigResponse,
+  UpdateConfigInput,
+} from "./diagnostic/diagnostic-config-service";
+export { DiagnosticIntegrationService } from "./diagnostic/diagnostic-integration-service";
+export type {
+  IntegrationFilters,
+  GetIntegrationsResponse,
+  AvailableIntegration,
+  ConfigField,
+  CreateIntegrationInput,
+} from "./diagnostic/diagnostic-integration-service";
+export { DiagnosticServiceableAreaService } from "./diagnostic/diagnostic-serviceable-area-service";
+export type {
+  ServiceableAreaFilters,
+  ServiceableAreaFromSchema,
+  CreateServiceableAreaInput,
+  UpdateServiceableAreaInput,
+} from "./diagnostic/diagnostic-serviceable-area-service";
+export { TestCatalogService } from "./diagnostic/test-catalog-service";
+export type {
+  TestCatalogItem,
+  TestCatalogFilters,
+} from "./diagnostic/test-catalog-service";
 
 // Utils
 export * from "./utils/calendar";

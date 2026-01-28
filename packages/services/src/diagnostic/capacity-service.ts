@@ -416,6 +416,52 @@ export class CapacityService {
     };
   }
 
+  /**
+   * List capacity blocks for a date range
+   *
+   * @param tenantId - Tenant identifier
+   * @param startDate - Start date
+   * @param endDate - End date
+   * @param serviceType - Optional service type filter ('lab', 'imaging', or 'both')
+   * @returns Array of capacity blocks
+   *
+   * Business Logic:
+   * - Queries all capacity blocks within the date range
+   * - Filters by service type if specified (excludes filter if 'both')
+   * - Orders by date, service type, and hour block
+   * - No pagination (returns all matching blocks)
+   */
+  static async listCapacityBlocks(
+    tenantId: string,
+    startDate: Date,
+    endDate: Date,
+    serviceType?: "lab" | "imaging" | "both",
+  ): Promise<CapacityBlock[]> {
+    const { db } = await getDiagnosticTenantContext(tenantId);
+
+    // Build where clause
+    const where: any = {
+      tenantId,
+      date: {
+        gte: startDate,
+        lte: endDate,
+      },
+    };
+
+    // Filter by service type if specified and not 'both'
+    if (serviceType && serviceType !== "both") {
+      where.serviceType = serviceType;
+    }
+
+    // Get all blocks in range
+    const blocks = await db.capacityBlock.findMany({
+      where,
+      orderBy: [{ date: "asc" }, { serviceType: "asc" }, { hourBlock: "asc" }],
+    });
+
+    return blocks;
+  }
+
   // ==========================================================================
   // UPDATE OPERATIONS
   // ==========================================================================

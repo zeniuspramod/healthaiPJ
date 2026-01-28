@@ -1,39 +1,82 @@
-import { NextRequest, NextResponse } from "next/server"
-import { getCurrentUser } from "@/lib/auth"
-import { getDiagnosticTenantContext } from "@healthai/database"
-import { withRateLimit, RateLimitPresets } from "@healthai/services"
+/**
+ * API Route: GET /api/config
+ *
+ * MANDATORY: Follows api-template.ts structure
+ */
 
-async function getConfigHandler(req: NextRequest) {
-    const user = await getCurrentUser()
-    if (!user || !user.tenantId) {
-        return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-    }
+import { NextRequest, NextResponse } from "next/server";
+import { getCurrentUser } from "@/lib/auth";
+import {
+  DiagnosticConfigService,
+  withRateLimit,
+  RateLimitPresets,
+} from "@healthai/services";
 
-    try {
-        const { db } = await getDiagnosticTenantContext(user.tenantId)
+// ============================================================================
+// SECTION 1: HANDLER FUNCTION (Required)
+// ============================================================================
 
-        const config = await db.tenantConfig.findUnique({
-            where: { tenantId: user.tenantId },
-            select: {
-                tenantName: true,
-                timezone: true,
-                currency: true,
-                dateFormat: true
-            }
-        })
+/**
+ * GET /api/config
+ *
+ * Description: Retrieve tenant configuration settings
+ *
+ * Authentication: Required
+ * Authorization: Any authenticated user with tenantId
+ *
+ * Request:
+ * - Body: None
+ * - Query: None
+ * - Params: None
+ *
+ * Response:
+ * - 200: Configuration object with tenantName, timezone, currency, dateFormat
+ * - 401: Unauthorized - missing or invalid authentication
+ * - 500: Internal server error
+ *
+ * PWA: No caching (config may change)
+ * Rate Limit: 60 requests per minute (general)
+ */
+async function getConfigHandler(req: NextRequest): Promise<NextResponse> {
+  // ------------------------------------------------------------------------
+  // Step 1: Authentication (Required for protected routes)
+  // ------------------------------------------------------------------------
+  const user = await getCurrentUser();
+  if (!user || !user.tenantId) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
 
-        if (!config) {
-            // Fallback if config not found (should exist)
-            return NextResponse.json({ tenantName: "Diagnostic Center" })
-        }
+  // ------------------------------------------------------------------------
+  // Step 2: Call Service Layer (Required - NO raw DB queries)
+  // ------------------------------------------------------------------------
+  try {
+    const config = await DiagnosticConfigService.getConfig(user.tenantId);
 
-        return NextResponse.json(config)
-    } catch (error) {
-        // Log error to monitoring service in production
-        const errorMessage = error instanceof Error ? error.message : 'Unknown error'
-        return NextResponse.json({ error: 'Error fetching config', details: errorMessage }, { status: 500 })
-    }
+    // ------------------------------------------------------------------------
+    // Step 3: Return Response (Required)
+    // ------------------------------------------------------------------------
+    return NextResponse.json(config, { status: 200 });
+  } catch (error) {
+    // ------------------------------------------------------------------------
+    // Step 4: Error Handling (Required)
+    // ------------------------------------------------------------------------
+    console.error("[API] Error in /api/config:", error);
+
+    const errorMessage =
+      error instanceof Error ? error.message : "Unknown error";
+    return NextResponse.json(
+      { error: "Error fetching config", details: errorMessage },
+      { status: 500 },
+    );
+  }
 }
 
-// Config is fetched often but shouldn't be spammed
-export const GET = withRateLimit(getConfigHandler, RateLimitPresets.general)
+// ============================================================================
+// SECTION 2: EXPORT WITH RATE LIMITING (Required)
+// ============================================================================
+
+/**
+ * Export handler with rate limiting
+ * Config is fetched often but shouldn't be spammed
+ */
+export const GET = withRateLimit(getConfigHandler, RateLimitPresets.general);
