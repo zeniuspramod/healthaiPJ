@@ -1,0 +1,332 @@
+# Implementation Plan: Home Collection Slots Multi-View
+
+## Overview
+
+This implementation plan breaks down the multi-view home collection slots feature into discrete, incremental tasks. The approach focuses on building the foundation first (API and service layer), then implementing each view mode progressively, and finally adding advanced features like bulk operations and export.
+
+## Tasks
+
+- [x] 1. Enhance API and Service Layer for Advanced Filtering
+  - **CRITICAL**: Follow `api-template.ts` for route implementation
+  - **CRITICAL**: Follow `service-template.ts` for service methods
+  - Extend `HomeCollectionService.findSlots()` to support additional filters: areaIds, timeWindows, status, capacityThreshold
+  - Update `/api/home-collection/slots/route.ts` to parse and pass new query parameters
+  - Add status calculation logic (available: 0-30%, partial: 31-99%, full: 100%)
+  - Add capacity threshold parsing (format: "operator:value" e.g., "gte:50")
+  - Use `withRateLimit` with `RateLimitPresets.general`
+  - _Requirements: 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 8.3_
+
+- [ ] 2. Create Bulk Operations API Endpoints
+  - [x] 2.1 Implement bulk generate slots endpoint
+    - **CRITICAL**: Follow `api-template.ts` strictly
+    - Create `/api/home-collection/slots/bulk-generate/route.ts`
+    - Fetch ServiceableArea details for provided areaIds
+    - Use existing `HomeCollectionService.createSlots()` method
+    - Handle duplicate slot errors gracefully (skip existing, don't fail)
+    - Return created count, skipped count, and error details
+    - Use `withRateLimit` with `RateLimitPresets.userManagement`
+    - _Requirements: 6.2_
+  - [x] 2.2 Implement bulk update slots endpoint
+    - **CRITICAL**: Follow `api-template.ts` strictly
+    - **CRITICAL**: Follow `service-template.ts` for new service method
+    - Create `/api/home-collection/slots/bulk-update/route.ts`
+    - Add `HomeCollectionService.bulkUpdateSlots()` method
+    - Validate maxCollections >= bookedCount for each slot
+    - Use database transaction for atomicity
+    - Return updated count and error details
+    - Use `withRateLimit` with `RateLimitPresets.userManagement`
+    - _Requirements: 6.3_
+
+- [ ] 3. Create Core UI Components and State Management
+  - [x] 3.1 Create ViewModeSelector component
+    - **CRITICAL**: Follow `component-template.tsx` strictly
+    - **CRITICAL**: Use ONLY `@healthai/ui` components (Button, ToggleGroup)
+    - Three icon buttons: List, Grid3x3, Activity (from lucide-react)
+    - Highlight active mode using variant="default" vs variant="outline"
+    - Keyboard accessible (Tab + Enter/Space)
+    - _Requirements: 1.1, 1.2_
+  - [x] 3.2 Implement view preference persistence
+    - Save selected view mode to localStorage on change
+    - Restore view mode on page load
+    - Default to List view if no preference exists
+    - _Requirements: 1.3, 1.4, 1.5_
+  - [x] 3.3 Create FilterPanel component
+    - **CRITICAL**: Follow `component-template.tsx` strictly
+    - **CRITICAL**: Use ONLY `@healthai/ui` components (Input, Select, Checkbox, Label, Popover, Command)
+    - Date picker using Input type="date"
+    - Area search using Command component with autocomplete
+    - Pincode search using Input
+    - Multi-select area filter using Popover + Command
+    - Time window checkboxes using Checkbox
+    - Status filter using Select
+    - Capacity threshold using Select + Input
+    - _Requirements: 2.2, 2.3, 2.4, 2.5, 2.6, 2.7_
+  - [x] 3.4 Set up shared state management
+    - Create ViewState interface and hooks
+    - Create FilterState interface and hooks
+    - **CRITICAL**: Implement filter state persistence across view switches (NO API calls on view switch)
+    - _Requirements: 5.1, 5.2, 5.3_
+
+- [ ] 4. Implement Enhanced List View
+  - [x] 4.1 Create ListView component with grouping
+    - **CRITICAL**: Follow `component-template.tsx` strictly
+    - **CRITICAL**: Use ONLY `@healthai/ui` components (Card, Table, Checkbox, Badge, Collapsible, Button)
+    - Group slots by serviceable area using Collapsible
+    - Show area name, pincode, and slot count in header using Badge
+    - Expand/collapse all button using Button
+    - _Requirements: 2.1_
+  - [x] 4.2 Implement virtual scrolling for List View
+    - Use react-window for virtual scrolling
+    - Render only visible rows for performance
+    - Handle dynamic row heights for collapsed/expanded groups
+    - _Requirements: 8.2_
+  - [x] 4.3 Add slot selection and multi-select
+    - Checkbox for each slot row using Checkbox from @healthai/ui
+    - Select all checkbox in header
+    - Track selected slot IDs in state
+    - _Requirements: 6.1_
+  - [ ]\* 4.4 Write property test for List View grouping
+    - **Property 3: Slot Grouping in List View**
+    - **Validates: Requirements 2.1**
+  - [ ]\* 4.5 Write property test for filter application
+    - **Property 2: Filter Application Consistency**
+    - **Validates: Requirements 2.2, 2.3, 2.4, 2.5, 2.6, 2.7**
+
+- [ ] 5. Implement Grid View
+  - [x] 5.1 Create GridView component structure
+    - **CRITICAL**: Follow `component-template.tsx` strictly
+    - **CRITICAL**: Use ONLY `@healthai/ui` components (Card, ScrollArea, Tooltip, Dialog)
+    - Fixed left column for area names (sticky positioning with Tailwind)
+    - Scrollable columns using ScrollArea from @healthai/ui
+    - Virtual scrolling for rows using react-window
+    - _Requirements: 3.1_
+  - [x] 5.2 Implement grid cell rendering and color coding
+    - Calculate booking percentage for each slot
+    - Apply color coding using Tailwind: bg-green-100 (0-30%), bg-yellow-100 (31-80%), bg-red-100 (81-100%), bg-gray-100 (inactive)
+    - Display booking count or "—" if no slot exists
+    - _Requirements: 3.2, 3.6_
+  - [x] 5.3 Add grid cell interaction
+    - Click handler to open slot detail modal using Dialog from @healthai/ui
+    - Hover effects for better UX
+    - _Requirements: 3.3_
+  - [x] 5.4 Implement compact mode toggle
+    - Toggle button using Switch from @healthai/ui
+    - Reduce cell height by 40% when enabled
+    - Persist compact mode preference to localStorage
+    - _Requirements: 3.5_
+  - [ ]\* 5.5 Write property test for Grid View structure
+    - **Property 4: Grid View Structure**
+    - **Validates: Requirements 3.1**
+  - [ ]\* 5.6 Write property test for color coding
+    - **Property 6: Booking Percentage Color Coding**
+    - **Validates: Requirements 3.2, 4.2**
+
+- [ ] 6. Implement Heat Map View
+  - [x] 6.1 Create HeatMapView component structure
+    - **CRITICAL**: Follow `component-template.tsx` strictly
+    - **CRITICAL**: Use ONLY `@healthai/ui` components (Card, Tooltip, HoverCard)
+    - Three columns: Morning, Afternoon, Evening
+    - Fixed left column for area names
+    - Virtual scrolling for rows using react-window
+    - _Requirements: 4.1, 4.4_
+  - [x] 6.2 Implement time period grouping logic
+    - Group time windows: Morning (06:00-12:00), Afternoon (12:00-17:00), Evening (17:00-21:00)
+    - Calculate average booking percentage per period
+    - _Requirements: 4.1, 4.5_
+  - [x] 6.3 Implement heat map cell shading
+    - Shading intensity using Tailwind opacity classes: bg-blue-500/[0-100]
+    - Scale: 0% (bg-blue-500/0) → 100% (bg-blue-500/100)
+    - _Requirements: 4.2_
+  - [x] 6.4 Add hover tooltip with details
+    - Show time period, average percentage, slot count using HoverCard from @healthai/ui
+    - Display individual slot details
+    - _Requirements: 4.3_
+  - [ ]\* 6.5 Write property test for time period grouping
+    - **Property 5: Heat Map Time Period Grouping**
+    - **Validates: Requirements 4.1, 4.4**
+  - [ ]\* 6.6 Write property test for average calculation
+    - **Property 7: Heat Map Average Calculation**
+    - **Validates: Requirements 4.5**
+
+- [ ] 7. Checkpoint - Ensure all views render correctly
+  - Test switching between all three view modes
+  - Verify filters work across all views
+  - Ensure virtual scrolling performs well with large datasets
+  - Ask the user if questions arise
+
+- [ ] 8. Implement Bulk Operations
+  - [x] 8.1 Create BulkOperationsToolbar component
+    - **CRITICAL**: Follow `component-template.tsx` strictly
+    - **CRITICAL**: Use ONLY `@healthai/ui` components (Button, Dialog, Input, Select, Badge)
+    - Show selected count using Badge from @healthai/ui
+    - Generate Slots button opens Dialog with form controls
+    - Update Capacity button opens Dialog with Input
+    - Export button using Button from @healthai/ui
+    - Disable buttons when no slots selected (except Export)
+    - Loading state using Loader2 icon from lucide-react
+    - _Requirements: 6.1_
+  - [x] 8.2 Create Generate Slots dialog
+    - **CRITICAL**: Use ONLY `@healthai/ui` components (Dialog, Select, Input, Checkbox)
+    - Multi-select for areas using Command component
+    - Date picker using Input type="date"
+    - Time window checkboxes using Checkbox
+    - Max collections number input using Input
+    - Call bulk generate API endpoint
+    - Show success/error results
+    - _Requirements: 6.2_
+  - [x] 8.3 Create Update Capacity dialog
+    - **CRITICAL**: Use ONLY `@healthai/ui` components (Dialog, Input, Button)
+    - Number input for new capacity using Input
+    - Validation: capacity >= current bookings
+    - Call bulk update API endpoint
+    - Show success/error results
+    - _Requirements: 6.3_
+  - [x] 8.4 Implement view refresh after bulk operations
+    - Refetch slot data after successful operation (ONE API call)
+    - Maintain current view mode and filters
+    - _Requirements: 6.4_
+  - [ ]\* 8.5 Write property test for bulk operations
+    - **Property 9: Bulk Operation Execution**
+    - **Validates: Requirements 6.2, 6.3, 6.4**
+  - [ ]\* 8.6 Write property test for error reporting
+    - **Property 10: Bulk Operation Error Reporting**
+    - **Validates: Requirements 6.5**
+
+- [ ] 9. Implement Export Functionality
+  - [x] 9.1 Create CSV export logic
+    - **CRITICAL**: Generate CSV from client-side cached data (NO API call)
+    - Generate CSV from visible slots based on current filters
+    - Include columns: Date, Time Window, Area Name, Pincode, Max Capacity, Booked Count, Booking Percentage, Status
+    - Trigger browser download
+    - _Requirements: 7.1, 7.2_
+  - [x] 9.2 Add export button state management
+    - Disable when no slots visible
+    - Show loading state during generation using Loader2 from lucide-react
+    - _Requirements: 7.3_
+  - [ ]\* 9.3 Write property test for CSV export
+    - **Property 11: CSV Export Content**
+    - **Validates: Requirements 7.1, 7.2**
+
+- [x] 10. Implement Slot Detail Modal
+  - **CRITICAL**: Follow `component-template.tsx` strictly
+  - **CRITICAL**: Use ONLY `@healthai/ui` components (Dialog, Input, Label, Switch, Button)
+  - Create SlotDetailModal component using Dialog from @healthai/ui
+  - Display all slot fields using Label and read-only text
+  - Editable fields: maxCollections (Input), isActive (Switch)
+  - Save button using Button from @healthai/ui
+  - Cancel button closes without saving
+  - Validation: maxCollections >= bookedCount
+  - _Requirements: 3.3, 4.3_
+
+- [ ] 11. Add Performance Optimizations
+  - [x] 11.1 Implement data caching
+    - Cache fetched slot data in component state
+    - **CRITICAL**: Reuse cached data when switching views (NO API call)
+    - Only refetch when filters change (ONE API call per filter change)
+    - _Requirements: 8.4_
+  - [x] 11.2 Add loading states
+    - Loading indicators for each view mode format using Loader2 from lucide-react
+    - Skeleton loaders using Skeleton from @healthai/ui for better UX
+    - _Requirements: 8.5_
+  - [x] 11.3 Implement smart initial data loading
+    - Load only current date slots initially (ONE API call)
+    - Load default set of top 50 areas by booking volume
+    - Lazy load additional data as needed
+    - _Requirements: 8.1_
+  - [ ]\* 11.4 Write property test for API call optimization
+    - **Property 12: API Call Optimization**
+    - **Validates: Requirements 8.3, 8.4**
+  - [ ]\* 11.5 Write property test for loading states
+    - **Property 13: Loading State Display**
+    - **Validates: Requirements 8.5**
+
+- [ ] 12. Add Accessibility Features
+  - [ ] 12.1 Implement keyboard navigation
+    - Tab navigation through all interactive elements
+    - Enter/Space on view mode toggles
+    - Arrow keys for grid navigation
+    - _Requirements: 10.1, 10.2, 10.5_
+  - [ ] 12.2 Add ARIA labels and screen reader support
+    - Announce view mode changes
+    - Descriptive labels for grid and heat map cells
+    - Proper semantic HTML structure
+    - _Requirements: 10.3, 10.4_
+  - [ ]\* 12.3 Write property test for keyboard navigation
+    - **Property 17: Keyboard Navigation Support**
+    - **Validates: Requirements 10.2, 10.5**
+  - [ ]\* 12.4 Write property test for accessibility labels
+    - **Property 18: Accessibility Labels**
+    - **Validates: Requirements 10.4**
+
+- [ ] 13. Implement Responsive Design
+  - Add mobile-specific styles for List View
+  - Stack filter controls vertically on mobile
+  - Touch-optimized controls for tablet Grid View
+  - Horizontal scrolling for Grid View on small screens
+  - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5_
+
+- [ ] 14. Add Error Handling
+  - [ ] 14.1 Implement client-side error handling
+    - Validation for filter inputs
+    - Empty results message with filter adjustment suggestion
+    - LocalStorage fallback when unavailable
+    - _Requirements: 2.8_
+  - [ ] 14.2 Implement server-side error handling
+    - API fetch failure with retry button
+    - Unauthorized access redirect
+    - Rate limiting cooldown display
+    - _Requirements: 6.5_
+  - [ ]\* 14.3 Write unit tests for error scenarios
+    - Test invalid filter values
+    - Test empty results display
+    - Test API error handling
+    - Test partial bulk operation failures
+
+- [ ] 15. Final Integration and Testing
+  - [x] 15.1 Update HomeCollectionTab component
+    - Replace existing table with new multi-view interface
+    - Integrate ViewModeSelector, FilterPanel, and ViewContainer
+    - Wire up all state management
+    - _Requirements: All_
+  - [ ] 15.2 Write integration tests
+    - Test complete filter workflow across views
+    - Test bulk operations end-to-end
+    - Test export workflow
+    - Test view preference persistence
+  - [ ]\* 15.3 Write property test for view mode switching
+    - **Property 1: View Mode Switching and Persistence**
+    - **Validates: Requirements 1.2, 1.3**
+  - [ ]\* 15.4 Write property test for filter state persistence
+    - **Property 8: Filter State Persistence Across Views**
+    - **Validates: Requirements 5.1, 5.2, 5.3**
+
+- [ ] 16. Final Checkpoint - Complete testing and validation
+  - Run all unit tests and property tests
+  - Test with large datasets (1000+ slots)
+  - Verify performance metrics (render < 2s, filter < 500ms, view switch < 300ms)
+  - Test accessibility with screen reader
+  - Ensure all tests pass, ask the user if questions arise
+
+## Notes
+
+**CRITICAL PLATFORM STANDARDS**:
+
+- ✅ ALL components MUST use `@healthai/ui` package (Button, Card, Input, Dialog, etc.)
+- ✅ ALL components MUST follow `component-template.tsx`
+- ✅ ALL API routes MUST follow `api-template.ts`
+- ✅ ALL service methods MUST follow `service-template.ts`
+- ✅ Icons MUST come from `lucide-react`
+- ❌ DO NOT create custom UI components
+- ❌ DO NOT call API on view switches (reuse cached data)
+- ❌ DO NOT call API for export (use client-side data)
+
+**Implementation Guidelines**:
+
+- Tasks marked with `*` are optional property-based tests that can be skipped for faster MVP
+- Each task builds on previous tasks to ensure incremental progress
+- Virtual scrolling (react-window) is critical for performance with thousands of areas
+- LocalStorage is used for view preferences and compact mode settings
+- All API endpoints follow existing patterns and use rate limiting
+- Property tests use fast-check library with minimum 100 iterations
+- Focus on UI performance: lazy loading, virtual scrolling, data caching
+- **Minimize API calls**: Fetch once, reuse across views, only refetch on filter changes

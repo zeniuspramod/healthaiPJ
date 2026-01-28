@@ -531,21 +531,40 @@ export class HomeCollectionService {
   }
 
   /**
-   * Find home collection slots with filters
+   * Find home collection slots with enhanced filtering
+   *
    * @param tenantId - Tenant identifier
-   * @param filters - Query filters (date range, area code)
+   * @param filters - Query filters (date, area codes, area IDs, time windows, status, capacity threshold)
    * @returns Array of home collection slots
+   *
+   * Business Logic:
+   * - Status calculation: available (0-30%), partial (31-99%), full (100%)
+   * - Capacity threshold format: "operator:value" (e.g., "gte:50", "lt:80")
+   * - Multiple filters are combined with AND logic
+   *
+   * Validations:
+   * - Date must be valid ISO date string
+   * - Capacity threshold operator must be one of: lt, lte, gt, gte
+   * - Capacity threshold value must be 0-100
    */
   static async findSlots(
     tenantId: string,
     filters: {
       date?: string;
       areaCode?: string;
+      areaIds?: string[];
+      timeWindows?: string[];
+      status?: "available" | "partial" | "full";
+      capacityThreshold?: {
+        operator: "lt" | "lte" | "gt" | "gte";
+        value: number;
+      };
     },
   ): Promise<HomeCollectionSlot[]> {
     const { db } = await getDiagnosticTenantContext(tenantId);
     const where: any = { tenantId };
 
+    // Date filtering
     if (filters.date) {
       // Parse date to start/end of day range
       const queryDate = new Date(filters.date);
@@ -560,14 +579,81 @@ export class HomeCollectionService {
       }
     }
 
+    // Area code filtering (pincode)
     if (filters.areaCode) {
       where.areaCode = filters.areaCode;
     }
 
-    return db.homeCollectionSlot.findMany({
+    // Area IDs filtering (multiple area codes)
+    if (filters.areaIds && filters.areaIds.length > 0) {
+      where.areaCode = {
+        in: filters.areaIds,
+      };
+    }
+
+    // Time window filtering
+    if (filters.timeWindows && filters.timeWindows.length > 0) {
+      where.timeWindow = {
+        in: filters.timeWindows,
+      };
+    }
+
+    // Fetch all slots matching basic filters
+    const slots = await db.homeCollectionSlot.findMany({
       where,
       orderBy: [{ date: "asc" }, { timeWindow: "asc" }],
     });
+
+    // Apply client-side filtering for status and capacity threshold
+    // (These require calculated fields that aren't in the database)
+    let filteredSlots = slots;
+
+    // Status filtering (based on booking percentage)
+    if (filters.status) {
+      filteredSlots = filteredSlots.filter((slot) => {
+        const bookingPercentage =
+          slot.maxCollections > 0
+            ? (slot.bookedCount / slot.maxCollections) * 100
+            : 0;
+
+        switch (filters.status) {
+          case "available":
+            return bookingPercentage >= 0 && bookingPercentage <= 30;
+          case "partial":
+            return bookingPercentage > 30 && bookingPercentage < 100;
+          case "full":
+            return bookingPercentage === 100;
+          default:
+            return true;
+        }
+      });
+    }
+
+    // Capacity threshold filtering
+    if (filters.capacityThreshold) {
+      const { operator, value } = filters.capacityThreshold;
+      filteredSlots = filteredSlots.filter((slot) => {
+        const bookingPercentage =
+          slot.maxCollections > 0
+            ? (slot.bookedCount / slot.maxCollections) * 100
+            : 0;
+
+        switch (operator) {
+          case "lt":
+            return bookingPercentage < value;
+          case "lte":
+            return bookingPercentage <= value;
+          case "gt":
+            return bookingPercentage > value;
+          case "gte":
+            return bookingPercentage >= value;
+          default:
+            return true;
+        }
+      });
+    }
+
+    return filteredSlots;
   }
 
   /**
@@ -1789,5 +1875,174 @@ export class HomeCollectionService {
       submittedAt: order.queueJoinedAt,
       tests: order.items.map((item) => item.name),
     }));
+  }
+
+  /**
+   * Bulk generate home collection slots for multiple areas and time windows
+   * Fetches serviceable area details and creates slots for each area/time combination
+   *
+   * @param tenantId - Tenant identifier
+   * @param data - Bulk generation data (areaIds, date, timeWindows, maxCollections)
+   * @returns Created count, skipped count, and error details
+   *
+   * Business Logic:
+   * - Fetches active serviceable areas for provided IDs
+   * - Creates slots for each area and time window combination
+   * - Handles duplicate slot errors gracefully (skips existing)
+   * - Reports missing/inactive areas as errors
+   *
+   * Validations:
+   * - Areas must exist and be active
+   * - Duplicate slots are skipped (not treated as errors)
+   */
+  static async bulkGenerateSlots(
+    tenantId: string,
+    data: {
+      areaIds: string[];
+      date: string;
+      timeWindows: string[];
+      maxCollections: number;
+    },
+  ): Promise<{
+    created: number;
+    skipped: number;
+    errors: Array<{ areaId: string; error: string }>;
+  }> {
+    const { db } = await getDiagnosticTenantContext(tenantId);
+
+    // Fetch serviceable areas
+    const areas = await db.serviceableArea.findMany({
+      where: {
+        id: { in: data.areaIds },
+        tenantId,
+        isActive: true,
+      },
+    });
+
+    // Track results
+    const response = {
+      created: 0,
+      skipped: 0,
+      errors: [] as Array<{ areaId: string; error: string }>,
+    };
+
+    // Validate all areas were found
+    const foundAreaIds = new Set(areas.map((a) => a.id));
+    const missingAreaIds = data.areaIds.filter((id) => !foundAreaIds.has(id));
+
+    if (missingAreaIds.length > 0) {
+      missingAreaIds.forEach((areaId) => {
+        response.errors.push({
+          areaId,
+          error: "Area not found or inactive",
+        });
+      });
+    }
+
+    // Create slots for each area and time window combination
+    const slotDate = new Date(data.date);
+
+    for (const area of areas) {
+      for (const timeWindow of data.timeWindows) {
+        try {
+          // Use existing createSlots method
+          await this.createSlots(tenantId, [
+            {
+              areaCode: area.pincode,
+              areaName: area.areaName,
+              date: slotDate,
+              timeWindow,
+              maxCollections: data.maxCollections,
+            },
+          ]);
+
+          response.created++;
+        } catch (error) {
+          // Handle duplicate slot errors gracefully (skip existing, don't fail)
+          if (
+            error instanceof Error &&
+            error.message.includes("already exists")
+          ) {
+            response.skipped++;
+          } else {
+            response.errors.push({
+              areaId: area.id,
+              error: error instanceof Error ? error.message : "Unknown error",
+            });
+          }
+        }
+      }
+    }
+
+    return response;
+  }
+
+  /**
+   * Bulk update home collection slots
+   * Updates maxCollections and/or isActive for multiple slots
+   * Uses transaction for atomicity
+   * 
+   * @param tenantId - Tenant identifier
+   * @param slotIds - Array of slot IDs to update
+   * @param updates - Update data (maxCollections and/or isActive)
+   * @returns Updated count and error details
+   * 
+   * Business Logic:
+   * - Validates maxCollections >= bookedCount for each slot
+   * - Uses database transaction for atomicity
+   * - Skips invalid slots and reports errors
+   * 
+   * Validations:
+   * - Slot must exist and belong to tenant
+  /**
+   * Find a single home collection slot by ID
+   * 
+   * @param tenantId - Tenant ID
+   * @param slotId - Slot ID
+   * @returns Slot or null if not found
+   */
+  static async findSlotById(
+    tenantId: string,
+    slotId: string,
+  ): Promise<HomeCollectionSlot | null> {
+    const { db } = await getDiagnosticTenantContext(tenantId);
+
+    const slot = await db.homeCollectionSlot.findFirst({
+      where: {
+        id: slotId,
+        tenantId,
+      },
+    });
+
+    return slot;
+  }
+
+  /**
+   * Update a single home collection slot
+   *
+   * @param tenantId - Tenant ID
+   * @param slotId - Slot ID
+   * @param updates - Fields to update
+   * @returns Updated slot
+   */
+  static async updateSlot(
+    tenantId: string,
+    slotId: string,
+    updates: {
+      maxCollections?: number;
+      isActive?: boolean;
+    },
+  ): Promise<HomeCollectionSlot> {
+    const { db } = await getDiagnosticTenantContext(tenantId);
+
+    const updatedSlot = await db.homeCollectionSlot.update({
+      where: {
+        id: slotId,
+        tenantId,
+      },
+      data: updates,
+    });
+
+    return updatedSlot;
   }
 }

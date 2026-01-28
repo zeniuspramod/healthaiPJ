@@ -246,7 +246,10 @@ export function StaffScheduleDialog({
               id: crypto.randomUUID(),
               startTime: schedule.startTime,
               endTime: schedule.endTime,
-              breaks: schedule.breaks || [],
+              breaks: (schedule.breaks || []).map((breakItem: any) => ({
+                ...breakItem,
+                id: breakItem.id || crypto.randomUUID(),
+              })),
             },
           ],
           weekSchedule: new Map(),

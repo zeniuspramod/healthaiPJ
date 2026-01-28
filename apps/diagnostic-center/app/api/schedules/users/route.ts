@@ -119,6 +119,51 @@ async function getSchedulesHandler(req: NextRequest): Promise<NextResponse> {
     // ------------------------------------------------------------------------
     // Step 3: Call Service Layer
     // ------------------------------------------------------------------------
+
+    // If both startDate and endDate are the same (today-only view), use getActiveSchedulesForDate
+    // This filters by day of week, not just effective date range
+    if (startDate && endDate && startDate === endDate) {
+      const date = new Date(startDate);
+      const allSchedules = await UserScheduleService.getActiveSchedulesForDate(
+        user.tenantId,
+        date,
+      );
+
+      // Apply user filter if provided
+      const filteredSchedules = userId
+        ? allSchedules.filter((s) => s.userId === userId)
+        : allSchedules;
+
+      // Apply pagination
+      const currentPage = page || 1;
+      const currentPageSize = Math.min(pageSize || 10, 100);
+      const skip = (currentPage - 1) * currentPageSize;
+      const paginatedSchedules = filteredSchedules.slice(
+        skip,
+        skip + currentPageSize,
+      );
+
+      // Return paginated result for today view
+      return NextResponse.json(
+        {
+          data: paginatedSchedules,
+          pagination: {
+            currentPage,
+            pageSize: currentPageSize,
+            totalRecords: filteredSchedules.length,
+            totalPages: Math.ceil(filteredSchedules.length / currentPageSize),
+          },
+        },
+        {
+          status: 200,
+          headers: {
+            "Cache-Control": "public, s-maxage=60, stale-while-revalidate=120",
+          },
+        },
+      );
+    }
+
+    // Otherwise use findMany for date range queries with pagination
     const result = await UserScheduleService.findMany(user.tenantId, {
       userId,
       startDate: startDate ? new Date(startDate) : undefined,
