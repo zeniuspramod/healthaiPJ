@@ -61,7 +61,8 @@ interface ValidateResponse {
  *   - { valid: false, error: "Invalid or expired session" }
  *   - { error: "No session token provided" }
  *
- * Rate Limit: 60 requests per minute per IP (RateLimitPresets.general)
+ * Rate Limit: 1000 requests per 15 minutes per IP (RateLimitPresets.internal)
+ *   - High limit because this endpoint is called on every request by the proxy
  *
  * Notes:
  * - Used by other portals to validate cross-portal sessions
@@ -150,10 +151,11 @@ async function validateHandler(req: NextRequest): Promise<NextResponse> {
 // ============================================================================
 
 /**
- * Export GET handler with general rate limiting
- * Uses RateLimitPresets.general: 60 requests per minute per IP
+ * Export GET handler with internal rate limiting
+ * Uses RateLimitPresets.internal: 1000 requests per 15 minutes per IP
+ * High limit because this endpoint is called on every request by the proxy
  */
-export const GET = withRateLimit(validateHandler, RateLimitPresets.general);
+export const GET = withRateLimit(validateHandler, RateLimitPresets.internal);
 
 // ============================================================================
 // HELPER FUNCTIONS

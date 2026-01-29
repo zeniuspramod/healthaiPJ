@@ -88,7 +88,6 @@ export * from "@healthai/integrations";
 export * from "./telehealth-service";
 
 // Diagnostic Services
-export { AppointmentService as DiagnosticAppointmentService } from "./diagnostic/appointment-service";
 export * from "./diagnostic/lab-order-service";
 export * from "./diagnostic/lab-test-service";
 export { ImagingOrderService } from "./diagnostic/imaging-order-service";
@@ -104,16 +103,10 @@ export * from "./diagnostic/discount-service";
 export { PaymentService } from "./diagnostic/payment-service";
 export { ResultService } from "./diagnostic/result-service";
 export { NotificationService } from "./diagnostic/notification-service";
-export * from "./diagnostic/slot-management-service";
 export { QueueService } from "./diagnostic/queue-service";
 export { UserScheduleService } from "./diagnostic/user-schedule-service";
-// export * from './diagnostic/appointment-service' // already exported? checking duplicates
-export * from "./diagnostic/lab-order-service";
-export * from "./diagnostic/imaging-order-service";
-export { SlotGenerationService } from "./diagnostic/slot-generation-service";
 export { HolidayService } from "./diagnostic/holiday-service";
 export { ScheduleService } from "./diagnostic/schedule-service";
-export { SlotTemplateService } from "./diagnostic/slot-template-service";
 // Server-only exports (safe for Next.js API routes, but NOT for client components)
 // Note: queue-processor uses BullMQ and must stay commented out
 export { MessageQueueService } from "./diagnostic/message-queue-service";
