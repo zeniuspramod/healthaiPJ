@@ -1,119 +1,192 @@
-
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest, NextResponse } from "next/server";
 import {
-    AdministratorProvisioningService,
-    VerificationTokenService,
-    SuperAdminService,
-    AuthIdentityService,
-    TenantService,
-    RateLimiter
-} from '@healthai/services'
-import { ServiceURLs } from '@healthai/config'
-import bcrypt from 'bcryptjs'
-import crypto from 'crypto'
+  AdministratorProvisioningService,
+  VerificationTokenService,
+  SuperAdminService,
+  AuthIdentityService,
+  TenantService,
+  withRateLimit,
+  RateLimitPresets,
+} from "@healthai/services";
+import { ServiceURLs } from "@healthai/config";
+import { ActivateAccountSchema } from "@/lib/validation";
+import bcrypt from "bcryptjs";
+import crypto from "crypto";
 
-// Rate limiter: 5 activation attempts per minute per IP
-const activateRateLimiter = new RateLimiter({
-    maxRequests: 5,
-    windowMs: 60 * 1000, // 1 minute
-})
+// ============================================================================
+// SECTION 1: VALIDATION SCHEMAS (Required)
+// ============================================================================
 
-export async function POST(req: NextRequest) {
-    try {
-        // 1. Rate Limiting Check
-        const ip = req.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown'
-        const rateLimit = activateRateLimiter.check(ip)
+// ActivateAccountSchema is imported from centralized validation
+// Defined in: lib/validation/activation-schemas.ts
+// Schema validates: token, email, password, tenantId (optional)
 
-        if (!rateLimit.allowed) {
-            return NextResponse.json(
-                { success: false, error: 'Too many activation attempts. Please try again later.' },
-                { status: 429 }
-            )
-        }
+// ============================================================================
+// SECTION 2: TYPE DEFINITIONS (Optional)
+// ============================================================================
 
-        const body = await req.json()
-        const { token, email, password, tenantId } = body
+// No additional types needed for this route
 
-        if (!token || !email || !password) {
-            return NextResponse.json(
-                { success: false, error: 'Missing required parameters' },
-                { status: 400 }
-            )
-        }
+// ============================================================================
+// SECTION 3: HANDLER FUNCTION (Required)
+// ============================================================================
 
-        // 1. Verify Token
-        const tokenHash = crypto.createHash('sha256').update(token).digest('hex')
+/**
+ * POST /api/auth/activate
+ *
+ * Description: Activate user account with token and set initial password
+ *
+ * Authentication: Not Required (public activation endpoint)
+ * Authorization: Public (requires valid activation token)
+ *
+ * Request:
+ * - Body: { token: string, email: string, password: string, tenantId?: string }
+ *
+ * Response:
+ * - 200: Activation successful with redirect URL
+ *   - { success: true, redirectUrl: string }
+ * - 400: Validation error or invalid/expired token
+ *   - { success: false, error: string }
+ * - 429: Rate limit exceeded
+ * - 500: Server error
+ *
+ * Rate Limit: 5 requests per 15 minutes per IP (RateLimitPresets.auth)
+ *
+ * Business Logic:
+ * 1. Validate request body (token, email, password, optional tenantId)
+ * 2. Verify activation token is valid and not expired
+ * 3. Hash the new password
+ * 4. Activate user in target database (tenant or super admin)
+ * 5. Update AuthIdentity with password and verification status
+ * 6. Mark activation token as used
+ * 7. Return appropriate redirect URL based on user type
+ */
+async function activateHandler(req: NextRequest): Promise<NextResponse> {
+  try {
+    // ═══════════════════════════════════════════════════════════
+    // 1. VALIDATE REQUEST BODY
+    // ═══════════════════════════════════════════════════════════
+    const body = await req.json();
+    const validation = ActivateAccountSchema.safeParse(body);
 
-        const verificationRecord = await VerificationTokenService.findValidToken(
-            tokenHash,
-            email
-        )
-
-        if (!verificationRecord) {
-            return NextResponse.json(
-                { success: false, error: 'Invalid or expired activation token' },
-                { status: 400 }
-            )
-        }
-
-        // 2. Hash New Password
-        const hashedPassword = await bcrypt.hash(password, 12)
-
-        // 3. Update User Status in Target Database (Set active)
-        if (verificationRecord.tenantId) {
-            await AdministratorProvisioningService.activateAdmin(
-                verificationRecord.tenantId,
-                email
-            )
-        } else {
-            // Super Admin (No tenantId)
-            // Just ensure account is active (password is managed by AuthIdentity)
-            await SuperAdminService.activateSuperAdmin(email)
-        }
-
-        // 4. Update AuthIdentity (Centralized Auth)
-        await AuthIdentityService.updateIdentity(email, {
-            passwordHash: hashedPassword,
-            isEmailVerified: true,
-            isActive: true
-        })
-
-        // 5. Mark Token as Used
-        await VerificationTokenService.markAsUsed(verificationRecord.id)
-
-        // 6. Return Redirect URL
-        let redirectUrl = '/'
-        if (verificationRecord.tenantId) {
-            // Replaced direct DB access with TenantService
-            const tenant = await TenantService.getTenant(verificationRecord.tenantId)
-
-            if (tenant) {
-                // Priority:
-                // 1. Tenant-specific URL (custom domain)
-                // 2. Environment variable for portal type
-                // 3. Hardcoded fallback (last resort)
-                if (tenant.tenantPortalUrl) {
-                    redirectUrl = tenant.tenantPortalUrl
-                } else if (tenant.type === 'diagnostic_center') {
-                    redirectUrl = ServiceURLs.diagnostic.public
-                } else {
-                    redirectUrl = ServiceURLs.tenant.public
-                }
-            }
-        } else {
-            redirectUrl = ServiceURLs.superAdmin.public
-        }
-
-        return NextResponse.json({
-            success: true,
-            redirectUrl
-        })
-
-    } catch (error: any) {
-        console.error('Activation Error:', error)
-        return NextResponse.json(
-            { success: false, error: error.message || 'Activation failed' },
-            { status: 500 }
-        )
+    if (!validation.success) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: validation.error.errors[0].message,
+        },
+        { status: 400 },
+      );
     }
+
+    const { token, email, password, tenantId } = validation.data;
+
+    // ═══════════════════════════════════════════════════════════
+    // 2. VERIFY ACTIVATION TOKEN
+    // ═══════════════════════════════════════════════════════════
+    const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
+
+    const verificationRecord = await VerificationTokenService.findValidToken(
+      tokenHash,
+      email,
+    );
+
+    if (!verificationRecord) {
+      return NextResponse.json(
+        { success: false, error: "Invalid or expired activation token" },
+        { status: 400 },
+      );
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // 3. HASH NEW PASSWORD
+    // ═══════════════════════════════════════════════════════════
+    const hashedPassword = await bcrypt.hash(password, 12);
+
+    // ═══════════════════════════════════════════════════════════
+    // 4. ACTIVATE USER IN TARGET DATABASE
+    // ═══════════════════════════════════════════════════════════
+    if (verificationRecord.tenantId) {
+      // Tenant administrator activation
+      await AdministratorProvisioningService.activateAdmin(
+        verificationRecord.tenantId,
+        email,
+      );
+    } else {
+      // Super admin activation (no tenantId)
+      await SuperAdminService.activateSuperAdmin(email);
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // 5. UPDATE CENTRALIZED AUTH IDENTITY
+    // ═══════════════════════════════════════════════════════════
+    await AuthIdentityService.updateIdentity(email, {
+      passwordHash: hashedPassword,
+      isEmailVerified: true,
+      isActive: true,
+    });
+
+    // ═══════════════════════════════════════════════════════════
+    // 6. MARK TOKEN AS USED
+    // ═══════════════════════════════════════════════════════════
+    await VerificationTokenService.markAsUsed(verificationRecord.id);
+
+    // ═══════════════════════════════════════════════════════════
+    // 7. DETERMINE REDIRECT URL
+    // ═══════════════════════════════════════════════════════════
+    let redirectUrl = "/";
+
+    if (verificationRecord.tenantId) {
+      // Tenant-specific redirect
+      const tenant = await TenantService.getTenant(verificationRecord.tenantId);
+
+      if (tenant) {
+        // Priority:
+        // 1. Tenant-specific URL (custom domain)
+        // 2. Environment variable for portal type
+        // 3. Hardcoded fallback (last resort)
+        if (tenant.tenantPortalUrl) {
+          redirectUrl = tenant.tenantPortalUrl;
+        } else if (tenant.type === "diagnostic_center") {
+          redirectUrl = ServiceURLs.diagnostic.public;
+        } else {
+          redirectUrl = ServiceURLs.tenant.public;
+        }
+      }
+    } else {
+      // Super admin redirect
+      redirectUrl = ServiceURLs.superAdmin.public;
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // 8. RETURN SUCCESS RESPONSE
+    // ═══════════════════════════════════════════════════════════
+    // Account activated successfully
+
+    return NextResponse.json({
+      success: true,
+      redirectUrl,
+    });
+  } catch (error: any) {
+    // Log error for debugging (consider using a proper logger in production)
+    // console.error('[Auth Gateway] Activation error:', error)
+
+    return NextResponse.json(
+      {
+        success: false,
+        error: error.message || "Activation failed",
+      },
+      { status: 500 },
+    );
+  }
 }
+
+// ============================================================================
+// SECTION 4: EXPORT WITH RATE LIMITING (Required)
+// ============================================================================
+
+/**
+ * Export POST handler with strict authentication rate limiting
+ * Uses RateLimitPresets.auth: 5 requests per 15 minutes per IP
+ */
+export const POST = withRateLimit(activateHandler, RateLimitPresets.auth);

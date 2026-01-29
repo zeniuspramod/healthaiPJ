@@ -1,0 +1,26 @@
+# Validation Schemas Directory
+
+This directory contains centralized validation schemas for the auth-gateway portal.
+
+## Structure
+
+- `auth-schemas.ts` - Login, logout, and activation validation schemas
+- `mfa-schemas.ts` - MFA verification validation schemas  
+- `password-schemas.ts` - Password reset and forgot password validation schemas
+- `index.ts` - Re-exports all validation schemas
+
+## Usage
+
+Import validation schemas from this directory in API routes:
+
+```typescript
+import { LoginRequestSchema, ActivateAccountSchema } from '@/lib/validation';
+```
+
+## Template Compliance
+
+All schemas follow the validation-template.ts pattern:
+- Field-level validators for reusability
+- Comprehensive error messages
+- TypeScript type inference using `z.infer<typeof Schema>`
+- Organized into logical sections

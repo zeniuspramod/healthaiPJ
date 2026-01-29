@@ -1,155 +1,193 @@
-import { NextRequest, NextResponse } from 'next/server'
-import { z } from 'zod'
-import { UserResolverService, CrossPortalSessionService, RateLimiter } from '@healthai/services'
+import { NextRequest, NextResponse } from "next/server";
+import {
+  UserResolverService,
+  CrossPortalSessionService,
+  withRateLimit,
+  RateLimitPresets,
+} from "@healthai/services";
+import { LoginRequestSchema } from "@/lib/validation";
 
-// Rate limiter: 5 login attempts per minute per IP
-const loginRateLimiter = new RateLimiter({
-    maxRequests: 5,
-    windowMs: 60 * 1000, // 1 minute
-})
+// ============================================================================
+// SECTION 1: VALIDATION SCHEMAS (Required)
+// ============================================================================
 
-const loginSchema = z.object({
-    email: z.string().email(),
-    password: z.string().min(1)
-})
+// LoginRequestSchema is imported from centralized validation
+// Defined in: lib/validation/auth-schemas.ts
 
-export async function POST(req: NextRequest) {
-    try {
-        // ═══════════════════════════════════════════════════════════
-        // 1. RATE LIMITING CHECK
-        // ═══════════════════════════════════════════════════════════
-        const ip = req.headers.get('x-forwarded-for')?.split(',')[0].trim()
-            || req.headers.get('x-real-ip')
-            || 'unknown'
+// ============================================================================
+// SECTION 2: TYPE DEFINITIONS (Optional)
+// ============================================================================
 
-        const rateLimit = loginRateLimiter.check(ip)
+// No additional types needed for this route
 
-        if (!rateLimit.allowed) {
-            const resetIn = Math.ceil((rateLimit.resetAt - Date.now()) / 1000)
-            console.log(`[Auth Gateway] Rate limit exceeded for IP: ${ip}`)
+// ============================================================================
+// SECTION 3: HANDLER FUNCTION (Required)
+// ============================================================================
 
-            return NextResponse.json(
-                {
-                    success: false,
-                    error: `Too many login attempts. Please try again in ${resetIn} seconds.`
-                },
-                {
-                    status: 429,
-                    headers: {
-                        'X-RateLimit-Limit': '5',
-                        'X-RateLimit-Remaining': '0',
-                        'X-RateLimit-Reset': rateLimit.resetAt.toString(),
-                        'Retry-After': resetIn.toString(),
-                    }
-                }
-            )
-        }
+/**
+ * POST /api/auth/login
+ *
+ * Description: Authenticate user and create cross-portal session
+ *
+ * Authentication: Not Required (this is the login endpoint)
+ * Authorization: Public
+ *
+ * Request:
+ * - Body: { email: string, password: string }
+ *
+ * Response:
+ * - 200: Login successful with redirect URL
+ *   - If MFA required: { success: true, mfaRequired: true, mfaMethod, identityId, maskedPhone }
+ *   - If no MFA: { success: true, redirectUrl, user: { id, email, name, role } }
+ * - 400: Validation error
+ * - 401: Invalid credentials or account disabled
+ * - 429: Rate limit exceeded
+ * - 500: Server error
+ *
+ * Rate Limit: 5 requests per 15 minutes per IP (RateLimitPresets.auth)
+ */
+async function loginHandler(req: NextRequest): Promise<NextResponse> {
+  try {
+    // ═══════════════════════════════════════════════════════════
+    // 1. VALIDATE REQUEST BODY
+    // ═══════════════════════════════════════════════════════════
+    const body = await req.json();
+    const validation = LoginRequestSchema.safeParse(body);
 
-        // ═══════════════════════════════════════════════════════════
-        // 2. VALIDATE REQUEST BODY
-        // ═══════════════════════════════════════════════════════════
-        const body = await req.json()
-        const validation = loginSchema.safeParse(body)
-
-        if (!validation.success) {
-            return NextResponse.json(
-                {
-                    success: false,
-                    error: validation.error.errors[0].message
-                },
-                { status: 400 }
-            )
-        }
-
-        const { email, password } = validation.data
-
-        // 2. Resolve user context
-        const resolver = UserResolverService
-        const resolution = await resolver.resolveUser(email, password)
-
-        if (!resolution) {
-            return NextResponse.json(
-                { success: false, error: 'Invalid email or password' },
-                { status: 401 }
-            )
-        }
-
-        // 3. Check for MFA
-        if (resolution.mfaEnabled) {
-            console.log(`[Auth Gateway] MFA required for ${email}`)
-            return NextResponse.json({
-                success: true,
-                mfaRequired: true,
-                mfaMethod: resolution.mfaMethod || 'app',
-                identityId: resolution.identityId,
-                maskedPhone: resolution.phone ? maskPhone(resolution.phone) : null
-            })
-        }
-
-        // 4. Create cross-portal session (No MFA or MFA not enabled)
-        const session = await CrossPortalSessionService.createSession({
-            userId: resolution.userId,
-            email: resolution.email,
-            role: resolution.role,
-            tenantId: resolution.tenantId,
-            tenantType: resolution.tenantType,
-            deploymentModel: resolution.deploymentModel,
-            databaseUrl: resolution.databaseUrl,
-            targetPortal: resolution.targetPortal,
-            firstName: resolution.firstName,      // ✅ Store profile data
-            lastName: resolution.lastName,        // ✅ Store profile data
-            tenantName: resolution.tenantName,    // ✅ Store profile data
-            ipAddress: req.headers.get('x-forwarded-for') || req.headers.get('x-real-ip') || undefined,
-            userAgent: req.headers.get('user-agent') || undefined
-        })
-
-        // Generate Exchange Code
-        const exchangeCode = await CrossPortalSessionService.createExchangeCode(session.sessionToken)
-        const redirectUrlWithCode = `${resolution.redirectUrl}?code=${exchangeCode}`
-
-        // 5. Set session cookie (for same-domain requests)
-        const response = NextResponse.json({
-            success: true,
-            redirectUrl: redirectUrlWithCode,
-            user: {
-                id: resolution.userId,
-                email: resolution.email,
-                name: `${resolution.firstName} ${resolution.lastName}`,
-                role: resolution.role
-            }
-        })
-
-
-        // HTTP-only cookie for security
-        response.cookies.set('auth_token', session.sessionToken, {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === 'production',
-            sameSite: 'lax',
-            maxAge: 24 * 60 * 60, // 24 hours
-            path: '/'
-        })
-
-        console.log(`[Auth Gateway] Login successful: ${email} → ${resolution.targetPortal}`)
-
-        return response
-    } catch (error: any) {
-        console.error('[Auth Gateway] Login error:', error)
-
-        return NextResponse.json(
-            {
-                success: false,
-                error: error.message === 'Invalid credentials'
-                    ? 'Invalid email or password'
-                    : error.message === 'Account is disabled'
-                        ? 'Your account has been deactivated. Please contact your administrator.'
-                        : 'An error occurred. Please try again.'
-            },
-            { status: 401 }
-        )
+    if (!validation.success) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: validation.error.errors[0].message,
+        },
+        { status: 400 },
+      );
     }
+
+    const { email, password } = validation.data;
+
+    // ═══════════════════════════════════════════════════════════
+    // 2. RESOLVE USER CONTEXT
+    // ═══════════════════════════════════════════════════════════
+    const resolver = UserResolverService;
+    const resolution = await resolver.resolveUser(email, password);
+
+    if (!resolution) {
+      return NextResponse.json(
+        { success: false, error: "Invalid email or password" },
+        { status: 401 },
+      );
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // 3. CHECK FOR MFA REQUIREMENT
+    // ═══════════════════════════════════════════════════════════
+    if (resolution.mfaEnabled) {
+      // MFA required for this user
+      return NextResponse.json({
+        success: true,
+        mfaRequired: true,
+        mfaMethod: resolution.mfaMethod || "app",
+        identityId: resolution.identityId,
+        maskedPhone: resolution.phone ? maskPhone(resolution.phone) : null,
+      });
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // 4. CREATE CROSS-PORTAL SESSION
+    // ═══════════════════════════════════════════════════════════
+    const session = await CrossPortalSessionService.createSession({
+      userId: resolution.userId,
+      email: resolution.email,
+      role: resolution.role,
+      tenantId: resolution.tenantId,
+      tenantType: resolution.tenantType,
+      deploymentModel: resolution.deploymentModel,
+      databaseUrl: resolution.databaseUrl,
+      targetPortal: resolution.targetPortal,
+      firstName: resolution.firstName,
+      lastName: resolution.lastName,
+      tenantName: resolution.tenantName,
+      ipAddress:
+        req.headers.get("x-forwarded-for") ||
+        req.headers.get("x-real-ip") ||
+        undefined,
+      userAgent: req.headers.get("user-agent") || undefined,
+    });
+
+    // ═══════════════════════════════════════════════════════════
+    // 5. GENERATE EXCHANGE CODE AND REDIRECT URL
+    // ═══════════════════════════════════════════════════════════
+    const exchangeCode = await CrossPortalSessionService.createExchangeCode(
+      session.sessionToken,
+    );
+    const redirectUrlWithCode = `${resolution.redirectUrl}?code=${exchangeCode}`;
+
+    // ═══════════════════════════════════════════════════════════
+    // 6. SET SESSION COOKIE AND RETURN RESPONSE
+    // ═══════════════════════════════════════════════════════════
+    const response = NextResponse.json({
+      success: true,
+      redirectUrl: redirectUrlWithCode,
+      user: {
+        id: resolution.userId,
+        email: resolution.email,
+        name: `${resolution.firstName} ${resolution.lastName}`,
+        role: resolution.role,
+      },
+    });
+
+    // HTTP-only cookie for security
+    response.cookies.set("auth_token", session.sessionToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: 24 * 60 * 60, // 24 hours
+      path: "/",
+    });
+
+    // Login successful
+
+    return response;
+  } catch (error: any) {
+    // Log error for debugging (consider using a proper logger in production)
+    // console.error('[Auth Gateway] Login error:', error)
+
+    return NextResponse.json(
+      {
+        success: false,
+        error:
+          error.message === "Invalid credentials"
+            ? "Invalid email or password"
+            : error.message === "Account is disabled"
+              ? "Your account has been deactivated. Please contact your administrator."
+              : "An error occurred. Please try again.",
+      },
+      { status: 401 },
+    );
+  }
 }
 
+// ============================================================================
+// SECTION 4: EXPORT WITH RATE LIMITING (Required)
+// ============================================================================
+
+/**
+ * Export POST handler with strict authentication rate limiting
+ * Uses RateLimitPresets.auth: 5 requests per 15 minutes per IP
+ */
+export const POST = withRateLimit(loginHandler, RateLimitPresets.auth);
+
+// ============================================================================
+// HELPER FUNCTIONS
+// ============================================================================
+
+/**
+ * Mask phone number for security
+ * @param phone - Full phone number
+ * @returns Masked phone number (e.g., "***-***-1234")
+ */
 function maskPhone(phone: string): string {
-    if (!phone || phone.length < 4) return '***'
-    return `***-***-${phone.slice(-4)}`
+  if (!phone || phone.length < 4) return "***";
+  return `***-***-${phone.slice(-4)}`;
 }
