@@ -66,7 +66,7 @@ export function setupTestEnvironment(
     | "tenant"
     | "diagnostic-center"
     | "patient"
-    | "auth-gateway",
+    | "healthai",
 ) {
   beforeAll(() => {
     // Portal-specific setup

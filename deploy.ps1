@@ -86,8 +86,8 @@ switch ($deployMethod) {
 module.exports = {
   apps: [
     {
-      name: 'auth-gateway',
-      cwd: './apps/auth-gateway',
+      name: 'healthai',
+      cwd: './apps/healthai',
       script: 'npm',
       args: 'start',
       env: {
@@ -185,7 +185,7 @@ module.exports = {
         Write-Host "✅ Build completed. Ready for manual deployment" -ForegroundColor Green
         Write-Host ""
         Write-Host "To start services manually, open separate PowerShell windows:"
-        Write-Host "  cd apps\auth-gateway; npm start"
+        Write-Host "  cd apps\healthai; npm start"
         Write-Host "  cd apps\super-admin; npm start"
         Write-Host "  cd apps\diagnostic-center; npm start"
         Write-Host "  cd apps\tenant; npm start"

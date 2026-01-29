@@ -176,7 +176,7 @@ When working with AI coding assistants, copy and paste this section to ensure th
 -   **Super Admin:** `apps/super-admin` (Management DB)
 -   **Tenant App:** `apps/tenant` (Hybrid: Shared Tenant DB OR Isolated DB)
 -   **Diagnostic:** `apps/diagnostic-center` (Diagnostic DB)
--   **Auth Gateway:** `apps/auth-gateway` (Centralized Auth)
+-   **HealthAI Portal:** `apps/healthai` (Centralized Auth & Marketing)
 
 **Current Task:**
 [Insert your specific task here]

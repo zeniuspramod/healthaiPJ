@@ -1,0 +1,361 @@
+# Implementation Plan: Auth-Gateway Portal Enhancement
+
+## Overview
+
+This implementation plan transforms the auth-gateway portal into a comprehensive marketing and lead generation website while preserving all existing authentication functionality. The implementation follows a phased approach to minimize risk and ensure existing features continue working throughout the enhancement process.
+
+## Tasks
+
+- [x] 1. Set up project foundation and shared components
+  - Create new directory structure for marketing pages
+  - Set up shared component library (Navigation, Footer, CTAs)
+  - Configure environment variables for lead capture integration
+  - _Requirements: 1.1, 1.2, 1.3_
+
+- [x] 2. Implement enhanced homepage
+  - [x] 2.1 Create hero section component with value proposition
+    - Build HeroSection component with title, subtitle, and CTA buttons
+    - Implement gradient background matching existing color scheme
+    - Add trust indicators (logos, certifications)
+    - _Requirements: 1.1, 1.2, 1.3, 1.7_
+  - [x] 2.2 Create features overview section
+    - Build FeatureCard component for displaying features
+    - Implement grid layout for 4 main features (EHR, Telehealth, AI, Communication)
+    - Add icons and descriptions for each feature
+    - _Requirements: 2.1, 2.9_
+  - [x] 2.3 Create platform capabilities showcase section
+    - Build ModuleCard component for displaying modules
+    - Implement grid layout for 6+ platform modules
+    - Add hover effects and transitions
+    - _Requirements: 2.1_
+  - [x] 2.4 Create testimonials section
+    - Build Testimonial component with quote, author, and organization
+    - Implement carousel or grid layout for multiple testimonials
+    - Add customer logos and photos
+    - _Requirements: 5.1_
+  - [x] 2.5 Create final CTA section
+    - Build CTASection component with conversion-focused messaging
+    - Add primary and secondary CTA buttons
+    - Implement gradient or highlighted background
+    - _Requirements: 1.3_
+  - [ ]\* 2.6 Write property test for homepage performance
+    - **Property 1: Page Load Performance**
+    - **Validates: Requirements 1.7, 12.5**
+  - [ ]\* 2.7 Write unit tests for homepage components
+    - Test HeroSection renders correctly
+    - Test FeatureCard displays all props
+    - Test Testimonial component formatting
+    - _Requirements: 1.1, 2.1, 5.1_
+
+- [x] 3. Implement navigation and footer
+  - [x] 3.1 Create Navigation component
+    - Build responsive header with logo and navigation links
+    - Implement mobile hamburger menu
+    - Add Sign In button linking to existing /login page
+    - Implement sticky header on scroll
+    - _Requirements: 1.1, 10.1_
+  - [x] 3.2 Create Footer component
+    - Build footer with multiple sections (Product, Company, Resources, Legal)
+    - Add social media links
+    - Implement newsletter subscription form
+    - Add copyright and company information
+    - _Requirements: 19.1_
+  - [ ]\* 3.3 Write property test for keyboard navigation
+    - **Property 14: Keyboard Navigation**
+    - **Validates: Requirements 20.3**
+
+- [x] 4. Implement lead capture system
+  - [x] 4.1 Create LeadCaptureForm component
+    - Build reusable form component with validation
+    - Implement form fields (name, email, phone, organization type, message)
+    - Add loading states and error handling
+    - Integrate CAPTCHA protection
+    - _Requirements: 4.1, 4.2, 4.10_
+  - [x] 4.2 Create lead capture API route
+    - Build POST /api/leads/capture endpoint
+    - Implement request validation with Zod
+    - Add rate limiting (5 submissions per hour per IP)
+    - Integrate with super-admin portal API
+    - Send confirmation email to lead
+    - Send notification email to sales team
+    - _Requirements: 4.3, 4.4, 4.5, 4.6, 4.7, 16.5_
+  - [ ]\* 4.3 Write property test for form validation
+    - **Property 3: Form Validation**
+    - **Validates: Requirements 4.3, 4.9**
+  - [ ]\* 4.4 Write property test for lead capture integration
+    - **Property 4: Lead Capture Integration**
+    - **Validates: Requirements 4.4, 11.2**
+  - [ ]\* 4.5 Write property test for form submission performance
+    - **Property 5: Form Submission Performance**
+    - **Validates: Requirements 4.8**
+  - [ ]\* 4.6 Write property test for rate limiting
+    - **Property 12: Rate Limiting**
+    - **Validates: Requirements 16.5**
+
+- [ ] 5. Checkpoint - Test lead capture flow
+  - Ensure lead forms submit successfully
+  - Verify leads appear in super-admin portal
+  - Test email notifications are sent
+  - Confirm rate limiting works
+  - Ask the user if questions arise
+
+- [x] 6. Implement features page
+  - [x] 6.1 Create features page layout
+    - Build /features page with App Router
+    - Create FeatureCategory component for organizing features
+    - Implement DetailedFeature component with descriptions and benefits
+    - Add navigation between feature categories
+    - _Requirements: 2.1, 2.2_
+  - [x] 6.2 Add feature demonstrations
+    - Integrate screenshots for each major feature
+    - Add demo video embeds where available
+    - Implement image optimization with Next.js Image
+    - Add lazy loading for below-the-fold content
+    - _Requirements: 2.9, 6.1, 6.2_
+  - [ ]\* 6.3 Write property test for feature media presence
+    - **Property 16: Feature Media Presence**
+    - **Validates: Requirements 2.9**
+
+- [x] 7. Implement pricing page
+  - [x] 7.1 Create pricing page layout
+    - Build /pricing page with App Router
+    - Create PricingTier component for displaying plans
+    - Implement comparison table layout
+    - Add highlighted/recommended plan styling
+    - _Requirements: 3.1, 3.2, 3.3_
+  - [x] 7.2 Add pricing CTAs
+    - Implement CTA buttons for each pricing tier
+    - Link to lead capture form for demo requests
+    - Add FAQ section for pricing questions
+    - _Requirements: 3.5, 3.8_
+  - [ ]\* 7.3 Write unit tests for pricing components
+    - Test PricingTier renders all features
+    - Test comparison table displays correctly
+    - Test CTA buttons link to correct forms
+    - _Requirements: 3.1, 3.2_
+
+- [x] 8. Implement contact page
+  - [x] 8.1 Create contact page layout
+    - Build /contact page with App Router
+    - Display contact form using LeadCaptureForm component
+    - Add contact information (email, phone, address)
+    - Implement map or location information
+    - _Requirements: 11.1, 11.3_
+  - [x] 8.2 Add multiple contact methods
+    - Display phone numbers and email addresses
+    - Add live chat widget (if enabled)
+    - Show expected response times
+    - _Requirements: 11.3, 11.4, 11.6_
+
+- [x] 9. Implement about page
+  - [x] 9.1 Create about page layout
+    - Build /about page with App Router
+    - Add company mission, vision, and values
+    - Display company information (founded, location, certifications)
+    - _Requirements: 7.1, 7.3_
+  - [x] 9.2 Add team section
+    - Create TeamMember component
+    - Display team photos and bios
+    - Add LinkedIn links for team members
+    - _Requirements: 7.2_
+
+- [ ] 10. Implement resources page
+  - [x] 10.1 Create resources page layout
+    - Build /resources page with App Router
+    - Create Resource component for displaying content
+    - Implement filtering by category and type
+    - Add search functionality
+    - _Requirements: 8.1, 8.2, 8.5_
+  - [x] 10.2 Add resource download functionality
+    - Implement download gate with email capture
+    - Create /api/resources/download endpoint
+    - Track downloads in analytics
+    - _Requirements: 8.4_
+  - [ ]\* 10.3 Write unit tests for resources page
+    - Test Resource component renders correctly
+    - Test filtering and search functionality
+    - Test download gate captures email
+    - _Requirements: 8.1, 8.5_
+
+- [ ] 11. Checkpoint - Test all marketing pages
+  - Verify all pages render correctly
+  - Test navigation between pages
+  - Confirm mobile responsiveness
+  - Check performance metrics
+  - Ask the user if questions arise
+
+- [ ] 12. Implement newsletter subscription
+  - [ ] 12.1 Create newsletter API route
+    - Build POST /api/newsletter/subscribe endpoint
+    - Implement email validation
+    - Integrate with email marketing platform
+    - Send confirmation email
+    - _Requirements: 17.1, 17.2_
+  - [ ] 12.2 Add newsletter forms
+    - Add newsletter subscription to footer
+    - Add newsletter subscription to resources page
+    - Implement success/error messages
+    - _Requirements: 17.1_
+  - [ ]\* 12.3 Write property test for newsletter integration
+    - **Property 13: Newsletter Integration**
+    - **Validates: Requirements 17.1**
+
+- [x] 13. Implement analytics and tracking
+  - [x] 13.1 Set up analytics integration
+    - Integrate Google Analytics or Plausible
+    - Add analytics tracking to all pages
+    - Implement event tracking for key actions
+    - _Requirements: 14.1, 14.2_
+  - [x] 13.2 Add conversion tracking
+    - Track form submissions as conversions
+    - Track button clicks and engagement
+    - Track video plays and resource downloads
+    - Implement UTM parameter tracking
+    - _Requirements: 14.2, 14.3, 14.7_
+  - [ ]\* 13.3 Write property test for analytics tracking
+    - **Property 10: Analytics Event Tracking**
+    - **Validates: Requirements 14.1, 14.2**
+
+- [x] 14. Implement SEO optimizations
+  - [x] 14.1 Add meta tags to all pages
+    - Implement page-specific meta titles and descriptions
+    - Add Open Graph tags for social sharing
+    - Add Twitter Card tags
+    - Implement canonical URLs
+    - _Requirements: 13.2, 13.3_
+  - [x] 14.2 Add structured data
+    - Implement Organization schema
+    - Add Product/SoftwareApplication schema
+    - Add BreadcrumbList schema for navigation
+    - _Requirements: 13.5_
+  - [x] 14.3 Generate sitemap and robots.txt
+    - Create sitemap.xml generation script
+    - Add robots.txt file
+    - Submit sitemap to search engines
+    - _Requirements: 13.4_
+  - [ ]\* 14.4 Write property test for semantic HTML
+    - **Property 9: Semantic HTML Structure**
+    - **Validates: Requirements 13.1**
+
+- [x] 15. Implement responsive design and mobile optimization
+  - [x] 15.1 Optimize all pages for mobile
+    - Test all pages on mobile viewports
+    - Adjust layouts for tablet and mobile
+    - Implement touch-optimized controls
+    - Fix any mobile-specific issues
+    - _Requirements: 12.1, 12.3, 12.4_
+  - [x] 15.2 Optimize images and assets
+    - Compress all images
+    - Implement responsive images with srcset
+    - Add lazy loading for images
+    - Convert images to WebP format
+    - _Requirements: 12.1_
+  - [ ]\* 15.3 Write property test for responsive layout
+    - **Property 8: Responsive Layout Rendering**
+    - **Validates: Requirements 12.1**
+  - [ ]\* 15.4 Write property test for mobile performance
+    - **Property 1: Page Load Performance (mobile)**
+    - **Validates: Requirements 12.5**
+
+- [x] 16. Implement security measures
+  - [x] 16.1 Add input sanitization
+    - Implement XSS protection for all form inputs
+    - Add SQL injection protection
+    - Sanitize HTML in user-generated content
+    - _Requirements: 16.3_
+  - [x] 16.2 Add security headers
+    - Implement Content Security Policy
+    - Add X-Frame-Options header
+    - Add X-Content-Type-Options header
+    - Implement HTTPS enforcement
+    - _Requirements: 16.2, 16.9_
+  - [ ]\* 16.3 Write property test for input sanitization
+    - **Property 11: Input Sanitization**
+    - **Validates: Requirements 16.3**
+
+- [ ] 17. Implement accessibility features
+  - [ ] 17.1 Add ARIA labels and roles
+    - Add ARIA labels to all interactive elements
+    - Implement proper heading hierarchy
+    - Add alt text to all images
+    - Ensure form labels are associated with inputs
+    - _Requirements: 20.2, 20.5, 20.7_
+  - [ ] 17.2 Implement keyboard navigation
+    - Ensure all interactive elements are keyboard accessible
+    - Add visible focus indicators
+    - Implement skip navigation links
+    - Test with screen readers
+    - _Requirements: 20.3, 20.5_
+  - [ ]\* 17.3 Write property test for color contrast
+    - **Property 15: Color Contrast Compliance**
+    - **Validates: Requirements 20.4**
+
+- [ ] 18. Test authentication flows
+  - [ ] 18.1 Test existing authentication functionality
+    - Test login flow for all user types
+    - Test password reset flow
+    - Test MFA verification
+    - Test account activation
+    - Verify portal routing works correctly
+    - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11_
+  - [ ]\* 18.2 Write property test for authentication routing
+    - **Property 6: Authentication Routing**
+    - **Validates: Requirements 10.3**
+  - [ ]\* 18.3 Write property test for authentication error handling
+    - **Property 7: Authentication Error Handling**
+    - **Validates: Requirements 10.8**
+
+- [ ] 19. Performance optimization and testing
+  - [ ] 19.1 Optimize bundle size
+    - Analyze bundle with @next/bundle-analyzer
+    - Remove unused dependencies
+    - Implement code splitting for heavy components
+    - Optimize imports and exports
+    - _Requirements: 12.1, 12.2_
+  - [ ] 19.2 Run performance tests
+    - Run Lighthouse audits on all pages
+    - Test Core Web Vitals (FCP, LCP, CLS, TTI)
+    - Verify PageSpeed Insights scores (85+ mobile, 90+ desktop)
+    - Optimize any performance bottlenecks
+    - _Requirements: 12.8, 13.8_
+
+- [ ] 20. Final integration and deployment
+  - [ ] 20.1 Integration testing
+    - Test complete user journeys (visitor → lead → super-admin)
+    - Test all forms submit correctly
+    - Verify email notifications are sent
+    - Test analytics tracking works
+    - Confirm SEO meta tags are present
+    - _Requirements: All_
+  - [ ] 20.2 Staging deployment
+    - Deploy to staging environment
+    - Run full regression testing
+    - Test on multiple devices and browsers
+    - Verify all existing functionality works
+    - Get stakeholder approval
+    - _Requirements: All_
+  - [ ] 20.3 Production deployment
+    - Deploy to production
+    - Monitor for errors and performance issues
+    - Verify analytics tracking
+    - Test lead capture flow in production
+    - Monitor user feedback
+    - _Requirements: All_
+
+- [ ] 21. Final checkpoint - Ensure all tests pass
+  - Ensure all tests pass
+  - Verify all requirements are met
+  - Confirm existing authentication flows work
+  - Check performance metrics meet targets
+  - Ask the user if questions arise
+
+## Notes
+
+- Tasks marked with `*` are optional and can be skipped for faster MVP
+- Each task references specific requirements for traceability
+- Checkpoints ensure incremental validation
+- Property tests validate universal correctness properties
+- Unit tests validate specific examples and edge cases
+- Existing authentication functionality must be preserved throughout implementation
+- All new pages should use the existing color scheme (#FF6B35, #1E3A5F, #4ECDC4)
+- Lead capture integration with super-admin portal is critical for business value

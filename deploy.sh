@@ -114,8 +114,8 @@ case $DEPLOY_METHOD in
 module.exports = {
   apps: [
     {
-      name: 'auth-gateway',
-      cwd: './apps/auth-gateway',
+      name: 'healthai',
+      cwd: './apps/healthai',
       script: 'npm',
       args: 'start',
       env: {
@@ -212,7 +212,7 @@ EOF
         echo -e "${GREEN}✅ Build completed. Ready for manual deployment${NC}"
         echo ""
         echo "To start services manually:"
-        echo "  cd apps/auth-gateway && npm start &"
+        echo "  cd apps/healthai && npm start &"
         echo "  cd apps/super-admin && npm start &"
         echo "  cd apps/diagnostic-center && npm start &"
         echo "  cd apps/tenant && npm start &"

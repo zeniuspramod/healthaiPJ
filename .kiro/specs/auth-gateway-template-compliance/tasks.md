@@ -2,7 +2,16 @@
 
 ## Overview
 
-This task list implements the refactoring plan to bring auth-gateway into full compliance with platform templates.
+This task list implements the refactoring plan to bring auth-gateway into full compliance with platform templates. The current codebase has been analyzed and tasks have been updated to reflect only the remaining work needed.
+
+**Current Status:**
+
+- ✅ All API routes have rate limiting (using custom RateLimiter class)
+- ✅ All API routes have validation schemas (inline)
+- ⚠️ Routes need migration to `withRateLimit` wrapper for consistency
+- ⚠️ Validation schemas need to be centralized
+- ⚠️ Routes need 4-section structure and comprehensive JSDoc
+- ⚠️ Components need JSDoc documentation
 
 **References:**
 
@@ -18,430 +27,201 @@ This task list implements the refactoring plan to bring auth-gateway into full c
 
 ---
 
-## Phase 1: Critical Security & Stability
+## Phase 1: Validation Schema Organization
 
-### 1. Migrate Rate Limiting to Template Pattern
+### 1. Create Centralized Validation Schemas
 
-**Priority:** Critical  
-**Estimated Time:** 3 hours  
-**Requirements:** FR-3.1.3 (Rate limiting compliance), NFR-4.3.1 (Security)
+**Priority:** High  
+**Estimated Time:** 1 hour  
+**Requirements:** FR-3.3.1 (Centralized validation), FR-3.3.2 (Error messages)
 
-- [ ] 1.1 Migrate `/api/auth/login` to `withRateLimit`
-  - Replace custom `RateLimiter.check()` with `withRateLimit` wrapper
-  - Extract handler function named `loginHandler`
-  - Use `RateLimitPresets.auth` (5 req/15min)
-  - Test rate limiting works (6th request returns 429)
-
-- [ ] 1.2 Migrate `/api/auth/activate` to `withRateLimit`
-  - Replace custom `RateLimiter.check()` with `withRateLimit` wrapper
-  - Extract handler function named `activateHandler`
-  - Use `RateLimitPresets.auth` (5 req/15min)
-  - Test rate limiting works
-
-- [ ] 1.3 Migrate `/api/auth/forgot-password` to `withRateLimit`
-  - Replace custom `RateLimiter.check()` with `withRateLimit` wrapper
-  - Extract handler function named `forgotPasswordHandler`
-  - Use `RateLimitPresets.passwordReset` (3 req/15min)
-  - Test rate limiting works
-
-- [ ] 1.4 Migrate `/api/auth/reset-password` to `withRateLimit`
-  - Replace custom `RateLimiter.check()` with `withRateLimit` wrapper
-  - Extract handler function named `resetPasswordHandler`
-  - Use `RateLimitPresets.auth` (5 req/15min)
-  - Test rate limiting works
-
-- [ ] 1.5 Add rate limiting to `/api/auth/logout`
-  - Add `withRateLimit` wrapper with `RateLimitPresets.general`
-  - Extract handler function named `logoutHandler`
-  - Test rate limiting works
-
-- [ ] 1.6 Add rate limiting to `/api/internal/validate`
-  - Add `withRateLimit` wrapper with `RateLimitPresets.general` (100 req/15min)
-  - Extract handler function named `validateHandler`
-  - Test rate limiting works
-
-- [ ] 1.7 Add rate limiting to `/api/auth/mfa/verify`
-  - Add `withRateLimit` wrapper with `RateLimitPresets.auth`
-  - Extract handler function named `mfaVerifyHandler`
-  - Test rate limiting works
-
-- [ ] 1.8 Add rate limiting to `/api/debug/email`
-  - Add `withRateLimit` wrapper with `RateLimitPresets.general`
-  - Extract handler function named `debugEmailHandler`
-  - Test rate limiting works
-
-### 2. Centralize Validation Schemas
-
-**Priority:** Critical  
-**Estimated Time:** 2 hours  
-**Requirements:** FR-3.3 (Validation Schema Compliance), FR-3.3.1 (Centralized validation)
-
-- [ ] 2.1 Create validation directory structure
-  - Create `apps/auth-gateway/lib/validation/` directory
-  - Create `index.ts` for re-exports
-
-- [ ] 2.2 Create `auth-schemas.ts`
-  - Move `LoginRequestSchema` from login route (already exists inline)
-  - Create `ActivateAccountSchema` with token, email, password, tenantId fields
-  - Export TypeScript types using `z.infer`
-
-- [ ] 2.3 Create `mfa-schemas.ts`
-  - Move `MfaVerifyRequestSchema` from mfa/verify route (already exists inline)
-  - Export TypeScript types
-
-- [ ] 2.4 Create `password-schemas.ts`
-  - Move `ForgotPasswordRequestSchema` from forgot-password route (already exists inline)
-  - Move `ResetPasswordRequestSchema` from reset-password route (already exists inline)
-  - Export TypeScript types
-
-- [ ] 2.5 Create `common-schemas.ts`
-  - Create `EmailSchema` field validator with proper error message
-  - Create `TokenSchema` field validator for 6-digit codes
-  - Create `PasswordSchema` field validator (min 8 chars)
-  - Export reusable validators
-
-- [ ] 2.6 Update routes to import centralized schemas
-  - Update `/api/auth/login` to import `LoginRequestSchema`
-  - Update `/api/auth/activate` to import `ActivateAccountSchema`
-  - Update `/api/auth/mfa/verify` to import `MfaVerifyRequestSchema`
-  - Update `/api/auth/forgot-password` to import `ForgotPasswordRequestSchema`
-  - Update `/api/auth/reset-password` to import `ResetPasswordRequestSchema`
-  - Test all validation still works correctly
+- [x] 1.1 Create validation directory structure
+- [x] 1.2 Create auth validation schemas
+- [x] 1.3 Create password validation schemas
+- [x] 1.4 Create activation validation schema
+- [x] 1.5 Create MFA validation schema
+- [x] 1.6 Create index file for exports
 
 ---
 
-## Phase 2: High Priority Maintainability
+## Phase 2: API Route Refactoring
 
-### 3. Restructure API Routes to Follow 4-Section Template
+### 2. Refactor `/api/auth/login` Route
 
-**Priority:** High  
-**Estimated Time:** 5 hours  
-**Requirements:** FR-3.1 (API Route Compliance), NFR-4.4.3 (JSDoc comments)
+**Priority:** Critical  
+**Estimated Time:** 1.5 hours  
+**Requirements:** FR-3.1.3 (Rate limiting), FR-3.1.1 (Validation), NFR-4.3.1 (Security)
 
-- [ ] 3.1 Refactor `/api/auth/login/route.ts`
-  - Add Section 1: Validation Schemas (import from centralized location)
-  - Add Section 2: Type Definitions (if needed)
-  - Add Section 3: Handler Function with comprehensive JSDoc
-  - Add Section 4: Export with `withRateLimit`
-  - Remove inline rate limiting logic
-  - Test functionality unchanged
-
-- [ ] 3.2 Refactor `/api/auth/logout/route.ts`
-  - Add Section 1: Validation Schemas (none needed)
-  - Add Section 2: Type Definitions (none needed)
-  - Add Section 3: Handler Function with comprehensive JSDoc
-  - Add Section 4: Export with `withRateLimit`
-  - Remove CORS headers (should be in middleware)
-  - Test functionality unchanged
-
-- [ ] 3.3 Refactor `/api/auth/activate/route.ts`
-  - Add Section 1: Validation Schemas (import from centralized location)
-  - Add Section 2: Type Definitions
-  - Add Section 3: Handler Function with comprehensive JSDoc
-  - Add Section 4: Export with `withRateLimit`
-  - Remove inline rate limiting logic
-  - Test functionality unchanged
-
-- [ ] 3.4 Refactor `/api/auth/mfa/verify/route.ts`
-  - Add Section 1: Validation Schemas (import from centralized location)
-  - Add Section 2: Type Definitions
-  - Add Section 3: Handler Function with comprehensive JSDoc
-  - Add Section 4: Export with `withRateLimit`
-  - Test functionality unchanged
-
-- [ ] 3.5 Refactor `/api/auth/forgot-password/route.ts`
-  - Add Section 1: Validation Schemas (import from centralized location)
-  - Add Section 2: Type Definitions
-  - Add Section 3: Handler Function with comprehensive JSDoc
-  - Add Section 4: Export with `withRateLimit`
-  - Remove inline rate limiting logic
-  - Test functionality unchanged
-
-- [ ] 3.6 Refactor `/api/auth/reset-password/route.ts`
-  - Add Section 1: Validation Schemas (import from centralized location)
-  - Add Section 2: Type Definitions
-  - Add Section 3: Handler Function with comprehensive JSDoc
-  - Add Section 4: Export with `withRateLimit`
-  - Remove inline rate limiting logic
-  - Test functionality unchanged
-
-- [ ] 3.7 Refactor `/api/internal/validate/route.ts`
-  - Add Section 1: Validation Schemas (none needed)
-  - Add Section 2: Type Definitions
-  - Add Section 3: Handler Function with comprehensive JSDoc
-  - Add Section 4: Export with `withRateLimit`
-  - Test functionality unchanged
-
-- [ ] 3.8 Refactor `/api/debug/email/route.ts`
-  - Add Section 1: Validation Schemas (query param validation)
-  - Add Section 2: Type Definitions
-  - Add Section 3: Handler Function with comprehensive JSDoc
-  - Add Section 4: Export with `withRateLimit`
-  - Test functionality unchanged
-
-### 4. Add Comprehensive JSDoc Documentation
-
-**Priority:** High  
-**Estimated Time:** 3 hours  
-**Requirements:** FR-3.1.6 (JSDoc comments), NFR-4.4.3 (Documentation)
-
-**Note:** JSDoc will be added as part of Task 3 (restructuring routes). This task tracks verification.
-
-- [ ] 4.1 Verify JSDoc completeness for all routes
-  - Check `/api/auth/login` has complete JSDoc
-  - Check `/api/auth/logout` has complete JSDoc
-  - Check `/api/auth/activate` has complete JSDoc
-  - Check `/api/auth/mfa/verify` has complete JSDoc
-  - Check `/api/auth/forgot-password` has complete JSDoc
-  - Check `/api/auth/reset-password` has complete JSDoc
-  - Check `/api/internal/validate` has complete JSDoc
-  - Check `/api/debug/email` has complete JSDoc
-
-- [ ] 4.2 Verify JSDoc includes required sections
-  - HTTP method and path documented
-  - Description present
-  - Authentication requirements documented
-  - Request format documented (body/query/params)
-  - Response codes documented (200, 400, 401, 404, 429, 500)
-  - Rate limit documented
-  - Example request/response (where applicable)
+- [x] 2.1 Update imports and validation
+- [x] 2.2 Restructure to 4-section template
+- [x] 2.3 Add comprehensive JSDoc
+- [x] 2.4 Extract helper function
+- [x] 2.5 Test the refactored route
 
 ---
 
-## Phase 3: Medium Priority Code Quality
+### 3. Refactor `/api/auth/activate` Route
 
-### 5. Extract Helper Functions
+**Priority:** Critical  
+**Estimated Time:** 1.5 hours  
+**Requirements:** FR-3.1.3 (Rate limiting), FR-3.1.1 (Validation), NFR-4.3.1 (Security)
+
+- [ ] 3.1 Update imports and add validation
+- [ ] 3.2 Restructure to 4-section template
+- [ ] 3.3 Add comprehensive JSDoc
+- [ ] 3.4 Test the refactored route
+
+---
+
+### 4. Refactor `/api/auth/forgot-password` Route
+
+**Priority:** Critical  
+**Estimated Time:** 1 hour  
+**Requirements:** FR-3.1.3 (Rate limiting), FR-3.1.1 (Validation)
+
+- [ ] 4.1 Update imports
+- [ ] 4.2 Restructure to 4-section template
+- [ ] 4.3 Add comprehensive JSDoc
+- [ ] 4.4 Test the refactored route
+
+---
+
+### 5. Refactor `/api/auth/reset-password` Route
+
+**Priority:** Critical  
+**Estimated Time:** 1 hour  
+**Requirements:** FR-3.1.3 (Rate limiting), FR-3.1.1 (Validation)
+
+- [ ] 5.1 Update imports
+- [ ] 5.2 Restructure to 4-section template
+- [ ] 5.3 Add comprehensive JSDoc
+- [ ] 5.4 Test the refactored route
+
+---
+
+### 6. Refactor `/api/auth/logout` Route
+
+**Priority:** Critical  
+**Estimated Time:** 1 hour  
+**Requirements:** FR-3.1.3 (Rate limiting)
+
+- [ ] 6.1 Add rate limiting
+- [ ] 6.2 Restructure to 4-section template
+- [ ] 6.3 Add comprehensive JSDoc
+- [ ] 6.4 Test the refactored route
+
+---
+
+### 7. Refactor `/api/internal/validate` Route
+
+**Priority:** Critical  
+**Estimated Time:** 1 hour  
+**Requirements:** FR-3.1.3 (Rate limiting)
+
+- [ ] 7.1 Add rate limiting
+- [ ] 7.2 Restructure to 4-section template
+- [ ] 7.3 Add comprehensive JSDoc
+- [ ] 7.4 Test the refactored route
+
+---
+
+### 8. Refactor `/api/auth/mfa/verify` Route
+
+**Priority:** Critical  
+**Estimated Time:** 1 hour  
+**Requirements:** FR-3.1.3 (Rate limiting), FR-3.1.1 (Validation)
+
+- [ ] 8.1 Update imports
+- [ ] 8.2 Restructure to 4-section template
+- [ ] 8.3 Add comprehensive JSDoc
+- [ ] 8.4 Test the refactored route
+
+---
+
+### 9. Refactor `/api/debug/email` Route
+
+**Priority:** Medium  
+**Estimated Time:** 45 minutes  
+**Requirements:** FR-3.1.3 (Rate limiting)
+
+- [ ] 9.1 Add rate limiting
+- [ ] 9.2 Restructure to 4-section template
+- [ ] 9.3 Add comprehensive JSDoc
+- [ ] 9.4 Test the refactored route
+
+---
+
+## Phase 3: Component Documentation
+
+### 10. Add JSDoc to Components
 
 **Priority:** Medium  
 **Estimated Time:** 1.5 hours  
-**Requirements:** NFR-4.4.1 (DRY principles)
-
-- [ ] 5.1 Create `apps/auth-gateway/lib/utils/` directory
-  - Create directory structure for utilities
-
-- [ ] 5.2 Create `formatting.ts` helper
-  - Extract `maskPhone` function from login route
-  - Add JSDoc documentation
-  - Export helper function
-
-- [ ] 5.3 Update routes to use helper functions
-  - Update `/api/auth/login` to import and use `maskPhone`
-  - Test functionality unchanged
-
-**Note:** IP extraction is now handled by `withRateLimit`, so no need for separate helper.
-
-### 6. Improve Component Documentation
-
-**Priority:** Medium  
-**Estimated Time:** 1 hour  
 **Requirements:** FR-3.2 (Component Compliance)
 
-- [ ] 6.1 Add JSDoc to `AuthCard.tsx`
-  - Document component purpose
-  - Document props with proper interface
-  - Add usage example
-  - Extract inline props type to named interface
-
-- [ ] 6.2 Add JSDoc to `MfaVerifyForm.tsx`
-  - Document component purpose
-  - Document props (already has interface)
-  - Add usage example
-  - Document event handlers
-
-- [ ] 6.3 Add JSDoc to `AuthLayout.tsx`
-  - Document component purpose
-  - Document props
-  - Add usage example
-
-- [ ] 6.4 Add JSDoc to `AuthFeatureGrid.tsx`
-  - Document component purpose
-  - Document props
-  - Add usage example
+- [x] 10.1 Add JSDoc to `AuthCard.tsx`
+- [x] 10.2 Add JSDoc to `MfaVerifyForm.tsx`
+- [x] 10.3 Add JSDoc to `AuthLayout.tsx`
+- [x] 10.4 Add JSDoc to `AuthFeatureGrid.tsx`
 
 ---
 
-## Phase 4: Low Priority Enhancements
-
-### 7. Add Type Definitions
-
-**Priority:** Low  
-**Estimated Time:** 1.5 hours  
-**Requirements:** NFR-4.1.1 (TypeScript strict mode)
-
-- [ ] 7.1 Create `apps/auth-gateway/types/api.ts`
-  - Create `LoginResponse` interface
-  - Create `MfaResponse` interface
-  - Create `ActivateResponse` interface
-  - Create `ValidateResponse` interface
-  - Create `ErrorResponse` interface
-  - Export all types
-
-- [ ] 7.2 Update routes to use type definitions
-  - Update `/api/auth/login` return type
-  - Update `/api/auth/mfa/verify` return type
-  - Update `/api/internal/validate` return type
-  - Test TypeScript compilation passes
-
-### 8. Standardize Error Responses
-
-**Priority:** Low  
-**Estimated Time:** 1.5 hours  
-**Requirements:** NFR-4.4.2 (Self-documenting code)
-
-- [ ] 8.1 Create `apps/auth-gateway/lib/utils/errors.ts`
-  - Create `ApiError` class
-  - Create `ValidationError` class
-  - Create `AuthenticationError` class
-  - Create `RateLimitError` class
-  - Create error response formatter
-
-- [ ] 8.2 Update routes to use error classes (optional)
-  - Update `/api/auth/login` error handling
-  - Update `/api/auth/activate` error handling
-  - Update `/api/internal/validate` error handling
-  - Test error responses maintain format
-
-### 9. Move CORS to Middleware
-
-**Priority:** Low  
-**Estimated Time:** 1 hour  
-**Requirements:** FR-3.1 (API Route Compliance)
-
-- [ ]\* 9.1 Create CORS middleware
-  - Create `apps/auth-gateway/middleware.ts`
-  - Add CORS headers configuration
-  - Handle OPTIONS requests
-  - Test CORS works
-
-- [ ]\* 9.2 Remove CORS logic from routes
-  - Remove CORS headers from `/api/auth/logout`
-  - Remove OPTIONS handler from `/api/auth/logout`
-  - Test CORS still works via middleware
-
----
-
-## Phase 5: Testing & Validation
-
-### 10. Manual Testing
-
-**Priority:** Critical  
-**Estimated Time:** 2 hours  
-**Requirements:** NFR-4.1.3 (Maintain existing functionality)
-
-- [ ] 10.1 Test login flow
-  - Test successful login
-  - Test invalid credentials
-  - Test rate limiting (6th request returns 429)
-  - Test validation errors (invalid email, missing password)
-  - Test MFA flow triggers correctly
-
-- [ ] 10.2 Test activation flow
-  - Test successful activation
-  - Test invalid token
-  - Test rate limiting
-  - Test validation errors
-
-- [ ] 10.3 Test password reset flow
-  - Test forgot password request
-  - Test reset password with valid token
-  - Test invalid token
-  - Test rate limiting
-  - Test validation errors
-
-- [ ] 10.4 Test logout flow
-  - Test successful logout
-  - Test logout without token
-  - Test rate limiting
-
-- [ ] 10.5 Test session validation
-  - Test valid session
-  - Test invalid session
-  - Test expired session
-  - Test rate limiting
+## Phase 4: Code Quality & Documentation
 
 ### 11. Code Quality Checks
 
 **Priority:** High  
-**Estimated Time:** 1 hour  
-**Requirements:** NFR-4.1.1, NFR-4.1.2 (Code quality)
+**Estimated Time:** 30 minutes  
+**Requirements:** NFR-4.1.1, NFR-4.1.2
 
 - [ ] 11.1 Run TypeScript compiler
-  - Run `npm run type-check` or `tsc --noEmit`
-  - Fix any TypeScript errors
-  - Ensure strict mode passes
-
 - [ ] 11.2 Run linter
-  - Run `npm run lint`
-  - Fix any linting errors
-  - Verify no console.logs in production code (except intentional logging)
-
 - [ ] 11.3 Review compliance checklist
-  - Verify all API routes follow 4-section structure
-  - Verify all routes have rate limiting via `withRateLimit`
-  - Verify all routes have centralized validation schemas
-  - Verify all routes have comprehensive JSDoc
-  - Verify components use `@healthai/ui` (already compliant)
 
 ---
 
-## Phase 6: Documentation
-
-### 12. Update Documentation
+### 12. Final Documentation
 
 **Priority:** Medium  
-**Estimated Time:** 1.5 hours  
-**Requirements:** FR-3.5 (Documentation Generation)
+**Estimated Time:** 1 hour  
+**Requirements:** FR-3.5 (Documentation)
 
 - [ ] 12.1 Update README
-  - Document validation schemas location (`lib/validation/`)
-  - Document helper utilities location (`lib/utils/`)
-  - Document rate limiting approach (using `withRateLimit`)
-  - Document testing procedures
-
 - [ ] 12.2 Create compliance report
-  - Document compliance score improvement (before: 60%, after: 100%)
-  - Document changes made (rate limiting, validation, structure)
-  - Document remaining optional tasks (if any)
-  - Document lessons learned
 
 ---
 
 ## Summary
 
-**Total Tasks:** 62 tasks (60 required, 2 optional)
-**Estimated Total Time:** 22 hours (3 days)
+**Total Tasks:** 12 major tasks
+**Estimated Total Time:** 12-14 hours (1.5-2 days)
 
 **Phase Breakdown:**
 
-- Phase 1 (Critical Security): 4 hours
-- Phase 2 (High Priority): 8 hours
-- Phase 3 (Medium Priority): 2.5 hours
-- Phase 4 (Low Priority): 4 hours
-- Phase 5 (Testing): 3 hours
-- Phase 6 (Documentation): 1.5 hours
+- Phase 1 (Validation Schemas): 1 hour
+- Phase 2 (API Routes): 8-9 hours (8 routes × 1-1.5 hours each)
+- Phase 3 (Components): 1.5 hours
+- Phase 4 (Quality & Docs): 1.5 hours
 
-**Priority Distribution:**
+**Current Implementation Status:**
 
-- Critical: 16 tasks (26%)
-- High: 18 tasks (29%)
-- Medium: 10 tasks (16%)
-- Low: 16 tasks (26%)
-- Testing: 2 tasks (3%)
-
-**Key Changes from Original Plan:**
-
-- Removed task 1.1 (no need for custom rate limit helpers, using `withRateLimit`)
-- Consolidated validation schema tasks (schemas already exist inline)
-- Simplified helper function extraction (IP extraction handled by `withRateLimit`)
-- Merged JSDoc tasks into restructuring tasks
-- Reduced testing time (focused on critical paths)
-- Removed unnecessary type definitions (auth.ts types not needed)
+- ✅ All routes have custom rate limiting (need migration to `withRateLimit`)
+- ✅ All routes have inline validation (need centralization)
+- ⚠️ Routes missing 4-section structure
+- ⚠️ Routes missing comprehensive JSDoc
+- ⚠️ Components missing JSDoc
+- ⚠️ No centralized validation directory
 
 **Recommended Execution Order:**
 
-1. Phase 1 (Security) - Migrate rate limiting
-2. Phase 2 (Maintainability) - Centralize validation and restructure routes
-3. Phase 5 (Testing) - Test after major changes
-4. Phase 3 (Code Quality) - Extract helpers and document components
-5. Phase 4 (Enhancements) - Optional improvements
-6. Phase 6 (Documentation) - Final documentation
+1. Create centralized validation schemas (Task 1)
+2. Refactor critical auth routes (Tasks 2-5: login, activate, forgot-password, reset-password)
+3. Refactor remaining routes (Tasks 6-9: logout, validate, mfa/verify, debug/email)
+4. Add component documentation (Task 10)
+5. Run quality checks and update documentation (Tasks 11-12)
+
+**Risk Assessment:**
+
+- **Low Risk:** Structural changes only, no business logic modifications
+- **Testing:** Each route should be tested after refactoring
+- **Rollback:** Git history allows easy rollback if needed

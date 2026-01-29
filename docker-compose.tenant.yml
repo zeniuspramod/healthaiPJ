@@ -59,7 +59,7 @@ services:
     depends_on:
       - postgres
       - redis
-      - auth-gateway
+      - healthai
     restart: unless-stopped
     networks:
       - healthai-network
@@ -70,9 +70,9 @@ services:
       - "traefik.http.routers.tenant-portal.rule=Host(`tenant.${DOMAIN:-localhost}`)"
       - "traefik.http.services.tenant-portal.loadbalancer.server.port=3001"
 
-  # Auth Gateway (if not running separately)
-  auth-gateway:
-    image: healthai/auth-gateway:latest
+  # HealthAI Portal (if not running separately)
+  healthai:
+    image: healthai/healthai:latest
     ports:
       - "${AUTH_GATEWAY_PORT:-3004}:3004"
     environment:

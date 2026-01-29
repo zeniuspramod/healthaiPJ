@@ -1,8 +1,8 @@
 module.exports = {
   apps: [
     {
-      name: 'auth-gateway',
-      cwd: './apps/auth-gateway',
+      name: 'healthai',
+      cwd: './apps/healthai',
       script: 'npm',
       args: 'start',
       instances: 1,
@@ -13,8 +13,8 @@ module.exports = {
         PORT: 3004,
         NODE_ENV: 'production'
       },
-      error_file: './logs/auth-gateway-error.log',
-      out_file: './logs/auth-gateway-out.log',
+      error_file: './logs/healthai-error.log',
+      out_file: './logs/healthai-out.log',
       log_date_format: 'YYYY-MM-DD HH:mm:ss Z',
       merge_logs: true
     },

@@ -96,6 +96,22 @@ export class ServiceURLs {
   }
 
   // ═══════════════════════════════════════════════════════════
+  // HEALTHAI PORTAL URLs
+  // ═══════════════════════════════════════════════════════════
+
+  /**
+   * HealthAI Marketing Portal URLs
+   * @returns {object} Public URL for healthai portal
+   */
+  static get healthai() {
+    return {
+      get public() {
+        return ServiceURLs.getRequired("NEXT_PUBLIC_SITE_URL");
+      },
+    };
+  }
+
+  // ═══════════════════════════════════════════════════════════
   // HELPER METHODS
   // ═══════════════════════════════════════════════════════════
 
@@ -125,6 +141,8 @@ export class ServiceURLs {
         return process.env.NEXT_PUBLIC_TENANT_URL;
       case "NEXT_PUBLIC_PATIENT_URL":
         return process.env.NEXT_PUBLIC_PATIENT_URL;
+      case "NEXT_PUBLIC_SITE_URL":
+        return process.env.NEXT_PUBLIC_SITE_URL;
       default:
         return undefined;
     }
@@ -180,6 +198,8 @@ export class ServiceURLs {
       this.diagnostic;
       this.tenant;
       this.patient;
+      this.healthai;
+      // eslint-disable-next-line no-console
       console.log("✅ All service URLs configured correctly");
     } catch (error) {
       console.error("❌ URL validation failed:", error);
