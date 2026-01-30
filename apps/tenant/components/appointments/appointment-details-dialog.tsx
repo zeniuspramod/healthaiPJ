@@ -23,6 +23,7 @@ import {
 
 import { useAppointment, updateAppointment } from "@/lib/hooks/use-appointments"
 import { cn } from "@/lib/utils"
+import type { AppointmentStatus } from "@/lib/types"
 
 interface AppointmentDetailsDialogProps {
   appointmentId: string | null
@@ -40,7 +41,7 @@ export function AppointmentDetailsDialog({
   const { appointment, isLoading, isError, mutate } = useAppointment(appointmentId)
   const [isUpdating, setIsUpdating] = useState(false)
 
-  const handleStatusChange = async (newStatus: string) => {
+  const handleStatusChange = async (newStatus: AppointmentStatus) => {
     if (!appointmentId) return
 
     setIsUpdating(true)
@@ -56,8 +57,6 @@ export function AppointmentDetailsDialog({
       setIsUpdating(false)
     }
   }
-
-  if (!open) return null
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

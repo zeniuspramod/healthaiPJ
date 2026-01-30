@@ -6,37 +6,59 @@ import { Button } from "@healthai/ui"
 import { Input } from "@healthai/ui"
 import { Badge } from "@healthai/ui"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
-import { UserPlus, Search, Clock, Activity, CheckCircle, Users, Stethoscope } from "lucide-react"
+import { UserPlus, Search, Clock, Activity, CheckCircle, Users, Stethoscope, Loader2 } from "lucide-react"
 import { formatTime, formatDateTime } from "@/lib/utils/date-utils"
 import Link from "next/link"
 import { ProtectedRoute } from "@/components/protected-route"
 import { DashboardLayout } from "@/components/dashboard-layout"
+import { RegisterWalkinDialog } from "@/components/outpatient/register-walkin-dialog"
+import { StartConsultationDialog } from "@/components/outpatient/start-consultation-dialog"
+import { CompleteConsultationDialog } from "@/components/outpatient/complete-consultation-dialog"
+import { VisitDetailsDialog } from "@/components/outpatient/visit-details-dialog"
+import { usePatients } from "@/lib/hooks/use-patients"
+import { useDoctors } from "@/lib/hooks/use-doctors"
 
 export default function OutpatientPage() {
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedStatus, setSelectedStatus] = useState<string>("all")
   const [visits, setVisits] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
+  
+  // Dialog states
+  const [showRegisterDialog, setShowRegisterDialog] = useState(false)
+  const [showStartDialog, setShowStartDialog] = useState(false)
+  const [showCompleteDialog, setShowCompleteDialog] = useState(false)
+  const [showDetailsDialog, setShowDetailsDialog] = useState(false)
+  const [selectedVisit, setSelectedVisit] = useState<any>(null)
+
+  // Data hooks
+  const { patients } = usePatients({ limit: 100 })
+  const { doctors } = useDoctors()
 
   // Fetch visits from API
-  useEffect(() => {
-    const fetchVisits = async () => {
-      try {
-        setLoading(true)
-        const response = await fetch("/api/outpatient/visits")
-        if (response.ok) {
-          const data = await response.json()
-          setVisits(data.visits || [])
-        }
-      } catch (error) {
-        console.error("Failed to fetch outpatient visits:", error)
-      } finally {
-        setLoading(false)
+  const fetchVisits = async () => {
+    try {
+      setLoading(true)
+      const response = await fetch("/api/outpatient/visits?status=all")
+      if (response.ok) {
+        const data = await response.json()
+        setVisits(Array.isArray(data) ? data : data.visits || [])
       }
+    } catch (error) {
+      console.error("Failed to fetch outpatient visits:", error)
+    } finally {
+      setLoading(false)
     }
+  }
 
+  useEffect(() => {
     fetchVisits()
   }, [])
+
+  const handleSuccess = () => {
+    fetchVisits()
+    setSelectedVisit(null)
+  }
 
   // Filter for today's visits
   const today = new Date().toDateString()
@@ -86,13 +108,22 @@ export default function OutpatientPage() {
   const waitingCount = todayVisits.filter((v) => v.status === "waiting").length
   const inConsultationCount = todayVisits.filter((v) => v.status === "in-consultation").length
   const completedCount = todayVisits.filter((v) => v.status === "completed").length
+  
+  // Calculate revenue by parsing consultation fee from notes
   const totalRevenue = todayVisits
     .filter((v) => v.status === "completed")
-    .reduce((sum, v) => sum + (v.consultationFee || 0), 0)
+    .reduce((sum, v) => {
+      // Try to parse fee from notes
+      const feeMatch = v.notes?.match(/CONSULTATION FEE: ₹(\d+(?:\.\d+)?)/)
+      const fee = feeMatch ? parseFloat(feeMatch[1]) : 0
+      return sum + fee
+    }, 0)
 
-  const calculateWaitTime = (checkInTime: Date, consultationStartTime?: Date) => {
-    const start = consultationStartTime || new Date()
-    const diff = start.getTime() - new Date(checkInTime).getTime()
+  const calculateWaitTime = (checkInTime: string | Date, consultationStartTime?: string | Date) => {
+    if (!checkInTime) return 0
+    const start = consultationStartTime ? new Date(consultationStartTime) : new Date()
+    const checkIn = new Date(checkInTime)
+    const diff = start.getTime() - checkIn.getTime()
     return Math.floor(diff / (1000 * 60))
   }
 
@@ -106,7 +137,7 @@ export default function OutpatientPage() {
               <h1 className="text-3xl font-bold text-foreground">Outpatient Department</h1>
               <p className="text-muted-foreground">Manage OPD consultations and patient queue</p>
             </div>
-            <Button className="gap-2">
+            <Button className="gap-2" onClick={() => setShowRegisterDialog(true)}>
               <UserPlus className="h-4 w-4" />
               Register Walk-in Patient
             </Button>
@@ -153,7 +184,7 @@ export default function OutpatientPage() {
                 <Activity className="h-4 w-4 text-muted-foreground" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">${totalRevenue.toLocaleString()}</div>
+                <div className="text-2xl font-bold">₹{totalRevenue.toLocaleString()}</div>
                 <p className="text-xs text-muted-foreground">From {completedCount} consultations</p>
               </CardContent>
             </Card>
@@ -201,83 +232,115 @@ export default function OutpatientPage() {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="space-y-4">
-                    {filteredVisits.map((visit) => {
-                      const patient = visit.patient
-                      const doctor = visit.doctor
-                      const waitTime = calculateWaitTime(visit.checkInTime, visit.consultationStartTime)
-
-                      return (
-                        <div key={visit.id} className="flex items-center justify-between border-b pb-4 last:border-0">
-                          <div className="flex items-center gap-4">
-                            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white font-bold text-lg">
-                              {visit.queueNumber}
-                            </div>
-                            <div className="flex-1 space-y-1">
-                              <div className="flex items-center gap-2">
-                                <Link
-                                  href={`/dashboard/patients/${patient?.id}`}
-                                  className="font-semibold hover:underline"
-                                >
-                                  {patient?.firstName} {patient?.lastName}
-                                </Link>
-                                <Badge variant="outline" className="text-xs">
-                                  {patient?.mrn}
-                                </Badge>
-                                <Badge className={`${getStatusColor(visit.status)} text-white text-xs`}>
-                                  {visit.status}
-                                </Badge>
-                                <Badge className={`${getVisitTypeColor(visit.visitType)} text-white text-xs`}>
-                                  {visit.visitType}
-                                </Badge>
-                              </div>
-                              <div className="text-sm text-muted-foreground">
-                                <span className="font-medium">Chief Complaint:</span> {visit.chiefComplaint}
-                              </div>
-                              <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                                <span>
-                                  <Users className="inline h-3 w-3 mr-1" />
-                                  Dr. {doctor?.firstName} {doctor?.lastName}
-                                </span>
-                                <span>
-                                  <Clock className="inline h-3 w-3 mr-1" />
-                                  Check-in: {formatTime(visit.checkInTime)}
-                                </span>
-                                {visit.status === "waiting" && (
-                                  <span className="text-yellow-600 font-medium">Waiting: {waitTime} mins</span>
-                                )}
-                                {visit.consultationStartTime && (
-                                  <span>
-                                    <Stethoscope className="inline h-3 w-3 mr-1" />
-                                    Started: {formatTime(visit.consultationStartTime)}
-                                  </span>
-                                )}
-                              </div>
-                              {visit.vitalSigns && (
-                                <div className="flex items-center gap-3 text-xs">
-                                  <span>BP: {visit.vitalSigns.bloodPressure}</span>
-                                  <span>Temp: {visit.vitalSigns.temperature}Â°F</span>
-                                  <span>HR: {visit.vitalSigns.heartRate} bpm</span>
-                                  <span>SpO2: {visit.vitalSigns.oxygenSaturation}%</span>
-                                </div>
-                              )}
-                            </div>
-                          </div>
-                          <div className="flex gap-2">
-                            {visit.status === "waiting" && <Button size="sm">Start Consultation</Button>}
-                            {visit.status === "in-consultation" && (
-                              <Button size="sm" variant="outline">
-                                Complete
-                              </Button>
-                            )}
-                            <Button variant="outline" size="sm">
-                              View Details
-                            </Button>
-                          </div>
+                  {loading ? (
+                    <div className="flex items-center justify-center py-12">
+                      <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                    </div>
+                  ) : (
+                    <div className="space-y-4">
+                      {filteredVisits.length === 0 ? (
+                        <div className="text-center py-12 text-muted-foreground">
+                          No patients in queue. Register a walk-in patient to get started.
                         </div>
-                      )
-                    })}
-                  </div>
+                      ) : (
+                        filteredVisits.map((visit) => {
+                          const patient = visit.patient
+                          const doctor = visit.doctor
+                          const waitTime = calculateWaitTime(visit.checkInTime, visit.consultationStartTime)
+
+                          return (
+                            <div key={visit.id} className="flex items-center justify-between border-b pb-4 last:border-0">
+                              <div className="flex items-center gap-4">
+                                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white font-bold text-lg">
+                                  {visit.queueNumber}
+                                </div>
+                                <div className="flex-1 space-y-1">
+                                  <div className="flex items-center gap-2">
+                                    <Link
+                                      href={`/dashboard/patients/${patient?.id}`}
+                                      className="font-semibold hover:underline"
+                                    >
+                                      {patient?.firstName} {patient?.lastName}
+                                    </Link>
+                                    <Badge variant="outline" className="text-xs">
+                                      {patient?.mrn}
+                                    </Badge>
+                                    <Badge className={`${getStatusColor(visit.status)} text-white text-xs`}>
+                                      {visit.status}
+                                    </Badge>
+                                    <Badge className={`${getVisitTypeColor(visit.visitType)} text-white text-xs`}>
+                                      {visit.visitType}
+                                    </Badge>
+                                  </div>
+                                  <div className="text-sm text-muted-foreground">
+                                    <span className="font-medium">Chief Complaint:</span> {visit.chiefComplaint}
+                                  </div>
+                                  <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                                    <span>
+                                      <Users className="inline h-3 w-3 mr-1" />
+                                      Dr. {doctor?.firstName} {doctor?.lastName}
+                                    </span>
+                                    <span>
+                                      <Clock className="inline h-3 w-3 mr-1" />
+                                      Check-in: {formatTime(visit.checkInTime)}
+                                    </span>
+                                    {visit.status === "waiting" && (
+                                      <span className="text-yellow-600 font-medium">Waiting: {waitTime} mins</span>
+                                    )}
+                                    {visit.consultationStartTime && (
+                                      <span>
+                                        <Stethoscope className="inline h-3 w-3 mr-1" />
+                                        Started: {formatTime(visit.consultationStartTime)}
+                                      </span>
+                                    )}
+                                  </div>
+                                  {visit.vitalSigns && (
+                                    <div className="flex items-center gap-3 text-xs">
+                                      <span>BP: {visit.vitalSigns.bloodPressure}</span>
+                                      <span>Temp: {visit.vitalSigns.temperature}°F</span>
+                                      <span>HR: {visit.vitalSigns.heartRate} bpm</span>
+                                      <span>SpO2: {visit.vitalSigns.oxygenSaturation}%</span>
+                                    </div>
+                                  )}
+                                </div>
+                              </div>
+                              <div className="flex gap-2">
+                                {visit.status === "waiting" && (
+                                  <Button
+                                    size="sm"
+                                    onClick={() => {
+                                      setSelectedVisit(visit)
+                                      setShowStartDialog(true)
+                                    }}
+                                  >
+                                    Start Consultation
+                                  </Button>
+                                )}
+                                {visit.status === "in-consultation" && (
+                                  <Button
+                                    size="sm"
+                                    variant="outline"
+                                    onClick={() => {
+                                      setSelectedVisit(visit)
+                                      setShowCompleteDialog(true)
+                                    }}
+                                  >
+                                    Complete
+                                  </Button>
+                                )}
+                                <Button variant="outline" size="sm" onClick={() => {
+                                  setSelectedVisit(visit)
+                                  setShowDetailsDialog(true)
+                                }}>
+                                  View Details
+                                </Button>
+                              </div>
+                            </div>
+                          )
+                        })
+                      )}
+                    </div>
+                  )}
                 </CardContent>
               </Card>
             </TabsContent>
@@ -296,6 +359,10 @@ export default function OutpatientPage() {
                       .map((visit: any) => {
                         const patient = visit.patient
                         const doctor = visit.doctor
+                        
+                        // Parse consultation fee from notes
+                        const feeMatch = visit.notes?.match(/CONSULTATION FEE: ₹(\d+(?:\.\d+)?)/)
+                        const consultationFee = feeMatch ? parseFloat(feeMatch[1]) : 0
 
                         return (
                           <div key={visit.id} className="border-b pb-4 last:border-0">
@@ -320,17 +387,26 @@ export default function OutpatientPage() {
                                   <div>
                                     <span className="text-muted-foreground">Diagnosis:</span> {visit.diagnosis}
                                   </div>
-                                  {visit.prescriptions && visit.prescriptions.length > 0 && (
+                                  {visit.prescription && (
                                     <div>
                                       <span className="text-muted-foreground">Prescriptions:</span>{" "}
-                                      {visit.prescriptions.map((p: any) => p.medication).join(", ")}
+                                      {visit.prescription.split('\n').slice(0, 2).join(", ")}
+                                      {visit.prescription.split('\n').length > 2 && "..."}
                                     </div>
                                   )}
                                 </div>
                               </div>
                               <div className="text-right">
-                                <div className="font-semibold text-lg">${visit.consultationFee}</div>
-                                <Button variant="outline" size="sm" className="mt-2 bg-transparent">
+                                <div className="font-semibold text-lg">₹{consultationFee.toLocaleString()}</div>
+                                <Button 
+                                  variant="outline" 
+                                  size="sm" 
+                                  className="mt-2 bg-transparent"
+                                  onClick={() => {
+                                    setSelectedVisit(visit)
+                                    setShowDetailsDialog(true)
+                                  }}
+                                >
                                   View Full Record
                                 </Button>
                               </div>
@@ -351,48 +427,91 @@ export default function OutpatientPage() {
                   <CardDescription>Today's OPD doctor schedules and patient load</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <div className="space-y-4">
-                    {[
-                      { doctor: "doc-1", name: "Dr. Sarah Smith", specialty: "Cardiology" },
-                      { doctor: "doc-2", name: "Dr. Michael Johnson", specialty: "Pediatrics" },
-                      { doctor: "doc-3", name: "Dr. Priya Patel", specialty: "Internal Medicine" },
-                    ].map((doc) => {
-                      const doctorVisits = todayVisits.filter((v) => v.doctorId === doc.doctor)
-                      const waiting = doctorVisits.filter((v) => v.status === "waiting").length
-                      const consulting = doctorVisits.filter((v) => v.status === "in-consultation").length
-                      const completed = doctorVisits.filter((v) => v.status === "completed").length
-
-                      return (
-                        <div key={doc.doctor} className="border rounded-lg p-4">
-                          <div className="flex items-center justify-between mb-3">
-                            <div>
-                              <h3 className="font-semibold">{doc.name}</h3>
-                              <p className="text-sm text-muted-foreground">{doc.specialty}</p>
-                            </div>
-                            <Badge variant="outline">{doctorVisits.length} patients today</Badge>
-                          </div>
-                          <div className="grid grid-cols-3 gap-4 text-sm">
-                            <div className="text-center p-2 bg-yellow-50 dark:bg-yellow-950 rounded">
-                              <div className="font-bold text-lg">{waiting}</div>
-                              <div className="text-muted-foreground">Waiting</div>
-                            </div>
-                            <div className="text-center p-2 bg-blue-50 dark:bg-blue-950 rounded">
-                              <div className="font-bold text-lg">{consulting}</div>
-                              <div className="text-muted-foreground">Consulting</div>
-                            </div>
-                            <div className="text-center p-2 bg-green-50 dark:bg-green-950 rounded">
-                              <div className="font-bold text-lg">{completed}</div>
-                              <div className="text-muted-foreground">Completed</div>
-                            </div>
-                          </div>
+                  {loading ? (
+                    <div className="flex items-center justify-center py-12">
+                      <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                    </div>
+                  ) : (
+                    <div className="space-y-4">
+                      {doctors.length === 0 ? (
+                        <div className="text-center py-12 text-muted-foreground">
+                          No doctors available
                         </div>
-                      )
-                    })}
-                  </div>
+                      ) : (
+                        doctors.map((doc) => {
+                          const doctorVisits = todayVisits.filter((v) => v.doctorId === doc.id)
+                          const waiting = doctorVisits.filter((v) => v.status === "waiting").length
+                          const consulting = doctorVisits.filter((v) => v.status === "in-consultation").length
+                          const completed = doctorVisits.filter((v) => v.status === "completed").length
+
+                          return (
+                            <div key={doc.id} className="border rounded-lg p-4">
+                              <div className="flex items-center justify-between mb-3">
+                                <div>
+                                  <h3 className="font-semibold">
+                                    Dr. {doc.firstName} {doc.lastName}
+                                  </h3>
+                                  <p className="text-sm text-muted-foreground">{doc.email}</p>
+                                </div>
+                                <Badge variant="outline">{doctorVisits.length} patients today</Badge>
+                              </div>
+                              <div className="grid grid-cols-3 gap-4 text-sm">
+                                <div className="text-center p-2 bg-yellow-50 dark:bg-yellow-950 rounded">
+                                  <div className="font-bold text-lg">{waiting}</div>
+                                  <div className="text-muted-foreground">Waiting</div>
+                                </div>
+                                <div className="text-center p-2 bg-blue-50 dark:bg-blue-950 rounded">
+                                  <div className="font-bold text-lg">{consulting}</div>
+                                  <div className="text-muted-foreground">Consulting</div>
+                                </div>
+                                <div className="text-center p-2 bg-green-50 dark:bg-green-950 rounded">
+                                  <div className="font-bold text-lg">{completed}</div>
+                                  <div className="text-muted-foreground">Completed</div>
+                                </div>
+                              </div>
+                            </div>
+                          )
+                        })
+                      )}
+                    </div>
+                  )}
                 </CardContent>
               </Card>
             </TabsContent>
           </Tabs>
+
+          {/* Dialogs */}
+          <RegisterWalkinDialog
+            open={showRegisterDialog}
+            onOpenChange={setShowRegisterDialog}
+            patients={patients}
+            doctors={doctors}
+            onSuccess={handleSuccess}
+          />
+
+          {selectedVisit && (
+            <>
+              <StartConsultationDialog
+                open={showStartDialog}
+                onOpenChange={setShowStartDialog}
+                visit={selectedVisit}
+                onSuccess={handleSuccess}
+              />
+
+              <CompleteConsultationDialog
+                open={showCompleteDialog}
+                onOpenChange={setShowCompleteDialog}
+                visit={selectedVisit}
+                onSuccess={handleSuccess}
+              />
+
+              <VisitDetailsDialog
+                open={showDetailsDialog}
+                onOpenChange={setShowDetailsDialog}
+                visit={selectedVisit}
+              />
+            </>
+          )}
         </div>
       </DashboardLayout>
     </ProtectedRoute>

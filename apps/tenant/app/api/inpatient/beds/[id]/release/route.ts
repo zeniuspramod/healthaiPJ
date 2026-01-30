@@ -14,7 +14,7 @@ export async function POST(
         }
 
         const tenantId = session.user.tenantId
-        const prisma = await getDbClient(tenantId)
+        const prisma = await getDbClient()
 
         // Get bed with current assignment
         const bed = await prisma.bed.findUnique({

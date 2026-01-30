@@ -322,5 +322,3 @@ export const getDatabaseConfig = (type?: "management" | "application" | "diagnos
   EnvironmentConfig.getDatabaseConfig(type)
 export const getLegacyConfig = () => EnvironmentConfig.getLegacyConfig()
 
-// Type exports
-export type { AppConfig, DatabaseConfig, AuthConfig, PlatformConfig }

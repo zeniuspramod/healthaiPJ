@@ -9,7 +9,7 @@ import { withLicense } from '@/lib/middleware/license-validation'
  * Start telehealth session and create Daily.co room
  */
 export const POST = withLicense('telehealth', async (
-    request: NextRequest,
+    request: Request,
     { params }: { params: Promise<{ appointmentId: string }> }
 ) => {
     try {
@@ -23,8 +23,7 @@ export const POST = withLicense('telehealth', async (
         }
 
         const { appointmentId } = await params
-        const prisma = await getDbClient()
-
+ const prisma = await getDbClient()
         // Get appointment details with tenant isolation
         const appointment = await prisma.appointment.findUnique({
             where: { id: appointmentId },

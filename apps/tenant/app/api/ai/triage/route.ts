@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
-import { db } from "@/lib/db";
+import { getDbClient } from "@/lib/db-client";
 import { EDTriageAgent } from "@/lib/ai/agents/ed-triage-agent";
 
 export async function POST(req: Request) {
@@ -22,6 +22,7 @@ export async function POST(req: Request) {
 
         const result = await agent.evaluate(context);
 
+        const db = await getDbClient();
         // 2. Log Decision
         if (patientId) {
             await db.clinicalDecision.create({

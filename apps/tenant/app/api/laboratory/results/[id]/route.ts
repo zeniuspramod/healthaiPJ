@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { auth } from "@/auth"
-import { db } from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 
 // GET /api/laboratory/results/[id] - Get specific lab result
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -10,6 +10,8 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
         if (!session?.user) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
+
+        const db = await getDbClient()
 
         const result = await db.labResult.findUnique({
             where: { id },
@@ -66,6 +68,8 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
 
         const body = await request.json()
         const { status, interpretation, reviewed } = body
+
+        const db = await getDbClient()
 
         // Verify result exists and belongs to tenant
         const existingResult = await db.labResult.findUnique({

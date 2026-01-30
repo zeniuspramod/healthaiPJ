@@ -13,7 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { toast } from "sonner"
 import { Check, ChevronsUpDown, Plus, ShoppingCart, Loader2, Search, Minus, X, Trash2, Save, Filter, Barcode, AlertTriangle } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { downloadInvoice } from "@/lib/pdf/invoice-generator"
+// import { downloadInvoice } from "@/lib/pdf/invoice-generator"
 import { Card, CardContent } from "@healthai/ui"
 
 interface NewSaleDialogProps {
@@ -196,7 +196,7 @@ export function NewSaleDialog({ open, onOpenChange, onSuccess, medications, pati
                 paymentStatus: transaction.paymentStatus,
             }
 
-            downloadInvoice(invoiceData)
+            //downloadInvoice(invoiceData)
             onSuccess()
             onOpenChange(false)
         } catch (error: any) {

@@ -1,6 +1,7 @@
 'use server'
 
 import { LicenseValidationService, LicenseType } from '@healthai/services'
+import { TenantConfigurationService } from '@/lib/services/tenant-configuration-service'
 
 export interface LicenseValidationResult {
     hasFeature: boolean
@@ -12,52 +13,25 @@ export interface LicenseValidationResult {
 
 export async function getActiveLicensesWithMetadataAction(tenantId: string): Promise<LicenseValidationResult> {
     try {
-        // TEMPORARY: Return mock license data to avoid tenant config errors
-        // TODO: Re-enable once tenant configuration is properly set up
+        // Fetch tenant configuration dynamically
+        const config = await TenantConfigurationService.getHydratedConfig(tenantId)
+        
+        // Convert modules array to license format
+        const licenses: LicenseType[] = config.modules.map((moduleKey: string) => ({
+            id: moduleKey, // Use moduleKey as id
+            key: moduleKey,
+            name: moduleKey.replace(/_/g, ' ').replace(/\b\w/g, (l: string) => l.toUpperCase()),
+            category: moduleKey.startsWith('module_') ? 'module' as const : moduleKey.startsWith('feature_') ? 'feature' as const : 'capacity' as const,
+            hasQuantity: false,
+            quantity: undefined,
+            isActive: true,
+            createdAt: new Date(),
+            updatedAt: new Date()
+        }))
+
         return {
             hasFeature: true,
-            licenses: [
-                {
-                    key: 'basic-features',
-                    name: 'Basic Features',
-                    category: 'core',
-                    hasQuantity: false,
-                    quantity: null,
-                    isActive: true
-                },
-                {
-                    key: 'inpatient',
-                    name: 'Inpatient Management',
-                    category: 'module',
-                    hasQuantity: false,
-                    quantity: null,
-                    isActive: true
-                },
-                {
-                    key: 'outpatient',
-                    name: 'Outpatient Management',
-                    category: 'module',
-                    hasQuantity: false,
-                    quantity: null,
-                    isActive: true
-                },
-                {
-                    key: 'laboratory',
-                    name: 'Laboratory Management',
-                    category: 'module',
-                    hasQuantity: false,
-                    quantity: null,
-                    isActive: true
-                },
-                {
-                    key: 'pharmacy',
-                    name: 'Pharmacy Management',
-                    category: 'module',
-                    hasQuantity: false,
-                    quantity: null,
-                    isActive: true
-                }
-            ],
+            licenses,
             isStale: false,
             cacheAge: 0,
             lastSync: new Date(),
@@ -70,9 +44,9 @@ export async function getActiveLicensesWithMetadataAction(tenantId: string): Pro
 
 export async function forceRefreshLicensesAction(tenantId: string): Promise<void> {
     try {
-        // TEMPORARY: Skip license refresh to avoid tenant config errors
-        // TODO: Re-enable once tenant configuration is properly set up
-        console.log(`[TEMP] Skipping license refresh for tenant: ${tenantId}`)
+        // Force refresh by clearing any cache if needed
+        console.log(`Refreshing licenses for tenant: ${tenantId}`)
+        // The next call to getActiveLicensesWithMetadataAction will fetch fresh data
     } catch (error) {
         console.error('Failed to refresh licenses in server action:', error)
         throw new Error('Failed to refresh license information')
@@ -80,7 +54,6 @@ export async function forceRefreshLicensesAction(tenantId: string): Promise<void
 }
 
 export async function getStaleWarningMessageAction(tenantId: string): Promise<string | null> {
-    // TEMPORARY: Skip stale warning to avoid tenant config errors
-    // TODO: Re-enable once tenant configuration is properly set up
+    // No stale warning needed since we fetch fresh data each time
     return null
 }

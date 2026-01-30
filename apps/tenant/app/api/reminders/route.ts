@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import prisma from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 import { auth } from "@/auth"
 
 export async function GET(req: NextRequest) {
@@ -17,7 +17,9 @@ export async function GET(req: NextRequest) {
         if (patientId) where.patientId = patientId
         if (status) where.status = status
 
-        const reminders = await prisma.reminder.findMany({
+        const db = await getDbClient();
+
+        const reminders = await db.reminder.findMany({
             where,
             orderBy: { dueDate: "asc" },
             include: {
@@ -51,7 +53,9 @@ export async function POST(req: NextRequest) {
             return new NextResponse("Missing required fields", { status: 400 })
         }
 
-        const reminder = await prisma.reminder.create({
+        const db = await getDbClient();
+
+        const reminder = await db.reminder.create({
             data: {
                 patientId,
                 title,
@@ -93,7 +97,9 @@ export async function PUT(req: NextRequest) {
             return new NextResponse("Missing required fields", { status: 400 })
         }
 
-        const updatedReminder = await prisma.reminder.update({
+        const db = await getDbClient();
+
+        const updatedReminder = await db.reminder.update({
             where: { id },
             data: {
                 title,
@@ -127,7 +133,9 @@ export async function DELETE(req: NextRequest) {
             return new NextResponse("Reminder ID required", { status: 400 })
         }
 
-        await prisma.reminder.delete({
+        const db = await getDbClient();
+
+        await db.reminder.delete({
             where: { id }
         })
 

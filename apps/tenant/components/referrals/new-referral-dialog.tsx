@@ -52,6 +52,7 @@ export function NewReferralDialog({ onSuccess }: NewReferralDialogProps) {
     const [loadingPatients, setLoadingPatients] = useState(false)
 
     const form = useForm<CreateReferralInput>({
+        // @ts-ignore - Zod version compatibility issue between zod v3 and @hookform/resolvers
         resolver: zodResolver(createReferralSchema),
         defaultValues: {
             priority: "routine",

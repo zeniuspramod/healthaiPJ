@@ -16794,6 +16794,9 @@ export namespace Prisma {
     state: string | null
     zipCode: string | null
     country: string | null
+    currency: string | null
+    dateFormat: string | null
+    systemOfMeasurement: string | null
     timezone: string | null
     workingHoursStart: string | null
     workingHoursEnd: string | null
@@ -16852,6 +16855,9 @@ export namespace Prisma {
     state: string | null
     zipCode: string | null
     country: string | null
+    currency: string | null
+    dateFormat: string | null
+    systemOfMeasurement: string | null
     timezone: string | null
     workingHoursStart: string | null
     workingHoursEnd: string | null
@@ -16910,6 +16916,9 @@ export namespace Prisma {
     state: number
     zipCode: number
     country: number
+    currency: number
+    dateFormat: number
+    systemOfMeasurement: number
     timezone: number
     workingHoursStart: number
     workingHoursEnd: number
@@ -16988,6 +16997,9 @@ export namespace Prisma {
     state?: true
     zipCode?: true
     country?: true
+    currency?: true
+    dateFormat?: true
+    systemOfMeasurement?: true
     timezone?: true
     workingHoursStart?: true
     workingHoursEnd?: true
@@ -17046,6 +17058,9 @@ export namespace Prisma {
     state?: true
     zipCode?: true
     country?: true
+    currency?: true
+    dateFormat?: true
+    systemOfMeasurement?: true
     timezone?: true
     workingHoursStart?: true
     workingHoursEnd?: true
@@ -17104,6 +17119,9 @@ export namespace Prisma {
     state?: true
     zipCode?: true
     country?: true
+    currency?: true
+    dateFormat?: true
+    systemOfMeasurement?: true
     timezone?: true
     workingHoursStart?: true
     workingHoursEnd?: true
@@ -17249,6 +17267,9 @@ export namespace Prisma {
     state: string | null
     zipCode: string | null
     country: string | null
+    currency: string
+    dateFormat: string
+    systemOfMeasurement: string
     timezone: string
     workingHoursStart: string
     workingHoursEnd: string
@@ -17326,6 +17347,9 @@ export namespace Prisma {
     state?: boolean
     zipCode?: boolean
     country?: boolean
+    currency?: boolean
+    dateFormat?: boolean
+    systemOfMeasurement?: boolean
     timezone?: boolean
     workingHoursStart?: boolean
     workingHoursEnd?: boolean
@@ -17399,6 +17423,9 @@ export namespace Prisma {
     state?: boolean
     zipCode?: boolean
     country?: boolean
+    currency?: boolean
+    dateFormat?: boolean
+    systemOfMeasurement?: boolean
     timezone?: boolean
     workingHoursStart?: boolean
     workingHoursEnd?: boolean
@@ -17458,6 +17485,9 @@ export namespace Prisma {
     state?: boolean
     zipCode?: boolean
     country?: boolean
+    currency?: boolean
+    dateFormat?: boolean
+    systemOfMeasurement?: boolean
     timezone?: boolean
     workingHoursStart?: boolean
     workingHoursEnd?: boolean
@@ -17555,6 +17585,9 @@ export namespace Prisma {
       state: string | null
       zipCode: string | null
       country: string | null
+      currency: string
+      dateFormat: string
+      systemOfMeasurement: string
       timezone: string
       workingHoursStart: string
       workingHoursEnd: string
@@ -18017,6 +18050,9 @@ export namespace Prisma {
     readonly state: FieldRef<"Tenant", 'String'>
     readonly zipCode: FieldRef<"Tenant", 'String'>
     readonly country: FieldRef<"Tenant", 'String'>
+    readonly currency: FieldRef<"Tenant", 'String'>
+    readonly dateFormat: FieldRef<"Tenant", 'String'>
+    readonly systemOfMeasurement: FieldRef<"Tenant", 'String'>
     readonly timezone: FieldRef<"Tenant", 'String'>
     readonly workingHoursStart: FieldRef<"Tenant", 'String'>
     readonly workingHoursEnd: FieldRef<"Tenant", 'String'>
@@ -55319,6 +55355,9 @@ export namespace Prisma {
     state: 'state',
     zipCode: 'zipCode',
     country: 'country',
+    currency: 'currency',
+    dateFormat: 'dateFormat',
+    systemOfMeasurement: 'systemOfMeasurement',
     timezone: 'timezone',
     workingHoursStart: 'workingHoursStart',
     workingHoursEnd: 'workingHoursEnd',
@@ -57145,6 +57184,9 @@ export namespace Prisma {
     state?: StringNullableFilter<"Tenant"> | string | null
     zipCode?: StringNullableFilter<"Tenant"> | string | null
     country?: StringNullableFilter<"Tenant"> | string | null
+    currency?: StringFilter<"Tenant"> | string
+    dateFormat?: StringFilter<"Tenant"> | string
+    systemOfMeasurement?: StringFilter<"Tenant"> | string
     timezone?: StringFilter<"Tenant"> | string
     workingHoursStart?: StringFilter<"Tenant"> | string
     workingHoursEnd?: StringFilter<"Tenant"> | string
@@ -57217,6 +57259,9 @@ export namespace Prisma {
     state?: SortOrderInput | SortOrder
     zipCode?: SortOrderInput | SortOrder
     country?: SortOrderInput | SortOrder
+    currency?: SortOrder
+    dateFormat?: SortOrder
+    systemOfMeasurement?: SortOrder
     timezone?: SortOrder
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
@@ -57294,6 +57339,9 @@ export namespace Prisma {
     state?: StringNullableFilter<"Tenant"> | string | null
     zipCode?: StringNullableFilter<"Tenant"> | string | null
     country?: StringNullableFilter<"Tenant"> | string | null
+    currency?: StringFilter<"Tenant"> | string
+    dateFormat?: StringFilter<"Tenant"> | string
+    systemOfMeasurement?: StringFilter<"Tenant"> | string
     timezone?: StringFilter<"Tenant"> | string
     workingHoursStart?: StringFilter<"Tenant"> | string
     workingHoursEnd?: StringFilter<"Tenant"> | string
@@ -57364,6 +57412,9 @@ export namespace Prisma {
     state?: SortOrderInput | SortOrder
     zipCode?: SortOrderInput | SortOrder
     country?: SortOrderInput | SortOrder
+    currency?: SortOrder
+    dateFormat?: SortOrder
+    systemOfMeasurement?: SortOrder
     timezone?: SortOrder
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
@@ -57430,6 +57481,9 @@ export namespace Prisma {
     state?: StringNullableWithAggregatesFilter<"Tenant"> | string | null
     zipCode?: StringNullableWithAggregatesFilter<"Tenant"> | string | null
     country?: StringNullableWithAggregatesFilter<"Tenant"> | string | null
+    currency?: StringWithAggregatesFilter<"Tenant"> | string
+    dateFormat?: StringWithAggregatesFilter<"Tenant"> | string
+    systemOfMeasurement?: StringWithAggregatesFilter<"Tenant"> | string
     timezone?: StringWithAggregatesFilter<"Tenant"> | string
     workingHoursStart?: StringWithAggregatesFilter<"Tenant"> | string
     workingHoursEnd?: StringWithAggregatesFilter<"Tenant"> | string
@@ -61858,6 +61912,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -61929,6 +61986,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -62000,6 +62060,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -62071,6 +62134,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -62142,6 +62208,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -62200,6 +62269,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -62257,6 +62329,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -66916,6 +66991,9 @@ export namespace Prisma {
     state?: SortOrder
     zipCode?: SortOrder
     country?: SortOrder
+    currency?: SortOrder
+    dateFormat?: SortOrder
+    systemOfMeasurement?: SortOrder
     timezone?: SortOrder
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
@@ -66983,6 +67061,9 @@ export namespace Prisma {
     state?: SortOrder
     zipCode?: SortOrder
     country?: SortOrder
+    currency?: SortOrder
+    dateFormat?: SortOrder
+    systemOfMeasurement?: SortOrder
     timezone?: SortOrder
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
@@ -67041,6 +67122,9 @@ export namespace Prisma {
     state?: SortOrder
     zipCode?: SortOrder
     country?: SortOrder
+    currency?: SortOrder
+    dateFormat?: SortOrder
+    systemOfMeasurement?: SortOrder
     timezone?: SortOrder
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
@@ -73106,6 +73190,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -73176,6 +73263,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -73251,6 +73341,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -73321,6 +73414,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -73803,6 +73899,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -73873,6 +73972,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -73962,6 +74064,9 @@ export namespace Prisma {
     state?: StringNullableFilter<"Tenant"> | string | null
     zipCode?: StringNullableFilter<"Tenant"> | string | null
     country?: StringNullableFilter<"Tenant"> | string | null
+    currency?: StringFilter<"Tenant"> | string
+    dateFormat?: StringFilter<"Tenant"> | string
+    systemOfMeasurement?: StringFilter<"Tenant"> | string
     timezone?: StringFilter<"Tenant"> | string
     workingHoursStart?: StringFilter<"Tenant"> | string
     workingHoursEnd?: StringFilter<"Tenant"> | string
@@ -74373,6 +74478,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -74443,6 +74551,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -74599,6 +74710,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -74669,6 +74783,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -75431,6 +75548,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -75501,6 +75621,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -75636,6 +75759,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -75706,6 +75832,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -75839,6 +75968,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -75909,6 +76041,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -76026,6 +76161,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -76096,6 +76234,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -76270,6 +76411,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -76340,6 +76484,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -76426,6 +76573,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -76496,6 +76646,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -76566,6 +76719,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -76636,6 +76792,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -76722,6 +76881,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -76792,6 +76954,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -76862,6 +77027,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -76932,6 +77100,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -77018,6 +77189,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -77088,6 +77262,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -77158,6 +77335,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -77228,6 +77408,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -77314,6 +77497,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -77384,6 +77570,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -77682,6 +77871,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -77752,6 +77944,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -77887,6 +78082,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -77957,6 +78155,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -78082,6 +78283,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -78152,6 +78356,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -78287,6 +78494,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -78357,6 +78567,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -78586,6 +78799,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -78656,6 +78872,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -78742,6 +78961,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -78812,6 +79034,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -78882,6 +79107,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -78952,6 +79180,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -79038,6 +79269,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -79108,6 +79342,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -79178,6 +79415,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -79248,6 +79488,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -79362,6 +79605,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -79432,6 +79678,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -81356,6 +81605,9 @@ export namespace Prisma {
     state?: string | null
     zipCode?: string | null
     country?: string | null
+    currency?: string
+    dateFormat?: string
+    systemOfMeasurement?: string
     timezone?: string
     workingHoursStart?: string
     workingHoursEnd?: string
@@ -81705,6 +81957,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -81775,6 +82030,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
@@ -81845,6 +82103,9 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     zipCode?: NullableStringFieldUpdateOperationsInput | string | null
     country?: NullableStringFieldUpdateOperationsInput | string | null
+    currency?: StringFieldUpdateOperationsInput | string
+    dateFormat?: StringFieldUpdateOperationsInput | string
+    systemOfMeasurement?: StringFieldUpdateOperationsInput | string
     timezone?: StringFieldUpdateOperationsInput | string
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { auth } from "@/auth"
-import { db } from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 
 // GET /api/laboratory/imaging - Get all imaging orders
 export async function GET(request: NextRequest) {
@@ -31,6 +31,7 @@ export async function GET(request: NextRequest) {
             where.patientId = patientId
         }
 
+        const db = await getDbClient();
         const orders = await db.imagingOrder.findMany({
             where,
             include: {
@@ -76,6 +77,8 @@ export async function POST(request: NextRequest) {
 
         const body = await request.json()
         const { patientId, imagingType, bodyPart, priority, clinicalIndication, scheduledDate } = body
+
+        const db = await getDbClient()
 
         // Validate required fields
         if (!patientId || !imagingType || !bodyPart || !clinicalIndication) {

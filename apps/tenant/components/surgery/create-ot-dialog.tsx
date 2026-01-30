@@ -30,7 +30,8 @@ export function CreateOTDialog({ open, onOpenChange, onSuccess }: CreateOTDialog
   const [isLoading, setIsLoading] = useState(false)
 
   const form = useForm<CreateOperationTheaterRequest>({
-    resolver: zodResolver(createOperationTheaterSchema as any),
+    // @ts-ignore - Zod version compatibility issue between zod v3 and @hookform/resolvers
+    resolver: zodResolver(createOperationTheaterSchema),
     defaultValues: {
       name: "",
       location: "",

@@ -109,6 +109,31 @@ export type Appointment = $Result.DefaultSelection<Prisma.$AppointmentPayload>
  */
 export type TelehealthSession = $Result.DefaultSelection<Prisma.$TelehealthSessionPayload>
 /**
+ * Model DoctorSchedule
+ * 
+ */
+export type DoctorSchedule = $Result.DefaultSelection<Prisma.$DoctorSchedulePayload>
+/**
+ * Model DoctorAvailability
+ * 
+ */
+export type DoctorAvailability = $Result.DefaultSelection<Prisma.$DoctorAvailabilityPayload>
+/**
+ * Model AppointmentSlot
+ * 
+ */
+export type AppointmentSlot = $Result.DefaultSelection<Prisma.$AppointmentSlotPayload>
+/**
+ * Model AppointmentPayment
+ * 
+ */
+export type AppointmentPayment = $Result.DefaultSelection<Prisma.$AppointmentPaymentPayload>
+/**
+ * Model PaymentMethodConfig
+ * 
+ */
+export type PaymentMethodConfig = $Result.DefaultSelection<Prisma.$PaymentMethodConfigPayload>
+/**
  * Model MedicalRecord
  * 
  */
@@ -671,6 +696,56 @@ export class PrismaClient<
     * ```
     */
   get telehealthSession(): Prisma.TelehealthSessionDelegate<ExtArgs>;
+
+  /**
+   * `prisma.doctorSchedule`: Exposes CRUD operations for the **DoctorSchedule** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more DoctorSchedules
+    * const doctorSchedules = await prisma.doctorSchedule.findMany()
+    * ```
+    */
+  get doctorSchedule(): Prisma.DoctorScheduleDelegate<ExtArgs>;
+
+  /**
+   * `prisma.doctorAvailability`: Exposes CRUD operations for the **DoctorAvailability** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more DoctorAvailabilities
+    * const doctorAvailabilities = await prisma.doctorAvailability.findMany()
+    * ```
+    */
+  get doctorAvailability(): Prisma.DoctorAvailabilityDelegate<ExtArgs>;
+
+  /**
+   * `prisma.appointmentSlot`: Exposes CRUD operations for the **AppointmentSlot** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AppointmentSlots
+    * const appointmentSlots = await prisma.appointmentSlot.findMany()
+    * ```
+    */
+  get appointmentSlot(): Prisma.AppointmentSlotDelegate<ExtArgs>;
+
+  /**
+   * `prisma.appointmentPayment`: Exposes CRUD operations for the **AppointmentPayment** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AppointmentPayments
+    * const appointmentPayments = await prisma.appointmentPayment.findMany()
+    * ```
+    */
+  get appointmentPayment(): Prisma.AppointmentPaymentDelegate<ExtArgs>;
+
+  /**
+   * `prisma.paymentMethodConfig`: Exposes CRUD operations for the **PaymentMethodConfig** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PaymentMethodConfigs
+    * const paymentMethodConfigs = await prisma.paymentMethodConfig.findMany()
+    * ```
+    */
+  get paymentMethodConfig(): Prisma.PaymentMethodConfigDelegate<ExtArgs>;
 
   /**
    * `prisma.medicalRecord`: Exposes CRUD operations for the **MedicalRecord** model.
@@ -1631,6 +1706,11 @@ export namespace Prisma {
     OutpatientVisit: 'OutpatientVisit',
     Appointment: 'Appointment',
     TelehealthSession: 'TelehealthSession',
+    DoctorSchedule: 'DoctorSchedule',
+    DoctorAvailability: 'DoctorAvailability',
+    AppointmentSlot: 'AppointmentSlot',
+    AppointmentPayment: 'AppointmentPayment',
+    PaymentMethodConfig: 'PaymentMethodConfig',
     MedicalRecord: 'MedicalRecord',
     TreatmentPlan: 'TreatmentPlan',
     LabTest: 'LabTest',
@@ -1696,7 +1776,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "tenantConfig" | "user" | "userSession" | "userSessionActivity" | "securityEvent" | "patient" | "condition" | "insurancePolicy" | "lifestyleHistory" | "consent" | "patientDocument" | "ward" | "bed" | "admission" | "admissionStatusHistory" | "bedAssignment" | "outpatientVisit" | "appointment" | "telehealthSession" | "medicalRecord" | "treatmentPlan" | "labTest" | "labPackage" | "referringProvider" | "commissionRule" | "commissionLedger" | "chatSession" | "labOrder" | "labResult" | "labResultItem" | "labSample" | "imagingOrder" | "queueToken" | "medication" | "prescriptionOrder" | "stockMovement" | "rateList" | "rateListItem" | "invoice" | "payment" | "department" | "staffMember" | "certification" | "leaveRequest" | "attendance" | "shift" | "triageAssessment" | "referral" | "message" | "survey" | "surveyQuestion" | "surveyResponse" | "surveyAnswer" | "surgery" | "operationTheater" | "surgeryTeamMember" | "patientLifestyle" | "socialDeterminant" | "mentalHealthAssessment" | "aIInsight" | "careGap" | "patientJourney" | "symptomLog" | "reminder" | "vitalSign" | "clinicalDecision" | "agentSystem" | "integration" | "integrationLog"
+      modelProps: "tenantConfig" | "user" | "userSession" | "userSessionActivity" | "securityEvent" | "patient" | "condition" | "insurancePolicy" | "lifestyleHistory" | "consent" | "patientDocument" | "ward" | "bed" | "admission" | "admissionStatusHistory" | "bedAssignment" | "outpatientVisit" | "appointment" | "telehealthSession" | "doctorSchedule" | "doctorAvailability" | "appointmentSlot" | "appointmentPayment" | "paymentMethodConfig" | "medicalRecord" | "treatmentPlan" | "labTest" | "labPackage" | "referringProvider" | "commissionRule" | "commissionLedger" | "chatSession" | "labOrder" | "labResult" | "labResultItem" | "labSample" | "imagingOrder" | "queueToken" | "medication" | "prescriptionOrder" | "stockMovement" | "rateList" | "rateListItem" | "invoice" | "payment" | "department" | "staffMember" | "certification" | "leaveRequest" | "attendance" | "shift" | "triageAssessment" | "referral" | "message" | "survey" | "surveyQuestion" | "surveyResponse" | "surveyAnswer" | "surgery" | "operationTheater" | "surgeryTeamMember" | "patientLifestyle" | "socialDeterminant" | "mentalHealthAssessment" | "aIInsight" | "careGap" | "patientJourney" | "symptomLog" | "reminder" | "vitalSign" | "clinicalDecision" | "agentSystem" | "integration" | "integrationLog"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3027,6 +3107,356 @@ export namespace Prisma {
           count: {
             args: Prisma.TelehealthSessionCountArgs<ExtArgs>
             result: $Utils.Optional<TelehealthSessionCountAggregateOutputType> | number
+          }
+        }
+      }
+      DoctorSchedule: {
+        payload: Prisma.$DoctorSchedulePayload<ExtArgs>
+        fields: Prisma.DoctorScheduleFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DoctorScheduleFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DoctorSchedulePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DoctorScheduleFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DoctorSchedulePayload>
+          }
+          findFirst: {
+            args: Prisma.DoctorScheduleFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DoctorSchedulePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DoctorScheduleFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DoctorSchedulePayload>
+          }
+          findMany: {
+            args: Prisma.DoctorScheduleFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DoctorSchedulePayload>[]
+          }
+          create: {
+            args: Prisma.DoctorScheduleCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DoctorSchedulePayload>
+          }
+          createMany: {
+            args: Prisma.DoctorScheduleCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.DoctorScheduleCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DoctorSchedulePayload>[]
+          }
+          delete: {
+            args: Prisma.DoctorScheduleDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DoctorSchedulePayload>
+          }
+          update: {
+            args: Prisma.DoctorScheduleUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DoctorSchedulePayload>
+          }
+          deleteMany: {
+            args: Prisma.DoctorScheduleDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DoctorScheduleUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.DoctorScheduleUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DoctorSchedulePayload>
+          }
+          aggregate: {
+            args: Prisma.DoctorScheduleAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDoctorSchedule>
+          }
+          groupBy: {
+            args: Prisma.DoctorScheduleGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DoctorScheduleGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DoctorScheduleCountArgs<ExtArgs>
+            result: $Utils.Optional<DoctorScheduleCountAggregateOutputType> | number
+          }
+        }
+      }
+      DoctorAvailability: {
+        payload: Prisma.$DoctorAvailabilityPayload<ExtArgs>
+        fields: Prisma.DoctorAvailabilityFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DoctorAvailabilityFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DoctorAvailabilityPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DoctorAvailabilityFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DoctorAvailabilityPayload>
+          }
+          findFirst: {
+            args: Prisma.DoctorAvailabilityFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DoctorAvailabilityPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DoctorAvailabilityFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DoctorAvailabilityPayload>
+          }
+          findMany: {
+            args: Prisma.DoctorAvailabilityFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DoctorAvailabilityPayload>[]
+          }
+          create: {
+            args: Prisma.DoctorAvailabilityCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DoctorAvailabilityPayload>
+          }
+          createMany: {
+            args: Prisma.DoctorAvailabilityCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.DoctorAvailabilityCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DoctorAvailabilityPayload>[]
+          }
+          delete: {
+            args: Prisma.DoctorAvailabilityDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DoctorAvailabilityPayload>
+          }
+          update: {
+            args: Prisma.DoctorAvailabilityUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DoctorAvailabilityPayload>
+          }
+          deleteMany: {
+            args: Prisma.DoctorAvailabilityDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DoctorAvailabilityUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.DoctorAvailabilityUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DoctorAvailabilityPayload>
+          }
+          aggregate: {
+            args: Prisma.DoctorAvailabilityAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDoctorAvailability>
+          }
+          groupBy: {
+            args: Prisma.DoctorAvailabilityGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DoctorAvailabilityGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DoctorAvailabilityCountArgs<ExtArgs>
+            result: $Utils.Optional<DoctorAvailabilityCountAggregateOutputType> | number
+          }
+        }
+      }
+      AppointmentSlot: {
+        payload: Prisma.$AppointmentSlotPayload<ExtArgs>
+        fields: Prisma.AppointmentSlotFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AppointmentSlotFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppointmentSlotPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AppointmentSlotFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppointmentSlotPayload>
+          }
+          findFirst: {
+            args: Prisma.AppointmentSlotFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppointmentSlotPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AppointmentSlotFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppointmentSlotPayload>
+          }
+          findMany: {
+            args: Prisma.AppointmentSlotFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppointmentSlotPayload>[]
+          }
+          create: {
+            args: Prisma.AppointmentSlotCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppointmentSlotPayload>
+          }
+          createMany: {
+            args: Prisma.AppointmentSlotCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AppointmentSlotCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppointmentSlotPayload>[]
+          }
+          delete: {
+            args: Prisma.AppointmentSlotDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppointmentSlotPayload>
+          }
+          update: {
+            args: Prisma.AppointmentSlotUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppointmentSlotPayload>
+          }
+          deleteMany: {
+            args: Prisma.AppointmentSlotDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AppointmentSlotUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.AppointmentSlotUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppointmentSlotPayload>
+          }
+          aggregate: {
+            args: Prisma.AppointmentSlotAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAppointmentSlot>
+          }
+          groupBy: {
+            args: Prisma.AppointmentSlotGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AppointmentSlotGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AppointmentSlotCountArgs<ExtArgs>
+            result: $Utils.Optional<AppointmentSlotCountAggregateOutputType> | number
+          }
+        }
+      }
+      AppointmentPayment: {
+        payload: Prisma.$AppointmentPaymentPayload<ExtArgs>
+        fields: Prisma.AppointmentPaymentFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AppointmentPaymentFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppointmentPaymentPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AppointmentPaymentFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppointmentPaymentPayload>
+          }
+          findFirst: {
+            args: Prisma.AppointmentPaymentFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppointmentPaymentPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AppointmentPaymentFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppointmentPaymentPayload>
+          }
+          findMany: {
+            args: Prisma.AppointmentPaymentFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppointmentPaymentPayload>[]
+          }
+          create: {
+            args: Prisma.AppointmentPaymentCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppointmentPaymentPayload>
+          }
+          createMany: {
+            args: Prisma.AppointmentPaymentCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AppointmentPaymentCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppointmentPaymentPayload>[]
+          }
+          delete: {
+            args: Prisma.AppointmentPaymentDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppointmentPaymentPayload>
+          }
+          update: {
+            args: Prisma.AppointmentPaymentUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppointmentPaymentPayload>
+          }
+          deleteMany: {
+            args: Prisma.AppointmentPaymentDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AppointmentPaymentUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.AppointmentPaymentUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AppointmentPaymentPayload>
+          }
+          aggregate: {
+            args: Prisma.AppointmentPaymentAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAppointmentPayment>
+          }
+          groupBy: {
+            args: Prisma.AppointmentPaymentGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AppointmentPaymentGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AppointmentPaymentCountArgs<ExtArgs>
+            result: $Utils.Optional<AppointmentPaymentCountAggregateOutputType> | number
+          }
+        }
+      }
+      PaymentMethodConfig: {
+        payload: Prisma.$PaymentMethodConfigPayload<ExtArgs>
+        fields: Prisma.PaymentMethodConfigFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PaymentMethodConfigFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentMethodConfigPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PaymentMethodConfigFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentMethodConfigPayload>
+          }
+          findFirst: {
+            args: Prisma.PaymentMethodConfigFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentMethodConfigPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PaymentMethodConfigFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentMethodConfigPayload>
+          }
+          findMany: {
+            args: Prisma.PaymentMethodConfigFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentMethodConfigPayload>[]
+          }
+          create: {
+            args: Prisma.PaymentMethodConfigCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentMethodConfigPayload>
+          }
+          createMany: {
+            args: Prisma.PaymentMethodConfigCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PaymentMethodConfigCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentMethodConfigPayload>[]
+          }
+          delete: {
+            args: Prisma.PaymentMethodConfigDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentMethodConfigPayload>
+          }
+          update: {
+            args: Prisma.PaymentMethodConfigUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentMethodConfigPayload>
+          }
+          deleteMany: {
+            args: Prisma.PaymentMethodConfigDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PaymentMethodConfigUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PaymentMethodConfigUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentMethodConfigPayload>
+          }
+          aggregate: {
+            args: Prisma.PaymentMethodConfigAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePaymentMethodConfig>
+          }
+          groupBy: {
+            args: Prisma.PaymentMethodConfigGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PaymentMethodConfigGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PaymentMethodConfigCountArgs<ExtArgs>
+            result: $Utils.Optional<PaymentMethodConfigCountAggregateOutputType> | number
           }
         }
       }
@@ -6704,6 +7134,9 @@ export namespace Prisma {
     surgeryTeamMembers: number
     clinicalDecisions: number
     recordedLifestyles: number
+    schedules: number
+    availabilities: number
+    slots: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6720,6 +7153,9 @@ export namespace Prisma {
     surgeryTeamMembers?: boolean | UserCountOutputTypeCountSurgeryTeamMembersArgs
     clinicalDecisions?: boolean | UserCountOutputTypeCountClinicalDecisionsArgs
     recordedLifestyles?: boolean | UserCountOutputTypeCountRecordedLifestylesArgs
+    schedules?: boolean | UserCountOutputTypeCountSchedulesArgs
+    availabilities?: boolean | UserCountOutputTypeCountAvailabilitiesArgs
+    slots?: boolean | UserCountOutputTypeCountSlotsArgs
   }
 
   // Custom InputTypes
@@ -6822,6 +7258,27 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountRecordedLifestylesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: LifestyleHistoryWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountSchedulesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DoctorScheduleWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountAvailabilitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DoctorAvailabilityWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountSlotsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AppointmentSlotWhereInput
   }
 
 
@@ -7247,6 +7704,37 @@ export namespace Prisma {
    */
   export type AdmissionCountOutputTypeCountStatusHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AdmissionStatusHistoryWhereInput
+  }
+
+
+  /**
+   * Count Type AppointmentCountOutputType
+   */
+
+  export type AppointmentCountOutputType = {
+    payments: number
+  }
+
+  export type AppointmentCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    payments?: boolean | AppointmentCountOutputTypeCountPaymentsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * AppointmentCountOutputType without action
+   */
+  export type AppointmentCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppointmentCountOutputType
+     */
+    select?: AppointmentCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * AppointmentCountOutputType without action
+   */
+  export type AppointmentCountOutputTypeCountPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AppointmentPaymentWhereInput
   }
 
 
@@ -8836,8 +9324,24 @@ export namespace Prisma {
 
   export type AggregateUser = {
     _count: UserCountAggregateOutputType | null
+    _avg: UserAvgAggregateOutputType | null
+    _sum: UserSumAggregateOutputType | null
     _min: UserMinAggregateOutputType | null
     _max: UserMaxAggregateOutputType | null
+  }
+
+  export type UserAvgAggregateOutputType = {
+    consultationFee: number | null
+    slotDuration: number | null
+    bufferTime: number | null
+    maxDailyAppointments: number | null
+  }
+
+  export type UserSumAggregateOutputType = {
+    consultationFee: number | null
+    slotDuration: number | null
+    bufferTime: number | null
+    maxDailyAppointments: number | null
   }
 
   export type UserMinAggregateOutputType = {
@@ -8852,6 +9356,10 @@ export namespace Prisma {
     password: string | null
     avatar: string | null
     isActive: boolean | null
+    consultationFee: number | null
+    slotDuration: number | null
+    bufferTime: number | null
+    maxDailyAppointments: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -8868,6 +9376,10 @@ export namespace Prisma {
     password: string | null
     avatar: string | null
     isActive: boolean | null
+    consultationFee: number | null
+    slotDuration: number | null
+    bufferTime: number | null
+    maxDailyAppointments: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -8884,11 +9396,29 @@ export namespace Prisma {
     password: number
     avatar: number
     isActive: number
+    consultationFee: number
+    slotDuration: number
+    bufferTime: number
+    maxDailyAppointments: number
     createdAt: number
     updatedAt: number
     _all: number
   }
 
+
+  export type UserAvgAggregateInputType = {
+    consultationFee?: true
+    slotDuration?: true
+    bufferTime?: true
+    maxDailyAppointments?: true
+  }
+
+  export type UserSumAggregateInputType = {
+    consultationFee?: true
+    slotDuration?: true
+    bufferTime?: true
+    maxDailyAppointments?: true
+  }
 
   export type UserMinAggregateInputType = {
     id?: true
@@ -8902,6 +9432,10 @@ export namespace Prisma {
     password?: true
     avatar?: true
     isActive?: true
+    consultationFee?: true
+    slotDuration?: true
+    bufferTime?: true
+    maxDailyAppointments?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -8918,6 +9452,10 @@ export namespace Prisma {
     password?: true
     avatar?: true
     isActive?: true
+    consultationFee?: true
+    slotDuration?: true
+    bufferTime?: true
+    maxDailyAppointments?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -8934,6 +9472,10 @@ export namespace Prisma {
     password?: true
     avatar?: true
     isActive?: true
+    consultationFee?: true
+    slotDuration?: true
+    bufferTime?: true
+    maxDailyAppointments?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -8977,6 +9519,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: UserAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: UserSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: UserMinAggregateInputType
@@ -9007,6 +9561,8 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: UserCountAggregateInputType | true
+    _avg?: UserAvgAggregateInputType
+    _sum?: UserSumAggregateInputType
     _min?: UserMinAggregateInputType
     _max?: UserMaxAggregateInputType
   }
@@ -9023,9 +9579,15 @@ export namespace Prisma {
     password: string | null
     avatar: string | null
     isActive: boolean
+    consultationFee: number | null
+    slotDuration: number
+    bufferTime: number
+    maxDailyAppointments: number | null
     createdAt: Date
     updatedAt: Date
     _count: UserCountAggregateOutputType | null
+    _avg: UserAvgAggregateOutputType | null
+    _sum: UserSumAggregateOutputType | null
     _min: UserMinAggregateOutputType | null
     _max: UserMaxAggregateOutputType | null
   }
@@ -9056,6 +9618,10 @@ export namespace Prisma {
     password?: boolean
     avatar?: boolean
     isActive?: boolean
+    consultationFee?: boolean
+    slotDuration?: boolean
+    bufferTime?: boolean
+    maxDailyAppointments?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     patient?: boolean | User$patientArgs<ExtArgs>
@@ -9073,6 +9639,9 @@ export namespace Prisma {
     staffMember?: boolean | User$staffMemberArgs<ExtArgs>
     clinicalDecisions?: boolean | User$clinicalDecisionsArgs<ExtArgs>
     recordedLifestyles?: boolean | User$recordedLifestylesArgs<ExtArgs>
+    schedules?: boolean | User$schedulesArgs<ExtArgs>
+    availabilities?: boolean | User$availabilitiesArgs<ExtArgs>
+    slots?: boolean | User$slotsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -9088,6 +9657,10 @@ export namespace Prisma {
     password?: boolean
     avatar?: boolean
     isActive?: boolean
+    consultationFee?: boolean
+    slotDuration?: boolean
+    bufferTime?: boolean
+    maxDailyAppointments?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     patient?: boolean | User$patientArgs<ExtArgs>
@@ -9105,6 +9678,10 @@ export namespace Prisma {
     password?: boolean
     avatar?: boolean
     isActive?: boolean
+    consultationFee?: boolean
+    slotDuration?: boolean
+    bufferTime?: boolean
+    maxDailyAppointments?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
@@ -9125,6 +9702,9 @@ export namespace Prisma {
     staffMember?: boolean | User$staffMemberArgs<ExtArgs>
     clinicalDecisions?: boolean | User$clinicalDecisionsArgs<ExtArgs>
     recordedLifestyles?: boolean | User$recordedLifestylesArgs<ExtArgs>
+    schedules?: boolean | User$schedulesArgs<ExtArgs>
+    availabilities?: boolean | User$availabilitiesArgs<ExtArgs>
+    slots?: boolean | User$slotsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -9149,6 +9729,9 @@ export namespace Prisma {
       staffMember: Prisma.$StaffMemberPayload<ExtArgs> | null
       clinicalDecisions: Prisma.$ClinicalDecisionPayload<ExtArgs>[]
       recordedLifestyles: Prisma.$LifestyleHistoryPayload<ExtArgs>[]
+      schedules: Prisma.$DoctorSchedulePayload<ExtArgs>[]
+      availabilities: Prisma.$DoctorAvailabilityPayload<ExtArgs>[]
+      slots: Prisma.$AppointmentSlotPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -9162,6 +9745,10 @@ export namespace Prisma {
       password: string | null
       avatar: string | null
       isActive: boolean
+      consultationFee: number | null
+      slotDuration: number
+      bufferTime: number
+      maxDailyAppointments: number | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["user"]>
@@ -9543,6 +10130,9 @@ export namespace Prisma {
     staffMember<T extends User$staffMemberArgs<ExtArgs> = {}>(args?: Subset<T, User$staffMemberArgs<ExtArgs>>): Prisma__StaffMemberClient<$Result.GetResult<Prisma.$StaffMemberPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     clinicalDecisions<T extends User$clinicalDecisionsArgs<ExtArgs> = {}>(args?: Subset<T, User$clinicalDecisionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClinicalDecisionPayload<ExtArgs>, T, "findMany"> | Null>
     recordedLifestyles<T extends User$recordedLifestylesArgs<ExtArgs> = {}>(args?: Subset<T, User$recordedLifestylesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LifestyleHistoryPayload<ExtArgs>, T, "findMany"> | Null>
+    schedules<T extends User$schedulesArgs<ExtArgs> = {}>(args?: Subset<T, User$schedulesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DoctorSchedulePayload<ExtArgs>, T, "findMany"> | Null>
+    availabilities<T extends User$availabilitiesArgs<ExtArgs> = {}>(args?: Subset<T, User$availabilitiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DoctorAvailabilityPayload<ExtArgs>, T, "findMany"> | Null>
+    slots<T extends User$slotsArgs<ExtArgs> = {}>(args?: Subset<T, User$slotsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AppointmentSlotPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -9583,6 +10173,10 @@ export namespace Prisma {
     readonly password: FieldRef<"User", 'String'>
     readonly avatar: FieldRef<"User", 'String'>
     readonly isActive: FieldRef<"User", 'Boolean'>
+    readonly consultationFee: FieldRef<"User", 'Float'>
+    readonly slotDuration: FieldRef<"User", 'Int'>
+    readonly bufferTime: FieldRef<"User", 'Int'>
+    readonly maxDailyAppointments: FieldRef<"User", 'Int'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
     readonly updatedAt: FieldRef<"User", 'DateTime'>
   }
@@ -10190,6 +10784,66 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: LifestyleHistoryScalarFieldEnum | LifestyleHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * User.schedules
+   */
+  export type User$schedulesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DoctorSchedule
+     */
+    select?: DoctorScheduleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DoctorScheduleInclude<ExtArgs> | null
+    where?: DoctorScheduleWhereInput
+    orderBy?: DoctorScheduleOrderByWithRelationInput | DoctorScheduleOrderByWithRelationInput[]
+    cursor?: DoctorScheduleWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DoctorScheduleScalarFieldEnum | DoctorScheduleScalarFieldEnum[]
+  }
+
+  /**
+   * User.availabilities
+   */
+  export type User$availabilitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DoctorAvailability
+     */
+    select?: DoctorAvailabilitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DoctorAvailabilityInclude<ExtArgs> | null
+    where?: DoctorAvailabilityWhereInput
+    orderBy?: DoctorAvailabilityOrderByWithRelationInput | DoctorAvailabilityOrderByWithRelationInput[]
+    cursor?: DoctorAvailabilityWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DoctorAvailabilityScalarFieldEnum | DoctorAvailabilityScalarFieldEnum[]
+  }
+
+  /**
+   * User.slots
+   */
+  export type User$slotsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppointmentSlot
+     */
+    select?: AppointmentSlotSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AppointmentSlotInclude<ExtArgs> | null
+    where?: AppointmentSlotWhereInput
+    orderBy?: AppointmentSlotOrderByWithRelationInput | AppointmentSlotOrderByWithRelationInput[]
+    cursor?: AppointmentSlotWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AppointmentSlotScalarFieldEnum | AppointmentSlotScalarFieldEnum[]
   }
 
   /**
@@ -26808,10 +27462,12 @@ export namespace Prisma {
 
   export type AppointmentAvgAggregateOutputType = {
     duration: number | null
+    bufferTimeAfter: number | null
   }
 
   export type AppointmentSumAggregateOutputType = {
     duration: number | null
+    bufferTimeAfter: number | null
   }
 
   export type AppointmentMinAggregateOutputType = {
@@ -26831,6 +27487,10 @@ export namespace Prisma {
     reminderSentAt: Date | null
     checkInTime: Date | null
     checkOutTime: Date | null
+    slotId: string | null
+    paymentStatus: string | null
+    paymentRequired: boolean | null
+    bufferTimeAfter: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -26852,6 +27512,10 @@ export namespace Prisma {
     reminderSentAt: Date | null
     checkInTime: Date | null
     checkOutTime: Date | null
+    slotId: string | null
+    paymentStatus: string | null
+    paymentRequired: boolean | null
+    bufferTimeAfter: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -26874,6 +27538,10 @@ export namespace Prisma {
     checkInTime: number
     checkOutTime: number
     metadata: number
+    slotId: number
+    paymentStatus: number
+    paymentRequired: number
+    bufferTimeAfter: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -26882,10 +27550,12 @@ export namespace Prisma {
 
   export type AppointmentAvgAggregateInputType = {
     duration?: true
+    bufferTimeAfter?: true
   }
 
   export type AppointmentSumAggregateInputType = {
     duration?: true
+    bufferTimeAfter?: true
   }
 
   export type AppointmentMinAggregateInputType = {
@@ -26905,6 +27575,10 @@ export namespace Prisma {
     reminderSentAt?: true
     checkInTime?: true
     checkOutTime?: true
+    slotId?: true
+    paymentStatus?: true
+    paymentRequired?: true
+    bufferTimeAfter?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -26926,6 +27600,10 @@ export namespace Prisma {
     reminderSentAt?: true
     checkInTime?: true
     checkOutTime?: true
+    slotId?: true
+    paymentStatus?: true
+    paymentRequired?: true
+    bufferTimeAfter?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -26948,6 +27626,10 @@ export namespace Prisma {
     checkInTime?: true
     checkOutTime?: true
     metadata?: true
+    slotId?: true
+    paymentStatus?: true
+    paymentRequired?: true
+    bufferTimeAfter?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -27057,6 +27739,10 @@ export namespace Prisma {
     checkInTime: Date | null
     checkOutTime: Date | null
     metadata: JsonValue | null
+    slotId: string | null
+    paymentStatus: string
+    paymentRequired: boolean
+    bufferTimeAfter: number
     createdAt: Date
     updatedAt: Date
     _count: AppointmentCountAggregateOutputType | null
@@ -27098,11 +27784,18 @@ export namespace Prisma {
     checkInTime?: boolean
     checkOutTime?: boolean
     metadata?: boolean
+    slotId?: boolean
+    paymentStatus?: boolean
+    paymentRequired?: boolean
+    bufferTimeAfter?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     patient?: boolean | PatientDefaultArgs<ExtArgs>
     doctor?: boolean | UserDefaultArgs<ExtArgs>
     telehealthSession?: boolean | Appointment$telehealthSessionArgs<ExtArgs>
+    slot?: boolean | Appointment$slotArgs<ExtArgs>
+    payments?: boolean | Appointment$paymentsArgs<ExtArgs>
+    _count?: boolean | AppointmentCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["appointment"]>
 
   export type AppointmentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -27123,6 +27816,10 @@ export namespace Prisma {
     checkInTime?: boolean
     checkOutTime?: boolean
     metadata?: boolean
+    slotId?: boolean
+    paymentStatus?: boolean
+    paymentRequired?: boolean
+    bufferTimeAfter?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     patient?: boolean | PatientDefaultArgs<ExtArgs>
@@ -27147,6 +27844,10 @@ export namespace Prisma {
     checkInTime?: boolean
     checkOutTime?: boolean
     metadata?: boolean
+    slotId?: boolean
+    paymentStatus?: boolean
+    paymentRequired?: boolean
+    bufferTimeAfter?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
@@ -27155,6 +27856,9 @@ export namespace Prisma {
     patient?: boolean | PatientDefaultArgs<ExtArgs>
     doctor?: boolean | UserDefaultArgs<ExtArgs>
     telehealthSession?: boolean | Appointment$telehealthSessionArgs<ExtArgs>
+    slot?: boolean | Appointment$slotArgs<ExtArgs>
+    payments?: boolean | Appointment$paymentsArgs<ExtArgs>
+    _count?: boolean | AppointmentCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type AppointmentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     patient?: boolean | PatientDefaultArgs<ExtArgs>
@@ -27167,6 +27871,8 @@ export namespace Prisma {
       patient: Prisma.$PatientPayload<ExtArgs>
       doctor: Prisma.$UserPayload<ExtArgs>
       telehealthSession: Prisma.$TelehealthSessionPayload<ExtArgs> | null
+      slot: Prisma.$AppointmentSlotPayload<ExtArgs> | null
+      payments: Prisma.$AppointmentPaymentPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -27186,6 +27892,10 @@ export namespace Prisma {
       checkInTime: Date | null
       checkOutTime: Date | null
       metadata: Prisma.JsonValue | null
+      slotId: string | null
+      paymentStatus: string
+      paymentRequired: boolean
+      bufferTimeAfter: number
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["appointment"]>
@@ -27555,6 +28265,8 @@ export namespace Prisma {
     patient<T extends PatientDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PatientDefaultArgs<ExtArgs>>): Prisma__PatientClient<$Result.GetResult<Prisma.$PatientPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
     doctor<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
     telehealthSession<T extends Appointment$telehealthSessionArgs<ExtArgs> = {}>(args?: Subset<T, Appointment$telehealthSessionArgs<ExtArgs>>): Prisma__TelehealthSessionClient<$Result.GetResult<Prisma.$TelehealthSessionPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    slot<T extends Appointment$slotArgs<ExtArgs> = {}>(args?: Subset<T, Appointment$slotArgs<ExtArgs>>): Prisma__AppointmentSlotClient<$Result.GetResult<Prisma.$AppointmentSlotPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    payments<T extends Appointment$paymentsArgs<ExtArgs> = {}>(args?: Subset<T, Appointment$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AppointmentPaymentPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -27601,6 +28313,10 @@ export namespace Prisma {
     readonly checkInTime: FieldRef<"Appointment", 'DateTime'>
     readonly checkOutTime: FieldRef<"Appointment", 'DateTime'>
     readonly metadata: FieldRef<"Appointment", 'Json'>
+    readonly slotId: FieldRef<"Appointment", 'String'>
+    readonly paymentStatus: FieldRef<"Appointment", 'String'>
+    readonly paymentRequired: FieldRef<"Appointment", 'Boolean'>
+    readonly bufferTimeAfter: FieldRef<"Appointment", 'Int'>
     readonly createdAt: FieldRef<"Appointment", 'DateTime'>
     readonly updatedAt: FieldRef<"Appointment", 'DateTime'>
   }
@@ -27933,6 +28649,41 @@ export namespace Prisma {
      */
     include?: TelehealthSessionInclude<ExtArgs> | null
     where?: TelehealthSessionWhereInput
+  }
+
+  /**
+   * Appointment.slot
+   */
+  export type Appointment$slotArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppointmentSlot
+     */
+    select?: AppointmentSlotSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AppointmentSlotInclude<ExtArgs> | null
+    where?: AppointmentSlotWhereInput
+  }
+
+  /**
+   * Appointment.payments
+   */
+  export type Appointment$paymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppointmentPayment
+     */
+    select?: AppointmentPaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AppointmentPaymentInclude<ExtArgs> | null
+    where?: AppointmentPaymentWhereInput
+    orderBy?: AppointmentPaymentOrderByWithRelationInput | AppointmentPaymentOrderByWithRelationInput[]
+    cursor?: AppointmentPaymentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AppointmentPaymentScalarFieldEnum | AppointmentPaymentScalarFieldEnum[]
   }
 
   /**
@@ -28952,6 +29703,5417 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: TelehealthSessionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model DoctorSchedule
+   */
+
+  export type AggregateDoctorSchedule = {
+    _count: DoctorScheduleCountAggregateOutputType | null
+    _avg: DoctorScheduleAvgAggregateOutputType | null
+    _sum: DoctorScheduleSumAggregateOutputType | null
+    _min: DoctorScheduleMinAggregateOutputType | null
+    _max: DoctorScheduleMaxAggregateOutputType | null
+  }
+
+  export type DoctorScheduleAvgAggregateOutputType = {
+    dayOfWeek: number | null
+    slotDuration: number | null
+    bufferTime: number | null
+  }
+
+  export type DoctorScheduleSumAggregateOutputType = {
+    dayOfWeek: number | null
+    slotDuration: number | null
+    bufferTime: number | null
+  }
+
+  export type DoctorScheduleMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    doctorId: string | null
+    dayOfWeek: number | null
+    startTime: string | null
+    endTime: string | null
+    slotDuration: number | null
+    bufferTime: number | null
+    breakStartTime: string | null
+    breakEndTime: string | null
+    isActive: boolean | null
+    effectiveFrom: Date | null
+    effectiveUntil: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type DoctorScheduleMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    doctorId: string | null
+    dayOfWeek: number | null
+    startTime: string | null
+    endTime: string | null
+    slotDuration: number | null
+    bufferTime: number | null
+    breakStartTime: string | null
+    breakEndTime: string | null
+    isActive: boolean | null
+    effectiveFrom: Date | null
+    effectiveUntil: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type DoctorScheduleCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    doctorId: number
+    dayOfWeek: number
+    startTime: number
+    endTime: number
+    slotDuration: number
+    bufferTime: number
+    breakStartTime: number
+    breakEndTime: number
+    isActive: number
+    effectiveFrom: number
+    effectiveUntil: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type DoctorScheduleAvgAggregateInputType = {
+    dayOfWeek?: true
+    slotDuration?: true
+    bufferTime?: true
+  }
+
+  export type DoctorScheduleSumAggregateInputType = {
+    dayOfWeek?: true
+    slotDuration?: true
+    bufferTime?: true
+  }
+
+  export type DoctorScheduleMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    doctorId?: true
+    dayOfWeek?: true
+    startTime?: true
+    endTime?: true
+    slotDuration?: true
+    bufferTime?: true
+    breakStartTime?: true
+    breakEndTime?: true
+    isActive?: true
+    effectiveFrom?: true
+    effectiveUntil?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type DoctorScheduleMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    doctorId?: true
+    dayOfWeek?: true
+    startTime?: true
+    endTime?: true
+    slotDuration?: true
+    bufferTime?: true
+    breakStartTime?: true
+    breakEndTime?: true
+    isActive?: true
+    effectiveFrom?: true
+    effectiveUntil?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type DoctorScheduleCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    doctorId?: true
+    dayOfWeek?: true
+    startTime?: true
+    endTime?: true
+    slotDuration?: true
+    bufferTime?: true
+    breakStartTime?: true
+    breakEndTime?: true
+    isActive?: true
+    effectiveFrom?: true
+    effectiveUntil?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type DoctorScheduleAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DoctorSchedule to aggregate.
+     */
+    where?: DoctorScheduleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DoctorSchedules to fetch.
+     */
+    orderBy?: DoctorScheduleOrderByWithRelationInput | DoctorScheduleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DoctorScheduleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DoctorSchedules from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DoctorSchedules.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned DoctorSchedules
+    **/
+    _count?: true | DoctorScheduleCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: DoctorScheduleAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: DoctorScheduleSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DoctorScheduleMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DoctorScheduleMaxAggregateInputType
+  }
+
+  export type GetDoctorScheduleAggregateType<T extends DoctorScheduleAggregateArgs> = {
+        [P in keyof T & keyof AggregateDoctorSchedule]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDoctorSchedule[P]>
+      : GetScalarType<T[P], AggregateDoctorSchedule[P]>
+  }
+
+
+
+
+  export type DoctorScheduleGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DoctorScheduleWhereInput
+    orderBy?: DoctorScheduleOrderByWithAggregationInput | DoctorScheduleOrderByWithAggregationInput[]
+    by: DoctorScheduleScalarFieldEnum[] | DoctorScheduleScalarFieldEnum
+    having?: DoctorScheduleScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DoctorScheduleCountAggregateInputType | true
+    _avg?: DoctorScheduleAvgAggregateInputType
+    _sum?: DoctorScheduleSumAggregateInputType
+    _min?: DoctorScheduleMinAggregateInputType
+    _max?: DoctorScheduleMaxAggregateInputType
+  }
+
+  export type DoctorScheduleGroupByOutputType = {
+    id: string
+    tenantId: string
+    doctorId: string
+    dayOfWeek: number
+    startTime: string
+    endTime: string
+    slotDuration: number
+    bufferTime: number
+    breakStartTime: string | null
+    breakEndTime: string | null
+    isActive: boolean
+    effectiveFrom: Date
+    effectiveUntil: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: DoctorScheduleCountAggregateOutputType | null
+    _avg: DoctorScheduleAvgAggregateOutputType | null
+    _sum: DoctorScheduleSumAggregateOutputType | null
+    _min: DoctorScheduleMinAggregateOutputType | null
+    _max: DoctorScheduleMaxAggregateOutputType | null
+  }
+
+  type GetDoctorScheduleGroupByPayload<T extends DoctorScheduleGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DoctorScheduleGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DoctorScheduleGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DoctorScheduleGroupByOutputType[P]>
+            : GetScalarType<T[P], DoctorScheduleGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DoctorScheduleSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    doctorId?: boolean
+    dayOfWeek?: boolean
+    startTime?: boolean
+    endTime?: boolean
+    slotDuration?: boolean
+    bufferTime?: boolean
+    breakStartTime?: boolean
+    breakEndTime?: boolean
+    isActive?: boolean
+    effectiveFrom?: boolean
+    effectiveUntil?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    doctor?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["doctorSchedule"]>
+
+  export type DoctorScheduleSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    doctorId?: boolean
+    dayOfWeek?: boolean
+    startTime?: boolean
+    endTime?: boolean
+    slotDuration?: boolean
+    bufferTime?: boolean
+    breakStartTime?: boolean
+    breakEndTime?: boolean
+    isActive?: boolean
+    effectiveFrom?: boolean
+    effectiveUntil?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    doctor?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["doctorSchedule"]>
+
+  export type DoctorScheduleSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    doctorId?: boolean
+    dayOfWeek?: boolean
+    startTime?: boolean
+    endTime?: boolean
+    slotDuration?: boolean
+    bufferTime?: boolean
+    breakStartTime?: boolean
+    breakEndTime?: boolean
+    isActive?: boolean
+    effectiveFrom?: boolean
+    effectiveUntil?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type DoctorScheduleInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    doctor?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type DoctorScheduleIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    doctor?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $DoctorSchedulePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "DoctorSchedule"
+    objects: {
+      doctor: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      doctorId: string
+      dayOfWeek: number
+      startTime: string
+      endTime: string
+      slotDuration: number
+      bufferTime: number
+      breakStartTime: string | null
+      breakEndTime: string | null
+      isActive: boolean
+      effectiveFrom: Date
+      effectiveUntil: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["doctorSchedule"]>
+    composites: {}
+  }
+
+  type DoctorScheduleGetPayload<S extends boolean | null | undefined | DoctorScheduleDefaultArgs> = $Result.GetResult<Prisma.$DoctorSchedulePayload, S>
+
+  type DoctorScheduleCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<DoctorScheduleFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: DoctorScheduleCountAggregateInputType | true
+    }
+
+  export interface DoctorScheduleDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['DoctorSchedule'], meta: { name: 'DoctorSchedule' } }
+    /**
+     * Find zero or one DoctorSchedule that matches the filter.
+     * @param {DoctorScheduleFindUniqueArgs} args - Arguments to find a DoctorSchedule
+     * @example
+     * // Get one DoctorSchedule
+     * const doctorSchedule = await prisma.doctorSchedule.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DoctorScheduleFindUniqueArgs>(args: SelectSubset<T, DoctorScheduleFindUniqueArgs<ExtArgs>>): Prisma__DoctorScheduleClient<$Result.GetResult<Prisma.$DoctorSchedulePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one DoctorSchedule that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {DoctorScheduleFindUniqueOrThrowArgs} args - Arguments to find a DoctorSchedule
+     * @example
+     * // Get one DoctorSchedule
+     * const doctorSchedule = await prisma.doctorSchedule.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DoctorScheduleFindUniqueOrThrowArgs>(args: SelectSubset<T, DoctorScheduleFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DoctorScheduleClient<$Result.GetResult<Prisma.$DoctorSchedulePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first DoctorSchedule that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DoctorScheduleFindFirstArgs} args - Arguments to find a DoctorSchedule
+     * @example
+     * // Get one DoctorSchedule
+     * const doctorSchedule = await prisma.doctorSchedule.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DoctorScheduleFindFirstArgs>(args?: SelectSubset<T, DoctorScheduleFindFirstArgs<ExtArgs>>): Prisma__DoctorScheduleClient<$Result.GetResult<Prisma.$DoctorSchedulePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first DoctorSchedule that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DoctorScheduleFindFirstOrThrowArgs} args - Arguments to find a DoctorSchedule
+     * @example
+     * // Get one DoctorSchedule
+     * const doctorSchedule = await prisma.doctorSchedule.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DoctorScheduleFindFirstOrThrowArgs>(args?: SelectSubset<T, DoctorScheduleFindFirstOrThrowArgs<ExtArgs>>): Prisma__DoctorScheduleClient<$Result.GetResult<Prisma.$DoctorSchedulePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more DoctorSchedules that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DoctorScheduleFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all DoctorSchedules
+     * const doctorSchedules = await prisma.doctorSchedule.findMany()
+     * 
+     * // Get first 10 DoctorSchedules
+     * const doctorSchedules = await prisma.doctorSchedule.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const doctorScheduleWithIdOnly = await prisma.doctorSchedule.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends DoctorScheduleFindManyArgs>(args?: SelectSubset<T, DoctorScheduleFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DoctorSchedulePayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a DoctorSchedule.
+     * @param {DoctorScheduleCreateArgs} args - Arguments to create a DoctorSchedule.
+     * @example
+     * // Create one DoctorSchedule
+     * const DoctorSchedule = await prisma.doctorSchedule.create({
+     *   data: {
+     *     // ... data to create a DoctorSchedule
+     *   }
+     * })
+     * 
+     */
+    create<T extends DoctorScheduleCreateArgs>(args: SelectSubset<T, DoctorScheduleCreateArgs<ExtArgs>>): Prisma__DoctorScheduleClient<$Result.GetResult<Prisma.$DoctorSchedulePayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many DoctorSchedules.
+     * @param {DoctorScheduleCreateManyArgs} args - Arguments to create many DoctorSchedules.
+     * @example
+     * // Create many DoctorSchedules
+     * const doctorSchedule = await prisma.doctorSchedule.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DoctorScheduleCreateManyArgs>(args?: SelectSubset<T, DoctorScheduleCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many DoctorSchedules and returns the data saved in the database.
+     * @param {DoctorScheduleCreateManyAndReturnArgs} args - Arguments to create many DoctorSchedules.
+     * @example
+     * // Create many DoctorSchedules
+     * const doctorSchedule = await prisma.doctorSchedule.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many DoctorSchedules and only return the `id`
+     * const doctorScheduleWithIdOnly = await prisma.doctorSchedule.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends DoctorScheduleCreateManyAndReturnArgs>(args?: SelectSubset<T, DoctorScheduleCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DoctorSchedulePayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a DoctorSchedule.
+     * @param {DoctorScheduleDeleteArgs} args - Arguments to delete one DoctorSchedule.
+     * @example
+     * // Delete one DoctorSchedule
+     * const DoctorSchedule = await prisma.doctorSchedule.delete({
+     *   where: {
+     *     // ... filter to delete one DoctorSchedule
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DoctorScheduleDeleteArgs>(args: SelectSubset<T, DoctorScheduleDeleteArgs<ExtArgs>>): Prisma__DoctorScheduleClient<$Result.GetResult<Prisma.$DoctorSchedulePayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one DoctorSchedule.
+     * @param {DoctorScheduleUpdateArgs} args - Arguments to update one DoctorSchedule.
+     * @example
+     * // Update one DoctorSchedule
+     * const doctorSchedule = await prisma.doctorSchedule.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DoctorScheduleUpdateArgs>(args: SelectSubset<T, DoctorScheduleUpdateArgs<ExtArgs>>): Prisma__DoctorScheduleClient<$Result.GetResult<Prisma.$DoctorSchedulePayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more DoctorSchedules.
+     * @param {DoctorScheduleDeleteManyArgs} args - Arguments to filter DoctorSchedules to delete.
+     * @example
+     * // Delete a few DoctorSchedules
+     * const { count } = await prisma.doctorSchedule.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DoctorScheduleDeleteManyArgs>(args?: SelectSubset<T, DoctorScheduleDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DoctorSchedules.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DoctorScheduleUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many DoctorSchedules
+     * const doctorSchedule = await prisma.doctorSchedule.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DoctorScheduleUpdateManyArgs>(args: SelectSubset<T, DoctorScheduleUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one DoctorSchedule.
+     * @param {DoctorScheduleUpsertArgs} args - Arguments to update or create a DoctorSchedule.
+     * @example
+     * // Update or create a DoctorSchedule
+     * const doctorSchedule = await prisma.doctorSchedule.upsert({
+     *   create: {
+     *     // ... data to create a DoctorSchedule
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the DoctorSchedule we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DoctorScheduleUpsertArgs>(args: SelectSubset<T, DoctorScheduleUpsertArgs<ExtArgs>>): Prisma__DoctorScheduleClient<$Result.GetResult<Prisma.$DoctorSchedulePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of DoctorSchedules.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DoctorScheduleCountArgs} args - Arguments to filter DoctorSchedules to count.
+     * @example
+     * // Count the number of DoctorSchedules
+     * const count = await prisma.doctorSchedule.count({
+     *   where: {
+     *     // ... the filter for the DoctorSchedules we want to count
+     *   }
+     * })
+    **/
+    count<T extends DoctorScheduleCountArgs>(
+      args?: Subset<T, DoctorScheduleCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DoctorScheduleCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a DoctorSchedule.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DoctorScheduleAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DoctorScheduleAggregateArgs>(args: Subset<T, DoctorScheduleAggregateArgs>): Prisma.PrismaPromise<GetDoctorScheduleAggregateType<T>>
+
+    /**
+     * Group by DoctorSchedule.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DoctorScheduleGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DoctorScheduleGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DoctorScheduleGroupByArgs['orderBy'] }
+        : { orderBy?: DoctorScheduleGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DoctorScheduleGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDoctorScheduleGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the DoctorSchedule model
+   */
+  readonly fields: DoctorScheduleFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for DoctorSchedule.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DoctorScheduleClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    doctor<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the DoctorSchedule model
+   */ 
+  interface DoctorScheduleFieldRefs {
+    readonly id: FieldRef<"DoctorSchedule", 'String'>
+    readonly tenantId: FieldRef<"DoctorSchedule", 'String'>
+    readonly doctorId: FieldRef<"DoctorSchedule", 'String'>
+    readonly dayOfWeek: FieldRef<"DoctorSchedule", 'Int'>
+    readonly startTime: FieldRef<"DoctorSchedule", 'String'>
+    readonly endTime: FieldRef<"DoctorSchedule", 'String'>
+    readonly slotDuration: FieldRef<"DoctorSchedule", 'Int'>
+    readonly bufferTime: FieldRef<"DoctorSchedule", 'Int'>
+    readonly breakStartTime: FieldRef<"DoctorSchedule", 'String'>
+    readonly breakEndTime: FieldRef<"DoctorSchedule", 'String'>
+    readonly isActive: FieldRef<"DoctorSchedule", 'Boolean'>
+    readonly effectiveFrom: FieldRef<"DoctorSchedule", 'DateTime'>
+    readonly effectiveUntil: FieldRef<"DoctorSchedule", 'DateTime'>
+    readonly createdAt: FieldRef<"DoctorSchedule", 'DateTime'>
+    readonly updatedAt: FieldRef<"DoctorSchedule", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * DoctorSchedule findUnique
+   */
+  export type DoctorScheduleFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DoctorSchedule
+     */
+    select?: DoctorScheduleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DoctorScheduleInclude<ExtArgs> | null
+    /**
+     * Filter, which DoctorSchedule to fetch.
+     */
+    where: DoctorScheduleWhereUniqueInput
+  }
+
+  /**
+   * DoctorSchedule findUniqueOrThrow
+   */
+  export type DoctorScheduleFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DoctorSchedule
+     */
+    select?: DoctorScheduleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DoctorScheduleInclude<ExtArgs> | null
+    /**
+     * Filter, which DoctorSchedule to fetch.
+     */
+    where: DoctorScheduleWhereUniqueInput
+  }
+
+  /**
+   * DoctorSchedule findFirst
+   */
+  export type DoctorScheduleFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DoctorSchedule
+     */
+    select?: DoctorScheduleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DoctorScheduleInclude<ExtArgs> | null
+    /**
+     * Filter, which DoctorSchedule to fetch.
+     */
+    where?: DoctorScheduleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DoctorSchedules to fetch.
+     */
+    orderBy?: DoctorScheduleOrderByWithRelationInput | DoctorScheduleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DoctorSchedules.
+     */
+    cursor?: DoctorScheduleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DoctorSchedules from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DoctorSchedules.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DoctorSchedules.
+     */
+    distinct?: DoctorScheduleScalarFieldEnum | DoctorScheduleScalarFieldEnum[]
+  }
+
+  /**
+   * DoctorSchedule findFirstOrThrow
+   */
+  export type DoctorScheduleFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DoctorSchedule
+     */
+    select?: DoctorScheduleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DoctorScheduleInclude<ExtArgs> | null
+    /**
+     * Filter, which DoctorSchedule to fetch.
+     */
+    where?: DoctorScheduleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DoctorSchedules to fetch.
+     */
+    orderBy?: DoctorScheduleOrderByWithRelationInput | DoctorScheduleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DoctorSchedules.
+     */
+    cursor?: DoctorScheduleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DoctorSchedules from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DoctorSchedules.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DoctorSchedules.
+     */
+    distinct?: DoctorScheduleScalarFieldEnum | DoctorScheduleScalarFieldEnum[]
+  }
+
+  /**
+   * DoctorSchedule findMany
+   */
+  export type DoctorScheduleFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DoctorSchedule
+     */
+    select?: DoctorScheduleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DoctorScheduleInclude<ExtArgs> | null
+    /**
+     * Filter, which DoctorSchedules to fetch.
+     */
+    where?: DoctorScheduleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DoctorSchedules to fetch.
+     */
+    orderBy?: DoctorScheduleOrderByWithRelationInput | DoctorScheduleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing DoctorSchedules.
+     */
+    cursor?: DoctorScheduleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DoctorSchedules from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DoctorSchedules.
+     */
+    skip?: number
+    distinct?: DoctorScheduleScalarFieldEnum | DoctorScheduleScalarFieldEnum[]
+  }
+
+  /**
+   * DoctorSchedule create
+   */
+  export type DoctorScheduleCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DoctorSchedule
+     */
+    select?: DoctorScheduleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DoctorScheduleInclude<ExtArgs> | null
+    /**
+     * The data needed to create a DoctorSchedule.
+     */
+    data: XOR<DoctorScheduleCreateInput, DoctorScheduleUncheckedCreateInput>
+  }
+
+  /**
+   * DoctorSchedule createMany
+   */
+  export type DoctorScheduleCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many DoctorSchedules.
+     */
+    data: DoctorScheduleCreateManyInput | DoctorScheduleCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DoctorSchedule createManyAndReturn
+   */
+  export type DoctorScheduleCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DoctorSchedule
+     */
+    select?: DoctorScheduleSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many DoctorSchedules.
+     */
+    data: DoctorScheduleCreateManyInput | DoctorScheduleCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DoctorScheduleIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * DoctorSchedule update
+   */
+  export type DoctorScheduleUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DoctorSchedule
+     */
+    select?: DoctorScheduleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DoctorScheduleInclude<ExtArgs> | null
+    /**
+     * The data needed to update a DoctorSchedule.
+     */
+    data: XOR<DoctorScheduleUpdateInput, DoctorScheduleUncheckedUpdateInput>
+    /**
+     * Choose, which DoctorSchedule to update.
+     */
+    where: DoctorScheduleWhereUniqueInput
+  }
+
+  /**
+   * DoctorSchedule updateMany
+   */
+  export type DoctorScheduleUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update DoctorSchedules.
+     */
+    data: XOR<DoctorScheduleUpdateManyMutationInput, DoctorScheduleUncheckedUpdateManyInput>
+    /**
+     * Filter which DoctorSchedules to update
+     */
+    where?: DoctorScheduleWhereInput
+  }
+
+  /**
+   * DoctorSchedule upsert
+   */
+  export type DoctorScheduleUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DoctorSchedule
+     */
+    select?: DoctorScheduleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DoctorScheduleInclude<ExtArgs> | null
+    /**
+     * The filter to search for the DoctorSchedule to update in case it exists.
+     */
+    where: DoctorScheduleWhereUniqueInput
+    /**
+     * In case the DoctorSchedule found by the `where` argument doesn't exist, create a new DoctorSchedule with this data.
+     */
+    create: XOR<DoctorScheduleCreateInput, DoctorScheduleUncheckedCreateInput>
+    /**
+     * In case the DoctorSchedule was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DoctorScheduleUpdateInput, DoctorScheduleUncheckedUpdateInput>
+  }
+
+  /**
+   * DoctorSchedule delete
+   */
+  export type DoctorScheduleDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DoctorSchedule
+     */
+    select?: DoctorScheduleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DoctorScheduleInclude<ExtArgs> | null
+    /**
+     * Filter which DoctorSchedule to delete.
+     */
+    where: DoctorScheduleWhereUniqueInput
+  }
+
+  /**
+   * DoctorSchedule deleteMany
+   */
+  export type DoctorScheduleDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DoctorSchedules to delete
+     */
+    where?: DoctorScheduleWhereInput
+  }
+
+  /**
+   * DoctorSchedule without action
+   */
+  export type DoctorScheduleDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DoctorSchedule
+     */
+    select?: DoctorScheduleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DoctorScheduleInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model DoctorAvailability
+   */
+
+  export type AggregateDoctorAvailability = {
+    _count: DoctorAvailabilityCountAggregateOutputType | null
+    _min: DoctorAvailabilityMinAggregateOutputType | null
+    _max: DoctorAvailabilityMaxAggregateOutputType | null
+  }
+
+  export type DoctorAvailabilityMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    doctorId: string | null
+    date: Date | null
+    isAvailable: boolean | null
+    startTime: string | null
+    endTime: string | null
+    reason: string | null
+    notes: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type DoctorAvailabilityMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    doctorId: string | null
+    date: Date | null
+    isAvailable: boolean | null
+    startTime: string | null
+    endTime: string | null
+    reason: string | null
+    notes: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type DoctorAvailabilityCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    doctorId: number
+    date: number
+    isAvailable: number
+    startTime: number
+    endTime: number
+    reason: number
+    notes: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type DoctorAvailabilityMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    doctorId?: true
+    date?: true
+    isAvailable?: true
+    startTime?: true
+    endTime?: true
+    reason?: true
+    notes?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type DoctorAvailabilityMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    doctorId?: true
+    date?: true
+    isAvailable?: true
+    startTime?: true
+    endTime?: true
+    reason?: true
+    notes?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type DoctorAvailabilityCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    doctorId?: true
+    date?: true
+    isAvailable?: true
+    startTime?: true
+    endTime?: true
+    reason?: true
+    notes?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type DoctorAvailabilityAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DoctorAvailability to aggregate.
+     */
+    where?: DoctorAvailabilityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DoctorAvailabilities to fetch.
+     */
+    orderBy?: DoctorAvailabilityOrderByWithRelationInput | DoctorAvailabilityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DoctorAvailabilityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DoctorAvailabilities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DoctorAvailabilities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned DoctorAvailabilities
+    **/
+    _count?: true | DoctorAvailabilityCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DoctorAvailabilityMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DoctorAvailabilityMaxAggregateInputType
+  }
+
+  export type GetDoctorAvailabilityAggregateType<T extends DoctorAvailabilityAggregateArgs> = {
+        [P in keyof T & keyof AggregateDoctorAvailability]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDoctorAvailability[P]>
+      : GetScalarType<T[P], AggregateDoctorAvailability[P]>
+  }
+
+
+
+
+  export type DoctorAvailabilityGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DoctorAvailabilityWhereInput
+    orderBy?: DoctorAvailabilityOrderByWithAggregationInput | DoctorAvailabilityOrderByWithAggregationInput[]
+    by: DoctorAvailabilityScalarFieldEnum[] | DoctorAvailabilityScalarFieldEnum
+    having?: DoctorAvailabilityScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DoctorAvailabilityCountAggregateInputType | true
+    _min?: DoctorAvailabilityMinAggregateInputType
+    _max?: DoctorAvailabilityMaxAggregateInputType
+  }
+
+  export type DoctorAvailabilityGroupByOutputType = {
+    id: string
+    tenantId: string
+    doctorId: string
+    date: Date
+    isAvailable: boolean
+    startTime: string | null
+    endTime: string | null
+    reason: string | null
+    notes: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: DoctorAvailabilityCountAggregateOutputType | null
+    _min: DoctorAvailabilityMinAggregateOutputType | null
+    _max: DoctorAvailabilityMaxAggregateOutputType | null
+  }
+
+  type GetDoctorAvailabilityGroupByPayload<T extends DoctorAvailabilityGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DoctorAvailabilityGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DoctorAvailabilityGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DoctorAvailabilityGroupByOutputType[P]>
+            : GetScalarType<T[P], DoctorAvailabilityGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DoctorAvailabilitySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    doctorId?: boolean
+    date?: boolean
+    isAvailable?: boolean
+    startTime?: boolean
+    endTime?: boolean
+    reason?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    doctor?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["doctorAvailability"]>
+
+  export type DoctorAvailabilitySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    doctorId?: boolean
+    date?: boolean
+    isAvailable?: boolean
+    startTime?: boolean
+    endTime?: boolean
+    reason?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    doctor?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["doctorAvailability"]>
+
+  export type DoctorAvailabilitySelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    doctorId?: boolean
+    date?: boolean
+    isAvailable?: boolean
+    startTime?: boolean
+    endTime?: boolean
+    reason?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type DoctorAvailabilityInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    doctor?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type DoctorAvailabilityIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    doctor?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $DoctorAvailabilityPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "DoctorAvailability"
+    objects: {
+      doctor: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      doctorId: string
+      date: Date
+      isAvailable: boolean
+      startTime: string | null
+      endTime: string | null
+      reason: string | null
+      notes: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["doctorAvailability"]>
+    composites: {}
+  }
+
+  type DoctorAvailabilityGetPayload<S extends boolean | null | undefined | DoctorAvailabilityDefaultArgs> = $Result.GetResult<Prisma.$DoctorAvailabilityPayload, S>
+
+  type DoctorAvailabilityCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<DoctorAvailabilityFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: DoctorAvailabilityCountAggregateInputType | true
+    }
+
+  export interface DoctorAvailabilityDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['DoctorAvailability'], meta: { name: 'DoctorAvailability' } }
+    /**
+     * Find zero or one DoctorAvailability that matches the filter.
+     * @param {DoctorAvailabilityFindUniqueArgs} args - Arguments to find a DoctorAvailability
+     * @example
+     * // Get one DoctorAvailability
+     * const doctorAvailability = await prisma.doctorAvailability.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DoctorAvailabilityFindUniqueArgs>(args: SelectSubset<T, DoctorAvailabilityFindUniqueArgs<ExtArgs>>): Prisma__DoctorAvailabilityClient<$Result.GetResult<Prisma.$DoctorAvailabilityPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one DoctorAvailability that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {DoctorAvailabilityFindUniqueOrThrowArgs} args - Arguments to find a DoctorAvailability
+     * @example
+     * // Get one DoctorAvailability
+     * const doctorAvailability = await prisma.doctorAvailability.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DoctorAvailabilityFindUniqueOrThrowArgs>(args: SelectSubset<T, DoctorAvailabilityFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DoctorAvailabilityClient<$Result.GetResult<Prisma.$DoctorAvailabilityPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first DoctorAvailability that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DoctorAvailabilityFindFirstArgs} args - Arguments to find a DoctorAvailability
+     * @example
+     * // Get one DoctorAvailability
+     * const doctorAvailability = await prisma.doctorAvailability.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DoctorAvailabilityFindFirstArgs>(args?: SelectSubset<T, DoctorAvailabilityFindFirstArgs<ExtArgs>>): Prisma__DoctorAvailabilityClient<$Result.GetResult<Prisma.$DoctorAvailabilityPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first DoctorAvailability that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DoctorAvailabilityFindFirstOrThrowArgs} args - Arguments to find a DoctorAvailability
+     * @example
+     * // Get one DoctorAvailability
+     * const doctorAvailability = await prisma.doctorAvailability.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DoctorAvailabilityFindFirstOrThrowArgs>(args?: SelectSubset<T, DoctorAvailabilityFindFirstOrThrowArgs<ExtArgs>>): Prisma__DoctorAvailabilityClient<$Result.GetResult<Prisma.$DoctorAvailabilityPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more DoctorAvailabilities that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DoctorAvailabilityFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all DoctorAvailabilities
+     * const doctorAvailabilities = await prisma.doctorAvailability.findMany()
+     * 
+     * // Get first 10 DoctorAvailabilities
+     * const doctorAvailabilities = await prisma.doctorAvailability.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const doctorAvailabilityWithIdOnly = await prisma.doctorAvailability.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends DoctorAvailabilityFindManyArgs>(args?: SelectSubset<T, DoctorAvailabilityFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DoctorAvailabilityPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a DoctorAvailability.
+     * @param {DoctorAvailabilityCreateArgs} args - Arguments to create a DoctorAvailability.
+     * @example
+     * // Create one DoctorAvailability
+     * const DoctorAvailability = await prisma.doctorAvailability.create({
+     *   data: {
+     *     // ... data to create a DoctorAvailability
+     *   }
+     * })
+     * 
+     */
+    create<T extends DoctorAvailabilityCreateArgs>(args: SelectSubset<T, DoctorAvailabilityCreateArgs<ExtArgs>>): Prisma__DoctorAvailabilityClient<$Result.GetResult<Prisma.$DoctorAvailabilityPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many DoctorAvailabilities.
+     * @param {DoctorAvailabilityCreateManyArgs} args - Arguments to create many DoctorAvailabilities.
+     * @example
+     * // Create many DoctorAvailabilities
+     * const doctorAvailability = await prisma.doctorAvailability.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DoctorAvailabilityCreateManyArgs>(args?: SelectSubset<T, DoctorAvailabilityCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many DoctorAvailabilities and returns the data saved in the database.
+     * @param {DoctorAvailabilityCreateManyAndReturnArgs} args - Arguments to create many DoctorAvailabilities.
+     * @example
+     * // Create many DoctorAvailabilities
+     * const doctorAvailability = await prisma.doctorAvailability.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many DoctorAvailabilities and only return the `id`
+     * const doctorAvailabilityWithIdOnly = await prisma.doctorAvailability.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends DoctorAvailabilityCreateManyAndReturnArgs>(args?: SelectSubset<T, DoctorAvailabilityCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DoctorAvailabilityPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a DoctorAvailability.
+     * @param {DoctorAvailabilityDeleteArgs} args - Arguments to delete one DoctorAvailability.
+     * @example
+     * // Delete one DoctorAvailability
+     * const DoctorAvailability = await prisma.doctorAvailability.delete({
+     *   where: {
+     *     // ... filter to delete one DoctorAvailability
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DoctorAvailabilityDeleteArgs>(args: SelectSubset<T, DoctorAvailabilityDeleteArgs<ExtArgs>>): Prisma__DoctorAvailabilityClient<$Result.GetResult<Prisma.$DoctorAvailabilityPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one DoctorAvailability.
+     * @param {DoctorAvailabilityUpdateArgs} args - Arguments to update one DoctorAvailability.
+     * @example
+     * // Update one DoctorAvailability
+     * const doctorAvailability = await prisma.doctorAvailability.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DoctorAvailabilityUpdateArgs>(args: SelectSubset<T, DoctorAvailabilityUpdateArgs<ExtArgs>>): Prisma__DoctorAvailabilityClient<$Result.GetResult<Prisma.$DoctorAvailabilityPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more DoctorAvailabilities.
+     * @param {DoctorAvailabilityDeleteManyArgs} args - Arguments to filter DoctorAvailabilities to delete.
+     * @example
+     * // Delete a few DoctorAvailabilities
+     * const { count } = await prisma.doctorAvailability.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DoctorAvailabilityDeleteManyArgs>(args?: SelectSubset<T, DoctorAvailabilityDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DoctorAvailabilities.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DoctorAvailabilityUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many DoctorAvailabilities
+     * const doctorAvailability = await prisma.doctorAvailability.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DoctorAvailabilityUpdateManyArgs>(args: SelectSubset<T, DoctorAvailabilityUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one DoctorAvailability.
+     * @param {DoctorAvailabilityUpsertArgs} args - Arguments to update or create a DoctorAvailability.
+     * @example
+     * // Update or create a DoctorAvailability
+     * const doctorAvailability = await prisma.doctorAvailability.upsert({
+     *   create: {
+     *     // ... data to create a DoctorAvailability
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the DoctorAvailability we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DoctorAvailabilityUpsertArgs>(args: SelectSubset<T, DoctorAvailabilityUpsertArgs<ExtArgs>>): Prisma__DoctorAvailabilityClient<$Result.GetResult<Prisma.$DoctorAvailabilityPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of DoctorAvailabilities.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DoctorAvailabilityCountArgs} args - Arguments to filter DoctorAvailabilities to count.
+     * @example
+     * // Count the number of DoctorAvailabilities
+     * const count = await prisma.doctorAvailability.count({
+     *   where: {
+     *     // ... the filter for the DoctorAvailabilities we want to count
+     *   }
+     * })
+    **/
+    count<T extends DoctorAvailabilityCountArgs>(
+      args?: Subset<T, DoctorAvailabilityCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DoctorAvailabilityCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a DoctorAvailability.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DoctorAvailabilityAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DoctorAvailabilityAggregateArgs>(args: Subset<T, DoctorAvailabilityAggregateArgs>): Prisma.PrismaPromise<GetDoctorAvailabilityAggregateType<T>>
+
+    /**
+     * Group by DoctorAvailability.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DoctorAvailabilityGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DoctorAvailabilityGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DoctorAvailabilityGroupByArgs['orderBy'] }
+        : { orderBy?: DoctorAvailabilityGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DoctorAvailabilityGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDoctorAvailabilityGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the DoctorAvailability model
+   */
+  readonly fields: DoctorAvailabilityFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for DoctorAvailability.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DoctorAvailabilityClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    doctor<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the DoctorAvailability model
+   */ 
+  interface DoctorAvailabilityFieldRefs {
+    readonly id: FieldRef<"DoctorAvailability", 'String'>
+    readonly tenantId: FieldRef<"DoctorAvailability", 'String'>
+    readonly doctorId: FieldRef<"DoctorAvailability", 'String'>
+    readonly date: FieldRef<"DoctorAvailability", 'DateTime'>
+    readonly isAvailable: FieldRef<"DoctorAvailability", 'Boolean'>
+    readonly startTime: FieldRef<"DoctorAvailability", 'String'>
+    readonly endTime: FieldRef<"DoctorAvailability", 'String'>
+    readonly reason: FieldRef<"DoctorAvailability", 'String'>
+    readonly notes: FieldRef<"DoctorAvailability", 'String'>
+    readonly createdAt: FieldRef<"DoctorAvailability", 'DateTime'>
+    readonly updatedAt: FieldRef<"DoctorAvailability", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * DoctorAvailability findUnique
+   */
+  export type DoctorAvailabilityFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DoctorAvailability
+     */
+    select?: DoctorAvailabilitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DoctorAvailabilityInclude<ExtArgs> | null
+    /**
+     * Filter, which DoctorAvailability to fetch.
+     */
+    where: DoctorAvailabilityWhereUniqueInput
+  }
+
+  /**
+   * DoctorAvailability findUniqueOrThrow
+   */
+  export type DoctorAvailabilityFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DoctorAvailability
+     */
+    select?: DoctorAvailabilitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DoctorAvailabilityInclude<ExtArgs> | null
+    /**
+     * Filter, which DoctorAvailability to fetch.
+     */
+    where: DoctorAvailabilityWhereUniqueInput
+  }
+
+  /**
+   * DoctorAvailability findFirst
+   */
+  export type DoctorAvailabilityFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DoctorAvailability
+     */
+    select?: DoctorAvailabilitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DoctorAvailabilityInclude<ExtArgs> | null
+    /**
+     * Filter, which DoctorAvailability to fetch.
+     */
+    where?: DoctorAvailabilityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DoctorAvailabilities to fetch.
+     */
+    orderBy?: DoctorAvailabilityOrderByWithRelationInput | DoctorAvailabilityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DoctorAvailabilities.
+     */
+    cursor?: DoctorAvailabilityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DoctorAvailabilities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DoctorAvailabilities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DoctorAvailabilities.
+     */
+    distinct?: DoctorAvailabilityScalarFieldEnum | DoctorAvailabilityScalarFieldEnum[]
+  }
+
+  /**
+   * DoctorAvailability findFirstOrThrow
+   */
+  export type DoctorAvailabilityFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DoctorAvailability
+     */
+    select?: DoctorAvailabilitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DoctorAvailabilityInclude<ExtArgs> | null
+    /**
+     * Filter, which DoctorAvailability to fetch.
+     */
+    where?: DoctorAvailabilityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DoctorAvailabilities to fetch.
+     */
+    orderBy?: DoctorAvailabilityOrderByWithRelationInput | DoctorAvailabilityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DoctorAvailabilities.
+     */
+    cursor?: DoctorAvailabilityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DoctorAvailabilities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DoctorAvailabilities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DoctorAvailabilities.
+     */
+    distinct?: DoctorAvailabilityScalarFieldEnum | DoctorAvailabilityScalarFieldEnum[]
+  }
+
+  /**
+   * DoctorAvailability findMany
+   */
+  export type DoctorAvailabilityFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DoctorAvailability
+     */
+    select?: DoctorAvailabilitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DoctorAvailabilityInclude<ExtArgs> | null
+    /**
+     * Filter, which DoctorAvailabilities to fetch.
+     */
+    where?: DoctorAvailabilityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DoctorAvailabilities to fetch.
+     */
+    orderBy?: DoctorAvailabilityOrderByWithRelationInput | DoctorAvailabilityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing DoctorAvailabilities.
+     */
+    cursor?: DoctorAvailabilityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DoctorAvailabilities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DoctorAvailabilities.
+     */
+    skip?: number
+    distinct?: DoctorAvailabilityScalarFieldEnum | DoctorAvailabilityScalarFieldEnum[]
+  }
+
+  /**
+   * DoctorAvailability create
+   */
+  export type DoctorAvailabilityCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DoctorAvailability
+     */
+    select?: DoctorAvailabilitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DoctorAvailabilityInclude<ExtArgs> | null
+    /**
+     * The data needed to create a DoctorAvailability.
+     */
+    data: XOR<DoctorAvailabilityCreateInput, DoctorAvailabilityUncheckedCreateInput>
+  }
+
+  /**
+   * DoctorAvailability createMany
+   */
+  export type DoctorAvailabilityCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many DoctorAvailabilities.
+     */
+    data: DoctorAvailabilityCreateManyInput | DoctorAvailabilityCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DoctorAvailability createManyAndReturn
+   */
+  export type DoctorAvailabilityCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DoctorAvailability
+     */
+    select?: DoctorAvailabilitySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many DoctorAvailabilities.
+     */
+    data: DoctorAvailabilityCreateManyInput | DoctorAvailabilityCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DoctorAvailabilityIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * DoctorAvailability update
+   */
+  export type DoctorAvailabilityUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DoctorAvailability
+     */
+    select?: DoctorAvailabilitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DoctorAvailabilityInclude<ExtArgs> | null
+    /**
+     * The data needed to update a DoctorAvailability.
+     */
+    data: XOR<DoctorAvailabilityUpdateInput, DoctorAvailabilityUncheckedUpdateInput>
+    /**
+     * Choose, which DoctorAvailability to update.
+     */
+    where: DoctorAvailabilityWhereUniqueInput
+  }
+
+  /**
+   * DoctorAvailability updateMany
+   */
+  export type DoctorAvailabilityUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update DoctorAvailabilities.
+     */
+    data: XOR<DoctorAvailabilityUpdateManyMutationInput, DoctorAvailabilityUncheckedUpdateManyInput>
+    /**
+     * Filter which DoctorAvailabilities to update
+     */
+    where?: DoctorAvailabilityWhereInput
+  }
+
+  /**
+   * DoctorAvailability upsert
+   */
+  export type DoctorAvailabilityUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DoctorAvailability
+     */
+    select?: DoctorAvailabilitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DoctorAvailabilityInclude<ExtArgs> | null
+    /**
+     * The filter to search for the DoctorAvailability to update in case it exists.
+     */
+    where: DoctorAvailabilityWhereUniqueInput
+    /**
+     * In case the DoctorAvailability found by the `where` argument doesn't exist, create a new DoctorAvailability with this data.
+     */
+    create: XOR<DoctorAvailabilityCreateInput, DoctorAvailabilityUncheckedCreateInput>
+    /**
+     * In case the DoctorAvailability was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DoctorAvailabilityUpdateInput, DoctorAvailabilityUncheckedUpdateInput>
+  }
+
+  /**
+   * DoctorAvailability delete
+   */
+  export type DoctorAvailabilityDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DoctorAvailability
+     */
+    select?: DoctorAvailabilitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DoctorAvailabilityInclude<ExtArgs> | null
+    /**
+     * Filter which DoctorAvailability to delete.
+     */
+    where: DoctorAvailabilityWhereUniqueInput
+  }
+
+  /**
+   * DoctorAvailability deleteMany
+   */
+  export type DoctorAvailabilityDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DoctorAvailabilities to delete
+     */
+    where?: DoctorAvailabilityWhereInput
+  }
+
+  /**
+   * DoctorAvailability without action
+   */
+  export type DoctorAvailabilityDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DoctorAvailability
+     */
+    select?: DoctorAvailabilitySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DoctorAvailabilityInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AppointmentSlot
+   */
+
+  export type AggregateAppointmentSlot = {
+    _count: AppointmentSlotCountAggregateOutputType | null
+    _avg: AppointmentSlotAvgAggregateOutputType | null
+    _sum: AppointmentSlotSumAggregateOutputType | null
+    _min: AppointmentSlotMinAggregateOutputType | null
+    _max: AppointmentSlotMaxAggregateOutputType | null
+  }
+
+  export type AppointmentSlotAvgAggregateOutputType = {
+    duration: number | null
+  }
+
+  export type AppointmentSlotSumAggregateOutputType = {
+    duration: number | null
+  }
+
+  export type AppointmentSlotMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    doctorId: string | null
+    date: Date | null
+    startTime: string | null
+    endTime: string | null
+    duration: number | null
+    status: string | null
+    appointmentId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AppointmentSlotMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    doctorId: string | null
+    date: Date | null
+    startTime: string | null
+    endTime: string | null
+    duration: number | null
+    status: string | null
+    appointmentId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AppointmentSlotCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    doctorId: number
+    date: number
+    startTime: number
+    endTime: number
+    duration: number
+    status: number
+    appointmentId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type AppointmentSlotAvgAggregateInputType = {
+    duration?: true
+  }
+
+  export type AppointmentSlotSumAggregateInputType = {
+    duration?: true
+  }
+
+  export type AppointmentSlotMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    doctorId?: true
+    date?: true
+    startTime?: true
+    endTime?: true
+    duration?: true
+    status?: true
+    appointmentId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AppointmentSlotMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    doctorId?: true
+    date?: true
+    startTime?: true
+    endTime?: true
+    duration?: true
+    status?: true
+    appointmentId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AppointmentSlotCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    doctorId?: true
+    date?: true
+    startTime?: true
+    endTime?: true
+    duration?: true
+    status?: true
+    appointmentId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type AppointmentSlotAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AppointmentSlot to aggregate.
+     */
+    where?: AppointmentSlotWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AppointmentSlots to fetch.
+     */
+    orderBy?: AppointmentSlotOrderByWithRelationInput | AppointmentSlotOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AppointmentSlotWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AppointmentSlots from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AppointmentSlots.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AppointmentSlots
+    **/
+    _count?: true | AppointmentSlotCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: AppointmentSlotAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AppointmentSlotSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AppointmentSlotMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AppointmentSlotMaxAggregateInputType
+  }
+
+  export type GetAppointmentSlotAggregateType<T extends AppointmentSlotAggregateArgs> = {
+        [P in keyof T & keyof AggregateAppointmentSlot]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAppointmentSlot[P]>
+      : GetScalarType<T[P], AggregateAppointmentSlot[P]>
+  }
+
+
+
+
+  export type AppointmentSlotGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AppointmentSlotWhereInput
+    orderBy?: AppointmentSlotOrderByWithAggregationInput | AppointmentSlotOrderByWithAggregationInput[]
+    by: AppointmentSlotScalarFieldEnum[] | AppointmentSlotScalarFieldEnum
+    having?: AppointmentSlotScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AppointmentSlotCountAggregateInputType | true
+    _avg?: AppointmentSlotAvgAggregateInputType
+    _sum?: AppointmentSlotSumAggregateInputType
+    _min?: AppointmentSlotMinAggregateInputType
+    _max?: AppointmentSlotMaxAggregateInputType
+  }
+
+  export type AppointmentSlotGroupByOutputType = {
+    id: string
+    tenantId: string
+    doctorId: string
+    date: Date
+    startTime: string
+    endTime: string
+    duration: number
+    status: string
+    appointmentId: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: AppointmentSlotCountAggregateOutputType | null
+    _avg: AppointmentSlotAvgAggregateOutputType | null
+    _sum: AppointmentSlotSumAggregateOutputType | null
+    _min: AppointmentSlotMinAggregateOutputType | null
+    _max: AppointmentSlotMaxAggregateOutputType | null
+  }
+
+  type GetAppointmentSlotGroupByPayload<T extends AppointmentSlotGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AppointmentSlotGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AppointmentSlotGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AppointmentSlotGroupByOutputType[P]>
+            : GetScalarType<T[P], AppointmentSlotGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AppointmentSlotSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    doctorId?: boolean
+    date?: boolean
+    startTime?: boolean
+    endTime?: boolean
+    duration?: boolean
+    status?: boolean
+    appointmentId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    doctor?: boolean | UserDefaultArgs<ExtArgs>
+    appointment?: boolean | AppointmentSlot$appointmentArgs<ExtArgs>
+  }, ExtArgs["result"]["appointmentSlot"]>
+
+  export type AppointmentSlotSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    doctorId?: boolean
+    date?: boolean
+    startTime?: boolean
+    endTime?: boolean
+    duration?: boolean
+    status?: boolean
+    appointmentId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    doctor?: boolean | UserDefaultArgs<ExtArgs>
+    appointment?: boolean | AppointmentSlot$appointmentArgs<ExtArgs>
+  }, ExtArgs["result"]["appointmentSlot"]>
+
+  export type AppointmentSlotSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    doctorId?: boolean
+    date?: boolean
+    startTime?: boolean
+    endTime?: boolean
+    duration?: boolean
+    status?: boolean
+    appointmentId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type AppointmentSlotInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    doctor?: boolean | UserDefaultArgs<ExtArgs>
+    appointment?: boolean | AppointmentSlot$appointmentArgs<ExtArgs>
+  }
+  export type AppointmentSlotIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    doctor?: boolean | UserDefaultArgs<ExtArgs>
+    appointment?: boolean | AppointmentSlot$appointmentArgs<ExtArgs>
+  }
+
+  export type $AppointmentSlotPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AppointmentSlot"
+    objects: {
+      doctor: Prisma.$UserPayload<ExtArgs>
+      appointment: Prisma.$AppointmentPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      doctorId: string
+      date: Date
+      startTime: string
+      endTime: string
+      duration: number
+      status: string
+      appointmentId: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["appointmentSlot"]>
+    composites: {}
+  }
+
+  type AppointmentSlotGetPayload<S extends boolean | null | undefined | AppointmentSlotDefaultArgs> = $Result.GetResult<Prisma.$AppointmentSlotPayload, S>
+
+  type AppointmentSlotCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<AppointmentSlotFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: AppointmentSlotCountAggregateInputType | true
+    }
+
+  export interface AppointmentSlotDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AppointmentSlot'], meta: { name: 'AppointmentSlot' } }
+    /**
+     * Find zero or one AppointmentSlot that matches the filter.
+     * @param {AppointmentSlotFindUniqueArgs} args - Arguments to find a AppointmentSlot
+     * @example
+     * // Get one AppointmentSlot
+     * const appointmentSlot = await prisma.appointmentSlot.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AppointmentSlotFindUniqueArgs>(args: SelectSubset<T, AppointmentSlotFindUniqueArgs<ExtArgs>>): Prisma__AppointmentSlotClient<$Result.GetResult<Prisma.$AppointmentSlotPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one AppointmentSlot that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {AppointmentSlotFindUniqueOrThrowArgs} args - Arguments to find a AppointmentSlot
+     * @example
+     * // Get one AppointmentSlot
+     * const appointmentSlot = await prisma.appointmentSlot.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AppointmentSlotFindUniqueOrThrowArgs>(args: SelectSubset<T, AppointmentSlotFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AppointmentSlotClient<$Result.GetResult<Prisma.$AppointmentSlotPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first AppointmentSlot that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppointmentSlotFindFirstArgs} args - Arguments to find a AppointmentSlot
+     * @example
+     * // Get one AppointmentSlot
+     * const appointmentSlot = await prisma.appointmentSlot.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AppointmentSlotFindFirstArgs>(args?: SelectSubset<T, AppointmentSlotFindFirstArgs<ExtArgs>>): Prisma__AppointmentSlotClient<$Result.GetResult<Prisma.$AppointmentSlotPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first AppointmentSlot that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppointmentSlotFindFirstOrThrowArgs} args - Arguments to find a AppointmentSlot
+     * @example
+     * // Get one AppointmentSlot
+     * const appointmentSlot = await prisma.appointmentSlot.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AppointmentSlotFindFirstOrThrowArgs>(args?: SelectSubset<T, AppointmentSlotFindFirstOrThrowArgs<ExtArgs>>): Prisma__AppointmentSlotClient<$Result.GetResult<Prisma.$AppointmentSlotPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more AppointmentSlots that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppointmentSlotFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AppointmentSlots
+     * const appointmentSlots = await prisma.appointmentSlot.findMany()
+     * 
+     * // Get first 10 AppointmentSlots
+     * const appointmentSlots = await prisma.appointmentSlot.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const appointmentSlotWithIdOnly = await prisma.appointmentSlot.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AppointmentSlotFindManyArgs>(args?: SelectSubset<T, AppointmentSlotFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AppointmentSlotPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a AppointmentSlot.
+     * @param {AppointmentSlotCreateArgs} args - Arguments to create a AppointmentSlot.
+     * @example
+     * // Create one AppointmentSlot
+     * const AppointmentSlot = await prisma.appointmentSlot.create({
+     *   data: {
+     *     // ... data to create a AppointmentSlot
+     *   }
+     * })
+     * 
+     */
+    create<T extends AppointmentSlotCreateArgs>(args: SelectSubset<T, AppointmentSlotCreateArgs<ExtArgs>>): Prisma__AppointmentSlotClient<$Result.GetResult<Prisma.$AppointmentSlotPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many AppointmentSlots.
+     * @param {AppointmentSlotCreateManyArgs} args - Arguments to create many AppointmentSlots.
+     * @example
+     * // Create many AppointmentSlots
+     * const appointmentSlot = await prisma.appointmentSlot.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AppointmentSlotCreateManyArgs>(args?: SelectSubset<T, AppointmentSlotCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AppointmentSlots and returns the data saved in the database.
+     * @param {AppointmentSlotCreateManyAndReturnArgs} args - Arguments to create many AppointmentSlots.
+     * @example
+     * // Create many AppointmentSlots
+     * const appointmentSlot = await prisma.appointmentSlot.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AppointmentSlots and only return the `id`
+     * const appointmentSlotWithIdOnly = await prisma.appointmentSlot.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AppointmentSlotCreateManyAndReturnArgs>(args?: SelectSubset<T, AppointmentSlotCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AppointmentSlotPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a AppointmentSlot.
+     * @param {AppointmentSlotDeleteArgs} args - Arguments to delete one AppointmentSlot.
+     * @example
+     * // Delete one AppointmentSlot
+     * const AppointmentSlot = await prisma.appointmentSlot.delete({
+     *   where: {
+     *     // ... filter to delete one AppointmentSlot
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AppointmentSlotDeleteArgs>(args: SelectSubset<T, AppointmentSlotDeleteArgs<ExtArgs>>): Prisma__AppointmentSlotClient<$Result.GetResult<Prisma.$AppointmentSlotPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one AppointmentSlot.
+     * @param {AppointmentSlotUpdateArgs} args - Arguments to update one AppointmentSlot.
+     * @example
+     * // Update one AppointmentSlot
+     * const appointmentSlot = await prisma.appointmentSlot.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AppointmentSlotUpdateArgs>(args: SelectSubset<T, AppointmentSlotUpdateArgs<ExtArgs>>): Prisma__AppointmentSlotClient<$Result.GetResult<Prisma.$AppointmentSlotPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more AppointmentSlots.
+     * @param {AppointmentSlotDeleteManyArgs} args - Arguments to filter AppointmentSlots to delete.
+     * @example
+     * // Delete a few AppointmentSlots
+     * const { count } = await prisma.appointmentSlot.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AppointmentSlotDeleteManyArgs>(args?: SelectSubset<T, AppointmentSlotDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AppointmentSlots.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppointmentSlotUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AppointmentSlots
+     * const appointmentSlot = await prisma.appointmentSlot.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AppointmentSlotUpdateManyArgs>(args: SelectSubset<T, AppointmentSlotUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one AppointmentSlot.
+     * @param {AppointmentSlotUpsertArgs} args - Arguments to update or create a AppointmentSlot.
+     * @example
+     * // Update or create a AppointmentSlot
+     * const appointmentSlot = await prisma.appointmentSlot.upsert({
+     *   create: {
+     *     // ... data to create a AppointmentSlot
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AppointmentSlot we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AppointmentSlotUpsertArgs>(args: SelectSubset<T, AppointmentSlotUpsertArgs<ExtArgs>>): Prisma__AppointmentSlotClient<$Result.GetResult<Prisma.$AppointmentSlotPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of AppointmentSlots.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppointmentSlotCountArgs} args - Arguments to filter AppointmentSlots to count.
+     * @example
+     * // Count the number of AppointmentSlots
+     * const count = await prisma.appointmentSlot.count({
+     *   where: {
+     *     // ... the filter for the AppointmentSlots we want to count
+     *   }
+     * })
+    **/
+    count<T extends AppointmentSlotCountArgs>(
+      args?: Subset<T, AppointmentSlotCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AppointmentSlotCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AppointmentSlot.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppointmentSlotAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AppointmentSlotAggregateArgs>(args: Subset<T, AppointmentSlotAggregateArgs>): Prisma.PrismaPromise<GetAppointmentSlotAggregateType<T>>
+
+    /**
+     * Group by AppointmentSlot.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppointmentSlotGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AppointmentSlotGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AppointmentSlotGroupByArgs['orderBy'] }
+        : { orderBy?: AppointmentSlotGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AppointmentSlotGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAppointmentSlotGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AppointmentSlot model
+   */
+  readonly fields: AppointmentSlotFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AppointmentSlot.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AppointmentSlotClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    doctor<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    appointment<T extends AppointmentSlot$appointmentArgs<ExtArgs> = {}>(args?: Subset<T, AppointmentSlot$appointmentArgs<ExtArgs>>): Prisma__AppointmentClient<$Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AppointmentSlot model
+   */ 
+  interface AppointmentSlotFieldRefs {
+    readonly id: FieldRef<"AppointmentSlot", 'String'>
+    readonly tenantId: FieldRef<"AppointmentSlot", 'String'>
+    readonly doctorId: FieldRef<"AppointmentSlot", 'String'>
+    readonly date: FieldRef<"AppointmentSlot", 'DateTime'>
+    readonly startTime: FieldRef<"AppointmentSlot", 'String'>
+    readonly endTime: FieldRef<"AppointmentSlot", 'String'>
+    readonly duration: FieldRef<"AppointmentSlot", 'Int'>
+    readonly status: FieldRef<"AppointmentSlot", 'String'>
+    readonly appointmentId: FieldRef<"AppointmentSlot", 'String'>
+    readonly createdAt: FieldRef<"AppointmentSlot", 'DateTime'>
+    readonly updatedAt: FieldRef<"AppointmentSlot", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AppointmentSlot findUnique
+   */
+  export type AppointmentSlotFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppointmentSlot
+     */
+    select?: AppointmentSlotSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AppointmentSlotInclude<ExtArgs> | null
+    /**
+     * Filter, which AppointmentSlot to fetch.
+     */
+    where: AppointmentSlotWhereUniqueInput
+  }
+
+  /**
+   * AppointmentSlot findUniqueOrThrow
+   */
+  export type AppointmentSlotFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppointmentSlot
+     */
+    select?: AppointmentSlotSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AppointmentSlotInclude<ExtArgs> | null
+    /**
+     * Filter, which AppointmentSlot to fetch.
+     */
+    where: AppointmentSlotWhereUniqueInput
+  }
+
+  /**
+   * AppointmentSlot findFirst
+   */
+  export type AppointmentSlotFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppointmentSlot
+     */
+    select?: AppointmentSlotSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AppointmentSlotInclude<ExtArgs> | null
+    /**
+     * Filter, which AppointmentSlot to fetch.
+     */
+    where?: AppointmentSlotWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AppointmentSlots to fetch.
+     */
+    orderBy?: AppointmentSlotOrderByWithRelationInput | AppointmentSlotOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AppointmentSlots.
+     */
+    cursor?: AppointmentSlotWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AppointmentSlots from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AppointmentSlots.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AppointmentSlots.
+     */
+    distinct?: AppointmentSlotScalarFieldEnum | AppointmentSlotScalarFieldEnum[]
+  }
+
+  /**
+   * AppointmentSlot findFirstOrThrow
+   */
+  export type AppointmentSlotFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppointmentSlot
+     */
+    select?: AppointmentSlotSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AppointmentSlotInclude<ExtArgs> | null
+    /**
+     * Filter, which AppointmentSlot to fetch.
+     */
+    where?: AppointmentSlotWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AppointmentSlots to fetch.
+     */
+    orderBy?: AppointmentSlotOrderByWithRelationInput | AppointmentSlotOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AppointmentSlots.
+     */
+    cursor?: AppointmentSlotWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AppointmentSlots from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AppointmentSlots.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AppointmentSlots.
+     */
+    distinct?: AppointmentSlotScalarFieldEnum | AppointmentSlotScalarFieldEnum[]
+  }
+
+  /**
+   * AppointmentSlot findMany
+   */
+  export type AppointmentSlotFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppointmentSlot
+     */
+    select?: AppointmentSlotSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AppointmentSlotInclude<ExtArgs> | null
+    /**
+     * Filter, which AppointmentSlots to fetch.
+     */
+    where?: AppointmentSlotWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AppointmentSlots to fetch.
+     */
+    orderBy?: AppointmentSlotOrderByWithRelationInput | AppointmentSlotOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AppointmentSlots.
+     */
+    cursor?: AppointmentSlotWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AppointmentSlots from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AppointmentSlots.
+     */
+    skip?: number
+    distinct?: AppointmentSlotScalarFieldEnum | AppointmentSlotScalarFieldEnum[]
+  }
+
+  /**
+   * AppointmentSlot create
+   */
+  export type AppointmentSlotCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppointmentSlot
+     */
+    select?: AppointmentSlotSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AppointmentSlotInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AppointmentSlot.
+     */
+    data: XOR<AppointmentSlotCreateInput, AppointmentSlotUncheckedCreateInput>
+  }
+
+  /**
+   * AppointmentSlot createMany
+   */
+  export type AppointmentSlotCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AppointmentSlots.
+     */
+    data: AppointmentSlotCreateManyInput | AppointmentSlotCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AppointmentSlot createManyAndReturn
+   */
+  export type AppointmentSlotCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppointmentSlot
+     */
+    select?: AppointmentSlotSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many AppointmentSlots.
+     */
+    data: AppointmentSlotCreateManyInput | AppointmentSlotCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AppointmentSlotIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AppointmentSlot update
+   */
+  export type AppointmentSlotUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppointmentSlot
+     */
+    select?: AppointmentSlotSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AppointmentSlotInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AppointmentSlot.
+     */
+    data: XOR<AppointmentSlotUpdateInput, AppointmentSlotUncheckedUpdateInput>
+    /**
+     * Choose, which AppointmentSlot to update.
+     */
+    where: AppointmentSlotWhereUniqueInput
+  }
+
+  /**
+   * AppointmentSlot updateMany
+   */
+  export type AppointmentSlotUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AppointmentSlots.
+     */
+    data: XOR<AppointmentSlotUpdateManyMutationInput, AppointmentSlotUncheckedUpdateManyInput>
+    /**
+     * Filter which AppointmentSlots to update
+     */
+    where?: AppointmentSlotWhereInput
+  }
+
+  /**
+   * AppointmentSlot upsert
+   */
+  export type AppointmentSlotUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppointmentSlot
+     */
+    select?: AppointmentSlotSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AppointmentSlotInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AppointmentSlot to update in case it exists.
+     */
+    where: AppointmentSlotWhereUniqueInput
+    /**
+     * In case the AppointmentSlot found by the `where` argument doesn't exist, create a new AppointmentSlot with this data.
+     */
+    create: XOR<AppointmentSlotCreateInput, AppointmentSlotUncheckedCreateInput>
+    /**
+     * In case the AppointmentSlot was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AppointmentSlotUpdateInput, AppointmentSlotUncheckedUpdateInput>
+  }
+
+  /**
+   * AppointmentSlot delete
+   */
+  export type AppointmentSlotDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppointmentSlot
+     */
+    select?: AppointmentSlotSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AppointmentSlotInclude<ExtArgs> | null
+    /**
+     * Filter which AppointmentSlot to delete.
+     */
+    where: AppointmentSlotWhereUniqueInput
+  }
+
+  /**
+   * AppointmentSlot deleteMany
+   */
+  export type AppointmentSlotDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AppointmentSlots to delete
+     */
+    where?: AppointmentSlotWhereInput
+  }
+
+  /**
+   * AppointmentSlot.appointment
+   */
+  export type AppointmentSlot$appointmentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Appointment
+     */
+    select?: AppointmentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AppointmentInclude<ExtArgs> | null
+    where?: AppointmentWhereInput
+  }
+
+  /**
+   * AppointmentSlot without action
+   */
+  export type AppointmentSlotDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppointmentSlot
+     */
+    select?: AppointmentSlotSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AppointmentSlotInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AppointmentPayment
+   */
+
+  export type AggregateAppointmentPayment = {
+    _count: AppointmentPaymentCountAggregateOutputType | null
+    _avg: AppointmentPaymentAvgAggregateOutputType | null
+    _sum: AppointmentPaymentSumAggregateOutputType | null
+    _min: AppointmentPaymentMinAggregateOutputType | null
+    _max: AppointmentPaymentMaxAggregateOutputType | null
+  }
+
+  export type AppointmentPaymentAvgAggregateOutputType = {
+    amount: number | null
+    paidAmount: number | null
+    balanceAmount: number | null
+    consultationFee: number | null
+    registrationFee: number | null
+    additionalCharges: number | null
+    discount: number | null
+    insuranceAmount: number | null
+    refundAmount: number | null
+  }
+
+  export type AppointmentPaymentSumAggregateOutputType = {
+    amount: number | null
+    paidAmount: number | null
+    balanceAmount: number | null
+    consultationFee: number | null
+    registrationFee: number | null
+    additionalCharges: number | null
+    discount: number | null
+    insuranceAmount: number | null
+    refundAmount: number | null
+  }
+
+  export type AppointmentPaymentMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    appointmentId: string | null
+    amount: number | null
+    paidAmount: number | null
+    balanceAmount: number | null
+    paymentMethod: string | null
+    paymentStatus: string | null
+    transactionId: string | null
+    transactionDate: Date | null
+    consultationFee: number | null
+    registrationFee: number | null
+    additionalCharges: number | null
+    discount: number | null
+    insuranceClaimed: boolean | null
+    insuranceAmount: number | null
+    refundAmount: number | null
+    refundDate: Date | null
+    refundReason: string | null
+    notes: string | null
+    receiptNumber: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    createdBy: string | null
+  }
+
+  export type AppointmentPaymentMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    appointmentId: string | null
+    amount: number | null
+    paidAmount: number | null
+    balanceAmount: number | null
+    paymentMethod: string | null
+    paymentStatus: string | null
+    transactionId: string | null
+    transactionDate: Date | null
+    consultationFee: number | null
+    registrationFee: number | null
+    additionalCharges: number | null
+    discount: number | null
+    insuranceClaimed: boolean | null
+    insuranceAmount: number | null
+    refundAmount: number | null
+    refundDate: Date | null
+    refundReason: string | null
+    notes: string | null
+    receiptNumber: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    createdBy: string | null
+  }
+
+  export type AppointmentPaymentCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    appointmentId: number
+    amount: number
+    paidAmount: number
+    balanceAmount: number
+    paymentMethod: number
+    paymentStatus: number
+    transactionId: number
+    transactionDate: number
+    consultationFee: number
+    registrationFee: number
+    additionalCharges: number
+    discount: number
+    insuranceClaimed: number
+    insuranceAmount: number
+    refundAmount: number
+    refundDate: number
+    refundReason: number
+    notes: number
+    receiptNumber: number
+    createdAt: number
+    updatedAt: number
+    createdBy: number
+    _all: number
+  }
+
+
+  export type AppointmentPaymentAvgAggregateInputType = {
+    amount?: true
+    paidAmount?: true
+    balanceAmount?: true
+    consultationFee?: true
+    registrationFee?: true
+    additionalCharges?: true
+    discount?: true
+    insuranceAmount?: true
+    refundAmount?: true
+  }
+
+  export type AppointmentPaymentSumAggregateInputType = {
+    amount?: true
+    paidAmount?: true
+    balanceAmount?: true
+    consultationFee?: true
+    registrationFee?: true
+    additionalCharges?: true
+    discount?: true
+    insuranceAmount?: true
+    refundAmount?: true
+  }
+
+  export type AppointmentPaymentMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    appointmentId?: true
+    amount?: true
+    paidAmount?: true
+    balanceAmount?: true
+    paymentMethod?: true
+    paymentStatus?: true
+    transactionId?: true
+    transactionDate?: true
+    consultationFee?: true
+    registrationFee?: true
+    additionalCharges?: true
+    discount?: true
+    insuranceClaimed?: true
+    insuranceAmount?: true
+    refundAmount?: true
+    refundDate?: true
+    refundReason?: true
+    notes?: true
+    receiptNumber?: true
+    createdAt?: true
+    updatedAt?: true
+    createdBy?: true
+  }
+
+  export type AppointmentPaymentMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    appointmentId?: true
+    amount?: true
+    paidAmount?: true
+    balanceAmount?: true
+    paymentMethod?: true
+    paymentStatus?: true
+    transactionId?: true
+    transactionDate?: true
+    consultationFee?: true
+    registrationFee?: true
+    additionalCharges?: true
+    discount?: true
+    insuranceClaimed?: true
+    insuranceAmount?: true
+    refundAmount?: true
+    refundDate?: true
+    refundReason?: true
+    notes?: true
+    receiptNumber?: true
+    createdAt?: true
+    updatedAt?: true
+    createdBy?: true
+  }
+
+  export type AppointmentPaymentCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    appointmentId?: true
+    amount?: true
+    paidAmount?: true
+    balanceAmount?: true
+    paymentMethod?: true
+    paymentStatus?: true
+    transactionId?: true
+    transactionDate?: true
+    consultationFee?: true
+    registrationFee?: true
+    additionalCharges?: true
+    discount?: true
+    insuranceClaimed?: true
+    insuranceAmount?: true
+    refundAmount?: true
+    refundDate?: true
+    refundReason?: true
+    notes?: true
+    receiptNumber?: true
+    createdAt?: true
+    updatedAt?: true
+    createdBy?: true
+    _all?: true
+  }
+
+  export type AppointmentPaymentAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AppointmentPayment to aggregate.
+     */
+    where?: AppointmentPaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AppointmentPayments to fetch.
+     */
+    orderBy?: AppointmentPaymentOrderByWithRelationInput | AppointmentPaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AppointmentPaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AppointmentPayments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AppointmentPayments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AppointmentPayments
+    **/
+    _count?: true | AppointmentPaymentCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: AppointmentPaymentAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AppointmentPaymentSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AppointmentPaymentMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AppointmentPaymentMaxAggregateInputType
+  }
+
+  export type GetAppointmentPaymentAggregateType<T extends AppointmentPaymentAggregateArgs> = {
+        [P in keyof T & keyof AggregateAppointmentPayment]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAppointmentPayment[P]>
+      : GetScalarType<T[P], AggregateAppointmentPayment[P]>
+  }
+
+
+
+
+  export type AppointmentPaymentGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AppointmentPaymentWhereInput
+    orderBy?: AppointmentPaymentOrderByWithAggregationInput | AppointmentPaymentOrderByWithAggregationInput[]
+    by: AppointmentPaymentScalarFieldEnum[] | AppointmentPaymentScalarFieldEnum
+    having?: AppointmentPaymentScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AppointmentPaymentCountAggregateInputType | true
+    _avg?: AppointmentPaymentAvgAggregateInputType
+    _sum?: AppointmentPaymentSumAggregateInputType
+    _min?: AppointmentPaymentMinAggregateInputType
+    _max?: AppointmentPaymentMaxAggregateInputType
+  }
+
+  export type AppointmentPaymentGroupByOutputType = {
+    id: string
+    tenantId: string
+    appointmentId: string
+    amount: number
+    paidAmount: number
+    balanceAmount: number
+    paymentMethod: string
+    paymentStatus: string
+    transactionId: string | null
+    transactionDate: Date | null
+    consultationFee: number
+    registrationFee: number
+    additionalCharges: number
+    discount: number
+    insuranceClaimed: boolean
+    insuranceAmount: number
+    refundAmount: number
+    refundDate: Date | null
+    refundReason: string | null
+    notes: string | null
+    receiptNumber: string | null
+    createdAt: Date
+    updatedAt: Date
+    createdBy: string
+    _count: AppointmentPaymentCountAggregateOutputType | null
+    _avg: AppointmentPaymentAvgAggregateOutputType | null
+    _sum: AppointmentPaymentSumAggregateOutputType | null
+    _min: AppointmentPaymentMinAggregateOutputType | null
+    _max: AppointmentPaymentMaxAggregateOutputType | null
+  }
+
+  type GetAppointmentPaymentGroupByPayload<T extends AppointmentPaymentGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AppointmentPaymentGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AppointmentPaymentGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AppointmentPaymentGroupByOutputType[P]>
+            : GetScalarType<T[P], AppointmentPaymentGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AppointmentPaymentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    appointmentId?: boolean
+    amount?: boolean
+    paidAmount?: boolean
+    balanceAmount?: boolean
+    paymentMethod?: boolean
+    paymentStatus?: boolean
+    transactionId?: boolean
+    transactionDate?: boolean
+    consultationFee?: boolean
+    registrationFee?: boolean
+    additionalCharges?: boolean
+    discount?: boolean
+    insuranceClaimed?: boolean
+    insuranceAmount?: boolean
+    refundAmount?: boolean
+    refundDate?: boolean
+    refundReason?: boolean
+    notes?: boolean
+    receiptNumber?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    createdBy?: boolean
+    appointment?: boolean | AppointmentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["appointmentPayment"]>
+
+  export type AppointmentPaymentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    appointmentId?: boolean
+    amount?: boolean
+    paidAmount?: boolean
+    balanceAmount?: boolean
+    paymentMethod?: boolean
+    paymentStatus?: boolean
+    transactionId?: boolean
+    transactionDate?: boolean
+    consultationFee?: boolean
+    registrationFee?: boolean
+    additionalCharges?: boolean
+    discount?: boolean
+    insuranceClaimed?: boolean
+    insuranceAmount?: boolean
+    refundAmount?: boolean
+    refundDate?: boolean
+    refundReason?: boolean
+    notes?: boolean
+    receiptNumber?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    createdBy?: boolean
+    appointment?: boolean | AppointmentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["appointmentPayment"]>
+
+  export type AppointmentPaymentSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    appointmentId?: boolean
+    amount?: boolean
+    paidAmount?: boolean
+    balanceAmount?: boolean
+    paymentMethod?: boolean
+    paymentStatus?: boolean
+    transactionId?: boolean
+    transactionDate?: boolean
+    consultationFee?: boolean
+    registrationFee?: boolean
+    additionalCharges?: boolean
+    discount?: boolean
+    insuranceClaimed?: boolean
+    insuranceAmount?: boolean
+    refundAmount?: boolean
+    refundDate?: boolean
+    refundReason?: boolean
+    notes?: boolean
+    receiptNumber?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    createdBy?: boolean
+  }
+
+  export type AppointmentPaymentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    appointment?: boolean | AppointmentDefaultArgs<ExtArgs>
+  }
+  export type AppointmentPaymentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    appointment?: boolean | AppointmentDefaultArgs<ExtArgs>
+  }
+
+  export type $AppointmentPaymentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AppointmentPayment"
+    objects: {
+      appointment: Prisma.$AppointmentPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      appointmentId: string
+      amount: number
+      paidAmount: number
+      balanceAmount: number
+      paymentMethod: string
+      paymentStatus: string
+      transactionId: string | null
+      transactionDate: Date | null
+      consultationFee: number
+      registrationFee: number
+      additionalCharges: number
+      discount: number
+      insuranceClaimed: boolean
+      insuranceAmount: number
+      refundAmount: number
+      refundDate: Date | null
+      refundReason: string | null
+      notes: string | null
+      receiptNumber: string | null
+      createdAt: Date
+      updatedAt: Date
+      createdBy: string
+    }, ExtArgs["result"]["appointmentPayment"]>
+    composites: {}
+  }
+
+  type AppointmentPaymentGetPayload<S extends boolean | null | undefined | AppointmentPaymentDefaultArgs> = $Result.GetResult<Prisma.$AppointmentPaymentPayload, S>
+
+  type AppointmentPaymentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<AppointmentPaymentFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: AppointmentPaymentCountAggregateInputType | true
+    }
+
+  export interface AppointmentPaymentDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AppointmentPayment'], meta: { name: 'AppointmentPayment' } }
+    /**
+     * Find zero or one AppointmentPayment that matches the filter.
+     * @param {AppointmentPaymentFindUniqueArgs} args - Arguments to find a AppointmentPayment
+     * @example
+     * // Get one AppointmentPayment
+     * const appointmentPayment = await prisma.appointmentPayment.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AppointmentPaymentFindUniqueArgs>(args: SelectSubset<T, AppointmentPaymentFindUniqueArgs<ExtArgs>>): Prisma__AppointmentPaymentClient<$Result.GetResult<Prisma.$AppointmentPaymentPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one AppointmentPayment that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {AppointmentPaymentFindUniqueOrThrowArgs} args - Arguments to find a AppointmentPayment
+     * @example
+     * // Get one AppointmentPayment
+     * const appointmentPayment = await prisma.appointmentPayment.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AppointmentPaymentFindUniqueOrThrowArgs>(args: SelectSubset<T, AppointmentPaymentFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AppointmentPaymentClient<$Result.GetResult<Prisma.$AppointmentPaymentPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first AppointmentPayment that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppointmentPaymentFindFirstArgs} args - Arguments to find a AppointmentPayment
+     * @example
+     * // Get one AppointmentPayment
+     * const appointmentPayment = await prisma.appointmentPayment.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AppointmentPaymentFindFirstArgs>(args?: SelectSubset<T, AppointmentPaymentFindFirstArgs<ExtArgs>>): Prisma__AppointmentPaymentClient<$Result.GetResult<Prisma.$AppointmentPaymentPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first AppointmentPayment that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppointmentPaymentFindFirstOrThrowArgs} args - Arguments to find a AppointmentPayment
+     * @example
+     * // Get one AppointmentPayment
+     * const appointmentPayment = await prisma.appointmentPayment.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AppointmentPaymentFindFirstOrThrowArgs>(args?: SelectSubset<T, AppointmentPaymentFindFirstOrThrowArgs<ExtArgs>>): Prisma__AppointmentPaymentClient<$Result.GetResult<Prisma.$AppointmentPaymentPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more AppointmentPayments that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppointmentPaymentFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AppointmentPayments
+     * const appointmentPayments = await prisma.appointmentPayment.findMany()
+     * 
+     * // Get first 10 AppointmentPayments
+     * const appointmentPayments = await prisma.appointmentPayment.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const appointmentPaymentWithIdOnly = await prisma.appointmentPayment.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AppointmentPaymentFindManyArgs>(args?: SelectSubset<T, AppointmentPaymentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AppointmentPaymentPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a AppointmentPayment.
+     * @param {AppointmentPaymentCreateArgs} args - Arguments to create a AppointmentPayment.
+     * @example
+     * // Create one AppointmentPayment
+     * const AppointmentPayment = await prisma.appointmentPayment.create({
+     *   data: {
+     *     // ... data to create a AppointmentPayment
+     *   }
+     * })
+     * 
+     */
+    create<T extends AppointmentPaymentCreateArgs>(args: SelectSubset<T, AppointmentPaymentCreateArgs<ExtArgs>>): Prisma__AppointmentPaymentClient<$Result.GetResult<Prisma.$AppointmentPaymentPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many AppointmentPayments.
+     * @param {AppointmentPaymentCreateManyArgs} args - Arguments to create many AppointmentPayments.
+     * @example
+     * // Create many AppointmentPayments
+     * const appointmentPayment = await prisma.appointmentPayment.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AppointmentPaymentCreateManyArgs>(args?: SelectSubset<T, AppointmentPaymentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AppointmentPayments and returns the data saved in the database.
+     * @param {AppointmentPaymentCreateManyAndReturnArgs} args - Arguments to create many AppointmentPayments.
+     * @example
+     * // Create many AppointmentPayments
+     * const appointmentPayment = await prisma.appointmentPayment.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AppointmentPayments and only return the `id`
+     * const appointmentPaymentWithIdOnly = await prisma.appointmentPayment.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AppointmentPaymentCreateManyAndReturnArgs>(args?: SelectSubset<T, AppointmentPaymentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AppointmentPaymentPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a AppointmentPayment.
+     * @param {AppointmentPaymentDeleteArgs} args - Arguments to delete one AppointmentPayment.
+     * @example
+     * // Delete one AppointmentPayment
+     * const AppointmentPayment = await prisma.appointmentPayment.delete({
+     *   where: {
+     *     // ... filter to delete one AppointmentPayment
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AppointmentPaymentDeleteArgs>(args: SelectSubset<T, AppointmentPaymentDeleteArgs<ExtArgs>>): Prisma__AppointmentPaymentClient<$Result.GetResult<Prisma.$AppointmentPaymentPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one AppointmentPayment.
+     * @param {AppointmentPaymentUpdateArgs} args - Arguments to update one AppointmentPayment.
+     * @example
+     * // Update one AppointmentPayment
+     * const appointmentPayment = await prisma.appointmentPayment.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AppointmentPaymentUpdateArgs>(args: SelectSubset<T, AppointmentPaymentUpdateArgs<ExtArgs>>): Prisma__AppointmentPaymentClient<$Result.GetResult<Prisma.$AppointmentPaymentPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more AppointmentPayments.
+     * @param {AppointmentPaymentDeleteManyArgs} args - Arguments to filter AppointmentPayments to delete.
+     * @example
+     * // Delete a few AppointmentPayments
+     * const { count } = await prisma.appointmentPayment.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AppointmentPaymentDeleteManyArgs>(args?: SelectSubset<T, AppointmentPaymentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AppointmentPayments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppointmentPaymentUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AppointmentPayments
+     * const appointmentPayment = await prisma.appointmentPayment.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AppointmentPaymentUpdateManyArgs>(args: SelectSubset<T, AppointmentPaymentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one AppointmentPayment.
+     * @param {AppointmentPaymentUpsertArgs} args - Arguments to update or create a AppointmentPayment.
+     * @example
+     * // Update or create a AppointmentPayment
+     * const appointmentPayment = await prisma.appointmentPayment.upsert({
+     *   create: {
+     *     // ... data to create a AppointmentPayment
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AppointmentPayment we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AppointmentPaymentUpsertArgs>(args: SelectSubset<T, AppointmentPaymentUpsertArgs<ExtArgs>>): Prisma__AppointmentPaymentClient<$Result.GetResult<Prisma.$AppointmentPaymentPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of AppointmentPayments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppointmentPaymentCountArgs} args - Arguments to filter AppointmentPayments to count.
+     * @example
+     * // Count the number of AppointmentPayments
+     * const count = await prisma.appointmentPayment.count({
+     *   where: {
+     *     // ... the filter for the AppointmentPayments we want to count
+     *   }
+     * })
+    **/
+    count<T extends AppointmentPaymentCountArgs>(
+      args?: Subset<T, AppointmentPaymentCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AppointmentPaymentCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AppointmentPayment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppointmentPaymentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AppointmentPaymentAggregateArgs>(args: Subset<T, AppointmentPaymentAggregateArgs>): Prisma.PrismaPromise<GetAppointmentPaymentAggregateType<T>>
+
+    /**
+     * Group by AppointmentPayment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AppointmentPaymentGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AppointmentPaymentGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AppointmentPaymentGroupByArgs['orderBy'] }
+        : { orderBy?: AppointmentPaymentGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AppointmentPaymentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAppointmentPaymentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AppointmentPayment model
+   */
+  readonly fields: AppointmentPaymentFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AppointmentPayment.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AppointmentPaymentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    appointment<T extends AppointmentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AppointmentDefaultArgs<ExtArgs>>): Prisma__AppointmentClient<$Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AppointmentPayment model
+   */ 
+  interface AppointmentPaymentFieldRefs {
+    readonly id: FieldRef<"AppointmentPayment", 'String'>
+    readonly tenantId: FieldRef<"AppointmentPayment", 'String'>
+    readonly appointmentId: FieldRef<"AppointmentPayment", 'String'>
+    readonly amount: FieldRef<"AppointmentPayment", 'Float'>
+    readonly paidAmount: FieldRef<"AppointmentPayment", 'Float'>
+    readonly balanceAmount: FieldRef<"AppointmentPayment", 'Float'>
+    readonly paymentMethod: FieldRef<"AppointmentPayment", 'String'>
+    readonly paymentStatus: FieldRef<"AppointmentPayment", 'String'>
+    readonly transactionId: FieldRef<"AppointmentPayment", 'String'>
+    readonly transactionDate: FieldRef<"AppointmentPayment", 'DateTime'>
+    readonly consultationFee: FieldRef<"AppointmentPayment", 'Float'>
+    readonly registrationFee: FieldRef<"AppointmentPayment", 'Float'>
+    readonly additionalCharges: FieldRef<"AppointmentPayment", 'Float'>
+    readonly discount: FieldRef<"AppointmentPayment", 'Float'>
+    readonly insuranceClaimed: FieldRef<"AppointmentPayment", 'Boolean'>
+    readonly insuranceAmount: FieldRef<"AppointmentPayment", 'Float'>
+    readonly refundAmount: FieldRef<"AppointmentPayment", 'Float'>
+    readonly refundDate: FieldRef<"AppointmentPayment", 'DateTime'>
+    readonly refundReason: FieldRef<"AppointmentPayment", 'String'>
+    readonly notes: FieldRef<"AppointmentPayment", 'String'>
+    readonly receiptNumber: FieldRef<"AppointmentPayment", 'String'>
+    readonly createdAt: FieldRef<"AppointmentPayment", 'DateTime'>
+    readonly updatedAt: FieldRef<"AppointmentPayment", 'DateTime'>
+    readonly createdBy: FieldRef<"AppointmentPayment", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AppointmentPayment findUnique
+   */
+  export type AppointmentPaymentFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppointmentPayment
+     */
+    select?: AppointmentPaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AppointmentPaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which AppointmentPayment to fetch.
+     */
+    where: AppointmentPaymentWhereUniqueInput
+  }
+
+  /**
+   * AppointmentPayment findUniqueOrThrow
+   */
+  export type AppointmentPaymentFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppointmentPayment
+     */
+    select?: AppointmentPaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AppointmentPaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which AppointmentPayment to fetch.
+     */
+    where: AppointmentPaymentWhereUniqueInput
+  }
+
+  /**
+   * AppointmentPayment findFirst
+   */
+  export type AppointmentPaymentFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppointmentPayment
+     */
+    select?: AppointmentPaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AppointmentPaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which AppointmentPayment to fetch.
+     */
+    where?: AppointmentPaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AppointmentPayments to fetch.
+     */
+    orderBy?: AppointmentPaymentOrderByWithRelationInput | AppointmentPaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AppointmentPayments.
+     */
+    cursor?: AppointmentPaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AppointmentPayments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AppointmentPayments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AppointmentPayments.
+     */
+    distinct?: AppointmentPaymentScalarFieldEnum | AppointmentPaymentScalarFieldEnum[]
+  }
+
+  /**
+   * AppointmentPayment findFirstOrThrow
+   */
+  export type AppointmentPaymentFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppointmentPayment
+     */
+    select?: AppointmentPaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AppointmentPaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which AppointmentPayment to fetch.
+     */
+    where?: AppointmentPaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AppointmentPayments to fetch.
+     */
+    orderBy?: AppointmentPaymentOrderByWithRelationInput | AppointmentPaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AppointmentPayments.
+     */
+    cursor?: AppointmentPaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AppointmentPayments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AppointmentPayments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AppointmentPayments.
+     */
+    distinct?: AppointmentPaymentScalarFieldEnum | AppointmentPaymentScalarFieldEnum[]
+  }
+
+  /**
+   * AppointmentPayment findMany
+   */
+  export type AppointmentPaymentFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppointmentPayment
+     */
+    select?: AppointmentPaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AppointmentPaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which AppointmentPayments to fetch.
+     */
+    where?: AppointmentPaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AppointmentPayments to fetch.
+     */
+    orderBy?: AppointmentPaymentOrderByWithRelationInput | AppointmentPaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AppointmentPayments.
+     */
+    cursor?: AppointmentPaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AppointmentPayments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AppointmentPayments.
+     */
+    skip?: number
+    distinct?: AppointmentPaymentScalarFieldEnum | AppointmentPaymentScalarFieldEnum[]
+  }
+
+  /**
+   * AppointmentPayment create
+   */
+  export type AppointmentPaymentCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppointmentPayment
+     */
+    select?: AppointmentPaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AppointmentPaymentInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AppointmentPayment.
+     */
+    data: XOR<AppointmentPaymentCreateInput, AppointmentPaymentUncheckedCreateInput>
+  }
+
+  /**
+   * AppointmentPayment createMany
+   */
+  export type AppointmentPaymentCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AppointmentPayments.
+     */
+    data: AppointmentPaymentCreateManyInput | AppointmentPaymentCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AppointmentPayment createManyAndReturn
+   */
+  export type AppointmentPaymentCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppointmentPayment
+     */
+    select?: AppointmentPaymentSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many AppointmentPayments.
+     */
+    data: AppointmentPaymentCreateManyInput | AppointmentPaymentCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AppointmentPaymentIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AppointmentPayment update
+   */
+  export type AppointmentPaymentUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppointmentPayment
+     */
+    select?: AppointmentPaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AppointmentPaymentInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AppointmentPayment.
+     */
+    data: XOR<AppointmentPaymentUpdateInput, AppointmentPaymentUncheckedUpdateInput>
+    /**
+     * Choose, which AppointmentPayment to update.
+     */
+    where: AppointmentPaymentWhereUniqueInput
+  }
+
+  /**
+   * AppointmentPayment updateMany
+   */
+  export type AppointmentPaymentUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AppointmentPayments.
+     */
+    data: XOR<AppointmentPaymentUpdateManyMutationInput, AppointmentPaymentUncheckedUpdateManyInput>
+    /**
+     * Filter which AppointmentPayments to update
+     */
+    where?: AppointmentPaymentWhereInput
+  }
+
+  /**
+   * AppointmentPayment upsert
+   */
+  export type AppointmentPaymentUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppointmentPayment
+     */
+    select?: AppointmentPaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AppointmentPaymentInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AppointmentPayment to update in case it exists.
+     */
+    where: AppointmentPaymentWhereUniqueInput
+    /**
+     * In case the AppointmentPayment found by the `where` argument doesn't exist, create a new AppointmentPayment with this data.
+     */
+    create: XOR<AppointmentPaymentCreateInput, AppointmentPaymentUncheckedCreateInput>
+    /**
+     * In case the AppointmentPayment was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AppointmentPaymentUpdateInput, AppointmentPaymentUncheckedUpdateInput>
+  }
+
+  /**
+   * AppointmentPayment delete
+   */
+  export type AppointmentPaymentDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppointmentPayment
+     */
+    select?: AppointmentPaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AppointmentPaymentInclude<ExtArgs> | null
+    /**
+     * Filter which AppointmentPayment to delete.
+     */
+    where: AppointmentPaymentWhereUniqueInput
+  }
+
+  /**
+   * AppointmentPayment deleteMany
+   */
+  export type AppointmentPaymentDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AppointmentPayments to delete
+     */
+    where?: AppointmentPaymentWhereInput
+  }
+
+  /**
+   * AppointmentPayment without action
+   */
+  export type AppointmentPaymentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AppointmentPayment
+     */
+    select?: AppointmentPaymentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AppointmentPaymentInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PaymentMethodConfig
+   */
+
+  export type AggregatePaymentMethodConfig = {
+    _count: PaymentMethodConfigCountAggregateOutputType | null
+    _avg: PaymentMethodConfigAvgAggregateOutputType | null
+    _sum: PaymentMethodConfigSumAggregateOutputType | null
+    _min: PaymentMethodConfigMinAggregateOutputType | null
+    _max: PaymentMethodConfigMaxAggregateOutputType | null
+  }
+
+  export type PaymentMethodConfigAvgAggregateOutputType = {
+    minAdvancePercent: number | null
+  }
+
+  export type PaymentMethodConfigSumAggregateOutputType = {
+    minAdvancePercent: number | null
+  }
+
+  export type PaymentMethodConfigMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    method: string | null
+    displayName: string | null
+    isEnabled: boolean | null
+    requiresAdvance: boolean | null
+    minAdvancePercent: number | null
+    gatewayProvider: string | null
+    gatewayKey: string | null
+    gatewaySecret: string | null
+    allowPartialPayment: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PaymentMethodConfigMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    method: string | null
+    displayName: string | null
+    isEnabled: boolean | null
+    requiresAdvance: boolean | null
+    minAdvancePercent: number | null
+    gatewayProvider: string | null
+    gatewayKey: string | null
+    gatewaySecret: string | null
+    allowPartialPayment: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PaymentMethodConfigCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    method: number
+    displayName: number
+    isEnabled: number
+    requiresAdvance: number
+    minAdvancePercent: number
+    gatewayProvider: number
+    gatewayKey: number
+    gatewaySecret: number
+    allowPartialPayment: number
+    cancellationPolicy: number
+    refundPolicy: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type PaymentMethodConfigAvgAggregateInputType = {
+    minAdvancePercent?: true
+  }
+
+  export type PaymentMethodConfigSumAggregateInputType = {
+    minAdvancePercent?: true
+  }
+
+  export type PaymentMethodConfigMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    method?: true
+    displayName?: true
+    isEnabled?: true
+    requiresAdvance?: true
+    minAdvancePercent?: true
+    gatewayProvider?: true
+    gatewayKey?: true
+    gatewaySecret?: true
+    allowPartialPayment?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PaymentMethodConfigMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    method?: true
+    displayName?: true
+    isEnabled?: true
+    requiresAdvance?: true
+    minAdvancePercent?: true
+    gatewayProvider?: true
+    gatewayKey?: true
+    gatewaySecret?: true
+    allowPartialPayment?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PaymentMethodConfigCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    method?: true
+    displayName?: true
+    isEnabled?: true
+    requiresAdvance?: true
+    minAdvancePercent?: true
+    gatewayProvider?: true
+    gatewayKey?: true
+    gatewaySecret?: true
+    allowPartialPayment?: true
+    cancellationPolicy?: true
+    refundPolicy?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type PaymentMethodConfigAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PaymentMethodConfig to aggregate.
+     */
+    where?: PaymentMethodConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PaymentMethodConfigs to fetch.
+     */
+    orderBy?: PaymentMethodConfigOrderByWithRelationInput | PaymentMethodConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PaymentMethodConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PaymentMethodConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PaymentMethodConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PaymentMethodConfigs
+    **/
+    _count?: true | PaymentMethodConfigCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PaymentMethodConfigAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PaymentMethodConfigSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PaymentMethodConfigMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PaymentMethodConfigMaxAggregateInputType
+  }
+
+  export type GetPaymentMethodConfigAggregateType<T extends PaymentMethodConfigAggregateArgs> = {
+        [P in keyof T & keyof AggregatePaymentMethodConfig]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePaymentMethodConfig[P]>
+      : GetScalarType<T[P], AggregatePaymentMethodConfig[P]>
+  }
+
+
+
+
+  export type PaymentMethodConfigGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PaymentMethodConfigWhereInput
+    orderBy?: PaymentMethodConfigOrderByWithAggregationInput | PaymentMethodConfigOrderByWithAggregationInput[]
+    by: PaymentMethodConfigScalarFieldEnum[] | PaymentMethodConfigScalarFieldEnum
+    having?: PaymentMethodConfigScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PaymentMethodConfigCountAggregateInputType | true
+    _avg?: PaymentMethodConfigAvgAggregateInputType
+    _sum?: PaymentMethodConfigSumAggregateInputType
+    _min?: PaymentMethodConfigMinAggregateInputType
+    _max?: PaymentMethodConfigMaxAggregateInputType
+  }
+
+  export type PaymentMethodConfigGroupByOutputType = {
+    id: string
+    tenantId: string
+    method: string
+    displayName: string
+    isEnabled: boolean
+    requiresAdvance: boolean
+    minAdvancePercent: number
+    gatewayProvider: string | null
+    gatewayKey: string | null
+    gatewaySecret: string | null
+    allowPartialPayment: boolean
+    cancellationPolicy: JsonValue | null
+    refundPolicy: JsonValue | null
+    createdAt: Date
+    updatedAt: Date
+    _count: PaymentMethodConfigCountAggregateOutputType | null
+    _avg: PaymentMethodConfigAvgAggregateOutputType | null
+    _sum: PaymentMethodConfigSumAggregateOutputType | null
+    _min: PaymentMethodConfigMinAggregateOutputType | null
+    _max: PaymentMethodConfigMaxAggregateOutputType | null
+  }
+
+  type GetPaymentMethodConfigGroupByPayload<T extends PaymentMethodConfigGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PaymentMethodConfigGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PaymentMethodConfigGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PaymentMethodConfigGroupByOutputType[P]>
+            : GetScalarType<T[P], PaymentMethodConfigGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PaymentMethodConfigSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    method?: boolean
+    displayName?: boolean
+    isEnabled?: boolean
+    requiresAdvance?: boolean
+    minAdvancePercent?: boolean
+    gatewayProvider?: boolean
+    gatewayKey?: boolean
+    gatewaySecret?: boolean
+    allowPartialPayment?: boolean
+    cancellationPolicy?: boolean
+    refundPolicy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["paymentMethodConfig"]>
+
+  export type PaymentMethodConfigSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    method?: boolean
+    displayName?: boolean
+    isEnabled?: boolean
+    requiresAdvance?: boolean
+    minAdvancePercent?: boolean
+    gatewayProvider?: boolean
+    gatewayKey?: boolean
+    gatewaySecret?: boolean
+    allowPartialPayment?: boolean
+    cancellationPolicy?: boolean
+    refundPolicy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["paymentMethodConfig"]>
+
+  export type PaymentMethodConfigSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    method?: boolean
+    displayName?: boolean
+    isEnabled?: boolean
+    requiresAdvance?: boolean
+    minAdvancePercent?: boolean
+    gatewayProvider?: boolean
+    gatewayKey?: boolean
+    gatewaySecret?: boolean
+    allowPartialPayment?: boolean
+    cancellationPolicy?: boolean
+    refundPolicy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+
+  export type $PaymentMethodConfigPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PaymentMethodConfig"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      method: string
+      displayName: string
+      isEnabled: boolean
+      requiresAdvance: boolean
+      minAdvancePercent: number
+      gatewayProvider: string | null
+      gatewayKey: string | null
+      gatewaySecret: string | null
+      allowPartialPayment: boolean
+      cancellationPolicy: Prisma.JsonValue | null
+      refundPolicy: Prisma.JsonValue | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["paymentMethodConfig"]>
+    composites: {}
+  }
+
+  type PaymentMethodConfigGetPayload<S extends boolean | null | undefined | PaymentMethodConfigDefaultArgs> = $Result.GetResult<Prisma.$PaymentMethodConfigPayload, S>
+
+  type PaymentMethodConfigCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<PaymentMethodConfigFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: PaymentMethodConfigCountAggregateInputType | true
+    }
+
+  export interface PaymentMethodConfigDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PaymentMethodConfig'], meta: { name: 'PaymentMethodConfig' } }
+    /**
+     * Find zero or one PaymentMethodConfig that matches the filter.
+     * @param {PaymentMethodConfigFindUniqueArgs} args - Arguments to find a PaymentMethodConfig
+     * @example
+     * // Get one PaymentMethodConfig
+     * const paymentMethodConfig = await prisma.paymentMethodConfig.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PaymentMethodConfigFindUniqueArgs>(args: SelectSubset<T, PaymentMethodConfigFindUniqueArgs<ExtArgs>>): Prisma__PaymentMethodConfigClient<$Result.GetResult<Prisma.$PaymentMethodConfigPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one PaymentMethodConfig that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {PaymentMethodConfigFindUniqueOrThrowArgs} args - Arguments to find a PaymentMethodConfig
+     * @example
+     * // Get one PaymentMethodConfig
+     * const paymentMethodConfig = await prisma.paymentMethodConfig.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PaymentMethodConfigFindUniqueOrThrowArgs>(args: SelectSubset<T, PaymentMethodConfigFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PaymentMethodConfigClient<$Result.GetResult<Prisma.$PaymentMethodConfigPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first PaymentMethodConfig that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentMethodConfigFindFirstArgs} args - Arguments to find a PaymentMethodConfig
+     * @example
+     * // Get one PaymentMethodConfig
+     * const paymentMethodConfig = await prisma.paymentMethodConfig.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PaymentMethodConfigFindFirstArgs>(args?: SelectSubset<T, PaymentMethodConfigFindFirstArgs<ExtArgs>>): Prisma__PaymentMethodConfigClient<$Result.GetResult<Prisma.$PaymentMethodConfigPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first PaymentMethodConfig that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentMethodConfigFindFirstOrThrowArgs} args - Arguments to find a PaymentMethodConfig
+     * @example
+     * // Get one PaymentMethodConfig
+     * const paymentMethodConfig = await prisma.paymentMethodConfig.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PaymentMethodConfigFindFirstOrThrowArgs>(args?: SelectSubset<T, PaymentMethodConfigFindFirstOrThrowArgs<ExtArgs>>): Prisma__PaymentMethodConfigClient<$Result.GetResult<Prisma.$PaymentMethodConfigPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more PaymentMethodConfigs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentMethodConfigFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PaymentMethodConfigs
+     * const paymentMethodConfigs = await prisma.paymentMethodConfig.findMany()
+     * 
+     * // Get first 10 PaymentMethodConfigs
+     * const paymentMethodConfigs = await prisma.paymentMethodConfig.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const paymentMethodConfigWithIdOnly = await prisma.paymentMethodConfig.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PaymentMethodConfigFindManyArgs>(args?: SelectSubset<T, PaymentMethodConfigFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentMethodConfigPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a PaymentMethodConfig.
+     * @param {PaymentMethodConfigCreateArgs} args - Arguments to create a PaymentMethodConfig.
+     * @example
+     * // Create one PaymentMethodConfig
+     * const PaymentMethodConfig = await prisma.paymentMethodConfig.create({
+     *   data: {
+     *     // ... data to create a PaymentMethodConfig
+     *   }
+     * })
+     * 
+     */
+    create<T extends PaymentMethodConfigCreateArgs>(args: SelectSubset<T, PaymentMethodConfigCreateArgs<ExtArgs>>): Prisma__PaymentMethodConfigClient<$Result.GetResult<Prisma.$PaymentMethodConfigPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many PaymentMethodConfigs.
+     * @param {PaymentMethodConfigCreateManyArgs} args - Arguments to create many PaymentMethodConfigs.
+     * @example
+     * // Create many PaymentMethodConfigs
+     * const paymentMethodConfig = await prisma.paymentMethodConfig.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PaymentMethodConfigCreateManyArgs>(args?: SelectSubset<T, PaymentMethodConfigCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PaymentMethodConfigs and returns the data saved in the database.
+     * @param {PaymentMethodConfigCreateManyAndReturnArgs} args - Arguments to create many PaymentMethodConfigs.
+     * @example
+     * // Create many PaymentMethodConfigs
+     * const paymentMethodConfig = await prisma.paymentMethodConfig.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PaymentMethodConfigs and only return the `id`
+     * const paymentMethodConfigWithIdOnly = await prisma.paymentMethodConfig.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PaymentMethodConfigCreateManyAndReturnArgs>(args?: SelectSubset<T, PaymentMethodConfigCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentMethodConfigPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a PaymentMethodConfig.
+     * @param {PaymentMethodConfigDeleteArgs} args - Arguments to delete one PaymentMethodConfig.
+     * @example
+     * // Delete one PaymentMethodConfig
+     * const PaymentMethodConfig = await prisma.paymentMethodConfig.delete({
+     *   where: {
+     *     // ... filter to delete one PaymentMethodConfig
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PaymentMethodConfigDeleteArgs>(args: SelectSubset<T, PaymentMethodConfigDeleteArgs<ExtArgs>>): Prisma__PaymentMethodConfigClient<$Result.GetResult<Prisma.$PaymentMethodConfigPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one PaymentMethodConfig.
+     * @param {PaymentMethodConfigUpdateArgs} args - Arguments to update one PaymentMethodConfig.
+     * @example
+     * // Update one PaymentMethodConfig
+     * const paymentMethodConfig = await prisma.paymentMethodConfig.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PaymentMethodConfigUpdateArgs>(args: SelectSubset<T, PaymentMethodConfigUpdateArgs<ExtArgs>>): Prisma__PaymentMethodConfigClient<$Result.GetResult<Prisma.$PaymentMethodConfigPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more PaymentMethodConfigs.
+     * @param {PaymentMethodConfigDeleteManyArgs} args - Arguments to filter PaymentMethodConfigs to delete.
+     * @example
+     * // Delete a few PaymentMethodConfigs
+     * const { count } = await prisma.paymentMethodConfig.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PaymentMethodConfigDeleteManyArgs>(args?: SelectSubset<T, PaymentMethodConfigDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PaymentMethodConfigs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentMethodConfigUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PaymentMethodConfigs
+     * const paymentMethodConfig = await prisma.paymentMethodConfig.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PaymentMethodConfigUpdateManyArgs>(args: SelectSubset<T, PaymentMethodConfigUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PaymentMethodConfig.
+     * @param {PaymentMethodConfigUpsertArgs} args - Arguments to update or create a PaymentMethodConfig.
+     * @example
+     * // Update or create a PaymentMethodConfig
+     * const paymentMethodConfig = await prisma.paymentMethodConfig.upsert({
+     *   create: {
+     *     // ... data to create a PaymentMethodConfig
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PaymentMethodConfig we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PaymentMethodConfigUpsertArgs>(args: SelectSubset<T, PaymentMethodConfigUpsertArgs<ExtArgs>>): Prisma__PaymentMethodConfigClient<$Result.GetResult<Prisma.$PaymentMethodConfigPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of PaymentMethodConfigs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentMethodConfigCountArgs} args - Arguments to filter PaymentMethodConfigs to count.
+     * @example
+     * // Count the number of PaymentMethodConfigs
+     * const count = await prisma.paymentMethodConfig.count({
+     *   where: {
+     *     // ... the filter for the PaymentMethodConfigs we want to count
+     *   }
+     * })
+    **/
+    count<T extends PaymentMethodConfigCountArgs>(
+      args?: Subset<T, PaymentMethodConfigCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PaymentMethodConfigCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PaymentMethodConfig.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentMethodConfigAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PaymentMethodConfigAggregateArgs>(args: Subset<T, PaymentMethodConfigAggregateArgs>): Prisma.PrismaPromise<GetPaymentMethodConfigAggregateType<T>>
+
+    /**
+     * Group by PaymentMethodConfig.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentMethodConfigGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PaymentMethodConfigGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PaymentMethodConfigGroupByArgs['orderBy'] }
+        : { orderBy?: PaymentMethodConfigGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PaymentMethodConfigGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPaymentMethodConfigGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PaymentMethodConfig model
+   */
+  readonly fields: PaymentMethodConfigFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PaymentMethodConfig.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PaymentMethodConfigClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PaymentMethodConfig model
+   */ 
+  interface PaymentMethodConfigFieldRefs {
+    readonly id: FieldRef<"PaymentMethodConfig", 'String'>
+    readonly tenantId: FieldRef<"PaymentMethodConfig", 'String'>
+    readonly method: FieldRef<"PaymentMethodConfig", 'String'>
+    readonly displayName: FieldRef<"PaymentMethodConfig", 'String'>
+    readonly isEnabled: FieldRef<"PaymentMethodConfig", 'Boolean'>
+    readonly requiresAdvance: FieldRef<"PaymentMethodConfig", 'Boolean'>
+    readonly minAdvancePercent: FieldRef<"PaymentMethodConfig", 'Int'>
+    readonly gatewayProvider: FieldRef<"PaymentMethodConfig", 'String'>
+    readonly gatewayKey: FieldRef<"PaymentMethodConfig", 'String'>
+    readonly gatewaySecret: FieldRef<"PaymentMethodConfig", 'String'>
+    readonly allowPartialPayment: FieldRef<"PaymentMethodConfig", 'Boolean'>
+    readonly cancellationPolicy: FieldRef<"PaymentMethodConfig", 'Json'>
+    readonly refundPolicy: FieldRef<"PaymentMethodConfig", 'Json'>
+    readonly createdAt: FieldRef<"PaymentMethodConfig", 'DateTime'>
+    readonly updatedAt: FieldRef<"PaymentMethodConfig", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PaymentMethodConfig findUnique
+   */
+  export type PaymentMethodConfigFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentMethodConfig
+     */
+    select?: PaymentMethodConfigSelect<ExtArgs> | null
+    /**
+     * Filter, which PaymentMethodConfig to fetch.
+     */
+    where: PaymentMethodConfigWhereUniqueInput
+  }
+
+  /**
+   * PaymentMethodConfig findUniqueOrThrow
+   */
+  export type PaymentMethodConfigFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentMethodConfig
+     */
+    select?: PaymentMethodConfigSelect<ExtArgs> | null
+    /**
+     * Filter, which PaymentMethodConfig to fetch.
+     */
+    where: PaymentMethodConfigWhereUniqueInput
+  }
+
+  /**
+   * PaymentMethodConfig findFirst
+   */
+  export type PaymentMethodConfigFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentMethodConfig
+     */
+    select?: PaymentMethodConfigSelect<ExtArgs> | null
+    /**
+     * Filter, which PaymentMethodConfig to fetch.
+     */
+    where?: PaymentMethodConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PaymentMethodConfigs to fetch.
+     */
+    orderBy?: PaymentMethodConfigOrderByWithRelationInput | PaymentMethodConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PaymentMethodConfigs.
+     */
+    cursor?: PaymentMethodConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PaymentMethodConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PaymentMethodConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PaymentMethodConfigs.
+     */
+    distinct?: PaymentMethodConfigScalarFieldEnum | PaymentMethodConfigScalarFieldEnum[]
+  }
+
+  /**
+   * PaymentMethodConfig findFirstOrThrow
+   */
+  export type PaymentMethodConfigFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentMethodConfig
+     */
+    select?: PaymentMethodConfigSelect<ExtArgs> | null
+    /**
+     * Filter, which PaymentMethodConfig to fetch.
+     */
+    where?: PaymentMethodConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PaymentMethodConfigs to fetch.
+     */
+    orderBy?: PaymentMethodConfigOrderByWithRelationInput | PaymentMethodConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PaymentMethodConfigs.
+     */
+    cursor?: PaymentMethodConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PaymentMethodConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PaymentMethodConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PaymentMethodConfigs.
+     */
+    distinct?: PaymentMethodConfigScalarFieldEnum | PaymentMethodConfigScalarFieldEnum[]
+  }
+
+  /**
+   * PaymentMethodConfig findMany
+   */
+  export type PaymentMethodConfigFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentMethodConfig
+     */
+    select?: PaymentMethodConfigSelect<ExtArgs> | null
+    /**
+     * Filter, which PaymentMethodConfigs to fetch.
+     */
+    where?: PaymentMethodConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PaymentMethodConfigs to fetch.
+     */
+    orderBy?: PaymentMethodConfigOrderByWithRelationInput | PaymentMethodConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PaymentMethodConfigs.
+     */
+    cursor?: PaymentMethodConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PaymentMethodConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PaymentMethodConfigs.
+     */
+    skip?: number
+    distinct?: PaymentMethodConfigScalarFieldEnum | PaymentMethodConfigScalarFieldEnum[]
+  }
+
+  /**
+   * PaymentMethodConfig create
+   */
+  export type PaymentMethodConfigCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentMethodConfig
+     */
+    select?: PaymentMethodConfigSelect<ExtArgs> | null
+    /**
+     * The data needed to create a PaymentMethodConfig.
+     */
+    data: XOR<PaymentMethodConfigCreateInput, PaymentMethodConfigUncheckedCreateInput>
+  }
+
+  /**
+   * PaymentMethodConfig createMany
+   */
+  export type PaymentMethodConfigCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PaymentMethodConfigs.
+     */
+    data: PaymentMethodConfigCreateManyInput | PaymentMethodConfigCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PaymentMethodConfig createManyAndReturn
+   */
+  export type PaymentMethodConfigCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentMethodConfig
+     */
+    select?: PaymentMethodConfigSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many PaymentMethodConfigs.
+     */
+    data: PaymentMethodConfigCreateManyInput | PaymentMethodConfigCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PaymentMethodConfig update
+   */
+  export type PaymentMethodConfigUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentMethodConfig
+     */
+    select?: PaymentMethodConfigSelect<ExtArgs> | null
+    /**
+     * The data needed to update a PaymentMethodConfig.
+     */
+    data: XOR<PaymentMethodConfigUpdateInput, PaymentMethodConfigUncheckedUpdateInput>
+    /**
+     * Choose, which PaymentMethodConfig to update.
+     */
+    where: PaymentMethodConfigWhereUniqueInput
+  }
+
+  /**
+   * PaymentMethodConfig updateMany
+   */
+  export type PaymentMethodConfigUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PaymentMethodConfigs.
+     */
+    data: XOR<PaymentMethodConfigUpdateManyMutationInput, PaymentMethodConfigUncheckedUpdateManyInput>
+    /**
+     * Filter which PaymentMethodConfigs to update
+     */
+    where?: PaymentMethodConfigWhereInput
+  }
+
+  /**
+   * PaymentMethodConfig upsert
+   */
+  export type PaymentMethodConfigUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentMethodConfig
+     */
+    select?: PaymentMethodConfigSelect<ExtArgs> | null
+    /**
+     * The filter to search for the PaymentMethodConfig to update in case it exists.
+     */
+    where: PaymentMethodConfigWhereUniqueInput
+    /**
+     * In case the PaymentMethodConfig found by the `where` argument doesn't exist, create a new PaymentMethodConfig with this data.
+     */
+    create: XOR<PaymentMethodConfigCreateInput, PaymentMethodConfigUncheckedCreateInput>
+    /**
+     * In case the PaymentMethodConfig was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PaymentMethodConfigUpdateInput, PaymentMethodConfigUncheckedUpdateInput>
+  }
+
+  /**
+   * PaymentMethodConfig delete
+   */
+  export type PaymentMethodConfigDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentMethodConfig
+     */
+    select?: PaymentMethodConfigSelect<ExtArgs> | null
+    /**
+     * Filter which PaymentMethodConfig to delete.
+     */
+    where: PaymentMethodConfigWhereUniqueInput
+  }
+
+  /**
+   * PaymentMethodConfig deleteMany
+   */
+  export type PaymentMethodConfigDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PaymentMethodConfigs to delete
+     */
+    where?: PaymentMethodConfigWhereInput
+  }
+
+  /**
+   * PaymentMethodConfig without action
+   */
+  export type PaymentMethodConfigDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentMethodConfig
+     */
+    select?: PaymentMethodConfigSelect<ExtArgs> | null
   }
 
 
@@ -81140,6 +87302,10 @@ export namespace Prisma {
     password: 'password',
     avatar: 'avatar',
     isActive: 'isActive',
+    consultationFee: 'consultationFee',
+    slotDuration: 'slotDuration',
+    bufferTime: 'bufferTime',
+    maxDailyAppointments: 'maxDailyAppointments',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -81463,6 +87629,10 @@ export namespace Prisma {
     checkInTime: 'checkInTime',
     checkOutTime: 'checkOutTime',
     metadata: 'metadata',
+    slotId: 'slotId',
+    paymentStatus: 'paymentStatus',
+    paymentRequired: 'paymentRequired',
+    bufferTimeAfter: 'bufferTimeAfter',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -81485,6 +87655,112 @@ export namespace Prisma {
   };
 
   export type TelehealthSessionScalarFieldEnum = (typeof TelehealthSessionScalarFieldEnum)[keyof typeof TelehealthSessionScalarFieldEnum]
+
+
+  export const DoctorScheduleScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    doctorId: 'doctorId',
+    dayOfWeek: 'dayOfWeek',
+    startTime: 'startTime',
+    endTime: 'endTime',
+    slotDuration: 'slotDuration',
+    bufferTime: 'bufferTime',
+    breakStartTime: 'breakStartTime',
+    breakEndTime: 'breakEndTime',
+    isActive: 'isActive',
+    effectiveFrom: 'effectiveFrom',
+    effectiveUntil: 'effectiveUntil',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type DoctorScheduleScalarFieldEnum = (typeof DoctorScheduleScalarFieldEnum)[keyof typeof DoctorScheduleScalarFieldEnum]
+
+
+  export const DoctorAvailabilityScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    doctorId: 'doctorId',
+    date: 'date',
+    isAvailable: 'isAvailable',
+    startTime: 'startTime',
+    endTime: 'endTime',
+    reason: 'reason',
+    notes: 'notes',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type DoctorAvailabilityScalarFieldEnum = (typeof DoctorAvailabilityScalarFieldEnum)[keyof typeof DoctorAvailabilityScalarFieldEnum]
+
+
+  export const AppointmentSlotScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    doctorId: 'doctorId',
+    date: 'date',
+    startTime: 'startTime',
+    endTime: 'endTime',
+    duration: 'duration',
+    status: 'status',
+    appointmentId: 'appointmentId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type AppointmentSlotScalarFieldEnum = (typeof AppointmentSlotScalarFieldEnum)[keyof typeof AppointmentSlotScalarFieldEnum]
+
+
+  export const AppointmentPaymentScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    appointmentId: 'appointmentId',
+    amount: 'amount',
+    paidAmount: 'paidAmount',
+    balanceAmount: 'balanceAmount',
+    paymentMethod: 'paymentMethod',
+    paymentStatus: 'paymentStatus',
+    transactionId: 'transactionId',
+    transactionDate: 'transactionDate',
+    consultationFee: 'consultationFee',
+    registrationFee: 'registrationFee',
+    additionalCharges: 'additionalCharges',
+    discount: 'discount',
+    insuranceClaimed: 'insuranceClaimed',
+    insuranceAmount: 'insuranceAmount',
+    refundAmount: 'refundAmount',
+    refundDate: 'refundDate',
+    refundReason: 'refundReason',
+    notes: 'notes',
+    receiptNumber: 'receiptNumber',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    createdBy: 'createdBy'
+  };
+
+  export type AppointmentPaymentScalarFieldEnum = (typeof AppointmentPaymentScalarFieldEnum)[keyof typeof AppointmentPaymentScalarFieldEnum]
+
+
+  export const PaymentMethodConfigScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    method: 'method',
+    displayName: 'displayName',
+    isEnabled: 'isEnabled',
+    requiresAdvance: 'requiresAdvance',
+    minAdvancePercent: 'minAdvancePercent',
+    gatewayProvider: 'gatewayProvider',
+    gatewayKey: 'gatewayKey',
+    gatewaySecret: 'gatewaySecret',
+    allowPartialPayment: 'allowPartialPayment',
+    cancellationPolicy: 'cancellationPolicy',
+    refundPolicy: 'refundPolicy',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type PaymentMethodConfigScalarFieldEnum = (typeof PaymentMethodConfigScalarFieldEnum)[keyof typeof PaymentMethodConfigScalarFieldEnum]
 
 
   export const MedicalRecordScalarFieldEnum: {
@@ -82644,6 +88920,10 @@ export namespace Prisma {
     password?: StringNullableFilter<"User"> | string | null
     avatar?: StringNullableFilter<"User"> | string | null
     isActive?: BoolFilter<"User"> | boolean
+    consultationFee?: FloatNullableFilter<"User"> | number | null
+    slotDuration?: IntFilter<"User"> | number
+    bufferTime?: IntFilter<"User"> | number
+    maxDailyAppointments?: IntNullableFilter<"User"> | number | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
     patient?: XOR<PatientNullableRelationFilter, PatientWhereInput> | null
@@ -82661,6 +88941,9 @@ export namespace Prisma {
     staffMember?: XOR<StaffMemberNullableRelationFilter, StaffMemberWhereInput> | null
     clinicalDecisions?: ClinicalDecisionListRelationFilter
     recordedLifestyles?: LifestyleHistoryListRelationFilter
+    schedules?: DoctorScheduleListRelationFilter
+    availabilities?: DoctorAvailabilityListRelationFilter
+    slots?: AppointmentSlotListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -82675,6 +88958,10 @@ export namespace Prisma {
     password?: SortOrderInput | SortOrder
     avatar?: SortOrderInput | SortOrder
     isActive?: SortOrder
+    consultationFee?: SortOrderInput | SortOrder
+    slotDuration?: SortOrder
+    bufferTime?: SortOrder
+    maxDailyAppointments?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     patient?: PatientOrderByWithRelationInput
@@ -82692,6 +88979,9 @@ export namespace Prisma {
     staffMember?: StaffMemberOrderByWithRelationInput
     clinicalDecisions?: ClinicalDecisionOrderByRelationAggregateInput
     recordedLifestyles?: LifestyleHistoryOrderByRelationAggregateInput
+    schedules?: DoctorScheduleOrderByRelationAggregateInput
+    availabilities?: DoctorAvailabilityOrderByRelationAggregateInput
+    slots?: AppointmentSlotOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -82709,6 +88999,10 @@ export namespace Prisma {
     password?: StringNullableFilter<"User"> | string | null
     avatar?: StringNullableFilter<"User"> | string | null
     isActive?: BoolFilter<"User"> | boolean
+    consultationFee?: FloatNullableFilter<"User"> | number | null
+    slotDuration?: IntFilter<"User"> | number
+    bufferTime?: IntFilter<"User"> | number
+    maxDailyAppointments?: IntNullableFilter<"User"> | number | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
     patient?: XOR<PatientNullableRelationFilter, PatientWhereInput> | null
@@ -82726,6 +89020,9 @@ export namespace Prisma {
     staffMember?: XOR<StaffMemberNullableRelationFilter, StaffMemberWhereInput> | null
     clinicalDecisions?: ClinicalDecisionListRelationFilter
     recordedLifestyles?: LifestyleHistoryListRelationFilter
+    schedules?: DoctorScheduleListRelationFilter
+    availabilities?: DoctorAvailabilityListRelationFilter
+    slots?: AppointmentSlotListRelationFilter
   }, "id" | "patientId" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -82740,11 +89037,17 @@ export namespace Prisma {
     password?: SortOrderInput | SortOrder
     avatar?: SortOrderInput | SortOrder
     isActive?: SortOrder
+    consultationFee?: SortOrderInput | SortOrder
+    slotDuration?: SortOrder
+    bufferTime?: SortOrder
+    maxDailyAppointments?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: UserCountOrderByAggregateInput
+    _avg?: UserAvgOrderByAggregateInput
     _max?: UserMaxOrderByAggregateInput
     _min?: UserMinOrderByAggregateInput
+    _sum?: UserSumOrderByAggregateInput
   }
 
   export type UserScalarWhereWithAggregatesInput = {
@@ -82762,6 +89065,10 @@ export namespace Prisma {
     password?: StringNullableWithAggregatesFilter<"User"> | string | null
     avatar?: StringNullableWithAggregatesFilter<"User"> | string | null
     isActive?: BoolWithAggregatesFilter<"User"> | boolean
+    consultationFee?: FloatNullableWithAggregatesFilter<"User"> | number | null
+    slotDuration?: IntWithAggregatesFilter<"User"> | number
+    bufferTime?: IntWithAggregatesFilter<"User"> | number
+    maxDailyAppointments?: IntNullableWithAggregatesFilter<"User"> | number | null
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
   }
@@ -84399,11 +90706,17 @@ export namespace Prisma {
     checkInTime?: DateTimeNullableFilter<"Appointment"> | Date | string | null
     checkOutTime?: DateTimeNullableFilter<"Appointment"> | Date | string | null
     metadata?: JsonNullableFilter<"Appointment">
+    slotId?: StringNullableFilter<"Appointment"> | string | null
+    paymentStatus?: StringFilter<"Appointment"> | string
+    paymentRequired?: BoolFilter<"Appointment"> | boolean
+    bufferTimeAfter?: IntFilter<"Appointment"> | number
     createdAt?: DateTimeFilter<"Appointment"> | Date | string
     updatedAt?: DateTimeFilter<"Appointment"> | Date | string
     patient?: XOR<PatientRelationFilter, PatientWhereInput>
     doctor?: XOR<UserRelationFilter, UserWhereInput>
     telehealthSession?: XOR<TelehealthSessionNullableRelationFilter, TelehealthSessionWhereInput> | null
+    slot?: XOR<AppointmentSlotNullableRelationFilter, AppointmentSlotWhereInput> | null
+    payments?: AppointmentPaymentListRelationFilter
   }
 
   export type AppointmentOrderByWithRelationInput = {
@@ -84424,11 +90737,17 @@ export namespace Prisma {
     checkInTime?: SortOrderInput | SortOrder
     checkOutTime?: SortOrderInput | SortOrder
     metadata?: SortOrderInput | SortOrder
+    slotId?: SortOrderInput | SortOrder
+    paymentStatus?: SortOrder
+    paymentRequired?: SortOrder
+    bufferTimeAfter?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     patient?: PatientOrderByWithRelationInput
     doctor?: UserOrderByWithRelationInput
     telehealthSession?: TelehealthSessionOrderByWithRelationInput
+    slot?: AppointmentSlotOrderByWithRelationInput
+    payments?: AppointmentPaymentOrderByRelationAggregateInput
   }
 
   export type AppointmentWhereUniqueInput = Prisma.AtLeast<{
@@ -84452,11 +90771,17 @@ export namespace Prisma {
     checkInTime?: DateTimeNullableFilter<"Appointment"> | Date | string | null
     checkOutTime?: DateTimeNullableFilter<"Appointment"> | Date | string | null
     metadata?: JsonNullableFilter<"Appointment">
+    slotId?: StringNullableFilter<"Appointment"> | string | null
+    paymentStatus?: StringFilter<"Appointment"> | string
+    paymentRequired?: BoolFilter<"Appointment"> | boolean
+    bufferTimeAfter?: IntFilter<"Appointment"> | number
     createdAt?: DateTimeFilter<"Appointment"> | Date | string
     updatedAt?: DateTimeFilter<"Appointment"> | Date | string
     patient?: XOR<PatientRelationFilter, PatientWhereInput>
     doctor?: XOR<UserRelationFilter, UserWhereInput>
     telehealthSession?: XOR<TelehealthSessionNullableRelationFilter, TelehealthSessionWhereInput> | null
+    slot?: XOR<AppointmentSlotNullableRelationFilter, AppointmentSlotWhereInput> | null
+    payments?: AppointmentPaymentListRelationFilter
   }, "id">
 
   export type AppointmentOrderByWithAggregationInput = {
@@ -84477,6 +90802,10 @@ export namespace Prisma {
     checkInTime?: SortOrderInput | SortOrder
     checkOutTime?: SortOrderInput | SortOrder
     metadata?: SortOrderInput | SortOrder
+    slotId?: SortOrderInput | SortOrder
+    paymentStatus?: SortOrder
+    paymentRequired?: SortOrder
+    bufferTimeAfter?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: AppointmentCountOrderByAggregateInput
@@ -84507,6 +90836,10 @@ export namespace Prisma {
     checkInTime?: DateTimeNullableWithAggregatesFilter<"Appointment"> | Date | string | null
     checkOutTime?: DateTimeNullableWithAggregatesFilter<"Appointment"> | Date | string | null
     metadata?: JsonNullableWithAggregatesFilter<"Appointment">
+    slotId?: StringNullableWithAggregatesFilter<"Appointment"> | string | null
+    paymentStatus?: StringWithAggregatesFilter<"Appointment"> | string
+    paymentRequired?: BoolWithAggregatesFilter<"Appointment"> | boolean
+    bufferTimeAfter?: IntWithAggregatesFilter<"Appointment"> | number
     createdAt?: DateTimeWithAggregatesFilter<"Appointment"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Appointment"> | Date | string
   }
@@ -84594,6 +90927,547 @@ export namespace Prisma {
     recordingUrl?: StringNullableWithAggregatesFilter<"TelehealthSession"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"TelehealthSession"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"TelehealthSession"> | Date | string
+  }
+
+  export type DoctorScheduleWhereInput = {
+    AND?: DoctorScheduleWhereInput | DoctorScheduleWhereInput[]
+    OR?: DoctorScheduleWhereInput[]
+    NOT?: DoctorScheduleWhereInput | DoctorScheduleWhereInput[]
+    id?: StringFilter<"DoctorSchedule"> | string
+    tenantId?: StringFilter<"DoctorSchedule"> | string
+    doctorId?: StringFilter<"DoctorSchedule"> | string
+    dayOfWeek?: IntFilter<"DoctorSchedule"> | number
+    startTime?: StringFilter<"DoctorSchedule"> | string
+    endTime?: StringFilter<"DoctorSchedule"> | string
+    slotDuration?: IntFilter<"DoctorSchedule"> | number
+    bufferTime?: IntFilter<"DoctorSchedule"> | number
+    breakStartTime?: StringNullableFilter<"DoctorSchedule"> | string | null
+    breakEndTime?: StringNullableFilter<"DoctorSchedule"> | string | null
+    isActive?: BoolFilter<"DoctorSchedule"> | boolean
+    effectiveFrom?: DateTimeFilter<"DoctorSchedule"> | Date | string
+    effectiveUntil?: DateTimeNullableFilter<"DoctorSchedule"> | Date | string | null
+    createdAt?: DateTimeFilter<"DoctorSchedule"> | Date | string
+    updatedAt?: DateTimeFilter<"DoctorSchedule"> | Date | string
+    doctor?: XOR<UserRelationFilter, UserWhereInput>
+  }
+
+  export type DoctorScheduleOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    doctorId?: SortOrder
+    dayOfWeek?: SortOrder
+    startTime?: SortOrder
+    endTime?: SortOrder
+    slotDuration?: SortOrder
+    bufferTime?: SortOrder
+    breakStartTime?: SortOrderInput | SortOrder
+    breakEndTime?: SortOrderInput | SortOrder
+    isActive?: SortOrder
+    effectiveFrom?: SortOrder
+    effectiveUntil?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    doctor?: UserOrderByWithRelationInput
+  }
+
+  export type DoctorScheduleWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    doctorId_dayOfWeek_effectiveFrom?: DoctorScheduleDoctorIdDayOfWeekEffectiveFromCompoundUniqueInput
+    AND?: DoctorScheduleWhereInput | DoctorScheduleWhereInput[]
+    OR?: DoctorScheduleWhereInput[]
+    NOT?: DoctorScheduleWhereInput | DoctorScheduleWhereInput[]
+    tenantId?: StringFilter<"DoctorSchedule"> | string
+    doctorId?: StringFilter<"DoctorSchedule"> | string
+    dayOfWeek?: IntFilter<"DoctorSchedule"> | number
+    startTime?: StringFilter<"DoctorSchedule"> | string
+    endTime?: StringFilter<"DoctorSchedule"> | string
+    slotDuration?: IntFilter<"DoctorSchedule"> | number
+    bufferTime?: IntFilter<"DoctorSchedule"> | number
+    breakStartTime?: StringNullableFilter<"DoctorSchedule"> | string | null
+    breakEndTime?: StringNullableFilter<"DoctorSchedule"> | string | null
+    isActive?: BoolFilter<"DoctorSchedule"> | boolean
+    effectiveFrom?: DateTimeFilter<"DoctorSchedule"> | Date | string
+    effectiveUntil?: DateTimeNullableFilter<"DoctorSchedule"> | Date | string | null
+    createdAt?: DateTimeFilter<"DoctorSchedule"> | Date | string
+    updatedAt?: DateTimeFilter<"DoctorSchedule"> | Date | string
+    doctor?: XOR<UserRelationFilter, UserWhereInput>
+  }, "id" | "doctorId_dayOfWeek_effectiveFrom">
+
+  export type DoctorScheduleOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    doctorId?: SortOrder
+    dayOfWeek?: SortOrder
+    startTime?: SortOrder
+    endTime?: SortOrder
+    slotDuration?: SortOrder
+    bufferTime?: SortOrder
+    breakStartTime?: SortOrderInput | SortOrder
+    breakEndTime?: SortOrderInput | SortOrder
+    isActive?: SortOrder
+    effectiveFrom?: SortOrder
+    effectiveUntil?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: DoctorScheduleCountOrderByAggregateInput
+    _avg?: DoctorScheduleAvgOrderByAggregateInput
+    _max?: DoctorScheduleMaxOrderByAggregateInput
+    _min?: DoctorScheduleMinOrderByAggregateInput
+    _sum?: DoctorScheduleSumOrderByAggregateInput
+  }
+
+  export type DoctorScheduleScalarWhereWithAggregatesInput = {
+    AND?: DoctorScheduleScalarWhereWithAggregatesInput | DoctorScheduleScalarWhereWithAggregatesInput[]
+    OR?: DoctorScheduleScalarWhereWithAggregatesInput[]
+    NOT?: DoctorScheduleScalarWhereWithAggregatesInput | DoctorScheduleScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"DoctorSchedule"> | string
+    tenantId?: StringWithAggregatesFilter<"DoctorSchedule"> | string
+    doctorId?: StringWithAggregatesFilter<"DoctorSchedule"> | string
+    dayOfWeek?: IntWithAggregatesFilter<"DoctorSchedule"> | number
+    startTime?: StringWithAggregatesFilter<"DoctorSchedule"> | string
+    endTime?: StringWithAggregatesFilter<"DoctorSchedule"> | string
+    slotDuration?: IntWithAggregatesFilter<"DoctorSchedule"> | number
+    bufferTime?: IntWithAggregatesFilter<"DoctorSchedule"> | number
+    breakStartTime?: StringNullableWithAggregatesFilter<"DoctorSchedule"> | string | null
+    breakEndTime?: StringNullableWithAggregatesFilter<"DoctorSchedule"> | string | null
+    isActive?: BoolWithAggregatesFilter<"DoctorSchedule"> | boolean
+    effectiveFrom?: DateTimeWithAggregatesFilter<"DoctorSchedule"> | Date | string
+    effectiveUntil?: DateTimeNullableWithAggregatesFilter<"DoctorSchedule"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"DoctorSchedule"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"DoctorSchedule"> | Date | string
+  }
+
+  export type DoctorAvailabilityWhereInput = {
+    AND?: DoctorAvailabilityWhereInput | DoctorAvailabilityWhereInput[]
+    OR?: DoctorAvailabilityWhereInput[]
+    NOT?: DoctorAvailabilityWhereInput | DoctorAvailabilityWhereInput[]
+    id?: StringFilter<"DoctorAvailability"> | string
+    tenantId?: StringFilter<"DoctorAvailability"> | string
+    doctorId?: StringFilter<"DoctorAvailability"> | string
+    date?: DateTimeFilter<"DoctorAvailability"> | Date | string
+    isAvailable?: BoolFilter<"DoctorAvailability"> | boolean
+    startTime?: StringNullableFilter<"DoctorAvailability"> | string | null
+    endTime?: StringNullableFilter<"DoctorAvailability"> | string | null
+    reason?: StringNullableFilter<"DoctorAvailability"> | string | null
+    notes?: StringNullableFilter<"DoctorAvailability"> | string | null
+    createdAt?: DateTimeFilter<"DoctorAvailability"> | Date | string
+    updatedAt?: DateTimeFilter<"DoctorAvailability"> | Date | string
+    doctor?: XOR<UserRelationFilter, UserWhereInput>
+  }
+
+  export type DoctorAvailabilityOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    doctorId?: SortOrder
+    date?: SortOrder
+    isAvailable?: SortOrder
+    startTime?: SortOrderInput | SortOrder
+    endTime?: SortOrderInput | SortOrder
+    reason?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    doctor?: UserOrderByWithRelationInput
+  }
+
+  export type DoctorAvailabilityWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    doctorId_date?: DoctorAvailabilityDoctorIdDateCompoundUniqueInput
+    AND?: DoctorAvailabilityWhereInput | DoctorAvailabilityWhereInput[]
+    OR?: DoctorAvailabilityWhereInput[]
+    NOT?: DoctorAvailabilityWhereInput | DoctorAvailabilityWhereInput[]
+    tenantId?: StringFilter<"DoctorAvailability"> | string
+    doctorId?: StringFilter<"DoctorAvailability"> | string
+    date?: DateTimeFilter<"DoctorAvailability"> | Date | string
+    isAvailable?: BoolFilter<"DoctorAvailability"> | boolean
+    startTime?: StringNullableFilter<"DoctorAvailability"> | string | null
+    endTime?: StringNullableFilter<"DoctorAvailability"> | string | null
+    reason?: StringNullableFilter<"DoctorAvailability"> | string | null
+    notes?: StringNullableFilter<"DoctorAvailability"> | string | null
+    createdAt?: DateTimeFilter<"DoctorAvailability"> | Date | string
+    updatedAt?: DateTimeFilter<"DoctorAvailability"> | Date | string
+    doctor?: XOR<UserRelationFilter, UserWhereInput>
+  }, "id" | "doctorId_date">
+
+  export type DoctorAvailabilityOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    doctorId?: SortOrder
+    date?: SortOrder
+    isAvailable?: SortOrder
+    startTime?: SortOrderInput | SortOrder
+    endTime?: SortOrderInput | SortOrder
+    reason?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: DoctorAvailabilityCountOrderByAggregateInput
+    _max?: DoctorAvailabilityMaxOrderByAggregateInput
+    _min?: DoctorAvailabilityMinOrderByAggregateInput
+  }
+
+  export type DoctorAvailabilityScalarWhereWithAggregatesInput = {
+    AND?: DoctorAvailabilityScalarWhereWithAggregatesInput | DoctorAvailabilityScalarWhereWithAggregatesInput[]
+    OR?: DoctorAvailabilityScalarWhereWithAggregatesInput[]
+    NOT?: DoctorAvailabilityScalarWhereWithAggregatesInput | DoctorAvailabilityScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"DoctorAvailability"> | string
+    tenantId?: StringWithAggregatesFilter<"DoctorAvailability"> | string
+    doctorId?: StringWithAggregatesFilter<"DoctorAvailability"> | string
+    date?: DateTimeWithAggregatesFilter<"DoctorAvailability"> | Date | string
+    isAvailable?: BoolWithAggregatesFilter<"DoctorAvailability"> | boolean
+    startTime?: StringNullableWithAggregatesFilter<"DoctorAvailability"> | string | null
+    endTime?: StringNullableWithAggregatesFilter<"DoctorAvailability"> | string | null
+    reason?: StringNullableWithAggregatesFilter<"DoctorAvailability"> | string | null
+    notes?: StringNullableWithAggregatesFilter<"DoctorAvailability"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"DoctorAvailability"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"DoctorAvailability"> | Date | string
+  }
+
+  export type AppointmentSlotWhereInput = {
+    AND?: AppointmentSlotWhereInput | AppointmentSlotWhereInput[]
+    OR?: AppointmentSlotWhereInput[]
+    NOT?: AppointmentSlotWhereInput | AppointmentSlotWhereInput[]
+    id?: StringFilter<"AppointmentSlot"> | string
+    tenantId?: StringFilter<"AppointmentSlot"> | string
+    doctorId?: StringFilter<"AppointmentSlot"> | string
+    date?: DateTimeFilter<"AppointmentSlot"> | Date | string
+    startTime?: StringFilter<"AppointmentSlot"> | string
+    endTime?: StringFilter<"AppointmentSlot"> | string
+    duration?: IntFilter<"AppointmentSlot"> | number
+    status?: StringFilter<"AppointmentSlot"> | string
+    appointmentId?: StringNullableFilter<"AppointmentSlot"> | string | null
+    createdAt?: DateTimeFilter<"AppointmentSlot"> | Date | string
+    updatedAt?: DateTimeFilter<"AppointmentSlot"> | Date | string
+    doctor?: XOR<UserRelationFilter, UserWhereInput>
+    appointment?: XOR<AppointmentNullableRelationFilter, AppointmentWhereInput> | null
+  }
+
+  export type AppointmentSlotOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    doctorId?: SortOrder
+    date?: SortOrder
+    startTime?: SortOrder
+    endTime?: SortOrder
+    duration?: SortOrder
+    status?: SortOrder
+    appointmentId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    doctor?: UserOrderByWithRelationInput
+    appointment?: AppointmentOrderByWithRelationInput
+  }
+
+  export type AppointmentSlotWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    appointmentId?: string
+    doctorId_date_startTime?: AppointmentSlotDoctorIdDateStartTimeCompoundUniqueInput
+    AND?: AppointmentSlotWhereInput | AppointmentSlotWhereInput[]
+    OR?: AppointmentSlotWhereInput[]
+    NOT?: AppointmentSlotWhereInput | AppointmentSlotWhereInput[]
+    tenantId?: StringFilter<"AppointmentSlot"> | string
+    doctorId?: StringFilter<"AppointmentSlot"> | string
+    date?: DateTimeFilter<"AppointmentSlot"> | Date | string
+    startTime?: StringFilter<"AppointmentSlot"> | string
+    endTime?: StringFilter<"AppointmentSlot"> | string
+    duration?: IntFilter<"AppointmentSlot"> | number
+    status?: StringFilter<"AppointmentSlot"> | string
+    createdAt?: DateTimeFilter<"AppointmentSlot"> | Date | string
+    updatedAt?: DateTimeFilter<"AppointmentSlot"> | Date | string
+    doctor?: XOR<UserRelationFilter, UserWhereInput>
+    appointment?: XOR<AppointmentNullableRelationFilter, AppointmentWhereInput> | null
+  }, "id" | "appointmentId" | "doctorId_date_startTime">
+
+  export type AppointmentSlotOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    doctorId?: SortOrder
+    date?: SortOrder
+    startTime?: SortOrder
+    endTime?: SortOrder
+    duration?: SortOrder
+    status?: SortOrder
+    appointmentId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: AppointmentSlotCountOrderByAggregateInput
+    _avg?: AppointmentSlotAvgOrderByAggregateInput
+    _max?: AppointmentSlotMaxOrderByAggregateInput
+    _min?: AppointmentSlotMinOrderByAggregateInput
+    _sum?: AppointmentSlotSumOrderByAggregateInput
+  }
+
+  export type AppointmentSlotScalarWhereWithAggregatesInput = {
+    AND?: AppointmentSlotScalarWhereWithAggregatesInput | AppointmentSlotScalarWhereWithAggregatesInput[]
+    OR?: AppointmentSlotScalarWhereWithAggregatesInput[]
+    NOT?: AppointmentSlotScalarWhereWithAggregatesInput | AppointmentSlotScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AppointmentSlot"> | string
+    tenantId?: StringWithAggregatesFilter<"AppointmentSlot"> | string
+    doctorId?: StringWithAggregatesFilter<"AppointmentSlot"> | string
+    date?: DateTimeWithAggregatesFilter<"AppointmentSlot"> | Date | string
+    startTime?: StringWithAggregatesFilter<"AppointmentSlot"> | string
+    endTime?: StringWithAggregatesFilter<"AppointmentSlot"> | string
+    duration?: IntWithAggregatesFilter<"AppointmentSlot"> | number
+    status?: StringWithAggregatesFilter<"AppointmentSlot"> | string
+    appointmentId?: StringNullableWithAggregatesFilter<"AppointmentSlot"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"AppointmentSlot"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"AppointmentSlot"> | Date | string
+  }
+
+  export type AppointmentPaymentWhereInput = {
+    AND?: AppointmentPaymentWhereInput | AppointmentPaymentWhereInput[]
+    OR?: AppointmentPaymentWhereInput[]
+    NOT?: AppointmentPaymentWhereInput | AppointmentPaymentWhereInput[]
+    id?: StringFilter<"AppointmentPayment"> | string
+    tenantId?: StringFilter<"AppointmentPayment"> | string
+    appointmentId?: StringFilter<"AppointmentPayment"> | string
+    amount?: FloatFilter<"AppointmentPayment"> | number
+    paidAmount?: FloatFilter<"AppointmentPayment"> | number
+    balanceAmount?: FloatFilter<"AppointmentPayment"> | number
+    paymentMethod?: StringFilter<"AppointmentPayment"> | string
+    paymentStatus?: StringFilter<"AppointmentPayment"> | string
+    transactionId?: StringNullableFilter<"AppointmentPayment"> | string | null
+    transactionDate?: DateTimeNullableFilter<"AppointmentPayment"> | Date | string | null
+    consultationFee?: FloatFilter<"AppointmentPayment"> | number
+    registrationFee?: FloatFilter<"AppointmentPayment"> | number
+    additionalCharges?: FloatFilter<"AppointmentPayment"> | number
+    discount?: FloatFilter<"AppointmentPayment"> | number
+    insuranceClaimed?: BoolFilter<"AppointmentPayment"> | boolean
+    insuranceAmount?: FloatFilter<"AppointmentPayment"> | number
+    refundAmount?: FloatFilter<"AppointmentPayment"> | number
+    refundDate?: DateTimeNullableFilter<"AppointmentPayment"> | Date | string | null
+    refundReason?: StringNullableFilter<"AppointmentPayment"> | string | null
+    notes?: StringNullableFilter<"AppointmentPayment"> | string | null
+    receiptNumber?: StringNullableFilter<"AppointmentPayment"> | string | null
+    createdAt?: DateTimeFilter<"AppointmentPayment"> | Date | string
+    updatedAt?: DateTimeFilter<"AppointmentPayment"> | Date | string
+    createdBy?: StringFilter<"AppointmentPayment"> | string
+    appointment?: XOR<AppointmentRelationFilter, AppointmentWhereInput>
+  }
+
+  export type AppointmentPaymentOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    appointmentId?: SortOrder
+    amount?: SortOrder
+    paidAmount?: SortOrder
+    balanceAmount?: SortOrder
+    paymentMethod?: SortOrder
+    paymentStatus?: SortOrder
+    transactionId?: SortOrderInput | SortOrder
+    transactionDate?: SortOrderInput | SortOrder
+    consultationFee?: SortOrder
+    registrationFee?: SortOrder
+    additionalCharges?: SortOrder
+    discount?: SortOrder
+    insuranceClaimed?: SortOrder
+    insuranceAmount?: SortOrder
+    refundAmount?: SortOrder
+    refundDate?: SortOrderInput | SortOrder
+    refundReason?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    receiptNumber?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    createdBy?: SortOrder
+    appointment?: AppointmentOrderByWithRelationInput
+  }
+
+  export type AppointmentPaymentWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    receiptNumber?: string
+    AND?: AppointmentPaymentWhereInput | AppointmentPaymentWhereInput[]
+    OR?: AppointmentPaymentWhereInput[]
+    NOT?: AppointmentPaymentWhereInput | AppointmentPaymentWhereInput[]
+    tenantId?: StringFilter<"AppointmentPayment"> | string
+    appointmentId?: StringFilter<"AppointmentPayment"> | string
+    amount?: FloatFilter<"AppointmentPayment"> | number
+    paidAmount?: FloatFilter<"AppointmentPayment"> | number
+    balanceAmount?: FloatFilter<"AppointmentPayment"> | number
+    paymentMethod?: StringFilter<"AppointmentPayment"> | string
+    paymentStatus?: StringFilter<"AppointmentPayment"> | string
+    transactionId?: StringNullableFilter<"AppointmentPayment"> | string | null
+    transactionDate?: DateTimeNullableFilter<"AppointmentPayment"> | Date | string | null
+    consultationFee?: FloatFilter<"AppointmentPayment"> | number
+    registrationFee?: FloatFilter<"AppointmentPayment"> | number
+    additionalCharges?: FloatFilter<"AppointmentPayment"> | number
+    discount?: FloatFilter<"AppointmentPayment"> | number
+    insuranceClaimed?: BoolFilter<"AppointmentPayment"> | boolean
+    insuranceAmount?: FloatFilter<"AppointmentPayment"> | number
+    refundAmount?: FloatFilter<"AppointmentPayment"> | number
+    refundDate?: DateTimeNullableFilter<"AppointmentPayment"> | Date | string | null
+    refundReason?: StringNullableFilter<"AppointmentPayment"> | string | null
+    notes?: StringNullableFilter<"AppointmentPayment"> | string | null
+    createdAt?: DateTimeFilter<"AppointmentPayment"> | Date | string
+    updatedAt?: DateTimeFilter<"AppointmentPayment"> | Date | string
+    createdBy?: StringFilter<"AppointmentPayment"> | string
+    appointment?: XOR<AppointmentRelationFilter, AppointmentWhereInput>
+  }, "id" | "receiptNumber">
+
+  export type AppointmentPaymentOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    appointmentId?: SortOrder
+    amount?: SortOrder
+    paidAmount?: SortOrder
+    balanceAmount?: SortOrder
+    paymentMethod?: SortOrder
+    paymentStatus?: SortOrder
+    transactionId?: SortOrderInput | SortOrder
+    transactionDate?: SortOrderInput | SortOrder
+    consultationFee?: SortOrder
+    registrationFee?: SortOrder
+    additionalCharges?: SortOrder
+    discount?: SortOrder
+    insuranceClaimed?: SortOrder
+    insuranceAmount?: SortOrder
+    refundAmount?: SortOrder
+    refundDate?: SortOrderInput | SortOrder
+    refundReason?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    receiptNumber?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    createdBy?: SortOrder
+    _count?: AppointmentPaymentCountOrderByAggregateInput
+    _avg?: AppointmentPaymentAvgOrderByAggregateInput
+    _max?: AppointmentPaymentMaxOrderByAggregateInput
+    _min?: AppointmentPaymentMinOrderByAggregateInput
+    _sum?: AppointmentPaymentSumOrderByAggregateInput
+  }
+
+  export type AppointmentPaymentScalarWhereWithAggregatesInput = {
+    AND?: AppointmentPaymentScalarWhereWithAggregatesInput | AppointmentPaymentScalarWhereWithAggregatesInput[]
+    OR?: AppointmentPaymentScalarWhereWithAggregatesInput[]
+    NOT?: AppointmentPaymentScalarWhereWithAggregatesInput | AppointmentPaymentScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AppointmentPayment"> | string
+    tenantId?: StringWithAggregatesFilter<"AppointmentPayment"> | string
+    appointmentId?: StringWithAggregatesFilter<"AppointmentPayment"> | string
+    amount?: FloatWithAggregatesFilter<"AppointmentPayment"> | number
+    paidAmount?: FloatWithAggregatesFilter<"AppointmentPayment"> | number
+    balanceAmount?: FloatWithAggregatesFilter<"AppointmentPayment"> | number
+    paymentMethod?: StringWithAggregatesFilter<"AppointmentPayment"> | string
+    paymentStatus?: StringWithAggregatesFilter<"AppointmentPayment"> | string
+    transactionId?: StringNullableWithAggregatesFilter<"AppointmentPayment"> | string | null
+    transactionDate?: DateTimeNullableWithAggregatesFilter<"AppointmentPayment"> | Date | string | null
+    consultationFee?: FloatWithAggregatesFilter<"AppointmentPayment"> | number
+    registrationFee?: FloatWithAggregatesFilter<"AppointmentPayment"> | number
+    additionalCharges?: FloatWithAggregatesFilter<"AppointmentPayment"> | number
+    discount?: FloatWithAggregatesFilter<"AppointmentPayment"> | number
+    insuranceClaimed?: BoolWithAggregatesFilter<"AppointmentPayment"> | boolean
+    insuranceAmount?: FloatWithAggregatesFilter<"AppointmentPayment"> | number
+    refundAmount?: FloatWithAggregatesFilter<"AppointmentPayment"> | number
+    refundDate?: DateTimeNullableWithAggregatesFilter<"AppointmentPayment"> | Date | string | null
+    refundReason?: StringNullableWithAggregatesFilter<"AppointmentPayment"> | string | null
+    notes?: StringNullableWithAggregatesFilter<"AppointmentPayment"> | string | null
+    receiptNumber?: StringNullableWithAggregatesFilter<"AppointmentPayment"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"AppointmentPayment"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"AppointmentPayment"> | Date | string
+    createdBy?: StringWithAggregatesFilter<"AppointmentPayment"> | string
+  }
+
+  export type PaymentMethodConfigWhereInput = {
+    AND?: PaymentMethodConfigWhereInput | PaymentMethodConfigWhereInput[]
+    OR?: PaymentMethodConfigWhereInput[]
+    NOT?: PaymentMethodConfigWhereInput | PaymentMethodConfigWhereInput[]
+    id?: StringFilter<"PaymentMethodConfig"> | string
+    tenantId?: StringFilter<"PaymentMethodConfig"> | string
+    method?: StringFilter<"PaymentMethodConfig"> | string
+    displayName?: StringFilter<"PaymentMethodConfig"> | string
+    isEnabled?: BoolFilter<"PaymentMethodConfig"> | boolean
+    requiresAdvance?: BoolFilter<"PaymentMethodConfig"> | boolean
+    minAdvancePercent?: IntFilter<"PaymentMethodConfig"> | number
+    gatewayProvider?: StringNullableFilter<"PaymentMethodConfig"> | string | null
+    gatewayKey?: StringNullableFilter<"PaymentMethodConfig"> | string | null
+    gatewaySecret?: StringNullableFilter<"PaymentMethodConfig"> | string | null
+    allowPartialPayment?: BoolFilter<"PaymentMethodConfig"> | boolean
+    cancellationPolicy?: JsonNullableFilter<"PaymentMethodConfig">
+    refundPolicy?: JsonNullableFilter<"PaymentMethodConfig">
+    createdAt?: DateTimeFilter<"PaymentMethodConfig"> | Date | string
+    updatedAt?: DateTimeFilter<"PaymentMethodConfig"> | Date | string
+  }
+
+  export type PaymentMethodConfigOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    method?: SortOrder
+    displayName?: SortOrder
+    isEnabled?: SortOrder
+    requiresAdvance?: SortOrder
+    minAdvancePercent?: SortOrder
+    gatewayProvider?: SortOrderInput | SortOrder
+    gatewayKey?: SortOrderInput | SortOrder
+    gatewaySecret?: SortOrderInput | SortOrder
+    allowPartialPayment?: SortOrder
+    cancellationPolicy?: SortOrderInput | SortOrder
+    refundPolicy?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PaymentMethodConfigWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    method?: string
+    AND?: PaymentMethodConfigWhereInput | PaymentMethodConfigWhereInput[]
+    OR?: PaymentMethodConfigWhereInput[]
+    NOT?: PaymentMethodConfigWhereInput | PaymentMethodConfigWhereInput[]
+    tenantId?: StringFilter<"PaymentMethodConfig"> | string
+    displayName?: StringFilter<"PaymentMethodConfig"> | string
+    isEnabled?: BoolFilter<"PaymentMethodConfig"> | boolean
+    requiresAdvance?: BoolFilter<"PaymentMethodConfig"> | boolean
+    minAdvancePercent?: IntFilter<"PaymentMethodConfig"> | number
+    gatewayProvider?: StringNullableFilter<"PaymentMethodConfig"> | string | null
+    gatewayKey?: StringNullableFilter<"PaymentMethodConfig"> | string | null
+    gatewaySecret?: StringNullableFilter<"PaymentMethodConfig"> | string | null
+    allowPartialPayment?: BoolFilter<"PaymentMethodConfig"> | boolean
+    cancellationPolicy?: JsonNullableFilter<"PaymentMethodConfig">
+    refundPolicy?: JsonNullableFilter<"PaymentMethodConfig">
+    createdAt?: DateTimeFilter<"PaymentMethodConfig"> | Date | string
+    updatedAt?: DateTimeFilter<"PaymentMethodConfig"> | Date | string
+  }, "id" | "method">
+
+  export type PaymentMethodConfigOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    method?: SortOrder
+    displayName?: SortOrder
+    isEnabled?: SortOrder
+    requiresAdvance?: SortOrder
+    minAdvancePercent?: SortOrder
+    gatewayProvider?: SortOrderInput | SortOrder
+    gatewayKey?: SortOrderInput | SortOrder
+    gatewaySecret?: SortOrderInput | SortOrder
+    allowPartialPayment?: SortOrder
+    cancellationPolicy?: SortOrderInput | SortOrder
+    refundPolicy?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: PaymentMethodConfigCountOrderByAggregateInput
+    _avg?: PaymentMethodConfigAvgOrderByAggregateInput
+    _max?: PaymentMethodConfigMaxOrderByAggregateInput
+    _min?: PaymentMethodConfigMinOrderByAggregateInput
+    _sum?: PaymentMethodConfigSumOrderByAggregateInput
+  }
+
+  export type PaymentMethodConfigScalarWhereWithAggregatesInput = {
+    AND?: PaymentMethodConfigScalarWhereWithAggregatesInput | PaymentMethodConfigScalarWhereWithAggregatesInput[]
+    OR?: PaymentMethodConfigScalarWhereWithAggregatesInput[]
+    NOT?: PaymentMethodConfigScalarWhereWithAggregatesInput | PaymentMethodConfigScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PaymentMethodConfig"> | string
+    tenantId?: StringWithAggregatesFilter<"PaymentMethodConfig"> | string
+    method?: StringWithAggregatesFilter<"PaymentMethodConfig"> | string
+    displayName?: StringWithAggregatesFilter<"PaymentMethodConfig"> | string
+    isEnabled?: BoolWithAggregatesFilter<"PaymentMethodConfig"> | boolean
+    requiresAdvance?: BoolWithAggregatesFilter<"PaymentMethodConfig"> | boolean
+    minAdvancePercent?: IntWithAggregatesFilter<"PaymentMethodConfig"> | number
+    gatewayProvider?: StringNullableWithAggregatesFilter<"PaymentMethodConfig"> | string | null
+    gatewayKey?: StringNullableWithAggregatesFilter<"PaymentMethodConfig"> | string | null
+    gatewaySecret?: StringNullableWithAggregatesFilter<"PaymentMethodConfig"> | string | null
+    allowPartialPayment?: BoolWithAggregatesFilter<"PaymentMethodConfig"> | boolean
+    cancellationPolicy?: JsonNullableWithAggregatesFilter<"PaymentMethodConfig">
+    refundPolicy?: JsonNullableWithAggregatesFilter<"PaymentMethodConfig">
+    createdAt?: DateTimeWithAggregatesFilter<"PaymentMethodConfig"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"PaymentMethodConfig"> | Date | string
   }
 
   export type MedicalRecordWhereInput = {
@@ -89389,6 +96263,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     patient?: PatientCreateNestedOneWithoutUserInput
@@ -89406,6 +96284,9 @@ export namespace Prisma {
     staffMember?: StaffMemberCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
     recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotCreateNestedManyWithoutDoctorInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -89420,6 +96301,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     appointments?: AppointmentUncheckedCreateNestedManyWithoutDoctorInput
@@ -89436,6 +96321,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
     recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleUncheckedCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityUncheckedCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotUncheckedCreateNestedManyWithoutDoctorInput
   }
 
   export type UserUpdateInput = {
@@ -89449,6 +96337,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     patient?: PatientUpdateOneWithoutUserNestedInput
@@ -89466,6 +96358,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
     recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUpdateManyWithoutDoctorNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -89480,6 +96375,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     appointments?: AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
@@ -89496,6 +96395,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
     recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUncheckedUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUncheckedUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUncheckedUpdateManyWithoutDoctorNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -89510,6 +96412,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -89525,6 +96431,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -89541,6 +96451,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -91470,11 +98384,17 @@ export namespace Prisma {
     checkInTime?: Date | string | null
     checkOutTime?: Date | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
+    slotId?: string | null
+    paymentStatus?: string
+    paymentRequired?: boolean
+    bufferTimeAfter?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     patient: PatientCreateNestedOneWithoutAppointmentsInput
     doctor: UserCreateNestedOneWithoutAppointmentsInput
     telehealthSession?: TelehealthSessionCreateNestedOneWithoutAppointmentInput
+    slot?: AppointmentSlotCreateNestedOneWithoutAppointmentInput
+    payments?: AppointmentPaymentCreateNestedManyWithoutAppointmentInput
   }
 
   export type AppointmentUncheckedCreateInput = {
@@ -91495,9 +98415,15 @@ export namespace Prisma {
     checkInTime?: Date | string | null
     checkOutTime?: Date | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
+    slotId?: string | null
+    paymentStatus?: string
+    paymentRequired?: boolean
+    bufferTimeAfter?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     telehealthSession?: TelehealthSessionUncheckedCreateNestedOneWithoutAppointmentInput
+    slot?: AppointmentSlotUncheckedCreateNestedOneWithoutAppointmentInput
+    payments?: AppointmentPaymentUncheckedCreateNestedManyWithoutAppointmentInput
   }
 
   export type AppointmentUpdateInput = {
@@ -91516,11 +98442,17 @@ export namespace Prisma {
     checkInTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     checkOutTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
+    slotId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentStatus?: StringFieldUpdateOperationsInput | string
+    paymentRequired?: BoolFieldUpdateOperationsInput | boolean
+    bufferTimeAfter?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     patient?: PatientUpdateOneRequiredWithoutAppointmentsNestedInput
     doctor?: UserUpdateOneRequiredWithoutAppointmentsNestedInput
     telehealthSession?: TelehealthSessionUpdateOneWithoutAppointmentNestedInput
+    slot?: AppointmentSlotUpdateOneWithoutAppointmentNestedInput
+    payments?: AppointmentPaymentUpdateManyWithoutAppointmentNestedInput
   }
 
   export type AppointmentUncheckedUpdateInput = {
@@ -91541,9 +98473,15 @@ export namespace Prisma {
     checkInTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     checkOutTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
+    slotId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentStatus?: StringFieldUpdateOperationsInput | string
+    paymentRequired?: BoolFieldUpdateOperationsInput | boolean
+    bufferTimeAfter?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     telehealthSession?: TelehealthSessionUncheckedUpdateOneWithoutAppointmentNestedInput
+    slot?: AppointmentSlotUncheckedUpdateOneWithoutAppointmentNestedInput
+    payments?: AppointmentPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
   }
 
   export type AppointmentCreateManyInput = {
@@ -91564,6 +98502,10 @@ export namespace Prisma {
     checkInTime?: Date | string | null
     checkOutTime?: Date | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
+    slotId?: string | null
+    paymentStatus?: string
+    paymentRequired?: boolean
+    bufferTimeAfter?: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -91584,6 +98526,10 @@ export namespace Prisma {
     checkInTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     checkOutTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
+    slotId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentStatus?: StringFieldUpdateOperationsInput | string
+    paymentRequired?: BoolFieldUpdateOperationsInput | boolean
+    bufferTimeAfter?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -91606,6 +98552,10 @@ export namespace Prisma {
     checkInTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     checkOutTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
+    slotId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentStatus?: StringFieldUpdateOperationsInput | string
+    paymentRequired?: BoolFieldUpdateOperationsInput | boolean
+    bufferTimeAfter?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -91703,6 +98653,638 @@ export namespace Prisma {
     startTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     endTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     recordingUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DoctorScheduleCreateInput = {
+    id?: string
+    tenantId: string
+    dayOfWeek: number
+    startTime: string
+    endTime: string
+    slotDuration: number
+    bufferTime?: number
+    breakStartTime?: string | null
+    breakEndTime?: string | null
+    isActive?: boolean
+    effectiveFrom?: Date | string
+    effectiveUntil?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    doctor: UserCreateNestedOneWithoutSchedulesInput
+  }
+
+  export type DoctorScheduleUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    doctorId: string
+    dayOfWeek: number
+    startTime: string
+    endTime: string
+    slotDuration: number
+    bufferTime?: number
+    breakStartTime?: string | null
+    breakEndTime?: string | null
+    isActive?: boolean
+    effectiveFrom?: Date | string
+    effectiveUntil?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DoctorScheduleUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    dayOfWeek?: IntFieldUpdateOperationsInput | number
+    startTime?: StringFieldUpdateOperationsInput | string
+    endTime?: StringFieldUpdateOperationsInput | string
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    breakStartTime?: NullableStringFieldUpdateOperationsInput | string | null
+    breakEndTime?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    effectiveUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    doctor?: UserUpdateOneRequiredWithoutSchedulesNestedInput
+  }
+
+  export type DoctorScheduleUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    doctorId?: StringFieldUpdateOperationsInput | string
+    dayOfWeek?: IntFieldUpdateOperationsInput | number
+    startTime?: StringFieldUpdateOperationsInput | string
+    endTime?: StringFieldUpdateOperationsInput | string
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    breakStartTime?: NullableStringFieldUpdateOperationsInput | string | null
+    breakEndTime?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    effectiveUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DoctorScheduleCreateManyInput = {
+    id?: string
+    tenantId: string
+    doctorId: string
+    dayOfWeek: number
+    startTime: string
+    endTime: string
+    slotDuration: number
+    bufferTime?: number
+    breakStartTime?: string | null
+    breakEndTime?: string | null
+    isActive?: boolean
+    effectiveFrom?: Date | string
+    effectiveUntil?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DoctorScheduleUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    dayOfWeek?: IntFieldUpdateOperationsInput | number
+    startTime?: StringFieldUpdateOperationsInput | string
+    endTime?: StringFieldUpdateOperationsInput | string
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    breakStartTime?: NullableStringFieldUpdateOperationsInput | string | null
+    breakEndTime?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    effectiveUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DoctorScheduleUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    doctorId?: StringFieldUpdateOperationsInput | string
+    dayOfWeek?: IntFieldUpdateOperationsInput | number
+    startTime?: StringFieldUpdateOperationsInput | string
+    endTime?: StringFieldUpdateOperationsInput | string
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    breakStartTime?: NullableStringFieldUpdateOperationsInput | string | null
+    breakEndTime?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    effectiveUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DoctorAvailabilityCreateInput = {
+    id?: string
+    tenantId: string
+    date: Date | string
+    isAvailable?: boolean
+    startTime?: string | null
+    endTime?: string | null
+    reason?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    doctor: UserCreateNestedOneWithoutAvailabilitiesInput
+  }
+
+  export type DoctorAvailabilityUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    doctorId: string
+    date: Date | string
+    isAvailable?: boolean
+    startTime?: string | null
+    endTime?: string | null
+    reason?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DoctorAvailabilityUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    isAvailable?: BoolFieldUpdateOperationsInput | boolean
+    startTime?: NullableStringFieldUpdateOperationsInput | string | null
+    endTime?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    doctor?: UserUpdateOneRequiredWithoutAvailabilitiesNestedInput
+  }
+
+  export type DoctorAvailabilityUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    doctorId?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    isAvailable?: BoolFieldUpdateOperationsInput | boolean
+    startTime?: NullableStringFieldUpdateOperationsInput | string | null
+    endTime?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DoctorAvailabilityCreateManyInput = {
+    id?: string
+    tenantId: string
+    doctorId: string
+    date: Date | string
+    isAvailable?: boolean
+    startTime?: string | null
+    endTime?: string | null
+    reason?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DoctorAvailabilityUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    isAvailable?: BoolFieldUpdateOperationsInput | boolean
+    startTime?: NullableStringFieldUpdateOperationsInput | string | null
+    endTime?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DoctorAvailabilityUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    doctorId?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    isAvailable?: BoolFieldUpdateOperationsInput | boolean
+    startTime?: NullableStringFieldUpdateOperationsInput | string | null
+    endTime?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AppointmentSlotCreateInput = {
+    id?: string
+    tenantId: string
+    date: Date | string
+    startTime: string
+    endTime: string
+    duration: number
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    doctor: UserCreateNestedOneWithoutSlotsInput
+    appointment?: AppointmentCreateNestedOneWithoutSlotInput
+  }
+
+  export type AppointmentSlotUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    doctorId: string
+    date: Date | string
+    startTime: string
+    endTime: string
+    duration: number
+    status?: string
+    appointmentId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AppointmentSlotUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    startTime?: StringFieldUpdateOperationsInput | string
+    endTime?: StringFieldUpdateOperationsInput | string
+    duration?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    doctor?: UserUpdateOneRequiredWithoutSlotsNestedInput
+    appointment?: AppointmentUpdateOneWithoutSlotNestedInput
+  }
+
+  export type AppointmentSlotUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    doctorId?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    startTime?: StringFieldUpdateOperationsInput | string
+    endTime?: StringFieldUpdateOperationsInput | string
+    duration?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    appointmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AppointmentSlotCreateManyInput = {
+    id?: string
+    tenantId: string
+    doctorId: string
+    date: Date | string
+    startTime: string
+    endTime: string
+    duration: number
+    status?: string
+    appointmentId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AppointmentSlotUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    startTime?: StringFieldUpdateOperationsInput | string
+    endTime?: StringFieldUpdateOperationsInput | string
+    duration?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AppointmentSlotUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    doctorId?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    startTime?: StringFieldUpdateOperationsInput | string
+    endTime?: StringFieldUpdateOperationsInput | string
+    duration?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    appointmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AppointmentPaymentCreateInput = {
+    id?: string
+    tenantId: string
+    amount: number
+    paidAmount?: number
+    balanceAmount?: number
+    paymentMethod: string
+    paymentStatus?: string
+    transactionId?: string | null
+    transactionDate?: Date | string | null
+    consultationFee: number
+    registrationFee?: number
+    additionalCharges?: number
+    discount?: number
+    insuranceClaimed?: boolean
+    insuranceAmount?: number
+    refundAmount?: number
+    refundDate?: Date | string | null
+    refundReason?: string | null
+    notes?: string | null
+    receiptNumber?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdBy: string
+    appointment: AppointmentCreateNestedOneWithoutPaymentsInput
+  }
+
+  export type AppointmentPaymentUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    appointmentId: string
+    amount: number
+    paidAmount?: number
+    balanceAmount?: number
+    paymentMethod: string
+    paymentStatus?: string
+    transactionId?: string | null
+    transactionDate?: Date | string | null
+    consultationFee: number
+    registrationFee?: number
+    additionalCharges?: number
+    discount?: number
+    insuranceClaimed?: boolean
+    insuranceAmount?: number
+    refundAmount?: number
+    refundDate?: Date | string | null
+    refundReason?: string | null
+    notes?: string | null
+    receiptNumber?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdBy: string
+  }
+
+  export type AppointmentPaymentUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    paidAmount?: FloatFieldUpdateOperationsInput | number
+    balanceAmount?: FloatFieldUpdateOperationsInput | number
+    paymentMethod?: StringFieldUpdateOperationsInput | string
+    paymentStatus?: StringFieldUpdateOperationsInput | string
+    transactionId?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    consultationFee?: FloatFieldUpdateOperationsInput | number
+    registrationFee?: FloatFieldUpdateOperationsInput | number
+    additionalCharges?: FloatFieldUpdateOperationsInput | number
+    discount?: FloatFieldUpdateOperationsInput | number
+    insuranceClaimed?: BoolFieldUpdateOperationsInput | boolean
+    insuranceAmount?: FloatFieldUpdateOperationsInput | number
+    refundAmount?: FloatFieldUpdateOperationsInput | number
+    refundDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    receiptNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: StringFieldUpdateOperationsInput | string
+    appointment?: AppointmentUpdateOneRequiredWithoutPaymentsNestedInput
+  }
+
+  export type AppointmentPaymentUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    appointmentId?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    paidAmount?: FloatFieldUpdateOperationsInput | number
+    balanceAmount?: FloatFieldUpdateOperationsInput | number
+    paymentMethod?: StringFieldUpdateOperationsInput | string
+    paymentStatus?: StringFieldUpdateOperationsInput | string
+    transactionId?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    consultationFee?: FloatFieldUpdateOperationsInput | number
+    registrationFee?: FloatFieldUpdateOperationsInput | number
+    additionalCharges?: FloatFieldUpdateOperationsInput | number
+    discount?: FloatFieldUpdateOperationsInput | number
+    insuranceClaimed?: BoolFieldUpdateOperationsInput | boolean
+    insuranceAmount?: FloatFieldUpdateOperationsInput | number
+    refundAmount?: FloatFieldUpdateOperationsInput | number
+    refundDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    receiptNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type AppointmentPaymentCreateManyInput = {
+    id?: string
+    tenantId: string
+    appointmentId: string
+    amount: number
+    paidAmount?: number
+    balanceAmount?: number
+    paymentMethod: string
+    paymentStatus?: string
+    transactionId?: string | null
+    transactionDate?: Date | string | null
+    consultationFee: number
+    registrationFee?: number
+    additionalCharges?: number
+    discount?: number
+    insuranceClaimed?: boolean
+    insuranceAmount?: number
+    refundAmount?: number
+    refundDate?: Date | string | null
+    refundReason?: string | null
+    notes?: string | null
+    receiptNumber?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdBy: string
+  }
+
+  export type AppointmentPaymentUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    paidAmount?: FloatFieldUpdateOperationsInput | number
+    balanceAmount?: FloatFieldUpdateOperationsInput | number
+    paymentMethod?: StringFieldUpdateOperationsInput | string
+    paymentStatus?: StringFieldUpdateOperationsInput | string
+    transactionId?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    consultationFee?: FloatFieldUpdateOperationsInput | number
+    registrationFee?: FloatFieldUpdateOperationsInput | number
+    additionalCharges?: FloatFieldUpdateOperationsInput | number
+    discount?: FloatFieldUpdateOperationsInput | number
+    insuranceClaimed?: BoolFieldUpdateOperationsInput | boolean
+    insuranceAmount?: FloatFieldUpdateOperationsInput | number
+    refundAmount?: FloatFieldUpdateOperationsInput | number
+    refundDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    receiptNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type AppointmentPaymentUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    appointmentId?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    paidAmount?: FloatFieldUpdateOperationsInput | number
+    balanceAmount?: FloatFieldUpdateOperationsInput | number
+    paymentMethod?: StringFieldUpdateOperationsInput | string
+    paymentStatus?: StringFieldUpdateOperationsInput | string
+    transactionId?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    consultationFee?: FloatFieldUpdateOperationsInput | number
+    registrationFee?: FloatFieldUpdateOperationsInput | number
+    additionalCharges?: FloatFieldUpdateOperationsInput | number
+    discount?: FloatFieldUpdateOperationsInput | number
+    insuranceClaimed?: BoolFieldUpdateOperationsInput | boolean
+    insuranceAmount?: FloatFieldUpdateOperationsInput | number
+    refundAmount?: FloatFieldUpdateOperationsInput | number
+    refundDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    receiptNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type PaymentMethodConfigCreateInput = {
+    id?: string
+    tenantId: string
+    method: string
+    displayName: string
+    isEnabled?: boolean
+    requiresAdvance?: boolean
+    minAdvancePercent?: number
+    gatewayProvider?: string | null
+    gatewayKey?: string | null
+    gatewaySecret?: string | null
+    allowPartialPayment?: boolean
+    cancellationPolicy?: NullableJsonNullValueInput | InputJsonValue
+    refundPolicy?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PaymentMethodConfigUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    method: string
+    displayName: string
+    isEnabled?: boolean
+    requiresAdvance?: boolean
+    minAdvancePercent?: number
+    gatewayProvider?: string | null
+    gatewayKey?: string | null
+    gatewaySecret?: string | null
+    allowPartialPayment?: boolean
+    cancellationPolicy?: NullableJsonNullValueInput | InputJsonValue
+    refundPolicy?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PaymentMethodConfigUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    method?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    requiresAdvance?: BoolFieldUpdateOperationsInput | boolean
+    minAdvancePercent?: IntFieldUpdateOperationsInput | number
+    gatewayProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayKey?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewaySecret?: NullableStringFieldUpdateOperationsInput | string | null
+    allowPartialPayment?: BoolFieldUpdateOperationsInput | boolean
+    cancellationPolicy?: NullableJsonNullValueInput | InputJsonValue
+    refundPolicy?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentMethodConfigUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    method?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    requiresAdvance?: BoolFieldUpdateOperationsInput | boolean
+    minAdvancePercent?: IntFieldUpdateOperationsInput | number
+    gatewayProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayKey?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewaySecret?: NullableStringFieldUpdateOperationsInput | string | null
+    allowPartialPayment?: BoolFieldUpdateOperationsInput | boolean
+    cancellationPolicy?: NullableJsonNullValueInput | InputJsonValue
+    refundPolicy?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentMethodConfigCreateManyInput = {
+    id?: string
+    tenantId: string
+    method: string
+    displayName: string
+    isEnabled?: boolean
+    requiresAdvance?: boolean
+    minAdvancePercent?: number
+    gatewayProvider?: string | null
+    gatewayKey?: string | null
+    gatewaySecret?: string | null
+    allowPartialPayment?: boolean
+    cancellationPolicy?: NullableJsonNullValueInput | InputJsonValue
+    refundPolicy?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PaymentMethodConfigUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    method?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    requiresAdvance?: BoolFieldUpdateOperationsInput | boolean
+    minAdvancePercent?: IntFieldUpdateOperationsInput | number
+    gatewayProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayKey?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewaySecret?: NullableStringFieldUpdateOperationsInput | string | null
+    allowPartialPayment?: BoolFieldUpdateOperationsInput | boolean
+    cancellationPolicy?: NullableJsonNullValueInput | InputJsonValue
+    refundPolicy?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentMethodConfigUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    method?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    requiresAdvance?: BoolFieldUpdateOperationsInput | boolean
+    minAdvancePercent?: IntFieldUpdateOperationsInput | number
+    gatewayProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayKey?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewaySecret?: NullableStringFieldUpdateOperationsInput | string | null
+    allowPartialPayment?: BoolFieldUpdateOperationsInput | boolean
+    cancellationPolicy?: NullableJsonNullValueInput | InputJsonValue
+    refundPolicy?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -97268,6 +104850,28 @@ export namespace Prisma {
     not?: NestedBoolFilter<$PrismaModel> | boolean
   }
 
+  export type FloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type IntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
   export type PatientNullableRelationFilter = {
     is?: PatientWhereInput | null
     isNot?: PatientWhereInput | null
@@ -97350,6 +104954,24 @@ export namespace Prisma {
     none?: LifestyleHistoryWhereInput
   }
 
+  export type DoctorScheduleListRelationFilter = {
+    every?: DoctorScheduleWhereInput
+    some?: DoctorScheduleWhereInput
+    none?: DoctorScheduleWhereInput
+  }
+
+  export type DoctorAvailabilityListRelationFilter = {
+    every?: DoctorAvailabilityWhereInput
+    some?: DoctorAvailabilityWhereInput
+    none?: DoctorAvailabilityWhereInput
+  }
+
+  export type AppointmentSlotListRelationFilter = {
+    every?: AppointmentSlotWhereInput
+    some?: AppointmentSlotWhereInput
+    none?: AppointmentSlotWhereInput
+  }
+
   export type AppointmentOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -97398,6 +105020,18 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type DoctorScheduleOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type DoctorAvailabilityOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AppointmentSlotOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type UserCountOrderByAggregateInput = {
     id?: SortOrder
     tenantId?: SortOrder
@@ -97410,8 +105044,19 @@ export namespace Prisma {
     password?: SortOrder
     avatar?: SortOrder
     isActive?: SortOrder
+    consultationFee?: SortOrder
+    slotDuration?: SortOrder
+    bufferTime?: SortOrder
+    maxDailyAppointments?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type UserAvgOrderByAggregateInput = {
+    consultationFee?: SortOrder
+    slotDuration?: SortOrder
+    bufferTime?: SortOrder
+    maxDailyAppointments?: SortOrder
   }
 
   export type UserMaxOrderByAggregateInput = {
@@ -97426,6 +105071,10 @@ export namespace Prisma {
     password?: SortOrder
     avatar?: SortOrder
     isActive?: SortOrder
+    consultationFee?: SortOrder
+    slotDuration?: SortOrder
+    bufferTime?: SortOrder
+    maxDailyAppointments?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -97442,8 +105091,19 @@ export namespace Prisma {
     password?: SortOrder
     avatar?: SortOrder
     isActive?: SortOrder
+    consultationFee?: SortOrder
+    slotDuration?: SortOrder
+    bufferTime?: SortOrder
+    maxDailyAppointments?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type UserSumOrderByAggregateInput = {
+    consultationFee?: SortOrder
+    slotDuration?: SortOrder
+    bufferTime?: SortOrder
+    maxDailyAppointments?: SortOrder
   }
 
   export type BoolWithAggregatesFilter<$PrismaModel = never> = {
@@ -97452,6 +105112,38 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedBoolFilter<$PrismaModel>
     _max?: NestedBoolFilter<$PrismaModel>
+  }
+
+  export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedFloatNullableFilter<$PrismaModel>
+    _min?: NestedFloatNullableFilter<$PrismaModel>
+    _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+
+  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
   export type UserRelationFilter = {
@@ -97529,17 +105221,6 @@ export namespace Prisma {
     expiresAt?: SortOrder
   }
 
-  export type IntNullableFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
-  }
-
   export type UserSessionRelationFilter = {
     is?: UserSessionWhereInput
     isNot?: UserSessionWhereInput
@@ -97587,22 +105268,6 @@ export namespace Prisma {
 
   export type UserSessionActivitySumOrderByAggregateInput = {
     statusCode?: SortOrder
-  }
-
-  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedIntNullableFilter<$PrismaModel>
-    _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
   export type SecurityEventCountOrderByAggregateInput = {
@@ -98225,17 +105890,6 @@ export namespace Prisma {
     size?: SortOrder
   }
 
-  export type FloatNullableFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
-  }
-
   export type BedListRelationFilter = {
     every?: BedWhereInput
     some?: BedWhereInput
@@ -98304,22 +105958,6 @@ export namespace Prisma {
     capacity?: SortOrder
     occupiedBeds?: SortOrder
     defaultDailyRate?: SortOrder
-  }
-
-  export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedFloatNullableFilter<$PrismaModel>
-    _min?: NestedFloatNullableFilter<$PrismaModel>
-    _max?: NestedFloatNullableFilter<$PrismaModel>
   }
 
   export type FloatFilter<$PrismaModel = never> = {
@@ -98629,6 +106267,21 @@ export namespace Prisma {
     isNot?: TelehealthSessionWhereInput | null
   }
 
+  export type AppointmentSlotNullableRelationFilter = {
+    is?: AppointmentSlotWhereInput | null
+    isNot?: AppointmentSlotWhereInput | null
+  }
+
+  export type AppointmentPaymentListRelationFilter = {
+    every?: AppointmentPaymentWhereInput
+    some?: AppointmentPaymentWhereInput
+    none?: AppointmentPaymentWhereInput
+  }
+
+  export type AppointmentPaymentOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type AppointmentCountOrderByAggregateInput = {
     id?: SortOrder
     tenantId?: SortOrder
@@ -98647,12 +106300,17 @@ export namespace Prisma {
     checkInTime?: SortOrder
     checkOutTime?: SortOrder
     metadata?: SortOrder
+    slotId?: SortOrder
+    paymentStatus?: SortOrder
+    paymentRequired?: SortOrder
+    bufferTimeAfter?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
   export type AppointmentAvgOrderByAggregateInput = {
     duration?: SortOrder
+    bufferTimeAfter?: SortOrder
   }
 
   export type AppointmentMaxOrderByAggregateInput = {
@@ -98672,6 +106330,10 @@ export namespace Prisma {
     reminderSentAt?: SortOrder
     checkInTime?: SortOrder
     checkOutTime?: SortOrder
+    slotId?: SortOrder
+    paymentStatus?: SortOrder
+    paymentRequired?: SortOrder
+    bufferTimeAfter?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -98693,12 +106355,17 @@ export namespace Prisma {
     reminderSentAt?: SortOrder
     checkInTime?: SortOrder
     checkOutTime?: SortOrder
+    slotId?: SortOrder
+    paymentStatus?: SortOrder
+    paymentRequired?: SortOrder
+    bufferTimeAfter?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
   export type AppointmentSumOrderByAggregateInput = {
     duration?: SortOrder
+    bufferTimeAfter?: SortOrder
   }
 
   export type AppointmentRelationFilter = {
@@ -98746,6 +106413,349 @@ export namespace Prisma {
     recordingUrl?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type DoctorScheduleDoctorIdDayOfWeekEffectiveFromCompoundUniqueInput = {
+    doctorId: string
+    dayOfWeek: number
+    effectiveFrom: Date | string
+  }
+
+  export type DoctorScheduleCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    doctorId?: SortOrder
+    dayOfWeek?: SortOrder
+    startTime?: SortOrder
+    endTime?: SortOrder
+    slotDuration?: SortOrder
+    bufferTime?: SortOrder
+    breakStartTime?: SortOrder
+    breakEndTime?: SortOrder
+    isActive?: SortOrder
+    effectiveFrom?: SortOrder
+    effectiveUntil?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DoctorScheduleAvgOrderByAggregateInput = {
+    dayOfWeek?: SortOrder
+    slotDuration?: SortOrder
+    bufferTime?: SortOrder
+  }
+
+  export type DoctorScheduleMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    doctorId?: SortOrder
+    dayOfWeek?: SortOrder
+    startTime?: SortOrder
+    endTime?: SortOrder
+    slotDuration?: SortOrder
+    bufferTime?: SortOrder
+    breakStartTime?: SortOrder
+    breakEndTime?: SortOrder
+    isActive?: SortOrder
+    effectiveFrom?: SortOrder
+    effectiveUntil?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DoctorScheduleMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    doctorId?: SortOrder
+    dayOfWeek?: SortOrder
+    startTime?: SortOrder
+    endTime?: SortOrder
+    slotDuration?: SortOrder
+    bufferTime?: SortOrder
+    breakStartTime?: SortOrder
+    breakEndTime?: SortOrder
+    isActive?: SortOrder
+    effectiveFrom?: SortOrder
+    effectiveUntil?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DoctorScheduleSumOrderByAggregateInput = {
+    dayOfWeek?: SortOrder
+    slotDuration?: SortOrder
+    bufferTime?: SortOrder
+  }
+
+  export type DoctorAvailabilityDoctorIdDateCompoundUniqueInput = {
+    doctorId: string
+    date: Date | string
+  }
+
+  export type DoctorAvailabilityCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    doctorId?: SortOrder
+    date?: SortOrder
+    isAvailable?: SortOrder
+    startTime?: SortOrder
+    endTime?: SortOrder
+    reason?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DoctorAvailabilityMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    doctorId?: SortOrder
+    date?: SortOrder
+    isAvailable?: SortOrder
+    startTime?: SortOrder
+    endTime?: SortOrder
+    reason?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DoctorAvailabilityMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    doctorId?: SortOrder
+    date?: SortOrder
+    isAvailable?: SortOrder
+    startTime?: SortOrder
+    endTime?: SortOrder
+    reason?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AppointmentNullableRelationFilter = {
+    is?: AppointmentWhereInput | null
+    isNot?: AppointmentWhereInput | null
+  }
+
+  export type AppointmentSlotDoctorIdDateStartTimeCompoundUniqueInput = {
+    doctorId: string
+    date: Date | string
+    startTime: string
+  }
+
+  export type AppointmentSlotCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    doctorId?: SortOrder
+    date?: SortOrder
+    startTime?: SortOrder
+    endTime?: SortOrder
+    duration?: SortOrder
+    status?: SortOrder
+    appointmentId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AppointmentSlotAvgOrderByAggregateInput = {
+    duration?: SortOrder
+  }
+
+  export type AppointmentSlotMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    doctorId?: SortOrder
+    date?: SortOrder
+    startTime?: SortOrder
+    endTime?: SortOrder
+    duration?: SortOrder
+    status?: SortOrder
+    appointmentId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AppointmentSlotMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    doctorId?: SortOrder
+    date?: SortOrder
+    startTime?: SortOrder
+    endTime?: SortOrder
+    duration?: SortOrder
+    status?: SortOrder
+    appointmentId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AppointmentSlotSumOrderByAggregateInput = {
+    duration?: SortOrder
+  }
+
+  export type AppointmentPaymentCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    appointmentId?: SortOrder
+    amount?: SortOrder
+    paidAmount?: SortOrder
+    balanceAmount?: SortOrder
+    paymentMethod?: SortOrder
+    paymentStatus?: SortOrder
+    transactionId?: SortOrder
+    transactionDate?: SortOrder
+    consultationFee?: SortOrder
+    registrationFee?: SortOrder
+    additionalCharges?: SortOrder
+    discount?: SortOrder
+    insuranceClaimed?: SortOrder
+    insuranceAmount?: SortOrder
+    refundAmount?: SortOrder
+    refundDate?: SortOrder
+    refundReason?: SortOrder
+    notes?: SortOrder
+    receiptNumber?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    createdBy?: SortOrder
+  }
+
+  export type AppointmentPaymentAvgOrderByAggregateInput = {
+    amount?: SortOrder
+    paidAmount?: SortOrder
+    balanceAmount?: SortOrder
+    consultationFee?: SortOrder
+    registrationFee?: SortOrder
+    additionalCharges?: SortOrder
+    discount?: SortOrder
+    insuranceAmount?: SortOrder
+    refundAmount?: SortOrder
+  }
+
+  export type AppointmentPaymentMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    appointmentId?: SortOrder
+    amount?: SortOrder
+    paidAmount?: SortOrder
+    balanceAmount?: SortOrder
+    paymentMethod?: SortOrder
+    paymentStatus?: SortOrder
+    transactionId?: SortOrder
+    transactionDate?: SortOrder
+    consultationFee?: SortOrder
+    registrationFee?: SortOrder
+    additionalCharges?: SortOrder
+    discount?: SortOrder
+    insuranceClaimed?: SortOrder
+    insuranceAmount?: SortOrder
+    refundAmount?: SortOrder
+    refundDate?: SortOrder
+    refundReason?: SortOrder
+    notes?: SortOrder
+    receiptNumber?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    createdBy?: SortOrder
+  }
+
+  export type AppointmentPaymentMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    appointmentId?: SortOrder
+    amount?: SortOrder
+    paidAmount?: SortOrder
+    balanceAmount?: SortOrder
+    paymentMethod?: SortOrder
+    paymentStatus?: SortOrder
+    transactionId?: SortOrder
+    transactionDate?: SortOrder
+    consultationFee?: SortOrder
+    registrationFee?: SortOrder
+    additionalCharges?: SortOrder
+    discount?: SortOrder
+    insuranceClaimed?: SortOrder
+    insuranceAmount?: SortOrder
+    refundAmount?: SortOrder
+    refundDate?: SortOrder
+    refundReason?: SortOrder
+    notes?: SortOrder
+    receiptNumber?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    createdBy?: SortOrder
+  }
+
+  export type AppointmentPaymentSumOrderByAggregateInput = {
+    amount?: SortOrder
+    paidAmount?: SortOrder
+    balanceAmount?: SortOrder
+    consultationFee?: SortOrder
+    registrationFee?: SortOrder
+    additionalCharges?: SortOrder
+    discount?: SortOrder
+    insuranceAmount?: SortOrder
+    refundAmount?: SortOrder
+  }
+
+  export type PaymentMethodConfigCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    method?: SortOrder
+    displayName?: SortOrder
+    isEnabled?: SortOrder
+    requiresAdvance?: SortOrder
+    minAdvancePercent?: SortOrder
+    gatewayProvider?: SortOrder
+    gatewayKey?: SortOrder
+    gatewaySecret?: SortOrder
+    allowPartialPayment?: SortOrder
+    cancellationPolicy?: SortOrder
+    refundPolicy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PaymentMethodConfigAvgOrderByAggregateInput = {
+    minAdvancePercent?: SortOrder
+  }
+
+  export type PaymentMethodConfigMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    method?: SortOrder
+    displayName?: SortOrder
+    isEnabled?: SortOrder
+    requiresAdvance?: SortOrder
+    minAdvancePercent?: SortOrder
+    gatewayProvider?: SortOrder
+    gatewayKey?: SortOrder
+    gatewaySecret?: SortOrder
+    allowPartialPayment?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PaymentMethodConfigMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    method?: SortOrder
+    displayName?: SortOrder
+    isEnabled?: SortOrder
+    requiresAdvance?: SortOrder
+    minAdvancePercent?: SortOrder
+    gatewayProvider?: SortOrder
+    gatewayKey?: SortOrder
+    gatewaySecret?: SortOrder
+    allowPartialPayment?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PaymentMethodConfigSumOrderByAggregateInput = {
+    minAdvancePercent?: SortOrder
   }
 
   export type MedicalRecordCountOrderByAggregateInput = {
@@ -101601,6 +109611,27 @@ export namespace Prisma {
     connect?: LifestyleHistoryWhereUniqueInput | LifestyleHistoryWhereUniqueInput[]
   }
 
+  export type DoctorScheduleCreateNestedManyWithoutDoctorInput = {
+    create?: XOR<DoctorScheduleCreateWithoutDoctorInput, DoctorScheduleUncheckedCreateWithoutDoctorInput> | DoctorScheduleCreateWithoutDoctorInput[] | DoctorScheduleUncheckedCreateWithoutDoctorInput[]
+    connectOrCreate?: DoctorScheduleCreateOrConnectWithoutDoctorInput | DoctorScheduleCreateOrConnectWithoutDoctorInput[]
+    createMany?: DoctorScheduleCreateManyDoctorInputEnvelope
+    connect?: DoctorScheduleWhereUniqueInput | DoctorScheduleWhereUniqueInput[]
+  }
+
+  export type DoctorAvailabilityCreateNestedManyWithoutDoctorInput = {
+    create?: XOR<DoctorAvailabilityCreateWithoutDoctorInput, DoctorAvailabilityUncheckedCreateWithoutDoctorInput> | DoctorAvailabilityCreateWithoutDoctorInput[] | DoctorAvailabilityUncheckedCreateWithoutDoctorInput[]
+    connectOrCreate?: DoctorAvailabilityCreateOrConnectWithoutDoctorInput | DoctorAvailabilityCreateOrConnectWithoutDoctorInput[]
+    createMany?: DoctorAvailabilityCreateManyDoctorInputEnvelope
+    connect?: DoctorAvailabilityWhereUniqueInput | DoctorAvailabilityWhereUniqueInput[]
+  }
+
+  export type AppointmentSlotCreateNestedManyWithoutDoctorInput = {
+    create?: XOR<AppointmentSlotCreateWithoutDoctorInput, AppointmentSlotUncheckedCreateWithoutDoctorInput> | AppointmentSlotCreateWithoutDoctorInput[] | AppointmentSlotUncheckedCreateWithoutDoctorInput[]
+    connectOrCreate?: AppointmentSlotCreateOrConnectWithoutDoctorInput | AppointmentSlotCreateOrConnectWithoutDoctorInput[]
+    createMany?: AppointmentSlotCreateManyDoctorInputEnvelope
+    connect?: AppointmentSlotWhereUniqueInput | AppointmentSlotWhereUniqueInput[]
+  }
+
   export type AppointmentUncheckedCreateNestedManyWithoutDoctorInput = {
     create?: XOR<AppointmentCreateWithoutDoctorInput, AppointmentUncheckedCreateWithoutDoctorInput> | AppointmentCreateWithoutDoctorInput[] | AppointmentUncheckedCreateWithoutDoctorInput[]
     connectOrCreate?: AppointmentCreateOrConnectWithoutDoctorInput | AppointmentCreateOrConnectWithoutDoctorInput[]
@@ -101698,8 +109729,45 @@ export namespace Prisma {
     connect?: LifestyleHistoryWhereUniqueInput | LifestyleHistoryWhereUniqueInput[]
   }
 
+  export type DoctorScheduleUncheckedCreateNestedManyWithoutDoctorInput = {
+    create?: XOR<DoctorScheduleCreateWithoutDoctorInput, DoctorScheduleUncheckedCreateWithoutDoctorInput> | DoctorScheduleCreateWithoutDoctorInput[] | DoctorScheduleUncheckedCreateWithoutDoctorInput[]
+    connectOrCreate?: DoctorScheduleCreateOrConnectWithoutDoctorInput | DoctorScheduleCreateOrConnectWithoutDoctorInput[]
+    createMany?: DoctorScheduleCreateManyDoctorInputEnvelope
+    connect?: DoctorScheduleWhereUniqueInput | DoctorScheduleWhereUniqueInput[]
+  }
+
+  export type DoctorAvailabilityUncheckedCreateNestedManyWithoutDoctorInput = {
+    create?: XOR<DoctorAvailabilityCreateWithoutDoctorInput, DoctorAvailabilityUncheckedCreateWithoutDoctorInput> | DoctorAvailabilityCreateWithoutDoctorInput[] | DoctorAvailabilityUncheckedCreateWithoutDoctorInput[]
+    connectOrCreate?: DoctorAvailabilityCreateOrConnectWithoutDoctorInput | DoctorAvailabilityCreateOrConnectWithoutDoctorInput[]
+    createMany?: DoctorAvailabilityCreateManyDoctorInputEnvelope
+    connect?: DoctorAvailabilityWhereUniqueInput | DoctorAvailabilityWhereUniqueInput[]
+  }
+
+  export type AppointmentSlotUncheckedCreateNestedManyWithoutDoctorInput = {
+    create?: XOR<AppointmentSlotCreateWithoutDoctorInput, AppointmentSlotUncheckedCreateWithoutDoctorInput> | AppointmentSlotCreateWithoutDoctorInput[] | AppointmentSlotUncheckedCreateWithoutDoctorInput[]
+    connectOrCreate?: AppointmentSlotCreateOrConnectWithoutDoctorInput | AppointmentSlotCreateOrConnectWithoutDoctorInput[]
+    createMany?: AppointmentSlotCreateManyDoctorInputEnvelope
+    connect?: AppointmentSlotWhereUniqueInput | AppointmentSlotWhereUniqueInput[]
+  }
+
   export type BoolFieldUpdateOperationsInput = {
     set?: boolean
+  }
+
+  export type NullableFloatFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
   }
 
   export type PatientUpdateOneWithoutUserNestedInput = {
@@ -101904,6 +109972,48 @@ export namespace Prisma {
     deleteMany?: LifestyleHistoryScalarWhereInput | LifestyleHistoryScalarWhereInput[]
   }
 
+  export type DoctorScheduleUpdateManyWithoutDoctorNestedInput = {
+    create?: XOR<DoctorScheduleCreateWithoutDoctorInput, DoctorScheduleUncheckedCreateWithoutDoctorInput> | DoctorScheduleCreateWithoutDoctorInput[] | DoctorScheduleUncheckedCreateWithoutDoctorInput[]
+    connectOrCreate?: DoctorScheduleCreateOrConnectWithoutDoctorInput | DoctorScheduleCreateOrConnectWithoutDoctorInput[]
+    upsert?: DoctorScheduleUpsertWithWhereUniqueWithoutDoctorInput | DoctorScheduleUpsertWithWhereUniqueWithoutDoctorInput[]
+    createMany?: DoctorScheduleCreateManyDoctorInputEnvelope
+    set?: DoctorScheduleWhereUniqueInput | DoctorScheduleWhereUniqueInput[]
+    disconnect?: DoctorScheduleWhereUniqueInput | DoctorScheduleWhereUniqueInput[]
+    delete?: DoctorScheduleWhereUniqueInput | DoctorScheduleWhereUniqueInput[]
+    connect?: DoctorScheduleWhereUniqueInput | DoctorScheduleWhereUniqueInput[]
+    update?: DoctorScheduleUpdateWithWhereUniqueWithoutDoctorInput | DoctorScheduleUpdateWithWhereUniqueWithoutDoctorInput[]
+    updateMany?: DoctorScheduleUpdateManyWithWhereWithoutDoctorInput | DoctorScheduleUpdateManyWithWhereWithoutDoctorInput[]
+    deleteMany?: DoctorScheduleScalarWhereInput | DoctorScheduleScalarWhereInput[]
+  }
+
+  export type DoctorAvailabilityUpdateManyWithoutDoctorNestedInput = {
+    create?: XOR<DoctorAvailabilityCreateWithoutDoctorInput, DoctorAvailabilityUncheckedCreateWithoutDoctorInput> | DoctorAvailabilityCreateWithoutDoctorInput[] | DoctorAvailabilityUncheckedCreateWithoutDoctorInput[]
+    connectOrCreate?: DoctorAvailabilityCreateOrConnectWithoutDoctorInput | DoctorAvailabilityCreateOrConnectWithoutDoctorInput[]
+    upsert?: DoctorAvailabilityUpsertWithWhereUniqueWithoutDoctorInput | DoctorAvailabilityUpsertWithWhereUniqueWithoutDoctorInput[]
+    createMany?: DoctorAvailabilityCreateManyDoctorInputEnvelope
+    set?: DoctorAvailabilityWhereUniqueInput | DoctorAvailabilityWhereUniqueInput[]
+    disconnect?: DoctorAvailabilityWhereUniqueInput | DoctorAvailabilityWhereUniqueInput[]
+    delete?: DoctorAvailabilityWhereUniqueInput | DoctorAvailabilityWhereUniqueInput[]
+    connect?: DoctorAvailabilityWhereUniqueInput | DoctorAvailabilityWhereUniqueInput[]
+    update?: DoctorAvailabilityUpdateWithWhereUniqueWithoutDoctorInput | DoctorAvailabilityUpdateWithWhereUniqueWithoutDoctorInput[]
+    updateMany?: DoctorAvailabilityUpdateManyWithWhereWithoutDoctorInput | DoctorAvailabilityUpdateManyWithWhereWithoutDoctorInput[]
+    deleteMany?: DoctorAvailabilityScalarWhereInput | DoctorAvailabilityScalarWhereInput[]
+  }
+
+  export type AppointmentSlotUpdateManyWithoutDoctorNestedInput = {
+    create?: XOR<AppointmentSlotCreateWithoutDoctorInput, AppointmentSlotUncheckedCreateWithoutDoctorInput> | AppointmentSlotCreateWithoutDoctorInput[] | AppointmentSlotUncheckedCreateWithoutDoctorInput[]
+    connectOrCreate?: AppointmentSlotCreateOrConnectWithoutDoctorInput | AppointmentSlotCreateOrConnectWithoutDoctorInput[]
+    upsert?: AppointmentSlotUpsertWithWhereUniqueWithoutDoctorInput | AppointmentSlotUpsertWithWhereUniqueWithoutDoctorInput[]
+    createMany?: AppointmentSlotCreateManyDoctorInputEnvelope
+    set?: AppointmentSlotWhereUniqueInput | AppointmentSlotWhereUniqueInput[]
+    disconnect?: AppointmentSlotWhereUniqueInput | AppointmentSlotWhereUniqueInput[]
+    delete?: AppointmentSlotWhereUniqueInput | AppointmentSlotWhereUniqueInput[]
+    connect?: AppointmentSlotWhereUniqueInput | AppointmentSlotWhereUniqueInput[]
+    update?: AppointmentSlotUpdateWithWhereUniqueWithoutDoctorInput | AppointmentSlotUpdateWithWhereUniqueWithoutDoctorInput[]
+    updateMany?: AppointmentSlotUpdateManyWithWhereWithoutDoctorInput | AppointmentSlotUpdateManyWithWhereWithoutDoctorInput[]
+    deleteMany?: AppointmentSlotScalarWhereInput | AppointmentSlotScalarWhereInput[]
+  }
+
   export type AppointmentUncheckedUpdateManyWithoutDoctorNestedInput = {
     create?: XOR<AppointmentCreateWithoutDoctorInput, AppointmentUncheckedCreateWithoutDoctorInput> | AppointmentCreateWithoutDoctorInput[] | AppointmentUncheckedCreateWithoutDoctorInput[]
     connectOrCreate?: AppointmentCreateOrConnectWithoutDoctorInput | AppointmentCreateOrConnectWithoutDoctorInput[]
@@ -102096,6 +110206,48 @@ export namespace Prisma {
     deleteMany?: LifestyleHistoryScalarWhereInput | LifestyleHistoryScalarWhereInput[]
   }
 
+  export type DoctorScheduleUncheckedUpdateManyWithoutDoctorNestedInput = {
+    create?: XOR<DoctorScheduleCreateWithoutDoctorInput, DoctorScheduleUncheckedCreateWithoutDoctorInput> | DoctorScheduleCreateWithoutDoctorInput[] | DoctorScheduleUncheckedCreateWithoutDoctorInput[]
+    connectOrCreate?: DoctorScheduleCreateOrConnectWithoutDoctorInput | DoctorScheduleCreateOrConnectWithoutDoctorInput[]
+    upsert?: DoctorScheduleUpsertWithWhereUniqueWithoutDoctorInput | DoctorScheduleUpsertWithWhereUniqueWithoutDoctorInput[]
+    createMany?: DoctorScheduleCreateManyDoctorInputEnvelope
+    set?: DoctorScheduleWhereUniqueInput | DoctorScheduleWhereUniqueInput[]
+    disconnect?: DoctorScheduleWhereUniqueInput | DoctorScheduleWhereUniqueInput[]
+    delete?: DoctorScheduleWhereUniqueInput | DoctorScheduleWhereUniqueInput[]
+    connect?: DoctorScheduleWhereUniqueInput | DoctorScheduleWhereUniqueInput[]
+    update?: DoctorScheduleUpdateWithWhereUniqueWithoutDoctorInput | DoctorScheduleUpdateWithWhereUniqueWithoutDoctorInput[]
+    updateMany?: DoctorScheduleUpdateManyWithWhereWithoutDoctorInput | DoctorScheduleUpdateManyWithWhereWithoutDoctorInput[]
+    deleteMany?: DoctorScheduleScalarWhereInput | DoctorScheduleScalarWhereInput[]
+  }
+
+  export type DoctorAvailabilityUncheckedUpdateManyWithoutDoctorNestedInput = {
+    create?: XOR<DoctorAvailabilityCreateWithoutDoctorInput, DoctorAvailabilityUncheckedCreateWithoutDoctorInput> | DoctorAvailabilityCreateWithoutDoctorInput[] | DoctorAvailabilityUncheckedCreateWithoutDoctorInput[]
+    connectOrCreate?: DoctorAvailabilityCreateOrConnectWithoutDoctorInput | DoctorAvailabilityCreateOrConnectWithoutDoctorInput[]
+    upsert?: DoctorAvailabilityUpsertWithWhereUniqueWithoutDoctorInput | DoctorAvailabilityUpsertWithWhereUniqueWithoutDoctorInput[]
+    createMany?: DoctorAvailabilityCreateManyDoctorInputEnvelope
+    set?: DoctorAvailabilityWhereUniqueInput | DoctorAvailabilityWhereUniqueInput[]
+    disconnect?: DoctorAvailabilityWhereUniqueInput | DoctorAvailabilityWhereUniqueInput[]
+    delete?: DoctorAvailabilityWhereUniqueInput | DoctorAvailabilityWhereUniqueInput[]
+    connect?: DoctorAvailabilityWhereUniqueInput | DoctorAvailabilityWhereUniqueInput[]
+    update?: DoctorAvailabilityUpdateWithWhereUniqueWithoutDoctorInput | DoctorAvailabilityUpdateWithWhereUniqueWithoutDoctorInput[]
+    updateMany?: DoctorAvailabilityUpdateManyWithWhereWithoutDoctorInput | DoctorAvailabilityUpdateManyWithWhereWithoutDoctorInput[]
+    deleteMany?: DoctorAvailabilityScalarWhereInput | DoctorAvailabilityScalarWhereInput[]
+  }
+
+  export type AppointmentSlotUncheckedUpdateManyWithoutDoctorNestedInput = {
+    create?: XOR<AppointmentSlotCreateWithoutDoctorInput, AppointmentSlotUncheckedCreateWithoutDoctorInput> | AppointmentSlotCreateWithoutDoctorInput[] | AppointmentSlotUncheckedCreateWithoutDoctorInput[]
+    connectOrCreate?: AppointmentSlotCreateOrConnectWithoutDoctorInput | AppointmentSlotCreateOrConnectWithoutDoctorInput[]
+    upsert?: AppointmentSlotUpsertWithWhereUniqueWithoutDoctorInput | AppointmentSlotUpsertWithWhereUniqueWithoutDoctorInput[]
+    createMany?: AppointmentSlotCreateManyDoctorInputEnvelope
+    set?: AppointmentSlotWhereUniqueInput | AppointmentSlotWhereUniqueInput[]
+    disconnect?: AppointmentSlotWhereUniqueInput | AppointmentSlotWhereUniqueInput[]
+    delete?: AppointmentSlotWhereUniqueInput | AppointmentSlotWhereUniqueInput[]
+    connect?: AppointmentSlotWhereUniqueInput | AppointmentSlotWhereUniqueInput[]
+    update?: AppointmentSlotUpdateWithWhereUniqueWithoutDoctorInput | AppointmentSlotUpdateWithWhereUniqueWithoutDoctorInput[]
+    updateMany?: AppointmentSlotUpdateManyWithWhereWithoutDoctorInput | AppointmentSlotUpdateManyWithWhereWithoutDoctorInput[]
+    deleteMany?: AppointmentSlotScalarWhereInput | AppointmentSlotScalarWhereInput[]
+  }
+
   export type UserCreateNestedOneWithoutSessionsInput = {
     create?: XOR<UserCreateWithoutSessionsInput, UserUncheckedCreateWithoutSessionsInput>
     connectOrCreate?: UserCreateOrConnectWithoutSessionsInput
@@ -102156,14 +110308,6 @@ export namespace Prisma {
     create?: XOR<UserSessionCreateWithoutActivitiesInput, UserSessionUncheckedCreateWithoutActivitiesInput>
     connectOrCreate?: UserSessionCreateOrConnectWithoutActivitiesInput
     connect?: UserSessionWhereUniqueInput
-  }
-
-  export type NullableIntFieldUpdateOperationsInput = {
-    set?: number | null
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
   }
 
   export type UserSessionUpdateOneRequiredWithoutActivitiesNestedInput = {
@@ -103641,14 +111785,6 @@ export namespace Prisma {
     connect?: BedWhereUniqueInput | BedWhereUniqueInput[]
   }
 
-  export type NullableFloatFieldUpdateOperationsInput = {
-    set?: number | null
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
-  }
-
   export type WardUpdateamenitiesInput = {
     set?: string[]
     push?: string | string[]
@@ -103945,10 +112081,36 @@ export namespace Prisma {
     connect?: TelehealthSessionWhereUniqueInput
   }
 
+  export type AppointmentSlotCreateNestedOneWithoutAppointmentInput = {
+    create?: XOR<AppointmentSlotCreateWithoutAppointmentInput, AppointmentSlotUncheckedCreateWithoutAppointmentInput>
+    connectOrCreate?: AppointmentSlotCreateOrConnectWithoutAppointmentInput
+    connect?: AppointmentSlotWhereUniqueInput
+  }
+
+  export type AppointmentPaymentCreateNestedManyWithoutAppointmentInput = {
+    create?: XOR<AppointmentPaymentCreateWithoutAppointmentInput, AppointmentPaymentUncheckedCreateWithoutAppointmentInput> | AppointmentPaymentCreateWithoutAppointmentInput[] | AppointmentPaymentUncheckedCreateWithoutAppointmentInput[]
+    connectOrCreate?: AppointmentPaymentCreateOrConnectWithoutAppointmentInput | AppointmentPaymentCreateOrConnectWithoutAppointmentInput[]
+    createMany?: AppointmentPaymentCreateManyAppointmentInputEnvelope
+    connect?: AppointmentPaymentWhereUniqueInput | AppointmentPaymentWhereUniqueInput[]
+  }
+
   export type TelehealthSessionUncheckedCreateNestedOneWithoutAppointmentInput = {
     create?: XOR<TelehealthSessionCreateWithoutAppointmentInput, TelehealthSessionUncheckedCreateWithoutAppointmentInput>
     connectOrCreate?: TelehealthSessionCreateOrConnectWithoutAppointmentInput
     connect?: TelehealthSessionWhereUniqueInput
+  }
+
+  export type AppointmentSlotUncheckedCreateNestedOneWithoutAppointmentInput = {
+    create?: XOR<AppointmentSlotCreateWithoutAppointmentInput, AppointmentSlotUncheckedCreateWithoutAppointmentInput>
+    connectOrCreate?: AppointmentSlotCreateOrConnectWithoutAppointmentInput
+    connect?: AppointmentSlotWhereUniqueInput
+  }
+
+  export type AppointmentPaymentUncheckedCreateNestedManyWithoutAppointmentInput = {
+    create?: XOR<AppointmentPaymentCreateWithoutAppointmentInput, AppointmentPaymentUncheckedCreateWithoutAppointmentInput> | AppointmentPaymentCreateWithoutAppointmentInput[] | AppointmentPaymentUncheckedCreateWithoutAppointmentInput[]
+    connectOrCreate?: AppointmentPaymentCreateOrConnectWithoutAppointmentInput | AppointmentPaymentCreateOrConnectWithoutAppointmentInput[]
+    createMany?: AppointmentPaymentCreateManyAppointmentInputEnvelope
+    connect?: AppointmentPaymentWhereUniqueInput | AppointmentPaymentWhereUniqueInput[]
   }
 
   export type PatientUpdateOneRequiredWithoutAppointmentsNestedInput = {
@@ -103977,6 +112139,30 @@ export namespace Prisma {
     update?: XOR<XOR<TelehealthSessionUpdateToOneWithWhereWithoutAppointmentInput, TelehealthSessionUpdateWithoutAppointmentInput>, TelehealthSessionUncheckedUpdateWithoutAppointmentInput>
   }
 
+  export type AppointmentSlotUpdateOneWithoutAppointmentNestedInput = {
+    create?: XOR<AppointmentSlotCreateWithoutAppointmentInput, AppointmentSlotUncheckedCreateWithoutAppointmentInput>
+    connectOrCreate?: AppointmentSlotCreateOrConnectWithoutAppointmentInput
+    upsert?: AppointmentSlotUpsertWithoutAppointmentInput
+    disconnect?: AppointmentSlotWhereInput | boolean
+    delete?: AppointmentSlotWhereInput | boolean
+    connect?: AppointmentSlotWhereUniqueInput
+    update?: XOR<XOR<AppointmentSlotUpdateToOneWithWhereWithoutAppointmentInput, AppointmentSlotUpdateWithoutAppointmentInput>, AppointmentSlotUncheckedUpdateWithoutAppointmentInput>
+  }
+
+  export type AppointmentPaymentUpdateManyWithoutAppointmentNestedInput = {
+    create?: XOR<AppointmentPaymentCreateWithoutAppointmentInput, AppointmentPaymentUncheckedCreateWithoutAppointmentInput> | AppointmentPaymentCreateWithoutAppointmentInput[] | AppointmentPaymentUncheckedCreateWithoutAppointmentInput[]
+    connectOrCreate?: AppointmentPaymentCreateOrConnectWithoutAppointmentInput | AppointmentPaymentCreateOrConnectWithoutAppointmentInput[]
+    upsert?: AppointmentPaymentUpsertWithWhereUniqueWithoutAppointmentInput | AppointmentPaymentUpsertWithWhereUniqueWithoutAppointmentInput[]
+    createMany?: AppointmentPaymentCreateManyAppointmentInputEnvelope
+    set?: AppointmentPaymentWhereUniqueInput | AppointmentPaymentWhereUniqueInput[]
+    disconnect?: AppointmentPaymentWhereUniqueInput | AppointmentPaymentWhereUniqueInput[]
+    delete?: AppointmentPaymentWhereUniqueInput | AppointmentPaymentWhereUniqueInput[]
+    connect?: AppointmentPaymentWhereUniqueInput | AppointmentPaymentWhereUniqueInput[]
+    update?: AppointmentPaymentUpdateWithWhereUniqueWithoutAppointmentInput | AppointmentPaymentUpdateWithWhereUniqueWithoutAppointmentInput[]
+    updateMany?: AppointmentPaymentUpdateManyWithWhereWithoutAppointmentInput | AppointmentPaymentUpdateManyWithWhereWithoutAppointmentInput[]
+    deleteMany?: AppointmentPaymentScalarWhereInput | AppointmentPaymentScalarWhereInput[]
+  }
+
   export type TelehealthSessionUncheckedUpdateOneWithoutAppointmentNestedInput = {
     create?: XOR<TelehealthSessionCreateWithoutAppointmentInput, TelehealthSessionUncheckedCreateWithoutAppointmentInput>
     connectOrCreate?: TelehealthSessionCreateOrConnectWithoutAppointmentInput
@@ -103985,6 +112171,30 @@ export namespace Prisma {
     delete?: TelehealthSessionWhereInput | boolean
     connect?: TelehealthSessionWhereUniqueInput
     update?: XOR<XOR<TelehealthSessionUpdateToOneWithWhereWithoutAppointmentInput, TelehealthSessionUpdateWithoutAppointmentInput>, TelehealthSessionUncheckedUpdateWithoutAppointmentInput>
+  }
+
+  export type AppointmentSlotUncheckedUpdateOneWithoutAppointmentNestedInput = {
+    create?: XOR<AppointmentSlotCreateWithoutAppointmentInput, AppointmentSlotUncheckedCreateWithoutAppointmentInput>
+    connectOrCreate?: AppointmentSlotCreateOrConnectWithoutAppointmentInput
+    upsert?: AppointmentSlotUpsertWithoutAppointmentInput
+    disconnect?: AppointmentSlotWhereInput | boolean
+    delete?: AppointmentSlotWhereInput | boolean
+    connect?: AppointmentSlotWhereUniqueInput
+    update?: XOR<XOR<AppointmentSlotUpdateToOneWithWhereWithoutAppointmentInput, AppointmentSlotUpdateWithoutAppointmentInput>, AppointmentSlotUncheckedUpdateWithoutAppointmentInput>
+  }
+
+  export type AppointmentPaymentUncheckedUpdateManyWithoutAppointmentNestedInput = {
+    create?: XOR<AppointmentPaymentCreateWithoutAppointmentInput, AppointmentPaymentUncheckedCreateWithoutAppointmentInput> | AppointmentPaymentCreateWithoutAppointmentInput[] | AppointmentPaymentUncheckedCreateWithoutAppointmentInput[]
+    connectOrCreate?: AppointmentPaymentCreateOrConnectWithoutAppointmentInput | AppointmentPaymentCreateOrConnectWithoutAppointmentInput[]
+    upsert?: AppointmentPaymentUpsertWithWhereUniqueWithoutAppointmentInput | AppointmentPaymentUpsertWithWhereUniqueWithoutAppointmentInput[]
+    createMany?: AppointmentPaymentCreateManyAppointmentInputEnvelope
+    set?: AppointmentPaymentWhereUniqueInput | AppointmentPaymentWhereUniqueInput[]
+    disconnect?: AppointmentPaymentWhereUniqueInput | AppointmentPaymentWhereUniqueInput[]
+    delete?: AppointmentPaymentWhereUniqueInput | AppointmentPaymentWhereUniqueInput[]
+    connect?: AppointmentPaymentWhereUniqueInput | AppointmentPaymentWhereUniqueInput[]
+    update?: AppointmentPaymentUpdateWithWhereUniqueWithoutAppointmentInput | AppointmentPaymentUpdateWithWhereUniqueWithoutAppointmentInput[]
+    updateMany?: AppointmentPaymentUpdateManyWithWhereWithoutAppointmentInput | AppointmentPaymentUpdateManyWithWhereWithoutAppointmentInput[]
+    deleteMany?: AppointmentPaymentScalarWhereInput | AppointmentPaymentScalarWhereInput[]
   }
 
   export type AppointmentCreateNestedOneWithoutTelehealthSessionInput = {
@@ -103999,6 +112209,78 @@ export namespace Prisma {
     upsert?: AppointmentUpsertWithoutTelehealthSessionInput
     connect?: AppointmentWhereUniqueInput
     update?: XOR<XOR<AppointmentUpdateToOneWithWhereWithoutTelehealthSessionInput, AppointmentUpdateWithoutTelehealthSessionInput>, AppointmentUncheckedUpdateWithoutTelehealthSessionInput>
+  }
+
+  export type UserCreateNestedOneWithoutSchedulesInput = {
+    create?: XOR<UserCreateWithoutSchedulesInput, UserUncheckedCreateWithoutSchedulesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSchedulesInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutSchedulesNestedInput = {
+    create?: XOR<UserCreateWithoutSchedulesInput, UserUncheckedCreateWithoutSchedulesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSchedulesInput
+    upsert?: UserUpsertWithoutSchedulesInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutSchedulesInput, UserUpdateWithoutSchedulesInput>, UserUncheckedUpdateWithoutSchedulesInput>
+  }
+
+  export type UserCreateNestedOneWithoutAvailabilitiesInput = {
+    create?: XOR<UserCreateWithoutAvailabilitiesInput, UserUncheckedCreateWithoutAvailabilitiesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAvailabilitiesInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutAvailabilitiesNestedInput = {
+    create?: XOR<UserCreateWithoutAvailabilitiesInput, UserUncheckedCreateWithoutAvailabilitiesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAvailabilitiesInput
+    upsert?: UserUpsertWithoutAvailabilitiesInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAvailabilitiesInput, UserUpdateWithoutAvailabilitiesInput>, UserUncheckedUpdateWithoutAvailabilitiesInput>
+  }
+
+  export type UserCreateNestedOneWithoutSlotsInput = {
+    create?: XOR<UserCreateWithoutSlotsInput, UserUncheckedCreateWithoutSlotsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSlotsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type AppointmentCreateNestedOneWithoutSlotInput = {
+    create?: XOR<AppointmentCreateWithoutSlotInput, AppointmentUncheckedCreateWithoutSlotInput>
+    connectOrCreate?: AppointmentCreateOrConnectWithoutSlotInput
+    connect?: AppointmentWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutSlotsNestedInput = {
+    create?: XOR<UserCreateWithoutSlotsInput, UserUncheckedCreateWithoutSlotsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSlotsInput
+    upsert?: UserUpsertWithoutSlotsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutSlotsInput, UserUpdateWithoutSlotsInput>, UserUncheckedUpdateWithoutSlotsInput>
+  }
+
+  export type AppointmentUpdateOneWithoutSlotNestedInput = {
+    create?: XOR<AppointmentCreateWithoutSlotInput, AppointmentUncheckedCreateWithoutSlotInput>
+    connectOrCreate?: AppointmentCreateOrConnectWithoutSlotInput
+    upsert?: AppointmentUpsertWithoutSlotInput
+    disconnect?: AppointmentWhereInput | boolean
+    delete?: AppointmentWhereInput | boolean
+    connect?: AppointmentWhereUniqueInput
+    update?: XOR<XOR<AppointmentUpdateToOneWithWhereWithoutSlotInput, AppointmentUpdateWithoutSlotInput>, AppointmentUncheckedUpdateWithoutSlotInput>
+  }
+
+  export type AppointmentCreateNestedOneWithoutPaymentsInput = {
+    create?: XOR<AppointmentCreateWithoutPaymentsInput, AppointmentUncheckedCreateWithoutPaymentsInput>
+    connectOrCreate?: AppointmentCreateOrConnectWithoutPaymentsInput
+    connect?: AppointmentWhereUniqueInput
+  }
+
+  export type AppointmentUpdateOneRequiredWithoutPaymentsNestedInput = {
+    create?: XOR<AppointmentCreateWithoutPaymentsInput, AppointmentUncheckedCreateWithoutPaymentsInput>
+    connectOrCreate?: AppointmentCreateOrConnectWithoutPaymentsInput
+    upsert?: AppointmentUpsertWithoutPaymentsInput
+    connect?: AppointmentWhereUniqueInput
+    update?: XOR<XOR<AppointmentUpdateToOneWithWhereWithoutPaymentsInput, AppointmentUpdateWithoutPaymentsInput>, AppointmentUncheckedUpdateWithoutPaymentsInput>
   }
 
   export type PatientCreateNestedOneWithoutMedicalRecordsInput = {
@@ -105947,30 +114229,6 @@ export namespace Prisma {
     not?: NestedBoolFilter<$PrismaModel> | boolean
   }
 
-  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
-  }
-
-  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedIntNullableFilter<$PrismaModel>
-    _max?: NestedIntNullableFilter<$PrismaModel>
-  }
-
   export type NestedFloatNullableFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel> | null
     in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
@@ -105980,6 +114238,14 @@ export namespace Prisma {
     gt?: number | FloatFieldRefInput<$PrismaModel>
     gte?: number | FloatFieldRefInput<$PrismaModel>
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -105996,6 +114262,22 @@ export namespace Prisma {
     _sum?: NestedFloatNullableFilter<$PrismaModel>
     _min?: NestedFloatNullableFilter<$PrismaModel>
     _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+
+  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
   export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
@@ -106191,10 +114473,16 @@ export namespace Prisma {
     checkInTime?: Date | string | null
     checkOutTime?: Date | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
+    slotId?: string | null
+    paymentStatus?: string
+    paymentRequired?: boolean
+    bufferTimeAfter?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     patient: PatientCreateNestedOneWithoutAppointmentsInput
     telehealthSession?: TelehealthSessionCreateNestedOneWithoutAppointmentInput
+    slot?: AppointmentSlotCreateNestedOneWithoutAppointmentInput
+    payments?: AppointmentPaymentCreateNestedManyWithoutAppointmentInput
   }
 
   export type AppointmentUncheckedCreateWithoutDoctorInput = {
@@ -106214,9 +114502,15 @@ export namespace Prisma {
     checkInTime?: Date | string | null
     checkOutTime?: Date | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
+    slotId?: string | null
+    paymentStatus?: string
+    paymentRequired?: boolean
+    bufferTimeAfter?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     telehealthSession?: TelehealthSessionUncheckedCreateNestedOneWithoutAppointmentInput
+    slot?: AppointmentSlotUncheckedCreateNestedOneWithoutAppointmentInput
+    payments?: AppointmentPaymentUncheckedCreateNestedManyWithoutAppointmentInput
   }
 
   export type AppointmentCreateOrConnectWithoutDoctorInput = {
@@ -106868,6 +115162,122 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type DoctorScheduleCreateWithoutDoctorInput = {
+    id?: string
+    tenantId: string
+    dayOfWeek: number
+    startTime: string
+    endTime: string
+    slotDuration: number
+    bufferTime?: number
+    breakStartTime?: string | null
+    breakEndTime?: string | null
+    isActive?: boolean
+    effectiveFrom?: Date | string
+    effectiveUntil?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DoctorScheduleUncheckedCreateWithoutDoctorInput = {
+    id?: string
+    tenantId: string
+    dayOfWeek: number
+    startTime: string
+    endTime: string
+    slotDuration: number
+    bufferTime?: number
+    breakStartTime?: string | null
+    breakEndTime?: string | null
+    isActive?: boolean
+    effectiveFrom?: Date | string
+    effectiveUntil?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DoctorScheduleCreateOrConnectWithoutDoctorInput = {
+    where: DoctorScheduleWhereUniqueInput
+    create: XOR<DoctorScheduleCreateWithoutDoctorInput, DoctorScheduleUncheckedCreateWithoutDoctorInput>
+  }
+
+  export type DoctorScheduleCreateManyDoctorInputEnvelope = {
+    data: DoctorScheduleCreateManyDoctorInput | DoctorScheduleCreateManyDoctorInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type DoctorAvailabilityCreateWithoutDoctorInput = {
+    id?: string
+    tenantId: string
+    date: Date | string
+    isAvailable?: boolean
+    startTime?: string | null
+    endTime?: string | null
+    reason?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DoctorAvailabilityUncheckedCreateWithoutDoctorInput = {
+    id?: string
+    tenantId: string
+    date: Date | string
+    isAvailable?: boolean
+    startTime?: string | null
+    endTime?: string | null
+    reason?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DoctorAvailabilityCreateOrConnectWithoutDoctorInput = {
+    where: DoctorAvailabilityWhereUniqueInput
+    create: XOR<DoctorAvailabilityCreateWithoutDoctorInput, DoctorAvailabilityUncheckedCreateWithoutDoctorInput>
+  }
+
+  export type DoctorAvailabilityCreateManyDoctorInputEnvelope = {
+    data: DoctorAvailabilityCreateManyDoctorInput | DoctorAvailabilityCreateManyDoctorInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AppointmentSlotCreateWithoutDoctorInput = {
+    id?: string
+    tenantId: string
+    date: Date | string
+    startTime: string
+    endTime: string
+    duration: number
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    appointment?: AppointmentCreateNestedOneWithoutSlotInput
+  }
+
+  export type AppointmentSlotUncheckedCreateWithoutDoctorInput = {
+    id?: string
+    tenantId: string
+    date: Date | string
+    startTime: string
+    endTime: string
+    duration: number
+    status?: string
+    appointmentId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AppointmentSlotCreateOrConnectWithoutDoctorInput = {
+    where: AppointmentSlotWhereUniqueInput
+    create: XOR<AppointmentSlotCreateWithoutDoctorInput, AppointmentSlotUncheckedCreateWithoutDoctorInput>
+  }
+
+  export type AppointmentSlotCreateManyDoctorInputEnvelope = {
+    data: AppointmentSlotCreateManyDoctorInput | AppointmentSlotCreateManyDoctorInput[]
+    skipDuplicates?: boolean
+  }
+
   export type PatientUpsertWithoutUserInput = {
     update: XOR<PatientUpdateWithoutUserInput, PatientUncheckedUpdateWithoutUserInput>
     create: XOR<PatientCreateWithoutUserInput, PatientUncheckedCreateWithoutUserInput>
@@ -107050,6 +115460,10 @@ export namespace Prisma {
     checkInTime?: DateTimeNullableFilter<"Appointment"> | Date | string | null
     checkOutTime?: DateTimeNullableFilter<"Appointment"> | Date | string | null
     metadata?: JsonNullableFilter<"Appointment">
+    slotId?: StringNullableFilter<"Appointment"> | string | null
+    paymentStatus?: StringFilter<"Appointment"> | string
+    paymentRequired?: BoolFilter<"Appointment"> | boolean
+    bufferTimeAfter?: IntFilter<"Appointment"> | number
     createdAt?: DateTimeFilter<"Appointment"> | Date | string
     updatedAt?: DateTimeFilter<"Appointment"> | Date | string
   }
@@ -107568,6 +115982,109 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"LifestyleHistory"> | Date | string
   }
 
+  export type DoctorScheduleUpsertWithWhereUniqueWithoutDoctorInput = {
+    where: DoctorScheduleWhereUniqueInput
+    update: XOR<DoctorScheduleUpdateWithoutDoctorInput, DoctorScheduleUncheckedUpdateWithoutDoctorInput>
+    create: XOR<DoctorScheduleCreateWithoutDoctorInput, DoctorScheduleUncheckedCreateWithoutDoctorInput>
+  }
+
+  export type DoctorScheduleUpdateWithWhereUniqueWithoutDoctorInput = {
+    where: DoctorScheduleWhereUniqueInput
+    data: XOR<DoctorScheduleUpdateWithoutDoctorInput, DoctorScheduleUncheckedUpdateWithoutDoctorInput>
+  }
+
+  export type DoctorScheduleUpdateManyWithWhereWithoutDoctorInput = {
+    where: DoctorScheduleScalarWhereInput
+    data: XOR<DoctorScheduleUpdateManyMutationInput, DoctorScheduleUncheckedUpdateManyWithoutDoctorInput>
+  }
+
+  export type DoctorScheduleScalarWhereInput = {
+    AND?: DoctorScheduleScalarWhereInput | DoctorScheduleScalarWhereInput[]
+    OR?: DoctorScheduleScalarWhereInput[]
+    NOT?: DoctorScheduleScalarWhereInput | DoctorScheduleScalarWhereInput[]
+    id?: StringFilter<"DoctorSchedule"> | string
+    tenantId?: StringFilter<"DoctorSchedule"> | string
+    doctorId?: StringFilter<"DoctorSchedule"> | string
+    dayOfWeek?: IntFilter<"DoctorSchedule"> | number
+    startTime?: StringFilter<"DoctorSchedule"> | string
+    endTime?: StringFilter<"DoctorSchedule"> | string
+    slotDuration?: IntFilter<"DoctorSchedule"> | number
+    bufferTime?: IntFilter<"DoctorSchedule"> | number
+    breakStartTime?: StringNullableFilter<"DoctorSchedule"> | string | null
+    breakEndTime?: StringNullableFilter<"DoctorSchedule"> | string | null
+    isActive?: BoolFilter<"DoctorSchedule"> | boolean
+    effectiveFrom?: DateTimeFilter<"DoctorSchedule"> | Date | string
+    effectiveUntil?: DateTimeNullableFilter<"DoctorSchedule"> | Date | string | null
+    createdAt?: DateTimeFilter<"DoctorSchedule"> | Date | string
+    updatedAt?: DateTimeFilter<"DoctorSchedule"> | Date | string
+  }
+
+  export type DoctorAvailabilityUpsertWithWhereUniqueWithoutDoctorInput = {
+    where: DoctorAvailabilityWhereUniqueInput
+    update: XOR<DoctorAvailabilityUpdateWithoutDoctorInput, DoctorAvailabilityUncheckedUpdateWithoutDoctorInput>
+    create: XOR<DoctorAvailabilityCreateWithoutDoctorInput, DoctorAvailabilityUncheckedCreateWithoutDoctorInput>
+  }
+
+  export type DoctorAvailabilityUpdateWithWhereUniqueWithoutDoctorInput = {
+    where: DoctorAvailabilityWhereUniqueInput
+    data: XOR<DoctorAvailabilityUpdateWithoutDoctorInput, DoctorAvailabilityUncheckedUpdateWithoutDoctorInput>
+  }
+
+  export type DoctorAvailabilityUpdateManyWithWhereWithoutDoctorInput = {
+    where: DoctorAvailabilityScalarWhereInput
+    data: XOR<DoctorAvailabilityUpdateManyMutationInput, DoctorAvailabilityUncheckedUpdateManyWithoutDoctorInput>
+  }
+
+  export type DoctorAvailabilityScalarWhereInput = {
+    AND?: DoctorAvailabilityScalarWhereInput | DoctorAvailabilityScalarWhereInput[]
+    OR?: DoctorAvailabilityScalarWhereInput[]
+    NOT?: DoctorAvailabilityScalarWhereInput | DoctorAvailabilityScalarWhereInput[]
+    id?: StringFilter<"DoctorAvailability"> | string
+    tenantId?: StringFilter<"DoctorAvailability"> | string
+    doctorId?: StringFilter<"DoctorAvailability"> | string
+    date?: DateTimeFilter<"DoctorAvailability"> | Date | string
+    isAvailable?: BoolFilter<"DoctorAvailability"> | boolean
+    startTime?: StringNullableFilter<"DoctorAvailability"> | string | null
+    endTime?: StringNullableFilter<"DoctorAvailability"> | string | null
+    reason?: StringNullableFilter<"DoctorAvailability"> | string | null
+    notes?: StringNullableFilter<"DoctorAvailability"> | string | null
+    createdAt?: DateTimeFilter<"DoctorAvailability"> | Date | string
+    updatedAt?: DateTimeFilter<"DoctorAvailability"> | Date | string
+  }
+
+  export type AppointmentSlotUpsertWithWhereUniqueWithoutDoctorInput = {
+    where: AppointmentSlotWhereUniqueInput
+    update: XOR<AppointmentSlotUpdateWithoutDoctorInput, AppointmentSlotUncheckedUpdateWithoutDoctorInput>
+    create: XOR<AppointmentSlotCreateWithoutDoctorInput, AppointmentSlotUncheckedCreateWithoutDoctorInput>
+  }
+
+  export type AppointmentSlotUpdateWithWhereUniqueWithoutDoctorInput = {
+    where: AppointmentSlotWhereUniqueInput
+    data: XOR<AppointmentSlotUpdateWithoutDoctorInput, AppointmentSlotUncheckedUpdateWithoutDoctorInput>
+  }
+
+  export type AppointmentSlotUpdateManyWithWhereWithoutDoctorInput = {
+    where: AppointmentSlotScalarWhereInput
+    data: XOR<AppointmentSlotUpdateManyMutationInput, AppointmentSlotUncheckedUpdateManyWithoutDoctorInput>
+  }
+
+  export type AppointmentSlotScalarWhereInput = {
+    AND?: AppointmentSlotScalarWhereInput | AppointmentSlotScalarWhereInput[]
+    OR?: AppointmentSlotScalarWhereInput[]
+    NOT?: AppointmentSlotScalarWhereInput | AppointmentSlotScalarWhereInput[]
+    id?: StringFilter<"AppointmentSlot"> | string
+    tenantId?: StringFilter<"AppointmentSlot"> | string
+    doctorId?: StringFilter<"AppointmentSlot"> | string
+    date?: DateTimeFilter<"AppointmentSlot"> | Date | string
+    startTime?: StringFilter<"AppointmentSlot"> | string
+    endTime?: StringFilter<"AppointmentSlot"> | string
+    duration?: IntFilter<"AppointmentSlot"> | number
+    status?: StringFilter<"AppointmentSlot"> | string
+    appointmentId?: StringNullableFilter<"AppointmentSlot"> | string | null
+    createdAt?: DateTimeFilter<"AppointmentSlot"> | Date | string
+    updatedAt?: DateTimeFilter<"AppointmentSlot"> | Date | string
+  }
+
   export type UserCreateWithoutSessionsInput = {
     id?: string
     tenantId: string
@@ -107579,6 +116096,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     patient?: PatientCreateNestedOneWithoutUserInput
@@ -107595,6 +116116,9 @@ export namespace Prisma {
     staffMember?: StaffMemberCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
     recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotCreateNestedManyWithoutDoctorInput
   }
 
   export type UserUncheckedCreateWithoutSessionsInput = {
@@ -107609,6 +116133,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     appointments?: AppointmentUncheckedCreateNestedManyWithoutDoctorInput
@@ -107624,6 +116152,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
     recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleUncheckedCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityUncheckedCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotUncheckedCreateNestedManyWithoutDoctorInput
   }
 
   export type UserCreateOrConnectWithoutSessionsInput = {
@@ -107685,6 +116216,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     patient?: PatientUpdateOneWithoutUserNestedInput
@@ -107701,6 +116236,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
     recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUpdateManyWithoutDoctorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -107715,6 +116253,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     appointments?: AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
@@ -107730,6 +116272,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
     recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUncheckedUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUncheckedUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUncheckedUpdateManyWithoutDoctorNestedInput
   }
 
   export type UserSessionActivityUpsertWithWhereUniqueWithoutSessionInput = {
@@ -107870,6 +116415,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     appointments?: AppointmentCreateNestedManyWithoutDoctorInput
@@ -107886,6 +116435,9 @@ export namespace Prisma {
     staffMember?: StaffMemberCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
     recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotCreateNestedManyWithoutDoctorInput
   }
 
   export type UserUncheckedCreateWithoutPatientInput = {
@@ -107899,6 +116451,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     appointments?: AppointmentUncheckedCreateNestedManyWithoutDoctorInput
@@ -107915,6 +116471,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
     recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleUncheckedCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityUncheckedCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotUncheckedCreateNestedManyWithoutDoctorInput
   }
 
   export type UserCreateOrConnectWithoutPatientInput = {
@@ -108094,10 +116653,16 @@ export namespace Prisma {
     checkInTime?: Date | string | null
     checkOutTime?: Date | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
+    slotId?: string | null
+    paymentStatus?: string
+    paymentRequired?: boolean
+    bufferTimeAfter?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     doctor: UserCreateNestedOneWithoutAppointmentsInput
     telehealthSession?: TelehealthSessionCreateNestedOneWithoutAppointmentInput
+    slot?: AppointmentSlotCreateNestedOneWithoutAppointmentInput
+    payments?: AppointmentPaymentCreateNestedManyWithoutAppointmentInput
   }
 
   export type AppointmentUncheckedCreateWithoutPatientInput = {
@@ -108117,9 +116682,15 @@ export namespace Prisma {
     checkInTime?: Date | string | null
     checkOutTime?: Date | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
+    slotId?: string | null
+    paymentStatus?: string
+    paymentRequired?: boolean
+    bufferTimeAfter?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     telehealthSession?: TelehealthSessionUncheckedCreateNestedOneWithoutAppointmentInput
+    slot?: AppointmentSlotUncheckedCreateNestedOneWithoutAppointmentInput
+    payments?: AppointmentPaymentUncheckedCreateNestedManyWithoutAppointmentInput
   }
 
   export type AppointmentCreateOrConnectWithoutPatientInput = {
@@ -109282,6 +117853,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     appointments?: AppointmentUpdateManyWithoutDoctorNestedInput
@@ -109298,6 +117873,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
     recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUpdateManyWithoutDoctorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPatientInput = {
@@ -109311,6 +117889,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     appointments?: AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
@@ -109327,6 +117909,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
     recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUncheckedUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUncheckedUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUncheckedUpdateManyWithoutDoctorNestedInput
   }
 
   export type ConditionUpsertWithWhereUniqueWithoutPatientInput = {
@@ -110966,6 +119551,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     patient?: PatientCreateNestedOneWithoutUserInput
@@ -110982,6 +119571,9 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberCreateNestedManyWithoutUserInput
     staffMember?: StaffMemberCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
+    schedules?: DoctorScheduleCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotCreateNestedManyWithoutDoctorInput
   }
 
   export type UserUncheckedCreateWithoutRecordedLifestylesInput = {
@@ -110996,6 +119588,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     appointments?: AppointmentUncheckedCreateNestedManyWithoutDoctorInput
@@ -111011,6 +119607,9 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedCreateNestedManyWithoutUserInput
     staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
+    schedules?: DoctorScheduleUncheckedCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityUncheckedCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotUncheckedCreateNestedManyWithoutDoctorInput
   }
 
   export type UserCreateOrConnectWithoutRecordedLifestylesInput = {
@@ -111185,6 +119784,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     patient?: PatientUpdateOneWithoutUserNestedInput
@@ -111201,6 +119804,9 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
+    schedules?: DoctorScheduleUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUpdateManyWithoutDoctorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutRecordedLifestylesInput = {
@@ -111215,6 +119821,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     appointments?: AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
@@ -111230,6 +119840,9 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
+    schedules?: DoctorScheduleUncheckedUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUncheckedUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUncheckedUpdateManyWithoutDoctorNestedInput
   }
 
   export type PatientCreateWithoutConsentsInput = {
@@ -113098,6 +121711,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     patient?: PatientCreateNestedOneWithoutUserInput
@@ -113114,6 +121731,9 @@ export namespace Prisma {
     staffMember?: StaffMemberCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
     recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotCreateNestedManyWithoutDoctorInput
   }
 
   export type UserUncheckedCreateWithoutAppointmentsInput = {
@@ -113128,6 +121748,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     medicalRecords?: MedicalRecordUncheckedCreateNestedManyWithoutDoctorInput
@@ -113143,6 +121767,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
     recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleUncheckedCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityUncheckedCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotUncheckedCreateNestedManyWithoutDoctorInput
   }
 
   export type UserCreateOrConnectWithoutAppointmentsInput = {
@@ -113179,6 +121806,99 @@ export namespace Prisma {
   export type TelehealthSessionCreateOrConnectWithoutAppointmentInput = {
     where: TelehealthSessionWhereUniqueInput
     create: XOR<TelehealthSessionCreateWithoutAppointmentInput, TelehealthSessionUncheckedCreateWithoutAppointmentInput>
+  }
+
+  export type AppointmentSlotCreateWithoutAppointmentInput = {
+    id?: string
+    tenantId: string
+    date: Date | string
+    startTime: string
+    endTime: string
+    duration: number
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    doctor: UserCreateNestedOneWithoutSlotsInput
+  }
+
+  export type AppointmentSlotUncheckedCreateWithoutAppointmentInput = {
+    id?: string
+    tenantId: string
+    doctorId: string
+    date: Date | string
+    startTime: string
+    endTime: string
+    duration: number
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AppointmentSlotCreateOrConnectWithoutAppointmentInput = {
+    where: AppointmentSlotWhereUniqueInput
+    create: XOR<AppointmentSlotCreateWithoutAppointmentInput, AppointmentSlotUncheckedCreateWithoutAppointmentInput>
+  }
+
+  export type AppointmentPaymentCreateWithoutAppointmentInput = {
+    id?: string
+    tenantId: string
+    amount: number
+    paidAmount?: number
+    balanceAmount?: number
+    paymentMethod: string
+    paymentStatus?: string
+    transactionId?: string | null
+    transactionDate?: Date | string | null
+    consultationFee: number
+    registrationFee?: number
+    additionalCharges?: number
+    discount?: number
+    insuranceClaimed?: boolean
+    insuranceAmount?: number
+    refundAmount?: number
+    refundDate?: Date | string | null
+    refundReason?: string | null
+    notes?: string | null
+    receiptNumber?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdBy: string
+  }
+
+  export type AppointmentPaymentUncheckedCreateWithoutAppointmentInput = {
+    id?: string
+    tenantId: string
+    amount: number
+    paidAmount?: number
+    balanceAmount?: number
+    paymentMethod: string
+    paymentStatus?: string
+    transactionId?: string | null
+    transactionDate?: Date | string | null
+    consultationFee: number
+    registrationFee?: number
+    additionalCharges?: number
+    discount?: number
+    insuranceClaimed?: boolean
+    insuranceAmount?: number
+    refundAmount?: number
+    refundDate?: Date | string | null
+    refundReason?: string | null
+    notes?: string | null
+    receiptNumber?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdBy: string
+  }
+
+  export type AppointmentPaymentCreateOrConnectWithoutAppointmentInput = {
+    where: AppointmentPaymentWhereUniqueInput
+    create: XOR<AppointmentPaymentCreateWithoutAppointmentInput, AppointmentPaymentUncheckedCreateWithoutAppointmentInput>
+  }
+
+  export type AppointmentPaymentCreateManyAppointmentInputEnvelope = {
+    data: AppointmentPaymentCreateManyAppointmentInput | AppointmentPaymentCreateManyAppointmentInput[]
+    skipDuplicates?: boolean
   }
 
   export type PatientUpsertWithoutAppointmentsInput = {
@@ -113348,6 +122068,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     patient?: PatientUpdateOneWithoutUserNestedInput
@@ -113364,6 +122088,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
     recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUpdateManyWithoutDoctorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAppointmentsInput = {
@@ -113378,6 +122105,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     medicalRecords?: MedicalRecordUncheckedUpdateManyWithoutDoctorNestedInput
@@ -113393,6 +122124,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
     recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUncheckedUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUncheckedUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUncheckedUpdateManyWithoutDoctorNestedInput
   }
 
   export type TelehealthSessionUpsertWithoutAppointmentInput = {
@@ -113432,6 +122166,89 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type AppointmentSlotUpsertWithoutAppointmentInput = {
+    update: XOR<AppointmentSlotUpdateWithoutAppointmentInput, AppointmentSlotUncheckedUpdateWithoutAppointmentInput>
+    create: XOR<AppointmentSlotCreateWithoutAppointmentInput, AppointmentSlotUncheckedCreateWithoutAppointmentInput>
+    where?: AppointmentSlotWhereInput
+  }
+
+  export type AppointmentSlotUpdateToOneWithWhereWithoutAppointmentInput = {
+    where?: AppointmentSlotWhereInput
+    data: XOR<AppointmentSlotUpdateWithoutAppointmentInput, AppointmentSlotUncheckedUpdateWithoutAppointmentInput>
+  }
+
+  export type AppointmentSlotUpdateWithoutAppointmentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    startTime?: StringFieldUpdateOperationsInput | string
+    endTime?: StringFieldUpdateOperationsInput | string
+    duration?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    doctor?: UserUpdateOneRequiredWithoutSlotsNestedInput
+  }
+
+  export type AppointmentSlotUncheckedUpdateWithoutAppointmentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    doctorId?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    startTime?: StringFieldUpdateOperationsInput | string
+    endTime?: StringFieldUpdateOperationsInput | string
+    duration?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AppointmentPaymentUpsertWithWhereUniqueWithoutAppointmentInput = {
+    where: AppointmentPaymentWhereUniqueInput
+    update: XOR<AppointmentPaymentUpdateWithoutAppointmentInput, AppointmentPaymentUncheckedUpdateWithoutAppointmentInput>
+    create: XOR<AppointmentPaymentCreateWithoutAppointmentInput, AppointmentPaymentUncheckedCreateWithoutAppointmentInput>
+  }
+
+  export type AppointmentPaymentUpdateWithWhereUniqueWithoutAppointmentInput = {
+    where: AppointmentPaymentWhereUniqueInput
+    data: XOR<AppointmentPaymentUpdateWithoutAppointmentInput, AppointmentPaymentUncheckedUpdateWithoutAppointmentInput>
+  }
+
+  export type AppointmentPaymentUpdateManyWithWhereWithoutAppointmentInput = {
+    where: AppointmentPaymentScalarWhereInput
+    data: XOR<AppointmentPaymentUpdateManyMutationInput, AppointmentPaymentUncheckedUpdateManyWithoutAppointmentInput>
+  }
+
+  export type AppointmentPaymentScalarWhereInput = {
+    AND?: AppointmentPaymentScalarWhereInput | AppointmentPaymentScalarWhereInput[]
+    OR?: AppointmentPaymentScalarWhereInput[]
+    NOT?: AppointmentPaymentScalarWhereInput | AppointmentPaymentScalarWhereInput[]
+    id?: StringFilter<"AppointmentPayment"> | string
+    tenantId?: StringFilter<"AppointmentPayment"> | string
+    appointmentId?: StringFilter<"AppointmentPayment"> | string
+    amount?: FloatFilter<"AppointmentPayment"> | number
+    paidAmount?: FloatFilter<"AppointmentPayment"> | number
+    balanceAmount?: FloatFilter<"AppointmentPayment"> | number
+    paymentMethod?: StringFilter<"AppointmentPayment"> | string
+    paymentStatus?: StringFilter<"AppointmentPayment"> | string
+    transactionId?: StringNullableFilter<"AppointmentPayment"> | string | null
+    transactionDate?: DateTimeNullableFilter<"AppointmentPayment"> | Date | string | null
+    consultationFee?: FloatFilter<"AppointmentPayment"> | number
+    registrationFee?: FloatFilter<"AppointmentPayment"> | number
+    additionalCharges?: FloatFilter<"AppointmentPayment"> | number
+    discount?: FloatFilter<"AppointmentPayment"> | number
+    insuranceClaimed?: BoolFilter<"AppointmentPayment"> | boolean
+    insuranceAmount?: FloatFilter<"AppointmentPayment"> | number
+    refundAmount?: FloatFilter<"AppointmentPayment"> | number
+    refundDate?: DateTimeNullableFilter<"AppointmentPayment"> | Date | string | null
+    refundReason?: StringNullableFilter<"AppointmentPayment"> | string | null
+    notes?: StringNullableFilter<"AppointmentPayment"> | string | null
+    receiptNumber?: StringNullableFilter<"AppointmentPayment"> | string | null
+    createdAt?: DateTimeFilter<"AppointmentPayment"> | Date | string
+    updatedAt?: DateTimeFilter<"AppointmentPayment"> | Date | string
+    createdBy?: StringFilter<"AppointmentPayment"> | string
+  }
+
   export type AppointmentCreateWithoutTelehealthSessionInput = {
     id?: string
     tenantId: string
@@ -113448,10 +122265,16 @@ export namespace Prisma {
     checkInTime?: Date | string | null
     checkOutTime?: Date | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
+    slotId?: string | null
+    paymentStatus?: string
+    paymentRequired?: boolean
+    bufferTimeAfter?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     patient: PatientCreateNestedOneWithoutAppointmentsInput
     doctor: UserCreateNestedOneWithoutAppointmentsInput
+    slot?: AppointmentSlotCreateNestedOneWithoutAppointmentInput
+    payments?: AppointmentPaymentCreateNestedManyWithoutAppointmentInput
   }
 
   export type AppointmentUncheckedCreateWithoutTelehealthSessionInput = {
@@ -113472,8 +122295,14 @@ export namespace Prisma {
     checkInTime?: Date | string | null
     checkOutTime?: Date | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
+    slotId?: string | null
+    paymentStatus?: string
+    paymentRequired?: boolean
+    bufferTimeAfter?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    slot?: AppointmentSlotUncheckedCreateNestedOneWithoutAppointmentInput
+    payments?: AppointmentPaymentUncheckedCreateNestedManyWithoutAppointmentInput
   }
 
   export type AppointmentCreateOrConnectWithoutTelehealthSessionInput = {
@@ -113508,10 +122337,16 @@ export namespace Prisma {
     checkInTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     checkOutTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
+    slotId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentStatus?: StringFieldUpdateOperationsInput | string
+    paymentRequired?: BoolFieldUpdateOperationsInput | boolean
+    bufferTimeAfter?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     patient?: PatientUpdateOneRequiredWithoutAppointmentsNestedInput
     doctor?: UserUpdateOneRequiredWithoutAppointmentsNestedInput
+    slot?: AppointmentSlotUpdateOneWithoutAppointmentNestedInput
+    payments?: AppointmentPaymentUpdateManyWithoutAppointmentNestedInput
   }
 
   export type AppointmentUncheckedUpdateWithoutTelehealthSessionInput = {
@@ -113532,8 +122367,750 @@ export namespace Prisma {
     checkInTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     checkOutTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
+    slotId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentStatus?: StringFieldUpdateOperationsInput | string
+    paymentRequired?: BoolFieldUpdateOperationsInput | boolean
+    bufferTimeAfter?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    slot?: AppointmentSlotUncheckedUpdateOneWithoutAppointmentNestedInput
+    payments?: AppointmentPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
+  }
+
+  export type UserCreateWithoutSchedulesInput = {
+    id?: string
+    tenantId: string
+    email: string
+    firstName: string
+    lastName: string
+    role: string
+    phone: string
+    password?: string | null
+    avatar?: string | null
+    isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    patient?: PatientCreateNestedOneWithoutUserInput
+    appointments?: AppointmentCreateNestedManyWithoutDoctorInput
+    medicalRecords?: MedicalRecordCreateNestedManyWithoutDoctorInput
+    treatmentPlans?: TreatmentPlanCreateNestedManyWithoutDoctorInput
+    labOrders?: LabOrderCreateNestedManyWithoutDoctorInput
+    imagingOrders?: ImagingOrderCreateNestedManyWithoutDoctorInput
+    prescriptionOrders?: PrescriptionOrderCreateNestedManyWithoutDoctorInput
+    sessions?: UserSessionCreateNestedManyWithoutUserInput
+    referrals?: ReferralCreateNestedManyWithoutReferringDoctorInput
+    specialistReferrals?: ReferralCreateNestedManyWithoutSpecialistInput
+    surgeries?: SurgeryCreateNestedManyWithoutSurgeonInput
+    surgeryTeamMembers?: SurgeryTeamMemberCreateNestedManyWithoutUserInput
+    staffMember?: StaffMemberCreateNestedOneWithoutUserInput
+    clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
+    availabilities?: DoctorAvailabilityCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotCreateNestedManyWithoutDoctorInput
+  }
+
+  export type UserUncheckedCreateWithoutSchedulesInput = {
+    id?: string
+    tenantId: string
+    patientId?: string | null
+    email: string
+    firstName: string
+    lastName: string
+    role: string
+    phone: string
+    password?: string | null
+    avatar?: string | null
+    isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    appointments?: AppointmentUncheckedCreateNestedManyWithoutDoctorInput
+    medicalRecords?: MedicalRecordUncheckedCreateNestedManyWithoutDoctorInput
+    treatmentPlans?: TreatmentPlanUncheckedCreateNestedManyWithoutDoctorInput
+    labOrders?: LabOrderUncheckedCreateNestedManyWithoutDoctorInput
+    imagingOrders?: ImagingOrderUncheckedCreateNestedManyWithoutDoctorInput
+    prescriptionOrders?: PrescriptionOrderUncheckedCreateNestedManyWithoutDoctorInput
+    sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
+    referrals?: ReferralUncheckedCreateNestedManyWithoutReferringDoctorInput
+    specialistReferrals?: ReferralUncheckedCreateNestedManyWithoutSpecialistInput
+    surgeries?: SurgeryUncheckedCreateNestedManyWithoutSurgeonInput
+    surgeryTeamMembers?: SurgeryTeamMemberUncheckedCreateNestedManyWithoutUserInput
+    staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
+    clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
+    availabilities?: DoctorAvailabilityUncheckedCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotUncheckedCreateNestedManyWithoutDoctorInput
+  }
+
+  export type UserCreateOrConnectWithoutSchedulesInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutSchedulesInput, UserUncheckedCreateWithoutSchedulesInput>
+  }
+
+  export type UserUpsertWithoutSchedulesInput = {
+    update: XOR<UserUpdateWithoutSchedulesInput, UserUncheckedUpdateWithoutSchedulesInput>
+    create: XOR<UserCreateWithoutSchedulesInput, UserUncheckedCreateWithoutSchedulesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutSchedulesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutSchedulesInput, UserUncheckedUpdateWithoutSchedulesInput>
+  }
+
+  export type UserUpdateWithoutSchedulesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    patient?: PatientUpdateOneWithoutUserNestedInput
+    appointments?: AppointmentUpdateManyWithoutDoctorNestedInput
+    medicalRecords?: MedicalRecordUpdateManyWithoutDoctorNestedInput
+    treatmentPlans?: TreatmentPlanUpdateManyWithoutDoctorNestedInput
+    labOrders?: LabOrderUpdateManyWithoutDoctorNestedInput
+    imagingOrders?: ImagingOrderUpdateManyWithoutDoctorNestedInput
+    prescriptionOrders?: PrescriptionOrderUpdateManyWithoutDoctorNestedInput
+    sessions?: UserSessionUpdateManyWithoutUserNestedInput
+    referrals?: ReferralUpdateManyWithoutReferringDoctorNestedInput
+    specialistReferrals?: ReferralUpdateManyWithoutSpecialistNestedInput
+    surgeries?: SurgeryUpdateManyWithoutSurgeonNestedInput
+    surgeryTeamMembers?: SurgeryTeamMemberUpdateManyWithoutUserNestedInput
+    staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
+    clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
+    availabilities?: DoctorAvailabilityUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUpdateManyWithoutDoctorNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutSchedulesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    patientId?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    appointments?: AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
+    medicalRecords?: MedicalRecordUncheckedUpdateManyWithoutDoctorNestedInput
+    treatmentPlans?: TreatmentPlanUncheckedUpdateManyWithoutDoctorNestedInput
+    labOrders?: LabOrderUncheckedUpdateManyWithoutDoctorNestedInput
+    imagingOrders?: ImagingOrderUncheckedUpdateManyWithoutDoctorNestedInput
+    prescriptionOrders?: PrescriptionOrderUncheckedUpdateManyWithoutDoctorNestedInput
+    sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
+    referrals?: ReferralUncheckedUpdateManyWithoutReferringDoctorNestedInput
+    specialistReferrals?: ReferralUncheckedUpdateManyWithoutSpecialistNestedInput
+    surgeries?: SurgeryUncheckedUpdateManyWithoutSurgeonNestedInput
+    surgeryTeamMembers?: SurgeryTeamMemberUncheckedUpdateManyWithoutUserNestedInput
+    staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
+    clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
+    availabilities?: DoctorAvailabilityUncheckedUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUncheckedUpdateManyWithoutDoctorNestedInput
+  }
+
+  export type UserCreateWithoutAvailabilitiesInput = {
+    id?: string
+    tenantId: string
+    email: string
+    firstName: string
+    lastName: string
+    role: string
+    phone: string
+    password?: string | null
+    avatar?: string | null
+    isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    patient?: PatientCreateNestedOneWithoutUserInput
+    appointments?: AppointmentCreateNestedManyWithoutDoctorInput
+    medicalRecords?: MedicalRecordCreateNestedManyWithoutDoctorInput
+    treatmentPlans?: TreatmentPlanCreateNestedManyWithoutDoctorInput
+    labOrders?: LabOrderCreateNestedManyWithoutDoctorInput
+    imagingOrders?: ImagingOrderCreateNestedManyWithoutDoctorInput
+    prescriptionOrders?: PrescriptionOrderCreateNestedManyWithoutDoctorInput
+    sessions?: UserSessionCreateNestedManyWithoutUserInput
+    referrals?: ReferralCreateNestedManyWithoutReferringDoctorInput
+    specialistReferrals?: ReferralCreateNestedManyWithoutSpecialistInput
+    surgeries?: SurgeryCreateNestedManyWithoutSurgeonInput
+    surgeryTeamMembers?: SurgeryTeamMemberCreateNestedManyWithoutUserInput
+    staffMember?: StaffMemberCreateNestedOneWithoutUserInput
+    clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotCreateNestedManyWithoutDoctorInput
+  }
+
+  export type UserUncheckedCreateWithoutAvailabilitiesInput = {
+    id?: string
+    tenantId: string
+    patientId?: string | null
+    email: string
+    firstName: string
+    lastName: string
+    role: string
+    phone: string
+    password?: string | null
+    avatar?: string | null
+    isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    appointments?: AppointmentUncheckedCreateNestedManyWithoutDoctorInput
+    medicalRecords?: MedicalRecordUncheckedCreateNestedManyWithoutDoctorInput
+    treatmentPlans?: TreatmentPlanUncheckedCreateNestedManyWithoutDoctorInput
+    labOrders?: LabOrderUncheckedCreateNestedManyWithoutDoctorInput
+    imagingOrders?: ImagingOrderUncheckedCreateNestedManyWithoutDoctorInput
+    prescriptionOrders?: PrescriptionOrderUncheckedCreateNestedManyWithoutDoctorInput
+    sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
+    referrals?: ReferralUncheckedCreateNestedManyWithoutReferringDoctorInput
+    specialistReferrals?: ReferralUncheckedCreateNestedManyWithoutSpecialistInput
+    surgeries?: SurgeryUncheckedCreateNestedManyWithoutSurgeonInput
+    surgeryTeamMembers?: SurgeryTeamMemberUncheckedCreateNestedManyWithoutUserInput
+    staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
+    clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleUncheckedCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotUncheckedCreateNestedManyWithoutDoctorInput
+  }
+
+  export type UserCreateOrConnectWithoutAvailabilitiesInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutAvailabilitiesInput, UserUncheckedCreateWithoutAvailabilitiesInput>
+  }
+
+  export type UserUpsertWithoutAvailabilitiesInput = {
+    update: XOR<UserUpdateWithoutAvailabilitiesInput, UserUncheckedUpdateWithoutAvailabilitiesInput>
+    create: XOR<UserCreateWithoutAvailabilitiesInput, UserUncheckedCreateWithoutAvailabilitiesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutAvailabilitiesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutAvailabilitiesInput, UserUncheckedUpdateWithoutAvailabilitiesInput>
+  }
+
+  export type UserUpdateWithoutAvailabilitiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    patient?: PatientUpdateOneWithoutUserNestedInput
+    appointments?: AppointmentUpdateManyWithoutDoctorNestedInput
+    medicalRecords?: MedicalRecordUpdateManyWithoutDoctorNestedInput
+    treatmentPlans?: TreatmentPlanUpdateManyWithoutDoctorNestedInput
+    labOrders?: LabOrderUpdateManyWithoutDoctorNestedInput
+    imagingOrders?: ImagingOrderUpdateManyWithoutDoctorNestedInput
+    prescriptionOrders?: PrescriptionOrderUpdateManyWithoutDoctorNestedInput
+    sessions?: UserSessionUpdateManyWithoutUserNestedInput
+    referrals?: ReferralUpdateManyWithoutReferringDoctorNestedInput
+    specialistReferrals?: ReferralUpdateManyWithoutSpecialistNestedInput
+    surgeries?: SurgeryUpdateManyWithoutSurgeonNestedInput
+    surgeryTeamMembers?: SurgeryTeamMemberUpdateManyWithoutUserNestedInput
+    staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
+    clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUpdateManyWithoutDoctorNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutAvailabilitiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    patientId?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    appointments?: AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
+    medicalRecords?: MedicalRecordUncheckedUpdateManyWithoutDoctorNestedInput
+    treatmentPlans?: TreatmentPlanUncheckedUpdateManyWithoutDoctorNestedInput
+    labOrders?: LabOrderUncheckedUpdateManyWithoutDoctorNestedInput
+    imagingOrders?: ImagingOrderUncheckedUpdateManyWithoutDoctorNestedInput
+    prescriptionOrders?: PrescriptionOrderUncheckedUpdateManyWithoutDoctorNestedInput
+    sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
+    referrals?: ReferralUncheckedUpdateManyWithoutReferringDoctorNestedInput
+    specialistReferrals?: ReferralUncheckedUpdateManyWithoutSpecialistNestedInput
+    surgeries?: SurgeryUncheckedUpdateManyWithoutSurgeonNestedInput
+    surgeryTeamMembers?: SurgeryTeamMemberUncheckedUpdateManyWithoutUserNestedInput
+    staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
+    clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUncheckedUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUncheckedUpdateManyWithoutDoctorNestedInput
+  }
+
+  export type UserCreateWithoutSlotsInput = {
+    id?: string
+    tenantId: string
+    email: string
+    firstName: string
+    lastName: string
+    role: string
+    phone: string
+    password?: string | null
+    avatar?: string | null
+    isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    patient?: PatientCreateNestedOneWithoutUserInput
+    appointments?: AppointmentCreateNestedManyWithoutDoctorInput
+    medicalRecords?: MedicalRecordCreateNestedManyWithoutDoctorInput
+    treatmentPlans?: TreatmentPlanCreateNestedManyWithoutDoctorInput
+    labOrders?: LabOrderCreateNestedManyWithoutDoctorInput
+    imagingOrders?: ImagingOrderCreateNestedManyWithoutDoctorInput
+    prescriptionOrders?: PrescriptionOrderCreateNestedManyWithoutDoctorInput
+    sessions?: UserSessionCreateNestedManyWithoutUserInput
+    referrals?: ReferralCreateNestedManyWithoutReferringDoctorInput
+    specialistReferrals?: ReferralCreateNestedManyWithoutSpecialistInput
+    surgeries?: SurgeryCreateNestedManyWithoutSurgeonInput
+    surgeryTeamMembers?: SurgeryTeamMemberCreateNestedManyWithoutUserInput
+    staffMember?: StaffMemberCreateNestedOneWithoutUserInput
+    clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityCreateNestedManyWithoutDoctorInput
+  }
+
+  export type UserUncheckedCreateWithoutSlotsInput = {
+    id?: string
+    tenantId: string
+    patientId?: string | null
+    email: string
+    firstName: string
+    lastName: string
+    role: string
+    phone: string
+    password?: string | null
+    avatar?: string | null
+    isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    appointments?: AppointmentUncheckedCreateNestedManyWithoutDoctorInput
+    medicalRecords?: MedicalRecordUncheckedCreateNestedManyWithoutDoctorInput
+    treatmentPlans?: TreatmentPlanUncheckedCreateNestedManyWithoutDoctorInput
+    labOrders?: LabOrderUncheckedCreateNestedManyWithoutDoctorInput
+    imagingOrders?: ImagingOrderUncheckedCreateNestedManyWithoutDoctorInput
+    prescriptionOrders?: PrescriptionOrderUncheckedCreateNestedManyWithoutDoctorInput
+    sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
+    referrals?: ReferralUncheckedCreateNestedManyWithoutReferringDoctorInput
+    specialistReferrals?: ReferralUncheckedCreateNestedManyWithoutSpecialistInput
+    surgeries?: SurgeryUncheckedCreateNestedManyWithoutSurgeonInput
+    surgeryTeamMembers?: SurgeryTeamMemberUncheckedCreateNestedManyWithoutUserInput
+    staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
+    clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
+    recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleUncheckedCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityUncheckedCreateNestedManyWithoutDoctorInput
+  }
+
+  export type UserCreateOrConnectWithoutSlotsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutSlotsInput, UserUncheckedCreateWithoutSlotsInput>
+  }
+
+  export type AppointmentCreateWithoutSlotInput = {
+    id?: string
+    tenantId: string
+    appointmentDate: Date | string
+    duration: number
+    type: string
+    status: string
+    reasonForVisit: string
+    notes?: string | null
+    roomNumber?: string | null
+    cancellationNotes?: string | null
+    reminderSent?: boolean
+    reminderSentAt?: Date | string | null
+    checkInTime?: Date | string | null
+    checkOutTime?: Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    slotId?: string | null
+    paymentStatus?: string
+    paymentRequired?: boolean
+    bufferTimeAfter?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    patient: PatientCreateNestedOneWithoutAppointmentsInput
+    doctor: UserCreateNestedOneWithoutAppointmentsInput
+    telehealthSession?: TelehealthSessionCreateNestedOneWithoutAppointmentInput
+    payments?: AppointmentPaymentCreateNestedManyWithoutAppointmentInput
+  }
+
+  export type AppointmentUncheckedCreateWithoutSlotInput = {
+    id?: string
+    tenantId: string
+    patientId: string
+    doctorId: string
+    appointmentDate: Date | string
+    duration: number
+    type: string
+    status: string
+    reasonForVisit: string
+    notes?: string | null
+    roomNumber?: string | null
+    cancellationNotes?: string | null
+    reminderSent?: boolean
+    reminderSentAt?: Date | string | null
+    checkInTime?: Date | string | null
+    checkOutTime?: Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    slotId?: string | null
+    paymentStatus?: string
+    paymentRequired?: boolean
+    bufferTimeAfter?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    telehealthSession?: TelehealthSessionUncheckedCreateNestedOneWithoutAppointmentInput
+    payments?: AppointmentPaymentUncheckedCreateNestedManyWithoutAppointmentInput
+  }
+
+  export type AppointmentCreateOrConnectWithoutSlotInput = {
+    where: AppointmentWhereUniqueInput
+    create: XOR<AppointmentCreateWithoutSlotInput, AppointmentUncheckedCreateWithoutSlotInput>
+  }
+
+  export type UserUpsertWithoutSlotsInput = {
+    update: XOR<UserUpdateWithoutSlotsInput, UserUncheckedUpdateWithoutSlotsInput>
+    create: XOR<UserCreateWithoutSlotsInput, UserUncheckedCreateWithoutSlotsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutSlotsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutSlotsInput, UserUncheckedUpdateWithoutSlotsInput>
+  }
+
+  export type UserUpdateWithoutSlotsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    patient?: PatientUpdateOneWithoutUserNestedInput
+    appointments?: AppointmentUpdateManyWithoutDoctorNestedInput
+    medicalRecords?: MedicalRecordUpdateManyWithoutDoctorNestedInput
+    treatmentPlans?: TreatmentPlanUpdateManyWithoutDoctorNestedInput
+    labOrders?: LabOrderUpdateManyWithoutDoctorNestedInput
+    imagingOrders?: ImagingOrderUpdateManyWithoutDoctorNestedInput
+    prescriptionOrders?: PrescriptionOrderUpdateManyWithoutDoctorNestedInput
+    sessions?: UserSessionUpdateManyWithoutUserNestedInput
+    referrals?: ReferralUpdateManyWithoutReferringDoctorNestedInput
+    specialistReferrals?: ReferralUpdateManyWithoutSpecialistNestedInput
+    surgeries?: SurgeryUpdateManyWithoutSurgeonNestedInput
+    surgeryTeamMembers?: SurgeryTeamMemberUpdateManyWithoutUserNestedInput
+    staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
+    clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUpdateManyWithoutDoctorNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutSlotsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    patientId?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    appointments?: AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
+    medicalRecords?: MedicalRecordUncheckedUpdateManyWithoutDoctorNestedInput
+    treatmentPlans?: TreatmentPlanUncheckedUpdateManyWithoutDoctorNestedInput
+    labOrders?: LabOrderUncheckedUpdateManyWithoutDoctorNestedInput
+    imagingOrders?: ImagingOrderUncheckedUpdateManyWithoutDoctorNestedInput
+    prescriptionOrders?: PrescriptionOrderUncheckedUpdateManyWithoutDoctorNestedInput
+    sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
+    referrals?: ReferralUncheckedUpdateManyWithoutReferringDoctorNestedInput
+    specialistReferrals?: ReferralUncheckedUpdateManyWithoutSpecialistNestedInput
+    surgeries?: SurgeryUncheckedUpdateManyWithoutSurgeonNestedInput
+    surgeryTeamMembers?: SurgeryTeamMemberUncheckedUpdateManyWithoutUserNestedInput
+    staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
+    clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
+    recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUncheckedUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUncheckedUpdateManyWithoutDoctorNestedInput
+  }
+
+  export type AppointmentUpsertWithoutSlotInput = {
+    update: XOR<AppointmentUpdateWithoutSlotInput, AppointmentUncheckedUpdateWithoutSlotInput>
+    create: XOR<AppointmentCreateWithoutSlotInput, AppointmentUncheckedCreateWithoutSlotInput>
+    where?: AppointmentWhereInput
+  }
+
+  export type AppointmentUpdateToOneWithWhereWithoutSlotInput = {
+    where?: AppointmentWhereInput
+    data: XOR<AppointmentUpdateWithoutSlotInput, AppointmentUncheckedUpdateWithoutSlotInput>
+  }
+
+  export type AppointmentUpdateWithoutSlotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    appointmentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    duration?: IntFieldUpdateOperationsInput | number
+    type?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    reasonForVisit?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    roomNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    cancellationNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    reminderSent?: BoolFieldUpdateOperationsInput | boolean
+    reminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkInTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkOutTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    slotId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentStatus?: StringFieldUpdateOperationsInput | string
+    paymentRequired?: BoolFieldUpdateOperationsInput | boolean
+    bufferTimeAfter?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    patient?: PatientUpdateOneRequiredWithoutAppointmentsNestedInput
+    doctor?: UserUpdateOneRequiredWithoutAppointmentsNestedInput
+    telehealthSession?: TelehealthSessionUpdateOneWithoutAppointmentNestedInput
+    payments?: AppointmentPaymentUpdateManyWithoutAppointmentNestedInput
+  }
+
+  export type AppointmentUncheckedUpdateWithoutSlotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    patientId?: StringFieldUpdateOperationsInput | string
+    doctorId?: StringFieldUpdateOperationsInput | string
+    appointmentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    duration?: IntFieldUpdateOperationsInput | number
+    type?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    reasonForVisit?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    roomNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    cancellationNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    reminderSent?: BoolFieldUpdateOperationsInput | boolean
+    reminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkInTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkOutTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    slotId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentStatus?: StringFieldUpdateOperationsInput | string
+    paymentRequired?: BoolFieldUpdateOperationsInput | boolean
+    bufferTimeAfter?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    telehealthSession?: TelehealthSessionUncheckedUpdateOneWithoutAppointmentNestedInput
+    payments?: AppointmentPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
+  }
+
+  export type AppointmentCreateWithoutPaymentsInput = {
+    id?: string
+    tenantId: string
+    appointmentDate: Date | string
+    duration: number
+    type: string
+    status: string
+    reasonForVisit: string
+    notes?: string | null
+    roomNumber?: string | null
+    cancellationNotes?: string | null
+    reminderSent?: boolean
+    reminderSentAt?: Date | string | null
+    checkInTime?: Date | string | null
+    checkOutTime?: Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    slotId?: string | null
+    paymentStatus?: string
+    paymentRequired?: boolean
+    bufferTimeAfter?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    patient: PatientCreateNestedOneWithoutAppointmentsInput
+    doctor: UserCreateNestedOneWithoutAppointmentsInput
+    telehealthSession?: TelehealthSessionCreateNestedOneWithoutAppointmentInput
+    slot?: AppointmentSlotCreateNestedOneWithoutAppointmentInput
+  }
+
+  export type AppointmentUncheckedCreateWithoutPaymentsInput = {
+    id?: string
+    tenantId: string
+    patientId: string
+    doctorId: string
+    appointmentDate: Date | string
+    duration: number
+    type: string
+    status: string
+    reasonForVisit: string
+    notes?: string | null
+    roomNumber?: string | null
+    cancellationNotes?: string | null
+    reminderSent?: boolean
+    reminderSentAt?: Date | string | null
+    checkInTime?: Date | string | null
+    checkOutTime?: Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    slotId?: string | null
+    paymentStatus?: string
+    paymentRequired?: boolean
+    bufferTimeAfter?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    telehealthSession?: TelehealthSessionUncheckedCreateNestedOneWithoutAppointmentInput
+    slot?: AppointmentSlotUncheckedCreateNestedOneWithoutAppointmentInput
+  }
+
+  export type AppointmentCreateOrConnectWithoutPaymentsInput = {
+    where: AppointmentWhereUniqueInput
+    create: XOR<AppointmentCreateWithoutPaymentsInput, AppointmentUncheckedCreateWithoutPaymentsInput>
+  }
+
+  export type AppointmentUpsertWithoutPaymentsInput = {
+    update: XOR<AppointmentUpdateWithoutPaymentsInput, AppointmentUncheckedUpdateWithoutPaymentsInput>
+    create: XOR<AppointmentCreateWithoutPaymentsInput, AppointmentUncheckedCreateWithoutPaymentsInput>
+    where?: AppointmentWhereInput
+  }
+
+  export type AppointmentUpdateToOneWithWhereWithoutPaymentsInput = {
+    where?: AppointmentWhereInput
+    data: XOR<AppointmentUpdateWithoutPaymentsInput, AppointmentUncheckedUpdateWithoutPaymentsInput>
+  }
+
+  export type AppointmentUpdateWithoutPaymentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    appointmentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    duration?: IntFieldUpdateOperationsInput | number
+    type?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    reasonForVisit?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    roomNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    cancellationNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    reminderSent?: BoolFieldUpdateOperationsInput | boolean
+    reminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkInTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkOutTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    slotId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentStatus?: StringFieldUpdateOperationsInput | string
+    paymentRequired?: BoolFieldUpdateOperationsInput | boolean
+    bufferTimeAfter?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    patient?: PatientUpdateOneRequiredWithoutAppointmentsNestedInput
+    doctor?: UserUpdateOneRequiredWithoutAppointmentsNestedInput
+    telehealthSession?: TelehealthSessionUpdateOneWithoutAppointmentNestedInput
+    slot?: AppointmentSlotUpdateOneWithoutAppointmentNestedInput
+  }
+
+  export type AppointmentUncheckedUpdateWithoutPaymentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    patientId?: StringFieldUpdateOperationsInput | string
+    doctorId?: StringFieldUpdateOperationsInput | string
+    appointmentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    duration?: IntFieldUpdateOperationsInput | number
+    type?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    reasonForVisit?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    roomNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    cancellationNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    reminderSent?: BoolFieldUpdateOperationsInput | boolean
+    reminderSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkInTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkOutTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    metadata?: NullableJsonNullValueInput | InputJsonValue
+    slotId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentStatus?: StringFieldUpdateOperationsInput | string
+    paymentRequired?: BoolFieldUpdateOperationsInput | boolean
+    bufferTimeAfter?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    telehealthSession?: TelehealthSessionUncheckedUpdateOneWithoutAppointmentNestedInput
+    slot?: AppointmentSlotUncheckedUpdateOneWithoutAppointmentNestedInput
   }
 
   export type PatientCreateWithoutMedicalRecordsInput = {
@@ -113686,6 +123263,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     patient?: PatientCreateNestedOneWithoutUserInput
@@ -113702,6 +123283,9 @@ export namespace Prisma {
     staffMember?: StaffMemberCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
     recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotCreateNestedManyWithoutDoctorInput
   }
 
   export type UserUncheckedCreateWithoutMedicalRecordsInput = {
@@ -113716,6 +123300,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     appointments?: AppointmentUncheckedCreateNestedManyWithoutDoctorInput
@@ -113731,6 +123319,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
     recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleUncheckedCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityUncheckedCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotUncheckedCreateNestedManyWithoutDoctorInput
   }
 
   export type UserCreateOrConnectWithoutMedicalRecordsInput = {
@@ -113905,6 +123496,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     patient?: PatientUpdateOneWithoutUserNestedInput
@@ -113921,6 +123516,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
     recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUpdateManyWithoutDoctorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMedicalRecordsInput = {
@@ -113935,6 +123533,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     appointments?: AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
@@ -113950,6 +123552,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
     recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUncheckedUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUncheckedUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUncheckedUpdateManyWithoutDoctorNestedInput
   }
 
   export type PatientCreateWithoutTreatmentPlansInput = {
@@ -114102,6 +123707,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     patient?: PatientCreateNestedOneWithoutUserInput
@@ -114118,6 +123727,9 @@ export namespace Prisma {
     staffMember?: StaffMemberCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
     recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotCreateNestedManyWithoutDoctorInput
   }
 
   export type UserUncheckedCreateWithoutTreatmentPlansInput = {
@@ -114132,6 +123744,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     appointments?: AppointmentUncheckedCreateNestedManyWithoutDoctorInput
@@ -114147,6 +123763,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
     recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleUncheckedCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityUncheckedCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotUncheckedCreateNestedManyWithoutDoctorInput
   }
 
   export type UserCreateOrConnectWithoutTreatmentPlansInput = {
@@ -114321,6 +123940,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     patient?: PatientUpdateOneWithoutUserNestedInput
@@ -114337,6 +123960,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
     recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUpdateManyWithoutDoctorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTreatmentPlansInput = {
@@ -114351,6 +123977,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     appointments?: AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
@@ -114366,6 +123996,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
     recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUncheckedUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUncheckedUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUncheckedUpdateManyWithoutDoctorNestedInput
   }
 
   export type LabPackageCreateWithoutTestsInput = {
@@ -114864,6 +124497,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     patient?: PatientCreateNestedOneWithoutUserInput
@@ -114880,6 +124517,9 @@ export namespace Prisma {
     staffMember?: StaffMemberCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
     recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotCreateNestedManyWithoutDoctorInput
   }
 
   export type UserUncheckedCreateWithoutLabOrdersInput = {
@@ -114894,6 +124534,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     appointments?: AppointmentUncheckedCreateNestedManyWithoutDoctorInput
@@ -114909,6 +124553,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
     recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleUncheckedCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityUncheckedCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotUncheckedCreateNestedManyWithoutDoctorInput
   }
 
   export type UserCreateOrConnectWithoutLabOrdersInput = {
@@ -115173,6 +124820,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     patient?: PatientUpdateOneWithoutUserNestedInput
@@ -115189,6 +124840,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
     recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUpdateManyWithoutDoctorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutLabOrdersInput = {
@@ -115203,6 +124857,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     appointments?: AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
@@ -115218,6 +124876,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
     recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUncheckedUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUncheckedUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUncheckedUpdateManyWithoutDoctorNestedInput
   }
 
   export type LabSampleUpsertWithWhereUniqueWithoutLabOrderInput = {
@@ -116066,6 +125727,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     patient?: PatientCreateNestedOneWithoutUserInput
@@ -116082,6 +125747,9 @@ export namespace Prisma {
     staffMember?: StaffMemberCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
     recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotCreateNestedManyWithoutDoctorInput
   }
 
   export type UserUncheckedCreateWithoutImagingOrdersInput = {
@@ -116096,6 +125764,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     appointments?: AppointmentUncheckedCreateNestedManyWithoutDoctorInput
@@ -116111,6 +125783,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
     recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleUncheckedCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityUncheckedCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotUncheckedCreateNestedManyWithoutDoctorInput
   }
 
   export type UserCreateOrConnectWithoutImagingOrdersInput = {
@@ -116285,6 +125960,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     patient?: PatientUpdateOneWithoutUserNestedInput
@@ -116301,6 +125980,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
     recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUpdateManyWithoutDoctorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutImagingOrdersInput = {
@@ -116315,6 +125997,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     appointments?: AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
@@ -116330,6 +126016,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
     recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUncheckedUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUncheckedUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUncheckedUpdateManyWithoutDoctorNestedInput
   }
 
   export type PatientCreateWithoutQueueTokensInput = {
@@ -116897,6 +126586,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     patient?: PatientCreateNestedOneWithoutUserInput
@@ -116913,6 +126606,9 @@ export namespace Prisma {
     staffMember?: StaffMemberCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
     recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotCreateNestedManyWithoutDoctorInput
   }
 
   export type UserUncheckedCreateWithoutPrescriptionOrdersInput = {
@@ -116927,6 +126623,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     appointments?: AppointmentUncheckedCreateNestedManyWithoutDoctorInput
@@ -116942,6 +126642,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
     recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleUncheckedCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityUncheckedCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotUncheckedCreateNestedManyWithoutDoctorInput
   }
 
   export type UserCreateOrConnectWithoutPrescriptionOrdersInput = {
@@ -117157,6 +126860,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     patient?: PatientUpdateOneWithoutUserNestedInput
@@ -117173,6 +126880,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
     recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUpdateManyWithoutDoctorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPrescriptionOrdersInput = {
@@ -117187,6 +126897,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     appointments?: AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
@@ -117202,6 +126916,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
     recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUncheckedUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUncheckedUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUncheckedUpdateManyWithoutDoctorNestedInput
   }
 
   export type MedicationUpsertWithoutPrescriptionOrdersInput = {
@@ -118335,6 +128052,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     patient?: PatientCreateNestedOneWithoutUserInput
@@ -118351,6 +128072,9 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberCreateNestedManyWithoutUserInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
     recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotCreateNestedManyWithoutDoctorInput
   }
 
   export type UserUncheckedCreateWithoutStaffMemberInput = {
@@ -118365,6 +128089,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     appointments?: AppointmentUncheckedCreateNestedManyWithoutDoctorInput
@@ -118380,6 +128108,9 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedCreateNestedManyWithoutUserInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
     recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleUncheckedCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityUncheckedCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotUncheckedCreateNestedManyWithoutDoctorInput
   }
 
   export type UserCreateOrConnectWithoutStaffMemberInput = {
@@ -118586,6 +128317,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     patient?: PatientUpdateOneWithoutUserNestedInput
@@ -118602,6 +128337,9 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUpdateManyWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
     recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUpdateManyWithoutDoctorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutStaffMemberInput = {
@@ -118616,6 +128354,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     appointments?: AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
@@ -118631,6 +128373,9 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedUpdateManyWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
     recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUncheckedUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUncheckedUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUncheckedUpdateManyWithoutDoctorNestedInput
   }
 
   export type ShiftUpsertWithWhereUniqueWithoutStaffInput = {
@@ -119838,6 +129583,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     patient?: PatientCreateNestedOneWithoutUserInput
@@ -119854,6 +129603,9 @@ export namespace Prisma {
     staffMember?: StaffMemberCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
     recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotCreateNestedManyWithoutDoctorInput
   }
 
   export type UserUncheckedCreateWithoutReferralsInput = {
@@ -119868,6 +129620,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     appointments?: AppointmentUncheckedCreateNestedManyWithoutDoctorInput
@@ -119883,6 +129639,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
     recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleUncheckedCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityUncheckedCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotUncheckedCreateNestedManyWithoutDoctorInput
   }
 
   export type UserCreateOrConnectWithoutReferralsInput = {
@@ -119934,6 +129693,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     patient?: PatientCreateNestedOneWithoutUserInput
@@ -119950,6 +129713,9 @@ export namespace Prisma {
     staffMember?: StaffMemberCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
     recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotCreateNestedManyWithoutDoctorInput
   }
 
   export type UserUncheckedCreateWithoutSpecialistReferralsInput = {
@@ -119964,6 +129730,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     appointments?: AppointmentUncheckedCreateNestedManyWithoutDoctorInput
@@ -119979,6 +129749,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
     recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleUncheckedCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityUncheckedCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotUncheckedCreateNestedManyWithoutDoctorInput
   }
 
   export type UserCreateOrConnectWithoutSpecialistReferralsInput = {
@@ -120153,6 +129926,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     patient?: PatientUpdateOneWithoutUserNestedInput
@@ -120169,6 +129946,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
     recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUpdateManyWithoutDoctorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutReferralsInput = {
@@ -120183,6 +129963,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     appointments?: AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
@@ -120198,6 +129982,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
     recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUncheckedUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUncheckedUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUncheckedUpdateManyWithoutDoctorNestedInput
   }
 
   export type ReferringProviderUpsertWithoutReferralsInput = {
@@ -120261,6 +130048,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     patient?: PatientUpdateOneWithoutUserNestedInput
@@ -120277,6 +130068,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
     recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUpdateManyWithoutDoctorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSpecialistReferralsInput = {
@@ -120291,6 +130085,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     appointments?: AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
@@ -120306,6 +130104,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
     recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUncheckedUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUncheckedUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUncheckedUpdateManyWithoutDoctorNestedInput
   }
 
   export type PatientCreateWithoutMessagesInput = {
@@ -121455,6 +131256,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     patient?: PatientCreateNestedOneWithoutUserInput
@@ -121471,6 +131276,9 @@ export namespace Prisma {
     staffMember?: StaffMemberCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
     recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotCreateNestedManyWithoutDoctorInput
   }
 
   export type UserUncheckedCreateWithoutSurgeriesInput = {
@@ -121485,6 +131293,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     appointments?: AppointmentUncheckedCreateNestedManyWithoutDoctorInput
@@ -121500,6 +131312,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
     recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleUncheckedCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityUncheckedCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotUncheckedCreateNestedManyWithoutDoctorInput
   }
 
   export type UserCreateOrConnectWithoutSurgeriesInput = {
@@ -121729,6 +131544,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     patient?: PatientUpdateOneWithoutUserNestedInput
@@ -121745,6 +131564,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
     recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUpdateManyWithoutDoctorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSurgeriesInput = {
@@ -121759,6 +131581,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     appointments?: AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
@@ -121774,6 +131600,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
     recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUncheckedUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUncheckedUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUncheckedUpdateManyWithoutDoctorNestedInput
   }
 
   export type OperationTheaterUpsertWithoutSurgeriesInput = {
@@ -121963,6 +131792,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     patient?: PatientCreateNestedOneWithoutUserInput
@@ -121979,6 +131812,9 @@ export namespace Prisma {
     staffMember?: StaffMemberCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionCreateNestedManyWithoutClinicianInput
     recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotCreateNestedManyWithoutDoctorInput
   }
 
   export type UserUncheckedCreateWithoutSurgeryTeamMembersInput = {
@@ -121993,6 +131829,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     appointments?: AppointmentUncheckedCreateNestedManyWithoutDoctorInput
@@ -122008,6 +131848,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
     clinicalDecisions?: ClinicalDecisionUncheckedCreateNestedManyWithoutClinicianInput
     recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleUncheckedCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityUncheckedCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotUncheckedCreateNestedManyWithoutDoctorInput
   }
 
   export type UserCreateOrConnectWithoutSurgeryTeamMembersInput = {
@@ -122094,6 +131937,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     patient?: PatientUpdateOneWithoutUserNestedInput
@@ -122110,6 +131957,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUpdateManyWithoutClinicianNestedInput
     recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUpdateManyWithoutDoctorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSurgeryTeamMembersInput = {
@@ -122124,6 +131974,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     appointments?: AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
@@ -122139,6 +131993,9 @@ export namespace Prisma {
     staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
     clinicalDecisions?: ClinicalDecisionUncheckedUpdateManyWithoutClinicianNestedInput
     recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUncheckedUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUncheckedUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUncheckedUpdateManyWithoutDoctorNestedInput
   }
 
   export type PatientCreateWithoutLifestyleInput = {
@@ -124847,6 +134704,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     patient?: PatientCreateNestedOneWithoutUserInput
@@ -124863,6 +134724,9 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberCreateNestedManyWithoutUserInput
     staffMember?: StaffMemberCreateNestedOneWithoutUserInput
     recordedLifestyles?: LifestyleHistoryCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotCreateNestedManyWithoutDoctorInput
   }
 
   export type UserUncheckedCreateWithoutClinicalDecisionsInput = {
@@ -124877,6 +134741,10 @@ export namespace Prisma {
     password?: string | null
     avatar?: string | null
     isActive?: boolean
+    consultationFee?: number | null
+    slotDuration?: number
+    bufferTime?: number
+    maxDailyAppointments?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
     appointments?: AppointmentUncheckedCreateNestedManyWithoutDoctorInput
@@ -124892,6 +134760,9 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedCreateNestedManyWithoutUserInput
     staffMember?: StaffMemberUncheckedCreateNestedOneWithoutUserInput
     recordedLifestyles?: LifestyleHistoryUncheckedCreateNestedManyWithoutRecorderInput
+    schedules?: DoctorScheduleUncheckedCreateNestedManyWithoutDoctorInput
+    availabilities?: DoctorAvailabilityUncheckedCreateNestedManyWithoutDoctorInput
+    slots?: AppointmentSlotUncheckedCreateNestedManyWithoutDoctorInput
   }
 
   export type UserCreateOrConnectWithoutClinicalDecisionsInput = {
@@ -125066,6 +134937,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     patient?: PatientUpdateOneWithoutUserNestedInput
@@ -125082,6 +134957,9 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUpdateOneWithoutUserNestedInput
     recordedLifestyles?: LifestyleHistoryUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUpdateManyWithoutDoctorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutClinicalDecisionsInput = {
@@ -125096,6 +134974,10 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     avatar?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    maxDailyAppointments?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     appointments?: AppointmentUncheckedUpdateManyWithoutDoctorNestedInput
@@ -125111,6 +134993,9 @@ export namespace Prisma {
     surgeryTeamMembers?: SurgeryTeamMemberUncheckedUpdateManyWithoutUserNestedInput
     staffMember?: StaffMemberUncheckedUpdateOneWithoutUserNestedInput
     recordedLifestyles?: LifestyleHistoryUncheckedUpdateManyWithoutRecorderNestedInput
+    schedules?: DoctorScheduleUncheckedUpdateManyWithoutDoctorNestedInput
+    availabilities?: DoctorAvailabilityUncheckedUpdateManyWithoutDoctorNestedInput
+    slots?: AppointmentSlotUncheckedUpdateManyWithoutDoctorNestedInput
   }
 
   export type AppointmentCreateManyDoctorInput = {
@@ -125130,6 +135015,10 @@ export namespace Prisma {
     checkInTime?: Date | string | null
     checkOutTime?: Date | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
+    slotId?: string | null
+    paymentStatus?: string
+    paymentRequired?: boolean
+    bufferTimeAfter?: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -125351,6 +135240,49 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
+  export type DoctorScheduleCreateManyDoctorInput = {
+    id?: string
+    tenantId: string
+    dayOfWeek: number
+    startTime: string
+    endTime: string
+    slotDuration: number
+    bufferTime?: number
+    breakStartTime?: string | null
+    breakEndTime?: string | null
+    isActive?: boolean
+    effectiveFrom?: Date | string
+    effectiveUntil?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DoctorAvailabilityCreateManyDoctorInput = {
+    id?: string
+    tenantId: string
+    date: Date | string
+    isAvailable?: boolean
+    startTime?: string | null
+    endTime?: string | null
+    reason?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AppointmentSlotCreateManyDoctorInput = {
+    id?: string
+    tenantId: string
+    date: Date | string
+    startTime: string
+    endTime: string
+    duration: number
+    status?: string
+    appointmentId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type AppointmentUpdateWithoutDoctorInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
@@ -125367,10 +135299,16 @@ export namespace Prisma {
     checkInTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     checkOutTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
+    slotId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentStatus?: StringFieldUpdateOperationsInput | string
+    paymentRequired?: BoolFieldUpdateOperationsInput | boolean
+    bufferTimeAfter?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     patient?: PatientUpdateOneRequiredWithoutAppointmentsNestedInput
     telehealthSession?: TelehealthSessionUpdateOneWithoutAppointmentNestedInput
+    slot?: AppointmentSlotUpdateOneWithoutAppointmentNestedInput
+    payments?: AppointmentPaymentUpdateManyWithoutAppointmentNestedInput
   }
 
   export type AppointmentUncheckedUpdateWithoutDoctorInput = {
@@ -125390,9 +135328,15 @@ export namespace Prisma {
     checkInTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     checkOutTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
+    slotId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentStatus?: StringFieldUpdateOperationsInput | string
+    paymentRequired?: BoolFieldUpdateOperationsInput | boolean
+    bufferTimeAfter?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     telehealthSession?: TelehealthSessionUncheckedUpdateOneWithoutAppointmentNestedInput
+    slot?: AppointmentSlotUncheckedUpdateOneWithoutAppointmentNestedInput
+    payments?: AppointmentPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
   }
 
   export type AppointmentUncheckedUpdateManyWithoutDoctorInput = {
@@ -125412,6 +135356,10 @@ export namespace Prisma {
     checkInTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     checkOutTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
+    slotId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentStatus?: StringFieldUpdateOperationsInput | string
+    paymentRequired?: BoolFieldUpdateOperationsInput | boolean
+    bufferTimeAfter?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -126075,6 +136023,135 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type DoctorScheduleUpdateWithoutDoctorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    dayOfWeek?: IntFieldUpdateOperationsInput | number
+    startTime?: StringFieldUpdateOperationsInput | string
+    endTime?: StringFieldUpdateOperationsInput | string
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    breakStartTime?: NullableStringFieldUpdateOperationsInput | string | null
+    breakEndTime?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    effectiveUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DoctorScheduleUncheckedUpdateWithoutDoctorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    dayOfWeek?: IntFieldUpdateOperationsInput | number
+    startTime?: StringFieldUpdateOperationsInput | string
+    endTime?: StringFieldUpdateOperationsInput | string
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    breakStartTime?: NullableStringFieldUpdateOperationsInput | string | null
+    breakEndTime?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    effectiveUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DoctorScheduleUncheckedUpdateManyWithoutDoctorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    dayOfWeek?: IntFieldUpdateOperationsInput | number
+    startTime?: StringFieldUpdateOperationsInput | string
+    endTime?: StringFieldUpdateOperationsInput | string
+    slotDuration?: IntFieldUpdateOperationsInput | number
+    bufferTime?: IntFieldUpdateOperationsInput | number
+    breakStartTime?: NullableStringFieldUpdateOperationsInput | string | null
+    breakEndTime?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    effectiveUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DoctorAvailabilityUpdateWithoutDoctorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    isAvailable?: BoolFieldUpdateOperationsInput | boolean
+    startTime?: NullableStringFieldUpdateOperationsInput | string | null
+    endTime?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DoctorAvailabilityUncheckedUpdateWithoutDoctorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    isAvailable?: BoolFieldUpdateOperationsInput | boolean
+    startTime?: NullableStringFieldUpdateOperationsInput | string | null
+    endTime?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DoctorAvailabilityUncheckedUpdateManyWithoutDoctorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    isAvailable?: BoolFieldUpdateOperationsInput | boolean
+    startTime?: NullableStringFieldUpdateOperationsInput | string | null
+    endTime?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AppointmentSlotUpdateWithoutDoctorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    startTime?: StringFieldUpdateOperationsInput | string
+    endTime?: StringFieldUpdateOperationsInput | string
+    duration?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    appointment?: AppointmentUpdateOneWithoutSlotNestedInput
+  }
+
+  export type AppointmentSlotUncheckedUpdateWithoutDoctorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    startTime?: StringFieldUpdateOperationsInput | string
+    endTime?: StringFieldUpdateOperationsInput | string
+    duration?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    appointmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AppointmentSlotUncheckedUpdateManyWithoutDoctorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    startTime?: StringFieldUpdateOperationsInput | string
+    endTime?: StringFieldUpdateOperationsInput | string
+    duration?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    appointmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type UserSessionActivityCreateManySessionInput = {
     id?: string
     action: string
@@ -126194,6 +136271,10 @@ export namespace Prisma {
     checkInTime?: Date | string | null
     checkOutTime?: Date | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
+    slotId?: string | null
+    paymentStatus?: string
+    paymentRequired?: boolean
+    bufferTimeAfter?: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -126792,10 +136873,16 @@ export namespace Prisma {
     checkInTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     checkOutTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
+    slotId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentStatus?: StringFieldUpdateOperationsInput | string
+    paymentRequired?: BoolFieldUpdateOperationsInput | boolean
+    bufferTimeAfter?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     doctor?: UserUpdateOneRequiredWithoutAppointmentsNestedInput
     telehealthSession?: TelehealthSessionUpdateOneWithoutAppointmentNestedInput
+    slot?: AppointmentSlotUpdateOneWithoutAppointmentNestedInput
+    payments?: AppointmentPaymentUpdateManyWithoutAppointmentNestedInput
   }
 
   export type AppointmentUncheckedUpdateWithoutPatientInput = {
@@ -126815,9 +136902,15 @@ export namespace Prisma {
     checkInTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     checkOutTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
+    slotId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentStatus?: StringFieldUpdateOperationsInput | string
+    paymentRequired?: BoolFieldUpdateOperationsInput | boolean
+    bufferTimeAfter?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     telehealthSession?: TelehealthSessionUncheckedUpdateOneWithoutAppointmentNestedInput
+    slot?: AppointmentSlotUncheckedUpdateOneWithoutAppointmentNestedInput
+    payments?: AppointmentPaymentUncheckedUpdateManyWithoutAppointmentNestedInput
   }
 
   export type AppointmentUncheckedUpdateManyWithoutPatientInput = {
@@ -126837,6 +136930,10 @@ export namespace Prisma {
     checkInTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     checkOutTime?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     metadata?: NullableJsonNullValueInput | InputJsonValue
+    slotId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentStatus?: StringFieldUpdateOperationsInput | string
+    paymentRequired?: BoolFieldUpdateOperationsInput | boolean
+    bufferTimeAfter?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -128235,6 +138332,110 @@ export namespace Prisma {
     changedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type AppointmentPaymentCreateManyAppointmentInput = {
+    id?: string
+    tenantId: string
+    amount: number
+    paidAmount?: number
+    balanceAmount?: number
+    paymentMethod: string
+    paymentStatus?: string
+    transactionId?: string | null
+    transactionDate?: Date | string | null
+    consultationFee: number
+    registrationFee?: number
+    additionalCharges?: number
+    discount?: number
+    insuranceClaimed?: boolean
+    insuranceAmount?: number
+    refundAmount?: number
+    refundDate?: Date | string | null
+    refundReason?: string | null
+    notes?: string | null
+    receiptNumber?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdBy: string
+  }
+
+  export type AppointmentPaymentUpdateWithoutAppointmentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    paidAmount?: FloatFieldUpdateOperationsInput | number
+    balanceAmount?: FloatFieldUpdateOperationsInput | number
+    paymentMethod?: StringFieldUpdateOperationsInput | string
+    paymentStatus?: StringFieldUpdateOperationsInput | string
+    transactionId?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    consultationFee?: FloatFieldUpdateOperationsInput | number
+    registrationFee?: FloatFieldUpdateOperationsInput | number
+    additionalCharges?: FloatFieldUpdateOperationsInput | number
+    discount?: FloatFieldUpdateOperationsInput | number
+    insuranceClaimed?: BoolFieldUpdateOperationsInput | boolean
+    insuranceAmount?: FloatFieldUpdateOperationsInput | number
+    refundAmount?: FloatFieldUpdateOperationsInput | number
+    refundDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    receiptNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type AppointmentPaymentUncheckedUpdateWithoutAppointmentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    paidAmount?: FloatFieldUpdateOperationsInput | number
+    balanceAmount?: FloatFieldUpdateOperationsInput | number
+    paymentMethod?: StringFieldUpdateOperationsInput | string
+    paymentStatus?: StringFieldUpdateOperationsInput | string
+    transactionId?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    consultationFee?: FloatFieldUpdateOperationsInput | number
+    registrationFee?: FloatFieldUpdateOperationsInput | number
+    additionalCharges?: FloatFieldUpdateOperationsInput | number
+    discount?: FloatFieldUpdateOperationsInput | number
+    insuranceClaimed?: BoolFieldUpdateOperationsInput | boolean
+    insuranceAmount?: FloatFieldUpdateOperationsInput | number
+    refundAmount?: FloatFieldUpdateOperationsInput | number
+    refundDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    receiptNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type AppointmentPaymentUncheckedUpdateManyWithoutAppointmentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    amount?: FloatFieldUpdateOperationsInput | number
+    paidAmount?: FloatFieldUpdateOperationsInput | number
+    balanceAmount?: FloatFieldUpdateOperationsInput | number
+    paymentMethod?: StringFieldUpdateOperationsInput | string
+    paymentStatus?: StringFieldUpdateOperationsInput | string
+    transactionId?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    consultationFee?: FloatFieldUpdateOperationsInput | number
+    registrationFee?: FloatFieldUpdateOperationsInput | number
+    additionalCharges?: FloatFieldUpdateOperationsInput | number
+    discount?: FloatFieldUpdateOperationsInput | number
+    insuranceClaimed?: BoolFieldUpdateOperationsInput | boolean
+    insuranceAmount?: FloatFieldUpdateOperationsInput | number
+    refundAmount?: FloatFieldUpdateOperationsInput | number
+    refundDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    receiptNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBy?: StringFieldUpdateOperationsInput | string
+  }
+
   export type LabPackageUpdateWithoutTestsInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
@@ -129458,6 +139659,10 @@ export namespace Prisma {
      */
     export type AdmissionCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = AdmissionCountOutputTypeDefaultArgs<ExtArgs>
     /**
+     * @deprecated Use AppointmentCountOutputTypeDefaultArgs instead
+     */
+    export type AppointmentCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = AppointmentCountOutputTypeDefaultArgs<ExtArgs>
+    /**
      * @deprecated Use LabTestCountOutputTypeDefaultArgs instead
      */
     export type LabTestCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = LabTestCountOutputTypeDefaultArgs<ExtArgs>
@@ -129593,6 +139798,26 @@ export namespace Prisma {
      * @deprecated Use TelehealthSessionDefaultArgs instead
      */
     export type TelehealthSessionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = TelehealthSessionDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use DoctorScheduleDefaultArgs instead
+     */
+    export type DoctorScheduleArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = DoctorScheduleDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use DoctorAvailabilityDefaultArgs instead
+     */
+    export type DoctorAvailabilityArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = DoctorAvailabilityDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use AppointmentSlotDefaultArgs instead
+     */
+    export type AppointmentSlotArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = AppointmentSlotDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use AppointmentPaymentDefaultArgs instead
+     */
+    export type AppointmentPaymentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = AppointmentPaymentDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use PaymentMethodConfigDefaultArgs instead
+     */
+    export type PaymentMethodConfigArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PaymentMethodConfigDefaultArgs<ExtArgs>
     /**
      * @deprecated Use MedicalRecordDefaultArgs instead
      */

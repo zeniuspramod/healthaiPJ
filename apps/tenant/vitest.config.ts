@@ -4,7 +4,7 @@ import path from 'path'
 export default defineConfig({
   test: {
     globals: true,
-    environment: 'jsdom',
+    environment: 'node', // Changed from jsdom to node for server-side tests
     setupFiles: ['./tests/setup.ts'],
     testTimeout: 30000, // 30 seconds for database operations
     hookTimeout: 30000, // 30 seconds for setup/teardown

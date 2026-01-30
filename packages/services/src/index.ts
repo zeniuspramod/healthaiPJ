@@ -8,6 +8,12 @@ export * from "./token-service";
 export * from "./rate-list-service";
 export * from "./patient-comms-service";
 
+// Appointment Scheduling Enhancement Services
+export * from "./schedule-service";
+export * from "./slot-generation-service";
+export * from "./booking-service";
+export * from "./payment-service";
+
 // Session Management
 export * from "./auth/session-service";
 export * from "./auth/session-config";

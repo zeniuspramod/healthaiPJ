@@ -20,10 +20,10 @@ export async function GET() {
                         lastName: true,
                     },
                 },
-                medications: true,
+                medication: true,
             },
             orderBy: {
-                prescriptionDate: 'desc',
+                prescribedDate: 'desc',
             },
         });
 

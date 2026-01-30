@@ -20,6 +20,9 @@ interface PatientDetailResponse {
         appointments: any[]
         medicalRecords: any[]
         treatmentPlans: any[]
+        surgeries: any[]
+        admissions: any[]
+        outpatientVisits: any[]
         invoices: any[]
         prescriptionOrders: any[]
         labOrders: any[]
@@ -36,6 +39,7 @@ interface PatientDetailResponse {
         reminders: any[]
         vitalSigns: any[]
         aiInsights: any[]
+        documents: any[]
     }
 }
 

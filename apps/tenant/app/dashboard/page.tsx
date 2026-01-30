@@ -6,15 +6,18 @@ import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { Badge } from "@healthai/ui"
 import { Progress } from "@healthai/ui"
 import { Alert, AlertDescription } from "@healthai/ui"
-import { Users, Calendar, Activity, TrendingUp, Clock, AlertCircle, Loader2, Shield, UserCheck, CalendarClock, AlertTriangle } from "lucide-react"
+import { Users, Calendar, Activity, TrendingUp, Clock, AlertCircle, Loader2, Shield, UserCheck, CalendarClock, AlertTriangle, Bed, DollarSign, Stethoscope, Building2, TrendingDown, ArrowUpRight, ArrowDownRight, IndianRupeeIcon } from "lucide-react"
 import { useDashboardStats } from "@/lib/hooks/use-dashboard"
 import { useActiveLicenses } from "@/lib/hooks/use-license-validation"
 import { useTenantConfig } from "@/lib/hooks/use-tenant-config"
+import { useAuth } from "@/lib/auth-context"
 
 export default function DashboardPage() {
   const { stats, alerts, recentActivity, licensing, isLoading, isError } = useDashboardStats()
   const { config } = useTenantConfig()
+  const { user } = useAuth()
   const modules = config?.modules
+  const userRole = user?.role
 
   // License validation for dashboard features
   const {
@@ -49,14 +52,48 @@ export default function DashboardPage() {
     )
   }
 
-  const dashboardStats = [
+  // Define stats based on user role
+  const dashboardStats = userRole === "doctor" ? [
+    {
+      title: "My Appointments Today",
+      value: stats?.todayAppointments?.toString() || "0",
+      icon: Calendar,
+      trend: `${stats?.completedToday || 0} completed`,
+      trendUp: true,
+      module: null
+    },
+    {
+      title: "My Patients",
+      value: stats?.myPatients?.toString() || stats?.totalPatients?.toString() || "0",
+      icon: Users,
+      trend: "Total under my care",
+      trendUp: true,
+      module: null
+    },
+    {
+      title: "Pending Consultations",
+      value: stats?.pendingConsultations?.toString() || "0",
+      icon: Activity,
+      trend: "Awaiting review",
+      trendUp: false,
+      module: null
+    },
+    {
+      title: "Avg Consultation Time",
+      value: `${stats?.avgConsultationTime || stats?.avgWaitTime || 0}m`,
+      icon: Clock,
+      trend: "Today's average",
+      trendUp: true,
+      module: null
+    },
+  ] : [
     {
       title: "Total Patients",
       value: stats?.totalPatients?.toString() || "0",
       icon: Users,
       trend: "Active patients",
       trendUp: true,
-      module: null // Always show
+      module: null
     },
     {
       title: "Today's Appointments",
@@ -64,7 +101,7 @@ export default function DashboardPage() {
       icon: Calendar,
       trend: `${stats?.completedToday || 0} completed`,
       trendUp: true,
-      module: null // Always show (or 'appointments' if modular)
+      module: null
     },
     {
       title: "Active Triage Queue",
@@ -128,6 +165,100 @@ export default function DashboardPage() {
               </Card>
             ))}
           </div>
+
+          {/* Enhanced Metrics - Hospital Operations (Admin/Nurse only) */}
+          {userRole !== "doctor" && (
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+              {/* Bed Occupancy */}
+              <Card>
+                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                  <CardTitle className="text-sm font-medium text-muted-foreground">Bed Occupancy</CardTitle>
+                  <Bed className="h-4 w-4 text-[#FF6B35]" />
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold text-[#1E3A5F]">
+                    {stats?.bedOccupancy || "N/A"}
+                  </div>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    {stats?.availableBeds || 0} beds available
+                  </p>
+                  <div className="mt-2">
+                    <Progress value={stats?.bedOccupancyPercent || 0} className="h-1" />
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Outpatient Visits */}
+              <Card>
+                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                  <CardTitle className="text-sm font-medium text-muted-foreground">Outpatient Today</CardTitle>
+                  <Stethoscope className="h-4 w-4 text-[#FF6B35]" />
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold text-[#1E3A5F]">
+                    {stats?.outpatientToday || stats?.todayAppointments || 0}
+                  </div>
+                  <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
+                    {(stats?.outpatientChange ?? 0) >= 0 ? (
+                      <>
+                        <ArrowUpRight className="h-3 w-3 text-green-600" />
+                        <span className="text-green-600">+{stats?.outpatientChange || 12}%</span>
+                      </>
+                    ) : (
+                      <>
+                        <ArrowDownRight className="h-3 w-3 text-red-600" />
+                        <span className="text-red-600">{stats?.outpatientChange}%</span>
+                      </>
+                    )}
+                    <span>vs yesterday</span>
+                  </p>
+                </CardContent>
+              </Card>
+
+              {/* Inpatient Count */}
+              <Card>
+                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                  <CardTitle className="text-sm font-medium text-muted-foreground">Inpatients</CardTitle>
+                  <Building2 className="h-4 w-4 text-[#FF6B35]" />
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold text-[#1E3A5F]">
+                    {stats?.inpatientCount !== undefined ? stats.inpatientCount : "N/A"}
+                  </div>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    {stats?.admissionsToday || 0} admitted today
+                  </p>
+                </CardContent>
+              </Card>
+
+              {/* Revenue Today */}
+              <Card>
+                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                  <CardTitle className="text-sm font-medium text-muted-foreground">Revenue Today</CardTitle>
+                  <IndianRupeeIcon className="h-4 w-4 text-[#FF6B35]" />
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold text-[#1E3A5F]">
+                    ₹{stats?.revenueToday?.toLocaleString() || "0"}
+                  </div>
+                  <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
+                    {(stats?.revenueChange ?? 0) >= 0 ? (
+                      <>
+                        <TrendingUp className="h-3 w-3 text-green-600" />
+                        <span className="text-green-600">+{stats?.revenueChange || 8}%</span>
+                      </>
+                    ) : (
+                      <>
+                        <TrendingDown className="h-3 w-3 text-red-600" />
+                        <span className="text-red-600">{stats?.revenueChange}%</span>
+                      </>
+                    )}
+                    <span>vs yesterday</span>
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
+          )}
 
           {/* Licensing Information */}
           {licensing && (

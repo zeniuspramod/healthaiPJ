@@ -281,8 +281,9 @@ export function withPerformanceMonitoring<T extends any[]>(
       PerformanceTracker.endRequest(requestId, response)
       
       // Add performance headers
+      const metrics = PerformanceTracker['metrics'].get(requestId)
       response.headers.set('X-Request-ID', requestId)
-      response.headers.set('X-Response-Time', `${Date.now() - PerformanceTracker['metrics'].get(requestId)?.startTime || 0}ms`)
+      response.headers.set('X-Response-Time', `${metrics ? Date.now() - metrics.startTime : 0}ms`)
       
       return response
     } catch (error) {

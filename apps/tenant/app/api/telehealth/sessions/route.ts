@@ -1,14 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
-import prisma from '@/lib/db'
+import { getDbClient } from "@/lib/db-client"
 import { withLicense } from '@/lib/middleware/license-validation'
 
 /**
  * GET /api/telehealth/sessions
  * Get telehealth sessions by appointment ID
  */
-export const GET = withLicense('telehealth', async (request: NextRequest) => {
+export const GET = withLicense('telehealth', async (request: Request) => {
     try {
+
         const session = await auth()
         if (!session?.user) {
             return NextResponse.json(
@@ -28,6 +29,7 @@ export const GET = withLicense('telehealth', async (request: NextRequest) => {
         }
 
         // Get telehealth session
+         const prisma = await getDbClient()
         const telehealthSession = await prisma.telehealthSession.findUnique({
             where: { appointmentId },
         })

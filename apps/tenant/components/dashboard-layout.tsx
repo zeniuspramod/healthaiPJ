@@ -18,6 +18,7 @@ import {
   ChevronRight,
   PanelLeftClose,
   PanelLeft,
+  IndianRupeeIcon,
 } from "lucide-react"
 
 import { useAuth } from "@/lib/auth-context"
@@ -95,7 +96,6 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
       name: "Patient Care",
       items: [
         { name: "Dashboard", href: "/dashboard", icon: BarChart3, roles: ["admin", "doctor", "nurse", "receptionist"] },
-        { name: "Dashboard Laboratory", href: "/dashboard/laboratory/analytics", icon: BarChart3, roles: ["admin", "doctor", "nurse", "receptionist"], license: 'module_laboratory' },
         {
           name: "Patients",
           href: "/dashboard/patients",
@@ -110,7 +110,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
           license: 'module_patient_care'
         },
         { name: "Triage", href: "/dashboard/triage", icon: AlertTriangle, roles: ["admin", "doctor", "nurse"], license: 'module_patient_care' },
-        { name: "Referrals", href: "/dashboard/referrals", icon: UserPlus, roles: ["admin", "doctor", "nurse"], license: 'module_patient_care' },
+        // { name: "Referrals", href: "/dashboard/referrals", icon: UserPlus, roles: ["admin", "doctor", "nurse"], license: 'module_patient_care' },
       ],
     },
     {
@@ -143,8 +143,8 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
     {
       name: "Diagnostics & Pharmacy",
       items: [
-        { name: "Laboratory", href: "/dashboard/laboratory", icon: FlaskConical, roles: ["admin", "doctor", "nurse"]},
-        { name: "Pharmacy", href: "/dashboard/pharmacy", icon: Pill, roles: ["admin", "doctor", "nurse"] },
+        { name: "Laboratory", href: "/dashboard/laboratory", icon: FlaskConical, roles: ["admin", "nurse"]},
+        { name: "Pharmacy", href: "/dashboard/pharmacy", icon: Pill, roles: ["admin", "nurse"] },
       ],
     },
     {
@@ -164,27 +164,28 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
     {
       name: "AI & Analytics",
       items: [
-        { name: "AI Assistant", href: "/dashboard/ai-assistant", icon: Bot, roles: ["admin", "doctor", "nurse"] },
-        { name: "Clinical AI", href: "/dashboard/clinical-ai", icon: Brain, roles: ["admin", "doctor", "nurse"]},
-        { name: "Analytics", href: "/dashboard/analytics", icon: Activity, roles: ["admin", "doctor"]},
-        { name: "Surveys", href: "/dashboard/surveys", icon: ClipboardCheck, roles: ["admin", "doctor", "nurse"] },
+        { name: "AI Assistant", href: "/dashboard/ai-assistant", icon: Bot, roles: ["admin", "nurse"] },
+        { name: "Clinical AI", href: "/dashboard/clinical-ai", icon: Brain, roles: ["admin", "nurse"]},
+        { name: "Analytics", href: "/dashboard/analytics", icon: Activity, roles: ["admin"]},
+        { name: "Surveys", href: "/dashboard/surveys", icon: ClipboardCheck, roles: ["admin", "nurse"] },
       ],
     },
     {
       name: "Medical Devices",
       items: [
-        { name: "Devices", href: "/dashboard/devices", icon: Cpu, roles: ["admin", "doctor", "nurse"] },
-        { name: "Specialists", href: "/dashboard/specialists", icon: UserCog, roles: ["admin", "doctor", "nurse"] },
+        { name: "Devices", href: "/dashboard/devices", icon: Cpu, roles: ["admin", "nurse"] },
+        { name: "Specialists", href: "/dashboard/specialists", icon: UserCog, roles: ["admin", "nurse"] },
       ],
     },
     {
       name: "Billing & Finance",
-      items: [{ name: "Billing", href: "/dashboard/billing", icon: DollarSign, roles: ["admin", "receptionist"] }],
+      items: [{ name: "Billing", href: "/dashboard/billing", icon: IndianRupeeIcon, roles: ["receptionist"] }],
     },
     {
       name: "Administration",
       items: [
         { name: "Staff", href: "/dashboard/staff", icon: Users, roles: ["admin", "super_admin"] },
+        { name: "Doctor Schedules", href: "/dashboard/doctor-schedules", icon: Calendar, roles: ["admin"] },
         { name: "Shifts", href: "/dashboard/shifts", icon: Clock, roles: ["admin", "super_admin"] },
         { name: "Administration", href: "/dashboard/administration", icon: Shield, roles: ["admin", "super_admin"] },
         { name: "Integrations", href: "/dashboard/integrations", icon: Link2, roles: ["admin", "super_admin"] },

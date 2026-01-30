@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server"
-import prisma from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 import { createReferralSchema } from "@/lib/validations/referral"
 import { auth } from "@/auth"
 import { withLicense } from "@/lib/middleware/license-validation"
 
-export const GET = withLicense('referrals', async (request: NextRequest) => {
+export const GET = withLicense('referrals', async (request: Request) => {
     try {
         const session = await auth()
         if (!session?.user?.tenantId) {
@@ -32,7 +32,9 @@ export const GET = withLicense('referrals', async (request: NextRequest) => {
             where.priority = priority
         }
 
-        const referrals = await prisma.referral.findMany({
+        const db = await getDbClient();
+
+        const referrals = await db.referral.findMany({
             where,
             include: {
                 patient: {
@@ -57,7 +59,7 @@ export const GET = withLicense('referrals', async (request: NextRequest) => {
     }
 })
 
-export const POST = withLicense('referrals', async (request: NextRequest) => {
+export const POST = withLicense('referrals', async (request: Request) => {
     try {
         const session = await auth()
         if (!session?.user?.tenantId) {
@@ -67,7 +69,9 @@ export const POST = withLicense('referrals', async (request: NextRequest) => {
         const body = await request.json()
         const validatedData = createReferralSchema.parse(body)
 
-        const referral = await prisma.referral.create({
+        const db = await getDbClient();
+
+        const referral = await db.referral.create({
             data: {
                 tenantId: session.user.tenantId,
                 patientId: validatedData.patientId,

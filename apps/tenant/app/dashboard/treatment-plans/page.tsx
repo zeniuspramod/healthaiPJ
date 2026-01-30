@@ -1,151 +1,125 @@
 ﻿"use client"
 
-import { useState } from "react"
-import { ProtectedRoute } from "@/components/protected-route"
+import { useState, useEffect } from "react"
 import { DashboardLayout } from "@/components/dashboard-layout"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@healthai/ui"
-import { Badge } from "@healthai/ui"
+import { ProtectedRoute } from "@/components/protected-route"
+import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { Button } from "@healthai/ui"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
 import { Input } from "@healthai/ui"
-import {
-  ClipboardList,
-  User,
-  Calendar,
-  Target,
-  Activity,
-  CheckCircle2,
-  Clock,
-  AlertCircle,
-  Users,
-  FileText,
-  TrendingUp,
-  Search,
-  Plus,
-} from "lucide-react"
-import { formatDate } from "@/lib/utils/date-utils"
+import { Badge } from "@healthai/ui"
+import { ClipboardList, Search, Plus, Eye, Calendar, User, Stethoscope, Activity } from "lucide-react"
+import { format } from "date-fns"
+import { AddTreatmentPlanDialog } from "@/components/treatment-plans/add-treatment-plan-dialog"
+import { ViewTreatmentPlanDialog } from "@/components/treatment-plans/view-treatment-plan-dialog"
+
+interface TreatmentPlan {
+  id: string
+  patientId: string
+  doctorId: string
+  diagnosis: string
+  goals?: string
+  medications?: string
+  procedures?: string
+  followUp?: string
+  startDate: string
+  endDate?: string
+  status: string
+  patient: {
+    firstName: string
+    lastName: string
+    dateOfBirth: string
+    mrn?: string
+  }
+  doctor: {
+    firstName: string
+    lastName: string
+  }
+  createdAt: string
+}
 
 export default function TreatmentPlansPage() {
+  const [plans, setPlans] = useState<TreatmentPlan[]>([])
+  const [filteredPlans, setFilteredPlans] = useState<TreatmentPlan[]>([])
   const [searchQuery, setSearchQuery] = useState("")
-  const [selectedPlan, setSelectedPlan] = useState<string | null>(null)
+  const [statusFilter, setStatusFilter] = useState<string>("all")
+  const [isLoading, setIsLoading] = useState(true)
+  const [showAddDialog, setShowAddDialog] = useState(false)
+  const [selectedPlan, setSelectedPlan] = useState<TreatmentPlan | null>(null)
+  const [showViewDialog, setShowViewDialog] = useState(false)
 
-  interface TreatmentPlan {
-    id: string
-    diagnosis: string
-    status: string
-    startDate: Date
-    endDate?: Date
-    reviewDate?: Date
-    patient: {
-      id: string
-      firstName: string
-      lastName: string
-      mrn: string
+  useEffect(() => {
+    loadPlans()
+  }, [])
+
+  useEffect(() => {
+    filterPlans()
+  }, [searchQuery, statusFilter, plans])
+
+  const loadPlans = async () => {
+    setIsLoading(true)
+    try {
+      const response = await fetch("/api/treatment-plans")
+      if (response.ok) {
+        const data = await response.json()
+        setPlans(data.plans || [])
+      }
+    } catch (error) {
+      console.error("Failed to load treatment plans:", error)
+    } finally {
+      setIsLoading(false)
     }
-    doctor: {
-      firstName: string
-      lastName: string
-    }
-    milestones: {
-      id: string
-      status: string
-    }[]
-    goals: string[]
-    interventions: {
-      id: string
-      type: string
-      status: string
-    }[]
   }
 
-  interface ClinicalPathway {
-    id: string
-    name: string
-    specialty: string
-    status: string
-    description: string
-    version: string
-    updatedAt: Date
-    steps: {
-      id: string
-      order: number
-      title: string
-      required: boolean
-      description: string
-      duration: number
-    }[]
-    outcomes: string[]
+  const filterPlans = () => {
+    let filtered = plans
+
+    // Filter by search query
+    if (searchQuery.trim()) {
+      const query = searchQuery.toLowerCase()
+      filtered = filtered.filter(
+        (plan) =>
+          plan.patient.firstName.toLowerCase().includes(query) ||
+          plan.patient.lastName.toLowerCase().includes(query) ||
+          plan.diagnosis.toLowerCase().includes(query) ||
+          plan.patient.mrn?.toLowerCase().includes(query)
+      )
+    }
+
+    // Filter by status
+    if (statusFilter !== "all") {
+      filtered = filtered.filter((plan) => plan.status === statusFilter)
+    }
+
+    setFilteredPlans(filtered)
   }
 
-  // Placeholder empty arrays since mock data doesn't exist
-  const mockTreatmentPlans: TreatmentPlan[] = []
-  const mockClinicalPathways: ClinicalPathway[] = []
+  const handleViewPlan = (plan: TreatmentPlan) => {
+    setSelectedPlan(plan)
+    setShowViewDialog(true)
+  }
 
-  const filteredPlans = mockTreatmentPlans.filter((plan) => {
-    const patient = plan.patient
-    const doctor = plan.doctor
-    const searchLower = searchQuery.toLowerCase()
-
-    return (
-      plan.diagnosis?.toLowerCase().includes(searchLower) ||
-      patient?.firstName.toLowerCase().includes(searchLower) ||
-      patient?.lastName.toLowerCase().includes(searchLower) ||
-      doctor?.firstName.toLowerCase().includes(searchLower) ||
-      doctor?.lastName.toLowerCase().includes(searchLower)
-    )
-  })
-
-  const activePlans = filteredPlans.filter((p) => p.status === "active")
-  const completedPlans = filteredPlans.filter((p) => p.status === "completed")
+  const handlePlanAdded = () => {
+    loadPlans()
+    setShowAddDialog(false)
+  }
 
   const getStatusColor = (status: string) => {
-    switch (status) {
+    switch (status.toLowerCase()) {
       case "active":
-        return "bg-green-500"
-      case "completed":
-        return "bg-blue-500"
-      case "on-hold":
-        return "bg-yellow-500"
-      case "discontinued":
-        return "bg-red-500"
-      default:
-        return "bg-gray-500"
-    }
-  }
-
-  const getMilestoneStatusIcon = (status: string) => {
-    switch (status) {
-      case "completed":
-        return <CheckCircle2 className="h-4 w-4 text-green-600" />
-      case "in-progress":
-        return <Clock className="h-4 w-4 text-blue-600" />
-      case "pending":
-        return <AlertCircle className="h-4 w-4 text-gray-400" />
-      default:
-        return null
-    }
-  }
-
-  const getInterventionTypeColor = (type: string) => {
-    switch (type) {
-      case "medication":
-        return "bg-blue-100 text-blue-800"
-      case "procedure":
-        return "bg-purple-100 text-purple-800"
-      case "therapy":
         return "bg-green-100 text-green-800"
-      case "lifestyle":
-        return "bg-orange-100 text-orange-800"
-      case "diet":
+      case "completed":
+        return "bg-blue-100 text-blue-800"
+      case "on-hold":
         return "bg-yellow-100 text-yellow-800"
-      case "monitoring":
-        return "bg-cyan-100 text-cyan-800"
-      case "education":
-        return "bg-pink-100 text-pink-800"
+      case "cancelled":
+        return "bg-red-100 text-red-800"
       default:
         return "bg-gray-100 text-gray-800"
     }
   }
+
+  const activePlans = plans.filter((p) => p.status.toLowerCase() === "active")
+  const completedPlans = plans.filter((p) => p.status.toLowerCase() === "completed")
 
   return (
     <ProtectedRoute allowedRoles={["admin", "doctor", "nurse"]}>
@@ -154,316 +128,208 @@ export default function TreatmentPlansPage() {
           {/* Header */}
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-foreground">Treatment Plans</h1>
-              <p className="text-muted-foreground">Manage patient treatment plans and clinical pathways</p>
+              <h1 className="text-3xl font-bold">Treatment Plans P</h1>
+              <p className="text-muted-foreground">
+                Manage patient treatment plans and clinical pathways
+              </p>
             </div>
-            <Button className="bg-primary hover:bg-primary/90">
-              <Plus className="mr-2 h-4 w-4" />
-              New Treatment Plan
+            <Button
+              onClick={() => setShowAddDialog(true)}
+              className="bg-[#FF6B35] hover:bg-[#FF6B35]/90"
+            >
+              <Plus className="h-4 w-4 mr-2" />
+              Create Plan
             </Button>
           </div>
 
-          {/* Stats Cards */}
-          <div className="grid gap-4 md:grid-cols-4">
+          {/* Stats */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Active Plans</CardTitle>
-                <Activity className="h-4 w-4 text-muted-foreground" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold">{activePlans.length}</div>
-                <p className="text-xs text-muted-foreground">Currently in treatment</p>
+              <CardContent className="pt-6">
+                <div className="flex items-center gap-3">
+                  <ClipboardList className="h-8 w-8 text-[#FF6B35]" />
+                  <div>
+                    <p className="text-2xl font-bold">{plans.length}</p>
+                    <p className="text-sm text-muted-foreground">Total Plans</p>
+                  </div>
+                </div>
               </CardContent>
             </Card>
 
             <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Completed Plans</CardTitle>
-                <CheckCircle2 className="h-4 w-4 text-muted-foreground" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold">{completedPlans.length}</div>
-                <p className="text-xs text-muted-foreground">Successfully completed</p>
+              <CardContent className="pt-6">
+                <div className="flex items-center gap-3">
+                  <Activity className="h-8 w-8 text-green-600" />
+                  <div>
+                    <p className="text-2xl font-bold">{activePlans.length}</p>
+                    <p className="text-sm text-muted-foreground">Active Plans</p>
+                  </div>
+                </div>
               </CardContent>
             </Card>
 
             <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Clinical Pathways</CardTitle>
-                <FileText className="h-4 w-4 text-muted-foreground" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold">{mockClinicalPathways.length}</div>
-                <p className="text-xs text-muted-foreground">Available protocols</p>
+              <CardContent className="pt-6">
+                <div className="flex items-center gap-3">
+                  <Calendar className="h-8 w-8 text-blue-600" />
+                  <div>
+                    <p className="text-2xl font-bold">{completedPlans.length}</p>
+                    <p className="text-sm text-muted-foreground">Completed</p>
+                  </div>
+                </div>
               </CardContent>
             </Card>
 
             <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Avg. Completion</CardTitle>
-                <TrendingUp className="h-4 w-4 text-muted-foreground" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold">87%</div>
-                <p className="text-xs text-muted-foreground">Milestone achievement rate</p>
+              <CardContent className="pt-6">
+                <div className="flex items-center gap-3">
+                  <User className="h-8 w-8 text-purple-600" />
+                  <div>
+                    <p className="text-2xl font-bold">
+                      {new Set(plans.map((p) => p.patientId)).size}
+                    </p>
+                    <p className="text-sm text-muted-foreground">Patients</p>
+                  </div>
+                </div>
               </CardContent>
             </Card>
           </div>
 
-          {/* Main Content */}
-          <Tabs defaultValue="active" className="space-y-4">
-            <div className="flex items-center justify-between">
-              <TabsList>
-                <TabsTrigger value="active">Active Plans ({activePlans.length})</TabsTrigger>
-                <TabsTrigger value="completed">Completed ({completedPlans.length})</TabsTrigger>
-                <TabsTrigger value="pathways">Clinical Pathways</TabsTrigger>
-              </TabsList>
-
-              <div className="relative w-64">
-                <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
-                <Input
-                  placeholder="Search plans..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-8"
-                />
+          {/* Filters */}
+          <Card>
+            <CardContent className="pt-6">
+              <div className="flex flex-col md:flex-row gap-4">
+                <div className="relative flex-1">
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Input
+                    placeholder="Search by patient name, diagnosis, or MRN..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="pl-10"
+                  />
+                </div>
+                <select
+                  value={statusFilter}
+                  onChange={(e) => setStatusFilter(e.target.value)}
+                  className="rounded-md border border-input bg-background px-3 py-2 text-sm"
+                >
+                  <option value="all">All Status</option>
+                  <option value="active">Active</option>
+                  <option value="completed">Completed</option>
+                  <option value="on-hold">On Hold</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
               </div>
-            </div>
+            </CardContent>
+          </Card>
 
-            <TabsContent value="active" className="space-y-4">
-              {activePlans.map((plan) => {
-                const patient = plan.patient
-                const doctor = plan.doctor
-                const completedMilestones = plan.milestones?.filter((m) => m.status === "completed").length || 0
-                const totalMilestones = plan.milestones?.length || 1
-                const progress = (completedMilestones / totalMilestones) * 100
-
-                return (
-                  <Card key={plan.id} className="hover:shadow-md transition-shadow">
-                    <CardHeader>
-                      <div className="flex items-start justify-between">
-                        <div className="space-y-1">
-                          <div className="flex items-center gap-2">
-                            <CardTitle className="text-lg">{plan.diagnosis}</CardTitle>
-                            <Badge className={getStatusColor(plan.status)}>{plan.status}</Badge>
-                          </div>
-                          <CardDescription className="flex items-center gap-4">
-                            <span className="flex items-center gap-1">
-                              <User className="h-3 w-3" />
-                              {patient?.firstName} {patient?.lastName}
-                            </span>
-                            <span className="flex items-center gap-1">
-                              <Calendar className="h-3 w-3" />
-                              Started {formatDate(plan.startDate)}
-                            </span>
-                            <span className="flex items-center gap-1">
-                              <Users className="h-3 w-3" />
-                              Dr. {doctor?.firstName} {doctor?.lastName}
-                            </span>
-                          </CardDescription>
-                        </div>
-                        <Button variant="outline" size="sm" onClick={() => setSelectedPlan(plan.id)}>
-                          View Details
-                        </Button>
-                      </div>
-                    </CardHeader>
-                    <CardContent className="space-y-4">
-                      {/* Progress */}
-                      <div className="space-y-2">
-                        <div className="flex items-center justify-between text-sm">
-                          <span className="text-muted-foreground">Treatment Progress</span>
-                          <span className="font-medium">
-                            {completedMilestones}/{totalMilestones} milestones
-                          </span>
-                        </div>
-                        <div className="h-2 bg-secondary rounded-full overflow-hidden">
-                          <div className="h-full bg-primary transition-all" style={{ width: `${progress}%` }} />
-                        </div>
-                      </div>
-
-                      {/* Goals */}
-                      <div className="space-y-2">
-                        <div className="flex items-center gap-2 text-sm font-medium">
-                          <Target className="h-4 w-4 text-primary" />
-                          Treatment Goals
-                        </div>
-                        <div className="grid gap-2">
-                          {plan.goals.slice(0, 3).map((goal, index) => (
-                            <div key={index} className="flex items-start gap-2 text-sm">
-                              <CheckCircle2 className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
-                              <span className="text-muted-foreground">{goal}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Active Interventions */}
-                      <div className="space-y-2">
-                        <div className="flex items-center gap-2 text-sm font-medium">
-                          <Activity className="h-4 w-4 text-primary" />
-                          Active Interventions ({plan.interventions.filter((i) => i.status === "active").length})
-                        </div>
-                        <div className="flex flex-wrap gap-2">
-                          {plan.interventions
-                            .filter((i) => i.status === "active")
-                            .slice(0, 4)
-                            .map((intervention) => (
-                              <Badge
-                                key={intervention.id}
-                                variant="outline"
-                                className={getInterventionTypeColor(intervention.type)}
-                              >
-                                {intervention.type}
-                              </Badge>
-                            ))}
-                        </div>
-                      </div>
-
-                      {/* Next Review */}
-                      {plan.reviewDate && (
-                        <div className="flex items-center gap-2 text-sm text-muted-foreground pt-2 border-t">
-                          <Calendar className="h-4 w-4" />
-                          Next review: {formatDate(plan.reviewDate)}
-                        </div>
-                      )}
-                    </CardContent>
-                  </Card>
-                )
-              })}
-
-              {activePlans.length === 0 && (
-                <Card>
-                  <CardContent className="flex flex-col items-center justify-center py-12">
-                    <ClipboardList className="h-12 w-12 text-muted-foreground mb-4" />
-                    <p className="text-muted-foreground">No active treatment plans found</p>
-                  </CardContent>
-                </Card>
-              )}
-            </TabsContent>
-
-            <TabsContent value="completed" className="space-y-4">
-              {completedPlans.map((plan) => {
-                const patient = plan.patient
-                const doctor = plan.doctor
-
-                return (
-                  <Card key={plan.id}>
-                    <CardHeader>
-                      <div className="flex items-start justify-between">
-                        <div className="space-y-1">
-                          <div className="flex items-center gap-2">
-                            <CardTitle className="text-lg">{plan.diagnosis}</CardTitle>
-                            <Badge className={getStatusColor(plan.status)}>{plan.status}</Badge>
-                          </div>
-                          <CardDescription className="flex items-center gap-4">
-                            <span className="flex items-center gap-1">
-                              <User className="h-3 w-3" />
-                              {patient?.firstName} {patient?.lastName}
-                            </span>
-                            <span className="flex items-center gap-1">
-                              <Calendar className="h-3 w-3" />
-                              {formatDate(plan.startDate)} - {plan.endDate ? formatDate(plan.endDate) : "Ongoing"}
-                            </span>
-                          </CardDescription>
-                        </div>
-                        <Button variant="outline" size="sm">
-                          View Summary
-                        </Button>
-                      </div>
-                    </CardHeader>
-                  </Card>
-                )
-              })}
-
-              {completedPlans.length === 0 && (
-                <Card>
-                  <CardContent className="flex flex-col items-center justify-center py-12">
-                    <CheckCircle2 className="h-12 w-12 text-muted-foreground mb-4" />
-                    <p className="text-muted-foreground">No completed treatment plans found</p>
-                  </CardContent>
-                </Card>
-              )}
-            </TabsContent>
-
-            <TabsContent value="pathways" className="space-y-4">
-              {mockClinicalPathways.map((pathway) => (
-                <Card key={pathway.id} className="hover:shadow-md transition-shadow">
-                  <CardHeader>
-                    <div className="flex items-start justify-between">
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-2">
-                          <CardTitle className="text-lg">{pathway.name}</CardTitle>
-                          <Badge variant="outline">{pathway.specialty}</Badge>
-                          <Badge className={pathway.status === "active" ? "bg-green-500" : "bg-gray-500"}>
-                            {pathway.status}
-                          </Badge>
-                        </div>
-                        <CardDescription>{pathway.description}</CardDescription>
-                      </div>
-                      <Button variant="outline" size="sm">
-                        Use Pathway
-                      </Button>
-                    </div>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    {/* Pathway Steps */}
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-sm font-medium">
-                        <FileText className="h-4 w-4 text-primary" />
-                        Pathway Steps ({pathway.steps.length})
-                      </div>
-                      <div className="space-y-2">
-                        {pathway.steps.map((step) => (
-                          <div key={step.id} className="flex items-start gap-3 p-3 bg-secondary/50 rounded-lg">
-                            <div className="flex items-center justify-center w-6 h-6 rounded-full bg-primary text-primary-foreground text-xs font-medium flex-shrink-0">
-                              {step.order}
-                            </div>
-                            <div className="flex-1 space-y-1">
-                              <div className="flex items-center gap-2">
-                                <span className="font-medium text-sm">{step.title}</span>
-                                {step.required && (
-                                  <Badge variant="outline" className="text-xs">
-                                    Required
-                                  </Badge>
-                                )}
+          {/* Plans List */}
+          <Card>
+            <CardHeader>
+              <CardTitle>Treatment Plans ({filteredPlans.length})</CardTitle>
+            </CardHeader>
+            <CardContent>
+              {isLoading ? (
+                <div className="text-center py-12 text-muted-foreground">
+                  Loading treatment plans...
+                </div>
+              ) : filteredPlans.length === 0 ? (
+                <div className="text-center py-12 text-muted-foreground">
+                  {searchQuery || statusFilter !== "all"
+                    ? "No treatment plans found matching your filters"
+                    : "No treatment plans yet"}
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {filteredPlans.map((plan) => (
+                    <Card key={plan.id} className="hover:shadow-md transition-all">
+                      <CardContent className="pt-6">
+                        <div className="flex items-start justify-between">
+                          <div className="flex-1 space-y-3">
+                            <div className="flex items-center gap-3">
+                              <User className="h-5 w-5 text-muted-foreground" />
+                              <div>
+                                <p className="font-semibold">
+                                  {plan.patient.firstName} {plan.patient.lastName}
+                                </p>
+                                <p className="text-sm text-muted-foreground">
+                                  {plan.patient.mrn && `MRN: ${plan.patient.mrn} • `}
+                                  DOB: {format(new Date(plan.patient.dateOfBirth), "MMM d, yyyy")}
+                                </p>
                               </div>
-                              <p className="text-xs text-muted-foreground">{step.description}</p>
-                              <p className="text-xs text-muted-foreground">Duration: {step.duration} minutes</p>
+                            </div>
+
+                            <div className="flex items-center gap-3">
+                              <Stethoscope className="h-5 w-5 text-muted-foreground" />
+                              <div>
+                                <p className="text-sm">
+                                  Dr. {plan.doctor.firstName} {plan.doctor.lastName}
+                                </p>
+                                <p className="text-sm text-muted-foreground">
+                                  Started: {format(new Date(plan.startDate), "MMM d, yyyy")}
+                                  {plan.endDate &&
+                                    ` • Ends: ${format(new Date(plan.endDate), "MMM d, yyyy")}`}
+                                </p>
+                              </div>
+                            </div>
+
+                            <div className="pt-2">
+                              <p className="text-sm font-medium">Diagnosis:</p>
+                              <p className="text-sm text-muted-foreground line-clamp-2">
+                                {plan.diagnosis}
+                              </p>
+                            </div>
+
+                            <div className="flex items-center gap-2">
+                              <Badge
+                                variant="secondary"
+                                className={getStatusColor(plan.status)}
+                              >
+                                {plan.status}
+                              </Badge>
+                              {plan.medications && (
+                                <Badge variant="outline">Medications</Badge>
+                              )}
+                              {plan.procedures && (
+                                <Badge variant="outline">Procedures</Badge>
+                              )}
                             </div>
                           </div>
-                        ))}
-                      </div>
-                    </div>
 
-                    {/* Expected Outcomes */}
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-sm font-medium">
-                        <TrendingUp className="h-4 w-4 text-primary" />
-                        Expected Outcomes
-                      </div>
-                      <div className="grid gap-2">
-                        {pathway.outcomes.map((outcome, index) => (
-                          <div key={index} className="flex items-start gap-2 text-sm">
-                            <CheckCircle2 className="h-4 w-4 text-green-600 mt-0.5 flex-shrink-0" />
-                            <span className="text-muted-foreground">{outcome}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Version Info */}
-                    <div className="flex items-center justify-between text-xs text-muted-foreground pt-2 border-t">
-                      <span>Version {pathway.version}</span>
-                      <span>Last updated: {formatDate(pathway.updatedAt)}</span>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </TabsContent>
-          </Tabs>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => handleViewPlan(plan)}
+                          >
+                            <Eye className="h-4 w-4 mr-2" />
+                            View Details
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              )}
+            </CardContent>
+          </Card>
         </div>
+
+        {/* Dialogs */}
+        <AddTreatmentPlanDialog
+          open={showAddDialog}
+          onOpenChange={setShowAddDialog}
+          onPlanAdded={handlePlanAdded}
+        />
+
+        {selectedPlan && (
+          <ViewTreatmentPlanDialog
+            plan={selectedPlan}
+            open={showViewDialog}
+            onOpenChange={setShowViewDialog}
+            onPlanUpdated={loadPlans}
+          />
+        )}
       </DashboardLayout>
     </ProtectedRoute>
   )
 }
-

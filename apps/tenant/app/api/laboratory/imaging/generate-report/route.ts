@@ -30,11 +30,12 @@ export async function GET(request: NextRequest) {
             include: {
                 patient: true,
                 doctor: true,
-                attachments: {
-                    orderBy: {
-                        uploadedAt: 'asc'
-                    }
-                }
+                // Note: attachments relation doesn't exist in imagingOrder model
+                // attachments: {
+                //     orderBy: {
+                //         uploadedAt: 'asc'
+                //     }
+                // }
             }
         })
 
@@ -185,59 +186,60 @@ export async function GET(request: NextRequest) {
         }
 
         // Images Section
-        if (imagingOrder.attachments.length > 0) {
-            checkPageBreak(30)
-            doc.setFontSize(12)
-            doc.setFont("helvetica", "bold")
-            doc.text("IMAGING STUDIES", 20, yPosition)
-            yPosition += 8
+        // Note: attachments relation doesn't exist in imagingOrder model
+        // if (imagingOrder.attachments.length > 0) {
+        //     checkPageBreak(30)
+        //     doc.setFontSize(12)
+        //     doc.setFont("helvetica", "bold")
+        //     doc.text("IMAGING STUDIES", 20, yPosition)
+        //     yPosition += 8
 
-            doc.setFontSize(9)
-            doc.setFont("helvetica", "italic")
-            doc.text(`${imagingOrder.attachments.length} image(s) attached`, 20, yPosition)
-            yPosition += 10
+        //     doc.setFontSize(9)
+        //     doc.setFont("helvetica", "italic")
+        //     doc.text(`${imagingOrder.attachments.length} image(s) attached`, 20, yPosition)
+        //     yPosition += 10
 
-            // Add images to PDF
-            for (let i = 0; i < imagingOrder.attachments.length; i++) {
-                const attachment = imagingOrder.attachments[i]
+        //     // Add images to PDF
+        //     for (let i = 0; i < imagingOrder.attachments.length; i++) {
+        //         const attachment = imagingOrder.attachments[i]
 
-                // Only add images, skip PDFs
-                if (attachment.fileType.startsWith('image/')) {
-                    checkPageBreak(100)
+        //         // Only add images, skip PDFs
+        //         if (attachment.fileType.startsWith('image/')) {
+        //             checkPageBreak(100)
 
-                    try {
-                        // Add image caption
-                        doc.setFontSize(9)
-                        doc.setFont("helvetica", "normal")
-                        doc.text(`Image ${i + 1}: ${attachment.fileName}`, 20, yPosition)
-                        yPosition += 5
+        //             try {
+        //                 // Add image caption
+        //                 doc.setFontSize(9)
+        //                 doc.setFont("helvetica", "normal")
+        //                 doc.text(`Image ${i + 1}: ${attachment.fileName}`, 20, yPosition)
+        //                 yPosition += 5
 
-                        // Add image (scaled to fit)
-                        const imgWidth = pageWidth - 40
-                        const imgHeight = 100 // Fixed height, adjust as needed
+        //                 // Add image (scaled to fit)
+        //                 const imgWidth = pageWidth - 40
+        //                 const imgHeight = 100 // Fixed height, adjust as needed
 
-                        doc.addImage(
-                            attachment.fileData,
-                            attachment.fileType.split('/')[1].toUpperCase(),
-                            20,
-                            yPosition,
-                            imgWidth,
-                            imgHeight,
-                            undefined,
-                            'FAST'
-                        )
+        //                 doc.addImage(
+        //                     attachment.fileData,
+        //                     attachment.fileType.split('/')[1].toUpperCase(),
+        //                     20,
+        //                     yPosition,
+        //                     imgWidth,
+        //                     imgHeight,
+        //                     undefined,
+        //                     'FAST'
+        //                 )
 
-                        yPosition += imgHeight + 10
-                    } catch (error) {
-                        console.error(`Error adding image ${i + 1}:`, error)
-                        doc.setFontSize(9)
-                        doc.setFont("helvetica", "italic")
-                        doc.text(`[Image could not be embedded: ${attachment.fileName}]`, 20, yPosition)
-                        yPosition += 10
-                    }
-                }
-            }
-        }
+        //                 yPosition += imgHeight + 10
+        //             } catch (error) {
+        //                 console.error(`Error adding image ${i + 1}:`, error)
+        //                 doc.setFontSize(9)
+        //                 doc.setFont("helvetica", "italic")
+        //                 doc.text(`[Image could not be embedded: ${attachment.fileName}]`, 20, yPosition)
+        //                 yPosition += 10
+        //             }
+        //         }
+        //     }
+        // }
 
         // Footer on last page
         const totalPages = doc.getNumberOfPages()

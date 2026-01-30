@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import { auth } from "@/auth"
-import { db } from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 
 export async function GET(req: Request) {
     try {
@@ -12,6 +12,7 @@ export async function GET(req: Request) {
         const { searchParams } = new URL(req.url)
         const status = searchParams.get("status") || "waiting"
 
+        const db = await getDbClient();
         const queue = await db.triageAssessment.findMany({
             where: {
                 patient: {
@@ -74,6 +75,7 @@ export async function POST(req: Request) {
             return new NextResponse("Missing required fields", { status: 400 })
         }
 
+        const db = await getDbClient();
         const assessment = await db.triageAssessment.create({
             data: {
                 // tenantId is not on the model, it is inferred from patient

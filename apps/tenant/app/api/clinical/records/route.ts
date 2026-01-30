@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import { auth } from "@/auth"
-import { db } from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 
 export async function GET(req: Request) {
     try {
@@ -16,6 +16,7 @@ export async function GET(req: Request) {
             return new NextResponse("Patient ID is required", { status: 400 })
         }
 
+        const db = await getDbClient();
         const records = await db.medicalRecord.findMany({
             where: {
                 tenantId: session.user.tenantId,
@@ -62,6 +63,7 @@ export async function POST(req: Request) {
             return new NextResponse("Missing required fields", { status: 400 })
         }
 
+        const db = await getDbClient()
         const record = await db.medicalRecord.create({
             data: {
                 tenantId: session.user.tenantId,

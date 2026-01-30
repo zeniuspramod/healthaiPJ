@@ -20,13 +20,17 @@ export async function signIn() {
 }
 
 export async function signOut() {
-  // Clear the auth cookie and redirect to Auth Gateway
-  const authGatewayUrl = process.env.NEXT_PUBLIC_AUTH_GATEWAY_URL || 'http://localhost:3004'
+  // Clear the auth cookie and redirect to Auth Gateway login
+  const authGatewayUrl = process.env.NEXT_PUBLIC_AUTH_GATEWAY_URL
+  
+  if (!authGatewayUrl) {
+    throw new Error('NEXT_PUBLIC_AUTH_GATEWAY_URL not configured')
+  }
   
   if (typeof window !== 'undefined') {
     // Client-side logout
     document.cookie = 'auth_token=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;'
-    window.location.href = `${authGatewayUrl}/logout`
+    window.location.href = `${authGatewayUrl}/login`
   } else {
     // Server-side - just throw error, should be handled by middleware
     throw new Error('Server-side logout not supported')

@@ -18,32 +18,30 @@ export async function POST(req: Request) {
 
         const prisma = await getDbClient()
 
-        const prescriptionOrder = await prisma.prescriptionOrder.create({
-            data: {
-                tenantId: session.user.tenantId,
-                patientId,
-                doctorId: session.user.id,
-                prescriptionDate: new Date(),
-                status: "pending",
-                notes,
-                medications: {
-                    create: medications.map((med: any) => ({
-                        medicationId: med.medicationId,
+        // Create individual prescription orders for each medication
+        const prescriptionOrders = await Promise.all(
+            medications.map((med: any) =>
+                prisma.prescriptionOrder.create({
+                    data: {
+                        tenantId: session.user.tenantId,
+                        patientId,
+                        doctorId: session.user.id,
+                        medicationCode: med.medicationId || `MED-${Date.now()}`,
                         medicationName: med.medicationName,
+                        medicationId: med.medicationId || null,
                         dosage: med.dosage,
                         frequency: med.frequency,
                         duration: med.duration,
                         quantity: med.quantity ? parseInt(med.quantity) : 1,
-                        instructions: med.instructions || "",
-                    }))
-                }
-            },
-            include: {
-                medications: true,
-            }
-        })
+                        instructions: med.instructions || notes || "",
+                        status: "pending",
+                        prescribedDate: new Date(),
+                    },
+                })
+            )
+        )
 
-        return NextResponse.json(prescriptionOrder)
+        return NextResponse.json({ prescriptionOrders })
     } catch (error) {
         console.error("[PRESCRIPTION_POST]", error)
         return new NextResponse("Internal Error", { status: 500 })

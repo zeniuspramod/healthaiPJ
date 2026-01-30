@@ -39,7 +39,7 @@ export async function POST(request: NextRequest) {
         const validation = changePasswordSchema.safeParse(body)
         if (!validation.success) {
             return errorResponse(
-                validation.error.errors[0].message,
+                validation.error.issues[0].message,
                 400,
                 'VALIDATION_ERROR'
             )

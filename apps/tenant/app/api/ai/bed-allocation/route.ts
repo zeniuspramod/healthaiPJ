@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
-import { db } from "@/lib/db";
+import { getDbClient } from "@/lib/db-client";
 import { BedManagementAgent } from "@/lib/ai/agents/bed-management-agent";
 
 export async function POST(req: Request) {
@@ -11,6 +11,7 @@ export async function POST(req: Request) {
         const body = await req.json();
         const { patientId, targetBedId, patientTags } = body;
 
+        const db = await getDbClient();
         const agent = new BedManagementAgent();
         const context = {
             patientId,

@@ -5,7 +5,7 @@ import { auth } from "@/auth"
 import { withLicense } from "@/lib/middleware/license-validation"
 
 export const GET = withLicense('surgery', async (
-    request: NextRequest,
+    request: Request,
     { params }: { params: Promise<{ id: string }> }
 ) => {
     try {
@@ -44,7 +44,7 @@ export const GET = withLicense('surgery', async (
 })
 
 export const PUT = withLicense('surgery', async (
-    request: NextRequest,
+    request: Request,
     { params }: { params: Promise<{ id: string }> }
 ) => {
     try {
@@ -106,7 +106,7 @@ export const PUT = withLicense('surgery', async (
 })
 
 export const DELETE = withLicense('surgery', async (
-    request: NextRequest,
+    request: Request,
     { params }: { params: Promise<{ id: string }> }
 ) => {
     try {

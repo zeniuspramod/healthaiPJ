@@ -11,7 +11,7 @@
  * - Follow-up: Priority 3 (Queue 2000-2999)
  */
 
-import { db } from "@/lib/db";
+import { getDbClient } from "@/lib/db-client";
 
 /**
  * Visit type priority mapping
@@ -63,6 +63,7 @@ export async function generateQueueNumber(
   visitDate: Date,
   visitType: string
 ): Promise<number> {
+  const db = await getDbClient();
   // Get priority for this visit type
   const priority = getVisitPriority(visitType);
   const range = getQueueRange(priority);
@@ -124,6 +125,7 @@ export async function calculateQueuePosition(
   visitDate: Date,
   queueNumber: number
 ): Promise<number> {
+  const db = await getDbClient();
   const startOfDay = new Date(visitDate);
   startOfDay.setHours(0, 0, 0, 0);
   
@@ -161,6 +163,7 @@ export async function getQueueStatistics(
   tenantId: string,
   visitDate: Date
 ) {
+  const db = await getDbClient();
   const startOfDay = new Date(visitDate);
   startOfDay.setHours(0, 0, 0, 0);
   
@@ -189,7 +192,7 @@ export async function getQueueStatistics(
     total: visits.length,
   };
 
-  visits.forEach((visit) => {
+  visits.forEach((visit: any) => {
     const type = visit.visitType.toLowerCase() as VisitType;
     if (stats[type]) {
       stats[type].total++;

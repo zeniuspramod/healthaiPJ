@@ -58,18 +58,18 @@ export function StaffList({ staff, view, onEdit, onDelete }: StaffListProps) {
                             <div className="flex items-start justify-between">
                                 <div className="flex items-center gap-3">
                                     <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary font-semibold text-lg">
-                                        {member.user.firstName[0]}
-                                        {member.user.lastName[0]}
+                                        {member.user?.firstName?.[0] || 'U'}
+                                        {member.user?.lastName?.[0] || 'N'}
                                     </div>
                                     <div>
                                         <CardTitle className="text-lg">
-                                            {member.user.firstName} {member.user.lastName}
+                                            {member.user?.firstName || 'Unknown'} {member.user?.lastName || 'User'}
                                         </CardTitle>
                                         <p className="text-sm text-muted-foreground">{member.employeeId}</p>
                                     </div>
                                 </div>
-                                <Badge variant={member.user.isActive ? "default" : "secondary"}>
-                                    {member.user.isActive ? "Active" : "Inactive"}
+                                <Badge variant={member.user?.isActive ? "default" : "secondary"}>
+                                    {member.user?.isActive ? "Active" : "Inactive"}
                                 </Badge>
                             </div>
                         </CardHeader>
@@ -80,7 +80,7 @@ export function StaffList({ staff, view, onEdit, onDelete }: StaffListProps) {
                             </div>
                             <div className="flex items-center gap-2 text-sm">
                                 <Building2 className="h-4 w-4 text-muted-foreground" />
-                                <span>{member.department}</span>
+                                <span>Department ID: {member.departmentId}</span>
                             </div>
                             {member.specialization && (
                                 <div className="flex items-center gap-2 text-sm">
@@ -90,9 +90,9 @@ export function StaffList({ staff, view, onEdit, onDelete }: StaffListProps) {
                             )}
                             <div className="flex items-center gap-2 text-sm">
                                 <Mail className="h-4 w-4 text-muted-foreground" />
-                                <span className="truncate">{member.user.email}</span>
+                                <span className="truncate">{member.user?.email || 'No email'}</span>
                             </div>
-                            {member.user.phone && (
+                            {member.user?.phone && (
                                 <div className="flex items-center gap-2 text-sm">
                                     <Phone className="h-4 w-4 text-muted-foreground" />
                                     <span>{member.user.phone}</span>
@@ -164,7 +164,7 @@ export function StaffList({ staff, view, onEdit, onDelete }: StaffListProps) {
                                     <td className="px-4 py-3">
                                         <div>
                                             <div className="font-medium">
-                                                {member.user.firstName} {member.user.lastName}
+                                                {member.user?.firstName || 'Unknown'} {member.user?.lastName || 'User'}
                                             </div>
                                             <div className="text-sm text-muted-foreground">{member.employeeId}</div>
                                         </div>
@@ -173,18 +173,18 @@ export function StaffList({ staff, view, onEdit, onDelete }: StaffListProps) {
                                         <div className="text-sm">{member.position}</div>
                                     </td>
                                     <td className="px-4 py-3">
-                                        <div className="text-sm">{member.department}</div>
+                                        <div className="text-sm">Department ID: {member.departmentId}</div>
                                     </td>
                                     <td className="px-4 py-3">
-                                        <div className="text-sm">{member.user.email}</div>
-                                        <div className="text-xs text-muted-foreground">{member.user.phone}</div>
+                                        <div className="text-sm">{member.user?.email || 'No email'}</div>
+                                        <div className="text-xs text-muted-foreground">{member.user?.phone || 'No phone'}</div>
                                     </td>
                                     <td className="px-4 py-3">
                                         <div className="text-sm">{formatDate(member.joinDate)}</div>
                                     </td>
                                     <td className="px-4 py-3">
-                                        <Badge variant={member.user.isActive ? "default" : "secondary"} className="text-xs">
-                                            {member.user.isActive ? "Active" : "Inactive"}
+                                        <Badge variant={member.user?.isActive ? "default" : "secondary"} className="text-xs">
+                                            {member.user?.isActive ? "Active" : "Inactive"}
                                         </Badge>
                                     </td>
                                     <td className="px-4 py-3">

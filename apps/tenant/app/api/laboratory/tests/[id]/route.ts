@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server"
 import { auth } from "@/auth"
-import { db } from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 import { withLicense } from "@/lib/middleware/license-validation"
 
 // PUT /api/laboratory/tests/[id] - Update lab test
-export const PUT = withLicense('laboratory', async (request: NextRequest, { params }: { params: { id: string } }) => {
+export const PUT = withLicense('laboratory', async (request: Request, { params }: { params: Promise<{ id: string }> }) => {
     try {
         const session = await auth()
         if (!session?.user) {
@@ -15,6 +15,7 @@ export const PUT = withLicense('laboratory', async (request: NextRequest, { para
             return NextResponse.json({ error: "Forbidden - Admin access required" }, { status: 403 })
         }
 
+        const { id } = await params
         const body = await request.json()
         const {
             code,
@@ -36,9 +37,11 @@ export const PUT = withLicense('laboratory', async (request: NextRequest, { para
             return NextResponse.json({ error: "Missing required fields" }, { status: 400 })
         }
 
+        const db = await getDbClient()
+
         const test = await db.labTest.update({
             where: {
-                id: params.id,
+                id: id,
                 tenantId: session.user.tenantId, // Ensure ownership
             },
             data: {
@@ -68,16 +71,19 @@ export const PUT = withLicense('laboratory', async (request: NextRequest, { para
 })
 
 // GET /api/laboratory/tests/[id]
-export const GET = withLicense('laboratory', async (request: NextRequest, { params }: { params: { id: string } }) => {
+export const GET = withLicense('laboratory', async (request: Request, { params }: { params: Promise<{ id: string }> }) => {
     try {
         const session = await auth()
         if (!session?.user) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
+        const { id } = await params
+        const db = await getDbClient()
+
         const test = await db.labTest.findUnique({
             where: {
-                id: params.id,
+                id: id,
                 tenantId: session.user.tenantId,
             },
         })

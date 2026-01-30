@@ -104,17 +104,25 @@ export async function POST(request: NextRequest) {
             
             try {
                 // Create minimal tenant configuration using session data
+                const superAdminApiUrl = process.env.SUPER_ADMIN_API_URL
+                const superAdminApiKey = process.env.SUPER_ADMIN_API_KEY
+                
+                if (!superAdminApiUrl || !superAdminApiKey) {
+                    console.error('[PATIENT API] SUPER_ADMIN_API_URL or SUPER_ADMIN_API_KEY not configured')
+                    return errorResponse('Server configuration error', 500, 'CONFIG_ERROR')
+                }
+                
                 const createConfigData = {
                     tenantId: tenantId,
                     tenantName: session.user.tenantName || 'Default Tenant',
                     deploymentModel: (session.user.deploymentModel as 'shared' | 'isolated') || 'shared',
-                    superAdminApiUrl: process.env.SUPER_ADMIN_API_URL || 'http://localhost:3000',
-                    superAdminApiKey: process.env.SUPER_ADMIN_API_KEY || 'dev-key',
+                    superAdminApiUrl,
+                    superAdminApiKey,
                     timezone: 'UTC',
                     workingHoursStart: '09:00',
                     workingHoursEnd: '17:00',
                     appointmentDuration: 30,
-                    databaseConnectionString: null
+                    databaseConnectionString: undefined
                 }
                 
                 tenantConfig = await TenantConfigService.createConfig(createConfigData)
@@ -126,11 +134,11 @@ export async function POST(request: NextRequest) {
                 tenantConfig = {
                     tenantName: session.user.tenantName || 'Default Tenant'
                 } as any
-                console.log(`[PATIENT API] Using fallback tenant name: ${tenantConfig.tenantName}`)
+                console.log(`[PATIENT API] Using fallback tenant name: ${tenantConfig?.tenantName}`)
             }
         }
 
-        const tenantName = tenantConfig.tenantName
+        const tenantName = tenantConfig?.tenantName || 'Default Tenant'
 
         // Delegate creation to PatientService
         const patient = await patientService.createPatient(validatedData, tenantName)

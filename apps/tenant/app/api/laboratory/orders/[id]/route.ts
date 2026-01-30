@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { auth } from "@/auth"
-import { db } from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 
 // GET /api/laboratory/orders/[id] - Get specific lab order
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -10,6 +10,8 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
         if (!session?.user) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
+
+        const db = await getDbClient()
 
         const order = await db.labOrder.findUnique({
             where: { id },
@@ -32,7 +34,11 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
                     },
                 },
                 samples: true,
-
+                results: {
+                    include: {
+                        resultItems: true,
+                    },
+                },
             },
         })
 
@@ -63,6 +69,8 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
 
         const body = await request.json()
         const { status } = body
+
+        const db = await getDbClient()
 
         // Verify order exists and belongs to tenant
         const existingOrder = await db.labOrder.findUnique({
@@ -105,6 +113,8 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
         if (!session?.user) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
+
+        const db = await getDbClient()
 
         // Verify order exists and belongs to tenant
         const existingOrder = await db.labOrder.findUnique({

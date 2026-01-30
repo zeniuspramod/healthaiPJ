@@ -525,7 +525,7 @@ export default function InpatientPage() {
                                   <Badge variant="outline" className="text-xs mb-2">
                                     {bed.status}
                                   </Badge>
-                                  <div className="text-xs text-muted-foreground">${bed.dailyRate}/day</div>
+                                  <div className="text-xs text-muted-foreground">Rs {bed.dailyRate}/day</div>
                                 </div>
                               )
                             })}

@@ -12,6 +12,7 @@ import {
 
 export async function POST(req: NextRequest) {
     const logContext = createLogContext(req, null, 'CREATE_PHARMACY_SALE', 'pharmacy_transaction')
+    let patientId: string | undefined, items: any[] | undefined; // Declare outside try block for catch access
     
     try {
         const session = await auth()
@@ -26,7 +27,9 @@ export async function POST(req: NextRequest) {
         })
 
         const body = await req.json()
-        const { patientId, items, paymentMethod, notes, prescriptionId, transactionType } = body
+        patientId = body.patientId
+        items = body.items
+        const { paymentMethod, notes, prescriptionId, transactionType } = body
 
         // Validation
         if (!patientId) {
@@ -58,7 +61,7 @@ export async function POST(req: NextRequest) {
         const result = await prisma.$transaction(async (tx: any) => {
             // Check stock availability and get medication details
             const medicationDetails = []
-            for (const item of items) {
+            for (const item of items!) {
                 const medication = await tx.medication.findUnique({
                     where: { id: item.medicationId },
                 })
@@ -102,7 +105,7 @@ export async function POST(req: NextRequest) {
                 return {
                     medicationId: med.id,
                     medicationName: med.name,
-                    batchNumber: items[index].batchNumber || null,
+                    batchNumber: items![index].batchNumber || null,
                     quantity: med.requestedQuantity,
                     unitPrice: med.unitPrice,
                     total: itemTotal,
@@ -195,8 +198,8 @@ export async function POST(req: NextRequest) {
     } catch (error: any) {
         await logError('PHARMACY_SALE_ERROR', error, {
             ...logContext,
-            patientId: body?.patientId,
-            itemCount: body?.items?.length,
+            patientId,
+            itemCount: items?.length,
         })
         
         return createErrorResponse(

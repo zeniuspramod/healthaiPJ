@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { auth } from "@/auth"
-import { db } from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 
 // PATCH /api/laboratory/samples/[id] - Update sample status
 export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -13,6 +13,8 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
 
         const body = await request.json()
         const { status, rejectionReason, notes } = body
+
+        const db = await getDbClient()
 
         // Verify sample exists and belongs to tenant
         const existingSample = await db.labSample.findUnique({

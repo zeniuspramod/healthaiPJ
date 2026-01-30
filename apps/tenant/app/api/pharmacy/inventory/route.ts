@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import { auth } from "@/auth"
-import { db } from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 import { withLicense } from "@/lib/middleware/license-validation"
 
 export const GET = withLicense('pharmacy', async (req: Request) => {
@@ -17,6 +17,7 @@ export const GET = withLicense('pharmacy', async (req: Request) => {
             return new NextResponse("Medication ID is required", { status: 400 })
         }
 
+        const db = await getDbClient();
         const movements = await db.stockMovement.findMany({
             where: {
                 tenantId: session.user.tenantId,
@@ -47,6 +48,8 @@ export const POST = withLicense('pharmacy', async (req: Request) => {
         if (!medicationId || !type || !quantity) {
             return new NextResponse("Missing required fields", { status: 400 })
         }
+
+        const db = await getDbClient();
 
         const medication = await db.medication.findUnique({
             where: { id: medicationId },

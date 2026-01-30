@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { auth } from "@/auth"
-import { db } from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 import { TokenService } from "@healthai/services"
 
 export const dynamic = 'force-dynamic'
@@ -16,6 +16,7 @@ export async function GET(request: NextRequest) {
         const { searchParams } = new URL(request.url)
         const series = searchParams.get('series') || undefined
 
+        const db = await getDbClient();
         const tokenService = new TokenService(db, tenantId)
         const tokens = await tokenService.getActiveTokens(series)
 

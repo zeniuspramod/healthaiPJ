@@ -492,7 +492,7 @@ class ProductionMigrationRunner {
           tenantName: migrationResult.tenantName,
           totalUsers: validationResult.totalUsers,
           validatedUsers: validationResult.validatedUsers,
-          isValid: validationResult.isValid && authTests.passed,
+          isValid: validationResult.isValid && authTests.passed === authTests.total,
           authenticationTests: authTests.total,
           passedTests: authTests.passed,
           errors: [...validationResult.errors, ...authTests.errors]
@@ -519,7 +519,7 @@ class ProductionMigrationRunner {
    * Perform authentication tests
    */
   private async performAuthenticationTests(tenantId: string): Promise<{ total: number, passed: number, errors: string[] }> {
-    const result = { total: 0, passed: 0, errors: [] }
+    const result: { total: number, passed: number, errors: string[] } = { total: 0, passed: 0, errors: [] }
     
     try {
       const { db: tenantDb } = await getTenantContext(tenantId)

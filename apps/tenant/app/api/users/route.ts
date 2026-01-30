@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import prisma from '@/lib/db'
+import { getDbClient } from "@/lib/db-client"
 import { auth } from '@/auth'
 import { UserCreationService } from '@healthai/services'
 import { successResponse, errorResponse, handleApiError } from '@/lib/api-utils'
@@ -23,6 +23,8 @@ export async function GET(request: NextRequest) {
         if (role) {
             where.role = role
         }
+
+        const prisma = await getDbClient()
 
         const users = await prisma.user.findMany({
             where,
@@ -93,7 +95,7 @@ export async function POST(request: NextRequest) {
                 portal: 'tenant',
                 phone: body.phone || '',
             })
-
+ const prisma = await getDbClient()
             // Fetch the created user profile for response
             const user = await prisma.user.findUnique({
                 where: { id: result.userId },

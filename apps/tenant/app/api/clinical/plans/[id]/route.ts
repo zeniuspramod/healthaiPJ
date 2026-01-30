@@ -22,9 +22,6 @@ export async function GET(
             include: {
                 patient: true,
                 doctor: true,
-                interventions: true,
-                medications: true,
-                careTeam: true,
             },
         })
 
@@ -56,7 +53,6 @@ export async function PATCH(
             startDate,
             endDate,
             status,
-            notes,
         } = body
 
         const prisma = await getDbClient()
@@ -70,12 +66,10 @@ export async function PATCH(
                 startDate: startDate ? new Date(startDate) : undefined,
                 endDate: endDate ? new Date(endDate) : undefined,
                 status,
-                notes,
             },
             include: {
-                goals: true,
-                interventions: true,
-                medications: true,
+                patient: true,
+                doctor: true,
             },
         })
 

@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server"
 import { auth } from "@/auth"
-import { db } from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 import { withLicense } from "@/lib/middleware/license-validation"
 
 // POST /api/laboratory/packages
-export const POST = withLicense('laboratory', async (request: NextRequest) => {
+export const POST = withLicense('laboratory', async (request: Request) => {
     try {
         const session = await auth()
         if (!session?.user) {
@@ -22,6 +22,7 @@ export const POST = withLicense('laboratory', async (request: NextRequest) => {
             return NextResponse.json({ error: "Missing required fields" }, { status: 400 })
         }
 
+        const db = await getDbClient();
         // Calculate total duration from selected tests
         const selectedTests = await db.labTest.findMany({
             where: {
@@ -63,15 +64,17 @@ export const POST = withLicense('laboratory', async (request: NextRequest) => {
 })
 
 // GET /api/laboratory/packages
-export const GET = withLicense('laboratory', async (request: NextRequest) => {
+export const GET = withLicense('laboratory', async (request: Request) => {
     try {
         const session = await auth()
         if (!session?.user) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
-        const searchParams = request.nextUrl.searchParams
+        const { searchParams } = new URL(request.url)
         const activeOnly = searchParams.get("active") === "true"
+
+        const db = await getDbClient();
 
         const packages = await db.labPackage.findMany({
             where: {

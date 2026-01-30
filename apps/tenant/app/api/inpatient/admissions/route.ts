@@ -12,7 +12,9 @@ export const GET = withLicense('inpatient', async (req: Request) => {
         }
 
         const tenantId = session.user.tenantId
-        const prisma = await getDbClient(tenantId)
+        const userRole = session.user.role
+        const userId = session.user.id
+        const prisma = await getDbClient()
 
         const { searchParams } = new URL(req.url)
         const status = searchParams.get("status")
@@ -24,6 +26,11 @@ export const GET = withLicense('inpatient', async (req: Request) => {
 
         if (status && status !== "all") {
             where.status = status
+        }
+
+        // IMPORTANT: If user is a doctor, automatically filter to show only their admissions
+        if (userRole === "doctor") {
+            where.doctorId = userId
         }
 
         const admissions = await prisma.admission.findMany({
@@ -82,7 +89,7 @@ export const POST = withLicense('inpatient', async (req: Request) => {
         }
 
         const tenantId = session.user.tenantId
-        const prisma = await getDbClient(tenantId)
+        const prisma = await getDbClient()
 
         const body = await req.json()
         const {

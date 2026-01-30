@@ -4,7 +4,7 @@ import { getJoinInfo } from '@healthai/services'
 import { withLicense } from '@/lib/middleware/license-validation'
 
 export const GET = withLicense('telehealth', async (
-    request: NextRequest,
+    request: Request,
     { params }: { params: Promise<{ appointmentId: string }> }
 ) => {
     try {

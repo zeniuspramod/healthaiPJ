@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import prisma from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 import { auth } from "@/auth"
 
 export async function GET(req: NextRequest) {
@@ -36,7 +36,9 @@ export async function GET(req: NextRequest) {
             where.threadId = threadId
         }
 
-        const messages = await prisma.message.findMany({
+        const db = await getDbClient();
+
+        const messages = await db.message.findMany({
             where,
             orderBy: { sentAt: "desc" },
             include: {
@@ -66,7 +68,9 @@ export async function POST(req: NextRequest) {
             return new NextResponse("Missing required fields", { status: 400 })
         }
 
-        const message = await prisma.message.create({
+        const db = await getDbClient();
+
+        const message = await db.message.create({
             data: {
                 tenantId: session.user.tenantId,
                 patientId: receiverId, // Assuming message is for a patient

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import prisma from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 import { auth } from "@/auth"
 import { successResponse, errorResponse, handleApiError } from "@/lib/api-utils"
 
@@ -27,7 +27,9 @@ export async function GET(request: NextRequest) {
         const startDate = new Date()
         startDate.setDate(startDate.getDate() - days)
 
-        const vitalSigns = await prisma.vitalSign.findMany({
+        const db = await getDbClient();
+
+        const vitalSigns = await db.vitalSign.findMany({
             where: {
                 patientId,
                 tenantId: session.user.tenantId,
@@ -86,7 +88,9 @@ export async function POST(request: NextRequest) {
             bmi = parseFloat((weight / (heightInMeters * heightInMeters)).toFixed(2))
         }
 
-        const vitalSign = await prisma.vitalSign.create({
+        const db = await getDbClient();
+
+        const vitalSign = await db.vitalSign.create({
             data: {
                 tenantId: session.user.tenantId,
                 patientId,

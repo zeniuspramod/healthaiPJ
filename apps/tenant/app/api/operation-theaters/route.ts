@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import prisma from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 import { createOperationTheaterSchema } from "@/lib/validations/operation-theater"
 import { auth } from "@/auth"
 export async function GET(request: NextRequest) {
@@ -14,7 +14,10 @@ export async function GET(request: NextRequest) {
             tenantId: session.user.tenantId,
         }
         if (status) where.status = status
-        const theaters = await prisma.operationTheater.findMany({
+
+        const db = await getDbClient();
+
+        const theaters = await db.operationTheater.findMany({
             where,
             include: {
                 _count: {
@@ -47,7 +50,10 @@ export async function POST(request: NextRequest) {
         }
         const body = await request.json()
         const validatedData = createOperationTheaterSchema.parse(body)
-        const theater = await prisma.operationTheater.create({
+
+        const db = await getDbClient();
+
+        const theater = await db.operationTheater.create({
             data: {
                 ...validatedData,
                 tenantId: session.user.tenantId,

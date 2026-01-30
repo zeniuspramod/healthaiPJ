@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { auth } from "@/auth"
 import { AISchedulerService } from "@/lib/services/ai-scheduler-service"
 import { createAppointment } from "@/lib/hooks/use-appointments"
-import prisma from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 
 /**
  * POST /api/ai/schedule-appointment
@@ -18,7 +18,7 @@ export async function POST(request: NextRequest) {
             )
         }
 
-        const body = await request.json()
+        const prisma = await getDbClient();        const body = await request.json()
         const { action, ...data } = body
 
         const schedulerService = new AISchedulerService()

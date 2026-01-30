@@ -1,4 +1,4 @@
-﻿// Integration Provider Templates
+// Integration Provider Templates
 // Defines available integrations and their configuration requirements
 
 import type { IntegrationTemplate } from "./types"

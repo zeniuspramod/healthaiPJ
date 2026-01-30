@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server"
 import { auth } from "@/auth"
-import { db } from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 import { withLicense } from "@/lib/middleware/license-validation"
 
 // GET /api/laboratory/samples - Get all lab samples
-export const GET = withLicense('laboratory', async (request: NextRequest) => {
+export const GET = withLicense('laboratory', async (request: Request) => {
     try {
         const session = await auth()
         if (!session?.user) {
@@ -27,6 +27,7 @@ export const GET = withLicense('laboratory', async (request: NextRequest) => {
             where.labOrderId = labOrderId
         }
 
+        const db = await getDbClient();
         const samples = await db.labSample.findMany({
             where,
             include: {
@@ -54,7 +55,7 @@ export const GET = withLicense('laboratory', async (request: NextRequest) => {
 })
 
 // POST /api/laboratory/samples - Register sample collection
-export const POST = withLicense('laboratory', async (request: NextRequest) => {
+export const POST = withLicense('laboratory', async (request: Request) => {
     try {
         const session = await auth()
         if (!session?.user) {
@@ -68,6 +69,8 @@ export const POST = withLicense('laboratory', async (request: NextRequest) => {
         if (!labOrderId || !sampleType) {
             return NextResponse.json({ error: "Missing required fields" }, { status: 400 })
         }
+
+        const db = await getDbClient();
 
         // Verify lab order exists
         const labOrder = await db.labOrder.findUnique({

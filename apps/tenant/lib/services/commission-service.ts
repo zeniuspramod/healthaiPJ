@@ -1,4 +1,4 @@
-import { db } from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 
 export class CommissionService {
     /**
@@ -16,6 +16,7 @@ export class CommissionService {
         itemId?: string, // testId or packageId
         itemType: 'TEST' | 'PACKAGE' = 'TEST'
     ): Promise<number | null> {
+        const db = await getDbClient()
         // Fetch all applicable rules
         const rules = await db.commissionRule.findMany({
             where: {
@@ -46,7 +47,7 @@ export class CommissionService {
         // Priority 2: Provider + Universal
         // Priority 3: Global + Specific Item
         // Priority 4: Global + Universal
-        const sortedRules = rules.sort((a, b) => {
+        const sortedRules = rules.sort((a: any, b: any) => {
             const scoreA = (a.referringProviderId ? 4 : 0) + ((a.testId || a.packageId) ? 2 : 0)
             const scoreB = (b.referringProviderId ? 4 : 0) + ((b.testId || b.packageId) ? 2 : 0)
             return scoreB - scoreA // Descending score
@@ -75,6 +76,7 @@ export class CommissionService {
     ) {
         if (amount <= 0) return
 
+        const db = await getDbClient()
         await db.commissionLedger.create({
             data: {
                 tenantId,

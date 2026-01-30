@@ -8,7 +8,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { Calendar, FileText, MapPin, Video } from "lucide-react"
 import { formatDateTime } from "@/lib/utils/date-utils"
 import { Appointment } from "@/lib/types"
-import { NewAppointmentDialog } from "../../appointments/new-appointment-dialog"
+import { EnhancedAppointmentDialog } from "../../appointments/enhanced-appointment-dialog"
+import { AppointmentDetailsDialog } from "../../appointments/appointment-details-dialog"
 
 interface AppointmentsTableProps {
   appointments: Appointment[]
@@ -16,10 +17,18 @@ interface AppointmentsTableProps {
 }
 
 export function AppointmentsTable({ appointments, patientId }: AppointmentsTableProps) {
+  const [selectedAppointmentId, setSelectedAppointmentId] = useState<string | null>(null)
+  const [isDetailsOpen, setIsDetailsOpen] = useState(false)
+
   // Sort appointments by date (newest first)
   const sortedAppointments = [...appointments].sort(
     (a, b) => new Date(b.appointmentDate).getTime() - new Date(a.appointmentDate).getTime()
   )
+
+  const handleViewDetails = (appointmentId: string) => {
+    setSelectedAppointmentId(appointmentId)
+    setIsDetailsOpen(true)
+  }
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -42,7 +51,7 @@ export function AppointmentsTable({ appointments, patientId }: AppointmentsTable
     <Card>
       <CardHeader className="flex flex-row items-center justify-between pb-2">
         <CardTitle className="text-base font-medium">Appointments History</CardTitle>
-        <NewAppointmentDialog patientId={patientId} />
+        <EnhancedAppointmentDialog patientId={patientId} />
       </CardHeader>
       <CardContent>
         {sortedAppointments.length > 0 ? (
@@ -87,12 +96,16 @@ export function AppointmentsTable({ appointments, patientId }: AppointmentsTable
                       </Badge>
                     </TableCell>
                     <TableCell>
-                      <div className="max-w-[200px] truncate text-sm text-muted-foreground" title={appointment.reason}>
-                        {appointment.reason}
+                      <div className="max-w-[200px] truncate text-sm text-muted-foreground" title={appointment.reasonForVisit}>
+                        {appointment.reasonForVisit}
                       </div>
                     </TableCell>
                     <TableCell className="text-right">
-                      <Button variant="ghost" size="sm">
+                      <Button 
+                        variant="ghost" 
+                        size="sm"
+                        onClick={() => handleViewDetails(appointment.id)}
+                      >
                         <FileText className="h-4 w-4 mr-2" />
                         Details
                       </Button>
@@ -112,6 +125,16 @@ export function AppointmentsTable({ appointments, patientId }: AppointmentsTable
           </div>
         )}
       </CardContent>
+
+      {/* Appointment Details Dialog */}
+      <AppointmentDetailsDialog
+        appointmentId={selectedAppointmentId}
+        open={isDetailsOpen}
+        onOpenChange={setIsDetailsOpen}
+        onAppointmentUpdated={() => {
+          // Optionally refresh appointments list here
+        }}
+      />
     </Card>
   )
 }

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import prisma from '@/lib/db'
+import { getDbClient } from "@/lib/db-client"
 import { successResponse, errorResponse, handleApiError } from '@/lib/api-utils'
 import { updateAppointmentSchema } from '@/lib/validations/appointment'
 import { auth } from '@/auth'
@@ -20,6 +20,8 @@ export async function GET(
         }
 
         const { id } = await params
+
+        const prisma = await getDbClient()
 
         const appointment = await prisma.appointment.findFirst({
             where: {
@@ -59,6 +61,8 @@ export async function PUT(
         const { id } = await params
         const body = await request.json()
         const validatedData = updateAppointmentSchema.parse(body)
+
+        const prisma = await getDbClient()
 
         // Get the existing appointment first
         const existingAppointment = await prisma.appointment.findFirst({
@@ -186,7 +190,7 @@ export async function DELETE(
         }
 
         const { id } = await params
-
+const prisma = await getDbClient()
         const deleted = await prisma.appointment.deleteMany({
             where: {
                 id,

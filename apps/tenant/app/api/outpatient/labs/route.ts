@@ -27,6 +27,8 @@ export async function POST(req: Request) {
                 patientId,
                 doctorId: session.user.id,
                 orderNumber,
+                testCode: testIds.map((t: any) => t.id).join(','), // Required field
+                testName: testIds.map((t: any) => t.name).join(', '), // Required field
                 orderDate: new Date(orderDate || new Date()),
                 status: "ordered",
                 priority: priority || "routine",

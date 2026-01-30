@@ -54,6 +54,7 @@ export function CreateVisitDialog({ onVisitCreated, trigger }: CreateVisitDialog
     const router = useRouter()
 
     const form = useForm<z.infer<typeof formSchema>>({
+        // @ts-ignore - Zod version compatibility issue between zod v3 and @hookform/resolvers
         resolver: zodResolver(formSchema),
         defaultValues: {
             patientId: "",

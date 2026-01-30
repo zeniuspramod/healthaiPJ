@@ -78,7 +78,7 @@ export async function POST(request: Request) {
         const contentType = response.headers.get('content-type')
         
         await logInfo('TENANT_REGISTRATION_REQUEST', 'Tenant registration request sent to super admin', {
-            tenantName: tenant.name,
+            tenantName: organization.name,
             adminEmail: admin.email,
             status: response.status,
             contentType,
@@ -111,8 +111,8 @@ export async function POST(request: Request) {
             }
 
             await logError('TENANT_REGISTRATION_FAILED', errorMessage, {
-                tenantName: tenantPayload.tenant?.name,
-                adminEmail: tenantPayload.admin?.email,
+                tenantName: organization.name,
+                adminEmail: admin.email,
                 status: response.status,
                 errorMessage,
             })
@@ -125,8 +125,8 @@ export async function POST(request: Request) {
         // Log successful registration
         await logInfo('TENANT_REGISTRATION_SUCCESS', 'Tenant registered successfully', {
             tenantId: result.id,
-            tenantName: tenantPayload.tenant?.name,
-            adminEmail: tenantPayload.admin?.email,
+            tenantName: organization.name,
+            adminEmail: admin.email,
         })
 
         // 3. Return success
@@ -137,8 +137,8 @@ export async function POST(request: Request) {
 
     } catch (error: any) {
         await logError('TENANT_REGISTRATION_ERROR', error, {
-            tenantName: body?.organization?.name,
-            adminEmail: body?.admin?.email,
+            tenantName: "body?.organization?.name",
+            adminEmail: "body?.admin?.email",
             errorMessage: error.message,
             errorStack: error.stack,
         })

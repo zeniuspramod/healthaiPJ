@@ -23,7 +23,7 @@ const {
   defineDmmfProperty,
   Public,
   getRuntime
-} = require('./runtime/library.js')
+} = require('./runtime/binary.js')
 
 
 const Prisma = {}
@@ -1521,11 +1521,11 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "C:\\Apps\\healthai-dev\\healthai-platform\\packages\\database\\src\\generated\\diagnostic-client",
+      "value": "C:\\Users\\pramo\\OneDrive - Zenius IT Services Private Limited\\healthai\\healthai-platform_main\\healthai-platform\\packages\\database\\src\\generated\\diagnostic-client",
       "fromEnvVar": null
     },
     "config": {
-      "engineType": "library"
+      "engineType": "binary"
     },
     "binaryTargets": [
       {
@@ -1535,7 +1535,7 @@ const config = {
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "C:\\Apps\\healthai-dev\\healthai-platform\\packages\\database\\prisma\\diagnostic\\schema.prisma",
+    "sourceFilePath": "C:\\Users\\pramo\\OneDrive - Zenius IT Services Private Limited\\healthai\\healthai-platform_main\\healthai-platform\\packages\\database\\prisma\\diagnostic\\schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {
@@ -1549,7 +1549,6 @@ const config = {
     "db"
   ],
   "activeProvider": "postgresql",
-  "postinstall": false,
   "inlineDatasources": {
     "db": {
       "url": {
@@ -1585,7 +1584,7 @@ defineDmmfProperty(exports.Prisma, config.runtimeDataModel)
 config.engineWasm = undefined
 
 
-const { warnEnvConflicts } = require('./runtime/library.js')
+const { warnEnvConflicts } = require('./runtime/binary.js')
 
 warnEnvConflicts({
     rootEnvPath: config.relativeEnvPaths.rootEnvPath && path.resolve(config.dirname, config.relativeEnvPaths.rootEnvPath),
@@ -1597,8 +1596,8 @@ exports.PrismaClient = PrismaClient
 Object.assign(exports, Prisma)
 
 // file annotations for bundling tools to include these files
-path.join(__dirname, "query_engine-windows.dll.node");
-path.join(process.cwd(), "src/generated/diagnostic-client/query_engine-windows.dll.node")
+path.join(__dirname, "query-engine-windows");
+path.join(process.cwd(), "src/generated/diagnostic-client/query-engine-windows")
 // file annotations for bundling tools to include these files
 path.join(__dirname, "schema.prisma");
 path.join(process.cwd(), "src/generated/diagnostic-client/schema.prisma")

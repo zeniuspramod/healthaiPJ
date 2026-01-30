@@ -11,6 +11,7 @@ import {
     SelectValue,
 } from "@healthai/ui"
 import { cn } from "@/lib/utils"
+import { useDepartments } from "@/lib/hooks/use-departments"
 
 export interface StaffFiltersState {
     department?: string
@@ -29,6 +30,8 @@ export function StaffFilters({
     onFiltersChange,
     className,
 }: StaffFiltersProps) {
+    const { departments, isLoading: departmentsLoading } = useDepartments()
+    
     const handleFilterChange = (key: keyof StaffFiltersState, value: any) => {
         onFiltersChange({
             ...filters,
@@ -69,17 +72,17 @@ export function StaffFilters({
                         </SelectTrigger>
                         <SelectContent>
                             <SelectItem value="all">All Departments</SelectItem>
-                            <SelectItem value="Cardiology">Cardiology</SelectItem>
-                            <SelectItem value="Neurology">Neurology</SelectItem>
-                            <SelectItem value="Pediatrics">Pediatrics</SelectItem>
-                            <SelectItem value="Orthopedics">Orthopedics</SelectItem>
-                            <SelectItem value="Emergency">Emergency</SelectItem>
-                            <SelectItem value="Surgery">Surgery</SelectItem>
-                            <SelectItem value="Radiology">Radiology</SelectItem>
-                            <SelectItem value="Laboratory">Laboratory</SelectItem>
-                            <SelectItem value="Pharmacy">Pharmacy</SelectItem>
-                            <SelectItem value="Nursing">Nursing</SelectItem>
-                            <SelectItem value="Administration">Administration</SelectItem>
+                            {departmentsLoading ? (
+                                <div className="px-2 py-1 text-sm text-muted-foreground">Loading departments...</div>
+                            ) : departments.length === 0 ? (
+                                <div className="px-2 py-1 text-sm text-muted-foreground">No departments found</div>
+                            ) : (
+                                departments.map((dept) => (
+                                    <SelectItem key={dept.id} value={dept.id}>
+                                        {dept.name}
+                                    </SelectItem>
+                                ))
+                            )}
                         </SelectContent>
                     </Select>
                 </div>

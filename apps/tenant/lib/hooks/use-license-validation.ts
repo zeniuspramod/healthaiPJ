@@ -52,7 +52,9 @@ export function useLicenseValidation(featureKey: string): UseLicenseValidationRe
         license.isActive && (
           license.key === featureKey ||
           license.key.includes(featureKey) ||
-          featureKey.startsWith(license.key)
+          featureKey.includes(license.key) ||
+          license.key.toLowerCase().includes(featureKey.toLowerCase()) ||
+          featureKey.toLowerCase().includes(license.key.toLowerCase())
         )
       )
 

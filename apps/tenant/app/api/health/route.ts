@@ -51,10 +51,9 @@ export async function GET(request: NextRequest) {
 
     // 2. Database connectivity check
     try {
-      const { getApplicationClient } = await import('@healthai/database')
-      const db = getApplicationClient()
+      const { sharedApplicationDb } = await import('@healthai/database')
       const dbStartTime = Date.now()
-      await db.$queryRaw`SELECT 1`
+      await sharedApplicationDb.$queryRaw`SELECT 1`
       const dbResponseTime = Date.now() - dbStartTime
       checks.checks.database = true
       

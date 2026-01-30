@@ -68,7 +68,7 @@ export default function StaffManagementPage() {
 
   // Calculate stats
   const totalStaff = staff.length
-  const activeStaff = staff.filter((s) => s.user.isActive).length
+  const activeStaff = staff.filter((s) => s.user?.isActive).length
   const departments = new Set(staff.map((s) => s.departmentId)).size
   const avgRating = 0 // staff.reduce((sum, s) => sum + (s.performanceRating || 0), 0) / (staff.filter(s => s.performanceRating).length || 1)
 

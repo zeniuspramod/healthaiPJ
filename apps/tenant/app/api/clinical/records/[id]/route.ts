@@ -41,8 +41,6 @@ export async function GET(
                         lastName: true,
                     },
                 },
-                attachments: true,
-                prescriptions: true,
             },
         })
 
@@ -114,31 +112,13 @@ export async function PUT(
                 visitDate: new Date(visitDate),
                 chiefComplaint,
                 diagnosis,
-                treatment,
+                prescription: prescriptions ? JSON.stringify(prescriptions) : null,
                 notes: notes || "",
-                symptoms: symptoms || [],
-                // Vitals
-                temperature: vitals?.temperature || null,
-                bloodPressure: vitals?.bloodPressure || null,
-                heartRate: vitals?.heartRate || null,
-                respiratoryRate: vitals?.respiratoryRate || null,
-                oxygenSaturation: vitals?.oxygenSaturation || null,
-                weight: vitals?.weight || null,
-                height: vitals?.height || null,
-                // Update prescriptions: delete existing and create new ones
-                prescriptions: {
-                    deleteMany: {},
-                    create: prescriptions?.map((p) => ({
-                        medication: p.medication,
-                        dosage: p.dosage,
-                        frequency: p.frequency,
-                        duration: p.duration,
-                        instructions: p.instructions || "",
-                    })) || [],
-                },
+                symptoms: symptoms ? (Array.isArray(symptoms) ? symptoms.join(', ') : symptoms) : null,
             },
             include: {
-                prescriptions: true,
+                patient: true,
+                doctor: true,
             },
         })
 

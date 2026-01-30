@@ -80,6 +80,7 @@ export function EditRecordDialog({ record, open, onOpenChange, onSuccess }: Edit
     const [symptomInput, setSymptomInput] = useState("")
 
     const form = useForm({
+        // @ts-ignore - Zod version compatibility issue between zod v3 and @hookform/resolvers
         resolver: zodResolver(medicalRecordSchema),
         defaultValues: {
             patientId: "",
