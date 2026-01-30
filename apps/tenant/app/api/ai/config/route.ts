@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
-import { db } from "@/lib/db";
+import { getDbClient } from "@/lib/db-client";
 
 export async function GET(req: Request) {
     try {
         const session = await auth();
         if (!session) return new NextResponse("Unauthorized", { status: 401 });
 
+        const db = await getDbClient();
         const agents = await db.agentSystem.findMany({
             where: { tenantId: session.user.tenantId }
         });
@@ -30,6 +31,7 @@ export async function POST(req: Request) {
         const body = await req.json();
         const { key, status, name, version } = body;
 
+        const db = await getDbClient();
         const agent = await db.agentSystem.upsert({
             where: {
                 tenantId_key: {

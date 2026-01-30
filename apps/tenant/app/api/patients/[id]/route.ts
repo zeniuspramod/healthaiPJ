@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server'
-import prisma from '@/lib/db'
+import { getDbClient } from "@/lib/db-client"
 import { successResponse, errorResponse, handleApiError } from '@/lib/api-utils'
 import { updatePatientSchema } from '@/lib/validations/patient'
 import { auth } from '@/auth'
@@ -19,7 +19,7 @@ export async function GET(
         }
 
         const { id } = await params
-
+ const prisma = await getDbClient()
         const patient = await prisma.patient.findFirst({
             where: {
                 id,
@@ -29,13 +29,87 @@ export async function GET(
                 appointments: {
                     take: 10,
                     orderBy: { appointmentDate: 'desc' },
+                    include: {
+                        doctor: {
+                            select: {
+                                id: true,
+                                firstName: true,
+                                lastName: true,
+                                email: true,
+                            },
+                        },
+                        patient: {
+                            select: {
+                                id: true,
+                                firstName: true,
+                                lastName: true,
+                                email: true,
+                                phone: true,
+                            },
+                        },
+                    },
                 },
                 medicalRecords: {
                     take: 20,
                     orderBy: { visitDate: 'desc' },
+                    include: {
+                        doctor: {
+                            select: {
+                                id: true,
+                                firstName: true,
+                                lastName: true,
+                            },
+                        },
+                    },
                 },
                 treatmentPlans: {
-                    where: { status: 'active' },
+                    orderBy: { startDate: 'desc' },
+                    include: {
+                        doctor: {
+                            select: {
+                                id: true,
+                                firstName: true,
+                                lastName: true,
+                            },
+                        },
+                    },
+                },
+                surgeries: {
+                    orderBy: { scheduledDate: 'desc' },
+                    include: {
+                        surgeon: {
+                            select: {
+                                id: true,
+                                firstName: true,
+                                lastName: true,
+                            },
+                        },
+                        operationTheater: {
+                            select: {
+                                id: true,
+                                name: true,
+                                location: true,
+                            },
+                        },
+                    },
+                },
+                admissions: {
+                    orderBy: { admissionDate: 'desc' },
+                    include: {
+                        bedAssignments: {
+                            include: {
+                                bed: {
+                                    include: {
+                                        ward: true,
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
+                outpatientVisits: {
+                    orderBy: { visitDate: 'desc' },
+                    take: 20,
                 },
                 invoices: {
                     take: 5,
@@ -113,7 +187,7 @@ export async function PUT(
     request: NextRequest,
     { params }: { params: Promise<{ id: string }> }
 ) {
-    try {
+    try { const prisma = await getDbClient()
         const session = await auth()
         if (!session?.user) {
             return errorResponse('Unauthorized', 401, 'UNAUTHORIZED')
@@ -158,7 +232,7 @@ export async function PATCH(
     request: NextRequest,
     { params }: { params: Promise<{ id: string }> }
 ) {
-    try {
+    try { const prisma = await getDbClient()
         const session = await auth()
         if (!session?.user) {
             return errorResponse('Unauthorized', 401, 'UNAUTHORIZED')
@@ -205,7 +279,7 @@ export async function DELETE(
         }
 
         const { id } = await params
-
+ const prisma = await getDbClient()
         const deleted = await prisma.patient.deleteMany({
             where: {
                 id,

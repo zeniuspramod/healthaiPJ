@@ -184,6 +184,54 @@ export class LicenseValidationService {
      * Internal method to refresh licenses
      */
     private static async doRefreshLicenses(tenantId: string): Promise<LicenseType[]> {
+        // Try database fallback first for faster response
+        try {
+            const { managementDb } = await import('@healthai/database')
+
+            const subscriptions = await managementDb.subscription.findMany({
+                where: {
+                    tenantId,
+                    status: 'active',
+                    endDate: { gte: new Date() }
+                },
+                include: {
+                    licenses: {
+                        where: { isActive: true },
+                        include: { licenseType: true }
+                    }
+                }
+            })
+
+            const licenses: LicenseType[] = []
+            for (const sub of subscriptions) {
+                for (const license of sub.licenses) {
+                    licenses.push({
+                        id: license.licenseType.id,
+                        key: license.licenseType.key,
+                        name: license.licenseType.name,
+                        description: license.licenseType.description || '',
+                        category: license.licenseType.category as 'module' | 'feature' | 'capacity',
+                        isActive: license.isActive,
+                        quantity: license.quantity || undefined,
+                        hasQuantity: license.licenseType.hasQuantity,
+                        createdAt: license.licenseType.createdAt,
+                        updatedAt: license.licenseType.updatedAt,
+                    })
+                }
+            }
+
+            if (licenses.length > 0) {
+                console.log(`[LICENSE VALIDATION] Found ${licenses.length} licenses from management DB`)
+                // Cache the data
+                this.setMemoryCache(tenantId, licenses)
+                await TenantConfigService.updateCachedLicenses(tenantId, licenses)
+                return licenses
+            }
+        } catch (dbError) {
+            console.error(`Failed to get licenses from management DB for tenant ${tenantId}:`, dbError)
+        }
+
+        // Fallback to API if database query fails
         try {
             const client = await getSuperAdminApiClient(tenantId)
             const licenses = await client.getLicenses(tenantId)
@@ -197,55 +245,7 @@ export class LicenseValidationService {
             return licenses
         } catch (error) {
             console.error(`Failed to refresh licenses from API for tenant ${tenantId}:`, error)
-
-            // Fallback: Get licenses directly from management DB
-            try {
-                const { managementDb } = await import('@healthai/database')
-
-                const subscriptions = await managementDb.subscription.findMany({
-                    where: {
-                        tenantId,
-                        status: 'active',
-                        endDate: { gte: new Date() }
-                    },
-                    include: {
-                        licenses: {
-                            where: { isActive: true },
-                            include: { licenseType: true }
-                        }
-                    }
-                })
-
-                const licenses: LicenseType[] = []
-                for (const sub of subscriptions) {
-                    for (const license of sub.licenses) {
-                        licenses.push({
-                            id: license.licenseType.id,
-                            key: license.licenseType.key,
-                            name: license.licenseType.name,
-                            description: license.licenseType.description || '',
-                            category: license.licenseType.category as 'module' | 'feature' | 'capacity',
-                            isActive: license.isActive,
-                            quantity: license.quantity || undefined,
-                            hasQuantity: license.licenseType.hasQuantity,
-                            createdAt: license.licenseType.createdAt,
-                            updatedAt: license.licenseType.updatedAt,
-                        })
-                    }
-                }
-
-                if (licenses.length > 0) {
-                    console.log(`[LICENSE VALIDATION] Using fallback: found ${licenses.length} licenses from management DB`)
-                    // Cache the fallback data
-                    this.setMemoryCache(tenantId, licenses)
-                    await TenantConfigService.updateCachedLicenses(tenantId, licenses)
-                    return licenses
-                }
-            } catch (fallbackError) {
-                console.error(`Fallback license retrieval also failed for tenant ${tenantId}:`, fallbackError)
-            }
-
-            // Re-throw original error if no fallback data available
+            // Re-throw since we already tried database
             throw error
         }
     }

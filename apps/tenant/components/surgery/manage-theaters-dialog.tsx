@@ -36,6 +36,7 @@ export function ManageTheatersDialog({ trigger }: ManageTheatersDialogProps) {
   const { theaters, isLoading, mutate } = useOperationTheaters()
 
   const form = useForm({
+    // @ts-ignore - Zod version compatibility issue between zod v3 and @hookform/resolvers
     resolver: zodResolver(createOperationTheaterSchema as any),
     defaultValues: {
       name: "",

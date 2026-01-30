@@ -16,6 +16,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@healthai/ui"
 
 import { updateAppointment, type AppointmentWithRelations } from "@/lib/hooks/use-appointments"
 import { cn } from "@/lib/utils"
+import type { AppointmentType } from "@/lib/types"
 
 interface EditAppointmentDialogProps {
   appointment: AppointmentWithRelations | null
@@ -34,7 +35,7 @@ export function EditAppointmentDialog({
   const [date, setDate] = useState<Date>()
   const [time, setTime] = useState("")
   const [duration, setDuration] = useState("30")
-  const [type, setType] = useState("")
+  const [type, setType] = useState<AppointmentType>("in-person")
   const [reasonForVisit, setReasonForVisit] = useState("")
   const [notes, setNotes] = useState("")
   const [roomNumber, setRoomNumber] = useState("")
@@ -181,15 +182,15 @@ export function EditAppointmentDialog({
           {/* Type */}
           <div className="space-y-2">
             <Label htmlFor="type">Appointment Type *</Label>
-            <Select value={type} onValueChange={setType}>
+            <Select value={type} onValueChange={(value) => setType(value as AppointmentType)}>
               <SelectTrigger id="type">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="consultation">Consultation</SelectItem>
-                <SelectItem value="follow-up">Follow-up</SelectItem>
-                <SelectItem value="procedure">Procedure</SelectItem>
+                <SelectItem value="in-person">In-Person</SelectItem>
                 <SelectItem value="telehealth">Telehealth</SelectItem>
+                <SelectItem value="follow-up">Follow-up</SelectItem>
+                <SelectItem value="emergency">Emergency</SelectItem>
               </SelectContent>
             </Select>
           </div>

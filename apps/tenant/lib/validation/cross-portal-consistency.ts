@@ -221,22 +221,22 @@ export class CrossPortalConsistencyValidator {
 
         try {
             // Check MFA implementation
-            const tenantSupportsMfa = true // We just implemented MFA
-            const diagnosticSupportsMfa = false // Assuming diagnostic doesn't have MFA yet
+            const tenantSupportsMfa = true as boolean // We just implemented MFA
+            const diagnosticSupportsMfa = false as boolean // Assuming diagnostic doesn't have MFA yet
 
             details.push(`Tenant MFA support: ${tenantSupportsMfa}`)
             details.push(`Diagnostic MFA support: ${diagnosticSupportsMfa}`)
 
             // Check password policies (would need to analyze actual implementation)
-            const passwordPoliciesMatch = true // Simplified assumption
+            const passwordPoliciesMatch = true as boolean // Simplified assumption
             details.push(`Password policies match: ${passwordPoliciesMatch}`)
 
             // Check account lockout mechanisms
-            const lockoutMechanismsMatch = true // Simplified assumption
+            const lockoutMechanismsMatch = true as boolean // Simplified assumption
             details.push(`Lockout mechanisms match: ${lockoutMechanismsMatch}`)
 
             return {
-                isConsistent: tenantSupportsMfa === diagnosticSupportsMfa && passwordPoliciesMatch && lockoutMechanismsMatch,
+                isConsistent: (tenantSupportsMfa === diagnosticSupportsMfa) && passwordPoliciesMatch && lockoutMechanismsMatch,
                 details
             }
         } catch (error) {

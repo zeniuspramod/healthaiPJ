@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from "next/server"
-import prisma from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 import { updateReferralSchema } from "@/lib/validations/referral"
 import { auth } from "@/auth"
 import { withLicense } from "@/lib/middleware/license-validation"
 
 export const GET = withLicense('referrals', async (
-    request: NextRequest,
+    request: Request,
     { params }: { params: Promise<{ id: string }> }
 ) => {
     try {
@@ -15,7 +15,9 @@ export const GET = withLicense('referrals', async (
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
-        const referral = await prisma.referral.findFirst({
+        const db = await getDbClient();
+
+        const referral = await db.referral.findFirst({
             where: {
                 id: id,
                 tenantId: session.user.tenantId,
@@ -47,7 +49,7 @@ export const GET = withLicense('referrals', async (
 })
 
 export const PUT = withLicense('referrals', async (
-    request: NextRequest,
+    request: Request,
     { params }: { params: Promise<{ id: string }> }
 ) => {
     try {
@@ -60,8 +62,10 @@ export const PUT = withLicense('referrals', async (
         const body = await request.json()
         const validatedData = updateReferralSchema.parse(body)
 
+        const db = await getDbClient();
+
         // Check if referral exists and belongs to tenant
-        const existing = await prisma.referral.findFirst({
+        const existing = await db.referral.findFirst({
             where: {
                 id: id,
                 tenantId: session.user.tenantId,
@@ -72,7 +76,7 @@ export const PUT = withLicense('referrals', async (
             return NextResponse.json({ error: "Referral not found" }, { status: 404 })
         }
 
-        const referral = await prisma.referral.update({
+        const referral = await db.referral.update({
             where: { id: id },
             data: {
                 ...validatedData,
@@ -105,7 +109,7 @@ export const PUT = withLicense('referrals', async (
 })
 
 export const DELETE = withLicense('referrals', async (
-    request: NextRequest,
+    request: Request,
     { params }: { params: Promise<{ id: string }> }
 ) => {
     try {
@@ -115,8 +119,10 @@ export const DELETE = withLicense('referrals', async (
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
+        const db = await getDbClient();
+
         // Check if referral exists and belongs to tenant
-        const existing = await prisma.referral.findFirst({
+        const existing = await db.referral.findFirst({
             where: {
                 id: id,
                 tenantId: session.user.tenantId,
@@ -127,7 +133,7 @@ export const DELETE = withLicense('referrals', async (
             return NextResponse.json({ error: "Referral not found" }, { status: 404 })
         }
 
-        await prisma.referral.delete({
+        await db.referral.delete({
             where: { id: id },
         })
 

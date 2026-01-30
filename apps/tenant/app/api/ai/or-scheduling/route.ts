@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
-import { db } from "@/lib/db";
+import { getDbClient } from "@/lib/db-client";
 import { ORSchedulingAgent } from "@/lib/ai/agents/or-scheduling-agent";
 
 export async function POST(req: Request) {
@@ -21,6 +21,7 @@ export async function POST(req: Request) {
 
         const result = await agent.evaluate(context);
 
+        const db = await getDbClient();
         // Log Decision
         await db.clinicalDecision.create({
             data: {

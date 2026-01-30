@@ -5,11 +5,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@heal
 import { Badge } from "@healthai/ui"
 import { Separator } from "@healthai/ui"
 import { Button } from "@healthai/ui"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@healthai/ui"
-import { Clock, User, Stethoscope, Calendar, AlertCircle, CheckCircle2, XCircle, Timer, Pencil } from "lucide-react"
+import { Clock, User, Stethoscope, Calendar, AlertCircle, CheckCircle2, XCircle, Timer, Pencil, Edit } from "lucide-react"
 import { format } from "date-fns"
-import { toast } from "sonner"
-import { updateSurgery } from "@/lib/hooks/use-surgeries"
+import { UpdateSurgeryStatusDialog } from "./update-surgery-status-dialog"
 
 interface SurgeryDetailsCardProps {
   surgery: {
@@ -27,6 +25,7 @@ interface SurgeryDetailsCardProps {
     otName?: string
     preOpNotes?: string
     postOpNotes?: string
+    complications?: string
     teamMembers: Array<{
       id: string
       name: string
@@ -38,7 +37,8 @@ interface SurgeryDetailsCardProps {
 }
 
 export function SurgeryDetailsCard({ surgery, onEdit, onStatusChange }: SurgeryDetailsCardProps) {
-  const [isUpdatingStatus, setIsUpdatingStatus] = useState(false)
+  const [isUpdateDialogOpen, setIsUpdateDialogOpen] = useState(false)
+
   const getStatusIcon = (status: string) => {
     switch (status) {
       case "completed":
@@ -63,17 +63,16 @@ export function SurgeryDetailsCard({ surgery, onEdit, onStatusChange }: SurgeryD
     }
   }
 
-  const handleStatusChange = async (newStatus: string) => {
-    setIsUpdatingStatus(true)
-    try {
-      await updateSurgery(surgery.id, { status: newStatus as "scheduled" | "in-progress" | "completed" | "cancelled" })
-      toast.success("Surgery status updated successfully")
-      onStatusChange?.()
-    } catch (error) {
-      toast.error("Failed to update surgery status")
-      console.error(error)
-    } finally {
-      setIsUpdatingStatus(false)
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case "completed":
+        return "bg-green-100 text-green-800"
+      case "cancelled":
+        return "bg-red-100 text-red-800"
+      case "in-progress":
+        return "bg-amber-100 text-amber-800"
+      default:
+        return "bg-blue-100 text-blue-800"
     }
   }
 
@@ -92,6 +91,15 @@ export function SurgeryDetailsCard({ surgery, onEdit, onStatusChange }: SurgeryD
             <Badge variant="outline" className={getPriorityColor(surgery.priority)}>
               {surgery.priority}
             </Badge>
+            <Badge variant="outline" className={getStatusColor(surgery.status)}>
+              {surgery.status}
+            </Badge>
+            {onStatusChange && (
+              <Button variant="outline" size="sm" onClick={() => setIsUpdateDialogOpen(true)}>
+                <Edit className="h-4 w-4 mr-2" />
+                Update Status
+              </Button>
+            )}
             {onEdit && (
               <Button variant="outline" size="sm" onClick={onEdit}>
                 <Pencil className="h-4 w-4 mr-2" />
@@ -100,22 +108,6 @@ export function SurgeryDetailsCard({ surgery, onEdit, onStatusChange }: SurgeryD
             )}
           </div>
         </div>
-        {onStatusChange && (
-          <div className="mt-4 flex items-center gap-2">
-            <span className="text-sm font-medium">Status:</span>
-            <Select value={surgery.status} onValueChange={handleStatusChange} disabled={isUpdatingStatus}>
-              <SelectTrigger className="w-[180px]">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="scheduled">Scheduled</SelectItem>
-                <SelectItem value="in-progress">In Progress</SelectItem>
-                <SelectItem value="completed">Completed</SelectItem>
-                <SelectItem value="cancelled">Cancelled</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        )}
       </CardHeader>
       <CardContent className="space-y-6">
         <div className="flex items-center justify-between rounded-lg border p-4">
@@ -187,9 +179,31 @@ export function SurgeryDetailsCard({ surgery, onEdit, onStatusChange }: SurgeryD
                 <div className="rounded-md border p-3 text-sm text-muted-foreground">{surgery.postOpNotes}</div>
               </div>
             )}
+            {surgery.complications && (
+              <div>
+                <h4 className="mb-2 text-sm font-medium text-red-600">Complications</h4>
+                <div className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+                  {surgery.complications}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </CardContent>
+
+      {/* Update Status Dialog */}
+      <UpdateSurgeryStatusDialog
+        surgery={{
+          id: surgery.id,
+          procedure: surgery.procedure,
+          status: surgery.status,
+          patientName: surgery.patientName,
+          estimatedDuration: surgery.estimatedDuration,
+        }}
+        open={isUpdateDialogOpen}
+        onOpenChange={setIsUpdateDialogOpen}
+        onSuccess={onStatusChange}
+      />
     </Card>
   )
 }

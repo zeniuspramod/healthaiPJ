@@ -3,14 +3,14 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { Plus } from "lucide-react"
 import { formatTime } from "@/lib/utils/date-utils"
-import { NewAppointmentDialog } from "./new-appointment-dialog"
+import { EnhancedAppointmentDialog } from "./enhanced-appointment-dialog"
 import { AppointmentQuickView } from "./appointment-quick-view"
 import { useState } from "react"
 
 interface CalendarWeekViewProps {
   startDate: Date
   appointments: any[]
-  onAppointmentClick?: (appointment: any) => void
+  onAppointmentClick?: (appointmentId: string) => void
   onAppointmentChange?: () => void
 }
 
@@ -135,7 +135,7 @@ export function CalendarWeekView({
                                   key={apt.id}
                                   onClick={(e) => {
                                     e.stopPropagation()
-                                    onAppointmentClick?.(apt)
+                                    onAppointmentClick?.(apt.id)
                                   }}
                                   className="p-1 rounded bg-[#FF6B35]/10 border border-[#FF6B35]/30 hover:bg-[#FF6B35]/20 transition-colors text-xs"
                                 >
@@ -170,10 +170,9 @@ export function CalendarWeekView({
       </Card>
 
       {showNewAppointment && selectedSlot && (
-        <NewAppointmentDialog
+        <EnhancedAppointmentDialog
           open={showNewAppointment}
           onOpenChange={setShowNewAppointment}
-          defaultDate={getDefaultDate()}
           onAppointmentCreated={onAppointmentChange}
         />
       )}

@@ -18,6 +18,7 @@ import {
 
 export async function POST(request: NextRequest) {
     const logContext = createLogContext(request, null, 'CREATE_RAZORPAY_ORDER', 'payment_order')
+    let amount, currency, receipt; // Declare outside try block for catch access
     
     try {
         const session = await auth()
@@ -32,7 +33,10 @@ export async function POST(request: NextRequest) {
         })
 
         const body = await request.json()
-        const { amount, currency = "INR", receipt, notes } = body
+        amount = body.amount
+        currency = body.currency || "INR"
+        receipt = body.receipt
+        const notes = body.notes
 
         // Get environment configuration
         const envConfig = getEnvironmentConfig()
@@ -63,7 +67,8 @@ export async function POST(request: NextRequest) {
         }
 
         // Create order with Razorpay API
-        const razorpayResponse = await fetch("https://api.razorpay.com/v1/orders", {
+        const razorpayApiUrl = process.env.RAZORPAY_API_URL || "https://api.razorpay.com/v1"
+        const razorpayResponse = await fetch(`${razorpayApiUrl}/orders`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -111,9 +116,9 @@ export async function POST(request: NextRequest) {
     } catch (error) {
         await logError('RAZORPAY_ORDER_CREATION_ERROR', error, {
             ...logContext,
-            amount: body?.amount,
-            currency: body?.currency,
-            receipt: body?.receipt,
+            amount,
+            currency,
+            receipt,
         })
         
         return createErrorResponse("Failed to create payment order", 500)

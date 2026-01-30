@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server'
-import prisma from '@/lib/db'
+import { getDbClient } from "@/lib/db-client"
 import { successResponse, errorResponse, handleApiError } from '@/lib/api-utils'
 import { auth } from '@/auth'
 
@@ -8,6 +8,7 @@ export async function GET(
     { params }: { params: Promise<{ id: string }> }
 ) {
     try {
+        const prisma = await getDbClient()
         const session = await auth()
         if (!session?.user) {
             return errorResponse('Unauthorized', 401, 'UNAUTHORIZED')

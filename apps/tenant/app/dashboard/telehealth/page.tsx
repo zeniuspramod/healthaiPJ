@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import { ProtectedRoute } from "@/components/protected-route"
 import { DashboardLayout } from "@/components/dashboard-layout"
-import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
+import { Card, CardContent } from "@healthai/ui"
 import { Button } from "@healthai/ui"
 import { Badge } from "@healthai/ui"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
@@ -11,6 +11,7 @@ import { Alert, AlertDescription } from "@healthai/ui"
 import { Video, Clock, Users, Calendar, Loader2, Shield, AlertTriangle } from "lucide-react"
 import { formatDate, formatTime, formatDateTime } from "@/lib/utils/date-utils"
 import { useLicenseValidation } from "@/lib/hooks/use-license-validation"
+import { AppointmentDetailsDialog } from "@/components/appointments/appointment-details-dialog"
 import Link from "next/link"
 
 interface Appointment {
@@ -43,13 +44,14 @@ export default function TelehealthPage() {
   const [appointments, setAppointments] = useState<Appointment[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [selectedAppointmentId, setSelectedAppointmentId] = useState<string | null>(null)
+  const [detailsOpen, setDetailsOpen] = useState(false)
   
   // License validation for telehealth feature
   const { 
     hasFeature: hasTelehealthLicense, 
     isLoading: licenseLoading, 
     error: licenseError,
-    isStale: licenseStale,
     warningMessage 
   } = useLicenseValidation('telehealth')
 
@@ -150,11 +152,12 @@ export default function TelehealthPage() {
         <DashboardLayout>
           <div className="space-y-6">
             <div>
-              <h1 className="text-3xl font-bold text-[#1E3A5F]">Telehealth</h1>
+              <h1 className="text-3xl font-bold text-[#1E3A5F]">Telehealth Pramod</h1>
               <p className="text-muted-foreground">Virtual consultations and video sessions</p>
             </div>
             
             <Alert className="border-red-200 bg-red-50">
+              <Shield className="h-4 w-4 text-red-600" />
               <Shield className="h-4 w-4 text-red-600" />
               <AlertDescription className="text-red-800">
                 {licenseError 
@@ -263,7 +266,14 @@ export default function TelehealthPage() {
                               Join Session
                             </Button>
                           </Link>
-                          <Button variant="outline" size="sm">
+                          <Button 
+                            variant="outline" 
+                            size="sm"
+                            onClick={() => {
+                              setSelectedAppointmentId(appointment.id)
+                              setDetailsOpen(true)
+                            }}
+                          >
                             View Details
                           </Button>
                         </div>
@@ -299,8 +309,15 @@ export default function TelehealthPage() {
                             {formatDateTime(new Date(appointment.appointmentDate))} â€¢ {appointment.duration} minutes
                           </p>
                         </div>
-                        <Button variant="outline" size="sm">
-                          View Recording
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => {
+                            setSelectedAppointmentId(appointment.id)
+                            setDetailsOpen(true)
+                          }}
+                        >
+                          View Details
                         </Button>
                       </div>
                     </CardContent>
@@ -317,6 +334,13 @@ export default function TelehealthPage() {
             </TabsContent>
           </Tabs>
         </div>
+
+        <AppointmentDetailsDialog
+          appointmentId={selectedAppointmentId}
+          open={detailsOpen}
+          onOpenChange={setDetailsOpen}
+          onAppointmentUpdated={() => fetchTelehealthAppointments()}
+        />
       </DashboardLayout>
     </ProtectedRoute>
   )

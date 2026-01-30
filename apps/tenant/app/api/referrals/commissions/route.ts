@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { auth } from "@/auth"
-import { db } from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 import { withLicense } from "@/lib/middleware/license-validation"
 import * as z from "zod"
 
@@ -13,13 +13,14 @@ const createRuleSchema = z.object({
 })
 
 // GET /api/referrals/commissions
-export const GET = withLicense('laboratory', async (request: NextRequest) => {
+export const GET = withLicense('laboratory', async (request: Request) => {
     try {
         const session = await auth()
         if (!session?.user) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
+        const db = await getDbClient();
         const rules = await db.commissionRule.findMany({
             where: {
                 tenantId: session.user.tenantId,
@@ -38,7 +39,7 @@ export const GET = withLicense('laboratory', async (request: NextRequest) => {
 })
 
 // POST /api/referrals/commissions
-export const POST = withLicense('laboratory', async (request: NextRequest) => {
+export const POST = withLicense('laboratory', async (request: Request) => {
     try {
         const session = await auth()
         if (!session?.user) {
@@ -47,6 +48,8 @@ export const POST = withLicense('laboratory', async (request: NextRequest) => {
 
         const body = await request.json()
         const validatedData = createRuleSchema.parse(body)
+
+        const db = await getDbClient();
 
         const rule = await db.commissionRule.create({
             data: {

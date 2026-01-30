@@ -24,7 +24,6 @@ import { CommunicationHub } from "@/components/patients/profile/communication-hu
 import { PrescriptionsList } from "@/components/patients/profile/prescriptions-list"
 import { LabResultsList } from "@/components/patients/profile/lab-results-list"
 import { LabOrdersTable } from "@/components/patients/profile/lab-orders-table"
-import { LabResultsTable } from "@/components/patients/profile/lab-results-table"
 import { AppointmentsTable } from "@/components/patients/profile/appointments-table"
 import { SymptomsList } from "@/components/patients/profile/symptoms-list"
 import { ConsentsList } from "@/components/patients/profile/consents-list"
@@ -38,6 +37,12 @@ import { CommunicationPreferencesCard } from "@/components/patients/profile/comm
 import { CommunicationHubEnhanced } from "@/components/patients/communication/communication-hub-enhanced"
 import { DischargePlanCard } from "@/components/ai/discharge-plan-card"
 import { TelehealthRecordingsCard } from "@/components/patients/profile/telehealth-recordings-card"
+import { MedicalRecordsTable } from "@/components/patients/profile/medical-records-table"
+import { TreatmentPlansTable } from "@/components/patients/profile/treatment-plans-table"
+import { SurgeriesTable } from "@/components/patients/profile/surgeries-table"
+import { AdmissionsTable } from "@/components/patients/profile/admissions-table"
+import { OutpatientVisitsTable } from "@/components/patients/profile/outpatient-visits-table"
+
 export default function PatientDetailPage() {
   const params = useParams()
   const patientId = params.id as string
@@ -72,12 +77,13 @@ export default function PatientDetailPage() {
   }
 
   const medicalRecords = patient.medicalRecords || []
+  const treatmentPlans = patient.treatmentPlans || []
+  const surgeries = patient.surgeries || []
+  const admissions = patient.admissions || []
+  const outpatientVisits = patient.outpatientVisits || []
   const prescriptions = patient.prescriptionOrders || []
   const labOrders = patient.labOrders || []
-  const labResults = patient.labResults || []
   const appointments = patient.appointments || []
-  const imagingOrders = patient.imagingOrders || []
-  const consultations = patient.consultations || []
   const symptomLogs = patient.symptomLogs || []
   const consents = patient.consents || []
   const surveyResponses = patient.surveyResponses || []
@@ -111,10 +117,10 @@ export default function PatientDetailPage() {
           />
 
           <Tabs defaultValue="overview" className="space-y-4">
-            <TabsList className="grid w-full grid-cols-6 lg:w-[900px]">
+            <TabsList className="grid w-full grid-cols-6 lg:w-[1200px]">
               <TabsTrigger value="overview">Overview</TabsTrigger>
+              <TabsTrigger value="clinical">Clinical</TabsTrigger>
               <TabsTrigger value="lab-orders">Lab Orders</TabsTrigger>
-              <TabsTrigger value="results">Results & Reports</TabsTrigger>
               <TabsTrigger value="appointments">Appointments</TabsTrigger>
               <TabsTrigger value="communication">Communication</TabsTrigger>
               <TabsTrigger value="admin">Administrative</TabsTrigger>
@@ -122,6 +128,50 @@ export default function PatientDetailPage() {
 
             {/* OVERVIEW TAB */}
             <TabsContent value="overview" className="space-y-8">
+              {/* Clinical Summary Cards */}
+              <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+                <Card>
+                  <CardContent className="pt-6">
+                    <div className="text-center">
+                      <p className="text-2xl font-bold text-[#1E3A5F]">{medicalRecords.length}</p>
+                      <p className="text-xs text-muted-foreground">Medical Records</p>
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardContent className="pt-6">
+                    <div className="text-center">
+                      <p className="text-2xl font-bold text-[#1E3A5F]">{treatmentPlans.length}</p>
+                      <p className="text-xs text-muted-foreground">Treatment Plans</p>
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardContent className="pt-6">
+                    <div className="text-center">
+                      <p className="text-2xl font-bold text-[#1E3A5F]">{surgeries.length}</p>
+                      <p className="text-xs text-muted-foreground">Surgeries</p>
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardContent className="pt-6">
+                    <div className="text-center">
+                      <p className="text-2xl font-bold text-[#1E3A5F]">{admissions.length}</p>
+                      <p className="text-xs text-muted-foreground">Admissions</p>
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardContent className="pt-6">
+                    <div className="text-center">
+                      <p className="text-2xl font-bold text-[#1E3A5F]">{outpatientVisits.length}</p>
+                      <p className="text-xs text-muted-foreground">OPD Visits</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
               {/* Health Metrics Section */}
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <div className="lg:col-span-2">
@@ -164,17 +214,26 @@ export default function PatientDetailPage() {
               <LabOrdersTable labOrders={labOrders} patientId={patient.id} />
             </TabsContent>
 
-            {/* RESULTS & REPORTS TAB */}
-            <TabsContent value="results" className="space-y-6">
-              <LabResultsTable labResults={labResults} patientId={patient.id} />
+            {/* CLINICAL TAB */}
+            <TabsContent value="clinical" className="space-y-6">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <MedicalRecordsTable medicalRecords={medicalRecords} />
+                <TreatmentPlansTable treatmentPlans={treatmentPlans} />
+              </div>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <SurgeriesTable surgeries={surgeries} />
+                <AdmissionsTable admissions={admissions} />
+              </div>
+              <OutpatientVisitsTable outpatientVisits={outpatientVisits} />
             </TabsContent>
+
+            {/* RESULTS & REPORTS TAB - Removed, merged into Lab Orders */}
 
             {/* APPOINTMENTS TAB */}
             <TabsContent value="appointments" className="space-y-6">
               <AppointmentsTable appointments={appointments} patientId={patient.id} />
             </TabsContent>
 
-            {/* CLINICAL TAB - Removed, functionality moved to specific tabs above */}
             {/* COMMUNICATION HUB TAB */}
             <TabsContent value="communication" className="space-y-6">
               <CommunicationHubEnhanced patient={patient} />

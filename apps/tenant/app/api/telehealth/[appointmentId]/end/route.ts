@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import prisma from '@/lib/db'
+import { getDbClient } from "@/lib/db-client"
 import { auth } from '@/auth'
 import { withLicense } from '@/lib/middleware/license-validation'
 
@@ -7,7 +7,7 @@ import { withLicense } from '@/lib/middleware/license-validation'
  * Mark telehealth session as ended
  */
 export const POST = withLicense('telehealth', async (
-    request: NextRequest,
+    request: Request,
     { params }: { params: Promise<{ appointmentId: string }> }
 ) => {
     try {
@@ -23,7 +23,7 @@ export const POST = withLicense('telehealth', async (
         const { appointmentId } = await params
         const body = await request.json().catch(() => ({}))
         const { duration, notes } = body
-
+ const prisma = await getDbClient()
         // Update appointment status to completed
         const appointment = await prisma.appointment.update({
             where: { id: appointmentId },

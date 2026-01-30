@@ -154,6 +154,10 @@ exports.Prisma.UserScalarFieldEnum = {
   password: 'password',
   avatar: 'avatar',
   isActive: 'isActive',
+  consultationFee: 'consultationFee',
+  slotDuration: 'slotDuration',
+  bufferTime: 'bufferTime',
+  maxDailyAppointments: 'maxDailyAppointments',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -429,6 +433,10 @@ exports.Prisma.AppointmentScalarFieldEnum = {
   checkInTime: 'checkInTime',
   checkOutTime: 'checkOutTime',
   metadata: 'metadata',
+  slotId: 'slotId',
+  paymentStatus: 'paymentStatus',
+  paymentRequired: 'paymentRequired',
+  bufferTimeAfter: 'bufferTimeAfter',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -443,6 +451,97 @@ exports.Prisma.TelehealthSessionScalarFieldEnum = {
   startTime: 'startTime',
   endTime: 'endTime',
   recordingUrl: 'recordingUrl',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.DoctorScheduleScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  doctorId: 'doctorId',
+  dayOfWeek: 'dayOfWeek',
+  startTime: 'startTime',
+  endTime: 'endTime',
+  slotDuration: 'slotDuration',
+  bufferTime: 'bufferTime',
+  breakStartTime: 'breakStartTime',
+  breakEndTime: 'breakEndTime',
+  isActive: 'isActive',
+  effectiveFrom: 'effectiveFrom',
+  effectiveUntil: 'effectiveUntil',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.DoctorAvailabilityScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  doctorId: 'doctorId',
+  date: 'date',
+  isAvailable: 'isAvailable',
+  startTime: 'startTime',
+  endTime: 'endTime',
+  reason: 'reason',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.AppointmentSlotScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  doctorId: 'doctorId',
+  date: 'date',
+  startTime: 'startTime',
+  endTime: 'endTime',
+  duration: 'duration',
+  status: 'status',
+  appointmentId: 'appointmentId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.AppointmentPaymentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  appointmentId: 'appointmentId',
+  amount: 'amount',
+  paidAmount: 'paidAmount',
+  balanceAmount: 'balanceAmount',
+  paymentMethod: 'paymentMethod',
+  paymentStatus: 'paymentStatus',
+  transactionId: 'transactionId',
+  transactionDate: 'transactionDate',
+  consultationFee: 'consultationFee',
+  registrationFee: 'registrationFee',
+  additionalCharges: 'additionalCharges',
+  discount: 'discount',
+  insuranceClaimed: 'insuranceClaimed',
+  insuranceAmount: 'insuranceAmount',
+  refundAmount: 'refundAmount',
+  refundDate: 'refundDate',
+  refundReason: 'refundReason',
+  notes: 'notes',
+  receiptNumber: 'receiptNumber',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  createdBy: 'createdBy'
+};
+
+exports.Prisma.PaymentMethodConfigScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  method: 'method',
+  displayName: 'displayName',
+  isEnabled: 'isEnabled',
+  requiresAdvance: 'requiresAdvance',
+  minAdvancePercent: 'minAdvancePercent',
+  gatewayProvider: 'gatewayProvider',
+  gatewayKey: 'gatewayKey',
+  gatewaySecret: 'gatewaySecret',
+  allowPartialPayment: 'allowPartialPayment',
+  cancellationPolicy: 'cancellationPolicy',
+  refundPolicy: 'refundPolicy',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -1250,6 +1349,11 @@ exports.Prisma.ModelName = {
   OutpatientVisit: 'OutpatientVisit',
   Appointment: 'Appointment',
   TelehealthSession: 'TelehealthSession',
+  DoctorSchedule: 'DoctorSchedule',
+  DoctorAvailability: 'DoctorAvailability',
+  AppointmentSlot: 'AppointmentSlot',
+  AppointmentPayment: 'AppointmentPayment',
+  PaymentMethodConfig: 'PaymentMethodConfig',
   MedicalRecord: 'MedicalRecord',
   TreatmentPlan: 'TreatmentPlan',
   LabTest: 'LabTest',

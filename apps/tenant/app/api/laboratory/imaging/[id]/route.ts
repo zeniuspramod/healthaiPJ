@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { auth } from "@/auth"
-import { db } from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 
 // GET /api/laboratory/imaging/[id] - Get specific imaging order
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -11,6 +11,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
+        const db = await getDbClient()
         const order = await db.imagingOrder.findUnique({
             where: { id },
             include: {
@@ -62,6 +63,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
         const body = await request.json()
         const { status, findings, impression, radiologistNotes, completedDate, scheduledDate } = body
 
+        const db = await getDbClient()
         // Verify order exists and belongs to tenant
         const existingOrder = await db.imagingOrder.findUnique({
             where: { id },

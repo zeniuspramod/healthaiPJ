@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server"
 import { auth } from "@/auth"
-import { db } from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 import { withLicense } from "@/lib/middleware/license-validation"
 
 // GET /api/laboratory/orders - Get all lab orders
-export const GET = withLicense('laboratory', async (request: NextRequest) => {
+export const GET = withLicense('laboratory', async (request: Request) => {
     try {
         const session = await auth()
         if (!session?.user) {
@@ -43,6 +43,7 @@ export const GET = withLicense('laboratory', async (request: NextRequest) => {
             ]
         }
 
+        const db = await getDbClient();
         const orders = await db.labOrder.findMany({
             where,
             include: {
@@ -76,7 +77,7 @@ export const GET = withLicense('laboratory', async (request: NextRequest) => {
 })
 
 // POST /api/laboratory/orders - Create new lab order
-export const POST = withLicense('laboratory', async (request: NextRequest) => {
+export const POST = withLicense('laboratory', async (request: Request) => {
     try {
         const session = await auth()
         if (!session?.user) {
@@ -95,6 +96,8 @@ export const POST = withLicense('laboratory', async (request: NextRequest) => {
         if (!patientId || !tests || tests.length === 0) {
             return NextResponse.json({ error: "Missing required fields" }, { status: 400 })
         }
+
+        const db = await getDbClient()
 
         // Generate order number
         const orderCount = await db.labOrder.count({

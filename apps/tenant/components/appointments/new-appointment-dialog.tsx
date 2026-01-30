@@ -64,12 +64,13 @@ export function NewAppointmentDialog({
     return `${year}-${month}-${day}T${hours}:${minutes}`
   }
 
-  const form = useForm({
+  const form = useForm<CreateAppointmentInput>({
+    // @ts-ignore - Zod version compatibility issue between zod v3 and @hookform/resolvers
     resolver: zodResolver(createAppointmentSchema),
     defaultValues: {
       patientId: patientId || "",
       doctorId: doctorId || "",
-      type: "consultation" as const,
+      type: "in-person" as const,
       appointmentDate: defaultDate ? formatDateForInput(defaultDate) : formatDateForInput(new Date()),
       duration: 30,
       reasonForVisit: "",
@@ -208,11 +209,10 @@ export function NewAppointmentDialog({
                 <SelectValue placeholder="Select type" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="consultation">Consultation</SelectItem>
+                <SelectItem value="in-person">In-Person</SelectItem>
                 <SelectItem value="telehealth">Telehealth</SelectItem>
                 <SelectItem value="follow-up">Follow-up</SelectItem>
                 <SelectItem value="emergency">Emergency</SelectItem>
-                <SelectItem value="procedure">Procedure</SelectItem>
               </SelectContent>
             </Select>
           </div>

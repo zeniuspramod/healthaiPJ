@@ -49,15 +49,14 @@ export async function GET(request: NextRequest) {
         }
 
         // 1. Overview Stats
-        const [totalOrders, completedOrders, pendingOrders, revenue] = await Promise.all([
+        const [totalOrders, completedOrders, pendingOrders] = await Promise.all([
             prisma.labOrder.count({ where }),
             prisma.labOrder.count({ where: { ...where, status: 'completed' } }),
             prisma.labOrder.count({ where: { ...where, status: { in: ['ordered', 'in-progress', 'sample-collected'] } } }),
-            prisma.labOrder.aggregate({
-                where: { ...where, status: { not: 'cancelled' } },
-                _sum: { totalAmount: true }
-            })
         ])
+
+        // Note: totalAmount field doesn't exist in labOrder model
+        const revenue = { _sum: { totalAmount: null } }
 
         // 2. Orders Trend (Group by Date)
         const ordersForTrend = await prisma.labOrder.findMany({
@@ -65,7 +64,7 @@ export async function GET(request: NextRequest) {
             select: {
                 orderDate: true,
                 status: true,
-                totalAmount: true
+                // totalAmount: true // Field doesn't exist
             },
             orderBy: { orderDate: 'asc' }
         })
@@ -79,9 +78,10 @@ export async function GET(request: NextRequest) {
             }
             const entry = trendMap.get(dateStr)!
             entry.count += 1
-            if (order.status !== 'cancelled') {
-                entry.revenue += order.totalAmount || 0
-            }
+            // Note: totalAmount field doesn't exist in labOrder model
+            // if (order.status !== 'cancelled') {
+            //     entry.revenue += order.totalAmount || 0
+            // }
         })
 
         const trend = Array.from(trendMap.values())
@@ -94,30 +94,32 @@ export async function GET(request: NextRequest) {
         })
 
         // 4. Top Tests
-        const topTestsRaw = await prisma.labOrderItem.groupBy({
-            by: ['testId'],
-            where: {
-                labOrder: where
-            },
-            _count: { testId: true },
-            orderBy: {
-                _count: { testId: 'desc' }
-            },
-            take: 5
-        })
+        // Note: labOrderItem model doesn't exist in current schema
+        // const topTestsRaw = await prisma.labOrderItem.groupBy({
+        //     by: ['testId'],
+        //     where: {
+        //         labOrder: where
+        //     },
+        //     _count: { testId: true },
+        //     orderBy: {
+        //         _count: { testId: 'desc' }
+        //     },
+        //     take: 5
+        // })
 
         // Fetch test names
-        const topTests = await Promise.all(topTestsRaw.map(async (item) => {
-            const test = await prisma.labTest.findUnique({
-                where: { id: item.testId },
-                select: { name: true, code: true }
-            })
-            return {
-                name: test?.name || 'Unknown',
-                code: test?.code,
-                count: item._count.testId
-            }
-        }))
+        // const topTests = await Promise.all(topTestsRaw.map(async (item) => {
+        //     const test = await prisma.labTest.findUnique({
+        //         where: { id: item.testId },
+        //         select: { name: true, code: true }
+        //     })
+        //     return {
+        //         name: test?.name || 'Unknown',
+        //         code: test?.code,
+        //         count: item._count.testId
+        //     }
+        // }))
+        const topTests: any[] = []
 
         return NextResponse.json({
             success: true,

@@ -60,40 +60,71 @@ export async function PATCH(
         }
 
         const body = await req.json()
+        console.log("[VISIT_PATCH] Received body:", body)
+        
         const {
             status,
             diagnosis,
             notes,
+            consultationStartTime,
+            consultationEndTime,
+            prescriptions,
+            // Vital signs - store in notes for now since schema doesn't have these fields
             bloodPressure,
             heartRate,
             temperature,
             respiratoryRate,
             oxygenSaturation,
             weight,
-            consultationStartTime,
-            consultationEndTime,
         } = body
 
         const prisma = await getDbClient()
+
+        // Build update data object with only fields that exist in schema
+        const updateData: any = {}
+        
+        if (status !== undefined) updateData.status = status
+        if (diagnosis !== undefined) updateData.diagnosis = diagnosis
+        if (consultationStartTime !== undefined) updateData.consultationStartTime = new Date(consultationStartTime)
+        if (consultationEndTime !== undefined) updateData.consultationEndTime = new Date(consultationEndTime)
+        
+        // Handle prescriptions - convert array to text
+        if (prescriptions !== undefined) {
+            if (Array.isArray(prescriptions)) {
+                updateData.prescription = prescriptions.map((p: any) => p.medication || p).join('\n')
+            } else {
+                updateData.prescription = prescriptions
+            }
+        }
+        
+        // Store vital signs and other data in notes field
+        let notesContent = notes || ""
+        if (bloodPressure || heartRate || temperature || respiratoryRate || oxygenSaturation || weight) {
+            const vitalSigns = []
+            if (bloodPressure) vitalSigns.push(`BP: ${bloodPressure}`)
+            if (heartRate) vitalSigns.push(`HR: ${heartRate} bpm`)
+            if (temperature) vitalSigns.push(`Temp: ${temperature}°F`)
+            if (respiratoryRate) vitalSigns.push(`RR: ${respiratoryRate}/min`)
+            if (oxygenSaturation) vitalSigns.push(`SpO2: ${oxygenSaturation}%`)
+            if (weight) vitalSigns.push(`Weight: ${weight} kg`)
+            
+            if (vitalSigns.length > 0) {
+                notesContent = `VITAL SIGNS:\n${vitalSigns.join(', ')}\n\n${notesContent}`
+            }
+        }
+        
+        if (notesContent) {
+            updateData.notes = notesContent
+        }
+
+        console.log("[VISIT_PATCH] Update data:", updateData)
 
         const visit = await prisma.outpatientVisit.update({
             where: {
                 id: params.visitId,
                 tenantId: session.user.tenantId,
             },
-            data: {
-                status,
-                diagnosis,
-                notes,
-                bloodPressure,
-                heartRate: heartRate === "" ? null : (heartRate && !isNaN(parseInt(heartRate)) ? parseInt(heartRate) : undefined),
-                temperature: temperature === "" ? null : (temperature && !isNaN(parseFloat(temperature)) ? parseFloat(temperature) : undefined),
-                respiratoryRate: respiratoryRate === "" ? null : (respiratoryRate && !isNaN(parseInt(respiratoryRate)) ? parseInt(respiratoryRate) : undefined),
-                oxygenSaturation: oxygenSaturation === "" ? null : (oxygenSaturation && !isNaN(parseFloat(oxygenSaturation)) ? parseFloat(oxygenSaturation) : undefined),
-                weight: weight === "" ? null : (weight && !isNaN(parseFloat(weight)) ? parseFloat(weight) : undefined),
-                consultationStartTime: consultationStartTime ? new Date(consultationStartTime) : undefined,
-                consultationEndTime: consultationEndTime ? new Date(consultationEndTime) : undefined,
-            },
+            data: updateData,
             include: {
                 patient: true,
             },
@@ -112,8 +143,13 @@ export async function PATCH(
         })
 
         return NextResponse.json({ ...visit, doctor })
-    } catch (error) {
-        console.error("[VISIT_PATCH]", error)
-        return new NextResponse("Internal Error", { status: 500 })
+    } catch (error: any) {
+        console.error("[VISIT_PATCH] Error:", error)
+        console.error("[VISIT_PATCH] Error message:", error.message)
+        console.error("[VISIT_PATCH] Error stack:", error.stack)
+        return new NextResponse(JSON.stringify({ error: error.message }), { 
+            status: 500,
+            headers: { 'Content-Type': 'application/json' }
+        })
     }
 }

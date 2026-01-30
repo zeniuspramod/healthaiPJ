@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from "next/server"
 import { auth } from "@/auth"
-import { db } from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 import { withLicense } from "@/lib/middleware/license-validation"
 
 // GET /api/laboratory/packages/[id]
 export const GET = withLicense('laboratory', async (
-    request: NextRequest,
-    { params }: { params: { id: string } }
+    request: Request,
+    { params }: { params: Promise<{ id: string }> }
 ) => {
     try {
         const session = await auth()
@@ -14,9 +14,13 @@ export const GET = withLicense('laboratory', async (
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
         }
 
+        const { id } = await params
+
+        const db = await getDbClient()
+
         const labPackage = await db.labPackage.findFirst({
             where: {
-                id: params.id,
+                id,
                 tenantId: session.user.tenantId
             },
             include: {
@@ -38,8 +42,8 @@ export const GET = withLicense('laboratory', async (
 
 // PUT /api/laboratory/packages/[id]
 export const PUT = withLicense('laboratory', async (
-    request: NextRequest,
-    { params }: { params: { id: string } }
+    request: Request,
+    { params }: { params: Promise<{ id: string }> }
 ) => {
     try {
         const session = await auth()
@@ -51,13 +55,16 @@ export const PUT = withLicense('laboratory', async (
             return NextResponse.json({ error: "Forbidden - Admin access required" }, { status: 403 })
         }
 
+        const { id } = await params
         const body = await request.json()
         const { name, code, description, price, testIds, active } = body
+
+        const db = await getDbClient()
 
         // Verify ownership
         const existingPackage = await db.labPackage.findFirst({
             where: {
-                id: params.id,
+                id,
                 tenantId: session.user.tenantId
             }
         })
@@ -81,7 +88,7 @@ export const PUT = withLicense('laboratory', async (
 
         // Update package
         const updatedPackage = await db.labPackage.update({
-            where: { id: params.id },
+            where: { id },
             data: {
                 name,
                 description,
@@ -113,8 +120,8 @@ export const PUT = withLicense('laboratory', async (
 
 // DELETE /api/laboratory/packages/[id]
 export const DELETE = withLicense('laboratory', async (
-    request: NextRequest,
-    { params }: { params: { id: string } }
+    request: Request,
+    { params }: { params: Promise<{ id: string }> }
 ) => {
     try {
         const session = await auth()
@@ -126,9 +133,13 @@ export const DELETE = withLicense('laboratory', async (
             return NextResponse.json({ error: "Forbidden - Admin access required" }, { status: 403 })
         }
 
+        const { id } = await params
+
+        const db = await getDbClient()
+
         const existingPackage = await db.labPackage.findFirst({
             where: {
-                id: params.id,
+                id,
                 tenantId: session.user.tenantId
             }
         })
@@ -137,14 +148,46 @@ export const DELETE = withLicense('laboratory', async (
             return NextResponse.json({ error: "Package not found" }, { status: 404 })
         }
 
-        await db.labPackage.delete({
-            where: { id: params.id }
-        })
+        // First disconnect all tests from the package
+        try {
+            await db.labPackage.update({
+                where: { id },
+                data: {
+                    tests: {
+                        set: [] // Disconnect all tests
+                    }
+                }
+            })
+            console.log("Successfully disconnected tests from package:", id)
+        } catch (disconnectError) {
+            console.error("Error disconnecting tests:", disconnectError)
+            return NextResponse.json({ 
+                error: "Failed to disconnect tests from package",
+                details: disconnectError instanceof Error ? disconnectError.message : String(disconnectError)
+            }, { status: 500 })
+        }
+
+        // Then delete the package
+        try {
+            await db.labPackage.delete({
+                where: { id }
+            })
+            console.log("Successfully deleted package:", id)
+        } catch (deleteError) {
+            console.error("Error deleting package:", deleteError)
+            return NextResponse.json({ 
+                error: "Failed to delete package after disconnecting tests",
+                details: deleteError instanceof Error ? deleteError.message : String(deleteError)
+            }, { status: 500 })
+        }
 
         return NextResponse.json({ success: true })
 
     } catch (error) {
         console.error("Error deleting lab package:", error)
-        return NextResponse.json({ error: "Failed to delete lab package" }, { status: 500 })
+        return NextResponse.json({ 
+            error: "Failed to delete lab package",
+            details: error instanceof Error ? error.message : String(error)
+        }, { status: 500 })
     }
 })

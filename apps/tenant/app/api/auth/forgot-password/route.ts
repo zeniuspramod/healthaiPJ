@@ -49,7 +49,11 @@ export async function POST(request: NextRequest) {
             )
 
             // Build reset link
-            const baseUrl = process.env.NEXTAUTH_URL || 'http://localhost:3001'
+            const baseUrl = process.env.NEXTAUTH_URL
+            if (!baseUrl) {
+                console.error('[PasswordReset] NEXTAUTH_URL not configured')
+                return errorResponse('Server configuration error', 500, 'CONFIG_ERROR')
+            }
             const resetLink = `${baseUrl}/reset-password?token=${resetToken}&email=${encodeURIComponent(email)}`
 
             // TODO: Send password reset email

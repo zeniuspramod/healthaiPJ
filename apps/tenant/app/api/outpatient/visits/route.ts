@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import { auth } from "@/auth"
-import { db } from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 import { generateQueueNumber, calculateQueuePosition } from "@/lib/utils/queue-generator"
 
 export async function GET(req: Request) {
@@ -10,8 +10,11 @@ export async function GET(req: Request) {
             return new NextResponse("Unauthorized", { status: 401 })
         }
 
+        const userRole = session.user.role
+        const userId = session.user.id
+
         const { searchParams } = new URL(req.url)
-        const status = searchParams.get("status") || "waiting"
+        const status = searchParams.get("status")
         const date = searchParams.get("date") || new Date().toISOString().split("T")[0]
 
         const startOfDay = new Date(date)
@@ -20,15 +23,29 @@ export async function GET(req: Request) {
         const endOfDay = new Date(date)
         endOfDay.setHours(23, 59, 59, 999)
 
-        const visits = await db.outpatientVisit.findMany({
-            where: {
-                tenantId: session.user.tenantId,
-                status: status,
-                visitDate: {
-                    gte: startOfDay,
-                    lte: endOfDay,
-                },
+        // Build where clause
+        const whereClause: any = {
+            tenantId: session.user.tenantId,
+            visitDate: {
+                gte: startOfDay,
+                lte: endOfDay,
             },
+        }
+
+        // Only add status filter if it's not "all"
+
+        const db = await getDbClient();
+        if (status && status !== "all") {
+            whereClause.status = status
+        }
+
+        // IMPORTANT: If user is a doctor, automatically filter to show only their visits
+        if (userRole === "doctor") {
+            whereClause.doctorId = userId
+        }
+
+        const visits = await db.outpatientVisit.findMany({
+            where: whereClause,
             include: {
                 patient: {
                     select: {
@@ -46,22 +63,33 @@ export async function GET(req: Request) {
             },
         })
 
-        // Calculate queue position for each visit
-        const visitsWithPosition = await Promise.all(
+        // Fetch doctor information for each visit
+        const visitsWithDoctors = await Promise.all(
             visits.map(async (visit) => {
+                const doctor = await db.user.findUnique({
+                    where: { id: visit.doctorId },
+                    select: {
+                        id: true,
+                        firstName: true,
+                        lastName: true,
+                    },
+                })
+
                 const position = await calculateQueuePosition(
                     session.user.tenantId,
                     visit.visitDate,
                     visit.queueNumber
                 )
+
                 return {
                     ...visit,
+                    doctor,
                     queuePosition: position,
                 }
             })
         )
 
-        return NextResponse.json(visitsWithPosition)
+        return NextResponse.json(visitsWithDoctors)
     } catch (error) {
         console.error("[VISITS_GET]", error)
         return new NextResponse("Internal Error", { status: 500 })
@@ -103,6 +131,8 @@ export async function POST(req: Request) {
             new Date(visitDate),
             visitType
         )
+
+        const db = await getDbClient();
 
         const visit = await db.outpatientVisit.create({
             data: {

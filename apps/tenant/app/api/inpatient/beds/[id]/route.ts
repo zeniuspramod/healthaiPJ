@@ -15,7 +15,7 @@ export const GET = withLicense('inpatient', async (
         }
 
         const tenantId = session.user.tenantId
-        const prisma = await getDbClient(tenantId)
+        const prisma = await getDbClient()
 
         const bed = await prisma.bed.findUnique({
             where: {
@@ -67,7 +67,7 @@ export const PATCH = withLicense('inpatient', async (
         }
 
         const tenantId = session.user.tenantId
-        const prisma = await getDbClient(tenantId)
+        const prisma = await getDbClient()
 
         const body = await req.json()
         const { bedNumber, status, dailyRate, features, isIsolation, cleaningStartedAt, cleaningAssignedTo } = body
@@ -145,7 +145,7 @@ export const DELETE = withLicense('inpatient', async (
         }
 
         const tenantId = session.user.tenantId
-        const prisma = await getDbClient(tenantId)
+        const prisma = await getDbClient()
 
         const bed = await prisma.bed.findUnique({
             where: {

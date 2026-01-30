@@ -5,13 +5,14 @@ import { Button } from "@healthai/ui"
 import { ChevronLeft, ChevronRight, CalendarDays, Plus } from "lucide-react"
 import { useState } from "react"
 import { formatTime } from "@/lib/utils/date-utils"
-import { NewAppointmentDialog } from "./new-appointment-dialog"
+import { EnhancedAppointmentDialog } from "./enhanced-appointment-dialog"
 
 interface AppointmentCalendarProps {
   appointments: any[]
   onDateClick?: (date: Date) => void
   currentDate?: Date
   onAppointmentChange?: () => void
+  onAppointmentClick?: (appointmentId: string) => void
 }
 
 export function AppointmentCalendar({
@@ -19,6 +20,7 @@ export function AppointmentCalendar({
   onDateClick,
   currentDate: propDate,
   onAppointmentChange,
+  onAppointmentClick,
 }: AppointmentCalendarProps) {
   // Use prop date if available, otherwise default to today (though it should always be passed by EnhancedCalendar)
   const currentDate = propDate || new Date()
@@ -97,8 +99,13 @@ export function AppointmentCalendar({
           {dayAppointments.slice(0, 3).map((apt) => (
             <div
               key={apt.id}
-              onClick={(e) => e.stopPropagation()}
-              className="text-xs p-1 rounded bg-[#FF6B35]/10 border border-[#FF6B35]/20 truncate hover:bg-[#FF6B35]/20 transition-colors"
+              onClick={(e) => {
+                e.stopPropagation()
+                if (onAppointmentClick) {
+                  onAppointmentClick(apt.id)
+                }
+              }}
+              className="text-xs p-1 rounded bg-[#FF6B35]/10 border border-[#FF6B35]/20 truncate hover:bg-[#FF6B35]/20 transition-colors cursor-pointer"
             >
               <div className="font-medium">{formatTime(apt.appointmentDate)}</div>
               <div className="text-muted-foreground truncate">
@@ -142,10 +149,9 @@ export function AppointmentCalendar({
       </Card>
 
       {showNewAppointment && selectedDate && (
-        <NewAppointmentDialog
+        <EnhancedAppointmentDialog
           open={showNewAppointment}
           onOpenChange={setShowNewAppointment}
-          defaultDate={selectedDate}
           onAppointmentCreated={onAppointmentChange}
         />
       )}

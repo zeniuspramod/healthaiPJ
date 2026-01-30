@@ -1,12 +1,12 @@
 import { NextResponse } from 'next/server'
-import prisma from '@/lib/db'
+import { getDbClient } from "@/lib/db-client"
 import { successResponse, handleApiError, getTenantId } from '@/lib/api-utils'
 
 export async function GET(request: Request) {
     try {
         const tenantId = getTenantId(request)
         // In a real app, we might filter by tenantId if available
-
+ const prisma = await getDbClient()
         const doctors = await prisma.user.findMany({
             where: {
                 role: 'doctor',

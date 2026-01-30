@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { auth } from "@/auth"
-import { db } from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 import { withLicense } from "@/lib/middleware/license-validation"
 import { CommissionService } from "@/lib/services/commission-service"
 import * as z from "zod"
@@ -33,6 +33,8 @@ export const POST = withLicense('laboratory', async (request: Request) => {
         // 1. Calculate Totals
         const subTotal = validatedData.items.reduce((sum, item) => sum + item.price, 0)
         const tax = 0 // Implement tax logic later
+
+        const db = await getDbClient();
         const total = subTotal + tax
 
         // 2. Create Invoice

@@ -12,7 +12,7 @@ import { getStatusColor } from "@/lib/utils/format-utils"
 import { useState } from "react"
 import { EnhancedCalendar } from "@/components/appointments/enhanced-calendar"
 import { AISchedulerDialog } from "@/components/appointments/ai-scheduler-dialog"
-import { NewAppointmentDialog } from "@/components/appointments/new-appointment-dialog"
+import { EnhancedAppointmentDialog } from "@/components/appointments/enhanced-appointment-dialog"
 import { useAppointments, AppointmentWithRelations } from "@/lib/hooks/use-appointments"
 import { AppointmentDetailsDialog } from "@/components/appointments/appointment-details-dialog"
 import { AppointmentFilters, type AppointmentFiltersState } from "@/components/appointments/appointment-filters"
@@ -93,7 +93,7 @@ export default function AppointmentsPage() {
                   AI Scheduler
                 </Button>
               </FeatureGuard>
-              <NewAppointmentDialog
+              <EnhancedAppointmentDialog
                 onAppointmentCreated={() => {
                   mutate()
                   mutateStats()

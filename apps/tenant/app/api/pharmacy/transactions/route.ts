@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import { auth } from "@/auth"
-import { db } from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 import { withLicense } from "@/lib/middleware/license-validation"
 
 export const GET = withLicense('pharmacy', async (req: Request) => {
@@ -10,6 +10,7 @@ export const GET = withLicense('pharmacy', async (req: Request) => {
             return new NextResponse("Unauthorized", { status: 401 })
         }
 
+        const db = await getDbClient();
         const transactions = await db.invoice.findMany({
             where: {
                 tenantId: session.user.tenantId,
@@ -49,6 +50,7 @@ export const POST = withLicense('pharmacy', async (req: Request) => {
             return new NextResponse("Missing required fields", { status: 400 })
         }
 
+        const db = await getDbClient();
         // Create invoice and transaction
         const invoice = await db.invoice.create({
             data: {

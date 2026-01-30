@@ -30,7 +30,7 @@ export type ProtectedApiHandler = (
 export function protectApiRoute(handler: ProtectedApiHandler) {
   return async (request: NextRequest, routeContext?: any) => {
     // Enforce tenant isolation
-    const { error, context } = await enforceTenantIsolation(request)
+    const { error, context } = await enforceTenantIsolation()
 
     if (error) {
       return error

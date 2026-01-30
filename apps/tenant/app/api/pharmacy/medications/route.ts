@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import { auth } from "@/auth"
-import { db } from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 import { withLicense } from "@/lib/middleware/license-validation"
 
 export const GET = withLicense('pharmacy', async (req: Request) => {
@@ -34,6 +34,7 @@ export const GET = withLicense('pharmacy', async (req: Request) => {
             ]
         }
 
+        const db = await getDbClient();
         const medications = await db.medication.findMany({
             where: whereClause,
             orderBy: {
@@ -88,6 +89,7 @@ export const POST = withLicense('pharmacy', async (req: Request) => {
             status = "expired"
         }
 
+        const db = await getDbClient();
         const medication = await db.medication.create({
             data: {
                 tenantId: session.user.tenantId,

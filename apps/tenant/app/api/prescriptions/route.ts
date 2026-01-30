@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import prisma from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 import { auth } from "@/auth"
 
 export async function POST(req: NextRequest) {
@@ -16,8 +16,10 @@ export async function POST(req: NextRequest) {
             return new NextResponse("Missing required fields", { status: 400 })
         }
 
+        const db = await getDbClient();
+
         // Create prescription order
-        const prescriptionOrder = await prisma.prescriptionOrder.create({
+        const prescriptionOrder = await db.prescriptionOrder.create({
             data: {
                 tenantId: session.user.tenantId,
                 patientId,

@@ -72,7 +72,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = async (email: string, password: string, role?: UserRole): Promise<boolean> => {
     // Redirect to Auth Gateway for login
-    const authGatewayUrl = process.env.NEXT_PUBLIC_AUTH_GATEWAY_URL || 'http://localhost:3004'
+    const authGatewayUrl = process.env.NEXT_PUBLIC_AUTH_GATEWAY_URL
+    if (!authGatewayUrl) {
+      console.error('NEXT_PUBLIC_AUTH_GATEWAY_URL not configured')
+      return false
+    }
     const currentUrl = window.location.origin
     const redirectUrl = `${authGatewayUrl}/login?redirect=${encodeURIComponent(currentUrl)}`
     
@@ -81,11 +85,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   const logout = () => {
-    // Clear the auth cookie and redirect to Auth Gateway logout
+    // Clear the auth cookie and redirect to Auth Gateway login
     document.cookie = 'auth_token=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;'
     
-    const authGatewayUrl = process.env.NEXT_PUBLIC_AUTH_GATEWAY_URL || 'http://localhost:3004'
-    window.location.href = `${authGatewayUrl}/logout`
+    const authGatewayUrl = process.env.NEXT_PUBLIC_AUTH_GATEWAY_URL
+    if (!authGatewayUrl) {
+      console.error('NEXT_PUBLIC_AUTH_GATEWAY_URL not configured')
+      return
+    }
+    window.location.href = `${authGatewayUrl}/login`
   }
 
   const hasRole = (roles: UserRole[]): boolean => {

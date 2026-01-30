@@ -11,7 +11,7 @@ export const GET = withLicense('inpatient', async (req: Request) => {
         }
 
         const tenantId = session.user.tenantId
-        const prisma = await getDbClient(tenantId)
+        const prisma = await getDbClient()
 
         const wards = await prisma.ward.findMany({
             where: {
@@ -50,7 +50,7 @@ export const POST = withLicense('inpatient', async (req: Request) => {
         }
 
         const tenantId = session.user.tenantId
-        const prisma = await getDbClient(tenantId)
+        const prisma = await getDbClient()
 
         const body = await req.json()
         const { name, type, floor, capacity, nurseInCharge, phone, defaultDailyRate, amenities } = body

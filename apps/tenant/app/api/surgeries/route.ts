@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server"
-import prisma from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 import { createSurgerySchema } from "@/lib/validations/surgery"
 import { auth } from "@/auth"
 import { withLicense } from "@/lib/middleware/license-validation"
 
-export const GET = withLicense('surgery', async (request: NextRequest) => {
+export const GET = withLicense('surgery', async (request: Request) => {
     try {
         const session = await auth()
         if (!session?.user?.tenantId) {
@@ -29,7 +29,10 @@ export const GET = withLicense('surgery', async (request: NextRequest) => {
                 lte: endOfDay,
             }
         }
-        const surgeries = await prisma.surgery.findMany({
+
+        const db = await getDbClient();
+
+        const surgeries = await db.surgery.findMany({
             where,
             include: {
                 patient: {
@@ -77,7 +80,7 @@ export const GET = withLicense('surgery', async (request: NextRequest) => {
     }
 })
 
-export const POST = withLicense('surgery', async (request: NextRequest) => {
+export const POST = withLicense('surgery', async (request: Request) => {
     try {
         const session = await auth()
         if (!session?.user?.tenantId) {
@@ -86,7 +89,10 @@ export const POST = withLicense('surgery', async (request: NextRequest) => {
         const body = await request.json()
         const validatedData = createSurgerySchema.parse(body)
         const { teamMembers, ...surgeryData } = validatedData
-        const surgery = await prisma.surgery.create({
+
+        const db = await getDbClient();
+
+        const surgery = await db.surgery.create({
             data: {
                 ...surgeryData,
                 tenantId: session.user.tenantId,

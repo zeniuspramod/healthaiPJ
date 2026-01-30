@@ -53,7 +53,7 @@ export async function POST(
         let invoice = await prisma.invoice.findFirst({
             where: {
                 patientId: labOrder.patientId,
-                notes: { contains: labOrder.orderNumber },
+                notes: labOrder.orderNumber ? { contains: labOrder.orderNumber } : undefined,
             },
         })
 
@@ -69,34 +69,18 @@ export async function POST(
                     invoiceDate: new Date(),
                     dueDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 days from now
                     status: "pending",
-                    subtotal: labOrder.subtotal,
-                    tax: 0,
-                    discount: labOrder.discount,
-                    total: labOrder.totalAmount,
-                    amountPaid: 0,
-                    amountDue: labOrder.totalAmount,
+                    totalAmount: amount || 0, // Use provided amount or 0
+                    paidAmount: 0,
+                    items: [{
+                        description: labOrder.testName,
+                        category: "lab-test",
+                        quantity: 1,
+                        unitPrice: amount || 0,
+                        total: amount || 0,
+                    }],
                     notes: `Lab Order: ${labOrder.orderNumber}`,
                 },
             })
-
-            // Create invoice items from lab order items
-            const orderItems = await prisma.labOrderItem.findMany({
-                where: { labOrderId: orderId },
-                include: { test: true },
-            })
-
-            for (const item of orderItems) {
-                await prisma.invoiceItem.create({
-                    data: {
-                        invoiceId: invoice.id,
-                        description: item.test.name,
-                        category: "lab-test",
-                        quantity: 1,
-                        unitPrice: item.price,
-                        total: item.finalPrice,
-                    },
-                })
-            }
         }
 
         // Create payment record
@@ -105,7 +89,7 @@ export async function POST(
                 tenantId: labOrder.tenantId,
                 invoiceId: invoice.id,
                 patientId: labOrder.patientId,
-                amount: amount || labOrder.totalAmount,
+                amount: amount || invoice.totalAmount,
                 method: method || "cash",
                 status: status,
                 transactionId: transactionId || `TXN-${Date.now()}`,
@@ -123,15 +107,13 @@ export async function POST(
 
         // Update invoice if payment is completed
         if (status === "completed") {
-            const newAmountPaid = invoice.amountPaid + (amount || labOrder.totalAmount)
-            const newAmountDue = Math.max(0, invoice.total - newAmountPaid)
+            const newPaidAmount = invoice.paidAmount + (amount || invoice.totalAmount)
 
             await prisma.invoice.update({
                 where: { id: invoice.id },
                 data: {
-                    amountPaid: newAmountPaid,
-                    amountDue: newAmountDue,
-                    status: newAmountDue <= 0 ? "paid" : "partially-paid",
+                    paidAmount: newPaidAmount,
+                    status: newPaidAmount >= invoice.totalAmount ? "paid" : "partially-paid",
                 },
             })
         }
@@ -184,7 +166,7 @@ export async function GET(
         const invoice = await prisma.invoice.findFirst({
             where: {
                 patientId: labOrder.patientId,
-                notes: { contains: labOrder.orderNumber },
+                notes: labOrder.orderNumber ? { contains: labOrder.orderNumber } : undefined,
             },
             include: {
                 payments: {
@@ -197,18 +179,16 @@ export async function GET(
             labOrder: {
                 id: labOrder.id,
                 orderNumber: labOrder.orderNumber,
-                subtotal: labOrder.subtotal,
-                discount: labOrder.discount,
-                totalAmount: labOrder.totalAmount,
+                testName: labOrder.testName,
             },
             invoice: invoice
                 ? {
                     id: invoice.id,
                     invoiceNumber: invoice.invoiceNumber,
                     status: invoice.status,
-                    total: invoice.total,
-                    amountPaid: invoice.amountPaid,
-                    amountDue: invoice.amountDue,
+                    totalAmount: invoice.totalAmount,
+                    paidAmount: invoice.paidAmount,
+                    amountDue: invoice.totalAmount - invoice.paidAmount,
                 }
                 : null,
             payments:
@@ -221,7 +201,7 @@ export async function GET(
                     paymentDate: p.paymentDate,
                 })) || [],
             isPaid: invoice?.status === "paid",
-            paymentRequired: !invoice || invoice.amountDue > 0,
+            paymentRequired: !invoice || invoice.paidAmount < invoice.totalAmount,
         })
     } catch (error) {
         console.error("Error fetching payment status:", error)

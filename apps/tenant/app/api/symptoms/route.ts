@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import prisma from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 import { auth } from "@/auth"
 
 export async function POST(req: NextRequest) {
@@ -21,7 +21,9 @@ export async function POST(req: NextRequest) {
             return new NextResponse("Severity must be between 1 and 10", { status: 400 })
         }
 
-        const symptomLog = await prisma.symptomLog.create({
+        const db = await getDbClient();
+
+        const symptomLog = await db.symptomLog.create({
             data: {
                 tenantId: session.user.tenantId,
                 patientId,
@@ -67,7 +69,9 @@ export async function PUT(req: NextRequest) {
             return new NextResponse("Severity must be between 1 and 10", { status: 400 })
         }
 
-        const updatedSymptom = await prisma.symptomLog.update({
+        const db = await getDbClient();
+
+        const updatedSymptom = await db.symptomLog.update({
             where: { id },
             data: {
                 symptom,
@@ -99,7 +103,9 @@ export async function DELETE(req: NextRequest) {
             return new NextResponse("Symptom ID required", { status: 400 })
         }
 
-        await prisma.symptomLog.delete({
+        const db = await getDbClient();
+
+        await db.symptomLog.delete({
             where: { id }
         })
 

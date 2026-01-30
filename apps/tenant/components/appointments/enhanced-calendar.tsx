@@ -12,7 +12,7 @@ type CalendarView = "day" | "week" | "month"
 
 interface EnhancedCalendarProps {
     appointments: any[]
-    onAppointmentClick?: (appointment: any) => void
+    onAppointmentClick?: (appointmentId: string) => void
     onAppointmentChange?: () => void
 }
 
@@ -133,6 +133,7 @@ export function EnhancedCalendar({ appointments, onAppointmentClick, onAppointme
                     appointments={appointments}
                     currentDate={currentDate}
                     onAppointmentChange={onAppointmentChange}
+                    onAppointmentClick={onAppointmentClick}
                     onDateClick={(date) => {
                         setCurrentDate(date)
                         setView("day")

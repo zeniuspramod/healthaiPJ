@@ -1,13 +1,11 @@
-import { NextRequest, NextResponse } from "next/server"
-import prisma from "@/lib/db"
-import { successResponse, errorResponse, handleApiError, getPaginationParams, getPaginationMeta } from "@/lib/api-utils"
-import { createDepartmentSchema, departmentQuerySchema } from "@/lib/validations/department"
+import { NextRequest } from "next/server"
+import { getDbClient } from "@/lib/db-client"
+import { successResponse, errorResponse, handleApiError } from "@/lib/api-utils"
 import { auth } from "@/auth"
-import { z } from "zod"
 
 /**
  * GET /api/departments
- * List all departments with pagination and filtering
+ * List all departments for the current tenant
  */
 export async function GET(request: NextRequest) {
   try {
@@ -16,34 +14,25 @@ export async function GET(request: NextRequest) {
       return errorResponse("Unauthorized", 401, "UNAUTHORIZED")
     }
 
-    const { searchParams } = new URL(request.url)
-    const { page, limit } = getPaginationParams(searchParams)
-    const search = searchParams.get("search") || ""
+    // Get tenant-aware database client
+    const db = await getDbClient()
 
-    // Build where clause
-    const where: any = {
-      tenantId: session.user.tenantId,
-    }
-
-    if (search) {
-      where.OR = [
-        { name: { contains: search, mode: "insensitive" } },
-        { description: { contains: search, mode: "insensitive" } },
-      ]
-    }
-
-    // Get total count
-    const total = await prisma.department.count({ where })
-
-    // Get departments
-    const departments = await prisma.department.findMany({
-      where,
-      skip: (page - 1) * limit,
-      take: limit,
-      orderBy: { name: "asc" },
+    const departments = await db.department.findMany({
+      where: {
+        tenantId: session.user.tenantId,
+      },
+      select: {
+        id: true,
+        name: true,
+        head: true,
+        location: true,
+      },
+      orderBy: {
+        name: "asc",
+      },
     })
 
-    return successResponse(departments, getPaginationMeta(total, page, limit))
+    return successResponse(departments)
   } catch (error) {
     return handleApiError(error)
   }
@@ -65,31 +54,41 @@ export async function POST(request: NextRequest) {
       return errorResponse("Forbidden: Only admins can create departments", 403, "FORBIDDEN")
     }
 
-    const body = await request.json()
-    const validatedData = createDepartmentSchema.parse(body)
+    // Get tenant-aware database client
+    const db = await getDbClient()
 
-    const department = await prisma.department.create({
+    const body = await request.json()
+    const { name, head, phone, email, location } = body
+
+    if (!name) {
+      return errorResponse("Department name is required", 400, "VALIDATION_ERROR")
+    }
+
+    // Check if department already exists
+    const existingDept = await db.department.findFirst({
+      where: {
+        tenantId: session.user.tenantId,
+        name: { equals: name, mode: "insensitive" },
+      },
+    })
+
+    if (existingDept) {
+      return errorResponse("Department with this name already exists", 400, "DEPARTMENT_EXISTS")
+    }
+
+    const department = await db.department.create({
       data: {
         tenantId: session.user.tenantId,
-        name: validatedData.name,
-        description: validatedData.description,
-        headOfDepartment: validatedData.headOfDepartment,
-        budget: validatedData.budget,
-        location: validatedData.location,
-        phone: validatedData.phone,
-        email: validatedData.email,
+        name,
+        head: head || "TBD",
+        phone: phone || "N/A",
+        email: email || "department@example.com",
+        location: location || "Main Campus",
       },
     })
 
     return successResponse(department)
   } catch (error) {
-    if (error instanceof z.ZodError) {
-      return errorResponse(
-        `Validation failed: ${error.errors.map((e) => `${e.path.join(".")}: ${e.message}`).join(", ")}`,
-        400,
-        "VALIDATION_ERROR"
-      )
-    }
     return handleApiError(error)
   }
 }

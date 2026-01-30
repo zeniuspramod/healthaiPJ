@@ -76,21 +76,6 @@ export class PasswordMigrationService {
         where: {
           password: { not: null },
           tenantId: tenantId
-        },
-        select: {
-          id: true,
-          email: true,
-          password: true,
-          role: true,
-          firstName: true,
-          lastName: true,
-          tenantId: true,
-          phone: true,
-          createdAt: true,
-          updatedAt: true,
-          patientId: true,
-          avatar: true,
-          isActive: true
         }
       })
 

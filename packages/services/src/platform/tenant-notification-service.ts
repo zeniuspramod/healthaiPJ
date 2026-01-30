@@ -664,8 +664,107 @@ export async function sendIntegrationAssignmentEmail(
 }
 
 /**
- * Create HTML template for user welcome email
+ * Send staff invitation email with activation link
  */
+export async function sendStaffInvitationEmail(
+    tenantId: string,
+    staffEmail: string,
+    details: {
+        staffName: string
+        tenantName: string
+        activationLink: string
+    }
+) {
+    try {
+        console.log(`[NOTIFICATION] Sending staff invitation email: ${staffEmail}`)
+        console.log(`  Tenant: ${details.tenantName}`)
+        console.log(`  Staff: ${details.staffName}`)
+
+        const subject = `Welcome to ${details.tenantName} - Set Up Your Account`
+        const html = createStaffInvitationTemplate(details)
+
+        const result = await sendEmail({
+            to: staffEmail,
+            subject,
+            html,
+        }, tenantId)
+
+        if (result.success) {
+            console.log(`[NOTIFICATION] Staff invitation email sent successfully to ${staffEmail}`)
+        } else {
+            console.error(`[NOTIFICATION] Failed to send staff invitation email to ${staffEmail}:`, result.error)
+        }
+
+        return result
+    } catch (error) {
+        console.error('Error sending staff invitation email:', error)
+        return { success: false, error: error instanceof Error ? error.message : 'Unknown error' }
+    }
+}
+
+/**
+ * Create HTML template for staff invitation email
+ */
+function createStaffInvitationTemplate(details: {
+    staffName: string
+    tenantName: string
+    activationLink: string
+}): string {
+    return `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to ${details.tenantName}</title>
+</head>
+<body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
+    <div style="background: linear-gradient(135deg, #1E3A5F 0%, #2C5F8D 100%); padding: 30px; text-align: center; border-radius: 10px 10px 0 0;">
+        <h1 style="color: white; margin: 0; font-size: 28px;">Welcome to ${details.tenantName}!</h1>
+        <p style="color: #E0E7FF; margin: 10px 0 0 0; font-size: 16px;">You've been invited to join our team</p>
+    </div>
+    
+    <div style="background: #f9f9f9; padding: 30px; border-radius: 0 0 10px 10px; border: 1px solid #e0e0e0;">
+        <p style="font-size: 16px; margin-bottom: 20px;">Hello ${details.staffName},</p>
+        
+        <p style="font-size: 16px; margin-bottom: 20px;">
+            You've been invited to join <strong>${details.tenantName}</strong> as a staff member. To get started, please set up your account by clicking the button below:
+        </p>
+        
+        <div style="background: white; padding: 25px; border-radius: 8px; margin: 25px 0; border-left: 4px solid #FF6B35;">
+            <h2 style="color: #1E3A5F; margin-top: 0; font-size: 20px;">Set Up Your Account</h2>
+            <p style="margin: 10px 0;">Click the button below to create your password and activate your account.</p>
+        </div>
+        
+        <div style="text-align: center; margin: 30px 0;">
+            <a href="${details.activationLink}" style="display: inline-block; background: #FF6B35; color: white; padding: 15px 40px; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 16px;">Set Up My Account</a>
+        </div>
+        
+        <div style="background: #e7f3ff; border: 1px solid #2196F3; padding: 15px; border-radius: 5px; margin: 25px 0;">
+            <p style="color: #0c5460; margin: 0;">
+                <strong>⚠️ Important</strong><br>
+                This invitation link will expire in 24 hours. Please set up your account as soon as possible.
+            </p>
+        </div>
+        
+        <p style="font-size: 14px; color: #666; margin-top: 30px;">
+            If you have any questions, please contact your administrator.
+        </p>
+        
+        <p style="font-size: 14px; color: #666; margin-top: 20px;">
+            Best regards,<br>
+            <strong>The ${details.tenantName} Team</strong>
+        </p>
+    </div>
+    
+    <div style="text-align: center; padding: 20px; color: #999; font-size: 12px;">
+        <p>This is an automated message. Please do not reply to this email.</p>
+        <p>© ${new Date().getFullYear()} HealthAI. All rights reserved.</p>
+    </div>
+</body>
+</html>
+    `
+}
 function createUserWelcomeTemplate(details: {
     userName: string
     tenantName: string

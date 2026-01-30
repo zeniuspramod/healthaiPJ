@@ -25,25 +25,47 @@ export function requireLicense(moduleKey: string) {
     const tenantContext = await getPlatformTenantContext()
 
     if (!tenantContext) {
+      console.log(`[LICENSE] No tenant context found`)
       return NextResponse.json({ error: { code: "UNAUTHORIZED", message: "Authentication required" } }, { status: 401 })
     }
 
-    const hasLicense = await LicenseValidationService.hasFeature(tenantContext.tenantId, moduleKey)
-
-    if (!hasLicense) {
+    console.log(`[LICENSE] Checking for tenant: ${tenantContext.tenantId}`)
+    
+    try {
+      const hasLicense = await LicenseValidationService.hasFeature(tenantContext.tenantId, moduleKey)
+      console.log(`[LICENSE] hasFeature('${moduleKey}') result: ${hasLicense}`)
+      
+      if (!hasLicense) {
+        // Debug: Get all licenses to see what's available
+        const allLicenses = await LicenseValidationService.getActiveLicenses(tenantContext.tenantId)
+        console.log(`[LICENSE] Available licenses:`, allLicenses.map(l => l.key))
+        
+        return NextResponse.json(
+          {
+            error: {
+              code: "LICENSE_REQUIRED",
+              message: `This feature requires the ${moduleKey} license. Please contact your administrator to upgrade your plan.`,
+              module: moduleKey,
+            },
+          },
+          { status: 403 }
+        )
+      }
+    } catch (error) {
+      console.error(`[LICENSE] Error checking license:`, error)
       return NextResponse.json(
         {
           error: {
-            code: "LICENSE_REQUIRED",
-            message: `This feature requires the ${moduleKey} license. Please contact your administrator to upgrade your plan.`,
-            module: moduleKey,
+            code: "LICENSE_CHECK_FAILED",
+            message: "Failed to verify license. Please try again.",
           },
         },
-        { status: 403 }
+        { status: 500 }
       )
     }
 
     // License is valid, continue with request
+    console.log(`[LICENSE] Access granted for ${moduleKey}`)
     return null // Indicates success, caller should proceed
   }
 }
@@ -195,8 +217,7 @@ export async function enforceQuantityLimits(
  * Get all active licenses for a tenant using platform services
  */
 export async function getTenantLicenses(tenantId: string) {
-  const licenseService = new LicenseValidationService()
-  return licenseService.getTenantLicenses(tenantId)
+  return LicenseValidationService.getActiveLicenses(tenantId)
 }
 
 /**

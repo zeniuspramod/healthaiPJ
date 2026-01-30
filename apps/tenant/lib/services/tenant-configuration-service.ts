@@ -1,4 +1,4 @@
-import { db } from "@/lib/db";
+import { getDbClient } from "@/lib/db-client";
 import { unstable_cache } from "next/cache";
 import { ManagementClient } from "@healthai/database";
 import { getDatabaseConfig } from '../config/environment'

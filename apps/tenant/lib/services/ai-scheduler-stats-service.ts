@@ -1,4 +1,4 @@
-import prisma from '@/lib/db'
+import { getDbClient } from "@/lib/db-client"
 
 /**
  * AI Scheduler Statistics Service
@@ -79,6 +79,7 @@ export class AISchedulerStatsService {
     startDate: Date,
     endDate: Date
   ) {
+     const prisma = await getDbClient()
     const appointments = await prisma.appointment.findMany({
       where: {
         tenantId,

@@ -6,6 +6,20 @@ interface DashboardStats {
     completedToday: number
     activeTriageQueue: number
     avgWaitTime: number
+    // Doctor-specific stats
+    myPatients?: number
+    pendingConsultations?: number
+    avgConsultationTime?: number
+    // Hospital operations stats
+    bedOccupancy?: string
+    availableBeds?: number
+    bedOccupancyPercent?: number
+    outpatientToday?: number
+    outpatientChange?: number
+    inpatientCount?: number
+    admissionsToday?: number
+    revenueToday?: number
+    revenueChange?: number
 }
 
 interface DashboardAlerts {

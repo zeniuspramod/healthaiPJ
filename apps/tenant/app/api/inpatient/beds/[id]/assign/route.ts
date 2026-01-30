@@ -11,7 +11,7 @@ export async function POST(req: Request, props: { params: Promise<{ id: string }
     }
 
     const tenantId = session.user.tenantId
-    const prisma = await getDbClient(tenantId)
+    const prisma = await getDbClient()
 
     const body = await req.json()
     const { admissionId, notes } = body

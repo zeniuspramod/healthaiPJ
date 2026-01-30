@@ -5,7 +5,7 @@ type User = ApplicationTypes.User
 
 // Extended Staff type to include user details
 export type StaffWithUser = StaffMember & {
-    user: User
+    user?: User | null
 }
 
 interface StaffResponse {
@@ -81,6 +81,8 @@ export function useStaffMember(id: string | null) {
  * Create a new staff member
  */
 export async function createStaff(staffData: any) {
+    console.log("=== createStaff called with data ===", JSON.stringify(staffData, null, 2))
+    
     const response = await fetch('/api/staff', {
         method: 'POST',
         headers: {
@@ -89,12 +91,17 @@ export async function createStaff(staffData: any) {
         body: JSON.stringify(staffData),
     })
 
+    console.log("API Response status:", response.status)
+    
     if (!response.ok) {
         const error = await response.json()
-        throw new Error(error.error?.message || 'Failed to create staff member')
+        console.log("API Error response:", JSON.stringify(error, null, 2))
+        throw new Error(error.error?.message || error.message || 'Failed to create staff member')
     }
 
-    return response.json()
+    const result = await response.json()
+    console.log("API Success response:", JSON.stringify(result, null, 2))
+    return result
 }
 
 /**

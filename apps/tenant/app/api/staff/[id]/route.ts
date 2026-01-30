@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server'
-import prisma from '@/lib/db'
+import { getDbClient } from '@/lib/db-client'
 import { successResponse, errorResponse, handleApiError } from '@/lib/api-utils'
 import { updateStaffSchema } from '@/lib/validations/staff'
 import { auth } from '@/auth'
@@ -19,7 +19,10 @@ export async function GET(
             return errorResponse('Unauthorized', 401, 'UNAUTHORIZED')
         }
 
-        const staffMember = await prisma.staffMember.findUnique({
+        // Get tenant-aware database client
+        const db = await getDbClient()
+
+        const staffMember = await db.staffMember.findUnique({
             where: {
                 id,
                 tenantId: session.user.tenantId,
@@ -50,7 +53,7 @@ export async function GET(
         // Fetch user data
         let user = null
         if (staffMember.userId) {
-            user = await prisma.user.findUnique({
+            user = await db.user.findUnique({
                 where: { id: staffMember.userId },
                 select: {
                     id: true,
@@ -94,11 +97,14 @@ export async function PUT(
             return errorResponse('Forbidden: Only admins can update staff members', 403, 'FORBIDDEN')
         }
 
+        // Get tenant-aware database client
+        const db = await getDbClient()
+
         const body = await request.json()
         const validatedData = updateStaffSchema.parse(body)
 
         // Check if staff member exists
-        const existingStaff = await prisma.staffMember.findUnique({
+        const existingStaff = await db.staffMember.findUnique({
             where: {
                 id,
                 tenantId: session.user.tenantId,
@@ -151,7 +157,7 @@ export async function PUT(
         if (validatedData.lastReviewDate !== undefined) staffFields.lastReviewDate = new Date(validatedData.lastReviewDate)
 
         // Update in transaction
-        const result = await prisma.$transaction(async (tx) => {
+        const result = await db.$transaction(async (tx) => {
             // Update user if there are user fields
             if (Object.keys(userFields).length > 0 && existingStaff.userId) {
                 await tx.user.update({
@@ -222,8 +228,11 @@ export async function DELETE(
             return errorResponse('Forbidden: Only admins can delete staff members', 403, 'FORBIDDEN')
         }
 
+        // Get tenant-aware database client
+        const db = await getDbClient()
+
         // Check if staff member exists
-        const existingStaff = await prisma.staffMember.findUnique({
+        const existingStaff = await db.staffMember.findUnique({
             where: {
                 id,
                 tenantId: session.user.tenantId,
@@ -236,7 +245,7 @@ export async function DELETE(
 
         // Soft delete by setting user as inactive
         if (existingStaff.userId) {
-            await prisma.user.update({
+            await db.user.update({
                 where: { id: existingStaff.userId },
                 data: { isActive: false },
             })

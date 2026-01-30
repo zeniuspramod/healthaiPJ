@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import prisma from '@/lib/db'
+import { getDbClient } from "@/lib/db-client"
 
 export async function GET(request: Request) {
     console.log('[Internal/Admins] API Request received')

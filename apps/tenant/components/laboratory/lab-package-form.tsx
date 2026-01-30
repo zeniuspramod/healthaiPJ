@@ -254,7 +254,10 @@ export function LabPackageForm({ initialData, onSuccess, trigger }: LabPackageFo
                                                     <div className="flex items-center gap-2">
                                                         <Checkbox
                                                             checked={isSelected}
-                                                            onCheckedChange={() => toggleTest(test.id)}
+                                                            onCheckedChange={(checked) => {
+                                                                // Prevent double toggle from parent div click
+                                                            }}
+                                                            onClick={(e) => e.stopPropagation()}
                                                         />
                                                         <div>
                                                             <div className="font-medium text-sm">{test.name}</div>

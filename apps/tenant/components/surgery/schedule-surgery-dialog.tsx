@@ -53,7 +53,8 @@ export function ScheduleSurgeryDialog({
   const { theaters } = useOperationTheaters()
 
   const form = useForm({
-    resolver: zodResolver(createSurgerySchema) as any,
+    // @ts-ignore - Zod version compatibility issue between zod v3 and @hookform/resolvers
+    resolver: zodResolver(createSurgerySchema),
     defaultValues: {
       surgeryType: initialData?.surgeryType || "elective",
       priority: initialData?.priority || "routine",

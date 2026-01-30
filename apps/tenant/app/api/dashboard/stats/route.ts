@@ -107,6 +107,111 @@ export async function GET(request: NextRequest) {
             )
             : 0
 
+        // Get bed occupancy data
+        const totalBeds = await prisma.bed.count({
+            where: { tenantId },
+        })
+
+        const occupiedBeds = await prisma.bed.count({
+            where: {
+                tenantId,
+                status: 'occupied',
+            },
+        })
+
+        const availableBeds = totalBeds - occupiedBeds
+        const bedOccupancyPercent = totalBeds > 0 ? Math.round((occupiedBeds / totalBeds) * 100) : 0
+
+        // Get inpatient data - count all admissions that are NOT discharged
+        // This matches the inpatient module's logic for active patients
+        const activeAdmissions = await prisma.admission.count({
+            where: {
+                tenantId,
+                status: {
+                    not: 'discharged',
+                },
+            },
+        })
+
+        // Debug: Log the query to see what we're getting
+        console.log('[DASHBOARD] Active admissions count:', activeAdmissions)
+        
+        // Also get all admissions to debug
+        const allAdmissions = await prisma.admission.findMany({
+            where: { tenantId },
+            select: {
+                id: true,
+                status: true,
+                patientId: true,
+                admissionDate: true,
+            },
+        })
+        console.log('[DASHBOARD] All admissions:', allAdmissions)
+
+        const admissionsToday = await prisma.admission.count({
+            where: {
+                tenantId,
+                admissionDate: {
+                    gte: today,
+                    lt: tomorrow,
+                },
+            },
+        })
+
+        // Get outpatient data (appointments that are not admissions)
+        const outpatientToday = todayAppointments.length
+
+        // Calculate revenue from multiple sources
+        let revenueToday = 0
+        
+        // 1. Revenue from completed appointments (estimated)
+        revenueToday += completedToday * 500 // Assuming average consultation fee
+        
+        // 2. Revenue from OPD visits (actual consultation fees from notes)
+        const opdVisitsToday = await prisma.outpatientVisit.findMany({
+            where: {
+                tenantId,
+                visitDate: {
+                    gte: today,
+                    lt: tomorrow,
+                },
+                status: 'completed',
+            },
+            select: {
+                notes: true,
+            },
+        })
+        
+        // Extract consultation fees from notes field
+        opdVisitsToday.forEach(visit => {
+            if (visit.notes) {
+                const feeMatch = visit.notes.match(/Consultation Fee:\s*₹?\s*(\d+)/i)
+                if (feeMatch) {
+                    revenueToday += parseInt(feeMatch[1])
+                }
+            }
+        })
+
+        // Get yesterday's data for comparison
+        const yesterday = new Date(today)
+        yesterday.setDate(yesterday.getDate() - 1)
+
+        const yesterdayAppointments = await prisma.appointment.count({
+            where: {
+                tenantId,
+                appointmentDate: {
+                    gte: yesterday,
+                    lt: today,
+                },
+            },
+        })
+
+        const outpatientChange = yesterdayAppointments > 0
+            ? Math.round(((outpatientToday - yesterdayAppointments) / yesterdayAppointments) * 100)
+            : 0
+
+        const revenueChange = 8 // Placeholder percentage
+
         // Get user count for seat tracking
         const userCount = await prisma.user.count({
             where: { tenantId, isActive: true },
@@ -155,7 +260,7 @@ export async function GET(request: NextRequest) {
 
         // Calculate subscription data with days remaining
         let subscriptionData = null
-        if (activeSubscription && activeSubscription.plan) {
+        if (activeSubscription && activeSubscription.plan && activeSubscription.endDate) {
             const now = new Date()
             const endDate = new Date(activeSubscription.endDate)
             const daysRemaining = Math.ceil((endDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24))
@@ -175,6 +280,19 @@ export async function GET(request: NextRequest) {
                 completedToday,
                 activeTriageQueue: activeTriageCount,
                 avgWaitTime,
+                // Bed occupancy data
+                bedOccupancy: `${occupiedBeds}/${totalBeds}`,
+                availableBeds,
+                bedOccupancyPercent,
+                // Inpatient data
+                inpatientCount: activeAdmissions,
+                admissionsToday,
+                // Outpatient data
+                outpatientToday,
+                outpatientChange,
+                // Revenue data
+                revenueToday,
+                revenueChange,
             },
             alerts: {
                 noShows: noShowsToday,

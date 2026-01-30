@@ -89,13 +89,17 @@ export async function getTenantContext() {
 }
 
 /**
- * Logout function - clears auth cookie and redirects to Auth Gateway
+ * Logout function - clears auth cookie and redirects to Auth Gateway login
  */
 export function logout() {
     // Clear the auth cookie
     document.cookie = 'auth_token=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;'
     
-    // Redirect to Auth Gateway logout
-    const authGatewayUrl = process.env.NEXT_PUBLIC_AUTH_GATEWAY_URL || 'http://localhost:3004'
-    window.location.href = `${authGatewayUrl}/logout`
+    // Redirect to Auth Gateway login
+    const authGatewayUrl = process.env.NEXT_PUBLIC_AUTH_GATEWAY_URL
+    if (!authGatewayUrl) {
+        console.error('NEXT_PUBLIC_AUTH_GATEWAY_URL not configured')
+        return
+    }
+    window.location.href = `${authGatewayUrl}/login`
 }

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { auth } from "@/auth"
-import { db } from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 import { withLicense } from "@/lib/middleware/license-validation"
 import * as z from "zod"
 
@@ -13,7 +13,7 @@ const createProviderSchema = z.object({
 })
 
 // GET /api/referrals/providers
-export const GET = withLicense('laboratory', async (request: NextRequest) => {
+export const GET = withLicense('laboratory', async (request: Request) => {
     try {
         const session = await auth()
         if (!session?.user) {
@@ -24,6 +24,7 @@ export const GET = withLicense('laboratory', async (request: NextRequest) => {
         const query = searchParams.get('query') || ''
         const activeOnly = searchParams.get('active') === 'true'
 
+        const db = await getDbClient();
         const providers = await db.referringProvider.findMany({
             where: {
                 tenantId: session.user.tenantId,
@@ -46,7 +47,7 @@ export const GET = withLicense('laboratory', async (request: NextRequest) => {
 })
 
 // POST /api/referrals/providers
-export const POST = withLicense('laboratory', async (request: NextRequest) => {
+export const POST = withLicense('laboratory', async (request: Request) => {
     try {
         const session = await auth()
         if (!session?.user) {
@@ -55,6 +56,8 @@ export const POST = withLicense('laboratory', async (request: NextRequest) => {
 
         const body = await request.json()
         const validatedData = createProviderSchema.parse(body)
+
+        const db = await getDbClient();
 
         const provider = await db.referringProvider.create({
             data: {

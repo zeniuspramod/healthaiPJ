@@ -6,7 +6,12 @@ export async function GET(request: NextRequest) {
     const searchParams = request.nextUrl.searchParams
     const code = searchParams.get('code')
 
-    const authGatewayUrl = process.env.NEXT_PUBLIC_AUTH_GATEWAY_URL || 'http://localhost:3004'
+    const authGatewayUrl = process.env.NEXT_PUBLIC_AUTH_GATEWAY_URL
+
+    if (!authGatewayUrl) {
+        console.error('[Auth Callback] NEXT_PUBLIC_AUTH_GATEWAY_URL not configured')
+        return NextResponse.json({ error: 'Auth gateway not configured' }, { status: 500 })
+    }
 
     if (!code) {
         return NextResponse.redirect(new URL(`${authGatewayUrl}/login?error=missing_code`, request.url))

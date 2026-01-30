@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server'
-import prisma from '@/lib/db'
+import { getDbClient } from "@/lib/db-client"
 import { successResponse, errorResponse, handleApiError } from '@/lib/api-utils'
 import { auth } from '@/auth'
 
@@ -15,7 +15,7 @@ export async function PUT(
 
         const { id } = await params
         const body = await request.json()
-
+ const prisma = await getDbClient()
         // Verify patient existence and access
         const patient = await prisma.patient.findFirst({
             where: {

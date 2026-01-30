@@ -17,6 +17,8 @@ export async function GET(request: NextRequest) {
     }
 
     const tenantId = session.user.tenantId
+    const userRole = session.user.role
+    const userId = session.user.id
     const prisma = await getDbClient()
 
     // Verify tenant isolation is enforced
@@ -30,7 +32,12 @@ export async function GET(request: NextRequest) {
     const startDate = searchParams.get("startDate")
     const endDate = searchParams.get("endDate")
     const patientId = searchParams.get("patientId")
-    const doctorId = searchParams.get("doctorId")
+    let doctorId = searchParams.get("doctorId")
+
+    // IMPORTANT: If user is a doctor, automatically filter to show only their appointments
+    if (userRole === "doctor" && !doctorId) {
+      doctorId = userId
+    }
 
     // Build where clause
     const where: any = {

@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server"
 import { auth } from "@/auth"
-import { db } from "@/lib/db"
+import { getDbClient } from "@/lib/db-client"
 import { withLicense } from "@/lib/middleware/license-validation"
 
 // GET /api/laboratory/results - Get all lab results
-export const GET = withLicense('laboratory', async (request: NextRequest) => {
+export const GET = withLicense('laboratory', async (request: Request) => {
     try {
         const session = await auth()
         if (!session?.user) {
@@ -32,6 +32,7 @@ export const GET = withLicense('laboratory', async (request: NextRequest) => {
             where.criticalValues = true
         }
 
+        const db = await getDbClient();
         const results = await db.labResult.findMany({
             where,
             include: {
@@ -60,7 +61,7 @@ export const GET = withLicense('laboratory', async (request: NextRequest) => {
 })
 
 // POST /api/laboratory/results - Submit test results
-export const POST = withLicense('laboratory', async (request: NextRequest) => {
+export const POST = withLicense('laboratory', async (request: Request) => {
     try {
         const session = await auth()
         if (!session?.user) {
@@ -74,6 +75,8 @@ export const POST = withLicense('laboratory', async (request: NextRequest) => {
         if (!labOrderId || !testId || !testName || !resultItems || resultItems.length === 0) {
             return NextResponse.json({ error: "Missing required fields" }, { status: 400 })
         }
+
+        const db = await getDbClient()
 
         // Verify lab order exists
         const labOrder = await db.labOrder.findUnique({

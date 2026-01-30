@@ -40,9 +40,12 @@ export default function SurgeryPage() {
       startTime: surgery.startTime ? format(new Date(surgery.startTime), "HH:mm") : undefined,
       endTime: surgery.endTime ? format(new Date(surgery.endTime), "HH:mm") : undefined,
       estimatedDuration: surgery.estimatedDuration,
+      actualDuration: surgery.actualDuration,
       priority: surgery.priority,
       otName: surgery.operationTheater?.name,
       preOpNotes: surgery.preOpNotes,
+      postOpNotes: surgery.postOpNotes,
+      complications: surgery.complications,
       teamMembers:
         surgery.teamMembers?.map((tm: any) => ({
           id: tm.id,
@@ -128,7 +131,13 @@ export default function SurgeryPage() {
                 <div className="col-span-3 space-y-4">
                   <h3 className="font-semibold text-[#1E3A5F]">Today's Schedule</h3>
                   {calendarSurgeries.length > 0 ? (
-                    calendarSurgeries.map((surgery: any) => <SurgeryDetailsCard key={surgery.id} surgery={surgery} />)
+                    calendarSurgeries.map((surgery: any) => (
+                      <SurgeryDetailsCard 
+                        key={surgery.id} 
+                        surgery={surgery} 
+                        onStatusChange={() => mutateSurgeries()}
+                      />
+                    ))
                   ) : (
                     <div className="text-muted-foreground text-center py-8">No surgeries scheduled for today</div>
                   )}

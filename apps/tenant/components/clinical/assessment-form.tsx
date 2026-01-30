@@ -35,6 +35,7 @@ export function AssessmentForm({ patientId, onSuccess }: AssessmentFormProps) {
     const [loading, setLoading] = useState(false)
 
     const form = useForm<TriageAssessmentFormValues>({
+        // @ts-ignore - Zod version compatibility issue between zod v3 and @hookform/resolvers
         resolver: zodResolver(triageAssessmentSchema),
         defaultValues: {
             patientId: patientId || "",

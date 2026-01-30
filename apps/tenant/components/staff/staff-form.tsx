@@ -31,9 +31,10 @@ import {
 } from "@healthai/ui"
 import { Textarea } from "@healthai/ui"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
-import { Loader2, User, Briefcase, Phone, FileText } from "lucide-react"
+import { Loader2, User, Briefcase, Phone, FileText, Mail } from "lucide-react"
 import { toast } from "sonner"
 import { createStaff, updateStaff, type StaffWithUser } from "@/lib/hooks/use-staff"
+import { useDepartments } from "@/lib/hooks/use-departments"
 
 interface StaffFormProps {
     open: boolean
@@ -45,12 +46,15 @@ interface StaffFormProps {
 export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffFormProps) {
     const [isLoading, setIsLoading] = useState(false)
     const [activeTab, setActiveTab] = useState("personal")
+    
+    // Fetch departments
+    const { departments, isLoading: departmentsLoading } = useDepartments()
 
     const form = useForm({
+        // @ts-ignore - Zod version compatibility issue between zod v3 and @hookform/resolvers
         resolver: zodResolver(createStaffSchema),
         defaultValues: {
             email: "",
-            password: "",
             firstName: "",
             lastName: "",
             role: "doctor",
@@ -58,14 +62,18 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
             department: "",
             position: "",
             specialization: "",
+            licenseNumber: "",
+            licenseExpiry: "",
             experience: 0,
             joinDate: new Date().toISOString().split("T")[0],
             employmentType: "full-time",
+            salary: undefined,
             emergencyContactName: "",
             emergencyContactRelationship: "",
             emergencyContactPhone: "",
             address: "",
             dateOfBirth: "",
+            bloodType: "",
             qualifications: [],
             skills: [],
             languages: ["English"],
@@ -76,34 +84,36 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
     useEffect(() => {
         if (open) {
             setActiveTab("personal")
-            if (staffToEdit) {
+            if (staffToEdit && staffToEdit.user) {
                 // Populate form with existing data
                 form.reset({
                     email: staffToEdit.user.email,
-                    password: "placeholder-password", // Password not editable directly here
                     firstName: staffToEdit.user.firstName,
                     lastName: staffToEdit.user.lastName,
                     role: staffToEdit.user.role as any,
                     phone: staffToEdit.user.phone || "",
-                    department: staffToEdit.department,
-                    position: staffToEdit.position,
+                    department: staffToEdit.departmentId, // Use departmentId instead of department name
+                    position: staffToEdit.position || "",
                     specialization: staffToEdit.specialization || "",
-                    experience: staffToEdit.experience,
+                    licenseNumber: staffToEdit.licenseNumber || "",
+                    licenseExpiry: staffToEdit.licenseExpiry ? new Date(staffToEdit.licenseExpiry).toISOString().split("T")[0] : "",
+                    experience: typeof staffToEdit.experience === 'number' ? staffToEdit.experience : (staffToEdit.experience ? parseInt(staffToEdit.experience) : 0),
                     joinDate: new Date(staffToEdit.joinDate).toISOString().split("T")[0],
                     employmentType: staffToEdit.employmentType as any,
-                    emergencyContactName: staffToEdit.emergencyContactName,
-                    emergencyContactRelationship: staffToEdit.emergencyContactRelationship,
-                    emergencyContactPhone: staffToEdit.emergencyContactPhone,
-                    address: staffToEdit.address,
-                    dateOfBirth: new Date(staffToEdit.dateOfBirth).toISOString().split("T")[0],
-                    qualifications: staffToEdit.qualifications,
-                    skills: staffToEdit.skills,
-                    languages: staffToEdit.languages,
+                    salary: staffToEdit.salary || undefined,
+                    emergencyContactName: staffToEdit.emergencyContactName || "",
+                    emergencyContactRelationship: staffToEdit.emergencyContactRelationship || "",
+                    emergencyContactPhone: staffToEdit.emergencyContactPhone || "",
+                    address: staffToEdit.address || "",
+                    dateOfBirth: staffToEdit.dateOfBirth ? new Date(staffToEdit.dateOfBirth).toISOString().split("T")[0] : "",
+                    bloodType: staffToEdit.bloodType || "",
+                    qualifications: Array.isArray(staffToEdit.qualifications) ? staffToEdit.qualifications : [],
+                    skills: Array.isArray(staffToEdit.skills) ? staffToEdit.skills : [],
+                    languages: Array.isArray(staffToEdit.languages) ? staffToEdit.languages : ["English"],
                 })
             } else {
                 form.reset({
                     email: "",
-                    password: "",
                     firstName: "",
                     lastName: "",
                     role: "doctor",
@@ -111,14 +121,18 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
                     department: "",
                     position: "",
                     specialization: "",
+                    licenseNumber: "",
+                    licenseExpiry: "",
                     experience: 0,
                     joinDate: new Date().toISOString().split("T")[0],
                     employmentType: "full-time",
+                    salary: undefined,
                     emergencyContactName: "",
                     emergencyContactRelationship: "",
                     emergencyContactPhone: "",
                     address: "",
                     dateOfBirth: "",
+                    bloodType: "",
                     qualifications: [],
                     skills: [],
                     languages: ["English"],
@@ -128,21 +142,27 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
     }, [open, staffToEdit, form])
 
     const onSubmit = async (data: CreateStaffInput) => {
+        console.log("=== Staff Form Submission ===")
+        console.log("Form data:", JSON.stringify(data, null, 2))
+        
         setIsLoading(true)
         try {
             if (staffToEdit) {
                 // Update existing staff
-                const { password, ...updateData } = data
+                console.log("Updating existing staff:", staffToEdit.id)
+                const updateData = data
                 await updateStaff(staffToEdit.id, updateData)
                 toast.success("Staff member updated successfully")
             } else {
                 // Create new staff
+                console.log("Creating new staff member")
                 await createStaff(data)
-                toast.success("Staff member created successfully")
+                toast.success("Staff member created and invitation email sent")
             }
             onSuccess()
             onOpenChange(false)
         } catch (error: any) {
+            console.error("❌ Staff form submission error:", error)
             toast.error(error.message || "Failed to save staff member")
         } finally {
             setIsLoading(false)
@@ -157,7 +177,7 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
                     <DialogDescription>
                         {staffToEdit
                             ? "Update the details of the staff member."
-                            : "Enter the details to create a new staff account."}
+                            : "Enter the details to create a new staff account. An invitation email will be sent to set up their password."}
                     </DialogDescription>
                 </DialogHeader>
 
@@ -169,18 +189,30 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
                                     <TabsTrigger value="personal" className="gap-2">
                                         <User className="h-4 w-4" />
                                         <span className="hidden sm:inline">Personal</span>
+                                        {(form.formState.errors.firstName || form.formState.errors.lastName || form.formState.errors.email || form.formState.errors.phone || form.formState.errors.address || form.formState.errors.dateOfBirth) && (
+                                            <span className="ml-1 h-2 w-2 bg-red-500 rounded-full"></span>
+                                        )}
                                     </TabsTrigger>
                                     <TabsTrigger value="professional" className="gap-2">
                                         <Briefcase className="h-4 w-4" />
                                         <span className="hidden sm:inline">Professional</span>
+                                        {(form.formState.errors.role || form.formState.errors.department || form.formState.errors.position) && (
+                                            <span className="ml-1 h-2 w-2 bg-red-500 rounded-full"></span>
+                                        )}
                                     </TabsTrigger>
                                     <TabsTrigger value="employment" className="gap-2">
                                         <FileText className="h-4 w-4" />
                                         <span className="hidden sm:inline">Employment</span>
+                                        {(form.formState.errors.experience || form.formState.errors.joinDate || form.formState.errors.employmentType) && (
+                                            <span className="ml-1 h-2 w-2 bg-red-500 rounded-full"></span>
+                                        )}
                                     </TabsTrigger>
                                     <TabsTrigger value="emergency" className="gap-2">
                                         <Phone className="h-4 w-4" />
                                         <span className="hidden sm:inline">Emergency</span>
+                                        {(form.formState.errors.emergencyContactName || form.formState.errors.emergencyContactRelationship || form.formState.errors.emergencyContactPhone) && (
+                                            <span className="ml-1 h-2 w-2 bg-red-500 rounded-full"></span>
+                                        )}
                                     </TabsTrigger>
                                 </TabsList>
 
@@ -228,19 +260,15 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
                                                 )}
                                             />
                                             {!staffToEdit && (
-                                                <FormField
-                                                    control={form.control}
-                                                    name="password"
-                                                    render={({ field }) => (
-                                                        <FormItem>
-                                                            <FormLabel>Password *</FormLabel>
-                                                            <FormControl>
-                                                                <Input type="password" placeholder="********" {...field} />
-                                                            </FormControl>
-                                                            <FormMessage />
-                                                        </FormItem>
-                                                    )}
-                                                />
+                                                <div className="col-span-2 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                                                    <div className="flex items-center gap-2 text-blue-700">
+                                                        <Mail className="h-4 w-4" />
+                                                        <span className="font-medium">Email Invitation</span>
+                                                    </div>
+                                                    <p className="text-sm text-blue-600 mt-1">
+                                                        An invitation email will be sent to {form.watch('email') || 'the provided email address'} with instructions to set up their password.
+                                                    </p>
+                                                </div>
                                             )}
                                             <FormField
                                                 control={form.control}
@@ -347,21 +375,21 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
                                                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                                                             <FormControl>
                                                                 <SelectTrigger>
-                                                                    <SelectValue placeholder="Select department" />
+                                                                    <SelectValue placeholder={departmentsLoading ? "Loading departments..." : "Select department"} />
                                                                 </SelectTrigger>
                                                             </FormControl>
                                                             <SelectContent>
-                                                                <SelectItem value="Cardiology">Cardiology</SelectItem>
-                                                                <SelectItem value="Neurology">Neurology</SelectItem>
-                                                                <SelectItem value="Pediatrics">Pediatrics</SelectItem>
-                                                                <SelectItem value="Orthopedics">Orthopedics</SelectItem>
-                                                                <SelectItem value="Emergency">Emergency</SelectItem>
-                                                                <SelectItem value="Surgery">Surgery</SelectItem>
-                                                                <SelectItem value="Radiology">Radiology</SelectItem>
-                                                                <SelectItem value="Laboratory">Laboratory</SelectItem>
-                                                                <SelectItem value="Pharmacy">Pharmacy</SelectItem>
-                                                                <SelectItem value="Nursing">Nursing</SelectItem>
-                                                                <SelectItem value="Administration">Administration</SelectItem>
+                                                                {departmentsLoading ? (
+                                                                    <div className="px-2 py-1 text-sm text-muted-foreground">Loading departments...</div>
+                                                                ) : departments.length === 0 ? (
+                                                                    <div className="px-2 py-1 text-sm text-muted-foreground">No departments found</div>
+                                                                ) : (
+                                                                    departments.map((dept) => (
+                                                                        <SelectItem key={dept.id} value={dept.id}>
+                                                                            {dept.name}
+                                                                        </SelectItem>
+                                                                    ))
+                                                                )}
                                                             </SelectContent>
                                                         </Select>
                                                         <FormMessage />
@@ -565,17 +593,53 @@ export function StaffForm({ open, onOpenChange, staffToEdit, onSuccess }: StaffF
                         {activeTab !== "emergency" ? (
                             <Button
                                 type="button"
-                                onClick={() => {
+                                onClick={async () => {
+                                    // Validate current tab fields before proceeding
                                     const tabs = ["personal", "professional", "employment", "emergency"]
                                     const currentIndex = tabs.indexOf(activeTab)
-                                    if (currentIndex < tabs.length - 1) setActiveTab(tabs[currentIndex + 1])
+                                    
+                                    let fieldsToValidate: string[] = []
+                                    if (activeTab === "personal") {
+                                        fieldsToValidate = ["firstName", "lastName", "email", "phone", "address", "dateOfBirth"]
+                                    } else if (activeTab === "professional") {
+                                        fieldsToValidate = ["role", "department", "position"]
+                                    } else if (activeTab === "employment") {
+                                        fieldsToValidate = ["experience", "joinDate", "employmentType"]
+                                    }
+                                    
+                                    const isValid = await form.trigger(fieldsToValidate as any)
+                                    if (isValid && currentIndex < tabs.length - 1) {
+                                        setActiveTab(tabs[currentIndex + 1])
+                                    } else if (!isValid) {
+                                        console.log("❌ Current tab has validation errors:", form.formState.errors)
+                                        toast.error("Please fill in all required fields before proceeding")
+                                    }
                                 }}
                                 disabled={isLoading}
                             >
                                 Next
                             </Button>
                         ) : (
-                            <Button onClick={form.handleSubmit(onSubmit)} disabled={isLoading}>
+                            <Button 
+                                type="button"
+                                onClick={() => {
+                                    console.log("=== Submit Button Clicked ===")
+                                    console.log("Form values:", form.getValues())
+                                    console.log("Form errors:", JSON.stringify(form.formState.errors, null, 2))
+                                    console.log("Form is valid:", form.formState.isValid)
+                                    
+                                    // Check if form is valid before submitting
+                                    if (!form.formState.isValid) {
+                                        console.log("❌ Form validation failed, not submitting")
+                                        // Trigger validation to show errors
+                                        form.trigger()
+                                        return
+                                    }
+                                    
+                                    form.handleSubmit(onSubmit)()
+                                }} 
+                                disabled={isLoading}
+                            >
                                 {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                                 {staffToEdit ? "Update Staff" : "Add Staff"}
                             </Button>
