@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Search, Plus, UserPlus } from "lucide-react";
 import { Input, Button } from "@healthai/ui";
 import {
@@ -13,6 +13,7 @@ import {
 } from "@healthai/ui";
 import { Popover, PopoverContent, PopoverTrigger } from "@healthai/ui";
 import { useDebounce } from "@/lib/hooks/use-debounce";
+import { AddProviderDialog } from "@/components/referring-providers/add-provider-dialog";
 
 interface ReferringProvider {
   id: string;
@@ -39,8 +40,7 @@ export function ReferringDoctorAutocomplete({
   const [query, setQuery] = useState("");
   const [providers, setProviders] = useState<ReferringProvider[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [showAddNew, setShowAddNew] = useState(false);
-  const [newProviderName, setNewProviderName] = useState("");
+  const addProviderButtonRef = useRef<HTMLButtonElement>(null);
 
   const debouncedQuery = useDebounce(query, 300);
 
@@ -48,7 +48,6 @@ export function ReferringDoctorAutocomplete({
   useEffect(() => {
     if (!debouncedQuery || debouncedQuery.length < 3) {
       setProviders([]);
-      setShowAddNew(false);
       return;
     }
 
@@ -57,7 +56,6 @@ export function ReferringDoctorAutocomplete({
       .then((res) => res.json())
       .then((data) => {
         setProviders(data);
-        setShowAddNew(data.length === 0);
       })
       .catch((err) => {
         console.error("Error searching providers:", err);
@@ -72,41 +70,35 @@ export function ReferringDoctorAutocomplete({
     setQuery("");
   };
 
-  const handleAddNew = async () => {
-    if (!query.trim()) return;
+  const handleOpenAddDialog = () => {
+    // Close the popover first
+    setOpen(false);
+    // Trigger the AddProviderDialog
+    setTimeout(() => {
+      addProviderButtonRef.current?.click();
+    }, 100);
+  };
 
-    try {
-      // Create the provider in the database
-      const res = await fetch("/api/referring-providers", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          type: "doctor",
-          name: query.trim(),
-          phone: "", // Will be filled later if needed
-          email: "",
-          hospitalName: "",
-          commissionType: "percentage",
-          commissionValue: 0,
-        }),
-      });
+  const handleProviderCreated = async () => {
+    // Refresh the provider list after creating a new one
+    if (query.length >= 3) {
+      setIsLoading(true);
+      try {
+        const res = await fetch(
+          `/api/referring-providers?q=${encodeURIComponent(query)}`,
+        );
+        const data = await res.json();
+        setProviders(data);
 
-      if (!res.ok) {
-        throw new Error("Failed to create provider");
+        // If only one provider matches, auto-select it
+        if (data.length === 1) {
+          handleSelectProvider(data[0]);
+        }
+      } catch (err) {
+        console.error("Error refreshing providers:", err);
+      } finally {
+        setIsLoading(false);
       }
-
-      const newProvider = await res.json();
-
-      // Pass the created provider to the parent
-      onSelect(newProvider);
-      setOpen(false);
-      setQuery("");
-    } catch (error) {
-      console.error("Error creating provider:", error);
-      // Fallback to just passing the name if API fails
-      onSelect({ name: query.trim() });
-      setOpen(false);
-      setQuery("");
     }
   };
 
@@ -178,9 +170,13 @@ export function ReferringDoctorAutocomplete({
                     <p className="text-sm text-muted-foreground">
                       No doctors found with name "{query}"
                     </p>
-                    <Button size="sm" onClick={handleAddNew} className="w-full">
+                    <Button
+                      size="sm"
+                      onClick={handleOpenAddDialog}
+                      className="w-full"
+                    >
                       <Plus className="mr-2 h-4 w-4" />
-                      Add "{query}" as new doctor
+                      Add new doctor
                     </Button>
                   </div>
                 </CommandEmpty>
@@ -207,11 +203,11 @@ export function ReferringDoctorAutocomplete({
                   ))}
                   <CommandItem
                     value="add-new"
-                    onSelect={handleAddNew}
+                    onSelect={handleOpenAddDialog}
                     className="cursor-pointer border-t"
                   >
                     <Plus className="mr-2 h-4 w-4" />
-                    <span>Add "{query}" as new doctor</span>
+                    <span>Add new doctor</span>
                   </CommandItem>
                 </CommandGroup>
               )}
@@ -224,6 +220,14 @@ export function ReferringDoctorAutocomplete({
           {selectedProvider.phone && `Phone: ${selectedProvider.phone}`}
         </p>
       )}
+
+      {/* Hidden Add Provider Dialog - triggered programmatically */}
+      <div style={{ display: "none" }}>
+        <AddProviderDialog
+          onSuccess={handleProviderCreated}
+          trigger={<button ref={addProviderButtonRef} />}
+        />
+      </div>
     </div>
   );
 }

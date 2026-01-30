@@ -94,9 +94,29 @@ export * from "@healthai/integrations";
 export * from "./telehealth-service";
 
 // Diagnostic Services
-export * from "./diagnostic/lab-order-service";
+// Export orchestrator with original name (zero breaking changes)
+export { LabOrderOrchestratorService as LabOrderService } from "./diagnostic/lab-order/lab-order-orchestrator.service";
+
+// Also export specialized services for direct access
+export { LabOrderCreationService } from "./diagnostic/lab-order/lab-order-creation.service";
+export { LabOrderQueryService } from "./diagnostic/lab-order/lab-order-query.service";
+export { LabOrderStatusService } from "./diagnostic/lab-order/lab-order-status.service";
+export { LabOrderSampleService } from "./diagnostic/lab-order/lab-order-sample.service";
+export { LabOrderModificationService } from "./diagnostic/lab-order/lab-order-modification.service";
+
 export * from "./diagnostic/lab-test-service";
-export { ImagingOrderService } from "./diagnostic/imaging-order-service";
+
+// Export orchestrator with original name (zero breaking changes)
+export { ImagingOrderOrchestratorService as ImagingOrderService } from "./diagnostic/imaging-order/imaging-order-orchestrator.service";
+
+// Also export specialized services for direct access
+export { ImagingOrderCreationService } from "./diagnostic/imaging-order/imaging-order-creation.service";
+export { ImagingOrderQueryService } from "./diagnostic/imaging-order/imaging-order-query.service";
+export { ImagingOrderStatusService } from "./diagnostic/imaging-order/imaging-order-status.service";
+export { ImagingOrderReportService } from "./diagnostic/imaging-order/imaging-order-report.service";
+export { ImagingOrderVerificationService } from "./diagnostic/imaging-order/imaging-order-verification.service";
+export { ImagingOrderModificationService } from "./diagnostic/imaging-order/imaging-order-modification.service";
+
 export * from "./diagnostic/imaging-service-service";
 export { DiagnosticPatientService } from "./diagnostic/diagnostic-patient-service";
 export { ReferringProviderService } from "./diagnostic/referring-provider-service";
@@ -110,7 +130,16 @@ export { PaymentService } from "./diagnostic/payment-service";
 export { ResultService } from "./diagnostic/result-service";
 export { NotificationService } from "./diagnostic/notification-service";
 export { QueueService } from "./diagnostic/queue-service";
-export { UserScheduleService } from "./diagnostic/user-schedule-service";
+
+// Export orchestrator with original name (zero breaking changes)
+export { UserScheduleService } from "./diagnostic/user-schedule/user-schedule-orchestrator.service";
+
+// Also export specialized services for direct access
+export { UserScheduleValidationService } from "./diagnostic/user-schedule/user-schedule-validation.service";
+export { UserScheduleCreationService } from "./diagnostic/user-schedule/user-schedule-creation.service";
+export { UserScheduleQueryService } from "./diagnostic/user-schedule/user-schedule-query.service";
+export { UserScheduleModificationService } from "./diagnostic/user-schedule/user-schedule-modification.service";
+
 export { HolidayService } from "./diagnostic/holiday-service";
 export { ScheduleService } from "./diagnostic/schedule-service";
 // Server-only exports (safe for Next.js API routes, but NOT for client components)
@@ -138,15 +167,61 @@ export { PurchaseOrderService } from "./diagnostic/purchase-order-service";
 export { WhatsAppBotService } from "./diagnostic/whatsapp-bot-service";
 export { WhatsAppTemplateService } from "./diagnostic/whatsapp-template-service";
 export { SeedService } from "./diagnostic/seed-service";
-export { CapacityService } from "./diagnostic/capacity-service";
+
+// Export orchestrator with original name (zero breaking changes)
+export { CapacityService } from "./diagnostic/capacity/capacity-orchestrator.service";
+
+// Also export specialized services for direct access
+export { CapacityValidationService } from "./diagnostic/capacity/capacity-validation.service";
+export { CapacityBlockService } from "./diagnostic/capacity/capacity-block.service";
+export { CapacityReservationService } from "./diagnostic/capacity/capacity-reservation.service";
+export { CapacityGenerationService } from "./diagnostic/capacity/capacity-generation.service";
+export { CapacityBreakService } from "./diagnostic/capacity/capacity-break.service";
+
+// Export types
 export type {
   CreateCapacityBlockInput,
-  CapacityAvailability,
+  UpdateCapacityBlockInput,
   CapacityBlockFilters,
   PaginatedCapacityBlocks,
-} from "./diagnostic/capacity-service";
-export { HomeCollectionService } from "./diagnostic/home-collection-service";
-export { UnifiedAppointmentService } from "./diagnostic/unified-appointment-service";
+  SmartBulkCapacityInput,
+  SmartBulkCapacityResult,
+  CreateBreaksInput,
+  CreateBreaksResult,
+  CapacityAvailability,
+} from "./diagnostic/capacity/capacity-utils";
+
+// Export orchestrator with original name (zero breaking changes)
+export { HomeCollectionOrchestratorService as HomeCollectionService } from "./diagnostic/home-collection/home-collection-orchestrator.service";
+
+// Also export specialized services for direct access
+export { HomeCollectionSlotService } from "./diagnostic/home-collection/home-collection-slot.service";
+export { HomeCollectionAppointmentService } from "./diagnostic/home-collection/home-collection-appointment.service";
+export { HomeCollectionRouteService } from "./diagnostic/home-collection/home-collection-route.service";
+export { HomeCollectionSampleService } from "./diagnostic/home-collection/home-collection-sample.service";
+export { HomeCollectionMetricsService } from "./diagnostic/home-collection/home-collection-metrics.service";
+
+// Export types
+export type {
+  HomeCollectionAvailability,
+  HomeCollectionSlotCreateInput,
+  AppointmentWithDetails,
+  AppointmentFilters,
+  MetricsFilters,
+  CollectionMetrics,
+} from "./diagnostic/home-collection/home-collection-orchestrator.service";
+
+// Export orchestrator with original name (zero breaking changes)
+export { UnifiedAppointmentOrchestratorService as UnifiedAppointmentService } from "./diagnostic/unified-appointment/unified-appointment-orchestrator.service";
+
+// Also export specialized services for direct access
+export { UnifiedAppointmentCreationService } from "./diagnostic/unified-appointment/unified-appointment-creation.service";
+export { UnifiedAppointmentSchedulingService } from "./diagnostic/unified-appointment/unified-appointment-scheduling.service";
+export { UnifiedAppointmentLifecycleService } from "./diagnostic/unified-appointment/unified-appointment-lifecycle.service";
+export { UnifiedAppointmentQueryService } from "./diagnostic/unified-appointment/unified-appointment-query.service";
+export { UnifiedAppointmentCheckInService } from "./diagnostic/unified-appointment/unified-appointment-checkin.service";
+export { UnifiedAppointmentSyncService } from "./diagnostic/unified-appointment/unified-appointment-sync.service";
+export { UnifiedAppointmentPaymentService } from "./diagnostic/unified-appointment/unified-appointment-payment.service";
 export { DashboardService } from "./diagnostic/dashboard-service";
 export type {
   DashboardStats,
@@ -186,6 +261,10 @@ export type {
   TestCatalogItem,
   TestCatalogFilters,
 } from "./diagnostic/test-catalog-service";
+export { SampleConsolidationService } from "./diagnostic/sample-consolidation-service";
+export type { TestForConsolidation } from "./diagnostic/sample-consolidation-service";
+export * from "./diagnostic/sample-types";
+export * from "./diagnostic/sample-validation";
 
 // Utils
 export * from "./utils/calendar";

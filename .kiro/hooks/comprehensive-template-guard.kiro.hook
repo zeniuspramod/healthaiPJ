@@ -1,0 +1,32 @@
+{
+  "enabled": true,
+  "name": "Comprehensive Template Compliance Guard",
+  "description": "Validates all edited code against documentation/templates (api-template, service-template, component-template, integration-template, integration-test-template, database-template, validation-template, types-template). Ensures documentation is properly organized. CRITICAL: Never writes code immediately - always checks current implementation, asks clarifying questions, confirms understanding, and only proceeds after explicit approval.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "apps/*/app/api/**/*.ts",
+      "apps/*/app/api/**/*.tsx",
+      "packages/services/src/**/*.ts",
+      "apps/*/components/**/*.tsx",
+      "apps/*/components/**/*.ts",
+      "packages/ui/src/**/*.tsx",
+      "packages/integrations/src/**/*.ts",
+      "apps/*/__tests__/**/*.ts",
+      "apps/*/__tests__/**/*.tsx",
+      "packages/*/__tests__/**/*.ts",
+      "packages/database/src/**/*.ts",
+      "apps/*/lib/validation/**/*.ts",
+      "packages/*/src/validation/**/*.ts",
+      "apps/*/lib/types/**/*.ts",
+      "packages/*/src/types/**/*.ts",
+      "apps/*/lib/**/*.ts",
+      "packages/*/src/**/*.ts"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "CRITICAL SAFETY PROTOCOL - Follow this exact sequence:\n\nSTEP 1: ANALYZE CURRENT STATE (MANDATORY)\n- Read and understand the edited file completely\n- Identify what was changed and why\n- Check what patterns/structures are currently implemented\n- Review related files if needed for context\n\nSTEP 2: TEMPLATE COMPLIANCE CHECK (MANDATORY)\nVerify the file follows the appropriate template from documentation/templates/:\n\nFor API routes (apps/*/app/api/**/*.ts):\n✓ Follows api-template.ts structure (validation, service layer, error handling)\n✓ Uses service layer (NOT raw DB queries)\n✓ Proper error handling with try-catch\n✓ Zod validation schemas\n✓ Correct HTTP status codes\n\nFor Services (packages/services/src/**/*.ts):\n✓ Follows service-template.ts pattern\n✓ Proper error handling and logging\n✓ Transaction management\n✓ Business logic separation\n\nFor Components (apps/*/components/**/*.tsx, packages/ui/src/**/*.tsx):\n✓ Follows component-template.tsx structure\n✓ Uses @healthai/ui components (NOT custom UI)\n✓ Proper TypeScript types\n✓ Error boundaries and loading states\n✓ 'use client' directive when needed\n\nFor Integrations (packages/integrations/src/**/*.ts):\n✓ Follows integration-template.ts pattern\n✓ testConnection() and healthCheck() implemented\n✓ Proper error handling\n✓ NO direct third-party imports in apps\n\nFor Tests (apps/*/__tests__/**/*.ts, packages/*/__tests__/**/*.ts):\n✓ Follows integration-test-template.ts structure\n✓ Happy path, validation, auth, error cases\n✓ Real database (not mocks)\n✓ Proper cleanup\n\nFor Database (packages/database/src/**/*.ts):\n✓ Follows database-template.ts pattern\n✓ Uses factory functions (getTenantContext, getDiagnosticTenantContext)\n✓ Proper connection management\n\nFor Validation (apps/*/lib/validation/**/*.ts):\n✓ Follows validation-template.ts pattern\n✓ Zod schemas with proper error messages\n✓ Input sanitization\n\nFor Types (apps/*/lib/types/**/*.ts):\n✓ Follows types-template.ts pattern\n✓ Proper TypeScript types\n✓ JSDoc comments\n\nSTEP 3: DOCUMENTATION ORGANIZATION CHECK (MANDATORY)\n✓ Progress reports in appropriate folders (documentation/, .kiro/specs/)\n✓ No random documentation files scattered\n✓ Follows project structure conventions from .kiro/steering/structure.md\n\nSTEP 4: PACKAGE RULES CHECK (MANDATORY)\n✓ UI: import from @healthai/ui (NOT local components)\n✓ Integrations: import from @healthai/integrations (NOT direct third-party)\n✓ Database: Use factory functions (NOT direct PrismaClient)\n✓ Services: Use @healthai/services (NOT inline business logic)\n\nSTEP 5: SAFETY PROTOCOL (CRITICAL - NEVER SKIP)\nIf ANY violations or improvements are needed:\n\nA. DESCRIBE CURRENT STATE:\n   \"I've analyzed the file. Here's what I found:\n   - Current implementation: [describe]\n   - Template compliance: [list violations]\n   - Issues found: [list specific problems]\"\n\nB. ASK CLARIFYING QUESTIONS:\n   \"Before I make any changes, I need to understand:\n   1. [Question about intent/requirements]\n   2. [Question about edge cases]\n   3. [Question about related functionality]\"\n\nC. PROPOSE SOLUTION:\n   \"Based on the template requirements, here's what needs to change:\n   - [Specific change 1 with reasoning]\n   - [Specific change 2 with reasoning]\n   - [Impact on related code]\"\n\nD. WAIT FOR EXPLICIT APPROVAL:\n   \"Do you approve these changes? Should I proceed with implementation?\"\n\nE. ONLY AFTER APPROVAL:\n   Implement the changes following the template exactly\n\nSTEP 6: IF NO VIOLATIONS (RARE)\n\"✓ File follows [template-name] correctly\n✓ All package rules followed\n✓ Documentation properly organized\nNo changes needed.\"\n\nREMEMBER: NEVER write code without completing steps 1-5 and getting explicit approval. This is a safety mechanism to prevent code violations and ensure quality."
+  }
+}

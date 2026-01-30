@@ -334,6 +334,9 @@ model Tenant {
   state                String?
   zipCode              String?
   country              String?   @default("USA")
+  currency             String    @default("USD")
+  dateFormat           String    @default("MM/DD/YYYY")
+  systemOfMeasurement  String    @default("metric")
   timezone             String    @default("UTC")
   workingHoursStart    String    @default("09:00")
   workingHoursEnd      String    @default("17:00")

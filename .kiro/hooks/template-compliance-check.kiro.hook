@@ -1,0 +1,20 @@
+{
+  "enabled": true,
+  "name": "Template Compliance Validator",
+  "description": "Automatically validates that edited code follows documentation/templates patterns (api-template, service-template, validation-template, types-template, database-template) and ensures documentation is properly organized in appropriate folders",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "apps/*/app/api/**/*.ts",
+      "packages/services/src/**/*.ts",
+      "packages/database/src/**/*.ts",
+      "apps/*/lib/validation/**/*.ts",
+      "apps/*/lib/types/**/*.ts"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review the edited file and verify:\n1. API routes follow documentation/templates/api-template.ts structure (error handling, validation, service layer separation)\n2. Services follow documentation/templates/service-template.ts pattern (proper error handling, logging, transaction management)\n3. Validation schemas follow documentation/templates/validation-template.ts (Zod schemas with proper error messages)\n4. Type definitions follow documentation/templates/types-template.ts (proper TypeScript types, JSDoc comments)\n5. Database operations follow documentation/templates/database-template.ts (factory functions, proper context usage)\n6. All documentation, progress reports, and completion summaries are stored in appropriate folders (documentation/, .kiro/specs/, etc.) and not randomly placed\n7. Code includes appropriate error checks, logging, and follows platform standards\n\nIf violations are found, provide specific feedback on what needs to be corrected to match the templates."
+  }
+}

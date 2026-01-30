@@ -1,0 +1,448 @@
+# Implementation Plan: Diagnostic Services Refactoring
+
+## Overview
+
+This implementation plan breaks down the refactoring of diagnostic services into incremental steps. The approach follows a pilot-first strategy: refactor home-collection-service.ts first to establish patterns, then apply those patterns to remaining critical services.
+
+Each task includes pre-refactoring analysis with explicit approval gates to ensure informed decision-making before code changes.
+
+## Tasks
+
+- [x] 1. Setup and preparation
+  - Create directory structure for refactored services
+  - Document refactoring patterns and conventions
+  - _Requirements: 5.1, 5.2_
+
+- [x] 2. Pre-refactoring analysis for home-collection-service.ts
+  - [x] 2.1 Analyze current service structure
+    - Read home-collection-service.ts and document all 22 methods
+    - Group methods by domain responsibility (slots, appointments, routes, samples, metrics)
+    - Identify shared utilities and helper functions
+    - Document current line count and complexity metrics
+    - _Requirements: 16.1_
+  - [x] 2.2 Perform dependency analysis
+    - Search codebase for all imports of HomeCollectionService
+    - Identify all API routes using the service
+    - Map database operations and transaction boundaries
+    - Document affected files and potential impact
+    - _Requirements: 16.2, 16.3_
+  - [x] 2.3 Create refactoring plan
+    - Propose specialized service structure (6 services as designed)
+    - Define method distribution across specialized services
+    - Identify utilities to extract
+    - Document orchestrator responsibilities
+    - Estimate file sizes for each new service
+    - _Requirements: 16.4, 16.5_
+  - [x] 2.4 Present analysis and obtain approval
+    - Present complete analysis including structure, impact, and risks
+    - Wait for explicit approval before proceeding
+    - Document approval decision
+    - _Requirements: 16.6, 16.7, 16.8_
+
+- [-] 3. Refactor home-collection-service.ts (Pilot)
+  - [x] 3.1 Create home-collection directory structure
+    - Create packages/services/src/diagnostic/home-collection/ directory
+    - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6_
+  - [x] 3.2 Extract shared utilities
+    - Create home-collection-utils.ts
+    - Move helper functions and constants
+    - Ensure utilities are pure functions where possible
+    - _Requirements: 9.1, 9.2, 9.3, 9.4_
+  - [x] 3.3 Create HomeCollectionSlotService
+    - Create home-collection-slot.service.ts
+    - Move slot management methods (getAvailableSlots, checkAvailability, bookSlot, releaseSlot, createSlots, bulkGenerateSlots, findSlotById, updateSlot)
+    - Ensure tenant context pattern is followed
+    - Target 250-350 lines
+    - _Requirements: 6.1, 5.1, 5.2, 5.3, 1.1, 1.2_
+  - [x] 3.4 Create HomeCollectionAppointmentService
+    - Create home-collection-appointment.service.ts
+    - Move appointment methods (getAppointments, getAppointmentForNotification, assignPhlebotomist, updateCollectionStatus)
+    - Target 200-300 lines
+    - _Requirements: 6.2, 5.1, 5.2, 5.3, 1.1, 1.2_
+  - [x] 3.5 Create HomeCollectionRouteService
+    - Create home-collection-route.service.ts
+    - Move route creation method
+    - Implement route optimization logic
+    - Target 150-250 lines
+    - _Requirements: 6.3, 5.1, 5.2, 5.3, 1.1, 1.2_
+  - [x] 3.6 Create HomeCollectionSampleService
+    - Create home-collection-sample.service.ts
+    - Move sample methods (submitSamples, receiveSample, getPendingSamples, getSubmittedSamples)
+    - Target 200-300 lines
+    - _Requirements: 6.4, 5.1, 5.2, 5.3, 1.1, 1.2_
+  - [x] 3.7 Create HomeCollectionMetricsService
+    - Create home-collection-metrics.service.ts
+    - Move metrics method
+    - Implement analytics calculations
+    - Target 100-200 lines
+    - _Requirements: 6.5, 5.1, 5.2, 5.3, 1.1, 1.2_
+  - [x] 3.8 Create HomeCollectionOrchestratorService
+    - Create home-collection-orchestrator.service.ts
+    - Implement all original methods as facades
+    - Delegate to specialized services
+    - Preserve exact method signatures
+    - Target 200-300 lines
+    - _Requirements: 6.6, 3.1, 3.2, 3.5, 1.1, 1.2_
+
+- [ ] 4. Integration and validation for home collection services
+  - [x] 4.1 Update imports to use orchestrator
+    - Update all imports across codebase to use new orchestrator service
+    - Update barrel exports (packages/services/src/diagnostic/index.ts)
+    - Ensure all API routes import from new location
+    - _Requirements: 14.1, 14.2, 14.3, 14.5_
+  - [x] 4.2 Delete original home-collection-service.ts
+    - Remove packages/services/src/diagnostic/home-collection-service.ts
+    - Verify no broken imports remain
+    - Confirm TypeScript compilation succeeds
+    - _Requirements: 10.4_
+  - [x] 4.3 Verify file size compliance
+    - Count lines in all new service files
+    - Verify no file exceeds 500 lines
+    - Verify 90%+ files under 400 lines
+    - _Requirements: 1.1, 1.2_
+
+- [ ] 5. Checkpoint - Home collection refactoring complete
+
+- [ ] 6. Pre-refactoring analysis for lab-order-service.ts
+  - [x] 6.1 Analyze current service structure
+    - Read lab-order-service.ts and document all methods
+    - Group methods by domain responsibility
+    - Identify shared utilities
+    - Document current metrics
+    - _Requirements: 16.1_
+  - [x] 6.2 Perform dependency analysis
+    - Search for all imports of LabOrderService
+    - Identify affected API routes
+    - Map database operations
+    - Document impact
+    - _Requirements: 16.2, 16.3_
+  - [x] 6.3 Create refactoring plan
+    - Propose specialized service structure
+    - Define method distribution
+    - Identify utilities to extract
+    - Estimate file sizes
+    - _Requirements: 16.4, 16.5_
+  - [x] 6.4 Present analysis and obtain approval
+    - Present complete analysis
+    - Wait for explicit approval
+    - Document decision
+    - _Requirements: 16.6, 16.7, 16.8_
+
+- [ ] 7. Refactor lab-order-service.ts
+  - [x] 7.1 Create lab-order directory structure
+    - Create packages/services/src/diagnostic/lab-order/ directory
+    - _Requirements: 7.1_
+  - [x] 7.2 Extract shared utilities
+    - Create lab-order-utils.ts
+    - Move helper functions
+    - _Requirements: 9.1, 9.2, 9.3, 9.4_
+  - [x] 7.3 Create LabOrderCreationService
+    - Create lab-order-creation.service.ts
+    - Move order creation methods
+    - Target 250-350 lines
+    - _Requirements: 7.1, 5.1, 5.2, 5.3, 1.1, 1.2_
+  - [x] 7.4 Create LabOrderStatusService
+    - Create lab-order-status.service.ts
+    - Move status management methods
+    - Target 200-300 lines
+    - _Requirements: 7.1, 5.1, 5.2, 5.3, 1.1, 1.2_
+  - [x] 7.5 Create LabOrderValidationService
+    - Create lab-order-validation.service.ts
+    - Move validation methods
+    - Target 200-300 lines
+    - _Requirements: 7.1, 5.1, 5.2, 5.3, 1.1, 1.2_
+  - [x] 7.6 Create LabOrderOrchestratorService
+    - Create lab-order-orchestrator.service.ts
+    - Implement facade pattern
+    - Delegate to specialized services
+    - Target 200-300 lines
+    - _Requirements: 7.1, 3.1, 3.2, 3.5, 1.1, 1.2_
+  - [x] 7.7 Update imports and delete original
+    - Update all imports to use new orchestrator
+    - Update barrel exports
+    - Delete packages/services/src/diagnostic/lab-order-service.ts
+    - Verify no broken imports
+    - Verify file sizes
+    - _Requirements: 14.1, 1.1, 10.4_
+
+- [ ] 8. Checkpoint - Lab order refactoring complete
+
+- [ ] 9. Pre-refactoring analysis for imaging-order-service.ts
+  - [x] 9.1 Analyze current service structure
+    - Read imaging-order-service.ts and document all methods
+    - Group methods by domain responsibility
+    - Identify shared utilities
+    - _Requirements: 16.1_
+  - [x] 9.2 Perform dependency analysis
+    - Search for all imports
+    - Identify affected routes
+    - Map database operations
+    - _Requirements: 16.2, 16.3_
+  - [x] 9.3 Create refactoring plan
+    - Propose specialized service structure
+    - Define method distribution
+    - Estimate file sizes
+    - _Requirements: 16.4, 16.5_
+  - [x] 9.4 Present analysis and obtain approval
+    - Present complete analysis
+    - Wait for explicit approval
+    - _Requirements: 16.6, 16.7, 16.8_
+
+- [x] 10. Refactor imaging-order-service.ts
+  - [x] 10.1 Create imaging-order directory and utilities
+    - Create directory structure
+    - Extract shared utilities
+    - _Requirements: 7.2, 9.1, 9.2_
+  - [x] 10.2 Create ImagingOrderCreationService
+    - Create imaging-order-creation.service.ts
+    - Move creation methods
+    - Target 250-350 lines
+    - _Requirements: 7.2, 5.1, 5.2, 5.3, 1.1, 1.2_
+  - [x] 10.3 Create ImagingOrderStatusService
+    - Create imaging-order-status.service.ts
+    - Move status methods
+    - Target 200-300 lines
+    - _Requirements: 7.2, 5.1, 5.2, 5.3, 1.1, 1.2_
+  - [x] 10.4 Create ImagingOrderSchedulingService
+    - Create imaging-order-scheduling.service.ts
+    - Move scheduling methods
+    - Target 200-300 lines
+    - _Requirements: 7.2, 5.1, 5.2, 5.3, 1.1, 1.2_
+  - [x] 10.5 Create ImagingOrderOrchestratorService
+    - Create imaging-order-orchestrator.service.ts
+    - Implement facade
+    - Target 200-300 lines
+    - _Requirements: 7.2, 3.1, 3.2, 3.5, 1.1, 1.2_
+  - [x] 10.6 Update imports and delete original
+    - Update all imports
+    - Update barrel exports
+    - Delete packages/services/src/diagnostic/imaging-order-service.ts
+    - Verify no broken imports
+    - Verify file sizes
+    - _Requirements: 14.1, 1.1, 10.4_
+
+- [ ] 11. Checkpoint - Imaging order refactoring complete
+
+- [x] 12. Pre-refactoring analysis for unified-appointment-service.ts
+  - [x] 12.1 Analyze, plan, and obtain approval
+    - Analyze current structure
+    - Perform dependency analysis
+    - Create refactoring plan
+    - Present and obtain approval
+    - _Requirements: 16.1, 16.2, 16.3, 16.4, 16.5, 16.6, 16.7, 16.8_
+
+- [x] 13. Refactor unified-appointment-service.ts
+  - [x] 13.1 Create directory and extract utilities
+    - Create unified-appointment directory
+    - Extract shared utilities
+    - _Requirements: 7.3, 9.1, 9.2_
+  - [x] 13.2 Create UnifiedAppointmentQueryService
+    - Create unified-appointment-query.service.ts
+    - Move query and filtering methods
+    - Target 250-350 lines
+    - _Requirements: 7.3, 5.1, 5.2, 5.3, 1.1, 1.2_
+  - [x] 13.3 Create UnifiedAppointmentBookingService
+    - Create unified-appointment-booking.service.ts
+    - Move booking logic
+    - Target 250-350 lines
+    - _Requirements: 7.3, 5.1, 5.2, 5.3, 1.1, 1.2_
+  - [x] 13.4 Create UnifiedAppointmentStatusService
+    - Create unified-appointment-status.service.ts
+    - Move status management
+    - Target 200-300 lines
+    - _Requirements: 7.3, 5.1, 5.2, 5.3, 1.1, 1.2_
+  - [x] 13.5 Create UnifiedAppointmentOrchestratorService
+    - Create unified-appointment-orchestrator.service.ts
+    - Implement facade pattern
+    - Delegate to specialized services
+    - Target 200-300 lines
+    - _Requirements: 7.3, 3.1, 3.2, 3.5, 1.1, 1.2_
+  - [x] 13.6 Update imports and delete original
+    - Update all imports
+    - Update barrel exports
+    - Delete packages/services/src/diagnostic/unified-appointment-service.ts
+    - Verify no broken imports
+    - _Requirements: 14.1, 10.4_
+
+- [ ] 14. Checkpoint - Unified appointment refactoring complete
+
+- [x] 15. Pre-refactoring analysis for user-schedule-service.ts
+  - [x] 15.1 Analyze, plan, and obtain approval
+    - Analyze current structure
+    - Perform dependency analysis
+    - Create refactoring plan
+    - Present and obtain approval
+    - _Requirements: 16.1, 16.2, 16.3, 16.4, 16.5, 16.6, 16.7, 16.8_
+
+- [-] 16. Refactor user-schedule-service.ts
+  - [x] 16.1 Create directory and extract utilities
+    - Create user-schedule directory
+    - Extract shared utilities
+    - _Requirements: 7.4, 9.1, 9.2_
+  - [x] 16.2 Create UserScheduleAvailabilityService
+    - Create user-schedule-availability.service.ts
+    - Move availability calculation methods
+    - Target 250-350 lines
+    - _Requirements: 7.4, 5.1, 5.2, 5.3, 1.1, 1.2_
+  - [x] 16.3 Create UserScheduleBlockService
+    - Create user-schedule-block.service.ts
+    - Move block management methods
+    - Target 200-300 lines
+    - _Requirements: 7.4, 5.1, 5.2, 5.3, 1.1, 1.2_
+  - [x] 16.4 Create UserScheduleConflictService
+    - Create user-schedule-conflict.service.ts
+    - Move conflict detection methods
+    - Target 200-300 lines
+    - _Requirements: 7.4, 5.1, 5.2, 5.3, 1.1, 1.2_
+  - [x] 16.5 Create UserScheduleOrchestratorService
+    - Create user-schedule-orchestrator.service.ts
+    - Implement facade pattern
+    - Delegate to specialized services
+    - Target 200-300 lines
+    - _Requirements: 7.4, 3.1, 3.2, 3.5, 1.1, 1.2_
+  - [x] 16.6 Update imports and delete original
+    - Update all imports
+    - Update barrel exports
+    - Delete packages/services/src/diagnostic/user-schedule-service.ts
+    - Verify no broken imports
+    - _Requirements: 14.1, 10.4_
+
+- [ ] 17. Checkpoint - User schedule refactoring complete
+
+- [x] 18. Pre-refactoring analysis for capacity-service.ts
+  - [x] 18.1 Analyze, plan, and obtain approval
+    - Analyze current structure
+    - Perform dependency analysis
+    - Create refactoring plan
+    - Present and obtain approval
+    - _Requirements: 16.1, 16.2, 16.3, 16.4, 16.5, 16.6, 16.7, 16.8_
+
+- [x] 19. Refactor capacity-service.ts
+  - [x] 19.1 Create directory and extract utilities
+    - Create capacity directory
+    - Extract shared utilities
+    - _Requirements: 7.5, 9.1, 9.2_
+  - [x] 19.2 Create CapacityCalculationService
+    - Create capacity-calculation.service.ts
+    - Move capacity computation methods
+    - Target 250-350 lines
+    - _Requirements: 7.5, 5.1, 5.2, 5.3, 1.1, 1.2_
+  - [x] 19.3 Create CapacityAllocationService
+    - Create capacity-allocation.service.ts
+    - Move resource allocation methods
+    - Target 250-350 lines
+    - _Requirements: 7.5, 5.1, 5.2, 5.3, 1.1, 1.2_
+  - [x] 19.4 Create CapacityMonitoringService
+    - Create capacity-monitoring.service.ts
+    - Move utilization tracking methods
+    - Target 200-300 lines
+    - _Requirements: 7.5, 5.1, 5.2, 5.3, 1.1, 1.2_
+  - [x] 19.5 Create CapacityOrchestratorService
+    - Create capacity-orchestrator.service.ts
+    - Implement facade pattern
+    - Delegate to specialized services
+    - Target 200-300 lines
+    - _Requirements: 7.5, 3.1, 3.2, 3.5, 1.1, 1.2_
+  - [x] 19.6 Update imports and delete original
+    - Update all imports
+    - Update barrel exports
+    - Delete packages/services/src/diagnostic/capacity-service.ts
+    - Verify no broken imports
+    - _Requirements: 14.1, 10.4_
+
+- [ ] 20. Checkpoint - Capacity refactoring complete
+
+- [x] 21. Review and refactor medium-sized services
+  - [x] 21.1 Analyze queue-service.ts (907 lines)
+    - Assess responsibility boundaries
+    - Determine if refactoring improves maintainability
+    - If yes, create refactoring plan and obtain approval
+    - If no, document decision to leave as-is
+    - _Requirements: 8.1, 8.8_
+  - [x] 21.2 Analyze result-service.ts (713 lines)
+    - Assess responsibility boundaries
+    - Determine if refactoring improves maintainability
+    - If yes, create refactoring plan and obtain approval
+    - If no, document decision
+    - _Requirements: 8.2, 8.8_
+  - [x] 21.3 Analyze dashboard-service.ts (548 lines)
+    - Assess responsibility boundaries
+    - Determine if refactoring improves maintainability
+    - If yes, create refactoring plan and obtain approval
+    - If no, document decision
+    - _Requirements: 8.3, 8.8_
+  - [x] 21.4 Analyze payment-service.ts (518 lines)
+    - Assess responsibility boundaries
+    - Determine if refactoring improves maintainability
+    - If yes, create refactoring plan and obtain approval
+    - If no, document decision
+    - _Requirements: 8.4, 8.8_
+  - [x] 21.5 Analyze referring-provider-service.ts (515 lines)
+    - Assess responsibility boundaries
+    - Determine if refactoring improves maintainability
+    - If yes, create refactoring plan and obtain approval
+    - If no, document decision
+    - _Requirements: 8.5, 8.8_
+  - [x] 21.6 Analyze purchase-order-service.ts (512 lines)
+    - Assess responsibility boundaries
+    - Determine if refactoring improves maintainability
+    - If yes, create refactoring plan and obtain approval
+    - If no, document decision
+    - _Requirements: 8.6, 8.8_
+  - [x] 21.7 Analyze diagnostic-integration-service.ts (495 lines)
+    - Assess responsibility boundaries
+    - Determine if refactoring improves maintainability
+    - If yes, create refactoring plan and obtain approval
+    - If no, document decision
+    - _Requirements: 8.7, 8.8_
+  - [x] 21.8 Refactor selected medium-sized services
+    - For each service approved for refactoring, follow the established pattern
+    - Create specialized services
+    - Create orchestrator
+    - Update imports and barrel exports
+    - Delete original service file
+    - Validate no broken imports
+    - _Requirements: 8.8, 1.1, 1.2, 5.1, 5.2, 5.3, 10.4_
+
+- [ ] 22. Final validation and cleanup
+  - [ ] 22.1 Verify all legacy files are removed
+    - Confirm all original large service files are deleted
+    - Verify no orphaned files remain in diagnostic folder
+    - Check for any unused utility files
+    - _Requirements: 10.4_
+  - [ ] 22.2 Verify file size compliance across all services
+    - Count lines in all refactored service files
+    - Verify no file exceeds 500 lines
+    - Verify 90%+ files under 400 lines
+    - Generate compliance report
+    - _Requirements: 1.1, 1.2_
+  - [ ] 22.3 Code quality verification
+    - Run ESLint on all refactored code
+    - Run Prettier to ensure formatting
+    - Verify TypeScript compilation with no errors
+    - Check for any remaining broken imports
+    - _Requirements: 14.3, 14.4_
+  - [ ] 22.4 Update documentation
+    - Update architecture documentation to reflect new service structure
+    - Document refactoring patterns used
+    - Create migration guide for developers
+    - Update JSDoc comments for all services
+    - _Requirements: 13.1, 13.2, 13.3, 13.4_
+  - [ ] 22.5 Final cleanup
+    - Remove any commented-out legacy code
+    - Remove any unused imports
+    - Consolidate duplicate utilities
+    - Verify no TODO or FIXME comments remain
+    - Final code review
+    - _Requirements: 9.5, 12.4, 10.4_
+
+- [ ] 23. Final checkpoint - Refactoring complete
+
+## Notes
+
+- Each critical service follows the same pattern established in the pilot (tasks 2-5)
+- Pre-refactoring analysis tasks MUST be completed and approved before proceeding with refactoring
+- All refactoring tasks include explicit approval gates to ensure informed decision-making
+- Checkpoints ensure incremental validation and provide opportunities for user feedback
+- Manual testing should be performed after each checkpoint to verify functionality
+- **IMPORTANT**: Original service files are deleted after imports are updated - no legacy code remains

@@ -916,7 +916,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "C:\\Users\\pramo\\OneDrive - Zenius IT Services Private Limited\\healthai\\healthai-platform_main\\healthai-platform\\packages\\database\\src\\generated\\management-client",
+      "value": "C:\\Apps\\healthai-dev\\healthai-platform\\packages\\database\\src\\generated\\management-client",
       "fromEnvVar": null
     },
     "config": {
@@ -930,12 +930,12 @@ const config = {
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "C:\\Users\\pramo\\OneDrive - Zenius IT Services Private Limited\\healthai\\healthai-platform_main\\healthai-platform\\packages\\database\\prisma\\management\\schema.prisma",
+    "sourceFilePath": "C:\\Apps\\healthai-dev\\healthai-platform\\packages\\database\\prisma\\management\\schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {
     "rootEnvPath": null,
-    "schemaEnvPath": "../../../../../.env"
+    "schemaEnvPath": "../../../.env"
   },
   "relativePath": "../../../prisma/management",
   "clientVersion": "5.22.0",
@@ -944,7 +944,6 @@ const config = {
     "db"
   ],
   "activeProvider": "postgresql",
-  "postinstall": false,
   "inlineDatasources": {
     "db": {
       "url": {

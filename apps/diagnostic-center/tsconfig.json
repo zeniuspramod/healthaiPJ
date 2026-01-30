@@ -12,7 +12,10 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
-    "**/*.mts"
+    "**/*.mts",
+    "../../.kiro/specs/smart-sample-collection/tube-color-indicator-demo.tsx",
+    "../../.kiro/specs/smart-sample-collection/sample-requirement-card-example.tsx",
+    "../../.kiro/specs/smart-sample-collection/sample-rejection-modal-example.tsx"
   ],
   "exclude": ["node_modules", "scripts"]
 }

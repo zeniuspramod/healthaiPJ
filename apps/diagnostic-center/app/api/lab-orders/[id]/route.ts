@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
 import {
   LabOrderService,
+  SampleConsolidationService,
   withRateLimit,
   RateLimitPresets,
 } from "@healthai/services";
@@ -26,16 +27,19 @@ type RouteContext = {
 /**
  * GET /api/lab-orders/[id]
  *
- * Description: Retrieve a single lab order by ID with all related data
+ * Description: Retrieve a single lab order by ID with all related data.
+ *              Optionally includes consolidated sample requirements when
+ *              query parameter ?includeSamples=true is provided.
  *
  * Authentication: Required
  * Authorization: User must belong to the same tenant as the lab order
  *
  * Request:
  * - Params: id (lab order ID)
+ * - Query: includeSamples=true (optional) - includes consolidated sample requirements
  *
  * Response:
- * - 200: Lab order object with patient, items, results, and samples
+ * - 200: Lab order object with patient, items, results, samples, and optionally consolidatedSamples
  * - 401: Unauthorized (no valid session)
  * - 404: Lab order not found or access denied
  * - 500: Server error
@@ -60,6 +64,10 @@ async function getLabOrderByIdHandler(
     // ------------------------------------------------------------------------
     const { id } = await context.params;
 
+    // Extract query parameter for optional sample consolidation
+    const { searchParams } = new URL(req.url);
+    const includeSamples = searchParams.get("includeSamples") === "true";
+
     // ------------------------------------------------------------------------
     // Step 3: Call Service Layer (NO raw DB queries)
     // ------------------------------------------------------------------------
@@ -70,6 +78,41 @@ async function getLabOrderByIdHandler(
     // ------------------------------------------------------------------------
     if (!order) {
       return NextResponse.json({ error: "Order not found" }, { status: 404 });
+    }
+
+    // Optionally add consolidated samples when requested
+    if (includeSamples) {
+      // Extract tests from order items (both individual tests and package tests)
+      const tests = order.items.flatMap((item) => {
+        if (item.test) {
+          return [
+            {
+              id: item.test.id,
+              name: item.test.name,
+              sampleType: item.test.sampleType,
+              container: item.test.container,
+              sampleVolume: item.test.sampleVolume,
+            },
+          ];
+        }
+        if (item.package) {
+          return item.package.tests.map((pt: any) => ({
+            id: pt.test.id,
+            name: pt.test.name,
+            sampleType: pt.test.sampleType,
+            container: pt.test.container,
+            sampleVolume: pt.test.sampleVolume,
+          }));
+        }
+        return [];
+      });
+
+      // Consolidate samples using service layer
+      const consolidatedSamples =
+        SampleConsolidationService.consolidateSamples(tests);
+
+      // Add consolidated samples to response
+      (order as any).consolidatedSamples = consolidatedSamples;
     }
 
     return NextResponse.json(order, { status: 200 });

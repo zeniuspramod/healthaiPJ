@@ -28,6 +28,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
+  Pagination,
 } from "@healthai/ui";
 import {
   TestTube,
@@ -35,8 +36,6 @@ import {
   FileText,
   CheckCircle,
   Clock,
-  ChevronLeft,
-  ChevronRight,
   Trash2,
 } from "lucide-react";
 import { SampleCollectionModal } from "./sample-collection-modal";
@@ -67,7 +66,8 @@ export function TechnicianWorkQueue() {
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 10;
+  const [itemsPerPage, setItemsPerPage] = useState(10);
+  const [pageSizeOptions] = useState([10, 25, 50, 100]);
 
   // Fetch lab orders
   const fetchQueue = async () => {
@@ -243,6 +243,15 @@ export function TechnicianWorkQueue() {
     currentPage * itemsPerPage,
   );
 
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+  };
+
+  const handlePageSizeChange = (pageSize: number) => {
+    setItemsPerPage(pageSize);
+    setCurrentPage(1); // Reset to first page when changing page size
+  };
+
   return (
     <Card className="h-full">
       <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -355,7 +364,12 @@ export function TechnicianWorkQueue() {
                               orderId={item.id}
                               orderNumber={item.token}
                               patientName={item.patientName}
-                              onSuccess={fetchQueue}
+                              onSuccess={() => {
+                                // Delay refresh to allow modal to close properly
+                                setTimeout(() => {
+                                  fetchQueue();
+                                }, 500);
+                              }}
                               trigger={
                                 <Button
                                   size="sm"
@@ -391,7 +405,12 @@ export function TechnicianWorkQueue() {
                             patientAge={item.patientAge}
                             patientGender={item.patientGender}
                             testIds={item.testIds}
-                            onSuccess={fetchQueue}
+                            onSuccess={() => {
+                              // Delay refresh to allow modal to close properly
+                              setTimeout(() => {
+                                fetchQueue();
+                              }, 500);
+                            }}
                             trigger={
                               <Button
                                 size="sm"
@@ -467,41 +486,18 @@ export function TechnicianWorkQueue() {
               </TableBody>
             </Table>
 
-            {/* Pagination */}
-            {totalPages > 1 && (
-              <div className="flex items-center justify-between mt-4 pt-4 border-t">
-                <div className="text-sm text-muted-foreground">
-                  Showing {(currentPage - 1) * itemsPerPage + 1} to{" "}
-                  {Math.min(currentPage * itemsPerPage, filteredItems.length)}{" "}
-                  of {filteredItems.length} entries
-                </div>
-                <div className="flex items-center gap-2">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                    disabled={currentPage === 1}
-                  >
-                    <ChevronLeft className="h-4 w-4" />
-                    Previous
-                  </Button>
-                  <div className="text-sm font-medium">
-                    Page {currentPage} of {totalPages}
-                  </div>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() =>
-                      setCurrentPage((p) => Math.min(totalPages, p + 1))
-                    }
-                    disabled={currentPage === totalPages}
-                  >
-                    Next
-                    <ChevronRight className="h-4 w-4" />
-                  </Button>
-                </div>
-              </div>
-            )}
+            {/* Pagination - Always visible */}
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages || 1}
+              pageSize={itemsPerPage}
+              pageSizeOptions={pageSizeOptions}
+              total={filteredItems.length}
+              itemName={activeTab === "collection" ? "samples" : "results"}
+              onPageChange={handlePageChange}
+              onPageSizeChange={handlePageSizeChange}
+              isLoading={loading}
+            />
           </>
         )}
       </CardContent>
