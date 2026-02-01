@@ -54,6 +54,14 @@ interface ImagingReportData {
   items: Array<{
     serviceName: string;
   }>;
+  tenant?: {
+    name: string;
+    address: string;
+    phone: string;
+    email: string;
+    gstin: string;
+    logoUrl: string | null;
+  };
 }
 
 interface ImagingHistoryItem {
@@ -295,19 +303,62 @@ export function ImagingReportReviewDialog({
         <DialogContent className="max-w-6xl w-[95vw] h-[90vh] flex flex-col p-0 gap-0">
           {/* Header */}
           <div className="px-6 py-4 border-b flex justify-between items-start bg-muted/20">
-            <div>
-              <DialogTitle className="text-xl">
-                Review Imaging Report: {data.orderNumber}
-              </DialogTitle>
-              <div className="mt-2 text-sm text-muted-foreground">
-                <p className="font-bold text-foreground text-lg">
-                  {data.patient.firstName} {data.patient.lastName}
-                </p>
-                <p>
-                  {data.patient.gender},{" "}
-                  {calculateAge(data.patient.dateOfBirth)}
-                </p>
-                <p className="font-mono text-xs">MRN: {data.patient.mrn}</p>
+            <div className="flex gap-4">
+              {/* Logo */}
+              {data.tenant?.logoUrl && (
+                <div className="w-20 h-20 flex-shrink-0">
+                  <img
+                    src={data.tenant.logoUrl}
+                    alt="Center Logo"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+              )}
+
+              {/* Tenant and Patient Information */}
+              <div>
+                <DialogTitle className="text-xl">
+                  Review Imaging Report: {data.orderNumber}
+                </DialogTitle>
+                <div className="mt-2 text-sm text-muted-foreground">
+                  {data.tenant && (
+                    <>
+                      <p className="font-bold text-foreground text-lg">
+                        {data.tenant.name}
+                      </p>
+                      {data.tenant.address && <p>{data.tenant.address}</p>}
+                      {data.tenant.gstin && <p>GSTIN: {data.tenant.gstin}</p>}
+                      {data.tenant.phone && <p>Phone: {data.tenant.phone}</p>}
+                      {data.tenant.email && <p>Email: {data.tenant.email}</p>}
+                      <div className="mt-2 pt-2 border-t">
+                        <p className="font-bold text-foreground">
+                          {data.patient.firstName} {data.patient.lastName}
+                        </p>
+                        <p>
+                          {data.patient.gender},{" "}
+                          {calculateAge(data.patient.dateOfBirth)}
+                        </p>
+                        <p className="font-mono text-xs">
+                          MRN: {data.patient.mrn}
+                        </p>
+                      </div>
+                    </>
+                  )}
+                  {!data.tenant && (
+                    <>
+                      <p className="font-bold text-foreground text-lg">
+                        {data.patient.firstName} {data.patient.lastName}
+                      </p>
+                      <p>
+                        {data.patient.gender},{" "}
+                        {calculateAge(data.patient.dateOfBirth)}
+                      </p>
+                      <p className="font-mono text-xs">
+                        MRN: {data.patient.mrn}
+                      </p>
+                    </>
+                  )}
+                </div>
               </div>
             </div>
             <div className="flex flex-col items-end gap-2">

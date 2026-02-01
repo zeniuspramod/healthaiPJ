@@ -1,0 +1,257 @@
+# Implementation Plan: Tenant Branding & Configuration
+
+## Overview
+
+This implementation plan breaks down the Tenant Branding & Configuration feature into discrete, incremental coding tasks. Each task builds on previous work and includes validation through code execution. The plan follows a bottom-up approach: database schema → service layer → API routes → UI components → report integration.
+
+## Tasks
+
+- [ ] 1. Update database schema and generate Prisma client
+  - Add branding fields to TenantConfig model in diagnostic schema
+  - Fields: legalName, addressLine1, addressLine2, city, state, postalCode, gstin, phone, email, logoUrl
+  - All fields nullable (String?)
+  - Run `npm run db:generate` to generate Prisma client
+  - Run `npm run db:push` to apply schema changes
+  - _Requirements: FR-5_
+
+- [ ] 2. Extend DiagnosticConfigService with branding methods
+  - [ ] 2.1 Add getBrandingConfig method
+    - Return all branding fields from TenantConfig
+    - Handle null values gracefully
+    - _Requirements: US-1.1, US-1.2, US-1.3, US-1.4, US-1.5, US-1.6_
+  - [ ]\* 2.2 Write property test for getBrandingConfig
+    - **Property 6: Branding Data Inclusion**
+    - **Validates: Requirements US-3.7, US-4.1, US-4.2**
+    - Test that all branding fields are included in response
+  - [ ] 2.3 Add updateBrandingConfig method
+    - Accept UpdateBrandingInput with all branding fields
+    - Update TenantConfig record
+    - Return updated configuration
+    - _Requirements: US-2.1, US-2.2, US-2.3, US-2.4, US-2.7_
+  - [ ]\* 2.4 Write property test for updateBrandingConfig
+    - **Property 1: Configuration Update Persistence**
+    - **Validates: Requirements US-2.1, US-2.2, US-2.4, US-2.7**
+    - Test that all provided fields are persisted and retrievable
+  - [ ] 2.5 Add uploadLogo method
+    - Accept filename, fileBuffer, contentType
+    - Call StorageService.uploadFile with path: `tenants/{tenantId}/branding/{filename}`
+    - Update TenantConfig.logoUrl with returned URL
+    - Return logo URL
+    - _Requirements: US-3.1, US-3.5_
+  - [ ]\* 2.6 Write property test for uploadLogo
+    - **Property 4: Logo Replacement**
+    - **Validates: Requirements US-3.5**
+    - Test that uploading new logo replaces old logoUrl
+  - [ ] 2.7 Add deleteLogo method
+    - Get current logoUrl from TenantConfig
+    - Call StorageService.deleteFile to remove from storage
+    - Set TenantConfig.logoUrl to null
+    - _Requirements: US-3.6_
+  - [ ]\* 2.8 Write property test for deleteLogo
+    - **Property 5: Logo Deletion**
+    - **Validates: Requirements US-3.6**
+    - Test that deleting logo sets logoUrl to null and removes file
+  - [ ]\* 2.9 Write unit tests for service methods
+    - Test getBrandingConfig with populated and null fields
+    - Test updateBrandingConfig with valid data
+    - Test updateBrandingConfig throws error for non-existent tenant
+    - Test uploadLogo success flow
+    - Test deleteLogo success flow
+    - Test deleteLogo handles missing logo gracefully
+
+- [ ] 3. Create validation schemas
+  - [ ] 3.1 Create BrandingConfigSchema with Zod
+    - Define schema in `apps/diagnostic-center/lib/validation/branding-schema.ts`
+    - Validate all required fields (legalName, addressLine1, city, state, postalCode, gstin, phone, email)
+    - GSTIN regex: `^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$`
+    - Postal code regex: `^[0-9]{6}$`
+    - Email validation using z.string().email()
+    - Phone validation (min 10, max 15 digits)
+    - _Requirements: US-2.3, FR-3_
+  - [ ]\* 3.2 Write property test for GSTIN validation
+    - **Property 2: GSTIN Format Validation**
+    - **Validates: Requirements US-2.3**
+    - Test that valid GSTIN formats are accepted
+    - Test that invalid GSTIN formats are rejected
+  - [ ]\* 3.3 Write unit tests for validation schema
+    - Test valid configuration passes validation
+    - Test invalid GSTIN is rejected
+    - Test invalid postal code is rejected
+    - Test invalid email is rejected
+    - Test missing required fields are rejected
+
+- [ ] 4. Checkpoint - Ensure service layer and validation are working
+  - Ensure all tests pass, ask the user if questions arise.
+
+- [ ] 5. Implement API routes for branding configuration
+  - [ ] 5.1 Create GET /api/settings/branding route
+    - File: `apps/diagnostic-center/app/api/settings/branding/route.ts`
+    - Follow api-template.ts structure
+    - Authenticate user with getCurrentUser
+    - Call DiagnosticConfigService.getBrandingConfig(tenantId)
+    - Return branding configuration
+    - Rate limit: RateLimitPresets.general
+    - _Requirements: US-1.1, US-1.2, US-1.3, US-1.4, US-1.5, US-1.6_
+  - [ ] 5.2 Create PUT /api/settings/branding route
+    - Same file as GET route
+    - Validate request body with BrandingConfigSchema
+    - Call DiagnosticConfigService.updateBrandingConfig(tenantId, data)
+    - Return updated configuration
+    - Rate limit: RateLimitPresets.userManagement
+    - _Requirements: US-2.1, US-2.2, US-2.3, US-2.4, US-2.7_
+  - [ ]\* 5.3 Write unit tests for branding API routes
+    - Test GET returns configuration for authenticated user
+    - Test GET returns 401 for unauthenticated user
+    - Test PUT updates configuration with valid data
+    - Test PUT returns 400 for invalid GSTIN
+    - Test PUT returns 400 for missing required fields
+
+- [ ] 6. Implement API routes for logo management
+  - [ ] 6.1 Create POST /api/settings/branding/logo route
+    - File: `apps/diagnostic-center/app/api/settings/branding/logo/route.ts`
+    - Follow api-template.ts structure
+    - Authenticate user with getCurrentUser
+    - Extract file from FormData
+    - Validate file type (PNG, JPG, JPEG, SVG)
+    - Validate file size (max 2MB)
+    - Convert file to Buffer
+    - Generate filename: `logo-${Date.now()}.${ext}`
+    - Call DiagnosticConfigService.uploadLogo(tenantId, filename, buffer, contentType)
+    - Return logo URL
+    - Rate limit: RateLimitPresets.strict
+    - _Requirements: US-3.1, US-3.2, US-3.5_
+  - [ ] 6.2 Create DELETE /api/settings/branding/logo route
+    - Same file as POST route
+    - Authenticate user with getCurrentUser
+    - Call DiagnosticConfigService.deleteLogo(tenantId)
+    - Return success message
+    - Rate limit: RateLimitPresets.strict
+    - _Requirements: US-3.6_
+  - [ ]\* 6.3 Write property test for logo upload validation
+    - **Property 3: Logo Upload Validation**
+    - **Validates: Requirements US-3.1, US-3.2**
+    - Test that valid files (PNG, JPG, SVG, ≤2MB) are accepted
+    - Test that invalid file types are rejected
+    - Test that files >2MB are rejected
+  - [ ]\* 6.4 Write unit tests for logo API routes
+    - Test POST uploads valid PNG file
+    - Test POST rejects file >2MB
+    - Test POST rejects unsupported file type
+    - Test POST returns 401 for unauthenticated user
+    - Test DELETE removes existing logo
+    - Test DELETE returns 404 when no logo exists
+    - Test DELETE returns 401 for unauthenticated user
+
+- [ ] 7. Checkpoint - Ensure API routes are working
+  - Ensure all tests pass, ask the user if questions arise.
+
+- [ ] 8. Create branding configuration UI components
+  - [ ] 8.1 Create LogoUpload component
+    - File: `apps/diagnostic-center/components/settings/logo-upload.tsx`
+    - Follow component-template.tsx structure
+    - Props: currentLogoUrl, onUpload, onDelete, isUploading
+    - File input with drag-and-drop support
+    - Client-side validation (file type, size)
+    - Image preview
+    - Upload and delete buttons
+    - Use @healthai/ui components (Button, Card, Input)
+    - _Requirements: US-3.1, US-3.2, US-3.6_
+  - [ ] 8.2 Create BrandingConfigForm component
+    - File: `apps/diagnostic-center/components/settings/branding-config-form.tsx`
+    - Follow component-template.tsx structure
+    - Use SWR to fetch current configuration from GET /api/settings/branding
+    - Form fields for all branding data (legalName, address, gstin, phone, email)
+    - Integrate LogoUpload component
+    - Client-side validation with Zod schema
+    - Real-time GSTIN validation with visual feedback
+    - Submit to PUT /api/settings/branding
+    - Handle logo upload via POST /api/settings/branding/logo
+    - Handle logo delete via DELETE /api/settings/branding/logo
+    - Display success/error messages with toast
+    - Use @healthai/ui components (Button, Card, Input, Label, Textarea)
+    - _Requirements: US-1.1, US-1.2, US-1.3, US-1.4, US-1.5, US-2.1, US-2.2, US-2.3, US-2.4, US-3.1, US-3.2, US-3.5, US-3.6_
+  - [ ]\* 8.3 Write unit tests for UI components
+    - Test LogoUpload validates file type before upload
+    - Test LogoUpload validates file size before upload
+    - Test LogoUpload displays preview of uploaded logo
+    - Test BrandingConfigForm displays current configuration
+    - Test BrandingConfigForm validates GSTIN format on blur
+    - Test BrandingConfigForm shows error for invalid postal code
+    - Test BrandingConfigForm submits valid form data
+    - Test BrandingConfigForm displays success message on save
+
+- [x] 9. Create branding settings page
+  - [x] 9.1 Create settings page route
+    - File: `apps/diagnostic-center/app/dashboard/settings/branding/page.tsx`
+    - Server component
+    - Check authentication with getCurrentUser
+    - Redirect to login if not authenticated
+    - Render page layout with title and description
+    - Render BrandingConfigForm component
+    - _Requirements: FR-1_
+  - [x] 9.2 Add navigation link to settings page
+    - Update sidebar navigation in diagnostic center app
+    - Add "Branding" link under Settings section
+    - Icon: Building2 or Store from lucide-react
+    - Route: /dashboard/settings/branding
+
+- [ ] 10. Update report viewer dialogs to display branding
+  - [ ] 10.1 Update ReportReviewDialog for lab reports
+    - File: `apps/diagnostic-center/components/results/report-review-dialog.tsx`
+    - Modify header section to display branding
+    - Display logo (if available) - use <img> tag with logoUrl
+    - Display legal name (fallback to tenantName)
+    - Display full address (addressLine1, addressLine2, city, state, postalCode)
+    - Display GSTIN (if available)
+    - Display contact info (phone, email)
+    - Handle null/missing branding fields gracefully
+    - Maintain existing layout and functionality
+    - _Requirements: US-4.1_
+  - [ ] 10.2 Update ImagingReportReviewDialog for imaging reports
+    - File: `apps/diagnostic-center/components/results/imaging-report-review-dialog.tsx`
+    - Apply same branding display as lab reports
+    - Display logo, legal name, address, GSTIN, contact info
+    - Handle null/missing branding fields gracefully
+    - Maintain existing layout and functionality
+    - _Requirements: US-4.2_
+  - [ ]\* 10.3 Write unit tests for report dialogs
+    - Test ReportReviewDialog displays logo when available
+    - Test ReportReviewDialog displays all branding fields
+    - Test ReportReviewDialog handles missing branding gracefully
+    - Test ImagingReportReviewDialog displays logo when available
+    - Test ImagingReportReviewDialog displays all branding fields
+    - Test ImagingReportReviewDialog handles missing branding gracefully
+
+- [ ] 11. Update report API endpoints to include branding
+  - [ ] 11.1 Update GET /api/results/[id] endpoint
+    - Include tenant branding fields in response
+    - Fetch from TenantConfig using DiagnosticConfigService.getBrandingConfig
+    - Add to response object under `tenant` key
+    - _Requirements: US-4.1_
+  - [ ] 11.2 Update GET /api/imaging-orders/[id] endpoint
+    - Include tenant branding fields in response
+    - Fetch from TenantConfig using DiagnosticConfigService.getBrandingConfig
+    - Add to response object under `tenant` key
+    - _Requirements: US-4.2_
+
+- [ ] 12. Final checkpoint - End-to-end testing
+  - Ensure all tests pass, ask the user if questions arise.
+  - Test complete flow: update branding → upload logo → view on reports
+  - Verify logo appears on both lab and imaging reports
+  - Verify all branding fields display correctly
+  - Test logo replacement and deletion
+  - Test GSTIN validation
+  - Test error handling for invalid inputs
+
+## Notes
+
+- Tasks marked with `*` are optional test tasks and can be skipped for faster MVP
+- Each task references specific requirements for traceability
+- Checkpoints ensure incremental validation
+- Property tests validate universal correctness properties (min 100 iterations each)
+- Unit tests validate specific examples and edge cases
+- Follow existing codebase patterns (api-template.ts, component-template.tsx)
+- Use @healthai/ui for all UI components
+- Use StorageService for file uploads
+- Use DiagnosticConfigService for database operations
+- All API routes must follow rate limiting and authentication patterns

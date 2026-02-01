@@ -7670,6 +7670,16 @@ export namespace Prisma {
     systemOfMeasurement: string | null
     lastLicenseSync: Date | null
     lastIntegrationSync: Date | null
+    legalName: string | null
+    addressLine1: string | null
+    addressLine2: string | null
+    city: string | null
+    state: string | null
+    postalCode: string | null
+    gstin: string | null
+    phone: string | null
+    email: string | null
+    logoUrl: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -7690,6 +7700,16 @@ export namespace Prisma {
     systemOfMeasurement: string | null
     lastLicenseSync: Date | null
     lastIntegrationSync: Date | null
+    legalName: string | null
+    addressLine1: string | null
+    addressLine2: string | null
+    city: string | null
+    state: string | null
+    postalCode: string | null
+    gstin: string | null
+    phone: string | null
+    email: string | null
+    logoUrl: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -7712,6 +7732,16 @@ export namespace Prisma {
     cachedIntegrations: number
     lastLicenseSync: number
     lastIntegrationSync: number
+    legalName: number
+    addressLine1: number
+    addressLine2: number
+    city: number
+    state: number
+    postalCode: number
+    gstin: number
+    phone: number
+    email: number
+    logoUrl: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -7734,6 +7764,16 @@ export namespace Prisma {
     systemOfMeasurement?: true
     lastLicenseSync?: true
     lastIntegrationSync?: true
+    legalName?: true
+    addressLine1?: true
+    addressLine2?: true
+    city?: true
+    state?: true
+    postalCode?: true
+    gstin?: true
+    phone?: true
+    email?: true
+    logoUrl?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -7754,6 +7794,16 @@ export namespace Prisma {
     systemOfMeasurement?: true
     lastLicenseSync?: true
     lastIntegrationSync?: true
+    legalName?: true
+    addressLine1?: true
+    addressLine2?: true
+    city?: true
+    state?: true
+    postalCode?: true
+    gstin?: true
+    phone?: true
+    email?: true
+    logoUrl?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -7776,6 +7826,16 @@ export namespace Prisma {
     cachedIntegrations?: true
     lastLicenseSync?: true
     lastIntegrationSync?: true
+    legalName?: true
+    addressLine1?: true
+    addressLine2?: true
+    city?: true
+    state?: true
+    postalCode?: true
+    gstin?: true
+    phone?: true
+    email?: true
+    logoUrl?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -7871,6 +7931,16 @@ export namespace Prisma {
     cachedIntegrations: JsonValue | null
     lastLicenseSync: Date | null
     lastIntegrationSync: Date | null
+    legalName: string | null
+    addressLine1: string | null
+    addressLine2: string | null
+    city: string | null
+    state: string | null
+    postalCode: string | null
+    gstin: string | null
+    phone: string | null
+    email: string | null
+    logoUrl: string | null
     createdAt: Date
     updatedAt: Date
     _count: TenantConfigCountAggregateOutputType | null
@@ -7910,6 +7980,16 @@ export namespace Prisma {
     cachedIntegrations?: boolean
     lastLicenseSync?: boolean
     lastIntegrationSync?: boolean
+    legalName?: boolean
+    addressLine1?: boolean
+    addressLine2?: boolean
+    city?: boolean
+    state?: boolean
+    postalCode?: boolean
+    gstin?: boolean
+    phone?: boolean
+    email?: boolean
+    logoUrl?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["tenantConfig"]>
@@ -7932,6 +8012,16 @@ export namespace Prisma {
     cachedIntegrations?: boolean
     lastLicenseSync?: boolean
     lastIntegrationSync?: boolean
+    legalName?: boolean
+    addressLine1?: boolean
+    addressLine2?: boolean
+    city?: boolean
+    state?: boolean
+    postalCode?: boolean
+    gstin?: boolean
+    phone?: boolean
+    email?: boolean
+    logoUrl?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["tenantConfig"]>
@@ -7954,6 +8044,16 @@ export namespace Prisma {
     cachedIntegrations?: boolean
     lastLicenseSync?: boolean
     lastIntegrationSync?: boolean
+    legalName?: boolean
+    addressLine1?: boolean
+    addressLine2?: boolean
+    city?: boolean
+    state?: boolean
+    postalCode?: boolean
+    gstin?: boolean
+    phone?: boolean
+    email?: boolean
+    logoUrl?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
@@ -7980,6 +8080,16 @@ export namespace Prisma {
       cachedIntegrations: Prisma.JsonValue | null
       lastLicenseSync: Date | null
       lastIntegrationSync: Date | null
+      legalName: string | null
+      addressLine1: string | null
+      addressLine2: string | null
+      city: string | null
+      state: string | null
+      postalCode: string | null
+      gstin: string | null
+      phone: string | null
+      email: string | null
+      logoUrl: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["tenantConfig"]>
@@ -8392,6 +8502,16 @@ export namespace Prisma {
     readonly cachedIntegrations: FieldRef<"TenantConfig", 'Json'>
     readonly lastLicenseSync: FieldRef<"TenantConfig", 'DateTime'>
     readonly lastIntegrationSync: FieldRef<"TenantConfig", 'DateTime'>
+    readonly legalName: FieldRef<"TenantConfig", 'String'>
+    readonly addressLine1: FieldRef<"TenantConfig", 'String'>
+    readonly addressLine2: FieldRef<"TenantConfig", 'String'>
+    readonly city: FieldRef<"TenantConfig", 'String'>
+    readonly state: FieldRef<"TenantConfig", 'String'>
+    readonly postalCode: FieldRef<"TenantConfig", 'String'>
+    readonly gstin: FieldRef<"TenantConfig", 'String'>
+    readonly phone: FieldRef<"TenantConfig", 'String'>
+    readonly email: FieldRef<"TenantConfig", 'String'>
+    readonly logoUrl: FieldRef<"TenantConfig", 'String'>
     readonly createdAt: FieldRef<"TenantConfig", 'DateTime'>
     readonly updatedAt: FieldRef<"TenantConfig", 'DateTime'>
   }
@@ -81091,6 +81211,16 @@ export namespace Prisma {
     cachedIntegrations: 'cachedIntegrations',
     lastLicenseSync: 'lastLicenseSync',
     lastIntegrationSync: 'lastIntegrationSync',
+    legalName: 'legalName',
+    addressLine1: 'addressLine1',
+    addressLine2: 'addressLine2',
+    city: 'city',
+    state: 'state',
+    postalCode: 'postalCode',
+    gstin: 'gstin',
+    phone: 'phone',
+    email: 'email',
+    logoUrl: 'logoUrl',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -82768,6 +82898,16 @@ export namespace Prisma {
     cachedIntegrations?: JsonNullableFilter<"TenantConfig">
     lastLicenseSync?: DateTimeNullableFilter<"TenantConfig"> | Date | string | null
     lastIntegrationSync?: DateTimeNullableFilter<"TenantConfig"> | Date | string | null
+    legalName?: StringNullableFilter<"TenantConfig"> | string | null
+    addressLine1?: StringNullableFilter<"TenantConfig"> | string | null
+    addressLine2?: StringNullableFilter<"TenantConfig"> | string | null
+    city?: StringNullableFilter<"TenantConfig"> | string | null
+    state?: StringNullableFilter<"TenantConfig"> | string | null
+    postalCode?: StringNullableFilter<"TenantConfig"> | string | null
+    gstin?: StringNullableFilter<"TenantConfig"> | string | null
+    phone?: StringNullableFilter<"TenantConfig"> | string | null
+    email?: StringNullableFilter<"TenantConfig"> | string | null
+    logoUrl?: StringNullableFilter<"TenantConfig"> | string | null
     createdAt?: DateTimeFilter<"TenantConfig"> | Date | string
     updatedAt?: DateTimeFilter<"TenantConfig"> | Date | string
   }
@@ -82790,6 +82930,16 @@ export namespace Prisma {
     cachedIntegrations?: SortOrderInput | SortOrder
     lastLicenseSync?: SortOrderInput | SortOrder
     lastIntegrationSync?: SortOrderInput | SortOrder
+    legalName?: SortOrderInput | SortOrder
+    addressLine1?: SortOrderInput | SortOrder
+    addressLine2?: SortOrderInput | SortOrder
+    city?: SortOrderInput | SortOrder
+    state?: SortOrderInput | SortOrder
+    postalCode?: SortOrderInput | SortOrder
+    gstin?: SortOrderInput | SortOrder
+    phone?: SortOrderInput | SortOrder
+    email?: SortOrderInput | SortOrder
+    logoUrl?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -82815,6 +82965,16 @@ export namespace Prisma {
     cachedIntegrations?: JsonNullableFilter<"TenantConfig">
     lastLicenseSync?: DateTimeNullableFilter<"TenantConfig"> | Date | string | null
     lastIntegrationSync?: DateTimeNullableFilter<"TenantConfig"> | Date | string | null
+    legalName?: StringNullableFilter<"TenantConfig"> | string | null
+    addressLine1?: StringNullableFilter<"TenantConfig"> | string | null
+    addressLine2?: StringNullableFilter<"TenantConfig"> | string | null
+    city?: StringNullableFilter<"TenantConfig"> | string | null
+    state?: StringNullableFilter<"TenantConfig"> | string | null
+    postalCode?: StringNullableFilter<"TenantConfig"> | string | null
+    gstin?: StringNullableFilter<"TenantConfig"> | string | null
+    phone?: StringNullableFilter<"TenantConfig"> | string | null
+    email?: StringNullableFilter<"TenantConfig"> | string | null
+    logoUrl?: StringNullableFilter<"TenantConfig"> | string | null
     createdAt?: DateTimeFilter<"TenantConfig"> | Date | string
     updatedAt?: DateTimeFilter<"TenantConfig"> | Date | string
   }, "id" | "tenantId">
@@ -82837,6 +82997,16 @@ export namespace Prisma {
     cachedIntegrations?: SortOrderInput | SortOrder
     lastLicenseSync?: SortOrderInput | SortOrder
     lastIntegrationSync?: SortOrderInput | SortOrder
+    legalName?: SortOrderInput | SortOrder
+    addressLine1?: SortOrderInput | SortOrder
+    addressLine2?: SortOrderInput | SortOrder
+    city?: SortOrderInput | SortOrder
+    state?: SortOrderInput | SortOrder
+    postalCode?: SortOrderInput | SortOrder
+    gstin?: SortOrderInput | SortOrder
+    phone?: SortOrderInput | SortOrder
+    email?: SortOrderInput | SortOrder
+    logoUrl?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: TenantConfigCountOrderByAggregateInput
@@ -82865,6 +83035,16 @@ export namespace Prisma {
     cachedIntegrations?: JsonNullableWithAggregatesFilter<"TenantConfig">
     lastLicenseSync?: DateTimeNullableWithAggregatesFilter<"TenantConfig"> | Date | string | null
     lastIntegrationSync?: DateTimeNullableWithAggregatesFilter<"TenantConfig"> | Date | string | null
+    legalName?: StringNullableWithAggregatesFilter<"TenantConfig"> | string | null
+    addressLine1?: StringNullableWithAggregatesFilter<"TenantConfig"> | string | null
+    addressLine2?: StringNullableWithAggregatesFilter<"TenantConfig"> | string | null
+    city?: StringNullableWithAggregatesFilter<"TenantConfig"> | string | null
+    state?: StringNullableWithAggregatesFilter<"TenantConfig"> | string | null
+    postalCode?: StringNullableWithAggregatesFilter<"TenantConfig"> | string | null
+    gstin?: StringNullableWithAggregatesFilter<"TenantConfig"> | string | null
+    phone?: StringNullableWithAggregatesFilter<"TenantConfig"> | string | null
+    email?: StringNullableWithAggregatesFilter<"TenantConfig"> | string | null
+    logoUrl?: StringNullableWithAggregatesFilter<"TenantConfig"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"TenantConfig"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"TenantConfig"> | Date | string
   }
@@ -90474,6 +90654,16 @@ export namespace Prisma {
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: Date | string | null
     lastIntegrationSync?: Date | string | null
+    legalName?: string | null
+    addressLine1?: string | null
+    addressLine2?: string | null
+    city?: string | null
+    state?: string | null
+    postalCode?: string | null
+    gstin?: string | null
+    phone?: string | null
+    email?: string | null
+    logoUrl?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -90496,6 +90686,16 @@ export namespace Prisma {
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: Date | string | null
     lastIntegrationSync?: Date | string | null
+    legalName?: string | null
+    addressLine1?: string | null
+    addressLine2?: string | null
+    city?: string | null
+    state?: string | null
+    postalCode?: string | null
+    gstin?: string | null
+    phone?: string | null
+    email?: string | null
+    logoUrl?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -90518,6 +90718,16 @@ export namespace Prisma {
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastIntegrationSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalName?: NullableStringFieldUpdateOperationsInput | string | null
+    addressLine1?: NullableStringFieldUpdateOperationsInput | string | null
+    addressLine2?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    postalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    gstin?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -90540,6 +90750,16 @@ export namespace Prisma {
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastIntegrationSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalName?: NullableStringFieldUpdateOperationsInput | string | null
+    addressLine1?: NullableStringFieldUpdateOperationsInput | string | null
+    addressLine2?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    postalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    gstin?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -90562,6 +90782,16 @@ export namespace Prisma {
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: Date | string | null
     lastIntegrationSync?: Date | string | null
+    legalName?: string | null
+    addressLine1?: string | null
+    addressLine2?: string | null
+    city?: string | null
+    state?: string | null
+    postalCode?: string | null
+    gstin?: string | null
+    phone?: string | null
+    email?: string | null
+    logoUrl?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -90584,6 +90814,16 @@ export namespace Prisma {
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastIntegrationSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalName?: NullableStringFieldUpdateOperationsInput | string | null
+    addressLine1?: NullableStringFieldUpdateOperationsInput | string | null
+    addressLine2?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    postalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    gstin?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -90606,6 +90846,16 @@ export namespace Prisma {
     cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
     lastLicenseSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastIntegrationSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    legalName?: NullableStringFieldUpdateOperationsInput | string | null
+    addressLine1?: NullableStringFieldUpdateOperationsInput | string | null
+    addressLine2?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    postalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    gstin?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -99782,6 +100032,16 @@ export namespace Prisma {
     cachedIntegrations?: SortOrder
     lastLicenseSync?: SortOrder
     lastIntegrationSync?: SortOrder
+    legalName?: SortOrder
+    addressLine1?: SortOrder
+    addressLine2?: SortOrder
+    city?: SortOrder
+    state?: SortOrder
+    postalCode?: SortOrder
+    gstin?: SortOrder
+    phone?: SortOrder
+    email?: SortOrder
+    logoUrl?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -99802,6 +100062,16 @@ export namespace Prisma {
     systemOfMeasurement?: SortOrder
     lastLicenseSync?: SortOrder
     lastIntegrationSync?: SortOrder
+    legalName?: SortOrder
+    addressLine1?: SortOrder
+    addressLine2?: SortOrder
+    city?: SortOrder
+    state?: SortOrder
+    postalCode?: SortOrder
+    gstin?: SortOrder
+    phone?: SortOrder
+    email?: SortOrder
+    logoUrl?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -99822,6 +100092,16 @@ export namespace Prisma {
     systemOfMeasurement?: SortOrder
     lastLicenseSync?: SortOrder
     lastIntegrationSync?: SortOrder
+    legalName?: SortOrder
+    addressLine1?: SortOrder
+    addressLine2?: SortOrder
+    city?: SortOrder
+    state?: SortOrder
+    postalCode?: SortOrder
+    gstin?: SortOrder
+    phone?: SortOrder
+    email?: SortOrder
+    logoUrl?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }

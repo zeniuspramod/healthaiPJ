@@ -250,16 +250,32 @@ export function ReportReviewDialog({
         <DialogContent className="max-w-6xl w-[95vw] h-[90vh] flex flex-col p-0 gap-0">
           {/* Custom Header */}
           <div className="px-6 py-4 border-b flex justify-between items-start bg-muted/20">
-            <div>
-              <DialogTitle className="text-xl">
-                Review Report: {report.reportNumber}
-              </DialogTitle>
-              <div className="mt-2 text-sm text-muted-foreground">
-                <p className="font-bold text-foreground text-lg">
-                  {tenant.name}
-                </p>
-                <p>{tenant.address}</p>
-                {tenant.gstin && <p>GSTIN: {tenant.gstin}</p>}
+            <div className="flex gap-4">
+              {/* Logo */}
+              {tenant.logoUrl && (
+                <div className="w-20 h-20 flex-shrink-0">
+                  <img
+                    src={tenant.logoUrl}
+                    alt="Center Logo"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+              )}
+
+              {/* Tenant Information */}
+              <div>
+                <DialogTitle className="text-xl">
+                  Review Report: {report.reportNumber}
+                </DialogTitle>
+                <div className="mt-2 text-sm text-muted-foreground">
+                  <p className="font-bold text-foreground text-lg">
+                    {tenant.name}
+                  </p>
+                  {tenant.address && <p>{tenant.address}</p>}
+                  {tenant.gstin && <p>GSTIN: {tenant.gstin}</p>}
+                  {tenant.phone && <p>Phone: {tenant.phone}</p>}
+                  {tenant.email && <p>Email: {tenant.email}</p>}
+                </div>
               </div>
             </div>
             <div className="flex flex-col items-end gap-2">

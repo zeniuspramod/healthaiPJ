@@ -324,21 +324,25 @@ export class ResultService {
       return null;
     }
 
-    // Step 2: Get tenant config from diagnostic database
+    // Step 2: Get tenant config with branding from diagnostic database
     const tenantConfig = await db.tenantConfig.findUnique({
       where: { tenantId },
       select: {
         tenantName: true,
+        legalName: true,
+        addressLine1: true,
+        addressLine2: true,
+        city: true,
+        state: true,
+        postalCode: true,
+        gstin: true,
+        phone: true,
+        email: true,
+        logoUrl: true,
       },
     });
 
-    // Step 3: Get tenant billing profile from management database for address/GST
-    const { managementDb } = await import("@healthai/database");
-    const billingProfile = await managementDb.billingProfile.findUnique({
-      where: { tenantId },
-    });
-
-    // Step 4: Fetch authoritative Test Names using testIds from result items
+    // Step 3: Fetch authoritative Test Names using testIds from result items
     // This fixes the issue where testName in items might be the parameter name
     const testIds = Array.from(
       new Set(report.items.map((item) => item.testId).filter((id) => !!id)),
@@ -354,29 +358,29 @@ export class ResultService {
       testNamesMap = Object.fromEntries(labTests.map((t) => [t.id, t.name]));
     }
 
-    // Step 5: Return structured response
+    // Step 4: Build address string from branding configuration
+    const addressParts = [
+      tenantConfig?.addressLine1,
+      tenantConfig?.addressLine2,
+      tenantConfig?.city,
+      tenantConfig?.state,
+      tenantConfig?.postalCode,
+    ].filter(Boolean);
+
+    // Step 5: Return structured response with branding
     return {
       report,
       testNamesMap,
       tenant: {
         name:
-          billingProfile?.legalName ||
+          tenantConfig?.legalName ||
           tenantConfig?.tenantName ||
-          "Diagnostic Center", // Prefer Legal Name
-        address: billingProfile
-          ? [
-              billingProfile.addressLine1,
-              billingProfile.addressLine2,
-              billingProfile.city,
-              billingProfile.state,
-              billingProfile.postalCode,
-            ]
-              .filter(Boolean)
-              .join(", ")
-          : "",
-        phone: "",
-        email: "",
-        gstin: billingProfile?.taxId || "",
+          "Diagnostic Center",
+        address: addressParts.length > 0 ? addressParts.join(", ") : "",
+        phone: tenantConfig?.phone || "",
+        email: tenantConfig?.email || "",
+        gstin: tenantConfig?.gstin || "",
+        logoUrl: tenantConfig?.logoUrl || null,
       },
     };
   }
@@ -763,6 +767,221 @@ export class ResultService {
         order: existing.order,
       };
     });
+  }
+
+  // ==========================================================================
+  // RELEASED REPORTS OPERATIONS
+  // ==========================================================================
+
+  /**
+   * Get released lab results with filtering and pagination
+   *
+   * @param tenantId - Tenant identifier
+   * @param filters - Filter options
+   * @returns Released results with total count
+   *
+   * Business Logic:
+   * - Only returns results with status='released'
+   * - Supports date range filtering
+   * - Supports patient search (name or MRN)
+   * - Returns paginated results
+   * - Sorted by deliveredAt DESC (newest first)
+   *
+   * Return Structure:
+   * {
+   *   results: Array of LabResult with order, patient, and items
+   *   total: Total count of matching results
+   * }
+   */
+  static async getReleasedResults(
+    tenantId: string,
+    filters: {
+      startDate?: Date;
+      endDate?: Date;
+      search?: string;
+      page: number;
+      pageSize: number;
+    },
+  ): Promise<{ results: any[]; total: number }> {
+    try {
+      const { db } = await getDiagnosticTenantContext(tenantId);
+
+      // Build where clause
+      const where: any = {
+        tenantId,
+        status: "released",
+      };
+
+      // Date range filter
+      if (filters.startDate || filters.endDate) {
+        where.deliveredAt = {};
+        if (filters.startDate) {
+          where.deliveredAt.gte = filters.startDate;
+        }
+        if (filters.endDate) {
+          where.deliveredAt.lte = filters.endDate;
+        }
+      }
+
+      // Patient search filter
+      if (filters.search) {
+        where.order = {
+          patient: {
+            OR: [
+              { firstName: { contains: filters.search, mode: "insensitive" } },
+              { lastName: { contains: filters.search, mode: "insensitive" } },
+              { mrn: { contains: filters.search, mode: "insensitive" } },
+            ],
+          },
+        };
+      }
+
+      // Get total count
+      const total = await db.labResult.count({ where });
+
+      // Get paginated results
+      const results = await db.labResult.findMany({
+        where,
+        include: {
+          order: {
+            include: {
+              patient: {
+                select: {
+                  id: true,
+                  firstName: true,
+                  lastName: true,
+                  mrn: true,
+                  dateOfBirth: true,
+                  phone: true,
+                  email: true,
+                },
+              },
+            },
+          },
+          items: {
+            select: {
+              testName: true,
+            },
+          },
+        },
+        orderBy: {
+          deliveredAt: "desc",
+        },
+        skip: (filters.page - 1) * filters.pageSize,
+        take: filters.pageSize,
+      });
+
+      return { results, total };
+    } catch (error) {
+      console.error("[ResultService] Error in getReleasedResults:", error);
+      throw error;
+    }
+  }
+
+  /**
+   * Resend a released lab result via selected delivery modes
+   *
+   * @param tenantId - Tenant identifier
+   * @param resultId - Result ID
+   * @param deliveryModes - Array of delivery modes (whatsapp, sms, email)
+   * @returns Lab result with order and patient details
+   *
+   * Business Logic:
+   * - Result must be in 'released' status
+   * - Validates patient contact information for selected modes
+   * - Creates history record for resend action
+   * - Does NOT change result status
+   * - Does NOT send notifications (API layer responsibility)
+   *
+   * Validations:
+   * - Result must exist and be released
+   * - Patient must have contact info for selected modes
+   *
+   * Side Effects:
+   * - Creates history record
+   *
+   * Note: The API layer must handle actual notification sending via
+   * communication services after this method returns successfully.
+   */
+  static async resendResult(
+    tenantId: string,
+    resultId: string,
+    deliveryModes: string[],
+  ): Promise<any> {
+    try {
+      const { db } = await getDiagnosticTenantContext(tenantId);
+
+      return db.$transaction(async (tx) => {
+        // Step 1: Get existing result with order and patient details
+        const existing = await tx.labResult.findUnique({
+          where: { id: resultId, tenantId },
+          include: {
+            order: {
+              include: {
+                patient: {
+                  select: {
+                    id: true,
+                    firstName: true,
+                    lastName: true,
+                    mrn: true,
+                    dateOfBirth: true,
+                    phone: true,
+                    email: true,
+                  },
+                },
+              },
+            },
+          },
+        });
+
+        if (!existing) {
+          throw new Error(`Result not found: ${resultId}`);
+        }
+
+        if (existing.status !== "released") {
+          throw new Error(
+            `Result is not released. Current status: ${existing.status}`,
+          );
+        }
+
+        // Step 2: Validate patient contact information
+        const patient = existing.order.patient;
+
+        if (
+          deliveryModes.includes("whatsapp") ||
+          deliveryModes.includes("sms")
+        ) {
+          if (!patient.phone) {
+            throw new Error(
+              "Patient phone number is required for WhatsApp/SMS delivery",
+            );
+          }
+        }
+
+        if (deliveryModes.includes("email")) {
+          if (!patient.email) {
+            throw new Error("Patient email is required for email delivery");
+          }
+        }
+
+        // Step 3: Create history record for resend action
+        await tx.labResultHistory.create({
+          data: {
+            resultId,
+            status: "released", // Status doesn't change
+            previousStatus: "released",
+            reason: `Report resent via ${deliveryModes.join(", ")}`,
+          },
+        });
+
+        // Return result with order and patient data
+        // API layer will use this to send notifications
+        return existing;
+      });
+    } catch (error) {
+      console.error("[ResultService] Error in resendResult:", error);
+      throw error;
+    }
   }
 }
 

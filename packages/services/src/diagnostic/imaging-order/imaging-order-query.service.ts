@@ -233,6 +233,154 @@ export class ImagingOrderQueryService {
       },
     });
 
-    return order;
+    if (!order) {
+      return null;
+    }
+
+    // Get tenant config with branding from diagnostic database
+    const tenantConfig = await db.tenantConfig.findUnique({
+      where: { tenantId },
+      select: {
+        tenantName: true,
+        legalName: true,
+        addressLine1: true,
+        addressLine2: true,
+        city: true,
+        state: true,
+        postalCode: true,
+        gstin: true,
+        phone: true,
+        email: true,
+        logoUrl: true,
+      },
+    });
+
+    // Build address string from branding configuration
+    const addressParts = [
+      tenantConfig?.addressLine1,
+      tenantConfig?.addressLine2,
+      tenantConfig?.city,
+      tenantConfig?.state,
+      tenantConfig?.postalCode,
+    ].filter(Boolean);
+
+    // Return order with tenant branding
+    return {
+      ...order,
+      tenant: {
+        name:
+          tenantConfig?.legalName ||
+          tenantConfig?.tenantName ||
+          "Diagnostic Center",
+        address: addressParts.length > 0 ? addressParts.join(", ") : "",
+        phone: tenantConfig?.phone || "",
+        email: tenantConfig?.email || "",
+        gstin: tenantConfig?.gstin || "",
+        logoUrl: tenantConfig?.logoUrl || null,
+      },
+    };
+  }
+
+  /**
+   * Get released imaging reports with filtering and pagination
+   *
+   * @param tenantId - Tenant identifier
+   * @param filters - Filter options
+   * @returns Object with reports array and total count
+   *
+   * Business Logic:
+   * - Only returns orders with status='released'
+   * - Supports date range filtering on releasedAt
+   * - Supports patient search (name or MRN)
+   * - Returns paginated results
+   * - Sorted by releasedAt DESC (newest first)
+   *
+   * Validations:
+   * - Tenant context required
+   *
+   * Side Effects:
+   * - None (read-only operation)
+   */
+  static async getReleasedImagingReports(
+    tenantId: string,
+    filters: {
+      startDate?: Date;
+      endDate?: Date;
+      search?: string;
+      page: number;
+      pageSize: number;
+    },
+  ): Promise<{ reports: any[]; total: number }> {
+    try {
+      const { db } = await getDiagnosticTenantContext(tenantId);
+
+      // Build where clause
+      const where: any = {
+        tenantId,
+        status: "released",
+      };
+
+      // Date range filter on updatedAt (when status changed to released)
+      // Note: ImagingOrder doesn't have releasedAt field, using updatedAt instead
+      if (filters.startDate || filters.endDate) {
+        where.updatedAt = {};
+        if (filters.startDate) {
+          where.updatedAt.gte = filters.startDate;
+        }
+        if (filters.endDate) {
+          where.updatedAt.lte = filters.endDate;
+        }
+      }
+
+      // Patient search filter
+      if (filters.search) {
+        where.patient = {
+          OR: [
+            { firstName: { contains: filters.search, mode: "insensitive" } },
+            { lastName: { contains: filters.search, mode: "insensitive" } },
+            { mrn: { contains: filters.search, mode: "insensitive" } },
+          ],
+        };
+      }
+
+      // Get total count
+      const total = await db.imagingOrder.count({ where });
+
+      // Get paginated results
+      const reports = await db.imagingOrder.findMany({
+        where,
+        include: {
+          patient: {
+            select: {
+              id: true,
+              firstName: true,
+              lastName: true,
+              mrn: true,
+              dateOfBirth: true,
+              phone: true,
+              email: true,
+            },
+          },
+          items: {
+            select: {
+              serviceName: true,
+            },
+          },
+        },
+        orderBy: {
+          updatedAt: "desc", // Newest first
+        },
+        skip: (filters.page - 1) * filters.pageSize,
+        take: filters.pageSize,
+      });
+
+      return { reports, total };
+    } catch (error) {
+      console.error(
+        "[ImagingOrderQueryService] Error in getReleasedImagingReports:",
+        error,
+      );
+      throw error;
+    }
   }
 }

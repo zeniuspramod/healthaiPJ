@@ -27,6 +27,7 @@ import {
   Home,
   MapPin,
   Wrench,
+  Store,
 } from "lucide-react";
 
 // Define navigation items interface
@@ -223,6 +224,12 @@ export const roleNavConfig: Record<string, NavItem[]> = {
       icon: Settings,
       label: "Settings",
       children: [
+        {
+          href: "/dashboard/settings/branding",
+          title: "Branding",
+          icon: Store,
+          label: "Branding",
+        },
         {
           href: "/dashboard/settings/tests",
           title: "Lab Tests",

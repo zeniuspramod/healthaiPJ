@@ -102,6 +102,22 @@ export class ImagingOrderOrchestratorService {
     return ImagingOrderQueryService.getOrderWithDetails(tenantId, orderId);
   }
 
+  static async getReleasedImagingReports(
+    tenantId: string,
+    filters: {
+      startDate?: Date;
+      endDate?: Date;
+      search?: string;
+      page: number;
+      pageSize: number;
+    },
+  ) {
+    return ImagingOrderQueryService.getReleasedImagingReports(
+      tenantId,
+      filters,
+    );
+  }
+
   // ==========================================================================
   // STATUS MANAGEMENT METHODS
   // ==========================================================================
@@ -239,6 +255,18 @@ export class ImagingOrderOrchestratorService {
 
   static async getOrderHistory(tenantId: string, orderId: string) {
     return ImagingOrderVerificationService.getOrderHistory(tenantId, orderId);
+  }
+
+  static async resendImagingReport(
+    tenantId: string,
+    orderId: string,
+    deliveryModes: string[],
+  ) {
+    return ImagingOrderVerificationService.resendImagingReport(
+      tenantId,
+      orderId,
+      deliveryModes,
+    );
   }
 
   // ==========================================================================

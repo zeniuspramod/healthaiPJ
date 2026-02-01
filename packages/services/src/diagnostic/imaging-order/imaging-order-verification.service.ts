@@ -399,4 +399,110 @@ export class ImagingOrderVerificationService {
 
     return historyWithNames;
   }
+
+  /**
+   * Resend a released imaging report via selected delivery modes
+   *
+   * @param tenantId - Tenant identifier
+   * @param orderId - Imaging order ID
+   * @param deliveryModes - Array of delivery modes (whatsapp, sms, email)
+   * @returns Imaging order with patient details
+   *
+   * Business Logic:
+   * - Order must be in 'released' status
+   * - Validates patient contact information for selected modes
+   * - Creates history record for resend action
+   * - Does NOT change order status
+   * - Does NOT send notifications (API layer responsibility)
+   *
+   * Validations:
+   * - Order must exist and belong to tenant
+   * - Order status must be 'released'
+   * - Patient must have contact info for selected modes
+   *
+   * Side Effects:
+   * - Creates imaging order history record
+   *
+   * Note: The API layer must handle actual notification sending via
+   * communication services after this method returns successfully.
+   */
+  static async resendImagingReport(
+    tenantId: string,
+    orderId: string,
+    deliveryModes: string[],
+  ): Promise<any> {
+    try {
+      const { db } = await getDiagnosticTenantContext(tenantId);
+
+      return db.$transaction(async (tx) => {
+        // Step 1: Get existing order with patient details
+        const existing = await tx.imagingOrder.findFirst({
+          where: { id: orderId, tenantId },
+          include: {
+            patient: {
+              select: {
+                id: true,
+                firstName: true,
+                lastName: true,
+                mrn: true,
+                dateOfBirth: true,
+                phone: true,
+                email: true,
+              },
+            },
+          },
+        });
+
+        if (!existing) {
+          throw new Error(`Imaging order not found: ${orderId}`);
+        }
+
+        if (existing.status !== "released") {
+          throw new Error(
+            `Imaging order is not released. Current status: ${existing.status}`,
+          );
+        }
+
+        // Step 2: Validate patient contact information
+        const patient = existing.patient;
+
+        if (
+          deliveryModes.includes("whatsapp") ||
+          deliveryModes.includes("sms")
+        ) {
+          if (!patient.phone) {
+            throw new Error(
+              "Patient phone number is required for WhatsApp/SMS delivery",
+            );
+          }
+        }
+
+        if (deliveryModes.includes("email")) {
+          if (!patient.email) {
+            throw new Error("Patient email is required for email delivery");
+          }
+        }
+
+        // Step 3: Create history record for resend action
+        await tx.imagingOrderHistory.create({
+          data: {
+            orderId,
+            status: "released", // Status doesn't change
+            previousStatus: "released",
+            reason: `Report resent via ${deliveryModes.join(", ")}`,
+          },
+        });
+
+        // Return order with patient data
+        // API layer will use this to send notifications
+        return existing;
+      });
+    } catch (error) {
+      console.error(
+        "[ImagingOrderVerificationService] Error in resendImagingReport:",
+        error,
+      );
+      throw error;
+    }
+  }
 }

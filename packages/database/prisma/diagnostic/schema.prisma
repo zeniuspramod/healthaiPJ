@@ -45,6 +45,18 @@ model TenantConfig {
   lastLicenseSync     DateTime?
   lastIntegrationSync DateTime?
 
+  // Branding Configuration (for reports)
+  legalName     String? // Legal business name for reports
+  addressLine1  String? // Primary address
+  addressLine2  String? // Secondary address (optional)
+  city          String? // City
+  state         String? // State
+  postalCode    String? // 6-digit postal code
+  gstin         String? // GST Identification Number (15 chars)
+  phone         String? // Contact phone
+  email         String? // Contact email
+  logoUrl       String? // Cloud storage URL for logo
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

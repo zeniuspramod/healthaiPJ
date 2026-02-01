@@ -252,6 +252,14 @@ export type {
   ConfigResponse,
   UpdateConfigInput,
 } from "./diagnostic/config/diagnostic-config-service";
+
+// Branding Services
+export { BrandingQueryService } from "./diagnostic/branding/branding-query.service";
+export type { BrandingConfig } from "./diagnostic/branding/branding-query.service";
+export { BrandingUpdateService } from "./diagnostic/branding/branding-update.service";
+export type { UpdateBrandingInput } from "./diagnostic/branding/branding-update.service";
+export { BrandingLogoService } from "./diagnostic/branding/branding-logo.service";
+export type { LogoUploadResult } from "./diagnostic/branding/branding-logo.service";
 export { DiagnosticIntegrationService } from "./diagnostic/config/diagnostic-integration-service";
 export type {
   IntegrationFilters,
