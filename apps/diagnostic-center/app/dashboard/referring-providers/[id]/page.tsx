@@ -92,6 +92,7 @@ export default function ProviderDetailsPage() {
   const [referralsLoading, setReferralsLoading] = useState(false);
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
+  const [activeTab, setActiveTab] = useState("referrals");
 
   useEffect(() => {
     fetchProviderDetails();
@@ -250,7 +251,7 @@ export default function ProviderDetailsPage() {
       </Card>
 
       {/* Tabs for Referrals and Commissions */}
-      <Tabs defaultValue="referrals" className="w-full">
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
         <TabsList>
           <TabsTrigger value="referrals">Referrals</TabsTrigger>
           <TabsTrigger value="commissions">Commissions</TabsTrigger>
@@ -445,7 +446,10 @@ export default function ProviderDetailsPage() {
         </TabsContent>
 
         <TabsContent value="commissions">
-          <CommissionsTab providerId={params.id as string} />
+          <CommissionsTab
+            providerId={params.id as string}
+            isActive={activeTab === "commissions"}
+          />
         </TabsContent>
       </Tabs>
     </div>

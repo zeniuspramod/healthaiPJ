@@ -71,9 +71,9 @@ export class UnifiedAppointmentSchedulingService {
     date: Date,
   ) {
     // Import services dynamically to avoid circular dependencies
-    const { LabTestService } = await import("../lab-test-service");
+    const { LabTestService } = await import("../lab-testing/lab-test-service");
     const { ImagingServiceService } =
-      await import("../imaging-service-service");
+      await import("../lab-testing/imaging-service-service");
 
     // 1. Get test constraints from LabTest or ImagingService model
     const constraint =

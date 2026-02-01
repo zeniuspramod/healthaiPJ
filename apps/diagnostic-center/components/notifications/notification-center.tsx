@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useMemo } from "react";
+import useSWR from "swr";
 import { Bell, X, CheckCircle, AlertCircle, Info } from "lucide-react";
 import { Button, Badge } from "@healthai/ui";
 import { Popover, PopoverContent, PopoverTrigger } from "@healthai/ui";
@@ -17,49 +18,54 @@ interface Notification {
   read: boolean;
 }
 
+const fetcher = (url: string) => fetch(url).then((res) => res.json());
+
 export function NotificationCenter() {
-  const [notifications, setNotifications] = useState<Notification[]>([]);
   const [open, setOpen] = useState(false);
+
+  // Fetch existing notifications with SWR
+  const { data, error, isLoading, mutate } = useSWR<Notification[]>(
+    "/api/notifications",
+    fetcher,
+    {
+      refreshInterval: 30000, // Refresh every 30 seconds
+      revalidateOnFocus: true,
+    },
+  );
+
+  // Transform data to ensure timestamps are Date objects
+  const notifications = useMemo(() => {
+    if (!data) return [];
+    return data.map((n) => ({
+      ...n,
+      timestamp: new Date(n.timestamp),
+    }));
+  }, [data]);
 
   // Listen for real-time notifications
   useNotifications((notification: any) => {
-    setNotifications((prev) => [
-      {
-        ...notification,
-        timestamp: new Date(notification.timestamp),
-        read: false,
-      },
-      ...prev,
-    ]);
+    // Optimistically update the cache with new notification
+    mutate(
+      (current) => [
+        {
+          ...notification,
+          timestamp: new Date(notification.timestamp),
+          read: false,
+        },
+        ...(current || []),
+      ],
+      false,
+    );
   });
-
-  // Fetch existing notifications on mount
-  useEffect(() => {
-    fetchNotifications();
-  }, []);
-
-  const fetchNotifications = async () => {
-    try {
-      const res = await fetch("/api/notifications");
-      if (res.ok) {
-        const data = await res.json();
-        setNotifications(
-          data.map((n: any) => ({
-            ...n,
-            timestamp: new Date(n.timestamp),
-          })),
-        );
-      }
-    } catch (error) {
-      console.error("Failed to fetch notifications", error);
-    }
-  };
 
   const markAsRead = async (id: string) => {
     try {
       await fetch(`/api/notifications/${id}/read`, { method: "PUT" });
-      setNotifications((prev) =>
-        prev.map((n) => (n.id === id ? { ...n, read: true } : n)),
+      // Optimistically update the cache
+      mutate(
+        (current) =>
+          current?.map((n) => (n.id === id ? { ...n, read: true } : n)),
+        false,
       );
     } catch (error) {
       console.error("Failed to mark notification as read", error);
@@ -69,13 +75,16 @@ export function NotificationCenter() {
   const markAllAsRead = async () => {
     try {
       await fetch("/api/notifications/read-all", { method: "PUT" });
-      setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
+      // Optimistically update the cache
+      mutate((current) => current?.map((n) => ({ ...n, read: true })), false);
     } catch (error) {
       console.error("Failed to mark all as read", error);
     }
   };
 
-  const unreadCount = notifications.filter((n) => !n.read).length;
+  const unreadCount = useMemo(() => {
+    return notifications.filter((n) => !n.read).length;
+  }, [notifications]);
 
   const getIcon = (type: string) => {
     switch (type) {
@@ -115,7 +124,21 @@ export function NotificationCenter() {
           )}
         </div>
         <ScrollArea className="h-[400px]">
-          {notifications.length === 0 ? (
+          {isLoading ? (
+            <div className="flex flex-col items-center justify-center py-12 text-center">
+              <p className="text-sm text-muted-foreground">Loading...</p>
+            </div>
+          ) : error ? (
+            <div className="flex flex-col items-center justify-center py-12 text-center gap-2">
+              <AlertCircle className="h-12 w-12 text-muted-foreground opacity-20" />
+              <p className="text-sm text-muted-foreground">
+                Failed to load notifications
+              </p>
+              <Button variant="outline" size="sm" onClick={() => mutate()}>
+                Retry
+              </Button>
+            </div>
+          ) : notifications.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12 text-center">
               <Bell className="h-12 w-12 text-muted-foreground opacity-20 mb-2" />
               <p className="text-sm text-muted-foreground">No notifications</p>

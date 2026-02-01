@@ -66,7 +66,7 @@ export class UnifiedAppointmentPaymentService {
     collectedBy: string,
   ) {
     const { db } = await getDiagnosticTenantContext(tenantId);
-    const { PaymentService } = await import("../payment-service");
+    const { PaymentService } = await import("../financial/payment-service");
 
     // Use transaction to ensure atomicity
     return await db.$transaction(async (tx) => {

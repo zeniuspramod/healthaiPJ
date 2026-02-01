@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
+import useSWR from "swr";
 import {
   Dialog,
   DialogContent,
@@ -39,17 +40,46 @@ interface ReportReviewDialogProps {
   onOpenChange: (open: boolean) => void;
 }
 
+interface HistoryItem {
+  id: string;
+  status: string;
+  createdAt: string;
+  reason?: string;
+  changedBy?: string;
+}
+
+/**
+ * Fetcher function for SWR
+ * Handles API calls and error responses
+ */
+const fetcher = async (url: string) => {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+  }
+  return response.json();
+};
+
 export function ReportReviewDialog({
   reportId,
   open,
   onOpenChange,
 }: ReportReviewDialogProps) {
-  const [loading, setLoading] = useState(true);
+  // Fetch report data using SWR
+  const {
+    data,
+    error,
+    isLoading: loading,
+  } = useSWR(open && reportId ? `/api/results/${reportId}` : null, fetcher, {
+    revalidateOnFocus: false,
+    dedupingInterval: 10000, // 10s deduping
+  });
+
   const [verifying, setVerifying] = useState(false);
   const [rejecting, setRejecting] = useState(false);
-  const [data, setData] = useState<any>(null);
 
-  const [testNamesMap, setTestNamesMap] = useState<Record<string, string>>({});
+  // Derive testNamesMap from data (no state needed)
+  const testNamesMap = data?.testNamesMap || {};
 
   // Pagination State (Index of Test Name keys)
   const [currentTestIndex, setCurrentTestIndex] = useState(0);
@@ -67,52 +97,24 @@ export function ReportReviewDialog({
 
   // History State
   const [showHistory, setShowHistory] = useState(false);
-  const [historyData, setHistoryData] = useState<any[]>([]);
-  const [loadingHistory, setLoadingHistory] = useState(false);
 
+  // Fetch history data using SWR
+  const { data: historyData = [], isLoading: loadingHistory } = useSWR<
+    HistoryItem[]
+  >(
+    showHistory && reportId ? `/api/results/${reportId}/history` : null,
+    fetcher,
+    {
+      revalidateOnFocus: false,
+    },
+  );
+
+  // Reset pagination when dialog opens
   useEffect(() => {
-    if (open && reportId) {
-      fetchReportData();
-      // Reset pagination
+    if (open) {
       setCurrentTestIndex(0);
     }
-  }, [open, reportId]);
-
-  const fetchReportData = async () => {
-    setLoading(true);
-    try {
-      const res = await fetch(`/api/results/${reportId}`);
-      if (res.ok) {
-        const responseData = await res.json();
-        setData(responseData);
-        if (responseData.testNamesMap) {
-          setTestNamesMap(responseData.testNamesMap);
-        }
-      } else {
-        toast.error("Failed to load report");
-      }
-    } catch (error) {
-      console.error("Error fetching report:", error);
-      toast.error("Failed to load report");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const fetchHistory = async () => {
-    setLoadingHistory(true);
-    try {
-      const res = await fetch(`/api/results/${reportId}/history`);
-      if (res.ok) {
-        const history = await res.json();
-        setHistoryData(history);
-      }
-    } catch (error) {
-      console.error("Error fetching history:", error);
-    } finally {
-      setLoadingHistory(false);
-    }
-  };
+  }, [open]);
 
   // Group items by testName (since testId might be empty)
   const groupedItems = useMemo(() => {
@@ -196,6 +198,26 @@ export function ReportReviewDialog({
     window.print();
   };
 
+  // Error state
+  if (error) {
+    return (
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent className="max-w-4xl">
+          <DialogHeader>
+            <DialogTitle>Error Loading Report</DialogTitle>
+          </DialogHeader>
+          <div className="flex flex-col items-center justify-center py-12 space-y-4">
+            <AlertCircle className="h-12 w-12 text-destructive" />
+            <p className="text-sm text-muted-foreground">{error.message}</p>
+            <Button onClick={() => window.location.reload()} variant="outline">
+              Try Again
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+    );
+  }
+
   if (loading) {
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
@@ -245,10 +267,7 @@ export function ReportReviewDialog({
                 <Button
                   variant="ghost"
                   size="sm"
-                  onClick={() => {
-                    setShowHistory(true);
-                    fetchHistory();
-                  }}
+                  onClick={() => setShowHistory(true)}
                 >
                   <History className="h-4 w-4 mr-2" />
                   History

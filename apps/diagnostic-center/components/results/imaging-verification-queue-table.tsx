@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import useSWR from "swr";
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui";
 import {
   Table,
@@ -17,6 +18,8 @@ import {
   Send,
   AlertTriangle,
   Clock,
+  AlertCircle as AlertCircleIcon,
+  RefreshCw,
 } from "lucide-react";
 import { ImagingReportReviewDialog } from "./imaging-report-review-dialog";
 import { toast } from "sonner";
@@ -35,6 +38,33 @@ interface ImagingVerificationQueueItem {
   submittedBy: string;
   submittedAt: string;
 }
+
+/**
+ * Fetcher function for SWR
+ * Handles API calls, error responses, and data transformation
+ */
+const fetcher = async (url: string) => {
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+  }
+
+  const data = await response.json();
+
+  // Transform data to match interface
+  return data.map((order: any) => ({
+    id: order.id,
+    orderNumber: order.orderNumber,
+    patientName: `${order.patient.firstName} ${order.patient.lastName}`,
+    mrn: order.patient.mrn,
+    services: order.items.map((item: any) => item.serviceName),
+    status: order.status,
+    priority: order.priority,
+    submittedBy: order.submittedBy || "Unknown",
+    submittedAt: order.reportedAt || order.createdAt,
+  }));
+};
 
 /**
  * ImagingVerificationQueueTable Component
@@ -57,66 +87,43 @@ export function ImagingVerificationQueueTable() {
   // State Management
   // ==========================================================================
 
-  const [queue, setQueue] = useState<ImagingVerificationQueueItem[]>([]);
-  const [loading, setLoading] = useState(true);
   const [selectedReport, setSelectedReport] = useState<string | null>(null);
 
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
-  const [total, setTotal] = useState(0);
 
   // ==========================================================================
-  // Side Effects
+  // Data Fetching with SWR
   // ==========================================================================
 
   /**
-   * Effect: Fetch verification queue on mount and set up auto-refresh
-   * Runs: On component mount
+   * Fetch data using SWR
+   * - Automatic caching
+   * - Automatic revalidation
+   * - Request deduplication
    */
-  useEffect(() => {
-    fetchQueue();
+  const {
+    data: queue,
+    error,
+    isLoading: loading,
+    mutate,
+  } = useSWR<ImagingVerificationQueueItem[]>(
+    "/api/imaging-orders/verification-queue",
+    fetcher,
+    {
+      refreshInterval: 30000, // Auto-refresh every 30 seconds
+      revalidateOnFocus: false, // Don't refetch on window focus
+      dedupingInterval: 5000, // Dedupe requests within 5 seconds
+    },
+  );
 
-    // Auto-refresh every 30 seconds
-    const interval = setInterval(fetchQueue, 30000);
-    return () => clearInterval(interval);
-  }, []);
+  // Derive total from queue data (no useEffect needed)
+  const total = queue?.length || 0;
 
   // ==========================================================================
   // Event Handlers
   // ==========================================================================
-
-  /**
-   * Fetch verification queue from API
-   */
-  const fetchQueue = async () => {
-    try {
-      const res = await fetch("/api/imaging-orders/verification-queue");
-      if (res.ok) {
-        const data = await res.json();
-
-        // Transform data to match interface
-        const transformedData = data.map((order: any) => ({
-          id: order.id,
-          orderNumber: order.orderNumber,
-          patientName: `${order.patient.firstName} ${order.patient.lastName}`,
-          mrn: order.patient.mrn,
-          services: order.items.map((item: any) => item.serviceName),
-          status: order.status,
-          priority: order.priority,
-          submittedBy: order.submittedBy || "Unknown", // Use submittedBy from API
-          submittedAt: order.reportedAt || order.createdAt,
-        }));
-
-        setQueue(transformedData);
-        setTotal(transformedData.length);
-      }
-    } catch (error) {
-      console.error("Error fetching queue:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   /**
    * Handle release action
@@ -133,7 +140,7 @@ export function ImagingVerificationQueueTable() {
 
       if (res.ok) {
         toast.success("Report released successfully");
-        fetchQueue(); // Refresh queue
+        mutate(); // Trigger SWR revalidation
       } else {
         const error = await res.json();
         toast.error(error.error || "Failed to release report");
@@ -205,12 +212,35 @@ export function ImagingVerificationQueueTable() {
   // Calculate paginated data
   const startIndex = (currentPage - 1) * pageSize;
   const endIndex = startIndex + pageSize;
-  const paginatedQueue = queue.slice(startIndex, endIndex);
+  const paginatedQueue = queue?.slice(startIndex, endIndex) || [];
   const totalPages = Math.ceil(total / pageSize);
 
   // ==========================================================================
   // Render Logic
   // ==========================================================================
+
+  // Error state
+  if (error) {
+    return (
+      <Card>
+        <CardContent className="flex flex-col items-center justify-center p-8 space-y-4">
+          <AlertCircleIcon className="h-12 w-12 text-destructive" />
+          <div className="text-center">
+            <p className="text-sm font-medium text-destructive">
+              Error loading imaging verification queue
+            </p>
+            <p className="text-xs text-muted-foreground mt-1">
+              {error.message}
+            </p>
+          </div>
+          <Button onClick={() => mutate()} variant="outline" size="sm">
+            <RefreshCw className="h-4 w-4 mr-2" />
+            Try Again
+          </Button>
+        </CardContent>
+      </Card>
+    );
+  }
 
   if (loading) {
     return (
@@ -224,7 +254,8 @@ export function ImagingVerificationQueueTable() {
         <CardHeader>
           <CardTitle className="flex items-center justify-between">
             <span>Imaging Verification Queue</span>
-            <Button variant="outline" size="sm" onClick={fetchQueue}>
+            <Button variant="outline" size="sm" onClick={() => mutate()}>
+              <RefreshCw className="h-4 w-4 mr-2" />
               Refresh
             </Button>
           </CardTitle>
@@ -339,7 +370,7 @@ export function ImagingVerificationQueueTable() {
           onOpenChange={(open: boolean) => {
             if (!open) {
               setSelectedReport(null);
-              fetchQueue(); // Refresh after closing
+              mutate(); // Refresh after closing
             }
           }}
         />

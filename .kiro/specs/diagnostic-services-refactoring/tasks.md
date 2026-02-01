@@ -352,7 +352,7 @@ Each task includes pre-refactoring analysis with explicit approval gates to ensu
 
 - [ ] 20. Checkpoint - Capacity refactoring complete
 
-- [x] 21. Review and refactor medium-sized services
+- [ ] 21. Review and refactor medium-sized services
   - [x] 21.1 Analyze queue-service.ts (907 lines)
     - Assess responsibility boundaries
     - Determine if refactoring improves maintainability
@@ -403,6 +403,21 @@ Each task includes pre-refactoring analysis with explicit approval gates to ensu
     - Delete original service file
     - Validate no broken imports
     - _Requirements: 8.8, 1.1, 1.2, 5.1, 5.2, 5.3, 10.4_
+
+- [x] 21.9 Organize remaining diagnostic services
+  - [x] 21.9.1 Create organization plan
+    - Analyze 38 loose service files
+    - Group by domain boundaries
+    - Propose 8 domain-focused folders
+    - Document file movement plan
+    - _Requirements: 2.1, 2.2, 2.3_
+  - [x] 21.9.2 Execute organization
+    - Create 8 new directories (core, lab-testing, results, financial, inventory, marketing, communication, config)
+    - Move 38 files to appropriate folders
+    - Update barrel exports
+    - Fix internal imports (15 files)
+    - Verify TypeScript compilation
+    - _Requirements: 14.1, 14.2, 14.3, 14.4_
 
 - [ ] 22. Final validation and cleanup
   - [ ] 22.1 Verify all legacy files are removed

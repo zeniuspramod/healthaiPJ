@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import useSWR from "swr";
 import {
   Card,
   CardContent,
@@ -37,6 +38,8 @@ import {
   CheckCircle,
   Clock,
   Trash2,
+  AlertCircle,
+  RefreshCw,
 } from "lucide-react";
 import { SampleCollectionModal } from "./sample-collection-modal";
 import { EnhancedResultEntryModal } from "./enhanced-result-entry-modal";
@@ -58,123 +61,139 @@ interface QueueItem {
   waitTime: string;
 }
 
+/**
+ * Calculate wait time from created date
+ */
+const calculateWaitTime = (createdAt: string) => {
+  if (!createdAt) return "0m";
+  const diff = Date.now() - new Date(createdAt).getTime();
+  const minutes = Math.floor(diff / 60000);
+  return minutes < 60 ? `${minutes}m` : `${Math.floor(minutes / 60)}h`;
+};
+
+/**
+ * Fetcher function for SWR
+ * Handles API calls, error responses, and data transformation
+ */
+const fetcher = async (url: string) => {
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+  }
+
+  const data = await response.json();
+
+  // Transform data to QueueItem[]
+  return (data || []).map((order: any) => {
+    // Collect all parameters from all tests in the order
+    // Handle both packages (with parameters) and simple tests (test itself is the parameter)
+    const allParameters = (order.items || []).flatMap((item: any) => {
+      // Handle package items
+      if (item.package) {
+        const packageName = item.package.name || "Unknown Package";
+        const params = item.package.parameters || [];
+
+        return params.map((param: any) => ({
+          ...param,
+          testName: packageName, // Package name
+          parameterName: param.name, // Parameter name
+        }));
+      }
+
+      // Handle test items
+      if (item.test) {
+        const testName = item.test.name || "Unknown Test";
+        const params = item.test.parameters || [];
+
+        if (params.length > 0) {
+          // Test with multiple parameters
+          return params.map((param: any) => ({
+            ...param,
+            testName: testName, // Test name
+            parameterName: param.name, // Parameter name
+          }));
+        } else {
+          // Simple test - the test itself is the parameter
+          return [
+            {
+              id: item.test.id || item.id,
+              testName: testName,
+              parameterName: testName, // For simple tests, parameter name = test name
+              name: testName,
+              unit: item.test.unit || "",
+              referenceRange:
+                item.test.referenceRange || item.test.normalRange || "",
+              criticalMin: item.test.criticalValueMin,
+              criticalMax: item.test.criticalValueMax,
+            },
+          ];
+        }
+      }
+
+      // Fallback for unknown item types
+      return [];
+    });
+
+    return {
+      id: order.id,
+      token: order.queueToken || "-",
+      orderNumber: order.orderNumber || "N/A",
+      mrn: order.patient?.mrn || "N/A",
+      patientName: order.patient
+        ? `${order.patient.firstName} ${order.patient.lastName}`
+        : "Unknown",
+      patientAge: order.patient?.age || 0,
+      patientGender: order.patient?.gender || "other",
+      tests:
+        order.items?.map(
+          (item: any) => item.test?.name || item.package?.name || item.name,
+        ) || [],
+      testIds:
+        order.items?.map(
+          (item: any) => item.test?.id || item.package?.id || item.id,
+        ) || [],
+      parameters: allParameters,
+      status: order.status,
+      priority: order.priority || "normal",
+      waitTime: calculateWaitTime(order.createdAt),
+    };
+  });
+};
+
 export function TechnicianWorkQueue() {
   const [activeTab, setActiveTab] = useState<"collection" | "processing">(
     "collection",
   );
-  const [items, setItems] = useState<QueueItem[]>([]);
-  const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
   const [pageSizeOptions] = useState([10, 25, 50, 100]);
 
-  // Fetch lab orders
-  const fetchQueue = async () => {
-    try {
-      // Collection tab: pending -> collecting -> collected
-      // Processing tab: collected -> processing -> completed
-      const status =
-        activeTab === "collection"
-          ? "pending,collecting"
-          : "collected,processing";
-      const res = await fetch(`/api/lab-orders?status=${status}`);
+  // Fetch lab orders using SWR
+  const status =
+    activeTab === "collection" ? "pending,collecting" : "collected,processing";
 
-      if (res.ok) {
-        const data = await res.json();
-        const queueItems = (data || []).map((order: any) => {
-          // Collect all parameters from all tests in the order
-          // Handle both packages (with parameters) and simple tests (test itself is the parameter)
-          const allParameters = (order.items || []).flatMap((item: any) => {
-            // Handle package items
-            if (item.package) {
-              const packageName = item.package.name || "Unknown Package";
-              const params = item.package.parameters || [];
+  const {
+    data: items,
+    error,
+    isLoading: loading,
+    mutate,
+  } = useSWR<QueueItem[]>(`/api/lab-orders?status=${status}`, fetcher, {
+    refreshInterval: 30000, // Auto-refresh every 30 seconds
+    revalidateOnFocus: true, // Refetch on window focus
+    dedupingInterval: 5000, // Dedupe requests within 5 seconds
+  });
 
-              return params.map((param: any) => ({
-                ...param,
-                testName: packageName, // Package name
-                parameterName: param.name, // Parameter name
-              }));
-            }
-
-            // Handle test items
-            if (item.test) {
-              const testName = item.test.name || "Unknown Test";
-              const params = item.test.parameters || [];
-
-              if (params.length > 0) {
-                // Test with multiple parameters
-                return params.map((param: any) => ({
-                  ...param,
-                  testName: testName, // Test name
-                  parameterName: param.name, // Parameter name
-                }));
-              } else {
-                // Simple test - the test itself is the parameter
-                return [
-                  {
-                    id: item.test.id || item.id,
-                    testName: testName,
-                    parameterName: testName, // For simple tests, parameter name = test name
-                    name: testName,
-                    unit: item.test.unit || "",
-                    referenceRange:
-                      item.test.referenceRange || item.test.normalRange || "",
-                    criticalMin: item.test.criticalValueMin,
-                    criticalMax: item.test.criticalValueMax,
-                  },
-                ];
-              }
-            }
-
-            // Fallback for unknown item types
-            return [];
-          });
-
-          return {
-            id: order.id,
-            token: order.queueToken || "-",
-            orderNumber: order.orderNumber || "N/A",
-            mrn: order.patient?.mrn || "N/A",
-            patientName: order.patient
-              ? `${order.patient.firstName} ${order.patient.lastName}`
-              : "Unknown",
-            patientAge: order.patient?.age || 0,
-            patientGender: order.patient?.gender || "other",
-            tests:
-              order.items?.map(
-                (item: any) =>
-                  item.test?.name || item.package?.name || item.name,
-              ) || [],
-            testIds:
-              order.items?.map(
-                (item: any) => item.test?.id || item.package?.id || item.id,
-              ) || [],
-            parameters: allParameters,
-            status: order.status,
-            priority: order.priority || "normal",
-            waitTime: calculateWaitTime(order.createdAt),
-          };
-        });
-        setItems(queueItems);
-      }
-    } catch (error) {
-      console.error("Error fetching lab orders:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
+  // Reset to first page on tab change
   useEffect(() => {
-    fetchQueue();
-    setCurrentPage(1); // Reset to first page on tab change
+    setCurrentPage(1);
   }, [activeTab]);
 
   // Socket.IO real-time updates
   useEffect(() => {
     const handleLabOrderUpdate = () => {
-      fetchQueue();
+      mutate(); // Trigger SWR revalidation
     };
 
     if (typeof window !== "undefined") {
@@ -193,18 +212,7 @@ export function TechnicianWorkQueue() {
         };
       }
     }
-
-    // Fallback polling
-    const interval = setInterval(fetchQueue, 30000);
-    return () => clearInterval(interval);
-  }, [activeTab]);
-
-  const calculateWaitTime = (createdAt: string) => {
-    if (!createdAt) return "0m";
-    const diff = Date.now() - new Date(createdAt).getTime();
-    const minutes = Math.floor(diff / 60000);
-    return minutes < 60 ? `${minutes}m` : `${Math.floor(minutes / 60)}h`;
-  };
+  }, [mutate]);
 
   const handleDeleteOrder = async (orderId: string) => {
     try {
@@ -214,7 +222,7 @@ export function TechnicianWorkQueue() {
 
       if (res.ok) {
         toast.success("Order deleted successfully");
-        fetchQueue();
+        mutate(); // Trigger SWR revalidation
       } else {
         const error = await res.text();
         toast.error("Failed to delete order: " + error);
@@ -226,7 +234,7 @@ export function TechnicianWorkQueue() {
   };
 
   // Filter and paginate
-  const filteredItems = items.filter((item) => {
+  const filteredItems = (items || []).filter((item) => {
     const tabMatch =
       activeTab === "collection"
         ? item.status === "pending" || item.status === "collecting"
@@ -251,6 +259,29 @@ export function TechnicianWorkQueue() {
     setItemsPerPage(pageSize);
     setCurrentPage(1); // Reset to first page when changing page size
   };
+
+  // Error state
+  if (error) {
+    return (
+      <Card className="h-full">
+        <CardContent className="flex flex-col items-center justify-center p-8 space-y-4">
+          <AlertCircle className="h-12 w-12 text-destructive" />
+          <div className="text-center">
+            <p className="text-sm font-medium text-destructive">
+              Error loading work queue
+            </p>
+            <p className="text-xs text-muted-foreground mt-1">
+              {error.message}
+            </p>
+          </div>
+          <Button onClick={() => mutate()} variant="outline" size="sm">
+            <RefreshCw className="h-4 w-4 mr-2" />
+            Try Again
+          </Button>
+        </CardContent>
+      </Card>
+    );
+  }
 
   return (
     <Card className="h-full">
@@ -367,7 +398,7 @@ export function TechnicianWorkQueue() {
                               onSuccess={() => {
                                 // Delay refresh to allow modal to close properly
                                 setTimeout(() => {
-                                  fetchQueue();
+                                  mutate();
                                 }, 500);
                               }}
                               trigger={
@@ -391,7 +422,7 @@ export function TechnicianWorkQueue() {
                                     action: "start_collection",
                                   }),
                                 });
-                                fetchQueue();
+                                mutate();
                               }}
                             >
                               Start <Play className="h-3 w-3" />
@@ -408,7 +439,7 @@ export function TechnicianWorkQueue() {
                             onSuccess={() => {
                               // Delay refresh to allow modal to close properly
                               setTimeout(() => {
-                                fetchQueue();
+                                mutate();
                               }, 500);
                             }}
                             trigger={
@@ -431,7 +462,7 @@ export function TechnicianWorkQueue() {
                                   action: "start_processing",
                                 }),
                               });
-                              fetchQueue();
+                              mutate();
                             }}
                           >
                             Start Processing <Play className="h-3 w-3" />

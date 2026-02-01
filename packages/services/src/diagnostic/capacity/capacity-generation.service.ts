@@ -61,7 +61,7 @@ export class CapacityGenerationService {
     // Fetch holidays if needed
     let holidays: any[] = [];
     if (skipHolidays) {
-      const { HolidayService } = await import("../holiday-service");
+      const { HolidayService } = await import("../config/holiday-service");
       holidays = await HolidayService.getHolidays(tenantId, {
         start: startDate,
         end: endDate,

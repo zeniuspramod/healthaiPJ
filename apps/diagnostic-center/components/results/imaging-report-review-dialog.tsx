@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import useSWR from "swr";
 import {
   Dialog,
   DialogContent,
@@ -16,6 +17,7 @@ import {
   History,
   Printer,
   Image as ImageIcon,
+  AlertCircle,
 } from "lucide-react";
 import { toast } from "sonner";
 import { format } from "date-fns";
@@ -54,6 +56,26 @@ interface ImagingReportData {
   }>;
 }
 
+interface ImagingHistoryItem {
+  id: string;
+  status: string;
+  createdAt: string;
+  reason?: string;
+  changedBy?: string;
+}
+
+/**
+ * Fetcher function for SWR
+ * Handles API calls and error responses
+ */
+const fetcher = async (url: string) => {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+  }
+  return response.json();
+};
+
 /**
  * ImagingReportReviewDialog Component
  *
@@ -80,13 +102,29 @@ export function ImagingReportReviewDialog({
   onOpenChange,
 }: ImagingReportReviewDialogProps) {
   // ==========================================================================
+  // Data Fetching with SWR
+  // ==========================================================================
+
+  // Fetch report data using SWR
+  const {
+    data,
+    error,
+    isLoading: loading,
+  } = useSWR<ImagingReportData>(
+    open && reportId ? `/api/imaging-orders/${reportId}` : null,
+    fetcher,
+    {
+      revalidateOnFocus: false,
+      dedupingInterval: 10000, // 10s deduping
+    },
+  );
+
+  // ==========================================================================
   // State Management
   // ==========================================================================
 
-  const [loading, setLoading] = useState(true);
   const [verifying, setVerifying] = useState(false);
   const [rejecting, setRejecting] = useState(false);
-  const [data, setData] = useState<ImagingReportData | null>(null);
 
   // Rejection State
   const [showRejectDialog, setShowRejectDialog] = useState(false);
@@ -94,22 +132,21 @@ export function ImagingReportReviewDialog({
 
   // History State
   const [showHistory, setShowHistory] = useState(false);
-  const [historyData, setHistoryData] = useState<any[]>([]);
-  const [loadingHistory, setLoadingHistory] = useState(false);
+
+  // Fetch history data using SWR
+  const { data: historyData = [], isLoading: loadingHistory } = useSWR<
+    ImagingHistoryItem[]
+  >(
+    showHistory && reportId ? `/api/imaging-orders/${reportId}/history` : null,
+    fetcher,
+    {
+      revalidateOnFocus: false,
+    },
+  );
 
   // ==========================================================================
   // Side Effects
   // ==========================================================================
-
-  /**
-   * Effect: Fetch report data when dialog opens
-   * Runs: When open or reportId changes
-   */
-  useEffect(() => {
-    if (open && reportId) {
-      fetchReportData();
-    }
-  }, [open, reportId]);
 
   /**
    * Effect: Cleanup rejection state when reject dialog closes
@@ -124,45 +161,6 @@ export function ImagingReportReviewDialog({
   // ==========================================================================
   // Event Handlers
   // ==========================================================================
-
-  /**
-   * Fetch report data from API
-   */
-  const fetchReportData = async () => {
-    setLoading(true);
-    try {
-      const res = await fetch(`/api/imaging-orders/${reportId}`);
-      if (res.ok) {
-        const responseData = await res.json();
-        setData(responseData);
-      } else {
-        toast.error("Failed to load report");
-      }
-    } catch (error) {
-      console.error("Error fetching report:", error);
-      toast.error("Failed to load report");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  /**
-   * Fetch report history
-   */
-  const fetchHistory = async () => {
-    setLoadingHistory(true);
-    try {
-      const res = await fetch(`/api/imaging-orders/${reportId}/history`);
-      if (res.ok) {
-        const history = await res.json();
-        setHistoryData(history);
-      }
-    } catch (error) {
-      console.error("Error fetching history:", error);
-    } finally {
-      setLoadingHistory(false);
-    }
-  };
 
   /**
    * Handle verify and sign action
@@ -254,6 +252,26 @@ export function ImagingReportReviewDialog({
   // Render Logic
   // ==========================================================================
 
+  // Error state
+  if (error) {
+    return (
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent className="max-w-4xl">
+          <DialogHeader>
+            <DialogTitle>Error Loading Report</DialogTitle>
+          </DialogHeader>
+          <div className="flex flex-col items-center justify-center py-12 space-y-4">
+            <AlertCircle className="h-12 w-12 text-destructive" />
+            <p className="text-sm text-muted-foreground">{error.message}</p>
+            <Button onClick={() => window.location.reload()} variant="outline">
+              Try Again
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+    );
+  }
+
   if (loading) {
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
@@ -297,10 +315,7 @@ export function ImagingReportReviewDialog({
                 <Button
                   variant="ghost"
                   size="sm"
-                  onClick={() => {
-                    setShowHistory(true);
-                    fetchHistory();
-                  }}
+                  onClick={() => setShowHistory(true)}
                 >
                   <History className="h-4 w-4 mr-2" />
                   History

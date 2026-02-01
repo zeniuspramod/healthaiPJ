@@ -50,7 +50,7 @@ export * from "./platform/tenant-diagnostic-service";
 export * from "./platform/cleanup-orchestration-service";
 
 // Diagnostic Services
-export * from "./diagnostic/equipment-service";
+export * from "./diagnostic/inventory/equipment-service";
 export * from "./platform/communication-template-service";
 export * from "./platform/platform-integration-service";
 
@@ -104,7 +104,7 @@ export { LabOrderStatusService } from "./diagnostic/lab-order/lab-order-status.s
 export { LabOrderSampleService } from "./diagnostic/lab-order/lab-order-sample.service";
 export { LabOrderModificationService } from "./diagnostic/lab-order/lab-order-modification.service";
 
-export * from "./diagnostic/lab-test-service";
+export * from "./diagnostic/lab-testing/lab-test-service";
 
 // Export orchestrator with original name (zero breaking changes)
 export { ImagingOrderOrchestratorService as ImagingOrderService } from "./diagnostic/imaging-order/imaging-order-orchestrator.service";
@@ -117,19 +117,19 @@ export { ImagingOrderReportService } from "./diagnostic/imaging-order/imaging-or
 export { ImagingOrderVerificationService } from "./diagnostic/imaging-order/imaging-order-verification.service";
 export { ImagingOrderModificationService } from "./diagnostic/imaging-order/imaging-order-modification.service";
 
-export * from "./diagnostic/imaging-service-service";
-export { DiagnosticPatientService } from "./diagnostic/diagnostic-patient-service";
-export { ReferringProviderService } from "./diagnostic/referring-provider-service";
-export { StateService } from "./diagnostic/state-service";
-export { CommissionService } from "./diagnostic/commission-service";
-export { TestParameterService } from "./diagnostic/test-parameter-service";
-export * from "./diagnostic/result-delivery-service";
-export * from "./diagnostic/package-service";
-export * from "./diagnostic/discount-service";
-export { PaymentService } from "./diagnostic/payment-service";
-export { ResultService } from "./diagnostic/result-service";
-export { NotificationService } from "./diagnostic/notification-service";
-export { QueueService } from "./diagnostic/queue-service";
+export * from "./diagnostic/lab-testing/imaging-service-service";
+export { DiagnosticPatientService } from "./diagnostic/core/diagnostic-patient-service";
+export { ReferringProviderService } from "./diagnostic/marketing/referring-provider-service";
+export { StateService } from "./diagnostic/config/state-service";
+export { CommissionService } from "./diagnostic/financial/commission-service";
+export { TestParameterService } from "./diagnostic/lab-testing/test-parameter-service";
+export * from "./diagnostic/results/result-delivery-service";
+export * from "./diagnostic/financial/package-service";
+export * from "./diagnostic/financial/discount-service";
+export { PaymentService } from "./diagnostic/financial/payment-service";
+export { ResultService } from "./diagnostic/results/result-service";
+export { NotificationService } from "./diagnostic/communication/notification-service";
+export { QueueService } from "./diagnostic/core/queue-service";
 
 // Export orchestrator with original name (zero breaking changes)
 export { UserScheduleService } from "./diagnostic/user-schedule/user-schedule-orchestrator.service";
@@ -140,33 +140,33 @@ export { UserScheduleCreationService } from "./diagnostic/user-schedule/user-sch
 export { UserScheduleQueryService } from "./diagnostic/user-schedule/user-schedule-query.service";
 export { UserScheduleModificationService } from "./diagnostic/user-schedule/user-schedule-modification.service";
 
-export { HolidayService } from "./diagnostic/holiday-service";
-export { ScheduleService } from "./diagnostic/schedule-service";
+export { HolidayService } from "./diagnostic/config/holiday-service";
+export { ScheduleService } from "./diagnostic/core/schedule-service";
 // Server-only exports (safe for Next.js API routes, but NOT for client components)
 // Note: queue-processor uses BullMQ and must stay commented out
-export { MessageQueueService } from "./diagnostic/message-queue-service";
-export { ReminderService } from "./diagnostic/reminder-service";
-// export * from './diagnostic/queue-processor' // Keep commented - uses BullMQ
-export { CampaignService } from "./diagnostic/campaign-service";
-export { LeadService } from "./diagnostic/lead-service";
-export { EquipmentService } from "./diagnostic/equipment-service";
+export { MessageQueueService } from "./diagnostic/communication/message-queue-service";
+export { ReminderService } from "./diagnostic/communication/reminder-service";
+// export * from './diagnostic/core/queue-processor' // Keep commented - uses BullMQ
+export { CampaignService } from "./diagnostic/marketing/campaign-service";
+export { LeadService } from "./diagnostic/marketing/lead-service";
+export { EquipmentService } from "./diagnostic/inventory/equipment-service";
 export type {
   CreateEquipmentData,
   EquipmentFilters,
-} from "./diagnostic/equipment-service";
-export { InventoryService } from "./diagnostic/inventory-service";
+} from "./diagnostic/inventory/equipment-service";
+export { InventoryService } from "./diagnostic/inventory/inventory-service";
 export type {
   CreateInventoryItemData,
   StockMovementData,
   CreateBatchData,
   InventoryFilters,
-} from "./diagnostic/inventory-service";
-export { VendorService } from "./diagnostic/vendor-service";
-export type { CreateVendorData } from "./diagnostic/vendor-service";
-export { PurchaseOrderService } from "./diagnostic/purchase-order-service";
-export { WhatsAppBotService } from "./diagnostic/whatsapp-bot-service";
-export { WhatsAppTemplateService } from "./diagnostic/whatsapp-template-service";
-export { SeedService } from "./diagnostic/seed-service";
+} from "./diagnostic/inventory/inventory-service";
+export { VendorService } from "./diagnostic/inventory/vendor-service";
+export type { CreateVendorData } from "./diagnostic/inventory/vendor-service";
+export { PurchaseOrderService } from "./diagnostic/inventory/purchase-order-service";
+export { WhatsAppBotService } from "./diagnostic/communication/whatsapp-bot-service";
+export { WhatsAppTemplateService } from "./diagnostic/communication/whatsapp-template-service";
+export { SeedService } from "./diagnostic/config/seed-service";
 
 // Export orchestrator with original name (zero breaking changes)
 export { CapacityService } from "./diagnostic/capacity/capacity-orchestrator.service";
@@ -222,7 +222,7 @@ export { UnifiedAppointmentQueryService } from "./diagnostic/unified-appointment
 export { UnifiedAppointmentCheckInService } from "./diagnostic/unified-appointment/unified-appointment-checkin.service";
 export { UnifiedAppointmentSyncService } from "./diagnostic/unified-appointment/unified-appointment-sync.service";
 export { UnifiedAppointmentPaymentService } from "./diagnostic/unified-appointment/unified-appointment-payment.service";
-export { DashboardService } from "./diagnostic/dashboard-service";
+export { DashboardService } from "./diagnostic/results/dashboard-service";
 export type {
   DashboardStats,
   AnalyticsMetrics,
@@ -230,41 +230,52 @@ export type {
   LabOrderStats,
   RevenueStats,
   CommissionStats,
-} from "./diagnostic/dashboard-service";
-export { DiagnosticAnalyticsService } from "./diagnostic/diagnostic-analytics-service";
+} from "./diagnostic/results/dashboard-service";
+export { DiagnosticAnalyticsService } from "./diagnostic/results/diagnostic-analytics-service";
 export type {
   AnalyticsFilters,
   AnalyticsResponse,
-} from "./diagnostic/diagnostic-analytics-service";
-export { DiagnosticConfigService } from "./diagnostic/diagnostic-config-service";
+} from "./diagnostic/results/diagnostic-analytics-service";
+export { AIAgentAnalyticsService } from "./diagnostic/results/aiagent-analytics-service";
+export type {
+  AIAgentAnalyticsFilters,
+  AIAgentAnalytics,
+  OverviewMetrics,
+  ChannelMetrics,
+  SentimentMetrics,
+  AgentPerformanceMetrics,
+  AgentPerformanceDetail,
+  HandoffMetrics,
+} from "./diagnostic/results/aiagent-analytics-service";
+export { DiagnosticConfigService } from "./diagnostic/config/diagnostic-config-service";
 export type {
   ConfigResponse,
   UpdateConfigInput,
-} from "./diagnostic/diagnostic-config-service";
-export { DiagnosticIntegrationService } from "./diagnostic/diagnostic-integration-service";
+} from "./diagnostic/config/diagnostic-config-service";
+export { DiagnosticIntegrationService } from "./diagnostic/config/diagnostic-integration-service";
 export type {
   IntegrationFilters,
   GetIntegrationsResponse,
   AvailableIntegration,
   ConfigField,
   CreateIntegrationInput,
-} from "./diagnostic/diagnostic-integration-service";
-export { DiagnosticServiceableAreaService } from "./diagnostic/diagnostic-serviceable-area-service";
+} from "./diagnostic/config/diagnostic-integration-service";
+export { DiagnosticServiceableAreaService } from "./diagnostic/config/diagnostic-serviceable-area-service";
 export type {
   ServiceableAreaFilters,
   ServiceableAreaFromSchema,
   CreateServiceableAreaInput,
   UpdateServiceableAreaInput,
-} from "./diagnostic/diagnostic-serviceable-area-service";
-export { TestCatalogService } from "./diagnostic/test-catalog-service";
+} from "./diagnostic/config/diagnostic-serviceable-area-service";
+export { TestCatalogService } from "./diagnostic/lab-testing/test-catalog-service";
 export type {
   TestCatalogItem,
   TestCatalogFilters,
-} from "./diagnostic/test-catalog-service";
-export { SampleConsolidationService } from "./diagnostic/sample-consolidation-service";
-export type { TestForConsolidation } from "./diagnostic/sample-consolidation-service";
-export * from "./diagnostic/sample-types";
-export * from "./diagnostic/sample-validation";
+} from "./diagnostic/lab-testing/test-catalog-service";
+export { SampleConsolidationService } from "./diagnostic/lab-testing/sample-consolidation-service";
+export type { TestForConsolidation } from "./diagnostic/lab-testing/sample-consolidation-service";
+export * from "./diagnostic/lab-testing/sample-types";
+export * from "./diagnostic/lab-testing/sample-validation";
 
 // Utils
 export * from "./utils/calendar";

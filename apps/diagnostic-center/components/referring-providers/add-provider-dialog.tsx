@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import useSWR from "swr";
 import {
   Dialog,
   DialogContent,
@@ -34,8 +35,6 @@ export function AddProviderDialog({
 }: AddProviderDialogProps) {
   const [open, setOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [states, setStates] = useState<string[]>([]);
-  const [loadingStates, setLoadingStates] = useState(false);
   const [formData, setFormData] = useState({
     type: "doctor",
     name: "",
@@ -53,28 +52,39 @@ export function AddProviderDialog({
     panNumber: "",
   });
 
-  // Fetch states only when dialog opens
-  useEffect(() => {
-    if (open && states.length === 0) {
-      const fetchStates = async () => {
-        setLoadingStates(true);
-        try {
-          const res = await fetch("/api/states?countryCode=IN");
-          if (res.ok) {
-            const data = await res.json();
-            // API returns array directly, not { states: [] }
-            setStates(Array.isArray(data) ? data.map((s: any) => s.name) : []);
-          }
-        } catch (error) {
-          console.error("Error fetching states:", error);
-        } finally {
-          setLoadingStates(false);
-        }
-      };
+  // ==========================================================================
+  // DATA FETCHING (SWR)
+  // ==========================================================================
 
-      fetchStates();
+  /**
+   * Fetcher function for states
+   */
+  const fetcher = async (url: string) => {
+    const res = await fetch(url);
+    if (!res.ok) {
+      throw new Error("Failed to fetch states");
     }
-  }, [open, states.length]);
+    const data = await res.json();
+    // API returns array directly, not { states: [] }
+    return Array.isArray(data) ? data.map((s: any) => s.name) : [];
+  };
+
+  /**
+   * SWR hook for states
+   * Only fetches when dialog is open
+   */
+  const { data: states = [], isLoading: loadingStates } = useSWR<string[]>(
+    open ? "/api/states?countryCode=IN" : null,
+    fetcher,
+    {
+      revalidateOnFocus: false,
+      revalidateOnReconnect: false,
+    },
+  );
+
+  // ==========================================================================
+  // SIDE EFFECTS
+  // ==========================================================================
 
   // Populate form data when in edit mode
   useEffect(() => {

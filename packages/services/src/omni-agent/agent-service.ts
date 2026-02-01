@@ -400,4 +400,103 @@ export class AgentService {
 
     return handoff;
   }
+
+  /**
+   * Update a handoff rule
+   */
+  static async updateHandoff(
+    tenantId: string,
+    agentId: string,
+    handoffId: string,
+    data: {
+      toAgentId?: string;
+      intent?: string;
+      keywords?: string[];
+      confidence?: number;
+      handoffMessage?: string;
+      returnToMaster?: boolean;
+      priority?: number;
+    },
+  ) {
+    const { db } = await getDiagnosticTenantContext(tenantId);
+
+    // Verify handoff exists and belongs to this agent and tenant
+    const existing = await db.agentHandoff.findUnique({
+      where: { id: handoffId },
+    });
+
+    if (
+      !existing ||
+      existing.fromAgentId !== agentId ||
+      existing.tenantId !== tenantId
+    ) {
+      throw new Error(`Handoff not found: ${handoffId}`);
+    }
+
+    // If updating toAgentId, verify target agent exists
+    if (data.toAgentId) {
+      const toAgent = await db.agent.findUnique({
+        where: { id: data.toAgentId },
+      });
+
+      if (!toAgent || toAgent.tenantId !== tenantId) {
+        throw new Error(`Target agent not found: ${data.toAgentId}`);
+      }
+    }
+
+    // Update handoff
+    const handoff = await db.agentHandoff.update({
+      where: { id: handoffId },
+      data: {
+        ...data,
+        updatedAt: new Date(),
+      },
+      include: {
+        toAgent: {
+          select: {
+            id: true,
+            name: true,
+            agentType: true,
+          },
+        },
+      },
+    });
+
+    return handoff;
+  }
+
+  /**
+   * Delete a handoff rule (soft delete)
+   */
+  static async deleteHandoff(
+    tenantId: string,
+    agentId: string,
+    handoffId: string,
+  ) {
+    const { db } = await getDiagnosticTenantContext(tenantId);
+
+    // Verify handoff exists and belongs to this agent and tenant
+    const existing = await db.agentHandoff.findUnique({
+      where: { id: handoffId },
+    });
+
+    if (
+      !existing ||
+      existing.fromAgentId !== agentId ||
+      existing.tenantId !== tenantId
+    ) {
+      throw new Error(`Handoff not found: ${handoffId}`);
+    }
+
+    // Soft delete by setting isActive to false
+    await db.agentHandoff.update({
+      where: { id: handoffId },
+      data: {
+        isActive: false,
+        updatedAt: new Date(),
+      },
+    });
+
+    return { success: true };
+  }
 }

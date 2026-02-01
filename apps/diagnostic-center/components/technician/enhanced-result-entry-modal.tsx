@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
+import useSWR from "swr";
 import {
   Dialog,
   DialogContent,
@@ -83,67 +84,128 @@ export function EnhancedResultEntryModal({
 }: EnhancedResultEntryModalProps) {
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(1); // 1: Entry, 2: Review, 3: Success
-  const [parameters, setParameters] = useState<TestParameter[]>([]);
   const [results, setResults] = useState<Record<string, ResultValue>>({});
   const [loading, setLoading] = useState(false);
-  const [fetchingParams, setFetchingParams] = useState(false);
 
   // Pagination state
   const [currentTestIndex, setCurrentTestIndex] = useState(0);
   const [validationError, setValidationError] = useState<string | null>(null);
 
-  // Track if we've fetched parameters for this order
-  const hasFetchedRef = useRef(false);
+  // Track if we've initialized results for this order
+  const hasInitializedRef = useRef(false);
   const currentOrderIdRef = useRef<string | null>(null);
 
-  // Fetch test parameters when dialog opens (only once per order)
-  useEffect(() => {
-    if (open && testIds.length > 0) {
-      // Reset if this is a different order
-      if (currentOrderIdRef.current !== orderId) {
-        hasFetchedRef.current = false;
-        currentOrderIdRef.current = orderId;
-      }
+  // ==========================================================================
+  // DATA FETCHING (SWR)
+  // ==========================================================================
 
-      // Only fetch if we haven't already
-      if (!hasFetchedRef.current) {
-        hasFetchedRef.current = true;
-        fetchTestParameters();
-      }
+  /**
+   * Fetcher function for lab order details
+   */
+  const fetcher = async (url: string) => {
+    const res = await fetch(url);
+    if (!res.ok) {
+      throw new Error("Failed to fetch order details");
     }
-  }, [open, orderId]);
+    return res.json();
+  };
 
-  const fetchTestParameters = async () => {
-    setFetchingParams(true);
-    try {
-      // Fetch the lab order which includes all test parameters
-      const res = await fetch(`/api/lab-orders/${orderId}`);
-      if (!res.ok) {
-        throw new Error("Failed to fetch order details");
-      }
+  /**
+   * SWR hook for lab order details
+   * Only fetches when dialog is open
+   */
+  const {
+    data: order,
+    error: fetchError,
+    isLoading: fetchingParams,
+  } = useSWR(
+    open && testIds.length > 0 ? `/api/lab-orders/${orderId}` : null,
+    fetcher,
+    {
+      revalidateOnFocus: false,
+      revalidateOnReconnect: false,
+    },
+  );
 
-      const order = await res.json();
-      const allParameters: TestParameter[] = [];
+  // ==========================================================================
+  // DERIVED STATE - Process order data into parameters
+  // ==========================================================================
 
-      // Extract parameters from order items (tests and packages)
-      for (const item of order.items || []) {
-        if (item.test) {
-          // Handle test items
-          const testParams = item.test.parameters || [];
+  const parameters: TestParameter[] = (() => {
+    if (!order) return [];
+
+    const allParameters: TestParameter[] = [];
+
+    // Extract parameters from order items (tests and packages)
+    for (const item of order.items || []) {
+      if (item.test) {
+        // Handle test items
+        const testParams = item.test.parameters || [];
+
+        // If test has no parameters defined, create a synthetic parameter
+        // This handles "simple tests" where the test itself is the parameter
+        if (testParams.length === 0) {
+          allParameters.push({
+            id: item.testId || item.test.id,
+            code: item.test.code || item.test.id,
+            name: item.test.name,
+            dataType: "text",
+            unit: item.test.unit || null,
+            minValue: null,
+            maxValue: null,
+            allowedValues: null,
+            groupName: item.test.name,
+            isMandatory: true,
+            isCritical: false,
+            referenceRanges: [],
+          });
+        } else {
+          // Test has parameters defined, use them
+          testParams.forEach((param: any) => {
+            allParameters.push({
+              id: param.id,
+              code: param.code || param.id,
+              name: param.name,
+              dataType: "numeric", // Default to numeric
+              unit: param.unit,
+              minValue: param.minValue,
+              maxValue: param.maxValue,
+              allowedValues: null,
+              groupName: item.test.name,
+              isMandatory: true,
+              isCritical: false,
+              referenceRanges: [
+                {
+                  id: `${param.id}-ref`,
+                  ageMin: null,
+                  ageMax: null,
+                  gender: null,
+                  minValue: param.minValue,
+                  maxValue: param.maxValue,
+                  textValue: null,
+                },
+              ],
+            });
+          });
+        }
+      } else if (item.package) {
+        // Handle package items - flatten all tests in the package
+        const packageTests = item.package.tests || [];
+        packageTests.forEach((pt: any) => {
+          const testParams = pt.test?.parameters || [];
 
           // If test has no parameters defined, create a synthetic parameter
-          // This handles "simple tests" where the test itself is the parameter
-          if (testParams.length === 0) {
+          if (testParams.length === 0 && pt.test) {
             allParameters.push({
-              id: item.testId || item.test.id,
-              code: item.test.code || item.test.id,
-              name: item.test.name,
+              id: pt.testId || pt.test.id,
+              code: pt.test.code || pt.test.id,
+              name: pt.test.name,
               dataType: "text",
-              unit: item.test.unit || null,
+              unit: pt.test.unit || null,
               minValue: null,
               maxValue: null,
               allowedValues: null,
-              groupName: item.test.name,
+              groupName: pt.test.name,
               isMandatory: true,
               isCritical: false,
               referenceRanges: [],
@@ -155,12 +217,12 @@ export function EnhancedResultEntryModal({
                 id: param.id,
                 code: param.code || param.id,
                 name: param.name,
-                dataType: "numeric", // Default to numeric
+                dataType: "numeric",
                 unit: param.unit,
                 minValue: param.minValue,
                 maxValue: param.maxValue,
                 allowedValues: null,
-                groupName: item.test.name,
+                groupName: pt.test.name,
                 isMandatory: true,
                 isCritical: false,
                 referenceRanges: [
@@ -177,66 +239,26 @@ export function EnhancedResultEntryModal({
               });
             });
           }
-        } else if (item.package) {
-          // Handle package items - flatten all tests in the package
-          const packageTests = item.package.tests || [];
-          packageTests.forEach((pt: any) => {
-            const testParams = pt.test?.parameters || [];
-
-            // If test has no parameters defined, create a synthetic parameter
-            if (testParams.length === 0 && pt.test) {
-              allParameters.push({
-                id: pt.testId || pt.test.id,
-                code: pt.test.code || pt.test.id,
-                name: pt.test.name,
-                dataType: "text",
-                unit: pt.test.unit || null,
-                minValue: null,
-                maxValue: null,
-                allowedValues: null,
-                groupName: pt.test.name,
-                isMandatory: true,
-                isCritical: false,
-                referenceRanges: [],
-              });
-            } else {
-              // Test has parameters defined, use them
-              testParams.forEach((param: any) => {
-                allParameters.push({
-                  id: param.id,
-                  code: param.code || param.id,
-                  name: param.name,
-                  dataType: "numeric",
-                  unit: param.unit,
-                  minValue: param.minValue,
-                  maxValue: param.maxValue,
-                  allowedValues: null,
-                  groupName: pt.test.name,
-                  isMandatory: true,
-                  isCritical: false,
-                  referenceRanges: [
-                    {
-                      id: `${param.id}-ref`,
-                      ageMin: null,
-                      ageMax: null,
-                      gender: null,
-                      minValue: param.minValue,
-                      maxValue: param.maxValue,
-                      textValue: null,
-                    },
-                  ],
-                });
-              });
-            }
-          });
-        }
+        });
       }
+    }
 
-      setParameters(allParameters);
+    return allParameters;
+  })();
 
-      // Initialize results state
+  // Initialize results when parameters are loaded
+  if (order && parameters.length > 0) {
+    // Reset if this is a different order
+    if (currentOrderIdRef.current !== orderId) {
+      hasInitializedRef.current = false;
+      currentOrderIdRef.current = orderId;
+    }
+
+    // Only initialize once per order
+    if (!hasInitializedRef.current) {
+      hasInitializedRef.current = true;
       const initialResults: Record<string, ResultValue> = {};
-      allParameters.forEach((param) => {
+      parameters.forEach((param) => {
         initialResults[param.id] = {
           parameterId: param.id,
           value: "",
@@ -244,13 +266,17 @@ export function EnhancedResultEntryModal({
         };
       });
       setResults(initialResults);
-    } catch (error) {
-      console.error("Error fetching parameters:", error);
-      toast.error("Failed to load test parameters");
-    } finally {
-      setFetchingParams(false);
     }
-  };
+  }
+
+  // Show error toast if fetch fails
+  if (fetchError) {
+    toast.error("Failed to load test parameters");
+  }
+
+  // ==========================================================================
+  // EVENT HANDLERS
+  // ==========================================================================
 
   const getApplicableRange = (param: TestParameter): ReferenceRange | null => {
     if (!param.referenceRanges || param.referenceRanges.length === 0)
@@ -360,9 +386,9 @@ export function EnhancedResultEntryModal({
     setTimeout(() => {
       setStep(1);
       setResults({});
-      setParameters([]);
       setCurrentTestIndex(0);
       setValidationError(null);
+      hasInitializedRef.current = false;
     }, 300);
   };
 

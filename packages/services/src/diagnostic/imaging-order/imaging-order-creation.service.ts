@@ -14,7 +14,7 @@
  */
 
 import { getDiagnosticTenantContext } from "@healthai/database";
-import { getTokenLockId } from "../token-lock-helper";
+import { getTokenLockId } from "../core/token-lock-helper";
 import {
   generateOrderNumber,
   calculateTotalAmount,

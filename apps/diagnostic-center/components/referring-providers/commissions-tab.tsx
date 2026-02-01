@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import {
   Card,
   CardContent,
@@ -25,7 +25,9 @@ import {
   CheckCircle,
   Calendar,
   X,
+  AlertCircle,
 } from "lucide-react";
+import { useTabData } from "@/lib/hooks/use-tab-data";
 import { CommissionRecordingModal } from "./commission-recording-modal";
 
 interface CommissionEntry {
@@ -57,58 +59,45 @@ interface PaginationInfo {
 
 interface CommissionsTabProps {
   providerId: string;
+  isActive: boolean;
 }
 
-export function CommissionsTab({ providerId }: CommissionsTabProps) {
-  const [commissions, setCommissions] = useState<CommissionEntry[]>([]);
-  const [filteredCommissions, setFilteredCommissions] = useState<
-    CommissionEntry[]
-  >([]);
-  const [stats, setStats] = useState<CommissionStats>({
-    totalPending: 0,
-    totalPayable: 0,
-    totalPaid: 0,
-  });
+export function CommissionsTab({ providerId, isActive }: CommissionsTabProps) {
   const [pagination, setPagination] = useState<PaginationInfo>({
     page: 1,
     pageSize: 10,
     totalCount: 0,
     totalPages: 0,
   });
-  const [loading, setLoading] = useState(true);
   const [selectedCommission, setSelectedCommission] =
     useState<CommissionEntry | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
 
-  useEffect(() => {
-    fetchCommissions();
-  }, [providerId]);
+  // Fetch commissions using useTabData hook
+  const {
+    data,
+    isLoading: loading,
+    error,
+    refetch,
+  } = useTabData<{
+    commissions: CommissionEntry[];
+    stats: CommissionStats;
+  }>(
+    providerId ? `/api/referring-providers/${providerId}/commissions` : "",
+    isActive && !!providerId,
+  );
 
-  useEffect(() => {
-    applyFilters();
-  }, [commissions, startDate, endDate, pagination.page, pagination.pageSize]);
-
-  const fetchCommissions = async () => {
-    setLoading(true);
-    try {
-      const res = await fetch(
-        `/api/referring-providers/${providerId}/commissions`,
-      );
-      if (res.ok) {
-        const data = await res.json();
-        setCommissions(data.commissions);
-        setStats(data.stats);
-      }
-    } catch (error) {
-      console.error("Error fetching commissions:", error);
-    } finally {
-      setLoading(false);
-    }
+  const commissions = data?.commissions || [];
+  const stats = data?.stats || {
+    totalPending: 0,
+    totalPayable: 0,
+    totalPaid: 0,
   };
 
-  const applyFilters = () => {
+  // Compute filtered commissions using useMemo
+  const filteredData = useMemo(() => {
     let filtered = [...commissions];
 
     // Apply date filters
@@ -119,20 +108,50 @@ export function CommissionsTab({ providerId }: CommissionsTabProps) {
       filtered = filtered.filter((c) => c.month <= endDate.substring(0, 7));
     }
 
-    // Update pagination
-    const totalCount = filtered.length;
-    const totalPages = Math.ceil(totalCount / pagination.pageSize);
+    return filtered;
+  }, [commissions, startDate, endDate]);
+
+  // Compute paginated data using useMemo
+  const paginatedData = useMemo(() => {
     const start = (pagination.page - 1) * pagination.pageSize;
     const end = start + pagination.pageSize;
-    const paginatedData = filtered.slice(start, end);
+    return filteredData.slice(start, end);
+  }, [filteredData, pagination.page, pagination.pageSize]);
 
-    setFilteredCommissions(paginatedData);
+  // Update pagination info when filtered data changes
+  useEffect(() => {
+    const totalCount = filteredData.length;
+    const totalPages = Math.ceil(totalCount / pagination.pageSize) || 1;
+
     setPagination((prev) => ({
       ...prev,
       totalCount,
-      totalPages: totalPages || 1,
+      totalPages,
+      // Reset to page 1 if current page exceeds total pages
+      page: prev.page > totalPages ? 1 : prev.page,
     }));
-  };
+  }, [filteredData.length, pagination.pageSize]);
+
+  // Early return when tab is not active (AFTER all hooks)
+  if (!isActive) return null;
+
+  // Error state
+  if (error) {
+    return (
+      <div className="flex flex-col items-center justify-center p-8 space-y-4">
+        <AlertCircle className="h-12 w-12 text-destructive" />
+        <div className="text-center">
+          <p className="text-sm font-medium text-destructive">
+            Error loading commissions
+          </p>
+          <p className="text-xs text-muted-foreground mt-1">{error.message}</p>
+        </div>
+        <Button onClick={refetch} variant="outline" size="sm">
+          Try Again
+        </Button>
+      </div>
+    );
+  }
 
   const handlePageChange = (newPage: number) => {
     setPagination((prev) => ({ ...prev, page: newPage }));
@@ -289,7 +308,7 @@ export function CommissionsTab({ providerId }: CommissionsTabProps) {
           </div>
         </CardHeader>
         <CardContent>
-          {filteredCommissions.length === 0 ? (
+          {paginatedData.length === 0 ? (
             <div className="text-center py-8 text-muted-foreground">
               No commission records found
             </div>
@@ -311,7 +330,7 @@ export function CommissionsTab({ providerId }: CommissionsTabProps) {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {filteredCommissions.map((commission) => (
+                  {paginatedData.map((commission) => (
                     <TableRow key={commission.id}>
                       <TableCell className="font-medium">
                         {commission.month}
@@ -394,7 +413,7 @@ export function CommissionsTab({ providerId }: CommissionsTabProps) {
           onOpenChange={setModalOpen}
           commission={selectedCommission}
           providerId={providerId}
-          onSuccess={fetchCommissions}
+          onSuccess={refetch}
         />
       )}
     </div>

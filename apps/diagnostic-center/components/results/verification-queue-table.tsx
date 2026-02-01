@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import useSWR from "swr";
 import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui";
 import {
   Table,
@@ -17,6 +18,8 @@ import {
   Send,
   AlertTriangle,
   Clock,
+  AlertCircle as AlertCircleIcon,
+  RefreshCw,
 } from "lucide-react";
 import { ReportReviewDialog } from "./report-review-dialog";
 import { toast } from "sonner";
@@ -34,38 +37,45 @@ interface VerificationQueueItem {
   hasCriticalValues: boolean;
 }
 
+/**
+ * Fetcher function for SWR
+ * Handles API calls and error responses
+ */
+const fetcher = async (url: string) => {
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+  }
+
+  return response.json();
+};
+
 export function VerificationQueueTable() {
-  const [queue, setQueue] = useState<VerificationQueueItem[]>([]);
-  const [loading, setLoading] = useState(true);
   const [selectedReport, setSelectedReport] = useState<string | null>(null);
 
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
-  const [total, setTotal] = useState(0);
 
-  const fetchQueue = async () => {
-    try {
-      const res = await fetch("/api/results/verification-queue");
-      if (res.ok) {
-        const data = await res.json();
-        setQueue(data);
-        setTotal(data.length);
-      }
-    } catch (error) {
-      console.error("Error fetching queue:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
+  // Fetch data using SWR
+  const {
+    data: queue,
+    error,
+    isLoading: loading,
+    mutate,
+  } = useSWR<VerificationQueueItem[]>(
+    "/api/results/verification-queue",
+    fetcher,
+    {
+      refreshInterval: 30000, // Auto-refresh every 30 seconds
+      revalidateOnFocus: false, // Don't refetch on window focus
+      dedupingInterval: 5000, // Dedupe requests within 5 seconds
+    },
+  );
 
-  useEffect(() => {
-    fetchQueue();
-
-    // Auto-refresh every 30 seconds
-    const interval = setInterval(fetchQueue, 30000);
-    return () => clearInterval(interval);
-  }, []);
+  // Derive total from queue data (no useEffect needed)
+  const total = queue?.length || 0;
 
   const handleRelease = async (reportId: string) => {
     try {
@@ -75,7 +85,7 @@ export function VerificationQueueTable() {
 
       if (res.ok) {
         toast.success("Report released successfully");
-        fetchQueue(); // Refresh queue
+        mutate(); // Trigger SWR revalidation
       } else {
         toast.error("Failed to release report");
       }
@@ -121,23 +131,34 @@ export function VerificationQueueTable() {
     return <Badge variant="outline">Normal</Badge>;
   };
 
-  /**
-   * Pagination handlers
-   */
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
-  };
-
-  const handlePageSizeChange = (newPageSize: number) => {
-    setPageSize(newPageSize);
-    setCurrentPage(1); // Reset to first page when page size changes
-  };
-
   // Calculate paginated data
   const startIndex = (currentPage - 1) * pageSize;
   const endIndex = startIndex + pageSize;
-  const paginatedQueue = queue.slice(startIndex, endIndex);
+  const paginatedQueue = queue?.slice(startIndex, endIndex) || [];
   const totalPages = Math.ceil(total / pageSize);
+
+  // Error state
+  if (error) {
+    return (
+      <Card>
+        <CardContent className="flex flex-col items-center justify-center p-8 space-y-4">
+          <AlertCircleIcon className="h-12 w-12 text-destructive" />
+          <div className="text-center">
+            <p className="text-sm font-medium text-destructive">
+              Error loading verification queue
+            </p>
+            <p className="text-xs text-muted-foreground mt-1">
+              {error.message}
+            </p>
+          </div>
+          <Button onClick={() => mutate()} variant="outline" size="sm">
+            <RefreshCw className="h-4 w-4 mr-2" />
+            Try Again
+          </Button>
+        </CardContent>
+      </Card>
+    );
+  }
 
   if (loading) {
     return (
@@ -151,7 +172,8 @@ export function VerificationQueueTable() {
         <CardHeader>
           <CardTitle className="flex items-center justify-between">
             <span>Verification Queue</span>
-            <Button variant="outline" size="sm" onClick={fetchQueue}>
+            <Button variant="outline" size="sm" onClick={() => mutate()}>
+              <RefreshCw className="h-4 w-4 mr-2" />
               Refresh
             </Button>
           </CardTitle>
@@ -253,8 +275,11 @@ export function VerificationQueueTable() {
               pageSizeOptions={[10, 25, 50, 100]}
               total={total}
               itemName="reports"
-              onPageChange={handlePageChange}
-              onPageSizeChange={handlePageSizeChange}
+              onPageChange={(page) => setCurrentPage(page)}
+              onPageSizeChange={(newPageSize) => {
+                setPageSize(newPageSize);
+                setCurrentPage(1);
+              }}
               isLoading={loading}
             />
           )}
@@ -268,7 +293,7 @@ export function VerificationQueueTable() {
           onOpenChange={(open) => {
             if (!open) {
               setSelectedReport(null);
-              fetchQueue(); // Refresh after closing
+              mutate(); // Refresh after closing
             }
           }}
         />

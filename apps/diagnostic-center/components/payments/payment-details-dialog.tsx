@@ -6,7 +6,8 @@
 
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
+import useSWR from "swr";
 import {
   Dialog,
   DialogContent,
@@ -143,61 +144,47 @@ export function PaymentDetailsDialog({
   // SECTION 3: STATE MANAGEMENT (Required)
   // ==========================================================================
 
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [payment, setPayment] = useState<PaymentData | null>(null);
   const printRef = useRef<HTMLDivElement>(null);
   const { tenantName } = useDashboard();
 
   // ==========================================================================
-  // SECTION 4: SIDE EFFECTS (If Needed)
+  // SECTION 4: DATA FETCHING (SWR)
   // ==========================================================================
 
   /**
-   * Effect: Fetch payment details when dialog opens
-   * Runs: When paymentId or open state changes
+   * Fetcher function for payment details
    */
-  useEffect(() => {
-    if (open && paymentId) {
-      fetchPaymentDetails();
-    } else {
-      // Reset state when dialog closes
-      setPayment(null);
-      setError(null);
+  const fetcher = async (url: string) => {
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error("Failed to fetch payment details");
     }
-  }, [paymentId, open]);
+
+    const result = await response.json();
+    return result.data;
+  };
+
+  /**
+   * SWR hook for payment details
+   * Only fetches when dialog is open and paymentId exists
+   */
+  const {
+    data: payment,
+    error,
+    isLoading,
+  } = useSWR<PaymentData>(
+    open && paymentId ? `/api/payments/${paymentId}` : null,
+    fetcher,
+    {
+      revalidateOnFocus: false,
+      revalidateOnReconnect: false,
+    },
+  );
 
   // ==========================================================================
   // SECTION 5: EVENT HANDLERS (Required)
   // ==========================================================================
-
-  /**
-   * Fetch payment details from API
-   */
-  const fetchPaymentDetails = async () => {
-    if (!paymentId) return;
-
-    try {
-      setIsLoading(true);
-      setError(null);
-
-      const response = await fetch(`/api/payments/${paymentId}`);
-
-      if (!response.ok) {
-        throw new Error("Failed to fetch payment details");
-      }
-
-      const result = await response.json();
-      setPayment(result.data);
-    } catch (err) {
-      const errorMessage =
-        err instanceof Error ? err.message : "An error occurred";
-      setError(errorMessage);
-      console.error("[PaymentDetailsDialog] error:", err);
-    } finally {
-      setIsLoading(false);
-    }
-  };
 
   /**
    * Handle print receipt
@@ -404,7 +391,9 @@ export function PaymentDetailsDialog({
         {error && !isLoading && (
           <div className="flex items-center gap-2 p-4 bg-red-50 border border-red-200 rounded-md">
             <X className="h-5 w-5 text-red-500" />
-            <p className="text-sm text-red-700">{error}</p>
+            <p className="text-sm text-red-700">
+              {error instanceof Error ? error.message : "An error occurred"}
+            </p>
           </div>
         )}
 

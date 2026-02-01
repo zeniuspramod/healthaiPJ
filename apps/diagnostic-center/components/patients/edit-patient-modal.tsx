@@ -13,6 +13,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import useSWR from "swr";
 import {
   Button,
   Input,
@@ -130,10 +131,6 @@ export function EditPatientModal({
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
 
-  // States dropdown data
-  const [states, setStates] = useState<State[]>([]);
-  const [loadingStates, setLoadingStates] = useState(false);
-
   // Form state
   const [formData, setFormData] = useState<PatientFormData>({
     firstName: patient.firstName || "",
@@ -155,33 +152,36 @@ export function EditPatientModal({
   });
 
   // ==========================================================================
-  // SECTION 4: SIDE EFFECTS (If Needed)
+  // SECTION 4: DATA FETCHING (SWR)
   // ==========================================================================
 
   /**
-   * Effect: Fetch states from API only when dialog opens
-   * Runs: When dialog open state changes
+   * Fetcher function for states
    */
-  useEffect(() => {
-    if (open && states.length === 0) {
-      const fetchStates = async () => {
-        setLoadingStates(true);
-        try {
-          const response = await fetch("/api/states?countryCode=IN");
-          if (response.ok) {
-            const data = await response.json();
-            setStates(data);
-          }
-        } catch (err) {
-          console.error("[EditPatientModal] Failed to fetch states:", err);
-        } finally {
-          setLoadingStates(false);
-        }
-      };
-
-      fetchStates();
+  const fetcher = async (url: string) => {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error("Failed to fetch states");
     }
-  }, [open]);
+    return response.json();
+  };
+
+  /**
+   * SWR hook for states
+   * Only fetches when dialog is open
+   */
+  const { data: states = [], isLoading: loadingStates } = useSWR<State[]>(
+    open ? "/api/states?countryCode=IN" : null,
+    fetcher,
+    {
+      revalidateOnFocus: false,
+      revalidateOnReconnect: false,
+    },
+  );
+
+  // ==========================================================================
+  // SECTION 5: SIDE EFFECTS (If Needed)
+  // ==========================================================================
 
   /**
    * Effect: Reset form when patient changes
@@ -209,7 +209,7 @@ export function EditPatientModal({
   }, [patient]);
 
   // ==========================================================================
-  // SECTION 5: EVENT HANDLERS (Required)
+  // SECTION 6: EVENT HANDLERS (Required)
   // ==========================================================================
 
   /**
@@ -315,7 +315,7 @@ export function EditPatientModal({
   };
 
   // ==========================================================================
-  // SECTION 6: RENDER LOGIC (Required)
+  // SECTION 7: RENDER LOGIC (Required)
   // ==========================================================================
 
   return (
@@ -566,7 +566,7 @@ export function EditPatientModal({
 }
 
 // ============================================================================
-// SECTION 7: EXPORT (Required)
+// SECTION 8: EXPORT (Required)
 // ============================================================================
 
 export default EditPatientModal;

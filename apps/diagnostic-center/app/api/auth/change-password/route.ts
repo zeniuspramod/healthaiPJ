@@ -2,86 +2,153 @@ import { NextRequest, NextResponse } from "next/server";
 import {
   CrossPortalSessionService,
   AuthIdentityService,
-  UserService,
   withRateLimit,
   RateLimitPresets,
 } from "@healthai/services";
-import { getDiagnosticTenantContext } from "@healthai/database";
-import { ChangePasswordSchema } from "@/lib/validation/schemas";
-import { ZodError } from "zod";
-import bcrypt from "bcryptjs";
+import { z } from "zod";
 
-async function changePasswordHandler(req: NextRequest) {
+// ============================================================================
+// SECTION 1: VALIDATION SCHEMAS (Required)
+// ============================================================================
+
+/**
+ * Request validation schema for password change
+ */
+const ChangePasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1, "Current password is required"),
+    newPassword: z
+      .string()
+      .min(8, "New password must be at least 8 characters")
+      .regex(
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/,
+        "Password must contain uppercase, lowercase, and number",
+      ),
+    confirmPassword: z.string().min(1, "Password confirmation is required"),
+  })
+  .refine((data) => data.newPassword === data.confirmPassword, {
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
+  });
+
+// ============================================================================
+// SECTION 2: TYPE DEFINITIONS (Required)
+// ============================================================================
+
+type ChangePasswordData = z.infer<typeof ChangePasswordSchema>;
+
+// ============================================================================
+// SECTION 3: HANDLER FUNCTION (Required)
+// ============================================================================
+
+/**
+ * POST /api/auth/change-password
+ *
+ * Description: Change user password with current password verification
+ *
+ * Authentication: Required
+ * Authorization: Any authenticated user
+ *
+ * Request Body:
+ * - currentPassword: Current password for verification
+ * - newPassword: New password (min 8 chars, must contain uppercase, lowercase, number)
+ * - confirmPassword: Password confirmation
+ *
+ * Response:
+ * - 200: { message: "Password changed successfully" }
+ * - 400: Validation error
+ * - 401: Unauthorized or incorrect current password
+ * - 404: Identity not found
+ * - 500: Internal server error
+ *
+ * Rate Limit: 5 requests/15 minutes (auth preset)
+ */
+async function changePasswordHandler(req: NextRequest): Promise<NextResponse> {
+  // ------------------------------------------------------------------------
+  // Step 1: Authentication (Required for protected routes)
+  // ------------------------------------------------------------------------
+  const authToken = req.cookies.get("auth_token")?.value;
+  if (!authToken) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const session = await CrossPortalSessionService.validateSession(authToken);
+  if (!session) {
+    return NextResponse.json({ error: "Invalid session" }, { status: 401 });
+  }
+
+  // ------------------------------------------------------------------------
+  // Step 2: Extract and Validate Input (Required)
+  // ------------------------------------------------------------------------
   try {
-    // 1. Authenticate user
-    const authToken = req.cookies.get("auth_token")?.value;
-    if (!authToken) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
-
-    const session = await CrossPortalSessionService.validateSession(authToken);
-    if (!session) {
-      return NextResponse.json({ error: "Invalid session" }, { status: 401 });
-    }
-
-    // 2. Validate request body
     const body = await req.json();
-    const validated = ChangePasswordSchema.parse(body);
 
-    // 3. Verify current password
-    const identity = await AuthIdentityService.findIdentity(session.email);
-    if (!identity) {
+    // Validate request body
+    const validation = ChangePasswordSchema.safeParse(body);
+    if (!validation.success) {
+      const firstError = validation.error.errors[0];
       return NextResponse.json(
-        { error: "Identity not found" },
-        { status: 404 },
-      );
-    }
-
-    const isValid = await AuthIdentityService.verifyPassword(
-      identity,
-      validated.currentPassword,
-    );
-    if (!isValid) {
-      return NextResponse.json(
-        { error: "Current password is incorrect" },
-        { status: 401 },
-      );
-    }
-
-    // 4. Hash new password
-    const passwordHash = await bcrypt.hash(validated.newPassword, 10);
-
-    // 5. Validate tenant ID
-    if (!session.tenantId) {
-      return NextResponse.json(
-        { error: "Tenant ID not found in session" },
+        { error: firstError.message, details: validation.error.errors },
         { status: 400 },
       );
     }
 
-    // 6. Update Central AuthIdentity (Management DB)
-    // Note: Passwords are stored centrally in AuthIdentity, not in tenant User tables
-    await AuthIdentityService.updateIdentity(session.email, { passwordHash });
+    const { currentPassword, newPassword } = validation.data;
 
-    return NextResponse.json({
-      message: "Password changed successfully",
-    });
+    // ------------------------------------------------------------------------
+    // Step 3: Call Service Layer (Required - NO raw DB queries)
+    // ------------------------------------------------------------------------
+    await AuthIdentityService.changePassword(
+      session.email,
+      currentPassword,
+      newPassword,
+    );
+
+    // ------------------------------------------------------------------------
+    // Step 4: Return Response (Required)
+    // ------------------------------------------------------------------------
+    return NextResponse.json(
+      { message: "Password changed successfully" },
+      { status: 200 },
+    );
   } catch (error) {
-    // Handle validation errors
-    if (error instanceof ZodError) {
-      const firstError = error.errors[0];
-      return NextResponse.json({ error: firstError.message }, { status: 400 });
+    // ------------------------------------------------------------------------
+    // Step 5: Error Handling (Required)
+    // ------------------------------------------------------------------------
+    console.error("[API] Error changing password:", error);
+
+    if (error instanceof Error) {
+      // Handle specific error types
+      if (error.message.includes("not found")) {
+        return NextResponse.json(
+          { error: "Identity not found" },
+          { status: 404 },
+        );
+      }
+
+      if (error.message.includes("incorrect")) {
+        return NextResponse.json(
+          { error: "Current password is incorrect" },
+          { status: 401 },
+        );
+      }
+
+      return NextResponse.json({ error: error.message }, { status: 500 });
     }
 
-    // Handle other errors
-    const errorMessage =
-      error instanceof Error ? error.message : "Internal server error";
     return NextResponse.json(
-      { error: "Failed to change password", details: errorMessage },
+      { error: "Failed to change password" },
       { status: 500 },
     );
   }
 }
 
-// Apply rate limiting: 5 requests per 15 minutes for auth endpoints
+// ============================================================================
+// SECTION 4: EXPORT WITH RATE LIMITING (Required)
+// ============================================================================
+
+/**
+ * Export handler with rate limiting
+ * Auth preset: 5 requests per 15 minutes
+ */
 export const POST = withRateLimit(changePasswordHandler, RateLimitPresets.auth);

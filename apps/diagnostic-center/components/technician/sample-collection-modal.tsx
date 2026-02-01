@@ -20,6 +20,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import useSWR from "swr";
 // MANDATORY: Import UI components from shared package
 import {
   Dialog,
@@ -139,6 +140,18 @@ type CollectionStep = "verification" | "collection" | "success";
 // ============================================================================
 
 /**
+ * Fetcher function for SWR
+ * Handles API calls and error responses
+ */
+const fetcher = async (url: string) => {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+  }
+  return response.json();
+};
+
+/**
  * SampleCollectionModal Component
  *
  * Purpose: Enhanced modal to display consolidated sample requirements and support multi-sample collection
@@ -180,14 +193,26 @@ export function SampleCollectionModal({
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState<CollectionStep>("verification");
 
+  // Fetch order data using SWR
+  const {
+    data: order,
+    error: orderError,
+    isLoading,
+  } = useSWR<LabOrderWithSamples>(
+    open && orderId ? `/api/lab-orders/${orderId}?includeSamples=true` : null,
+    fetcher,
+    {
+      revalidateOnFocus: false,
+      dedupingInterval: 10000, // 10s deduping
+    },
+  );
+
   // UI state
-  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [isPrintingAll, setIsPrintingAll] = useState(false);
 
-  // Order data
-  const [order, setOrder] = useState<LabOrderWithSamples | null>(null);
+  // Samples state (derived from order data, but mutable for collection progress)
   const [samples, setSamples] = useState<ConsolidatedSample[]>([]);
 
   // Patient verification
@@ -208,14 +233,32 @@ export function SampleCollectionModal({
   // ==========================================================================
 
   /**
-   * Effect: Fetch order with samples when modal opens
-   * Runs: When modal opens and orderId changes
+   * Effect: Initialize samples from order data when it loads
+   * Runs: When order data changes
    */
   useEffect(() => {
-    if (open && orderId) {
-      fetchOrderWithSamples();
+    if (order?.consolidatedSamples) {
+      // Load saved progress from the backend
+      const samplesWithProgress = order.consolidatedSamples.map((sample) => ({
+        ...sample,
+        // If sample has a scanned barcode or is marked collected in DB, preserve that state
+        collected: sample.collected || false,
+        scannedBarcode: sample.scannedBarcode || null,
+      }));
+      setSamples(samplesWithProgress);
     }
-  }, [open, orderId]);
+  }, [order]);
+
+  /**
+   * Effect: Handle order fetch errors
+   * Runs: When orderError changes
+   */
+  useEffect(() => {
+    if (orderError) {
+      setError(orderError.message || "Failed to load order");
+      toast.error(orderError.message || "Failed to load order");
+    }
+  }, [orderError]);
 
   /**
    * Effect: Calculate collection progress
@@ -254,46 +297,6 @@ export function SampleCollectionModal({
   // ==========================================================================
   // SECTION 5: EVENT HANDLERS (Required)
   // ==========================================================================
-
-  /**
-   * Fetch order with consolidated samples
-   */
-  const fetchOrderWithSamples = async () => {
-    try {
-      setIsLoading(true);
-      setError(null);
-
-      const res = await fetch(`/api/lab-orders/${orderId}?includeSamples=true`);
-
-      if (!res.ok) {
-        throw new Error("Failed to fetch order details");
-      }
-
-      const orderData: LabOrderWithSamples = await res.json();
-      setOrder(orderData);
-
-      if (orderData.consolidatedSamples) {
-        // Load saved progress from the backend
-        const samplesWithProgress = orderData.consolidatedSamples.map(
-          (sample) => ({
-            ...sample,
-            // If sample has a scanned barcode or is marked collected in DB, preserve that state
-            collected: sample.collected || false,
-            scannedBarcode: sample.scannedBarcode || null,
-          }),
-        );
-        setSamples(samplesWithProgress);
-      }
-    } catch (err) {
-      const errorMessage =
-        err instanceof Error ? err.message : "Failed to load order";
-      setError(errorMessage);
-      console.error("[SampleCollectionModal] Fetch error:", err);
-      toast.error(errorMessage);
-    } finally {
-      setIsLoading(false);
-    }
-  };
 
   /**
    * Handle patient verification
@@ -513,7 +516,7 @@ export function SampleCollectionModal({
    */
   const handleCompleteCollection = async () => {
     try {
-      setIsLoading(true);
+      setIsSaving(true);
       setError(null);
 
       const allCollected = samples.every((s) => s.collected);
@@ -562,7 +565,7 @@ export function SampleCollectionModal({
       toast.error(errorMessage);
       console.error("[SampleCollectionModal] Collection error:", err);
     } finally {
-      setIsLoading(false);
+      setIsSaving(false);
     }
   };
 
@@ -573,7 +576,6 @@ export function SampleCollectionModal({
     setOpen(false);
     setTimeout(() => {
       setStep("verification");
-      setOrder(null);
       setSamples([]);
       setVerificationComplete(false);
       setPatientVerified(false);
@@ -634,15 +636,17 @@ export function SampleCollectionModal({
           )}
 
           {/* Error Display */}
-          {error && (
+          {(error || orderError) && (
             <Alert variant="destructive" className="mb-4">
               <XCircle className="h-4 w-4" />
-              <AlertDescription>{error}</AlertDescription>
+              <AlertDescription>
+                {error || orderError?.message}
+              </AlertDescription>
             </Alert>
           )}
 
           {/* Step 1: Patient Verification */}
-          {step === "verification" && !isLoading && (
+          {step === "verification" && !isLoading && order && (
             <div className="space-y-6">
               <div className="text-center space-y-4 py-6">
                 <div className="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto">
@@ -919,10 +923,10 @@ export function SampleCollectionModal({
               {/* Complete Collection Button */}
               <Button
                 onClick={handleCompleteCollection}
-                disabled={isLoading || collectionProgress < 100}
+                disabled={isSaving || collectionProgress < 100}
                 className="w-full min-h-[56px] text-base bg-green-600 hover:bg-green-700"
               >
-                {isLoading ? (
+                {isSaving ? (
                   <>
                     <Loader2 className="mr-2 h-5 w-5 animate-spin" />
                     Completing Collection...
