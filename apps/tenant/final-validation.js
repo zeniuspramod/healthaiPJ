@@ -1,3 +1,5 @@
+/* eslint-disable no-console -- Validation script */
+
 /**
  * Final Authentication Architecture Validation
  * Comprehensive check of all implemented features

@@ -1,3 +1,5 @@
+/* eslint-disable no-console -- Validation script */
+
 /**
  * Authentication Architecture Validation Script
  * Validates the implementation of the unified authentication system

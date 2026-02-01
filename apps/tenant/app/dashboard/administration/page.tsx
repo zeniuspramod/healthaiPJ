@@ -122,20 +122,20 @@ export default function AdministrationPage() {
   return (
     <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
       <DashboardLayout>
-        <div className="space-y-6">
+        <div className="space-y-6 p-8">
           {/* Header */}
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-foreground">Hospital Administration</h1>
+              <h1 className="text-3xl font-bold tracking-tight">Hospital Administration</h1>
               <p className="text-muted-foreground">Manage hospital settings, compliance, and operations</p>
             </div>
             <div className="flex gap-2">
-              <Button variant="outline" className="gap-2 bg-transparent">
-                <Download className="h-4 w-4" />
+              <Button variant="outline">
+                <Download className="mr-2 h-4 w-4" />
                 Export Report
               </Button>
-              <Button className="gap-2">
-                <Settings className="h-4 w-4" />
+              <Button>
+                <Settings className="mr-2 h-4 w-4" />
                 Settings
               </Button>
             </div>
@@ -258,28 +258,28 @@ export default function AdministrationPage() {
                     <CardDescription>Common administrative tasks</CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-2">
-                    <Button variant="outline" className="w-full justify-start gap-2 bg-transparent">
-                      <Users className="h-4 w-4" />
+                    <Button variant="outline" className="w-full justify-start">
+                      <Users className="mr-2 h-4 w-4" />
                       Manage Staff Permissions
                     </Button>
-                    <Button variant="outline" className="w-full justify-start gap-2 bg-transparent">
-                      <FileText className="h-4 w-4" />
+                    <Button variant="outline" className="w-full justify-start">
+                      <FileText className="mr-2 h-4 w-4" />
                       Generate Reports
                     </Button>
-                    <Button variant="outline" className="w-full justify-start gap-2 bg-transparent">
-                      <Database className="h-4 w-4" />
+                    <Button variant="outline" className="w-full justify-start">
+                      <Database className="mr-2 h-4 w-4" />
                       Backup Database
                     </Button>
-                    <Button variant="outline" className="w-full justify-start gap-2 bg-transparent">
-                      <Shield className="h-4 w-4" />
+                    <Button variant="outline" className="w-full justify-start">
+                      <Shield className="mr-2 h-4 w-4" />
                       Security Settings
                     </Button>
-                    <Button variant="outline" className="w-full justify-start gap-2 bg-transparent">
-                      <Bell className="h-4 w-4" />
+                    <Button variant="outline" className="w-full justify-start">
+                      <Bell className="mr-2 h-4 w-4" />
                       Notification Settings
                     </Button>
-                    <Button variant="outline" className="w-full justify-start gap-2 bg-transparent">
-                      <Calendar className="h-4 w-4" />
+                    <Button variant="outline" className="w-full justify-start">
+                      <Calendar className="mr-2 h-4 w-4" />
                       Schedule Maintenance
                     </Button>
                   </CardContent>
@@ -340,8 +340,8 @@ export default function AdministrationPage() {
                       <CardTitle>Department Management</CardTitle>
                       <CardDescription>Manage hospital departments and their settings</CardDescription>
                     </div>
-                    <Button className="gap-2">
-                      <Building2 className="h-4 w-4" />
+                    <Button>
+                      <Building2 className="mr-2 h-4 w-4" />
                       Add Department
                     </Button>
                   </div>
@@ -373,10 +373,10 @@ export default function AdministrationPage() {
                             <span className="text-xs">{dept.contactNumber}</span>
                           </div>
                           <div className="flex gap-2 pt-2">
-                            <Button variant="outline" size="sm" className="flex-1 bg-transparent">
+                            <Button variant="outline" size="sm" className="flex-1">
                               Edit
                             </Button>
-                            <Button variant="outline" size="sm" className="flex-1 bg-transparent">
+                            <Button variant="outline" size="sm" className="flex-1">
                               View Staff
                             </Button>
                           </div>
@@ -536,27 +536,24 @@ export default function AdministrationPage() {
                     <CardDescription>Manage system operations</CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-2">
-                    <Button variant="outline" className="w-full justify-start gap-2 bg-transparent">
-                      <Database className="h-4 w-4" />
+                    <Button variant="outline" className="w-full justify-start">
+                      <Database className="mr-2 h-4 w-4" />
                       Run Backup Now
                     </Button>
-                    <Button variant="outline" className="w-full justify-start gap-2 bg-transparent">
-                      <Activity className="h-4 w-4" />
+                    <Button variant="outline" className="w-full justify-start">
+                      <Activity className="mr-2 h-4 w-4" />
                       System Health Check
                     </Button>
-                    <Button variant="outline" className="w-full justify-start gap-2 bg-transparent">
-                      <FileText className="h-4 w-4" />
+                    <Button variant="outline" className="w-full justify-start">
+                      <FileText className="mr-2 h-4 w-4" />
                       Generate System Report
                     </Button>
-                    <Button variant="outline" className="w-full justify-start gap-2 bg-transparent">
-                      <Settings className="h-4 w-4" />
+                    <Button variant="outline" className="w-full justify-start">
+                      <Settings className="mr-2 h-4 w-4" />
                       Advanced Settings
                     </Button>
-                    <Button
-                      variant="outline"
-                      className="w-full justify-start gap-2 text-red-600 hover:text-red-700 bg-transparent"
-                    >
-                      <AlertCircle className="h-4 w-4" />
+                    <Button variant="outline" className="w-full justify-start text-red-600 hover:text-red-700">
+                      <AlertCircle className="mr-2 h-4 w-4" />
                       Emergency Shutdown
                     </Button>
                   </CardContent>
@@ -569,4 +566,3 @@ export default function AdministrationPage() {
     </ProtectedRoute>
   )
 }
-

@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 
+/* eslint-disable no-restricted-syntax, no-console -- Test/utility script with hardcoded URLs for development */
+
 /**
  * Fix Auth Gateway Redirect Issue
  * Comprehensive fix for tenant portal authentication via Auth Gateway

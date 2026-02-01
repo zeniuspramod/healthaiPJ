@@ -1,3 +1,4 @@
+/* eslint-disable no-restricted-syntax -- Test/utility script with hardcoded URLs for development */
 
 async function checkSuperAdmin() {
     try {

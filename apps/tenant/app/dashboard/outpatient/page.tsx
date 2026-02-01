@@ -6,6 +6,7 @@ import { Button } from "@healthai/ui"
 import { Input } from "@healthai/ui"
 import { Badge } from "@healthai/ui"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
+import { Pagination } from "@healthai/ui"
 import { UserPlus, Search, Clock, Activity, CheckCircle, Users, Stethoscope, Loader2 } from "lucide-react"
 import { formatTime, formatDateTime } from "@/lib/utils/date-utils"
 import Link from "next/link"
@@ -23,7 +24,11 @@ export default function OutpatientPage() {
   const [selectedStatus, setSelectedStatus] = useState<string>("all")
   const [visits, setVisits] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
-  
+
+  // Pagination state
+  const [currentPage, setCurrentPage] = useState(1)
+  const [pageSize, setPageSize] = useState(10)
+
   // Dialog states
   const [showRegisterDialog, setShowRegisterDialog] = useState(false)
   const [showStartDialog, setShowStartDialog] = useState(false)
@@ -40,9 +45,16 @@ export default function OutpatientPage() {
     try {
       setLoading(true)
       const response = await fetch("/api/outpatient/visits?status=all")
+      console.log("API Response status:", response.status)
       if (response.ok) {
         const data = await response.json()
-        setVisits(Array.isArray(data) ? data : data.visits || [])
+        console.log("API Response data:", data)
+        const visitsArray = Array.isArray(data) ? data : data.visits || []
+        console.log("Fetched visits:", visitsArray)
+        console.log("Total visits:", visitsArray.length)
+        setVisits(visitsArray)
+      } else {
+        console.error("API returned error:", response.status, response.statusText)
       }
     } catch (error) {
       console.error("Failed to fetch outpatient visits:", error)
@@ -55,18 +67,37 @@ export default function OutpatientPage() {
     fetchVisits()
   }, [])
 
+  // Reset to page 1 when search or status filter changes
+  useEffect(() => {
+    setCurrentPage(1)
+  }, [searchQuery, selectedStatus])
+
   const handleSuccess = () => {
     fetchVisits()
     setSelectedVisit(null)
   }
 
   // Filter for today's visits
-  const today = new Date().toDateString()
-  const todayVisits = visits.filter((v) => new Date(v.visitDate).toDateString() === today)
+  const today = new Date()
+  today.setHours(0, 0, 0, 0)
+  const tomorrow = new Date(today)
+  tomorrow.setDate(tomorrow.getDate() + 1)
 
-  const filteredVisits = visits.filter((visit) => {
+  const todayVisits = visits.filter((v) => {
+    const visitDate = new Date(v.visitDate)
+    return visitDate >= today && visitDate < tomorrow
+  })
+
+  console.log("Today's date:", today)
+  console.log("All visits:", visits.length)
+  console.log("Today's visits:", todayVisits.length)
+  console.log("Today's visits data:", todayVisits)
+
+  // For queue tab, filter today's visits by search and status
+  const filteredVisits = todayVisits.filter((visit) => {
     const patient = visit.patient
     const matchesSearch =
+      !searchQuery ||
       patient?.firstName.toLowerCase().includes(searchQuery.toLowerCase()) ||
       patient?.lastName.toLowerCase().includes(searchQuery.toLowerCase()) ||
       patient?.mrn?.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -76,6 +107,18 @@ export default function OutpatientPage() {
 
     return matchesSearch && matchesStatus
   })
+
+  console.log("Filtered visits:", filteredVisits.length)
+  console.log("Selected status:", selectedStatus)
+  console.log("Search query:", searchQuery)
+
+  // Update total count based on filtered results
+  const filteredTotal = filteredVisits.length
+
+  // Apply pagination to filtered results
+  const startIndex = (currentPage - 1) * pageSize
+  const endIndex = startIndex + pageSize
+  const paginatedVisits = filteredVisits.slice(startIndex, endIndex)
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -108,7 +151,7 @@ export default function OutpatientPage() {
   const waitingCount = todayVisits.filter((v) => v.status === "waiting").length
   const inConsultationCount = todayVisits.filter((v) => v.status === "in-consultation").length
   const completedCount = todayVisits.filter((v) => v.status === "completed").length
-  
+
   // Calculate revenue by parsing consultation fee from notes
   const totalRevenue = todayVisits
     .filter((v) => v.status === "completed")
@@ -130,15 +173,15 @@ export default function OutpatientPage() {
   return (
     <ProtectedRoute allowedRoles={["admin", "doctor", "nurse", "receptionist"]}>
       <DashboardLayout>
-        <div className="space-y-6">
-          {/* Header */}
+        <div className="space-y-6 p-8">
+          {/* Header Section - Standardized */}
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-foreground">Outpatient Department</h1>
+              <h1 className="text-3xl font-bold tracking-tight">Outpatient Department</h1>
               <p className="text-muted-foreground">Manage OPD consultations and patient queue</p>
             </div>
-            <Button className="gap-2" onClick={() => setShowRegisterDialog(true)}>
-              <UserPlus className="h-4 w-4" />
+            <Button onClick={() => setShowRegisterDialog(true)}>
+              <UserPlus className="mr-2 h-4 w-4" />
               Register Walk-in Patient
             </Button>
           </div>
@@ -238,18 +281,21 @@ export default function OutpatientPage() {
                     </div>
                   ) : (
                     <div className="space-y-4">
-                      {filteredVisits.length === 0 ? (
+                      {paginatedVisits.length === 0 ? (
                         <div className="text-center py-12 text-muted-foreground">
                           No patients in queue. Register a walk-in patient to get started.
                         </div>
                       ) : (
-                        filteredVisits.map((visit) => {
+                        paginatedVisits.map((visit) => {
                           const patient = visit.patient
-                          const doctor = visit.doctor
+                          const doctor = doctors.find((d) => d.id === visit.doctorId)
                           const waitTime = calculateWaitTime(visit.checkInTime, visit.consultationStartTime)
 
                           return (
-                            <div key={visit.id} className="flex items-center justify-between border-b pb-4 last:border-0">
+                            <div
+                              key={visit.id}
+                              className="flex items-center justify-between border-b pb-4 last:border-0"
+                            >
                               <div className="flex items-center gap-4">
                                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white font-bold text-lg">
                                   {visit.queueNumber}
@@ -328,10 +374,14 @@ export default function OutpatientPage() {
                                     Complete
                                   </Button>
                                 )}
-                                <Button variant="outline" size="sm" onClick={() => {
-                                  setSelectedVisit(visit)
-                                  setShowDetailsDialog(true)
-                                }}>
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  onClick={() => {
+                                    setSelectedVisit(visit)
+                                    setShowDetailsDialog(true)
+                                  }}
+                                >
                                   View Details
                                 </Button>
                               </div>
@@ -340,6 +390,24 @@ export default function OutpatientPage() {
                         })
                       )}
                     </div>
+                  )}
+
+                  {/* Pagination */}
+                  {!loading && filteredTotal > 0 && (
+                    <Pagination
+                      currentPage={currentPage}
+                      totalPages={Math.max(1, Math.ceil(filteredTotal / pageSize))}
+                      pageSize={pageSize}
+                      pageSizeOptions={[10, 25, 50, 100]}
+                      total={filteredTotal}
+                      itemName="visits"
+                      onPageChange={(page) => setCurrentPage(page)}
+                      onPageSizeChange={(newPageSize) => {
+                        setPageSize(newPageSize)
+                        setCurrentPage(1)
+                      }}
+                      isLoading={loading}
+                    />
                   )}
                 </CardContent>
               </Card>
@@ -358,8 +426,8 @@ export default function OutpatientPage() {
                       .filter((v: any) => v.status === "completed")
                       .map((visit: any) => {
                         const patient = visit.patient
-                        const doctor = visit.doctor
-                        
+                        const doctor = doctors.find((d) => d.id === visit.doctorId)
+
                         // Parse consultation fee from notes
                         const feeMatch = visit.notes?.match(/CONSULTATION FEE: ₹(\d+(?:\.\d+)?)/)
                         const consultationFee = feeMatch ? parseFloat(feeMatch[1]) : 0
@@ -390,17 +458,17 @@ export default function OutpatientPage() {
                                   {visit.prescription && (
                                     <div>
                                       <span className="text-muted-foreground">Prescriptions:</span>{" "}
-                                      {visit.prescription.split('\n').slice(0, 2).join(", ")}
-                                      {visit.prescription.split('\n').length > 2 && "..."}
+                                      {visit.prescription.split("\n").slice(0, 2).join(", ")}
+                                      {visit.prescription.split("\n").length > 2 && "..."}
                                     </div>
                                   )}
                                 </div>
                               </div>
                               <div className="text-right">
                                 <div className="font-semibold text-lg">₹{consultationFee.toLocaleString()}</div>
-                                <Button 
-                                  variant="outline" 
-                                  size="sm" 
+                                <Button
+                                  variant="outline"
+                                  size="sm"
                                   className="mt-2 bg-transparent"
                                   onClick={() => {
                                     setSelectedVisit(visit)
@@ -434,9 +502,7 @@ export default function OutpatientPage() {
                   ) : (
                     <div className="space-y-4">
                       {doctors.length === 0 ? (
-                        <div className="text-center py-12 text-muted-foreground">
-                          No doctors available
-                        </div>
+                        <div className="text-center py-12 text-muted-foreground">No doctors available</div>
                       ) : (
                         doctors.map((doc) => {
                           const doctorVisits = todayVisits.filter((v) => v.doctorId === doc.id)
@@ -505,11 +571,7 @@ export default function OutpatientPage() {
                 onSuccess={handleSuccess}
               />
 
-              <VisitDetailsDialog
-                open={showDetailsDialog}
-                onOpenChange={setShowDetailsDialog}
-                visit={selectedVisit}
-              />
+              <VisitDetailsDialog open={showDetailsDialog} onOpenChange={setShowDetailsDialog} visit={selectedVisit} />
             </>
           )}
         </div>
@@ -517,4 +579,3 @@ export default function OutpatientPage() {
     </ProtectedRoute>
   )
 }
-

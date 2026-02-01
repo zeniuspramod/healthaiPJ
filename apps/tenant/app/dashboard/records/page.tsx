@@ -94,20 +94,15 @@ export default function MedicalRecordsPage() {
   return (
     <ProtectedRoute allowedRoles={["admin", "doctor", "nurse"]}>
       <DashboardLayout>
-        <div className="space-y-6">
-          {/* Header */}
+        <div className="space-y-6 p-8">
+          {/* Header Section - Standardized */}
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold">Medical Records</h1>
-              <p className="text-muted-foreground">
-                Access and manage patient medical records
-              </p>
+              <h1 className="text-3xl font-bold tracking-tight">Medical Records</h1>
+              <p className="text-muted-foreground">Access and manage patient medical records</p>
             </div>
-            <Button
-              onClick={() => setShowAddDialog(true)}
-              className="bg-[#FF6B35] hover:bg-[#FF6B35]/90"
-            >
-              <Plus className="h-4 w-4 mr-2" />
+            <Button onClick={() => setShowAddDialog(true)}>
+              <Plus className="mr-2 h-4 w-4" />
               Add Record
             </Button>
           </div>
@@ -132,11 +127,13 @@ export default function MedicalRecordsPage() {
                   <Calendar className="h-8 w-8 text-blue-600" />
                   <div>
                     <p className="text-2xl font-bold">
-                      {records.filter(r => {
-                        const visitDate = new Date(r.visitDate)
-                        const today = new Date()
-                        return visitDate.toDateString() === today.toDateString()
-                      }).length}
+                      {
+                        records.filter((r) => {
+                          const visitDate = new Date(r.visitDate)
+                          const today = new Date()
+                          return visitDate.toDateString() === today.toDateString()
+                        }).length
+                      }
                     </p>
                     <p className="text-sm text-muted-foreground">Today's Records</p>
                   </div>
@@ -149,9 +146,7 @@ export default function MedicalRecordsPage() {
                 <div className="flex items-center gap-3">
                   <User className="h-8 w-8 text-green-600" />
                   <div>
-                    <p className="text-2xl font-bold">
-                      {new Set(records.map(r => r.patientId)).size}
-                    </p>
+                    <p className="text-2xl font-bold">{new Set(records.map((r) => r.patientId)).size}</p>
                     <p className="text-sm text-muted-foreground">Unique Patients</p>
                   </div>
                 </div>
@@ -181,9 +176,7 @@ export default function MedicalRecordsPage() {
             </CardHeader>
             <CardContent>
               {isLoading ? (
-                <div className="text-center py-12 text-muted-foreground">
-                  Loading records...
-                </div>
+                <div className="text-center py-12 text-muted-foreground">Loading records...</div>
               ) : filteredRecords.length === 0 ? (
                 <div className="text-center py-12 text-muted-foreground">
                   {searchQuery ? "No records found matching your search" : "No medical records yet"}
@@ -236,11 +229,7 @@ export default function MedicalRecordsPage() {
                             )}
                           </div>
 
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => handleViewRecord(record)}
-                          >
+                          <Button variant="outline" size="sm" onClick={() => handleViewRecord(record)}>
                             <Eye className="h-4 w-4 mr-2" />
                             View Details
                           </Button>
@@ -262,11 +251,7 @@ export default function MedicalRecordsPage() {
         />
 
         {selectedRecord && (
-          <ViewMedicalRecordDialog
-            record={selectedRecord}
-            open={showViewDialog}
-            onOpenChange={setShowViewDialog}
-          />
+          <ViewMedicalRecordDialog record={selectedRecord} open={showViewDialog} onOpenChange={setShowViewDialog} />
         )}
       </DashboardLayout>
     </ProtectedRoute>

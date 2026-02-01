@@ -6,7 +6,27 @@ import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { Badge } from "@healthai/ui"
 import { Progress } from "@healthai/ui"
 import { Alert, AlertDescription } from "@healthai/ui"
-import { Users, Calendar, Activity, TrendingUp, Clock, AlertCircle, Loader2, Shield, UserCheck, CalendarClock, AlertTriangle, Bed, DollarSign, Stethoscope, Building2, TrendingDown, ArrowUpRight, ArrowDownRight, IndianRupeeIcon } from "lucide-react"
+import {
+  Users,
+  Calendar,
+  Activity,
+  TrendingUp,
+  Clock,
+  AlertCircle,
+  Loader2,
+  Shield,
+  UserCheck,
+  CalendarClock,
+  AlertTriangle,
+  Bed,
+  DollarSign,
+  Stethoscope,
+  Building2,
+  TrendingDown,
+  ArrowUpRight,
+  ArrowDownRight,
+  IndianRupeeIcon,
+} from "lucide-react"
 import { useDashboardStats } from "@/lib/hooks/use-dashboard"
 import { useActiveLicenses } from "@/lib/hooks/use-license-validation"
 import { useTenantConfig } from "@/lib/hooks/use-tenant-config"
@@ -25,7 +45,7 @@ export default function DashboardPage() {
     isLoading: licenseLoading,
     error: licenseError,
     isStale: licenseStale,
-    warningMessage: licenseWarning
+    warningMessage: licenseWarning,
   } = useActiveLicenses()
 
   if (isLoading) {
@@ -53,80 +73,84 @@ export default function DashboardPage() {
   }
 
   // Define stats based on user role
-  const dashboardStats = userRole === "doctor" ? [
-    {
-      title: "My Appointments Today",
-      value: stats?.todayAppointments?.toString() || "0",
-      icon: Calendar,
-      trend: `${stats?.completedToday || 0} completed`,
-      trendUp: true,
-      module: null
-    },
-    {
-      title: "My Patients",
-      value: stats?.myPatients?.toString() || stats?.totalPatients?.toString() || "0",
-      icon: Users,
-      trend: "Total under my care",
-      trendUp: true,
-      module: null
-    },
-    {
-      title: "Pending Consultations",
-      value: stats?.pendingConsultations?.toString() || "0",
-      icon: Activity,
-      trend: "Awaiting review",
-      trendUp: false,
-      module: null
-    },
-    {
-      title: "Avg Consultation Time",
-      value: `${stats?.avgConsultationTime || stats?.avgWaitTime || 0}m`,
-      icon: Clock,
-      trend: "Today's average",
-      trendUp: true,
-      module: null
-    },
-  ] : [
-    {
-      title: "Total Patients",
-      value: stats?.totalPatients?.toString() || "0",
-      icon: Users,
-      trend: "Active patients",
-      trendUp: true,
-      module: null
-    },
-    {
-      title: "Today's Appointments",
-      value: stats?.todayAppointments?.toString() || "0",
-      icon: Calendar,
-      trend: `${stats?.completedToday || 0} completed`,
-      trendUp: true,
-      module: null
-    },
-    {
-      title: "Active Triage Queue",
-      value: stats?.activeTriageQueue?.toString() || "0",
-      icon: Activity,
-      trend: "Patients waiting",
-      trendUp: false,
-      module: 'triage'
-    },
-    {
-      title: "Avg Wait Time",
-      value: `${stats?.avgWaitTime || 0}m`,
-      icon: Clock,
-      trend: "Today's average",
-      trendUp: true,
-      module: null
-    },
-  ].filter(stat => !stat.module || modules?.includes(stat.module))
+  const dashboardStats =
+    userRole === "doctor"
+      ? [
+          {
+            title: "My Appointments Today",
+            value: stats?.todayAppointments?.toString() || "0",
+            icon: Calendar,
+            trend: `${stats?.completedToday || 0} completed`,
+            trendUp: true,
+            module: null,
+          },
+          {
+            title: "My Patients",
+            value: stats?.myPatients?.toString() || stats?.totalPatients?.toString() || "0",
+            icon: Users,
+            trend: "Total under my care",
+            trendUp: true,
+            module: null,
+          },
+          {
+            title: "Pending Consultations",
+            value: stats?.pendingConsultations?.toString() || "0",
+            icon: Activity,
+            trend: "Awaiting review",
+            trendUp: false,
+            module: null,
+          },
+          {
+            title: "Avg Consultation Time",
+            value: `${stats?.avgConsultationTime || stats?.avgWaitTime || 0}m`,
+            icon: Clock,
+            trend: "Today's average",
+            trendUp: true,
+            module: null,
+          },
+        ]
+      : [
+          {
+            title: "Total Patients",
+            value: stats?.totalPatients?.toString() || "0",
+            icon: Users,
+            trend: "Active patients",
+            trendUp: true,
+            module: null,
+          },
+          {
+            title: "Today's Appointments",
+            value: stats?.todayAppointments?.toString() || "0",
+            icon: Calendar,
+            trend: `${stats?.completedToday || 0} completed`,
+            trendUp: true,
+            module: null,
+          },
+          {
+            title: "Active Triage Queue",
+            value: stats?.activeTriageQueue?.toString() || "0",
+            icon: Activity,
+            trend: "Patients waiting",
+            trendUp: false,
+            module: "triage",
+          },
+          {
+            title: "Avg Wait Time",
+            value: `${stats?.avgWaitTime || 0}m`,
+            icon: Clock,
+            trend: "Today's average",
+            trendUp: true,
+            module: null,
+          },
+        ].filter((stat) => !stat.module || modules?.includes(stat.module))
 
   return (
     <ProtectedRoute allowedRoles={["admin", "doctor", "nurse", "receptionist"]}>
       <DashboardLayout>
-        <div className="space-y-6">
+        <div className="space-y-6 p-8">
+          {/* Header Section - Standardized */}
           <div>
-            <h1 className="text-3xl font-bold text-[#1E3A5F]">Dashboard</h1>
+            <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
             <p className="text-muted-foreground">Welcome back! Here's what's happening today.</p>
           </div>
 
@@ -134,9 +158,7 @@ export default function DashboardPage() {
           {licenseWarning && (
             <Alert className="border-yellow-200 bg-yellow-50">
               <AlertTriangle className="h-4 w-4 text-yellow-600" />
-              <AlertDescription className="text-yellow-800">
-                {licenseWarning}
-              </AlertDescription>
+              <AlertDescription className="text-yellow-800">{licenseWarning}</AlertDescription>
             </Alert>
           )}
 
@@ -176,12 +198,8 @@ export default function DashboardPage() {
                   <Bed className="h-4 w-4 text-[#FF6B35]" />
                 </CardHeader>
                 <CardContent>
-                  <div className="text-2xl font-bold text-[#1E3A5F]">
-                    {stats?.bedOccupancy || "N/A"}
-                  </div>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    {stats?.availableBeds || 0} beds available
-                  </p>
+                  <div className="text-2xl font-bold text-[#1E3A5F]">{stats?.bedOccupancy || "N/A"}</div>
+                  <p className="text-xs text-muted-foreground mt-1">{stats?.availableBeds || 0} beds available</p>
                   <div className="mt-2">
                     <Progress value={stats?.bedOccupancyPercent || 0} className="h-1" />
                   </div>
@@ -225,9 +243,7 @@ export default function DashboardPage() {
                   <div className="text-2xl font-bold text-[#1E3A5F]">
                     {stats?.inpatientCount !== undefined ? stats.inpatientCount : "N/A"}
                   </div>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    {stats?.admissionsToday || 0} admitted today
-                  </p>
+                  <p className="text-xs text-muted-foreground mt-1">{stats?.admissionsToday || 0} admitted today</p>
                 </CardContent>
               </Card>
 
@@ -310,10 +326,7 @@ export default function DashboardPage() {
                           {licensing.userSeats.used} of {licensing.userSeats.total} seats used
                         </span>
                       </div>
-                      <Progress
-                        value={(licensing.userSeats.used / licensing.userSeats.total) * 100}
-                        className="h-2"
-                      />
+                      <Progress value={(licensing.userSeats.used / licensing.userSeats.total) * 100} className="h-2" />
                       {licensing.userSeats.used >= licensing.userSeats.total && (
                         <p className="text-xs text-yellow-600">
                           Seat limit reached. Contact support to add more users.
@@ -321,9 +334,7 @@ export default function DashboardPage() {
                       )}
                       {licensing.userSeats.used / licensing.userSeats.total >= 0.8 &&
                         licensing.userSeats.used < licensing.userSeats.total && (
-                          <p className="text-xs text-yellow-600">
-                            Approaching seat limit. Consider upgrading soon.
-                          </p>
+                          <p className="text-xs text-yellow-600">Approaching seat limit. Consider upgrading soon.</p>
                         )}
                     </div>
                   </div>
@@ -339,7 +350,7 @@ export default function DashboardPage() {
                         <div className="flex items-center justify-between">
                           <span className="text-sm text-[#1E3A5F]">{licensing.subscription.planName}</span>
                           <Badge
-                            variant={licensing.subscription.status === 'active' ? 'default' : 'secondary'}
+                            variant={licensing.subscription.status === "active" ? "default" : "secondary"}
                             className="text-xs"
                           >
                             {licensing.subscription.status}
@@ -349,13 +360,15 @@ export default function DashboardPage() {
                           Expires: {new Date(licensing.subscription.endDate).toLocaleDateString()}
                         </div>
                         <div className="text-sm">
-                          <span className={
-                            licensing.subscription.daysRemaining <= 7
-                              ? "text-red-600 font-medium"
-                              : licensing.subscription.daysRemaining <= 30
-                                ? "text-yellow-600 font-medium"
-                                : "text-green-600"
-                          }>
+                          <span
+                            className={
+                              licensing.subscription.daysRemaining <= 7
+                                ? "text-red-600 font-medium"
+                                : licensing.subscription.daysRemaining <= 30
+                                  ? "text-yellow-600 font-medium"
+                                  : "text-green-600"
+                            }
+                          >
                             {licensing.subscription.daysRemaining} days remaining
                           </span>
                         </div>
@@ -426,13 +439,15 @@ export default function DashboardPage() {
                     <div className="flex items-start gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
                       <AlertCircle className="h-5 w-5 text-blue-600 mt-0.5" />
                       <div>
-                        <p className="text-sm font-medium text-blue-900">{alerts.pendingConfirmations} Pending confirmations</p>
+                        <p className="text-sm font-medium text-blue-900">
+                          {alerts.pendingConfirmations} Pending confirmations
+                        </p>
                         <p className="text-xs text-blue-700 mt-1">Appointments need patient confirmation</p>
                       </div>
                     </div>
                   )}
 
-                  {modules?.includes('triage') && stats && stats.activeTriageQueue > 0 && (
+                  {modules?.includes("triage") && stats && stats.activeTriageQueue > 0 && (
                     <div className="flex items-start gap-3 p-3 bg-red-50 rounded-lg border border-red-200">
                       <Activity className="h-5 w-5 text-red-600 mt-0.5" />
                       <div>
@@ -442,15 +457,16 @@ export default function DashboardPage() {
                     </div>
                   )}
 
-                  {(!alerts || (alerts.noShows === 0 && alerts.pendingConfirmations === 0)) && (!stats || stats.activeTriageQueue === 0) && (
-                    <div className="flex items-start gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
-                      <Activity className="h-5 w-5 text-green-600 mt-0.5" />
-                      <div>
-                        <p className="text-sm font-medium text-green-900">All clear!</p>
-                        <p className="text-xs text-green-700 mt-1">No urgent alerts at this time</p>
+                  {(!alerts || (alerts.noShows === 0 && alerts.pendingConfirmations === 0)) &&
+                    (!stats || stats.activeTriageQueue === 0) && (
+                      <div className="flex items-start gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
+                        <Activity className="h-5 w-5 text-green-600 mt-0.5" />
+                        <div>
+                          <p className="text-sm font-medium text-green-900">All clear!</p>
+                          <p className="text-xs text-green-700 mt-1">No urgent alerts at this time</p>
+                        </div>
                       </div>
-                    </div>
-                  )}
+                    )}
                 </div>
               </CardContent>
             </Card>
@@ -460,4 +476,3 @@ export default function DashboardPage() {
     </ProtectedRoute>
   )
 }
-

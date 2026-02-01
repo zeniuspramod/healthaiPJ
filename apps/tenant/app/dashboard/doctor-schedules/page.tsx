@@ -19,17 +19,15 @@ export default function DoctorSchedulesPage() {
   const [showLeaveManager, setShowLeaveManager] = useState(false)
   const [showSlotsManagement, setShowSlotsManagement] = useState(false)
 
-  const selectedDoctorData = doctors?.find(d => d.id === selectedDoctor)
+  const selectedDoctorData = doctors?.find((d) => d.id === selectedDoctor)
 
   return (
     <ProtectedRoute allowedRoles={["admin"]}>
       <DashboardLayout>
-        <div className="space-y-6">
+        <div className="space-y-6 p-8">
           <div>
-            <h1 className="text-3xl font-bold">Doctor Schedules</h1>
-            <p className="text-muted-foreground">
-              Manage doctor working hours and generate appointment slots
-            </p>
+            <h1 className="text-3xl font-bold tracking-tight">Doctor Schedules</h1>
+            <p className="text-muted-foreground">Manage doctor working hours and generate appointment slots</p>
           </div>
 
           {/* Doctor Selection */}
@@ -59,9 +57,7 @@ export default function DoctorSchedulesPage() {
                             </h3>
                             <p className="text-sm text-muted-foreground">{doctor.email}</p>
                           </div>
-                          {selectedDoctor === doctor.id && (
-                            <Badge className="bg-[#FF6B35]">Selected</Badge>
-                          )}
+                          {selectedDoctor === doctor.id && <Badge className="bg-[#FF6B35]">Selected</Badge>}
                         </div>
                       </CardContent>
                     </Card>
@@ -78,7 +74,10 @@ export default function DoctorSchedulesPage() {
           {/* Actions */}
           {selectedDoctor && (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <Card className="cursor-pointer hover:shadow-md transition-all" onClick={() => setShowScheduleManager(true)}>
+              <Card
+                className="cursor-pointer hover:shadow-md transition-all"
+                onClick={() => setShowScheduleManager(true)}
+              >
                 <CardContent className="pt-6">
                   <div className="flex items-center gap-4">
                     <div className="p-3 bg-blue-100 rounded-lg">
@@ -86,9 +85,7 @@ export default function DoctorSchedulesPage() {
                     </div>
                     <div>
                       <h3 className="font-semibold">Manage Schedule</h3>
-                      <p className="text-sm text-muted-foreground">
-                        Set working hours
-                      </p>
+                      <p className="text-sm text-muted-foreground">Set working hours</p>
                     </div>
                   </div>
                 </CardContent>
@@ -102,15 +99,16 @@ export default function DoctorSchedulesPage() {
                     </div>
                     <div>
                       <h3 className="font-semibold">Leaves & Holidays</h3>
-                      <p className="text-sm text-muted-foreground">
-                        Manage unavailable dates
-                      </p>
+                      <p className="text-sm text-muted-foreground">Manage unavailable dates</p>
                     </div>
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="cursor-pointer hover:shadow-md transition-all" onClick={() => setShowSlotsManagement(true)}>
+              <Card
+                className="cursor-pointer hover:shadow-md transition-all"
+                onClick={() => setShowSlotsManagement(true)}
+              >
                 <CardContent className="pt-6">
                   <div className="flex items-center gap-4">
                     <div className="p-3 bg-purple-100 rounded-lg">
@@ -118,9 +116,7 @@ export default function DoctorSchedulesPage() {
                     </div>
                     <div>
                       <h3 className="font-semibold">Slots Management</h3>
-                      <p className="text-sm text-muted-foreground">
-                        Generate & manage slots
-                      </p>
+                      <p className="text-sm text-muted-foreground">Generate & manage slots</p>
                     </div>
                   </div>
                 </CardContent>

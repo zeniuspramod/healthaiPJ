@@ -8,8 +8,8 @@ import { Label } from "@healthai/ui"
 import { Textarea } from "@healthai/ui"
 import { useToast } from "@healthai/ui"
 import { Loader2 } from "lucide-react"
-import { usePatients } from "@/lib/hooks/use-patients"
 import { useDoctors } from "@/lib/hooks/use-doctors"
+import { PatientSearchSelector } from "@/components/patients/patient-search-selector"
 
 interface AddTreatmentPlanDialogProps {
   open: boolean
@@ -17,11 +17,7 @@ interface AddTreatmentPlanDialogProps {
   onPlanAdded: () => void
 }
 
-export function AddTreatmentPlanDialog({
-  open,
-  onOpenChange,
-  onPlanAdded,
-}: AddTreatmentPlanDialogProps) {
+export function AddTreatmentPlanDialog({ open, onOpenChange, onPlanAdded }: AddTreatmentPlanDialogProps) {
   const { toast } = useToast()
   const [loading, setLoading] = useState(false)
   const [formData, setFormData] = useState({
@@ -37,8 +33,7 @@ export function AddTreatmentPlanDialog({
     status: "active",
   })
 
-  // Use hooks to fetch patients and doctors
-  const { patients } = usePatients({ limit: 100 })
+  // Use hooks to fetch doctors
   const { doctors } = useDoctors()
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -113,23 +108,13 @@ export function AddTreatmentPlanDialog({
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="patient">Patient *</Label>
-              <select
-                id="patient"
-                className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-                value={formData.patientId}
-                onChange={(e) => setFormData({ ...formData, patientId: e.target.value })}
-                required
-              >
-                <option value="">Select Patient</option>
-                {patients.map((patient) => (
-                  <option key={patient.id} value={patient.id}>
-                    {patient.firstName} {patient.lastName} - {patient.mrn}
-                  </option>
-                ))}
-              </select>
-            </div>
+            <PatientSearchSelector
+              value={formData.patientId}
+              onChange={(value) => setFormData({ ...formData, patientId: value })}
+              label="Patient"
+              placeholder="Search patient..."
+              required
+            />
 
             <div className="space-y-2">
               <Label htmlFor="doctor">Doctor *</Label>

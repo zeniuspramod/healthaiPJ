@@ -152,20 +152,20 @@ export default function ShiftsPage() {
   return (
     <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
       <DashboardLayout>
-        <div className="space-y-6">
+        <div className="space-y-6 p-8">
           {/* Header */}
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-foreground">Shift & Schedule Management</h1>
+              <h1 className="text-3xl font-bold tracking-tight">Shift & Schedule Management</h1>
               <p className="text-muted-foreground">Manage staff shifts, schedules, and requests</p>
             </div>
             <div className="flex gap-2">
-              <Button variant="outline" className="gap-2 bg-transparent">
-                <Download className="h-4 w-4" />
+              <Button variant="outline">
+                <Download className="mr-2 h-4 w-4" />
                 Export
               </Button>
-              <Button className="gap-2">
-                <Plus className="h-4 w-4" />
+              <Button>
+                <Plus className="mr-2 h-4 w-4" />
                 Create Shift
               </Button>
             </div>
@@ -423,7 +423,7 @@ export default function ShiftsPage() {
                             </div>
                           </div>
                         </div>
-                      ),
+                      )
                     )}
                   </div>
                 </CardContent>
@@ -501,12 +501,12 @@ export default function ShiftsPage() {
                             </div>
                             {request.status === "pending" && (
                               <div className="flex gap-2">
-                                <Button size="sm" variant="default" className="gap-2">
-                                  <CheckCircle className="h-4 w-4" />
+                                <Button size="sm" variant="default">
+                                  <CheckCircle className="mr-2 h-4 w-4" />
                                   Approve
                                 </Button>
-                                <Button size="sm" variant="outline" className="gap-2 bg-transparent">
-                                  <XCircle className="h-4 w-4" />
+                                <Button size="sm" variant="outline">
+                                  <XCircle className="mr-2 h-4 w-4" />
                                   Decline
                                 </Button>
                               </div>
@@ -529,8 +529,8 @@ export default function ShiftsPage() {
                       <CardTitle>Shift Templates</CardTitle>
                       <CardDescription>Pre-configured shift patterns for quick scheduling</CardDescription>
                     </div>
-                    <Button className="gap-2">
-                      <Plus className="h-4 w-4" />
+                    <Button>
+                      <Plus className="mr-2 h-4 w-4" />
                       New Template
                     </Button>
                   </div>
@@ -549,7 +549,7 @@ export default function ShiftsPage() {
                           <p className="text-muted-foreground">Used by: 45 staff</p>
                         </div>
                         <div className="flex gap-2 pt-2">
-                          <Button variant="outline" size="sm" className="flex-1 bg-transparent">
+                          <Button variant="outline" size="sm" className="flex-1">
                             Edit
                           </Button>
                           <Button size="sm" className="flex-1">
@@ -571,7 +571,7 @@ export default function ShiftsPage() {
                           <p className="text-muted-foreground">Used by: 32 staff</p>
                         </div>
                         <div className="flex gap-2 pt-2">
-                          <Button variant="outline" size="sm" className="flex-1 bg-transparent">
+                          <Button variant="outline" size="sm" className="flex-1">
                             Edit
                           </Button>
                           <Button size="sm" className="flex-1">
@@ -593,7 +593,7 @@ export default function ShiftsPage() {
                           <p className="text-muted-foreground">Used by: 28 staff</p>
                         </div>
                         <div className="flex gap-2 pt-2">
-                          <Button variant="outline" size="sm" className="flex-1 bg-transparent">
+                          <Button variant="outline" size="sm" className="flex-1">
                             Edit
                           </Button>
                           <Button size="sm" className="flex-1">
@@ -615,7 +615,7 @@ export default function ShiftsPage() {
                           <p className="text-muted-foreground">Used by: 18 staff</p>
                         </div>
                         <div className="flex gap-2 pt-2">
-                          <Button variant="outline" size="sm" className="flex-1 bg-transparent">
+                          <Button variant="outline" size="sm" className="flex-1">
                             Edit
                           </Button>
                           <Button size="sm" className="flex-1">
@@ -637,7 +637,7 @@ export default function ShiftsPage() {
                           <p className="text-muted-foreground">Used by: 12 staff</p>
                         </div>
                         <div className="flex gap-2 pt-2">
-                          <Button variant="outline" size="sm" className="flex-1 bg-transparent">
+                          <Button variant="outline" size="sm" className="flex-1">
                             Edit
                           </Button>
                           <Button size="sm" className="flex-1">
@@ -659,7 +659,7 @@ export default function ShiftsPage() {
                           <p className="text-muted-foreground">Used by: 22 staff</p>
                         </div>
                         <div className="flex gap-2 pt-2">
-                          <Button variant="outline" size="sm" className="flex-1 bg-transparent">
+                          <Button variant="outline" size="sm" className="flex-1">
                             Edit
                           </Button>
                           <Button size="sm" className="flex-1">
@@ -678,4 +678,3 @@ export default function ShiftsPage() {
     </ProtectedRoute>
   )
 }
-

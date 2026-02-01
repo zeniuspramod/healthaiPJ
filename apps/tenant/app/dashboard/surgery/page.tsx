@@ -103,10 +103,11 @@ export default function SurgeryPage() {
   return (
     <ProtectedRoute allowedRoles={["admin", "doctor", "nurse"]}>
       <DashboardLayout>
-        <div className="space-y-6">
+        <div className="space-y-6 p-8">
+          {/* Header Section - Standardized */}
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-[#1E3A5F]">Surgery & OT</h1>
+              <h1 className="text-3xl font-bold tracking-tight">Surgery & OT</h1>
               <p className="text-muted-foreground">Manage surgical procedures and operation theaters</p>
             </div>
             <Button onClick={() => setIsScheduleOpen(true)}>
@@ -132,11 +133,7 @@ export default function SurgeryPage() {
                   <h3 className="font-semibold text-[#1E3A5F]">Today's Schedule</h3>
                   {calendarSurgeries.length > 0 ? (
                     calendarSurgeries.map((surgery: any) => (
-                      <SurgeryDetailsCard 
-                        key={surgery.id} 
-                        surgery={surgery} 
-                        onStatusChange={() => mutateSurgeries()}
-                      />
+                      <SurgeryDetailsCard key={surgery.id} surgery={surgery} onStatusChange={() => mutateSurgeries()} />
                     ))
                   ) : (
                     <div className="text-muted-foreground text-center py-8">No surgeries scheduled for today</div>

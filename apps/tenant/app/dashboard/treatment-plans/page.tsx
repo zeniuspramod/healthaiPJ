@@ -124,20 +124,15 @@ export default function TreatmentPlansPage() {
   return (
     <ProtectedRoute allowedRoles={["admin", "doctor", "nurse"]}>
       <DashboardLayout>
-        <div className="space-y-6">
-          {/* Header */}
+        <div className="space-y-6 p-8">
+          {/* Header Section - Standardized */}
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold">Treatment Plans P</h1>
-              <p className="text-muted-foreground">
-                Manage patient treatment plans and clinical pathways
-              </p>
+              <h1 className="text-3xl font-bold tracking-tight">Treatment Plans</h1>
+              <p className="text-muted-foreground">Manage patient treatment plans and clinical pathways</p>
             </div>
-            <Button
-              onClick={() => setShowAddDialog(true)}
-              className="bg-[#FF6B35] hover:bg-[#FF6B35]/90"
-            >
-              <Plus className="h-4 w-4 mr-2" />
+            <Button onClick={() => setShowAddDialog(true)}>
+              <Plus className="mr-2 h-4 w-4" />
               Create Plan
             </Button>
           </div>
@@ -185,9 +180,7 @@ export default function TreatmentPlansPage() {
                 <div className="flex items-center gap-3">
                   <User className="h-8 w-8 text-purple-600" />
                   <div>
-                    <p className="text-2xl font-bold">
-                      {new Set(plans.map((p) => p.patientId)).size}
-                    </p>
+                    <p className="text-2xl font-bold">{new Set(plans.map((p) => p.patientId)).size}</p>
                     <p className="text-sm text-muted-foreground">Patients</p>
                   </div>
                 </div>
@@ -230,9 +223,7 @@ export default function TreatmentPlansPage() {
             </CardHeader>
             <CardContent>
               {isLoading ? (
-                <div className="text-center py-12 text-muted-foreground">
-                  Loading treatment plans...
-                </div>
+                <div className="text-center py-12 text-muted-foreground">Loading treatment plans...</div>
               ) : filteredPlans.length === 0 ? (
                 <div className="text-center py-12 text-muted-foreground">
                   {searchQuery || statusFilter !== "all"
@@ -267,40 +258,26 @@ export default function TreatmentPlansPage() {
                                 </p>
                                 <p className="text-sm text-muted-foreground">
                                   Started: {format(new Date(plan.startDate), "MMM d, yyyy")}
-                                  {plan.endDate &&
-                                    ` • Ends: ${format(new Date(plan.endDate), "MMM d, yyyy")}`}
+                                  {plan.endDate && ` • Ends: ${format(new Date(plan.endDate), "MMM d, yyyy")}`}
                                 </p>
                               </div>
                             </div>
 
                             <div className="pt-2">
                               <p className="text-sm font-medium">Diagnosis:</p>
-                              <p className="text-sm text-muted-foreground line-clamp-2">
-                                {plan.diagnosis}
-                              </p>
+                              <p className="text-sm text-muted-foreground line-clamp-2">{plan.diagnosis}</p>
                             </div>
 
                             <div className="flex items-center gap-2">
-                              <Badge
-                                variant="secondary"
-                                className={getStatusColor(plan.status)}
-                              >
+                              <Badge variant="secondary" className={getStatusColor(plan.status)}>
                                 {plan.status}
                               </Badge>
-                              {plan.medications && (
-                                <Badge variant="outline">Medications</Badge>
-                              )}
-                              {plan.procedures && (
-                                <Badge variant="outline">Procedures</Badge>
-                              )}
+                              {plan.medications && <Badge variant="outline">Medications</Badge>}
+                              {plan.procedures && <Badge variant="outline">Procedures</Badge>}
                             </div>
                           </div>
 
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => handleViewPlan(plan)}
-                          >
+                          <Button variant="outline" size="sm" onClick={() => handleViewPlan(plan)}>
                             <Eye className="h-4 w-4 mr-2" />
                             View Details
                           </Button>
@@ -315,11 +292,7 @@ export default function TreatmentPlansPage() {
         </div>
 
         {/* Dialogs */}
-        <AddTreatmentPlanDialog
-          open={showAddDialog}
-          onOpenChange={setShowAddDialog}
-          onPlanAdded={handlePlanAdded}
-        />
+        <AddTreatmentPlanDialog open={showAddDialog} onOpenChange={setShowAddDialog} onPlanAdded={handlePlanAdded} />
 
         {selectedPlan && (
           <ViewTreatmentPlanDialog

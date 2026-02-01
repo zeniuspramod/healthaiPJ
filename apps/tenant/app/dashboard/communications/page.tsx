@@ -26,17 +26,17 @@ export default function CommunicationsPage() {
 
   // Fetch current user
   useEffect(() => {
-    fetch("/api/auth/session").then(res => res.json()).then(data => {
-      if (data?.user) setCurrentUser(data.user)
-    })
+    fetch("/api/auth/session")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.user) setCurrentUser(data.user)
+      })
   }, [])
 
   // Fetch messages
   const fetchMessages = async () => {
     try {
-      const url = selectedThreadId
-        ? `/api/messages?threadId=${selectedThreadId}`
-        : `/api/messages`
+      const url = selectedThreadId ? `/api/messages?threadId=${selectedThreadId}` : `/api/messages`
       const res = await fetch(url)
       if (res.ok) {
         const data = await res.json()
@@ -68,10 +68,10 @@ export default function CommunicationsPage() {
   return (
     <ProtectedRoute allowedRoles={["admin", "receptionist", "doctor", "nurse"]}>
       <DashboardLayout>
-        <div className="space-y-6 h-[calc(100vh-100px)] flex flex-col">
+        <div className="space-y-6 p-8 h-[calc(100vh-100px)] flex flex-col">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shrink-0">
             <div>
-              <h1 className="text-3xl font-bold text-[#1E3A5F]">Communications</h1>
+              <h1 className="text-3xl font-bold tracking-tight">Communications</h1>
               <p className="text-muted-foreground">Omnichannel patient communication hub</p>
             </div>
             <div className="flex gap-2">
@@ -79,7 +79,7 @@ export default function CommunicationsPage() {
                 <MessageSquare className="mr-2 h-4 w-4" />
                 Templates
               </Button>
-              <Button className="bg-[#FF6B35] hover:bg-[#FF6B35]/90" onClick={() => setShowSendMessage(true)}>
+              <Button onClick={() => setShowSendMessage(true)}>
                 <Send className="mr-2 h-4 w-4" />
                 New Message
               </Button>
@@ -135,11 +135,14 @@ export default function CommunicationsPage() {
                 {selectedThreadId && currentUser ? (
                   <>
                     <MessageThread
-                      messages={messages.filter(m => m.threadId === selectedThreadId || m.id === selectedThreadId)}
+                      messages={messages.filter((m) => m.threadId === selectedThreadId || m.id === selectedThreadId)}
                       currentUserId={currentUser.id}
                     />
                     <ComposeMessage
-                      receiverId={messages.find(m => m.threadId === selectedThreadId || m.id === selectedThreadId)?.receiverId || ""}
+                      receiverId={
+                        messages.find((m) => m.threadId === selectedThreadId || m.id === selectedThreadId)
+                          ?.receiverId || ""
+                      }
                       onSend={fetchMessages}
                     />
                   </>
@@ -173,4 +176,3 @@ function getStatusBadgeColor(status: string): string {
   }
   return colors[status] || "bg-gray-100 text-gray-700"
 }
-

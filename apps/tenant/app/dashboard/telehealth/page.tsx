@@ -46,14 +46,14 @@ export default function TelehealthPage() {
   const [error, setError] = useState<string | null>(null)
   const [selectedAppointmentId, setSelectedAppointmentId] = useState<string | null>(null)
   const [detailsOpen, setDetailsOpen] = useState(false)
-  
+
   // License validation for telehealth feature
-  const { 
-    hasFeature: hasTelehealthLicense, 
-    isLoading: licenseLoading, 
+  const {
+    hasFeature: hasTelehealthLicense,
+    isLoading: licenseLoading,
     error: licenseError,
-    warningMessage 
-  } = useLicenseValidation('telehealth')
+    warningMessage,
+  } = useLicenseValidation("telehealth")
 
   useEffect(() => {
     fetchTelehealthAppointments()
@@ -64,17 +64,17 @@ export default function TelehealthPage() {
       setIsLoading(true)
       setError(null)
 
-      const response = await fetch('/api/appointments?type=telehealth')
+      const response = await fetch("/api/appointments?type=telehealth")
 
       if (!response.ok) {
-        throw new Error('Failed to fetch appointments')
+        throw new Error("Failed to fetch appointments")
       }
 
       const data = await response.json()
       setAppointments(data.data || [])
     } catch (err) {
-      console.error('Error fetching telehealth appointments:', err)
-      setError('Failed to load telehealth appointments')
+      console.error("Error fetching telehealth appointments:", err)
+      setError("Failed to load telehealth appointments")
     } finally {
       setIsLoading(false)
     }
@@ -94,7 +94,7 @@ export default function TelehealthPage() {
   const tomorrow = new Date(today)
   tomorrow.setDate(tomorrow.getDate() + 1)
 
-  const todaySessions = appointments.filter(apt => {
+  const todaySessions = appointments.filter((apt) => {
     const aptDate = new Date(apt.appointmentDate)
     return aptDate >= today && aptDate < tomorrow
   })
@@ -150,20 +150,18 @@ export default function TelehealthPage() {
     return (
       <ProtectedRoute allowedRoles={["admin", "doctor"]}>
         <DashboardLayout>
-          <div className="space-y-6">
+          <div className="space-y-6 p-8">
             <div>
-              <h1 className="text-3xl font-bold text-[#1E3A5F]">Telehealth Pramod</h1>
+              <h1 className="text-3xl font-bold tracking-tight">Telehealth</h1>
               <p className="text-muted-foreground">Virtual consultations and video sessions</p>
             </div>
-            
+
             <Alert className="border-red-200 bg-red-50">
               <Shield className="h-4 w-4 text-red-600" />
-              <Shield className="h-4 w-4 text-red-600" />
               <AlertDescription className="text-red-800">
-                {licenseError 
-                  ? `License validation failed: ${licenseError}` 
-                  : "Your organization does not have access to the Telehealth feature. Please contact your administrator to upgrade your subscription."
-                }
+                {licenseError
+                  ? `License validation failed: ${licenseError}`
+                  : "Your organization does not have access to the Telehealth feature. Please contact your administrator to upgrade your subscription."}
               </AlertDescription>
             </Alert>
           </div>
@@ -175,23 +173,21 @@ export default function TelehealthPage() {
   return (
     <ProtectedRoute allowedRoles={["admin", "doctor"]}>
       <DashboardLayout>
-        <div className="space-y-6">
+        <div className="space-y-6 p-8">
           {/* License Warning */}
           {warningMessage && (
             <Alert className="border-yellow-200 bg-yellow-50">
               <AlertTriangle className="h-4 w-4 text-yellow-600" />
-              <AlertDescription className="text-yellow-800">
-                {warningMessage}
-              </AlertDescription>
+              <AlertDescription className="text-yellow-800">{warningMessage}</AlertDescription>
             </Alert>
           )}
 
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <h1 className="text-3xl font-bold text-[#1E3A5F]">Telehealth</h1>
+              <h1 className="text-3xl font-bold tracking-tight">Telehealth</h1>
               <p className="text-muted-foreground">Virtual consultations and video sessions</p>
             </div>
-            <Button className="bg-[#FF6B35] hover:bg-[#FF6B35]/90">
+            <Button>
               <Video className="mr-2 h-4 w-4" />
               Start Instant Session
             </Button>
@@ -261,13 +257,13 @@ export default function TelehealthPage() {
 
                         <div className="flex flex-col gap-2">
                           <Link href={`/dashboard/telehealth/${appointment.id}`}>
-                            <Button className="w-full bg-[#FF6B35] hover:bg-[#FF6B35]/90">
+                            <Button className="w-full">
                               <Video className="mr-2 h-4 w-4" />
                               Join Session
                             </Button>
                           </Link>
-                          <Button 
-                            variant="outline" 
+                          <Button
+                            variant="outline"
                             size="sm"
                             onClick={() => {
                               setSelectedAppointmentId(appointment.id)
@@ -309,8 +305,8 @@ export default function TelehealthPage() {
                             {formatDateTime(new Date(appointment.appointmentDate))} â€¢ {appointment.duration} minutes
                           </p>
                         </div>
-                        <Button 
-                          variant="outline" 
+                        <Button
+                          variant="outline"
                           size="sm"
                           onClick={() => {
                             setSelectedAppointmentId(appointment.id)
@@ -345,4 +341,3 @@ export default function TelehealthPage() {
     </ProtectedRoute>
   )
 }
-

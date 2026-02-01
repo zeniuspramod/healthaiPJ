@@ -7,7 +7,21 @@ import { Input } from "@healthai/ui"
 import { Badge } from "@healthai/ui"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
 import { Alert, AlertDescription } from "@healthai/ui"
-import { Building2, Bed, UserPlus, Search, Activity, Clock, AlertCircle, CheckCircle, Users, Shield, Loader2, AlertTriangle } from "lucide-react"
+import { Pagination } from "@healthai/ui"
+import {
+  Building2,
+  Bed,
+  UserPlus,
+  Search,
+  Activity,
+  Clock,
+  AlertCircle,
+  CheckCircle,
+  Users,
+  Shield,
+  Loader2,
+  AlertTriangle,
+} from "lucide-react"
 import { formatDate } from "@/lib/utils/date-utils"
 import { useLicenseValidation } from "@/lib/hooks/use-license-validation"
 import Link from "next/link"
@@ -31,13 +45,17 @@ export default function InpatientPage() {
   const [wards, setWards] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
 
+  // Pagination state
+  const [currentPage, setCurrentPage] = useState(1)
+  const [pageSize, setPageSize] = useState(10)
+
   // License validation for inpatient feature
-  const { 
-    hasFeature: hasInpatientLicense, 
-    isLoading: licenseLoading, 
+  const {
+    hasFeature: hasInpatientLicense,
+    isLoading: licenseLoading,
     error: licenseError,
-    warningMessage 
-  } = useLicenseValidation('inpatient')
+    warningMessage,
+  } = useLicenseValidation("inpatient")
 
   // Dialog states
   const [showNewAdmission, setShowNewAdmission] = useState(false)
@@ -66,7 +84,8 @@ export default function InpatientPage() {
 
       if (admissionsRes.ok) {
         const admissionsData = await admissionsRes.json()
-        setAdmissions(admissionsData.admissions || [])
+        const allAdmissions = admissionsData.admissions || []
+        setAdmissions(allAdmissions)
       }
 
       if (wardsRes.ok) {
@@ -83,6 +102,11 @@ export default function InpatientPage() {
   useEffect(() => {
     fetchData()
   }, [])
+
+  // Reset to page 1 when search or ward filter changes
+  useEffect(() => {
+    setCurrentPage(1)
+  }, [searchQuery, selectedWard])
 
   const handleSuccess = () => {
     fetchData()
@@ -104,6 +128,14 @@ export default function InpatientPage() {
 
     return matchesSearch && matchesWard
   })
+
+  // Update total count based on filtered results
+  const filteredTotal = filteredAdmissions.length
+
+  // Apply pagination to filtered results
+  const startIndex = (currentPage - 1) * pageSize
+  const endIndex = startIndex + pageSize
+  const paginatedAdmissions = filteredAdmissions.slice(startIndex, endIndex)
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -140,9 +172,7 @@ export default function InpatientPage() {
   const occupancyRate = totalBeds > 0 ? ((occupiedBeds / totalBeds) * 100).toFixed(1) : "0"
 
   // Flatten all beds for selection
-  const allBeds = wards.flatMap(ward =>
-    ward.beds?.map((bed: any) => ({ ...bed, ward })) || []
-  )
+  const allBeds = wards.flatMap((ward) => ward.beds?.map((bed: any) => ({ ...bed, ward })) || [])
 
   // Show license loading state
   if (licenseLoading) {
@@ -163,19 +193,19 @@ export default function InpatientPage() {
     return (
       <ProtectedRoute allowedRoles={["admin", "doctor", "nurse"]}>
         <DashboardLayout>
-          <div className="space-y-6">
+          <div className="space-y-6 p-8">
+            {/* Header Section - Standardized */}
             <div>
-              <h1 className="text-3xl font-bold text-foreground">Inpatient Management</h1>
+              <h1 className="text-3xl font-bold tracking-tight">Inpatient Management</h1>
               <p className="text-muted-foreground">Manage admissions, beds, and ward assignments</p>
             </div>
-            
+
             <Alert className="border-red-200 bg-red-50">
               <Shield className="h-4 w-4 text-red-600" />
               <AlertDescription className="text-red-800">
-                {licenseError 
-                  ? `License validation failed: ${licenseError}` 
-                  : "Your organization does not have access to the Inpatient Management feature. Please contact your administrator to upgrade your subscription."
-                }
+                {licenseError
+                  ? `License validation failed: ${licenseError}`
+                  : "Your organization does not have access to the Inpatient Management feature. Please contact your administrator to upgrade your subscription."}
               </AlertDescription>
             </Alert>
           </div>
@@ -187,25 +217,23 @@ export default function InpatientPage() {
   return (
     <ProtectedRoute allowedRoles={["admin", "doctor", "nurse"]}>
       <DashboardLayout>
-        <div className="space-y-6">
+        <div className="space-y-6 p-8">
           {/* License Warning */}
           {warningMessage && (
             <Alert className="border-yellow-200 bg-yellow-50">
               <AlertTriangle className="h-4 w-4 text-yellow-600" />
-              <AlertDescription className="text-yellow-800">
-                {warningMessage}
-              </AlertDescription>
+              <AlertDescription className="text-yellow-800">{warningMessage}</AlertDescription>
             </Alert>
           )}
 
-          {/* Header */}
+          {/* Header Section - Standardized */}
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-foreground">Inpatient Management</h1>
+              <h1 className="text-3xl font-bold tracking-tight">Inpatient Management</h1>
               <p className="text-muted-foreground">Manage admissions, beds, and ward assignments</p>
             </div>
-            <Button className="gap-2" onClick={() => setShowNewAdmission(true)}>
-              <UserPlus className="h-4 w-4" />
+            <Button onClick={() => setShowNewAdmission(true)}>
+              <UserPlus className="mr-2 h-4 w-4" />
               New Admission
             </Button>
           </div>
@@ -303,7 +331,7 @@ export default function InpatientPage() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
-                    {filteredAdmissions.map((admission) => {
+                    {paginatedAdmissions.map((admission) => {
                       const patient = admission.patient
                       const doctor = admission.doctor
                       // Handle both direct bed relation and bedAssignments array
@@ -403,6 +431,22 @@ export default function InpatientPage() {
                       )
                     })}
                   </div>
+
+                  {/* Pagination */}
+                  <Pagination
+                    currentPage={currentPage}
+                    totalPages={Math.max(1, Math.ceil(filteredTotal / pageSize))}
+                    pageSize={pageSize}
+                    pageSizeOptions={[10, 25, 50, 100]}
+                    total={filteredTotal}
+                    itemName="admissions"
+                    onPageChange={(page) => setCurrentPage(page)}
+                    onPageSizeChange={(newPageSize) => {
+                      setPageSize(newPageSize)
+                      setCurrentPage(1)
+                    }}
+                    isLoading={loading}
+                  />
                 </CardContent>
               </Card>
             </TabsContent>
@@ -549,11 +593,7 @@ export default function InpatientPage() {
             onSuccess={handleSuccess}
           />
 
-          <NewWardDialog
-            open={showNewWard}
-            onOpenChange={setShowNewWard}
-            onSuccess={handleSuccess}
-          />
+          <NewWardDialog open={showNewWard} onOpenChange={setShowNewWard} onSuccess={handleSuccess} />
 
           {selectedAdmission && (
             <>
@@ -606,4 +646,3 @@ export default function InpatientPage() {
     </ProtectedRoute>
   )
 }
-

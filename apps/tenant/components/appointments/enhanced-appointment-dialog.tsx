@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@healthai/ui"
 import { Button } from "@healthai/ui"
 import { Plus, Check } from "lucide-react"
@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Label } from "@healthai/ui"
 import { Textarea } from "@healthai/ui"
 import { Card, CardContent } from "@healthai/ui"
+import { PatientSearchSelector } from "@/components/patients/patient-search-selector"
 
 interface EnhancedAppointmentDialogProps {
   open?: boolean
@@ -32,7 +33,7 @@ export function EnhancedAppointmentDialog({
 }: EnhancedAppointmentDialogProps) {
   const [internalOpen, setInternalOpen] = useState(false)
   const [currentStep, setCurrentStep] = useState<Step>("details")
-  
+
   // Form data
   const [patientId, setPatientId] = useState(initialPatientId || "")
   const [doctorId, setDoctorId] = useState(initialDoctorId || "")
@@ -134,8 +135,8 @@ export function EnhancedAppointmentDialog({
                     step.completed
                       ? "bg-green-500 text-white"
                       : currentStep === step.id
-                      ? "bg-[#FF6B35] text-white"
-                      : "bg-gray-200 text-gray-600"
+                        ? "bg-[#FF6B35] text-white"
+                        : "bg-gray-200 text-gray-600"
                   }`}
                 >
                   {step.completed ? <Check className="h-4 w-4" /> : index + 1}
@@ -143,11 +144,7 @@ export function EnhancedAppointmentDialog({
                 <span className="text-xs mt-1 text-center">{step.label}</span>
               </div>
               {index < steps.length - 1 && (
-                <div
-                  className={`h-0.5 flex-1 mx-2 ${
-                    step.completed ? "bg-green-500" : "bg-gray-200"
-                  }`}
-                />
+                <div className={`h-0.5 flex-1 mx-2 ${step.completed ? "bg-green-500" : "bg-gray-200"}`} />
               )}
             </div>
           ))}
@@ -159,21 +156,13 @@ export function EnhancedAppointmentDialog({
           {currentStep === "details" && (
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label>Patient *</Label>
-                  <Select value={patientId} onValueChange={setPatientId}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select patient" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {patients?.map((patient) => (
-                        <SelectItem key={patient.id} value={patient.id}>
-                          {patient.firstName} {patient.lastName}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
+                <PatientSearchSelector
+                  value={patientId}
+                  onChange={setPatientId}
+                  label="Patient"
+                  placeholder="Search patient..."
+                  required
+                />
 
                 <div className="space-y-2">
                   <Label>Doctor *</Label>
@@ -256,9 +245,7 @@ export function EnhancedAppointmentDialog({
             <div className="space-y-6">
               <div>
                 <h3 className="text-lg font-semibold mb-2">Payment Details</h3>
-                <p className="text-sm text-muted-foreground">
-                  Complete the payment to confirm your appointment
-                </p>
+                <p className="text-sm text-muted-foreground">Complete the payment to confirm your appointment</p>
               </div>
 
               {/* Appointment Summary */}
@@ -268,18 +255,22 @@ export function EnhancedAppointmentDialog({
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Patient:</span>
                       <span className="font-medium">
-                        {patients?.find(p => p.id === patientId)?.firstName} {patients?.find(p => p.id === patientId)?.lastName}
+                        {patients?.find((p) => p.id === patientId)?.firstName}{" "}
+                        {patients?.find((p) => p.id === patientId)?.lastName}
                       </span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Doctor:</span>
                       <span className="font-medium">
-                        Dr. {doctors?.find(d => d.id === doctorId)?.firstName} {doctors?.find(d => d.id === doctorId)?.lastName}
+                        Dr. {doctors?.find((d) => d.id === doctorId)?.firstName}{" "}
+                        {doctors?.find((d) => d.id === doctorId)?.lastName}
                       </span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Date:</span>
-                      <span className="font-medium">{selectedSlot?.date ? new Date(selectedSlot.date).toLocaleDateString() : "-"}</span>
+                      <span className="font-medium">
+                        {selectedSlot?.date ? new Date(selectedSlot.date).toLocaleDateString() : "-"}
+                      </span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Time:</span>
@@ -382,23 +373,26 @@ export function EnhancedAppointmentDialog({
                 <Check className="h-8 w-8 text-green-600" />
               </div>
               <h3 className="text-xl font-semibold mb-2">Appointment Confirmed!</h3>
-              <p className="text-muted-foreground mb-6">
-                Your appointment has been successfully booked.
-              </p>
+              <p className="text-muted-foreground mb-6">Your appointment has been successfully booked.</p>
               <div className="bg-gray-50 rounded-lg p-4 mb-6 text-left">
                 <div className="grid grid-cols-2 gap-4 text-sm">
                   <div>
                     <span className="text-muted-foreground">Date:</span>
-                    <p className="font-medium">{selectedSlot?.date ? new Date(selectedSlot.date).toLocaleDateString() : "-"}</p>
+                    <p className="font-medium">
+                      {selectedSlot?.date ? new Date(selectedSlot.date).toLocaleDateString() : "-"}
+                    </p>
                   </div>
                   <div>
                     <span className="text-muted-foreground">Time:</span>
-                    <p className="font-medium">{selectedSlot?.startTime} - {selectedSlot?.endTime}</p>
+                    <p className="font-medium">
+                      {selectedSlot?.startTime} - {selectedSlot?.endTime}
+                    </p>
                   </div>
                   <div>
                     <span className="text-muted-foreground">Doctor:</span>
                     <p className="font-medium">
-                      Dr. {doctors?.find(d => d.id === doctorId)?.firstName} {doctors?.find(d => d.id === doctorId)?.lastName}
+                      Dr. {doctors?.find((d) => d.id === doctorId)?.firstName}{" "}
+                      {doctors?.find((d) => d.id === doctorId)?.lastName}
                     </p>
                   </div>
                   <div>

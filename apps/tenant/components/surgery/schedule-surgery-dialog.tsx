@@ -19,9 +19,9 @@ import { Calendar } from "@healthai/ui"
 import { Popover, PopoverContent, PopoverTrigger } from "@healthai/ui"
 import { cn } from "@/lib/utils"
 import { createSurgerySchema } from "@/lib/validations/surgery"
-import { usePatients } from "@/lib/hooks/use-patients"
 import { useOperationTheaters } from "@/lib/hooks/use-operation-theaters"
 import { createSurgery, updateSurgery } from "@/lib/hooks/use-surgeries"
+import { PatientSearchSelector } from "@/components/patients/patient-search-selector"
 
 const fetcher = (url: string) => fetch(url).then((res) => res.json())
 
@@ -42,9 +42,7 @@ export function ScheduleSurgeryDialog({
 }: ScheduleSurgeryDialogProps) {
   const [isLoading, setIsLoading] = useState(false)
   const [isCalendarOpen, setIsCalendarOpen] = useState(false)
-
-  // Fetch real data
-  const { patients } = usePatients({ limit: 100 })
+  const [patientId, setPatientId] = useState(initialData?.patientId || "")
 
   // Fetch doctors directly from users API
   const { data: doctorsData } = useSWR("/api/users?role=doctor&limit=100", fetcher)
@@ -71,6 +69,7 @@ export function ScheduleSurgeryDialog({
   // Reset form when initialData changes
   useEffect(() => {
     if (open && initialData) {
+      setPatientId(initialData.patientId || "")
       form.reset({
         surgeryType: initialData.surgeryType || "elective",
         priority: initialData.priority || "routine",
@@ -83,6 +82,7 @@ export function ScheduleSurgeryDialog({
         preOpNotes: initialData.preOpNotes || "",
       })
     } else if (open && !initialData) {
+      setPatientId("")
       form.reset({
         surgeryType: "elective",
         priority: "routine",
@@ -130,30 +130,21 @@ export function ScheduleSurgeryDialog({
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
-              <FormField
-                control={form.control}
-                name="patientId"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Patient</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select patient" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        {patients?.map((patient) => (
-                          <SelectItem key={patient.id} value={patient.id}>
-                            {patient.firstName} {patient.lastName} (MRN: {patient.mrn})
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Patient *</label>
+                <PatientSearchSelector
+                  value={patientId}
+                  onChange={(value) => {
+                    setPatientId(value)
+                    form.setValue("patientId", value)
+                  }}
+                  placeholder="Search patient..."
+                  required
+                />
+                {form.formState.errors.patientId && (
+                  <p className="text-sm text-destructive">{form.formState.errors.patientId.message}</p>
                 )}
-              />
+              </div>
               <FormField
                 control={form.control}
                 name="surgeonId"

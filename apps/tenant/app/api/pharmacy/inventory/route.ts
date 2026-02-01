@@ -1,100 +1,56 @@
 import { NextResponse } from "next/server"
 import { auth } from "@/auth"
-import { getDbClient } from "@/lib/db-client"
 import { withLicense } from "@/lib/middleware/license-validation"
+import { TenantPharmacyService } from "@/lib/services/tenant-pharmacy-service"
 
-export const GET = withLicense('pharmacy', async (req: Request) => {
-    try {
-        const session = await auth()
-        if (!session) {
-            return new NextResponse("Unauthorized", { status: 401 })
-        }
-
-        const { searchParams } = new URL(req.url)
-        const medicationId = searchParams.get("medicationId")
-
-        if (!medicationId) {
-            return new NextResponse("Medication ID is required", { status: 400 })
-        }
-
-        const db = await getDbClient();
-        const movements = await db.stockMovement.findMany({
-            where: {
-                tenantId: session.user.tenantId,
-                medicationId,
-            },
-            orderBy: {
-                createdAt: "desc",
-            },
-        })
-
-        return NextResponse.json(movements)
-    } catch (error) {
-        console.error("[INVENTORY_GET]", error)
-        return new NextResponse("Internal Error", { status: 500 })
+export const GET = withLicense("pharmacy", async (req: Request) => {
+  try {
+    const session = await auth()
+    if (!session) {
+      return new NextResponse("Unauthorized", { status: 401 })
     }
+
+    const { searchParams } = new URL(req.url)
+    const medicationId = searchParams.get("medicationId")
+
+    if (!medicationId) {
+      return new NextResponse("Medication ID is required", { status: 400 })
+    }
+
+    // Use service to get stock movements
+    const movements = await TenantPharmacyService.getStockMovements(session.user.tenantId, medicationId)
+
+    return NextResponse.json(movements)
+  } catch (error) {
+    console.error("[INVENTORY_GET]", error)
+    return new NextResponse("Internal Error", { status: 500 })
+  }
 })
 
-export const POST = withLicense('pharmacy', async (req: Request) => {
-    try {
-        const session = await auth()
-        if (!session) {
-            return new NextResponse("Unauthorized", { status: 401 })
-        }
-
-        const body = await req.json()
-        const { medicationId, type, quantity, notes } = body
-
-        if (!medicationId || !type || !quantity) {
-            return new NextResponse("Missing required fields", { status: 400 })
-        }
-
-        const db = await getDbClient();
-
-        const medication = await db.medication.findUnique({
-            where: { id: medicationId },
-        })
-
-        if (!medication) {
-            return new NextResponse("Medication not found", { status: 404 })
-        }
-
-        let newStock = medication.stock
-        const qty = typeof quantity === 'string' ? parseInt(quantity) : quantity
-
-        if (type === "purchase" || type === "return") {
-            newStock += qty
-        } else if (type === "dispensed" || type === "expired" || type === "adjustment") {
-            newStock -= qty
-        }
-
-        if (newStock < 0) {
-            return new NextResponse("Insufficient stock", { status: 400 })
-        }
-
-        const result = await db.$transaction([
-            db.medication.update({
-                where: { id: medicationId },
-                data: {
-                    stock: newStock,
-                },
-            }),
-            db.stockMovement.create({
-                data: {
-                    tenantId: session.user.tenantId,
-                    medicationId,
-                    movementType: type,
-                    quantity: qty,
-                    previousStock: medication.stock,
-                    newStock,
-                    notes,
-                },
-            }),
-        ])
-
-        return NextResponse.json(result[1])
-    } catch (error) {
-        console.error("[INVENTORY_POST]", error)
-        return new NextResponse("Internal Error", { status: 500 })
+export const POST = withLicense("pharmacy", async (req: Request) => {
+  try {
+    const session = await auth()
+    if (!session) {
+      return new NextResponse("Unauthorized", { status: 401 })
     }
+
+    const body = await req.json()
+
+    // Use service to create stock movement
+    const movement = await TenantPharmacyService.createStockMovement(session.user.tenantId, body)
+
+    return NextResponse.json(movement)
+  } catch (error: any) {
+    console.error("[INVENTORY_POST]", error)
+    if (error.message?.includes("Missing required fields")) {
+      return new NextResponse(error.message, { status: 400 })
+    }
+    if (error.message?.includes("not found")) {
+      return new NextResponse(error.message, { status: 404 })
+    }
+    if (error.message?.includes("Insufficient stock")) {
+      return new NextResponse(error.message, { status: 400 })
+    }
+    return new NextResponse("Internal Error", { status: 500 })
+  }
 })

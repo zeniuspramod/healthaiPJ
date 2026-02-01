@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import { auth } from "@/auth"
-import { getDbClient } from "@/lib/db-client"
+import { TenantTreatmentPlanService } from "@/lib/services/tenant-treatment-plan-service"
 
 export async function GET(req: Request) {
   try {
@@ -10,49 +10,21 @@ export async function GET(req: Request) {
     }
 
     const { searchParams } = new URL(req.url)
-    const patientId = searchParams.get("patientId")
-    const status = searchParams.get("status")
+    const patientId = searchParams.get("patientId") || undefined
+    const status = searchParams.get("status") || undefined
+    const search = searchParams.get("search") || undefined
+    const page = parseInt(searchParams.get("page") || "1")
+    const pageSize = parseInt(searchParams.get("pageSize") || "10")
 
-    const whereClause: any = {
-      tenantId: session.user.tenantId,
-    }
-
-    if (patientId) {
-      whereClause.patientId = patientId
-    }
-
-    if (status && status !== "all") {
-      whereClause.status = status
-    }
-
-    const db = await getDbClient();
-    const plans = await db.treatmentPlan.findMany({
-      where: whereClause,
-      include: {
-        patient: {
-          select: {
-            id: true,
-            firstName: true,
-            lastName: true,
-            dateOfBirth: true,
-            gender: true,
-            mrn: true,
-          },
-        },
-        doctor: {
-          select: {
-            id: true,
-            firstName: true,
-            lastName: true,
-          },
-        },
-      },
-      orderBy: {
-        startDate: "desc",
-      },
+    const result = await TenantTreatmentPlanService.findMany(session.user.tenantId, {
+      patientId,
+      status,
+      search,
+      page,
+      pageSize,
     })
 
-    return NextResponse.json({ plans })
+    return NextResponse.json(result)
   } catch (error) {
     console.error("[TREATMENT_PLANS_GET]", error)
     return new NextResponse("Internal Error", { status: 500 })
@@ -67,7 +39,14 @@ export async function POST(req: Request) {
     }
 
     const body = await req.json()
-    const {
+    const { patientId, doctorId, diagnosis, goals, medications, procedures, followUp, startDate, endDate, status } =
+      body
+
+    if (!patientId || !doctorId || !diagnosis || !startDate || !status) {
+      return NextResponse.json({ error: "Missing required fields" }, { status: 400 })
+    }
+
+    const plan = await TenantTreatmentPlanService.create(session.user.tenantId, {
       patientId,
       doctorId,
       diagnosis,
@@ -75,60 +54,14 @@ export async function POST(req: Request) {
       medications,
       procedures,
       followUp,
-      startDate,
-      endDate,
+      startDate: new Date(startDate),
+      endDate: endDate ? new Date(endDate) : null,
       status,
-    } = body
-
-    if (!patientId || !doctorId || !diagnosis || !startDate || !status) {
-      return NextResponse.json(
-        { error: "Missing required fields" },
-        { status: 400 }
-      )
-    }
-
-    const db = await getDbClient();
-    const plan = await db.treatmentPlan.create({
-      data: {
-        tenantId: session.user.tenantId,
-        patientId,
-        doctorId,
-        diagnosis,
-        goals: goals || "",
-        medications: medications || "",
-        procedures: procedures || "",
-        followUp: followUp || "",
-        startDate: new Date(startDate),
-        endDate: endDate ? new Date(endDate) : null,
-        status,
-      },
-      include: {
-        patient: {
-          select: {
-            id: true,
-            firstName: true,
-            lastName: true,
-            dateOfBirth: true,
-            gender: true,
-            mrn: true,
-          },
-        },
-        doctor: {
-          select: {
-            id: true,
-            firstName: true,
-            lastName: true,
-          },
-        },
-      },
     })
 
     return NextResponse.json(plan)
   } catch (error) {
     console.error("[TREATMENT_PLANS_POST]", error)
-    return NextResponse.json(
-      { error: "Failed to create treatment plan" },
-      { status: 500 }
-    )
+    return NextResponse.json({ error: "Failed to create treatment plan" }, { status: 500 })
   }
 }

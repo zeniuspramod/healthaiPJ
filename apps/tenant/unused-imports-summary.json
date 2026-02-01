@@ -1,0 +1,12 @@
+{
+  "total": 1,
+  "files": {
+    "app/actions/license-actions.ts": [
+      {
+        "line": 3,
+        "column": 10,
+        "variable": "LicenseValidationService"
+      }
+    ]
+  }
+}

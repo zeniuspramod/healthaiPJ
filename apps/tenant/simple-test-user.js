@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 
+/* eslint-disable no-restricted-syntax -- Test/utility script with hardcoded URLs for development */
+
 /**
  * Simple Test User Creation
  * Creates a test user using direct SQL to avoid Prisma client issues

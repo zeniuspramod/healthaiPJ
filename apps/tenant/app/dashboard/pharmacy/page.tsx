@@ -9,7 +9,18 @@ import { Input } from "@healthai/ui"
 import { Badge } from "@healthai/ui"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
 import { Alert, AlertDescription } from "@healthai/ui"
-import { Pill, Search, Package, AlertTriangle, CheckCircle, TrendingDown, FileText, Activity, Shield, Loader2 } from "lucide-react"
+import {
+  Pill,
+  Search,
+  Package,
+  AlertTriangle,
+  CheckCircle,
+  TrendingDown,
+  FileText,
+  Activity,
+  Shield,
+  Loader2,
+} from "lucide-react"
 import { formatDate } from "@/lib/utils/date-utils"
 import { getInitials } from "@/lib/utils/format-utils" // Renamed to avoid conflict
 import { useLicenseValidation } from "@/lib/hooks/use-license-validation"
@@ -29,8 +40,8 @@ export default function PharmacyPage() {
     hasFeature: hasPharmacyLicense,
     isLoading: licenseLoading,
     error: licenseError,
-    warningMessage
-  } = useLicenseValidation('pharmacy')
+    warningMessage,
+  } = useLicenseValidation("pharmacy")
 
   interface Medication {
     id: string
@@ -147,7 +158,10 @@ export default function PharmacyPage() {
   const lowStockCount = mockMedications.filter((m) => m.status === "low-stock").length
   const outOfStockCount = mockMedications.filter((m) => m.status === "out-of-stock").length
   const pendingPrescriptions = mockPrescriptionOrders.filter((p) => p.status === "pending").length
-  const totalInventoryValue = mockMedications.reduce((sum, med) => sum + (med.stockQuantity || 0) * (med.unitPrice || 0), 0)
+  const totalInventoryValue = mockMedications.reduce(
+    (sum, med) => sum + (med.stockQuantity || 0) * (med.unitPrice || 0),
+    0
+  )
 
   // Show license loading state
   if (licenseLoading) {
@@ -168,9 +182,9 @@ export default function PharmacyPage() {
     return (
       <ProtectedRoute allowedRoles={["admin", "doctor", "nurse"]}>
         <DashboardLayout>
-          <div className="space-y-6">
+          <div className="space-y-6 p-8">
             <div>
-              <h1 className="text-3xl font-bold text-foreground">Pharmacy Management</h1>
+              <h1 className="text-3xl font-bold tracking-tight">Pharmacy Management</h1>
               <p className="text-muted-foreground">Manage medications, prescriptions, and inventory</p>
             </div>
 
@@ -179,8 +193,7 @@ export default function PharmacyPage() {
               <AlertDescription className="text-red-800">
                 {licenseError
                   ? `License validation failed: ${licenseError}`
-                  : "Your organization does not have access to the Pharmacy Management feature. Please contact your administrator to upgrade your subscription."
-                }
+                  : "Your organization does not have access to the Pharmacy Management feature. Please contact your administrator to upgrade your subscription."}
               </AlertDescription>
             </Alert>
           </div>
@@ -192,30 +205,28 @@ export default function PharmacyPage() {
   return (
     <ProtectedRoute allowedRoles={["admin", "doctor", "nurse"]}>
       <DashboardLayout>
-        <div className="space-y-6">
+        <div className="space-y-6 p-8">
           {/* License Warning */}
           {warningMessage && (
             <Alert className="border-yellow-200 bg-yellow-50">
               <AlertTriangle className="h-4 w-4 text-yellow-600" />
-              <AlertDescription className="text-yellow-800">
-                {warningMessage}
-              </AlertDescription>
+              <AlertDescription className="text-yellow-800">{warningMessage}</AlertDescription>
             </Alert>
           )}
 
           {/* Header */}
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-foreground">Pharmacy Management</h1>
+              <h1 className="text-3xl font-bold tracking-tight">Pharmacy Management</h1>
               <p className="text-muted-foreground">Manage medications, prescriptions, and inventory</p>
             </div>
             <div className="flex gap-2">
-              <Button variant="outline" className="gap-2 bg-transparent">
-                <Package className="h-4 w-4" />
+              <Button variant="outline">
+                <Package className="mr-2 h-4 w-4" />
                 Add Stock
               </Button>
-              <Button className="gap-2">
-                <Pill className="h-4 w-4" />
+              <Button>
+                <Pill className="mr-2 h-4 w-4" />
                 Add Medication
               </Button>
             </div>
@@ -594,4 +605,3 @@ export default function PharmacyPage() {
     </ProtectedRoute>
   )
 }
-

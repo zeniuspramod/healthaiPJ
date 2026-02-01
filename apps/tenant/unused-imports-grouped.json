@@ -1,0 +1,3064 @@
+﻿{
+  "app/dashboard/surveys/page.tsx": [
+    {
+      "Column": 10,
+      "Variable": "selectedSurvey",
+      "Line": 17
+    },
+    {
+      "Column": 26,
+      "Variable": "setSelectedSurvey",
+      "Line": 17
+    }
+  ],
+  "lib/services/database-connection-manager.ts": [
+    {
+      "Column": 32,
+      "Variable": "tenantId",
+      "Line": 36
+    }
+  ],
+  "app/api/pharmacy/transactions/route.ts": [
+    {
+      "Column": 51,
+      "Variable": "req",
+      "Line": 6
+    }
+  ],
+  "components/surgery/surgery-calendar.tsx": [
+    {
+      "Column": 1,
+      "Variable": "useState",
+      "Line": 3
+    },
+    {
+      "Column": 11,
+      "Variable": "getDayContent",
+      "Line": 42
+    }
+  ],
+  "app/api/departments/route.ts": [
+    {
+      "Column": 27,
+      "Variable": "request",
+      "Line": 10
+    }
+  ],
+  "components/database-connection-example.tsx": [
+    {
+      "Column": 20,
+      "Variable": "useEffect",
+      "Line": 14
+    }
+  ],
+  "app/api/tenant/config/route.ts": [
+    {
+      "Column": 27,
+      "Variable": "req",
+      "Line": 5
+    }
+  ],
+  "app/api/ai/config/route.ts": [
+    {
+      "Column": 27,
+      "Variable": "req",
+      "Line": 5
+    }
+  ],
+  "app/api/outpatient/visits/[visitId]/route.ts": [
+    {
+      "Column": 5,
+      "Variable": "req",
+      "Line": 6
+    }
+  ],
+  "app/api/billing/rate-lists/route.ts": [
+    {
+      "Column": 27,
+      "Variable": "request",
+      "Line": 6
+    }
+  ],
+  "components/surgery/surgery-details-card.tsx": [
+    {
+      "Column": 1,
+      "Variable": "Separator",
+      "Line": 6
+    },
+    {
+      "Column": 10,
+      "Variable": "Clock",
+      "Line": 8
+    },
+    {
+      "Column": 46,
+      "Variable": "AlertCircle",
+      "Line": 8
+    }
+  ],
+  "components/patients/patient-forms/edit-insurance-dialog.tsx": [
+    {
+      "Column": 1,
+      "Variable": "format",
+      "Line": 13
+    }
+  ],
+  "app/api/laboratory/imaging/upload/route.ts": [
+    {
+      "Column": 15,
+      "Variable": "prisma",
+      "Line": 192
+    }
+  ],
+  "components/patients/profile/symptom-tracker.tsx": [
+    {
+      "Column": 20,
+      "Variable": "TrendingUp",
+      "Line": 3
+    },
+    {
+      "Column": 32,
+      "Variable": "AlertCircle",
+      "Line": 3
+    },
+    {
+      "Column": 45,
+      "Variable": "Calendar",
+      "Line": 3
+    }
+  ],
+  "app/api/external/patients/[id]/appointments/route.ts": [
+    {
+      "Column": 34,
+      "Variable": "findFirstTenantFiltered",
+      "Line": 3
+    },
+    {
+      "Column": 34,
+      "Variable": "authenticatedCaller",
+      "Line": 34
+    }
+  ],
+  "components/appointments/enhanced-calendar.tsx": [
+    {
+      "Column": 16,
+      "Variable": "CardContent",
+      "Line": 4
+    }
+  ],
+  "components/patients/patient-forms/medical-history-form.tsx": [
+    {
+      "Column": 1,
+      "Variable": "Textarea",
+      "Line": 5
+    }
+  ],
+  "app/api/external/patients/[id]/appointments/route.test.ts": [
+    {
+      "Column": 40,
+      "Variable": "middlewares",
+      "Line": 10
+    },
+    {
+      "Column": 34,
+      "Variable": "findFirstTenantFiltered",
+      "Line": 30
+    },
+    {
+      "Column": 11,
+      "Variable": "response",
+      "Line": 199
+    }
+  ],
+  "components/dashboard-layout.tsx": [
+    {
+      "Column": 3,
+      "Variable": "UserPlus",
+      "Line": 15
+    },
+    {
+      "Column": 3,
+      "Variable": "DollarSign",
+      "Line": 52
+    },
+    {
+      "Column": 34,
+      "Variable": "hasLicense",
+      "Line": 78
+    }
+  ],
+  "../../packages/services/src/diagnostic/capacity-service.ts": [
+    {
+      "Column": 44,
+      "Variable": "endTime",
+      "Line": 963
+    },
+    {
+      "Column": 24,
+      "Variable": "fetchHolidays",
+      "Line": 1026
+    },
+    {
+      "Column": 18,
+      "Variable": "isDateHoliday",
+      "Line": 1052
+    },
+    {
+      "Column": 24,
+      "Variable": "calculateStaffBasedCapacity",
+      "Line": 1075
+    }
+  ],
+  "app/api/laboratory/tests/route.ts": [
+    {
+      "Column": 10,
+      "Variable": "NextRequest",
+      "Line": 1
+    }
+  ],
+  "lib/validation/cross-portal-consistency.ts": [
+    {
+      "Column": 1,
+      "Variable": "AuthIdentityService",
+      "Line": 7
+    }
+  ],
+  "app/dashboard/communications/page.tsx": [
+    {
+      "Column": 1,
+      "Variable": "Badge",
+      "Line": 8
+    },
+    {
+      "Column": 39,
+      "Variable": "TrendingUp",
+      "Line": 10
+    },
+    {
+      "Column": 72,
+      "Variable": "AlertCircle",
+      "Line": 10
+    },
+    {
+      "Column": 9,
+      "Variable": "stats",
+      "Line": 54
+    },
+    {
+      "Column": 9,
+      "Variable": "channelStats",
+      "Line": 61
+    },
+    {
+      "Column": 10,
+      "Variable": "getStatusBadgeColor",
+      "Line": 166
+    }
+  ],
+  "app/api/inpatient/beds/[id]/route.ts": [
+    {
+      "Column": 5,
+      "Variable": "req",
+      "Line": 7
+    },
+    {
+      "Column": 5,
+      "Variable": "req",
+      "Line": 137
+    }
+  ],
+  "app/api/inpatient/beds/[id]/release/route.ts": [
+    {
+      "Column": 5,
+      "Variable": "req",
+      "Line": 6
+    }
+  ],
+  "app/api/telehealth/[appointmentId]/join-info/route.ts": [
+    {
+      "Column": 10,
+      "Variable": "NextRequest",
+      "Line": 1
+    },
+    {
+      "Column": 5,
+      "Variable": "request",
+      "Line": 7
+    }
+  ],
+  "components/pharmacy/pos-interface-advanced.tsx": [
+    {
+      "Column": 68,
+      "Variable": "Barcode",
+      "Line": 10
+    }
+  ],
+  "app/api/inpatient/wards/route.ts": [
+    {
+      "Column": 52,
+      "Variable": "req",
+      "Line": 6
+    },
+    {
+      "Column": 86,
+      "Variable": "amenities",
+      "Line": 56
+    }
+  ],
+  "components/laboratory/file-upload-zone.tsx": [
+    {
+      "Column": 40,
+      "Variable": "ImageIcon",
+      "Line": 4
+    }
+  ],
+  "../../packages/services/src/platform/platform-integration-service.ts": [
+    {
+      "Column": 10,
+      "Variable": "ManagementClient",
+      "Line": 1
+    },
+    {
+      "Column": 10,
+      "Variable": "HealthCheckResult",
+      "Line": 18
+    },
+    {
+      "Column": 50,
+      "Variable": "context",
+      "Line": 372
+    }
+  ],
+  "components/pharmacy/pos-interface.tsx": [
+    {
+      "Column": 10,
+      "Variable": "error",
+      "Line": 95
+    }
+  ],
+  "lib/auth-context.tsx": [
+    {
+      "Column": 24,
+      "Variable": "email",
+      "Line": 73
+    },
+    {
+      "Column": 39,
+      "Variable": "password",
+      "Line": 73
+    },
+    {
+      "Column": 57,
+      "Variable": "role",
+      "Line": 73
+    },
+    {
+      "Column": 23,
+      "Variable": "license",
+      "Line": 109
+    }
+  ],
+  "components/patients/profile/care-gaps-card.tsx": [
+    {
+      "Column": 23,
+      "Variable": "CheckCircle",
+      "Line": 4
+    },
+    {
+      "Column": 36,
+      "Variable": "Clock",
+      "Line": 4
+    },
+    {
+      "Column": 43,
+      "Variable": "Bell",
+      "Line": 4
+    },
+    {
+      "Column": 1,
+      "Variable": "Badge",
+      "Line": 5
+    }
+  ],
+  "app/api/integrations/[id]/override/route.ts": [
+    {
+      "Column": 30,
+      "Variable": "request",
+      "Line": 73
+    }
+  ],
+  "components/pharmacy/dispense-dialog.tsx": [
+    {
+      "Column": 3,
+      "Variable": "AlertTriangle",
+      "Line": 24
+    },
+    {
+      "Column": 3,
+      "Variable": "CheckCircle",
+      "Line": 25
+    },
+    {
+      "Column": 9,
+      "Variable": "allInStock",
+      "Line": 213
+    }
+  ],
+  "app/api/payments/razorpay/create-order/route.ts": [
+    {
+      "Column": 23,
+      "Variable": "NextResponse",
+      "Line": 8
+    }
+  ],
+  "app/reset-password/page.tsx": [
+    {
+      "Column": 9,
+      "Variable": "router",
+      "Line": 23
+    }
+  ],
+  "components/surgery/ot-status-board.tsx": [
+    {
+      "Column": 1,
+      "Variable": "ScrollArea",
+      "Line": 7
+    }
+  ],
+  "app/api/laboratory/orders/route.ts": [
+    {
+      "Column": 10,
+      "Variable": "NextRequest",
+      "Line": 1
+    }
+  ],
+  "app/api/appointments/slots/[slotId]/route.ts": [
+    {
+      "Column": 3,
+      "Variable": "request",
+      "Line": 56
+    }
+  ],
+  "../../packages/integrations/src/adapters/messaging/telegram.ts": [
+    {
+      "Column": 13,
+      "Variable": "config",
+      "Line": 7
+    }
+  ],
+  "lib/services/appointment-conflict-service.ts": [
+    {
+      "Column": 10,
+      "Variable": "startHour",
+      "Line": 192
+    },
+    {
+      "Column": 21,
+      "Variable": "startMinute",
+      "Line": 192
+    },
+    {
+      "Column": 10,
+      "Variable": "endHour",
+      "Line": 193
+    },
+    {
+      "Column": 19,
+      "Variable": "endMinute",
+      "Line": 193
+    }
+  ],
+  "components/surgery/schedule-surgery-dialog.tsx": [
+    {
+      "Column": 1,
+      "Variable": "z",
+      "Line": 6
+    },
+    {
+      "Column": 10,
+      "Variable": "isCalendarOpen",
+      "Line": 44
+    },
+    {
+      "Column": 26,
+      "Variable": "setIsCalendarOpen",
+      "Line": 44
+    }
+  ],
+  "components/telehealth/video-room.tsx": [
+    {
+      "Column": 36,
+      "Variable": "AlertCircle",
+      "Line": 6
+    },
+    {
+      "Column": 11,
+      "Variable": "handleEndCall",
+      "Line": 201
+    }
+  ],
+  "app/api/dashboard/stats/route.ts": [
+    {
+      "Column": 1,
+      "Variable": "LicenseValidationService",
+      "Line": 5
+    },
+    {
+      "Column": 27,
+      "Variable": "request",
+      "Line": 12
+    }
+  ],
+  "../../packages/services/src/diagnostic/lab-order-service.ts": [
+    {
+      "Column": 1,
+      "Variable": "DiagnosticTypes",
+      "Line": 2
+    },
+    {
+      "Column": 32,
+      "Variable": "orderId",
+      "Line": 266
+    },
+    {
+      "Column": 5,
+      "Variable": "userId",
+      "Line": 698
+    },
+    {
+      "Column": 5,
+      "Variable": "userId",
+      "Line": 717
+    },
+    {
+      "Column": 5,
+      "Variable": "userId",
+      "Line": 736
+    },
+    {
+      "Column": 5,
+      "Variable": "userId",
+      "Line": 755
+    },
+    {
+      "Column": 5,
+      "Variable": "userId",
+      "Line": 774
+    },
+    {
+      "Column": 5,
+      "Variable": "userId",
+      "Line": 792
+    }
+  ],
+  "../../packages/services/src/diagnostic/message-queue-service.ts": [
+    {
+      "Column": 1,
+      "Variable": "DiagnosticTypes",
+      "Line": 2
+    },
+    {
+      "Column": 38,
+      "Variable": "tenantId",
+      "Line": 104
+    },
+    {
+      "Column": 15,
+      "Variable": "createWhatsAppProvider",
+      "Line": 106
+    }
+  ],
+  "../../packages/services/src/platform/analytics/dashboard-visualization.ts": [
+    {
+      "Column": 23,
+      "Variable": "activity",
+      "Line": 77
+    }
+  ],
+  "../../packages/services/src/auth/user-resolver-service.ts": [
+    {
+      "Column": 24,
+      "Variable": "ApplicationClient",
+      "Line": 6
+    },
+    {
+      "Column": 1,
+      "Variable": "DatabaseIsolationService",
+      "Line": 7
+    }
+  ],
+  "app/api/internal/admins/route.ts": [
+    {
+      "Column": 1,
+      "Variable": "getDbClient",
+      "Line": 2
+    }
+  ],
+  "app/api/master/geography/countries/route.ts": [
+    {
+      "Column": 27,
+      "Variable": "req",
+      "Line": 5
+    }
+  ],
+  "../../packages/services/src/telehealth-service.ts": [
+    {
+      "Column": 1,
+      "Variable": "ApplicationClient",
+      "Line": 1
+    },
+    {
+      "Column": 15,
+      "Variable": "dailyProvider",
+      "Line": 442
+    }
+  ],
+  "app/dashboard/integrations/page.tsx": [
+    {
+      "Column": 1,
+      "Variable": "useSession",
+      "Line": 7
+    },
+    {
+      "Column": 1,
+      "Variable": "IntegrationCategory",
+      "Line": 41
+    },
+    {
+      "Column": 21,
+      "Variable": "setTemplates",
+      "Line": 81
+    },
+    {
+      "Column": 10,
+      "Variable": "tenantInfo",
+      "Line": 83
+    },
+    {
+      "Column": 47,
+      "Variable": "category",
+      "Line": 257
+    }
+  ],
+  "../../packages/services/src/diagnostic/home-collection-service.ts": [
+    {
+      "Column": 11,
+      "Variable": "appointmentIds",
+      "Line": 276
+    }
+  ],
+  "../../packages/ui/src/components/whatsapp-template-preview.tsx": [
+    {
+      "Column": 27,
+      "Variable": "parts",
+      "Line": 49
+    },
+    {
+      "Column": 25,
+      "Variable": "currentIndex",
+      "Line": 50
+    },
+    {
+      "Column": 27,
+      "Variable": "patterns",
+      "Line": 53
+    }
+  ],
+  "components/communications/message-thread.tsx": [
+    {
+      "Column": 34,
+      "Variable": "AvatarImage",
+      "Line": 5
+    }
+  ],
+  "components/staff/staff-filters.tsx": [
+    {
+      "Column": 1,
+      "Variable": "React",
+      "Line": 3
+    }
+  ],
+  "app/api/config/route.ts": [
+    {
+      "Column": 27,
+      "Variable": "req",
+      "Line": 5
+    }
+  ],
+  "app/api/medical-records/[id]/route.ts": [
+    {
+      "Column": 3,
+      "Variable": "req",
+      "Line": 6
+    },
+    {
+      "Column": 3,
+      "Variable": "req",
+      "Line": 83
+    }
+  ],
+  "components/clinical/treatment-plan-details.tsx": [
+    {
+      "Column": 32,
+      "Variable": "Clock",
+      "Line": 15
+    },
+    {
+      "Column": 39,
+      "Variable": "AlertCircle",
+      "Line": 15
+    }
+  ],
+  "components/patients/profile/journey-map.tsx": [
+    {
+      "Column": 36,
+      "Variable": "ArrowRight",
+      "Line": 3
+    },
+    {
+      "Column": 52,
+      "Variable": "idx",
+      "Line": 48
+    }
+  ],
+  "components/patients/profile/vital-signs-card.tsx": [
+    {
+      "Column": 73,
+      "Variable": "ChartIcon",
+      "Line": 3
+    }
+  ],
+  "../../packages/services/src/shared/csv-import-service.ts": [
+    {
+      "Column": 9,
+      "Variable": "filename",
+      "Line": 197
+    }
+  ],
+  "lib/services/ai-scheduler-service.ts": [
+    {
+      "Column": 9,
+      "Variable": "reasonForVisit",
+      "Line": 96
+    }
+  ],
+  "app/dashboard/page.tsx": [
+    {
+      "Column": 132,
+      "Variable": "DollarSign",
+      "Line": 9
+    },
+    {
+      "Column": 15,
+      "Variable": "activeLicenses",
+      "Line": 24
+    },
+    {
+      "Column": 16,
+      "Variable": "licenseLoading",
+      "Line": 25
+    },
+    {
+      "Column": 14,
+      "Variable": "licenseStale",
+      "Line": 27
+    }
+  ],
+  "app/api/laboratory/orders/[id]/payment/route.ts": [
+    {
+      "Column": 5,
+      "Variable": "request",
+      "Line": 143
+    }
+  ],
+  "lib/middleware/license-validation.ts": [
+    {
+      "Column": 17,
+      "Variable": "request",
+      "Line": 15
+    },
+    {
+      "Column": 35,
+      "Variable": "context",
+      "Line": 15
+    },
+    {
+      "Column": 14,
+      "Variable": "license",
+      "Line": 148
+    }
+  ],
+  "app/api/clinical/patients/route.ts": [
+    {
+      "Column": 27,
+      "Variable": "req",
+      "Line": 5
+    }
+  ],
+  "components/clinical/record-viewer.tsx": [
+    {
+      "Column": 1,
+      "Variable": "Badge",
+      "Line": 11
+    }
+  ],
+  "app/api/referrals/route.ts": [
+    {
+      "Column": 10,
+      "Variable": "NextRequest",
+      "Line": 1
+    }
+  ],
+  "../../packages/services/src/platform/cleanup-orchestration-service.ts": [
+    {
+      "Column": 35,
+      "Variable": "TenantDiagnosticData",
+      "Line": 3
+    },
+    {
+      "Column": 1,
+      "Variable": "path",
+      "Line": 6
+    },
+    {
+      "Column": 20,
+      "Variable": "parseDatabaseUrl",
+      "Line": 731
+    },
+    {
+      "Column": 48,
+      "Variable": "tenantId",
+      "Line": 816
+    },
+    {
+      "Column": 50,
+      "Variable": "tenantId",
+      "Line": 835
+    },
+    {
+      "Column": 68,
+      "Variable": "params",
+      "Line": 835
+    },
+    {
+      "Column": 78,
+      "Variable": "params",
+      "Line": 850
+    },
+    {
+      "Column": 54,
+      "Variable": "tenantId",
+      "Line": 876
+    },
+    {
+      "Column": 72,
+      "Variable": "params",
+      "Line": 876
+    }
+  ],
+  "components/appointments/appointment-filters.tsx": [
+    {
+      "Column": 1,
+      "Variable": "React",
+      "Line": 3
+    },
+    {
+      "Column": 36,
+      "Variable": "X",
+      "Line": 5
+    }
+  ],
+  "components/surgery/create-ot-dialog.tsx": [
+    {
+      "Column": 1,
+      "Variable": "z",
+      "Line": 6
+    }
+  ],
+  "components/patients/charts/medication-adherence-chart.tsx": [
+    {
+      "Column": 45,
+      "Variable": "dayIdx",
+      "Line": 167
+    }
+  ],
+  "app/api/clinical/records/[id]/route.ts": [
+    {
+      "Column": 5,
+      "Variable": "req",
+      "Line": 7
+    },
+    {
+      "Column": 13,
+      "Variable": "treatment",
+      "Line": 85
+    },
+    {
+      "Column": 13,
+      "Variable": "vitals",
+      "Line": 88
+    },
+    {
+      "Column": 5,
+      "Variable": "req",
+      "Line": 133
+    }
+  ],
+  "../../packages/services/src/diagnostic/queue-service.ts": [
+    {
+      "Column": 5,
+      "Variable": "sampleDetails",
+      "Line": 415
+    }
+  ],
+  "app/api/laboratory/tests/[id]/route.ts": [
+    {
+      "Column": 10,
+      "Variable": "NextRequest",
+      "Line": 1
+    },
+    {
+      "Column": 53,
+      "Variable": "request",
+      "Line": 74
+    }
+  ],
+  "components/patients/charts/symptom-analysis-chart.tsx": [
+    {
+      "Column": 1,
+      "Variable": "format",
+      "Line": 7
+    }
+  ],
+  "app/api/master/timezones/route.ts": [
+    {
+      "Column": 27,
+      "Variable": "req",
+      "Line": 5
+    }
+  ],
+  "components/patients/patient-forms/consent-form.tsx": [
+    {
+      "Column": 1,
+      "Variable": "Checkbox",
+      "Line": 6
+    }
+  ],
+  "app/api/register-tenant/route.ts": [
+    {
+      "Column": 1,
+      "Variable": "NextResponse",
+      "Line": 1
+    }
+  ],
+  "components/laboratory/lab-test-form.tsx": [
+    {
+      "Column": 25,
+      "Variable": "Edit",
+      "Line": 31
+    }
+  ],
+  "app/dashboard/pharmacy/page.tsx": [
+    {
+      "Column": 1,
+      "Variable": "getInitials",
+      "Line": 14
+    },
+    {
+      "Column": 10,
+      "Variable": "activeTab",
+      "Line": 23
+    },
+    {
+      "Column": 21,
+      "Variable": "setActiveTab",
+      "Line": 23
+    }
+  ],
+  "app/api/laboratory/orders/[id]/route.ts": [
+    {
+      "Column": 27,
+      "Variable": "request",
+      "Line": 6
+    },
+    {
+      "Column": 30,
+      "Variable": "request",
+      "Line": 66
+    }
+  ],
+  "../../packages/services/src/diagnostic/unified-appointment-service.ts": [
+    {
+      "Column": 33,
+      "Variable": "t",
+      "Line": 82
+    },
+    {
+      "Column": 5,
+      "Variable": "doctorId",
+      "Line": 371
+    },
+    {
+      "Column": 11,
+      "Variable": "db",
+      "Line": 373
+    },
+    {
+      "Column": 27,
+      "Variable": "endTime",
+      "Line": 389
+    },
+    {
+      "Column": 5,
+      "Variable": "db",
+      "Line": 464
+    },
+    {
+      "Column": 5,
+      "Variable": "tenantId",
+      "Line": 465
+    }
+  ],
+  "../../packages/services/src/platform/tenant-notification-service.ts": [
+    {
+      "Column": 1,
+      "Variable": "getManagementClient",
+      "Line": 6
+    },
+    {
+      "Column": 1,
+      "Variable": "ManagementTypes",
+      "Line": 7
+    },
+    {
+      "Column": 5,
+      "Variable": "tenantId",
+      "Line": 558
+    },
+    {
+      "Column": 5,
+      "Variable": "tenantId",
+      "Line": 588
+    },
+    {
+      "Column": 5,
+      "Variable": "tenantId",
+      "Line": 618
+    },
+    {
+      "Column": 5,
+      "Variable": "tenantId",
+      "Line": 644
+    }
+  ],
+  "lib/hooks/use-license-validation.ts": [
+    {
+      "Column": 1,
+      "Variable": "LicenseType",
+      "Line": 3
+    }
+  ],
+  "app/dashboard/appointments/page.tsx": [
+    {
+      "Column": 41,
+      "Variable": "Input",
+      "Line": 5
+    },
+    {
+      "Column": 16,
+      "Variable": "TabsContent",
+      "Line": 6
+    },
+    {
+      "Column": 27,
+      "Variable": "Plus",
+      "Line": 7
+    },
+    {
+      "Column": 70,
+      "Variable": "Search",
+      "Line": 7
+    },
+    {
+      "Column": 9,
+      "Variable": "today",
+      "Line": 60
+    }
+  ],
+  "app/api/clinical/records/filter-options/route.ts": [
+    {
+      "Column": 27,
+      "Variable": "req",
+      "Line": 5
+    }
+  ],
+  "../../packages/services/src/auth-service.ts": [
+    {
+      "Column": 1,
+      "Variable": "bcrypt",
+      "Line": 2
+    },
+    {
+      "Column": 42,
+      "Variable": "password",
+      "Line": 17
+    },
+    {
+      "Column": 45,
+      "Variable": "password",
+      "Line": 68
+    }
+  ],
+  "../../packages/services/src/diagnostic/schedule-service.ts": [
+    {
+      "Column": 19,
+      "Variable": "addWeeks",
+      "Line": 2
+    },
+    {
+      "Column": 29,
+      "Variable": "format",
+      "Line": 2
+    }
+  ],
+  "app/api/auth/callback/route.ts": [
+    {
+      "Column": 1,
+      "Variable": "cookies",
+      "Line": 2
+    }
+  ],
+  "app/api/integrations/[id]/route.ts": [
+    {
+      "Column": 30,
+      "Variable": "req",
+      "Line": 36
+    }
+  ],
+  "app/api/pharmacy/discounts/route.ts": [
+    {
+      "Column": 27,
+      "Variable": "req",
+      "Line": 5
+    },
+    {
+      "Column": 28,
+      "Variable": "req",
+      "Line": 22
+    }
+  ],
+  "app/api/telehealth/[appointmentId]/end/route.ts": [
+    {
+      "Column": 10,
+      "Variable": "NextRequest",
+      "Line": 1
+    }
+  ],
+  "app/api/doctors/[id]/schedule/route.ts": [
+    {
+      "Column": 3,
+      "Variable": "request",
+      "Line": 32
+    }
+  ],
+  "components/ai/ed-triage-card.tsx": [
+    {
+      "Column": 1,
+      "Variable": "Badge",
+      "Line": 6
+    },
+    {
+      "Column": 23,
+      "Variable": "AlertTriangle",
+      "Line": 8
+    },
+    {
+      "Column": 38,
+      "Variable": "CheckCircle",
+      "Line": 8
+    }
+  ],
+  "app/api/patients/[id]/insurance/[policyId]/route.ts": [
+    {
+      "Column": 5,
+      "Variable": "request",
+      "Line": 69
+    }
+  ],
+  "app/dashboard/doctor-schedules/page.tsx": [
+    {
+      "Column": 1,
+      "Variable": "Button",
+      "Line": 7
+    }
+  ],
+  "components/ai/discharge-plan-card.tsx": [
+    {
+      "Column": 23,
+      "Variable": "AlertTriangle",
+      "Line": 8
+    }
+  ],
+  "components/appointments/calendar-day-view.tsx": [
+    {
+      "Column": 1,
+      "Variable": "Button",
+      "Line": 4
+    },
+    {
+      "Column": 1,
+      "Variable": "AppointmentQuickView",
+      "Line": 8
+    },
+    {
+      "Column": 9,
+      "Variable": "getDefaultDate",
+      "Line": 62
+    }
+  ],
+  "components/payments/payment-dialog.tsx": [
+    {
+      "Column": 5,
+      "Variable": "AlertCircle",
+      "Line": 29
+    },
+    {
+      "Column": 12,
+      "Variable": "qrCodeUrl",
+      "Line": 143
+    },
+    {
+      "Column": 23,
+      "Variable": "setQrCodeUrl",
+      "Line": 143
+    }
+  ],
+  "app/api/auth/forgot-password/route.ts": [
+    {
+      "Column": 23,
+      "Variable": "NextResponse",
+      "Line": 1
+    }
+  ],
+  "components/appointments/appointment-calendar.tsx": [
+    {
+      "Column": 52,
+      "Variable": "Button",
+      "Line": 19
+    }
+  ],
+  "../../packages/services/src/infrastructure/database-configuration-service.ts": [
+    {
+      "Column": 9,
+      "Variable": "region",
+      "Line": 644
+    },
+    {
+      "Column": 19,
+      "Variable": "dbInstance",
+      "Line": 651
+    }
+  ],
+  "../../packages/services/src/platform/tenant-service.ts": [
+    {
+      "Column": 3,
+      "Variable": "ApplicationClient",
+      "Line": 3
+    },
+    {
+      "Column": 3,
+      "Variable": "sendTenantAdminWelcomeEmail",
+      "Line": 14
+    },
+    {
+      "Column": 3,
+      "Variable": "sendTenantAdminPasswordResetEmail",
+      "Line": 15
+    }
+  ],
+  "components/outpatient/visit-details-dialog.tsx": [
+    {
+      "Column": 39,
+      "Variable": "Clock",
+      "Line": 6
+    }
+  ],
+  "../../packages/services/src/auth/user-creation-service.ts": [
+    {
+      "Column": 24,
+      "Variable": "ApplicationClient",
+      "Line": 1
+    },
+    {
+      "Column": 89,
+      "Variable": "ManagementTypes",
+      "Line": 1
+    },
+    {
+      "Column": 1,
+      "Variable": "bcrypt",
+      "Line": 4
+    }
+  ],
+  "components/patients/profile/clinical-timeline.tsx": [
+    {
+      "Column": 30,
+      "Variable": "FileText",
+      "Line": 3
+    }
+  ],
+  "app/api/external/metrics/health/route.ts": [
+    {
+      "Column": 34,
+      "Variable": "authenticatedCaller",
+      "Line": 72
+    },
+    {
+      "Column": 56,
+      "Variable": "detailed",
+      "Line": 150
+    },
+    {
+      "Column": 38,
+      "Variable": "detailed",
+      "Line": 213
+    }
+  ],
+  "app/api/laboratory/orders/[id]/download-pdf/route.ts": [
+    {
+      "Column": 5,
+      "Variable": "request",
+      "Line": 8
+    }
+  ],
+  "../../packages/integrations/src/adapters/voice/deepgram-provider.ts": [
+    {
+      "Column": 13,
+      "Variable": "client",
+      "Line": 20
+    },
+    {
+      "Column": 29,
+      "Variable": "callConfig",
+      "Line": 65
+    }
+  ],
+  "lib/services/tenant-configuration-service.ts": [
+    {
+      "Column": 1,
+      "Variable": "getDbClient",
+      "Line": 1
+    }
+  ],
+  "components/patients/profile/vital-signs-input.tsx": [
+    {
+      "Column": 20,
+      "Variable": "Plus",
+      "Line": 9
+    }
+  ],
+  "components/patients/profile/lab-orders-table.tsx": [
+    {
+      "Column": 45,
+      "Variable": "patientId",
+      "Line": 16
+    }
+  ],
+  "../../packages/services/src/diagnostic/result-delivery-service.ts": [
+    {
+      "Column": 1,
+      "Variable": "DiagnosticTypes",
+      "Line": 2
+    }
+  ],
+  "components/theme-provider.tsx": [
+    {
+      "Column": 1,
+      "Variable": "React",
+      "Line": 3
+    }
+  ],
+  "../../packages/services/src/diagnostic/payment-service.ts": [
+    {
+      "Column": 5,
+      "Variable": "collectedBy",
+      "Line": 98
+    },
+    {
+      "Column": 5,
+      "Variable": "reason",
+      "Line": 229
+    }
+  ],
+  "components/appointments/appointment-details-dialog.tsx": [
+    {
+      "Column": 1,
+      "Variable": "cn",
+      "Line": 25
+    }
+  ],
+  "components/clinical/lab-order-manager.tsx": [
+    {
+      "Column": 24,
+      "Variable": "Plus",
+      "Line": 17
+    }
+  ],
+  "components/clinical/prescription-manager.tsx": [
+    {
+      "Column": 3,
+      "Variable": "Textarea",
+      "Line": 21
+    },
+    {
+      "Column": 39,
+      "Variable": "CheckCircle",
+      "Line": 30
+    }
+  ],
+  "app/api/inpatient/admissions/[id]/route.ts": [
+    {
+      "Column": 5,
+      "Variable": "req",
+      "Line": 7
+    },
+    {
+      "Column": 5,
+      "Variable": "req",
+      "Line": 235
+    }
+  ],
+  "app/api/ai/schedule-appointment/route.ts": [
+    {
+      "Column": 1,
+      "Variable": "createAppointment",
+      "Line": 4
+    }
+  ],
+  "app/api/treatment-plans/[id]/route.ts": [
+    {
+      "Column": 3,
+      "Variable": "req",
+      "Line": 6
+    },
+    {
+      "Column": 3,
+      "Variable": "req",
+      "Line": 87
+    }
+  ],
+  "app/api/health/route.ts": [
+    {
+      "Column": 27,
+      "Variable": "request",
+      "Line": 9
+    },
+    {
+      "Column": 28,
+      "Variable": "request",
+      "Line": 172
+    }
+  ],
+  "components/treatment-plans/new-treatment-plan-dialog.tsx": [
+    {
+      "Column": 5,
+      "Variable": "DialogFooter",
+      "Line": 9
+    },
+    {
+      "Column": 12,
+      "Variable": "currentRecurringTask",
+      "Line": 214
+    },
+    {
+      "Column": 19,
+      "Variable": "result",
+      "Line": 557
+    }
+  ],
+  "../../packages/ui/src/components/dropdown-menu.tsx": [
+    {
+      "Column": 21,
+      "Variable": "ChevronRightIcon",
+      "Line": 5
+    }
+  ],
+  "app/api/appointments/[id]/route.ts": [
+    {
+      "Column": 23,
+      "Variable": "NextResponse",
+      "Line": 1
+    },
+    {
+      "Column": 5,
+      "Variable": "request",
+      "Line": 12
+    },
+    {
+      "Column": 5,
+      "Variable": "request",
+      "Line": 82
+    }
+  ],
+  "app/api/laboratory/packages/route.ts": [
+    {
+      "Column": 10,
+      "Variable": "NextRequest",
+      "Line": 1
+    },
+    {
+      "Column": 23,
+      "Variable": "code",
+      "Line": 19
+    }
+  ],
+  "app/api/appointments/[id]/payment/refund/route.ts": [
+    {
+      "Column": 3,
+      "Variable": "params",
+      "Line": 24
+    }
+  ],
+  "app/api/master/organization-types/route.ts": [
+    {
+      "Column": 27,
+      "Variable": "req",
+      "Line": 5
+    }
+  ],
+  "app/api/pharmacy/coupons/validate/route.ts": [
+    {
+      "Column": 28,
+      "Variable": "req",
+      "Line": 5
+    }
+  ],
+  "app/api/billing/invoices/route.ts": [
+    {
+      "Column": 10,
+      "Variable": "NextRequest",
+      "Line": 1
+    }
+  ],
+  "app/api/external/patients/[id]/records/route.ts": [
+    {
+      "Column": 34,
+      "Variable": "findFirstTenantFiltered",
+      "Line": 3
+    },
+    {
+      "Column": 34,
+      "Variable": "authenticatedCaller",
+      "Line": 34
+    },
+    {
+      "Column": 13,
+      "Variable": "type",
+      "Line": 44
+    }
+  ],
+  "app/api/doctors/[id]/availability/[availabilityId]/route.ts": [
+    {
+      "Column": 3,
+      "Variable": "request",
+      "Line": 6
+    }
+  ],
+  "../../packages/integrations/src/adapters/analytics/mixpanel.ts": [
+    {
+      "Column": 13,
+      "Variable": "getAuthHeader",
+      "Line": 26
+    }
+  ],
+  "components/schedules/doctor-schedule-manager.tsx": [
+    {
+      "Column": 9,
+      "Variable": "toggleScheduleActive",
+      "Line": 92
+    }
+  ],
+  "../../packages/services/src/diagnostic/campaign-service.ts": [
+    {
+      "Column": 23,
+      "Variable": "campaignMessage",
+      "Line": 127
+    }
+  ],
+  "app/api/clinical/records/doctors/route.ts": [
+    {
+      "Column": 1,
+      "Variable": "NextResponse",
+      "Line": 1
+    }
+  ],
+  "app/api/laboratory/results/[id]/route.ts": [
+    {
+      "Column": 27,
+      "Variable": "request",
+      "Line": 6
+    }
+  ],
+  "lib/middleware/external-api-auth.ts": [
+    {
+      "Column": 39,
+      "Variable": "routeContext",
+      "Line": 160
+    }
+  ],
+  "../../packages/services/src/omni-agent/conversation-service.ts": [
+    {
+      "Column": 1,
+      "Variable": "DiagnosticTypes",
+      "Line": 2
+    }
+  ],
+  "components/patients/patient-forms/personal-info-form.tsx": [
+    {
+      "Column": 1,
+      "Variable": "Textarea",
+      "Line": 4
+    }
+  ],
+  "app/api/surgeries/route.ts": [
+    {
+      "Column": 10,
+      "Variable": "NextRequest",
+      "Line": 1
+    }
+  ],
+  "app/api/laboratory/imaging/[id]/route.ts": [
+    {
+      "Column": 27,
+      "Variable": "request",
+      "Line": 6
+    }
+  ],
+  "components/patients/communication/email-editor.tsx": [
+    {
+      "Column": 11,
+      "Variable": "insertTemplate",
+      "Line": 102
+    }
+  ],
+  "app/api/laboratory/samples/route.ts": [
+    {
+      "Column": 10,
+      "Variable": "NextRequest",
+      "Line": 1
+    }
+  ],
+  "components/laboratory/result-entry-form.tsx": [
+    {
+      "Column": 5,
+      "Variable": "Badge",
+      "Line": 17
+    }
+  ],
+  "lib/middleware/api-protection.ts": [
+    {
+      "Column": 39,
+      "Variable": "routeContext",
+      "Line": 31
+    }
+  ],
+  "../../packages/ui/src/components/whatsapp-template-card.tsx": [
+    {
+      "Column": 1,
+      "Variable": "React",
+      "Line": 3
+    }
+  ],
+  "../../packages/services/src/platform/billing-service.ts": [
+    {
+      "Column": 15,
+      "Variable": "bankingDetail",
+      "Line": 196
+    }
+  ],
+  "app/api/patients/[id]/route.ts": [
+    {
+      "Column": 5,
+      "Variable": "request",
+      "Line": 12
+    },
+    {
+      "Column": 5,
+      "Variable": "request",
+      "Line": 122
+    }
+  ],
+  "../../packages/services/src/platform/analytics/base-analytics.ts": [
+    {
+      "Column": 19,
+      "Variable": "to",
+      "Line": 53
+    }
+  ],
+  "../../packages/services/src/diagnostic/lab-test-service.ts": [
+    {
+      "Column": 5,
+      "Variable": "filters",
+      "Line": 107
+    }
+  ],
+  "components/patients/profile/outcomes-list.tsx": [
+    {
+      "Column": 25,
+      "Variable": "CheckCircle2",
+      "Line": 7
+    }
+  ],
+  "lib/services/appointment-conflict-service.example.ts": [
+    {
+      "Column": 3,
+      "Variable": "date",
+      "Line": 156
+    }
+  ],
+  "app/api/appointments/[id]/payment/route.ts": [
+    {
+      "Column": 3,
+      "Variable": "request",
+      "Line": 31
+    }
+  ],
+  "components/patients/charts/vital-signs-chart.tsx": [
+    {
+      "Column": 94,
+      "Variable": "ReferenceArea",
+      "Line": 3
+    }
+  ],
+  "components/clinical/assessment-form.tsx": [
+    {
+      "Column": 1,
+      "Variable": "z",
+      "Line": 13
+    }
+  ],
+  "app/api/laboratory/results/route.ts": [
+    {
+      "Column": 10,
+      "Variable": "NextRequest",
+      "Line": 1
+    }
+  ],
+  "app/api/referrals/[id]/route.ts": [
+    {
+      "Column": 10,
+      "Variable": "NextRequest",
+      "Line": 1
+    },
+    {
+      "Column": 5,
+      "Variable": "request",
+      "Line": 8
+    },
+    {
+      "Column": 5,
+      "Variable": "request",
+      "Line": 76
+    }
+  ],
+  "app/api/doctors/[id]/availability/route.ts": [
+    {
+      "Column": 3,
+      "Variable": "request",
+      "Line": 6
+    }
+  ],
+  "components/laboratory/lab-package-form.tsx": [
+    {
+      "Column": 5,
+      "Variable": "ScrollArea",
+      "Line": 25
+    },
+    {
+      "Column": 5,
+      "Variable": "Card",
+      "Line": 27
+    },
+    {
+      "Column": 25,
+      "Variable": "Package",
+      "Line": 29
+    },
+    {
+      "Column": 79,
+      "Variable": "checked",
+      "Line": 257
+    }
+  ],
+  "components/patients/communication/whatsapp-editor.tsx": [
+    {
+      "Column": 38,
+      "Variable": "FileText",
+      "Line": 7
+    },
+    {
+      "Column": 48,
+      "Variable": "Smile",
+      "Line": 7
+    }
+  ],
+  "app/api/users/change-password/route.ts": [
+    {
+      "Column": 23,
+      "Variable": "NextResponse",
+      "Line": 1
+    }
+  ],
+  "app/api/test-db/route.ts": [
+    {
+      "Column": 27,
+      "Variable": "request",
+      "Line": 10
+    }
+  ],
+  "../../packages/services/src/platform/platform-campaign-service.ts": [
+    {
+      "Column": 17,
+      "Variable": "entityType",
+      "Line": 344
+    }
+  ],
+  "app/api/inpatient/wards/[id]/route.ts": [
+    {
+      "Column": 5,
+      "Variable": "req",
+      "Line": 7
+    },
+    {
+      "Column": 5,
+      "Variable": "req",
+      "Line": 142
+    }
+  ],
+  "app/actions/license-actions.ts": [
+    {
+      "Column": 10,
+      "Variable": "LicenseValidationService",
+      "Line": 3
+    },
+    {
+      "Column": 52,
+      "Variable": "tenantId",
+      "Line": 56
+    }
+  ],
+  "../../packages/services/src/diagnostic/test-catalog-service.ts": [
+    {
+      "Column": 1,
+      "Variable": "LabTestService",
+      "Line": 14
+    },
+    {
+      "Column": 1,
+      "Variable": "PackageService",
+      "Line": 15
+    },
+    {
+      "Column": 1,
+      "Variable": "ImagingServiceService",
+      "Line": 16
+    },
+    {
+      "Column": 18,
+      "Variable": "synthesizeNormalRange",
+      "Line": 339
+    }
+  ],
+  "components/patients/patient-forms/edit-lifestyle-dialog.tsx": [
+    {
+      "Column": 1,
+      "Variable": "Input",
+      "Line": 6
+    }
+  ],
+  "components/laboratory/order-manager.tsx": [
+    {
+      "Column": 30,
+      "Variable": "setSelectedCategory",
+      "Line": 128
+    }
+  ],
+  "../../packages/services/src/slot-generation-service.ts": [
+    {
+      "Column": 35,
+      "Variable": "reason",
+      "Line": 209
+    }
+  ],
+  "components/clinical/consultation-view.tsx": [
+    {
+      "Column": 10,
+      "Variable": "error",
+      "Line": 135
+    }
+  ],
+  "app/dashboard/laboratory/page.tsx": [
+    {
+      "Column": 1,
+      "Variable": "formatCurrency",
+      "Line": 36
+    },
+    {
+      "Column": 11,
+      "Variable": "config",
+      "Line": 41
+    },
+    {
+      "Column": 32,
+      "Variable": "patientsLoading",
+      "Line": 42
+    }
+  ],
+  "app/api/clinical/plans/[id]/route.ts": [
+    {
+      "Column": 5,
+      "Variable": "req",
+      "Line": 6
+    },
+    {
+      "Column": 5,
+      "Variable": "req",
+      "Line": 84
+    }
+  ],
+  "app/api/external/patients/[id]/prescriptions/route.ts": [
+    {
+      "Column": 34,
+      "Variable": "findFirstTenantFiltered",
+      "Line": 3
+    },
+    {
+      "Column": 34,
+      "Variable": "authenticatedCaller",
+      "Line": 34
+    }
+  ],
+  "components/patients/profile/lab-results-table.tsx": [
+    {
+      "Column": 10,
+      "Variable": "ExternalLink",
+      "Line": 7
+    },
+    {
+      "Column": 47,
+      "Variable": "patientId",
+      "Line": 16
+    }
+  ],
+  "../../packages/services/src/platform/administrator-provisioning-service.ts": [
+    {
+      "Column": 24,
+      "Variable": "getTenantContext",
+      "Line": 9
+    },
+    {
+      "Column": 10,
+      "Variable": "getApplicationClient",
+      "Line": 10
+    },
+    {
+      "Column": 1,
+      "Variable": "bcrypt",
+      "Line": 15
+    },
+    {
+      "Column": 29,
+      "Variable": "PASSWORD_LENGTH",
+      "Line": 93
+    },
+    {
+      "Column": 9,
+      "Variable": "firstName",
+      "Line": 190
+    },
+    {
+      "Column": 9,
+      "Variable": "lastName",
+      "Line": 191
+    },
+    {
+      "Column": 19,
+      "Variable": "loginUrl",
+      "Line": 206
+    },
+    {
+      "Column": 19,
+      "Variable": "loginUrl",
+      "Line": 244
+    },
+    {
+      "Column": 27,
+      "Variable": "result",
+      "Line": 1167
+    }
+  ],
+  "app/api/integrations/[id]/test/route.ts": [
+    {
+      "Column": 25,
+      "Variable": "IntegrationConfigurationService",
+      "Line": 4
+    },
+    {
+      "Column": 5,
+      "Variable": "req",
+      "Line": 33
+    }
+  ],
+  "components/patients/profile/communication-hub.tsx": [
+    {
+      "Column": 10,
+      "Variable": "formatDate",
+      "Line": 7
+    }
+  ],
+  "app/api/payments/config/route.ts": [
+    {
+      "Column": 27,
+      "Variable": "request",
+      "Line": 11
+    }
+  ],
+  "app/api/admin/validation/cross-portal-consistency/route.ts": [
+    {
+      "Column": 23,
+      "Variable": "NextResponse",
+      "Line": 1
+    },
+    {
+      "Column": 27,
+      "Variable": "request",
+      "Line": 11
+    }
+  ],
+  "app/api/auth/mfa/setup/route.ts": [
+    {
+      "Column": 23,
+      "Variable": "NextResponse",
+      "Line": 1
+    },
+    {
+      "Column": 28,
+      "Variable": "request",
+      "Line": 11
+    }
+  ],
+  "app/dashboard/patients/[id]/page.tsx": [
+    {
+      "Column": 10,
+      "Variable": "useEffect",
+      "Line": 3
+    },
+    {
+      "Column": 30,
+      "Variable": "FileText",
+      "Line": 10
+    },
+    {
+      "Column": 1,
+      "Variable": "formatDateTime",
+      "Line": 11
+    },
+    {
+      "Column": 1,
+      "Variable": "LifestyleCard",
+      "Line": 18
+    },
+    {
+      "Column": 1,
+      "Variable": "ClinicalTimeline",
+      "Line": 20
+    },
+    {
+      "Column": 1,
+      "Variable": "CommunicationHub",
+      "Line": 23
+    },
+    {
+      "Column": 1,
+      "Variable": "PrescriptionsList",
+      "Line": 24
+    },
+    {
+      "Column": 1,
+      "Variable": "LabResultsList",
+      "Line": 25
+    },
+    {
+      "Column": 1,
+      "Variable": "SymptomsList",
+      "Line": 28
+    },
+    {
+      "Column": 1,
+      "Variable": "OutcomesList",
+      "Line": 30
+    },
+    {
+      "Column": 1,
+      "Variable": "TelehealthRecordingsCard",
+      "Line": 39
+    },
+    {
+      "Column": 9,
+      "Variable": "prescriptions",
+      "Line": 84
+    },
+    {
+      "Column": 9,
+      "Variable": "symptomLogs",
+      "Line": 87
+    },
+    {
+      "Column": 9,
+      "Variable": "surveyResponses",
+      "Line": 89
+    }
+  ],
+  "lib/middleware/database-helpers.ts": [
+    {
+      "Column": 1,
+      "Variable": "TenantContext",
+      "Line": 3
+    },
+    {
+      "Column": 35,
+      "Variable": "tenantId",
+      "Line": 24
+    },
+    {
+      "Column": 3,
+      "Variable": "values",
+      "Line": 281
+    }
+  ],
+  "app/api/triage/[id]/route.ts": [
+    {
+      "Column": 5,
+      "Variable": "req",
+      "Line": 19
+    },
+    {
+      "Column": 5,
+      "Variable": "req",
+      "Line": 99
+    }
+  ],
+  "../../packages/ui/src/components/collapsible.tsx": [
+    {
+      "Column": 1,
+      "Variable": "React",
+      "Line": 3
+    }
+  ],
+  "components/patients/profile/communication-preferences-card.tsx": [
+    {
+      "Column": 45,
+      "Variable": "Clock",
+      "Line": 4
+    },
+    {
+      "Column": 1,
+      "Variable": "Badge",
+      "Line": 6
+    }
+  ],
+  "../../packages/services/src/integrations/integration-inheritance-service.ts": [
+    {
+      "Column": 10,
+      "Variable": "ApplicationClient",
+      "Line": 1
+    },
+    {
+      "Column": 29,
+      "Variable": "ManagementClient",
+      "Line": 1
+    }
+  ],
+  "app/api/patients/[id]/telehealth-recordings/route.ts": [
+    {
+      "Column": 5,
+      "Variable": "request",
+      "Line": 10
+    }
+  ],
+  "components/pharmacy/new-sale-dialog.tsx": [
+    {
+      "Column": 19,
+      "Variable": "invoiceData",
+      "Line": 181
+    }
+  ],
+  "../../packages/services/src/diagnostic/whatsapp-bot-service.ts": [
+    {
+      "Column": 1,
+      "Variable": "createWhatsAppProvider",
+      "Line": 2
+    },
+    {
+      "Column": 15,
+      "Variable": "nextState",
+      "Line": 88
+    },
+    {
+      "Column": 15,
+      "Variable": "action",
+      "Line": 89
+    },
+    {
+      "Column": 15,
+      "Variable": "leadData",
+      "Line": 92
+    },
+    {
+      "Column": 9,
+      "Variable": "conversation",
+      "Line": 165
+    },
+    {
+      "Column": 9,
+      "Variable": "userMessage",
+      "Line": 167
+    }
+  ],
+  "app/dashboard/clinical-ai/page.tsx": [
+    {
+      "Column": 10,
+      "Variable": "labReportFile",
+      "Line": 30
+    },
+    {
+      "Column": 25,
+      "Variable": "setLabReportFile",
+      "Line": 30
+    }
+  ],
+  "components/clinical/ward-manager.tsx": [
+    {
+      "Column": 1,
+      "Variable": "Badge",
+      "Line": 11
+    },
+    {
+      "Column": 1,
+      "Variable": "Button",
+      "Line": 12
+    },
+    {
+      "Column": 1,
+      "Variable": "ScrollArea",
+      "Line": 13
+    }
+  ],
+  "app/api/telehealth/sessions/route.ts": [
+    {
+      "Column": 10,
+      "Variable": "NextRequest",
+      "Line": 1
+    }
+  ],
+  "../../packages/services/src/infrastructure/database-isolation-service.ts": [
+    {
+      "Column": 15,
+      "Variable": "stdout",
+      "Line": 752
+    },
+    {
+      "Column": 26,
+      "Variable": "filteredStderr",
+      "Line": 759
+    },
+    {
+      "Column": 18,
+      "Variable": "escapeCommandLineArgument",
+      "Line": 828
+    }
+  ],
+  "app/api/pharmacy/sales/route.ts": [
+    {
+      "Column": 23,
+      "Variable": "NextResponse",
+      "Line": 1
+    }
+  ],
+  "../../packages/services/src/platform/analytics/revenue-analytics.ts": [
+    {
+      "Column": 10,
+      "Variable": "subMonths",
+      "Line": 3
+    },
+    {
+      "Column": 47,
+      "Variable": "format",
+      "Line": 3
+    },
+    {
+      "Column": 23,
+      "Variable": "revenueByPlan",
+      "Line": 222
+    }
+  ],
+  "components/appointments/calendar-week-view.tsx": [
+    {
+      "Column": 1,
+      "Variable": "AppointmentQuickView",
+      "Line": 7
+    },
+    {
+      "Column": 9,
+      "Variable": "getDefaultDate",
+      "Line": 69
+    }
+  ],
+  "../../packages/services/src/diagnostic/test-parameter-service.ts": [
+    {
+      "Column": 15,
+      "Variable": "db",
+      "Line": 293
+    }
+  ],
+  "components/patients/add-patient-dialog.tsx": [
+    {
+      "Column": 20,
+      "Variable": "useEffect",
+      "Line": 21
+    }
+  ],
+  "components/patients/profile/upcoming-appointments-card.tsx": [
+    {
+      "Column": 1,
+      "Variable": "formatDateTime",
+      "Line": 6
+    }
+  ],
+  "../../packages/services/src/integrations/integration-configuration-service.ts": [
+    {
+      "Column": 29,
+      "Variable": "ManagementClient",
+      "Line": 1
+    },
+    {
+      "Column": 1,
+      "Variable": "TenantConfigService",
+      "Line": 3
+    },
+    {
+      "Column": 9,
+      "Variable": "adminId",
+      "Line": 195
+    },
+    {
+      "Column": 9,
+      "Variable": "adminType",
+      "Line": 196
+    },
+    {
+      "Column": 15,
+      "Variable": "startTime",
+      "Line": 430
+    }
+  ],
+  "app/api/external/patients/[id]/lab-results/route.ts": [
+    {
+      "Column": 34,
+      "Variable": "findFirstTenantFiltered",
+      "Line": 3
+    },
+    {
+      "Column": 34,
+      "Variable": "authenticatedCaller",
+      "Line": 35
+    }
+  ],
+  "components/patients/patient-forms/lifestyle-form.tsx": [
+    {
+      "Column": 1,
+      "Variable": "Input",
+      "Line": 2
+    },
+    {
+      "Column": 1,
+      "Variable": "Textarea",
+      "Line": 4
+    }
+  ],
+  "app/api/vital-signs/route.ts": [
+    {
+      "Column": 23,
+      "Variable": "NextResponse",
+      "Line": 1
+    }
+  ],
+  "components/appointments/enhanced-appointment-dialog.tsx": [
+    {
+      "Column": 10,
+      "Variable": "appointmentId",
+      "Line": 46
+    },
+    {
+      "Column": 40,
+      "Variable": "paymentData",
+      "Line": 93
+    }
+  ],
+  "../../packages/ui/src/components/whatsapp-button-editor.tsx": [
+    {
+      "Column": 8,
+      "Variable": "React",
+      "Line": 3
+    }
+  ],
+  "scripts/production-migration.ts": [
+    {
+      "Column": 20,
+      "Variable": "BATCH_SIZE",
+      "Line": 92
+    },
+    {
+      "Column": 21,
+      "Variable": "migrationResults",
+      "Line": 652
+    }
+  ],
+  "app/api/external/metrics/analytics/route.ts": [
+    {
+      "Column": 34,
+      "Variable": "authenticatedCaller",
+      "Line": 95
+    }
+  ],
+  "../../packages/services/src/diagnostic/imaging-order-service.ts": [
+    {
+      "Column": 1,
+      "Variable": "DiagnosticTypes",
+      "Line": 2
+    },
+    {
+      "Column": 5,
+      "Variable": "userId",
+      "Line": 534
+    },
+    {
+      "Column": 5,
+      "Variable": "userId",
+      "Line": 553
+    },
+    {
+      "Column": 5,
+      "Variable": "userId",
+      "Line": 571
+    },
+    {
+      "Column": 5,
+      "Variable": "deliveryMode",
+      "Line": 1098
+    }
+  ],
+  "../../packages/services/src/omni-agent/omnichannel-orchestrator.ts": [
+    {
+      "Column": 75,
+      "Variable": "config",
+      "Line": 477
+    }
+  ],
+  "app/dashboard/triage/page.tsx": [
+    {
+      "Column": 27,
+      "Variable": "User",
+      "Line": 12
+    },
+    {
+      "Column": 33,
+      "Variable": "AlertCircle",
+      "Line": 12
+    },
+    {
+      "Column": 72,
+      "Variable": "Droplets",
+      "Line": 12
+    },
+    {
+      "Column": 22,
+      "Variable": "level",
+      "Line": 345
+    }
+  ],
+  "components/pharmacy/stock-manager.tsx": [
+    {
+      "Column": 9,
+      "Variable": "getTransactionTypeLabel",
+      "Line": 234
+    }
+  ],
+  "../../packages/integrations/src/adapters/email/aws-ses.ts": [
+    {
+      "Column": 9,
+      "Variable": "endpoint",
+      "Line": 31
+    }
+  ],
+  "components/communications/send-message-dialog.tsx": [
+    {
+      "Column": 9,
+      "Variable": "ChannelIcon",
+      "Line": 45
+    }
+  ],
+  "app/api/laboratory/packages/[id]/route.ts": [
+    {
+      "Column": 10,
+      "Variable": "NextRequest",
+      "Line": 1
+    },
+    {
+      "Column": 5,
+      "Variable": "request",
+      "Line": 8
+    },
+    {
+      "Column": 23,
+      "Variable": "code",
+      "Line": 60
+    },
+    {
+      "Column": 5,
+      "Variable": "request",
+      "Line": 123
+    }
+  ],
+  "app/api/operation-theaters/[id]/route.ts": [
+    {
+      "Column": 5,
+      "Variable": "request",
+      "Line": 6
+    },
+    {
+      "Column": 5,
+      "Variable": "request",
+      "Line": 78
+    }
+  ],
+  "app/api/laboratory/results/upload/route.ts": [
+    {
+      "Column": 23,
+      "Variable": "NextResponse",
+      "Line": 1
+    },
+    {
+      "Column": 1,
+      "Variable": "getDbClient",
+      "Line": 3
+    },
+    {
+      "Column": 5,
+      "Variable": "validateFileUpload",
+      "Line": 5
+    },
+    {
+      "Column": 5,
+      "Variable": "logInfo",
+      "Line": 7
+    }
+  ],
+  "app/api/auth/mfa/disable/route.ts": [
+    {
+      "Column": 23,
+      "Variable": "NextResponse",
+      "Line": 1
+    }
+  ],
+  "app/dashboard/shifts/page.tsx": [
+    {
+      "Column": 29,
+      "Variable": "index",
+      "Line": 411
+    }
+  ],
+  "app/api/telehealth/[appointmentId]/start/route.ts": [
+    {
+      "Column": 10,
+      "Variable": "NextRequest",
+      "Line": 1
+    },
+    {
+      "Column": 5,
+      "Variable": "request",
+      "Line": 12
+    }
+  ],
+  "../../packages/services/src/platform/appointment-notification-service.ts": [
+    {
+      "Column": 1,
+      "Variable": "ApplicationClient",
+      "Line": 1
+    }
+  ],
+  "app/dashboard/analytics/page.tsx": [
+    {
+      "Column": 1,
+      "Variable": "formatDate",
+      "Line": 10
+    },
+    {
+      "Column": 9,
+      "Variable": "mockAppointments",
+      "Line": 43
+    }
+  ],
+  "app/api/subscription-plans/route.ts": [
+    {
+      "Column": 1,
+      "Variable": "NextResponse",
+      "Line": 2
+    },
+    {
+      "Column": 27,
+      "Variable": "request",
+      "Line": 11
+    }
+  ],
+  "../../packages/services/src/voice-agent/browser-voice-test-orchestrator.ts": [
+    {
+      "Column": 13,
+      "Variable": "sendDeepgramConfig",
+      "Line": 70
+    }
+  ],
+  "app/dashboard/integrations/integrations/page.tsx": [
+    {
+      "Column": 12,
+      "Variable": "loading",
+      "Line": 11
+    }
+  ],
+  "app/api/external/metrics/usage/route.ts": [
+    {
+      "Column": 34,
+      "Variable": "authenticatedCaller",
+      "Line": 34
+    },
+    {
+      "Column": 12,
+      "Variable": "request",
+      "Line": 79
+    },
+    {
+      "Column": 34,
+      "Variable": "authenticatedCaller",
+      "Line": 79
+    }
+  ],
+  "scripts/validate-production-readiness.ts": [
+    {
+      "Column": 15,
+      "Variable": "validationResult",
+      "Line": 246
+    }
+  ],
+  "../../packages/services/src/auth/password-migration-service.ts": [
+    {
+      "Column": 60,
+      "Variable": "ManagementTypes",
+      "Line": 1
+    },
+    {
+      "Column": 1,
+      "Variable": "bcrypt",
+      "Line": 3
+    },
+    {
+      "Column": 27,
+      "Variable": "MAX_RETRIES",
+      "Line": 43
+    },
+    {
+      "Column": 24,
+      "Variable": "handleMigrationError",
+      "Line": 394
+    }
+  ],
+  "app/api/auth/mfa/verify/route.ts": [
+    {
+      "Column": 23,
+      "Variable": "NextResponse",
+      "Line": 1
+    }
+  ],
+  "../../packages/services/src/auth/mfa-service.ts": [
+    {
+      "Column": 27,
+      "Variable": "email",
+      "Line": 8
+    }
+  ],
+  "app/api/staff/[id]/route.ts": [
+    {
+      "Column": 5,
+      "Variable": "request",
+      "Line": 12
+    },
+    {
+      "Column": 5,
+      "Variable": "request",
+      "Line": 116
+    }
+  ],
+  "app/api/doctors/route.ts": [
+    {
+      "Column": 1,
+      "Variable": "NextResponse",
+      "Line": 1
+    },
+    {
+      "Column": 15,
+      "Variable": "tenantId",
+      "Line": 7
+    }
+  ],
+  "app/api/auth/reset-password/route.ts": [
+    {
+      "Column": 23,
+      "Variable": "NextResponse",
+      "Line": 1
+    }
+  ],
+  "proxy.ts": [
+    {
+      "Column": 34,
+      "Variable": "standardMatcher",
+      "Line": 3
+    }
+  ],
+  "components/ai/bed-management-card.tsx": [
+    {
+      "Column": 52,
+      "Variable": "CardDescription",
+      "Line": 4
+    },
+    {
+      "Column": 10,
+      "Variable": "ChevronDown",
+      "Line": 8
+    },
+    {
+      "Column": 23,
+      "Variable": "Bed",
+      "Line": 8
+    },
+    {
+      "Column": 40,
+      "Variable": "riskLevel",
+      "Line": 47
+    }
+  ],
+  "../../packages/services/src/platform/user-service.ts": [
+    {
+      "Column": 1,
+      "Variable": "bcrypt",
+      "Line": 8
+    }
+  ],
+  "components/queue/queue-monitor.tsx": [
+    {
+      "Column": 31,
+      "Variable": "useRef",
+      "Line": 3
+    }
+  ],
+  "app/api/referrals/providers/route.ts": [
+    {
+      "Column": 10,
+      "Variable": "NextRequest",
+      "Line": 1
+    }
+  ],
+  "components/appointments/slot-selection-step.tsx": [
+    {
+      "Column": 1,
+      "Variable": "Badge",
+      "Line": 7
+    }
+  ],
+  "components/clinical/patient-banner.tsx": [
+    {
+      "Column": 1,
+      "Variable": "Separator",
+      "Line": 4
+    }
+  ],
+  "app/signup/page.tsx": [
+    {
+      "Column": 54,
+      "Variable": "Globe",
+      "Line": 11
+    },
+    {
+      "Column": 67,
+      "Variable": "Mail",
+      "Line": 11
+    },
+    {
+      "Column": 1,
+      "Variable": "Link",
+      "Line": 13
+    },
+    {
+      "Column": 11,
+      "Variable": "router",
+      "Line": 69
+    },
+    {
+      "Column": 12,
+      "Variable": "success",
+      "Line": 72
+    },
+    {
+      "Column": 12,
+      "Variable": "countries",
+      "Line": 88
+    },
+    {
+      "Column": 23,
+      "Variable": "setCountries",
+      "Line": 88
+    },
+    {
+      "Column": 12,
+      "Variable": "states",
+      "Line": 89
+    },
+    {
+      "Column": 20,
+      "Variable": "setStates",
+      "Line": 89
+    },
+    {
+      "Column": 12,
+      "Variable": "orgTypes",
+      "Line": 90
+    },
+    {
+      "Column": 22,
+      "Variable": "setOrgTypes",
+      "Line": 90
+    },
+    {
+      "Column": 12,
+      "Variable": "timezones",
+      "Line": 91
+    },
+    {
+      "Column": 23,
+      "Variable": "setTimezones",
+      "Line": 91
+    },
+    {
+      "Column": 12,
+      "Variable": "loadingMasterData",
+      "Line": 92
+    },
+    {
+      "Column": 31,
+      "Variable": "setLoadingMasterData",
+      "Line": 92
+    }
+  ],
+  "lib/services/tenant-laboratory-service.ts": [
+    {
+      "Column": 11,
+      "Variable": "labResult",
+      "Line": 620
+    }
+  ],
+  "lib/middleware/external-api-auth.test.ts": [
+    {
+      "Column": 50,
+      "Variable": "rateLimit",
+      "Line": 3
+    },
+    {
+      "Column": 54,
+      "Variable": "request",
+      "Line": 26
+    },
+    {
+      "Column": 63,
+      "Variable": "context",
+      "Line": 26
+    },
+    {
+      "Column": 54,
+      "Variable": "request",
+      "Line": 41
+    },
+    {
+      "Column": 63,
+      "Variable": "context",
+      "Line": 41
+    },
+    {
+      "Column": 54,
+      "Variable": "request",
+      "Line": 61
+    },
+    {
+      "Column": 54,
+      "Variable": "request",
+      "Line": 78
+    },
+    {
+      "Column": 54,
+      "Variable": "request",
+      "Line": 95
+    },
+    {
+      "Column": 63,
+      "Variable": "context",
+      "Line": 95
+    },
+    {
+      "Column": 47,
+      "Variable": "request",
+      "Line": 117
+    },
+    {
+      "Column": 56,
+      "Variable": "context",
+      "Line": 117
+    },
+    {
+      "Column": 47,
+      "Variable": "request",
+      "Line": 135
+    },
+    {
+      "Column": 56,
+      "Variable": "context",
+      "Line": 135
+    },
+    {
+      "Column": 54,
+      "Variable": "request",
+      "Line": 158
+    },
+    {
+      "Column": 54,
+      "Variable": "request",
+      "Line": 174
+    },
+    {
+      "Column": 54,
+      "Variable": "request",
+      "Line": 192
+    },
+    {
+      "Column": 63,
+      "Variable": "context",
+      "Line": 192
+    }
+  ],
+  "app/api/referrals/commissions/route.ts": [
+    {
+      "Column": 10,
+      "Variable": "NextRequest",
+      "Line": 1
+    },
+    {
+      "Column": 53,
+      "Variable": "request",
+      "Line": 16
+    }
+  ],
+  "../../packages/services/src/infrastructure/database-encryption-service.ts": [
+    {
+      "Column": 29,
+      "Variable": "AUTH_TAG_LENGTH",
+      "Line": 31
+    }
+  ],
+  "app/api/surgeries/[id]/route.ts": [
+    {
+      "Column": 10,
+      "Variable": "NextRequest",
+      "Line": 1
+    },
+    {
+      "Column": 5,
+      "Variable": "request",
+      "Line": 8
+    },
+    {
+      "Column": 5,
+      "Variable": "request",
+      "Line": 109
+    }
+  ],
+  "app/dashboard/inpatient/page.tsx": [
+    {
+      "Column": 10,
+      "Variable": "loading",
+      "Line": 32
+    }
+  ],
+  "app/api/debug/licenses/route.ts": [
+    {
+      "Column": 27,
+      "Variable": "request",
+      "Line": 6
+    }
+  ],
+  "../../packages/services/src/diagnostic/equipment-service.ts": [
+    {
+      "Column": 5,
+      "Variable": "date",
+      "Line": 419
+    }
+  ],
+  "components/surgery/manage-theaters-dialog.tsx": [
+    {
+      "Column": 40,
+      "Variable": "CreateOperationTheaterInput",
+      "Line": 18
+    }
+  ],
+  "components/patients/patient-forms/edit-sdoh-dialog.tsx": [
+    {
+      "Column": 1,
+      "Variable": "Input",
+      "Line": 6
+    }
+  ],
+  "app/api/pharmacy/dispense/route.ts": [
+    {
+      "Column": 51,
+      "Variable": "req",
+      "Line": 6
+    }
+  ],
+  "components/diagnostic/check-in-wizard.tsx": [
+    {
+      "Column": 50,
+      "Variable": "CheckCircle2",
+      "Line": 11
+    },
+    {
+      "Column": 12,
+      "Variable": "internalDoctorId",
+      "Line": 37
+    },
+    {
+      "Column": 30,
+      "Variable": "setInternalDoctorId",
+      "Line": 37
+    },
+    {
+      "Column": 84,
+      "Variable": "id",
+      "Line": 204
+    }
+  ]
+}

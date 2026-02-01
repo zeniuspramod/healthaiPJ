@@ -285,9 +285,9 @@ export const RateLimitPresets = {
    * 5 requests per 15 minutes
    */
   auth: {
-    maxRequests: 5,
+    maxRequests: 100,
     windowMs: 15 * 60 * 1000,
-    message: "Too many authentication attempts. Please try again later.",
+    message: "Too many authentication attempts AUTH. Please try again later.",
   },
 
   /**
@@ -295,7 +295,7 @@ export const RateLimitPresets = {
    * 30 requests per 15 minutes
    */
   userManagement: {
-    maxRequests: 30,
+    maxRequests: 300,
     windowMs: 15 * 60 * 1000,
     message: "Too many requests. Please try again later.",
   },
@@ -305,7 +305,7 @@ export const RateLimitPresets = {
    * 100 requests per 15 minutes
    */
   general: {
-    maxRequests: 100,
+    maxRequests: 1000,
     windowMs: 15 * 60 * 1000,
     message: "Too many requests. Please try again later.",
   },

@@ -1,17 +1,15 @@
 ﻿"use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { ProtectedRoute } from "@/components/protected-route"
 import { DashboardLayout } from "@/components/dashboard-layout"
-import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
-import { Button } from "@healthai/ui"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
-import { Users, UserPlus, Building2, Star, Loader2 } from "lucide-react"
+import { Card, CardContent, CardHeader, Input, Button, Badge, Pagination } from "@healthai/ui"
+import { Search, UserPlus, Filter, Loader2 } from "lucide-react"
 import { useStaff, StaffWithUser, deleteStaff } from "@/lib/hooks/use-staff"
-import { StaffList } from "@/components/staff/staff-list"
 import { StaffFilters, type StaffFiltersState } from "@/components/staff/staff-filters"
 import { StaffForm } from "@/components/staff/staff-form"
 import { toast } from "sonner"
+import { useDebounce } from "@/lib/hooks/use-debounce"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -21,18 +19,33 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
 } from "@healthai/ui"
 
 export default function StaffManagementPage() {
-  const [view, setView] = useState<"grid" | "table">("grid")
+  const [searchQuery, setSearchQuery] = useState("")
+  const debouncedSearch = useDebounce(searchQuery, 500)
   const [filters, setFilters] = useState<StaffFiltersState>({})
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [staffToEdit, setStaffToEdit] = useState<StaffWithUser | null>(null)
   const [staffToDelete, setStaffToDelete] = useState<StaffWithUser | null>(null)
 
-  // Fetch staff using the hook
-  const { staff, isLoading, mutate } = useStaff({
-    limit: 100,
+  // Pagination state
+  const [currentPage, setCurrentPage] = useState(1)
+  const [pageSize, setPageSize] = useState(10)
+
+  // Reset to page 1 when search or filters change
+  useEffect(() => {
+    setCurrentPage(1)
+  }, [debouncedSearch, filters.department, filters.role, filters.employmentType])
+
+  // Fetch staff using the hook with pagination
+  const { staff, isLoading, isError, meta, mutate } = useStaff({
+    page: currentPage,
+    limit: pageSize,
+    search: debouncedSearch,
     department: filters.department,
     role: filters.role,
     employmentType: filters.employmentType,
@@ -66,119 +79,173 @@ export default function StaffManagementPage() {
     setIsFormOpen(true)
   }
 
-  // Calculate stats
-  const totalStaff = staff.length
-  const activeStaff = staff.filter((s) => s.user?.isActive).length
-  const departments = new Set(staff.map((s) => s.departmentId)).size
-  const avgRating = 0 // staff.reduce((sum, s) => sum + (s.performanceRating || 0), 0) / (staff.filter(s => s.performanceRating).length || 1)
-
   return (
     <ProtectedRoute allowedRoles={["admin", "super_admin"]}>
       <DashboardLayout>
-        <div className="space-y-6">
-          {/* Header */}
+        <div className="space-y-6 p-8">
+          {/* Header Section - Standardized */}
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-foreground">Staff Management</h1>
-              <p className="text-muted-foreground">Manage hospital staff, roles, and departments</p>
+              <h1 className="text-3xl font-bold tracking-tight">Staff Management</h1>
+              <p className="text-muted-foreground">Manage hospital staff, roles, and departments.</p>
             </div>
-            <Button className="gap-2" onClick={handleOpenForm}>
-              <UserPlus className="h-4 w-4" />
+            <Button onClick={handleOpenForm}>
+              <UserPlus className="mr-2 h-4 w-4" />
               Add Staff Member
             </Button>
           </div>
 
-          {/* Stats Cards */}
-          <div className="grid gap-4 md:grid-cols-4">
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Total Staff</CardTitle>
-                <Users className="h-4 w-4 text-muted-foreground" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold">{isLoading ? "-" : totalStaff}</div>
-                <p className="text-xs text-muted-foreground">Across all departments</p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Active Staff</CardTitle>
-                <Users className="h-4 w-4 text-green-600" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold">{isLoading ? "-" : activeStaff}</div>
-                <p className="text-xs text-muted-foreground">
-                  {isLoading ? "-" : ((activeStaff / (totalStaff || 1)) * 100).toFixed(0)}% active
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Departments</CardTitle>
-                <Building2 className="h-4 w-4 text-muted-foreground" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold">{isLoading ? "-" : departments}</div>
-                <p className="text-xs text-muted-foreground">Active departments</p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Avg Performance</CardTitle>
-                <Star className="h-4 w-4 text-yellow-600" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold">{isLoading ? "-" : avgRating.toFixed(1)}</div>
-                <p className="text-xs text-muted-foreground">Out of 5.0</p>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Filters */}
+          {/* Content Card - Standardized */}
           <Card>
-            <StaffFilters filters={filters} onFiltersChange={setFilters} />
+            <CardHeader className="flex flex-row items-center gap-4 space-y-0">
+              <div className="relative flex-1">
+                <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
+                <Input
+                  placeholder="Search staff by name..."
+                  className="pl-8 max-w-sm"
+                  value={searchQuery}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value)
+                    setCurrentPage(1) // Reset to first page on search
+                  }}
+                />
+              </div>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button variant="outline" size="sm">
+                    <Filter className="mr-2 h-4 w-4" />
+                    Filters
+                    {(filters.department || filters.role || filters.employmentType) && (
+                      <Badge
+                        variant="secondary"
+                        className="ml-2 h-5 w-5 rounded-full p-0 flex items-center justify-center"
+                      >
+                        {[filters.department, filters.role, filters.employmentType].filter(Boolean).length}
+                      </Badge>
+                    )}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-80" align="end">
+                  <StaffFilters filters={filters} onFiltersChange={setFilters} />
+                </PopoverContent>
+              </Popover>
+            </CardHeader>
+            <CardContent>
+              {isLoading ? (
+                <div className="flex items-center justify-center py-12">
+                  <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                </div>
+              ) : isError ? (
+                <div className="text-center py-12">
+                  <p className="text-red-600">Failed to load staff. Please try again.</p>
+                </div>
+              ) : (
+                <>
+                  {/* Table - Standardized Structure */}
+                  <div className="rounded-md border">
+                    <table className="w-full caption-bottom text-sm">
+                      <thead className="[&_tr]:border-b">
+                        <tr className="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
+                          <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
+                            Staff Name
+                          </th>
+                          <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Role</th>
+                          <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
+                            Department
+                          </th>
+                          <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
+                            Employment Type
+                          </th>
+                          <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">Status</th>
+                          <th className="h-12 px-4 text-right align-middle font-medium text-muted-foreground">
+                            Actions
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody className="[&_tr:last-child]:border-0">
+                        {staff.length === 0 ? (
+                          <tr>
+                            <td colSpan={6} className="p-4 text-center">
+                              No staff members found
+                            </td>
+                          </tr>
+                        ) : (
+                          staff.map((staffMember) => (
+                            <tr
+                              key={staffMember.id}
+                              className="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted"
+                            >
+                              <td className="p-4 align-middle font-medium">
+                                {staffMember.user?.firstName} {staffMember.user?.lastName}
+                              </td>
+                              <td className="p-4 align-middle">
+                                <Badge variant="outline" className="capitalize">
+                                  {staffMember.role?.replace(/_/g, " ")}
+                                </Badge>
+                              </td>
+                              <td className="p-4 align-middle">{staffMember.departmentId || "N/A"}</td>
+                              <td className="p-4 align-middle">
+                                <span className="capitalize">
+                                  {staffMember.employmentType?.replace(/-/g, " ") || "N/A"}
+                                </span>
+                              </td>
+                              <td className="p-4 align-middle">
+                                <Badge
+                                  className={
+                                    staffMember.user?.isActive
+                                      ? "bg-green-100 text-green-700 hover:bg-green-100"
+                                      : "bg-gray-100 text-gray-700 hover:bg-gray-100"
+                                  }
+                                >
+                                  {staffMember.user?.isActive ? "Active" : "Inactive"}
+                                </Badge>
+                              </td>
+                              <td className="p-4 align-middle text-right">
+                                <div className="flex justify-end gap-2">
+                                  <Button variant="ghost" size="sm" onClick={() => handleEdit(staffMember)}>
+                                    Edit
+                                  </Button>
+                                  <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    onClick={() => setStaffToDelete(staffMember)}
+                                    className="text-red-600 hover:text-red-700"
+                                  >
+                                    Delete
+                                  </Button>
+                                </div>
+                              </td>
+                            </tr>
+                          ))
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  {/* Shared Pagination Component - Always displayed */}
+                  {meta && (
+                    <Pagination
+                      currentPage={currentPage}
+                      totalPages={Math.max(1, meta.totalPages)}
+                      pageSize={pageSize}
+                      pageSizeOptions={[10, 25, 50, 100]}
+                      total={meta.total}
+                      itemName="staff members"
+                      onPageChange={(page) => setCurrentPage(page)}
+                      onPageSizeChange={(newPageSize) => {
+                        setPageSize(newPageSize)
+                        setCurrentPage(1) // Reset to first page when page size changes
+                      }}
+                      isLoading={isLoading}
+                      isError={isError}
+                      error={isError ? new Error("Failed to load staff") : null}
+                      onRetry={() => mutate()}
+                    />
+                  )}
+                </>
+              )}
+            </CardContent>
           </Card>
-
-          {/* Staff List */}
-          <Tabs value={view} onValueChange={(v) => setView(v as "grid" | "table")} className="space-y-4">
-            <TabsList>
-              <TabsTrigger value="grid">Grid View</TabsTrigger>
-              <TabsTrigger value="table">Table View</TabsTrigger>
-            </TabsList>
-
-            <TabsContent value="grid" className="space-y-4">
-              {isLoading ? (
-                <div className="flex justify-center py-8">
-                  <Loader2 className="h-8 w-8 animate-spin text-primary" />
-                </div>
-              ) : (
-                <StaffList
-                  staff={staff}
-                  view="grid"
-                  onEdit={handleEdit}
-                  onDelete={setStaffToDelete}
-                />
-              )}
-            </TabsContent>
-
-            <TabsContent value="table" className="space-y-4">
-              {isLoading ? (
-                <div className="flex justify-center py-8">
-                  <Loader2 className="h-8 w-8 animate-spin text-primary" />
-                </div>
-              ) : (
-                <StaffList
-                  staff={staff}
-                  view="table"
-                  onEdit={handleEdit}
-                  onDelete={setStaffToDelete}
-                />
-              )}
-            </TabsContent>
-          </Tabs>
         </div>
 
         <StaffForm
@@ -193,8 +260,8 @@ export default function StaffManagementPage() {
             <AlertDialogHeader>
               <AlertDialogTitle>Are you sure?</AlertDialogTitle>
               <AlertDialogDescription>
-                This action cannot be undone. This will permanently delete the staff member
-                and their associated user account.
+                This action cannot be undone. This will permanently delete the staff member and their associated user
+                account.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
@@ -212,5 +279,3 @@ export default function StaffManagementPage() {
     </ProtectedRoute>
   )
 }
-
-

@@ -12,294 +12,279 @@ import { Popover, PopoverContent, PopoverTrigger } from "@healthai/ui"
 import { CalendarIcon, Loader2 } from "lucide-react"
 import { format } from "date-fns"
 import { toast } from "sonner"
+import { PatientSearchSelector } from "@/components/patients/patient-search-selector"
 
 interface NewAdmissionDialogProps {
-    open: boolean
-    onOpenChange: (open: boolean) => void
-    patients: any[]
-    doctors: any[]
-    beds: any[]
-    onSuccess: () => void
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  patients: any[]
+  doctors: any[]
+  beds: any[]
+  onSuccess: () => void
 }
 
 export function NewAdmissionDialog({
-    open,
-    onOpenChange,
-    patients,
-    doctors,
-    beds,
-    onSuccess,
+  open,
+  onOpenChange,
+  patients,
+  doctors,
+  beds,
+  onSuccess,
 }: NewAdmissionDialogProps) {
-    const [loading, setLoading] = useState(false)
-    const [formData, setFormData] = useState({
-        patientId: "",
-        doctorId: "",
-        admissionType: "",
-        diagnosis: "",
-        treatmentPlan: "",
-        notes: "",
-        symptoms: "",
-        bedId: "",
-        admissionDate: new Date(),
-        estimatedDischargeDate: null as Date | null,
+  const [loading, setLoading] = useState(false)
+  const [formData, setFormData] = useState({
+    patientId: "",
+    doctorId: "",
+    admissionType: "",
+    diagnosis: "",
+    treatmentPlan: "",
+    notes: "",
+    symptoms: "",
+    bedId: "",
+    admissionDate: new Date(),
+    estimatedDischargeDate: null as Date | null,
+  })
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setLoading(true)
+
+    try {
+      const response = await fetch("/api/inpatient/admissions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...formData,
+          symptoms: formData.symptoms ? formData.symptoms.split(",").map((s) => s.trim()) : [],
+        }),
+      })
+
+      if (!response.ok) {
+        const error = await response.text()
+        throw new Error(error)
+      }
+
+      toast.success("Admission created successfully")
+      onSuccess()
+      onOpenChange(false)
+      resetForm()
+    } catch (error: any) {
+      toast.error(error.message || "Failed to create admission")
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const resetForm = () => {
+    setFormData({
+      patientId: "",
+      doctorId: "",
+      admissionType: "",
+      diagnosis: "",
+      treatmentPlan: "",
+      notes: "",
+      symptoms: "",
+      bedId: "",
+      admissionDate: new Date(),
+      estimatedDischargeDate: null,
     })
+  }
 
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault()
-        setLoading(true)
+  const availableBeds = beds.filter((bed) => bed.status === "available")
 
-        try {
-            const response = await fetch("/api/inpatient/admissions", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    ...formData,
-                    symptoms: formData.symptoms ? formData.symptoms.split(",").map(s => s.trim()) : [],
-                }),
-            })
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle>New Patient Admission</DialogTitle>
+          <DialogDescription>Admit a new patient to the hospital. Fill in all required information.</DialogDescription>
+        </DialogHeader>
 
-            if (!response.ok) {
-                const error = await response.text()
-                throw new Error(error)
-            }
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="grid grid-cols-2 gap-4">
+            {/* Patient Selection */}
+            <PatientSearchSelector
+              value={formData.patientId}
+              onChange={(value) => setFormData({ ...formData, patientId: value })}
+              label="Patient"
+              placeholder="Search patient..."
+              required
+            />
 
-            toast.success("Admission created successfully")
-            onSuccess()
-            onOpenChange(false)
-            resetForm()
-        } catch (error: any) {
-            toast.error(error.message || "Failed to create admission")
-        } finally {
-            setLoading(false)
-        }
-    }
+            {/* Doctor Selection */}
+            <div className="space-y-2">
+              <Label htmlFor="doctor">Attending Doctor *</Label>
+              <Select
+                value={formData.doctorId}
+                onValueChange={(value) => setFormData({ ...formData, doctorId: value })}
+                required
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder="Select doctor" />
+                </SelectTrigger>
+                <SelectContent>
+                  {doctors.map((doctor) => (
+                    <SelectItem key={doctor.id} value={doctor.id}>
+                      Dr. {doctor.firstName} {doctor.lastName}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
 
-    const resetForm = () => {
-        setFormData({
-            patientId: "",
-            doctorId: "",
-            admissionType: "",
-            diagnosis: "",
-            treatmentPlan: "",
-            notes: "",
-            symptoms: "",
-            bedId: "",
-            admissionDate: new Date(),
-            estimatedDischargeDate: null,
-        })
-    }
+          <div className="grid grid-cols-2 gap-4">
+            {/* Admission Type */}
+            <div className="space-y-2">
+              <Label htmlFor="admissionType">Admission Type *</Label>
+              <Select
+                value={formData.admissionType}
+                onValueChange={(value) => setFormData({ ...formData, admissionType: value })}
+                required
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder="Select type" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="emergency">Emergency</SelectItem>
+                  <SelectItem value="planned">Planned</SelectItem>
+                  <SelectItem value="transfer">Transfer</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
 
-    const availableBeds = beds.filter(bed => bed.status === "available")
+            {/* Admission Date */}
+            <div className="space-y-2">
+              <Label>Admission Date *</Label>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button variant="outline" className="w-full justify-start text-left font-normal">
+                    <CalendarIcon className="mr-2 h-4 w-4" />
+                    {format(formData.admissionDate, "PPP")}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0">
+                  <Calendar
+                    mode="single"
+                    selected={formData.admissionDate}
+                    onSelect={(date) => date && setFormData({ ...formData, admissionDate: date })}
+                  />
+                </PopoverContent>
+              </Popover>
+            </div>
+          </div>
 
-    return (
-        <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
-                <DialogHeader>
-                    <DialogTitle>New Patient Admission</DialogTitle>
-                    <DialogDescription>
-                        Admit a new patient to the hospital. Fill in all required information.
-                    </DialogDescription>
-                </DialogHeader>
+          {/* Diagnosis */}
+          <div className="space-y-2">
+            <Label htmlFor="diagnosis">Diagnosis *</Label>
+            <Input
+              id="diagnosis"
+              value={formData.diagnosis}
+              onChange={(e) => setFormData({ ...formData, diagnosis: e.target.value })}
+              placeholder="Primary diagnosis"
+              required
+            />
+          </div>
 
-                <form onSubmit={handleSubmit} className="space-y-4">
-                    <div className="grid grid-cols-2 gap-4">
-                        {/* Patient Selection */}
-                        <div className="space-y-2">
-                            <Label htmlFor="patient">Patient *</Label>
-                            <Select
-                                value={formData.patientId}
-                                onValueChange={(value) => setFormData({ ...formData, patientId: value })}
-                                required
-                            >
-                                <SelectTrigger>
-                                    <SelectValue placeholder="Select patient" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    {patients.map((patient) => (
-                                        <SelectItem key={patient.id} value={patient.id}>
-                                            {patient.firstName} {patient.lastName} ({patient.mrn})
-                                        </SelectItem>
-                                    ))}
-                                </SelectContent>
-                            </Select>
-                        </div>
+          {/* Symptoms */}
+          <div className="space-y-2">
+            <Label htmlFor="symptoms">Symptoms (comma-separated)</Label>
+            <Input
+              id="symptoms"
+              value={formData.symptoms}
+              onChange={(e) => setFormData({ ...formData, symptoms: e.target.value })}
+              placeholder="e.g., fever, cough, headache"
+            />
+          </div>
 
-                        {/* Doctor Selection */}
-                        <div className="space-y-2">
-                            <Label htmlFor="doctor">Attending Doctor *</Label>
-                            <Select
-                                value={formData.doctorId}
-                                onValueChange={(value) => setFormData({ ...formData, doctorId: value })}
-                                required
-                            >
-                                <SelectTrigger>
-                                    <SelectValue placeholder="Select doctor" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    {doctors.map((doctor) => (
-                                        <SelectItem key={doctor.id} value={doctor.id}>
-                                            Dr. {doctor.firstName} {doctor.lastName}
-                                        </SelectItem>
-                                    ))}
-                                </SelectContent>
-                            </Select>
-                        </div>
-                    </div>
+          {/* Treatment Plan */}
+          <div className="space-y-2">
+            <Label htmlFor="treatmentPlan">Treatment Plan</Label>
+            <Textarea
+              id="treatmentPlan"
+              value={formData.treatmentPlan}
+              onChange={(e) => setFormData({ ...formData, treatmentPlan: e.target.value })}
+              placeholder="Describe the treatment plan"
+              rows={3}
+            />
+          </div>
 
-                    <div className="grid grid-cols-2 gap-4">
-                        {/* Admission Type */}
-                        <div className="space-y-2">
-                            <Label htmlFor="admissionType">Admission Type *</Label>
-                            <Select
-                                value={formData.admissionType}
-                                onValueChange={(value) => setFormData({ ...formData, admissionType: value })}
-                                required
-                            >
-                                <SelectTrigger>
-                                    <SelectValue placeholder="Select type" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="emergency">Emergency</SelectItem>
-                                    <SelectItem value="planned">Planned</SelectItem>
-                                    <SelectItem value="transfer">Transfer</SelectItem>
-                                </SelectContent>
-                            </Select>
-                        </div>
+          <div className="grid grid-cols-2 gap-4">
+            {/* Bed Assignment */}
+            <div className="space-y-2">
+              <Label htmlFor="bed">Assign Bed (Optional)</Label>
+              <Select
+                value={formData.bedId || undefined}
+                onValueChange={(value) => setFormData({ ...formData, bedId: value })}
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder="No bed assignment (optional)" />
+                </SelectTrigger>
+                <SelectContent>
+                  {availableBeds.map((bed) => (
+                    <SelectItem key={bed.id} value={bed.id}>
+                      {bed.bedNumber} - {bed.ward?.name} (${bed.dailyRate}/day)
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              {formData.bedId && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setFormData({ ...formData, bedId: "" })}
+                  className="text-xs"
+                >
+                  Clear bed selection
+                </Button>
+              )}
+            </div>
 
-                        {/* Admission Date */}
-                        <div className="space-y-2">
-                            <Label>Admission Date *</Label>
-                            <Popover>
-                                <PopoverTrigger asChild>
-                                    <Button variant="outline" className="w-full justify-start text-left font-normal">
-                                        <CalendarIcon className="mr-2 h-4 w-4" />
-                                        {format(formData.admissionDate, "PPP")}
-                                    </Button>
-                                </PopoverTrigger>
-                                <PopoverContent className="w-auto p-0">
-                                    <Calendar
-                                        mode="single"
-                                        selected={formData.admissionDate}
-                                        onSelect={(date) => date && setFormData({ ...formData, admissionDate: date })}
-                                    />
-                                </PopoverContent>
-                            </Popover>
-                        </div>
-                    </div>
+            {/* Estimated Discharge Date */}
+            <div className="space-y-2">
+              <Label>Estimated Discharge Date</Label>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button variant="outline" className="w-full justify-start text-left font-normal">
+                    <CalendarIcon className="mr-2 h-4 w-4" />
+                    {formData.estimatedDischargeDate ? format(formData.estimatedDischargeDate, "PPP") : "Select date"}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0">
+                  <Calendar
+                    mode="single"
+                    selected={formData.estimatedDischargeDate || undefined}
+                    onSelect={(date) => setFormData({ ...formData, estimatedDischargeDate: date || null })}
+                  />
+                </PopoverContent>
+              </Popover>
+            </div>
+          </div>
 
-                    {/* Diagnosis */}
-                    <div className="space-y-2">
-                        <Label htmlFor="diagnosis">Diagnosis *</Label>
-                        <Input
-                            id="diagnosis"
-                            value={formData.diagnosis}
-                            onChange={(e) => setFormData({ ...formData, diagnosis: e.target.value })}
-                            placeholder="Primary diagnosis"
-                            required
-                        />
-                    </div>
+          {/* Notes */}
+          <div className="space-y-2">
+            <Label htmlFor="notes">Additional Notes</Label>
+            <Textarea
+              id="notes"
+              value={formData.notes}
+              onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+              placeholder="Any additional notes or observations"
+              rows={2}
+            />
+          </div>
 
-                    {/* Symptoms */}
-                    <div className="space-y-2">
-                        <Label htmlFor="symptoms">Symptoms (comma-separated)</Label>
-                        <Input
-                            id="symptoms"
-                            value={formData.symptoms}
-                            onChange={(e) => setFormData({ ...formData, symptoms: e.target.value })}
-                            placeholder="e.g., fever, cough, headache"
-                        />
-                    </div>
-
-                    {/* Treatment Plan */}
-                    <div className="space-y-2">
-                        <Label htmlFor="treatmentPlan">Treatment Plan</Label>
-                        <Textarea
-                            id="treatmentPlan"
-                            value={formData.treatmentPlan}
-                            onChange={(e) => setFormData({ ...formData, treatmentPlan: e.target.value })}
-                            placeholder="Describe the treatment plan"
-                            rows={3}
-                        />
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-4">
-                        {/* Bed Assignment */}
-                        <div className="space-y-2">
-                            <Label htmlFor="bed">Assign Bed (Optional)</Label>
-                            <Select
-                                value={formData.bedId || undefined}
-                                onValueChange={(value) => setFormData({ ...formData, bedId: value })}
-                            >
-                                <SelectTrigger>
-                                    <SelectValue placeholder="No bed assignment (optional)" />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    {availableBeds.map((bed) => (
-                                        <SelectItem key={bed.id} value={bed.id}>
-                                            {bed.bedNumber} - {bed.ward?.name} (${bed.dailyRate}/day)
-                                        </SelectItem>
-                                    ))}
-                                </SelectContent>
-                            </Select>
-                            {formData.bedId && (
-                                <Button
-                                    type="button"
-                                    variant="ghost"
-                                    size="sm"
-                                    onClick={() => setFormData({ ...formData, bedId: "" })}
-                                    className="text-xs"
-                                >
-                                    Clear bed selection
-                                </Button>
-                            )}
-                        </div>
-
-                        {/* Estimated Discharge Date */}
-                        <div className="space-y-2">
-                            <Label>Estimated Discharge Date</Label>
-                            <Popover>
-                                <PopoverTrigger asChild>
-                                    <Button variant="outline" className="w-full justify-start text-left font-normal">
-                                        <CalendarIcon className="mr-2 h-4 w-4" />
-                                        {formData.estimatedDischargeDate
-                                            ? format(formData.estimatedDischargeDate, "PPP")
-                                            : "Select date"}
-                                    </Button>
-                                </PopoverTrigger>
-                                <PopoverContent className="w-auto p-0">
-                                    <Calendar
-                                        mode="single"
-                                        selected={formData.estimatedDischargeDate || undefined}
-                                        onSelect={(date) => setFormData({ ...formData, estimatedDischargeDate: date || null })}
-                                    />
-                                </PopoverContent>
-                            </Popover>
-                        </div>
-                    </div>
-
-                    {/* Notes */}
-                    <div className="space-y-2">
-                        <Label htmlFor="notes">Additional Notes</Label>
-                        <Textarea
-                            id="notes"
-                            value={formData.notes}
-                            onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                            placeholder="Any additional notes or observations"
-                            rows={2}
-                        />
-                    </div>
-
-                    <DialogFooter>
-                        <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={loading}>
-                            Cancel
-                        </Button>
-                        <Button type="submit" disabled={loading}>
-                            {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                            Create Admission
-                        </Button>
-                    </DialogFooter>
-                </form>
-            </DialogContent>
-        </Dialog>
-    )
+          <DialogFooter>
+            <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={loading}>
+              Cancel
+            </Button>
+            <Button type="submit" disabled={loading}>
+              {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              Create Admission
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  )
 }

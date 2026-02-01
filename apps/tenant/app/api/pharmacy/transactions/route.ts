@@ -1,83 +1,47 @@
 import { NextResponse } from "next/server"
 import { auth } from "@/auth"
-import { getDbClient } from "@/lib/db-client"
 import { withLicense } from "@/lib/middleware/license-validation"
+import { TenantPharmacyService } from "@/lib/services/tenant-pharmacy-service"
 
-export const GET = withLicense('pharmacy', async (req: Request) => {
-    try {
-        const session = await auth()
-        if (!session) {
-            return new NextResponse("Unauthorized", { status: 401 })
-        }
-
-        const db = await getDbClient();
-        const transactions = await db.invoice.findMany({
-            where: {
-                tenantId: session.user.tenantId,
-                // Items filter removed as deep JSON filtering is complex
-            },
-            include: {
-                patient: {
-                    select: {
-                        firstName: true,
-                        lastName: true,
-                    }
-                },
-            },
-            orderBy: {
-                createdAt: "desc",
-            },
-        })
-
-        return NextResponse.json(transactions)
-    } catch (error) {
-        console.error("[TRANSACTIONS_GET]", error)
-        return new NextResponse("Internal Error", { status: 500 })
+export const GET = withLicense("pharmacy", async (req: Request) => {
+  try {
+    const session = await auth()
+    if (!session) {
+      return new NextResponse("Unauthorized", { status: 401 })
     }
+
+    const transactions = await TenantPharmacyService.getTransactions(session.user.tenantId)
+
+    return NextResponse.json(transactions)
+  } catch (error) {
+    console.error("[TRANSACTIONS_GET]", error)
+    return new NextResponse("Internal Error", { status: 500 })
+  }
 })
 
-export const POST = withLicense('pharmacy', async (req: Request) => {
-    try {
-        const session = await auth()
-        if (!session) {
-            return new NextResponse("Unauthorized", { status: 401 })
-        }
-
-        const body = await req.json()
-        const { patientId, items, totalAmount, paymentMethod } = body
-
-        if (!patientId || !items || !totalAmount) {
-            return new NextResponse("Missing required fields", { status: 400 })
-        }
-
-        const db = await getDbClient();
-        // Create invoice and transaction
-        const invoice = await db.invoice.create({
-            data: {
-                tenantId: session.user.tenantId,
-                patientId,
-                status: "paid",
-                invoiceNumber: `INV-${Date.now()}`,
-                invoiceDate: new Date(),
-                dueDate: new Date(),
-                totalAmount: parseFloat(totalAmount),
-                paidAmount: parseFloat(totalAmount),
-                items: items.map((item: any) => ({
-                    description: item.description,
-                    quantity: item.quantity,
-                    unitPrice: item.unitPrice,
-                    totalPrice: item.quantity * item.unitPrice,
-                })),
-            },
-        })
-
-        // Update stock for sold items (if not already dispensed via prescription)
-        // Note: In a real system, we'd link this to inventory more tightly.
-        // For now, we assume stock was adjusted via Dispensing or manually if OTC.
-
-        return NextResponse.json(invoice)
-    } catch (error) {
-        console.error("[TRANSACTIONS_POST]", error)
-        return new NextResponse("Internal Error", { status: 500 })
+export const POST = withLicense("pharmacy", async (req: Request) => {
+  try {
+    const session = await auth()
+    if (!session) {
+      return new NextResponse("Unauthorized", { status: 401 })
     }
+
+    const body = await req.json()
+    const { patientId, items, totalAmount } = body
+
+    if (!patientId || !items || !totalAmount) {
+      return new NextResponse("Missing required fields", { status: 400 })
+    }
+
+    const invoice = await TenantPharmacyService.createTransaction(session.user.tenantId, {
+      patientId,
+      items,
+      totalAmount: parseFloat(totalAmount),
+    })
+
+    return NextResponse.json(invoice)
+  } catch (error) {
+    console.error("[TRANSACTIONS_POST]", error)
+    return new NextResponse("Internal Error", { status: 500 })
+  }
 })

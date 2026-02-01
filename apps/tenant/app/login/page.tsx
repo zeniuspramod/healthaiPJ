@@ -1,17 +1,17 @@
-'use client'
+"use client"
 
-import { useEffect } from 'react'
-import { Activity, ArrowLeft, Loader2 } from 'lucide-react'
-import Link from 'next/link'
+import { useEffect } from "react"
+import { Activity, ArrowLeft, Loader2 } from "lucide-react"
+import Link from "next/link"
 
 export default function LoginPage() {
   useEffect(() => {
     // Redirect to Auth Gateway for login
-    const authGatewayUrl = process.env.NEXT_PUBLIC_AUTH_GATEWAY_URL || 'http://localhost:3004'
+    const authGatewayUrl = process.env.NEXT_PUBLIC_AUTH_GATEWAY_URL || "http://localhost:3004" // eslint-disable-line no-restricted-syntax -- Fallback URL for development only
     const currentUrl = window.location.origin
     const redirectUrl = `${authGatewayUrl}/login?redirect=${encodeURIComponent(currentUrl)}`
-    
-    console.log('[Login Page] Redirecting to Auth Gateway:', redirectUrl)
+
+    console.log("[Login Page] Redirecting to Auth Gateway:", redirectUrl)
     window.location.href = redirectUrl
   }, [])
 
@@ -30,9 +30,7 @@ export default function LoginPage() {
                 <span className="text-xl font-bold">HealthAI Provider Portal</span>
               </div>
             </Link>
-            <div className="text-sm text-white/60 hidden sm:block">
-              Clinical Excellence • Efficient Care
-            </div>
+            <div className="text-sm text-white/60 hidden sm:block">Clinical Excellence • Efficient Care</div>
           </div>
         </div>
       </header>

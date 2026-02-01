@@ -54,7 +54,7 @@ export interface Patient {
   preferredCommunicationMethod?: string
   primaryLanguage?: string
   advanceDirectives?: string
-  familyHistory?: any
+  familyHistory?: Record<string, unknown>
   emergencyContactName: string
   emergencyContactRelationship: string
   emergencyContactPhone: string
@@ -69,23 +69,23 @@ export interface Patient {
   vitalSigns?: VitalSign[]
   careGaps?: CareGap[]
   reminders?: Reminder[]
-  aiInsights?: any[]
-  journeyStages?: any[]
+  aiInsights?: Record<string, unknown>[]
+  journeyStages?: Record<string, unknown>[]
   appointments?: Appointment[]
   medicalRecords?: MedicalRecord[]
   treatmentPlans?: TreatmentPlan[]
   invoices?: Invoice[]
   prescriptionOrders?: PrescriptionOrder[]
   labOrders?: LabOrder[]
-  symptomLogs?: any[]
-  consents?: any[]
-  surveyResponses?: any[]
-  conditions?: any[]
-  insurancePolicies?: any[]
-  surgeries?: any[]
-  lifestyle?: any
-  socialDeterminants?: any
-  mentalHealthAssessments?: any[]
+  symptomLogs?: Record<string, unknown>[]
+  consents?: Record<string, unknown>[]
+  surveyResponses?: Record<string, unknown>[]
+  conditions?: Record<string, unknown>[]
+  insurancePolicies?: Record<string, unknown>[]
+  surgeries?: Record<string, unknown>[]
+  lifestyle?: Record<string, unknown>
+  socialDeterminants?: Record<string, unknown>
+  mentalHealthAssessments?: Record<string, unknown>[]
 }
 
 export interface CareGap {
@@ -188,6 +188,17 @@ export interface Appointment {
   reasonForVisit: string
   symptoms?: string[]
   notes?: string
+  metadata?: {
+    completionData?: {
+      diagnosis: string
+      prescription: string
+      remarks: string
+      followUpRequired: boolean
+      followUpNotes: string
+    }
+    completedAt?: string
+    [key: string]: any
+  }
   roomNumber?: string
   telehealth?: {
     meetingUrl: string

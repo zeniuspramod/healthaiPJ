@@ -1,10 +1,10 @@
 import { NextRequest } from "next/server"
-import { getDbClient } from "@/lib/db-client"
 import { successResponse, errorResponse, handleApiError, getPaginationParams, getPaginationMeta } from "@/lib/api-utils"
-import { createStaffSchema } from "@/lib/validations/staff"
+import { createStaffSchema, staffQuerySchema } from "@/lib/validations/staff"
 import { auth } from "@/auth"
 import { UserCreationService, AuthIdentityService, TenantService } from "@healthai/services"
 import { sendStaffInvitationEmail } from "@healthai/services"
+import { TenantStaffService } from "@/lib/services/tenant-staff-service"
 import { z } from "zod"
 import crypto from "crypto"
 
@@ -19,119 +19,51 @@ export async function GET(request: NextRequest) {
       return errorResponse("Unauthorized", 401, "UNAUTHORIZED")
     }
 
-    // Get tenant-aware database client
-    const db = await getDbClient()
-
     const { searchParams } = new URL(request.url)
+
+    // Validate query parameters
+    const queryParams = staffQuerySchema.parse({
+      search: searchParams.get("search") || undefined,
+      page: searchParams.get("page") || undefined,
+      limit: searchParams.get("limit") || undefined,
+      department: searchParams.get("department") || undefined,
+      role: searchParams.get("role") || undefined,
+      employmentType: searchParams.get("employmentType") || undefined,
+      isActive: searchParams.get("isActive") || undefined,
+    })
+
     const { page, limit } = getPaginationParams(searchParams)
-    const search = searchParams.get("search") || ""
-    const department = searchParams.get("department") || undefined
-    const role = searchParams.get("role") || undefined
-    const employmentType = searchParams.get("employmentType") || undefined
-    const isActive = searchParams.get("isActive")
 
-    // Build where clause for staff members
-    const staffWhere: any = {
-      tenantId: session.user.tenantId,
+    // Build filters for service
+    const filters: any = {
+      page,
+      limit,
     }
 
-    if (department) {
-      staffWhere.departmentId = department
+    if (queryParams.search) {
+      filters.search = queryParams.search
     }
 
-    if (employmentType) {
-      staffWhere.employmentType = employmentType
+    if (queryParams.department) {
+      filters.departmentId = queryParams.department
     }
 
-    // Build where clause for user
-    const userWhere: any = {}
-
-    if (search) {
-      userWhere.OR = [
-        { firstName: { contains: search, mode: "insensitive" } },
-        { lastName: { contains: search, mode: "insensitive" } },
-        { email: { contains: search, mode: "insensitive" } },
-      ]
+    if (queryParams.role) {
+      filters.role = queryParams.role
     }
 
-    if (role) {
-      userWhere.role = role
+    if (queryParams.employmentType) {
+      filters.employmentType = queryParams.employmentType
     }
 
-    if (isActive !== null && isActive !== undefined) {
-      userWhere.isActive = isActive === "true"
+    if (queryParams.isActive !== undefined) {
+      filters.status = queryParams.isActive === "true" ? "active" : "inactive"
     }
 
-    // Get total count
-    const total = await db.staffMember.count({
-      where: {
-        ...staffWhere,
-        ...(Object.keys(userWhere).length > 0 && {
-          userId: {
-            in: (
-              await db.user.findMany({
-                where: userWhere,
-                select: { id: true },
-              })
-            ).map((u) => u.id),
-          },
-        }),
-      },
-    })
+    // Call service to get staff members
+    const result = await TenantStaffService.findMany(session.user.tenantId, filters)
 
-    // Get staff members with user data
-    const staffMembers = await db.staffMember.findMany({
-      where: {
-        ...staffWhere,
-        ...(Object.keys(userWhere).length > 0 && {
-          userId: {
-            in: (
-              await db.user.findMany({
-                where: userWhere,
-                select: { id: true },
-              })
-            ).map((u) => u.id),
-          },
-        }),
-      },
-      skip: (page - 1) * limit,
-      take: limit,
-      orderBy: { createdAt: "desc" },
-      include: {
-        certifications: {
-          where: { status: "active" },
-          orderBy: { expiryDate: "asc" },
-        },
-      },
-    })
-
-    // Fetch user data separately
-    const userIds = staffMembers.map((s) => s.userId).filter((id): id is string => id !== null)
-
-    const users = await db.user.findMany({
-      where: { id: { in: userIds } },
-      select: {
-        id: true,
-        email: true,
-        firstName: true,
-        lastName: true,
-        role: true,
-        phone: true,
-        avatar: true,
-        isActive: true,
-      },
-    })
-
-    // Combine staff and user data
-    const staffWithUsers = staffMembers.map((staff) => {
-      const user = users.find((u) => u.id === staff.userId)
-      return {
-        ...staff,
-        user,
-      }
-    }).filter((staff) => staff.user !== undefined) // Filter out staff without user data
-
-    return successResponse(staffWithUsers, getPaginationMeta(total, page, limit))
+    return successResponse(result.staffMembers, getPaginationMeta(result.total, result.page, result.limit))
   } catch (error) {
     return handleApiError(error)
   }
@@ -162,10 +94,6 @@ export async function POST(request: NextRequest) {
       return errorResponse("Forbidden: Only admins can create staff members", 403, "FORBIDDEN")
     }
 
-    // Get tenant-aware database client (handles both shared and isolated tenants)
-    const db = await getDbClient()
-    console.log("✅ Got tenant-aware database client for tenant:", session.user.tenantId)
-
     const body = await request.json()
     console.log("📝 Request body received:", JSON.stringify(body, null, 2))
 
@@ -181,18 +109,9 @@ export async function POST(request: NextRequest) {
       return errorResponse(error.message, 400, "EMAIL_EXISTS")
     }
 
-    // Generate employee ID
-    const lastStaff = await db.staffMember.findFirst({
-      where: { tenantId: session.user.tenantId },
-      orderBy: { createdAt: "desc" },
-    })
-
-    const empNumber = lastStaff ? parseInt(lastStaff.employeeId.replace("EMP", "")) + 1 : 1
-    const employeeId = `EMP${empNumber.toString().padStart(6, "0")}`
-
     // Generate activation token and placeholder password
     const activationToken = AuthIdentityService.generateActivationToken()
-    const placeholderPassword = crypto.randomBytes(32).toString('hex')
+    const placeholderPassword = crypto.randomBytes(32).toString("hex")
     const tokenExpiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000) // 24 hours
 
     // 1. Create User & Identity via Service (Strict Transaction Part 1)
@@ -226,73 +145,38 @@ export async function POST(request: NextRequest) {
       return errorResponse(e.message || "Failed to create user account", 500)
     }
 
-    // Use department ID directly from form (no need to resolve)
-    const departmentId = validatedData.department
-    console.log("Using department ID:", departmentId)
-
-    // Verify that the department exists and belongs to the current tenant
-    const department = await db.department.findFirst({
-      where: {
-        id: departmentId,
-        tenantId: session.user.tenantId,
-      },
-    })
-
-    if (!department) {
-      console.log("❌ Department not found or doesn't belong to tenant:", {
-        departmentId,
-        tenantId: session.user.tenantId
-      })
-      // Rollback user creation
-      if (userId) {
-        await UserCreationService.deleteUserAndIdentity(validatedData.email, userId, "tenant", session.user.tenantId)
-      }
-      return errorResponse("Invalid department selected", 400, "INVALID_DEPARTMENT")
-    }
-
-    console.log("✅ Department validated:", department.name)
-
-    // 2. Create Staff Member (Strict Transaction Part 2)
+    // 2. Create Staff Member via Service (Strict Transaction Part 2)
     // If this fails, we MUST rollback the User & Identity created in Part 1.
     try {
-      console.log("Creating staff member with data:", {
-        tenantId: session.user.tenantId,
-        userId: userId,
-        departmentId: departmentId,
-        employeeId: employeeId
+      console.log("Creating staff member via service...")
+
+      const staffMember = await TenantStaffService.create(session.user.tenantId, {
+        userId,
+        departmentId: validatedData.department,
+        firstName: validatedData.firstName,
+        lastName: validatedData.lastName,
+        role: validatedData.role,
+        phone: validatedData.phone,
+        email: validatedData.email,
+        status: "active",
+        position: validatedData.position || "Staff",
+        specialization: validatedData.specialization,
+        licenseNumber: validatedData.licenseNumber,
+        licenseExpiry: validatedData.licenseExpiry ? new Date(validatedData.licenseExpiry) : undefined,
+        qualifications: validatedData.qualifications?.join(", "),
+        experience: validatedData.experience.toString(),
+        joinDate: new Date(validatedData.joinDate),
+        employmentType: validatedData.employmentType,
+        emergencyContactName: validatedData.emergencyContactName,
+        emergencyContactRelationship: validatedData.emergencyContactRelationship,
+        emergencyContactPhone: validatedData.emergencyContactPhone,
+        address: validatedData.address,
+        dateOfBirth: new Date(validatedData.dateOfBirth),
+        bloodType: validatedData.bloodType,
+        skills: validatedData.skills,
+        languages: validatedData.languages,
       })
 
-      console.log("Creating staff member with minimal data...")
-      const staffMember = await db.staffMember.create({
-        data: {
-          tenantId: session.user.tenantId,
-          departmentId: departmentId,
-          userId: userId, // Link to the created user
-          employeeId,
-          firstName: validatedData.firstName,
-          lastName: validatedData.lastName,
-          role: validatedData.role,
-          phone: validatedData.phone,
-          email: validatedData.email,
-          status: "active",
-          position: validatedData.position || "Staff",
-          specialization: validatedData.specialization,
-          licenseNumber: validatedData.licenseNumber,
-          licenseExpiry: validatedData.licenseExpiry ? new Date(validatedData.licenseExpiry) : null,
-          qualifications: validatedData.qualifications?.join(", "),
-          experience: validatedData.experience.toString(),
-          joinDate: new Date(validatedData.joinDate),
-          employmentType: validatedData.employmentType,
-          emergencyContactName: validatedData.emergencyContactName,
-          emergencyContactRelationship: validatedData.emergencyContactRelationship,
-          emergencyContactPhone: validatedData.emergencyContactPhone,
-          address: validatedData.address,
-          dateOfBirth: new Date(validatedData.dateOfBirth),
-          bloodType: validatedData.bloodType,
-          skills: validatedData.skills,
-          languages: validatedData.languages,
-        },
-      })
       console.log("✅ Staff member created successfully:", staffMember.id)
 
       // Store activation token
@@ -300,37 +184,32 @@ export async function POST(request: NextRequest) {
         validatedData.email,
         activationToken,
         tokenExpiresAt,
-        'ACTIVATION',
+        "ACTIVATION",
         session.user.tenantId
-        // createdBy removed as it requires a SuperAdmin ID which doesn't exist for tenant admins
       )
 
       // Get tenant information for email
-      const tenant = await TenantService.getTenantById(session.user.tenantId)
+      const tenant = await TenantService.getTenant(session.user.tenantId)
 
       // Send staff invitation email
       try {
         const authGatewayUrl = process.env.AUTH_GATEWAY_URL
         if (!authGatewayUrl) {
-          console.error('AUTH_GATEWAY_URL not configured')
-          throw new Error('Server configuration error')
+          console.error("AUTH_GATEWAY_URL not configured")
+          throw new Error("Server configuration error")
         }
         const activationLink = `${authGatewayUrl}/activate?token=${activationToken}&email=${encodeURIComponent(validatedData.email)}&tenantId=${session.user.tenantId}&type=staff`
 
-        await sendStaffInvitationEmail(
-          session.user.tenantId,
-          validatedData.email,
-          {
-            staffName: `${validatedData.firstName} ${validatedData.lastName}`,
-            tenantName: tenant?.name || 'Your Organization',
-            activationLink
-          }
-        )
+        await sendStaffInvitationEmail(session.user.tenantId, validatedData.email, {
+          staffName: `${validatedData.firstName} ${validatedData.lastName}`,
+          tenantName: tenant?.name || "Your Organization",
+          activationLink,
+        })
 
         console.log(`Staff invitation email sent to ${validatedData.email}`)
       } catch (emailError) {
         // Log email error but don't fail the staff creation
-        console.error('Failed to send staff invitation email:', emailError)
+        console.error("Failed to send staff invitation email:", emailError)
       }
 
       // Return success
@@ -345,7 +224,7 @@ export async function POST(request: NextRequest) {
             role: validatedData.role,
           },
           invitationSent: true,
-          message: "Staff member created and invitation email sent"
+          message: "Staff member created and invitation email sent",
         },
         undefined
       )
@@ -369,8 +248,8 @@ export async function POST(request: NextRequest) {
     }
 
     // Handle Prisma foreign key constraint errors
-    if (error && typeof error === 'object' && 'code' in error) {
-      if (error.code === 'P2003') {
+    if (error && typeof error === "object" && "code" in error) {
+      if (error.code === "P2003") {
         console.log("❌ Foreign key constraint error details:", JSON.stringify(error, null, 2))
 
         // Try to identify which constraint failed

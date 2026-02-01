@@ -1,38 +1,19 @@
-import { NextResponse } from "next/server";
-import { getDbClient } from "@/lib/db-client";
+import { NextResponse } from "next/server"
+import { auth } from "@/auth"
+import { TenantPharmacyService } from "@/lib/services/tenant-pharmacy-service"
 
 export async function GET() {
-    try {
-        const prisma = await getDbClient();
-        
-        const prescriptions = await prisma.prescriptionOrder.findMany({
-            include: {
-                patient: {
-                    select: {
-                        firstName: true,
-                        lastName: true,
-                        mrn: true,
-                    },
-                },
-                doctor: {
-                    select: {
-                        firstName: true,
-                        lastName: true,
-                    },
-                },
-                medication: true,
-            },
-            orderBy: {
-                prescribedDate: 'desc',
-            },
-        });
-
-        return NextResponse.json(prescriptions);
-    } catch (error) {
-        console.error("Error fetching prescriptions:", error);
-        return NextResponse.json(
-            { error: "Failed to fetch prescriptions" },
-            { status: 500 }
-        );
+  try {
+    const session = await auth()
+    if (!session) {
+      return new NextResponse("Unauthorized", { status: 401 })
     }
+
+    const prescriptions = await TenantPharmacyService.getPrescriptionOrders(session.user.tenantId)
+
+    return NextResponse.json(prescriptions)
+  } catch (error) {
+    console.error("Error fetching prescriptions:", error)
+    return NextResponse.json({ error: "Failed to fetch prescriptions" }, { status: 500 })
+  }
 }

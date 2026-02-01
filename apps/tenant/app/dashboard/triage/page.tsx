@@ -11,7 +11,12 @@ import { Textarea } from "@healthai/ui"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@healthai/ui"
 import { Activity, Clock, User, AlertCircle, Heart, Thermometer, Wind, Droplets } from "lucide-react"
 import { useState } from "react"
-import { useTriageQueue, useTriageAssessment, updateTriageAssessment, createTriageAssessment } from "@/lib/hooks/use-triage"
+import {
+  useTriageQueue,
+  useTriageAssessment,
+  updateTriageAssessment,
+  createTriageAssessment,
+} from "@/lib/hooks/use-triage"
 import { usePatients } from "@/lib/hooks/use-patients"
 import { toast } from "sonner"
 import { formatDistanceToNow } from "date-fns"
@@ -25,13 +30,20 @@ export default function TriagePage() {
   return (
     <ProtectedRoute allowedRoles={["admin", "doctor", "nurse"]}>
       <DashboardLayout>
-        <div className="h-[calc(100vh-8rem)] flex flex-col gap-6">
+        <div className="h-[calc(100vh-8rem)] flex flex-col gap-6 p-8">
+          {/* Header Section - Standardized */}
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-[#1E3A5F]">Emergency Triage</h1>
+              <h1 className="text-3xl font-bold tracking-tight">Emergency Triage</h1>
               <p className="text-muted-foreground">Real-time patient prioritization and assessment</p>
             </div>
-            <Button onClick={() => { setSelectedId(null); setIsCreating(true) }} className="bg-[#FF6B35] hover:bg-[#FF6B35]/90">
+            <Button
+              onClick={() => {
+                setSelectedId(null)
+                setIsCreating(true)
+              }}
+              className="bg-[#FF6B35] hover:bg-[#FF6B35]/90"
+            >
               <Activity className="mr-2 h-4 w-4" />
               New Triage Entry
             </Button>
@@ -60,19 +72,18 @@ export default function TriagePage() {
                       <div
                         key={item.id}
                         className={`p-4 cursor-pointer hover:bg-muted/50 transition-colors ${selectedId === item.id ? "bg-muted" : ""}`}
-                        onClick={() => { setIsCreating(false); setSelectedId(item.id) }}
+                        onClick={() => {
+                          setIsCreating(false)
+                          setSelectedId(item.id)
+                        }}
                       >
                         <div className="flex justify-between items-start mb-2">
                           <div className="font-medium text-[#1E3A5F]">
                             {item.patient.firstName} {item.patient.lastName}
                           </div>
-                          <Badge className={getTriageColor(item.triageLevel)}>
-                            Level {item.triageLevel}
-                          </Badge>
+                          <Badge className={getTriageColor(item.triageLevel)}>Level {item.triageLevel}</Badge>
                         </div>
-                        <div className="text-sm text-muted-foreground line-clamp-2 mb-2">
-                          {item.chiefComplaint}
-                        </div>
+                        <div className="text-sm text-muted-foreground line-clamp-2 mb-2">{item.chiefComplaint}</div>
                         <div className="flex items-center gap-2 text-xs text-muted-foreground">
                           <Clock className="h-3 w-3" />
                           <span>Wait: {formatDistanceToNow(new Date(item.arrivalTime))}</span>
@@ -87,7 +98,13 @@ export default function TriagePage() {
             {/* Right Column: Assessment/Detail */}
             <Card className="md:col-span-2 flex flex-col overflow-hidden">
               {isCreating ? (
-                <CreateTriageForm onCancel={() => setIsCreating(false)} onSuccess={() => { setIsCreating(false); mutateQueue() }} />
+                <CreateTriageForm
+                  onCancel={() => setIsCreating(false)}
+                  onSuccess={() => {
+                    setIsCreating(false)
+                    mutateQueue()
+                  }}
+                />
               ) : selectedId ? (
                 <TriageDetail id={selectedId} onUpdate={() => mutateQueue()} />
               ) : (
@@ -107,16 +124,22 @@ export default function TriagePage() {
 
 function getTriageColor(level: number) {
   switch (level) {
-    case 1: return "bg-red-600 hover:bg-red-700" // Resuscitation
-    case 2: return "bg-orange-500 hover:bg-orange-600" // Emergent
-    case 3: return "bg-yellow-500 hover:bg-yellow-600" // Urgent
-    case 4: return "bg-green-500 hover:bg-green-600" // Less Urgent
-    case 5: return "bg-blue-500 hover:bg-blue-600" // Non Urgent
-    default: return "bg-gray-500"
+    case 1:
+      return "bg-red-600 hover:bg-red-700" // Resuscitation
+    case 2:
+      return "bg-orange-500 hover:bg-orange-600" // Emergent
+    case 3:
+      return "bg-yellow-500 hover:bg-yellow-600" // Urgent
+    case 4:
+      return "bg-green-500 hover:bg-green-600" // Less Urgent
+    case 5:
+      return "bg-blue-500 hover:bg-blue-600" // Non Urgent
+    default:
+      return "bg-gray-500"
   }
 }
 
-function CreateTriageForm({ onCancel, onSuccess }: { onCancel: () => void, onSuccess: () => void }) {
+function CreateTriageForm({ onCancel, onSuccess }: { onCancel: () => void; onSuccess: () => void }) {
   const { patients } = usePatients()
   const [loading, setLoading] = useState(false)
   const [formData, setFormData] = useState({
@@ -170,7 +193,9 @@ function CreateTriageForm({ onCancel, onSuccess }: { onCancel: () => void, onSuc
               </SelectTrigger>
               <SelectContent>
                 {patients?.map((p) => (
-                  <SelectItem key={p.id} value={p.id}>{p.firstName} {p.lastName} (MRN: {p.mrn})</SelectItem>
+                  <SelectItem key={p.id} value={p.id}>
+                    {p.firstName} {p.lastName} (MRN: {p.mrn})
+                  </SelectItem>
                 ))}
               </SelectContent>
             </Select>
@@ -216,7 +241,10 @@ function CreateTriageForm({ onCancel, onSuccess }: { onCancel: () => void, onSuc
             </div>
             <div className="space-y-2">
               <Label>Conscious Level</Label>
-              <Select value={formData.consciousLevel} onValueChange={(v) => setFormData({ ...formData, consciousLevel: v })}>
+              <Select
+                value={formData.consciousLevel}
+                onValueChange={(v) => setFormData({ ...formData, consciousLevel: v })}
+              >
                 <SelectTrigger>
                   <SelectValue placeholder="Select level" />
                 </SelectTrigger>
@@ -235,35 +263,58 @@ function CreateTriageForm({ onCancel, onSuccess }: { onCancel: () => void, onSuc
               <Label>Temperature (Â°C)</Label>
               <div className="relative">
                 <Thermometer className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
-                <Input className="pl-8" type="number" step="0.1" value={formData.temperature} onChange={(e) => setFormData({ ...formData, temperature: e.target.value })} />
+                <Input
+                  className="pl-8"
+                  type="number"
+                  step="0.1"
+                  value={formData.temperature}
+                  onChange={(e) => setFormData({ ...formData, temperature: e.target.value })}
+                />
               </div>
             </div>
             <div className="space-y-2">
               <Label>Heart Rate (bpm)</Label>
               <div className="relative">
                 <Heart className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
-                <Input className="pl-8" type="number" value={formData.heartRate} onChange={(e) => setFormData({ ...formData, heartRate: e.target.value })} />
+                <Input
+                  className="pl-8"
+                  type="number"
+                  value={formData.heartRate}
+                  onChange={(e) => setFormData({ ...formData, heartRate: e.target.value })}
+                />
               </div>
             </div>
             <div className="space-y-2">
               <Label>Blood Pressure</Label>
               <div className="relative">
                 <Activity className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
-                <Input className="pl-8" placeholder="120/80" value={formData.bloodPressure} onChange={(e) => setFormData({ ...formData, bloodPressure: e.target.value })} />
+                <Input
+                  className="pl-8"
+                  placeholder="120/80"
+                  value={formData.bloodPressure}
+                  onChange={(e) => setFormData({ ...formData, bloodPressure: e.target.value })}
+                />
               </div>
             </div>
             <div className="space-y-2">
               <Label>O2 Saturation (%)</Label>
               <div className="relative">
                 <Wind className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
-                <Input className="pl-8" type="number" value={formData.oxygenSaturation} onChange={(e) => setFormData({ ...formData, oxygenSaturation: e.target.value })} />
+                <Input
+                  className="pl-8"
+                  type="number"
+                  value={formData.oxygenSaturation}
+                  onChange={(e) => setFormData({ ...formData, oxygenSaturation: e.target.value })}
+                />
               </div>
             </div>
           </div>
         </form>
       </CardContent>
       <div className="p-4 border-t bg-muted/10 flex justify-end gap-2">
-        <Button variant="outline" onClick={onCancel}>Cancel</Button>
+        <Button variant="outline" onClick={onCancel}>
+          Cancel
+        </Button>
         <Button type="submit" form="triage-form" disabled={loading} className="bg-[#FF6B35] hover:bg-[#FF6B35]/90">
           {loading ? "Checking In..." : "Check In Patient"}
         </Button>
@@ -272,7 +323,7 @@ function CreateTriageForm({ onCancel, onSuccess }: { onCancel: () => void, onSuc
   )
 }
 
-function TriageDetail({ id, onUpdate }: { id: string, onUpdate: () => void }) {
+function TriageDetail({ id, onUpdate }: { id: string; onUpdate: () => void }) {
   const { assessment, isLoading, mutate } = useTriageAssessment(id)
   const [updating, setUpdating] = useState(false)
 
@@ -306,7 +357,8 @@ function TriageDetail({ id, onUpdate }: { id: string, onUpdate: () => void }) {
               {assessment.patient.firstName} {assessment.patient.lastName}
             </CardTitle>
             <p className="text-sm text-muted-foreground mt-1">
-              MRN: {assessment.patient.mrn} â€¢ {assessment.patient.gender} â€¢ {new Date().getFullYear() - new Date(assessment.patient.dateOfBirth).getFullYear()} yo
+              MRN: {assessment.patient.mrn} â€¢ {assessment.patient.gender} â€¢{" "}
+              {new Date().getFullYear() - new Date(assessment.patient.dateOfBirth).getFullYear()} yo
             </p>
           </div>
           <div className="flex gap-2">
@@ -339,7 +391,7 @@ function TriageDetail({ id, onUpdate }: { id: string, onUpdate: () => void }) {
             heartRate: assessment.heartRate,
             bloodPressure: assessment.bloodPressure,
             temperature: assessment.temperature,
-            oxygenSaturation: assessment.oxygenSaturation
+            oxygenSaturation: assessment.oxygenSaturation,
           }}
           chiefComplaint={assessment.chiefComplaint}
           onAccept={(level) => handleStatusUpdate("in-progress")} // Mock accept action
@@ -380,9 +432,7 @@ function TriageDetail({ id, onUpdate }: { id: string, onUpdate: () => void }) {
         <div className="space-y-4">
           <div>
             <h3 className="font-semibold text-[#1E3A5F] mb-2">Chief Complaint</h3>
-            <div className="p-4 bg-muted/30 rounded-lg border">
-              {assessment.chiefComplaint}
-            </div>
+            <div className="p-4 bg-muted/30 rounded-lg border">{assessment.chiefComplaint}</div>
           </div>
 
           <div className="grid grid-cols-2 gap-8">
@@ -416,4 +466,3 @@ function TriageDetail({ id, onUpdate }: { id: string, onUpdate: () => void }) {
     </div>
   )
 }
-

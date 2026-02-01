@@ -2,14 +2,12 @@
 
 import { ProtectedRoute } from "@/components/protected-route"
 import { DashboardLayout } from "@/components/dashboard-layout"
-import { Card, CardContent } from "@healthai/ui"
-import { Button } from "@healthai/ui"
-import { Badge } from "@healthai/ui"
+import { Card, CardContent, CardHeader, Input, Button, Badge, Pagination } from "@healthai/ui"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@healthai/ui"
-import { Calendar, Clock, Plus, Bot, Filter, Video, MapPin, Loader2 } from "lucide-react"
+import { Calendar, Clock, Plus, Bot, Filter, Video, MapPin, Loader2, Search } from "lucide-react"
 import { formatDate, formatTime } from "@/lib/utils/date-utils"
 import { getStatusColor } from "@/lib/utils/format-utils"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { EnhancedCalendar } from "@/components/appointments/enhanced-calendar"
 import { AISchedulerDialog } from "@/components/appointments/ai-scheduler-dialog"
 import { EnhancedAppointmentDialog } from "@/components/appointments/enhanced-appointment-dialog"
@@ -22,15 +20,20 @@ import { useAISchedulerStats } from "@/lib/hooks/use-ai-scheduler-stats"
 import { FeatureGuard } from "@/components/feature-guard"
 
 export default function AppointmentsPage() {
-  const [view, setView] = useState<"list" | "calendar" | "table">("list")
+  const [view, setView] = useState<"list" | "calendar" | "table">("table")
   const [showAIScheduler, setShowAIScheduler] = useState(false)
   const [selectedAppointmentId, setSelectedAppointmentId] = useState<string | null>(null)
   const [detailsOpen, setDetailsOpen] = useState(false)
   const [filters, setFilters] = useState<AppointmentFiltersState>({})
 
+  // Pagination state
+  const [currentPage, setCurrentPage] = useState(1)
+  const [pageSize, setPageSize] = useState(10)
+
   // Calculate start/end date for filter
   const filterParams = {
-    limit: 300,
+    page: currentPage,
+    limit: pageSize,
     status: filters.status,
     type: filters.type,
     doctorId: filters.doctorId,
@@ -39,10 +42,15 @@ export default function AppointmentsPage() {
   }
 
   // Fetch appointments using the hook
-  const { appointments, isLoading, isError, mutate } = useAppointments(filterParams)
+  const { appointments, isLoading, isError, meta, mutate } = useAppointments(filterParams)
 
   // Fetch AI scheduler statistics
   const { stats, isLoading: statsLoading, isError: statsError, mutate: mutateStats } = useAISchedulerStats()
+
+  // Reset to page 1 when filters change
+  useEffect(() => {
+    setCurrentPage(1)
+  }, [filters.status, filters.type, filters.doctorId, filters.date])
 
   const handleViewDetails = (id: string) => {
     setSelectedAppointmentId(id)
@@ -52,25 +60,14 @@ export default function AppointmentsPage() {
   const today = new Date()
   const hasActiveFilters = Object.values(filters).some((v) => v !== undefined)
 
-  const todayAppointments = appointments.filter(
-    (apt) => new Date(apt.appointmentDate).toDateString() === today.toDateString()
-  )
-
-  const upcomingAppointments = appointments
-    .filter((apt) => new Date(apt.appointmentDate) > today)
-    .sort((a, b) => new Date(a.appointmentDate).getTime() - new Date(b.appointmentDate).getTime())
-
-  const pastAppointments = appointments
-    .filter((apt) => new Date(apt.appointmentDate) < today || apt.status === "completed")
-    .sort((a, b) => new Date(b.appointmentDate).getTime() - new Date(a.appointmentDate).getTime())
-
   return (
     <ProtectedRoute allowedRoles={["admin", "doctor", "nurse", "receptionist"]}>
       <DashboardLayout>
-        <div className="space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="space-y-6 p-8">
+          {/* Header Section - Standardized */}
+          <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-[#1E3A5F]">Appointments</h1>
+              <h1 className="text-3xl font-bold tracking-tight">Appointments</h1>
               <p className="text-muted-foreground">Manage and schedule patient appointments</p>
             </div>
             <div className="flex gap-2">
@@ -105,7 +102,6 @@ export default function AppointmentsPage() {
           {/* AI Scheduler Stats */}
           <FeatureGuard license="FEATURE_AI_SCHEDULER">
             <Card className="border-[#FF6B35]/20 bg-gradient-to-r from-[#FF6B35]/5 to-transparent">
-              {/* ... existing stats content ... */}
               <CardContent className="pt-6">
                 <div className="flex items-start gap-4">
                   <div className="bg-[#FF6B35] p-3 rounded-lg">
@@ -152,119 +148,124 @@ export default function AppointmentsPage() {
             </Card>
           </FeatureGuard>
 
-          {/* View Toggle */}
-          <div className="flex items-center justify-between">
-            <Tabs value={view} onValueChange={(v) => setView(v as "list" | "calendar" | "table")}>
-              <TabsList>
-                <TabsTrigger value="list">List View</TabsTrigger>
-                <TabsTrigger value="table">Table View</TabsTrigger>
-                <TabsTrigger value="calendar">Calendar View</TabsTrigger>
-              </TabsList>
-            </Tabs>
-
-            <Popover>
-              <PopoverTrigger asChild>
-                <Button variant="outline" size="sm" className={hasActiveFilters ? "bg-accent" : ""}>
-                  <Filter className="mr-2 h-4 w-4" />
-                  Filters
-                  {hasActiveFilters && <span className="ml-1 rounded-full bg-primary w-2 h-2" />}
-                </Button>
-              </PopoverTrigger>
-              <PopoverContent className="w-80" align="end">
-                <AppointmentFilters filters={filters} onFiltersChange={setFilters} />
-              </PopoverContent>
-            </Popover>
-          </div>
-
-          {isLoading ? (
-            <div className="flex items-center justify-center py-12">
-              <Loader2 className="h-8 w-8 animate-spin text-[#FF6B35]" />
-            </div>
-          ) : isError ? (
-            <div className="text-center py-12">
-              <p className="text-red-600">Failed to load appointments. Please try again.</p>
-            </div>
-          ) : view === "calendar" ? (
-            <EnhancedCalendar
-              appointments={appointments}
-              onAppointmentClick={handleViewDetails}
-              onAppointmentChange={() => mutate()}
-            />
-          ) : view === "table" ? (
-            <AppointmentsTable appointments={appointments} onViewDetails={handleViewDetails} />
-          ) : hasActiveFilters ? (
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <h3 className="font-medium text-muted-foreground">Filtered Results ({appointments.length})</h3>
-                <Button variant="ghost" size="sm" onClick={() => setFilters({})}>
-                  Clear Filters
-                </Button>
+          {/* Content Card - Standardized */}
+          <Card>
+            <CardHeader className="flex flex-row items-center gap-4 space-y-0">
+              <div className="flex items-center gap-4 flex-1">
+                <Tabs value={view} onValueChange={(v) => setView(v as "list" | "calendar" | "table")}>
+                  <TabsList>
+                    <TabsTrigger value="list">List View</TabsTrigger>
+                    <TabsTrigger value="table">Table View</TabsTrigger>
+                    <TabsTrigger value="calendar">Calendar View</TabsTrigger>
+                  </TabsList>
+                </Tabs>
               </div>
-              {appointments.length > 0 ? (
-                appointments.map((appointment) => (
-                  <AppointmentCard
-                    key={appointment.id}
-                    appointment={appointment}
-                    onViewDetails={() => handleViewDetails(appointment.id)}
-                  />
-                ))
-              ) : (
-                <Card>
-                  <CardContent className="py-12 text-center">
-                    <Filter className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                    <p className="text-muted-foreground">No appointments match your filters</p>
-                  </CardContent>
-                </Card>
-              )}
-            </div>
-          ) : (
-            <Tabs defaultValue="today" className="space-y-4">
-              <TabsList>
-                <TabsTrigger value="today">Today ({todayAppointments.length})</TabsTrigger>
-                <TabsTrigger value="upcoming">Upcoming ({upcomingAppointments.length})</TabsTrigger>
-                <TabsTrigger value="past">Past ({pastAppointments.length})</TabsTrigger>
-              </TabsList>
 
-              <TabsContent value="today" className="space-y-4">
-                {todayAppointments.length > 0 ? (
-                  todayAppointments.map((appointment) => (
-                    <AppointmentCard
-                      key={appointment.id}
-                      appointment={appointment}
-                      onViewDetails={() => handleViewDetails(appointment.id)}
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button variant="outline" size="sm" className={hasActiveFilters ? "bg-accent" : ""}>
+                    <Filter className="mr-2 h-4 w-4" />
+                    Filters
+                    {hasActiveFilters && <span className="ml-1 rounded-full bg-primary w-2 h-2" />}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-80" align="end">
+                  <AppointmentFilters filters={filters} onFiltersChange={setFilters} />
+                </PopoverContent>
+              </Popover>
+            </CardHeader>
+            <CardContent>
+              {isLoading ? (
+                <div className="flex items-center justify-center py-12">
+                  <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                </div>
+              ) : isError ? (
+                <div className="text-center py-12">
+                  <p className="text-red-600">Failed to load appointments. Please try again.</p>
+                </div>
+              ) : view === "calendar" ? (
+                <EnhancedCalendar
+                  appointments={appointments}
+                  onAppointmentClick={handleViewDetails}
+                  onAppointmentChange={() => mutate()}
+                />
+              ) : view === "table" ? (
+                <>
+                  <AppointmentsTable appointments={appointments} onViewDetails={handleViewDetails} />
+
+                  {/* Pagination for table view */}
+                  {meta && (
+                    <Pagination
+                      currentPage={currentPage}
+                      totalPages={Math.max(1, meta.totalPages)}
+                      pageSize={pageSize}
+                      pageSizeOptions={[10, 25, 50, 100]}
+                      total={meta.total}
+                      itemName="appointments"
+                      onPageChange={(page) => setCurrentPage(page)}
+                      onPageSizeChange={(newPageSize) => {
+                        setPageSize(newPageSize)
+                        setCurrentPage(1)
+                      }}
+                      isLoading={isLoading}
+                      isError={isError}
+                      error={isError ? new Error("Failed to load appointments") : null}
+                      onRetry={() => mutate()}
                     />
-                  ))
-                ) : (
-                  <Card>
-                    <CardContent className="py-12 text-center">
+                  )}
+                </>
+              ) : (
+                <>
+                  {appointments.length > 0 ? (
+                    <>
+                      <div className="space-y-4">
+                        {appointments.map((appointment) => (
+                          <AppointmentCard
+                            key={appointment.id}
+                            appointment={appointment}
+                            onViewDetails={() => handleViewDetails(appointment.id)}
+                          />
+                        ))}
+                      </div>
+
+                      {/* Pagination for list view */}
+                      {meta && (
+                        <Pagination
+                          currentPage={currentPage}
+                          totalPages={Math.max(1, meta.totalPages)}
+                          pageSize={pageSize}
+                          pageSizeOptions={[10, 25, 50, 100]}
+                          total={meta.total}
+                          itemName="appointments"
+                          onPageChange={(page) => setCurrentPage(page)}
+                          onPageSizeChange={(newPageSize) => {
+                            setPageSize(newPageSize)
+                            setCurrentPage(1)
+                          }}
+                          isLoading={isLoading}
+                          isError={isError}
+                          error={isError ? new Error("Failed to load appointments") : null}
+                          onRetry={() => mutate()}
+                        />
+                      )}
+                    </>
+                  ) : (
+                    <div className="py-12 text-center">
                       <Calendar className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                      <p className="text-muted-foreground">No appointments scheduled for today</p>
-                    </CardContent>
-                  </Card>
-                )}
-              </TabsContent>
-
-              <TabsContent value="upcoming" className="space-y-4">
-                {upcomingAppointments.map((appointment) => (
-                  <AppointmentCard
-                    key={appointment.id}
-                    appointment={appointment}
-                    onViewDetails={() => handleViewDetails(appointment.id)}
-                  />
-                ))}
-              </TabsContent>
-
-              <TabsContent value="past" className="space-y-4">
-                {pastAppointments.map((appointment) => (
-                  <AppointmentCard
-                    key={appointment.id}
-                    appointment={appointment}
-                    onViewDetails={() => handleViewDetails(appointment.id)}
-                  />
-                ))}
-              </TabsContent>
-            </Tabs>
-          )}
+                      <p className="text-muted-foreground">
+                        {hasActiveFilters ? "No appointments match your filters" : "No appointments found"}
+                      </p>
+                      {hasActiveFilters && (
+                        <Button variant="ghost" size="sm" onClick={() => setFilters({})} className="mt-2">
+                          Clear Filters
+                        </Button>
+                      )}
+                    </div>
+                  )}
+                </>
+              )}
+            </CardContent>
+          </Card>
         </div>
 
         <AISchedulerDialog
