@@ -38,3 +38,5 @@ pnpm-debug.log*
 # turbo
 .turbo
 package-lock.*
+*.md
+package-lock.json

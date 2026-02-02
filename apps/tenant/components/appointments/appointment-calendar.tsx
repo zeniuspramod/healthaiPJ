@@ -130,6 +130,26 @@ export function AppointmentCalendar({
   }
 
   /**
+   * Get status-based colors for appointments
+   */
+  const getStatusColors = (status: string) => {
+    switch (status?.toLowerCase()) {
+      case "confirmed":
+        return "bg-blue-100 border-blue-300 text-blue-800"
+      case "pending":
+        return "bg-yellow-100 border-yellow-300 text-yellow-800"
+      case "cancelled":
+        return "bg-red-100 border-red-300 text-red-800"
+      case "completed":
+        return "bg-green-100 border-green-300 text-green-800"
+      case "no-show":
+        return "bg-gray-100 border-gray-300 text-gray-800"
+      default:
+        return "bg-[#FF6B35]/10 border-[#FF6B35]/20 text-[#1E3A5F]"
+    }
+  }
+
+  /**
    * Check if a day is today
    */
   const isToday = (day: number): boolean => {
@@ -176,12 +196,17 @@ export function AppointmentCalendar({
               <div
                 key={apt.id}
                 onClick={(e) => handleAppointmentClick(e, apt.id)}
-                className="text-xs p-1 rounded bg-[#FF6B35]/10 border border-[#FF6B35]/20 truncate hover:bg-[#FF6B35]/20 transition-colors cursor-pointer"
+                className={`text-xs p-1 rounded border truncate hover:opacity-80 transition-colors cursor-pointer ${getStatusColors(apt.status)}`}
               >
                 <div className="font-medium">{formatTime(apt.appointmentDate)}</div>
-                <div className="text-muted-foreground truncate">
+                <div className="truncate">
                   {apt.patient?.firstName} {apt.patient?.lastName}
                 </div>
+                {apt.doctor && (
+                  <div className="text-[10px] opacity-75 truncate">
+                    Dr. {apt.doctor.firstName} {apt.doctor.lastName}
+                  </div>
+                )}
               </div>
             ))}
             {dayAppointments.length > 3 && (

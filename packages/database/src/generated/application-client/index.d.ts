@@ -26343,10 +26343,12 @@ export namespace Prisma {
 
   export type OutpatientVisitAvgAggregateOutputType = {
     queueNumber: number | null
+    consultationFee: number | null
   }
 
   export type OutpatientVisitSumAggregateOutputType = {
     queueNumber: number | null
+    consultationFee: number | null
   }
 
   export type OutpatientVisitMinAggregateOutputType = {
@@ -26365,6 +26367,8 @@ export namespace Prisma {
     diagnosis: string | null
     prescription: string | null
     notes: string | null
+    consultationFee: number | null
+    paymentMethod: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -26385,6 +26389,8 @@ export namespace Prisma {
     diagnosis: string | null
     prescription: string | null
     notes: string | null
+    consultationFee: number | null
+    paymentMethod: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -26406,6 +26412,8 @@ export namespace Prisma {
     diagnosis: number
     prescription: number
     notes: number
+    consultationFee: number
+    paymentMethod: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -26414,10 +26422,12 @@ export namespace Prisma {
 
   export type OutpatientVisitAvgAggregateInputType = {
     queueNumber?: true
+    consultationFee?: true
   }
 
   export type OutpatientVisitSumAggregateInputType = {
     queueNumber?: true
+    consultationFee?: true
   }
 
   export type OutpatientVisitMinAggregateInputType = {
@@ -26436,6 +26446,8 @@ export namespace Prisma {
     diagnosis?: true
     prescription?: true
     notes?: true
+    consultationFee?: true
+    paymentMethod?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -26456,6 +26468,8 @@ export namespace Prisma {
     diagnosis?: true
     prescription?: true
     notes?: true
+    consultationFee?: true
+    paymentMethod?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -26477,6 +26491,8 @@ export namespace Prisma {
     diagnosis?: true
     prescription?: true
     notes?: true
+    consultationFee?: true
+    paymentMethod?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -26585,6 +26601,8 @@ export namespace Prisma {
     diagnosis: string | null
     prescription: string | null
     notes: string | null
+    consultationFee: number | null
+    paymentMethod: string | null
     createdAt: Date
     updatedAt: Date
     _count: OutpatientVisitCountAggregateOutputType | null
@@ -26625,6 +26643,8 @@ export namespace Prisma {
     diagnosis?: boolean
     prescription?: boolean
     notes?: boolean
+    consultationFee?: boolean
+    paymentMethod?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     patient?: boolean | PatientDefaultArgs<ExtArgs>
@@ -26647,6 +26667,8 @@ export namespace Prisma {
     diagnosis?: boolean
     prescription?: boolean
     notes?: boolean
+    consultationFee?: boolean
+    paymentMethod?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     patient?: boolean | PatientDefaultArgs<ExtArgs>
@@ -26669,6 +26691,8 @@ export namespace Prisma {
     diagnosis?: boolean
     prescription?: boolean
     notes?: boolean
+    consultationFee?: boolean
+    paymentMethod?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
@@ -26702,6 +26726,8 @@ export namespace Prisma {
       diagnosis: string | null
       prescription: string | null
       notes: string | null
+      consultationFee: number | null
+      paymentMethod: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["outpatientVisit"]>
@@ -27114,6 +27140,8 @@ export namespace Prisma {
     readonly diagnosis: FieldRef<"OutpatientVisit", 'String'>
     readonly prescription: FieldRef<"OutpatientVisit", 'String'>
     readonly notes: FieldRef<"OutpatientVisit", 'String'>
+    readonly consultationFee: FieldRef<"OutpatientVisit", 'Float'>
+    readonly paymentMethod: FieldRef<"OutpatientVisit", 'String'>
     readonly createdAt: FieldRef<"OutpatientVisit", 'DateTime'>
     readonly updatedAt: FieldRef<"OutpatientVisit", 'DateTime'>
   }
@@ -87604,6 +87632,8 @@ export namespace Prisma {
     diagnosis: 'diagnosis',
     prescription: 'prescription',
     notes: 'notes',
+    consultationFee: 'consultationFee',
+    paymentMethod: 'paymentMethod',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -90583,6 +90613,8 @@ export namespace Prisma {
     diagnosis?: StringNullableFilter<"OutpatientVisit"> | string | null
     prescription?: StringNullableFilter<"OutpatientVisit"> | string | null
     notes?: StringNullableFilter<"OutpatientVisit"> | string | null
+    consultationFee?: FloatNullableFilter<"OutpatientVisit"> | number | null
+    paymentMethod?: StringNullableFilter<"OutpatientVisit"> | string | null
     createdAt?: DateTimeFilter<"OutpatientVisit"> | Date | string
     updatedAt?: DateTimeFilter<"OutpatientVisit"> | Date | string
     patient?: XOR<PatientRelationFilter, PatientWhereInput>
@@ -90605,6 +90637,8 @@ export namespace Prisma {
     diagnosis?: SortOrderInput | SortOrder
     prescription?: SortOrderInput | SortOrder
     notes?: SortOrderInput | SortOrder
+    consultationFee?: SortOrderInput | SortOrder
+    paymentMethod?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     patient?: PatientOrderByWithRelationInput
@@ -90630,6 +90664,8 @@ export namespace Prisma {
     diagnosis?: StringNullableFilter<"OutpatientVisit"> | string | null
     prescription?: StringNullableFilter<"OutpatientVisit"> | string | null
     notes?: StringNullableFilter<"OutpatientVisit"> | string | null
+    consultationFee?: FloatNullableFilter<"OutpatientVisit"> | number | null
+    paymentMethod?: StringNullableFilter<"OutpatientVisit"> | string | null
     createdAt?: DateTimeFilter<"OutpatientVisit"> | Date | string
     updatedAt?: DateTimeFilter<"OutpatientVisit"> | Date | string
     patient?: XOR<PatientRelationFilter, PatientWhereInput>
@@ -90652,6 +90688,8 @@ export namespace Prisma {
     diagnosis?: SortOrderInput | SortOrder
     prescription?: SortOrderInput | SortOrder
     notes?: SortOrderInput | SortOrder
+    consultationFee?: SortOrderInput | SortOrder
+    paymentMethod?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: OutpatientVisitCountOrderByAggregateInput
@@ -90681,6 +90719,8 @@ export namespace Prisma {
     diagnosis?: StringNullableWithAggregatesFilter<"OutpatientVisit"> | string | null
     prescription?: StringNullableWithAggregatesFilter<"OutpatientVisit"> | string | null
     notes?: StringNullableWithAggregatesFilter<"OutpatientVisit"> | string | null
+    consultationFee?: FloatNullableWithAggregatesFilter<"OutpatientVisit"> | number | null
+    paymentMethod?: StringNullableWithAggregatesFilter<"OutpatientVisit"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"OutpatientVisit"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"OutpatientVisit"> | Date | string
   }
@@ -98238,6 +98278,8 @@ export namespace Prisma {
     diagnosis?: string | null
     prescription?: string | null
     notes?: string | null
+    consultationFee?: number | null
+    paymentMethod?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     patient: PatientCreateNestedOneWithoutOutpatientVisitsInput
@@ -98260,6 +98302,8 @@ export namespace Prisma {
     diagnosis?: string | null
     prescription?: string | null
     notes?: string | null
+    consultationFee?: number | null
+    paymentMethod?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -98280,6 +98324,8 @@ export namespace Prisma {
     diagnosis?: NullableStringFieldUpdateOperationsInput | string | null
     prescription?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     patient?: PatientUpdateOneRequiredWithoutOutpatientVisitsNestedInput
@@ -98302,6 +98348,8 @@ export namespace Prisma {
     diagnosis?: NullableStringFieldUpdateOperationsInput | string | null
     prescription?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -98323,6 +98371,8 @@ export namespace Prisma {
     diagnosis?: string | null
     prescription?: string | null
     notes?: string | null
+    consultationFee?: number | null
+    paymentMethod?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -98343,6 +98393,8 @@ export namespace Prisma {
     diagnosis?: NullableStringFieldUpdateOperationsInput | string | null
     prescription?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -98364,6 +98416,8 @@ export namespace Prisma {
     diagnosis?: NullableStringFieldUpdateOperationsInput | string | null
     prescription?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -106210,12 +106264,15 @@ export namespace Prisma {
     diagnosis?: SortOrder
     prescription?: SortOrder
     notes?: SortOrder
+    consultationFee?: SortOrder
+    paymentMethod?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
   export type OutpatientVisitAvgOrderByAggregateInput = {
     queueNumber?: SortOrder
+    consultationFee?: SortOrder
   }
 
   export type OutpatientVisitMaxOrderByAggregateInput = {
@@ -106234,6 +106291,8 @@ export namespace Prisma {
     diagnosis?: SortOrder
     prescription?: SortOrder
     notes?: SortOrder
+    consultationFee?: SortOrder
+    paymentMethod?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -106254,12 +106313,15 @@ export namespace Prisma {
     diagnosis?: SortOrder
     prescription?: SortOrder
     notes?: SortOrder
+    consultationFee?: SortOrder
+    paymentMethod?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
   export type OutpatientVisitSumOrderByAggregateInput = {
     queueNumber?: SortOrder
+    consultationFee?: SortOrder
   }
 
   export type TelehealthSessionNullableRelationFilter = {
@@ -116807,6 +116869,8 @@ export namespace Prisma {
     diagnosis?: string | null
     prescription?: string | null
     notes?: string | null
+    consultationFee?: number | null
+    paymentMethod?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -116827,6 +116891,8 @@ export namespace Prisma {
     diagnosis?: string | null
     prescription?: string | null
     notes?: string | null
+    consultationFee?: number | null
+    paymentMethod?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -118158,6 +118224,8 @@ export namespace Prisma {
     diagnosis?: StringNullableFilter<"OutpatientVisit"> | string | null
     prescription?: StringNullableFilter<"OutpatientVisit"> | string | null
     notes?: StringNullableFilter<"OutpatientVisit"> | string | null
+    consultationFee?: FloatNullableFilter<"OutpatientVisit"> | number | null
+    paymentMethod?: StringNullableFilter<"OutpatientVisit"> | string | null
     createdAt?: DateTimeFilter<"OutpatientVisit"> | Date | string
     updatedAt?: DateTimeFilter<"OutpatientVisit"> | Date | string
   }
@@ -136327,6 +136395,8 @@ export namespace Prisma {
     diagnosis?: string | null
     prescription?: string | null
     notes?: string | null
+    consultationFee?: number | null
+    paymentMethod?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -137054,6 +137124,8 @@ export namespace Prisma {
     diagnosis?: NullableStringFieldUpdateOperationsInput | string | null
     prescription?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -137074,6 +137146,8 @@ export namespace Prisma {
     diagnosis?: NullableStringFieldUpdateOperationsInput | string | null
     prescription?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -137094,6 +137168,8 @@ export namespace Prisma {
     diagnosis?: NullableStringFieldUpdateOperationsInput | string | null
     prescription?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    consultationFee?: NullableFloatFieldUpdateOperationsInput | number | null
+    paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

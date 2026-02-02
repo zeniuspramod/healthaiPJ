@@ -104,7 +104,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
       name: "Dashboard",
       href: "/dashboard",
       icon: BarChart3,
-      roles: ["admin", "doctor", "nurse", "receptionist"],
+      roles: ["admin", "doctor", "nurse", "surgeon", "receptionist"],
     },
     {
       name: "Patient Care",
@@ -272,6 +272,10 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
 
     if (activeSection && isNavSection(activeSection)) {
       setExpandedSections((prev) => {
+        // Only update if the active section is not already expanded
+        if (prev[activeSection.name]) {
+          return prev
+        }
         // Close all sections first
         const allClosed = Object.keys(prev).reduce(
           (acc, key) => {
@@ -287,7 +291,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
         }
       })
     }
-  }, [pathname, filteredNavigation])
+  }, [pathname]) // Remove filteredNavigation from dependencies
 
   if (!user) return null
 

@@ -24,7 +24,9 @@ export default function AppointmentsPage() {
   const [showAIScheduler, setShowAIScheduler] = useState(false)
   const [selectedAppointmentId, setSelectedAppointmentId] = useState<string | null>(null)
   const [detailsOpen, setDetailsOpen] = useState(false)
-  const [filters, setFilters] = useState<AppointmentFiltersState>({})
+  const [filters, setFilters] = useState<AppointmentFiltersState>({
+    date: new Date(), // Default to today's date
+  })
 
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1)

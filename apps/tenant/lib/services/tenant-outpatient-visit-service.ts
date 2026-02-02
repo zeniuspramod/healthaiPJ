@@ -43,6 +43,8 @@ export interface CreateOutpatientVisitInput {
   status?: string
   consultationStartTime?: Date
   consultationEndTime?: Date
+  consultationFee?: number
+  paymentMethod?: string
 }
 
 export interface UpdateOutpatientVisitInput {
@@ -208,6 +210,8 @@ export class TenantOutpatientVisitService {
         status: data.status || "scheduled",
         consultationStartTime: data.consultationStartTime || null,
         consultationEndTime: data.consultationEndTime || null,
+        consultationFee: data.consultationFee || null,
+        paymentMethod: data.paymentMethod || null,
       },
       include: {
         patient: {

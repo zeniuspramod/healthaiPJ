@@ -202,6 +202,8 @@ export interface PatientFilters {
   bloodType?: string
   page?: number
   limit?: number
+  sortBy?: string
+  sortOrder?: "asc" | "desc"
 }
 
 export interface PatientListResult {
@@ -443,7 +445,7 @@ export class TenantPatientService {
   static async findMany(tenantId: string, filters: PatientFilters = {}): Promise<PatientListResult> {
     const { db } = await getTenantContext(tenantId)
 
-    const { search, gender, bloodType, page = 1, limit = 20 } = filters
+    const { search, gender, bloodType, page = 1, limit = 20, sortBy, sortOrder = "asc" } = filters
 
     // Build where clause
     const where: any = { tenantId }
@@ -469,6 +471,31 @@ export class TenantPatientService {
       where.bloodType = bloodType
     }
 
+    // Build orderBy clause
+    let orderBy: any = { createdAt: "desc" } // Default sort
+
+    if (sortBy) {
+      // Map frontend sort fields to database fields
+      const sortFieldMap: Record<string, string> = {
+        name: "firstName",
+        firstName: "firstName",
+        lastName: "lastName",
+        mrn: "mrn",
+        age: "dateOfBirth",
+        dateOfBirth: "dateOfBirth",
+        createdAt: "createdAt",
+      }
+
+      const dbField = sortFieldMap[sortBy] || sortBy
+
+      // For age sorting, reverse the order (older DOB = older age)
+      if (sortBy === "age" || sortBy === "dateOfBirth") {
+        orderBy = { [dbField]: sortOrder === "asc" ? "desc" : "asc" }
+      } else {
+        orderBy = { [dbField]: sortOrder }
+      }
+    }
+
     // Execute queries in parallel
     const [total, patients] = await Promise.all([
       db.patient.count({ where }),
@@ -476,7 +503,7 @@ export class TenantPatientService {
         where,
         skip: (page - 1) * limit,
         take: limit,
-        orderBy: { createdAt: "desc" },
+        orderBy,
       }),
     ])
 

@@ -262,9 +262,24 @@ export class TenantStaffService {
   static async findById(tenantId: string, id: string): Promise<any | null> {
     const { db } = await getTenantContext(tenantId)
 
-    const staffMember = await db.staffMember.findUnique({
-      where: { id, tenantId },
+    const staffMember = await db.staffMember.findFirst({
+      where: {
+        id,
+        tenantId,
+      },
       include: {
+        user: {
+          select: {
+            id: true,
+            email: true,
+            firstName: true,
+            lastName: true,
+            role: true,
+            phone: true,
+            avatar: true,
+            isActive: true,
+          },
+        },
         department: {
           select: {
             id: true,
@@ -344,7 +359,11 @@ export class TenantStaffService {
     const { search, departmentId, role, employmentType, status, page = 1, limit = 20 } = filters
 
     // Build where clause
-    const where: any = { tenantId }
+    const where: any = {
+      tenantId,
+      // Only show staff members with user accounts (filter out incomplete/orphaned records)
+      userId: { not: null },
+    }
 
     // Apply search filter
     if (search) {
@@ -386,6 +405,18 @@ export class TenantStaffService {
         take: limit,
         orderBy: { createdAt: "desc" },
         include: {
+          user: {
+            select: {
+              id: true,
+              email: true,
+              firstName: true,
+              lastName: true,
+              role: true,
+              phone: true,
+              avatar: true,
+              isActive: true,
+            },
+          },
           department: {
             select: {
               id: true,
@@ -481,8 +512,11 @@ export class TenantStaffService {
       }
     }
 
-    const staffMember = await db.staffMember.findUnique({
-      where: { id, tenantId },
+    const staffMember = await db.staffMember.findFirst({
+      where: {
+        id,
+        tenantId,
+      },
       include,
     })
 
@@ -542,7 +576,7 @@ export class TenantStaffService {
 
     // Update staff member
     const updated = await db.staffMember.update({
-      where: { id, tenantId },
+      where: { id },
       data: updateData,
       include: {
         department: {
@@ -583,7 +617,7 @@ export class TenantStaffService {
 
     // Soft delete by setting status to inactive
     const deleted = await db.staffMember.update({
-      where: { id, tenantId },
+      where: { id },
       data: { status: "inactive" },
     })
 
@@ -608,7 +642,7 @@ export class TenantStaffService {
 
     // Hard delete (cascade will delete related records)
     const deleted = await db.staffMember.delete({
-      where: { id, tenantId },
+      where: { id },
     })
 
     return deleted

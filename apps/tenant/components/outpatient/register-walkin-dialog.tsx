@@ -67,6 +67,9 @@ export function RegisterWalkinDialog({ open, onOpenChange, patients, doctors, on
             .split(",")
             .map((s) => s.trim())
             .filter(Boolean),
+          consultationFee: paymentData.consultationFee,
+          paymentMethod: paymentData.paymentMethod,
+          notes: `CONSULTATION FEE: ₹${paymentData.consultationFee} | PAYMENT METHOD: ${paymentData.paymentMethod.toUpperCase()} | PAYMENT STATUS: PAID`,
         }),
       })
 
@@ -80,7 +83,7 @@ export function RegisterWalkinDialog({ open, onOpenChange, patients, doctors, on
 
       toast({
         title: "Patient Registered",
-        description: `Queue number: ${visit.queueNumber}`,
+        description: `Queue number: ${visit.queueNumber}. Payment of ₹${paymentData.consultationFee} received.`,
       })
 
       setCurrentStep("confirmation")

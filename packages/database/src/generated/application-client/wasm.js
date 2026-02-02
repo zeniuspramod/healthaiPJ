@@ -411,6 +411,8 @@ exports.Prisma.OutpatientVisitScalarFieldEnum = {
   diagnosis: 'diagnosis',
   prescription: 'prescription',
   notes: 'notes',
+  consultationFee: 'consultationFee',
+  paymentMethod: 'paymentMethod',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };

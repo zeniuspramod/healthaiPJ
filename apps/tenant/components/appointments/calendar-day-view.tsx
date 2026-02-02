@@ -49,6 +49,23 @@ export function CalendarDayView({ date, appointments, onAppointmentClick, onAppo
     })
   }
 
+  const getStatusColors = (status: string) => {
+    switch (status?.toLowerCase()) {
+      case "confirmed":
+        return "bg-blue-100 border-blue-300"
+      case "pending":
+        return "bg-yellow-100 border-yellow-300"
+      case "cancelled":
+        return "bg-red-100 border-red-300"
+      case "completed":
+        return "bg-green-100 border-green-300"
+      case "no-show":
+        return "bg-gray-100 border-gray-300"
+      default:
+        return "bg-[#FF6B35]/10 border-[#FF6B35]/30"
+    }
+  }
+
   const isCurrentTimeSlot = (hour: number, minute: number) => {
     const now = new Date()
     const isToday = date.toDateString() === now.toDateString()
@@ -112,13 +129,18 @@ export function CalendarDayView({ date, appointments, onAppointmentClick, onAppo
                                 e.stopPropagation()
                                 onAppointmentClick?.(apt.id)
                               }}
-                              className="p-2 rounded-lg bg-[#FF6B35]/10 border border-[#FF6B35]/30 hover:bg-[#FF6B35]/20 transition-colors cursor-pointer"
+                              className={`p-2 rounded-lg border hover:opacity-80 transition-colors cursor-pointer ${getStatusColors(apt.status)}`}
                             >
                               <div className="flex items-start justify-between gap-2">
                                 <div className="flex-1 min-w-0">
                                   <div className="font-medium text-sm text-[#1E3A5F] truncate">
                                     {apt.patient?.firstName} {apt.patient?.lastName}
                                   </div>
+                                  {apt.doctor && (
+                                    <div className="text-xs text-muted-foreground truncate">
+                                      Dr. {apt.doctor.firstName} {apt.doctor.lastName}
+                                    </div>
+                                  )}
                                   <div className="text-xs text-muted-foreground truncate">
                                     {apt.reason || "No reason specified"}
                                   </div>

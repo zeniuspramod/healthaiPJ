@@ -1,5 +1,6 @@
 "use client"
 
+import { useState } from "react"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@healthai/ui"
 import { Button } from "@healthai/ui"
 import { Badge } from "@healthai/ui"
@@ -7,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui"
 import { FileText, Plus } from "lucide-react"
 import { formatDateTime } from "@/lib/utils/date-utils"
 import { LabOrder } from "@/lib/types"
+import { LabOrderDetailsDialog } from "./lab-order-details-dialog"
 
 interface LabOrdersTableProps {
   labOrders: LabOrder[]
@@ -14,6 +16,13 @@ interface LabOrdersTableProps {
 }
 
 export function LabOrdersTable({ labOrders, patientId }: LabOrdersTableProps) {
+  const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null)
+  const [isDialogOpen, setIsDialogOpen] = useState(false)
+
+  const handleViewOrder = (orderId: string) => {
+    setSelectedOrderId(orderId)
+    setIsDialogOpen(true)
+  }
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between pb-2">
@@ -52,7 +61,7 @@ export function LabOrdersTable({ labOrders, patientId }: LabOrdersTableProps) {
                       </Badge>
                     </TableCell>
                     <TableCell className="text-right">
-                      <Button variant="ghost" size="sm">
+                      <Button variant="ghost" size="sm" onClick={() => handleViewOrder(order.id)}>
                         <FileText className="h-4 w-4 mr-2" />
                         View
                       </Button>
@@ -67,6 +76,11 @@ export function LabOrdersTable({ labOrders, patientId }: LabOrdersTableProps) {
             <FileText className="h-12 w-12 mx-auto mb-3 opacity-20" />
             <p>No lab orders found.</p>
           </div>
+        )}
+
+        {/* Lab Order Details Dialog */}
+        {selectedOrderId && (
+          <LabOrderDetailsDialog orderId={selectedOrderId} open={isDialogOpen} onOpenChange={setIsDialogOpen} />
         )}
       </CardContent>
     </Card>

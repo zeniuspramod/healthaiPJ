@@ -18,6 +18,8 @@ import { CompleteConsultationDialog } from "@/components/outpatient/complete-con
 import { VisitDetailsDialog } from "@/components/outpatient/visit-details-dialog"
 import { usePatients } from "@/lib/hooks/use-patients"
 import { useDoctors } from "@/lib/hooks/use-doctors"
+import { OutpatientVisitsTable } from "@/components/outpatient/outpatient-visits-table"
+import { OutpatientHistoryTable } from "@/components/outpatient/outpatient-history-table"
 
 export default function OutpatientPage() {
   const [searchQuery, setSearchQuery] = useState("")
@@ -152,15 +154,10 @@ export default function OutpatientPage() {
   const inConsultationCount = todayVisits.filter((v) => v.status === "in-consultation").length
   const completedCount = todayVisits.filter((v) => v.status === "completed").length
 
-  // Calculate revenue by parsing consultation fee from notes
+  // Calculate revenue from all visits with payment (not just completed)
   const totalRevenue = todayVisits
-    .filter((v) => v.status === "completed")
-    .reduce((sum, v) => {
-      // Try to parse fee from notes
-      const feeMatch = v.notes?.match(/CONSULTATION FEE: ₹(\d+(?:\.\d+)?)/)
-      const fee = feeMatch ? parseFloat(feeMatch[1]) : 0
-      return sum + fee
-    }, 0)
+    .filter((v) => v.consultationFee && v.consultationFee > 0)
+    .reduce((sum, v) => sum + (v.consultationFee || 0), 0)
 
   const calculateWaitTime = (checkInTime: string | Date, consultationStartTime?: string | Date) => {
     if (!checkInTime) return 0
@@ -228,7 +225,9 @@ export default function OutpatientPage() {
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold">₹{totalRevenue.toLocaleString()}</div>
-                <p className="text-xs text-muted-foreground">From {completedCount} consultations</p>
+                <p className="text-xs text-muted-foreground">
+                  From {todayVisits.filter((v) => v.consultationFee && v.consultationFee > 0).length} paid visits
+                </p>
               </CardContent>
             </Card>
           </div>
@@ -279,135 +278,49 @@ export default function OutpatientPage() {
                     <div className="flex items-center justify-center py-12">
                       <Loader2 className="h-8 w-8 animate-spin text-primary" />
                     </div>
-                  ) : (
-                    <div className="space-y-4">
-                      {paginatedVisits.length === 0 ? (
-                        <div className="text-center py-12 text-muted-foreground">
-                          No patients in queue. Register a walk-in patient to get started.
-                        </div>
-                      ) : (
-                        paginatedVisits.map((visit) => {
-                          const patient = visit.patient
-                          const doctor = doctors.find((d) => d.id === visit.doctorId)
-                          const waitTime = calculateWaitTime(visit.checkInTime, visit.consultationStartTime)
-
-                          return (
-                            <div
-                              key={visit.id}
-                              className="flex items-center justify-between border-b pb-4 last:border-0"
-                            >
-                              <div className="flex items-center gap-4">
-                                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white font-bold text-lg">
-                                  {visit.queueNumber}
-                                </div>
-                                <div className="flex-1 space-y-1">
-                                  <div className="flex items-center gap-2">
-                                    <Link
-                                      href={`/dashboard/patients/${patient?.id}`}
-                                      className="font-semibold hover:underline"
-                                    >
-                                      {patient?.firstName} {patient?.lastName}
-                                    </Link>
-                                    <Badge variant="outline" className="text-xs">
-                                      {patient?.mrn}
-                                    </Badge>
-                                    <Badge className={`${getStatusColor(visit.status)} text-white text-xs`}>
-                                      {visit.status}
-                                    </Badge>
-                                    <Badge className={`${getVisitTypeColor(visit.visitType)} text-white text-xs`}>
-                                      {visit.visitType}
-                                    </Badge>
-                                  </div>
-                                  <div className="text-sm text-muted-foreground">
-                                    <span className="font-medium">Chief Complaint:</span> {visit.chiefComplaint}
-                                  </div>
-                                  <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                                    <span>
-                                      <Users className="inline h-3 w-3 mr-1" />
-                                      Dr. {doctor?.firstName} {doctor?.lastName}
-                                    </span>
-                                    <span>
-                                      <Clock className="inline h-3 w-3 mr-1" />
-                                      Check-in: {formatTime(visit.checkInTime)}
-                                    </span>
-                                    {visit.status === "waiting" && (
-                                      <span className="text-yellow-600 font-medium">Waiting: {waitTime} mins</span>
-                                    )}
-                                    {visit.consultationStartTime && (
-                                      <span>
-                                        <Stethoscope className="inline h-3 w-3 mr-1" />
-                                        Started: {formatTime(visit.consultationStartTime)}
-                                      </span>
-                                    )}
-                                  </div>
-                                  {visit.vitalSigns && (
-                                    <div className="flex items-center gap-3 text-xs">
-                                      <span>BP: {visit.vitalSigns.bloodPressure}</span>
-                                      <span>Temp: {visit.vitalSigns.temperature}°F</span>
-                                      <span>HR: {visit.vitalSigns.heartRate} bpm</span>
-                                      <span>SpO2: {visit.vitalSigns.oxygenSaturation}%</span>
-                                    </div>
-                                  )}
-                                </div>
-                              </div>
-                              <div className="flex gap-2">
-                                {visit.status === "waiting" && (
-                                  <Button
-                                    size="sm"
-                                    onClick={() => {
-                                      setSelectedVisit(visit)
-                                      setShowStartDialog(true)
-                                    }}
-                                  >
-                                    Start Consultation
-                                  </Button>
-                                )}
-                                {visit.status === "in-consultation" && (
-                                  <Button
-                                    size="sm"
-                                    variant="outline"
-                                    onClick={() => {
-                                      setSelectedVisit(visit)
-                                      setShowCompleteDialog(true)
-                                    }}
-                                  >
-                                    Complete
-                                  </Button>
-                                )}
-                                <Button
-                                  variant="outline"
-                                  size="sm"
-                                  onClick={() => {
-                                    setSelectedVisit(visit)
-                                    setShowDetailsDialog(true)
-                                  }}
-                                >
-                                  View Details
-                                </Button>
-                              </div>
-                            </div>
-                          )
-                        })
-                      )}
+                  ) : paginatedVisits.length === 0 ? (
+                    <div className="text-center py-12 text-muted-foreground">
+                      No patients in queue. Register a walk-in patient to get started.
                     </div>
-                  )}
+                  ) : (
+                    <>
+                      <OutpatientVisitsTable
+                        visits={paginatedVisits}
+                        doctors={doctors}
+                        onStartConsultation={(visit) => {
+                          setSelectedVisit(visit)
+                          setShowStartDialog(true)
+                        }}
+                        onCompleteConsultation={(visit) => {
+                          setSelectedVisit(visit)
+                          setShowCompleteDialog(true)
+                        }}
+                        onViewDetails={(visit) => {
+                          setSelectedVisit(visit)
+                          setShowDetailsDialog(true)
+                        }}
+                      />
 
-                  {/* Pagination */}
-                  {!loading && filteredTotal > 0 && (
-                    <Pagination
-                      currentPage={currentPage}
-                      totalPages={Math.max(1, Math.ceil(filteredTotal / pageSize))}
-                      pageSize={pageSize}
-                      pageSizeOptions={[10, 25, 50, 100]}
-                      total={filteredTotal}
-                      itemName="visits"
-                      onPageChange={(page) => setCurrentPage(page)}
-                      onPageSizeChange={(newPageSize) => {
-                        setPageSize(newPageSize)
-                        setCurrentPage(1)
-                      }}
-                      isLoading={loading}
-                    />
+                      {/* Pagination */}
+                      {filteredTotal > 0 && (
+                        <div className="mt-4">
+                          <Pagination
+                            currentPage={currentPage}
+                            totalPages={Math.max(1, Math.ceil(filteredTotal / pageSize))}
+                            pageSize={pageSize}
+                            pageSizeOptions={[10, 25, 50, 100]}
+                            total={filteredTotal}
+                            itemName="visits"
+                            onPageChange={(page) => setCurrentPage(page)}
+                            onPageSizeChange={(newPageSize) => {
+                              setPageSize(newPageSize)
+                              setCurrentPage(1)
+                            }}
+                            isLoading={loading}
+                          />
+                        </div>
+                      )}
+                    </>
                   )}
                 </CardContent>
               </Card>
@@ -421,68 +334,18 @@ export default function OutpatientPage() {
                   <CardDescription>Past outpatient consultations and records</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <div className="space-y-4">
-                    {visits
-                      .filter((v: any) => v.status === "completed")
-                      .map((visit: any) => {
-                        const patient = visit.patient
-                        const doctor = doctors.find((d) => d.id === visit.doctorId)
-
-                        // Parse consultation fee from notes
-                        const feeMatch = visit.notes?.match(/CONSULTATION FEE: ₹(\d+(?:\.\d+)?)/)
-                        const consultationFee = feeMatch ? parseFloat(feeMatch[1]) : 0
-
-                        return (
-                          <div key={visit.id} className="border-b pb-4 last:border-0">
-                            <div className="flex items-start justify-between">
-                              <div className="space-y-2">
-                                <div className="flex items-center gap-2">
-                                  <span className="font-semibold">
-                                    {patient?.firstName} {patient?.lastName}
-                                  </span>
-                                  <Badge variant="outline">{patient?.mrn}</Badge>
-                                  <Badge className="bg-green-500 text-white">Completed</Badge>
-                                </div>
-                                <div className="text-sm space-y-1">
-                                  <div>
-                                    <span className="text-muted-foreground">Date:</span>{" "}
-                                    {formatDateTime(visit.visitDate)}
-                                  </div>
-                                  <div>
-                                    <span className="text-muted-foreground">Doctor:</span> Dr. {doctor?.firstName}{" "}
-                                    {doctor?.lastName}
-                                  </div>
-                                  <div>
-                                    <span className="text-muted-foreground">Diagnosis:</span> {visit.diagnosis}
-                                  </div>
-                                  {visit.prescription && (
-                                    <div>
-                                      <span className="text-muted-foreground">Prescriptions:</span>{" "}
-                                      {visit.prescription.split("\n").slice(0, 2).join(", ")}
-                                      {visit.prescription.split("\n").length > 2 && "..."}
-                                    </div>
-                                  )}
-                                </div>
-                              </div>
-                              <div className="text-right">
-                                <div className="font-semibold text-lg">₹{consultationFee.toLocaleString()}</div>
-                                <Button
-                                  variant="outline"
-                                  size="sm"
-                                  className="mt-2 bg-transparent"
-                                  onClick={() => {
-                                    setSelectedVisit(visit)
-                                    setShowDetailsDialog(true)
-                                  }}
-                                >
-                                  View Full Record
-                                </Button>
-                              </div>
-                            </div>
-                          </div>
-                        )
-                      })}
-                  </div>
+                  {visits.filter((v: any) => v.status === "completed").length === 0 ? (
+                    <div className="text-center py-12 text-muted-foreground">No completed consultations found</div>
+                  ) : (
+                    <OutpatientHistoryTable
+                      visits={visits.filter((v: any) => v.status === "completed")}
+                      doctors={doctors}
+                      onViewDetails={(visit) => {
+                        setSelectedVisit(visit)
+                        setShowDetailsDialog(true)
+                      }}
+                    />
+                  )}
                 </CardContent>
               </Card>
             </TabsContent>
