@@ -1,15 +1,34 @@
-export * from './client-factory';
-export { PrismaClient as ManagementClient } from './src/generated/management-client';
-export { PrismaClient as ApplicationClient } from './src/generated/application-client';
-export { PrismaClient as DiagnosticClient } from './src/generated/diagnostic-client';
+// Export client factories
+export * from "./src/factories/client-factory";
+export * from "./src/factories/dental-client";
+
+// Export Prisma client types
+export { PrismaClient as ManagementClient } from "./src/generated/management-client";
+export { PrismaClient as ApplicationClient } from "./src/generated/application-client";
+export { PrismaClient as DiagnosticClient } from "./src/generated/diagnostic-client";
+export { PrismaClient as DentalClient } from "./src/generated/dental-client";
 
 // Export shared database instances
-export { managementDb, sharedApplicationDb, sharedDiagnosticDb } from './client-factory';
+export {
+  managementDb,
+  sharedApplicationDb,
+  sharedDiagnosticDb,
+  getTenantContext,
+  getDiagnosticTenantContext,
+  disconnectAll,
+} from "./src/factories/client-factory";
+
+export {
+  sharedDentalDb,
+  getDentalTenantContext,
+  disconnectDentalClients,
+} from "./src/factories/dental-client";
 
 // Alias for backward compatibility
-export { sharedDiagnosticDb as diagnosticDb } from './client-factory';
+export { sharedDiagnosticDb as diagnosticDb } from "./src/factories/client-factory";
 
 // Re-export full namespaces if needed for types
-export * as ManagementTypes from './src/generated/management-client';
-export * as ApplicationTypes from './src/generated/application-client';
-export * as DiagnosticTypes from './src/generated/diagnostic-client';
+export * as ManagementTypes from "./src/generated/management-client";
+export * as ApplicationTypes from "./src/generated/application-client";
+export * as DiagnosticTypes from "./src/generated/diagnostic-client";
+export * as DentalTypes from "./src/generated/dental-client";

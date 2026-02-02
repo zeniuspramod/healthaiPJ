@@ -1,6 +1,6 @@
-import { PrismaClient as ManagementClient } from "./src/generated/management-client";
-import { PrismaClient as ApplicationClient } from "./src/generated/application-client";
-import { PrismaClient as DiagnosticClient } from "./src/generated/diagnostic-client";
+import { PrismaClient as ManagementClient } from "../generated/management-client";
+import { PrismaClient as ApplicationClient } from "../generated/application-client";
+import { PrismaClient as DiagnosticClient } from "../generated/diagnostic-client";
 
 // Connection pool configuration
 // IMPORTANT: Each Prisma client gets its own pool. With multiple clients
@@ -311,14 +311,6 @@ export async function disconnectAll() {
     sharedDiagnosticDb.$disconnect(),
   ]);
 
-  // Disconnect tenant-specific clients
-  /*  for (const [tenantId, client] of tenantClients.entries()) {
-    await client.$disconnect();
-    console.log(
-      `[DB Factory] Disconnected Application client for tenant ${tenantId}`,
-    );
-  }"
-  */
   // Disconnect tenant-specific clients
   for (const [tenantId, client] of Array.from(tenantClients.entries())) {
     await client.$disconnect();
