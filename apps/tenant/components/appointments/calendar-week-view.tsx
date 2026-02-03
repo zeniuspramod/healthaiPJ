@@ -54,6 +54,23 @@ export function CalendarWeekView({
     })
   }
 
+  const getStatusColors = (status: string) => {
+    switch (status?.toLowerCase()) {
+      case "confirmed":
+        return "bg-blue-100 border-blue-300"
+      case "pending":
+        return "bg-yellow-100 border-yellow-300"
+      case "cancelled":
+        return "bg-red-100 border-red-300"
+      case "completed":
+        return "bg-green-100 border-green-300"
+      case "no-show":
+        return "bg-gray-100 border-gray-300"
+      default:
+        return "bg-[#FF6B35]/10 border-[#FF6B35]/30"
+    }
+  }
+
   const isCurrentTimeSlot = (date: Date, hour: number) => {
     const now = new Date()
     const isToday = date.toDateString() === now.toDateString()
@@ -137,14 +154,19 @@ export function CalendarWeekView({
                                     e.stopPropagation()
                                     onAppointmentClick?.(apt.id)
                                   }}
-                                  className="p-1 rounded bg-[#FF6B35]/10 border border-[#FF6B35]/30 hover:bg-[#FF6B35]/20 transition-colors text-xs"
+                                  className={`p-1 rounded border hover:opacity-80 transition-colors text-xs ${getStatusColors(apt.status)}`}
                                 >
                                   <div className="font-medium text-[#1E3A5F] truncate">
                                     {formatTime(apt.appointmentDate)}
                                   </div>
-                                  <div className="text-muted-foreground truncate">
+                                  <div className="truncate">
                                     {apt.patient?.firstName} {apt.patient?.lastName}
                                   </div>
+                                  {apt.doctor && (
+                                    <div className="text-[10px] opacity-75 truncate">
+                                      Dr. {apt.doctor.firstName} {apt.doctor.lastName}
+                                    </div>
+                                  )}
                                 </div>
                               ))}
                               {slotAppointments.length > 2 && (

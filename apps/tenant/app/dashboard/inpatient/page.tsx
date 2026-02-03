@@ -37,6 +37,8 @@ import { usePatients } from "@/lib/hooks/use-patients"
 import { useDoctors } from "@/lib/hooks/use-doctors"
 import { ProtectedRoute } from "@/components/protected-route"
 import { DashboardLayout } from "@/components/dashboard-layout"
+import { AdmissionsTable } from "@/components/inpatients/admissions-table"
+import { AdmissionsHistoryTable } from "@/components/inpatients/admissions-history-table"
 
 export default function InpatientPage() {
   const [searchQuery, setSearchQuery] = useState("")
@@ -116,6 +118,8 @@ export default function InpatientPage() {
   }
 
   const activeAdmissions = admissions.filter((a) => a.status !== "discharged")
+  const dischargedAdmissions = admissions.filter((a) => a.status === "discharged")
+
   const filteredAdmissions = activeAdmissions.filter((admission) => {
     const patient = admission.patient
     const matchesSearch =
@@ -291,6 +295,7 @@ export default function InpatientPage() {
           <Tabs defaultValue="admissions" className="space-y-4">
             <TabsList>
               <TabsTrigger value="admissions">Active Admissions</TabsTrigger>
+              <TabsTrigger value="history">History</TabsTrigger>
               <TabsTrigger value="wards">Ward Overview</TabsTrigger>
               <TabsTrigger value="beds">Bed Management</TabsTrigger>
             </TabsList>
@@ -330,123 +335,80 @@ export default function InpatientPage() {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="space-y-4">
-                    {paginatedAdmissions.map((admission) => {
-                      const patient = admission.patient
-                      const doctor = admission.doctor
-                      // Handle both direct bed relation and bedAssignments array
-                      const bed = admission.bed || (admission.bedAssignments && admission.bedAssignments[0]?.bed)
-                      const ward = bed?.ward
+                  {loading ? (
+                    <div className="flex items-center justify-center py-12">
+                      <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                    </div>
+                  ) : paginatedAdmissions.length === 0 ? (
+                    <div className="text-center py-12 text-muted-foreground">
+                      No active admissions found. Click "New Admission" to admit a patient.
+                    </div>
+                  ) : (
+                    <>
+                      <AdmissionsTable
+                        admissions={paginatedAdmissions}
+                        onViewDetails={(admission) => {
+                          setSelectedAdmission(admission)
+                          setShowAdmissionDetails(true)
+                        }}
+                        onUpdateStatus={(admission) => {
+                          setSelectedAdmission(admission)
+                          setShowUpdateStatus(true)
+                        }}
+                        onTransfer={(admission) => {
+                          setSelectedAdmission(admission)
+                          setShowTransfer(true)
+                        }}
+                        onDischarge={(admission) => {
+                          setSelectedAdmission(admission)
+                          setShowDischarge(true)
+                        }}
+                      />
 
-                      return (
-                        <div
-                          key={admission.id}
-                          className="flex items-center justify-between border-b pb-4 last:border-0"
-                        >
-                          <div className="flex-1 space-y-1">
-                            <div className="flex items-center gap-2">
-                              <Link
-                                href={`/dashboard/patients/${patient?.id}`}
-                                className="font-semibold hover:underline"
-                              >
-                                {patient?.firstName} {patient?.lastName}
-                              </Link>
-                              <Badge variant="outline" className="text-xs">
-                                {patient?.mrn}
-                              </Badge>
-                              <Badge className={`${getStatusColor(admission.status)} text-white text-xs`}>
-                                {admission.status}
-                              </Badge>
-                              <Badge className={`${getAdmissionTypeColor(admission.admissionType)} text-white text-xs`}>
-                                {admission.admissionType}
-                              </Badge>
-                            </div>
-                            <div className="text-sm text-muted-foreground">
-                              <span className="font-medium">Diagnosis:</span> {admission.diagnosis}
-                            </div>
-                            <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                              <span>
-                                <Users className="inline h-3 w-3 mr-1" />
-                                Dr. {doctor?.firstName} {doctor?.lastName}
-                              </span>
-                              <span>
-                                <Bed className="inline h-3 w-3 mr-1" />
-                                {bed ? `${bed.bedNumber} - ${ward?.name}` : "No Bed Assigned"}
-                              </span>
-                              <span>
-                                <Clock className="inline h-3 w-3 mr-1" />
-                                Admitted: {formatDate(admission.admissionDate)}
-                              </span>
-                              {admission.estimatedDischargeDate && (
-                                <span>
-                                  <AlertCircle className="inline h-3 w-3 mr-1" />
-                                  Est. Discharge: {formatDate(admission.estimatedDischargeDate)}
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                          <div className="flex gap-2">
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => {
-                                setSelectedAdmission(admission)
-                                setShowAdmissionDetails(true)
-                              }}
-                            >
-                              View Details
-                            </Button>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => {
-                                setSelectedAdmission(admission)
-                                setShowUpdateStatus(true)
-                              }}
-                            >
-                              Update Status
-                            </Button>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => {
-                                setSelectedAdmission(admission)
-                                setShowTransfer(true)
-                              }}
-                            >
-                              Transfer
-                            </Button>
-                            <Button
-                              variant="destructive"
-                              size="sm"
-                              onClick={() => {
-                                setSelectedAdmission(admission)
-                                setShowDischarge(true)
-                              }}
-                            >
-                              Discharge
-                            </Button>
-                          </div>
+                      {/* Pagination */}
+                      {filteredTotal > 0 && (
+                        <div className="mt-4">
+                          <Pagination
+                            currentPage={currentPage}
+                            totalPages={Math.max(1, Math.ceil(filteredTotal / pageSize))}
+                            pageSize={pageSize}
+                            pageSizeOptions={[10, 25, 50, 100]}
+                            total={filteredTotal}
+                            itemName="admissions"
+                            onPageChange={(page) => setCurrentPage(page)}
+                            onPageSizeChange={(newPageSize) => {
+                              setPageSize(newPageSize)
+                              setCurrentPage(1)
+                            }}
+                            isLoading={loading}
+                          />
                         </div>
-                      )
-                    })}
-                  </div>
+                      )}
+                    </>
+                  )}
+                </CardContent>
+              </Card>
+            </TabsContent>
 
-                  {/* Pagination */}
-                  <Pagination
-                    currentPage={currentPage}
-                    totalPages={Math.max(1, Math.ceil(filteredTotal / pageSize))}
-                    pageSize={pageSize}
-                    pageSizeOptions={[10, 25, 50, 100]}
-                    total={filteredTotal}
-                    itemName="admissions"
-                    onPageChange={(page) => setCurrentPage(page)}
-                    onPageSizeChange={(newPageSize) => {
-                      setPageSize(newPageSize)
-                      setCurrentPage(1)
-                    }}
-                    isLoading={loading}
-                  />
+            {/* History Tab */}
+            <TabsContent value="history" className="space-y-4">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Discharge History</CardTitle>
+                  <CardDescription>Past admissions and discharge records</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  {dischargedAdmissions.length === 0 ? (
+                    <div className="text-center py-12 text-muted-foreground">No discharge history found</div>
+                  ) : (
+                    <AdmissionsHistoryTable
+                      admissions={dischargedAdmissions}
+                      onViewDetails={(admission) => {
+                        setSelectedAdmission(admission)
+                        setShowAdmissionDetails(true)
+                      }}
+                    />
+                  )}
                 </CardContent>
               </Card>
             </TabsContent>

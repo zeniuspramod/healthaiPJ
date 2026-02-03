@@ -285,7 +285,7 @@ export const RateLimitPresets = {
    * 5 requests per 15 minutes
    */
   auth: {
-    maxRequests: 100,
+    maxRequests: 1000,
     windowMs: 15 * 60 * 1000,
     message: "Too many authentication attempts AUTH. Please try again later.",
   },
@@ -295,7 +295,7 @@ export const RateLimitPresets = {
    * 30 requests per 15 minutes
    */
   userManagement: {
-    maxRequests: 300,
+    maxRequests: 3000,
     windowMs: 15 * 60 * 1000,
     message: "Too many requests. Please try again later.",
   },
@@ -325,7 +325,7 @@ export const RateLimitPresets = {
    * 200 requests per 15 minutes
    */
   webhook: {
-    maxRequests: 200,
+    maxRequests: 2000,
     windowMs: 15 * 60 * 1000,
     message: "Too many webhook requests. Please try again later.",
   },
@@ -335,7 +335,7 @@ export const RateLimitPresets = {
    * 3 requests per 15 minutes
    */
   passwordReset: {
-    maxRequests: 3,
+    maxRequests: 30,
     windowMs: 15 * 60 * 1000,
     message: "Too many password reset attempts. Please try again later.",
   },

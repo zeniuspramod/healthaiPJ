@@ -40,7 +40,9 @@ export const TokenSchema = z.string().min(1, "Token is required");
 /**
  * Tenant ID field validator
  * Used for multi-tenant operations
- * Accepts CUID format (e.g., cml5ghpwj000o3qe740nckske)
+ *
+ * Note: Tenant IDs use CUID format (e.g., cmkw95hm50000mktr93f5ctoo)
+ * CUID format: starts with 'c' followed by 24 alphanumeric characters
  */
 export const TenantIdSchema = z
   .string()

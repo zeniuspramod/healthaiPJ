@@ -56,6 +56,8 @@ export async function POST(req: NextRequest) {
       status,
       consultationStartTime,
       consultationEndTime,
+      consultationFee,
+      paymentMethod,
     } = body
 
     if (!patientId || !doctorId || !visitDate || !chiefComplaint) {
@@ -77,6 +79,8 @@ export async function POST(req: NextRequest) {
       status,
       consultationStartTime: consultationStartTime ? new Date(consultationStartTime) : undefined,
       consultationEndTime: consultationEndTime ? new Date(consultationEndTime) : undefined,
+      consultationFee,
+      paymentMethod,
     })
 
     return NextResponse.json(visit, { status: 201 })

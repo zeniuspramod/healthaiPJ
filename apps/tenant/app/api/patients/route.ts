@@ -22,6 +22,8 @@ export async function GET(request: NextRequest) {
     const search = searchParams.get("search") || undefined
     const gender = searchParams.get("gender") || undefined
     const bloodType = searchParams.get("bloodType") || undefined
+    const sortBy = searchParams.get("sortBy") || undefined
+    const sortOrder = (searchParams.get("sortOrder") as "asc" | "desc") || undefined
 
     const result = await TenantPatientService.findMany(tenantId, {
       search,
@@ -29,6 +31,8 @@ export async function GET(request: NextRequest) {
       bloodType,
       page,
       limit,
+      sortBy,
+      sortOrder,
     })
 
     return successResponse(result.patients, getPaginationMeta(result.total, page, limit))

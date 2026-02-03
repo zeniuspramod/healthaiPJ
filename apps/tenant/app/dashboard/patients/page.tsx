@@ -3,7 +3,7 @@
 import { ProtectedRoute } from "@/components/protected-route"
 import { DashboardLayout } from "@/components/dashboard-layout"
 import { Card, CardContent, CardHeader, Input, Button, Badge, Pagination } from "@healthai/ui"
-import { Search, UserPlus, Loader2 } from "lucide-react"
+import { Search, UserPlus, Loader2, ArrowUpDown, ArrowUp, ArrowDown } from "lucide-react"
 import { usePatients } from "@/lib/hooks/use-patients"
 import { calculateAge } from "@/lib/utils/date-utils"
 import { formatPhoneNumber } from "@/lib/utils/format-utils"
@@ -11,6 +11,9 @@ import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { AddPatientDialog } from "@/components/patients/add-patient-dialog"
 import { useDebounce } from "@/lib/hooks/use-debounce"
+
+type SortField = "name" | "mrn" | "age" | "createdAt"
+type SortOrder = "asc" | "desc" | null
 
 export default function PatientsPage() {
   const router = useRouter()
@@ -21,6 +24,10 @@ export default function PatientsPage() {
   const [currentPage, setCurrentPage] = useState(1)
   const [pageSize, setPageSize] = useState(10)
 
+  // Sorting state
+  const [sortField, setSortField] = useState<SortField | null>(null)
+  const [sortOrder, setSortOrder] = useState<SortOrder>(null)
+
   // Reset to page 1 when search changes
   useEffect(() => {
     setCurrentPage(1)
@@ -30,7 +37,37 @@ export default function PatientsPage() {
     search: debouncedSearch,
     page: currentPage,
     limit: pageSize,
+    sortBy: sortField || undefined,
+    sortOrder: sortOrder || undefined,
   })
+
+  // Handle column sort
+  const handleSort = (field: SortField) => {
+    if (sortField === field) {
+      // Cycle through: asc -> desc -> null
+      if (sortOrder === "asc") {
+        setSortOrder("desc")
+      } else if (sortOrder === "desc") {
+        setSortField(null)
+        setSortOrder(null)
+      }
+    } else {
+      // New field, start with asc
+      setSortField(field)
+      setSortOrder("asc")
+    }
+  }
+
+  // Render sort icon
+  const renderSortIcon = (field: SortField) => {
+    if (sortField !== field) {
+      return <ArrowUpDown className="ml-2 h-4 w-4 opacity-50" />
+    }
+    if (sortOrder === "asc") {
+      return <ArrowUp className="ml-2 h-4 w-4" />
+    }
+    return <ArrowDown className="ml-2 h-4 w-4" />
+  }
 
   return (
     <ProtectedRoute allowedRoles={["admin", "doctor", "nurse", "receptionist"]}>
@@ -82,12 +119,32 @@ export default function PatientsPage() {
                     <table className="w-full caption-bottom text-sm">
                       <thead className="[&_tr]:border-b">
                         <tr className="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
-                          <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
-                            Patient Name
+                          <th
+                            className="h-12 px-4 text-left align-middle font-medium text-muted-foreground cursor-pointer hover:text-foreground select-none"
+                            onClick={() => handleSort("name")}
+                          >
+                            <div className="flex items-center">
+                              Patient Name
+                              {renderSortIcon("name")}
+                            </div>
                           </th>
-                          <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">MRN</th>
-                          <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
-                            Age / Gender
+                          <th
+                            className="h-12 px-4 text-left align-middle font-medium text-muted-foreground cursor-pointer hover:text-foreground select-none"
+                            onClick={() => handleSort("mrn")}
+                          >
+                            <div className="flex items-center">
+                              MRN
+                              {renderSortIcon("mrn")}
+                            </div>
+                          </th>
+                          <th
+                            className="h-12 px-4 text-left align-middle font-medium text-muted-foreground cursor-pointer hover:text-foreground select-none"
+                            onClick={() => handleSort("age")}
+                          >
+                            <div className="flex items-center">
+                              Age / Gender
+                              {renderSortIcon("age")}
+                            </div>
                           </th>
                           <th className="h-12 px-4 text-left align-middle font-medium text-muted-foreground">
                             Contact

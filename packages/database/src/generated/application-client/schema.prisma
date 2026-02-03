@@ -516,8 +516,13 @@ model OutpatientVisit {
   diagnosis             String?   @db.Text
   prescription          String?   @db.Text
   notes                 String?   @db.Text
-  createdAt             DateTime  @default(now())
-  updatedAt             DateTime  @updatedAt
+
+  // Payment fields
+  consultationFee Float?
+  paymentMethod   String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
 
