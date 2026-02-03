@@ -96,6 +96,25 @@ export class ServiceURLs {
   }
 
   // ═══════════════════════════════════════════════════════════
+  // DENTAL PORTAL URLs
+  // ═══════════════════════════════════════════════════════════
+
+  /**
+   * Dental Portal URLs
+   * @returns {object} Public and API URLs for dental portal
+   */
+  static get dental() {
+    return {
+      get public() {
+        return ServiceURLs.getRequired("NEXT_PUBLIC_DENTAL_PORTAL_URL");
+      },
+      get api() {
+        return ServiceURLs.getRequired("DENTAL_API_BASE_URL");
+      },
+    };
+  }
+
+  // ═══════════════════════════════════════════════════════════
   // HEALTHAI PORTAL URLs
   // ═══════════════════════════════════════════════════════════
 
@@ -141,6 +160,8 @@ export class ServiceURLs {
         return process.env.NEXT_PUBLIC_TENANT_URL;
       case "NEXT_PUBLIC_PATIENT_URL":
         return process.env.NEXT_PUBLIC_PATIENT_URL;
+      case "NEXT_PUBLIC_DENTAL_PORTAL_URL":
+        return process.env.NEXT_PUBLIC_DENTAL_PORTAL_URL;
       case "NEXT_PUBLIC_SITE_URL":
         return process.env.NEXT_PUBLIC_SITE_URL;
       default:
@@ -198,6 +219,7 @@ export class ServiceURLs {
       this.diagnostic;
       this.tenant;
       this.patient;
+      this.dental;
       this.healthai;
       // eslint-disable-next-line no-console
       console.log("✅ All service URLs configured correctly");

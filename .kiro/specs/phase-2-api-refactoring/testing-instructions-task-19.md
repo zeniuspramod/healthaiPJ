@@ -520,8 +520,8 @@ After completing all tests, please confirm:
 - [ ] No regressions identified
 - [ ] Ready to proceed to next task
 
-**Tester Name**: ******\_\_\_******
-**Date**: ******\_\_\_******
+**Tester Name**: **\*\***\_\_\_**\*\***
+**Date**: **\*\***\_\_\_**\*\***
 **Approval**: ☐ Approved ☐ Changes Needed
 
 **Comments**:

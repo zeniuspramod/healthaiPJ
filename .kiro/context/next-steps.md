@@ -1,226 +1,289 @@
-# Next Steps
+# Next Steps - Dental Portal Development
 
-**Last Updated:** 2026-02-01 19:45
-
----
-
-## Immediate Next Steps (Today)
-
-### Step 1: Create Dental-Specific Steering Documents ✅ COMPLETED
-
-**Time:** 1-2 hours
-**Owner:** AI (with human review)
-
-**Tasks:**
-
-- [x] Create `.kiro/steering/dental-isolation.md`
-- [x] Create `.kiro/steering/dental-workflows.md`
-- [x] Create `.kiro/steering/conventions.md` (coding standards)
-- [x] Create `.kiro/steering/api-standards.md`
-- [x] Create `.kiro/steering/dental-ui-patterns.md`
-- [x] Create `.kiro/steering/learnings.md` (empty template)
-- [x] Update pagination standards in dental-ui-patterns.md
-
-**Deliverables:**
-
-- ✅ Comprehensive guidance for dental development
-- ✅ Clear isolation rules
-- ✅ Dental-specific workflows documented
-- ✅ Industry-best coding standards
-- ✅ UI/UX patterns specific to dental
-- ✅ Centralized authentication pattern documented
-- ✅ Learnings template created
-- ✅ Pagination standards documented (default: 10 records, always show controls)
+**Last Updated:** 2026-02-02  
+**Current Phase:** Schema Authentication Review  
+**Status:** ⚠️ BLOCKER IDENTIFIED - Awaiting Approval
 
 ---
 
-### Step 2: Create Contract-First Templates ✅ COMPLETED
+## IMMEDIATE ACTION REQUIRED
 
-**Time:** 1-2 hours
-**Owner:** AI (with human review)
+### 🚨 Critical Blocker
 
-**Tasks:**
+**Issue:** Dental schema is missing `User` model, which blocks administrator authentication.
 
-- [x] Create `.kiro/templates/contract.template.ts`
-- [x] Create `.kiro/templates/service-dental.template.ts`
-- [x] Create `.kiro/templates/api-route-dental.template.ts`
-- [x] Create `.kiro/templates/component-dental.template.tsx`
-- [x] Create `.kiro/templates/test-contract.template.ts`
+**Impact:** Cannot create dental tenants, cannot authenticate users, cannot start development.
 
-**Deliverables:**
+**Solution:** Add `User` model to dental schema (2-4 hours of work).
 
-- ✅ Templates with human touchpoint markers
-- ✅ Generated code follows best practices
-- ✅ Consistent structure across all features
-- ✅ Dental isolation rules enforced
-- ✅ Pagination standards included (default: 10 records)
-- ✅ Contract-first workflow documented
+**Documents to Read:**
+
+1. `.kiro/context/schema-review-summary.md` - **START HERE** (Executive summary)
+2. `.kiro/context/dental-schema-authentication-analysis.md` - Complete technical analysis
 
 ---
 
-### Step 3: Create Human Validation Checkpoints ✅ COMPLETED
+## Decision Points
 
-**Time:** 1 hour
-**Owner:** AI (with human review)
+### 1. Approve Schema Changes
 
-**Tasks:**
+**Question:** Should we add the `User` model to the dental schema?
 
-- [x] Create `.kiro/checkpoints/contract-review.md`
-- [x] Create `.kiro/checkpoints/scaffold-review.md`
-- [x] Create `.kiro/checkpoints/functional-testing.md`
-- [x] Create `.kiro/checkpoints/ux-validation.md`
-- [x] Create `.kiro/checkpoints/final-approval.md`
+**Options:**
 
-**Deliverables:**
+- ✅ **YES (RECOMMENDED)** - Add User model, maintain consistency, unblock development
+- ❌ NO - Create separate authentication system (not recommended - complex, risky)
 
-- ✅ Clear checklists for each validation stage
-- ✅ Consistent review process
-- ✅ Feedback capture mechanism
-- ✅ 5 comprehensive checkpoint documents created
+**Recommendation:** YES - This is the cleanest solution.
 
----
+**Approval Checklist:**
 
-## Short-Term Next Steps (This Week)
-
-### Step 4: Create First Feature - Patient List
-
-**Time:** 1-2 days
-**Owner:** AI + Human (collaborative)
-
-**Tasks:**
-
-- [ ] Human: Create UI mockup for patient list
-- [ ] AI: Extract API contract from mockup
-- [ ] Human: Review and approve contract (Checkpoint 1)
-- [ ] AI: Generate backend scaffold
-- [ ] AI: Generate frontend scaffold
-- [ ] Human: Review scaffolds (Checkpoint 2)
-- [ ] AI: Implement backend logic
-- [ ] AI: Implement frontend UI
-- [ ] AI: Run automated tests
-- [ ] Human: Functional testing (Checkpoint 3)
-- [ ] Human: UX validation (Checkpoint 4)
-- [ ] AI: Implement feedback
-- [ ] Human: Final approval (Checkpoint 5)
-- [ ] AI: Document learnings
-
-**Deliverables:**
-
-- Working patient list feature
-- Validated process
-- Captured learnings
-- Updated templates based on experience
+- [ ] Add `User` model to dental schema
+- [ ] Add `UserSession` model for session management
+- [ ] Rename `TenantConfiguration` to `TenantConfig`
+- [ ] Define dental staff roles: admin, dentist, hygienist, receptionist, dental_assistant
+- [ ] Keep `PatientPortalAccess` separate for patient authentication
 
 ---
 
-### Step 5: Create Second Feature - Appointment Calendar
+## Implementation Plan (Once Approved)
 
-**Time:** 1-2 days
-**Owner:** AI + Human (collaborative)
+### Phase 1: Schema Updates (2-4 hours)
 
-**Tasks:**
+**Step 1: Backup**
 
-- [ ] Apply learnings from Patient List
-- [ ] Follow same process
-- [ ] Refine templates based on feedback
-- [ ] Update steering documents
+```bash
+cp packages/database/prisma/dental/schema.prisma packages/database/prisma/dental/schema.prisma.backup
+```
 
-**Deliverables:**
+**Step 2: Add Models**
 
-- Working appointment calendar
-- Refined process
-- More learnings captured
+- Copy `User` model from diagnostic schema
+- Copy `UserSession` model from diagnostic schema
+- Adapt for dental-specific roles and relations
 
----
+**Step 3: Rename Model**
 
-## Medium-Term Next Steps (Next 2 Weeks)
+- Change `TenantConfiguration` to `TenantConfig`
+- Update `@@map` directive to `tenant_config`
 
-### Week 1: Core Features
+**Step 4: Create Migration**
 
-- [ ] Patient Management (CRUD)
-- [ ] Appointment Scheduling
-- [ ] Basic Tooth Charting
+```bash
+npx prisma migrate dev --name add-user-model --schema=packages/database/prisma/dental/schema.prisma
+```
 
-### Week 2: Clinical Features
+**Step 5: Regenerate Client**
 
-- [ ] Treatment Planning
-- [ ] Clinical Notes
-- [ ] Imaging Upload
+```bash
+npm run db:generate
+```
 
----
+**Step 6: Test**
 
-## Long-Term Next Steps (Next Month)
+```bash
+npm run test -- packages/database
+```
 
-### Weeks 3-4: Advanced Features
+### Phase 2: Service Layer Updates (1-2 hours)
 
-- [ ] AI Image Analysis
-- [ ] Treatment Recommendations
-- [ ] Insurance Claims
-- [ ] Practice Analytics
+**Files to Update:**
 
----
+1. `packages/services/src/platform/administrator-provisioning-service.ts`
+   - Update `ensureTenantConfiguration()` to detect dental specialty
+   - Update `createAdministrator()` to use dental context
 
-## Blockers & Dependencies
+2. `packages/services/src/infrastructure/database-isolation-service.ts`
+   - Add dental case to schema selection
 
-### Current Blockers
+3. `packages/services/src/platform/tenant-service.ts`
+   - Add dental case to configuration seeding
 
-- None
+### Phase 3: Testing (2-3 hours)
 
-### Dependencies
+**Test Scenarios:**
 
-- Human approval on steering documents
-- Human approval on templates
-- Human approval on checkpoints
-
----
-
-## Decision Log
-
-### Decision 1: Contract-First Approach
-
-**Date:** 2026-02-01
-**Decision:** Use contract-first development with human touchpoints
-**Rationale:** Balances AI speed with human UX validation
-**Impact:** All features follow this pattern
-
-### Decision 2: Domain Isolation
-
-**Date:** 2026-02-01
-**Decision:** Strict isolation between hospital/diagnostic/dental
-**Rationale:** Prevent cross-contamination, maintain stability
-**Impact:** Separate service folders, database contexts, ESLint rules
-
-### Decision 3: Reuse UI Components
-
-**Date:** 2026-02-01
-**Decision:** Use existing `@healthai/ui` with dental theme
-**Rationale:** Consistency, faster development, proven components
-**Impact:** Create dental theme, extend components as needed
+1. Create dental tenant from super-admin wizard
+2. Verify TenantConfig is created in dental database
+3. Verify Administrator User is created in dental database
+4. Verify AuthIdentity is created in management database
+5. Verify welcome email is sent
+6. Verify activation link works
+7. Verify administrator can log in to dental portal
+8. Verify tenant isolation (dental data separate from hospital/diagnostic)
 
 ---
 
-## Questions for Human
+## After Schema Fix
 
-1. **Theme Preference:** Should dental portal use:
-   - Option A: Same theme as diagnostic (orange/blue)
-   - Option B: Dental-specific theme (calming blues/greens)
-   - Option C: Let me suggest optimal theme
+Once the schema is fixed and tested, we can proceed with:
 
-2. **First Feature:** Should we start with:
-   - Option A: Patient List (simpler, good for testing process)
-   - Option B: Appointment Calendar (more complex, more valuable)
-   - Option C: Your choice
+### 1. Dental Portal Foundation
 
-3. **Development Pace:** Prefer:
-   - Option A: Fast (AI does more, human reviews less)
-   - Option B: Balanced (AI + human collaborate equally)
-   - Option C: Careful (Human reviews everything)
+**Create dental app:**
+
+```bash
+apps/dental/
+├── app/
+│   ├── api/v1/
+│   ├── dashboard/
+│   ├── login/
+│   └── layout.tsx
+├── components/
+├── lib/
+└── package.json
+```
+
+**Setup authentication:**
+
+- Use `@healthai/proxy` for centralized auth
+- Configure middleware for dental portal
+- Test login flow
+
+### 2. Dental Services Layer
+
+**Create dental services:**
+
+```bash
+packages/services/src/dental/
+├── patient/
+│   ├── dental-patient.service.ts
+│   ├── dental-patient.types.ts
+│   └── dental-patient.validation.ts
+├── appointment/
+├── treatment/
+└── tooth-chart/
+```
+
+**Extend core services:**
+
+- Inherit from `PatientService`, `AppointmentService`
+- Add dental-specific logic
+- Maintain isolation from hospital/diagnostic
+
+### 3. First Feature: Patient List
+
+**Implement using contract-first approach:**
+
+1. Define API contract (OpenAPI spec)
+2. Create service layer
+3. Create API route
+4. Create UI component
+5. Test end-to-end
+6. Capture learnings
 
 ---
 
-## Notes
+## Timeline Estimate
 
-- All Phase 10 database tests now passing ✅
-- Database schema complete and tested ✅
-- Ready to start service layer development
-- Templates exist but need enhancement for contract-first approach
+### If Approved Today
+
+**Week 1:**
+
+- Day 1-2: Schema updates and testing (Phase 1)
+- Day 3: Service layer updates (Phase 2)
+- Day 4-5: End-to-end testing (Phase 3)
+
+**Week 2:**
+
+- Day 1-2: Dental portal foundation
+- Day 3-4: Dental services layer
+- Day 5: First feature (Patient List)
+
+**Week 3:**
+
+- Continue feature development
+- Iterate based on learnings
+
+### If Not Approved
+
+Development is **blocked** until schema issue is resolved.
+
+---
+
+## Risk Assessment
+
+### High Risk (If Not Fixed)
+
+- ❌ Cannot create dental tenants
+- ❌ Cannot authenticate users
+- ❌ Cannot start development
+- ❌ Project timeline at risk
+
+### Low Risk (If Fixed)
+
+- ✅ Schema changes are straightforward
+- ✅ Pattern proven with diagnostic schema
+- ✅ Service layer changes are minimal
+- ✅ Testing is comprehensive
+
+---
+
+## Success Criteria
+
+### Schema Fix Complete When:
+
+- [ ] Dental schema compiles without errors
+- [ ] Prisma client generates successfully
+- [ ] User model exists in dental schema
+- [ ] UserSession model exists in dental schema
+- [ ] TenantConfig model exists (not TenantConfiguration)
+- [ ] All relations are valid
+- [ ] Can create dental tenant from super-admin wizard
+- [ ] Administrator can log in to dental portal
+- [ ] Tenant isolation is verified
+
+### Development Unblocked When:
+
+- [ ] Schema fix is complete
+- [ ] Service layer is updated
+- [ ] End-to-end testing passes
+- [ ] Dental portal foundation is created
+- [ ] First feature is delivered
+
+---
+
+## Questions for User
+
+1. **Approval:** Do you approve adding User model to dental schema?
+2. **Timing:** When can we start implementation?
+3. **Roles:** Are the proposed dental staff roles correct?
+   - admin, dentist, hygienist, receptionist, dental_assistant
+4. **Priority:** Should we fix schema immediately or defer?
+5. **Testing:** Do you want to review schema changes before migration?
+
+---
+
+## Resources
+
+**Documentation:**
+
+- `.kiro/context/schema-review-summary.md` - Executive summary
+- `.kiro/context/dental-schema-authentication-analysis.md` - Technical analysis
+- `.kiro/context/current-phase.md` - Current status
+- `.kiro/steering/dental-isolation.md` - Isolation strategy
+- `.kiro/steering/conventions.md` - Coding standards
+
+**Reference Schemas:**
+
+- `packages/database/prisma/diagnostic/schema.prisma` - Working example
+- `packages/database/prisma/dental/schema.prisma` - Needs update
+
+**Service Layer:**
+
+- `packages/services/src/platform/administrator-provisioning-service.ts` - Needs update
+- `packages/services/src/infrastructure/database-isolation-service.ts` - Needs update
+
+---
+
+## Contact
+
+If you have questions or need clarification:
+
+1. Read the summary document first
+2. Read the detailed analysis if needed
+3. Ask specific questions about implementation
+
+---
+
+**Status:** AWAITING USER APPROVAL TO PROCEED

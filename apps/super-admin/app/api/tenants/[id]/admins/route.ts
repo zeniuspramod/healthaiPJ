@@ -18,8 +18,8 @@ export const GET = withSuperAdmin(async (request: Request, context: any) => {
         id: true,
         name: true,
         deploymentModel: true,
-        type: true
-      }
+        type: true,
+      },
     })
 
     if (!tenant) {
@@ -30,7 +30,9 @@ export const GET = withSuperAdmin(async (request: Request, context: any) => {
     }
 
     // 2. Use AdministratorProvisioningService directly instead of HTTP call
-    console.log(`[SuperAdmin] Fetching administrators for tenant: ${tenantId} (type: ${tenant.type}, deployment: ${tenant.deploymentModel})`)
+    console.log(
+      `[SuperAdmin] Fetching administrators for tenant: ${tenantId} (type: ${tenant.type}, deployment: ${tenant.deploymentModel})`
+    )
 
     try {
       const administrators = await AdministratorProvisioningService.listAdministrators(tenantId)
@@ -38,23 +40,22 @@ export const GET = withSuperAdmin(async (request: Request, context: any) => {
       console.log(`[SuperAdmin] Found ${administrators.length} administrators`)
 
       return NextResponse.json({
-        administrators: administrators.map(admin => ({
+        administrators: administrators.map((admin) => ({
           id: admin.id,
-          name: admin.name,
+          name: `${admin.firstName} ${admin.lastName}`,
           email: admin.email,
           phone: admin.phone,
           role: admin.role,
           status: admin.isActive ? 'active' : 'inactive',
           createdAt: admin.createdAt,
-          lastLoginAt: admin.lastLoginAt
+          lastLoginAt: null, // lastLoginAt is not available in Administrator type, only in AdministratorDetails
         })),
         tenant: {
           id: tenant.id,
           name: tenant.name,
-          deploymentModel: tenant.deploymentModel
-        }
+          deploymentModel: tenant.deploymentModel,
+        },
       })
-
     } catch (serviceError: any) {
       console.error(`[SuperAdmin] Service Error:`, serviceError)
       return NextResponse.json({
@@ -62,15 +63,14 @@ export const GET = withSuperAdmin(async (request: Request, context: any) => {
         tenant: {
           id: tenant.id,
           name: tenant.name,
-          deploymentModel: tenant.deploymentModel
+          deploymentModel: tenant.deploymentModel,
         },
         _metadata: {
           source: 'service_error',
-          error: serviceError.message
-        }
+          error: serviceError.message,
+        },
       })
     }
-
   } catch (error: any) {
     console.error('Error in GET /tenants/[id]/admins:', error)
     return NextResponse.json(
@@ -92,10 +92,11 @@ export const POST = withSuperAdmin(async (request: Request, context: any) => {
 
     const tenant = await prisma.tenant.findUnique({
       where: { id: tenantId },
-      select: { id: true, name: true, deploymentModel: true }
+      select: { id: true, name: true, deploymentModel: true },
     })
 
-    if (!tenant) return NextResponse.json({ error: { message: 'Tenant not found' } }, { status: 404 })
+    if (!tenant)
+      return NextResponse.json({ error: { message: 'Tenant not found' } }, { status: 404 })
 
     const result = await AdministratorProvisioningService.createAdministrator(tenantId, {
       firstName: body.firstName,
@@ -103,20 +104,22 @@ export const POST = withSuperAdmin(async (request: Request, context: any) => {
       email: body.email.toLowerCase(),
       role: body.role || 'admin',
       passwordMethod: body.passwordMethod || 'generate',
-      password: body.password
+      password: body.password,
     })
 
-    return NextResponse.json({
-      administrator: {
-        id: result.user.id,
-        name: result.user.name,
-        email: result.user.email,
-        role: result.user.role,
-        status: 'active'
+    return NextResponse.json(
+      {
+        administrator: {
+          id: result.user.id,
+          name: result.user.name,
+          email: result.user.email,
+          role: result.user.role,
+          status: 'active',
+        },
+        tenant: { id: tenant.id, name: tenant.name, deploymentModel: tenant.deploymentModel },
       },
-      tenant: { id: tenant.id, name: tenant.name, deploymentModel: tenant.deploymentModel }
-    }, { status: 201 })
-
+      { status: 201 }
+    )
   } catch (error: any) {
     console.error('Create Admin Error:', error)
     return NextResponse.json({ error: { message: error.message } }, { status: 500 })

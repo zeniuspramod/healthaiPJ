@@ -562,8 +562,8 @@ After completing all tests, please confirm:
 - [ ] Orders retrievable via GET endpoints
 - [ ] No unexpected errors or issues
 
-**Tester Name**: ******\_\_\_******
-**Date**: ******\_\_\_******
+**Tester Name**: **\*\***\_\_\_**\*\***
+**Date**: **\*\***\_\_\_**\*\***
 **Approval**: ☐ Approved ☐ Needs Changes
 
 **Comments**:

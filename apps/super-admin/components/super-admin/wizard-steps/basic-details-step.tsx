@@ -1,7 +1,7 @@
-"use client";
+'use client'
 
-import { useEffect, useState } from "react";
-import { StepProps } from "../tenant-onboarding-wizard";
+import { useEffect, useState } from 'react'
+import { StepProps } from '../tenant-onboarding-wizard'
 import {
   Input,
   Label,
@@ -10,143 +10,312 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@healthai/ui"
+  Checkbox,
+} from '@healthai/ui'
+import { Loader2 } from 'lucide-react'
 
 // For simplicity, we keep the keys as they were but map from ISO code
 const ORG_TYPES_STATIC = [
   { id: 'hospital', name: 'Hospital' },
   { id: 'clinic', name: 'Clinic' },
   { id: 'practice', name: 'Practice' },
-  { id: 'diagnostic_center', name: 'Diagnostic Center' }
-];
+  { id: 'diagnostic_center', name: 'Diagnostic Center' },
+]
 
 // Country-specific states/provinces
 // Mapping ISO-2/Names to State Lists
 // For simplicity, we keep the keys as they were but map from ISO code
 const COUNTRY_STATES: Record<string, string[]> = {
-  US: ['Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut', 'Delaware', 'Florida', 'Georgia', 'Hawaii', 'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kansas', 'Kentucky', 'Louisiana', 'Maine', 'Maryland', 'Massachusetts', 'Michigan', 'Minnesota', 'Mississippi', 'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire', 'New Jersey', 'New Mexico', 'New York', 'North Carolina', 'North Dakota', 'Ohio', 'Oklahoma', 'Oregon', 'Pennsylvania', 'Rhode Island', 'South Carolina', 'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont', 'Virginia', 'Washington', 'West Virginia', 'Wisconsin', 'Wyoming'],
-  CA: ['Alberta', 'British Columbia', 'Manitoba', 'New Brunswick', 'Newfoundland and Labrador', 'Northwest Territories', 'Nova Scotia', 'Nunavut', 'Ontario', 'Prince Edward Island', 'Quebec', 'Saskatchewan', 'Yukon'],
+  US: [
+    'Alabama',
+    'Alaska',
+    'Arizona',
+    'Arkansas',
+    'California',
+    'Colorado',
+    'Connecticut',
+    'Delaware',
+    'Florida',
+    'Georgia',
+    'Hawaii',
+    'Idaho',
+    'Illinois',
+    'Indiana',
+    'Iowa',
+    'Kansas',
+    'Kentucky',
+    'Louisiana',
+    'Maine',
+    'Maryland',
+    'Massachusetts',
+    'Michigan',
+    'Minnesota',
+    'Mississippi',
+    'Missouri',
+    'Montana',
+    'Nebraska',
+    'Nevada',
+    'New Hampshire',
+    'New Jersey',
+    'New Mexico',
+    'New York',
+    'North Carolina',
+    'North Dakota',
+    'Ohio',
+    'Oklahoma',
+    'Oregon',
+    'Pennsylvania',
+    'Rhode Island',
+    'South Carolina',
+    'South Dakota',
+    'Tennessee',
+    'Texas',
+    'Utah',
+    'Vermont',
+    'Virginia',
+    'Washington',
+    'West Virginia',
+    'Wisconsin',
+    'Wyoming',
+  ],
+  CA: [
+    'Alberta',
+    'British Columbia',
+    'Manitoba',
+    'New Brunswick',
+    'Newfoundland and Labrador',
+    'Northwest Territories',
+    'Nova Scotia',
+    'Nunavut',
+    'Ontario',
+    'Prince Edward Island',
+    'Quebec',
+    'Saskatchewan',
+    'Yukon',
+  ],
   UK: ['England', 'Scotland', 'Wales', 'Northern Ireland'], // Note: UK ISO is usually GB
   GB: ['England', 'Scotland', 'Wales', 'Northern Ireland'],
-  AU: ['Australian Capital Territory', 'New South Wales', 'Northern Territory', 'Queensland', 'South Australia', 'Tasmania', 'Victoria', 'Western Australia'],
-  IN: ['Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh', 'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jharkhand', 'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur', 'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Punjab', 'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura', 'Uttar Pradesh', 'Uttarakhand', 'West Bengal'],
-};
+  AU: [
+    'Australian Capital Territory',
+    'New South Wales',
+    'Northern Territory',
+    'Queensland',
+    'South Australia',
+    'Tasmania',
+    'Victoria',
+    'Western Australia',
+  ],
+  IN: [
+    'Andhra Pradesh',
+    'Arunachal Pradesh',
+    'Assam',
+    'Bihar',
+    'Chhattisgarh',
+    'Goa',
+    'Gujarat',
+    'Haryana',
+    'Himachal Pradesh',
+    'Jharkhand',
+    'Karnataka',
+    'Kerala',
+    'Madhya Pradesh',
+    'Maharashtra',
+    'Manipur',
+    'Meghalaya',
+    'Mizoram',
+    'Nagaland',
+    'Odisha',
+    'Punjab',
+    'Rajasthan',
+    'Sikkim',
+    'Tamil Nadu',
+    'Telangana',
+    'Tripura',
+    'Uttar Pradesh',
+    'Uttarakhand',
+    'West Bengal',
+  ],
+}
 
 // Country-specific validation patterns (Keys updated to ISO-2)
 const COUNTRY_VALIDATION = {
   US: {
-    zipCode: { pattern: /^\d{5}(-\d{4})?$/, placeholder: 'e.g., 10001 or 10001-1234', label: 'ZIP Code' },
-    phone: { pattern: /^(\+1\s?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}$/, placeholder: 'e.g., +1 (555) 123-4567' }
+    zipCode: {
+      pattern: /^\d{5}(-\d{4})?$/,
+      placeholder: 'e.g., 10001 or 10001-1234',
+      label: 'ZIP Code',
+    },
+    phone: {
+      pattern: /^(\+1\s?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}$/,
+      placeholder: 'e.g., +1 (555) 123-4567',
+    },
   },
   CA: {
-    zipCode: { pattern: /^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/, placeholder: 'e.g., K1A 0B1', label: 'Postal Code' },
-    phone: { pattern: /^(\+1\s?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}$/, placeholder: 'e.g., +1 (555) 123-4567' }
+    zipCode: {
+      pattern: /^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/,
+      placeholder: 'e.g., K1A 0B1',
+      label: 'Postal Code',
+    },
+    phone: {
+      pattern: /^(\+1\s?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}$/,
+      placeholder: 'e.g., +1 (555) 123-4567',
+    },
   },
   GB: {
-    zipCode: { pattern: /^[A-Z]{1,2}\d{1,2}[A-Z]?\s?\d[A-Z]{2}$/i, placeholder: 'e.g., SW1A 1AA', label: 'Postcode' },
-    phone: { pattern: /^(\+44\s?)?(\(0\)\s?)?(\d{4}\s?\d{6}|\d{3}\s?\d{3}\s?\d{4})$/, placeholder: 'e.g., +44 20 7946 0958' }
+    zipCode: {
+      pattern: /^[A-Z]{1,2}\d{1,2}[A-Z]?\s?\d[A-Z]{2}$/i,
+      placeholder: 'e.g., SW1A 1AA',
+      label: 'Postcode',
+    },
+    phone: {
+      pattern: /^(\+44\s?)?(\(0\)\s?)?(\d{4}\s?\d{6}|\d{3}\s?\d{3}\s?\d{4})$/,
+      placeholder: 'e.g., +44 20 7946 0958',
+    },
   },
   AU: {
     zipCode: { pattern: /^\d{4}$/, placeholder: 'e.g., 2000', label: 'Postcode' },
-    phone: { pattern: /^(\+61\s?)?(\(0\)\s?)?\d{1}\s?\d{4}\s?\d{4}$/, placeholder: 'e.g., +61 2 1234 5678' }
+    phone: {
+      pattern: /^(\+61\s?)?(\(0\)\s?)?\d{1}\s?\d{4}\s?\d{4}$/,
+      placeholder: 'e.g., +61 2 1234 5678',
+    },
   },
   IN: {
     zipCode: { pattern: /^\d{6}$/, placeholder: 'e.g., 110001', label: 'PIN Code' },
-    phone: { pattern: /^(\+91\s?)?\d{10}$/, placeholder: 'e.g., +91 9876543210' }
+    phone: { pattern: /^(\+91\s?)?\d{10}$/, placeholder: 'e.g., +91 9876543210' },
   },
   Other: {
     zipCode: { pattern: /^.+$/, placeholder: 'Enter postal code', label: 'Postal Code' },
-    phone: { pattern: /^.+$/, placeholder: 'Enter phone number' }
-  }
-};
+    phone: { pattern: /^.+$/, placeholder: 'Enter phone number' },
+  },
+}
 
 interface Tenant {
-  id: string;
-  name: string;
-  type: string;
+  id: string
+  name: string
+  type: string
 }
 
 interface OrganizationType {
-  id: string;
-  code: string;
-  name: string;
+  id: string
+  code: string
+  name: string
 }
 
 interface Timezone {
-  id: string;
-  identifier: string;
-  label: string;
+  id: string
+  identifier: string
+  label: string
 }
 
 interface Country {
-  code: string;
-  name: string;
+  code: string
+  name: string
+}
+
+interface Specialty {
+  id: string
+  name: string
+  description?: string
 }
 
 export function BasicDetailsStep({ data, onChange }: StepProps) {
-  const [tenants, setTenants] = useState<Tenant[]>([]);
-  const [orgTypes, setOrgTypes] = useState<OrganizationType[]>([]);
-  const [timezones, setTimezones] = useState<Timezone[]>([]);
-  const [countries, setCountries] = useState<Country[]>([]);
-  const [isLoadingTenants, setIsLoadingTenants] = useState(false);
-  const [isLoadingMasterData, setIsLoadingMasterData] = useState(false);
-  const [phoneError, setPhoneError] = useState<string>('');
-  const [zipError, setZipError] = useState<string>('');
+  const [tenants, setTenants] = useState<Tenant[]>([])
+  const [orgTypes, setOrgTypes] = useState<OrganizationType[]>([])
+  const [timezones, setTimezones] = useState<Timezone[]>([])
+  const [countries, setCountries] = useState<Country[]>([])
+  const [specialties, setSpecialties] = useState<Specialty[]>([])
+  const [isLoadingTenants, setIsLoadingTenants] = useState(false)
+  const [isLoadingMasterData, setIsLoadingMasterData] = useState(false)
+  const [isLoadingSpecialties, setIsLoadingSpecialties] = useState(false)
+  const [phoneError, setPhoneError] = useState<string>('')
+  const [zipError, setZipError] = useState<string>('')
 
   useEffect(() => {
-    fetchTenants();
-    fetchMasterData();
-  }, []);
+    fetchTenants()
+    fetchMasterData()
+  }, [])
+
+  // Fetch specialties when organization type changes to "clinic"
+  useEffect(() => {
+    if (data.type === 'clinic') {
+      fetchSpecialties()
+    }
+  }, [data.type])
 
   const fetchMasterData = async () => {
-    setIsLoadingMasterData(true);
+    setIsLoadingMasterData(true)
     try {
       const [orgTypesRes, timezonesRes, countriesRes] = await Promise.all([
         fetch('/api/master/organization-types'),
         fetch('/api/master/timezones'),
-        fetch('/api/master/geography/countries')
-      ]);
+        fetch('/api/master/geography/countries'),
+      ])
 
       if (orgTypesRes.ok) {
-        setOrgTypes(await orgTypesRes.json());
+        setOrgTypes(await orgTypesRes.json())
       }
       if (timezonesRes.ok) {
-        setTimezones(await timezonesRes.json());
+        setTimezones(await timezonesRes.json())
       }
       if (countriesRes.ok) {
-        const data = await countriesRes.json();
+        const data = await countriesRes.json()
         if (Array.isArray(data)) {
-          setCountries(data);
+          setCountries(data)
         } else {
-          setCountries(data.countries || []);
+          setCountries(data.countries || [])
         }
       }
     } catch (error) {
-      console.error('Error fetching master data:', error);
+      console.error('Error fetching master data:', error)
     } finally {
-      setIsLoadingMasterData(false);
+      setIsLoadingMasterData(false)
     }
-  };
+  }
 
   const fetchTenants = async () => {
-    setIsLoadingTenants(true);
+    setIsLoadingTenants(true)
     try {
-      const response = await fetch('/api/tenants?pageSize=100');
-      const result = await response.json();
-      setTenants(result.tenants || []);
+      const response = await fetch('/api/tenants?pageSize=100')
+      const result = await response.json()
+      setTenants(result.tenants || [])
     } catch (error) {
-      console.error('Error fetching tenants:', error);
+      console.error('Error fetching tenants:', error)
     } finally {
-      setIsLoadingTenants(false);
+      setIsLoadingTenants(false)
     }
-  };
+  }
+
+  const fetchSpecialties = async () => {
+    setIsLoadingSpecialties(true)
+    try {
+      const response = await fetch('/api/specialties')
+      const result = await response.json()
+      // API returns array directly, not wrapped in object
+      setSpecialties(Array.isArray(result) ? result : [])
+    } catch (error) {
+      console.error('Error fetching specialties:', error)
+    } finally {
+      setIsLoadingSpecialties(false)
+    }
+  }
+
+  const toggleSpecialty = (specialtyId: string) => {
+    const currentIds = data.specialtyIds || []
+    const newIds = currentIds.includes(specialtyId)
+      ? currentIds.filter((id) => id !== specialtyId)
+      : [...currentIds, specialtyId]
+
+    onChange({ specialtyIds: newIds })
+  }
 
   // Get available states for selected country
-  const availableStates = data.country && COUNTRY_STATES[data.country] ? COUNTRY_STATES[data.country] : [];
-  const hasStateDropdown = availableStates.length > 0;
+  const availableStates =
+    data.country && COUNTRY_STATES[data.country] ? COUNTRY_STATES[data.country] : []
+  const hasStateDropdown = availableStates.length > 0
 
   // Get validation rules for selected country
-  const countryValidation = COUNTRY_VALIDATION[data.country as keyof typeof COUNTRY_VALIDATION] || COUNTRY_VALIDATION.Other;
+  const countryValidation =
+    COUNTRY_VALIDATION[data.country as keyof typeof COUNTRY_VALIDATION] || COUNTRY_VALIDATION.Other
 
   // Handle country change
   const handleCountryChange = (value: string) => {
@@ -154,37 +323,39 @@ export function BasicDetailsStep({ data, onChange }: StepProps) {
       country: value,
       state: '', // Reset state when country changes
       zipCode: '', // Reset zip code when country changes
-      phone: '' // Reset phone when country changes
-    });
-    setPhoneError('');
-    setZipError('');
-  };
+      phone: '', // Reset phone when country changes
+    })
+    setPhoneError('')
+    setZipError('')
+  }
 
   // Validate phone number
   const validatePhone = (phone: string) => {
     if (!phone) {
-      setPhoneError('');
-      return;
+      setPhoneError('')
+      return
     }
     if (!countryValidation.phone.pattern.test(phone)) {
-      setPhoneError(`Invalid phone format. ${countryValidation.phone.placeholder}`);
+      setPhoneError(`Invalid phone format. ${countryValidation.phone.placeholder}`)
     } else {
-      setPhoneError('');
+      setPhoneError('')
     }
-  };
+  }
 
   // Validate zip code
   const validateZipCode = (zipCode: string) => {
     if (!zipCode) {
-      setZipError('');
-      return;
+      setZipError('')
+      return
     }
     if (!countryValidation.zipCode.pattern.test(zipCode)) {
-      setZipError(`Invalid ${countryValidation.zipCode.label.toLowerCase()} format. ${countryValidation.zipCode.placeholder}`);
+      setZipError(
+        `Invalid ${countryValidation.zipCode.label.toLowerCase()} format. ${countryValidation.zipCode.placeholder}`
+      )
     } else {
-      setZipError('');
+      setZipError('')
     }
-  };
+  }
 
   return (
     <div className="space-y-6">
@@ -218,18 +389,18 @@ export function BasicDetailsStep({ data, onChange }: StepProps) {
             <Select
               value={data.organizationTypeId || ''}
               onValueChange={(value: string) => {
-                const selected = orgTypes.find(t => t.id === value);
+                const selected = orgTypes.find((t) => t.id === value)
                 if (selected) {
                   onChange({
                     organizationTypeId: value,
-                    type: selected.code as any
-                  });
+                    type: selected.code as any,
+                  })
                 }
               }}
               disabled={isLoadingMasterData}
             >
               <SelectTrigger>
-                <SelectValue placeholder={isLoadingMasterData ? "Loading..." : "Select type"} />
+                <SelectValue placeholder={isLoadingMasterData ? 'Loading...' : 'Select type'} />
               </SelectTrigger>
               <SelectContent>
                 {orgTypes.map((type) => (
@@ -245,11 +416,13 @@ export function BasicDetailsStep({ data, onChange }: StepProps) {
             <Label htmlFor="parentTenant">Parent Organization (Optional)</Label>
             <Select
               value={data.parentTenantId || 'none'}
-              onValueChange={(value: string) => onChange({ parentTenantId: value === 'none' ? undefined : value })}
+              onValueChange={(value: string) =>
+                onChange({ parentTenantId: value === 'none' ? undefined : value })
+              }
               disabled={isLoadingTenants}
             >
               <SelectTrigger>
-                <SelectValue placeholder={isLoadingTenants ? "Loading..." : "None"} />
+                <SelectValue placeholder={isLoadingTenants ? 'Loading...' : 'None'} />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="none">None (Independent)</SelectItem>
@@ -263,6 +436,75 @@ export function BasicDetailsStep({ data, onChange }: StepProps) {
           </div>
         </div>
 
+        {/* Specialties Section - Only for Clinic type */}
+        {data.type === 'clinic' && (
+          <div className="p-4 border rounded-lg bg-gray-50 space-y-4">
+            <div>
+              <h4 className="font-medium text-sm text-[#1E3A5F]">Specialties (Optional)</h4>
+              <p className="text-xs text-muted-foreground mt-1">
+                Select the medical specialties and services offered by this clinic
+              </p>
+            </div>
+
+            {/* Loading state */}
+            {isLoadingSpecialties && (
+              <div className="flex items-center justify-center py-4">
+                <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+              </div>
+            )}
+
+            {/* Empty state */}
+            {!isLoadingSpecialties && specialties.length === 0 && (
+              <div className="text-center py-4 text-muted-foreground">
+                <p className="text-sm">No specialties available.</p>
+                <p className="text-xs mt-1">
+                  Please create specialties from the Specialties management page first.
+                </p>
+              </div>
+            )}
+
+            {/* Specialty grid */}
+            {!isLoadingSpecialties && specialties.length > 0 && (
+              <div className="grid grid-cols-2 gap-3">
+                {specialties.map((specialty) => (
+                  <div
+                    key={specialty.id}
+                    className="flex items-start space-x-2 p-3 border rounded hover:bg-accent/50 transition-colors cursor-pointer"
+                    onClick={() => toggleSpecialty(specialty.id)}
+                  >
+                    <Checkbox
+                      id={`specialty-${specialty.id}`}
+                      checked={data.specialtyIds?.includes(specialty.id)}
+                      onCheckedChange={() => toggleSpecialty(specialty.id)}
+                    />
+                    <div className="flex-1">
+                      <Label
+                        htmlFor={`specialty-${specialty.id}`}
+                        className="text-sm cursor-pointer font-medium"
+                      >
+                        {specialty.name}
+                      </Label>
+                      {specialty.description && (
+                        <p className="text-xs text-muted-foreground mt-0.5">
+                          {specialty.description}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Selected count */}
+            {data.specialtyIds && data.specialtyIds.length > 0 && (
+              <p className="text-xs text-muted-foreground">
+                {data.specialtyIds.length}{' '}
+                {data.specialtyIds.length === 1 ? 'specialty' : 'specialties'} selected
+              </p>
+            )}
+          </div>
+        )}
+
         {/* Primary Contact Section */}
         <div className="p-4 border rounded-lg bg-gray-50 space-y-4">
           <h4 className="font-medium text-sm text-[#1E3A5F]">Primary Contact Information</h4>
@@ -274,9 +516,11 @@ export function BasicDetailsStep({ data, onChange }: StepProps) {
             <Input
               id="contactName"
               value={data.primaryContact?.name || ''}
-              onChange={(e) => onChange({
-                primaryContact: { ...data.primaryContact, name: e.target.value }
-              })}
+              onChange={(e) =>
+                onChange({
+                  primaryContact: { ...data.primaryContact, name: e.target.value },
+                })
+              }
               placeholder="Full Name"
             />
           </div>
@@ -290,10 +534,12 @@ export function BasicDetailsStep({ data, onChange }: StepProps) {
                 id="email"
                 type="email"
                 value={data.primaryContact?.email || ''}
-                onChange={(e) => onChange({
-                  email: e.target.value,
-                  primaryContact: { ...data.primaryContact, email: e.target.value }
-                })}
+                onChange={(e) =>
+                  onChange({
+                    email: e.target.value,
+                    primaryContact: { ...data.primaryContact, email: e.target.value },
+                  })
+                }
                 placeholder="contact@hospital.com"
               />
             </div>
@@ -308,17 +554,15 @@ export function BasicDetailsStep({ data, onChange }: StepProps) {
                 onChange={(e) => {
                   onChange({
                     phone: e.target.value,
-                    primaryContact: { ...data.primaryContact, phone: e.target.value }
-                  });
-                  validatePhone(e.target.value);
+                    primaryContact: { ...data.primaryContact, phone: e.target.value },
+                  })
+                  validatePhone(e.target.value)
                 }}
                 onBlur={(e) => validatePhone(e.target.value)}
                 placeholder={countryValidation.phone.placeholder}
                 className={phoneError ? 'border-destructive' : ''}
               />
-              {phoneError && (
-                <p className="text-xs text-destructive">{phoneError}</p>
-              )}
+              {phoneError && <p className="text-xs text-destructive">{phoneError}</p>}
             </div>
           </div>
         </div>
@@ -339,8 +583,10 @@ export function BasicDetailsStep({ data, onChange }: StepProps) {
               </SelectTrigger>
               <SelectContent>
                 {countries.length > 0 ? (
-                  countries.map(c => (
-                    <SelectItem key={c.code} value={c.code}>{c.name}</SelectItem>
+                  countries.map((c) => (
+                    <SelectItem key={c.code} value={c.code}>
+                      {c.name}
+                    </SelectItem>
                   ))
                 ) : (
                   <SelectItem value="Other">Other</SelectItem>
@@ -359,7 +605,7 @@ export function BasicDetailsStep({ data, onChange }: StepProps) {
               disabled={isLoadingMasterData}
             >
               <SelectTrigger>
-                <SelectValue placeholder={isLoadingMasterData ? "Loading..." : "Select timezone"} />
+                <SelectValue placeholder={isLoadingMasterData ? 'Loading...' : 'Select timezone'} />
               </SelectTrigger>
               <SelectContent>
                 {timezones.map((tz) => (
@@ -435,21 +681,17 @@ export function BasicDetailsStep({ data, onChange }: StepProps) {
               id="zipCode"
               value={data.zipCode}
               onChange={(e) => {
-                onChange({ zipCode: e.target.value });
-                validateZipCode(e.target.value);
+                onChange({ zipCode: e.target.value })
+                validateZipCode(e.target.value)
               }}
               onBlur={(e) => validateZipCode(e.target.value)}
               placeholder={countryValidation.zipCode.placeholder}
               className={zipError ? 'border-destructive' : ''}
             />
-            {zipError && (
-              <p className="text-xs text-destructive">{zipError}</p>
-            )}
+            {zipError && <p className="text-xs text-destructive">{zipError}</p>}
           </div>
         </div>
-
       </div>
-
     </div>
-  );
+  )
 }

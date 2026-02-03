@@ -79,6 +79,7 @@ packages/services/src/diagnostic/
    ```
 
 4. **buildOrderWhereClause** (~30 lines)
+
    ```typescript
    export function buildOrderWhereClause(
      tenantId: string,

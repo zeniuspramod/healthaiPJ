@@ -550,6 +550,6 @@ After completing all tests, please confirm:
 - [ ] GST calculation is accurate
 - [ ] Transaction atomicity is maintained
 
-**Tester Signature:** ******\_\_\_******  
-**Date:** ******\_\_\_******  
+**Tester Signature:** **\*\***\_\_\_**\*\***  
+**Date:** **\*\***\_\_\_**\*\***  
 **Approval Status:** [ ] Approved [ ] Needs Changes

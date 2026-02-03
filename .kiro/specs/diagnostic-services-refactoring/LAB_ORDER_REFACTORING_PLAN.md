@@ -101,6 +101,7 @@ packages/services/src/diagnostic/
    ```
 
 6. **buildChainOfCustody** (~20 lines)
+
    ```typescript
    export function buildChainOfCustody(
      userId: string,

@@ -140,6 +140,7 @@ packages/services/src/diagnostic/
    ```
 
 4. **parseStoredTests** (~25 lines)
+
    ```typescript
    export function parseStoredTests(chiefComplaint: string | null): any[] {
      if (!chiefComplaint) return [];

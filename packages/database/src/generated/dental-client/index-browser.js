@@ -122,10 +122,14 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
-exports.Prisma.TenantConfigurationScalarFieldEnum = {
+exports.Prisma.TenantConfigScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
-  practiceName: 'practiceName',
+  tenantName: 'tenantName',
+  deploymentModel: 'deploymentModel',
+  databaseConnectionString: 'databaseConnectionString',
+  superAdminApiUrl: 'superAdminApiUrl',
+  superAdminApiKey: 'superAdminApiKey',
   legalName: 'legalName',
   addressLine1: 'addressLine1',
   addressLine2: 'addressLine2',
@@ -147,6 +151,7 @@ exports.Prisma.TenantConfigurationScalarFieldEnum = {
   dciCompliant: 'dciCompliant',
   workingHoursStart: 'workingHoursStart',
   workingHoursEnd: 'workingHoursEnd',
+  appointmentDuration: 'appointmentDuration',
   operatoryCount: 'operatoryCount',
   defaultLanguage: 'defaultLanguage',
   dateFormat: 'dateFormat',
@@ -160,8 +165,55 @@ exports.Prisma.TenantConfigurationScalarFieldEnum = {
   patientPortalEnabled: 'patientPortalEnabled',
   onlineBookingEnabled: 'onlineBookingEnabled',
   teledentalEnabled: 'teledentalEnabled',
+  cachedLicenses: 'cachedLicenses',
+  cachedIntegrations: 'cachedIntegrations',
+  lastLicenseSync: 'lastLicenseSync',
+  lastIntegrationSync: 'lastIntegrationSync',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.UserScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  email: 'email',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  phone: 'phone',
+  avatar: 'avatar',
+  role: 'role',
+  isActive: 'isActive',
+  staffType: 'staffType',
+  specialty: 'specialty',
+  qualification: 'qualification',
+  registrationNo: 'registrationNo',
+  licenseNumber: 'licenseNumber',
+  licenseState: 'licenseState',
+  licenseExpiry: 'licenseExpiry',
+  workingDays: 'workingDays',
+  workingHours: 'workingHours',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.UserSessionScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  userId: 'userId',
+  portal: 'portal',
+  sessionToken: 'sessionToken',
+  refreshToken: 'refreshToken',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  deviceFingerprint: 'deviceFingerprint',
+  isActive: 'isActive',
+  isRevoked: 'isRevoked',
+  revokedAt: 'revokedAt',
+  revokedBy: 'revokedBy',
+  revokedReason: 'revokedReason',
+  createdAt: 'createdAt',
+  lastActivityAt: 'lastActivityAt',
+  expiresAt: 'expiresAt'
 };
 
 exports.Prisma.RegionalComplianceScalarFieldEnum = {
@@ -2522,15 +2574,15 @@ exports.Prisma.QueryMode = {
   insensitive: 'insensitive'
 };
 
-exports.Prisma.NullsOrder = {
-  first: 'first',
-  last: 'last'
-};
-
 exports.Prisma.JsonNullValueFilter = {
   DbNull: Prisma.DbNull,
   JsonNull: Prisma.JsonNull,
   AnyNull: Prisma.AnyNull
+};
+
+exports.Prisma.NullsOrder = {
+  first: 'first',
+  last: 'last'
 };
 exports.Region = exports.$Enums.Region = {
   north_america: 'north_america',
@@ -3138,7 +3190,9 @@ exports.QuantumJobStatus = exports.$Enums.QuantumJobStatus = {
 };
 
 exports.Prisma.ModelName = {
-  TenantConfiguration: 'TenantConfiguration',
+  TenantConfig: 'TenantConfig',
+  User: 'User',
+  UserSession: 'UserSession',
   RegionalCompliance: 'RegionalCompliance',
   LocalizationContent: 'LocalizationContent',
   Patient: 'Patient',

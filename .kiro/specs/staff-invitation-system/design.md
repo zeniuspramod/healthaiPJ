@@ -17,6 +17,7 @@ This design implements an email invitation system for staff member creation that
 ### 1. Staff Creation Form Updates
 
 #### Current Implementation
+
 ```typescript
 // apps/tenant/components/staff/staff-form.tsx
 {!staffToEdit && (
@@ -37,6 +38,7 @@ This design implements an email invitation system for staff member creation that
 ```
 
 #### Proposed Changes
+
 ```typescript
 // Remove password field entirely and add invitation notice
 {!staffToEdit && (
@@ -55,39 +57,44 @@ This design implements an email invitation system for staff member creation that
 ### 2. Validation Schema Updates
 
 #### Current Implementation
+
 ```typescript
 // apps/tenant/lib/validations/staff.ts
 export const createStaffSchema = z.object({
-    email: z.string().email('Invalid email address'),
-    password: z.string().min(8, 'Password must be at least 8 characters'),
-    // ... other fields
-})
+  email: z.string().email("Invalid email address"),
+  password: z.string().min(8, "Password must be at least 8 characters"),
+  // ... other fields
+});
 ```
 
 #### Proposed Changes
+
 ```typescript
 // apps/tenant/lib/validations/staff.ts
 export const createStaffSchema = z.object({
-    email: z.string().email('Invalid email address'),
-    // Remove password field entirely
-    // ... other fields
-})
+  email: z.string().email("Invalid email address"),
+  // Remove password field entirely
+  // ... other fields
+});
 
 // Create separate schema for password setup during activation
-export const staffActivationSchema = z.object({
-    token: z.string().min(1, 'Activation token is required'),
-    email: z.string().email('Invalid email address'),
-    password: z.string().min(8, 'Password must be at least 8 characters'),
-    confirmPassword: z.string().min(8, 'Password confirmation is required'),
-}).refine((data) => data.password === data.confirmPassword, {
+export const staffActivationSchema = z
+  .object({
+    token: z.string().min(1, "Activation token is required"),
+    email: z.string().email("Invalid email address"),
+    password: z.string().min(8, "Password must be at least 8 characters"),
+    confirmPassword: z.string().min(8, "Password confirmation is required"),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
     message: "Passwords don't match",
     path: ["confirmPassword"],
-})
+  });
 ```
 
 ### 3. Staff Creation API Updates
 
 #### Current Flow
+
 ```
 1. Validate request (including password)
 2. Create user with provided password
@@ -96,6 +103,7 @@ export const staffActivationSchema = z.object({
 ```
 
 #### Proposed Flow
+
 ```
 1. Validate request (excluding password)
 2. Generate secure activation token
@@ -107,74 +115,75 @@ export const staffActivationSchema = z.object({
 ```
 
 #### Implementation
+
 ```typescript
 // apps/tenant/app/api/staff/route.ts
 export async function POST(request: NextRequest) {
-    // ... existing validation and setup
+  // ... existing validation and setup
 
-    // Generate activation token and placeholder password
-    const activationToken = crypto.randomBytes(32).toString('hex')
-    const placeholderPassword = crypto.randomBytes(32).toString('hex')
-    const tokenExpiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000) // 24 hours
+  // Generate activation token and placeholder password
+  const activationToken = crypto.randomBytes(32).toString("hex");
+  const placeholderPassword = crypto.randomBytes(32).toString("hex");
+  const tokenExpiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours
 
-    try {
-        // Create user with placeholder password
-        const result = await UserCreationService.createUser({
-            email: validatedData.email,
-            password: placeholderPassword, // User won't know this
-            firstName: validatedData.firstName,
-            lastName: validatedData.lastName,
-            role: validatedData.role,
-            tenantId: session.user.tenantId,
-            portal: "tenant",
-            phone: validatedData.phone,
-        })
+  try {
+    // Create user with placeholder password
+    const result = await UserCreationService.createUser({
+      email: validatedData.email,
+      password: placeholderPassword, // User won't know this
+      firstName: validatedData.firstName,
+      lastName: validatedData.lastName,
+      role: validatedData.role,
+      tenantId: session.user.tenantId,
+      portal: "tenant",
+      phone: validatedData.phone,
+    });
 
-        // Create staff member record
-        const staffMember = await prisma.staffMember.create({
-            // ... existing staff member creation logic
-        })
+    // Create staff member record
+    const staffMember = await prisma.staffMember.create({
+      // ... existing staff member creation logic
+    });
 
-        // Store activation token
-        await storeStaffActivationToken(
-            session.user.tenantId,
-            validatedData.email,
-            activationToken,
-            tokenExpiresAt
-        )
+    // Store activation token
+    await storeStaffActivationToken(
+      session.user.tenantId,
+      validatedData.email,
+      activationToken,
+      tokenExpiresAt,
+    );
 
-        // Send invitation email
-        await sendStaffInvitationEmail(
-            session.user.tenantId,
-            validatedData.email,
-            activationToken,
-            validatedData.firstName,
-            validatedData.lastName
-        )
+    // Send invitation email
+    await sendStaffInvitationEmail(
+      session.user.tenantId,
+      validatedData.email,
+      activationToken,
+      validatedData.firstName,
+      validatedData.lastName,
+    );
 
-        return successResponse({
-            ...staffMember,
-            invitationSent: true,
-            message: "Staff member created and invitation email sent"
-        })
-
-    } catch (error) {
-        // Handle rollback if needed
-        // ... error handling
-    }
+    return successResponse({
+      ...staffMember,
+      invitationSent: true,
+      message: "Staff member created and invitation email sent",
+    });
+  } catch (error) {
+    // Handle rollback if needed
+    // ... error handling
+  }
 }
 ```
 
 ### 4. Email Invitation System
 
 #### Email Template Design
+
 ```typescript
 // New staff invitation email template
 interface StaffInvitationEmailData {
-    staffName: string
-    tenantName: string
-    activationLink: string
-    expiresAt: Date
+  staffName: string;
+  tenantName: string;
+  activationLink: string;
+  expiresAt: Date;
 }
 
 const staffInvitationTemplate = `
@@ -205,125 +214,138 @@ const staffInvitationTemplate = `
     </div>
 </body>
 </html>
-`
+`;
 ```
 
 #### Email Service Integration
+
 ```typescript
 // apps/tenant/lib/services/staff-notification-service.ts
 export async function sendStaffInvitationEmail(
-    tenantId: string,
-    email: string,
-    activationToken: string,
-    firstName: string,
-    lastName: string
+  tenantId: string,
+  email: string,
+  activationToken: string,
+  firstName: string,
+  lastName: string,
 ): Promise<void> {
-    try {
-        // Get tenant information
-        const tenant = await getTenantInfo(tenantId)
-        
-        // Build activation link
-        const authGatewayUrl = process.env.AUTH_GATEWAY_URL || 'http://localhost:3002'
-        const activationLink = `${authGatewayUrl}/activate?token=${activationToken}&email=${encodeURIComponent(email)}&tenantId=${tenantId}&type=staff`
-        
-        // Send email using existing notification service
-        await sendEmail({
-            to: email,
-            subject: `Welcome to ${tenant.name} - Set Up Your Account`,
-            html: renderStaffInvitationTemplate({
-                staffName: `${firstName} ${lastName}`,
-                tenantName: tenant.name,
-                activationLink,
-                expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000)
-            })
-        })
-        
-        console.log(`Staff invitation email sent to ${email}`)
-    } catch (error) {
-        console.error('Failed to send staff invitation email:', error)
-        // Don't throw - email failure shouldn't prevent staff creation
-    }
+  try {
+    // Get tenant information
+    const tenant = await getTenantInfo(tenantId);
+
+    // Build activation link
+    const authGatewayUrl =
+      process.env.AUTH_GATEWAY_URL || "http://localhost:3002";
+    const activationLink = `${authGatewayUrl}/activate?token=${activationToken}&email=${encodeURIComponent(email)}&tenantId=${tenantId}&type=staff`;
+
+    // Send email using existing notification service
+    await sendEmail({
+      to: email,
+      subject: `Welcome to ${tenant.name} - Set Up Your Account`,
+      html: renderStaffInvitationTemplate({
+        staffName: `${firstName} ${lastName}`,
+        tenantName: tenant.name,
+        activationLink,
+        expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000),
+      }),
+    });
+
+    console.log(`Staff invitation email sent to ${email}`);
+  } catch (error) {
+    console.error("Failed to send staff invitation email:", error);
+    // Don't throw - email failure shouldn't prevent staff creation
+  }
 }
 ```
 
 ### 5. Activation Token Storage
 
 #### Token Storage Implementation
+
 ```typescript
 // apps/tenant/lib/services/staff-activation-service.ts
 export async function storeStaffActivationToken(
-    tenantId: string,
-    email: string,
-    token: string,
-    expiresAt: Date
+  tenantId: string,
+  email: string,
+  token: string,
+  expiresAt: Date,
 ): Promise<void> {
-    // Hash the token before storing
-    const tokenHash = crypto.createHash('sha256').update(token).digest('hex')
-    
-    await managementDb.verificationToken.create({
-        data: {
-            identifier: email,
-            token: tokenHash,
-            expires: expiresAt,
-            type: 'STAFF_ACTIVATION',
-            tenantId,
-            createdBy: 'system' // or current user ID
-        }
-    })
+  // Hash the token before storing
+  const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
+
+  await managementDb.verificationToken.create({
+    data: {
+      identifier: email,
+      token: tokenHash,
+      expires: expiresAt,
+      type: "STAFF_ACTIVATION",
+      tenantId,
+      createdBy: "system", // or current user ID
+    },
+  });
 }
 
 export async function validateStaffActivationToken(
-    email: string,
-    token: string,
-    tenantId: string
+  email: string,
+  token: string,
+  tenantId: string,
 ): Promise<boolean> {
-    const tokenHash = crypto.createHash('sha256').update(token).digest('hex')
-    
-    const storedToken = await managementDb.verificationToken.findFirst({
-        where: {
-            identifier: email,
-            token: tokenHash,
-            type: 'STAFF_ACTIVATION',
-            tenantId,
-            expires: {
-                gt: new Date()
-            }
-        }
-    })
-    
-    return !!storedToken
+  const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
+
+  const storedToken = await managementDb.verificationToken.findFirst({
+    where: {
+      identifier: email,
+      token: tokenHash,
+      type: "STAFF_ACTIVATION",
+      tenantId,
+      expires: {
+        gt: new Date(),
+      },
+    },
+  });
+
+  return !!storedToken;
 }
 ```
 
 ### 6. Activation Page Integration
 
 #### Activation Flow
+
 ```typescript
 // Use existing activation page with staff-specific handling
 // apps/auth-gateway/app/activate/page.tsx (existing)
 
 // Add staff activation support
-const handleStaffActivation = async (token: string, email: string, tenantId: string, password: string) => {
-    // Validate token
-    const isValid = await validateStaffActivationToken(email, token, tenantId)
-    if (!isValid) {
-        throw new Error('Invalid or expired activation token')
-    }
-    
-    // Update user password
-    await updateUserPassword(email, password, tenantId)
-    
-    // Invalidate token
-    await invalidateActivationToken(email, token, tenantId)
-    
-    // Redirect to tenant portal login
-    return { success: true, redirectUrl: `/login?email=${encodeURIComponent(email)}` }
-}
+const handleStaffActivation = async (
+  token: string,
+  email: string,
+  tenantId: string,
+  password: string,
+) => {
+  // Validate token
+  const isValid = await validateStaffActivationToken(email, token, tenantId);
+  if (!isValid) {
+    throw new Error("Invalid or expired activation token");
+  }
+
+  // Update user password
+  await updateUserPassword(email, password, tenantId);
+
+  // Invalidate token
+  await invalidateActivationToken(email, token, tenantId);
+
+  // Redirect to tenant portal login
+  return {
+    success: true,
+    redirectUrl: `/login?email=${encodeURIComponent(email)}`,
+  };
+};
 ```
 
 ## Data Flow
 
 ### Staff Creation Flow
+
 ```
 1. Admin fills staff form (without password)
 2. Form submits to /api/staff
@@ -338,6 +360,7 @@ const handleStaffActivation = async (token: string, email: string, tenantId: str
 ```
 
 ### Staff Activation Flow
+
 ```
 1. Staff member receives email
 2. Staff member clicks activation link
@@ -352,18 +375,21 @@ const handleStaffActivation = async (token: string, email: string, tenantId: str
 ## Error Handling
 
 ### Email Sending Failures
+
 - Log error details for debugging
 - Don't prevent staff creation
 - Return success with email status
 - Provide admin interface to resend invitations
 
 ### Token Validation Failures
+
 - Show clear error messages for expired tokens
 - Show clear error messages for invalid tokens
 - Provide option to request new invitation
 - Log security events for monitoring
 
 ### Password Setup Failures
+
 - Validate password strength requirements
 - Show specific validation errors
 - Allow multiple attempts with same token
@@ -372,18 +398,21 @@ const handleStaffActivation = async (token: string, email: string, tenantId: str
 ## Security Considerations
 
 ### Token Security
+
 - Use cryptographically secure random tokens (32 bytes)
 - Hash tokens before storing in database
 - Set reasonable expiration time (24 hours)
 - Invalidate tokens after successful use
 
 ### Password Security
+
 - Enforce strong password requirements
 - Hash passwords using bcrypt
 - Update both User and AuthIdentity records
 - Clear placeholder password completely
 
 ### Email Security
+
 - Use HTTPS for all activation links
 - Include tenant context in links
 - Validate email addresses before sending
@@ -392,12 +421,14 @@ const handleStaffActivation = async (token: string, email: string, tenantId: str
 ## Performance Considerations
 
 ### Database Operations
+
 - Use transactions for user and staff creation
 - Index verification tokens table properly
 - Clean up expired tokens periodically
 - Optimize email template rendering
 
 ### Email Delivery
+
 - Use asynchronous email sending
 - Implement retry logic for failed sends
 - Monitor email delivery rates
@@ -406,6 +437,7 @@ const handleStaffActivation = async (token: string, email: string, tenantId: str
 ## Monitoring and Observability
 
 ### Metrics to Track
+
 - Staff invitation success rate
 - Email delivery success rate
 - Activation completion rate
@@ -413,6 +445,7 @@ const handleStaffActivation = async (token: string, email: string, tenantId: str
 - Password setup success rate
 
 ### Logging Requirements
+
 - Log all staff invitations sent
 - Log activation attempts (success/failure)
 - Log email sending failures
@@ -421,18 +454,21 @@ const handleStaffActivation = async (token: string, email: string, tenantId: str
 ## Testing Strategy
 
 ### Unit Tests
+
 - Test form validation without password
 - Test API request/response handling
 - Test token generation and validation
 - Test email template rendering
 
 ### Integration Tests
+
 - Test complete staff invitation flow
 - Test activation process end-to-end
 - Test error handling scenarios
 - Test email sending integration
 
 ### Manual Testing
+
 - Test user experience flow
 - Test email delivery and formatting
 - Test activation on different devices
@@ -441,6 +477,7 @@ const handleStaffActivation = async (token: string, email: string, tenantId: str
 ## Migration Strategy
 
 ### Deployment Plan
+
 1. Deploy backend changes first
 2. Update form validation schemas
 3. Deploy frontend form changes
@@ -448,6 +485,7 @@ const handleStaffActivation = async (token: string, email: string, tenantId: str
 5. Provide admin tools for resending invitations
 
 ### Rollback Plan
+
 - Keep password field code commented for quick rollback
 - Maintain backward compatibility in API
 - Monitor error rates after deployment
@@ -456,6 +494,7 @@ const handleStaffActivation = async (token: string, email: string, tenantId: str
 ## Future Enhancements
 
 ### Potential Improvements
+
 1. **Bulk Staff Invitations**: Allow inviting multiple staff members at once
 2. **Custom Email Templates**: Allow tenants to customize invitation emails
 3. **Invitation Management**: Admin interface to track and resend invitations

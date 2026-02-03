@@ -378,6 +378,6 @@ After completing all tests successfully:
 
 ✅ **I confirm that all test cases pass and the refactored API behaves identically to the previous implementation.**
 
-Tester Name: ********\_\_\_********  
-Date: ********\_\_\_********  
-Signature: ********\_\_\_********
+Tester Name: **\*\*\*\***\_\_\_**\*\*\*\***  
+Date: **\*\*\*\***\_\_\_**\*\*\*\***  
+Signature: **\*\*\*\***\_\_\_**\*\*\*\***

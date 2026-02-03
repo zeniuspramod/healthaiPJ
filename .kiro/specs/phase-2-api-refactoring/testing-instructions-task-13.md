@@ -555,7 +555,7 @@ Once all tests pass and you approve:
 
 ---
 
-**Testing Completed By:** ********\_********  
-**Date:** ********\_********  
+**Testing Completed By:** **\*\*\*\***\_**\*\*\*\***  
+**Date:** **\*\*\*\***\_**\*\*\*\***  
 **Status:** ☐ Approved ☐ Changes Needed  
-**Notes:** ********\_********
+**Notes:** **\*\*\*\***\_**\*\*\*\***

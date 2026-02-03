@@ -1,279 +1,403 @@
-import { managementDb, ApplicationClient, getTenantContext, getDiagnosticTenantContext, ManagementTypes } from '@healthai/database'
-import { AuthIdentityService } from './auth-identity-service'
-import { UserValidationService } from '../validation/user-validation-service'
-import bcrypt from 'bcryptjs'
+import {
+  managementDb,
+  ApplicationClient,
+  getTenantContext,
+  getDiagnosticTenantContext,
+  getDentalTenantContext,
+  ManagementTypes,
+} from "@healthai/database";
+import { AuthIdentityService } from "./auth-identity-service";
+import { UserValidationService } from "../validation/user-validation-service";
+import bcrypt from "bcryptjs";
 
 export interface CreateUserInput {
-    email: string
-    password?: string
-    firstName: string
-    lastName: string
-    role: string
-    tenantId?: string
-    portal: string // 'super_admin' | 'tenant' | 'patient' | 'diagnostic'
+  email: string;
+  password?: string;
+  firstName: string;
+  lastName: string;
+  role: string;
+  tenantId?: string;
+  portal: string; // 'super_admin' | 'tenant' | 'patient' | 'diagnostic'
 
-    // Additional profile fields
-    phone?: string
-    patientId?: string // For linking to Patient record
-    staffType?: string
-    specialty?: string
-    qualification?: string
-    registrationNo?: string
+  // Additional profile fields
+  phone?: string;
+  patientId?: string; // For linking to Patient record
+  staffType?: string;
+  specialty?: string;
+  qualification?: string;
+  registrationNo?: string;
 }
 
 export class UserCreationService {
-    /**
-     * Orchestrates the creation of a user:
-     * 1. Validates platform-wide email uniqueness
-     * 2. Creates Profile (Target DB) without password fields
-     * 3. Creates AuthIdentity (Management DB) with proper linking
-     * 4. Rollbacks Profile if Identity creation fails (Best Effort Transaction)
-     */
-    static async createUser(input: CreateUserInput): Promise<{ identityId: string, userId: string }> {
-        console.log(`[UserCreation] Starting creation for ${input.email} in ${input.portal}`)
+  /**
+   * Orchestrates the creation of a user:
+   * 1. Validates platform-wide email uniqueness
+   * 2. Creates Profile (Target DB) without password fields
+   * 3. Creates AuthIdentity (Management DB) with proper linking
+   * 4. Rollbacks Profile if Identity creation fails (Best Effort Transaction)
+   */
+  static async createUser(
+    input: CreateUserInput,
+  ): Promise<{ identityId: string; userId: string }> {
+    console.log(
+      `[UserCreation] Starting creation for ${input.email} in ${input.portal}`,
+    );
 
-        // 1. Validate platform-wide email uniqueness at AuthIdentity level
-        const existing = await AuthIdentityService.findIdentity(input.email)
-        if (existing) {
-            if (existing.isActive) {
-                throw new Error(`User with email ${input.email} already exists across the platform`)
-            }
+    // 1. Validate platform-wide email uniqueness at AuthIdentity level
+    const existing = await AuthIdentityService.findIdentity(input.email);
+    if (existing) {
+      if (existing.isActive) {
+        throw new Error(
+          `User with email ${input.email} already exists across the platform`,
+        );
+      }
 
-            // Reactivation Flow
-            console.log(`[UserCreation] Reactivating user ${input.email}`)
-            await managementDb.authIdentity.update({
-                where: { email: input.email },
-                data: {
-                    isActive: true,
-                    role: input.role
-                }
-            })
+      // Reactivation Flow
+      console.log(`[UserCreation] Reactivating user ${input.email}`);
+      await managementDb.authIdentity.update({
+        where: { email: input.email },
+        data: {
+          isActive: true,
+          role: input.role,
+        },
+      });
 
-            // Update Target DB Profile
-            if (existing.userId) {
-                await this.reactivateProfile(input, existing.userId)
-            }
+      // Update Target DB Profile
+      if (existing.userId) {
+        await this.reactivateProfile(input, existing.userId);
+      }
 
-            return { identityId: existing.id, userId: existing.userId || '' }
-        }
-
-        let identityId: string | null = null
-        let userId: string | null = null
-
-        try {
-            // 2. Prepare Profile Data Creation Logic (We do this SECOND but inside a try/catch block to manage rollback)
-            // Actually, we must create the Identity first to generate the ID or we can generate IDs.
-            // But usually we want the Identity to point to the User ID.
-            // PROBLEM: We need the User ID for the Identity, but we need the Identity to be secure.
-            // SOLUTION: Create Profile first? No, if Profile succeeds but Identity fails, we have an orphan profile with no login.
-            //           Create Identity first? Yes. Identity ID is independent. Identity has `userId` field.
-            //           So we need to create Profile, get ID, then Create Identity.
-            //           IF Identity fails, DELETE Profile.
-
-            // Wait, we designed "Strict Transaction".
-            // Ideally distributed transaction (2PC) or SAGA.
-            // Simplest: Create Profile -> Create Identity. If Identity fails -> Delete Profile.
-
-            // Let's create the profile first to get the User ID.
-            userId = await this.createProfileInTargetDb(input)
-
-            try {
-                // 3. Create Identity
-                const identity = await AuthIdentityService.createIdentity({
-                    email: input.email,
-                    password: input.password,
-                    userId: userId,
-                    tenantId: input.tenantId,
-                    portal: input.portal,
-                    role: input.role,
-                    firstName: input.firstName,
-                    lastName: input.lastName
-                })
-                identityId = identity.id
-
-                console.log(`[UserCreation] Successfully created user ${input.email}`)
-                return { identityId, userId }
-
-            } catch (identityError) {
-                console.error(`[UserCreation] Identity creation failed. Rolling back profile for ${input.email}`, identityError)
-                await this.rollbackProfile(input, userId)
-                throw identityError
-            }
-
-        } catch (error) {
-            console.error(`[UserCreation] Failed to create user ${input.email}`, error)
-            throw error
-        }
+      return { identityId: existing.id, userId: existing.userId || "" };
     }
 
-    private static async createProfileInTargetDb(input: CreateUserInput): Promise<string> {
-        // Super Admin Profile
-        if (input.portal === 'super_admin') {
-            const admin = await managementDb.superAdmin.create({
-                data: {
-                    email: input.email,
-                    // password explicitly excluded - handled by AuthIdentity
-                    firstName: input.firstName,
-                    lastName: input.lastName,
-                    role: input.role,
-                    isActive: true
-                }
-            })
-            return admin.id
-        }
+    let identityId: string | null = null;
+    let userId: string | null = null;
 
-        // Diagnostic User Profile
-        if (input.portal === 'diagnostic' && input.tenantId) {
-            const { db } = await getDiagnosticTenantContext(input.tenantId)
+    try {
+      // 2. Prepare Profile Data Creation Logic (We do this SECOND but inside a try/catch block to manage rollback)
+      // Actually, we must create the Identity first to generate the ID or we can generate IDs.
+      // But usually we want the Identity to point to the User ID.
+      // PROBLEM: We need the User ID for the Identity, but we need the Identity to be secure.
+      // SOLUTION: Create Profile first? No, if Profile succeeds but Identity fails, we have an orphan profile with no login.
+      //           Create Identity first? Yes. Identity ID is independent. Identity has `userId` field.
+      //           So we need to create Profile, get ID, then Create Identity.
+      //           IF Identity fails, DELETE Profile.
 
-            // Check if user already exists in diagnostic DB to avoid unique constraint error
-            const existingUser = await db.user.findUnique({
-                where: { email: input.email }
-            })
+      // Wait, we designed "Strict Transaction".
+      // Ideally distributed transaction (2PC) or SAGA.
+      // Simplest: Create Profile -> Create Identity. If Identity fails -> Delete Profile.
 
-            if (existingUser) {
-                console.log(`[UserCreation] User ${input.email} already exists in diagnostic DB. Linking to existing profile.`)
-                return existingUser.id
-            }
+      // Let's create the profile first to get the User ID.
+      userId = await this.createProfileInTargetDb(input);
 
-            const user = await db.user.create({
-                data: {
-                    email: input.email,
-                    // password explicitly excluded - handled by AuthIdentity
-                    firstName: input.firstName,
-                    lastName: input.lastName,
-                    role: input.role,
-                    tenantId: input.tenantId,
-                    phone: input.phone || '',
-                    staffType: input.staffType,
-                    specialty: input.specialty,
-                    qualification: input.qualification,
-                    registrationNo: input.registrationNo,
-                    isActive: true
-                }
-            })
-            return user.id
-        }
+      try {
+        // 3. Create Identity
+        const identity = await AuthIdentityService.createIdentity({
+          email: input.email,
+          password: input.password,
+          userId: userId,
+          tenantId: input.tenantId,
+          portal: input.portal,
+          role: input.role,
+          firstName: input.firstName,
+          lastName: input.lastName,
+        });
+        identityId = identity.id;
 
-        // Application/Tenant/Patient Profile
-        if (input.tenantId) {
-            const { db } = await getTenantContext(input.tenantId)
+        console.log(`[UserCreation] Successfully created user ${input.email}`);
+        return { identityId, userId };
+      } catch (identityError) {
+        console.error(
+          `[UserCreation] Identity creation failed. Rolling back profile for ${input.email}`,
+          identityError,
+        );
+        await this.rollbackProfile(input, userId);
+        throw identityError;
+      }
+    } catch (error) {
+      console.error(
+        `[UserCreation] Failed to create user ${input.email}`,
+        error,
+      );
+      throw error;
+    }
+  }
 
-            // Check if user already exists in application DB to avoid unique constraint error
-            const existingUser = await db.user.findUnique({
-                where: { email: input.email }
-            })
+  /**
+   * Check if a tenant is a dental clinic
+   * Used to determine which database context to use (dental vs application)
+   */
+  private static async isDentalClinic(tenantId: string): Promise<boolean> {
+    const tenant = await managementDb.tenant.findUnique({
+      where: { id: tenantId },
+      include: {
+        specialties: {
+          include: {
+            specialty: true,
+          },
+        },
+      },
+    });
 
-            if (existingUser) {
-                console.log(`[UserCreation] User ${input.email} already exists in application DB. Linking to existing profile.`)
-                return existingUser.id
-            }
-
-            // Prepare and validate user data to ensure no password is set
-            const userData = {
-                email: input.email,
-                firstName: input.firstName,
-                lastName: input.lastName,
-                role: input.role,
-                tenantId: input.tenantId,
-                phone: input.phone || '',
-                patientId: input.patientId || null,
-                isActive: true
-                // password field explicitly excluded
-            }
-            
-            // Validate user data follows authentication architecture requirements
-            UserValidationService.validateUserCreation(userData)
-
-            const user = await db.user.create({
-                data: userData
-            })
-            return user.id
-        }
-
-        throw new Error('Invalid Target for User Creation')
+    if (!tenant || tenant.type !== "clinic") {
+      return false;
     }
 
-    private static async reactivateProfile(input: CreateUserInput, userId: string) {
-        try {
-            if (input.portal === 'super_admin') {
-                await managementDb.superAdmin.update({
-                    where: { id: userId },
-                    data: { isActive: true }
-                })
-            } else if (input.portal === 'diagnostic' && input.tenantId) {
-                const { db } = await getDiagnosticTenantContext(input.tenantId)
-                // Use updateMany to safely handle potential ID mismatches by ensuring email matches too, or just simple update
-                // Relying on ID from identity
-                await db.user.update({
-                    where: { id: userId },
-                    data: { isActive: true }
-                })
-            } else if (input.tenantId) {
-                const { db } = await getTenantContext(input.tenantId)
-                await db.user.update({
-                    where: { id: userId },
-                    data: { isActive: true }
-                })
-            }
-        } catch (error) {
-            console.warn(`[UserCreation] Failed to reactivate profile for ${input.email} (ID: ${userId})`, error)
-            // Non-blocking? If profile is missing (hard deleted) but identity exists, we might need to recreate profile?
-            // For now, assuming soft-delete consistency.
-        }
+    return tenant.specialties.some((ts) => ts.specialty.name === "Dental");
+  }
+
+  private static async createProfileInTargetDb(
+    input: CreateUserInput,
+  ): Promise<string> {
+    // Super Admin Profile
+    if (input.portal === "super_admin") {
+      const admin = await managementDb.superAdmin.create({
+        data: {
+          email: input.email,
+          // password explicitly excluded - handled by AuthIdentity
+          firstName: input.firstName,
+          lastName: input.lastName,
+          role: input.role,
+          isActive: true,
+        },
+      });
+      return admin.id;
     }
 
-    private static async rollbackProfile(input: CreateUserInput, userId: string) {
-        try {
-            if (input.portal === 'super_admin') {
-                await managementDb.superAdmin.delete({ where: { id: userId } })
-            } else if (input.portal === 'diagnostic' && input.tenantId) {
-                const { db } = await getDiagnosticTenantContext(input.tenantId)
-                await db.user.delete({ where: { id: userId } })
-            } else if (input.tenantId) {
-                const { db } = await getTenantContext(input.tenantId)
-                await db.user.delete({ where: { id: userId } })
-            }
-        } catch (error) {
-            console.error(`[UserCreation] CRITICAL: Failed to rollback profile ${userId} for ${input.email}`, error)
-            // Alerting should happen here
-        }
+    // Diagnostic User Profile
+    if (input.portal === "diagnostic" && input.tenantId) {
+      const { db } = await getDiagnosticTenantContext(input.tenantId);
+
+      // Check if user already exists in diagnostic DB to avoid unique constraint error
+      const existingUser = await db.user.findUnique({
+        where: { email: input.email },
+      });
+
+      if (existingUser) {
+        console.log(
+          `[UserCreation] User ${input.email} already exists in diagnostic DB. Linking to existing profile.`,
+        );
+        return existingUser.id;
+      }
+
+      const user = await db.user.create({
+        data: {
+          email: input.email,
+          // password explicitly excluded - handled by AuthIdentity
+          firstName: input.firstName,
+          lastName: input.lastName,
+          role: input.role,
+          tenantId: input.tenantId,
+          phone: input.phone || "",
+          staffType: input.staffType,
+          specialty: input.specialty,
+          qualification: input.qualification,
+          registrationNo: input.registrationNo,
+          isActive: true,
+        },
+      });
+      return user.id;
     }
 
-    /**
-     * Validates platform-wide email uniqueness
-     * This ensures duplicate emails are rejected across all portals
-     */
-    static async validateEmailUniqueness(email: string): Promise<void> {
-        const existing = await AuthIdentityService.findIdentity(email)
-        if (existing && existing.isActive) {
-            throw new Error(`Email ${email} is already registered on the platform`)
-        }
+    // Dental Clinic User Profile
+    if (input.tenantId && (await this.isDentalClinic(input.tenantId))) {
+      console.log(
+        `[UserCreation] Creating user in DENTAL database for tenant: ${input.tenantId}`,
+      );
+      const { db } = await getDentalTenantContext(input.tenantId);
+
+      // Check if user already exists in dental DB to avoid unique constraint error
+      const existingUser = await db.user.findUnique({
+        where: { email: input.email },
+      });
+
+      if (existingUser) {
+        console.log(
+          `[UserCreation] User ${input.email} already exists in dental DB. Linking to existing profile.`,
+        );
+        return existingUser.id;
+      }
+
+      // Prepare and validate user data to ensure no password is set
+      // NOTE: Dental schema does NOT have patientId field
+      const userData = {
+        email: input.email,
+        firstName: input.firstName,
+        lastName: input.lastName,
+        role: input.role,
+        tenantId: input.tenantId,
+        phone: input.phone || "",
+        isActive: true,
+        // password field explicitly excluded
+        // patientId field does NOT exist in dental schema
+      };
+
+      // Validate user data follows authentication architecture requirements
+      UserValidationService.validateUserCreation(userData);
+
+      const user = await db.user.create({
+        data: userData,
+      });
+
+      console.log(
+        `[UserCreation] Successfully created user in dental DB: ${user.id}`,
+      );
+      return user.id;
     }
 
-    /**
-     * Public Helper: Rollback BOTH Identity and Profile.
-     * Use this if you have successfully created a User via this service,
-     * but subsequent steps (e.g. creating StaffMember) failed.
-     */
-    static async deleteUserAndIdentity(email: string, userId: string, portal: string, tenantId?: string) {
-        console.warn(`[UserCreation] Triggering Full Rollback for ${email}`)
+    // Application/Tenant/Patient Profile (hospitals, non-dental clinics)
+    if (input.tenantId) {
+      const { db } = await getTenantContext(input.tenantId);
 
-        // 1. Delete Identity
-        try {
-            await managementDb.authIdentity.delete({ where: { email } })
-        } catch (e) {
-            console.error(`[UserCreation] Failed to delete identity for ${email}`, e)
-        }
+      // Check if user already exists in application DB to avoid unique constraint error
+      const existingUser = await db.user.findUnique({
+        where: { email: input.email },
+      });
 
-        // 2. Delete Profile
-        await this.rollbackProfile({
-            email,
-            portal,
-            tenantId,
-            firstName: '', // Dummy vals for type check
-            lastName: '',
-            role: ''
-        }, userId)
+      if (existingUser) {
+        console.log(
+          `[UserCreation] User ${input.email} already exists in application DB. Linking to existing profile.`,
+        );
+        return existingUser.id;
+      }
+
+      // Prepare and validate user data to ensure no password is set
+      const userData = {
+        email: input.email,
+        firstName: input.firstName,
+        lastName: input.lastName,
+        role: input.role,
+        tenantId: input.tenantId,
+        phone: input.phone || "",
+        patientId: input.patientId || null,
+        isActive: true,
+        // password field explicitly excluded
+      };
+
+      // Validate user data follows authentication architecture requirements
+      UserValidationService.validateUserCreation(userData);
+
+      const user = await db.user.create({
+        data: userData,
+      });
+      return user.id;
     }
+
+    throw new Error("Invalid Target for User Creation");
+  }
+
+  private static async reactivateProfile(
+    input: CreateUserInput,
+    userId: string,
+  ) {
+    try {
+      if (input.portal === "super_admin") {
+        await managementDb.superAdmin.update({
+          where: { id: userId },
+          data: { isActive: true },
+        });
+      } else if (input.portal === "diagnostic" && input.tenantId) {
+        const { db } = await getDiagnosticTenantContext(input.tenantId);
+        await db.user.update({
+          where: { id: userId },
+          data: { isActive: true },
+        });
+      } else if (
+        input.tenantId &&
+        (await this.isDentalClinic(input.tenantId))
+      ) {
+        console.log(`[UserCreation] Reactivating user in DENTAL database`);
+        const { db } = await getDentalTenantContext(input.tenantId);
+        await db.user.update({
+          where: { id: userId },
+          data: { isActive: true },
+        });
+      } else if (input.tenantId) {
+        const { db } = await getTenantContext(input.tenantId);
+        await db.user.update({
+          where: { id: userId },
+          data: { isActive: true },
+        });
+      }
+    } catch (error) {
+      console.warn(
+        `[UserCreation] Failed to reactivate profile for ${input.email} (ID: ${userId})`,
+        error,
+      );
+      // Non-blocking? If profile is missing (hard deleted) but identity exists, we might need to recreate profile?
+      // For now, assuming soft-delete consistency.
+    }
+  }
+
+  private static async rollbackProfile(input: CreateUserInput, userId: string) {
+    try {
+      if (input.portal === "super_admin") {
+        await managementDb.superAdmin.delete({ where: { id: userId } });
+      } else if (input.portal === "diagnostic" && input.tenantId) {
+        const { db } = await getDiagnosticTenantContext(input.tenantId);
+        await db.user.delete({ where: { id: userId } });
+      } else if (
+        input.tenantId &&
+        (await this.isDentalClinic(input.tenantId))
+      ) {
+        console.log(`[UserCreation] Rolling back user in DENTAL database`);
+        const { db } = await getDentalTenantContext(input.tenantId);
+        await db.user.delete({ where: { id: userId } });
+      } else if (input.tenantId) {
+        const { db } = await getTenantContext(input.tenantId);
+        await db.user.delete({ where: { id: userId } });
+      }
+    } catch (error) {
+      console.error(
+        `[UserCreation] CRITICAL: Failed to rollback profile ${userId} for ${input.email}`,
+        error,
+      );
+      // Alerting should happen here
+    }
+  }
+
+  /**
+   * Validates platform-wide email uniqueness
+   * This ensures duplicate emails are rejected across all portals
+   */
+  static async validateEmailUniqueness(email: string): Promise<void> {
+    const existing = await AuthIdentityService.findIdentity(email);
+    if (existing && existing.isActive) {
+      throw new Error(`Email ${email} is already registered on the platform`);
+    }
+  }
+
+  /**
+   * Public Helper: Rollback BOTH Identity and Profile.
+   * Use this if you have successfully created a User via this service,
+   * but subsequent steps (e.g. creating StaffMember) failed.
+   */
+  static async deleteUserAndIdentity(
+    email: string,
+    userId: string,
+    portal: string,
+    tenantId?: string,
+  ) {
+    console.warn(`[UserCreation] Triggering Full Rollback for ${email}`);
+
+    // 1. Delete Identity
+    try {
+      await managementDb.authIdentity.delete({ where: { email } });
+    } catch (e) {
+      console.error(`[UserCreation] Failed to delete identity for ${email}`, e);
+    }
+
+    // 2. Delete Profile
+    await this.rollbackProfile(
+      {
+        email,
+        portal,
+        tenantId,
+        firstName: "", // Dummy vals for type check
+        lastName: "",
+        role: "",
+      },
+      userId,
+    );
+  }
 }

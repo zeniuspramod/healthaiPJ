@@ -24,13 +24,16 @@ Created a complete admin interface for managing doctor schedules and generating 
 ## How to Use
 
 ### Step 1: Access the Page
+
 Navigate to: **http://localhost:3004/dashboard/doctor-schedules**
 
 ### Step 2: Select a Doctor
+
 - Click on any doctor card to select them
 - The selected doctor will be highlighted
 
 ### Step 3: Manage Schedule
+
 - Click "Manage Schedule" card
 - Add working days (Monday-Sunday)
 - Set times: Start, End, Break times
@@ -39,6 +42,7 @@ Navigate to: **http://localhost:3004/dashboard/doctor-schedules**
 - Click "Save Schedule"
 
 ### Step 4: Generate Slots
+
 - Click "Generate Slots" card
 - Select start date and end date
 - Click "Generate Slots"
@@ -67,6 +71,7 @@ Navigate to: **http://localhost:3004/dashboard/doctor-schedules**
 ## Next Steps
 
 Now that schedules and slots are set up, you can:
+
 - Integrate slot selection into the appointment booking flow
 - Allow patients to see available slots
 - Enable payment during booking

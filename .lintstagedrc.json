@@ -1,6 +1,6 @@
 {
   "*.{ts,tsx}": [
-    "eslint --fix --ignore-pattern 'documentation/**'",
+    "eslint --fix --ignore-pattern 'documentation/**' --ignore-pattern '.kiro/templates/**'",
     "prettier --write --ignore-path .prettierignore"
   ],
   "*.{json,md}": ["prettier --write --ignore-path .prettierignore"]

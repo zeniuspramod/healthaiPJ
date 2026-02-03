@@ -882,6 +882,7 @@ export async function GET(request: Request) {
   3. Get approval from tech lead
   4. Link to PR
 - **Example**:
+
   ```markdown
   ## Exception: Custom Pagination for Analytics Page
 
@@ -924,6 +925,7 @@ export async function GET(request: Request) {
 
 - **Requirement**: All Zod schemas must have tests
 - **Pattern**:
+
   ```typescript
   describe("CreatePatientSchema", () => {
     it("should validate correct data", () => {
@@ -963,6 +965,7 @@ export async function GET(request: Request) {
 
 - **Requirement**: API routes must not access database directly
 - **Test Pattern**:
+
   ```typescript
   describe("GET /api/patients", () => {
     it("should call PatientService.findMany", async () => {

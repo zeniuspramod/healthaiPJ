@@ -717,10 +717,10 @@ After completing all tests, confirm:
 - [ ] Template compliance verified
 - [ ] Behavior matches pre-refactoring version
 
-**Tester Signature**: ********\_\_\_********
+**Tester Signature**: **\*\*\*\***\_\_\_**\*\*\*\***
 
-**Date**: ********\_\_\_********
+**Date**: **\*\*\*\***\_\_\_**\*\*\*\***
 
 **Approved**: [ ] Yes [ ] No
 
-**Comments**: ********\_\_\_********
+**Comments**: **\*\*\*\***\_\_\_**\*\*\*\***

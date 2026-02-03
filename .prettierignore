@@ -20,6 +20,9 @@ coverage
 # Documentation templates (contain placeholders)
 documentation/**
 
+# Kiro templates (contain placeholders)
+.kiro/templates/**
+
 # Environment files
 .env
 .env.local

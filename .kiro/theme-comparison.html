@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dental Portal Theme Comparison</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .comparison-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .theme-column {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .theme-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e5e5e5;
+        }
+
+        .theme-header h2 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .theme-header .subtitle {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        /* Color Palette */
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .color-swatch {
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            color: white;
+            font-weight: 500;
+            font-size: 12px;
+        }
+
+        .color-swatch .color-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .color-swatch .color-code {
+            opacity: 0.9;
+            font-size: 11px;
+        }
+
+        /* Buttons */
+        .button-grid {
+            display: grid;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        /* Cards */
+        .card {
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .card-content {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Badges */
+        .badge-grid {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .stat-card {
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        /* Diagnostic Theme (Current) */
+        .diagnostic {
+            --primary: #FF6B35;
+            --primary-light: rgba(255, 107, 53, 0.1);
+            --secondary: #1E3A5F;
+            --accent: #4ECDC4;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --error: #EF4444;
+            --info: #3B82F6;
+        }
+
+        .diagnostic .btn-primary {
+            background: #FF6B35;
+            color: white;
+        }
+
+        .diagnostic .btn-secondary {
+            background: #1E3A5F;
+            color: white;
+        }
+
+        .diagnostic .btn-accent {
+            background: #4ECDC4;
+            color: white;
+        }
+
+        .diagnostic .btn-outline {
+            background: white;
+            color: #FF6B35;
+            border: 2px solid #FF6B35;
+        }
+
+        .diagnostic .card {
+            border-left: 4px solid #FF6B35;
+        }
+
+        .diagnostic .badge-primary {
+            background: #FF6B35;
+            color: white;
+        }
+
+        .diagnostic .badge-accent {
+            background: #4ECDC4;
+            color: white;
+        }
+
+        .diagnostic .badge-success {
+            background: #10B981;
+            color: white;
+        }
+
+        .diagnostic .alert-info {
+            background: rgba(255, 107, 53, 0.1);
+            border-left: 4px solid #FF6B35;
+            color: #1a1a1a;
+        }
+
+        .diagnostic .stat-card {
+            background: linear-gradient(135deg, #FF6B35 0%, #FF8C5F 100%);
+            color: white;
+        }
+
+        /* Dental Theme (Recommended) */
+        .dental {
+            --primary: #4A90E2;
+            --primary-light: rgba(74, 144, 226, 0.1);
+            --secondary: #2C5F8D;
+            --accent: #4ECDC4;
+            --success: #7ED321;
+            --warning: #F5A623;
+            --error: #E85D75;
+            --info: #5DADE2;
+        }
+
+        .dental .btn-primary {
+            background: #4A90E2;
+            color: white;
+        }
+
+        .dental .btn-secondary {
+            background: #2C5F8D;
+            color: white;
+        }
+
+        .dental .btn-accent {
+            background: #4ECDC4;
+            color: white;
+        }
+
+        .dental .btn-outline {
+            background: white;
+            color: #4A90E2;
+            border: 2px solid #4A90E2;
+        }
+
+        .dental .card {
+            border-left: 4px solid #4A90E2;
+        }
+
+        .dental .badge-primary {
+            background: #4A90E2;
+            color: white;
+        }
+
+        .dental .badge-accent {
+            background: #4ECDC4;
+            color: white;
+        }
+
+        .dental .badge-success {
+            background: #7ED321;
+            color: white;
+        }
+
+        .dental .alert-info {
+            background: rgba(74, 144, 226, 0.1);
+            border-left: 4px solid #4A90E2;
+            color: #1a1a1a;
+        }
+
+        .dental .stat-card {
+            background: linear-gradient(135deg, #4A90E2 0%, #5DADE2 100%);
+            color: white;
+        }
+
+        /* Recommendation Badge */
+        .recommended {
+            display: inline-block;
+            background: #10B981;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .footer h3 {
+            margin-bottom: 10px;
+            color: #1a1a1a;
+        }
+
+        .footer p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .footer-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .footer-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+
+        .footer-btn.diagnostic-choice {
+            background: #FF6B35;
+            color: white;
+        }
+
+        .footer-btn.dental-choice {
+            background: #4A90E2;
+            color: white;
+        }
+
+        .footer-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 1200px) {
+            .comparison-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🦷 Dental Portal Theme Comparison</h1>
+        <p>Compare the current Diagnostic theme vs. the recommended Dental-specific theme</p>
+    </div>
+
+    <div class="comparison-container">
+        <!-- DIAGNOSTIC THEME (Current) -->
+        <div class="theme-column diagnostic">
+            <div class="theme-header">
+                <h2>Option A: Diagnostic Theme</h2>
+                <p class="subtitle">Current theme (Orange/Blue/Teal)</p>
+            </div>
+
+            <!-- Color Palette -->
+            <div class="section">
+                <div class="section-title">Color Palette</div>
+                <div class="color-grid">
+                    <div class="color-swatch" style="background: #FF6B35;">
+                        <div class="color-name">Primary</div>
+                        <div class="color-code">#FF6B35</div>
+                    </div>
+                    <div class="color-swatch" style="background: #1E3A5F;">
+                        <div class="color-name">Secondary</div>
+                        <div class="color-code">#1E3A5F</div>
+                    </div>
+                    <div class="color-swatch" style="background: #4ECDC4;">
+                        <div class="color-name">Accent</div>
+                        <div class="color-code">#4ECDC4</div>
+                    </div>
+                    <div class="color-swatch" style="background: #10B981;">
+                        <div class="color-name">Success</div>
+                        <div class="color-code">#10B981</div>
+                    </div>
+                    <div class="color-swatch" style="background: #F59E0B;">
+                        <div class="color-name">Warning</div>
+                        <div class="color-code">#F59E0B</div>
+                    </div>
+                    <div class="color-swatch" style="background: #EF4444;">
+                        <div class="color-name">Error</div>
+                        <div class="color-code">#EF4444</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="section">
+                <div class="section-title">Buttons</div>
+                <div class="button-grid">
+                    <button class="btn btn-primary">Primary Button</button>
+                    <button class="btn btn-secondary">Secondary Button</button>
+                    <button class="btn btn-accent">Accent Button</button>
+                    <button class="btn btn-outline">Outline Button</button>
+                </div>
+            </div>
+
+            <!-- Cards -->
+            <div class="section">
+                <div class="section-title">Cards</div>
+                <div class="card">
+                    <div class="card-title">Patient Information</div>
+                    <div class="card-content">John Doe • Age 35 • Last visit: 2 weeks ago</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Upcoming Appointment</div>
+                    <div class="card-content">Dental Cleaning • Tomorrow at 10:00 AM</div>
+                </div>
+            </div>
+
+            <!-- Badges -->
+            <div class="section">
+                <div class="section-title">Status Badges</div>
+                <div class="badge-grid">
+                    <span class="badge badge-primary">Active</span>
+                    <span class="badge badge-accent">Scheduled</span>
+                    <span class="badge badge-success">Completed</span>
+                </div>
+            </div>
+
+            <!-- Alerts -->
+            <div class="section">
+                <div class="section-title">Alerts</div>
+                <div class="alert alert-info">
+                    ℹ️ Patient has an upcoming appointment tomorrow
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="section">
+                <div class="section-title">Form Elements</div>
+                <div class="form-group">
+                    <label class="form-label">Patient Name</label>
+                    <input type="text" class="form-input" placeholder="Enter patient name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="form-input" placeholder="+1 (555) 123-4567">
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="section">
+                <div class="section-title">Statistics</div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">248</div>
+                        <div class="stat-label">Total Patients</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Today's Appointments</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DENTAL THEME (Recommended) -->
+        <div class="theme-column dental">
+            <div class="theme-header">
+                <h2>Option B: Dental Theme <span class="recommended">RECOMMENDED</span></h2>
+                <p class="subtitle">Calming blues/greens for dental environment</p>
+            </div>
+
+            <!-- Color Palette -->
+            <div class="section">
+                <div class="section-title">Color Palette</div>
+                <div class="color-grid">
+                    <div class="color-swatch" style="background: #4A90E2;">
+                        <div class="color-name">Primary</div>
+                        <div class="color-code">#4A90E2</div>
+                    </div>
+                    <div class="color-swatch" style="background: #2C5F8D;">
+                        <div class="color-name">Secondary</div>
+                        <div class="color-code">#2C5F8D</div>
+                    </div>
+                    <div class="color-swatch" style="background: #4ECDC4;">
+                        <div class="color-name">Accent</div>
+                        <div class="color-code">#4ECDC4</div>
+                    </div>
+                    <div class="color-swatch" style="background: #7ED321;">
+                        <div class="color-name">Success</div>
+                        <div class="color-code">#7ED321</div>
+                    </div>
+                    <div class="color-swatch" style="background: #F5A623;">
+                        <div class="color-name">Warning</div>
+                        <div class="color-code">#F5A623</div>
+                    </div>
+                    <div class="color-swatch" style="background: #E85D75;">
+                        <div class="color-name">Error</div>
+                        <div class="color-code">#E85D75</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="section">
+                <div class="section-title">Buttons</div>
+                <div class="button-grid">
+                    <button class="btn btn-primary">Primary Button</button>
+                    <button class="btn btn-secondary">Secondary Button</button>
+                    <button class="btn btn-accent">Accent Button</button>
+                    <button class="btn btn-outline">Outline Button</button>
+                </div>
+            </div>
+
+            <!-- Cards -->
+            <div class="section">
+                <div class="section-title">Cards</div>
+                <div class="card">
+                    <div class="card-title">Patient Information</div>
+                    <div class="card-content">John Doe • Age 35 • Last visit: 2 weeks ago</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Upcoming Appointment</div>
+                    <div class="card-content">Dental Cleaning • Tomorrow at 10:00 AM</div>
+                </div>
+            </div>
+
+            <!-- Badges -->
+            <div class="section">
+                <div class="section-title">Status Badges</div>
+                <div class="badge-grid">
+                    <span class="badge badge-primary">Active</span>
+                    <span class="badge badge-accent">Scheduled</span>
+                    <span class="badge badge-success">Completed</span>
+                </div>
+            </div>
+
+            <!-- Alerts -->
+            <div class="section">
+                <div class="section-title">Alerts</div>
+                <div class="alert alert-info">
+                    ℹ️ Patient has an upcoming appointment tomorrow
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="section">
+                <div class="section-title">Form Elements</div>
+                <div class="form-group">
+                    <label class="form-label">Patient Name</label>
+                    <input type="text" class="form-input" placeholder="Enter patient name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="form-input" placeholder="+1 (555) 123-4567">
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="section">
+                <div class="section-title">Statistics</div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">248</div>
+                        <div class="stat-label">Total Patients</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Today's Appointments</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer with Decision -->
+    <div class="footer">
+        <h3>Which theme do you prefer?</h3>
+        <p>Choose the theme that best fits your dental practice environment</p>
+        <div class="footer-buttons">
+            <button class="footer-btn diagnostic-choice" onclick="alert('You chose: Diagnostic Theme (Orange/Blue/Teal)\n\nThis theme uses energetic orange as primary color.\nGood for: Consistency with diagnostic portal')">
+                Choose Diagnostic Theme
+            </button>
+            <button class="footer-btn dental-choice" onclick="alert('You chose: Dental Theme (Soft Blue/Teal/Mint) ✅\n\nThis theme uses calming blue as primary color.\nGood for: Reducing patient anxiety, dental-optimized UX')">
+                Choose Dental Theme (Recommended)
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Add hover effects
+        document.querySelectorAll('.btn, .card, .badge, .stat-card').forEach(el => {
+            el.style.transition = 'all 0.2s ease';
+        });
+    </script>
+</body>
+</html>

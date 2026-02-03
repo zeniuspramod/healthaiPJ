@@ -583,10 +583,10 @@ If you encounter any issues during testing, please document:
 
 Once all testing is complete, please provide sign-off:
 
-**Tester Name:** ************\_\_\_************  
-**Date:** ************\_\_\_************  
+**Tester Name:** \***\*\*\*\*\*\*\***\_\_\_\***\*\*\*\*\*\*\***  
+**Date:** \***\*\*\*\*\*\*\***\_\_\_\***\*\*\*\*\*\*\***  
 **Status:** [ ] Approved [ ] Approved with Minor Issues [ ] Rejected  
-**Comments:** ************\_\_\_************
+**Comments:** \***\*\*\*\*\*\*\***\_\_\_\***\*\*\*\*\*\*\***
 
 ---
 

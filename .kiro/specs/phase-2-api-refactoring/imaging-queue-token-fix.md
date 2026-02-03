@@ -369,6 +369,6 @@ The fix aligns with lab order patterns and adds additional safety with collision
 ---
 
 **Fixed By:** Kiro AI  
-**Reviewed By:** ********\_********  
-**Deployed:** ********\_********  
+**Reviewed By:** **\*\*\*\***\_**\*\*\*\***  
+**Deployed:** **\*\*\*\***\_**\*\*\*\***  
 **Status:** ✅ Ready for Testing

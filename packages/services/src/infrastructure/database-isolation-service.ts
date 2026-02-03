@@ -139,6 +139,29 @@ export class DatabaseIsolationService {
 
     let adminClient: Client | null = null;
 
+    // Fetch tenant with specialties to determine schema
+    let specialtyName: string | undefined;
+    if (tenantType === "clinic") {
+      const tenantWithSpecialties = await prisma.tenant.findUnique({
+        where: { id: tenantId },
+        include: {
+          specialties: {
+            include: {
+              specialty: true,
+            },
+          },
+        },
+      });
+
+      const isDental = tenantWithSpecialties?.specialties.some(
+        (ts) => ts.specialty.name === "Dental",
+      );
+
+      if (isDental) {
+        specialtyName = "Dental";
+      }
+    }
+
     try {
       // Validate configuration
       if (
@@ -228,7 +251,12 @@ export class DatabaseIsolationService {
       this.validateConnectionString(connectionString);
 
       // Run migrations to create tables in the new database with correct schema
-      await this.runMigrationsOnDatabase(connectionString, false, tenantType);
+      await this.runMigrationsOnDatabase(
+        connectionString,
+        false,
+        tenantType,
+        specialtyName,
+      );
 
       // Update tenant with encrypted connection string using DatabaseEncryptionService
       const { DatabaseEncryptionService } =
@@ -300,7 +328,14 @@ export class DatabaseIsolationService {
 
     const tenant = await prisma.tenant.findUnique({
       where: { id: tenantId },
-      include: { databaseInstance: true },
+      include: {
+        databaseInstance: true,
+        specialties: {
+          include: {
+            specialty: true,
+          },
+        },
+      },
     });
 
     if (!tenant || !tenant.databaseInstance) {
@@ -322,11 +357,27 @@ export class DatabaseIsolationService {
       password: password,
     });
 
-    // Re-run migrations with correct schema based on tenant type
+    // Determine specialty for dental clinics
+    let specialtyName: string | undefined;
+    if (tenant.type === "clinic") {
+      const isDental = tenant.specialties.some(
+        (ts) => ts.specialty.name === "Dental",
+      );
+      if (isDental) {
+        specialtyName = "Dental";
+      }
+    }
+
+    // Re-run migrations with correct schema based on tenant type and specialty
     console.log(`[DatabaseIsolationService] Re - running migrations...`);
     // Pass attemptRepair=false to allow hard reset to trigger on first P1014 error
     // The recursive call inside runMigrationsOnDatabase will pass true to prevent infinite loops
-    await this.runMigrationsOnDatabase(connectionString, false, tenant.type);
+    await this.runMigrationsOnDatabase(
+      connectionString,
+      false,
+      tenant.type,
+      specialtyName,
+    );
 
     // Generate encrypted connection string to ensure Tenant record is complete
     // This fixes the "stuck" state where dedicatedDatabaseUrl is missing
@@ -626,18 +677,24 @@ export class DatabaseIsolationService {
     connectionString: string,
     attemptRepair: boolean = false,
     organizationType?: string,
+    specialtyName?: string,
   ): Promise<void> {
     const execAsync = promisify(exec);
 
     try {
       // ... (Schema Path Resolution Logic - Unchanged)
       // RESOLVE SCHEMA PATH
-      // Determine which schema to use based on organization type
-      // UPDATED: Schemas are in subdirectories: prisma/diagnostic/schema.prisma and prisma/application/schema.prisma
-      const schemaFileConfig =
-        organizationType === "diagnostic_center"
-          ? { dir: "diagnostic", file: "schema.prisma" }
-          : { dir: "application", file: "schema.prisma" };
+      // Determine which schema to use based on organization type and specialty
+      // UPDATED: Schemas are in subdirectories: prisma/diagnostic/schema.prisma, prisma/application/schema.prisma, prisma/dental/schema.prisma
+      let schemaFileConfig: { dir: string; file: string };
+
+      if (organizationType === "diagnostic_center") {
+        schemaFileConfig = { dir: "diagnostic", file: "schema.prisma" };
+      } else if (organizationType === "clinic" && specialtyName === "Dental") {
+        schemaFileConfig = { dir: "dental", file: "schema.prisma" };
+      } else {
+        schemaFileConfig = { dir: "application", file: "schema.prisma" };
+      }
 
       const schemaFileName = path.join(
         schemaFileConfig.dir,
@@ -735,14 +792,19 @@ export class DatabaseIsolationService {
         // CRITICAL FIX: Ensure specific schema env vars also point to the isolated DB
         // otherwise Prisma will use the shared DB URL from process.env
         DIAGNOSTIC_DATABASE_URL: connectionString,
+        DENTAL_DATABASE_URL: connectionString,
         MANAGEMENT_DATABASE_URL: connectionString,
         PRISMA_HIDE_UPDATE_MESSAGE: "true",
       };
 
-      const schemaType =
-        organizationType === "diagnostic_center"
-          ? "diagnostic center"
-          : "tenant portal";
+      let schemaType: string;
+      if (organizationType === "diagnostic_center") {
+        schemaType = "diagnostic center";
+      } else if (organizationType === "clinic" && specialtyName === "Dental") {
+        schemaType = "dental clinic";
+      } else {
+        schemaType = "tenant portal";
+      }
       console.log(`   Applying ${schemaType} schema...`);
       const command = this.buildPrismaCommand(
         escapedSchemaPath,
@@ -802,6 +864,7 @@ export class DatabaseIsolationService {
               adminConnectionString,
               true,
               organizationType,
+              specialtyName,
             );
           } catch (resetError) {
             console.error(

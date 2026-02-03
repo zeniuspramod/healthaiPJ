@@ -165,7 +165,7 @@
 - Propose optimal color palette
 - Create mockups for approval
 
-**Your Choice:** ******\_******
+**Your Choice:** **\*\***\_**\*\***
 
 ---
 
@@ -190,7 +190,7 @@
 - What feature would provide most value?
 - What would you like to see first?
 
-**Your Choice:** ******\_******
+**Your Choice:** **\*\***\_**\*\***
 
 ---
 
@@ -217,7 +217,7 @@
 - Slower but safest
 - Review time: 2-3 hours per feature
 
-**Your Choice:** ******\_******
+**Your Choice:** **\*\***\_**\*\***
 
 ---
 
@@ -242,7 +242,7 @@
 - Adapt to project-specific needs
 - Document both
 
-**Your Choice:** ******\_******
+**Your Choice:** **\*\***\_**\*\***
 
 ---
 

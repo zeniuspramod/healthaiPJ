@@ -29,6 +29,7 @@ module.exports = [
             '**/*.spec.ts',
             '**/*.spec.tsx',
             'documentation/**',  // Exclude documentation folder (contains templates with placeholders)
+            '.kiro/templates/**',  // Exclude .kiro templates (contains code templates with placeholders)
             'apps/tenant/lib/config/environment.ts',  // Legacy config file with hardcoded URLs
             'apps/tenant/lib/integrations/templates.ts',  // Integration templates with placeholder URLs
         ],
@@ -209,7 +210,7 @@ module.exports = [
         files: [
             'packages/services/src/infrastructure/**/*',
             'packages/services/src/auth/**/*',
-            'packages/services/src/platform/tenant-service.ts',
+            'packages/services/src/platform/**/*',  // Platform services need managementDb
             'apps/tenant/lib/middleware/tenant-isolation.ts',  // Needs managementDb for tenant validation
             'apps/tenant/lib/middleware/database-helpers.ts',  // Needs PrismaClient type for helpers
         ],

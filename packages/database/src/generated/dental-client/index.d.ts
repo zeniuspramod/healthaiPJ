@@ -14,10 +14,20 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
 
 
 /**
- * Model TenantConfiguration
+ * Model TenantConfig
  * 
  */
-export type TenantConfiguration = $Result.DefaultSelection<Prisma.$TenantConfigurationPayload>
+export type TenantConfig = $Result.DefaultSelection<Prisma.$TenantConfigPayload>
+/**
+ * Model User
+ * 
+ */
+export type User = $Result.DefaultSelection<Prisma.$UserPayload>
+/**
+ * Model UserSession
+ * 
+ */
+export type UserSession = $Result.DefaultSelection<Prisma.$UserSessionPayload>
 /**
  * Model RegionalCompliance
  * 
@@ -1588,8 +1598,8 @@ export const QuantumJobStatus: typeof $Enums.QuantumJobStatus
  * @example
  * ```
  * const prisma = new PrismaClient()
- * // Fetch zero or more TenantConfigurations
- * const tenantConfigurations = await prisma.tenantConfiguration.findMany()
+ * // Fetch zero or more TenantConfigs
+ * const tenantConfigs = await prisma.tenantConfig.findMany()
  * ```
  *
  * 
@@ -1609,8 +1619,8 @@ export class PrismaClient<
    * @example
    * ```
    * const prisma = new PrismaClient()
-   * // Fetch zero or more TenantConfigurations
-   * const tenantConfigurations = await prisma.tenantConfiguration.findMany()
+   * // Fetch zero or more TenantConfigs
+   * const tenantConfigs = await prisma.tenantConfig.findMany()
    * ```
    *
    * 
@@ -1705,14 +1715,34 @@ export class PrismaClient<
   $extends: $Extensions.ExtendsHook<"extends", Prisma.TypeMapCb, ExtArgs>
 
       /**
-   * `prisma.tenantConfiguration`: Exposes CRUD operations for the **TenantConfiguration** model.
+   * `prisma.tenantConfig`: Exposes CRUD operations for the **TenantConfig** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more TenantConfigurations
-    * const tenantConfigurations = await prisma.tenantConfiguration.findMany()
+    * // Fetch zero or more TenantConfigs
+    * const tenantConfigs = await prisma.tenantConfig.findMany()
     * ```
     */
-  get tenantConfiguration(): Prisma.TenantConfigurationDelegate<ExtArgs>;
+  get tenantConfig(): Prisma.TenantConfigDelegate<ExtArgs>;
+
+  /**
+   * `prisma.user`: Exposes CRUD operations for the **User** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Users
+    * const users = await prisma.user.findMany()
+    * ```
+    */
+  get user(): Prisma.UserDelegate<ExtArgs>;
+
+  /**
+   * `prisma.userSession`: Exposes CRUD operations for the **UserSession** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more UserSessions
+    * const userSessions = await prisma.userSession.findMany()
+    * ```
+    */
+  get userSession(): Prisma.UserSessionDelegate<ExtArgs>;
 
   /**
    * `prisma.regionalCompliance`: Exposes CRUD operations for the **RegionalCompliance** model.
@@ -3064,7 +3094,9 @@ export namespace Prisma {
 
 
   export const ModelName: {
-    TenantConfiguration: 'TenantConfiguration',
+    TenantConfig: 'TenantConfig',
+    User: 'User',
+    UserSession: 'UserSession',
     RegionalCompliance: 'RegionalCompliance',
     LocalizationContent: 'LocalizationContent',
     Patient: 'Patient',
@@ -3171,77 +3203,217 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "tenantConfiguration" | "regionalCompliance" | "localizationContent" | "patient" | "medicalHistory" | "patientComfortPreferences" | "toothChart" | "toothStatus" | "periodontalChart" | "periodontalMeasurement" | "periodontalDiseaseStaging" | "endodonticTreatment" | "orthodonticTreatment" | "orthodonticAppointment" | "cephalometricAnalysis" | "treatmentPlan" | "treatmentPhase" | "treatmentProcedure" | "smartTreatmentPlan" | "clinicalNote" | "procedureNote" | "voiceNote" | "dentalLabOrder" | "dentalLaboratory" | "appointment" | "appointmentWaitlist" | "appointmentConfirmation" | "emergencySlotPool" | "patientAppointmentPreference" | "patientSelfScheduling" | "recallSchedule" | "operatory" | "dentalInsurance" | "insuranceVerificationLog" | "patientInsuranceEstimate" | "patientCostComparison" | "insuranceClaim" | "claimLineItem" | "payment" | "paymentPlan" | "paymentPlanSchedule" | "collectionAction" | "patientFinancialProfile" | "indiaInsuranceScheme" | "indiaGSTInvoice" | "indiaTaxConfiguration" | "indiaPaymentIntegration" | "multiCurrencyPrice" | "dentalImage" | "aIImagePrediction" | "aITreatmentRecommendation" | "aIModel" | "aIFeedbackLoop" | "clinicalEmbedding" | "patientPortalAccess" | "patientRecordShare" | "patientPortalActivity" | "patientEducationContent" | "patientEducationAssignment" | "treatmentVisualization" | "communicationLog" | "patientEngagementScore" | "providerProfile" | "patientReview" | "providerStatistics" | "inventoryItem" | "inventoryUsage" | "practiceBenchmark" | "patientLifetimeValue" | "treatmentOutcome" | "crossPracticeInsight" | "userTrainingProgress" | "contextualHelp" | "workflowWizard" | "quickAction" | "consentForm" | "referral" | "prescription" | "sterilizationCycle" | "patientHealthWallet" | "healthDataNFT" | "smartInsuranceContract" | "deviceIntegration" | "deviceDataStream" | "deviceAlert" | "genomicProfile" | "geneticRiskFactor" | "pharmacogenomicProfile" | "immersiveTreatmentVisualization" | "quantumEncryptionKey" | "quantumOptimizationJob" | "auditLog"
+      modelProps: "tenantConfig" | "user" | "userSession" | "regionalCompliance" | "localizationContent" | "patient" | "medicalHistory" | "patientComfortPreferences" | "toothChart" | "toothStatus" | "periodontalChart" | "periodontalMeasurement" | "periodontalDiseaseStaging" | "endodonticTreatment" | "orthodonticTreatment" | "orthodonticAppointment" | "cephalometricAnalysis" | "treatmentPlan" | "treatmentPhase" | "treatmentProcedure" | "smartTreatmentPlan" | "clinicalNote" | "procedureNote" | "voiceNote" | "dentalLabOrder" | "dentalLaboratory" | "appointment" | "appointmentWaitlist" | "appointmentConfirmation" | "emergencySlotPool" | "patientAppointmentPreference" | "patientSelfScheduling" | "recallSchedule" | "operatory" | "dentalInsurance" | "insuranceVerificationLog" | "patientInsuranceEstimate" | "patientCostComparison" | "insuranceClaim" | "claimLineItem" | "payment" | "paymentPlan" | "paymentPlanSchedule" | "collectionAction" | "patientFinancialProfile" | "indiaInsuranceScheme" | "indiaGSTInvoice" | "indiaTaxConfiguration" | "indiaPaymentIntegration" | "multiCurrencyPrice" | "dentalImage" | "aIImagePrediction" | "aITreatmentRecommendation" | "aIModel" | "aIFeedbackLoop" | "clinicalEmbedding" | "patientPortalAccess" | "patientRecordShare" | "patientPortalActivity" | "patientEducationContent" | "patientEducationAssignment" | "treatmentVisualization" | "communicationLog" | "patientEngagementScore" | "providerProfile" | "patientReview" | "providerStatistics" | "inventoryItem" | "inventoryUsage" | "practiceBenchmark" | "patientLifetimeValue" | "treatmentOutcome" | "crossPracticeInsight" | "userTrainingProgress" | "contextualHelp" | "workflowWizard" | "quickAction" | "consentForm" | "referral" | "prescription" | "sterilizationCycle" | "patientHealthWallet" | "healthDataNFT" | "smartInsuranceContract" | "deviceIntegration" | "deviceDataStream" | "deviceAlert" | "genomicProfile" | "geneticRiskFactor" | "pharmacogenomicProfile" | "immersiveTreatmentVisualization" | "quantumEncryptionKey" | "quantumOptimizationJob" | "auditLog"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
-      TenantConfiguration: {
-        payload: Prisma.$TenantConfigurationPayload<ExtArgs>
-        fields: Prisma.TenantConfigurationFieldRefs
+      TenantConfig: {
+        payload: Prisma.$TenantConfigPayload<ExtArgs>
+        fields: Prisma.TenantConfigFieldRefs
         operations: {
           findUnique: {
-            args: Prisma.TenantConfigurationFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TenantConfigurationPayload> | null
+            args: Prisma.TenantConfigFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantConfigPayload> | null
           }
           findUniqueOrThrow: {
-            args: Prisma.TenantConfigurationFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TenantConfigurationPayload>
+            args: Prisma.TenantConfigFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantConfigPayload>
           }
           findFirst: {
-            args: Prisma.TenantConfigurationFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TenantConfigurationPayload> | null
+            args: Prisma.TenantConfigFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantConfigPayload> | null
           }
           findFirstOrThrow: {
-            args: Prisma.TenantConfigurationFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TenantConfigurationPayload>
+            args: Prisma.TenantConfigFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantConfigPayload>
           }
           findMany: {
-            args: Prisma.TenantConfigurationFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TenantConfigurationPayload>[]
+            args: Prisma.TenantConfigFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantConfigPayload>[]
           }
           create: {
-            args: Prisma.TenantConfigurationCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TenantConfigurationPayload>
+            args: Prisma.TenantConfigCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantConfigPayload>
           }
           createMany: {
-            args: Prisma.TenantConfigurationCreateManyArgs<ExtArgs>
+            args: Prisma.TenantConfigCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
           createManyAndReturn: {
-            args: Prisma.TenantConfigurationCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TenantConfigurationPayload>[]
+            args: Prisma.TenantConfigCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantConfigPayload>[]
           }
           delete: {
-            args: Prisma.TenantConfigurationDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TenantConfigurationPayload>
+            args: Prisma.TenantConfigDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantConfigPayload>
           }
           update: {
-            args: Prisma.TenantConfigurationUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TenantConfigurationPayload>
+            args: Prisma.TenantConfigUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantConfigPayload>
           }
           deleteMany: {
-            args: Prisma.TenantConfigurationDeleteManyArgs<ExtArgs>
+            args: Prisma.TenantConfigDeleteManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateMany: {
-            args: Prisma.TenantConfigurationUpdateManyArgs<ExtArgs>
+            args: Prisma.TenantConfigUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
           upsert: {
-            args: Prisma.TenantConfigurationUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$TenantConfigurationPayload>
+            args: Prisma.TenantConfigUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TenantConfigPayload>
           }
           aggregate: {
-            args: Prisma.TenantConfigurationAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateTenantConfiguration>
+            args: Prisma.TenantConfigAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTenantConfig>
           }
           groupBy: {
-            args: Prisma.TenantConfigurationGroupByArgs<ExtArgs>
-            result: $Utils.Optional<TenantConfigurationGroupByOutputType>[]
+            args: Prisma.TenantConfigGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TenantConfigGroupByOutputType>[]
           }
           count: {
-            args: Prisma.TenantConfigurationCountArgs<ExtArgs>
-            result: $Utils.Optional<TenantConfigurationCountAggregateOutputType> | number
+            args: Prisma.TenantConfigCountArgs<ExtArgs>
+            result: $Utils.Optional<TenantConfigCountAggregateOutputType> | number
+          }
+        }
+      }
+      User: {
+        payload: Prisma.$UserPayload<ExtArgs>
+        fields: Prisma.UserFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.UserFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.UserFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserPayload>
+          }
+          findFirst: {
+            args: Prisma.UserFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.UserFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserPayload>
+          }
+          findMany: {
+            args: Prisma.UserFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserPayload>[]
+          }
+          create: {
+            args: Prisma.UserCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserPayload>
+          }
+          createMany: {
+            args: Prisma.UserCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.UserCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserPayload>[]
+          }
+          delete: {
+            args: Prisma.UserDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserPayload>
+          }
+          update: {
+            args: Prisma.UserUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserPayload>
+          }
+          deleteMany: {
+            args: Prisma.UserDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.UserUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.UserUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserPayload>
+          }
+          aggregate: {
+            args: Prisma.UserAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateUser>
+          }
+          groupBy: {
+            args: Prisma.UserGroupByArgs<ExtArgs>
+            result: $Utils.Optional<UserGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.UserCountArgs<ExtArgs>
+            result: $Utils.Optional<UserCountAggregateOutputType> | number
+          }
+        }
+      }
+      UserSession: {
+        payload: Prisma.$UserSessionPayload<ExtArgs>
+        fields: Prisma.UserSessionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.UserSessionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserSessionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.UserSessionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserSessionPayload>
+          }
+          findFirst: {
+            args: Prisma.UserSessionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserSessionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.UserSessionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserSessionPayload>
+          }
+          findMany: {
+            args: Prisma.UserSessionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserSessionPayload>[]
+          }
+          create: {
+            args: Prisma.UserSessionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserSessionPayload>
+          }
+          createMany: {
+            args: Prisma.UserSessionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.UserSessionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserSessionPayload>[]
+          }
+          delete: {
+            args: Prisma.UserSessionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserSessionPayload>
+          }
+          update: {
+            args: Prisma.UserSessionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserSessionPayload>
+          }
+          deleteMany: {
+            args: Prisma.UserSessionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.UserSessionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.UserSessionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UserSessionPayload>
+          }
+          aggregate: {
+            args: Prisma.UserSessionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateUserSession>
+          }
+          groupBy: {
+            args: Prisma.UserSessionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<UserSessionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.UserSessionCountArgs<ExtArgs>
+            result: $Utils.Optional<UserSessionCountAggregateOutputType> | number
           }
         }
       }
@@ -9772,6 +9944,37 @@ export namespace Prisma {
 
 
   /**
+   * Count Type UserCountOutputType
+   */
+
+  export type UserCountOutputType = {
+    sessions: number
+  }
+
+  export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    sessions?: boolean | UserCountOutputTypeCountSessionsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserCountOutputType
+     */
+    select?: UserCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountSessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UserSessionWhereInput
+  }
+
+
+  /**
    * Count Type PatientCountOutputType
    */
 
@@ -10523,31 +10726,37 @@ export namespace Prisma {
    */
 
   /**
-   * Model TenantConfiguration
+   * Model TenantConfig
    */
 
-  export type AggregateTenantConfiguration = {
-    _count: TenantConfigurationCountAggregateOutputType | null
-    _avg: TenantConfigurationAvgAggregateOutputType | null
-    _sum: TenantConfigurationSumAggregateOutputType | null
-    _min: TenantConfigurationMinAggregateOutputType | null
-    _max: TenantConfigurationMaxAggregateOutputType | null
+  export type AggregateTenantConfig = {
+    _count: TenantConfigCountAggregateOutputType | null
+    _avg: TenantConfigAvgAggregateOutputType | null
+    _sum: TenantConfigSumAggregateOutputType | null
+    _min: TenantConfigMinAggregateOutputType | null
+    _max: TenantConfigMaxAggregateOutputType | null
   }
 
-  export type TenantConfigurationAvgAggregateOutputType = {
+  export type TenantConfigAvgAggregateOutputType = {
+    appointmentDuration: number | null
     operatoryCount: number | null
     taxRate: number | null
   }
 
-  export type TenantConfigurationSumAggregateOutputType = {
+  export type TenantConfigSumAggregateOutputType = {
+    appointmentDuration: number | null
     operatoryCount: number | null
     taxRate: number | null
   }
 
-  export type TenantConfigurationMinAggregateOutputType = {
+  export type TenantConfigMinAggregateOutputType = {
     id: string | null
     tenantId: string | null
-    practiceName: string | null
+    tenantName: string | null
+    deploymentModel: string | null
+    databaseConnectionString: string | null
+    superAdminApiUrl: string | null
+    superAdminApiKey: string | null
     legalName: string | null
     addressLine1: string | null
     addressLine2: string | null
@@ -10569,6 +10778,7 @@ export namespace Prisma {
     dciCompliant: boolean | null
     workingHoursStart: string | null
     workingHoursEnd: string | null
+    appointmentDuration: number | null
     operatoryCount: number | null
     defaultLanguage: string | null
     dateFormat: string | null
@@ -10582,14 +10792,20 @@ export namespace Prisma {
     patientPortalEnabled: boolean | null
     onlineBookingEnabled: boolean | null
     teledentalEnabled: boolean | null
+    lastLicenseSync: Date | null
+    lastIntegrationSync: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
 
-  export type TenantConfigurationMaxAggregateOutputType = {
+  export type TenantConfigMaxAggregateOutputType = {
     id: string | null
     tenantId: string | null
-    practiceName: string | null
+    tenantName: string | null
+    deploymentModel: string | null
+    databaseConnectionString: string | null
+    superAdminApiUrl: string | null
+    superAdminApiKey: string | null
     legalName: string | null
     addressLine1: string | null
     addressLine2: string | null
@@ -10611,6 +10827,7 @@ export namespace Prisma {
     dciCompliant: boolean | null
     workingHoursStart: string | null
     workingHoursEnd: string | null
+    appointmentDuration: number | null
     operatoryCount: number | null
     defaultLanguage: string | null
     dateFormat: string | null
@@ -10624,14 +10841,20 @@ export namespace Prisma {
     patientPortalEnabled: boolean | null
     onlineBookingEnabled: boolean | null
     teledentalEnabled: boolean | null
+    lastLicenseSync: Date | null
+    lastIntegrationSync: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
 
-  export type TenantConfigurationCountAggregateOutputType = {
+  export type TenantConfigCountAggregateOutputType = {
     id: number
     tenantId: number
-    practiceName: number
+    tenantName: number
+    deploymentModel: number
+    databaseConnectionString: number
+    superAdminApiUrl: number
+    superAdminApiKey: number
     legalName: number
     addressLine1: number
     addressLine2: number
@@ -10653,6 +10876,7 @@ export namespace Prisma {
     dciCompliant: number
     workingHoursStart: number
     workingHoursEnd: number
+    appointmentDuration: number
     operatoryCount: number
     defaultLanguage: number
     dateFormat: number
@@ -10666,26 +10890,36 @@ export namespace Prisma {
     patientPortalEnabled: number
     onlineBookingEnabled: number
     teledentalEnabled: number
+    cachedLicenses: number
+    cachedIntegrations: number
+    lastLicenseSync: number
+    lastIntegrationSync: number
     createdAt: number
     updatedAt: number
     _all: number
   }
 
 
-  export type TenantConfigurationAvgAggregateInputType = {
+  export type TenantConfigAvgAggregateInputType = {
+    appointmentDuration?: true
     operatoryCount?: true
     taxRate?: true
   }
 
-  export type TenantConfigurationSumAggregateInputType = {
+  export type TenantConfigSumAggregateInputType = {
+    appointmentDuration?: true
     operatoryCount?: true
     taxRate?: true
   }
 
-  export type TenantConfigurationMinAggregateInputType = {
+  export type TenantConfigMinAggregateInputType = {
     id?: true
     tenantId?: true
-    practiceName?: true
+    tenantName?: true
+    deploymentModel?: true
+    databaseConnectionString?: true
+    superAdminApiUrl?: true
+    superAdminApiKey?: true
     legalName?: true
     addressLine1?: true
     addressLine2?: true
@@ -10707,6 +10941,7 @@ export namespace Prisma {
     dciCompliant?: true
     workingHoursStart?: true
     workingHoursEnd?: true
+    appointmentDuration?: true
     operatoryCount?: true
     defaultLanguage?: true
     dateFormat?: true
@@ -10720,14 +10955,20 @@ export namespace Prisma {
     patientPortalEnabled?: true
     onlineBookingEnabled?: true
     teledentalEnabled?: true
+    lastLicenseSync?: true
+    lastIntegrationSync?: true
     createdAt?: true
     updatedAt?: true
   }
 
-  export type TenantConfigurationMaxAggregateInputType = {
+  export type TenantConfigMaxAggregateInputType = {
     id?: true
     tenantId?: true
-    practiceName?: true
+    tenantName?: true
+    deploymentModel?: true
+    databaseConnectionString?: true
+    superAdminApiUrl?: true
+    superAdminApiKey?: true
     legalName?: true
     addressLine1?: true
     addressLine2?: true
@@ -10749,6 +10990,7 @@ export namespace Prisma {
     dciCompliant?: true
     workingHoursStart?: true
     workingHoursEnd?: true
+    appointmentDuration?: true
     operatoryCount?: true
     defaultLanguage?: true
     dateFormat?: true
@@ -10762,14 +11004,20 @@ export namespace Prisma {
     patientPortalEnabled?: true
     onlineBookingEnabled?: true
     teledentalEnabled?: true
+    lastLicenseSync?: true
+    lastIntegrationSync?: true
     createdAt?: true
     updatedAt?: true
   }
 
-  export type TenantConfigurationCountAggregateInputType = {
+  export type TenantConfigCountAggregateInputType = {
     id?: true
     tenantId?: true
-    practiceName?: true
+    tenantName?: true
+    deploymentModel?: true
+    databaseConnectionString?: true
+    superAdminApiUrl?: true
+    superAdminApiKey?: true
     legalName?: true
     addressLine1?: true
     addressLine2?: true
@@ -10791,6 +11039,7 @@ export namespace Prisma {
     dciCompliant?: true
     workingHoursStart?: true
     workingHoursEnd?: true
+    appointmentDuration?: true
     operatoryCount?: true
     defaultLanguage?: true
     dateFormat?: true
@@ -10804,101 +11053,109 @@ export namespace Prisma {
     patientPortalEnabled?: true
     onlineBookingEnabled?: true
     teledentalEnabled?: true
+    cachedLicenses?: true
+    cachedIntegrations?: true
+    lastLicenseSync?: true
+    lastIntegrationSync?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
   }
 
-  export type TenantConfigurationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type TenantConfigAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which TenantConfiguration to aggregate.
+     * Filter which TenantConfig to aggregate.
      */
-    where?: TenantConfigurationWhereInput
+    where?: TenantConfigWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of TenantConfigurations to fetch.
+     * Determine the order of TenantConfigs to fetch.
      */
-    orderBy?: TenantConfigurationOrderByWithRelationInput | TenantConfigurationOrderByWithRelationInput[]
+    orderBy?: TenantConfigOrderByWithRelationInput | TenantConfigOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
      * Sets the start position
      */
-    cursor?: TenantConfigurationWhereUniqueInput
+    cursor?: TenantConfigWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` TenantConfigurations from the position of the cursor.
+     * Take `±n` TenantConfigs from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` TenantConfigurations.
+     * Skip the first `n` TenantConfigs.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
-     * Count returned TenantConfigurations
+     * Count returned TenantConfigs
     **/
-    _count?: true | TenantConfigurationCountAggregateInputType
+    _count?: true | TenantConfigCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to average
     **/
-    _avg?: TenantConfigurationAvgAggregateInputType
+    _avg?: TenantConfigAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to sum
     **/
-    _sum?: TenantConfigurationSumAggregateInputType
+    _sum?: TenantConfigSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the minimum value
     **/
-    _min?: TenantConfigurationMinAggregateInputType
+    _min?: TenantConfigMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the maximum value
     **/
-    _max?: TenantConfigurationMaxAggregateInputType
+    _max?: TenantConfigMaxAggregateInputType
   }
 
-  export type GetTenantConfigurationAggregateType<T extends TenantConfigurationAggregateArgs> = {
-        [P in keyof T & keyof AggregateTenantConfiguration]: P extends '_count' | 'count'
+  export type GetTenantConfigAggregateType<T extends TenantConfigAggregateArgs> = {
+        [P in keyof T & keyof AggregateTenantConfig]: P extends '_count' | 'count'
       ? T[P] extends true
         ? number
-        : GetScalarType<T[P], AggregateTenantConfiguration[P]>
-      : GetScalarType<T[P], AggregateTenantConfiguration[P]>
+        : GetScalarType<T[P], AggregateTenantConfig[P]>
+      : GetScalarType<T[P], AggregateTenantConfig[P]>
   }
 
 
 
 
-  export type TenantConfigurationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: TenantConfigurationWhereInput
-    orderBy?: TenantConfigurationOrderByWithAggregationInput | TenantConfigurationOrderByWithAggregationInput[]
-    by: TenantConfigurationScalarFieldEnum[] | TenantConfigurationScalarFieldEnum
-    having?: TenantConfigurationScalarWhereWithAggregatesInput
+  export type TenantConfigGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TenantConfigWhereInput
+    orderBy?: TenantConfigOrderByWithAggregationInput | TenantConfigOrderByWithAggregationInput[]
+    by: TenantConfigScalarFieldEnum[] | TenantConfigScalarFieldEnum
+    having?: TenantConfigScalarWhereWithAggregatesInput
     take?: number
     skip?: number
-    _count?: TenantConfigurationCountAggregateInputType | true
-    _avg?: TenantConfigurationAvgAggregateInputType
-    _sum?: TenantConfigurationSumAggregateInputType
-    _min?: TenantConfigurationMinAggregateInputType
-    _max?: TenantConfigurationMaxAggregateInputType
+    _count?: TenantConfigCountAggregateInputType | true
+    _avg?: TenantConfigAvgAggregateInputType
+    _sum?: TenantConfigSumAggregateInputType
+    _min?: TenantConfigMinAggregateInputType
+    _max?: TenantConfigMaxAggregateInputType
   }
 
-  export type TenantConfigurationGroupByOutputType = {
+  export type TenantConfigGroupByOutputType = {
     id: string
     tenantId: string
-    practiceName: string
+    tenantName: string
+    deploymentModel: string
+    databaseConnectionString: string | null
+    superAdminApiUrl: string
+    superAdminApiKey: string
     legalName: string | null
     addressLine1: string
     addressLine2: string | null
@@ -10920,6 +11177,7 @@ export namespace Prisma {
     dciCompliant: boolean
     workingHoursStart: string
     workingHoursEnd: string
+    appointmentDuration: number
     operatoryCount: number
     defaultLanguage: string
     dateFormat: string
@@ -10933,33 +11191,41 @@ export namespace Prisma {
     patientPortalEnabled: boolean
     onlineBookingEnabled: boolean
     teledentalEnabled: boolean
+    cachedLicenses: JsonValue | null
+    cachedIntegrations: JsonValue | null
+    lastLicenseSync: Date | null
+    lastIntegrationSync: Date | null
     createdAt: Date
     updatedAt: Date
-    _count: TenantConfigurationCountAggregateOutputType | null
-    _avg: TenantConfigurationAvgAggregateOutputType | null
-    _sum: TenantConfigurationSumAggregateOutputType | null
-    _min: TenantConfigurationMinAggregateOutputType | null
-    _max: TenantConfigurationMaxAggregateOutputType | null
+    _count: TenantConfigCountAggregateOutputType | null
+    _avg: TenantConfigAvgAggregateOutputType | null
+    _sum: TenantConfigSumAggregateOutputType | null
+    _min: TenantConfigMinAggregateOutputType | null
+    _max: TenantConfigMaxAggregateOutputType | null
   }
 
-  type GetTenantConfigurationGroupByPayload<T extends TenantConfigurationGroupByArgs> = Prisma.PrismaPromise<
+  type GetTenantConfigGroupByPayload<T extends TenantConfigGroupByArgs> = Prisma.PrismaPromise<
     Array<
-      PickEnumerable<TenantConfigurationGroupByOutputType, T['by']> &
+      PickEnumerable<TenantConfigGroupByOutputType, T['by']> &
         {
-          [P in ((keyof T) & (keyof TenantConfigurationGroupByOutputType))]: P extends '_count'
+          [P in ((keyof T) & (keyof TenantConfigGroupByOutputType))]: P extends '_count'
             ? T[P] extends boolean
               ? number
-              : GetScalarType<T[P], TenantConfigurationGroupByOutputType[P]>
-            : GetScalarType<T[P], TenantConfigurationGroupByOutputType[P]>
+              : GetScalarType<T[P], TenantConfigGroupByOutputType[P]>
+            : GetScalarType<T[P], TenantConfigGroupByOutputType[P]>
         }
       >
     >
 
 
-  export type TenantConfigurationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type TenantConfigSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     tenantId?: boolean
-    practiceName?: boolean
+    tenantName?: boolean
+    deploymentModel?: boolean
+    databaseConnectionString?: boolean
+    superAdminApiUrl?: boolean
+    superAdminApiKey?: boolean
     legalName?: boolean
     addressLine1?: boolean
     addressLine2?: boolean
@@ -10981,6 +11247,7 @@ export namespace Prisma {
     dciCompliant?: boolean
     workingHoursStart?: boolean
     workingHoursEnd?: boolean
+    appointmentDuration?: boolean
     operatoryCount?: boolean
     defaultLanguage?: boolean
     dateFormat?: boolean
@@ -10994,14 +11261,22 @@ export namespace Prisma {
     patientPortalEnabled?: boolean
     onlineBookingEnabled?: boolean
     teledentalEnabled?: boolean
+    cachedLicenses?: boolean
+    cachedIntegrations?: boolean
+    lastLicenseSync?: boolean
+    lastIntegrationSync?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-  }, ExtArgs["result"]["tenantConfiguration"]>
+  }, ExtArgs["result"]["tenantConfig"]>
 
-  export type TenantConfigurationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type TenantConfigSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     tenantId?: boolean
-    practiceName?: boolean
+    tenantName?: boolean
+    deploymentModel?: boolean
+    databaseConnectionString?: boolean
+    superAdminApiUrl?: boolean
+    superAdminApiKey?: boolean
     legalName?: boolean
     addressLine1?: boolean
     addressLine2?: boolean
@@ -11023,6 +11298,7 @@ export namespace Prisma {
     dciCompliant?: boolean
     workingHoursStart?: boolean
     workingHoursEnd?: boolean
+    appointmentDuration?: boolean
     operatoryCount?: boolean
     defaultLanguage?: boolean
     dateFormat?: boolean
@@ -11036,14 +11312,22 @@ export namespace Prisma {
     patientPortalEnabled?: boolean
     onlineBookingEnabled?: boolean
     teledentalEnabled?: boolean
+    cachedLicenses?: boolean
+    cachedIntegrations?: boolean
+    lastLicenseSync?: boolean
+    lastIntegrationSync?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-  }, ExtArgs["result"]["tenantConfiguration"]>
+  }, ExtArgs["result"]["tenantConfig"]>
 
-  export type TenantConfigurationSelectScalar = {
+  export type TenantConfigSelectScalar = {
     id?: boolean
     tenantId?: boolean
-    practiceName?: boolean
+    tenantName?: boolean
+    deploymentModel?: boolean
+    databaseConnectionString?: boolean
+    superAdminApiUrl?: boolean
+    superAdminApiKey?: boolean
     legalName?: boolean
     addressLine1?: boolean
     addressLine2?: boolean
@@ -11065,6 +11349,7 @@ export namespace Prisma {
     dciCompliant?: boolean
     workingHoursStart?: boolean
     workingHoursEnd?: boolean
+    appointmentDuration?: boolean
     operatoryCount?: boolean
     defaultLanguage?: boolean
     dateFormat?: boolean
@@ -11078,18 +11363,26 @@ export namespace Prisma {
     patientPortalEnabled?: boolean
     onlineBookingEnabled?: boolean
     teledentalEnabled?: boolean
+    cachedLicenses?: boolean
+    cachedIntegrations?: boolean
+    lastLicenseSync?: boolean
+    lastIntegrationSync?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
 
-  export type $TenantConfigurationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "TenantConfiguration"
+  export type $TenantConfigPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TenantConfig"
     objects: {}
     scalars: $Extensions.GetPayloadResult<{
       id: string
       tenantId: string
-      practiceName: string
+      tenantName: string
+      deploymentModel: string
+      databaseConnectionString: string | null
+      superAdminApiUrl: string
+      superAdminApiKey: string
       legalName: string | null
       addressLine1: string
       addressLine2: string | null
@@ -11111,6 +11404,7 @@ export namespace Prisma {
       dciCompliant: boolean
       workingHoursStart: string
       workingHoursEnd: string
+      appointmentDuration: number
       operatoryCount: number
       defaultLanguage: string
       dateFormat: string
@@ -11124,138 +11418,142 @@ export namespace Prisma {
       patientPortalEnabled: boolean
       onlineBookingEnabled: boolean
       teledentalEnabled: boolean
+      cachedLicenses: Prisma.JsonValue | null
+      cachedIntegrations: Prisma.JsonValue | null
+      lastLicenseSync: Date | null
+      lastIntegrationSync: Date | null
       createdAt: Date
       updatedAt: Date
-    }, ExtArgs["result"]["tenantConfiguration"]>
+    }, ExtArgs["result"]["tenantConfig"]>
     composites: {}
   }
 
-  type TenantConfigurationGetPayload<S extends boolean | null | undefined | TenantConfigurationDefaultArgs> = $Result.GetResult<Prisma.$TenantConfigurationPayload, S>
+  type TenantConfigGetPayload<S extends boolean | null | undefined | TenantConfigDefaultArgs> = $Result.GetResult<Prisma.$TenantConfigPayload, S>
 
-  type TenantConfigurationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<TenantConfigurationFindManyArgs, 'select' | 'include' | 'distinct'> & {
-      select?: TenantConfigurationCountAggregateInputType | true
+  type TenantConfigCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<TenantConfigFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: TenantConfigCountAggregateInputType | true
     }
 
-  export interface TenantConfigurationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TenantConfiguration'], meta: { name: 'TenantConfiguration' } }
+  export interface TenantConfigDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TenantConfig'], meta: { name: 'TenantConfig' } }
     /**
-     * Find zero or one TenantConfiguration that matches the filter.
-     * @param {TenantConfigurationFindUniqueArgs} args - Arguments to find a TenantConfiguration
+     * Find zero or one TenantConfig that matches the filter.
+     * @param {TenantConfigFindUniqueArgs} args - Arguments to find a TenantConfig
      * @example
-     * // Get one TenantConfiguration
-     * const tenantConfiguration = await prisma.tenantConfiguration.findUnique({
+     * // Get one TenantConfig
+     * const tenantConfig = await prisma.tenantConfig.findUnique({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUnique<T extends TenantConfigurationFindUniqueArgs>(args: SelectSubset<T, TenantConfigurationFindUniqueArgs<ExtArgs>>): Prisma__TenantConfigurationClient<$Result.GetResult<Prisma.$TenantConfigurationPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends TenantConfigFindUniqueArgs>(args: SelectSubset<T, TenantConfigFindUniqueArgs<ExtArgs>>): Prisma__TenantConfigClient<$Result.GetResult<Prisma.$TenantConfigPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
 
     /**
-     * Find one TenantConfiguration that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one TenantConfig that matches the filter or throw an error with `error.code='P2025'` 
      * if no matches were found.
-     * @param {TenantConfigurationFindUniqueOrThrowArgs} args - Arguments to find a TenantConfiguration
+     * @param {TenantConfigFindUniqueOrThrowArgs} args - Arguments to find a TenantConfig
      * @example
-     * // Get one TenantConfiguration
-     * const tenantConfiguration = await prisma.tenantConfiguration.findUniqueOrThrow({
+     * // Get one TenantConfig
+     * const tenantConfig = await prisma.tenantConfig.findUniqueOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUniqueOrThrow<T extends TenantConfigurationFindUniqueOrThrowArgs>(args: SelectSubset<T, TenantConfigurationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TenantConfigurationClient<$Result.GetResult<Prisma.$TenantConfigurationPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends TenantConfigFindUniqueOrThrowArgs>(args: SelectSubset<T, TenantConfigFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TenantConfigClient<$Result.GetResult<Prisma.$TenantConfigPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
 
     /**
-     * Find the first TenantConfiguration that matches the filter.
+     * Find the first TenantConfig that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {TenantConfigurationFindFirstArgs} args - Arguments to find a TenantConfiguration
+     * @param {TenantConfigFindFirstArgs} args - Arguments to find a TenantConfig
      * @example
-     * // Get one TenantConfiguration
-     * const tenantConfiguration = await prisma.tenantConfiguration.findFirst({
+     * // Get one TenantConfig
+     * const tenantConfig = await prisma.tenantConfig.findFirst({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirst<T extends TenantConfigurationFindFirstArgs>(args?: SelectSubset<T, TenantConfigurationFindFirstArgs<ExtArgs>>): Prisma__TenantConfigurationClient<$Result.GetResult<Prisma.$TenantConfigurationPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends TenantConfigFindFirstArgs>(args?: SelectSubset<T, TenantConfigFindFirstArgs<ExtArgs>>): Prisma__TenantConfigClient<$Result.GetResult<Prisma.$TenantConfigPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
 
     /**
-     * Find the first TenantConfiguration that matches the filter or
+     * Find the first TenantConfig that matches the filter or
      * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {TenantConfigurationFindFirstOrThrowArgs} args - Arguments to find a TenantConfiguration
+     * @param {TenantConfigFindFirstOrThrowArgs} args - Arguments to find a TenantConfig
      * @example
-     * // Get one TenantConfiguration
-     * const tenantConfiguration = await prisma.tenantConfiguration.findFirstOrThrow({
+     * // Get one TenantConfig
+     * const tenantConfig = await prisma.tenantConfig.findFirstOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirstOrThrow<T extends TenantConfigurationFindFirstOrThrowArgs>(args?: SelectSubset<T, TenantConfigurationFindFirstOrThrowArgs<ExtArgs>>): Prisma__TenantConfigurationClient<$Result.GetResult<Prisma.$TenantConfigurationPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends TenantConfigFindFirstOrThrowArgs>(args?: SelectSubset<T, TenantConfigFindFirstOrThrowArgs<ExtArgs>>): Prisma__TenantConfigClient<$Result.GetResult<Prisma.$TenantConfigPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
 
     /**
-     * Find zero or more TenantConfigurations that matches the filter.
+     * Find zero or more TenantConfigs that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {TenantConfigurationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @param {TenantConfigFindManyArgs} args - Arguments to filter and select certain fields only.
      * @example
-     * // Get all TenantConfigurations
-     * const tenantConfigurations = await prisma.tenantConfiguration.findMany()
+     * // Get all TenantConfigs
+     * const tenantConfigs = await prisma.tenantConfig.findMany()
      * 
-     * // Get first 10 TenantConfigurations
-     * const tenantConfigurations = await prisma.tenantConfiguration.findMany({ take: 10 })
+     * // Get first 10 TenantConfigs
+     * const tenantConfigs = await prisma.tenantConfig.findMany({ take: 10 })
      * 
      * // Only select the `id`
-     * const tenantConfigurationWithIdOnly = await prisma.tenantConfiguration.findMany({ select: { id: true } })
+     * const tenantConfigWithIdOnly = await prisma.tenantConfig.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends TenantConfigurationFindManyArgs>(args?: SelectSubset<T, TenantConfigurationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantConfigurationPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends TenantConfigFindManyArgs>(args?: SelectSubset<T, TenantConfigFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantConfigPayload<ExtArgs>, T, "findMany">>
 
     /**
-     * Create a TenantConfiguration.
-     * @param {TenantConfigurationCreateArgs} args - Arguments to create a TenantConfiguration.
+     * Create a TenantConfig.
+     * @param {TenantConfigCreateArgs} args - Arguments to create a TenantConfig.
      * @example
-     * // Create one TenantConfiguration
-     * const TenantConfiguration = await prisma.tenantConfiguration.create({
+     * // Create one TenantConfig
+     * const TenantConfig = await prisma.tenantConfig.create({
      *   data: {
-     *     // ... data to create a TenantConfiguration
+     *     // ... data to create a TenantConfig
      *   }
      * })
      * 
      */
-    create<T extends TenantConfigurationCreateArgs>(args: SelectSubset<T, TenantConfigurationCreateArgs<ExtArgs>>): Prisma__TenantConfigurationClient<$Result.GetResult<Prisma.$TenantConfigurationPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends TenantConfigCreateArgs>(args: SelectSubset<T, TenantConfigCreateArgs<ExtArgs>>): Prisma__TenantConfigClient<$Result.GetResult<Prisma.$TenantConfigPayload<ExtArgs>, T, "create">, never, ExtArgs>
 
     /**
-     * Create many TenantConfigurations.
-     * @param {TenantConfigurationCreateManyArgs} args - Arguments to create many TenantConfigurations.
+     * Create many TenantConfigs.
+     * @param {TenantConfigCreateManyArgs} args - Arguments to create many TenantConfigs.
      * @example
-     * // Create many TenantConfigurations
-     * const tenantConfiguration = await prisma.tenantConfiguration.createMany({
+     * // Create many TenantConfigs
+     * const tenantConfig = await prisma.tenantConfig.createMany({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      *     
      */
-    createMany<T extends TenantConfigurationCreateManyArgs>(args?: SelectSubset<T, TenantConfigurationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    createMany<T extends TenantConfigCreateManyArgs>(args?: SelectSubset<T, TenantConfigCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many TenantConfigurations and returns the data saved in the database.
-     * @param {TenantConfigurationCreateManyAndReturnArgs} args - Arguments to create many TenantConfigurations.
+     * Create many TenantConfigs and returns the data saved in the database.
+     * @param {TenantConfigCreateManyAndReturnArgs} args - Arguments to create many TenantConfigs.
      * @example
-     * // Create many TenantConfigurations
-     * const tenantConfiguration = await prisma.tenantConfiguration.createManyAndReturn({
+     * // Create many TenantConfigs
+     * const tenantConfig = await prisma.tenantConfig.createManyAndReturn({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      * 
-     * // Create many TenantConfigurations and only return the `id`
-     * const tenantConfigurationWithIdOnly = await prisma.tenantConfiguration.createManyAndReturn({ 
+     * // Create many TenantConfigs and only return the `id`
+     * const tenantConfigWithIdOnly = await prisma.tenantConfig.createManyAndReturn({ 
      *   select: { id: true },
      *   data: [
      *     // ... provide data here
@@ -11265,28 +11563,28 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    createManyAndReturn<T extends TenantConfigurationCreateManyAndReturnArgs>(args?: SelectSubset<T, TenantConfigurationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantConfigurationPayload<ExtArgs>, T, "createManyAndReturn">>
+    createManyAndReturn<T extends TenantConfigCreateManyAndReturnArgs>(args?: SelectSubset<T, TenantConfigCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TenantConfigPayload<ExtArgs>, T, "createManyAndReturn">>
 
     /**
-     * Delete a TenantConfiguration.
-     * @param {TenantConfigurationDeleteArgs} args - Arguments to delete one TenantConfiguration.
+     * Delete a TenantConfig.
+     * @param {TenantConfigDeleteArgs} args - Arguments to delete one TenantConfig.
      * @example
-     * // Delete one TenantConfiguration
-     * const TenantConfiguration = await prisma.tenantConfiguration.delete({
+     * // Delete one TenantConfig
+     * const TenantConfig = await prisma.tenantConfig.delete({
      *   where: {
-     *     // ... filter to delete one TenantConfiguration
+     *     // ... filter to delete one TenantConfig
      *   }
      * })
      * 
      */
-    delete<T extends TenantConfigurationDeleteArgs>(args: SelectSubset<T, TenantConfigurationDeleteArgs<ExtArgs>>): Prisma__TenantConfigurationClient<$Result.GetResult<Prisma.$TenantConfigurationPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends TenantConfigDeleteArgs>(args: SelectSubset<T, TenantConfigDeleteArgs<ExtArgs>>): Prisma__TenantConfigClient<$Result.GetResult<Prisma.$TenantConfigPayload<ExtArgs>, T, "delete">, never, ExtArgs>
 
     /**
-     * Update one TenantConfiguration.
-     * @param {TenantConfigurationUpdateArgs} args - Arguments to update one TenantConfiguration.
+     * Update one TenantConfig.
+     * @param {TenantConfigUpdateArgs} args - Arguments to update one TenantConfig.
      * @example
-     * // Update one TenantConfiguration
-     * const tenantConfiguration = await prisma.tenantConfiguration.update({
+     * // Update one TenantConfig
+     * const tenantConfig = await prisma.tenantConfig.update({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -11296,30 +11594,30 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends TenantConfigurationUpdateArgs>(args: SelectSubset<T, TenantConfigurationUpdateArgs<ExtArgs>>): Prisma__TenantConfigurationClient<$Result.GetResult<Prisma.$TenantConfigurationPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends TenantConfigUpdateArgs>(args: SelectSubset<T, TenantConfigUpdateArgs<ExtArgs>>): Prisma__TenantConfigClient<$Result.GetResult<Prisma.$TenantConfigPayload<ExtArgs>, T, "update">, never, ExtArgs>
 
     /**
-     * Delete zero or more TenantConfigurations.
-     * @param {TenantConfigurationDeleteManyArgs} args - Arguments to filter TenantConfigurations to delete.
+     * Delete zero or more TenantConfigs.
+     * @param {TenantConfigDeleteManyArgs} args - Arguments to filter TenantConfigs to delete.
      * @example
-     * // Delete a few TenantConfigurations
-     * const { count } = await prisma.tenantConfiguration.deleteMany({
+     * // Delete a few TenantConfigs
+     * const { count } = await prisma.tenantConfig.deleteMany({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      * 
      */
-    deleteMany<T extends TenantConfigurationDeleteManyArgs>(args?: SelectSubset<T, TenantConfigurationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    deleteMany<T extends TenantConfigDeleteManyArgs>(args?: SelectSubset<T, TenantConfigDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more TenantConfigurations.
+     * Update zero or more TenantConfigs.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {TenantConfigurationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @param {TenantConfigUpdateManyArgs} args - Arguments to update one or more rows.
      * @example
-     * // Update many TenantConfigurations
-     * const tenantConfiguration = await prisma.tenantConfiguration.updateMany({
+     * // Update many TenantConfigs
+     * const tenantConfig = await prisma.tenantConfig.updateMany({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -11329,56 +11627,56 @@ export namespace Prisma {
      * })
      * 
      */
-    updateMany<T extends TenantConfigurationUpdateManyArgs>(args: SelectSubset<T, TenantConfigurationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    updateMany<T extends TenantConfigUpdateManyArgs>(args: SelectSubset<T, TenantConfigUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create or update one TenantConfiguration.
-     * @param {TenantConfigurationUpsertArgs} args - Arguments to update or create a TenantConfiguration.
+     * Create or update one TenantConfig.
+     * @param {TenantConfigUpsertArgs} args - Arguments to update or create a TenantConfig.
      * @example
-     * // Update or create a TenantConfiguration
-     * const tenantConfiguration = await prisma.tenantConfiguration.upsert({
+     * // Update or create a TenantConfig
+     * const tenantConfig = await prisma.tenantConfig.upsert({
      *   create: {
-     *     // ... data to create a TenantConfiguration
+     *     // ... data to create a TenantConfig
      *   },
      *   update: {
      *     // ... in case it already exists, update
      *   },
      *   where: {
-     *     // ... the filter for the TenantConfiguration we want to update
+     *     // ... the filter for the TenantConfig we want to update
      *   }
      * })
      */
-    upsert<T extends TenantConfigurationUpsertArgs>(args: SelectSubset<T, TenantConfigurationUpsertArgs<ExtArgs>>): Prisma__TenantConfigurationClient<$Result.GetResult<Prisma.$TenantConfigurationPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends TenantConfigUpsertArgs>(args: SelectSubset<T, TenantConfigUpsertArgs<ExtArgs>>): Prisma__TenantConfigClient<$Result.GetResult<Prisma.$TenantConfigPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
 
 
     /**
-     * Count the number of TenantConfigurations.
+     * Count the number of TenantConfigs.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {TenantConfigurationCountArgs} args - Arguments to filter TenantConfigurations to count.
+     * @param {TenantConfigCountArgs} args - Arguments to filter TenantConfigs to count.
      * @example
-     * // Count the number of TenantConfigurations
-     * const count = await prisma.tenantConfiguration.count({
+     * // Count the number of TenantConfigs
+     * const count = await prisma.tenantConfig.count({
      *   where: {
-     *     // ... the filter for the TenantConfigurations we want to count
+     *     // ... the filter for the TenantConfigs we want to count
      *   }
      * })
     **/
-    count<T extends TenantConfigurationCountArgs>(
-      args?: Subset<T, TenantConfigurationCountArgs>,
+    count<T extends TenantConfigCountArgs>(
+      args?: Subset<T, TenantConfigCountArgs>,
     ): Prisma.PrismaPromise<
       T extends $Utils.Record<'select', any>
         ? T['select'] extends true
           ? number
-          : GetScalarType<T['select'], TenantConfigurationCountAggregateOutputType>
+          : GetScalarType<T['select'], TenantConfigCountAggregateOutputType>
         : number
     >
 
     /**
-     * Allows you to perform aggregations operations on a TenantConfiguration.
+     * Allows you to perform aggregations operations on a TenantConfig.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {TenantConfigurationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @param {TenantConfigAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
      * @example
      * // Ordered by age ascending
      * // Where email contains prisma.io
@@ -11398,13 +11696,13 @@ export namespace Prisma {
      *   take: 10,
      * })
     **/
-    aggregate<T extends TenantConfigurationAggregateArgs>(args: Subset<T, TenantConfigurationAggregateArgs>): Prisma.PrismaPromise<GetTenantConfigurationAggregateType<T>>
+    aggregate<T extends TenantConfigAggregateArgs>(args: Subset<T, TenantConfigAggregateArgs>): Prisma.PrismaPromise<GetTenantConfigAggregateType<T>>
 
     /**
-     * Group by TenantConfiguration.
+     * Group by TenantConfig.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {TenantConfigurationGroupByArgs} args - Group by arguments.
+     * @param {TenantConfigGroupByArgs} args - Group by arguments.
      * @example
      * // Group by city, order by createdAt, get count
      * const result = await prisma.user.groupBy({
@@ -11419,14 +11717,14 @@ export namespace Prisma {
      * 
     **/
     groupBy<
-      T extends TenantConfigurationGroupByArgs,
+      T extends TenantConfigGroupByArgs,
       HasSelectOrTake extends Or<
         Extends<'skip', Keys<T>>,
         Extends<'take', Keys<T>>
       >,
       OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: TenantConfigurationGroupByArgs['orderBy'] }
-        : { orderBy?: TenantConfigurationGroupByArgs['orderBy'] },
+        ? { orderBy: TenantConfigGroupByArgs['orderBy'] }
+        : { orderBy?: TenantConfigGroupByArgs['orderBy'] },
       OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
       ByFields extends MaybeTupleToUnion<T['by']>,
       ByValid extends Has<ByFields, OrderFields>,
@@ -11475,20 +11773,20 @@ export namespace Prisma {
             ? never
             : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
         }[OrderFields]
-    >(args: SubsetIntersection<T, TenantConfigurationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTenantConfigurationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+    >(args: SubsetIntersection<T, TenantConfigGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTenantConfigGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
   /**
-   * Fields of the TenantConfiguration model
+   * Fields of the TenantConfig model
    */
-  readonly fields: TenantConfigurationFieldRefs;
+  readonly fields: TenantConfigFieldRefs;
   }
 
   /**
-   * The delegate class that acts as a "Promise-like" for TenantConfiguration.
+   * The delegate class that acts as a "Promise-like" for TenantConfig.
    * Why is this prefixed with `Prisma__`?
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__TenantConfigurationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__TenantConfigClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -11516,333 +11814,2539 @@ export namespace Prisma {
 
 
   /**
-   * Fields of the TenantConfiguration model
+   * Fields of the TenantConfig model
    */ 
-  interface TenantConfigurationFieldRefs {
-    readonly id: FieldRef<"TenantConfiguration", 'String'>
-    readonly tenantId: FieldRef<"TenantConfiguration", 'String'>
-    readonly practiceName: FieldRef<"TenantConfiguration", 'String'>
-    readonly legalName: FieldRef<"TenantConfiguration", 'String'>
-    readonly addressLine1: FieldRef<"TenantConfiguration", 'String'>
-    readonly addressLine2: FieldRef<"TenantConfiguration", 'String'>
-    readonly city: FieldRef<"TenantConfiguration", 'String'>
-    readonly state: FieldRef<"TenantConfiguration", 'String'>
-    readonly postalCode: FieldRef<"TenantConfiguration", 'String'>
-    readonly country: FieldRef<"TenantConfiguration", 'String'>
-    readonly phone: FieldRef<"TenantConfiguration", 'String'>
-    readonly email: FieldRef<"TenantConfiguration", 'String'>
-    readonly website: FieldRef<"TenantConfiguration", 'String'>
-    readonly logoUrl: FieldRef<"TenantConfiguration", 'String'>
-    readonly region: FieldRef<"TenantConfiguration", 'Region'>
-    readonly currency: FieldRef<"TenantConfiguration", 'String'>
-    readonly language: FieldRef<"TenantConfiguration", 'String'>
-    readonly timezone: FieldRef<"TenantConfiguration", 'String'>
-    readonly hipaaCompliant: FieldRef<"TenantConfiguration", 'Boolean'>
-    readonly gdprCompliant: FieldRef<"TenantConfiguration", 'Boolean'>
-    readonly dishaCompliant: FieldRef<"TenantConfiguration", 'Boolean'>
-    readonly dciCompliant: FieldRef<"TenantConfiguration", 'Boolean'>
-    readonly workingHoursStart: FieldRef<"TenantConfiguration", 'String'>
-    readonly workingHoursEnd: FieldRef<"TenantConfiguration", 'String'>
-    readonly operatoryCount: FieldRef<"TenantConfiguration", 'Int'>
-    readonly defaultLanguage: FieldRef<"TenantConfiguration", 'String'>
-    readonly dateFormat: FieldRef<"TenantConfiguration", 'String'>
-    readonly toothNotation: FieldRef<"TenantConfiguration", 'ToothNotation'>
-    readonly taxRate: FieldRef<"TenantConfiguration", 'Float'>
-    readonly gstEnabled: FieldRef<"TenantConfiguration", 'Boolean'>
-    readonly gstin: FieldRef<"TenantConfiguration", 'String'>
-    readonly hsnCode: FieldRef<"TenantConfiguration", 'String'>
-    readonly aiEnabled: FieldRef<"TenantConfiguration", 'Boolean'>
-    readonly voiceDocumentation: FieldRef<"TenantConfiguration", 'Boolean'>
-    readonly patientPortalEnabled: FieldRef<"TenantConfiguration", 'Boolean'>
-    readonly onlineBookingEnabled: FieldRef<"TenantConfiguration", 'Boolean'>
-    readonly teledentalEnabled: FieldRef<"TenantConfiguration", 'Boolean'>
-    readonly createdAt: FieldRef<"TenantConfiguration", 'DateTime'>
-    readonly updatedAt: FieldRef<"TenantConfiguration", 'DateTime'>
+  interface TenantConfigFieldRefs {
+    readonly id: FieldRef<"TenantConfig", 'String'>
+    readonly tenantId: FieldRef<"TenantConfig", 'String'>
+    readonly tenantName: FieldRef<"TenantConfig", 'String'>
+    readonly deploymentModel: FieldRef<"TenantConfig", 'String'>
+    readonly databaseConnectionString: FieldRef<"TenantConfig", 'String'>
+    readonly superAdminApiUrl: FieldRef<"TenantConfig", 'String'>
+    readonly superAdminApiKey: FieldRef<"TenantConfig", 'String'>
+    readonly legalName: FieldRef<"TenantConfig", 'String'>
+    readonly addressLine1: FieldRef<"TenantConfig", 'String'>
+    readonly addressLine2: FieldRef<"TenantConfig", 'String'>
+    readonly city: FieldRef<"TenantConfig", 'String'>
+    readonly state: FieldRef<"TenantConfig", 'String'>
+    readonly postalCode: FieldRef<"TenantConfig", 'String'>
+    readonly country: FieldRef<"TenantConfig", 'String'>
+    readonly phone: FieldRef<"TenantConfig", 'String'>
+    readonly email: FieldRef<"TenantConfig", 'String'>
+    readonly website: FieldRef<"TenantConfig", 'String'>
+    readonly logoUrl: FieldRef<"TenantConfig", 'String'>
+    readonly region: FieldRef<"TenantConfig", 'Region'>
+    readonly currency: FieldRef<"TenantConfig", 'String'>
+    readonly language: FieldRef<"TenantConfig", 'String'>
+    readonly timezone: FieldRef<"TenantConfig", 'String'>
+    readonly hipaaCompliant: FieldRef<"TenantConfig", 'Boolean'>
+    readonly gdprCompliant: FieldRef<"TenantConfig", 'Boolean'>
+    readonly dishaCompliant: FieldRef<"TenantConfig", 'Boolean'>
+    readonly dciCompliant: FieldRef<"TenantConfig", 'Boolean'>
+    readonly workingHoursStart: FieldRef<"TenantConfig", 'String'>
+    readonly workingHoursEnd: FieldRef<"TenantConfig", 'String'>
+    readonly appointmentDuration: FieldRef<"TenantConfig", 'Int'>
+    readonly operatoryCount: FieldRef<"TenantConfig", 'Int'>
+    readonly defaultLanguage: FieldRef<"TenantConfig", 'String'>
+    readonly dateFormat: FieldRef<"TenantConfig", 'String'>
+    readonly toothNotation: FieldRef<"TenantConfig", 'ToothNotation'>
+    readonly taxRate: FieldRef<"TenantConfig", 'Float'>
+    readonly gstEnabled: FieldRef<"TenantConfig", 'Boolean'>
+    readonly gstin: FieldRef<"TenantConfig", 'String'>
+    readonly hsnCode: FieldRef<"TenantConfig", 'String'>
+    readonly aiEnabled: FieldRef<"TenantConfig", 'Boolean'>
+    readonly voiceDocumentation: FieldRef<"TenantConfig", 'Boolean'>
+    readonly patientPortalEnabled: FieldRef<"TenantConfig", 'Boolean'>
+    readonly onlineBookingEnabled: FieldRef<"TenantConfig", 'Boolean'>
+    readonly teledentalEnabled: FieldRef<"TenantConfig", 'Boolean'>
+    readonly cachedLicenses: FieldRef<"TenantConfig", 'Json'>
+    readonly cachedIntegrations: FieldRef<"TenantConfig", 'Json'>
+    readonly lastLicenseSync: FieldRef<"TenantConfig", 'DateTime'>
+    readonly lastIntegrationSync: FieldRef<"TenantConfig", 'DateTime'>
+    readonly createdAt: FieldRef<"TenantConfig", 'DateTime'>
+    readonly updatedAt: FieldRef<"TenantConfig", 'DateTime'>
   }
     
 
   // Custom InputTypes
   /**
-   * TenantConfiguration findUnique
+   * TenantConfig findUnique
    */
-  export type TenantConfigurationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type TenantConfigFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TenantConfiguration
+     * Select specific fields to fetch from the TenantConfig
      */
-    select?: TenantConfigurationSelect<ExtArgs> | null
+    select?: TenantConfigSelect<ExtArgs> | null
     /**
-     * Filter, which TenantConfiguration to fetch.
+     * Filter, which TenantConfig to fetch.
      */
-    where: TenantConfigurationWhereUniqueInput
+    where: TenantConfigWhereUniqueInput
   }
 
   /**
-   * TenantConfiguration findUniqueOrThrow
+   * TenantConfig findUniqueOrThrow
    */
-  export type TenantConfigurationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type TenantConfigFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TenantConfiguration
+     * Select specific fields to fetch from the TenantConfig
      */
-    select?: TenantConfigurationSelect<ExtArgs> | null
+    select?: TenantConfigSelect<ExtArgs> | null
     /**
-     * Filter, which TenantConfiguration to fetch.
+     * Filter, which TenantConfig to fetch.
      */
-    where: TenantConfigurationWhereUniqueInput
+    where: TenantConfigWhereUniqueInput
   }
 
   /**
-   * TenantConfiguration findFirst
+   * TenantConfig findFirst
    */
-  export type TenantConfigurationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type TenantConfigFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TenantConfiguration
+     * Select specific fields to fetch from the TenantConfig
      */
-    select?: TenantConfigurationSelect<ExtArgs> | null
+    select?: TenantConfigSelect<ExtArgs> | null
     /**
-     * Filter, which TenantConfiguration to fetch.
+     * Filter, which TenantConfig to fetch.
      */
-    where?: TenantConfigurationWhereInput
+    where?: TenantConfigWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of TenantConfigurations to fetch.
+     * Determine the order of TenantConfigs to fetch.
      */
-    orderBy?: TenantConfigurationOrderByWithRelationInput | TenantConfigurationOrderByWithRelationInput[]
+    orderBy?: TenantConfigOrderByWithRelationInput | TenantConfigOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for TenantConfigurations.
+     * Sets the position for searching for TenantConfigs.
      */
-    cursor?: TenantConfigurationWhereUniqueInput
+    cursor?: TenantConfigWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` TenantConfigurations from the position of the cursor.
+     * Take `±n` TenantConfigs from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` TenantConfigurations.
+     * Skip the first `n` TenantConfigs.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of TenantConfigurations.
+     * Filter by unique combinations of TenantConfigs.
      */
-    distinct?: TenantConfigurationScalarFieldEnum | TenantConfigurationScalarFieldEnum[]
+    distinct?: TenantConfigScalarFieldEnum | TenantConfigScalarFieldEnum[]
   }
 
   /**
-   * TenantConfiguration findFirstOrThrow
+   * TenantConfig findFirstOrThrow
    */
-  export type TenantConfigurationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type TenantConfigFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TenantConfiguration
+     * Select specific fields to fetch from the TenantConfig
      */
-    select?: TenantConfigurationSelect<ExtArgs> | null
+    select?: TenantConfigSelect<ExtArgs> | null
     /**
-     * Filter, which TenantConfiguration to fetch.
+     * Filter, which TenantConfig to fetch.
      */
-    where?: TenantConfigurationWhereInput
+    where?: TenantConfigWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of TenantConfigurations to fetch.
+     * Determine the order of TenantConfigs to fetch.
      */
-    orderBy?: TenantConfigurationOrderByWithRelationInput | TenantConfigurationOrderByWithRelationInput[]
+    orderBy?: TenantConfigOrderByWithRelationInput | TenantConfigOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for TenantConfigurations.
+     * Sets the position for searching for TenantConfigs.
      */
-    cursor?: TenantConfigurationWhereUniqueInput
+    cursor?: TenantConfigWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` TenantConfigurations from the position of the cursor.
+     * Take `±n` TenantConfigs from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` TenantConfigurations.
+     * Skip the first `n` TenantConfigs.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of TenantConfigurations.
+     * Filter by unique combinations of TenantConfigs.
      */
-    distinct?: TenantConfigurationScalarFieldEnum | TenantConfigurationScalarFieldEnum[]
+    distinct?: TenantConfigScalarFieldEnum | TenantConfigScalarFieldEnum[]
   }
 
   /**
-   * TenantConfiguration findMany
+   * TenantConfig findMany
    */
-  export type TenantConfigurationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type TenantConfigFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TenantConfiguration
+     * Select specific fields to fetch from the TenantConfig
      */
-    select?: TenantConfigurationSelect<ExtArgs> | null
+    select?: TenantConfigSelect<ExtArgs> | null
     /**
-     * Filter, which TenantConfigurations to fetch.
+     * Filter, which TenantConfigs to fetch.
      */
-    where?: TenantConfigurationWhereInput
+    where?: TenantConfigWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of TenantConfigurations to fetch.
+     * Determine the order of TenantConfigs to fetch.
      */
-    orderBy?: TenantConfigurationOrderByWithRelationInput | TenantConfigurationOrderByWithRelationInput[]
+    orderBy?: TenantConfigOrderByWithRelationInput | TenantConfigOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for listing TenantConfigurations.
+     * Sets the position for listing TenantConfigs.
      */
-    cursor?: TenantConfigurationWhereUniqueInput
+    cursor?: TenantConfigWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` TenantConfigurations from the position of the cursor.
+     * Take `±n` TenantConfigs from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` TenantConfigurations.
+     * Skip the first `n` TenantConfigs.
      */
     skip?: number
-    distinct?: TenantConfigurationScalarFieldEnum | TenantConfigurationScalarFieldEnum[]
+    distinct?: TenantConfigScalarFieldEnum | TenantConfigScalarFieldEnum[]
   }
 
   /**
-   * TenantConfiguration create
+   * TenantConfig create
    */
-  export type TenantConfigurationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type TenantConfigCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TenantConfiguration
+     * Select specific fields to fetch from the TenantConfig
      */
-    select?: TenantConfigurationSelect<ExtArgs> | null
+    select?: TenantConfigSelect<ExtArgs> | null
     /**
-     * The data needed to create a TenantConfiguration.
+     * The data needed to create a TenantConfig.
      */
-    data: XOR<TenantConfigurationCreateInput, TenantConfigurationUncheckedCreateInput>
+    data: XOR<TenantConfigCreateInput, TenantConfigUncheckedCreateInput>
   }
 
   /**
-   * TenantConfiguration createMany
+   * TenantConfig createMany
    */
-  export type TenantConfigurationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type TenantConfigCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to create many TenantConfigurations.
+     * The data used to create many TenantConfigs.
      */
-    data: TenantConfigurationCreateManyInput | TenantConfigurationCreateManyInput[]
+    data: TenantConfigCreateManyInput | TenantConfigCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * TenantConfiguration createManyAndReturn
+   * TenantConfig createManyAndReturn
    */
-  export type TenantConfigurationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type TenantConfigCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TenantConfiguration
+     * Select specific fields to fetch from the TenantConfig
      */
-    select?: TenantConfigurationSelectCreateManyAndReturn<ExtArgs> | null
+    select?: TenantConfigSelectCreateManyAndReturn<ExtArgs> | null
     /**
-     * The data used to create many TenantConfigurations.
+     * The data used to create many TenantConfigs.
      */
-    data: TenantConfigurationCreateManyInput | TenantConfigurationCreateManyInput[]
+    data: TenantConfigCreateManyInput | TenantConfigCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * TenantConfiguration update
+   * TenantConfig update
    */
-  export type TenantConfigurationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type TenantConfigUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TenantConfiguration
+     * Select specific fields to fetch from the TenantConfig
      */
-    select?: TenantConfigurationSelect<ExtArgs> | null
+    select?: TenantConfigSelect<ExtArgs> | null
     /**
-     * The data needed to update a TenantConfiguration.
+     * The data needed to update a TenantConfig.
      */
-    data: XOR<TenantConfigurationUpdateInput, TenantConfigurationUncheckedUpdateInput>
+    data: XOR<TenantConfigUpdateInput, TenantConfigUncheckedUpdateInput>
     /**
-     * Choose, which TenantConfiguration to update.
+     * Choose, which TenantConfig to update.
      */
-    where: TenantConfigurationWhereUniqueInput
+    where: TenantConfigWhereUniqueInput
   }
 
   /**
-   * TenantConfiguration updateMany
+   * TenantConfig updateMany
    */
-  export type TenantConfigurationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type TenantConfigUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to update TenantConfigurations.
+     * The data used to update TenantConfigs.
      */
-    data: XOR<TenantConfigurationUpdateManyMutationInput, TenantConfigurationUncheckedUpdateManyInput>
+    data: XOR<TenantConfigUpdateManyMutationInput, TenantConfigUncheckedUpdateManyInput>
     /**
-     * Filter which TenantConfigurations to update
+     * Filter which TenantConfigs to update
      */
-    where?: TenantConfigurationWhereInput
+    where?: TenantConfigWhereInput
   }
 
   /**
-   * TenantConfiguration upsert
+   * TenantConfig upsert
    */
-  export type TenantConfigurationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type TenantConfigUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TenantConfiguration
+     * Select specific fields to fetch from the TenantConfig
      */
-    select?: TenantConfigurationSelect<ExtArgs> | null
+    select?: TenantConfigSelect<ExtArgs> | null
     /**
-     * The filter to search for the TenantConfiguration to update in case it exists.
+     * The filter to search for the TenantConfig to update in case it exists.
      */
-    where: TenantConfigurationWhereUniqueInput
+    where: TenantConfigWhereUniqueInput
     /**
-     * In case the TenantConfiguration found by the `where` argument doesn't exist, create a new TenantConfiguration with this data.
+     * In case the TenantConfig found by the `where` argument doesn't exist, create a new TenantConfig with this data.
      */
-    create: XOR<TenantConfigurationCreateInput, TenantConfigurationUncheckedCreateInput>
+    create: XOR<TenantConfigCreateInput, TenantConfigUncheckedCreateInput>
     /**
-     * In case the TenantConfiguration was found with the provided `where` argument, update it with this data.
+     * In case the TenantConfig was found with the provided `where` argument, update it with this data.
      */
-    update: XOR<TenantConfigurationUpdateInput, TenantConfigurationUncheckedUpdateInput>
+    update: XOR<TenantConfigUpdateInput, TenantConfigUncheckedUpdateInput>
   }
 
   /**
-   * TenantConfiguration delete
+   * TenantConfig delete
    */
-  export type TenantConfigurationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type TenantConfigDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TenantConfiguration
+     * Select specific fields to fetch from the TenantConfig
      */
-    select?: TenantConfigurationSelect<ExtArgs> | null
+    select?: TenantConfigSelect<ExtArgs> | null
     /**
-     * Filter which TenantConfiguration to delete.
+     * Filter which TenantConfig to delete.
      */
-    where: TenantConfigurationWhereUniqueInput
+    where: TenantConfigWhereUniqueInput
   }
 
   /**
-   * TenantConfiguration deleteMany
+   * TenantConfig deleteMany
    */
-  export type TenantConfigurationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type TenantConfigDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which TenantConfigurations to delete
+     * Filter which TenantConfigs to delete
      */
-    where?: TenantConfigurationWhereInput
+    where?: TenantConfigWhereInput
   }
 
   /**
-   * TenantConfiguration without action
+   * TenantConfig without action
    */
-  export type TenantConfigurationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type TenantConfigDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the TenantConfiguration
+     * Select specific fields to fetch from the TenantConfig
      */
-    select?: TenantConfigurationSelect<ExtArgs> | null
+    select?: TenantConfigSelect<ExtArgs> | null
+  }
+
+
+  /**
+   * Model User
+   */
+
+  export type AggregateUser = {
+    _count: UserCountAggregateOutputType | null
+    _min: UserMinAggregateOutputType | null
+    _max: UserMaxAggregateOutputType | null
+  }
+
+  export type UserMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    email: string | null
+    firstName: string | null
+    lastName: string | null
+    phone: string | null
+    avatar: string | null
+    role: string | null
+    isActive: boolean | null
+    staffType: string | null
+    specialty: string | null
+    qualification: string | null
+    registrationNo: string | null
+    licenseNumber: string | null
+    licenseState: string | null
+    licenseExpiry: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type UserMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    email: string | null
+    firstName: string | null
+    lastName: string | null
+    phone: string | null
+    avatar: string | null
+    role: string | null
+    isActive: boolean | null
+    staffType: string | null
+    specialty: string | null
+    qualification: string | null
+    registrationNo: string | null
+    licenseNumber: string | null
+    licenseState: string | null
+    licenseExpiry: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type UserCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    email: number
+    firstName: number
+    lastName: number
+    phone: number
+    avatar: number
+    role: number
+    isActive: number
+    staffType: number
+    specialty: number
+    qualification: number
+    registrationNo: number
+    licenseNumber: number
+    licenseState: number
+    licenseExpiry: number
+    workingDays: number
+    workingHours: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type UserMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    email?: true
+    firstName?: true
+    lastName?: true
+    phone?: true
+    avatar?: true
+    role?: true
+    isActive?: true
+    staffType?: true
+    specialty?: true
+    qualification?: true
+    registrationNo?: true
+    licenseNumber?: true
+    licenseState?: true
+    licenseExpiry?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type UserMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    email?: true
+    firstName?: true
+    lastName?: true
+    phone?: true
+    avatar?: true
+    role?: true
+    isActive?: true
+    staffType?: true
+    specialty?: true
+    qualification?: true
+    registrationNo?: true
+    licenseNumber?: true
+    licenseState?: true
+    licenseExpiry?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type UserCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    email?: true
+    firstName?: true
+    lastName?: true
+    phone?: true
+    avatar?: true
+    role?: true
+    isActive?: true
+    staffType?: true
+    specialty?: true
+    qualification?: true
+    registrationNo?: true
+    licenseNumber?: true
+    licenseState?: true
+    licenseExpiry?: true
+    workingDays?: true
+    workingHours?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type UserAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which User to aggregate.
+     */
+    where?: UserWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Users to fetch.
+     */
+    orderBy?: UserOrderByWithRelationInput | UserOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: UserWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Users from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Users.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Users
+    **/
+    _count?: true | UserCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: UserMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: UserMaxAggregateInputType
+  }
+
+  export type GetUserAggregateType<T extends UserAggregateArgs> = {
+        [P in keyof T & keyof AggregateUser]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateUser[P]>
+      : GetScalarType<T[P], AggregateUser[P]>
+  }
+
+
+
+
+  export type UserGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UserWhereInput
+    orderBy?: UserOrderByWithAggregationInput | UserOrderByWithAggregationInput[]
+    by: UserScalarFieldEnum[] | UserScalarFieldEnum
+    having?: UserScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: UserCountAggregateInputType | true
+    _min?: UserMinAggregateInputType
+    _max?: UserMaxAggregateInputType
+  }
+
+  export type UserGroupByOutputType = {
+    id: string
+    tenantId: string
+    email: string
+    firstName: string
+    lastName: string
+    phone: string
+    avatar: string | null
+    role: string
+    isActive: boolean
+    staffType: string | null
+    specialty: string | null
+    qualification: string | null
+    registrationNo: string | null
+    licenseNumber: string | null
+    licenseState: string | null
+    licenseExpiry: Date | null
+    workingDays: JsonValue | null
+    workingHours: JsonValue | null
+    createdAt: Date
+    updatedAt: Date
+    _count: UserCountAggregateOutputType | null
+    _min: UserMinAggregateOutputType | null
+    _max: UserMaxAggregateOutputType | null
+  }
+
+  type GetUserGroupByPayload<T extends UserGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<UserGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof UserGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], UserGroupByOutputType[P]>
+            : GetScalarType<T[P], UserGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type UserSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    email?: boolean
+    firstName?: boolean
+    lastName?: boolean
+    phone?: boolean
+    avatar?: boolean
+    role?: boolean
+    isActive?: boolean
+    staffType?: boolean
+    specialty?: boolean
+    qualification?: boolean
+    registrationNo?: boolean
+    licenseNumber?: boolean
+    licenseState?: boolean
+    licenseExpiry?: boolean
+    workingDays?: boolean
+    workingHours?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    sessions?: boolean | User$sessionsArgs<ExtArgs>
+    _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["user"]>
+
+  export type UserSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    email?: boolean
+    firstName?: boolean
+    lastName?: boolean
+    phone?: boolean
+    avatar?: boolean
+    role?: boolean
+    isActive?: boolean
+    staffType?: boolean
+    specialty?: boolean
+    qualification?: boolean
+    registrationNo?: boolean
+    licenseNumber?: boolean
+    licenseState?: boolean
+    licenseExpiry?: boolean
+    workingDays?: boolean
+    workingHours?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["user"]>
+
+  export type UserSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    email?: boolean
+    firstName?: boolean
+    lastName?: boolean
+    phone?: boolean
+    avatar?: boolean
+    role?: boolean
+    isActive?: boolean
+    staffType?: boolean
+    specialty?: boolean
+    qualification?: boolean
+    registrationNo?: boolean
+    licenseNumber?: boolean
+    licenseState?: boolean
+    licenseExpiry?: boolean
+    workingDays?: boolean
+    workingHours?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    sessions?: boolean | User$sessionsArgs<ExtArgs>
+    _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $UserPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "User"
+    objects: {
+      sessions: Prisma.$UserSessionPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      email: string
+      firstName: string
+      lastName: string
+      phone: string
+      avatar: string | null
+      role: string
+      isActive: boolean
+      staffType: string | null
+      specialty: string | null
+      qualification: string | null
+      registrationNo: string | null
+      licenseNumber: string | null
+      licenseState: string | null
+      licenseExpiry: Date | null
+      workingDays: Prisma.JsonValue | null
+      workingHours: Prisma.JsonValue | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["user"]>
+    composites: {}
+  }
+
+  type UserGetPayload<S extends boolean | null | undefined | UserDefaultArgs> = $Result.GetResult<Prisma.$UserPayload, S>
+
+  type UserCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<UserFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: UserCountAggregateInputType | true
+    }
+
+  export interface UserDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['User'], meta: { name: 'User' } }
+    /**
+     * Find zero or one User that matches the filter.
+     * @param {UserFindUniqueArgs} args - Arguments to find a User
+     * @example
+     * // Get one User
+     * const user = await prisma.user.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends UserFindUniqueArgs>(args: SelectSubset<T, UserFindUniqueArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one User that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {UserFindUniqueOrThrowArgs} args - Arguments to find a User
+     * @example
+     * // Get one User
+     * const user = await prisma.user.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends UserFindUniqueOrThrowArgs>(args: SelectSubset<T, UserFindUniqueOrThrowArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first User that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserFindFirstArgs} args - Arguments to find a User
+     * @example
+     * // Get one User
+     * const user = await prisma.user.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends UserFindFirstArgs>(args?: SelectSubset<T, UserFindFirstArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first User that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserFindFirstOrThrowArgs} args - Arguments to find a User
+     * @example
+     * // Get one User
+     * const user = await prisma.user.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends UserFindFirstOrThrowArgs>(args?: SelectSubset<T, UserFindFirstOrThrowArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more Users that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Users
+     * const users = await prisma.user.findMany()
+     * 
+     * // Get first 10 Users
+     * const users = await prisma.user.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const userWithIdOnly = await prisma.user.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends UserFindManyArgs>(args?: SelectSubset<T, UserFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a User.
+     * @param {UserCreateArgs} args - Arguments to create a User.
+     * @example
+     * // Create one User
+     * const User = await prisma.user.create({
+     *   data: {
+     *     // ... data to create a User
+     *   }
+     * })
+     * 
+     */
+    create<T extends UserCreateArgs>(args: SelectSubset<T, UserCreateArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many Users.
+     * @param {UserCreateManyArgs} args - Arguments to create many Users.
+     * @example
+     * // Create many Users
+     * const user = await prisma.user.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends UserCreateManyArgs>(args?: SelectSubset<T, UserCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Users and returns the data saved in the database.
+     * @param {UserCreateManyAndReturnArgs} args - Arguments to create many Users.
+     * @example
+     * // Create many Users
+     * const user = await prisma.user.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Users and only return the `id`
+     * const userWithIdOnly = await prisma.user.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends UserCreateManyAndReturnArgs>(args?: SelectSubset<T, UserCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a User.
+     * @param {UserDeleteArgs} args - Arguments to delete one User.
+     * @example
+     * // Delete one User
+     * const User = await prisma.user.delete({
+     *   where: {
+     *     // ... filter to delete one User
+     *   }
+     * })
+     * 
+     */
+    delete<T extends UserDeleteArgs>(args: SelectSubset<T, UserDeleteArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one User.
+     * @param {UserUpdateArgs} args - Arguments to update one User.
+     * @example
+     * // Update one User
+     * const user = await prisma.user.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends UserUpdateArgs>(args: SelectSubset<T, UserUpdateArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more Users.
+     * @param {UserDeleteManyArgs} args - Arguments to filter Users to delete.
+     * @example
+     * // Delete a few Users
+     * const { count } = await prisma.user.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends UserDeleteManyArgs>(args?: SelectSubset<T, UserDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Users.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Users
+     * const user = await prisma.user.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends UserUpdateManyArgs>(args: SelectSubset<T, UserUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one User.
+     * @param {UserUpsertArgs} args - Arguments to update or create a User.
+     * @example
+     * // Update or create a User
+     * const user = await prisma.user.upsert({
+     *   create: {
+     *     // ... data to create a User
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the User we want to update
+     *   }
+     * })
+     */
+    upsert<T extends UserUpsertArgs>(args: SelectSubset<T, UserUpsertArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of Users.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserCountArgs} args - Arguments to filter Users to count.
+     * @example
+     * // Count the number of Users
+     * const count = await prisma.user.count({
+     *   where: {
+     *     // ... the filter for the Users we want to count
+     *   }
+     * })
+    **/
+    count<T extends UserCountArgs>(
+      args?: Subset<T, UserCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], UserCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a User.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends UserAggregateArgs>(args: Subset<T, UserAggregateArgs>): Prisma.PrismaPromise<GetUserAggregateType<T>>
+
+    /**
+     * Group by User.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends UserGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: UserGroupByArgs['orderBy'] }
+        : { orderBy?: UserGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, UserGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetUserGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the User model
+   */
+  readonly fields: UserFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for User.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__UserClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    sessions<T extends User$sessionsArgs<ExtArgs> = {}>(args?: Subset<T, User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserSessionPayload<ExtArgs>, T, "findMany"> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the User model
+   */ 
+  interface UserFieldRefs {
+    readonly id: FieldRef<"User", 'String'>
+    readonly tenantId: FieldRef<"User", 'String'>
+    readonly email: FieldRef<"User", 'String'>
+    readonly firstName: FieldRef<"User", 'String'>
+    readonly lastName: FieldRef<"User", 'String'>
+    readonly phone: FieldRef<"User", 'String'>
+    readonly avatar: FieldRef<"User", 'String'>
+    readonly role: FieldRef<"User", 'String'>
+    readonly isActive: FieldRef<"User", 'Boolean'>
+    readonly staffType: FieldRef<"User", 'String'>
+    readonly specialty: FieldRef<"User", 'String'>
+    readonly qualification: FieldRef<"User", 'String'>
+    readonly registrationNo: FieldRef<"User", 'String'>
+    readonly licenseNumber: FieldRef<"User", 'String'>
+    readonly licenseState: FieldRef<"User", 'String'>
+    readonly licenseExpiry: FieldRef<"User", 'DateTime'>
+    readonly workingDays: FieldRef<"User", 'Json'>
+    readonly workingHours: FieldRef<"User", 'Json'>
+    readonly createdAt: FieldRef<"User", 'DateTime'>
+    readonly updatedAt: FieldRef<"User", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * User findUnique
+   */
+  export type UserFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    /**
+     * Filter, which User to fetch.
+     */
+    where: UserWhereUniqueInput
+  }
+
+  /**
+   * User findUniqueOrThrow
+   */
+  export type UserFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    /**
+     * Filter, which User to fetch.
+     */
+    where: UserWhereUniqueInput
+  }
+
+  /**
+   * User findFirst
+   */
+  export type UserFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    /**
+     * Filter, which User to fetch.
+     */
+    where?: UserWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Users to fetch.
+     */
+    orderBy?: UserOrderByWithRelationInput | UserOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Users.
+     */
+    cursor?: UserWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Users from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Users.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Users.
+     */
+    distinct?: UserScalarFieldEnum | UserScalarFieldEnum[]
+  }
+
+  /**
+   * User findFirstOrThrow
+   */
+  export type UserFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    /**
+     * Filter, which User to fetch.
+     */
+    where?: UserWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Users to fetch.
+     */
+    orderBy?: UserOrderByWithRelationInput | UserOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Users.
+     */
+    cursor?: UserWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Users from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Users.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Users.
+     */
+    distinct?: UserScalarFieldEnum | UserScalarFieldEnum[]
+  }
+
+  /**
+   * User findMany
+   */
+  export type UserFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    /**
+     * Filter, which Users to fetch.
+     */
+    where?: UserWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Users to fetch.
+     */
+    orderBy?: UserOrderByWithRelationInput | UserOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Users.
+     */
+    cursor?: UserWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Users from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Users.
+     */
+    skip?: number
+    distinct?: UserScalarFieldEnum | UserScalarFieldEnum[]
+  }
+
+  /**
+   * User create
+   */
+  export type UserCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    /**
+     * The data needed to create a User.
+     */
+    data: XOR<UserCreateInput, UserUncheckedCreateInput>
+  }
+
+  /**
+   * User createMany
+   */
+  export type UserCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Users.
+     */
+    data: UserCreateManyInput | UserCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * User createManyAndReturn
+   */
+  export type UserCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many Users.
+     */
+    data: UserCreateManyInput | UserCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * User update
+   */
+  export type UserUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    /**
+     * The data needed to update a User.
+     */
+    data: XOR<UserUpdateInput, UserUncheckedUpdateInput>
+    /**
+     * Choose, which User to update.
+     */
+    where: UserWhereUniqueInput
+  }
+
+  /**
+   * User updateMany
+   */
+  export type UserUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Users.
+     */
+    data: XOR<UserUpdateManyMutationInput, UserUncheckedUpdateManyInput>
+    /**
+     * Filter which Users to update
+     */
+    where?: UserWhereInput
+  }
+
+  /**
+   * User upsert
+   */
+  export type UserUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    /**
+     * The filter to search for the User to update in case it exists.
+     */
+    where: UserWhereUniqueInput
+    /**
+     * In case the User found by the `where` argument doesn't exist, create a new User with this data.
+     */
+    create: XOR<UserCreateInput, UserUncheckedCreateInput>
+    /**
+     * In case the User was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<UserUpdateInput, UserUncheckedUpdateInput>
+  }
+
+  /**
+   * User delete
+   */
+  export type UserDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    /**
+     * Filter which User to delete.
+     */
+    where: UserWhereUniqueInput
+  }
+
+  /**
+   * User deleteMany
+   */
+  export type UserDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Users to delete
+     */
+    where?: UserWhereInput
+  }
+
+  /**
+   * User.sessions
+   */
+  export type User$sessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserSession
+     */
+    select?: UserSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserSessionInclude<ExtArgs> | null
+    where?: UserSessionWhereInput
+    orderBy?: UserSessionOrderByWithRelationInput | UserSessionOrderByWithRelationInput[]
+    cursor?: UserSessionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: UserSessionScalarFieldEnum | UserSessionScalarFieldEnum[]
+  }
+
+  /**
+   * User without action
+   */
+  export type UserDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model UserSession
+   */
+
+  export type AggregateUserSession = {
+    _count: UserSessionCountAggregateOutputType | null
+    _min: UserSessionMinAggregateOutputType | null
+    _max: UserSessionMaxAggregateOutputType | null
+  }
+
+  export type UserSessionMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    userId: string | null
+    portal: string | null
+    sessionToken: string | null
+    refreshToken: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    deviceFingerprint: string | null
+    isActive: boolean | null
+    isRevoked: boolean | null
+    revokedAt: Date | null
+    revokedBy: string | null
+    revokedReason: string | null
+    createdAt: Date | null
+    lastActivityAt: Date | null
+    expiresAt: Date | null
+  }
+
+  export type UserSessionMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    userId: string | null
+    portal: string | null
+    sessionToken: string | null
+    refreshToken: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    deviceFingerprint: string | null
+    isActive: boolean | null
+    isRevoked: boolean | null
+    revokedAt: Date | null
+    revokedBy: string | null
+    revokedReason: string | null
+    createdAt: Date | null
+    lastActivityAt: Date | null
+    expiresAt: Date | null
+  }
+
+  export type UserSessionCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    userId: number
+    portal: number
+    sessionToken: number
+    refreshToken: number
+    ipAddress: number
+    userAgent: number
+    deviceFingerprint: number
+    isActive: number
+    isRevoked: number
+    revokedAt: number
+    revokedBy: number
+    revokedReason: number
+    createdAt: number
+    lastActivityAt: number
+    expiresAt: number
+    _all: number
+  }
+
+
+  export type UserSessionMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    userId?: true
+    portal?: true
+    sessionToken?: true
+    refreshToken?: true
+    ipAddress?: true
+    userAgent?: true
+    deviceFingerprint?: true
+    isActive?: true
+    isRevoked?: true
+    revokedAt?: true
+    revokedBy?: true
+    revokedReason?: true
+    createdAt?: true
+    lastActivityAt?: true
+    expiresAt?: true
+  }
+
+  export type UserSessionMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    userId?: true
+    portal?: true
+    sessionToken?: true
+    refreshToken?: true
+    ipAddress?: true
+    userAgent?: true
+    deviceFingerprint?: true
+    isActive?: true
+    isRevoked?: true
+    revokedAt?: true
+    revokedBy?: true
+    revokedReason?: true
+    createdAt?: true
+    lastActivityAt?: true
+    expiresAt?: true
+  }
+
+  export type UserSessionCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    userId?: true
+    portal?: true
+    sessionToken?: true
+    refreshToken?: true
+    ipAddress?: true
+    userAgent?: true
+    deviceFingerprint?: true
+    isActive?: true
+    isRevoked?: true
+    revokedAt?: true
+    revokedBy?: true
+    revokedReason?: true
+    createdAt?: true
+    lastActivityAt?: true
+    expiresAt?: true
+    _all?: true
+  }
+
+  export type UserSessionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which UserSession to aggregate.
+     */
+    where?: UserSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserSessions to fetch.
+     */
+    orderBy?: UserSessionOrderByWithRelationInput | UserSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: UserSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned UserSessions
+    **/
+    _count?: true | UserSessionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: UserSessionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: UserSessionMaxAggregateInputType
+  }
+
+  export type GetUserSessionAggregateType<T extends UserSessionAggregateArgs> = {
+        [P in keyof T & keyof AggregateUserSession]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateUserSession[P]>
+      : GetScalarType<T[P], AggregateUserSession[P]>
+  }
+
+
+
+
+  export type UserSessionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UserSessionWhereInput
+    orderBy?: UserSessionOrderByWithAggregationInput | UserSessionOrderByWithAggregationInput[]
+    by: UserSessionScalarFieldEnum[] | UserSessionScalarFieldEnum
+    having?: UserSessionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: UserSessionCountAggregateInputType | true
+    _min?: UserSessionMinAggregateInputType
+    _max?: UserSessionMaxAggregateInputType
+  }
+
+  export type UserSessionGroupByOutputType = {
+    id: string
+    tenantId: string
+    userId: string
+    portal: string
+    sessionToken: string
+    refreshToken: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    deviceFingerprint: string | null
+    isActive: boolean
+    isRevoked: boolean
+    revokedAt: Date | null
+    revokedBy: string | null
+    revokedReason: string | null
+    createdAt: Date
+    lastActivityAt: Date
+    expiresAt: Date
+    _count: UserSessionCountAggregateOutputType | null
+    _min: UserSessionMinAggregateOutputType | null
+    _max: UserSessionMaxAggregateOutputType | null
+  }
+
+  type GetUserSessionGroupByPayload<T extends UserSessionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<UserSessionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof UserSessionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], UserSessionGroupByOutputType[P]>
+            : GetScalarType<T[P], UserSessionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type UserSessionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    userId?: boolean
+    portal?: boolean
+    sessionToken?: boolean
+    refreshToken?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    deviceFingerprint?: boolean
+    isActive?: boolean
+    isRevoked?: boolean
+    revokedAt?: boolean
+    revokedBy?: boolean
+    revokedReason?: boolean
+    createdAt?: boolean
+    lastActivityAt?: boolean
+    expiresAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["userSession"]>
+
+  export type UserSessionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    userId?: boolean
+    portal?: boolean
+    sessionToken?: boolean
+    refreshToken?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    deviceFingerprint?: boolean
+    isActive?: boolean
+    isRevoked?: boolean
+    revokedAt?: boolean
+    revokedBy?: boolean
+    revokedReason?: boolean
+    createdAt?: boolean
+    lastActivityAt?: boolean
+    expiresAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["userSession"]>
+
+  export type UserSessionSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    userId?: boolean
+    portal?: boolean
+    sessionToken?: boolean
+    refreshToken?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    deviceFingerprint?: boolean
+    isActive?: boolean
+    isRevoked?: boolean
+    revokedAt?: boolean
+    revokedBy?: boolean
+    revokedReason?: boolean
+    createdAt?: boolean
+    lastActivityAt?: boolean
+    expiresAt?: boolean
+  }
+
+  export type UserSessionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type UserSessionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $UserSessionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "UserSession"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      userId: string
+      portal: string
+      sessionToken: string
+      refreshToken: string | null
+      ipAddress: string | null
+      userAgent: string | null
+      deviceFingerprint: string | null
+      isActive: boolean
+      isRevoked: boolean
+      revokedAt: Date | null
+      revokedBy: string | null
+      revokedReason: string | null
+      createdAt: Date
+      lastActivityAt: Date
+      expiresAt: Date
+    }, ExtArgs["result"]["userSession"]>
+    composites: {}
+  }
+
+  type UserSessionGetPayload<S extends boolean | null | undefined | UserSessionDefaultArgs> = $Result.GetResult<Prisma.$UserSessionPayload, S>
+
+  type UserSessionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<UserSessionFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: UserSessionCountAggregateInputType | true
+    }
+
+  export interface UserSessionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['UserSession'], meta: { name: 'UserSession' } }
+    /**
+     * Find zero or one UserSession that matches the filter.
+     * @param {UserSessionFindUniqueArgs} args - Arguments to find a UserSession
+     * @example
+     * // Get one UserSession
+     * const userSession = await prisma.userSession.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends UserSessionFindUniqueArgs>(args: SelectSubset<T, UserSessionFindUniqueArgs<ExtArgs>>): Prisma__UserSessionClient<$Result.GetResult<Prisma.$UserSessionPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one UserSession that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {UserSessionFindUniqueOrThrowArgs} args - Arguments to find a UserSession
+     * @example
+     * // Get one UserSession
+     * const userSession = await prisma.userSession.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends UserSessionFindUniqueOrThrowArgs>(args: SelectSubset<T, UserSessionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__UserSessionClient<$Result.GetResult<Prisma.$UserSessionPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first UserSession that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserSessionFindFirstArgs} args - Arguments to find a UserSession
+     * @example
+     * // Get one UserSession
+     * const userSession = await prisma.userSession.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends UserSessionFindFirstArgs>(args?: SelectSubset<T, UserSessionFindFirstArgs<ExtArgs>>): Prisma__UserSessionClient<$Result.GetResult<Prisma.$UserSessionPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first UserSession that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserSessionFindFirstOrThrowArgs} args - Arguments to find a UserSession
+     * @example
+     * // Get one UserSession
+     * const userSession = await prisma.userSession.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends UserSessionFindFirstOrThrowArgs>(args?: SelectSubset<T, UserSessionFindFirstOrThrowArgs<ExtArgs>>): Prisma__UserSessionClient<$Result.GetResult<Prisma.$UserSessionPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more UserSessions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserSessionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all UserSessions
+     * const userSessions = await prisma.userSession.findMany()
+     * 
+     * // Get first 10 UserSessions
+     * const userSessions = await prisma.userSession.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const userSessionWithIdOnly = await prisma.userSession.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends UserSessionFindManyArgs>(args?: SelectSubset<T, UserSessionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserSessionPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a UserSession.
+     * @param {UserSessionCreateArgs} args - Arguments to create a UserSession.
+     * @example
+     * // Create one UserSession
+     * const UserSession = await prisma.userSession.create({
+     *   data: {
+     *     // ... data to create a UserSession
+     *   }
+     * })
+     * 
+     */
+    create<T extends UserSessionCreateArgs>(args: SelectSubset<T, UserSessionCreateArgs<ExtArgs>>): Prisma__UserSessionClient<$Result.GetResult<Prisma.$UserSessionPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many UserSessions.
+     * @param {UserSessionCreateManyArgs} args - Arguments to create many UserSessions.
+     * @example
+     * // Create many UserSessions
+     * const userSession = await prisma.userSession.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends UserSessionCreateManyArgs>(args?: SelectSubset<T, UserSessionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many UserSessions and returns the data saved in the database.
+     * @param {UserSessionCreateManyAndReturnArgs} args - Arguments to create many UserSessions.
+     * @example
+     * // Create many UserSessions
+     * const userSession = await prisma.userSession.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many UserSessions and only return the `id`
+     * const userSessionWithIdOnly = await prisma.userSession.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends UserSessionCreateManyAndReturnArgs>(args?: SelectSubset<T, UserSessionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserSessionPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a UserSession.
+     * @param {UserSessionDeleteArgs} args - Arguments to delete one UserSession.
+     * @example
+     * // Delete one UserSession
+     * const UserSession = await prisma.userSession.delete({
+     *   where: {
+     *     // ... filter to delete one UserSession
+     *   }
+     * })
+     * 
+     */
+    delete<T extends UserSessionDeleteArgs>(args: SelectSubset<T, UserSessionDeleteArgs<ExtArgs>>): Prisma__UserSessionClient<$Result.GetResult<Prisma.$UserSessionPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one UserSession.
+     * @param {UserSessionUpdateArgs} args - Arguments to update one UserSession.
+     * @example
+     * // Update one UserSession
+     * const userSession = await prisma.userSession.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends UserSessionUpdateArgs>(args: SelectSubset<T, UserSessionUpdateArgs<ExtArgs>>): Prisma__UserSessionClient<$Result.GetResult<Prisma.$UserSessionPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more UserSessions.
+     * @param {UserSessionDeleteManyArgs} args - Arguments to filter UserSessions to delete.
+     * @example
+     * // Delete a few UserSessions
+     * const { count } = await prisma.userSession.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends UserSessionDeleteManyArgs>(args?: SelectSubset<T, UserSessionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more UserSessions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserSessionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many UserSessions
+     * const userSession = await prisma.userSession.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends UserSessionUpdateManyArgs>(args: SelectSubset<T, UserSessionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one UserSession.
+     * @param {UserSessionUpsertArgs} args - Arguments to update or create a UserSession.
+     * @example
+     * // Update or create a UserSession
+     * const userSession = await prisma.userSession.upsert({
+     *   create: {
+     *     // ... data to create a UserSession
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the UserSession we want to update
+     *   }
+     * })
+     */
+    upsert<T extends UserSessionUpsertArgs>(args: SelectSubset<T, UserSessionUpsertArgs<ExtArgs>>): Prisma__UserSessionClient<$Result.GetResult<Prisma.$UserSessionPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of UserSessions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserSessionCountArgs} args - Arguments to filter UserSessions to count.
+     * @example
+     * // Count the number of UserSessions
+     * const count = await prisma.userSession.count({
+     *   where: {
+     *     // ... the filter for the UserSessions we want to count
+     *   }
+     * })
+    **/
+    count<T extends UserSessionCountArgs>(
+      args?: Subset<T, UserSessionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], UserSessionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a UserSession.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserSessionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends UserSessionAggregateArgs>(args: Subset<T, UserSessionAggregateArgs>): Prisma.PrismaPromise<GetUserSessionAggregateType<T>>
+
+    /**
+     * Group by UserSession.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UserSessionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends UserSessionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: UserSessionGroupByArgs['orderBy'] }
+        : { orderBy?: UserSessionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, UserSessionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetUserSessionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the UserSession model
+   */
+  readonly fields: UserSessionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for UserSession.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__UserSessionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the UserSession model
+   */ 
+  interface UserSessionFieldRefs {
+    readonly id: FieldRef<"UserSession", 'String'>
+    readonly tenantId: FieldRef<"UserSession", 'String'>
+    readonly userId: FieldRef<"UserSession", 'String'>
+    readonly portal: FieldRef<"UserSession", 'String'>
+    readonly sessionToken: FieldRef<"UserSession", 'String'>
+    readonly refreshToken: FieldRef<"UserSession", 'String'>
+    readonly ipAddress: FieldRef<"UserSession", 'String'>
+    readonly userAgent: FieldRef<"UserSession", 'String'>
+    readonly deviceFingerprint: FieldRef<"UserSession", 'String'>
+    readonly isActive: FieldRef<"UserSession", 'Boolean'>
+    readonly isRevoked: FieldRef<"UserSession", 'Boolean'>
+    readonly revokedAt: FieldRef<"UserSession", 'DateTime'>
+    readonly revokedBy: FieldRef<"UserSession", 'String'>
+    readonly revokedReason: FieldRef<"UserSession", 'String'>
+    readonly createdAt: FieldRef<"UserSession", 'DateTime'>
+    readonly lastActivityAt: FieldRef<"UserSession", 'DateTime'>
+    readonly expiresAt: FieldRef<"UserSession", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * UserSession findUnique
+   */
+  export type UserSessionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserSession
+     */
+    select?: UserSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which UserSession to fetch.
+     */
+    where: UserSessionWhereUniqueInput
+  }
+
+  /**
+   * UserSession findUniqueOrThrow
+   */
+  export type UserSessionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserSession
+     */
+    select?: UserSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which UserSession to fetch.
+     */
+    where: UserSessionWhereUniqueInput
+  }
+
+  /**
+   * UserSession findFirst
+   */
+  export type UserSessionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserSession
+     */
+    select?: UserSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which UserSession to fetch.
+     */
+    where?: UserSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserSessions to fetch.
+     */
+    orderBy?: UserSessionOrderByWithRelationInput | UserSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for UserSessions.
+     */
+    cursor?: UserSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of UserSessions.
+     */
+    distinct?: UserSessionScalarFieldEnum | UserSessionScalarFieldEnum[]
+  }
+
+  /**
+   * UserSession findFirstOrThrow
+   */
+  export type UserSessionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserSession
+     */
+    select?: UserSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which UserSession to fetch.
+     */
+    where?: UserSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserSessions to fetch.
+     */
+    orderBy?: UserSessionOrderByWithRelationInput | UserSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for UserSessions.
+     */
+    cursor?: UserSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of UserSessions.
+     */
+    distinct?: UserSessionScalarFieldEnum | UserSessionScalarFieldEnum[]
+  }
+
+  /**
+   * UserSession findMany
+   */
+  export type UserSessionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserSession
+     */
+    select?: UserSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which UserSessions to fetch.
+     */
+    where?: UserSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of UserSessions to fetch.
+     */
+    orderBy?: UserSessionOrderByWithRelationInput | UserSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing UserSessions.
+     */
+    cursor?: UserSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` UserSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` UserSessions.
+     */
+    skip?: number
+    distinct?: UserSessionScalarFieldEnum | UserSessionScalarFieldEnum[]
+  }
+
+  /**
+   * UserSession create
+   */
+  export type UserSessionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserSession
+     */
+    select?: UserSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserSessionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a UserSession.
+     */
+    data: XOR<UserSessionCreateInput, UserSessionUncheckedCreateInput>
+  }
+
+  /**
+   * UserSession createMany
+   */
+  export type UserSessionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many UserSessions.
+     */
+    data: UserSessionCreateManyInput | UserSessionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * UserSession createManyAndReturn
+   */
+  export type UserSessionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserSession
+     */
+    select?: UserSessionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many UserSessions.
+     */
+    data: UserSessionCreateManyInput | UserSessionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserSessionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * UserSession update
+   */
+  export type UserSessionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserSession
+     */
+    select?: UserSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserSessionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a UserSession.
+     */
+    data: XOR<UserSessionUpdateInput, UserSessionUncheckedUpdateInput>
+    /**
+     * Choose, which UserSession to update.
+     */
+    where: UserSessionWhereUniqueInput
+  }
+
+  /**
+   * UserSession updateMany
+   */
+  export type UserSessionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update UserSessions.
+     */
+    data: XOR<UserSessionUpdateManyMutationInput, UserSessionUncheckedUpdateManyInput>
+    /**
+     * Filter which UserSessions to update
+     */
+    where?: UserSessionWhereInput
+  }
+
+  /**
+   * UserSession upsert
+   */
+  export type UserSessionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserSession
+     */
+    select?: UserSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserSessionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the UserSession to update in case it exists.
+     */
+    where: UserSessionWhereUniqueInput
+    /**
+     * In case the UserSession found by the `where` argument doesn't exist, create a new UserSession with this data.
+     */
+    create: XOR<UserSessionCreateInput, UserSessionUncheckedCreateInput>
+    /**
+     * In case the UserSession was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<UserSessionUpdateInput, UserSessionUncheckedUpdateInput>
+  }
+
+  /**
+   * UserSession delete
+   */
+  export type UserSessionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserSession
+     */
+    select?: UserSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserSessionInclude<ExtArgs> | null
+    /**
+     * Filter which UserSession to delete.
+     */
+    where: UserSessionWhereUniqueInput
+  }
+
+  /**
+   * UserSession deleteMany
+   */
+  export type UserSessionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which UserSessions to delete
+     */
+    where?: UserSessionWhereInput
+  }
+
+  /**
+   * UserSession without action
+   */
+  export type UserSessionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserSession
+     */
+    select?: UserSessionSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserSessionInclude<ExtArgs> | null
   }
 
 
@@ -117888,10 +120392,14 @@ export namespace Prisma {
   export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
-  export const TenantConfigurationScalarFieldEnum: {
+  export const TenantConfigScalarFieldEnum: {
     id: 'id',
     tenantId: 'tenantId',
-    practiceName: 'practiceName',
+    tenantName: 'tenantName',
+    deploymentModel: 'deploymentModel',
+    databaseConnectionString: 'databaseConnectionString',
+    superAdminApiUrl: 'superAdminApiUrl',
+    superAdminApiKey: 'superAdminApiKey',
     legalName: 'legalName',
     addressLine1: 'addressLine1',
     addressLine2: 'addressLine2',
@@ -117913,6 +120421,7 @@ export namespace Prisma {
     dciCompliant: 'dciCompliant',
     workingHoursStart: 'workingHoursStart',
     workingHoursEnd: 'workingHoursEnd',
+    appointmentDuration: 'appointmentDuration',
     operatoryCount: 'operatoryCount',
     defaultLanguage: 'defaultLanguage',
     dateFormat: 'dateFormat',
@@ -117926,11 +120435,64 @@ export namespace Prisma {
     patientPortalEnabled: 'patientPortalEnabled',
     onlineBookingEnabled: 'onlineBookingEnabled',
     teledentalEnabled: 'teledentalEnabled',
+    cachedLicenses: 'cachedLicenses',
+    cachedIntegrations: 'cachedIntegrations',
+    lastLicenseSync: 'lastLicenseSync',
+    lastIntegrationSync: 'lastIntegrationSync',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
 
-  export type TenantConfigurationScalarFieldEnum = (typeof TenantConfigurationScalarFieldEnum)[keyof typeof TenantConfigurationScalarFieldEnum]
+  export type TenantConfigScalarFieldEnum = (typeof TenantConfigScalarFieldEnum)[keyof typeof TenantConfigScalarFieldEnum]
+
+
+  export const UserScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    email: 'email',
+    firstName: 'firstName',
+    lastName: 'lastName',
+    phone: 'phone',
+    avatar: 'avatar',
+    role: 'role',
+    isActive: 'isActive',
+    staffType: 'staffType',
+    specialty: 'specialty',
+    qualification: 'qualification',
+    registrationNo: 'registrationNo',
+    licenseNumber: 'licenseNumber',
+    licenseState: 'licenseState',
+    licenseExpiry: 'licenseExpiry',
+    workingDays: 'workingDays',
+    workingHours: 'workingHours',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+  export const UserSessionScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    userId: 'userId',
+    portal: 'portal',
+    sessionToken: 'sessionToken',
+    refreshToken: 'refreshToken',
+    ipAddress: 'ipAddress',
+    userAgent: 'userAgent',
+    deviceFingerprint: 'deviceFingerprint',
+    isActive: 'isActive',
+    isRevoked: 'isRevoked',
+    revokedAt: 'revokedAt',
+    revokedBy: 'revokedBy',
+    revokedReason: 'revokedReason',
+    createdAt: 'createdAt',
+    lastActivityAt: 'lastActivityAt',
+    expiresAt: 'expiresAt'
+  };
+
+  export type UserSessionScalarFieldEnum = (typeof UserSessionScalarFieldEnum)[keyof typeof UserSessionScalarFieldEnum]
 
 
   export const RegionalComplianceScalarFieldEnum: {
@@ -120576,14 +123138,6 @@ export namespace Prisma {
   export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
-  export const NullsOrder: {
-    first: 'first',
-    last: 'last'
-  };
-
-  export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
-
-
   export const JsonNullValueFilter: {
     DbNull: typeof DbNull,
     JsonNull: typeof JsonNull,
@@ -120591,6 +123145,14 @@ export namespace Prisma {
   };
 
   export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+  export const NullsOrder: {
+    first: 'first',
+    last: 'last'
+  };
+
+  export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
   /**
@@ -120676,6 +123238,13 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Json'
+   */
+  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+  /**
    * Reference to a field of type 'DateTime'
    */
   export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
@@ -120714,13 +123283,6 @@ export namespace Prisma {
    * Reference to a field of type 'ComplianceStatus[]'
    */
   export type ListEnumComplianceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ComplianceStatus[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'Json'
-   */
-  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
     
 
 
@@ -121665,55 +124227,68 @@ export namespace Prisma {
    */
 
 
-  export type TenantConfigurationWhereInput = {
-    AND?: TenantConfigurationWhereInput | TenantConfigurationWhereInput[]
-    OR?: TenantConfigurationWhereInput[]
-    NOT?: TenantConfigurationWhereInput | TenantConfigurationWhereInput[]
-    id?: StringFilter<"TenantConfiguration"> | string
-    tenantId?: StringFilter<"TenantConfiguration"> | string
-    practiceName?: StringFilter<"TenantConfiguration"> | string
-    legalName?: StringNullableFilter<"TenantConfiguration"> | string | null
-    addressLine1?: StringFilter<"TenantConfiguration"> | string
-    addressLine2?: StringNullableFilter<"TenantConfiguration"> | string | null
-    city?: StringFilter<"TenantConfiguration"> | string
-    state?: StringFilter<"TenantConfiguration"> | string
-    postalCode?: StringFilter<"TenantConfiguration"> | string
-    country?: StringFilter<"TenantConfiguration"> | string
-    phone?: StringFilter<"TenantConfiguration"> | string
-    email?: StringFilter<"TenantConfiguration"> | string
-    website?: StringNullableFilter<"TenantConfiguration"> | string | null
-    logoUrl?: StringNullableFilter<"TenantConfiguration"> | string | null
-    region?: EnumRegionFilter<"TenantConfiguration"> | $Enums.Region
-    currency?: StringFilter<"TenantConfiguration"> | string
-    language?: StringFilter<"TenantConfiguration"> | string
-    timezone?: StringFilter<"TenantConfiguration"> | string
-    hipaaCompliant?: BoolFilter<"TenantConfiguration"> | boolean
-    gdprCompliant?: BoolFilter<"TenantConfiguration"> | boolean
-    dishaCompliant?: BoolFilter<"TenantConfiguration"> | boolean
-    dciCompliant?: BoolFilter<"TenantConfiguration"> | boolean
-    workingHoursStart?: StringFilter<"TenantConfiguration"> | string
-    workingHoursEnd?: StringFilter<"TenantConfiguration"> | string
-    operatoryCount?: IntFilter<"TenantConfiguration"> | number
-    defaultLanguage?: StringFilter<"TenantConfiguration"> | string
-    dateFormat?: StringFilter<"TenantConfiguration"> | string
-    toothNotation?: EnumToothNotationFilter<"TenantConfiguration"> | $Enums.ToothNotation
-    taxRate?: FloatFilter<"TenantConfiguration"> | number
-    gstEnabled?: BoolFilter<"TenantConfiguration"> | boolean
-    gstin?: StringNullableFilter<"TenantConfiguration"> | string | null
-    hsnCode?: StringNullableFilter<"TenantConfiguration"> | string | null
-    aiEnabled?: BoolFilter<"TenantConfiguration"> | boolean
-    voiceDocumentation?: BoolFilter<"TenantConfiguration"> | boolean
-    patientPortalEnabled?: BoolFilter<"TenantConfiguration"> | boolean
-    onlineBookingEnabled?: BoolFilter<"TenantConfiguration"> | boolean
-    teledentalEnabled?: BoolFilter<"TenantConfiguration"> | boolean
-    createdAt?: DateTimeFilter<"TenantConfiguration"> | Date | string
-    updatedAt?: DateTimeFilter<"TenantConfiguration"> | Date | string
+  export type TenantConfigWhereInput = {
+    AND?: TenantConfigWhereInput | TenantConfigWhereInput[]
+    OR?: TenantConfigWhereInput[]
+    NOT?: TenantConfigWhereInput | TenantConfigWhereInput[]
+    id?: StringFilter<"TenantConfig"> | string
+    tenantId?: StringFilter<"TenantConfig"> | string
+    tenantName?: StringFilter<"TenantConfig"> | string
+    deploymentModel?: StringFilter<"TenantConfig"> | string
+    databaseConnectionString?: StringNullableFilter<"TenantConfig"> | string | null
+    superAdminApiUrl?: StringFilter<"TenantConfig"> | string
+    superAdminApiKey?: StringFilter<"TenantConfig"> | string
+    legalName?: StringNullableFilter<"TenantConfig"> | string | null
+    addressLine1?: StringFilter<"TenantConfig"> | string
+    addressLine2?: StringNullableFilter<"TenantConfig"> | string | null
+    city?: StringFilter<"TenantConfig"> | string
+    state?: StringFilter<"TenantConfig"> | string
+    postalCode?: StringFilter<"TenantConfig"> | string
+    country?: StringFilter<"TenantConfig"> | string
+    phone?: StringFilter<"TenantConfig"> | string
+    email?: StringFilter<"TenantConfig"> | string
+    website?: StringNullableFilter<"TenantConfig"> | string | null
+    logoUrl?: StringNullableFilter<"TenantConfig"> | string | null
+    region?: EnumRegionFilter<"TenantConfig"> | $Enums.Region
+    currency?: StringFilter<"TenantConfig"> | string
+    language?: StringFilter<"TenantConfig"> | string
+    timezone?: StringFilter<"TenantConfig"> | string
+    hipaaCompliant?: BoolFilter<"TenantConfig"> | boolean
+    gdprCompliant?: BoolFilter<"TenantConfig"> | boolean
+    dishaCompliant?: BoolFilter<"TenantConfig"> | boolean
+    dciCompliant?: BoolFilter<"TenantConfig"> | boolean
+    workingHoursStart?: StringFilter<"TenantConfig"> | string
+    workingHoursEnd?: StringFilter<"TenantConfig"> | string
+    appointmentDuration?: IntFilter<"TenantConfig"> | number
+    operatoryCount?: IntFilter<"TenantConfig"> | number
+    defaultLanguage?: StringFilter<"TenantConfig"> | string
+    dateFormat?: StringFilter<"TenantConfig"> | string
+    toothNotation?: EnumToothNotationFilter<"TenantConfig"> | $Enums.ToothNotation
+    taxRate?: FloatFilter<"TenantConfig"> | number
+    gstEnabled?: BoolFilter<"TenantConfig"> | boolean
+    gstin?: StringNullableFilter<"TenantConfig"> | string | null
+    hsnCode?: StringNullableFilter<"TenantConfig"> | string | null
+    aiEnabled?: BoolFilter<"TenantConfig"> | boolean
+    voiceDocumentation?: BoolFilter<"TenantConfig"> | boolean
+    patientPortalEnabled?: BoolFilter<"TenantConfig"> | boolean
+    onlineBookingEnabled?: BoolFilter<"TenantConfig"> | boolean
+    teledentalEnabled?: BoolFilter<"TenantConfig"> | boolean
+    cachedLicenses?: JsonNullableFilter<"TenantConfig">
+    cachedIntegrations?: JsonNullableFilter<"TenantConfig">
+    lastLicenseSync?: DateTimeNullableFilter<"TenantConfig"> | Date | string | null
+    lastIntegrationSync?: DateTimeNullableFilter<"TenantConfig"> | Date | string | null
+    createdAt?: DateTimeFilter<"TenantConfig"> | Date | string
+    updatedAt?: DateTimeFilter<"TenantConfig"> | Date | string
   }
 
-  export type TenantConfigurationOrderByWithRelationInput = {
+  export type TenantConfigOrderByWithRelationInput = {
     id?: SortOrder
     tenantId?: SortOrder
-    practiceName?: SortOrder
+    tenantName?: SortOrder
+    deploymentModel?: SortOrder
+    databaseConnectionString?: SortOrderInput | SortOrder
+    superAdminApiUrl?: SortOrder
+    superAdminApiKey?: SortOrder
     legalName?: SortOrderInput | SortOrder
     addressLine1?: SortOrder
     addressLine2?: SortOrderInput | SortOrder
@@ -121735,6 +124310,7 @@ export namespace Prisma {
     dciCompliant?: SortOrder
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
+    appointmentDuration?: SortOrder
     operatoryCount?: SortOrder
     defaultLanguage?: SortOrder
     dateFormat?: SortOrder
@@ -121748,59 +124324,76 @@ export namespace Prisma {
     patientPortalEnabled?: SortOrder
     onlineBookingEnabled?: SortOrder
     teledentalEnabled?: SortOrder
+    cachedLicenses?: SortOrderInput | SortOrder
+    cachedIntegrations?: SortOrderInput | SortOrder
+    lastLicenseSync?: SortOrderInput | SortOrder
+    lastIntegrationSync?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
-  export type TenantConfigurationWhereUniqueInput = Prisma.AtLeast<{
+  export type TenantConfigWhereUniqueInput = Prisma.AtLeast<{
     id?: string
     tenantId?: string
-    AND?: TenantConfigurationWhereInput | TenantConfigurationWhereInput[]
-    OR?: TenantConfigurationWhereInput[]
-    NOT?: TenantConfigurationWhereInput | TenantConfigurationWhereInput[]
-    practiceName?: StringFilter<"TenantConfiguration"> | string
-    legalName?: StringNullableFilter<"TenantConfiguration"> | string | null
-    addressLine1?: StringFilter<"TenantConfiguration"> | string
-    addressLine2?: StringNullableFilter<"TenantConfiguration"> | string | null
-    city?: StringFilter<"TenantConfiguration"> | string
-    state?: StringFilter<"TenantConfiguration"> | string
-    postalCode?: StringFilter<"TenantConfiguration"> | string
-    country?: StringFilter<"TenantConfiguration"> | string
-    phone?: StringFilter<"TenantConfiguration"> | string
-    email?: StringFilter<"TenantConfiguration"> | string
-    website?: StringNullableFilter<"TenantConfiguration"> | string | null
-    logoUrl?: StringNullableFilter<"TenantConfiguration"> | string | null
-    region?: EnumRegionFilter<"TenantConfiguration"> | $Enums.Region
-    currency?: StringFilter<"TenantConfiguration"> | string
-    language?: StringFilter<"TenantConfiguration"> | string
-    timezone?: StringFilter<"TenantConfiguration"> | string
-    hipaaCompliant?: BoolFilter<"TenantConfiguration"> | boolean
-    gdprCompliant?: BoolFilter<"TenantConfiguration"> | boolean
-    dishaCompliant?: BoolFilter<"TenantConfiguration"> | boolean
-    dciCompliant?: BoolFilter<"TenantConfiguration"> | boolean
-    workingHoursStart?: StringFilter<"TenantConfiguration"> | string
-    workingHoursEnd?: StringFilter<"TenantConfiguration"> | string
-    operatoryCount?: IntFilter<"TenantConfiguration"> | number
-    defaultLanguage?: StringFilter<"TenantConfiguration"> | string
-    dateFormat?: StringFilter<"TenantConfiguration"> | string
-    toothNotation?: EnumToothNotationFilter<"TenantConfiguration"> | $Enums.ToothNotation
-    taxRate?: FloatFilter<"TenantConfiguration"> | number
-    gstEnabled?: BoolFilter<"TenantConfiguration"> | boolean
-    gstin?: StringNullableFilter<"TenantConfiguration"> | string | null
-    hsnCode?: StringNullableFilter<"TenantConfiguration"> | string | null
-    aiEnabled?: BoolFilter<"TenantConfiguration"> | boolean
-    voiceDocumentation?: BoolFilter<"TenantConfiguration"> | boolean
-    patientPortalEnabled?: BoolFilter<"TenantConfiguration"> | boolean
-    onlineBookingEnabled?: BoolFilter<"TenantConfiguration"> | boolean
-    teledentalEnabled?: BoolFilter<"TenantConfiguration"> | boolean
-    createdAt?: DateTimeFilter<"TenantConfiguration"> | Date | string
-    updatedAt?: DateTimeFilter<"TenantConfiguration"> | Date | string
+    AND?: TenantConfigWhereInput | TenantConfigWhereInput[]
+    OR?: TenantConfigWhereInput[]
+    NOT?: TenantConfigWhereInput | TenantConfigWhereInput[]
+    tenantName?: StringFilter<"TenantConfig"> | string
+    deploymentModel?: StringFilter<"TenantConfig"> | string
+    databaseConnectionString?: StringNullableFilter<"TenantConfig"> | string | null
+    superAdminApiUrl?: StringFilter<"TenantConfig"> | string
+    superAdminApiKey?: StringFilter<"TenantConfig"> | string
+    legalName?: StringNullableFilter<"TenantConfig"> | string | null
+    addressLine1?: StringFilter<"TenantConfig"> | string
+    addressLine2?: StringNullableFilter<"TenantConfig"> | string | null
+    city?: StringFilter<"TenantConfig"> | string
+    state?: StringFilter<"TenantConfig"> | string
+    postalCode?: StringFilter<"TenantConfig"> | string
+    country?: StringFilter<"TenantConfig"> | string
+    phone?: StringFilter<"TenantConfig"> | string
+    email?: StringFilter<"TenantConfig"> | string
+    website?: StringNullableFilter<"TenantConfig"> | string | null
+    logoUrl?: StringNullableFilter<"TenantConfig"> | string | null
+    region?: EnumRegionFilter<"TenantConfig"> | $Enums.Region
+    currency?: StringFilter<"TenantConfig"> | string
+    language?: StringFilter<"TenantConfig"> | string
+    timezone?: StringFilter<"TenantConfig"> | string
+    hipaaCompliant?: BoolFilter<"TenantConfig"> | boolean
+    gdprCompliant?: BoolFilter<"TenantConfig"> | boolean
+    dishaCompliant?: BoolFilter<"TenantConfig"> | boolean
+    dciCompliant?: BoolFilter<"TenantConfig"> | boolean
+    workingHoursStart?: StringFilter<"TenantConfig"> | string
+    workingHoursEnd?: StringFilter<"TenantConfig"> | string
+    appointmentDuration?: IntFilter<"TenantConfig"> | number
+    operatoryCount?: IntFilter<"TenantConfig"> | number
+    defaultLanguage?: StringFilter<"TenantConfig"> | string
+    dateFormat?: StringFilter<"TenantConfig"> | string
+    toothNotation?: EnumToothNotationFilter<"TenantConfig"> | $Enums.ToothNotation
+    taxRate?: FloatFilter<"TenantConfig"> | number
+    gstEnabled?: BoolFilter<"TenantConfig"> | boolean
+    gstin?: StringNullableFilter<"TenantConfig"> | string | null
+    hsnCode?: StringNullableFilter<"TenantConfig"> | string | null
+    aiEnabled?: BoolFilter<"TenantConfig"> | boolean
+    voiceDocumentation?: BoolFilter<"TenantConfig"> | boolean
+    patientPortalEnabled?: BoolFilter<"TenantConfig"> | boolean
+    onlineBookingEnabled?: BoolFilter<"TenantConfig"> | boolean
+    teledentalEnabled?: BoolFilter<"TenantConfig"> | boolean
+    cachedLicenses?: JsonNullableFilter<"TenantConfig">
+    cachedIntegrations?: JsonNullableFilter<"TenantConfig">
+    lastLicenseSync?: DateTimeNullableFilter<"TenantConfig"> | Date | string | null
+    lastIntegrationSync?: DateTimeNullableFilter<"TenantConfig"> | Date | string | null
+    createdAt?: DateTimeFilter<"TenantConfig"> | Date | string
+    updatedAt?: DateTimeFilter<"TenantConfig"> | Date | string
   }, "id" | "tenantId">
 
-  export type TenantConfigurationOrderByWithAggregationInput = {
+  export type TenantConfigOrderByWithAggregationInput = {
     id?: SortOrder
     tenantId?: SortOrder
-    practiceName?: SortOrder
+    tenantName?: SortOrder
+    deploymentModel?: SortOrder
+    databaseConnectionString?: SortOrderInput | SortOrder
+    superAdminApiUrl?: SortOrder
+    superAdminApiKey?: SortOrder
     legalName?: SortOrderInput | SortOrder
     addressLine1?: SortOrder
     addressLine2?: SortOrderInput | SortOrder
@@ -121822,6 +124415,7 @@ export namespace Prisma {
     dciCompliant?: SortOrder
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
+    appointmentDuration?: SortOrder
     operatoryCount?: SortOrder
     defaultLanguage?: SortOrder
     dateFormat?: SortOrder
@@ -121835,58 +124429,316 @@ export namespace Prisma {
     patientPortalEnabled?: SortOrder
     onlineBookingEnabled?: SortOrder
     teledentalEnabled?: SortOrder
+    cachedLicenses?: SortOrderInput | SortOrder
+    cachedIntegrations?: SortOrderInput | SortOrder
+    lastLicenseSync?: SortOrderInput | SortOrder
+    lastIntegrationSync?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-    _count?: TenantConfigurationCountOrderByAggregateInput
-    _avg?: TenantConfigurationAvgOrderByAggregateInput
-    _max?: TenantConfigurationMaxOrderByAggregateInput
-    _min?: TenantConfigurationMinOrderByAggregateInput
-    _sum?: TenantConfigurationSumOrderByAggregateInput
+    _count?: TenantConfigCountOrderByAggregateInput
+    _avg?: TenantConfigAvgOrderByAggregateInput
+    _max?: TenantConfigMaxOrderByAggregateInput
+    _min?: TenantConfigMinOrderByAggregateInput
+    _sum?: TenantConfigSumOrderByAggregateInput
   }
 
-  export type TenantConfigurationScalarWhereWithAggregatesInput = {
-    AND?: TenantConfigurationScalarWhereWithAggregatesInput | TenantConfigurationScalarWhereWithAggregatesInput[]
-    OR?: TenantConfigurationScalarWhereWithAggregatesInput[]
-    NOT?: TenantConfigurationScalarWhereWithAggregatesInput | TenantConfigurationScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"TenantConfiguration"> | string
-    tenantId?: StringWithAggregatesFilter<"TenantConfiguration"> | string
-    practiceName?: StringWithAggregatesFilter<"TenantConfiguration"> | string
-    legalName?: StringNullableWithAggregatesFilter<"TenantConfiguration"> | string | null
-    addressLine1?: StringWithAggregatesFilter<"TenantConfiguration"> | string
-    addressLine2?: StringNullableWithAggregatesFilter<"TenantConfiguration"> | string | null
-    city?: StringWithAggregatesFilter<"TenantConfiguration"> | string
-    state?: StringWithAggregatesFilter<"TenantConfiguration"> | string
-    postalCode?: StringWithAggregatesFilter<"TenantConfiguration"> | string
-    country?: StringWithAggregatesFilter<"TenantConfiguration"> | string
-    phone?: StringWithAggregatesFilter<"TenantConfiguration"> | string
-    email?: StringWithAggregatesFilter<"TenantConfiguration"> | string
-    website?: StringNullableWithAggregatesFilter<"TenantConfiguration"> | string | null
-    logoUrl?: StringNullableWithAggregatesFilter<"TenantConfiguration"> | string | null
-    region?: EnumRegionWithAggregatesFilter<"TenantConfiguration"> | $Enums.Region
-    currency?: StringWithAggregatesFilter<"TenantConfiguration"> | string
-    language?: StringWithAggregatesFilter<"TenantConfiguration"> | string
-    timezone?: StringWithAggregatesFilter<"TenantConfiguration"> | string
-    hipaaCompliant?: BoolWithAggregatesFilter<"TenantConfiguration"> | boolean
-    gdprCompliant?: BoolWithAggregatesFilter<"TenantConfiguration"> | boolean
-    dishaCompliant?: BoolWithAggregatesFilter<"TenantConfiguration"> | boolean
-    dciCompliant?: BoolWithAggregatesFilter<"TenantConfiguration"> | boolean
-    workingHoursStart?: StringWithAggregatesFilter<"TenantConfiguration"> | string
-    workingHoursEnd?: StringWithAggregatesFilter<"TenantConfiguration"> | string
-    operatoryCount?: IntWithAggregatesFilter<"TenantConfiguration"> | number
-    defaultLanguage?: StringWithAggregatesFilter<"TenantConfiguration"> | string
-    dateFormat?: StringWithAggregatesFilter<"TenantConfiguration"> | string
-    toothNotation?: EnumToothNotationWithAggregatesFilter<"TenantConfiguration"> | $Enums.ToothNotation
-    taxRate?: FloatWithAggregatesFilter<"TenantConfiguration"> | number
-    gstEnabled?: BoolWithAggregatesFilter<"TenantConfiguration"> | boolean
-    gstin?: StringNullableWithAggregatesFilter<"TenantConfiguration"> | string | null
-    hsnCode?: StringNullableWithAggregatesFilter<"TenantConfiguration"> | string | null
-    aiEnabled?: BoolWithAggregatesFilter<"TenantConfiguration"> | boolean
-    voiceDocumentation?: BoolWithAggregatesFilter<"TenantConfiguration"> | boolean
-    patientPortalEnabled?: BoolWithAggregatesFilter<"TenantConfiguration"> | boolean
-    onlineBookingEnabled?: BoolWithAggregatesFilter<"TenantConfiguration"> | boolean
-    teledentalEnabled?: BoolWithAggregatesFilter<"TenantConfiguration"> | boolean
-    createdAt?: DateTimeWithAggregatesFilter<"TenantConfiguration"> | Date | string
-    updatedAt?: DateTimeWithAggregatesFilter<"TenantConfiguration"> | Date | string
+  export type TenantConfigScalarWhereWithAggregatesInput = {
+    AND?: TenantConfigScalarWhereWithAggregatesInput | TenantConfigScalarWhereWithAggregatesInput[]
+    OR?: TenantConfigScalarWhereWithAggregatesInput[]
+    NOT?: TenantConfigScalarWhereWithAggregatesInput | TenantConfigScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"TenantConfig"> | string
+    tenantId?: StringWithAggregatesFilter<"TenantConfig"> | string
+    tenantName?: StringWithAggregatesFilter<"TenantConfig"> | string
+    deploymentModel?: StringWithAggregatesFilter<"TenantConfig"> | string
+    databaseConnectionString?: StringNullableWithAggregatesFilter<"TenantConfig"> | string | null
+    superAdminApiUrl?: StringWithAggregatesFilter<"TenantConfig"> | string
+    superAdminApiKey?: StringWithAggregatesFilter<"TenantConfig"> | string
+    legalName?: StringNullableWithAggregatesFilter<"TenantConfig"> | string | null
+    addressLine1?: StringWithAggregatesFilter<"TenantConfig"> | string
+    addressLine2?: StringNullableWithAggregatesFilter<"TenantConfig"> | string | null
+    city?: StringWithAggregatesFilter<"TenantConfig"> | string
+    state?: StringWithAggregatesFilter<"TenantConfig"> | string
+    postalCode?: StringWithAggregatesFilter<"TenantConfig"> | string
+    country?: StringWithAggregatesFilter<"TenantConfig"> | string
+    phone?: StringWithAggregatesFilter<"TenantConfig"> | string
+    email?: StringWithAggregatesFilter<"TenantConfig"> | string
+    website?: StringNullableWithAggregatesFilter<"TenantConfig"> | string | null
+    logoUrl?: StringNullableWithAggregatesFilter<"TenantConfig"> | string | null
+    region?: EnumRegionWithAggregatesFilter<"TenantConfig"> | $Enums.Region
+    currency?: StringWithAggregatesFilter<"TenantConfig"> | string
+    language?: StringWithAggregatesFilter<"TenantConfig"> | string
+    timezone?: StringWithAggregatesFilter<"TenantConfig"> | string
+    hipaaCompliant?: BoolWithAggregatesFilter<"TenantConfig"> | boolean
+    gdprCompliant?: BoolWithAggregatesFilter<"TenantConfig"> | boolean
+    dishaCompliant?: BoolWithAggregatesFilter<"TenantConfig"> | boolean
+    dciCompliant?: BoolWithAggregatesFilter<"TenantConfig"> | boolean
+    workingHoursStart?: StringWithAggregatesFilter<"TenantConfig"> | string
+    workingHoursEnd?: StringWithAggregatesFilter<"TenantConfig"> | string
+    appointmentDuration?: IntWithAggregatesFilter<"TenantConfig"> | number
+    operatoryCount?: IntWithAggregatesFilter<"TenantConfig"> | number
+    defaultLanguage?: StringWithAggregatesFilter<"TenantConfig"> | string
+    dateFormat?: StringWithAggregatesFilter<"TenantConfig"> | string
+    toothNotation?: EnumToothNotationWithAggregatesFilter<"TenantConfig"> | $Enums.ToothNotation
+    taxRate?: FloatWithAggregatesFilter<"TenantConfig"> | number
+    gstEnabled?: BoolWithAggregatesFilter<"TenantConfig"> | boolean
+    gstin?: StringNullableWithAggregatesFilter<"TenantConfig"> | string | null
+    hsnCode?: StringNullableWithAggregatesFilter<"TenantConfig"> | string | null
+    aiEnabled?: BoolWithAggregatesFilter<"TenantConfig"> | boolean
+    voiceDocumentation?: BoolWithAggregatesFilter<"TenantConfig"> | boolean
+    patientPortalEnabled?: BoolWithAggregatesFilter<"TenantConfig"> | boolean
+    onlineBookingEnabled?: BoolWithAggregatesFilter<"TenantConfig"> | boolean
+    teledentalEnabled?: BoolWithAggregatesFilter<"TenantConfig"> | boolean
+    cachedLicenses?: JsonNullableWithAggregatesFilter<"TenantConfig">
+    cachedIntegrations?: JsonNullableWithAggregatesFilter<"TenantConfig">
+    lastLicenseSync?: DateTimeNullableWithAggregatesFilter<"TenantConfig"> | Date | string | null
+    lastIntegrationSync?: DateTimeNullableWithAggregatesFilter<"TenantConfig"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"TenantConfig"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"TenantConfig"> | Date | string
+  }
+
+  export type UserWhereInput = {
+    AND?: UserWhereInput | UserWhereInput[]
+    OR?: UserWhereInput[]
+    NOT?: UserWhereInput | UserWhereInput[]
+    id?: StringFilter<"User"> | string
+    tenantId?: StringFilter<"User"> | string
+    email?: StringFilter<"User"> | string
+    firstName?: StringFilter<"User"> | string
+    lastName?: StringFilter<"User"> | string
+    phone?: StringFilter<"User"> | string
+    avatar?: StringNullableFilter<"User"> | string | null
+    role?: StringFilter<"User"> | string
+    isActive?: BoolFilter<"User"> | boolean
+    staffType?: StringNullableFilter<"User"> | string | null
+    specialty?: StringNullableFilter<"User"> | string | null
+    qualification?: StringNullableFilter<"User"> | string | null
+    registrationNo?: StringNullableFilter<"User"> | string | null
+    licenseNumber?: StringNullableFilter<"User"> | string | null
+    licenseState?: StringNullableFilter<"User"> | string | null
+    licenseExpiry?: DateTimeNullableFilter<"User"> | Date | string | null
+    workingDays?: JsonNullableFilter<"User">
+    workingHours?: JsonNullableFilter<"User">
+    createdAt?: DateTimeFilter<"User"> | Date | string
+    updatedAt?: DateTimeFilter<"User"> | Date | string
+    sessions?: UserSessionListRelationFilter
+  }
+
+  export type UserOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    email?: SortOrder
+    firstName?: SortOrder
+    lastName?: SortOrder
+    phone?: SortOrder
+    avatar?: SortOrderInput | SortOrder
+    role?: SortOrder
+    isActive?: SortOrder
+    staffType?: SortOrderInput | SortOrder
+    specialty?: SortOrderInput | SortOrder
+    qualification?: SortOrderInput | SortOrder
+    registrationNo?: SortOrderInput | SortOrder
+    licenseNumber?: SortOrderInput | SortOrder
+    licenseState?: SortOrderInput | SortOrder
+    licenseExpiry?: SortOrderInput | SortOrder
+    workingDays?: SortOrderInput | SortOrder
+    workingHours?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    sessions?: UserSessionOrderByRelationAggregateInput
+  }
+
+  export type UserWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    email?: string
+    AND?: UserWhereInput | UserWhereInput[]
+    OR?: UserWhereInput[]
+    NOT?: UserWhereInput | UserWhereInput[]
+    tenantId?: StringFilter<"User"> | string
+    firstName?: StringFilter<"User"> | string
+    lastName?: StringFilter<"User"> | string
+    phone?: StringFilter<"User"> | string
+    avatar?: StringNullableFilter<"User"> | string | null
+    role?: StringFilter<"User"> | string
+    isActive?: BoolFilter<"User"> | boolean
+    staffType?: StringNullableFilter<"User"> | string | null
+    specialty?: StringNullableFilter<"User"> | string | null
+    qualification?: StringNullableFilter<"User"> | string | null
+    registrationNo?: StringNullableFilter<"User"> | string | null
+    licenseNumber?: StringNullableFilter<"User"> | string | null
+    licenseState?: StringNullableFilter<"User"> | string | null
+    licenseExpiry?: DateTimeNullableFilter<"User"> | Date | string | null
+    workingDays?: JsonNullableFilter<"User">
+    workingHours?: JsonNullableFilter<"User">
+    createdAt?: DateTimeFilter<"User"> | Date | string
+    updatedAt?: DateTimeFilter<"User"> | Date | string
+    sessions?: UserSessionListRelationFilter
+  }, "id" | "email">
+
+  export type UserOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    email?: SortOrder
+    firstName?: SortOrder
+    lastName?: SortOrder
+    phone?: SortOrder
+    avatar?: SortOrderInput | SortOrder
+    role?: SortOrder
+    isActive?: SortOrder
+    staffType?: SortOrderInput | SortOrder
+    specialty?: SortOrderInput | SortOrder
+    qualification?: SortOrderInput | SortOrder
+    registrationNo?: SortOrderInput | SortOrder
+    licenseNumber?: SortOrderInput | SortOrder
+    licenseState?: SortOrderInput | SortOrder
+    licenseExpiry?: SortOrderInput | SortOrder
+    workingDays?: SortOrderInput | SortOrder
+    workingHours?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: UserCountOrderByAggregateInput
+    _max?: UserMaxOrderByAggregateInput
+    _min?: UserMinOrderByAggregateInput
+  }
+
+  export type UserScalarWhereWithAggregatesInput = {
+    AND?: UserScalarWhereWithAggregatesInput | UserScalarWhereWithAggregatesInput[]
+    OR?: UserScalarWhereWithAggregatesInput[]
+    NOT?: UserScalarWhereWithAggregatesInput | UserScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"User"> | string
+    tenantId?: StringWithAggregatesFilter<"User"> | string
+    email?: StringWithAggregatesFilter<"User"> | string
+    firstName?: StringWithAggregatesFilter<"User"> | string
+    lastName?: StringWithAggregatesFilter<"User"> | string
+    phone?: StringWithAggregatesFilter<"User"> | string
+    avatar?: StringNullableWithAggregatesFilter<"User"> | string | null
+    role?: StringWithAggregatesFilter<"User"> | string
+    isActive?: BoolWithAggregatesFilter<"User"> | boolean
+    staffType?: StringNullableWithAggregatesFilter<"User"> | string | null
+    specialty?: StringNullableWithAggregatesFilter<"User"> | string | null
+    qualification?: StringNullableWithAggregatesFilter<"User"> | string | null
+    registrationNo?: StringNullableWithAggregatesFilter<"User"> | string | null
+    licenseNumber?: StringNullableWithAggregatesFilter<"User"> | string | null
+    licenseState?: StringNullableWithAggregatesFilter<"User"> | string | null
+    licenseExpiry?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+    workingDays?: JsonNullableWithAggregatesFilter<"User">
+    workingHours?: JsonNullableWithAggregatesFilter<"User">
+    createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
+  }
+
+  export type UserSessionWhereInput = {
+    AND?: UserSessionWhereInput | UserSessionWhereInput[]
+    OR?: UserSessionWhereInput[]
+    NOT?: UserSessionWhereInput | UserSessionWhereInput[]
+    id?: StringFilter<"UserSession"> | string
+    tenantId?: StringFilter<"UserSession"> | string
+    userId?: StringFilter<"UserSession"> | string
+    portal?: StringFilter<"UserSession"> | string
+    sessionToken?: StringFilter<"UserSession"> | string
+    refreshToken?: StringNullableFilter<"UserSession"> | string | null
+    ipAddress?: StringNullableFilter<"UserSession"> | string | null
+    userAgent?: StringNullableFilter<"UserSession"> | string | null
+    deviceFingerprint?: StringNullableFilter<"UserSession"> | string | null
+    isActive?: BoolFilter<"UserSession"> | boolean
+    isRevoked?: BoolFilter<"UserSession"> | boolean
+    revokedAt?: DateTimeNullableFilter<"UserSession"> | Date | string | null
+    revokedBy?: StringNullableFilter<"UserSession"> | string | null
+    revokedReason?: StringNullableFilter<"UserSession"> | string | null
+    createdAt?: DateTimeFilter<"UserSession"> | Date | string
+    lastActivityAt?: DateTimeFilter<"UserSession"> | Date | string
+    expiresAt?: DateTimeFilter<"UserSession"> | Date | string
+    user?: XOR<UserRelationFilter, UserWhereInput>
+  }
+
+  export type UserSessionOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    userId?: SortOrder
+    portal?: SortOrder
+    sessionToken?: SortOrder
+    refreshToken?: SortOrderInput | SortOrder
+    ipAddress?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    deviceFingerprint?: SortOrderInput | SortOrder
+    isActive?: SortOrder
+    isRevoked?: SortOrder
+    revokedAt?: SortOrderInput | SortOrder
+    revokedBy?: SortOrderInput | SortOrder
+    revokedReason?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    lastActivityAt?: SortOrder
+    expiresAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type UserSessionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    sessionToken?: string
+    refreshToken?: string
+    AND?: UserSessionWhereInput | UserSessionWhereInput[]
+    OR?: UserSessionWhereInput[]
+    NOT?: UserSessionWhereInput | UserSessionWhereInput[]
+    tenantId?: StringFilter<"UserSession"> | string
+    userId?: StringFilter<"UserSession"> | string
+    portal?: StringFilter<"UserSession"> | string
+    ipAddress?: StringNullableFilter<"UserSession"> | string | null
+    userAgent?: StringNullableFilter<"UserSession"> | string | null
+    deviceFingerprint?: StringNullableFilter<"UserSession"> | string | null
+    isActive?: BoolFilter<"UserSession"> | boolean
+    isRevoked?: BoolFilter<"UserSession"> | boolean
+    revokedAt?: DateTimeNullableFilter<"UserSession"> | Date | string | null
+    revokedBy?: StringNullableFilter<"UserSession"> | string | null
+    revokedReason?: StringNullableFilter<"UserSession"> | string | null
+    createdAt?: DateTimeFilter<"UserSession"> | Date | string
+    lastActivityAt?: DateTimeFilter<"UserSession"> | Date | string
+    expiresAt?: DateTimeFilter<"UserSession"> | Date | string
+    user?: XOR<UserRelationFilter, UserWhereInput>
+  }, "id" | "sessionToken" | "refreshToken">
+
+  export type UserSessionOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    userId?: SortOrder
+    portal?: SortOrder
+    sessionToken?: SortOrder
+    refreshToken?: SortOrderInput | SortOrder
+    ipAddress?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    deviceFingerprint?: SortOrderInput | SortOrder
+    isActive?: SortOrder
+    isRevoked?: SortOrder
+    revokedAt?: SortOrderInput | SortOrder
+    revokedBy?: SortOrderInput | SortOrder
+    revokedReason?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    lastActivityAt?: SortOrder
+    expiresAt?: SortOrder
+    _count?: UserSessionCountOrderByAggregateInput
+    _max?: UserSessionMaxOrderByAggregateInput
+    _min?: UserSessionMinOrderByAggregateInput
+  }
+
+  export type UserSessionScalarWhereWithAggregatesInput = {
+    AND?: UserSessionScalarWhereWithAggregatesInput | UserSessionScalarWhereWithAggregatesInput[]
+    OR?: UserSessionScalarWhereWithAggregatesInput[]
+    NOT?: UserSessionScalarWhereWithAggregatesInput | UserSessionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"UserSession"> | string
+    tenantId?: StringWithAggregatesFilter<"UserSession"> | string
+    userId?: StringWithAggregatesFilter<"UserSession"> | string
+    portal?: StringWithAggregatesFilter<"UserSession"> | string
+    sessionToken?: StringWithAggregatesFilter<"UserSession"> | string
+    refreshToken?: StringNullableWithAggregatesFilter<"UserSession"> | string | null
+    ipAddress?: StringNullableWithAggregatesFilter<"UserSession"> | string | null
+    userAgent?: StringNullableWithAggregatesFilter<"UserSession"> | string | null
+    deviceFingerprint?: StringNullableWithAggregatesFilter<"UserSession"> | string | null
+    isActive?: BoolWithAggregatesFilter<"UserSession"> | boolean
+    isRevoked?: BoolWithAggregatesFilter<"UserSession"> | boolean
+    revokedAt?: DateTimeNullableWithAggregatesFilter<"UserSession"> | Date | string | null
+    revokedBy?: StringNullableWithAggregatesFilter<"UserSession"> | string | null
+    revokedReason?: StringNullableWithAggregatesFilter<"UserSession"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"UserSession"> | Date | string
+    lastActivityAt?: DateTimeWithAggregatesFilter<"UserSession"> | Date | string
+    expiresAt?: DateTimeWithAggregatesFilter<"UserSession"> | Date | string
   }
 
   export type RegionalComplianceWhereInput = {
@@ -135125,10 +137977,14 @@ export namespace Prisma {
     isSuspicious?: BoolWithAggregatesFilter<"AuditLog"> | boolean
   }
 
-  export type TenantConfigurationCreateInput = {
+  export type TenantConfigCreateInput = {
     id?: string
     tenantId: string
-    practiceName: string
+    tenantName: string
+    deploymentModel?: string
+    databaseConnectionString?: string | null
+    superAdminApiUrl: string
+    superAdminApiKey: string
     legalName?: string | null
     addressLine1: string
     addressLine2?: string | null
@@ -135150,6 +138006,7 @@ export namespace Prisma {
     dciCompliant?: boolean
     workingHoursStart?: string
     workingHoursEnd?: string
+    appointmentDuration?: number
     operatoryCount?: number
     defaultLanguage?: string
     dateFormat?: string
@@ -135163,14 +138020,22 @@ export namespace Prisma {
     patientPortalEnabled?: boolean
     onlineBookingEnabled?: boolean
     teledentalEnabled?: boolean
+    cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
+    cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
+    lastLicenseSync?: Date | string | null
+    lastIntegrationSync?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
 
-  export type TenantConfigurationUncheckedCreateInput = {
+  export type TenantConfigUncheckedCreateInput = {
     id?: string
     tenantId: string
-    practiceName: string
+    tenantName: string
+    deploymentModel?: string
+    databaseConnectionString?: string | null
+    superAdminApiUrl: string
+    superAdminApiKey: string
     legalName?: string | null
     addressLine1: string
     addressLine2?: string | null
@@ -135192,6 +138057,7 @@ export namespace Prisma {
     dciCompliant?: boolean
     workingHoursStart?: string
     workingHoursEnd?: string
+    appointmentDuration?: number
     operatoryCount?: number
     defaultLanguage?: string
     dateFormat?: string
@@ -135205,14 +138071,22 @@ export namespace Prisma {
     patientPortalEnabled?: boolean
     onlineBookingEnabled?: boolean
     teledentalEnabled?: boolean
+    cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
+    cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
+    lastLicenseSync?: Date | string | null
+    lastIntegrationSync?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
 
-  export type TenantConfigurationUpdateInput = {
+  export type TenantConfigUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
-    practiceName?: StringFieldUpdateOperationsInput | string
+    tenantName?: StringFieldUpdateOperationsInput | string
+    deploymentModel?: StringFieldUpdateOperationsInput | string
+    databaseConnectionString?: NullableStringFieldUpdateOperationsInput | string | null
+    superAdminApiUrl?: StringFieldUpdateOperationsInput | string
+    superAdminApiKey?: StringFieldUpdateOperationsInput | string
     legalName?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine1?: StringFieldUpdateOperationsInput | string
     addressLine2?: NullableStringFieldUpdateOperationsInput | string | null
@@ -135234,6 +138108,7 @@ export namespace Prisma {
     dciCompliant?: BoolFieldUpdateOperationsInput | boolean
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
+    appointmentDuration?: IntFieldUpdateOperationsInput | number
     operatoryCount?: IntFieldUpdateOperationsInput | number
     defaultLanguage?: StringFieldUpdateOperationsInput | string
     dateFormat?: StringFieldUpdateOperationsInput | string
@@ -135247,14 +138122,22 @@ export namespace Prisma {
     patientPortalEnabled?: BoolFieldUpdateOperationsInput | boolean
     onlineBookingEnabled?: BoolFieldUpdateOperationsInput | boolean
     teledentalEnabled?: BoolFieldUpdateOperationsInput | boolean
+    cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
+    cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
+    lastLicenseSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastIntegrationSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type TenantConfigurationUncheckedUpdateInput = {
+  export type TenantConfigUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
-    practiceName?: StringFieldUpdateOperationsInput | string
+    tenantName?: StringFieldUpdateOperationsInput | string
+    deploymentModel?: StringFieldUpdateOperationsInput | string
+    databaseConnectionString?: NullableStringFieldUpdateOperationsInput | string | null
+    superAdminApiUrl?: StringFieldUpdateOperationsInput | string
+    superAdminApiKey?: StringFieldUpdateOperationsInput | string
     legalName?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine1?: StringFieldUpdateOperationsInput | string
     addressLine2?: NullableStringFieldUpdateOperationsInput | string | null
@@ -135276,6 +138159,7 @@ export namespace Prisma {
     dciCompliant?: BoolFieldUpdateOperationsInput | boolean
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
+    appointmentDuration?: IntFieldUpdateOperationsInput | number
     operatoryCount?: IntFieldUpdateOperationsInput | number
     defaultLanguage?: StringFieldUpdateOperationsInput | string
     dateFormat?: StringFieldUpdateOperationsInput | string
@@ -135289,14 +138173,22 @@ export namespace Prisma {
     patientPortalEnabled?: BoolFieldUpdateOperationsInput | boolean
     onlineBookingEnabled?: BoolFieldUpdateOperationsInput | boolean
     teledentalEnabled?: BoolFieldUpdateOperationsInput | boolean
+    cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
+    cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
+    lastLicenseSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastIntegrationSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type TenantConfigurationCreateManyInput = {
+  export type TenantConfigCreateManyInput = {
     id?: string
     tenantId: string
-    practiceName: string
+    tenantName: string
+    deploymentModel?: string
+    databaseConnectionString?: string | null
+    superAdminApiUrl: string
+    superAdminApiKey: string
     legalName?: string | null
     addressLine1: string
     addressLine2?: string | null
@@ -135318,6 +138210,7 @@ export namespace Prisma {
     dciCompliant?: boolean
     workingHoursStart?: string
     workingHoursEnd?: string
+    appointmentDuration?: number
     operatoryCount?: number
     defaultLanguage?: string
     dateFormat?: string
@@ -135331,14 +138224,22 @@ export namespace Prisma {
     patientPortalEnabled?: boolean
     onlineBookingEnabled?: boolean
     teledentalEnabled?: boolean
+    cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
+    cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
+    lastLicenseSync?: Date | string | null
+    lastIntegrationSync?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
 
-  export type TenantConfigurationUpdateManyMutationInput = {
+  export type TenantConfigUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
-    practiceName?: StringFieldUpdateOperationsInput | string
+    tenantName?: StringFieldUpdateOperationsInput | string
+    deploymentModel?: StringFieldUpdateOperationsInput | string
+    databaseConnectionString?: NullableStringFieldUpdateOperationsInput | string | null
+    superAdminApiUrl?: StringFieldUpdateOperationsInput | string
+    superAdminApiKey?: StringFieldUpdateOperationsInput | string
     legalName?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine1?: StringFieldUpdateOperationsInput | string
     addressLine2?: NullableStringFieldUpdateOperationsInput | string | null
@@ -135360,6 +138261,7 @@ export namespace Prisma {
     dciCompliant?: BoolFieldUpdateOperationsInput | boolean
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
+    appointmentDuration?: IntFieldUpdateOperationsInput | number
     operatoryCount?: IntFieldUpdateOperationsInput | number
     defaultLanguage?: StringFieldUpdateOperationsInput | string
     dateFormat?: StringFieldUpdateOperationsInput | string
@@ -135373,14 +138275,22 @@ export namespace Prisma {
     patientPortalEnabled?: BoolFieldUpdateOperationsInput | boolean
     onlineBookingEnabled?: BoolFieldUpdateOperationsInput | boolean
     teledentalEnabled?: BoolFieldUpdateOperationsInput | boolean
+    cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
+    cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
+    lastLicenseSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastIntegrationSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type TenantConfigurationUncheckedUpdateManyInput = {
+  export type TenantConfigUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
-    practiceName?: StringFieldUpdateOperationsInput | string
+    tenantName?: StringFieldUpdateOperationsInput | string
+    deploymentModel?: StringFieldUpdateOperationsInput | string
+    databaseConnectionString?: NullableStringFieldUpdateOperationsInput | string | null
+    superAdminApiUrl?: StringFieldUpdateOperationsInput | string
+    superAdminApiKey?: StringFieldUpdateOperationsInput | string
     legalName?: NullableStringFieldUpdateOperationsInput | string | null
     addressLine1?: StringFieldUpdateOperationsInput | string
     addressLine2?: NullableStringFieldUpdateOperationsInput | string | null
@@ -135402,6 +138312,7 @@ export namespace Prisma {
     dciCompliant?: BoolFieldUpdateOperationsInput | boolean
     workingHoursStart?: StringFieldUpdateOperationsInput | string
     workingHoursEnd?: StringFieldUpdateOperationsInput | string
+    appointmentDuration?: IntFieldUpdateOperationsInput | number
     operatoryCount?: IntFieldUpdateOperationsInput | number
     defaultLanguage?: StringFieldUpdateOperationsInput | string
     dateFormat?: StringFieldUpdateOperationsInput | string
@@ -135415,8 +138326,316 @@ export namespace Prisma {
     patientPortalEnabled?: BoolFieldUpdateOperationsInput | boolean
     onlineBookingEnabled?: BoolFieldUpdateOperationsInput | boolean
     teledentalEnabled?: BoolFieldUpdateOperationsInput | boolean
+    cachedLicenses?: NullableJsonNullValueInput | InputJsonValue
+    cachedIntegrations?: NullableJsonNullValueInput | InputJsonValue
+    lastLicenseSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastIntegrationSync?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserCreateInput = {
+    id?: string
+    tenantId: string
+    email: string
+    firstName: string
+    lastName: string
+    phone: string
+    avatar?: string | null
+    role: string
+    isActive?: boolean
+    staffType?: string | null
+    specialty?: string | null
+    qualification?: string | null
+    registrationNo?: string | null
+    licenseNumber?: string | null
+    licenseState?: string | null
+    licenseExpiry?: Date | string | null
+    workingDays?: NullableJsonNullValueInput | InputJsonValue
+    workingHours?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: UserSessionCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    email: string
+    firstName: string
+    lastName: string
+    phone: string
+    avatar?: string | null
+    role: string
+    isActive?: boolean
+    staffType?: string | null
+    specialty?: string | null
+    qualification?: string | null
+    registrationNo?: string | null
+    licenseNumber?: string | null
+    licenseState?: string | null
+    licenseExpiry?: Date | string | null
+    workingDays?: NullableJsonNullValueInput | InputJsonValue
+    workingHours?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    staffType?: NullableStringFieldUpdateOperationsInput | string | null
+    specialty?: NullableStringFieldUpdateOperationsInput | string | null
+    qualification?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationNo?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseState?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    workingDays?: NullableJsonNullValueInput | InputJsonValue
+    workingHours?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: UserSessionUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    staffType?: NullableStringFieldUpdateOperationsInput | string | null
+    specialty?: NullableStringFieldUpdateOperationsInput | string | null
+    qualification?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationNo?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseState?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    workingDays?: NullableJsonNullValueInput | InputJsonValue
+    workingHours?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserCreateManyInput = {
+    id?: string
+    tenantId: string
+    email: string
+    firstName: string
+    lastName: string
+    phone: string
+    avatar?: string | null
+    role: string
+    isActive?: boolean
+    staffType?: string | null
+    specialty?: string | null
+    qualification?: string | null
+    registrationNo?: string | null
+    licenseNumber?: string | null
+    licenseState?: string | null
+    licenseExpiry?: Date | string | null
+    workingDays?: NullableJsonNullValueInput | InputJsonValue
+    workingHours?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type UserUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    staffType?: NullableStringFieldUpdateOperationsInput | string | null
+    specialty?: NullableStringFieldUpdateOperationsInput | string | null
+    qualification?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationNo?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseState?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    workingDays?: NullableJsonNullValueInput | InputJsonValue
+    workingHours?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    staffType?: NullableStringFieldUpdateOperationsInput | string | null
+    specialty?: NullableStringFieldUpdateOperationsInput | string | null
+    qualification?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationNo?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseState?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    workingDays?: NullableJsonNullValueInput | InputJsonValue
+    workingHours?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserSessionCreateInput = {
+    id?: string
+    tenantId: string
+    portal: string
+    sessionToken: string
+    refreshToken?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    deviceFingerprint?: string | null
+    isActive?: boolean
+    isRevoked?: boolean
+    revokedAt?: Date | string | null
+    revokedBy?: string | null
+    revokedReason?: string | null
+    createdAt?: Date | string
+    lastActivityAt?: Date | string
+    expiresAt: Date | string
+    user: UserCreateNestedOneWithoutSessionsInput
+  }
+
+  export type UserSessionUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    userId: string
+    portal: string
+    sessionToken: string
+    refreshToken?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    deviceFingerprint?: string | null
+    isActive?: boolean
+    isRevoked?: boolean
+    revokedAt?: Date | string | null
+    revokedBy?: string | null
+    revokedReason?: string | null
+    createdAt?: Date | string
+    lastActivityAt?: Date | string
+    expiresAt: Date | string
+  }
+
+  export type UserSessionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    portal?: StringFieldUpdateOperationsInput | string
+    sessionToken?: StringFieldUpdateOperationsInput | string
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isRevoked?: BoolFieldUpdateOperationsInput | boolean
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutSessionsNestedInput
+  }
+
+  export type UserSessionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    portal?: StringFieldUpdateOperationsInput | string
+    sessionToken?: StringFieldUpdateOperationsInput | string
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isRevoked?: BoolFieldUpdateOperationsInput | boolean
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserSessionCreateManyInput = {
+    id?: string
+    tenantId: string
+    userId: string
+    portal: string
+    sessionToken: string
+    refreshToken?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    deviceFingerprint?: string | null
+    isActive?: boolean
+    isRevoked?: boolean
+    revokedAt?: Date | string | null
+    revokedBy?: string | null
+    revokedReason?: string | null
+    createdAt?: Date | string
+    lastActivityAt?: Date | string
+    expiresAt: Date | string
+  }
+
+  export type UserSessionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    portal?: StringFieldUpdateOperationsInput | string
+    sessionToken?: StringFieldUpdateOperationsInput | string
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isRevoked?: BoolFieldUpdateOperationsInput | boolean
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserSessionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    portal?: StringFieldUpdateOperationsInput | string
+    sessionToken?: StringFieldUpdateOperationsInput | string
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isRevoked?: BoolFieldUpdateOperationsInput | boolean
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type RegionalComplianceCreateInput = {
@@ -152006,6 +155225,39 @@ export namespace Prisma {
     gte?: number | FloatFieldRefInput<$PrismaModel>
     not?: NestedFloatFilter<$PrismaModel> | number
   }
+  export type JsonNullableFilter<$PrismaModel = never> = 
+    | PatchUndefined<
+        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
 
   export type DateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -152023,10 +155275,14 @@ export namespace Prisma {
     nulls?: NullsOrder
   }
 
-  export type TenantConfigurationCountOrderByAggregateInput = {
+  export type TenantConfigCountOrderByAggregateInput = {
     id?: SortOrder
     tenantId?: SortOrder
-    practiceName?: SortOrder
+    tenantName?: SortOrder
+    deploymentModel?: SortOrder
+    databaseConnectionString?: SortOrder
+    superAdminApiUrl?: SortOrder
+    superAdminApiKey?: SortOrder
     legalName?: SortOrder
     addressLine1?: SortOrder
     addressLine2?: SortOrder
@@ -152048,6 +155304,7 @@ export namespace Prisma {
     dciCompliant?: SortOrder
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
+    appointmentDuration?: SortOrder
     operatoryCount?: SortOrder
     defaultLanguage?: SortOrder
     dateFormat?: SortOrder
@@ -152061,19 +155318,28 @@ export namespace Prisma {
     patientPortalEnabled?: SortOrder
     onlineBookingEnabled?: SortOrder
     teledentalEnabled?: SortOrder
+    cachedLicenses?: SortOrder
+    cachedIntegrations?: SortOrder
+    lastLicenseSync?: SortOrder
+    lastIntegrationSync?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
-  export type TenantConfigurationAvgOrderByAggregateInput = {
+  export type TenantConfigAvgOrderByAggregateInput = {
+    appointmentDuration?: SortOrder
     operatoryCount?: SortOrder
     taxRate?: SortOrder
   }
 
-  export type TenantConfigurationMaxOrderByAggregateInput = {
+  export type TenantConfigMaxOrderByAggregateInput = {
     id?: SortOrder
     tenantId?: SortOrder
-    practiceName?: SortOrder
+    tenantName?: SortOrder
+    deploymentModel?: SortOrder
+    databaseConnectionString?: SortOrder
+    superAdminApiUrl?: SortOrder
+    superAdminApiKey?: SortOrder
     legalName?: SortOrder
     addressLine1?: SortOrder
     addressLine2?: SortOrder
@@ -152095,6 +155361,7 @@ export namespace Prisma {
     dciCompliant?: SortOrder
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
+    appointmentDuration?: SortOrder
     operatoryCount?: SortOrder
     defaultLanguage?: SortOrder
     dateFormat?: SortOrder
@@ -152108,14 +155375,20 @@ export namespace Prisma {
     patientPortalEnabled?: SortOrder
     onlineBookingEnabled?: SortOrder
     teledentalEnabled?: SortOrder
+    lastLicenseSync?: SortOrder
+    lastIntegrationSync?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
-  export type TenantConfigurationMinOrderByAggregateInput = {
+  export type TenantConfigMinOrderByAggregateInput = {
     id?: SortOrder
     tenantId?: SortOrder
-    practiceName?: SortOrder
+    tenantName?: SortOrder
+    deploymentModel?: SortOrder
+    databaseConnectionString?: SortOrder
+    superAdminApiUrl?: SortOrder
+    superAdminApiKey?: SortOrder
     legalName?: SortOrder
     addressLine1?: SortOrder
     addressLine2?: SortOrder
@@ -152137,6 +155410,7 @@ export namespace Prisma {
     dciCompliant?: SortOrder
     workingHoursStart?: SortOrder
     workingHoursEnd?: SortOrder
+    appointmentDuration?: SortOrder
     operatoryCount?: SortOrder
     defaultLanguage?: SortOrder
     dateFormat?: SortOrder
@@ -152150,11 +155424,14 @@ export namespace Prisma {
     patientPortalEnabled?: SortOrder
     onlineBookingEnabled?: SortOrder
     teledentalEnabled?: SortOrder
+    lastLicenseSync?: SortOrder
+    lastIntegrationSync?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
-  export type TenantConfigurationSumOrderByAggregateInput = {
+  export type TenantConfigSumOrderByAggregateInput = {
+    appointmentDuration?: SortOrder
     operatoryCount?: SortOrder
     taxRate?: SortOrder
   }
@@ -152254,6 +155531,45 @@ export namespace Prisma {
     _min?: NestedFloatFilter<$PrismaModel>
     _max?: NestedFloatFilter<$PrismaModel>
   }
+  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> = 
+    | PatchUndefined<
+        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedJsonNullableFilter<$PrismaModel>
+    _max?: NestedJsonNullableFilter<$PrismaModel>
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
 
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -152269,6 +155585,146 @@ export namespace Prisma {
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
+  export type UserSessionListRelationFilter = {
+    every?: UserSessionWhereInput
+    some?: UserSessionWhereInput
+    none?: UserSessionWhereInput
+  }
+
+  export type UserSessionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type UserCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    email?: SortOrder
+    firstName?: SortOrder
+    lastName?: SortOrder
+    phone?: SortOrder
+    avatar?: SortOrder
+    role?: SortOrder
+    isActive?: SortOrder
+    staffType?: SortOrder
+    specialty?: SortOrder
+    qualification?: SortOrder
+    registrationNo?: SortOrder
+    licenseNumber?: SortOrder
+    licenseState?: SortOrder
+    licenseExpiry?: SortOrder
+    workingDays?: SortOrder
+    workingHours?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type UserMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    email?: SortOrder
+    firstName?: SortOrder
+    lastName?: SortOrder
+    phone?: SortOrder
+    avatar?: SortOrder
+    role?: SortOrder
+    isActive?: SortOrder
+    staffType?: SortOrder
+    specialty?: SortOrder
+    qualification?: SortOrder
+    registrationNo?: SortOrder
+    licenseNumber?: SortOrder
+    licenseState?: SortOrder
+    licenseExpiry?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type UserMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    email?: SortOrder
+    firstName?: SortOrder
+    lastName?: SortOrder
+    phone?: SortOrder
+    avatar?: SortOrder
+    role?: SortOrder
+    isActive?: SortOrder
+    staffType?: SortOrder
+    specialty?: SortOrder
+    qualification?: SortOrder
+    registrationNo?: SortOrder
+    licenseNumber?: SortOrder
+    licenseState?: SortOrder
+    licenseExpiry?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type UserRelationFilter = {
+    is?: UserWhereInput
+    isNot?: UserWhereInput
+  }
+
+  export type UserSessionCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    userId?: SortOrder
+    portal?: SortOrder
+    sessionToken?: SortOrder
+    refreshToken?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    deviceFingerprint?: SortOrder
+    isActive?: SortOrder
+    isRevoked?: SortOrder
+    revokedAt?: SortOrder
+    revokedBy?: SortOrder
+    revokedReason?: SortOrder
+    createdAt?: SortOrder
+    lastActivityAt?: SortOrder
+    expiresAt?: SortOrder
+  }
+
+  export type UserSessionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    userId?: SortOrder
+    portal?: SortOrder
+    sessionToken?: SortOrder
+    refreshToken?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    deviceFingerprint?: SortOrder
+    isActive?: SortOrder
+    isRevoked?: SortOrder
+    revokedAt?: SortOrder
+    revokedBy?: SortOrder
+    revokedReason?: SortOrder
+    createdAt?: SortOrder
+    lastActivityAt?: SortOrder
+    expiresAt?: SortOrder
+  }
+
+  export type UserSessionMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    userId?: SortOrder
+    portal?: SortOrder
+    sessionToken?: SortOrder
+    refreshToken?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    deviceFingerprint?: SortOrder
+    isActive?: SortOrder
+    isRevoked?: SortOrder
+    revokedAt?: SortOrder
+    revokedBy?: SortOrder
+    revokedReason?: SortOrder
+    createdAt?: SortOrder
+    lastActivityAt?: SortOrder
+    expiresAt?: SortOrder
+  }
+
   export type EnumRegulationTypeFilter<$PrismaModel = never> = {
     equals?: $Enums.RegulationType | EnumRegulationTypeFieldRefInput<$PrismaModel>
     in?: $Enums.RegulationType[] | ListEnumRegulationTypeFieldRefInput<$PrismaModel>
@@ -152281,39 +155737,6 @@ export namespace Prisma {
     in?: $Enums.ComplianceStatus[] | ListEnumComplianceStatusFieldRefInput<$PrismaModel>
     notIn?: $Enums.ComplianceStatus[] | ListEnumComplianceStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumComplianceStatusFilter<$PrismaModel> | $Enums.ComplianceStatus
-  }
-  export type JsonNullableFilter<$PrismaModel = never> = 
-    | PatchUndefined<
-        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonNullableFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonNullableFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-  }
-
-  export type DateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
   export type RegionalComplianceCountOrderByAggregateInput = {
@@ -152394,45 +155817,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumComplianceStatusFilter<$PrismaModel>
     _max?: NestedEnumComplianceStatusFilter<$PrismaModel>
-  }
-  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> = 
-    | PatchUndefined<
-        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedJsonNullableFilter<$PrismaModel>
-    _max?: NestedJsonNullableFilter<$PrismaModel>
-  }
-
-  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type EnumContentTypeFilter<$PrismaModel = never> = {
@@ -162001,8 +165385,68 @@ export namespace Prisma {
     divide?: number
   }
 
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
+  }
+
   export type DateTimeFieldUpdateOperationsInput = {
     set?: Date | string
+  }
+
+  export type UserSessionCreateNestedManyWithoutUserInput = {
+    create?: XOR<UserSessionCreateWithoutUserInput, UserSessionUncheckedCreateWithoutUserInput> | UserSessionCreateWithoutUserInput[] | UserSessionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserSessionCreateOrConnectWithoutUserInput | UserSessionCreateOrConnectWithoutUserInput[]
+    createMany?: UserSessionCreateManyUserInputEnvelope
+    connect?: UserSessionWhereUniqueInput | UserSessionWhereUniqueInput[]
+  }
+
+  export type UserSessionUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<UserSessionCreateWithoutUserInput, UserSessionUncheckedCreateWithoutUserInput> | UserSessionCreateWithoutUserInput[] | UserSessionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserSessionCreateOrConnectWithoutUserInput | UserSessionCreateOrConnectWithoutUserInput[]
+    createMany?: UserSessionCreateManyUserInputEnvelope
+    connect?: UserSessionWhereUniqueInput | UserSessionWhereUniqueInput[]
+  }
+
+  export type UserSessionUpdateManyWithoutUserNestedInput = {
+    create?: XOR<UserSessionCreateWithoutUserInput, UserSessionUncheckedCreateWithoutUserInput> | UserSessionCreateWithoutUserInput[] | UserSessionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserSessionCreateOrConnectWithoutUserInput | UserSessionCreateOrConnectWithoutUserInput[]
+    upsert?: UserSessionUpsertWithWhereUniqueWithoutUserInput | UserSessionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: UserSessionCreateManyUserInputEnvelope
+    set?: UserSessionWhereUniqueInput | UserSessionWhereUniqueInput[]
+    disconnect?: UserSessionWhereUniqueInput | UserSessionWhereUniqueInput[]
+    delete?: UserSessionWhereUniqueInput | UserSessionWhereUniqueInput[]
+    connect?: UserSessionWhereUniqueInput | UserSessionWhereUniqueInput[]
+    update?: UserSessionUpdateWithWhereUniqueWithoutUserInput | UserSessionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: UserSessionUpdateManyWithWhereWithoutUserInput | UserSessionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: UserSessionScalarWhereInput | UserSessionScalarWhereInput[]
+  }
+
+  export type UserSessionUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<UserSessionCreateWithoutUserInput, UserSessionUncheckedCreateWithoutUserInput> | UserSessionCreateWithoutUserInput[] | UserSessionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserSessionCreateOrConnectWithoutUserInput | UserSessionCreateOrConnectWithoutUserInput[]
+    upsert?: UserSessionUpsertWithWhereUniqueWithoutUserInput | UserSessionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: UserSessionCreateManyUserInputEnvelope
+    set?: UserSessionWhereUniqueInput | UserSessionWhereUniqueInput[]
+    disconnect?: UserSessionWhereUniqueInput | UserSessionWhereUniqueInput[]
+    delete?: UserSessionWhereUniqueInput | UserSessionWhereUniqueInput[]
+    connect?: UserSessionWhereUniqueInput | UserSessionWhereUniqueInput[]
+    update?: UserSessionUpdateWithWhereUniqueWithoutUserInput | UserSessionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: UserSessionUpdateManyWithWhereWithoutUserInput | UserSessionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: UserSessionScalarWhereInput | UserSessionScalarWhereInput[]
+  }
+
+  export type UserCreateNestedOneWithoutSessionsInput = {
+    create?: XOR<UserCreateWithoutSessionsInput, UserUncheckedCreateWithoutSessionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSessionsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutSessionsNestedInput = {
+    create?: XOR<UserCreateWithoutSessionsInput, UserUncheckedCreateWithoutSessionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSessionsInput
+    upsert?: UserUpsertWithoutSessionsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutSessionsInput, UserUpdateWithoutSessionsInput>, UserUncheckedUpdateWithoutSessionsInput>
   }
 
   export type EnumRegulationTypeFieldUpdateOperationsInput = {
@@ -162011,10 +165455,6 @@ export namespace Prisma {
 
   export type EnumComplianceStatusFieldUpdateOperationsInput = {
     set?: $Enums.ComplianceStatus
-  }
-
-  export type NullableDateTimeFieldUpdateOperationsInput = {
-    set?: Date | string | null
   }
 
   export type EnumContentTypeFieldUpdateOperationsInput = {
@@ -164982,6 +168422,17 @@ export namespace Prisma {
     not?: NestedFloatFilter<$PrismaModel> | number
   }
 
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
   export type NestedDateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -165097,65 +168548,6 @@ export namespace Prisma {
     _min?: NestedFloatFilter<$PrismaModel>
     _max?: NestedFloatFilter<$PrismaModel>
   }
-
-  export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedDateTimeFilter<$PrismaModel>
-    _max?: NestedDateTimeFilter<$PrismaModel>
-  }
-
-  export type NestedEnumRegulationTypeFilter<$PrismaModel = never> = {
-    equals?: $Enums.RegulationType | EnumRegulationTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.RegulationType[] | ListEnumRegulationTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.RegulationType[] | ListEnumRegulationTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumRegulationTypeFilter<$PrismaModel> | $Enums.RegulationType
-  }
-
-  export type NestedEnumComplianceStatusFilter<$PrismaModel = never> = {
-    equals?: $Enums.ComplianceStatus | EnumComplianceStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.ComplianceStatus[] | ListEnumComplianceStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.ComplianceStatus[] | ListEnumComplianceStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumComplianceStatusFilter<$PrismaModel> | $Enums.ComplianceStatus
-  }
-
-  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
-  export type NestedEnumRegulationTypeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.RegulationType | EnumRegulationTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.RegulationType[] | ListEnumRegulationTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.RegulationType[] | ListEnumRegulationTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumRegulationTypeWithAggregatesFilter<$PrismaModel> | $Enums.RegulationType
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumRegulationTypeFilter<$PrismaModel>
-    _max?: NestedEnumRegulationTypeFilter<$PrismaModel>
-  }
-
-  export type NestedEnumComplianceStatusWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.ComplianceStatus | EnumComplianceStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.ComplianceStatus[] | ListEnumComplianceStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.ComplianceStatus[] | ListEnumComplianceStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumComplianceStatusWithAggregatesFilter<$PrismaModel> | $Enums.ComplianceStatus
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumComplianceStatusFilter<$PrismaModel>
-    _max?: NestedEnumComplianceStatusFilter<$PrismaModel>
-  }
   export type NestedJsonNullableFilter<$PrismaModel = never> = 
     | PatchUndefined<
         Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
@@ -165191,6 +168583,54 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedDateTimeFilter<$PrismaModel>
+    _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumRegulationTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.RegulationType | EnumRegulationTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.RegulationType[] | ListEnumRegulationTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RegulationType[] | ListEnumRegulationTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumRegulationTypeFilter<$PrismaModel> | $Enums.RegulationType
+  }
+
+  export type NestedEnumComplianceStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ComplianceStatus | EnumComplianceStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ComplianceStatus[] | ListEnumComplianceStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ComplianceStatus[] | ListEnumComplianceStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumComplianceStatusFilter<$PrismaModel> | $Enums.ComplianceStatus
+  }
+
+  export type NestedEnumRegulationTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.RegulationType | EnumRegulationTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.RegulationType[] | ListEnumRegulationTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RegulationType[] | ListEnumRegulationTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumRegulationTypeWithAggregatesFilter<$PrismaModel> | $Enums.RegulationType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumRegulationTypeFilter<$PrismaModel>
+    _max?: NestedEnumRegulationTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumComplianceStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ComplianceStatus | EnumComplianceStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ComplianceStatus[] | ListEnumComplianceStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ComplianceStatus[] | ListEnumComplianceStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumComplianceStatusWithAggregatesFilter<$PrismaModel> | $Enums.ComplianceStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumComplianceStatusFilter<$PrismaModel>
+    _max?: NestedEnumComplianceStatusFilter<$PrismaModel>
   }
 
   export type NestedEnumContentTypeFilter<$PrismaModel = never> = {
@@ -166425,6 +169865,201 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumQuantumJobStatusFilter<$PrismaModel>
     _max?: NestedEnumQuantumJobStatusFilter<$PrismaModel>
+  }
+
+  export type UserSessionCreateWithoutUserInput = {
+    id?: string
+    tenantId: string
+    portal: string
+    sessionToken: string
+    refreshToken?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    deviceFingerprint?: string | null
+    isActive?: boolean
+    isRevoked?: boolean
+    revokedAt?: Date | string | null
+    revokedBy?: string | null
+    revokedReason?: string | null
+    createdAt?: Date | string
+    lastActivityAt?: Date | string
+    expiresAt: Date | string
+  }
+
+  export type UserSessionUncheckedCreateWithoutUserInput = {
+    id?: string
+    tenantId: string
+    portal: string
+    sessionToken: string
+    refreshToken?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    deviceFingerprint?: string | null
+    isActive?: boolean
+    isRevoked?: boolean
+    revokedAt?: Date | string | null
+    revokedBy?: string | null
+    revokedReason?: string | null
+    createdAt?: Date | string
+    lastActivityAt?: Date | string
+    expiresAt: Date | string
+  }
+
+  export type UserSessionCreateOrConnectWithoutUserInput = {
+    where: UserSessionWhereUniqueInput
+    create: XOR<UserSessionCreateWithoutUserInput, UserSessionUncheckedCreateWithoutUserInput>
+  }
+
+  export type UserSessionCreateManyUserInputEnvelope = {
+    data: UserSessionCreateManyUserInput | UserSessionCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserSessionUpsertWithWhereUniqueWithoutUserInput = {
+    where: UserSessionWhereUniqueInput
+    update: XOR<UserSessionUpdateWithoutUserInput, UserSessionUncheckedUpdateWithoutUserInput>
+    create: XOR<UserSessionCreateWithoutUserInput, UserSessionUncheckedCreateWithoutUserInput>
+  }
+
+  export type UserSessionUpdateWithWhereUniqueWithoutUserInput = {
+    where: UserSessionWhereUniqueInput
+    data: XOR<UserSessionUpdateWithoutUserInput, UserSessionUncheckedUpdateWithoutUserInput>
+  }
+
+  export type UserSessionUpdateManyWithWhereWithoutUserInput = {
+    where: UserSessionScalarWhereInput
+    data: XOR<UserSessionUpdateManyMutationInput, UserSessionUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type UserSessionScalarWhereInput = {
+    AND?: UserSessionScalarWhereInput | UserSessionScalarWhereInput[]
+    OR?: UserSessionScalarWhereInput[]
+    NOT?: UserSessionScalarWhereInput | UserSessionScalarWhereInput[]
+    id?: StringFilter<"UserSession"> | string
+    tenantId?: StringFilter<"UserSession"> | string
+    userId?: StringFilter<"UserSession"> | string
+    portal?: StringFilter<"UserSession"> | string
+    sessionToken?: StringFilter<"UserSession"> | string
+    refreshToken?: StringNullableFilter<"UserSession"> | string | null
+    ipAddress?: StringNullableFilter<"UserSession"> | string | null
+    userAgent?: StringNullableFilter<"UserSession"> | string | null
+    deviceFingerprint?: StringNullableFilter<"UserSession"> | string | null
+    isActive?: BoolFilter<"UserSession"> | boolean
+    isRevoked?: BoolFilter<"UserSession"> | boolean
+    revokedAt?: DateTimeNullableFilter<"UserSession"> | Date | string | null
+    revokedBy?: StringNullableFilter<"UserSession"> | string | null
+    revokedReason?: StringNullableFilter<"UserSession"> | string | null
+    createdAt?: DateTimeFilter<"UserSession"> | Date | string
+    lastActivityAt?: DateTimeFilter<"UserSession"> | Date | string
+    expiresAt?: DateTimeFilter<"UserSession"> | Date | string
+  }
+
+  export type UserCreateWithoutSessionsInput = {
+    id?: string
+    tenantId: string
+    email: string
+    firstName: string
+    lastName: string
+    phone: string
+    avatar?: string | null
+    role: string
+    isActive?: boolean
+    staffType?: string | null
+    specialty?: string | null
+    qualification?: string | null
+    registrationNo?: string | null
+    licenseNumber?: string | null
+    licenseState?: string | null
+    licenseExpiry?: Date | string | null
+    workingDays?: NullableJsonNullValueInput | InputJsonValue
+    workingHours?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type UserUncheckedCreateWithoutSessionsInput = {
+    id?: string
+    tenantId: string
+    email: string
+    firstName: string
+    lastName: string
+    phone: string
+    avatar?: string | null
+    role: string
+    isActive?: boolean
+    staffType?: string | null
+    specialty?: string | null
+    qualification?: string | null
+    registrationNo?: string | null
+    licenseNumber?: string | null
+    licenseState?: string | null
+    licenseExpiry?: Date | string | null
+    workingDays?: NullableJsonNullValueInput | InputJsonValue
+    workingHours?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type UserCreateOrConnectWithoutSessionsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutSessionsInput, UserUncheckedCreateWithoutSessionsInput>
+  }
+
+  export type UserUpsertWithoutSessionsInput = {
+    update: XOR<UserUpdateWithoutSessionsInput, UserUncheckedUpdateWithoutSessionsInput>
+    create: XOR<UserCreateWithoutSessionsInput, UserUncheckedCreateWithoutSessionsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutSessionsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutSessionsInput, UserUncheckedUpdateWithoutSessionsInput>
+  }
+
+  export type UserUpdateWithoutSessionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    staffType?: NullableStringFieldUpdateOperationsInput | string | null
+    specialty?: NullableStringFieldUpdateOperationsInput | string | null
+    qualification?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationNo?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseState?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    workingDays?: NullableJsonNullValueInput | InputJsonValue
+    workingHours?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserUncheckedUpdateWithoutSessionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    staffType?: NullableStringFieldUpdateOperationsInput | string | null
+    specialty?: NullableStringFieldUpdateOperationsInput | string | null
+    qualification?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationNo?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseState?: NullableStringFieldUpdateOperationsInput | string | null
+    licenseExpiry?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    workingDays?: NullableJsonNullValueInput | InputJsonValue
+    workingHours?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type MedicalHistoryCreateWithoutPatientInput = {
@@ -179248,6 +182883,82 @@ export namespace Prisma {
     riskFactors?: GeneticRiskFactorUncheckedUpdateManyWithoutGenomicProfileNestedInput
   }
 
+  export type UserSessionCreateManyUserInput = {
+    id?: string
+    tenantId: string
+    portal: string
+    sessionToken: string
+    refreshToken?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    deviceFingerprint?: string | null
+    isActive?: boolean
+    isRevoked?: boolean
+    revokedAt?: Date | string | null
+    revokedBy?: string | null
+    revokedReason?: string | null
+    createdAt?: Date | string
+    lastActivityAt?: Date | string
+    expiresAt: Date | string
+  }
+
+  export type UserSessionUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    portal?: StringFieldUpdateOperationsInput | string
+    sessionToken?: StringFieldUpdateOperationsInput | string
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isRevoked?: BoolFieldUpdateOperationsInput | boolean
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserSessionUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    portal?: StringFieldUpdateOperationsInput | string
+    sessionToken?: StringFieldUpdateOperationsInput | string
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isRevoked?: BoolFieldUpdateOperationsInput | boolean
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserSessionUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    portal?: StringFieldUpdateOperationsInput | string
+    sessionToken?: StringFieldUpdateOperationsInput | string
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    deviceFingerprint?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isRevoked?: BoolFieldUpdateOperationsInput | boolean
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActivityAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type ToothChartCreateManyPatientInput = {
     id?: string
     tenantId: string
@@ -182888,6 +186599,10 @@ export namespace Prisma {
    * Aliases for legacy arg types
    */
     /**
+     * @deprecated Use UserCountOutputTypeDefaultArgs instead
+     */
+    export type UserCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = UserCountOutputTypeDefaultArgs<ExtArgs>
+    /**
      * @deprecated Use PatientCountOutputTypeDefaultArgs instead
      */
     export type PatientCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PatientCountOutputTypeDefaultArgs<ExtArgs>
@@ -182960,9 +186675,17 @@ export namespace Prisma {
      */
     export type GenomicProfileCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = GenomicProfileCountOutputTypeDefaultArgs<ExtArgs>
     /**
-     * @deprecated Use TenantConfigurationDefaultArgs instead
+     * @deprecated Use TenantConfigDefaultArgs instead
      */
-    export type TenantConfigurationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = TenantConfigurationDefaultArgs<ExtArgs>
+    export type TenantConfigArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = TenantConfigDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use UserDefaultArgs instead
+     */
+    export type UserArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = UserDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use UserSessionDefaultArgs instead
+     */
+    export type UserSessionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = UserSessionDefaultArgs<ExtArgs>
     /**
      * @deprecated Use RegionalComplianceDefaultArgs instead
      */

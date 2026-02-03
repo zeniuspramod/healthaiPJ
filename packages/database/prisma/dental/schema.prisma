@@ -205,13 +205,23 @@ enum TranslationQuality {
 // TENANT CONFIGURATION
 // ============================================
 
-model TenantConfiguration {
+model TenantConfig {
   id       String @id @default(cuid())
   tenantId String @unique
 
+  // Tenant Name (for service layer compatibility)
+  tenantName String
+
+  // Deployment Model Configuration
+  deploymentModel          String  @default("shared") // shared, isolated
+  databaseConnectionString String? // For isolated deployments (encrypted)
+
+  // Super Admin API Configuration
+  superAdminApiUrl String
+  superAdminApiKey String // Encrypted
+
   // Practice Information
-  practiceName String
-  legalName    String?
+  legalName    String? // Optional - legal business name
   addressLine1 String
   addressLine2 String?
   city         String
@@ -236,12 +246,13 @@ model TenantConfiguration {
   dciCompliant   Boolean @default(false) // Dental Council of India
 
   // Practice Settings
-  workingHoursStart String        @default("09:00")
-  workingHoursEnd   String        @default("17:00")
-  operatoryCount    Int           @default(1)
-  defaultLanguage   String        @default("en")
-  dateFormat        String        @default("MM/DD/YYYY")
-  toothNotation     ToothNotation @default(universal)
+  workingHoursStart   String        @default("09:00")
+  workingHoursEnd     String        @default("17:00")
+  appointmentDuration Int           @default(30) // Default appointment duration in minutes
+  operatoryCount      Int           @default(1)
+  defaultLanguage     String        @default("en")
+  dateFormat          String        @default("MM/DD/YYYY")
+  toothNotation       ToothNotation @default(universal)
 
   // Billing Settings
   taxRate    Float   @default(0.0)
@@ -256,11 +267,105 @@ model TenantConfiguration {
   onlineBookingEnabled Boolean @default(true)
   teledentalEnabled    Boolean @default(false)
 
+  // Cached License Data (refreshed periodically)
+  cachedLicenses      Json? // LicenseType[]
+  cachedIntegrations  Json? // IntegrationConfig[]
+  lastLicenseSync     DateTime?
+  lastIntegrationSync DateTime?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@index([tenantId])
-  @@map("tenant_configurations")
+  @@map("tenant_config")
+}
+
+// ============================================
+// USER MANAGEMENT (STAFF/ADMIN AUTHENTICATION)
+// ============================================
+
+model User {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Authentication
+  email String @unique
+
+  // Personal Information
+  firstName String
+  lastName  String
+  phone     String
+  avatar    String?
+
+  // Role & Status
+  role     String // "admin", "dentist", "hygienist", "receptionist", "dental_assistant", "office_manager"
+  isActive Boolean @default(true)
+
+  // Professional Details (Dental Staff)
+  staffType      String? // Same as role for consistency
+  specialty      String? // "general_dentistry", "orthodontics", "periodontics", "endodontics", "oral_surgery", "pediatric_dentistry", "prosthodontics"
+  qualification  String? // DDS, DMD, RDH, etc.
+  registrationNo String? // Dental council registration number
+  licenseNumber  String? // State dental license number
+  licenseState   String? // State where licensed
+  licenseExpiry  DateTime? // License expiration date
+
+  // Scheduling
+  workingDays  Json? // ["monday", "tuesday", "wednesday", ...]
+  workingHours Json? // { "start": "09:00", "end": "17:00" }
+
+  // Relations
+  sessions UserSession[] // Session management
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+  @@index([email])
+  @@index([role])
+  @@index([isActive])
+  @@map("users")
+}
+
+// ============================================
+// SESSION MANAGEMENT
+// ============================================
+
+model UserSession {
+  id           String  @id @default(cuid())
+  tenantId     String
+  userId       String
+  portal       String // 'dental'
+  sessionToken String  @unique
+  refreshToken String? @unique
+
+  // Metadata
+  ipAddress         String?
+  userAgent         String?
+  deviceFingerprint String?
+
+  // Status
+  isActive      Boolean   @default(true)
+  isRevoked     Boolean   @default(false)
+  revokedAt     DateTime?
+  revokedBy     String?
+  revokedReason String?
+
+  // Timestamps
+  createdAt      DateTime @default(now())
+  lastActivityAt DateTime @default(now())
+  expiresAt      DateTime
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([userId])
+  @@index([sessionToken])
+  @@index([refreshToken])
+  @@index([isActive])
+  @@index([expiresAt])
+  @@map("user_sessions")
 }
 
 model RegionalCompliance {

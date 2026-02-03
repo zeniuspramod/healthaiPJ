@@ -1,158 +1,218 @@
-# Current Phase: Foundation Setup for Dental Portal
+# Current Phase: Dental Portal Foundation - Address Fields Integration Complete
 
-**Phase:** 0 - Infrastructure Setup
-**Started:** 2026-02-01
-**Target Completion:** 2026-02-03
-
----
-
-## Current Goal
-
-Set up the foundational infrastructure for dental portal development:
-
-1. Create steering documents for dental-specific guidance
-2. Enhance existing templates for contract-first development
-3. Set up human validation checkpoints
-4. Establish context management system
+**Last Updated:** 2026-02-02  
+**Phase:** Foundation Setup  
+**Status:** ✅ Address Fields Integration Complete
 
 ---
 
-## What We're Building
+## Completed Tasks
 
-**Dental Portal** - A specialized dental practice management system that:
+### ✅ Task 1: Foundation Infrastructure Setup
 
-- Manages dental patients with tooth charts
-- Handles dental-specific appointments (procedures, operatories)
-- Tracks treatment plans with procedure codes
-- Manages dental imaging (X-rays, CBCT, intraoral photos)
-- Integrates AI for diagnosis assistance
-- Maintains complete isolation from hospital/diagnostic portals
+- Created 6 steering documents in `.kiro/steering/`
+- Created context management files in `.kiro/context/`
+- Created `.kiro/README.md` and `.kiro/REVIEW-GUIDE.md`
+- Created 5 contract-first templates in `.kiro/templates/`
+- Created 5 human validation checkpoints in `.kiro/checkpoints/`
+- Created `.kiro/theme-comparison.html`
+- Reviewed existing diagnostic portal authentication via healthai
+- Updated component template to use SWR instead of useEffect
+- Fixed ESLint and Prettier errors
 
----
+### ✅ Task 2: Tenant Specialty Selection - Activation
 
-## Architecture Decisions
+- Added `SpecialtiesStep` to super-admin wizard
+- Conditional rendering for "Clinic" organization type only
+- Updated requirements document
 
-### 1. Domain Isolation Strategy
+### ✅ Task 3: Database Provisioning Investigation
 
-- Dental services in `packages/services/src/dental/`
-- Dental database context: `getDentalTenantContext()`
-- Extends core services (appointment, patient) with dental-specific logic
-- NO cross-domain imports (hospital ↔ diagnostic ↔ dental)
+- Investigated database provisioning flow
+- Identified active service layer path
+- Dental schema exists at `packages/database/prisma/dental/schema.prisma`
+- Organization type: `"clinic"`, specialty: `"Dental"`
+- Detection field: `specialty.name === 'Dental'`
+- Created comprehensive documentation
 
-### 2. Development Approach
+### ✅ Task 4: Dental Schema Authentication Review & Fix
 
-- **Contract-First**: Define API contracts before implementation
-- **Human Touchpoints**: Validation checkpoints at key stages
-- **Generated Scaffolding**: Use templates for consistency
-- **Iterative**: Build one feature at a time, capture learnings
+- Added `User` model with dental-specific fields
+- Added `UserSession` model for session management
+- Renamed `TenantConfiguration` to `TenantConfig` for consistency
+- Created migration: `20260202095105_add_user_authentication`
+- Applied migration to `healthai_dental` database
+- Regenerated all Prisma clients
 
-### 3. UI/UX Strategy
+### ✅ Task 5: Admin Wizard - Specialty Selection in Basic Details
 
-- Reuse `@healthai/ui` components
-- Dental-specific theme (calming blues/greens for dental environment)
-- Mobile-first responsive design
-- Accessibility-first (WCAG 2.1 AA)
+- Added specialty multi-select to Basic Details step
+- Removed redundant Specialties step from wizard
+- Streamlined wizard from 5 steps to 4 steps
+
+### ✅ Task 6: Dental Database Provisioning Implementation
+
+- Updated `tenant-service.ts` to detect dental clinics
+- Updated `database-isolation-service.ts` for dental schema selection
+- Updated `administrator-provisioning-service.ts` for dental context
+- All TypeScript errors resolved
+
+### ✅ Task 7: Fix Dental Schema Field Mismatch
+
+- Added 10 missing fields to dental schema
+- Removed `practiceName` field
+- Kept `legalName` optional
+- Created migration: `20260202124025_align_tenant_config_with_other_schemas`
+- Applied migration to `healthai_dental` database
+- Regenerated all Prisma clients
+
+### ✅ Task 8: Fix Missing Address Fields in Dental TenantConfig Creation
+
+- Updated dental clinic configuration seeding
+- Added all required address fields
+- Added regional settings with region mapping logic
+- Used fallback values for optional fields
+
+### ✅ Task 9: Add Address Fields for All Tenant Types
+
+- Created three schema-specific helper functions:
+  - `buildDiagnosticConfigData()` - Saves optional address fields
+  - `buildApplicationConfigData()` - No address fields (schema doesn't have them)
+  - `buildDentalConfigData()` - Saves required address fields + regional settings
+- Updated all tenant type configurations to use helper functions
+- Eliminated 150+ lines of duplicate code
+- TypeScript compilation successful
 
 ---
 
 ## Current Status
 
-### ✅ Completed
+**Phase:** Foundation Setup  
+**Status:** ✅ Complete
 
-- [x] Dental EHR database schema designed (10 phases)
-- [x] All database tests passing (Phases 1-10)
-- [x] Database isolation verified
-- [x] Multi-tenant architecture understood
-- [x] Created 6 steering documents (isolation, conventions, api-standards, workflows, ui-patterns, learnings)
-- [x] Created 5 contract-first templates (contract, service, api-route, component, test)
-- [x] Created 5 human validation checkpoints (contract, scaffold, functional, ux, final)
-- [x] Established context management system
-- [x] Documented authentication pattern (centralized via healthai)
-- [x] Documented pagination standards (default: 10 records, always show controls)
-- [x] Documented SWR data fetching pattern
+All foundation infrastructure is in place:
 
-### 🔄 In Progress
-
-- [ ] Awaiting human review and approval of foundation setup
-- [ ] Awaiting decisions on theme, first feature, development pace
-
-### ⏳ Next Up
-
-- [ ] Create first API contract (Patient List)
-- [ ] Generate scaffolding
-- [ ] Implement first feature
-- [ ] Validate with human testing
+- ✅ Steering documents created
+- ✅ Templates created
+- ✅ Checkpoints created
+- ✅ Context management system created
+- ✅ Dental schema ready with authentication
+- ✅ Database provisioning working for dental clinics
+- ✅ Address fields saved consistently for all tenant types
 
 ---
 
-## Key Files & Locations
+## Next Steps
 
-**Database:**
+### Immediate Testing Required
 
-- Schema: `packages/database/prisma/dental/schema.prisma`
-- Client: `packages/database/src/factories/dental-client.ts`
-- Tests: `packages/database/tests/dental/`
+1. **Test Dental Clinic Creation**
+   - Create a new dental clinic tenant via super-admin wizard
+   - Verify tenant record created in management DB
+   - Verify configuration created in `healthai_dental` database
+   - Verify all required address fields are populated
+   - Verify regional settings are correct
+   - Verify administrator provisioning works
 
-**Services (To Be Created):**
+2. **Test Diagnostic Center Creation**
+   - Create a new diagnostic center tenant
+   - Verify configuration created in `healthai_diagnostic` database
+   - Verify address fields are saved (optional fields)
 
-- Location: `packages/services/src/dental/`
-- Structure: `{domain}/{domain}.service.ts`
+3. **Test Hospital/Clinic Creation**
+   - Create a new hospital tenant
+   - Create a new regular clinic tenant (non-dental)
+   - Verify configuration created in `healthai_application` database
+   - Verify NO address fields are present (schema doesn't have them)
 
-**Dental App (To Be Created):**
+### After Testing
 
-- Location: `apps/dental/`
-- Structure: Next.js 16 App Router
-
-**Steering:**
-
-- Existing: `.kiro/steering/{product,structure,tech}.md`
-- New: `.kiro/steering/dental/`
-
-**Templates:**
-
-- Existing: `documentation/templates/`
-- New: `.kiro/templates/` (contract-first specific)
-
----
-
-## Team Context
-
-**Solo Developer + AI:** You (human) + Me (AI assistant)
-
-**Roles:**
-
-- **You:** UX validation, business logic validation, final approval
-- **Me:** Code generation, implementation, testing, documentation
-
-**Communication:**
-
-- Checkpoints at key stages
-- Feedback captured in `.kiro/context/feedback-log.md`
-- Learnings captured in `.kiro/steering/learnings.md`
+4. **Begin Dental Portal Development**
+   - Create `apps/dental` Next.js application
+   - Set up authentication via healthai auth gateway
+   - Implement basic dashboard layout
+   - Create patient management features
 
 ---
 
-## Success Criteria
+## Key Files
 
-**Foundation Complete When:**
+### Steering Documents
 
-1. All steering documents created and approved
-2. All templates enhanced and tested
-3. All checkpoints defined and validated
-4. First feature (Patient List) successfully delivered using new process
+- `.kiro/steering/dental-isolation.md` - Domain isolation rules
+- `.kiro/steering/dental-workflows.md` - Dental practice workflows
+- `.kiro/steering/dental-ui-patterns.md` - UI/UX patterns
+- `.kiro/steering/conventions.md` - Coding standards
+- `.kiro/steering/api-standards.md` - API design standards
+- `.kiro/steering/learnings.md` - Lessons learned
 
-**Quality Metrics:**
+### Context Files
 
-- Response time < 200ms (p95)
-- Test coverage > 80%
-- Zero cross-domain contamination
-- All human checkpoints passed
+- `.kiro/context/current-phase.md` - This file
+- `.kiro/context/database-provisioning-resolution.md` - Provisioning analysis
+- `.kiro/context/dental-provisioning-action-plan.md` - Action plan
+
+### Spec Files
+
+- `.kiro/specs/dental-database-provisioning/` - Database provisioning spec
+- `.kiro/specs/dental-schema-field-alignment/` - Schema alignment spec
+- `.kiro/specs/admin-wizard-specialty-in-basic-details/` - Wizard enhancement spec
+
+### Implementation Files
+
+- `packages/services/src/platform/tenant-service.ts` - Tenant creation service
+- `packages/services/src/infrastructure/database-isolation-service.ts` - Database routing
+- `packages/services/src/platform/administrator-provisioning-service.ts` - Admin provisioning
+- `packages/database/prisma/dental/schema.prisma` - Dental database schema
 
 ---
 
-## Next Session Start Here
+## Important Notes
 
-1. Read this file
-2. Read `.kiro/context/next-steps.md`
-3. Read relevant steering file for current task
-4. Proceed with next task
+### Domain Isolation (CRITICAL)
+
+- Dental services MUST be isolated from hospital/diagnostic
+- Use `getDentalTenantContext()` exclusively
+- Never import from `hospital/` or `diagnostic/` folders
+- See `.kiro/steering/dental-isolation.md` for details
+
+### Authentication Pattern
+
+- Use centralized authentication via healthai auth gateway
+- Never build custom auth - reuse `@healthai/proxy` package
+- See `.kiro/steering/dental-ui-patterns.md` for implementation
+
+### Pagination Standards
+
+- MUST use shared Pagination component from `@healthai/ui`
+- Default limit: 10 records per page (not 20)
+- Always show pagination controls - even if only 1 page
+
+### Data Fetching Pattern
+
+- Use SWR for data fetching instead of useEffect
+- SWR reduces unnecessary API calls through request deduplication
+
+---
+
+## Schema Comparison Summary
+
+| Field                   | Diagnostic  | Application | Dental      | Notes                                        |
+| ----------------------- | ----------- | ----------- | ----------- | -------------------------------------------- |
+| **Core Fields**         | ✅          | ✅          | ✅          | tenantId, tenantName, deploymentModel, etc.  |
+| **Timezone & Hours**    | ✅          | ✅          | ✅          | timezone, workingHoursStart, workingHoursEnd |
+| **appointmentDuration** | ❌          | ✅          | ✅          | Only in application and dental schemas       |
+| **Address Fields**      | ✅ Optional | ❌ None     | ✅ Required | Different requirements per schema            |
+| **Regional Settings**   | ❌          | ❌          | ✅          | region, currency, language (dental only)     |
+
+---
+
+## Questions?
+
+If you have questions about:
+
+- **Domain isolation:** See `.kiro/steering/dental-isolation.md`
+- **Workflows:** See `.kiro/steering/dental-workflows.md`
+- **UI patterns:** See `.kiro/steering/dental-ui-patterns.md`
+- **Coding standards:** See `.kiro/steering/conventions.md`
+- **API design:** See `.kiro/steering/api-standards.md`

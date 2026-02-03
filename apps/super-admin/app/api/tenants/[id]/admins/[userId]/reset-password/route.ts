@@ -1,15 +1,63 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { withSuperAdmin } from '@/lib/super-admin-auth'
+import { AuditService, withRateLimit, RateLimitPresets } from '@healthai/services'
 
-import { AuditService } from '@healthai/services'
+// ============================================================================
+// SECTION 1: VALIDATION SCHEMAS (Required)
+// ============================================================================
+
+// No request body validation needed for this endpoint
+
+// ============================================================================
+// SECTION 2: TYPE DEFINITIONS (Required)
+// ============================================================================
+
+type RouteContext = {
+  params: Promise<{
+    id: string // tenantId
+    userId: string // administratorId
+  }>
+  session: {
+    user: {
+      id: string
+    }
+  }
+}
+
+// ============================================================================
+// SECTION 3: HANDLER FUNCTION (Required)
+// ============================================================================
 
 /**
  * POST /api/tenants/[id]/admins/[userId]/reset-password
- * Reset administrator password with enhanced options
+ *
+ * Description: Reset administrator password by sending a password reset email
+ *
+ * Authentication: Required (Super Admin only)
+ * Authorization: Super Admin
+ *
+ * Request:
+ * - Params: tenantId (id), userId
+ *
+ * Response:
+ * - 200: Password reset email sent successfully
+ *   - { success: true, emailSent: true, expiresAt: Date, message: string }
+ * - 400: Missing parameters
+ * - 404: Administrator not found
+ * - 500: Server error
+ *
+ * Rate Limit: 30 requests per minute (userManagement preset)
+ *
  * Requirements: 5.2, 5.3, 5.4, 5.5, 5.6
  */
-export const POST = withSuperAdmin(async (request: NextRequest, context: any) => {
+async function resetPasswordHandler(
+  request: NextRequest,
+  context: RouteContext
+): Promise<NextResponse> {
   try {
+    // ------------------------------------------------------------------------
+    // Step 1: Extract and Validate Parameters
+    // ------------------------------------------------------------------------
     const params = await context.params
     const tenantId = params.id
     const userId = params.userId
@@ -17,49 +65,23 @@ export const POST = withSuperAdmin(async (request: NextRequest, context: any) =>
     if (!tenantId || !userId) {
       return NextResponse.json(
         {
-          error: {
-            code: "MISSING_PARAMETERS",
-            message: "Tenant ID and User ID are required",
-          },
+          error: 'Missing parameters',
+          message: 'Tenant ID and User ID are required',
         },
         { status: 400 }
       )
     }
 
-    // Parse request body for enhanced options
-    const body = await request.json().catch(() => ({}))
-    const {
-      generatePassword = true,
-      customPassword,
-      sendEmail = true
-    } = body
-
-    // Validate inputs
-    if (!generatePassword && !customPassword) {
-      return NextResponse.json(
-        {
-          error: {
-            code: "VALIDATION_ERROR",
-            message: "Either generatePassword must be true or customPassword must be provided",
-          },
-        },
-        { status: 400 }
-      )
-    }
-
-    // Use the shared administrator provisioning service
-    const result = await import('@healthai/services').then(m =>
-      m.AdministratorProvisioningService.resetTenantAdminPassword(
-        tenantId,
-        userId,
-        {
-          generate: generatePassword,
-          custom: customPassword
-        }
-      )
+    // ------------------------------------------------------------------------
+    // Step 2: Call Service Layer
+    // ------------------------------------------------------------------------
+    const result = await import('@healthai/services').then((m) =>
+      m.AdministratorProvisioningService.resetPassword(tenantId, userId)
     )
 
-    // Log the action
+    // ------------------------------------------------------------------------
+    // Step 3: Audit Logging
+    // ------------------------------------------------------------------------
     await AuditService.logSuperAdminAction(
       context.session.user.id,
       'reset_tenant_administrator_password',
@@ -69,36 +91,70 @@ export const POST = withSuperAdmin(async (request: NextRequest, context: any) =>
         beforeState: { tenantId },
         afterState: {
           tenantId,
-          passwordGenerated: generatePassword,
-          resetMethod: generatePassword ? 'generated' : 'custom'
+          resetMethod: 'email_link',
+          expiresAt: result.expiresAt,
         },
         ipAddress: request.headers.get('x-forwarded-for') || undefined,
         userAgent: request.headers.get('user-agent') || undefined,
-        severity: 'warning'
+        severity: 'warning',
       }
     )
 
-    // Prepare response based on email sending
-    const response: any = {
+    // ------------------------------------------------------------------------
+    // Step 4: Return Response
+    // ------------------------------------------------------------------------
+    return NextResponse.json({
       success: true,
-      emailSent: result.temporaryPassword && result.temporaryPassword.startsWith('http') ? true : false, // In new logic, link means email sent/initiated
-      password: result.temporaryPassword, // This might be a link or a password string depending on logic
-      message: 'Password reset successfully.',
-      note: result.temporaryPassword.startsWith('http') ? 'Activation link sent.' : 'Use the provided password.'
+      emailSent: true,
+      expiresAt: result.expiresAt,
+      message: 'Password reset link sent successfully',
+      note: 'Administrator will receive an email with password reset instructions',
+    })
+  } catch (error) {
+    // ------------------------------------------------------------------------
+    // Step 5: Error Handling
+    // ------------------------------------------------------------------------
+    console.error('[API] Error resetting administrator password:', error)
+
+    if (error instanceof Error) {
+      if (error.message.includes('not found')) {
+        return NextResponse.json(
+          {
+            error: 'Not found',
+            message: 'Administrator not found',
+          },
+          { status: 404 }
+        )
+      }
+
+      return NextResponse.json(
+        {
+          error: 'Internal server error',
+          message: error.message,
+        },
+        { status: 500 }
+      )
     }
 
-    return NextResponse.json(response)
-  } catch (error) {
-    console.error('Error resetting administrator password:', error)
-    const message = error instanceof Error ? error.message : 'Failed to reset administrator password'
     return NextResponse.json(
       {
-        error: {
-          code: "INTERNAL_ERROR",
-          message,
-        },
+        error: 'Internal server error',
+        message: 'Failed to reset administrator password',
       },
       { status: 500 }
     )
   }
-})
+}
+
+// ============================================================================
+// SECTION 4: EXPORT WITH RATE LIMITING (Required)
+// ============================================================================
+
+/**
+ * Export handler with authentication and rate limiting
+ * Uses userManagement preset: 30 requests per minute
+ */
+export const POST = withRateLimit(
+  withSuperAdmin(resetPasswordHandler),
+  RateLimitPresets.userManagement
+)

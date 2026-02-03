@@ -125,6 +125,7 @@
      - imagingOrder.findUnique (conditional)
 
 2. **processPayment** - Full transaction
+
    ```typescript
    return await db.$transaction(async (tx) => {
      // All operations within transaction

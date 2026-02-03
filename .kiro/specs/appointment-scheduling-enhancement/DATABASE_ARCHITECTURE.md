@@ -34,6 +34,7 @@ The HealthAI platform uses **three separate databases**:
 - **Environment Variable**: `APPLICATION_DATABASE_URL`
 
 **New Models Added:**
+
 1. ✅ `DoctorSchedule` - Weekly recurring schedules
 2. ✅ `DoctorAvailability` - Date-specific availability overrides
 3. ✅ `AppointmentSlot` - Generated time slots
@@ -41,12 +42,14 @@ The HealthAI platform uses **three separate databases**:
 5. ✅ `PaymentMethodConfig` - Payment method configuration
 
 **Updated Models:**
+
 1. ✅ `User` (Doctor) - Add consultation fee, slot duration, buffer time
 2. ✅ `Appointment` - Add slot reference, payment status
 
 ### ❌ Management Database (Control Plane)
 
 **NO changes here** - This database is for platform-level data only:
+
 - Tenants
 - Subscriptions
 - Super Admins
@@ -56,6 +59,7 @@ The HealthAI platform uses **three separate databases**:
 ### ❌ Diagnostic Database
 
 **NO changes here** - This database is for diagnostic center operations only:
+
 - Lab Orders
 - Test Results
 - Imaging Orders
@@ -64,6 +68,7 @@ The HealthAI platform uses **three separate databases**:
 ## Migration Commands
 
 ### Development (Create Migration)
+
 ```bash
 # Navigate to database package
 cd packages/database
@@ -75,6 +80,7 @@ npx prisma migrate dev \
 ```
 
 ### Production (Apply Migration)
+
 ```bash
 # Navigate to database package
 cd packages/database
@@ -85,6 +91,7 @@ npx prisma migrate deploy \
 ```
 
 ### Generate Prisma Client
+
 ```bash
 # Generate all clients
 npm run db:generate
@@ -108,12 +115,14 @@ Before running migrations:
 ## Why Application Database?
 
 **Appointments are tenant-specific clinical data:**
+
 - Each tenant (hospital/clinic) has their own doctors
 - Each tenant has their own schedules and availability
 - Each tenant has their own patients and appointments
 - Each tenant has their own payment configurations
 
 **This data should NOT be in:**
+
 - ❌ Management DB - That's for platform-level tenant management
 - ❌ Diagnostic DB - That's for diagnostic center operations (lab tests, imaging)
 
@@ -122,12 +131,14 @@ Before running migrations:
 The Application database supports both deployment models:
 
 ### Shared Deployment
+
 - Single database: `healthai_shared`
 - All tenants share the same database
 - Data isolated by `tenantId` field
 - All new models include `tenantId` field
 
 ### Isolated Deployment
+
 - Each tenant has their own database
 - Database name: `healthai_tenant_{tenantId}`
 - Complete data isolation
@@ -160,6 +171,7 @@ packages/database/
 ## Common Mistakes to Avoid
 
 ### ❌ WRONG: Adding to Management schema
+
 ```prisma
 // packages/database/prisma/management/schema.prisma
 model DoctorSchedule {  // ❌ WRONG DATABASE!
@@ -168,6 +180,7 @@ model DoctorSchedule {  // ❌ WRONG DATABASE!
 ```
 
 ### ❌ WRONG: Adding to Diagnostic schema
+
 ```prisma
 // packages/database/prisma/diagnostic/schema.prisma
 model AppointmentSlot {  // ❌ WRONG DATABASE!
@@ -176,6 +189,7 @@ model AppointmentSlot {  // ❌ WRONG DATABASE!
 ```
 
 ### ✅ CORRECT: Adding to Application schema
+
 ```prisma
 // packages/database/prisma/application/schema.prisma
 model DoctorSchedule {  // ✅ CORRECT!
@@ -212,11 +226,13 @@ psql $APPLICATION_DATABASE_URL
 If migration fails:
 
 1. **Restore from backup**
+
    ```bash
    pg_restore -d healthai_shared backup.dump
    ```
 
 2. **Mark migration as rolled back**
+
    ```bash
    npx prisma migrate resolve --rolled-back MIGRATION_NAME \
      --schema=./prisma/application/schema.prisma

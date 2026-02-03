@@ -1,6 +1,6 @@
-"use client";
+'use client'
 
-import { useState } from "react";
+import { useState } from 'react'
 import {
   Button,
   Progress,
@@ -14,131 +14,137 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@healthai/ui"
-import { AlertCircle, Check, Loader2 } from "lucide-react";
+} from '@healthai/ui'
+import { AlertCircle, Check, Loader2 } from 'lucide-react'
 
 // Step interfaces
 export interface ContactInfo {
-  name: string;
-  email: string;
-  phone: string;
-  title?: string;
+  name: string
+  email: string
+  phone: string
+  title?: string
 }
 
 export interface LicenseAssignment {
-  licenseId: string;
-  quantity?: number;
-  transactionLimit?: number;
-  rateLimit?: number;
+  licenseId: string
+  quantity?: number
+  transactionLimit?: number
+  rateLimit?: number
 }
 
 export interface IntegrationAssignment {
-  templateId: string;
-  name: string;
+  templateId: string
+  name: string
 }
 
 export interface TenantAdminInfo {
-  firstName: string;
-  lastName: string;
-  email: string;
-  phone: string;
+  firstName: string
+  lastName: string
+  email: string
+  phone: string
 }
 
 export interface TenantFormData {
   // Step 1: Basic Details
-  name: string;
-  type: string;
-  street: string;
-  city: string;
-  state: string;
-  zipCode: string;
-  country: string;
-  phone: string;
-  email: string;
-  timezone: string;
-  parentTenantId?: string;
+  name: string
+  type: string
+  street: string
+  city: string
+  state: string
+  zipCode: string
+  country: string
+  phone: string
+  email: string
+  timezone: string
+  parentTenantId?: string
   // New Context-Aware Fields
-  orgCode: string; // e.g. "APOLLO-MUM"
-  organizationTypeId?: string; // ID of the selected Organization Type
+  orgCode: string // e.g. "APOLLO-MUM"
+  organizationTypeId?: string // ID of the selected Organization Type
 
   // Step 2: Contacts
-  primaryContact: ContactInfo;
-  adminContact?: ContactInfo;
-  billingContact?: ContactInfo;
+  primaryContact: ContactInfo
+  adminContact?: ContactInfo
+  billingContact?: ContactInfo
 
   // Step 3: Specialties (Optional)
-  specialtyIds: string[];
+  specialtyIds: string[]
 
   // Step 4: Deployment Model (Required)
-  deploymentModel: 'shared' | 'isolated' | '';
-  subdomain?: string;
+  deploymentModel: 'shared' | 'isolated' | ''
+  subdomain?: string
 
   // Database Configuration (for isolated deployments)
-  databaseProvisioningMode?: 'existing' | 'new';
+  databaseProvisioningMode?: 'existing' | 'new'
   databaseConnectionConfig?: {
-    host: string;
-    port: number;
-    username: string;
-    password: string;
-    ssl?: boolean;
-  };
+    host: string
+    port: number
+    username: string
+    password: string
+    ssl?: boolean
+  }
 
   // Step 5: Subscription Plan (Optional) - replaces individual licenses
-  subscriptionPlanId?: string;
+  subscriptionPlanId?: string
 
   // Step 6: Integrations (Optional)
-  integrations: IntegrationAssignment[];
+  integrations: IntegrationAssignment[]
 
   // Step 7: Administrators (Optional)
-  administrators: TenantAdminInfo[];
+  administrators: TenantAdminInfo[]
 
   // Deprecated: kept for backward compatibility
-  licenses?: LicenseAssignment[];
+  licenses?: LicenseAssignment[]
 }
 
 export interface StepProps {
-  data: TenantFormData;
-  onChange: (data: Partial<TenantFormData>) => void;
-  onNext: () => void;
-  onBack: () => void;
-  onSkip?: () => void;
+  data: TenantFormData
+  onChange: (data: Partial<TenantFormData>) => void
+  onNext: () => void
+  onBack: () => void
+  onSkip?: () => void
 }
 
 export interface WizardStep {
-  id: string;
-  title: string;
-  description: string;
-  optional: boolean;
-  component: React.ComponentType<StepProps>;
+  id: string
+  title: string
+  description: string
+  optional: boolean
+  component: React.ComponentType<StepProps>
 }
 
 interface TenantOnboardingWizardProps {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  onSuccess: (tenantId: string) => void;
-  steps: WizardStep[];
-  initialData?: Partial<TenantFormData>;
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  onSuccess: (tenantId: string) => void
+  steps: WizardStep[]
+  initialData?: Partial<TenantFormData>
 }
 
 interface TenantCreationState {
-  status: 'idle' | 'creating-tenant' | 'provisioning-database' | 'creating-administrators' | 'complete' | 'error';
-  tenantId?: string;
-  error?: string;
+  status:
+    | 'idle'
+    | 'creating-tenant'
+    | 'provisioning-database'
+    | 'creating-administrators'
+    | 'complete'
+    | 'error'
+  tenantId?: string
+  error?: string
   progress: {
-    tenantCreated: boolean;
-    databaseProvisioned: boolean;
-    administratorsCreated: boolean;
-  };
+    tenantCreated: boolean
+    databaseProvisioned: boolean
+    administratorsCreated: boolean
+  }
   administratorProgress?: {
-    total: number;
-    completed: number;
-    current?: string; // Current administrator being created
+    total: number
+    completed: number
+    current?: string // Current administrator being created
     errors: Array<{
-      email: string;
-      error: string;
-    }>;
-  };
-  canRetryAdministrators?: boolean; // Whether administrator creation can be retried
+      email: string
+      error: string
+    }>
+  }
+  canRetryAdministrators?: boolean // Whether administrator creation can be retried
 }
 
 const initialFormData: TenantFormData = {
@@ -161,27 +167,27 @@ const initialFormData: TenantFormData = {
   deploymentModel: '',
   subscriptionPlanId: undefined,
   integrations: [],
-  administrators: []
-};
+  administrators: [],
+}
 
 export function TenantOnboardingWizard({
   open,
   onOpenChange,
   onSuccess,
   steps,
-  initialData
+  initialData,
 }: TenantOnboardingWizardProps) {
-  const [currentStepIndex, setCurrentStepIndex] = useState(0);
+  const [currentStepIndex, setCurrentStepIndex] = useState(0)
   const [formData, setFormData] = useState<TenantFormData>({
     ...initialFormData,
     ...initialData,
     // Ensure nested objects are merged correctly if needed, but for now top-level merge + select specific fields is fine.
-    primaryContact: { ...initialFormData.primaryContact, ...initialData?.primaryContact }
-  });
-  const [error, setError] = useState<string | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [showCancelDialog, setShowCancelDialog] = useState(false);
-  const [showDeleteConfirmDialog, setShowDeleteConfirmDialog] = useState(false);
+    primaryContact: { ...initialFormData.primaryContact, ...initialData?.primaryContact },
+  })
+  const [error, setError] = useState<string | null>(null)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [showCancelDialog, setShowCancelDialog] = useState(false)
+  const [showDeleteConfirmDialog, setShowDeleteConfirmDialog] = useState(false)
   const [creationState, setCreationState] = useState<TenantCreationState>({
     status: 'idle',
     progress: {
@@ -194,77 +200,82 @@ export function TenantOnboardingWizard({
       completed: 0,
       errors: [],
     },
-  });
+  })
 
-  const currentStep = steps[currentStepIndex];
-  const progress = ((currentStepIndex + 1) / steps.length) * 100;
+  const currentStep = steps[currentStepIndex]
+  const progress = ((currentStepIndex + 1) / steps.length) * 100
 
   const handleChange = (data: Partial<TenantFormData>) => {
-    setFormData(prev => ({ ...prev, ...data }));
-    setError(null);
-  };
+    setFormData((prev) => ({ ...prev, ...data }))
+    setError(null)
+  }
 
   const validateStep = async (): Promise<boolean> => {
     // Step 1: Basic Details validation
     if (currentStepIndex === 0) {
-      const missingFields = [];
-      if (!formData.name.trim()) missingFields.push('name');
-      if (!formData.type) missingFields.push('type');
-      if (!formData.street.trim()) missingFields.push('street');
-      if (!formData.city.trim()) missingFields.push('city');
-      if (!formData.state.trim()) missingFields.push('state');
-      if (!formData.zipCode.trim()) missingFields.push('zipCode');
-      if (!formData.country.trim()) missingFields.push('country');
-      if (!formData.phone.trim()) missingFields.push('phone');
-      if (!formData.email.trim()) missingFields.push('email');
+      const missingFields = []
+      if (!formData.name.trim()) missingFields.push('name')
+      if (!formData.type) missingFields.push('type')
+      if (!formData.street.trim()) missingFields.push('street')
+      if (!formData.city.trim()) missingFields.push('city')
+      if (!formData.state.trim()) missingFields.push('state')
+      if (!formData.zipCode.trim()) missingFields.push('zipCode')
+      if (!formData.country.trim()) missingFields.push('country')
+      if (!formData.phone.trim()) missingFields.push('phone')
+      if (!formData.email.trim()) missingFields.push('email')
 
       if (missingFields.length > 0) {
-        console.log('Validation failed. Missing fields:', missingFields);
-        setError(`Please fill in all required fields: ${missingFields.join(', ')}`);
-        return false;
+        console.log('Validation failed. Missing fields:', missingFields)
+        setError(`Please fill in all required fields: ${missingFields.join(', ')}`)
+        return false
       }
 
       // Check email uniqueness
       try {
-        const response = await fetch(`/api/tenants/check-email?email=${encodeURIComponent(formData.email)}`);
-        const result = await response.json();
+        const response = await fetch(
+          `/api/tenants/check-email?email=${encodeURIComponent(formData.email)}`
+        )
+        const result = await response.json()
         if (!result.available) {
-          setError('This email is already in use by another tenant');
-          return false;
+          setError('This email is already in use by another tenant')
+          return false
         }
       } catch (err) {
-        console.error('Error checking email:', err);
+        console.error('Error checking email:', err)
       }
     }
 
     // Step 2: Contacts validation
     if (currentStepIndex === 1) {
-      if (!formData.primaryContact.name.trim() || !formData.primaryContact.email.trim() ||
-        !formData.primaryContact.phone.trim()) {
-        setError('Please fill in all required primary contact fields');
-        return false;
+      if (
+        !formData.primaryContact.name.trim() ||
+        !formData.primaryContact.email.trim() ||
+        !formData.primaryContact.phone.trim()
+      ) {
+        setError('Please fill in all required primary contact fields')
+        return false
       }
     }
 
     // Step 4: Database configuration validation
     if (currentStepIndex === 3) {
       if (!formData.deploymentModel) {
-        setError('Please select a deployment model');
-        return false;
+        setError('Please select a deployment model')
+        return false
       }
 
       // Validate database configuration for isolated deployments
       if (formData.deploymentModel === 'isolated') {
         // For isolated deployments, ensure automatic provisioning is set
         if (!formData.databaseProvisioningMode || formData.databaseProvisioningMode !== 'new') {
-          setError('Isolated deployments require automatic database provisioning');
-          return false;
+          setError('Isolated deployments require automatic database provisioning')
+          return false
         }
 
         // Ensure subdomain is available for isolated deployments
         if (!formData.subdomain?.trim()) {
-          setError('Subdomain is required for isolated deployments');
-          return false;
+          setError('Subdomain is required for isolated deployments')
+          return false
         }
 
         // No additional validation needed for automatic provisioning
@@ -272,28 +283,28 @@ export function TenantOnboardingWizard({
       }
     }
 
-    return true;
-  };
+    return true
+  }
 
   const handleNext = async () => {
-    const isValid = await validateStep();
-    if (!isValid) return;
+    const isValid = await validateStep()
+    if (!isValid) return
 
     // If this is the review step, submit the form
     if (currentStepIndex === steps.length - 1) {
-      await handleSubmit();
-      return;
+      await handleSubmit()
+      return
     }
 
     if (currentStepIndex < steps.length - 1) {
-      setCurrentStepIndex(prev => prev + 1);
-      setError(null);
+      setCurrentStepIndex((prev) => prev + 1)
+      setError(null)
     }
-  };
+  }
 
   const handleSubmit = async () => {
-    setIsSubmitting(true);
-    setError(null);
+    setIsSubmitting(true)
+    setError(null)
     setCreationState({
       status: 'creating-tenant',
       progress: {
@@ -306,7 +317,7 @@ export function TenantOnboardingWizard({
         completed: 0,
         errors: [],
       },
-    });
+    })
 
     try {
       // Step 1: Create tenant first
@@ -315,23 +326,23 @@ export function TenantOnboardingWizard({
         // Store database configuration for post-creation provisioning
         databaseConnectionConfig: formData.databaseConnectionConfig,
         databaseProvisioningMode: formData.databaseProvisioningMode,
-      };
+      }
 
       const response = await fetch('/api/tenants', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(apiData)
-      });
+        body: JSON.stringify(apiData),
+      })
 
       if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error?.message || errorData.error || 'Failed to create tenant');
+        const errorData = await response.json()
+        throw new Error(errorData.error?.message || errorData.error || 'Failed to create tenant')
       }
 
-      const result = await response.json();
+      const result = await response.json()
 
       // Update progress - tenant created successfully
-      setCreationState(prev => ({
+      setCreationState((prev) => ({
         ...prev,
         status: 'provisioning-database',
         tenantId: result.id,
@@ -339,69 +350,73 @@ export function TenantOnboardingWizard({
           ...prev.progress,
           tenantCreated: true,
         },
-      }));
+      }))
 
       // Step 2: Provision database if isolated deployment
       if (formData.deploymentModel === 'isolated') {
         try {
-          await provisionDatabaseForTenant(result.id, formData);
+          await provisionDatabaseForTenant(result.id, formData)
 
           // Update progress - database provisioned successfully
-          setCreationState(prev => ({
+          setCreationState((prev) => ({
             ...prev,
             status: 'creating-administrators',
             progress: {
               ...prev.progress,
               databaseProvisioned: true,
             },
-          }));
+          }))
         } catch (dbError) {
           // Database provisioning failed - provide rollback information
-          setCreationState(prev => ({
+          setCreationState((prev) => ({
             ...prev,
             status: 'error',
             error: `Database provisioning failed: ${dbError instanceof Error ? dbError.message : 'Unknown error'}. Tenant created successfully (ID: ${result.id}). You can configure the database later from the tenant details page.`,
-          }));
-          return; // Don't proceed to success
+          }))
+          return // Don't proceed to success
         }
       } else {
         // For shared deployment, mark database as "provisioned" (no action needed)
-        setCreationState(prev => ({
+        setCreationState((prev) => ({
           ...prev,
           status: 'creating-administrators',
           progress: {
             ...prev.progress,
             databaseProvisioned: true,
           },
-        }));
+        }))
       }
 
       // Step 3: Administrators are created by the backend API during tenant creation
       // We just need to update the UI progress
       if (formData.administrators.length > 0) {
-        setCreationState(prev => ({
+        setCreationState((prev) => ({
           ...prev,
           status: 'complete',
           progress: {
             ...prev.progress,
             administratorsCreated: true,
           },
-        }));
+          administratorProgress: {
+            ...prev.administratorProgress!,
+            completed: formData.administrators.length, // Update completed count
+          },
+        }))
       } else {
-        setCreationState(prev => ({
+        setCreationState((prev) => ({
           ...prev,
           status: 'complete',
           progress: {
             ...prev.progress,
             administratorsCreated: true,
           },
-        }));
+        }))
       }
 
       // Success - reset form and close dialog
       setTimeout(() => {
-        setFormData(initialFormData);
-        setCurrentStepIndex(0);
+        setFormData(initialFormData)
+        setCurrentStepIndex(0)
         setCreationState({
           status: 'idle',
           progress: {
@@ -414,59 +429,58 @@ export function TenantOnboardingWizard({
             completed: 0,
             errors: [],
           },
-        });
-        onOpenChange(false);
+        })
+        onOpenChange(false)
 
         // Call success callback
-        onSuccess(result.id);
-      }, 2000); // Show success state for 2 seconds
-
+        onSuccess(result.id)
+      }, 2000) // Show success state for 2 seconds
     } catch (err: any) {
-      setCreationState(prev => ({
+      setCreationState((prev) => ({
         ...prev,
         status: 'error',
         error: err.message,
-      }));
-      setError(err.message);
+      }))
+      setError(err.message)
     } finally {
-      setIsSubmitting(false);
+      setIsSubmitting(false)
     }
-  };
+  }
 
   // Helper function to create administrators for tenant with retry logic
   const createAdministrators = async (tenantId: string, administrators: TenantAdminInfo[]) => {
-    const MAX_RETRIES = 2;
-    const RETRY_DELAY = 1000; // 1 second
+    const MAX_RETRIES = 2
+    const RETRY_DELAY = 1000 // 1 second
 
     for (let i = 0; i < administrators.length; i++) {
-      const admin = administrators[i];
-      let lastError: Error | null = null;
-      let success = false;
+      const admin = administrators[i]
+      let lastError: Error | null = null
+      let success = false
 
       // Update progress to show current administrator being created
-      setCreationState(prev => ({
+      setCreationState((prev) => ({
         ...prev,
         administratorProgress: {
           ...prev.administratorProgress!,
           current: admin.email,
         },
-      }));
+      }))
 
       // Retry logic for administrator creation
       for (let attempt = 0; attempt <= MAX_RETRIES && !success; attempt++) {
         try {
           if (attempt > 0) {
             // Add delay before retry
-            await new Promise(resolve => setTimeout(resolve, RETRY_DELAY * attempt));
+            await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY * attempt))
 
             // Update progress to show retry attempt
-            setCreationState(prev => ({
+            setCreationState((prev) => ({
               ...prev,
               administratorProgress: {
                 ...prev.administratorProgress!,
                 current: `${admin.email} (retry ${attempt}/${MAX_RETRIES})`,
               },
-            }));
+            }))
           }
 
           const response = await fetch(`/api/tenants/${tenantId}/admins`, {
@@ -477,38 +491,42 @@ export function TenantOnboardingWizard({
               lastName: admin.lastName,
               email: admin.email,
               phone: admin.phone,
-              role: 'admin'
-            })
-          });
+              role: 'admin',
+            }),
+          })
 
           if (!response.ok) {
-            const errorData = await response.json();
-            const errorMessage = getSpecificErrorMessage(errorData, admin.email);
-            throw new Error(errorMessage);
+            const errorData = await response.json()
+            const errorMessage = getSpecificErrorMessage(errorData, admin.email)
+            throw new Error(errorMessage)
           }
 
           // Success - update progress
-          setCreationState(prev => ({
+          setCreationState((prev) => ({
             ...prev,
             administratorProgress: {
               ...prev.administratorProgress!,
               completed: prev.administratorProgress!.completed + 1,
               current: undefined,
             },
-          }));
+          }))
 
-          success = true;
-          console.log(`Successfully created administrator: ${admin.email}${attempt > 0 ? ` (after ${attempt} retries)` : ''}`);
-
+          success = true
+          console.log(
+            `Successfully created administrator: ${admin.email}${attempt > 0 ? ` (after ${attempt} retries)` : ''}`
+          )
         } catch (error) {
-          lastError = error instanceof Error ? error : new Error('Unknown error');
-          console.error(`Attempt ${attempt + 1} failed for administrator ${admin.email}:`, lastError.message);
+          lastError = error instanceof Error ? error : new Error('Unknown error')
+          console.error(
+            `Attempt ${attempt + 1} failed for administrator ${admin.email}:`,
+            lastError.message
+          )
         }
       }
 
       // If all retries failed, track the error
       if (!success && lastError) {
-        setCreationState(prev => ({
+        setCreationState((prev) => ({
           ...prev,
           administratorProgress: {
             ...prev.administratorProgress!,
@@ -516,53 +534,59 @@ export function TenantOnboardingWizard({
               ...prev.administratorProgress!.errors,
               {
                 email: admin.email,
-                error: `${lastError.message} (failed after ${MAX_RETRIES + 1} attempts)`
-              }
+                error: `${lastError.message} (failed after ${MAX_RETRIES + 1} attempts)`,
+              },
             ],
             current: undefined,
           },
-        }));
+        }))
 
-        console.error(`Failed to create administrator ${admin.email} after ${MAX_RETRIES + 1} attempts:`, lastError);
+        console.error(
+          `Failed to create administrator ${admin.email} after ${MAX_RETRIES + 1} attempts:`,
+          lastError
+        )
       }
     }
 
     // Check if any administrators failed to create
-    const finalState = creationState.administratorProgress;
+    const finalState = creationState.administratorProgress
     if (finalState && finalState.errors.length > 0) {
-      const successCount = finalState.completed;
-      const failureCount = finalState.errors.length;
-      throw new Error(`${failureCount} of ${administrators.length} administrators failed to create. ${successCount} were created successfully. Failed: ${finalState.errors.map(e => e.email).join(', ')}`);
+      const successCount = finalState.completed
+      const failureCount = finalState.errors.length
+      throw new Error(
+        `${failureCount} of ${administrators.length} administrators failed to create. ${successCount} were created successfully. Failed: ${finalState.errors.map((e) => e.email).join(', ')}`
+      )
     }
-  };
+  }
 
   // Helper function to get specific error messages for administrator creation
   const getSpecificErrorMessage = (errorData: any, email: string): string => {
-    const baseMessage = errorData.error?.message || errorData.error || `Failed to create administrator: ${email}`;
+    const baseMessage =
+      errorData.error?.message || errorData.error || `Failed to create administrator: ${email}`
 
     // Check for specific error types and provide helpful messages
     if (baseMessage.includes('duplicate') || baseMessage.includes('already exists')) {
-      return `Administrator with email ${email} already exists in the system`;
+      return `Administrator with email ${email} already exists in the system`
     }
 
     if (baseMessage.includes('invalid email')) {
-      return `Invalid email format for administrator: ${email}`;
+      return `Invalid email format for administrator: ${email}`
     }
 
     if (baseMessage.includes('database') || baseMessage.includes('connection')) {
-      return `Database connection error while creating administrator ${email}. This may be temporary.`;
+      return `Database connection error while creating administrator ${email}. This may be temporary.`
     }
 
     if (baseMessage.includes('permission') || baseMessage.includes('unauthorized')) {
-      return `Permission denied while creating administrator ${email}. Check system permissions.`;
+      return `Permission denied while creating administrator ${email}. Check system permissions.`
     }
 
     if (baseMessage.includes('validation')) {
-      return `Validation error for administrator ${email}. Check that all required fields are provided.`;
+      return `Validation error for administrator ${email}. Check that all required fields are provided.`
     }
 
-    return baseMessage;
-  };
+    return baseMessage
+  }
 
   // Helper function to provision database for tenant
   const provisionDatabaseForTenant = async (tenantId: string, formData: TenantFormData) => {
@@ -571,76 +595,85 @@ export function TenantOnboardingWizard({
       const response = await fetch(`/api/tenants/${tenantId}/database/provision`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ mode: 'new' })
-      });
+        body: JSON.stringify({ mode: 'new' }),
+      })
 
       if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error?.message || errorData.error || 'Failed to provision new database');
+        const errorData = await response.json()
+        throw new Error(
+          errorData.error?.message || errorData.error || 'Failed to provision new database'
+        )
       }
-    } else if (formData.databaseProvisioningMode === 'existing' && formData.databaseConnectionConfig) {
+    } else if (
+      formData.databaseProvisioningMode === 'existing' &&
+      formData.databaseConnectionConfig
+    ) {
       // Provision database using existing PostgreSQL instance
       const response = await fetch(`/api/tenants/${tenantId}/database/provision`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           mode: 'existing',
-          connectionConfig: formData.databaseConnectionConfig
-        })
-      });
+          connectionConfig: formData.databaseConnectionConfig,
+        }),
+      })
 
       if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error?.message || errorData.error || 'Failed to provision database with existing instance');
+        const errorData = await response.json()
+        throw new Error(
+          errorData.error?.message ||
+            errorData.error ||
+            'Failed to provision database with existing instance'
+        )
       }
     }
-  };
+  }
 
   const handleBack = () => {
     if (currentStepIndex > 0) {
-      setCurrentStepIndex(prev => prev - 1);
-      setError(null);
+      setCurrentStepIndex((prev) => prev - 1)
+      setError(null)
     }
-  };
+  }
 
   const handleSkip = () => {
     if (currentStep.optional && currentStepIndex < steps.length - 1) {
-      setCurrentStepIndex(prev => prev + 1);
-      setError(null);
+      setCurrentStepIndex((prev) => prev + 1)
+      setError(null)
     }
-  };
+  }
 
   const handleCancelClick = () => {
-    setShowCancelDialog(true);
-  };
+    setShowCancelDialog(true)
+  }
 
   const handleCancelConfirm = () => {
-    setFormData(initialFormData);
-    setCurrentStepIndex(0);
-    setError(null);
-    setShowCancelDialog(false);
-    onOpenChange(false);
-  };
+    setFormData(initialFormData)
+    setCurrentStepIndex(0)
+    setError(null)
+    setShowCancelDialog(false)
+    onOpenChange(false)
+  }
 
   const handleDeleteTenant = () => {
-    setShowDeleteConfirmDialog(true);
-  };
+    setShowDeleteConfirmDialog(true)
+  }
 
   const handleDeleteConfirm = async () => {
-    if (!creationState.tenantId) return;
+    if (!creationState.tenantId) return
 
-    setIsSubmitting(true);
-    setShowDeleteConfirmDialog(false);
+    setIsSubmitting(true)
+    setShowDeleteConfirmDialog(false)
 
     try {
       const response = await fetch(`/api/tenants/${creationState.tenantId}`, {
         method: 'DELETE',
-      });
+      })
 
       if (response.ok) {
         // Reset form and close dialog
-        setFormData(initialFormData);
-        setCurrentStepIndex(0);
+        setFormData(initialFormData)
+        setCurrentStepIndex(0)
         setCreationState({
           status: 'idle',
           progress: {
@@ -653,32 +686,34 @@ export function TenantOnboardingWizard({
             completed: 0,
             errors: [],
           },
-        });
-        setError(null);
-        onOpenChange(false);
+        })
+        setError(null)
+        onOpenChange(false)
       } else {
-        const errorData = await response.json();
-        setError(`Failed to delete tenant: ${errorData.error?.message || errorData.error || 'Unknown error'}`);
+        const errorData = await response.json()
+        setError(
+          `Failed to delete tenant: ${errorData.error?.message || errorData.error || 'Unknown error'}`
+        )
       }
     } catch (err) {
-      setError(`Failed to delete tenant: ${err instanceof Error ? err.message : 'Unknown error'}`);
+      setError(`Failed to delete tenant: ${err instanceof Error ? err.message : 'Unknown error'}`)
     } finally {
-      setIsSubmitting(false);
+      setIsSubmitting(false)
     }
-  };
+  }
 
   const handleRetryAdministrators = async () => {
-    if (!creationState.tenantId || !creationState.canRetryAdministrators) return;
+    if (!creationState.tenantId || !creationState.canRetryAdministrators) return
 
-    setIsSubmitting(true);
-    setError(null);
+    setIsSubmitting(true)
+    setError(null)
 
     // Reset administrator progress and retry only failed administrators
-    const failedAdministrators = formData.administrators.filter(admin =>
-      creationState.administratorProgress?.errors.some(error => error.email === admin.email)
-    );
+    const failedAdministrators = formData.administrators.filter((admin) =>
+      creationState.administratorProgress?.errors.some((error) => error.email === admin.email)
+    )
 
-    setCreationState(prev => ({
+    setCreationState((prev) => ({
       ...prev,
       status: 'creating-administrators',
       error: undefined,
@@ -688,43 +723,43 @@ export function TenantOnboardingWizard({
         errors: [], // Clear previous errors
         current: undefined,
       },
-    }));
+    }))
 
     try {
-      await createAdministrators(creationState.tenantId, failedAdministrators);
+      await createAdministrators(creationState.tenantId, failedAdministrators)
 
       // Update progress - administrators created successfully
-      setCreationState(prev => ({
+      setCreationState((prev) => ({
         ...prev,
         status: 'complete',
         progress: {
           ...prev.progress,
           administratorsCreated: true,
         },
-      }));
+      }))
     } catch (adminError) {
       // Administrator creation failed again
-      setCreationState(prev => ({
+      setCreationState((prev) => ({
         ...prev,
         status: 'error',
         error: `Administrator retry failed: ${adminError instanceof Error ? adminError.message : 'Unknown error'}. You can create administrators manually from the tenant details page.`,
         canRetryAdministrators: false, // Don't allow further retries
-      }));
+      }))
     } finally {
-      setIsSubmitting(false);
+      setIsSubmitting(false)
     }
-  };
+  }
 
   const handleJumpToStep = (index: number) => {
     if (index < currentStepIndex) {
-      setCurrentStepIndex(index);
-      setError(null);
+      setCurrentStepIndex(index)
+      setError(null)
     }
-  };
+  }
 
-  const StepComponent = currentStep.component;
+  const StepComponent = currentStep.component
 
-  if (!open) return null;
+  if (!open) return null
 
   return (
     <>
@@ -763,12 +798,13 @@ export function TenantOnboardingWizard({
                   key={step.id}
                   onClick={() => handleJumpToStep(index)}
                   disabled={index > currentStepIndex}
-                  className={`flex items-center gap-1 px-3 py-1 rounded-full text-xs transition-colors ${index === currentStepIndex
-                    ? 'bg-[#FF6B35] text-white'
-                    : index < currentStepIndex
-                      ? 'bg-green-100 text-green-700 hover:bg-green-200 cursor-pointer'
-                      : 'bg-muted text-muted-foreground cursor-not-allowed'
-                    }`}
+                  className={`flex items-center gap-1 px-3 py-1 rounded-full text-xs transition-colors ${
+                    index === currentStepIndex
+                      ? 'bg-[#FF6B35] text-white'
+                      : index < currentStepIndex
+                        ? 'bg-green-100 text-green-700 hover:bg-green-200 cursor-pointer'
+                        : 'bg-muted text-muted-foreground cursor-not-allowed'
+                  }`}
                 >
                   {index < currentStepIndex && <Check className="h-3 w-3" />}
                   <span>{step.title}</span>
@@ -814,9 +850,15 @@ export function TenantOnboardingWizard({
                     ) : (
                       <div className="h-5 w-5 rounded-full border-2 border-gray-300" />
                     )}
-                    <span className={`text-sm ${creationState.progress.tenantCreated ? 'text-green-700' :
-                      creationState.status === 'creating-tenant' ? 'text-blue-700' : 'text-gray-500'
-                      }`}>
+                    <span
+                      className={`text-sm ${
+                        creationState.progress.tenantCreated
+                          ? 'text-green-700'
+                          : creationState.status === 'creating-tenant'
+                            ? 'text-blue-700'
+                            : 'text-gray-500'
+                      }`}
+                    >
                       Create tenant record
                     </span>
                   </div>
@@ -831,9 +873,15 @@ export function TenantOnboardingWizard({
                       ) : (
                         <div className="h-5 w-5 rounded-full border-2 border-gray-300" />
                       )}
-                      <span className={`text-sm ${creationState.progress.databaseProvisioned ? 'text-green-700' :
-                        creationState.status === 'provisioning-database' ? 'text-blue-700' : 'text-gray-500'
-                        }`}>
+                      <span
+                        className={`text-sm ${
+                          creationState.progress.databaseProvisioned
+                            ? 'text-green-700'
+                            : creationState.status === 'provisioning-database'
+                              ? 'text-blue-700'
+                              : 'text-gray-500'
+                        }`}
+                      >
                         Provision isolated database
                       </span>
                     </div>
@@ -849,10 +897,17 @@ export function TenantOnboardingWizard({
                       ) : (
                         <div className="h-5 w-5 rounded-full border-2 border-gray-300" />
                       )}
-                      <span className={`text-sm ${creationState.progress.administratorsCreated ? 'text-green-700' :
-                        creationState.status === 'creating-administrators' ? 'text-blue-700' : 'text-gray-500'
-                        }`}>
-                        Create administrators ({creationState.administratorProgress?.completed || 0}/{creationState.administratorProgress?.total || 0})
+                      <span
+                        className={`text-sm ${
+                          creationState.progress.administratorsCreated
+                            ? 'text-green-700'
+                            : creationState.status === 'creating-administrators'
+                              ? 'text-blue-700'
+                              : 'text-gray-500'
+                        }`}
+                      >
+                        Create administrators ({creationState.administratorProgress?.completed || 0}
+                        /{creationState.administratorProgress?.total || 0})
                       </span>
                     </div>
                   )}
@@ -876,25 +931,34 @@ export function TenantOnboardingWizard({
                           Currently creating: {creationState.administratorProgress.current}
                         </p>
                       )}
-                      {creationState.administratorProgress && creationState.administratorProgress.errors.length > 0 && (
-                        <div className="mt-2 p-2 bg-yellow-50 border border-yellow-200 rounded">
-                          <p className="text-xs text-yellow-700 font-medium">Some administrators failed to create:</p>
-                          <ul className="text-xs text-yellow-600 mt-1">
-                            {creationState.administratorProgress.errors.map((error, index) => (
-                              <li key={index}>• {error.email}: {error.error}</li>
-                            ))}
-                          </ul>
-                        </div>
-                      )}
+                      {creationState.administratorProgress &&
+                        creationState.administratorProgress.errors.length > 0 && (
+                          <div className="mt-2 p-2 bg-yellow-50 border border-yellow-200 rounded">
+                            <p className="text-xs text-yellow-700 font-medium">
+                              Some administrators failed to create:
+                            </p>
+                            <ul className="text-xs text-yellow-600 mt-1">
+                              {creationState.administratorProgress.errors.map((error, index) => (
+                                <li key={index}>
+                                  • {error.email}: {error.error}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
                     </div>
                   )}
                   {creationState.status === 'complete' && (
                     <div className="text-sm text-green-600">
                       <p className="font-medium">✓ Tenant created successfully!</p>
                       <div className="mt-2 p-3 bg-green-50 border border-green-200 rounded">
-                        <p className="text-xs text-green-700 font-medium mb-2">Resources Created:</p>
+                        <p className="text-xs text-green-700 font-medium mb-2">
+                          Resources Created:
+                        </p>
                         <ul className="text-xs text-green-600 space-y-1">
-                          <li>• Tenant record: {formData.name} ({formData.type})</li>
+                          <li>
+                            • Tenant record: {formData.name} ({formData.type})
+                          </li>
                           {formData.deploymentModel === 'isolated' && (
                             <li>• Isolated database: Provisioned and configured</li>
                           )}
@@ -903,12 +967,17 @@ export function TenantOnboardingWizard({
                           )}
                           {formData.administrators.length > 0 && (
                             <li>
-                              • Administrators: {creationState.administratorProgress?.completed || 0} of {creationState.administratorProgress?.total || 0} created
-                              {creationState.administratorProgress && creationState.administratorProgress.completed > 0 && (
-                                <div className="ml-4 mt-1">
-                                  <p className="text-xs text-green-500">Welcome emails sent to all administrators</p>
-                                </div>
-                              )}
+                              • Administrators:{' '}
+                              {creationState.administratorProgress?.completed || 0} of{' '}
+                              {creationState.administratorProgress?.total || 0} created
+                              {creationState.administratorProgress &&
+                                creationState.administratorProgress.completed > 0 && (
+                                  <div className="ml-4 mt-1">
+                                    <p className="text-xs text-green-500">
+                                      Welcome emails sent to all administrators
+                                    </p>
+                                  </div>
+                                )}
                             </li>
                           )}
                           {formData.specialtyIds.length > 0 && (
@@ -918,19 +987,25 @@ export function TenantOnboardingWizard({
                             <li>• Integrations: {formData.integrations.length} configured</li>
                           )}
                         </ul>
-                        {creationState.administratorProgress && creationState.administratorProgress.errors.length > 0 && (
-                          <div className="mt-2 p-2 bg-yellow-50 border border-yellow-200 rounded">
-                            <p className="text-xs text-yellow-700 font-medium">Administrator Creation Issues:</p>
-                            <ul className="text-xs text-yellow-600 mt-1">
-                              {creationState.administratorProgress.errors.map((error, index) => (
-                                <li key={index}>• {error.email}: {error.error}</li>
-                              ))}
-                            </ul>
-                            <p className="text-xs text-yellow-600 mt-1">
-                              You can create these administrators later from the tenant details page.
-                            </p>
-                          </div>
-                        )}
+                        {creationState.administratorProgress &&
+                          creationState.administratorProgress.errors.length > 0 && (
+                            <div className="mt-2 p-2 bg-yellow-50 border border-yellow-200 rounded">
+                              <p className="text-xs text-yellow-700 font-medium">
+                                Administrator Creation Issues:
+                              </p>
+                              <ul className="text-xs text-yellow-600 mt-1">
+                                {creationState.administratorProgress.errors.map((error, index) => (
+                                  <li key={index}>
+                                    • {error.email}: {error.error}
+                                  </li>
+                                ))}
+                              </ul>
+                              <p className="text-xs text-yellow-600 mt-1">
+                                You can create these administrators later from the tenant details
+                                page.
+                              </p>
+                            </div>
+                          )}
                       </div>
                     </div>
                   )}
@@ -941,12 +1016,19 @@ export function TenantOnboardingWizard({
                         <div className="mt-2 p-2 bg-blue-50 border border-blue-200 rounded">
                           <p className="text-xs text-blue-700 font-medium">Recovery Options:</p>
                           <ul className="text-xs text-blue-600 mt-1 space-y-1">
-                            <li>• <strong>Delete Tenant:</strong> Completely remove the created tenant and any associated database resources</li>
-                            <li>• <strong>Keep Tenant & Close:</strong> Keep the tenant record and configure database later from the tenant details page</li>
+                            <li>
+                              • <strong>Delete Tenant:</strong> Completely remove the created tenant
+                              and any associated database resources
+                            </li>
+                            <li>
+                              • <strong>Keep Tenant & Close:</strong> Keep the tenant record and
+                              configure database later from the tenant details page
+                            </li>
                           </ul>
                           <div className="mt-2 p-2 bg-yellow-50 border border-yellow-200 rounded">
                             <p className="text-xs text-yellow-700">
-                              <strong>Note:</strong> If you choose "Delete Tenant", all data will be permanently removed and cannot be recovered.
+                              <strong>Note:</strong> If you choose "Delete Tenant", all data will be
+                              permanently removed and cannot be recovered.
                             </p>
                           </div>
                         </div>
@@ -996,8 +1078,8 @@ export function TenantOnboardingWizard({
                     <Button
                       variant="outline"
                       onClick={() => {
-                        setFormData(initialFormData);
-                        setCurrentStepIndex(0);
+                        setFormData(initialFormData)
+                        setCurrentStepIndex(0)
                         setCreationState({
                           status: 'idle',
                           progress: {
@@ -1010,9 +1092,9 @@ export function TenantOnboardingWizard({
                             completed: 0,
                             errors: [],
                           },
-                        });
-                        setError(null);
-                        onOpenChange(false);
+                        })
+                        setError(null)
+                        onOpenChange(false)
                       }}
                       disabled={isSubmitting}
                     >
@@ -1024,8 +1106,8 @@ export function TenantOnboardingWizard({
                   <Button
                     variant="outline"
                     onClick={() => {
-                      setFormData(initialFormData);
-                      setCurrentStepIndex(0);
+                      setFormData(initialFormData)
+                      setCurrentStepIndex(0)
                       setCreationState({
                         status: 'idle',
                         progress: {
@@ -1038,9 +1120,9 @@ export function TenantOnboardingWizard({
                           completed: 0,
                           errors: [],
                         },
-                      });
-                      setError(null);
-                      onOpenChange(false);
+                      })
+                      setError(null)
+                      onOpenChange(false)
                     }}
                     disabled={isSubmitting}
                   >
@@ -1060,24 +1142,18 @@ export function TenantOnboardingWizard({
 
               <div className="flex gap-2">
                 {currentStepIndex > 0 && creationState.status === 'idle' && (
-                  <Button
-                    variant="outline"
-                    onClick={handleBack}
-                    disabled={isSubmitting}
-                  >
+                  <Button variant="outline" onClick={handleBack} disabled={isSubmitting}>
                     Back
                   </Button>
                 )}
 
-                {currentStep.optional && currentStepIndex < steps.length - 1 && creationState.status === 'idle' && (
-                  <Button
-                    variant="ghost"
-                    onClick={handleSkip}
-                    disabled={isSubmitting}
-                  >
-                    Skip
-                  </Button>
-                )}
+                {currentStep.optional &&
+                  currentStepIndex < steps.length - 1 &&
+                  creationState.status === 'idle' && (
+                    <Button variant="ghost" onClick={handleSkip} disabled={isSubmitting}>
+                      Skip
+                    </Button>
+                  )}
 
                 {creationState.status === 'idle' && (
                   <Button
@@ -1103,20 +1179,22 @@ export function TenantOnboardingWizard({
         </div>
       </div>
 
-
-
       {/* Cancel Confirmation Dialog */}
       <AlertDialog open={showCancelDialog} onOpenChange={setShowCancelDialog}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Cancel Tenant Creation?</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to cancel? All entered data will be lost and cannot be recovered.
+              Are you sure you want to cancel? All entered data will be lost and cannot be
+              recovered.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Continue Editing</AlertDialogCancel>
-            <AlertDialogAction onClick={handleCancelConfirm} className="bg-destructive hover:bg-destructive/90">
+            <AlertDialogAction
+              onClick={handleCancelConfirm}
+              className="bg-destructive hover:bg-destructive/90"
+            >
               Yes, Cancel
             </AlertDialogAction>
           </AlertDialogFooter>
@@ -1161,6 +1239,5 @@ export function TenantOnboardingWizard({
         </AlertDialogContent>
       </AlertDialog>
     </>
-  );
+  )
 }
-

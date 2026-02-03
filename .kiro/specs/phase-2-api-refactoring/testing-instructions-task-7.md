@@ -558,6 +558,6 @@ After completing manual testing:
 - [ ] No regressions identified
 - [ ] Ready for production deployment
 
-**Tester Signature:** ********\_\_\_********  
-**Date:** ********\_\_\_********  
+**Tester Signature:** **\*\*\*\***\_\_\_**\*\*\*\***  
+**Date:** **\*\*\*\***\_\_\_**\*\*\*\***  
 **Approval:** ☐ Approved ☐ Needs Changes

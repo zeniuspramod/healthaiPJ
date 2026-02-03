@@ -379,6 +379,6 @@ Once all tests pass and behavior is verified:
 - [ ] No regressions observed
 - [ ] Ready to proceed to next task
 
-**Tester Signature**: ********\_********  
-**Date**: ********\_********  
+**Tester Signature**: **\*\*\*\***\_**\*\*\*\***  
+**Date**: **\*\*\*\***\_**\*\*\*\***  
 **Approval**: ☐ Approved ☐ Changes Requested

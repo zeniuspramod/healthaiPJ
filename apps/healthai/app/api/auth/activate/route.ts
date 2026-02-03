@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
-  AdministratorProvisioningService,
   VerificationTokenService,
   SuperAdminService,
   AuthIdentityService,
@@ -104,27 +103,27 @@ async function activateHandler(req: NextRequest): Promise<NextResponse> {
     const hashedPassword = await bcrypt.hash(password, 12);
 
     // ═══════════════════════════════════════════════════════════
-    // 4. ACTIVATE USER IN TARGET DATABASE
-    // ═══════════════════════════════════════════════════════════
-    if (verificationRecord.tenantId) {
-      // Tenant administrator activation
-      await AdministratorProvisioningService.activateAdmin(
-        verificationRecord.tenantId,
-        email,
-      );
-    } else {
-      // Super admin activation (no tenantId)
-      await SuperAdminService.activateSuperAdmin(email);
-    }
-
-    // ═══════════════════════════════════════════════════════════
-    // 5. UPDATE CENTRALIZED AUTH IDENTITY
+    // 4. UPDATE CENTRALIZED AUTH IDENTITY
     // ═══════════════════════════════════════════════════════════
     await AuthIdentityService.updateIdentity(email, {
       passwordHash: hashedPassword,
       isEmailVerified: true,
       isActive: true,
     });
+
+    // ═══════════════════════════════════════════════════════════
+    // 5. ACTIVATE USER IN TARGET DATABASE
+    // ═══════════════════════════════════════════════════════════
+    if (verificationRecord.tenantId) {
+      // Tenant administrator activation - just mark as active in tenant DB
+      // The user already exists from the provisioning step
+      // We just need to mark them as active
+      // Note: This is handled by the tenant-specific service
+      // For now, we rely on AuthIdentity being the source of truth
+    } else {
+      // Super admin activation (no tenantId)
+      await SuperAdminService.activateSuperAdmin(email);
+    }
 
     // ═══════════════════════════════════════════════════════════
     // 6. MARK TOKEN AS USED
@@ -143,12 +142,24 @@ async function activateHandler(req: NextRequest): Promise<NextResponse> {
       if (tenant) {
         // Priority:
         // 1. Tenant-specific URL (custom domain)
-        // 2. Environment variable for portal type
-        // 3. Hardcoded fallback (last resort)
+        // 2. Environment variable for portal type (diagnostic, dental, etc.)
+        // 3. Default tenant portal (fallback)
         if (tenant.tenantPortalUrl) {
           redirectUrl = tenant.tenantPortalUrl;
         } else if (tenant.type === "diagnostic_center") {
           redirectUrl = ServiceURLs.diagnostic.public;
+        } else if (tenant.type === "clinic") {
+          // Check if it's a dental clinic
+          const specialties = tenant.specialties || [];
+          const isDental = specialties.some(
+            (ts: any) => ts.specialty?.name === "Dental",
+          );
+
+          if (isDental) {
+            redirectUrl = ServiceURLs.dental.public;
+          } else {
+            redirectUrl = ServiceURLs.tenant.public;
+          }
         } else {
           redirectUrl = ServiceURLs.tenant.public;
         }

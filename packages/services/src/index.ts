@@ -39,15 +39,65 @@ export * from "./security/rate-limiter";
 export * from "./admin/super-admin-service";
 
 // Platform Services (Server-Safe)
-export * from "./platform/tenant-service";
 export * from "./platform/audit-service";
 export * from "./platform/tenant-hierarchy-service";
-export * from "./platform/administrator-provisioning-service";
 export * from "./platform/tenant-notification-service";
 export * from "./platform/appointment-notification-service";
 export * from "./platform/subdomain-service";
 export * from "./platform/tenant-diagnostic-service";
 export * from "./platform/cleanup-orchestration-service";
+
+// Administrator Services (Refactored)
+// Export orchestrator with original name (zero breaking changes)
+export { AdministratorOrchestratorService as AdministratorProvisioningService } from "./platform/administrator/administrator-orchestrator.service";
+
+// Also export specialized services for direct access
+export { AdministratorCreationService } from "./platform/administrator/administrator-creation.service";
+export { AdministratorLifecycleService } from "./platform/administrator/administrator-lifecycle.service";
+export { AdministratorQueryService } from "./platform/administrator/administrator-query.service";
+export { AdministratorNotificationService } from "./platform/administrator/administrator-notification.service";
+export { AdministratorOperationLogger } from "./platform/administrator/administrator-logger";
+
+// Export specific types and utilities (avoid conflicts with tenant services)
+export type {
+  CreateAdministratorDto,
+  AdministratorResult,
+  Administrator,
+  AdministratorDetails,
+  AdministratorFilters,
+} from "./platform/administrator/administrator-types";
+export {
+  determineTargetDatabase as determineAdministratorTargetDatabase,
+  getUserFromDatabase as getAdministratorFromDatabase,
+  updateUserInDatabase as updateAdministratorInDatabase,
+  deleteUserFromDatabase as deleteAdministratorFromDatabase,
+  listUsersFromDatabase as listAdministratorsFromDatabase,
+} from "./platform/administrator/administrator-utils";
+
+// Tenant Services (Refactored)
+// Export orchestrator with original name (zero breaking changes)
+export { TenantOrchestratorService as TenantService } from "./platform/tenant/tenant-orchestrator.service";
+
+// Also export specialized services for direct access
+export { TenantCreationService } from "./platform/tenant/tenant-creation.service";
+export { TenantProvisioningService } from "./platform/tenant/tenant-provisioning.service";
+export { TenantConfigService } from "./platform/tenant/tenant-config.service";
+export { TenantSubscriptionService } from "./platform/tenant/tenant-subscription.service";
+export { TenantQueryService } from "./platform/tenant/tenant-query.service";
+export { TenantModificationService } from "./platform/tenant/tenant-modification.service";
+export { TenantOperationLogger } from "./platform/tenant/tenant-logger";
+
+// Export specific types (avoid conflicts with administrator services)
+export type {
+  CreateTenantData,
+  TenantWithDetails,
+  TenantFilters,
+  AdminData,
+  TenantProperties,
+  ProvisioningResult,
+  TenantDatabaseConfig,
+  SchemaType,
+} from "./platform/tenant/tenant-types";
 
 // Diagnostic Services
 export * from "./diagnostic/inventory/equipment-service";
@@ -291,13 +341,6 @@ export * from "./utils/calendar";
 // API Clients
 export * from "./api-clients/super-admin-api-client";
 
-// Re-export types from Database (Application Schema)
-import {
-  ApplicationTypes,
-  ManagementTypes,
-  DiagnosticTypes,
-} from "@healthai/database";
-
 // Infrastructure (Server-Safe)
 export * from "./infrastructure/shared-database-client";
 export * from "./infrastructure/database-configuration-service";
@@ -305,6 +348,14 @@ export * from "./infrastructure/database-encryption-service";
 export * from "./infrastructure/database-isolation-service";
 export * from "./infrastructure/connection-monitor";
 
+// Re-export types from Database (Application Schema)
+import {
+  ApplicationTypes,
+  ManagementTypes,
+  DiagnosticTypes,
+} from "@healthai/database";
+
+// Application Types
 export type Appointment = ApplicationTypes.Appointment;
 export type MedicalRecord = ApplicationTypes.MedicalRecord;
 export type Patient = ApplicationTypes.Patient;
@@ -312,7 +363,9 @@ export type PrescriptionOrder = ApplicationTypes.PrescriptionOrder;
 export type LabResult = ApplicationTypes.LabResult;
 export type VitalSign = ApplicationTypes.VitalSign;
 export type User = ApplicationTypes.User;
-export type Tenant = ManagementTypes.Tenant; // Tenant is in Management now
+
+// Management Types
+export type Tenant = ManagementTypes.Tenant;
 
 // Diagnostic Types
 export type DiagnosticAppointment = DiagnosticTypes.Appointment;

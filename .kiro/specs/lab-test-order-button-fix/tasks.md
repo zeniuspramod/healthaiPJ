@@ -76,17 +76,20 @@
 ## Task Details
 
 ### Task 1: Add Dialog Component Structure
+
 **Description**: Add the missing Dialog component JSX to the Laboratory page after the Tabs component.
 
 **Location**: `apps/tenant/app/dashboard/laboratory/page.tsx`
 
 **Implementation**:
+
 - Insert Dialog component before the closing tags of the main div
 - Use existing `isOrderDialogOpen` state
 - Set max-width to 2xl and max-height to 80vh
 - Make content scrollable
 
 **Acceptance Criteria**:
+
 - Dialog component is present in JSX
 - Dialog opens when isOrderDialogOpen is true
 - Dialog has proper sizing and scrolling
@@ -94,17 +97,20 @@
 ---
 
 ### Task 2: Implement Patient Selection Field
+
 **Description**: Add a dropdown to select the patient for the lab order.
 
 **Dependencies**: Task 1
 
 **Implementation**:
+
 - Use Select component from @healthai/ui
 - Map over `patients` array from state
 - Display format: "{firstName} {lastName} - MRN: {mrn}"
 - Update `newOrder.patientId` on selection
 
 **Acceptance Criteria**:
+
 - Patient dropdown displays all available patients
 - Selecting a patient updates the form state
 - Patient field is marked as required
@@ -112,17 +118,20 @@
 ---
 
 ### Task 3: Implement Priority Selection Field
+
 **Description**: Add a dropdown to select the order priority.
 
 **Dependencies**: Task 1
 
 **Implementation**:
+
 - Use Select component from @healthai/ui
 - Add three options: routine, urgent, stat
 - Default to "routine"
 - Update `newOrder.priority` on selection
 
 **Acceptance Criteria**:
+
 - Priority dropdown has all three options
 - Default value is "routine"
 - Selecting priority updates form state
@@ -130,17 +139,20 @@
 ---
 
 ### Task 4: Implement Clinical Notes Field
+
 **Description**: Add a textarea for clinical notes/indication.
 
 **Dependencies**: Task 1
 
 **Implementation**:
+
 - Use Textarea component from @healthai/ui
 - Add placeholder: "Enter clinical indication..."
 - Update `newOrder.clinicalNotes` on change
 - Make field optional
 
 **Acceptance Criteria**:
+
 - Textarea is present and functional
 - Text updates form state
 - Field is optional (not required)
@@ -148,11 +160,13 @@
 ---
 
 ### Task 5: Implement Test Selection UI
+
 **Description**: Add the test selection interface with search and multi-select.
 
 **Dependencies**: Task 1, Task 8
 
 **Implementation**:
+
 - Add search input with Search icon
 - Create scrollable container (max-height: 300px)
 - Map over filtered tests array
@@ -162,6 +176,7 @@
 - Show selection count in label
 
 **Acceptance Criteria**:
+
 - All tests are displayed in scrollable list
 - Clicking a test toggles its selection
 - Selected tests are visually distinct
@@ -171,16 +186,19 @@
 ---
 
 ### Task 6: Implement Form Validation
+
 **Description**: Add validation logic to enable/disable the submit button.
 
 **Dependencies**: Tasks 2, 3, 5
 
 **Implementation**:
+
 - Create validation check: patientId is not empty AND tests array has at least one item
 - Apply disabled prop to Create Order button based on validation
 - Optionally add visual feedback for invalid state
 
 **Acceptance Criteria**:
+
 - Submit button is disabled when form is invalid
 - Submit button is enabled when form is valid
 - Validation updates in real-time as user fills form
@@ -188,17 +206,20 @@
 ---
 
 ### Task 7: Implement Dialog Actions
+
 **Description**: Add Cancel and Create Order buttons with proper handlers.
 
 **Dependencies**: Task 6
 
 **Implementation**:
+
 - Cancel button: close dialog and reset form
 - Create Order button: call existing `handleCreateOrder`
 - Add form reset logic to both cancel and success paths
 - Ensure dialog closes on successful creation
 
 **Acceptance Criteria**:
+
 - Cancel button closes dialog and resets form
 - Create Order button submits form
 - Dialog closes after successful submission
@@ -207,17 +228,20 @@
 ---
 
 ### Task 8: Add Test Search Filtering
+
 **Description**: Implement search functionality to filter the test list.
 
 **Dependencies**: Task 1
 
 **Implementation**:
+
 - Create filtered array from `labTests` based on `testSearchQuery`
 - Filter by test name (case-insensitive)
 - Filter by test code (case-insensitive)
 - Update whenever testSearchQuery changes
 
 **Acceptance Criteria**:
+
 - Search input filters test list in real-time
 - Filtering is case-insensitive
 - Matches both test name and code
@@ -226,17 +250,20 @@
 ---
 
 ### Task 9: Add Error Handling UI
+
 **Description**: Add UI to display error messages when order creation fails.
 
 **Dependencies**: Task 7
 
 **Implementation**:
+
 - Add error state variable
 - Display error message above DialogFooter
 - Update handleCreateOrder to catch and display errors
 - Clear error when user modifies form
 
 **Acceptance Criteria**:
+
 - API errors are displayed to user
 - Error message is clear and actionable
 - Error clears when user makes changes
@@ -245,11 +272,13 @@
 ---
 
 ### Task 10: Manual Testing & Verification
+
 **Description**: Comprehensive manual testing of all functionality.
 
 **Dependencies**: All previous tasks
 
 **Test Cases**:
+
 1. Click "Order Lab Test" button → Dialog opens
 2. Try to submit with empty form → Button disabled
 3. Select only patient → Button still disabled
@@ -265,6 +294,7 @@
 13. Test with no tests available
 
 **Acceptance Criteria**:
+
 - All test cases pass
 - No console errors
 - UI is responsive and smooth
@@ -273,22 +303,26 @@
 ## Testing Framework
 
 ### Unit Tests
+
 - Test form validation logic
 - Test search filter function
 - Test toggle selection logic
 
 ### Integration Tests
+
 - Test complete order creation flow
 - Test dialog open/close behavior
 - Test form reset behavior
 
 ### Property-Based Tests
+
 - Property 1: Dialog visibility matches state
 - Property 2: Submit button disabled state matches validation
 - Property 3: Test selection toggle is idempotent
 - Property 4: Search filter correctness
 
 ## Estimated Effort
+
 - Tasks 1-4: 1 hour
 - Tasks 5-8: 2 hours
 - Task 9: 30 minutes
@@ -296,12 +330,15 @@
 - **Total**: ~4.5 hours
 
 ## Dependencies
+
 - No external dependencies
 - All required components and utilities already exist
 - API endpoints already functional
 
 ## Rollback Plan
+
 If issues arise:
+
 1. The change is isolated to the Laboratory page
 2. Can be reverted by removing the Dialog component
 3. No database migrations or API changes
