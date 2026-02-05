@@ -8,7 +8,8 @@ import {
     SuperAdminAdapter,
     TenantAdapter,
     PatientAdapter,
-    DiagnosticAdapter
+    DiagnosticAdapter,
+    HospitalAdapter
 } from './portal-adapters'
 
 let isInitialized = false
@@ -30,6 +31,7 @@ export function initializeSessionService(): void {
     sessionService.registerAdapter('tenant', new TenantAdapter())
     sessionService.registerAdapter('patient', new PatientAdapter())
     sessionService.registerAdapter('diagnostic_center', new DiagnosticAdapter())
+    sessionService.registerAdapter('hospital', new HospitalAdapter())
 
     isInitialized = true
     console.log('✅ Session service initialized with all portal adapters')

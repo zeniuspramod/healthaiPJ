@@ -1,0 +1,540 @@
+// Communications Models
+// This file contains Message, WhatsAppTemplate, Notification, SMSTemplate, and EmailTemplate models
+// for the India Hospital Schema with multi-channel communication support
+
+// ============================================================================
+// MESSAGE MODEL
+// ============================================================================
+
+model Message {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Recipient Information
+  patientId String? // Patient receiving the message
+  userId    String? // User receiving the message (staff, doctor, etc.)
+  phone     String // Phone number
+  email     String? // Email address (for email messages)
+
+  // Message Type
+  messageType String @default("whatsapp") // whatsapp, sms, email, push_notification, in_app
+
+  // Message Content
+  subject String? // Subject line (for email)
+  body    String  @db.Text // Message body/content
+  
+  // WhatsApp-Specific Fields
+  whatsappMessageId String? // WhatsApp message ID from provider
+  whatsappStatus    String? // sent, delivered, read, failed
+  templateName      String? // WhatsApp template name used
+  templateLanguage  String? // Template language code (e.g., "en", "hi")
+  templateParams    Json? // Template parameters as JSON array
+  mediaUrl          String? // URL of media attachment (image, document, etc.)
+  mediaType         String? // image, document, video, audio
+
+  // SMS-Specific Fields
+  smsMessageId String? // SMS message ID from provider
+  smsStatus    String? // sent, delivered, failed
+  smsProvider  String? // twilio, msg91, textlocal, etc.
+
+  // Email-Specific Fields
+  emailMessageId String? // Email message ID from provider
+  emailStatus    String? // sent, delivered, opened, clicked, bounced, failed
+  emailProvider  String? // sendgrid, ses, mailgun, etc.
+
+  // Status Tracking
+  status MessageStatus @default(SENT)
+
+  // Delivery Tracking
+  sentAt      DateTime  @default(now())
+  deliveredAt DateTime?
+  readAt      DateTime?
+  failedAt    DateTime?
+
+  // Error Handling
+  errorCode    String? // Error code from provider
+  errorMessage String? @db.Text // Error message from provider
+  retryCount   Int     @default(0) // Number of retry attempts
+  maxRetries   Int     @default(3) // Maximum retry attempts
+
+  // Priority
+  priority String @default("normal") // high, normal, low
+
+  // Purpose/Category
+  category String? // appointment_reminder, report_ready, payment_due, follow_up, marketing, etc.
+  purpose  String? @db.Text // Detailed purpose of the message
+
+  // Related Records
+  appointmentId String? // Link to appointment if message is appointment-related
+  invoiceId     String? // Link to invoice if message is payment-related
+  labOrderId    String? // Link to lab order if message is report-related
+  prescriptionId String? // Link to prescription if message is prescription-related
+
+  // Scheduling
+  scheduledFor DateTime? // When message should be sent (for scheduled messages)
+  isScheduled  Boolean   @default(false)
+
+  // Batch Information
+  batchId     String? // Group related messages in a batch
+  batchName   String? // Name of the batch campaign
+  isBulkSend  Boolean @default(false)
+
+  // Cost Tracking
+  cost     Float?  @default(0) // Cost of sending the message
+  currency String? @default("INR")
+
+  // Consent and Compliance
+  hasConsent       Boolean @default(true) // Patient has consented to receive messages
+  consentType      String? // marketing, transactional, service
+  optOutAvailable  Boolean @default(true) // Can recipient opt out
+  optedOutAt       DateTime?
+
+  // Metadata
+  metadata Json? // Additional flexible data
+  tags     String[] // Tags for categorization and filtering
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String? // User ID who created/sent the message
+
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, messageType])
+  @@index([tenantId, category])
+  @@index([patientId])
+  @@index([userId])
+  @@index([phone])
+  @@index([status])
+  @@index([messageType])
+  @@index([sentAt])
+  @@index([scheduledFor])
+  @@index([appointmentId])
+  @@index([invoiceId])
+  @@index([labOrderId])
+  @@index([batchId])
+  @@index([whatsappMessageId])
+  @@index([smsMessageId])
+  @@index([emailMessageId])
+  @@map("messages")
+}
+
+// ============================================================================
+// WHATSAPP TEMPLATE MODEL
+// ============================================================================
+
+model WhatsAppTemplate {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Template Identification
+  name     String // Template name (must match WhatsApp Business API template name)
+  code     String // Internal code for easy reference
+  language String @default("en") // Language code (en, hi, ta, te, etc.)
+
+  // Template Category
+  category TemplateCategory @default(APPOINTMENT) // appointment, report, payment, follow_up, reminder, marketing, emergency
+
+  // Template Content
+  header      String? @db.Text // Header text (optional)
+  body        String  @db.Text // Body text with placeholders {{1}}, {{2}}, etc.
+  footer      String? @db.Text // Footer text (optional)
+  
+  // Media
+  headerType  String? // text, image, document, video
+  headerMedia String? // URL of header media (if headerType is not text)
+
+  // Buttons
+  buttons Json? // Array of button objects: [{ type: "quick_reply", text: "Confirm" }, { type: "url", text: "View", url: "https://..." }]
+
+  // Template Parameters
+  parameterCount Int      @default(0) // Number of parameters in the template
+  parameters     String[] // Parameter names for documentation (e.g., ["patient_name", "appointment_date", "doctor_name"])
+  
+  // Example Values (for WhatsApp approval)
+  exampleValues Json? // Example parameter values for template approval
+
+  // Approval Status
+  status         TemplateStatus @default(DRAFT) // draft, pending_approval, approved, rejected, archived
+  approvedAt     DateTime?
+  approvedBy     String? // WhatsApp Business Account ID
+  rejectedAt     DateTime?
+  rejectionReason String?        @db.Text
+
+  // WhatsApp Business API
+  whatsappTemplateId String? // Template ID from WhatsApp Business API
+  namespace          String? // WhatsApp Business Account namespace
+  
+  // Usage Tracking
+  usageCount     Int      @default(0) // Number of times template has been used
+  lastUsedAt     DateTime?
+  successRate    Float?   @default(0) // Percentage of successful deliveries
+  
+  // Quality Rating (from WhatsApp)
+  qualityRating String? // high, medium, low
+  qualityScore  Float? // Quality score from WhatsApp (0-100)
+
+  // Scheduling and Limits
+  isActive          Boolean @default(true)
+  canSchedule       Boolean @default(true) // Can be used for scheduled messages
+  dailyLimit        Int?    @default(1000) // Daily sending limit
+  dailyUsageCount   Int     @default(0) // Messages sent today
+  dailyUsageResetAt DateTime? // When daily usage count resets
+
+  // Compliance
+  requiresConsent Boolean @default(false) // Requires explicit patient consent
+  isTransactional Boolean @default(true) // Transactional (service) vs Marketing
+  
+  // Multi-lingual Support
+  translations Json? // Translations in other languages: { "hi": { "body": "...", "header": "..." }, "ta": { ... } }
+
+  // Version Control
+  version       Int      @default(1)
+  previousVersion String? // ID of previous version
+  isLatestVersion Boolean @default(true)
+
+  // Description and Notes
+  description String? @db.Text // Description of template purpose
+  notes       String? @db.Text // Internal notes for team
+  tags        String[] // Tags for categorization
+
+  // Metadata
+  metadata Json? // Additional flexible data
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String? // User ID who created the template
+  updatedBy String? // User ID who last updated the template
+
+  @@unique([tenantId, name, language])
+  @@unique([tenantId, code])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, category])
+  @@index([tenantId, isActive])
+  @@index([name])
+  @@index([language])
+  @@index([category])
+  @@index([status])
+  @@index([isActive])
+  @@index([whatsappTemplateId])
+  @@map("whatsapp_templates")
+}
+
+// ============================================================================
+// SMS TEMPLATE MODEL
+// ============================================================================
+
+model SMSTemplate {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Template Identification
+  name     String // Template name
+  code     String // Internal code for easy reference
+  language String @default("en") // Language code
+
+  // Template Category
+  category TemplateCategory @default(APPOINTMENT)
+
+  // Template Content
+  body String @db.Text // SMS body with placeholders {{1}}, {{2}}, etc.
+
+  // Template Parameters
+  parameterCount Int      @default(0) // Number of parameters
+  parameters     String[] // Parameter names for documentation
+
+  // DLT Registration (India-specific)
+  dltTemplateId String? // DLT (Distributed Ledger Technology) template ID
+  dltEntityId   String? // DLT entity ID
+  principalEntityId String? // Principal entity ID for DLT
+  isRegistered  Boolean @default(false) // Registered with DLT
+
+  // SMS Provider
+  provider String? // twilio, msg91, textlocal, etc.
+  senderId String? // Sender ID (6 characters for promotional, variable for transactional)
+
+  // Usage Tracking
+  usageCount  Int       @default(0)
+  lastUsedAt  DateTime?
+  successRate Float?    @default(0)
+
+  // Status
+  isActive Boolean        @default(true)
+  status   TemplateStatus @default(APPROVED) // SMS templates are usually pre-approved
+
+  // Compliance
+  requiresConsent Boolean @default(false)
+  isTransactional Boolean @default(true) // Transactional vs Promotional
+  isPromotional   Boolean @default(false)
+
+  // Character Count
+  characterCount Int @default(0) // Number of characters in template
+  smsCount       Int @default(1) // Number of SMS parts (160 chars = 1 SMS)
+
+  // Multi-lingual Support
+  translations Json? // Translations in other languages
+
+  // Description and Notes
+  description String? @db.Text
+  notes       String? @db.Text
+  tags        String[]
+
+  // Metadata
+  metadata Json?
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String?
+  updatedBy String?
+
+  @@unique([tenantId, code])
+  @@index([tenantId])
+  @@index([tenantId, isActive])
+  @@index([tenantId, category])
+  @@index([name])
+  @@index([category])
+  @@index([isActive])
+  @@index([dltTemplateId])
+  @@map("sms_templates")
+}
+
+// ============================================================================
+// EMAIL TEMPLATE MODEL
+// ============================================================================
+
+model EmailTemplate {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Template Identification
+  name     String // Template name
+  code     String // Internal code for easy reference
+  language String @default("en") // Language code
+
+  // Template Category
+  category TemplateCategory @default(APPOINTMENT)
+
+  // Template Content
+  subject  String        @db.Text // Email subject with placeholders
+  body     String        @db.Text // Email body (HTML or plain text)
+  bodyType String        @default("html") // html, plain_text
+  
+  // Preheader
+  preheader String? @db.Text // Email preheader text (shown in inbox preview)
+
+  // Template Parameters
+  parameterCount Int      @default(0)
+  parameters     String[] // Parameter names
+
+  // Email Provider
+  provider String? // sendgrid, ses, mailgun, etc.
+  fromEmail String? // From email address
+  fromName  String? // From name
+  replyTo   String? // Reply-to email address
+
+  // Attachments
+  hasAttachments      Boolean @default(false)
+  defaultAttachments  Json? // Array of default attachment URLs
+
+  // Usage Tracking
+  usageCount  Int       @default(0)
+  lastUsedAt  DateTime?
+  openRate    Float?    @default(0) // Percentage of emails opened
+  clickRate   Float?    @default(0) // Percentage of emails with clicks
+
+  // Status
+  isActive Boolean        @default(true)
+  status   TemplateStatus @default(APPROVED)
+
+  // Compliance
+  requiresConsent Boolean @default(false)
+  isTransactional Boolean @default(true)
+  includeUnsubscribe Boolean @default(true) // Include unsubscribe link
+
+  // Multi-lingual Support
+  translations Json? // Translations in other languages
+
+  // Version Control
+  version         Int     @default(1)
+  previousVersion String?
+  isLatestVersion Boolean @default(true)
+
+  // Description and Notes
+  description String? @db.Text
+  notes       String? @db.Text
+  tags        String[]
+
+  // Metadata
+  metadata Json?
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String?
+  updatedBy String?
+
+  @@unique([tenantId, code])
+  @@index([tenantId])
+  @@index([tenantId, isActive])
+  @@index([tenantId, category])
+  @@index([name])
+  @@index([category])
+  @@index([isActive])
+  @@map("email_templates")
+}
+
+// ============================================================================
+// NOTIFICATION MODEL
+// ============================================================================
+
+model Notification {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Recipient Information
+  userId    String // User receiving the notification (staff, doctor, admin, etc.)
+  patientId String? // Patient ID if notification is patient-related
+
+  // Notification Type
+  notificationType String @default("in_app") // in_app, push, email, sms, whatsapp
+
+  // Notification Content
+  title   String        @db.Text // Notification title
+  body    String        @db.Text // Notification body/message
+  icon    String? // Icon URL or icon name
+  image   String? // Image URL for rich notifications
+  
+  // Action
+  actionType String? // navigate, open_url, call_api, dismiss
+  actionUrl  String? // URL to navigate to or API endpoint to call
+  actionData Json? // Additional data for the action
+
+  // Priority
+  priority String @default("normal") // high, normal, low
+
+  // Category
+  category String? // appointment, lab_result, payment, alert, message, etc.
+
+  // Status
+  isRead     Boolean   @default(false)
+  readAt     DateTime?
+  isDismissed Boolean  @default(false)
+  dismissedAt DateTime?
+
+  // Delivery
+  isSent     Boolean   @default(false)
+  sentAt     DateTime?
+  deliveredAt DateTime?
+  failedAt    DateTime?
+
+  // Error Handling
+  errorMessage String? @db.Text
+  retryCount   Int     @default(0)
+
+  // Related Records
+  appointmentId  String? // Link to appointment
+  labOrderId     String? // Link to lab order
+  invoiceId      String? // Link to invoice
+  prescriptionId String? // Link to prescription
+  messageId      String? // Link to message
+
+  // Scheduling
+  scheduledFor DateTime? // When notification should be sent
+  isScheduled  Boolean   @default(false)
+
+  // Expiry
+  expiresAt DateTime? // When notification expires and should be auto-dismissed
+
+  // Grouping
+  groupKey String? // Group related notifications together
+  groupName String? // Name of the notification group
+
+  // Sound and Vibration (for push notifications)
+  sound     String? // Sound file name or "default"
+  vibrate   Boolean @default(true)
+  badge     Int? // Badge count for app icon
+
+  // Metadata
+  metadata Json? // Additional flexible data
+  tags     String[]
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String? // User ID who created the notification
+
+  @@index([tenantId])
+  @@index([tenantId, userId])
+  @@index([tenantId, userId, isRead])
+  @@index([userId])
+  @@index([userId, isRead])
+  @@index([patientId])
+  @@index([notificationType])
+  @@index([category])
+  @@index([isRead])
+  @@index([scheduledFor])
+  @@index([appointmentId])
+  @@index([labOrderId])
+  @@index([invoiceId])
+  @@index([groupKey])
+  @@index([createdAt])
+  @@map("notifications")
+}
+
+// ============================================================================
+// NOTIFICATION PREFERENCE MODEL
+// ============================================================================
+
+model NotificationPreference {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // User Information
+  userId    String
+  patientId String? // If preferences are for a patient
+
+  // Channel Preferences
+  enableInApp     Boolean @default(true)
+  enablePush      Boolean @default(true)
+  enableEmail     Boolean @default(true)
+  enableSMS       Boolean @default(false)
+  enableWhatsApp  Boolean @default(true)
+
+  // Category Preferences
+  appointmentReminders Boolean @default(true)
+  labResults           Boolean @default(true)
+  paymentReminders     Boolean @default(true)
+  followUpReminders    Boolean @default(true)
+  marketingMessages    Boolean @default(false)
+  emergencyAlerts      Boolean @default(true)
+  systemNotifications  Boolean @default(true)
+
+  // Quiet Hours
+  enableQuietHours Boolean   @default(false)
+  quietHoursStart  String? // Time in HH:MM format (e.g., "22:00")
+  quietHoursEnd    String? // Time in HH:MM format (e.g., "08:00")
+
+  // Frequency Limits
+  maxDailyNotifications Int? @default(50) // Maximum notifications per day
+  dailyNotificationCount Int @default(0) // Current count for today
+  dailyCountResetAt     DateTime? // When daily count resets
+
+  // Language Preference
+  preferredLanguage String @default("en")
+
+  // Metadata
+  metadata Json?
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tenantId, userId])
+  @@index([tenantId])
+  @@index([userId])
+  @@index([patientId])
+  @@map("notification_preferences")
+}

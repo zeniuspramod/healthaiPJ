@@ -1,0 +1,13 @@
+{
+  "name": "Hospital Service Layer Compliance",
+  "version": "1.0.0",
+  "description": "Ensures Hospital Portal services follow contract-first development",
+  "when": {
+    "type": "fileCreated",
+    "patterns": ["packages/services/src/hospital/**/*.ts"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A new service file was created for the Hospital Portal. Verify it follows the templates in .kiro/templates/hospital/:\n\n1. Contract-First: Does a .contract.ts file exist with Zod schemas?\n2. Error Handling: Does a .errors.ts file exist with domain error codes?\n3. Repository Pattern: Is data access in a separate .repository.ts file?\n4. File Size: Is the service under 300 lines?\n5. Tenant Isolation: Does every database query include tenantId?\n6. Single Responsibility: Does the service do one thing well?\n\nFile naming must follow: {domain}.contract.ts, {domain}.errors.ts, {domain}.repository.ts, {domain}.service.ts\n\nIf any file is missing or pattern violated, create/fix it immediately."
+  }
+}

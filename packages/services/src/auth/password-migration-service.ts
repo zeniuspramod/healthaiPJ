@@ -473,6 +473,7 @@ export class PasswordMigrationService {
       case 'diagnostic_center':
         return 'diagnostic'
       case 'hospital':
+        return 'hospital'
       case 'clinic':
         return 'tenant'
       default:

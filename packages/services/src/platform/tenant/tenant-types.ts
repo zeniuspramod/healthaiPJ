@@ -105,10 +105,37 @@ export interface DentalConfigData extends BaseConfigData {
   appointmentDuration: number;
 }
 
+export interface HospitalConfigData extends BaseConfigData {
+  appointmentDuration: number;
+  // India-specific defaults
+  currency: string;
+  dateFormat: string;
+  systemOfMeasurement: string;
+  primaryLanguage: string;
+  // Address fields (optional)
+  addressLine1: string | null;
+  addressLine2: string | null;
+  city: string | null;
+  state: string | null;
+  postalCode: string | null;
+  // Hospital-specific settings
+  hospitalType: string | null;
+  bedCapacity: number | null;
+  hasEmergency: boolean;
+  hasICU: boolean;
+  hasNICU: boolean;
+  hasPICU: boolean;
+  hasOperationTheater: boolean;
+  hasLaboratory: boolean;
+  hasPharmacy: boolean;
+  hasRadiology: boolean;
+}
+
 export type ConfigData =
   | DiagnosticConfigData
   | ApplicationConfigData
-  | DentalConfigData;
+  | DentalConfigData
+  | HospitalConfigData;
 
 // ============================================================================
 // PROVISIONING TYPES
@@ -128,7 +155,7 @@ export interface TenantDatabaseConfig {
   password: string;
 }
 
-export type SchemaType = "diagnostic" | "application" | "dental";
+export type SchemaType = "diagnostic" | "application" | "dental" | "hospital";
 
 // ============================================================================
 // VALIDATION TYPES

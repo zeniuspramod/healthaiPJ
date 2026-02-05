@@ -1,0 +1,483 @@
+// Pricing and Billing Models
+// This file contains RateList, PricingRule, Invoice, and related models
+// for the India Hospital Schema with multi-tier pricing support
+
+// ============================================================================
+// SERVICE CATEGORY MODEL
+// ============================================================================
+
+model ServiceCategory {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Category Information
+  name        String // Consultation, Diagnostics, Procedures, Surgery, Room Charges, etc.
+  code        String // Unique code for the category
+  description String? @db.Text
+
+  // Hierarchy
+  parentCategoryId String?
+  level            Int     @default(1) // 1 = top level, 2 = sub-category, etc.
+
+  // HSN Code for GST
+  hsnCode     String? // Harmonized System of Nomenclature code
+  gstRate     Float   @default(0) // GST rate percentage (0, 5, 12, 18, etc.)
+  isTaxable   Boolean @default(true)
+  taxCategory String? // goods, services
+
+  // Status
+  isActive Boolean      @default(true)
+  status   RecordStatus @default(ACTIVE)
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  parentCategory ServiceCategory?  @relation("CategoryHierarchy", fields: [parentCategoryId], references: [id], onDelete: SetNull)
+  subCategories  ServiceCategory[] @relation("CategoryHierarchy")
+  rateListItems  RateListItem[]
+  pricingRules   PricingRule[]
+
+  @@unique([tenantId, code])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([parentCategoryId])
+  @@index([code])
+  @@map("service_categories")
+}
+
+// ============================================================================
+// RATE LIST MODEL
+// ============================================================================
+
+model RateList {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Rate List Information
+  name        String // Standard Rate List, Insurance Rate List, Corporate Rate List, etc.
+  code        String // Unique code for the rate list
+  description String? @db.Text
+
+  // Applicability
+  applicableFor String[] // ["general", "insurance", "corporate", "government", "vip"]
+  roomCategory  RoomCategory? // If rate list is specific to room category
+
+  // Priority
+  priority Int @default(1) // Higher priority rate lists are selected first
+
+  // Validity
+  effectiveFrom DateTime
+  effectiveTo   DateTime?
+  isDefault     Boolean   @default(false) // Default rate list for the tenant
+
+  // Status
+  isActive Boolean      @default(true)
+  status   RecordStatus @default(ACTIVE)
+
+  // Approval
+  approvedBy String? // User ID who approved the rate list
+  approvedAt DateTime?
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String? // User ID who created the rate list
+
+  // Relations
+  items RateListItem[]
+
+  @@unique([tenantId, code])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, isActive])
+  @@index([priority])
+  @@index([effectiveFrom, effectiveTo])
+  @@map("rate_lists")
+}
+
+// ============================================================================
+// RATE LIST ITEM MODEL
+// ============================================================================
+
+model RateListItem {
+  id         String @id @default(cuid())
+  tenantId   String
+  rateListId String
+
+  // Service Information
+  serviceName String // Name of the service/procedure
+  serviceCode String // Unique code for the service (CPT, ICD, custom)
+  categoryId  String? // Link to service category
+
+  // Description
+  description String? @db.Text
+
+  // Base Price
+  basePrice Float // Base price for the service
+
+  // Multi-tier Pricing (India-specific)
+  generalPrice     Float? // Price for general ward patients
+  semiPrivatePrice Float? // Price for semi-private room patients
+  privatePrice     Float? // Price for private room patients
+  deluxePrice      Float? // Price for deluxe room patients
+  superDeluxePrice Float? // Price for super-deluxe room patients
+  icuPrice         Float? // Price for ICU patients
+
+  // Unit
+  unit     String @default("per_service") // per_service, per_day, per_hour, per_unit
+  quantity Float  @default(1) // Default quantity
+
+  // Tax Information
+  isTaxable Boolean @default(true)
+  gstRate   Float   @default(0) // GST rate percentage
+  hsnCode   String? // HSN code for GST
+
+  // Status
+  isActive Boolean @default(true)
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  rateList RateList         @relation(fields: [rateListId], references: [id], onDelete: Cascade)
+  category ServiceCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  @@unique([tenantId, rateListId, serviceCode])
+  @@index([tenantId])
+  @@index([rateListId])
+  @@index([categoryId])
+  @@index([serviceCode])
+  @@index([tenantId, serviceCode])
+  @@map("rate_list_items")
+}
+
+// ============================================================================
+// PRICING RULE MODEL
+// ============================================================================
+
+model PricingRule {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Rule Information
+  name        String // Senior Citizen Discount, Insurance Discount, Corporate Discount, etc.
+  code        String // Unique code for the rule
+  description String? @db.Text
+
+  // Rule Type
+  ruleType String // discount, markup, fixed_price, tiered_pricing
+
+  // Applicability
+  applicableFor String[] // ["general", "insurance", "corporate", "government", "senior_citizen", "staff", "vip"]
+  categoryId    String? // If rule applies to specific category
+
+  // Discount Configuration
+  discountType       String? // percentage, fixed_amount
+  discountPercentage Float?  @default(0) // Discount percentage (0-100)
+  discountAmount     Float?  @default(0) // Fixed discount amount
+
+  // Multi-tier Discount (India-specific)
+  generalDiscount     Float? @default(0) // Discount for general ward
+  semiPrivateDiscount Float? @default(0) // Discount for semi-private
+  privateDiscount     Float? @default(0) // Discount for private
+  deluxeDiscount      Float? @default(0) // Discount for deluxe
+  superDeluxeDiscount Float? @default(0) // Discount for super-deluxe
+
+  // Insurance-specific Discounts
+  insuranceDiscount Float? @default(0) // Discount for insurance patients
+
+  // Corporate-specific Discounts
+  corporateDiscount Float? @default(0) // Discount for corporate patients
+
+  // Senior Citizen Discount
+  seniorCitizenDiscount Float? @default(0) // Discount for senior citizens (60+ years)
+  seniorCitizenAgeMin   Int?   @default(60) // Minimum age for senior citizen discount
+
+  // Staff Discount
+  staffDiscount Float? @default(0) // Discount for hospital staff
+
+  // Conditions
+  minAmount Float? // Minimum bill amount for rule to apply
+  maxAmount Float? // Maximum bill amount for rule to apply
+
+  // Priority
+  priority Int @default(1) // Higher priority rules are applied first
+
+  // Validity
+  effectiveFrom DateTime
+  effectiveTo   DateTime?
+
+  // Status
+  isActive Boolean      @default(true)
+  status   RecordStatus @default(ACTIVE)
+
+  // Approval
+  approvedBy String? // User ID who approved the rule
+  approvedAt DateTime?
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String? // User ID who created the rule
+
+  // Relations
+  category ServiceCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  @@unique([tenantId, code])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, isActive])
+  @@index([categoryId])
+  @@index([priority])
+  @@index([effectiveFrom, effectiveTo])
+  @@map("pricing_rules")
+}
+
+// ============================================================================
+// INVOICE MODEL
+// ============================================================================
+
+model Invoice {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Invoice Information
+  invoiceNumber String // Unique invoice number
+  invoiceDate   DateTime
+  dueDate       DateTime?
+
+  // Patient/Customer Information
+  patientId       String? // Link to patient if applicable
+  customerId      String? // Generic customer ID if not a patient
+  customerName    String
+  customerPhone   String?
+  customerEmail   String?
+  customerAddress String? @db.Text
+
+  // GSTIN (for GST compliance)
+  customerGSTIN String? // Customer's GSTIN for B2B transactions
+
+  // Invoice Type
+  invoiceType String // opd, ipd, pharmacy, lab, procedure, consultation, room_charges, other
+  referenceId String? // Reference to appointment, admission, order, etc.
+
+  // Billing Details
+  subtotal      Float // Total before tax and discounts
+  discount      Float @default(0) // Total discount amount
+  taxableAmount Float // Amount on which tax is calculated
+
+  // GST Breakdown (India-specific)
+  cgst     Float @default(0) // Central GST
+  sgst     Float @default(0) // State GST
+  igst     Float @default(0) // Integrated GST (for inter-state)
+  totalGST Float @default(0) // Total GST amount
+
+  // Total
+  totalAmount   Float // Final amount after tax and discounts
+  paidAmount    Float @default(0) // Amount paid so far
+  balanceAmount Float // Remaining balance
+
+  // Payment Information
+  paymentStatus PaymentStatus  @default(PENDING)
+  paymentMethod PaymentMethod?
+  paymentDate   DateTime?
+
+  // Room Category (for multi-tier pricing)
+  roomCategory RoomCategory? // Room category for pricing calculation
+
+  // Patient Type (for pricing rules)
+  patientType String? // general, insurance, corporate, government, senior_citizen, staff, vip
+
+  // Insurance/TPA
+  insurancePolicyId String?
+  tpaProviderId     String?
+  claimNumber       String?
+  insuranceCoverage Float   @default(0) // Amount covered by insurance
+  patientLiability  Float? // Amount patient needs to pay (copay, deductible)
+
+  // Corporate
+  corporateId        String?
+  corporateInvoiceId String? // Link to consolidated corporate invoice
+
+  // Government Scheme
+  governmentSchemeId String?
+  schemeCoverage     Float   @default(0) // Amount covered by government scheme
+
+  // Advance Deposit
+  advanceDepositUsed Float @default(0) // Amount adjusted from advance deposit
+
+  // Status
+  status InvoiceStatus @default(DRAFT)
+
+  // Notes
+  notes         String? @db.Text
+  internalNotes String? @db.Text // Internal notes not visible to customer
+
+  // Cancellation
+  isCancelled        Boolean   @default(false)
+  cancelledAt        DateTime?
+  cancelledBy        String? // User ID who cancelled
+  cancellationReason String?   @db.Text
+
+  // Timestamps
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  createdBy  String? // User ID who created the invoice
+  approvedBy String? // User ID who approved the invoice
+  approvedAt DateTime?
+
+  // Relations
+  lineItems InvoiceLineItem[]
+  payments  InvoicePayment[]
+
+  @@unique([tenantId, invoiceNumber])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, paymentStatus])
+  @@index([patientId])
+  @@index([customerId])
+  @@index([invoiceNumber])
+  @@index([invoiceDate])
+  @@index([dueDate])
+  @@index([corporateId])
+  @@index([insurancePolicyId])
+  @@index([referenceId])
+  @@map("invoices")
+}
+
+// ============================================================================
+// INVOICE LINE ITEM MODEL
+// ============================================================================
+
+model InvoiceLineItem {
+  id        String @id @default(cuid())
+  tenantId  String
+  invoiceId String
+
+  // Line Item Information
+  itemNumber Int // Line item number (1, 2, 3, etc.)
+
+  // Service/Product Information
+  serviceName String
+  serviceCode String?
+  categoryId  String?
+  description String? @db.Text
+
+  // Quantity and Unit
+  quantity Float
+  unit     String @default("per_service") // per_service, per_day, per_hour, per_unit
+
+  // Pricing
+  unitPrice  Float // Price per unit
+  baseAmount Float // quantity * unitPrice
+
+  // Discount
+  discountPercentage Float @default(0)
+  discountAmount     Float @default(0)
+  netAmount          Float // baseAmount - discountAmount
+
+  // Tax
+  isTaxable Boolean @default(true)
+  hsnCode   String? // HSN code for GST
+  gstRate   Float   @default(0) // GST rate percentage
+  cgst      Float   @default(0) // Central GST amount
+  sgst      Float   @default(0) // State GST amount
+  igst      Float   @default(0) // Integrated GST amount
+  totalGST  Float   @default(0) // Total GST amount
+
+  // Total
+  totalAmount Float // netAmount + totalGST
+
+  // Room Category (for multi-tier pricing)
+  roomCategory RoomCategory?
+
+  // Pricing Rule Applied
+  pricingRuleId   String?
+  pricingRuleName String?
+
+  // Status
+  isActive Boolean @default(true)
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  invoice Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([invoiceId])
+  @@index([categoryId])
+  @@index([serviceCode])
+  @@map("invoice_line_items")
+}
+
+// ============================================================================
+// INVOICE PAYMENT MODEL
+// ============================================================================
+
+model InvoicePayment {
+  id        String @id @default(cuid())
+  tenantId  String
+  invoiceId String
+
+  // Payment Information
+  paymentNumber String // Unique payment number
+  paymentDate   DateTime
+  amount        Float
+
+  // Payment Method
+  paymentMethod PaymentMethod
+
+  // Payment Details
+  transactionId   String? // Bank/gateway transaction ID
+  referenceNumber String? // Cheque number, UPI transaction ID, etc.
+
+  // UPI Details
+  upiId            String?
+  upiTransactionId String?
+
+  // Card Details
+  cardLast4 String?
+  cardType  String? // visa, mastercard, rupay, amex
+
+  // Bank Details
+  bankName      String?
+  accountNumber String? // Last 4 digits only
+
+  // Gateway Details
+  gatewayProvider  String? // razorpay, paytm, phonepe, etc.
+  gatewayOrderId   String?
+  gatewayPaymentId String?
+
+  // Status
+  status PaymentStatus @default(COMPLETED)
+
+  // Reconciliation
+  isReconciled Boolean   @default(false)
+  reconciledAt DateTime?
+  reconciledBy String? // User ID who reconciled
+
+  // Notes
+  notes String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String? // User ID who recorded the payment
+
+  // Relations
+  invoice Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, paymentNumber])
+  @@index([tenantId])
+  @@index([invoiceId])
+  @@index([paymentDate])
+  @@index([paymentMethod])
+  @@index([status])
+  @@index([transactionId])
+  @@map("invoice_payments")
+}

@@ -1,0 +1,315 @@
+// Core Authentication and Authorization Models
+// This file contains TenantConfig, User, Session, Role, Permission, and AuditLog models
+// for the India Hospital Schema
+
+// ============================================================================
+// TENANT CONFIGURATION
+// ============================================================================
+
+model TenantConfig {
+  id         String @id @default(cuid())
+  tenantId   String @unique
+  tenantName String
+
+  // Deployment Model Configuration
+  deploymentModel          String  @default("shared") // shared, isolated
+  databaseConnectionString String? // For isolated deployments (encrypted)
+
+  // Super Admin API Configuration
+  superAdminApiUrl String
+  superAdminApiKey String // Encrypted
+
+  // Local Settings
+  timezone            String @default("UTC")
+  workingHoursStart   String @default("09:00")
+  workingHoursEnd     String @default("17:00")
+  appointmentDuration Int    @default(30) // Default appointment duration in minutes
+
+  // Localization Settings
+  currency            String @default("INR")
+  dateFormat          String @default("DD/MM/YYYY")
+  systemOfMeasurement String @default("metric")
+  primaryLanguage     String @default("en")
+
+  // Cached License Data (refreshed periodically)
+  cachedLicenses      Json? // LicenseType[]
+  cachedIntegrations  Json? // IntegrationConfig[]
+  lastLicenseSync     DateTime?
+  lastIntegrationSync DateTime?
+
+  // Branding Configuration
+  legalName    String? // Legal business name
+  addressLine1 String? // Primary address
+  addressLine2 String? // Secondary address (optional)
+  city         String? // City
+  state        String? // State
+  postalCode   String? // Postal code
+  gstin        String? // GST Identification Number (15 chars)
+  phone        String? // Contact phone
+  email        String? // Contact email
+  logoUrl      String? // Cloud storage URL for logo
+
+  // Hospital-Specific Settings
+  hospitalType        String? // general, specialty, multi-specialty, teaching
+  bedCapacity         Int? // Total bed capacity
+  hasEmergency        Boolean @default(true)
+  hasICU              Boolean @default(false)
+  hasNICU             Boolean @default(false)
+  hasPICU             Boolean @default(false)
+  hasOperationTheater Boolean @default(false)
+  hasLaboratory       Boolean @default(false)
+  hasPharmacy         Boolean @default(false)
+  hasRadiology        Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("tenant_config")
+}
+
+// ============================================================================
+// USER MODEL
+// ============================================================================
+
+model User {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Basic Information
+  email     String
+  firstName String
+  lastName  String
+  phone     String
+  avatar    String?
+
+  // ABHA Integration (India-specific)
+  abhaId      String? // Ayushman Bharat Health Account ID
+  abhaAddress String? // ABHA address (e.g., username@abdm)
+  abhaLinked  Boolean @default(false)
+
+  // Status
+  isActive   Boolean @default(true)
+  isVerified Boolean @default(false)
+
+  // Timestamps
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  lastLoginAt DateTime?
+
+  // Relations
+  sessions  Session[]
+  userRoles UserRole[]
+  auditLogs AuditLog[]
+  staffMember StaffMember?
+  preferences UserPreferences?
+
+  @@unique([tenantId, email])
+  @@index([tenantId])
+  @@index([tenantId, email])
+  @@index([tenantId, isActive])
+  @@index([abhaId])
+  @@map("users")
+}
+
+// ============================================================================
+// SESSION MODEL
+// ============================================================================
+
+model Session {
+  id       String @id @default(cuid())
+  tenantId String
+  userId   String
+
+  // Session Tokens
+  sessionToken String  @unique
+  refreshToken String? @unique
+
+  // Session Metadata
+  ipAddress         String?
+  userAgent         String?
+  deviceFingerprint String?
+  portal            String? // 'tenant', 'patient', 'diagnostic', etc.
+
+  // Session Status
+  isActive      Boolean   @default(true)
+  isRevoked     Boolean   @default(false)
+  revokedAt     DateTime?
+  revokedBy     String?
+  revokedReason String?
+
+  // Timestamps
+  createdAt      DateTime @default(now())
+  lastActivityAt DateTime @default(now())
+  expiresAt      DateTime
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([userId])
+  @@index([sessionToken])
+  @@index([tenantId, userId])
+  @@index([isActive, expiresAt])
+  @@map("sessions")
+}
+
+// ============================================================================
+// ROLE-BASED ACCESS CONTROL (RBAC)
+// ============================================================================
+
+model Role {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Role Information
+  name        String // admin, doctor, nurse, receptionist, lab_technician, pharmacist, etc.
+  displayName String
+  description String?
+
+  // Role Type
+  isSystemRole Boolean @default(false) // System roles cannot be deleted
+  isActive     Boolean @default(true)
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  userRoles       UserRole[]
+  rolePermissions RolePermission[]
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+  @@index([tenantId, isActive])
+  @@map("roles")
+}
+
+model Permission {
+  id String @id @default(cuid())
+
+  // Permission Information
+  resource    String // patients, appointments, prescriptions, lab_orders, etc.
+  action      String // create, read, update, delete, approve, cancel, etc.
+  displayName String
+  description String?
+
+  // Permission Grouping
+  category String? // clinical, administrative, financial, etc.
+
+  // Status
+  isActive Boolean @default(true)
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  rolePermissions RolePermission[]
+
+  @@unique([resource, action])
+  @@index([resource])
+  @@index([category])
+  @@map("permissions")
+}
+
+model UserRole {
+  id       String @id @default(cuid())
+  tenantId String
+  userId   String
+  roleId   String
+
+  // Assignment Metadata
+  assignedBy String?
+  assignedAt DateTime  @default(now())
+  expiresAt  DateTime?
+
+  // Status
+  isActive Boolean @default(true)
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, roleId])
+  @@index([tenantId])
+  @@index([userId])
+  @@index([roleId])
+  @@index([tenantId, userId])
+  @@index([isActive, expiresAt])
+  @@map("user_roles")
+}
+
+model RolePermission {
+  id           String @id @default(cuid())
+  tenantId     String
+  roleId       String
+  permissionId String
+
+  // Permission Constraints (optional)
+  constraints Json? // Additional constraints like department, location, etc.
+
+  // Status
+  isActive Boolean @default(true)
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, permissionId])
+  @@index([tenantId])
+  @@index([roleId])
+  @@index([permissionId])
+  @@map("role_permissions")
+}
+
+// ============================================================================
+// AUDIT LOG MODEL
+// ============================================================================
+
+model AuditLog {
+  id       String  @id @default(cuid())
+  tenantId String
+  userId   String?
+
+  // Action Details
+  action     String // create, update, delete, view, export, etc.
+  resource   String // patients, appointments, prescriptions, etc.
+  resourceId String? // ID of the affected resource
+
+  // Change Tracking
+  oldValues Json? // Previous state (for updates/deletes)
+  newValues Json? // New state (for creates/updates)
+
+  // Request Context
+  ipAddress  String?
+  userAgent  String?
+  endpoint   String? // API endpoint or page URL
+  method     String? // GET, POST, PUT, DELETE
+  statusCode Int? // HTTP status code
+
+  // Compliance Fields
+  reason      String? // Reason for action (required for sensitive operations)
+  description String? // Additional context
+
+  // Timestamps
+  timestamp DateTime @default(now())
+
+  // Relations
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId])
+  @@index([userId])
+  @@index([tenantId, userId])
+  @@index([resource, resourceId])
+  @@index([action])
+  @@index([timestamp])
+  @@map("audit_logs")
+}

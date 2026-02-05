@@ -1,0 +1,286 @@
+// Government Scheme Integration Models
+// This file contains GovernmentScheme and GovernmentClaim models
+// for CGHS, ECHS, ESIC, PMJAY (Ayushman Bharat), and State Schemes
+
+// ============================================================================
+// GOVERNMENT SCHEME MODEL
+// ============================================================================
+
+model GovernmentScheme {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Beneficiary Information
+  patientId       String // Link to Patient model
+  beneficiaryId   String // Scheme-specific beneficiary ID
+  beneficiaryName String // Name as per scheme card
+
+  // Scheme Type
+  schemeType GovernmentSchemeType // CGHS, ECHS, ESIC, PMJAY, STATE_SCHEME
+
+  // CGHS-specific Fields (Central Government Health Scheme)
+  cghsDesignation String? // Designation of the beneficiary (e.g., "Group A Officer", "Pensioner")
+  cghsStation     String? // CGHS station/city (e.g., "Delhi", "Mumbai")
+  cghsCardNumber  String? // CGHS card number
+
+  // ECHS-specific Fields (Ex-Servicemen Contributory Health Scheme)
+  echsStation       String? // ECHS station/polyclinic
+  echsCardNumber    String? // ECHS card number
+  echsServiceNumber String? // Service number of ex-serviceman
+  echsRank          String? // Rank of ex-serviceman
+  echsDependentType String? // self, spouse, dependent_parent, dependent_child
+  echsDependentName String? // Name of dependent (if applicable)
+  echsRelationship  String? // Relationship to ex-serviceman
+
+  // ESIC-specific Fields (Employees' State Insurance Corporation)
+  esicIpNumber     String? // Insurance Person (IP) number
+  esicEmployerCode String? // Employer code
+  esicDispensary   String? // Assigned dispensary
+  esicFamilyUnit   String? // Family unit number
+  esicMemberType   String? // self, spouse, child, parent
+
+  // PMJAY-specific Fields (Pradhan Mantri Jan Arogya Yojana / Ayushman Bharat)
+  pmjayFamilyId      String? // Family ID from SECC database
+  pmjayRationCard    String? // Ration card number
+  pmjayAadhaarNumber String? // Aadhaar number linked to PMJAY
+  pmjayState         String? // State where scheme is registered
+  pmjayDistrict      String? // District
+  pmjayVillage       String? // Village/town
+  pmjayBplCategory   String? // BPL category (if applicable)
+
+  // State Scheme-specific Fields
+  stateSchemeName   String? // Name of the state scheme
+  stateSchemeNumber String? // State scheme card/ID number
+  stateSchemeState  String? // State where scheme is applicable
+
+  // Card Details
+  cardNumber     String? // Generic card number (if not covered by specific fields)
+  cardIssueDate  DateTime?
+  cardExpiryDate DateTime?
+  cardPhotoUrl   String? // URL to card photo/scan
+
+  // Coverage Details
+  coverageAmount     Float? // Maximum coverage amount (e.g., ₹5 lakhs for PMJAY)
+  usedAmount         Float     @default(0) // Amount already utilized
+  availableAmount    Float? // Remaining coverage
+  coverageStartDate  DateTime?
+  coverageEndDate    DateTime?
+  isLifetimeCoverage Boolean   @default(false) // For schemes with lifetime coverage
+
+  // Eligibility
+  isEligible         Boolean   @default(true)
+  eligibilityChecked Boolean   @default(false)
+  eligibilityDate    DateTime?
+  eligibilityNotes   String?   @db.Text
+
+  // Verification
+  isVerified        Boolean   @default(false)
+  verifiedBy        String? // User ID who verified
+  verifiedAt        DateTime?
+  verificationNotes String?   @db.Text
+
+  // Documents
+  documents Json? // Array of document URLs (card scan, eligibility certificate, etc.)
+
+  // Status
+  status    RecordStatus @default(ACTIVE)
+  isActive  Boolean      @default(true)
+  isPrimary Boolean      @default(false) // Primary scheme if patient has multiple
+
+  // Remarks
+  remarks String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String? // User ID who created the record
+  updatedBy String? // User ID who last updated the record
+
+  // Relations
+  claims GovernmentClaim[]
+
+  @@unique([tenantId, beneficiaryId, schemeType])
+  @@index([tenantId])
+  @@index([tenantId, schemeType])
+  @@index([tenantId, status])
+  @@index([patientId])
+  @@index([beneficiaryId])
+  @@index([schemeType])
+  @@index([cghsCardNumber])
+  @@index([echsCardNumber])
+  @@index([esicIpNumber])
+  @@index([pmjayFamilyId])
+  @@index([cardNumber])
+  @@index([isActive])
+  @@map("government_schemes")
+}
+
+// ============================================================================
+// GOVERNMENT CLAIM MODEL
+// ============================================================================
+
+model GovernmentClaim {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Scheme Reference
+  governmentSchemeId String // Link to GovernmentScheme
+  schemeType         GovernmentSchemeType // CGHS, ECHS, ESIC, PMJAY, STATE_SCHEME
+
+  // Patient and Admission
+  patientId   String
+  admissionId String? // Link to Admission (if IPD claim)
+  invoiceId   String? // Link to Invoice
+
+  // Claim Details
+  claimNumber        String @unique // Unique claim number
+  claimType          String // opd, ipd, pharmacy, diagnostic, procedure
+  claimAmount        Float // Total claim amount
+  approvedAmount     Float  @default(0) // Amount approved by scheme
+  settledAmount      Float  @default(0) // Amount actually settled
+  rejectedAmount     Float  @default(0) // Amount rejected
+  patientPayable     Float  @default(0) // Amount patient needs to pay (copay, non-covered items)
+  hospitalReceivable Float  @default(0) // Amount hospital will receive from scheme
+
+  // Claim Status
+  status ClaimStatus @default(INITIATED)
+
+  // Pre-authorization (if applicable)
+  requiresPreAuth Boolean   @default(false)
+  preAuthNumber   String?
+  preAuthAmount   Float?
+  preAuthDate     DateTime?
+  preAuthExpiry   DateTime?
+  preAuthStatus   String? // pending, approved, rejected, expired
+  preAuthRemarks  String?   @db.Text
+
+  // Claim Lifecycle Dates
+  claimInitiatedDate DateTime  @default(now())
+  claimSubmittedDate DateTime? // Date when claim was submitted to scheme
+  claimApprovedDate  DateTime? // Date when claim was approved
+  claimRejectedDate  DateTime? // Date when claim was rejected
+  claimSettledDate   DateTime? // Date when payment was received
+  expectedSettlement DateTime? // Expected settlement date
+
+  // Submission Details
+  submittedBy       String? // User ID who submitted the claim
+  submissionMethod  String? // online, offline, portal, email
+  submissionRefNo   String? // Reference number from submission
+  acknowledgementNo String? // Acknowledgement number from scheme
+
+  // Approval/Rejection
+  approvedBy      String? // Authority who approved (from scheme side)
+  approvalRemarks String? @db.Text
+  rejectedBy      String? // Authority who rejected
+  rejectionReason String? @db.Text
+  rejectionCode   String? // Scheme-specific rejection code
+
+  // Settlement Details
+  settlementRefNo   String? // Settlement reference number
+  settlementMode    String? // neft, rtgs, cheque, online
+  settlementDate    DateTime?
+  settlementRemarks String?   @db.Text
+  bankTransactionId String? // Bank transaction ID for settlement
+  chequeNumber      String? // Cheque number if payment by cheque
+  chequeDate        DateTime?
+
+  // Documents
+  documents Json? // Array of document URLs (claim form, bills, prescriptions, discharge summary, etc.)
+
+  // Procedure/Service Details
+  procedures Json? // Array of procedures/services claimed (code, description, amount)
+  diagnosis  String?  @db.Text // Diagnosis for the claim
+  icdCodes   String[] // ICD-10 codes
+
+  // Hospital Details
+  hospitalName  String? // Hospital name as per scheme records
+  hospitalCode  String? // Hospital code/empanelment number
+  treatmentDate DateTime?
+  dischargeDate DateTime?
+  lengthOfStay  Int? // Number of days (for IPD)
+
+  // Follow-up
+  requiresFollowUp Boolean   @default(false)
+  followUpDate     DateTime?
+  followUpRemarks  String?   @db.Text
+
+  // Audit Trail
+  statusHistory Json? // Array of status changes with timestamps and user IDs
+
+  // Remarks
+  remarks String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String? // User ID who created the claim
+  updatedBy String? // User ID who last updated the claim
+
+  // Relations
+  governmentScheme GovernmentScheme @relation(fields: [governmentSchemeId], references: [id], onDelete: Restrict)
+
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([governmentSchemeId])
+  @@index([schemeType])
+  @@index([patientId])
+  @@index([admissionId])
+  @@index([invoiceId])
+  @@index([claimNumber])
+  @@index([status])
+  @@index([claimType])
+  @@index([claimSubmittedDate])
+  @@index([claimSettledDate])
+  @@index([preAuthNumber])
+  @@map("government_claims")
+}
+
+// ============================================================================
+// SCHEME DOCUMENT MODEL (Optional - for storing scheme-related documents)
+// ============================================================================
+
+model SchemeDocument {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Reference
+  governmentSchemeId String? // Link to GovernmentScheme (if scheme-level document)
+  governmentClaimId  String? // Link to GovernmentClaim (if claim-level document)
+
+  // Document Information
+  documentType String // eligibility_certificate, scheme_card, claim_form, bill, prescription, discharge_summary, investigation_report, other
+  documentName String // Display name
+
+  // File Storage
+  fileUrl      String // URL to stored file
+  fileName     String // Original file name
+  fileSize     Int? // File size in bytes
+  mimeType     String? // MIME type
+  thumbnailUrl String? // Thumbnail URL
+
+  // Document Details
+  documentNumber String? // Document reference number
+  issueDate      DateTime?
+  expiryDate     DateTime?
+
+  // Verification
+  isVerified        Boolean   @default(false)
+  verifiedBy        String? // User ID
+  verifiedAt        DateTime?
+  verificationNotes String?   @db.Text
+
+  // Status
+  isActive Boolean @default(true)
+
+  // Timestamps
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  uploadedBy String? // User ID who uploaded
+
+  @@index([tenantId])
+  @@index([governmentSchemeId])
+  @@index([governmentClaimId])
+  @@index([documentType])
+  @@index([isVerified])
+  @@map("scheme_documents")
+}

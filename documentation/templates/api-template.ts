@@ -1,7 +1,13 @@
 /**
- * API Route Template
+ * API Route Template - Hospital Portal
  * 
  * MANDATORY: All API routes MUST follow this exact structure
+ * 
+ * SECURITY FEATURES (Built-in):
+ * - Rate limiting via @healthai/services
+ * - Audit logging via @/lib/security
+ * - Input sanitization via @/lib/security
+ * - Tenant isolation via session
  * 
  * AI AGENT RULES:
  * 1. Copy this template exactly
@@ -11,228 +17,182 @@
  * 5. Do NOT change the order of sections
  * 6. Do NOT add business logic (put in service)
  * 7. Do NOT add raw database queries (use service)
+ * 8. Import Service directly from file, NOT from barrel export
  */
 
 import { NextRequest, NextResponse } from 'next/server'
-import { getCurrentUser } from '@/lib/auth'
-import { [ServiceName], withRateLimit, RateLimitPresets } from '@healthai/services'
-import { z } from 'zod'
+import { getServerSession } from '@/lib/auth'
+import { ZodError } from 'zod'
+import { withRateLimit, HospitalRateLimitPresets } from '@healthai/services'
+import { AuditLogger, sanitizeRequestBody } from '@/lib/security'
+// Import service directly - NOT from barrel export
+import { [PascalName]Service } from '@/services/[name]/[name].service'
+import { 
+  validate[PascalName]Request,
+  [camelName]RequestSchema 
+} from '@/services/[name]/[name].contract'
+import { is[PascalName]Error } from '@/services/[name]/[name].errors'
 
 // ============================================================================
-// SECTION 1: VALIDATION SCHEMAS (Required)
+// SECTION 1: RESPONSE HELPERS (Required)
 // ============================================================================
 
-/**
- * Request validation schema
- * Define ALL expected request fields here
- */
-const [RequestSchema] = z.object({
-  // [FIELD_NAME]: z.[TYPE]().[CONSTRAINTS](),
-  // Example: name: z.string().min(1, 'Name is required'),
-})
+function successResponse<T>(data: T, status: number = 200) {
+  return NextResponse.json({ success: true, data }, { status })
+}
 
-/**
- * Query parameter validation schema (if applicable)
- */
-const [QuerySchema] = z.object({
-  // [PARAM_NAME]: z.[TYPE]().optional(),
-  // Example: page: z.string().optional(),
-})
-
-// ============================================================================
-// SECTION 2: TYPE DEFINITIONS (Required)
-// ============================================================================
-
-/**
- * Route context type (for dynamic routes)
- */
-type RouteContext = {
-  params: Promise<{
-    // [PARAM_NAME]: string
-    // Example: id: string
-  }>
+function errorResponse(code: string, message: string, status: number, details?: Record<string, unknown>) {
+  return NextResponse.json({
+    success: false,
+    error: { code, message, details, timestamp: new Date().toISOString() },
+  }, { status })
 }
 
 // ============================================================================
-// SECTION 3: HANDLER FUNCTION (Required)
+// SECTION 2: AUTH MIDDLEWARE (Required)
+// ============================================================================
+
+async function verifyAuth(req: NextRequest) {
+  const session = await getServerSession()
+  if (!session) return { error: errorResponse('UNAUTHORIZED', 'Authentication required', 401) }
+  if (session.portal !== 'hospital') return { error: errorResponse('FORBIDDEN', 'Hospital portal access required', 403) }
+  return { session, ip: req.headers.get('x-forwarded-for') || 'unknown' }
+}
+
+// ============================================================================
+// SECTION 3: ROUTE HANDLERS (Required)
 // ============================================================================
 
 /**
- * [HTTP_METHOD] /api/[ROUTE_PATH]
+ * GET /api/v1/[name]
  * 
- * Description: [WHAT_THIS_API_DOES]
- * 
- * Authentication: Required/Optional
- * Authorization: [WHO_CAN_ACCESS]
- * 
- * Request:
- * - Body: [DESCRIBE_BODY]
- * - Query: [DESCRIBE_QUERY_PARAMS]
- * - Params: [DESCRIBE_URL_PARAMS]
- * 
- * Response:
- * - 200: [SUCCESS_RESPONSE]
- * - 400: [VALIDATION_ERROR]
- * - 401: [UNAUTHORIZED]
- * - 404: [NOT_FOUND]
- * - 500: [SERVER_ERROR]
- * 
- * PWA: [CACHE_STRATEGY]
- * Rate Limit: [REQUESTS_PER_MINUTE]
+ * Description: List [name] with pagination
+ * Authentication: Required
+ * Rate Limit: HospitalRateLimitPresets.phiAccess (50 req/min)
  */
-async function [handlerName](
-  req: NextRequest,
-  context?: RouteContext
-): Promise<NextResponse> {
-  // ------------------------------------------------------------------------
-  // Step 1: Authentication (Required for protected routes)
-  // ------------------------------------------------------------------------
-  const user = await getCurrentUser()
-  if (!user || !user.tenantId) {
-    return NextResponse.json(
-      { error: 'Unauthorized' },
-      { status: 401 }
-    )
-  }
+async function handleGet(req: NextRequest) {
+  const auth = await verifyAuth(req)
+  if (auth.error) return auth.error
 
-  // ------------------------------------------------------------------------
-  // Step 2: Extract and Validate Input (Required)
-  // ------------------------------------------------------------------------
   try {
-    // Extract URL params (if dynamic route)
-    // const { [paramName] } = await context!.params
-
-    // Extract query params (if applicable)
-    // const { searchParams } = new URL(req.url)
-    // const [paramName] = searchParams.get('[paramName]')
-
-    // Extract and validate request body (if POST/PUT/PATCH)
-    // const body = await req.json()
-    // const validation = [RequestSchema].safeParse(body)
-    // if (!validation.success) {
-    //   return NextResponse.json(
-    //     { error: 'Validation error', details: validation.error.errors },
-    //     { status: 400 }
-    //   )
-    // }
-    // const data = validation.data
-
-    // ------------------------------------------------------------------------
-    // Step 3: Call Service Layer (Required - NO raw DB queries)
-    // ------------------------------------------------------------------------
-    const result = await [ServiceName].[methodName](
-      user.tenantId,
-      // [PASS_VALIDATED_DATA]
-    )
-
-    // ------------------------------------------------------------------------
-    // Step 4: Return Response (Required)
-    // ------------------------------------------------------------------------
-    return NextResponse.json(
-      result,
-      {
-        status: 200,
-        headers: {
-          // Add cache headers if applicable
-          // 'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=120'
-        }
-      }
-    )
-
-  } catch (error) {
-    // ------------------------------------------------------------------------
-    // Step 5: Error Handling (Required)
-    // ------------------------------------------------------------------------
-    console.error(`[API] Error in [ROUTE_PATH]:`, error)
-
-    // Handle specific error types
-    if (error instanceof Error) {
-      // Known error types
-      if (error.message.includes('not found')) {
-        return NextResponse.json(
-          { error: 'Resource not found' },
-          { status: 404 }
-        )
-      }
-      
-      // Generic error
-      return NextResponse.json(
-        { error: error.message },
-        { status: 500 }
-      )
+    const { searchParams } = new URL(req.url)
+    const params = {
+      page: searchParams.get('page') || undefined,
+      pageSize: searchParams.get('pageSize') || undefined,
+      search: searchParams.get('search') || undefined,
+      isActive: searchParams.get('isActive') || undefined,
+      sortBy: searchParams.get('sortBy') || undefined,
+      sortOrder: searchParams.get('sortOrder') || undefined,
     }
+    
+    const result = await [PascalName]Service.list(auth.session.tenantId, params)
 
-    // Unknown error
-    return NextResponse.json(
-      { error: 'Internal server error' },
-      { status: 500 }
+    // Audit log for list access
+    await AuditLogger.logPhiRead({
+      tenantId: auth.session.tenantId,
+      userId: auth.session.userId,
+      resource: '[name]',
+      endpoint: '/api/v1/[name]',
+      method: 'GET',
+      ipAddress: auth.ip,
+    })
+
+    return successResponse(result)
+  } catch (error) {
+    return handleError(error)
+  }
+}
+
+/**
+ * POST /api/v1/[name]
+ * 
+ * Description: Create new [name]
+ * Authentication: Required
+ * Rate Limit: HospitalRateLimitPresets.settings (10 req/min)
+ */
+async function handlePost(req: NextRequest) {
+  const auth = await verifyAuth(req)
+  if (auth.error) return auth.error
+
+  try {
+    const rawBody = await req.json()
+    
+    // Sanitize input before validation
+    const sanitizedBody = sanitizeRequestBody(rawBody, [camelName]RequestSchema)
+    const data = validate[PascalName]Request(sanitizedBody)
+    
+    const result = await [PascalName]Service.create(
+      auth.session.tenantId, 
+      auth.session.userId, 
+      data
     )
+
+    // Audit log for create
+    await AuditLogger.logPhiWrite({
+      tenantId: auth.session.tenantId,
+      userId: auth.session.userId,
+      resource: '[name]',
+      resourceId: result.id,
+      operation: 'create',
+      endpoint: '/api/v1/[name]',
+      ipAddress: auth.ip,
+    })
+
+    return successResponse(result, 201)
+  } catch (error) {
+    return handleError(error)
   }
 }
 
 // ============================================================================
-// SECTION 4: EXPORT WITH RATE LIMITING (Required)
+// SECTION 4: ERROR HANDLER (Required)
+// ============================================================================
+
+function handleError(error: unknown) {
+  console.error('[[PascalName] API] Error:', error instanceof Error ? error.message : 'Unknown error')
+  
+  if (error instanceof ZodError) {
+    const firstError = error.errors[0]
+    return errorResponse('VALIDATION_ERROR', firstError.message, 400, { field: firstError.path.join('.') })
+  }
+  if (is[PascalName]Error(error)) {
+    return NextResponse.json(error.toResponse(), { status: error.statusCode })
+  }
+  if (error instanceof Error) {
+    if (error.message.includes('not found')) return errorResponse('NOT_FOUND', 'Resource not found', 404)
+    if (error.message.includes('already exists')) return errorResponse('CONFLICT', 'Resource already exists', 409)
+  }
+  return errorResponse('INTERNAL_ERROR', 'An error occurred', 500)
+}
+
+// ============================================================================
+// SECTION 5: EXPORTS WITH RATE LIMITING (Required)
 // ============================================================================
 
 /**
- * Export handler with rate limiting
- * Choose appropriate rate limit preset:
- * - RateLimitPresets.general (60 req/min)
- * - RateLimitPresets.userManagement (30 req/min)
- * - RateLimitPresets.strict (10 req/min)
+ * Rate Limit Presets (from @healthai/services):
+ * - HospitalRateLimitPresets.phiAccess (50 req/min) - Patient data access
+ * - HospitalRateLimitPresets.settings (10 req/min) - Config changes
+ * - HospitalRateLimitPresets.billing (30 req/min) - Financial operations
+ * - HospitalRateLimitPresets.reports (10 req/min) - Report generation
+ * - HospitalRateLimitPresets.emergency (100 req/min) - Critical care
+ * - HospitalRateLimitPresets.opdQueue (80 req/min) - OPD workflows
+ * - HospitalRateLimitPresets.prescription (30 req/min) - Rx creation
  */
-export const [HTTP_METHOD] = withRateLimit(
-  [handlerName],
-  RateLimitPresets.[PRESET]
-)
+export const GET = withRateLimit(handleGet, HospitalRateLimitPresets.phiAccess)
+export const POST = withRateLimit(handlePost, HospitalRateLimitPresets.settings)
 
 // ============================================================================
 // TEMPLATE CHECKLIST
 // ============================================================================
-// [ ] Section 1: Validation schemas defined
-// [ ] Section 2: Types defined (if needed)
-// [ ] Section 3: Handler function complete
-// [ ] Section 4: Exported with rate limiting
-// [ ] Authentication check present
-// [ ] Input validation present
-// [ ] Service layer used (NO raw DB)
-// [ ] Error handling complete
-// [ ] JSDoc comments complete
+// [ ] Section 1: Response helpers defined
+// [ ] Section 2: Auth middleware defined
+// [ ] Section 3: Route handlers complete
+// [ ] Section 4: Error handler complete
+// [ ] Section 5: Exported with rate limiting
+// [ ] Service imported directly (NOT from barrel)
+// [ ] Input sanitization applied
+// [ ] Audit logging implemented
+// [ ] Tenant isolation enforced
 // [ ] No business logic in handler
 // [ ] No raw database queries
-
-// ============================================================================
-// EXAMPLE USAGE
-// ============================================================================
-
-/*
-// Example: GET /api/tests
-
-import { NextRequest, NextResponse } from 'next/server'
-import { getCurrentUser } from '@/lib/auth'
-import { LabTestService, withRateLimit, RateLimitPresets } from '@healthai/services'
-
-async function getTestsHandler(req: NextRequest): Promise<NextResponse> {
-  const user = await getCurrentUser()
-  if (!user || !user.tenantId) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-  }
-
-  try {
-    const tests = await LabTestService.findMany(user.tenantId, {
-      isActive: true,
-      includeParameters: true
-    })
-
-    return NextResponse.json(tests)
-  } catch (error) {
-    console.error('[API] Error fetching tests:', error)
-    return NextResponse.json(
-      { error: 'Failed to fetch tests' },
-      { status: 500 }
-    )
-  }
-}
-
-export const GET = withRateLimit(getTestsHandler, RateLimitPresets.general)
-*/

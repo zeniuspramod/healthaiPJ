@@ -1,0 +1,711 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   HOSPITAL PORTAL THEME SYSTEM
+   Based on theme-comparison.html reference
+   ============================================================================ */
+
+@layer base {
+  /* ==========================================================================
+     CLINICAL LIGHT THEME (Default)
+     Clean, professional look for day shifts
+     ========================================================================== */
+  :root,
+  [data-theme="clinical-light"] {
+    --background: #F8FAFC;
+    --foreground: #1E293B;
+    --card: #FFFFFF;
+    --card-foreground: #1E293B;
+    --popover: #FFFFFF;
+    --popover-foreground: #1E293B;
+    --primary: #1E40AF;
+    --primary-foreground: #FFFFFF;
+    --secondary: #F1F5F9;
+    --secondary-foreground: #1E293B;
+    --muted: #F1F5F9;
+    --muted-foreground: #64748B;
+    --accent: #0D9488;
+    --accent-foreground: #FFFFFF;
+    --destructive: #DC2626;
+    --destructive-foreground: #FFFFFF;
+    --border: #E2E8F0;
+    --input: #E2E8F0;
+    --ring: #1E40AF;
+    --radius: 0.625rem;
+
+    /* Status colors */
+    --success: #0D9488;
+    --success-foreground: #FFFFFF;
+    --warning: #F59E0B;
+    --warning-foreground: #FFFFFF;
+    --info: #3B82F6;
+    --info-foreground: #FFFFFF;
+
+    /* Sidebar */
+    --sidebar: #FFFFFF;
+    --sidebar-foreground: #1E293B;
+    --sidebar-primary: #1E40AF;
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: #F1F5F9;
+    --sidebar-accent-foreground: #1E293B;
+    --sidebar-border: #E2E8F0;
+    --sidebar-ring: #1E40AF;
+
+    /* Table */
+    --table-header: #F1F5F9;
+    --table-row-hover: #F8FAFC;
+  }
+
+  /* ==========================================================================
+     CLINICAL DARK THEME
+     Easy on eyes for night shifts (8PM-6AM)
+     ========================================================================== */
+  [data-theme="clinical-dark"] {
+    --background: #0F172A;
+    --foreground: #F8FAFC;
+    --card: #1E293B;
+    --card-foreground: #F8FAFC;
+    --popover: #1E293B;
+    --popover-foreground: #F8FAFC;
+    --primary: #3B82F6;
+    --primary-foreground: #FFFFFF;
+    --secondary: #334155;
+    --secondary-foreground: #F8FAFC;
+    --muted: #334155;
+    --muted-foreground: #94A3B8;
+    --accent: #14B8A6;
+    --accent-foreground: #FFFFFF;
+    --destructive: #EF4444;
+    --destructive-foreground: #FFFFFF;
+    --border: #334155;
+    --input: #334155;
+    --ring: #3B82F6;
+
+    /* Status colors */
+    --success: #14B8A6;
+    --success-foreground: #FFFFFF;
+    --warning: #F59E0B;
+    --warning-foreground: #000000;
+    --info: #3B82F6;
+    --info-foreground: #FFFFFF;
+
+    /* Sidebar */
+    --sidebar: #1E293B;
+    --sidebar-foreground: #F8FAFC;
+    --sidebar-primary: #3B82F6;
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: #334155;
+    --sidebar-accent-foreground: #F8FAFC;
+    --sidebar-border: #334155;
+    --sidebar-ring: #3B82F6;
+
+    /* Table */
+    --table-header: #334155;
+    --table-row-hover: rgba(51, 65, 85, 0.5);
+  }
+
+  /* ==========================================================================
+     FUTURISTIC THEME
+     Modern AI-forward aesthetic with glow effects
+     ========================================================================== */
+  [data-theme="futuristic"] {
+    --background: #020617;
+    --foreground: #F8FAFC;
+    --card: rgba(15, 23, 42, 0.6);
+    --card-foreground: #F8FAFC;
+    --popover: #0F172A;
+    --popover-foreground: #F8FAFC;
+    --primary: #06B6D4;
+    --primary-foreground: #FFFFFF;
+    --secondary: #1E293B;
+    --secondary-foreground: #F8FAFC;
+    --muted: #1E293B;
+    --muted-foreground: #67E8F9;
+    --accent: #8B5CF6;
+    --accent-foreground: #FFFFFF;
+    --destructive: #F43F5E;
+    --destructive-foreground: #FFFFFF;
+    --border: rgba(6, 182, 212, 0.3);
+    --input: rgba(6, 182, 212, 0.2);
+    --ring: #06B6D4;
+
+    /* Status colors */
+    --success: #10B981;
+    --success-foreground: #FFFFFF;
+    --warning: #F59E0B;
+    --warning-foreground: #000000;
+    --info: #06B6D4;
+    --info-foreground: #FFFFFF;
+
+    /* Sidebar */
+    --sidebar: rgba(15, 23, 42, 0.8);
+    --sidebar-foreground: #F8FAFC;
+    --sidebar-primary: #06B6D4;
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: #1E293B;
+    --sidebar-accent-foreground: #67E8F9;
+    --sidebar-border: rgba(6, 182, 212, 0.3);
+    --sidebar-ring: #06B6D4;
+
+    /* Table */
+    --table-header: rgba(15, 23, 42, 0.5);
+    --table-row-hover: rgba(6, 182, 212, 0.05);
+
+    /* Glow effects */
+    --glow-primary: 0 0 15px rgba(6, 182, 212, 0.4), 0 0 30px rgba(6, 182, 212, 0.2);
+    --glow-accent: 0 0 15px rgba(139, 92, 246, 0.4), 0 0 30px rgba(139, 92, 246, 0.2);
+  }
+
+  /* ==========================================================================
+     HIGH CONTRAST THEME
+     WCAG AAA accessibility compliant
+     ========================================================================== */
+  [data-theme="high-contrast"] {
+    --background: #000000;
+    --foreground: #FFFFFF;
+    --card: #000000;
+    --card-foreground: #FFFFFF;
+    --popover: #000000;
+    --popover-foreground: #FFFFFF;
+    --primary: #FACC15;
+    --primary-foreground: #000000;
+    --secondary: #000000;
+    --secondary-foreground: #FFFFFF;
+    --muted: #000000;
+    --muted-foreground: #FACC15;
+    --accent: #FFFFFF;
+    --accent-foreground: #000000;
+    --destructive: #EF4444;
+    --destructive-foreground: #FFFFFF;
+    --border: #FFFFFF;
+    --input: #FFFFFF;
+    --ring: #FACC15;
+
+    /* Status colors */
+    --success: #22C55E;
+    --success-foreground: #000000;
+    --warning: #F59E0B;
+    --warning-foreground: #000000;
+    --info: #FACC15;
+    --info-foreground: #000000;
+
+    /* Sidebar */
+    --sidebar: #000000;
+    --sidebar-foreground: #FFFFFF;
+    --sidebar-primary: #FACC15;
+    --sidebar-primary-foreground: #000000;
+    --sidebar-accent: #000000;
+    --sidebar-accent-foreground: #FACC15;
+    --sidebar-border: #FFFFFF;
+    --sidebar-ring: #FACC15;
+
+    /* Table */
+    --table-header: #FACC15;
+    --table-row-hover: #1A1A1A;
+  }
+
+  /* ==========================================================================
+     ZENIUS THEME
+     Diagnostic center branded theme (Orange/Teal)
+     ========================================================================== */
+  [data-theme="zenius"] {
+    --background: #F9FAFB;
+    --foreground: #1F2937;
+    --card: #FFFFFF;
+    --card-foreground: #1F2937;
+    --popover: #FFFFFF;
+    --popover-foreground: #1F2937;
+    --primary: #EA580C;
+    --primary-foreground: #FFFFFF;
+    --secondary: #FFF7ED;
+    --secondary-foreground: #1F2937;
+    --muted: #F3F4F6;
+    --muted-foreground: #6B7280;
+    --accent: #0D9488;
+    --accent-foreground: #FFFFFF;
+    --destructive: #DC2626;
+    --destructive-foreground: #FFFFFF;
+    --border: #E5E7EB;
+    --input: #E5E7EB;
+    --ring: #EA580C;
+
+    /* Status colors */
+    --success: #0D9488;
+    --success-foreground: #FFFFFF;
+    --warning: #F59E0B;
+    --warning-foreground: #FFFFFF;
+    --info: #EA580C;
+    --info-foreground: #FFFFFF;
+
+    /* Sidebar */
+    --sidebar: #FFFFFF;
+    --sidebar-foreground: #1F2937;
+    --sidebar-primary: #EA580C;
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: #FFF7ED;
+    --sidebar-accent-foreground: #1F2937;
+    --sidebar-border: #E5E7EB;
+    --sidebar-ring: #EA580C;
+
+    /* Table */
+    --table-header: #FFF7ED;
+    --table-row-hover: rgba(255, 247, 237, 0.5);
+  }
+}
+
+/* ============================================================================
+   BASE STYLES
+   ============================================================================ */
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-size: var(--font-size-base, 1rem);
+    line-height: 1.6;
+  }
+
+  /* ==========================================================================
+     FONT SIZE SYSTEM
+     ========================================================================== */
+  html[data-font-size="small"] {
+    --font-size-base: 14px;
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.8125rem;
+    --font-size-md: 0.875rem;
+    --font-size-lg: 1rem;
+    --font-size-xl: 1.125rem;
+    --font-size-2xl: 1.25rem;
+    --font-size-3xl: 1.5rem;
+    font-size: 14px;
+  }
+
+  html[data-font-size="medium"],
+  html:not([data-font-size]) {
+    --font-size-base: 16px;
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-md: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 1.875rem;
+    font-size: 16px;
+  }
+
+  html[data-font-size="large"] {
+    --font-size-base: 18px;
+    --font-size-xs: 0.875rem;
+    --font-size-sm: 1rem;
+    --font-size-md: 1.125rem;
+    --font-size-lg: 1.25rem;
+    --font-size-xl: 1.5rem;
+    --font-size-2xl: 1.75rem;
+    --font-size-3xl: 2.125rem;
+    font-size: 18px;
+  }
+
+  html[data-font-size="extra-large"] {
+    --font-size-base: 20px;
+    --font-size-xs: 1rem;
+    --font-size-sm: 1.125rem;
+    --font-size-md: 1.25rem;
+    --font-size-lg: 1.5rem;
+    --font-size-xl: 1.75rem;
+    --font-size-2xl: 2rem;
+    --font-size-3xl: 2.5rem;
+    font-size: 20px;
+  }
+
+  /* ==========================================================================
+     DENSITY SYSTEM
+     ========================================================================== */
+  html[data-density="compact"] {
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.375rem;
+    --spacing-md: 0.5rem;
+    --spacing-lg: 0.75rem;
+    --spacing-xl: 1rem;
+    --padding-card: 0.75rem;
+    --padding-button: 0.375rem 0.75rem;
+    --padding-input: 0.375rem 0.5rem;
+    --border-radius: 0.375rem;
+    --spacing-unit: 0.75;
+  }
+
+  html[data-density="comfortable"],
+  html:not([data-density]) {
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 0.75rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --padding-card: 1rem;
+    --padding-button: 0.5rem 1rem;
+    --padding-input: 0.5rem 0.75rem;
+    --border-radius: 0.5rem;
+    --spacing-unit: 1;
+  }
+
+  html[data-density="spacious"] {
+    --spacing-xs: 0.75rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    --padding-card: 1.5rem;
+    --padding-button: 0.75rem 1.5rem;
+    --padding-input: 0.75rem 1rem;
+    --border-radius: 0.75rem;
+    --spacing-unit: 1.25;
+  }
+
+  /* ==========================================================================
+     ACCESSIBILITY
+     ========================================================================== */
+  
+  /* Reduced motion */
+  html.reduce-motion *,
+  html.reduce-motion *::before,
+  html.reduce-motion *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  /* High contrast text */
+  html.high-contrast-text {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* High contrast theme specific styles */
+  [data-theme="high-contrast"] {
+    font-weight: 600;
+  }
+
+  [data-theme="high-contrast"] input,
+  [data-theme="high-contrast"] select,
+  [data-theme="high-contrast"] textarea {
+    border-width: 2px;
+  }
+
+  [data-theme="high-contrast"] button {
+    font-weight: 700;
+  }
+}
+
+/* ============================================================================
+   COMPONENT STYLES
+   ============================================================================ */
+
+@layer components {
+  /* ==========================================================================
+     BUTTONS
+     ========================================================================== */
+  .btn-primary {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    padding: var(--padding-button);
+    border-radius: var(--border-radius);
+    font-weight: 500;
+    transition: background-color 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-primary:hover {
+    filter: brightness(0.9);
+  }
+
+  .btn-secondary {
+    background-color: var(--secondary);
+    color: var(--secondary-foreground);
+    padding: var(--padding-button);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border);
+    font-weight: 500;
+  }
+
+  .btn-secondary:hover {
+    filter: brightness(0.95);
+  }
+
+  .btn-outline {
+    background-color: transparent;
+    color: var(--primary);
+    padding: var(--padding-button);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--primary);
+    font-weight: 500;
+  }
+
+  .btn-outline:hover {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .btn-destructive {
+    background-color: var(--destructive);
+    color: var(--destructive-foreground);
+    padding: var(--padding-button);
+    border-radius: var(--border-radius);
+    font-weight: 500;
+  }
+
+  .btn-destructive:hover {
+    filter: brightness(0.9);
+  }
+
+  .btn-accent {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+    padding: var(--padding-button);
+    border-radius: var(--border-radius);
+    font-weight: 500;
+  }
+
+  .btn-accent:hover {
+    filter: brightness(0.9);
+  }
+
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--primary);
+    padding: var(--padding-button);
+    border-radius: var(--border-radius);
+    font-weight: 500;
+  }
+
+  .btn-ghost:hover {
+    background-color: var(--muted);
+  }
+
+  /* ==========================================================================
+     CARDS
+     ========================================================================== */
+  .card-themed {
+    background-color: var(--card);
+    color: var(--card-foreground);
+    border: 1px solid var(--border);
+    padding: var(--padding-card);
+    border-radius: var(--border-radius);
+  }
+
+  /* ==========================================================================
+     FORM INPUTS
+     ========================================================================== */
+  .input-themed {
+    background-color: var(--background);
+    color: var(--foreground);
+    border: 1px solid var(--input);
+    padding: var(--padding-input);
+    border-radius: var(--border-radius);
+    font-size: var(--font-size-sm);
+  }
+
+  .input-themed:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--ring);
+    border-color: transparent;
+  }
+
+  .input-themed::placeholder {
+    color: var(--muted-foreground);
+  }
+
+  /* ==========================================================================
+     TABLES
+     ========================================================================== */
+  .table-themed {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .table-themed thead {
+    background-color: var(--table-header);
+  }
+
+  .table-themed th {
+    padding: var(--spacing-sm) var(--spacing-md);
+    text-align: left;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+
+  .table-themed td {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-top: 1px solid var(--border);
+    color: var(--foreground);
+  }
+
+  .table-themed tbody tr:hover {
+    background-color: var(--table-row-hover);
+  }
+
+  /* ==========================================================================
+     BADGES
+     ========================================================================== */
+  .badge-primary {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+  }
+
+  .badge-secondary {
+    background-color: var(--secondary);
+    color: var(--secondary-foreground);
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+  }
+
+  .badge-success {
+    background-color: var(--success);
+    color: var(--success-foreground);
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+  }
+
+  .badge-warning {
+    background-color: var(--warning);
+    color: var(--warning-foreground);
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+  }
+
+  .badge-destructive {
+    background-color: var(--destructive);
+    color: var(--destructive-foreground);
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+  }
+
+  .badge-accent {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+  }
+
+  /* Outline badges */
+  .badge-outline-primary {
+    background-color: color-mix(in srgb, var(--primary) 10%, transparent);
+    color: var(--primary);
+    border: 1px solid color-mix(in srgb, var(--primary) 20%, transparent);
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+  }
+
+  .badge-outline-success {
+    background-color: color-mix(in srgb, var(--success) 10%, transparent);
+    color: var(--success);
+    border: 1px solid color-mix(in srgb, var(--success) 20%, transparent);
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+  }
+
+  .badge-outline-warning {
+    background-color: color-mix(in srgb, var(--warning) 10%, transparent);
+    color: var(--warning);
+    border: 1px solid color-mix(in srgb, var(--warning) 20%, transparent);
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+  }
+
+  .badge-outline-accent {
+    background-color: color-mix(in srgb, var(--accent) 10%, transparent);
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+  }
+}
+
+/* ============================================================================
+   FUTURISTIC THEME SPECIAL EFFECTS
+   ============================================================================ */
+
+@layer utilities {
+  /* Glass morphism for futuristic theme */
+  [data-theme="futuristic"] .glass {
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(6, 182, 212, 0.3);
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.1), inset 0 0 20px rgba(6, 182, 212, 0.05);
+  }
+
+  /* Glow effects for futuristic theme */
+  [data-theme="futuristic"] .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+
+  [data-theme="futuristic"] .glow-accent {
+    box-shadow: var(--glow-accent);
+  }
+
+  [data-theme="futuristic"] .glow-text {
+    text-shadow: 0 0 10px rgba(6, 182, 212, 0.8);
+  }
+
+  /* Animated glow */
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 15px rgba(6, 182, 212, 0.4); }
+    50% { box-shadow: 0 0 25px rgba(6, 182, 212, 0.6); }
+  }
+
+  [data-theme="futuristic"] .animate-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+}
+
+/* ============================================================================
+   RADIX UI PORTAL Z-INDEX FIXES
+   ============================================================================ */
+
+[data-slot="dialog-overlay"],
+[data-radix-dialog-overlay] {
+  z-index: 9998 !important;
+}
+
+[data-slot="dialog-content"],
+[data-radix-dialog-content] {
+  z-index: 9999 !important;
+}
+
+[data-radix-popper-content-wrapper] {
+  z-index: 9999 !important;
+}
+
+[data-radix-select-viewport] {
+  z-index: 9999 !important;
+}
+
+[data-radix-dropdown-menu-content] {
+  z-index: 9999 !important;
+}

@@ -1,0 +1,319 @@
+// Ambulance Management Models
+// This file contains Ambulance and AmbulanceTrip models
+// for the India Hospital Schema with ambulance fleet and trip management
+
+// ============================================================================
+// AMBULANCE MODEL
+// ============================================================================
+
+model Ambulance {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Vehicle Information
+  vehicleNumber       String // Registration number (e.g., "DL-01-AB-1234")
+  vehicleModel        String? // Make and model (e.g., "Mahindra Bolero")
+  vehicleYear         Int? // Year of manufacture
+  chassisNumber       String? // Chassis number
+  engineNumber        String? // Engine number
+  registrationExpiry  DateTime? // Vehicle registration expiry date
+  insuranceExpiry     DateTime? // Vehicle insurance expiry date
+  pollutionExpiry     DateTime? // Pollution certificate expiry date
+  fitnessExpiry       DateTime? // Fitness certificate expiry date
+
+  // Ambulance Type
+  ambulanceType AmbulanceType @default(BASIC) // BASIC, ADVANCED, ICU, NEONATAL
+
+  // Equipment and Facilities
+  hasOxygenCylinder    Boolean @default(false)
+  hasVentilator        Boolean @default(false)
+  hasDefibrillator     Boolean @default(false)
+  hasStretcher         Boolean @default(true)
+  hasWheelchair        Boolean @default(false)
+  hasFirstAidKit       Boolean @default(true)
+  hasFireExtinguisher  Boolean @default(true)
+  hasGPS               Boolean @default(false)
+  equipmentList        String? @db.Text // Detailed list of equipment
+  
+  // Capacity
+  patientCapacity Int @default(1) // Number of patients that can be transported
+  attendantSeats  Int @default(2) // Number of seats for attendants
+
+  // Driver Information
+  primaryDriverId     String? // Staff member ID (foreign key to StaffMember)
+  primaryDriverName   String? // Cached driver name
+  primaryDriverPhone  String? // Driver contact number
+  secondaryDriverId   String? // Backup driver ID
+  secondaryDriverName String? // Backup driver name
+  secondaryDriverPhone String? // Backup driver contact
+
+  // Paramedic/EMT Information
+  assignedParamedicId   String? // Staff member ID
+  assignedParamedicName String? // Cached paramedic name
+  assignedParamedicPhone String? // Paramedic contact
+
+  // Status
+  status AmbulanceStatus @default(AVAILABLE) // AVAILABLE, ON_TRIP, MAINTENANCE, OUT_OF_SERVICE
+
+  // Location Tracking
+  currentLocation String? // Current location description
+  currentLatitude Float? // GPS latitude
+  currentLongitude Float? // GPS longitude
+  lastLocationUpdate DateTime? // When location was last updated
+  baseLocation String? // Home base/parking location
+  baseLatitude Float? // Base GPS latitude
+  baseLongitude Float? // Base GPS longitude
+
+  // Maintenance
+  lastMaintenanceDate DateTime? // Last maintenance date
+  nextMaintenanceDate DateTime? // Next scheduled maintenance
+  maintenanceDueKm    Int? // Kilometers when maintenance is due
+  currentOdometer     Int? // Current odometer reading in kilometers
+  maintenanceNotes    String? @db.Text // Maintenance history and notes
+
+  // Fuel Management
+  fuelType        String? // petrol, diesel, cng, electric
+  fuelCapacity    Float? // Fuel tank capacity in liters
+  currentFuelLevel Float? // Current fuel level percentage
+  lastRefuelDate  DateTime? // Last refueling date
+  lastRefuelAmount Float? // Last refuel amount in liters
+
+  // Operational Details
+  isOperational Boolean @default(true) // Can be used for trips
+  isEmergencyOnly Boolean @default(false) // Reserved for emergencies only
+  operatingHours String? // Operating hours (e.g., "24x7", "8AM-8PM")
+  
+  // Charges
+  baseCharge Float @default(0) // Base charge for ambulance service
+  perKmCharge Float @default(0) // Charge per kilometer
+  waitingCharge Float @default(0) // Charge per hour for waiting
+  nightCharge Float @default(0) // Additional charge for night trips
+  emergencyCharge Float @default(0) // Additional charge for emergency trips
+  currency String @default("INR")
+
+  // Documents
+  registrationCertificate String? // URL to registration certificate
+  insuranceDocument String? // URL to insurance document
+  pollutionCertificate String? // URL to pollution certificate
+  fitnessCertificate String? // URL to fitness certificate
+  permitDocument String? // URL to permit document
+  documents Json? // Array of additional document URLs
+
+  // Contact Information
+  contactNumber String? // Ambulance contact number (if equipped with phone)
+  emergencyContact String? // Emergency contact number
+
+  // Notes and Instructions
+  notes String? @db.Text // General notes about the ambulance
+  specialInstructions String? @db.Text // Special handling instructions
+
+  // Metadata
+  metadata Json? // Additional flexible data
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String? // User ID who added the ambulance
+  updatedBy String? // User ID who last updated
+
+  // Relations
+  trips AmbulanceTrip[]
+  primaryDriver StaffMember? @relation("PrimaryDriver", fields: [primaryDriverId], references: [id], onDelete: SetNull)
+
+  @@unique([tenantId, vehicleNumber])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, ambulanceType])
+  @@index([status])
+  @@index([ambulanceType])
+  @@index([vehicleNumber])
+  @@index([primaryDriverId])
+  @@index([isOperational])
+  @@index([isEmergencyOnly])
+  @@map("ambulances")
+}
+
+// ============================================================================
+// AMBULANCE TRIP MODEL
+// ============================================================================
+
+model AmbulanceTrip {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Ambulance Information
+  ambulanceId     String
+  vehicleNumber   String? // Cached vehicle number for quick display
+  ambulanceType   AmbulanceType? // Cached ambulance type
+
+  // Trip Information
+  tripNumber String // Unique trip number (e.g., "AMB-2026-001")
+  tripType   TripType @default(PICKUP) // PICKUP, DROP, TRANSFER, EMERGENCY
+
+  // Patient Information
+  patientId   String?
+  patientName String? // Cached patient name
+  patientPhone String? // Patient or attendant contact
+  attendantName String? // Name of accompanying person
+  attendantPhone String? // Attendant contact number
+  numberOfAttendants Int @default(1) // Number of people accompanying
+
+  // Medical Information
+  medicalCondition String? @db.Text // Patient's condition
+  isEmergency Boolean @default(false)
+  requiresOxygen Boolean @default(false)
+  requiresVentilator Boolean @default(false)
+  requiresStretcher Boolean @default(true)
+  specialRequirements String? @db.Text // Any special medical requirements
+
+  // Driver and Staff
+  driverId     String? // Staff member ID (foreign key to StaffMember)
+  driverName   String? // Cached driver name
+  driverPhone  String? // Driver contact
+  paramedicId  String? // Paramedic/EMT ID
+  paramedicName String? // Cached paramedic name
+  nurseId      String? // Nurse ID (if required)
+  nurseName    String? // Cached nurse name
+
+  // Pickup Location
+  pickupLocation  String @db.Text // Pickup address
+  pickupLatitude  Float? // GPS latitude
+  pickupLongitude Float? // GPS longitude
+  pickupLandmark  String? // Nearby landmark
+  pickupContact   String? // Contact person at pickup
+  pickupPhone     String? // Contact phone at pickup
+
+  // Drop Location
+  dropLocation  String @db.Text // Drop address
+  dropLatitude  Float? // GPS latitude
+  dropLongitude Float? // GPS longitude
+  dropLandmark  String? // Nearby landmark
+  dropContact   String? // Contact person at drop
+  dropPhone     String? // Contact phone at drop
+
+  // Timing
+  requestedAt DateTime @default(now()) // When trip was requested
+  requestedBy String? // User ID who requested
+  scheduledPickupTime DateTime? // Scheduled pickup time
+  scheduledDropTime DateTime? // Scheduled drop time
+  
+  dispatchedAt DateTime? // When ambulance was dispatched
+  dispatchedBy String? // User ID who dispatched
+  
+  arrivedAtPickupAt DateTime? // When ambulance arrived at pickup
+  pickupCompletedAt DateTime? // When patient was picked up
+  
+  arrivedAtDropAt DateTime? // When ambulance arrived at drop
+  dropCompletedAt DateTime? // When patient was dropped
+  
+  completedAt DateTime? // When trip was completed
+  completedBy String? // User ID who marked complete
+
+  // Distance and Duration
+  estimatedDistance Float? // Estimated distance in kilometers
+  actualDistance Float? // Actual distance traveled in kilometers
+  estimatedDuration Int? // Estimated duration in minutes
+  actualDuration Int? // Actual duration in minutes
+  waitingTime Int? // Waiting time in minutes
+
+  // Odometer Readings
+  startOdometer Int? // Odometer reading at start
+  endOdometer Int? // Odometer reading at end
+
+  // Status
+  status String @default("requested") // requested, dispatched, in_transit, arrived_pickup, picked_up, arrived_drop, completed, cancelled
+
+  // Charges and Billing
+  baseCharge Float @default(0)
+  distanceCharge Float @default(0) // Charge based on distance
+  waitingCharge Float @default(0) // Charge for waiting time
+  nightCharge Float @default(0) // Additional night charge
+  emergencyCharge Float @default(0) // Additional emergency charge
+  tollCharges Float @default(0) // Toll charges
+  parkingCharges Float @default(0) // Parking charges
+  otherCharges Float @default(0) // Other miscellaneous charges
+  totalCharge Float @default(0) // Total trip charge
+  currency String @default("INR")
+  
+  // Payment
+  isPaid Boolean @default(false)
+  paidAt DateTime?
+  paymentMethod PaymentMethod?
+  invoiceId String?
+
+  // Cancellation
+  cancelledAt DateTime?
+  cancelledBy String? // User ID who cancelled
+  cancellationReason String? @db.Text
+
+  // Route and Navigation
+  routeTaken String? @db.Text // Description of route taken
+  routeGPSData Json? // GPS coordinates of route (array of lat/lng)
+  trafficConditions String? // Traffic conditions during trip
+  weatherConditions String? // Weather conditions during trip
+
+  // Vitals and Medical Notes
+  pickupVitals Json? // Vitals recorded at pickup
+  dropVitals Json? // Vitals recorded at drop
+  medicalNotes String? @db.Text // Medical observations during trip
+  incidentReport String? @db.Text // Any incidents during trip
+
+  // Handover Information
+  handoverToName String? // Name of person who received patient
+  handoverToDesignation String? // Designation (doctor, nurse, etc.)
+  handoverToPhone String? // Contact of person who received
+  handoverNotes String? @db.Text // Handover notes
+  handoverSignature String? // Digital signature or image URL
+
+  // Feedback
+  patientFeedback String? @db.Text // Patient or attendant feedback
+  rating Int? // Rating out of 5
+  feedbackReceivedAt DateTime?
+
+  // Documents and Photos
+  tripStartPhoto String? // Photo at trip start
+  pickupPhoto String? // Photo at pickup location
+  dropPhoto String? // Photo at drop location
+  tripEndPhoto String? // Photo at trip end
+  documents Json? // Array of document URLs (prescriptions, reports, etc.)
+
+  // Notifications
+  smsNotificationSent Boolean @default(false)
+  whatsappNotificationSent Boolean @default(false)
+  notificationsSentAt DateTime?
+
+  // Priority
+  priority String @default("normal") // normal, high, critical
+
+  // Source
+  bookingSource String @default("reception") // reception, phone, mobile_app, emergency_call, online
+
+  // Metadata
+  metadata Json? // Additional flexible data
+  notes String? @db.Text // General trip notes
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  ambulance Ambulance @relation(fields: [ambulanceId], references: [id], onDelete: Restrict)
+  driver StaffMember? @relation("TripDriver", fields: [driverId], references: [id], onDelete: SetNull)
+
+  @@unique([tenantId, tripNumber])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, tripType])
+  @@index([tenantId, requestedAt])
+  @@index([ambulanceId])
+  @@index([ambulanceId, status])
+  @@index([patientId])
+  @@index([driverId])
+  @@index([status])
+  @@index([tripType])
+  @@index([isEmergency])
+  @@index([requestedAt])
+  @@index([scheduledPickupTime])
+  @@index([tripNumber])
+  @@map("ambulance_trips")
+}

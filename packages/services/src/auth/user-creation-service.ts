@@ -4,6 +4,7 @@ import {
   getTenantContext,
   getDiagnosticTenantContext,
   getDentalTenantContext,
+  getHospitalTenantContext,
   ManagementTypes,
 } from "@healthai/database";
 import { AuthIdentityService } from "./auth-identity-service";
@@ -17,7 +18,7 @@ export interface CreateUserInput {
   lastName: string;
   role: string;
   tenantId?: string;
-  portal: string; // 'super_admin' | 'tenant' | 'patient' | 'diagnostic'
+  portal: string; // 'super_admin' | 'tenant' | 'hospital' | 'patient' | 'diagnostic'
 
   // Additional profile fields
   phone?: string;
@@ -146,6 +147,18 @@ export class UserCreationService {
     return tenant.specialties.some((ts) => ts.specialty.name === "Dental");
   }
 
+  /**
+   * Check if a tenant is a hospital
+   * Used to determine which database context to use (hospital vs application)
+   */
+  private static async isHospital(tenantId: string): Promise<boolean> {
+    const tenant = await managementDb.tenant.findUnique({
+      where: { id: tenantId },
+      select: { type: true },
+    });
+    return tenant?.type === "hospital";
+  }
+
   private static async createProfileInTargetDb(
     input: CreateUserInput,
   ): Promise<string> {
@@ -196,6 +209,49 @@ export class UserCreationService {
           isActive: true,
         },
       });
+      return user.id;
+    }
+
+    // Hospital User Profile (must check BEFORE dental clinic)
+    if (input.tenantId && (await this.isHospital(input.tenantId))) {
+      console.log(
+        `[UserCreation] Creating user in HOSPITAL database for tenant: ${input.tenantId}`,
+      );
+      const { db } = await getHospitalTenantContext(input.tenantId);
+
+      // Check if user already exists in hospital DB to avoid unique constraint error
+      // Hospital schema uses composite unique on [tenantId, email]
+      const existingUser = await db.user.findUnique({
+        where: {
+          tenantId_email: {
+            tenantId: input.tenantId,
+            email: input.email,
+          },
+        },
+      });
+
+      if (existingUser) {
+        console.log(
+          `[UserCreation] User ${input.email} already exists in hospital DB. Linking to existing profile.`,
+        );
+        return existingUser.id;
+      }
+
+      const user = await db.user.create({
+        data: {
+          email: input.email,
+          firstName: input.firstName,
+          lastName: input.lastName,
+          tenantId: input.tenantId,
+          phone: input.phone || "",
+          isActive: true,
+          isVerified: false,
+        },
+      });
+
+      console.log(
+        `[UserCreation] Successfully created user in hospital DB: ${user.id}`,
+      );
       return user.id;
     }
 
@@ -302,6 +358,13 @@ export class UserCreationService {
           where: { id: userId },
           data: { isActive: true },
         });
+      } else if (input.tenantId && (await this.isHospital(input.tenantId))) {
+        console.log(`[UserCreation] Reactivating user in HOSPITAL database`);
+        const { db } = await getHospitalTenantContext(input.tenantId);
+        await db.user.update({
+          where: { id: userId },
+          data: { isActive: true },
+        });
       } else if (
         input.tenantId &&
         (await this.isDentalClinic(input.tenantId))
@@ -335,6 +398,10 @@ export class UserCreationService {
         await managementDb.superAdmin.delete({ where: { id: userId } });
       } else if (input.portal === "diagnostic" && input.tenantId) {
         const { db } = await getDiagnosticTenantContext(input.tenantId);
+        await db.user.delete({ where: { id: userId } });
+      } else if (input.tenantId && (await this.isHospital(input.tenantId))) {
+        console.log(`[UserCreation] Rolling back user in HOSPITAL database`);
+        const { db } = await getHospitalTenantContext(input.tenantId);
         await db.user.delete({ where: { id: userId } });
       } else if (
         input.tenantId &&

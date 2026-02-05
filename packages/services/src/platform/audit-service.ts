@@ -29,22 +29,46 @@ export interface AuditLogFilters {
 export class AuditService {
     /**
      * Create an audit log entry
+     * 
+     * Note: If the adminId doesn't exist in SuperAdmin table, the log is written to console
+     * instead of failing. This handles edge cases like mismatched AuthIdentity.userId.
      */
     static async createLog(data: CreateAuditLogData) {
-        return prisma.auditLog.create({
-            data: {
-                adminId: data.adminId,
-                adminType: data.adminType,
-                action: data.action,
-                entityType: data.entityType,
-                entityId: data.entityId,
-                beforeState: data.beforeState,
-                afterState: data.afterState,
-                ipAddress: data.ipAddress,
-                userAgent: data.userAgent,
-                severity: data.severity || 'info',
-            },
-        })
+        try {
+            // Debug: Log the adminId being used
+            console.log('[AUDIT] Creating audit log with adminId:', data.adminId, 'action:', data.action)
+            
+            return await prisma.auditLog.create({
+                data: {
+                    adminId: data.adminId,
+                    adminType: data.adminType,
+                    action: data.action,
+                    entityType: data.entityType,
+                    entityId: data.entityId,
+                    beforeState: data.beforeState,
+                    afterState: data.afterState,
+                    ipAddress: data.ipAddress,
+                    userAgent: data.userAgent,
+                    severity: data.severity || 'info',
+                },
+            })
+        } catch (error: any) {
+            // Handle foreign key constraint violation gracefully
+            if (error?.code === 'P2003' || error?.message?.includes('Foreign key constraint')) {
+                console.warn('[AUDIT] Failed to create audit log - adminId not found in SuperAdmin table:', {
+                    adminId: data.adminId,
+                    action: data.action,
+                    entityType: data.entityType,
+                    entityId: data.entityId,
+                    severity: data.severity || 'info',
+                    timestamp: new Date().toISOString(),
+                    errorCode: error?.code,
+                    errorMessage: error?.message,
+                })
+                return null
+            }
+            throw error
+        }
     }
 
     /**

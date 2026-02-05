@@ -1,0 +1,310 @@
+/**
+ * Department List Component
+ * Location: apps/hospital/components/department/department-list.tsx
+ */
+
+'use client'
+
+import { useState, useCallback } from 'react'
+import { useRouter, usePathname } from 'next/navigation'
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  Button,
+  Input,
+  Skeleton,
+  Badge,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@healthai/ui'
+import {
+  Search,
+  Plus,
+  RefreshCw,
+  AlertCircle,
+  ChevronLeft,
+  ChevronRight,
+  Users,
+  Building2,
+} from 'lucide-react'
+import { useDepartmentList } from '@/lib/hooks/use-department'
+import { useDebounce } from '@/lib/hooks/use-debounce'
+import type { DepartmentResponse } from '@/services/department/department.contract'
+
+// =============================================================================
+// TYPES
+// =============================================================================
+
+interface DepartmentListProps {
+  initialPage?: number
+  initialSearch?: string
+}
+
+// =============================================================================
+// COMPONENT
+// =============================================================================
+
+export function DepartmentList({
+  initialPage = 1,
+  initialSearch = '',
+}: DepartmentListProps) {
+  const router = useRouter()
+  const pathname = usePathname()
+
+  // State
+  const [search, setSearch] = useState(initialSearch)
+  const [page, setPage] = useState(initialPage)
+  const [statusFilter, setStatusFilter] = useState<string>('all')
+  const pageSize = 20
+
+  const debouncedSearch = useDebounce(search, 300)
+
+  // Data fetching
+  const { data, error, isLoading, mutate } = useDepartmentList({
+    page,
+    pageSize,
+    search: debouncedSearch || undefined,
+    isActive: statusFilter === 'all' ? undefined : statusFilter === 'active',
+    sortBy: 'name',
+    sortOrder: 'asc',
+  })
+
+  // Handlers
+  const updateUrl = useCallback(
+    (newPage: number, newSearch: string) => {
+      const params = new URLSearchParams()
+      if (newPage > 1) params.set('page', String(newPage))
+      if (newSearch) params.set('search', newSearch)
+      router.push(
+        `${pathname}${params.toString() ? `?${params.toString()}` : ''}`,
+        { scroll: false }
+      )
+    },
+    [router, pathname]
+  )
+
+  const handleSearchChange = (value: string) => {
+    setSearch(value)
+    setPage(1)
+    updateUrl(1, value)
+  }
+
+  const handlePageChange = (newPage: number) => {
+    setPage(newPage)
+    updateUrl(newPage, search)
+  }
+
+  const handleRefresh = () => mutate()
+  const handleAddNew = () => router.push(`${pathname}/new`)
+  const handleRowClick = (id: string) => router.push(`${pathname}/${id}`)
+
+  // Loading state
+  if (isLoading) return <DepartmentListSkeleton />
+
+  // Error state
+  if (error) {
+    return (
+      <Card>
+        <CardContent className="flex flex-col items-center justify-center p-8 space-y-4">
+          <AlertCircle className="h-12 w-12 text-destructive" />
+          <p className="text-sm text-muted-foreground">Failed to load departments</p>
+          <Button onClick={handleRefresh} variant="outline" size="sm">
+            <RefreshCw className="h-4 w-4 mr-2" />
+            Try Again
+          </Button>
+        </CardContent>
+      </Card>
+    )
+  }
+
+  const items = data?.data ?? []
+  const pagination = data?.pagination ?? {
+    total: 0,
+    totalPages: 0,
+    hasNext: false,
+    hasPrevious: false,
+  }
+
+  return (
+    <Card>
+      <CardHeader>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Building2 className="h-5 w-5 text-muted-foreground" />
+            <CardTitle>Departments</CardTitle>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button onClick={handleRefresh} variant="outline" size="sm">
+              <RefreshCw className="h-4 w-4" />
+            </Button>
+            <Button onClick={handleAddNew} size="sm">
+              <Plus className="h-4 w-4 mr-2" />
+              Add Department
+            </Button>
+          </div>
+        </div>
+
+        {/* Filters */}
+        <div className="flex items-center gap-4 mt-4">
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input
+              placeholder="Search by name or code..."
+              value={search}
+              onChange={(e) => handleSearchChange(e.target.value)}
+              className="pl-9"
+            />
+          </div>
+          <Select value={statusFilter} onValueChange={setStatusFilter}>
+            <SelectTrigger className="w-[140px]">
+              <SelectValue placeholder="Status" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Status</SelectItem>
+              <SelectItem value="active">Active</SelectItem>
+              <SelectItem value="inactive">Inactive</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+      </CardHeader>
+
+      <CardContent>
+        {items.length === 0 ? (
+          <div className="flex flex-col items-center justify-center p-8">
+            <Building2 className="h-12 w-12 text-muted-foreground mb-4" />
+            <p className="text-sm text-muted-foreground">No departments found</p>
+            <Button onClick={handleAddNew} variant="outline" size="sm" className="mt-4">
+              <Plus className="h-4 w-4 mr-2" />
+              Add First Department
+            </Button>
+          </div>
+        ) : (
+          <>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Code</TableHead>
+                  <TableHead>Name</TableHead>
+                  <TableHead>Location</TableHead>
+                  <TableHead>Contact</TableHead>
+                  <TableHead className="text-center">Staff</TableHead>
+                  <TableHead>Status</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {items.map((item: DepartmentResponse) => (
+                  <TableRow
+                    key={item.id}
+                    className="cursor-pointer hover:bg-muted/50"
+                    onClick={() => handleRowClick(item.id)}
+                  >
+                    <TableCell className="font-mono text-sm">
+                      {item.code}
+                    </TableCell>
+                    <TableCell className="font-medium">{item.name}</TableCell>
+                    <TableCell className="text-muted-foreground">
+                      {item.location || '-'}
+                    </TableCell>
+                    <TableCell>
+                      <div className="text-sm">
+                        {item.phone && <div>+91 {item.phone}</div>}
+                        {item.email && (
+                          <div className="text-muted-foreground text-xs">
+                            {item.email}
+                          </div>
+                        )}
+                        {!item.phone && !item.email && '-'}
+                      </div>
+                    </TableCell>
+                    <TableCell className="text-center">
+                      <div className="flex items-center justify-center gap-1">
+                        <Users className="h-4 w-4 text-muted-foreground" />
+                        <span>{item.staffCount}</span>
+                      </div>
+                    </TableCell>
+                    <TableCell>
+                      <Badge variant={item.isActive ? 'default' : 'secondary'}>
+                        {item.isActive ? 'Active' : 'Inactive'}
+                      </Badge>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+
+            {/* Pagination */}
+            <div className="flex items-center justify-between mt-4">
+              <p className="text-sm text-muted-foreground">
+                Showing {(page - 1) * pageSize + 1} to{' '}
+                {Math.min(page * pageSize, pagination.total)} of {pagination.total}
+              </p>
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => handlePageChange(page - 1)}
+                  disabled={!pagination.hasPrevious}
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </Button>
+                <span className="text-sm">
+                  Page {page} of {pagination.totalPages}
+                </span>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => handlePageChange(page + 1)}
+                  disabled={!pagination.hasNext}
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </Button>
+              </div>
+            </div>
+          </>
+        )}
+      </CardContent>
+    </Card>
+  )
+}
+
+// =============================================================================
+// SKELETON
+// =============================================================================
+
+export function DepartmentListSkeleton() {
+  return (
+    <Card>
+      <CardHeader>
+        <div className="flex items-center justify-between">
+          <Skeleton className="h-6 w-32" />
+          <div className="flex items-center gap-2">
+            <Skeleton className="h-9 w-9" />
+            <Skeleton className="h-9 w-32" />
+          </div>
+        </div>
+        <div className="flex items-center gap-4 mt-4">
+          <Skeleton className="h-10 flex-1" />
+          <Skeleton className="h-10 w-[140px]" />
+        </div>
+      </CardHeader>
+      <CardContent>
+        <div className="space-y-2">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <Skeleton key={i} className="h-14 w-full" />
+          ))}
+        </div>
+      </CardContent>
+    </Card>
+  )
+}

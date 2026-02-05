@@ -372,3 +372,7 @@ export type DiagnosticAppointment = DiagnosticTypes.Appointment;
 export type DiagnosticLabOrder = DiagnosticTypes.LabOrder;
 export type DiagnosticLabResult = DiagnosticTypes.LabResult;
 export type DiagnosticPatient = DiagnosticTypes.Patient;
+
+// Hospital Services - DEPRECATED: Moved to apps/hospital/services/
+// Use local imports in the hospital app instead of @healthai/services
+// export * from "./hospital/user-preferences";

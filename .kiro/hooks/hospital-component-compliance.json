@@ -1,0 +1,13 @@
+{
+  "name": "Hospital Component Template Compliance",
+  "version": "1.0.0",
+  "description": "Ensures Hospital Portal components follow templates and use @healthai/ui",
+  "when": {
+    "type": "fileCreated",
+    "patterns": ["apps/hospital/components/**/*.tsx"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A new component was created in the Hospital Portal. Verify it follows the templates in .kiro/templates/hospital/components/:\n\n1. Uses @healthai/ui components (not custom Button, Card, etc.)\n2. File is under 300 lines\n3. Uses SWR for data fetching (not useEffect + fetch)\n4. Uses react-hook-form + zod for forms\n5. Handles loading and error states\n6. Is theme-aware (uses CSS variables, not hardcoded colors)\n7. Has proper TypeScript types\n\nIf the component is a page, form, list, or modal - ensure it matches the corresponding template structure."
+  }
+}

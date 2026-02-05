@@ -3,7 +3,7 @@
  * Shared types for multi-portal session management
  */
 
-export type PortalType = 'super_admin' | 'tenant' | 'patient' | 'diagnostic_center'
+export type PortalType = 'super_admin' | 'tenant' | 'hospital' | 'patient' | 'diagnostic_center'
 
 export interface SessionConfig {
     accessTokenExpiry: number      // in seconds

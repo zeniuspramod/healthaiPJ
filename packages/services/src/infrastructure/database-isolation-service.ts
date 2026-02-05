@@ -125,21 +125,14 @@ export class DatabaseIsolationService {
    * This provides true physical isolation
    *
    * CRITICAL FIX: Removed trailing spaces from databaseName and username template literals
+   * UPDATED: Database naming follows type-based convention: hospital_<id>, dental_<id>, diagnostic_<id>
    */
   private static async provisionSeparateDatabase(
     tenantId: string,
     config: DatabaseProvisioningConfig,
     tenantType: string,
   ): Promise<ManagementTypes.DatabaseInstance> {
-    // Generate unique database name - FIXED: removed trailing space
-    const databaseName = `tenant_${tenantId.toLowerCase().replace(/-/g, "_")}`;
-    const username = `user_${tenantId.substring(0, 8)}`;
-    const password = this.generateSecurePassword();
-    const encryptedPassword = this.encryptPassword(password);
-
-    let adminClient: Client | null = null;
-
-    // Fetch tenant with specialties to determine schema
+    // Fetch tenant with specialties to determine schema and database name
     let specialtyName: string | undefined;
     if (tenantType === "clinic") {
       const tenantWithSpecialties = await prisma.tenant.findUnique({
@@ -161,6 +154,19 @@ export class DatabaseIsolationService {
         specialtyName = "Dental";
       }
     }
+
+    // Generate unique database name based on tenant type
+    // Pattern: hospital_<tenantId>, dental_<tenantId>, diagnostic_<tenantId>, tenant_<tenantId> (legacy)
+    const databaseName = this.generateDatabaseName(
+      tenantId,
+      tenantType,
+      specialtyName,
+    );
+    const username = `user_${tenantId.substring(0, 8)}`;
+    const password = this.generateSecurePassword();
+    const encryptedPassword = this.encryptPassword(password);
+
+    let adminClient: Client | null = null;
 
     try {
       // Validate configuration
@@ -686,22 +692,36 @@ export class DatabaseIsolationService {
       // RESOLVE SCHEMA PATH
       // Determine which schema to use based on organization type and specialty
       // UPDATED: Schemas are in subdirectories: prisma/diagnostic/schema.prisma, prisma/application/schema.prisma, prisma/dental/schema.prisma
-      let schemaFileConfig: { dir: string; file: string };
+      // HOSPITAL uses multi-file schema in prisma/hospital/schema/ directory
+      let schemaFileConfig: { dir: string; file: string; isDirectory: boolean };
 
-      if (organizationType === "diagnostic_center") {
-        schemaFileConfig = { dir: "diagnostic", file: "schema.prisma" };
+      if (organizationType === "hospital") {
+        // Hospital uses multi-file schema (Prisma schema splitting) in a 'schema' subdirectory
+        schemaFileConfig = { dir: "hospital", file: "schema", isDirectory: true };
+      } else if (organizationType === "diagnostic_center") {
+        schemaFileConfig = { dir: "diagnostic", file: "schema.prisma", isDirectory: false };
       } else if (organizationType === "clinic" && specialtyName === "Dental") {
-        schemaFileConfig = { dir: "dental", file: "schema.prisma" };
+        schemaFileConfig = { dir: "dental", file: "schema.prisma", isDirectory: false };
       } else {
-        schemaFileConfig = { dir: "application", file: "schema.prisma" };
+        schemaFileConfig = { dir: "application", file: "schema.prisma", isDirectory: false };
       }
 
       const schemaFileName = path.join(
         schemaFileConfig.dir,
         schemaFileConfig.file,
-      ); // e.g., 'diagnostic/schema.prisma'
+      ); // e.g., 'diagnostic/schema.prisma' or 'hospital/schema'
 
       let schemaPath = "";
+      
+      // Helper function to check if path exists (handles both files and directories)
+      const pathExists = (p: string): boolean => {
+        if (!fs.existsSync(p)) return false;
+        if (schemaFileConfig.isDirectory) {
+          return fs.statSync(p).isDirectory();
+        }
+        return fs.statSync(p).isFile();
+      };
+      
       if (
         process.env.PRISMA_SCHEMA_PATH &&
         fs.existsSync(process.env.PRISMA_SCHEMA_PATH)
@@ -717,7 +737,7 @@ export class DatabaseIsolationService {
           "prisma",
           schemaFileName,
         );
-        if (fs.existsSync(relativePath)) {
+        if (pathExists(relativePath)) {
           schemaPath = relativePath;
         } else {
           const cwdPath = path.join(
@@ -727,7 +747,7 @@ export class DatabaseIsolationService {
             "prisma",
             schemaFileName,
           );
-          if (fs.existsSync(cwdPath)) {
+          if (pathExists(cwdPath)) {
             schemaPath = cwdPath;
           } else {
             const appRelativePath = path.join(
@@ -739,7 +759,7 @@ export class DatabaseIsolationService {
               "prisma",
               schemaFileName,
             );
-            if (fs.existsSync(appRelativePath)) {
+            if (pathExists(appRelativePath)) {
               schemaPath = appRelativePath;
             }
           }
@@ -747,7 +767,7 @@ export class DatabaseIsolationService {
       }
       if (!schemaPath)
         throw new Error(
-          `[DATABASE_MIGRATION] Schema file not found: ${schemaFileName}. Ensure the Prisma schema exists in packages/database/prisma/${schemaFileName}.`,
+          `[DATABASE_MIGRATION] Schema ${schemaFileConfig.isDirectory ? 'directory' : 'file'} not found: ${schemaFileName}. Ensure the Prisma schema exists in packages/database/prisma/${schemaFileName}.`,
         );
 
       // RESOLVE PRISMA EXECUTABLE
@@ -793,12 +813,15 @@ export class DatabaseIsolationService {
         // otherwise Prisma will use the shared DB URL from process.env
         DIAGNOSTIC_DATABASE_URL: connectionString,
         DENTAL_DATABASE_URL: connectionString,
+        HOSPITAL_DATABASE_URL: connectionString,
         MANAGEMENT_DATABASE_URL: connectionString,
         PRISMA_HIDE_UPDATE_MESSAGE: "true",
       };
 
       let schemaType: string;
-      if (organizationType === "diagnostic_center") {
+      if (organizationType === "hospital") {
+        schemaType = "hospital";
+      } else if (organizationType === "diagnostic_center") {
         schemaType = "diagnostic center";
       } else if (organizationType === "clinic" && specialtyName === "Dental") {
         schemaType = "dental clinic";
@@ -1091,6 +1114,41 @@ export class DatabaseIsolationService {
       tenantId,
       requiresTenantFilter: true, // Must filter by tenant ID
     };
+  }
+
+  /**
+   * Generate database name based on tenant type
+   *
+   * Pattern:
+   * - hospital_<tenantId> for hospitals
+   * - dental_<tenantId> for dental clinics
+   * - diagnostic_<tenantId> for diagnostic centers
+   * - tenant_<tenantId> for legacy/other types
+   *
+   * @param tenantId - Tenant identifier
+   * @param tenantType - Organization type (hospital, clinic, diagnostic_center)
+   * @param specialtyName - Specialty name for clinics (e.g., "Dental")
+   * @returns Database name following the naming convention
+   */
+  private static generateDatabaseName(
+    tenantId: string,
+    tenantType: string,
+    specialtyName?: string,
+  ): string {
+    const sanitizedId = tenantId.toLowerCase().replace(/-/g, "_");
+
+    if (tenantType === "hospital") {
+      return `hospital_${sanitizedId}`;
+    }
+    if (tenantType === "diagnostic_center") {
+      return `diagnostic_${sanitizedId}`;
+    }
+    if (tenantType === "clinic" && specialtyName) {
+      return `${specialtyName.toLowerCase()}_${sanitizedId}`;
+    }
+
+    // Legacy fallback
+    return `tenant_${sanitizedId}`;
   }
 
   /**

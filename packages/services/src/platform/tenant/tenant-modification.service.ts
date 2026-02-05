@@ -67,13 +67,19 @@ export class TenantModificationService {
         data,
       });
 
-      // Audit log
-      await AuditService.logAction(performedBy, "update", "tenant", id, {
+      // Audit log (non-blocking)
+      AuditService.logAction(performedBy, "update", "tenant", id, {
         afterState: {
           changes: Object.keys(data).filter(
             (k) => (data as any)[k] !== (currentTenant as any)[k],
           ),
         },
+      }).catch((error) => {
+        TenantOperationLogger.logWarning(
+          "audit_log",
+          "Failed to create audit log for tenant update",
+          { tenantId: id, error: error.message },
+        );
       });
 
       TenantOperationLogger.logStep("tenant_updated", {
@@ -145,15 +151,21 @@ export class TenantModificationService {
         );
       });
 
-      // Audit log
+      // Audit log (non-blocking)
       if (performedBy) {
-        await AuditService.logTenantStatusChange(
+        AuditService.logTenantStatusChange(
           performedBy,
           tenantId,
           tenant.status,
           status,
           reason,
-        );
+        ).catch((error) => {
+          TenantOperationLogger.logWarning(
+            "audit_log",
+            "Failed to create audit log for tenant status change",
+            { tenantId, error: error.message },
+          );
+        });
       }
 
       TenantOperationLogger.logStep("tenant_status_updated", {
@@ -189,9 +201,15 @@ export class TenantModificationService {
         },
       });
 
-      // Audit log
-      await AuditService.logAction(performedBy, "delete", "tenant", id, {
+      // Audit log (non-blocking)
+      AuditService.logAction(performedBy, "delete", "tenant", id, {
         afterState: { type: "soft_delete" },
+      }).catch((error) => {
+        TenantOperationLogger.logWarning(
+          "audit_log",
+          "Failed to create audit log for tenant deletion",
+          { tenantId: id, error: error.message },
+        );
       });
 
       TenantOperationLogger.logStep("tenant_deleted", {
