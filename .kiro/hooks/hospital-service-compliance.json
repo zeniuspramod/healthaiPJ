@@ -4,7 +4,7 @@
   "description": "Ensures Hospital Portal services follow contract-first development",
   "when": {
     "type": "fileCreated",
-    "patterns": ["packages/services/src/hospital/**/*.ts"]
+    "patterns": ["apps/hospital/services/**/*.ts"]
   },
   "then": {
     "type": "askAgent",

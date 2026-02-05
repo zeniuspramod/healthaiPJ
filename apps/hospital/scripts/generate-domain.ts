@@ -1,21 +1,21 @@
 #!/usr/bin/env npx ts-node
 /**
  * Hospital Portal Domain Generator
- * 
+ *
  * Master script that generates all code for a domain entity:
  * - Backend: contract, errors, repository, service, API routes
  * - Frontend: list component, form component, SWR hooks
- * 
+ *
  * Usage:
  *   npx ts-node scripts/generate-domain.ts <domain-name> [--schema=ModelName]
- * 
+ *
  * Examples:
  *   npx ts-node scripts/generate-domain.ts patient
  *   npx ts-node scripts/generate-domain.ts appointment --schema=Appointment
  *   npx ts-node scripts/generate-domain.ts lab-order --schema=LabOrder
- * 
+ *
  * Output Structure:
- *   packages/services/src/hospital/{domain}/
+ *   apps/hospital/services/{domain}/
  *     ├── {domain}.contract.ts
  *     ├── {domain}.errors.ts
  *     ├── {domain}.repository.ts
@@ -31,29 +31,38 @@
  *     └── use-{domain}.ts
  */
 
-import * as path from 'path';
-import { GeneratorConfig, FILE_LIMITS } from './generators/types';
-import { toPascalCase, toCamelCase, toUpperSnake, ensureDir, writeFile } from './generators/utils';
-import { parsePrismaSchema } from './generators/schema-parser';
-import { generateContract } from './generators/generate-contract';
-import { generateErrors } from './generators/generate-errors';
-import { generateRepository } from './generators/generate-repository';
-import { generateService } from './generators/generate-service';
-import { generateApiRoute, generateApiRouteById } from './generators/generate-api-route';
-import { generateList } from './generators/generate-list';
-import { generateForm } from './generators/generate-form';
-import { generateHook } from './generators/generate-hook';
+import * as path from "path";
+import { GeneratorConfig, FILE_LIMITS } from "./generators/types";
+import {
+  toPascalCase,
+  toCamelCase,
+  toUpperSnake,
+  ensureDir,
+  writeFile,
+} from "./generators/utils";
+import { parsePrismaSchema } from "./generators/schema-parser";
+import { generateContract } from "./generators/generate-contract";
+import { generateErrors } from "./generators/generate-errors";
+import { generateRepository } from "./generators/generate-repository";
+import { generateService } from "./generators/generate-service";
+import {
+  generateApiRoute,
+  generateApiRouteById,
+} from "./generators/generate-api-route";
+import { generateList } from "./generators/generate-list";
+import { generateForm } from "./generators/generate-form";
+import { generateHook } from "./generators/generate-hook";
 
 // ============================================================================
 // CONFIGURATION
 // ============================================================================
 
-const WORKSPACE_ROOT = path.resolve(__dirname, '../../..');
-const HOSPITAL_APP_ROOT = path.resolve(__dirname, '..');
-const SERVICES_PATH = path.join(HOSPITAL_APP_ROOT, 'services');
-const API_PATH = path.join(HOSPITAL_APP_ROOT, 'app/api/v1');
-const COMPONENTS_PATH = path.join(HOSPITAL_APP_ROOT, 'components');
-const HOOKS_PATH = path.join(HOSPITAL_APP_ROOT, 'lib/hooks');
+const WORKSPACE_ROOT = path.resolve(__dirname, "../../..");
+const HOSPITAL_APP_ROOT = path.resolve(__dirname, "..");
+const SERVICES_PATH = path.join(HOSPITAL_APP_ROOT, "services");
+const API_PATH = path.join(HOSPITAL_APP_ROOT, "app/api/v1");
+const COMPONENTS_PATH = path.join(HOSPITAL_APP_ROOT, "components");
+const HOOKS_PATH = path.join(HOSPITAL_APP_ROOT, "lib/hooks");
 
 // ============================================================================
 // MAIN
@@ -61,23 +70,23 @@ const HOOKS_PATH = path.join(HOSPITAL_APP_ROOT, 'lib/hooks');
 
 function main() {
   const args = process.argv.slice(2);
-  
-  if (args.length === 0 || args.includes('--help') || args.includes('-h')) {
+
+  if (args.length === 0 || args.includes("--help") || args.includes("-h")) {
     printUsage();
     process.exit(0);
   }
 
-  const domainName = args[0].toLowerCase().replace(/_/g, '-');
-  const schemaArg = args.find(a => a.startsWith('--schema='));
-  const schemaName = schemaArg 
-    ? schemaArg.split('=')[1] 
+  const domainName = args[0].toLowerCase().replace(/_/g, "-");
+  const schemaArg = args.find((a) => a.startsWith("--schema="));
+  const schemaName = schemaArg
+    ? schemaArg.split("=")[1]
     : toPascalCase(domainName);
 
-  console.log('\n🏥 Hospital Portal Domain Generator');
-  console.log('=====================================');
+  console.log("\n🏥 Hospital Portal Domain Generator");
+  console.log("=====================================");
   console.log(`Domain: ${domainName}`);
   console.log(`Schema: ${schemaName}`);
-  console.log('');
+  console.log("");
 
   // Parse schema to get fields
   const fields = parsePrismaSchema(schemaName);
@@ -86,7 +95,7 @@ function main() {
   // Build config
   const config: GeneratorConfig = {
     name: domainName,
-    pluralName: domainName + 's',
+    pluralName: domainName + "s",
     pascalName: toPascalCase(domainName),
     upperName: toUpperSnake(domainName),
     camelName: toCamelCase(domainName),
@@ -97,7 +106,7 @@ function main() {
   // Create directories
   const servicePath = path.join(SERVICES_PATH, domainName);
   const apiPath = path.join(API_PATH, domainName);
-  const apiByIdPath = path.join(apiPath, '[id]');
+  const apiByIdPath = path.join(apiPath, "[id]");
   const componentPath = path.join(COMPONENTS_PATH, domainName);
 
   ensureDir(servicePath);
@@ -107,53 +116,61 @@ function main() {
   ensureDir(HOOKS_PATH);
 
   // Generate backend files
-  console.log('📦 Generating Backend Files...');
+  console.log("📦 Generating Backend Files...");
   generateContract(config, path.join(servicePath, `${domainName}.contract.ts`));
   generateErrors(config, path.join(servicePath, `${domainName}.errors.ts`));
-  generateRepository(config, path.join(servicePath, `${domainName}.repository.ts`));
+  generateRepository(
+    config,
+    path.join(servicePath, `${domainName}.repository.ts`),
+  );
   generateService(config, path.join(servicePath, `${domainName}.service.ts`));
-  generateServiceIndex(config, path.join(servicePath, 'index.ts'));
+  generateServiceIndex(config, path.join(servicePath, "index.ts"));
 
   // Generate API routes
-  console.log('\n🌐 Generating API Routes...');
-  generateApiRoute(config, path.join(apiPath, 'route.ts'));
-  generateApiRouteById(config, path.join(apiByIdPath, 'route.ts'));
+  console.log("\n🌐 Generating API Routes...");
+  generateApiRoute(config, path.join(apiPath, "route.ts"));
+  generateApiRouteById(config, path.join(apiByIdPath, "route.ts"));
 
   // Generate frontend files
-  console.log('\n🎨 Generating Frontend Files...');
+  console.log("\n🎨 Generating Frontend Files...");
   generateList(config, path.join(componentPath, `${domainName}-list.tsx`));
   generateForm(config, path.join(componentPath, `${domainName}-form.tsx`));
   generateHook(config, path.join(HOOKS_PATH, `use-${domainName}.ts`));
 
   // Summary
-  console.log('\n✅ Generation Complete!');
-  console.log('\n📁 Generated Files:');
+  console.log("\n✅ Generation Complete!");
+  console.log("\n📁 Generated Files:");
   console.log(`   Backend:    apps/hospital/services/${domainName}/`);
   console.log(`   API:        apps/hospital/app/api/v1/${domainName}/`);
   console.log(`   Components: apps/hospital/components/${domainName}/`);
   console.log(`   Hooks:      apps/hospital/lib/hooks/use-${domainName}.ts`);
 
-  console.log('\n📝 Next Steps:');
-  console.log('   1. Review generated files and customize business logic');
-  console.log('   2. Update apps/hospital/services/index.ts to export the new domain');
-  console.log('   3. Write tests for the service layer');
-  console.log('   4. Add the domain to navigation');
-  console.log('');
-  console.log('✅ Security features already included:');
-  console.log('   - Rate limiting (via @healthai/services)');
-  console.log('   - Audit logging (via @/lib/security)');
-  console.log('   - Input sanitization (via @/lib/security)');
-  console.log('   - Tenant isolation (via repository layer)');
-  console.log('');
+  console.log("\n📝 Next Steps:");
+  console.log("   1. Review generated files and customize business logic");
+  console.log(
+    "   2. Update apps/hospital/services/index.ts to export the new domain",
+  );
+  console.log("   3. Write tests for the service layer");
+  console.log("   4. Add the domain to navigation");
+  console.log("");
+  console.log("✅ Security features already included:");
+  console.log("   - Rate limiting (via @healthai/services)");
+  console.log("   - Audit logging (via @/lib/security)");
+  console.log("   - Input sanitization (via @/lib/security)");
+  console.log("   - Tenant isolation (via repository layer)");
+  console.log("");
 }
 
 // ============================================================================
 // HELPERS
 // ============================================================================
 
-function generateServiceIndex(config: GeneratorConfig, outputPath: string): boolean {
+function generateServiceIndex(
+  config: GeneratorConfig,
+  outputPath: string,
+): boolean {
   const { name, pascalName } = config;
-  
+
   const content = `/**
  * ${pascalName} Domain Exports
  * 
