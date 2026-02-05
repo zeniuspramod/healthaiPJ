@@ -11,10 +11,10 @@
  */
 
 // Shared utilities
-export * from './shared'
+export * from "./shared";
 
 // User Preferences
-export * from './user-preferences'
+export * from "./user-preferences";
 
 // Department domain
 export {
@@ -31,7 +31,7 @@ export {
   type QueryDepartmentParams,
   type DepartmentResponse,
   type DepartmentListResponse,
-} from './department/department.contract'
+} from "./department/department.contract";
 
 export {
   DepartmentErrorCodes,
@@ -41,7 +41,7 @@ export {
   departmentHasStaffError,
   departmentHeadNotFoundError,
   isDepartmentError,
-} from './department/department.errors'
+} from "./department/department.errors";
 
 // DO NOT export DepartmentRepository or DepartmentService here!
 // Import them directly in API routes:
@@ -69,7 +69,7 @@ export {
   type StaffCategory,
   type EmploymentType,
   type StaffStatus,
-} from './staff-member/staff-member.contract'
+} from "./staff-member/staff-member.contract";
 
 export {
   StaffMemberErrorCodes,
@@ -80,7 +80,7 @@ export {
   departmentNotFoundError as staffDepartmentNotFoundError,
   encryptionError,
   isStaffMemberError,
-} from './staff-member/staff-member.errors'
+} from "./staff-member/staff-member.errors";
 
 // DO NOT export StaffMemberRepository or StaffMemberService here!
 // Import them directly in API routes:
@@ -136,7 +136,7 @@ export {
   type AttendanceResponse,
   type AttendanceListResponse,
   type AttendanceSummaryResponse,
-} from './attendance/attendance.contract'
+} from "./attendance/attendance.contract";
 
 export {
   AttendanceErrorCodes,
@@ -154,7 +154,7 @@ export {
   cannotApproveOwnError,
   invalidDateRangeError,
   isAttendanceError,
-} from './attendance/attendance.errors'
+} from "./attendance/attendance.errors";
 
 // DO NOT export AttendanceRepository, AttendanceService, or AttendanceExportService here!
 // Import them directly in API routes:
@@ -210,7 +210,7 @@ export {
   type LeaveBalanceItem,
   type LeaveCalendarResponse,
   type LeaveCalendarEntry,
-} from './leave/leave.contract'
+} from "./leave/leave.contract";
 
 export {
   LeaveErrorCodes,
@@ -233,7 +233,7 @@ export {
   leaveAlreadyStartedError,
   invalidStatusTransitionError,
   isLeaveError,
-} from './leave/leave.errors'
+} from "./leave/leave.errors";
 
 // DO NOT export LeaveRepository or LeaveService here!
 // Import them directly in API routes:
@@ -268,7 +268,7 @@ export {
   type PermissionResponse,
   type PermissionsByCategory,
   type UserWithRoleResponse,
-} from './role/role.contract'
+} from "./role/role.contract";
 
 export {
   RoleErrorCodes,
@@ -282,9 +282,46 @@ export {
   sourceRoleNotFoundError,
   cannotCloneInactiveRoleError,
   isRoleError,
-} from './role/role.errors'
+} from "./role/role.errors";
 
 // DO NOT export RoleRepository or RoleService here!
 // Import them directly in API routes:
 // import { RoleService } from '@/services/role/role.service'
 // import { RoleRepository } from '@/services/role/role.repository'
+
+// UserRole domain
+export {
+  USER_ROLE_SORT_FIELDS,
+  paginationSchema as userRolePaginationSchema,
+  assignUserRoleRequestSchema,
+  revokeUserRoleRequestSchema,
+  queryUserRoleSchema,
+  userRoleResponseSchema,
+  userRoleListResponseSchema,
+  validateAssignUserRoleRequest,
+  validateRevokeUserRoleRequest,
+  validateQueryUserRoleParams,
+  safeValidateAssignUserRoleRequest,
+  safeValidateRevokeUserRoleRequest,
+  type AssignUserRoleRequest,
+  type RevokeUserRoleRequest,
+  type QueryUserRoleParams,
+  type UserRoleResponse,
+  type UserRoleListResponse,
+} from "./user-role/user-role.contract";
+
+export {
+  UserRoleErrorCodes,
+  UserRoleError,
+  userRoleNotFoundError,
+  userRoleAlreadyExistsError,
+  invalidRoleError,
+  invalidUserError,
+  userRoleExpiredError,
+  isUserRoleError,
+} from "./user-role/user-role.errors";
+
+// DO NOT export UserRoleRepository or UserRoleService here!
+// Import them directly in API routes:
+// import { UserRoleService } from '@/services/user-role/user-role.service'
+// import { UserRoleRepository } from '@/services/user-role/user-role.repository'

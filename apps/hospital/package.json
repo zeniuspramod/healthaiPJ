@@ -10,7 +10,10 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest",
-    "test:run": "vitest --run"
+    "test:run": "vitest --run",
+    "seed:permissions": "npx tsx scripts/seed-permissions.ts",
+    "seed:roles": "npx tsx scripts/seed-roles.ts",
+    "seed:rbac": "npm run seed:permissions && npm run seed:roles"
   },
   "dependencies": {
     "@healthai/config": "*",

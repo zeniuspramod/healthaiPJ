@@ -72,7 +72,7 @@ export class ConsentTemplateService {
       operation: "create",
       endpoint: "/api/v1/consent-template",
       ipAddress: "server",
-      details: {
+      newValues: {
         code: data.code,
         version: data.version,
         consentType: data.consentType,
@@ -152,7 +152,7 @@ export class ConsentTemplateService {
       operation: "update",
       endpoint: "/api/v1/consent-template",
       ipAddress: "server",
-      details: { changes: Object.keys(data) },
+      changedFields: Object.keys(data),
     });
 
     return template;
@@ -193,7 +193,7 @@ export class ConsentTemplateService {
       operation: "delete",
       endpoint: "/api/v1/consent-template",
       ipAddress: "server",
-      details: { code: existing.code, version: existing.version },
+      oldValues: { code: existing.code, version: existing.version },
     });
   }
 
@@ -262,7 +262,7 @@ export class ConsentTemplateService {
       operation: "create",
       endpoint: "/api/v1/consent-template",
       ipAddress: "server",
-      details: {
+      newValues: {
         code: existing.code,
         previousVersion: existing.version,
         newVersion,

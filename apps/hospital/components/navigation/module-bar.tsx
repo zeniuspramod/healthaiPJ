@@ -5,14 +5,16 @@
  *
  * Top navigation bar with main modules.
  * Replaces the traditional sidebar with a horizontal module selector.
+ * Filters modules based on user permissions (RBAC).
  *
- * Requirements: 2.1, 2.2, 2.7
+ * Requirements: 2.1, 2.2, 2.7, 15.1, 15.2, 15.3, 15.4, 15.5
  */
 
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { usePermissions } from "@/lib/hooks";
 import {
   Button,
   Avatar,
@@ -23,6 +25,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  Skeleton,
 } from "@healthai/ui";
 import {
   LayoutDashboard,
@@ -38,6 +41,7 @@ import {
   Command,
   User,
   LogOut,
+  ShieldAlert,
 } from "lucide-react";
 import { ServiceURLs } from "@healthai/config";
 
@@ -188,9 +192,15 @@ export function ModuleBar({
   moduleBadges = {},
 }: ModuleBarProps) {
   const pathname = usePathname();
+  const { modules, isLoading } = usePermissions();
+
+  // Filter modules based on user permissions (Requirement 15.2)
+  const accessibleModules = MODULES.filter(
+    (module) => modules[module.id]?.canAccess ?? false,
+  );
 
   // Determine active module based on pathname (Requirement 2.2)
-  const activeModule = MODULES.find(
+  const activeModule = accessibleModules.find(
     (m) => pathname === m.href || pathname?.startsWith(m.href + "/"),
   );
 
@@ -207,6 +217,76 @@ export function ModuleBar({
       return { count: module.badge, variant: module.badgeVariant || "default" };
     }
     return null;
+  };
+
+  // Render loading skeleton while permissions are loading (Requirement 15.4)
+  const renderModuleNavigation = () => {
+    if (isLoading) {
+      return (
+        <nav className="flex items-center gap-1 overflow-x-auto pb-1 -mb-[1px]">
+          {Array.from({ length: 6 }).map((_, index) => (
+            <Skeleton key={index} className="h-8 w-20 rounded-md" />
+          ))}
+        </nav>
+      );
+    }
+
+    // Show "No Access" message if user has no module access (Requirement 15.3)
+    if (accessibleModules.length === 0) {
+      return (
+        <nav className="flex items-center gap-2 py-2">
+          <ShieldAlert className="h-5 w-5 text-muted-foreground" />
+          <div className="text-sm">
+            <span className="font-medium text-muted-foreground">No Access</span>
+            <span className="text-muted-foreground ml-2">
+              Contact your administrator for module access.
+            </span>
+          </div>
+        </nav>
+      );
+    }
+
+    // Render accessible modules (Requirement 15.1, 15.2)
+    return (
+      <nav className="flex items-center gap-1 overflow-x-auto pb-1 -mb-[1px]">
+        {accessibleModules.map((module) => {
+          const isActive = activeModule?.id === module.id;
+          const Icon = module.icon;
+          const badge = getModuleBadge(module);
+
+          return (
+            <Link
+              key={module.id}
+              href={module.href}
+              className={cn(
+                "flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap",
+                isActive
+                  ? "bg-primary/10 text-primary"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground",
+              )}
+            >
+              <Icon className="h-4 w-4" />
+              <span className="hidden sm:inline">{module.label}</span>
+              {/* Requirement 2.7: Display notification badges on modules with pending items */}
+              {badge && badge.count > 0 && (
+                <span
+                  className={cn(
+                    "ml-1 px-1.5 py-0.5 rounded-full text-[10px] font-medium",
+                    badge.variant === "destructive"
+                      ? "bg-destructive text-destructive-foreground"
+                      : badge.variant === "warning"
+                        ? "bg-warning text-warning-foreground"
+                        : "bg-muted text-muted-foreground",
+                  )}
+                >
+                  {badge.count}
+                </span>
+              )}
+            </Link>
+          );
+        })}
+      </nav>
+    );
   };
 
   return (
@@ -341,44 +421,8 @@ export function ModuleBar({
         </div>
 
         {/* Module Tabs - Requirement 2.2: Active module highlighting */}
-        <nav className="flex items-center gap-1 overflow-x-auto pb-1 -mb-[1px]">
-          {MODULES.map((module) => {
-            const isActive = activeModule?.id === module.id;
-            const Icon = module.icon;
-            const badge = getModuleBadge(module);
-
-            return (
-              <Link
-                key={module.id}
-                href={module.href}
-                className={cn(
-                  "flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap",
-                  isActive
-                    ? "bg-primary/10 text-primary"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
-                )}
-              >
-                <Icon className="h-4 w-4" />
-                <span className="hidden sm:inline">{module.label}</span>
-                {/* Requirement 2.7: Display notification badges on modules with pending items */}
-                {badge && badge.count > 0 && (
-                  <span
-                    className={cn(
-                      "ml-1 px-1.5 py-0.5 rounded-full text-[10px] font-medium",
-                      badge.variant === "destructive"
-                        ? "bg-destructive text-destructive-foreground"
-                        : badge.variant === "warning"
-                          ? "bg-warning text-warning-foreground"
-                          : "bg-muted text-muted-foreground",
-                    )}
-                  >
-                    {badge.count}
-                  </span>
-                )}
-              </Link>
-            );
-          })}
-        </nav>
+        {/* Requirement 15.1, 15.2: Filter by permissions, 15.4: Show skeleton while loading */}
+        {renderModuleNavigation()}
       </div>
     </header>
   );

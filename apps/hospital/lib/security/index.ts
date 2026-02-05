@@ -12,7 +12,28 @@ export {
   extractIpAddress,
   extractUserAgent,
   withAuditLogging,
-} from './audit-logger'
+} from "./audit-logger";
+
+// RBAC Service
+export {
+  // Enums
+  Resource,
+  Action,
+  // Types
+  type AuthzResult,
+  type ModuleAccess,
+  type RoleResponse,
+  type ServerSession,
+  type MiddlewareResult,
+  // Service
+  RBACService,
+  // Middleware
+  requirePermission,
+  requireAllPermissions,
+  requireAnyPermission,
+  // Helpers
+  permission,
+} from "./rbac";
 
 export {
   // Types
@@ -34,7 +55,7 @@ export {
   // Key rotation
   reEncryptField,
   needsReEncryption,
-} from './field-encryption'
+} from "./field-encryption";
 
 // Input Sanitization
 export {
@@ -73,4 +94,4 @@ export {
   sanitizeGst,
   sanitizePincode,
   sanitizeIndianPhone,
-} from './input-sanitizer'
+} from "./input-sanitizer";
