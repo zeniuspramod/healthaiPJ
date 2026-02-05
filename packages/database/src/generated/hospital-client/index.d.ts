@@ -109,25 +109,15 @@ export type Notification = $Result.DefaultSelection<Prisma.$NotificationPayload>
  */
 export type NotificationPreference = $Result.DefaultSelection<Prisma.$NotificationPreferencePayload>
 /**
- * Model DigitalConsent
+ * Model ConsentFormTemplate
  * 
  */
-export type DigitalConsent = $Result.DefaultSelection<Prisma.$DigitalConsentPayload>
+export type ConsentFormTemplate = $Result.DefaultSelection<Prisma.$ConsentFormTemplatePayload>
 /**
- * Model ConsentAuditLog
+ * Model PatientConsent
  * 
  */
-export type ConsentAuditLog = $Result.DefaultSelection<Prisma.$ConsentAuditLogPayload>
-/**
- * Model ProcedureConsent
- * 
- */
-export type ProcedureConsent = $Result.DefaultSelection<Prisma.$ProcedureConsentPayload>
-/**
- * Model ConsentTemplate
- * 
- */
-export type ConsentTemplate = $Result.DefaultSelection<Prisma.$ConsentTemplatePayload>
+export type PatientConsent = $Result.DefaultSelection<Prisma.$PatientConsentPayload>
 /**
  * Model Consumable
  * 
@@ -743,11 +733,13 @@ export type TemplateStatus = (typeof TemplateStatus)[keyof typeof TemplateStatus
 
 
 export const ConsentType: {
+  TREATMENT: 'TREATMENT',
   DATA_SHARING: 'DATA_SHARING',
   TELEMEDICINE: 'TELEMEDICINE',
   RESEARCH: 'RESEARCH',
   INSURANCE: 'INSURANCE',
   MARKETING: 'MARKETING',
+  SENSITIVE: 'SENSITIVE',
   SURGERY: 'SURGERY',
   ANESTHESIA: 'ANESTHESIA',
   BLOOD_TRANSFUSION: 'BLOOD_TRANSFUSION',
@@ -755,16 +747,6 @@ export const ConsentType: {
 };
 
 export type ConsentType = (typeof ConsentType)[keyof typeof ConsentType]
-
-
-export const ConsentStatus: {
-  ACTIVE: 'ACTIVE',
-  EXPIRED: 'EXPIRED',
-  REVOKED: 'REVOKED',
-  PENDING: 'PENDING'
-};
-
-export type ConsentStatus = (typeof ConsentStatus)[keyof typeof ConsentStatus]
 
 
 export const BillingCycle: {
@@ -1018,10 +1000,6 @@ export const TemplateStatus: typeof $Enums.TemplateStatus
 export type ConsentType = $Enums.ConsentType
 
 export const ConsentType: typeof $Enums.ConsentType
-
-export type ConsentStatus = $Enums.ConsentStatus
-
-export const ConsentStatus: typeof $Enums.ConsentStatus
 
 export type BillingCycle = $Enums.BillingCycle
 
@@ -1409,44 +1387,24 @@ export class PrismaClient<
   get notificationPreference(): Prisma.NotificationPreferenceDelegate<ExtArgs>;
 
   /**
-   * `prisma.digitalConsent`: Exposes CRUD operations for the **DigitalConsent** model.
+   * `prisma.consentFormTemplate`: Exposes CRUD operations for the **ConsentFormTemplate** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more DigitalConsents
-    * const digitalConsents = await prisma.digitalConsent.findMany()
+    * // Fetch zero or more ConsentFormTemplates
+    * const consentFormTemplates = await prisma.consentFormTemplate.findMany()
     * ```
     */
-  get digitalConsent(): Prisma.DigitalConsentDelegate<ExtArgs>;
+  get consentFormTemplate(): Prisma.ConsentFormTemplateDelegate<ExtArgs>;
 
   /**
-   * `prisma.consentAuditLog`: Exposes CRUD operations for the **ConsentAuditLog** model.
+   * `prisma.patientConsent`: Exposes CRUD operations for the **PatientConsent** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more ConsentAuditLogs
-    * const consentAuditLogs = await prisma.consentAuditLog.findMany()
+    * // Fetch zero or more PatientConsents
+    * const patientConsents = await prisma.patientConsent.findMany()
     * ```
     */
-  get consentAuditLog(): Prisma.ConsentAuditLogDelegate<ExtArgs>;
-
-  /**
-   * `prisma.procedureConsent`: Exposes CRUD operations for the **ProcedureConsent** model.
-    * Example usage:
-    * ```ts
-    * // Fetch zero or more ProcedureConsents
-    * const procedureConsents = await prisma.procedureConsent.findMany()
-    * ```
-    */
-  get procedureConsent(): Prisma.ProcedureConsentDelegate<ExtArgs>;
-
-  /**
-   * `prisma.consentTemplate`: Exposes CRUD operations for the **ConsentTemplate** model.
-    * Example usage:
-    * ```ts
-    * // Fetch zero or more ConsentTemplates
-    * const consentTemplates = await prisma.consentTemplate.findMany()
-    * ```
-    */
-  get consentTemplate(): Prisma.ConsentTemplateDelegate<ExtArgs>;
+  get patientConsent(): Prisma.PatientConsentDelegate<ExtArgs>;
 
   /**
    * `prisma.consumable`: Exposes CRUD operations for the **Consumable** model.
@@ -2877,10 +2835,8 @@ export namespace Prisma {
     EmailTemplate: 'EmailTemplate',
     Notification: 'Notification',
     NotificationPreference: 'NotificationPreference',
-    DigitalConsent: 'DigitalConsent',
-    ConsentAuditLog: 'ConsentAuditLog',
-    ProcedureConsent: 'ProcedureConsent',
-    ConsentTemplate: 'ConsentTemplate',
+    ConsentFormTemplate: 'ConsentFormTemplate',
+    PatientConsent: 'PatientConsent',
     Consumable: 'Consumable',
     ConsumableMovement: 'ConsumableMovement',
     DepartmentConsumableStock: 'DepartmentConsumableStock',
@@ -2993,7 +2949,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "ambulance" | "ambulanceTrip" | "appointmentType" | "appointment" | "queueToken" | "consultationNote" | "telehealthSession" | "medicalRecord" | "vital" | "diagnosis" | "prescription" | "treatmentPlan" | "progressNote" | "message" | "whatsAppTemplate" | "sMSTemplate" | "emailTemplate" | "notification" | "notificationPreference" | "digitalConsent" | "consentAuditLog" | "procedureConsent" | "consentTemplate" | "consumable" | "consumableMovement" | "departmentConsumableStock" | "surgeryConsumable" | "asset" | "assetMaintenance" | "tenantConfig" | "user" | "session" | "role" | "permission" | "userRole" | "rolePermission" | "auditLog" | "corporateAccount" | "corporateEmployee" | "corporateInvoice" | "corporateInvoiceLineItem" | "corporateInvoicePayment" | "creditTransaction" | "governmentScheme" | "governmentClaim" | "schemeDocument" | "ward" | "bed" | "admission" | "attendantPass" | "dischargeSummary" | "wardTransfer" | "homeHospitalCare" | "homeVisit" | "tPAProvider" | "insurancePolicy" | "insuranceClaim" | "preAuthorization" | "insuranceClaimDocument" | "integration" | "integrationLog" | "family" | "patient" | "patientContact" | "emergencyContact" | "patientDocument" | "gSTConfiguration" | "gSTReport" | "payment" | "advanceDeposit" | "paymentGateway" | "refund" | "medication" | "medicationBatch" | "drugInteraction" | "pharmacyOrder" | "pharmacyOrderItem" | "stockMovement" | "prescriptionItem" | "pharmacyReturn" | "pharmacyReturnItem" | "wardStock" | "wardStockIssue" | "wardStockReplenishment" | "serviceCategory" | "rateList" | "rateListItem" | "pricingRule" | "invoice" | "invoiceLineItem" | "invoicePayment" | "referringProvider" | "referringHospital" | "referral" | "commissionRule" | "commissionLedger" | "triage" | "triageVital" | "triageNote" | "department" | "staffMember" | "shift" | "staffShift" | "attendance" | "leave" | "payroll" | "operationTheater" | "surgery" | "surgerySchedule" | "surgeryTeam" | "surgeryConsumables" | "survey" | "surveyQuestion" | "surveyResponse" | "surveyAnswer" | "nPSScore" | "doctorRating" | "complaint" | "complaintActivity" | "userPreferences"
+      modelProps: "ambulance" | "ambulanceTrip" | "appointmentType" | "appointment" | "queueToken" | "consultationNote" | "telehealthSession" | "medicalRecord" | "vital" | "diagnosis" | "prescription" | "treatmentPlan" | "progressNote" | "message" | "whatsAppTemplate" | "sMSTemplate" | "emailTemplate" | "notification" | "notificationPreference" | "consentFormTemplate" | "patientConsent" | "consumable" | "consumableMovement" | "departmentConsumableStock" | "surgeryConsumable" | "asset" | "assetMaintenance" | "tenantConfig" | "user" | "session" | "role" | "permission" | "userRole" | "rolePermission" | "auditLog" | "corporateAccount" | "corporateEmployee" | "corporateInvoice" | "corporateInvoiceLineItem" | "corporateInvoicePayment" | "creditTransaction" | "governmentScheme" | "governmentClaim" | "schemeDocument" | "ward" | "bed" | "admission" | "attendantPass" | "dischargeSummary" | "wardTransfer" | "homeHospitalCare" | "homeVisit" | "tPAProvider" | "insurancePolicy" | "insuranceClaim" | "preAuthorization" | "insuranceClaimDocument" | "integration" | "integrationLog" | "family" | "patient" | "patientContact" | "emergencyContact" | "patientDocument" | "gSTConfiguration" | "gSTReport" | "payment" | "advanceDeposit" | "paymentGateway" | "refund" | "medication" | "medicationBatch" | "drugInteraction" | "pharmacyOrder" | "pharmacyOrderItem" | "stockMovement" | "prescriptionItem" | "pharmacyReturn" | "pharmacyReturnItem" | "wardStock" | "wardStockIssue" | "wardStockReplenishment" | "serviceCategory" | "rateList" | "rateListItem" | "pricingRule" | "invoice" | "invoiceLineItem" | "invoicePayment" | "referringProvider" | "referringHospital" | "referral" | "commissionRule" | "commissionLedger" | "triage" | "triageVital" | "triageNote" | "department" | "staffMember" | "shift" | "staffShift" | "attendance" | "leave" | "payroll" | "operationTheater" | "surgery" | "surgerySchedule" | "surgeryTeam" | "surgeryConsumables" | "survey" | "surveyQuestion" | "surveyResponse" | "surveyAnswer" | "nPSScore" | "doctorRating" | "complaint" | "complaintActivity" | "userPreferences"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4327,283 +4283,143 @@ export namespace Prisma {
           }
         }
       }
-      DigitalConsent: {
-        payload: Prisma.$DigitalConsentPayload<ExtArgs>
-        fields: Prisma.DigitalConsentFieldRefs
+      ConsentFormTemplate: {
+        payload: Prisma.$ConsentFormTemplatePayload<ExtArgs>
+        fields: Prisma.ConsentFormTemplateFieldRefs
         operations: {
           findUnique: {
-            args: Prisma.DigitalConsentFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$DigitalConsentPayload> | null
+            args: Prisma.ConsentFormTemplateFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentFormTemplatePayload> | null
           }
           findUniqueOrThrow: {
-            args: Prisma.DigitalConsentFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$DigitalConsentPayload>
+            args: Prisma.ConsentFormTemplateFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentFormTemplatePayload>
           }
           findFirst: {
-            args: Prisma.DigitalConsentFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$DigitalConsentPayload> | null
+            args: Prisma.ConsentFormTemplateFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentFormTemplatePayload> | null
           }
           findFirstOrThrow: {
-            args: Prisma.DigitalConsentFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$DigitalConsentPayload>
+            args: Prisma.ConsentFormTemplateFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentFormTemplatePayload>
           }
           findMany: {
-            args: Prisma.DigitalConsentFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$DigitalConsentPayload>[]
+            args: Prisma.ConsentFormTemplateFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentFormTemplatePayload>[]
           }
           create: {
-            args: Prisma.DigitalConsentCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$DigitalConsentPayload>
+            args: Prisma.ConsentFormTemplateCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentFormTemplatePayload>
           }
           createMany: {
-            args: Prisma.DigitalConsentCreateManyArgs<ExtArgs>
+            args: Prisma.ConsentFormTemplateCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
           createManyAndReturn: {
-            args: Prisma.DigitalConsentCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$DigitalConsentPayload>[]
+            args: Prisma.ConsentFormTemplateCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentFormTemplatePayload>[]
           }
           delete: {
-            args: Prisma.DigitalConsentDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$DigitalConsentPayload>
+            args: Prisma.ConsentFormTemplateDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentFormTemplatePayload>
           }
           update: {
-            args: Prisma.DigitalConsentUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$DigitalConsentPayload>
+            args: Prisma.ConsentFormTemplateUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentFormTemplatePayload>
           }
           deleteMany: {
-            args: Prisma.DigitalConsentDeleteManyArgs<ExtArgs>
+            args: Prisma.ConsentFormTemplateDeleteManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateMany: {
-            args: Prisma.DigitalConsentUpdateManyArgs<ExtArgs>
+            args: Prisma.ConsentFormTemplateUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
           upsert: {
-            args: Prisma.DigitalConsentUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$DigitalConsentPayload>
+            args: Prisma.ConsentFormTemplateUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentFormTemplatePayload>
           }
           aggregate: {
-            args: Prisma.DigitalConsentAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateDigitalConsent>
+            args: Prisma.ConsentFormTemplateAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateConsentFormTemplate>
           }
           groupBy: {
-            args: Prisma.DigitalConsentGroupByArgs<ExtArgs>
-            result: $Utils.Optional<DigitalConsentGroupByOutputType>[]
+            args: Prisma.ConsentFormTemplateGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ConsentFormTemplateGroupByOutputType>[]
           }
           count: {
-            args: Prisma.DigitalConsentCountArgs<ExtArgs>
-            result: $Utils.Optional<DigitalConsentCountAggregateOutputType> | number
+            args: Prisma.ConsentFormTemplateCountArgs<ExtArgs>
+            result: $Utils.Optional<ConsentFormTemplateCountAggregateOutputType> | number
           }
         }
       }
-      ConsentAuditLog: {
-        payload: Prisma.$ConsentAuditLogPayload<ExtArgs>
-        fields: Prisma.ConsentAuditLogFieldRefs
+      PatientConsent: {
+        payload: Prisma.$PatientConsentPayload<ExtArgs>
+        fields: Prisma.PatientConsentFieldRefs
         operations: {
           findUnique: {
-            args: Prisma.ConsentAuditLogFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ConsentAuditLogPayload> | null
+            args: Prisma.PatientConsentFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PatientConsentPayload> | null
           }
           findUniqueOrThrow: {
-            args: Prisma.ConsentAuditLogFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ConsentAuditLogPayload>
+            args: Prisma.PatientConsentFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PatientConsentPayload>
           }
           findFirst: {
-            args: Prisma.ConsentAuditLogFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ConsentAuditLogPayload> | null
+            args: Prisma.PatientConsentFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PatientConsentPayload> | null
           }
           findFirstOrThrow: {
-            args: Prisma.ConsentAuditLogFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ConsentAuditLogPayload>
+            args: Prisma.PatientConsentFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PatientConsentPayload>
           }
           findMany: {
-            args: Prisma.ConsentAuditLogFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ConsentAuditLogPayload>[]
+            args: Prisma.PatientConsentFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PatientConsentPayload>[]
           }
           create: {
-            args: Prisma.ConsentAuditLogCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ConsentAuditLogPayload>
+            args: Prisma.PatientConsentCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PatientConsentPayload>
           }
           createMany: {
-            args: Prisma.ConsentAuditLogCreateManyArgs<ExtArgs>
+            args: Prisma.PatientConsentCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
           createManyAndReturn: {
-            args: Prisma.ConsentAuditLogCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ConsentAuditLogPayload>[]
+            args: Prisma.PatientConsentCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PatientConsentPayload>[]
           }
           delete: {
-            args: Prisma.ConsentAuditLogDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ConsentAuditLogPayload>
+            args: Prisma.PatientConsentDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PatientConsentPayload>
           }
           update: {
-            args: Prisma.ConsentAuditLogUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ConsentAuditLogPayload>
+            args: Prisma.PatientConsentUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PatientConsentPayload>
           }
           deleteMany: {
-            args: Prisma.ConsentAuditLogDeleteManyArgs<ExtArgs>
+            args: Prisma.PatientConsentDeleteManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateMany: {
-            args: Prisma.ConsentAuditLogUpdateManyArgs<ExtArgs>
+            args: Prisma.PatientConsentUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
           upsert: {
-            args: Prisma.ConsentAuditLogUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ConsentAuditLogPayload>
+            args: Prisma.PatientConsentUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PatientConsentPayload>
           }
           aggregate: {
-            args: Prisma.ConsentAuditLogAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateConsentAuditLog>
+            args: Prisma.PatientConsentAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePatientConsent>
           }
           groupBy: {
-            args: Prisma.ConsentAuditLogGroupByArgs<ExtArgs>
-            result: $Utils.Optional<ConsentAuditLogGroupByOutputType>[]
+            args: Prisma.PatientConsentGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PatientConsentGroupByOutputType>[]
           }
           count: {
-            args: Prisma.ConsentAuditLogCountArgs<ExtArgs>
-            result: $Utils.Optional<ConsentAuditLogCountAggregateOutputType> | number
-          }
-        }
-      }
-      ProcedureConsent: {
-        payload: Prisma.$ProcedureConsentPayload<ExtArgs>
-        fields: Prisma.ProcedureConsentFieldRefs
-        operations: {
-          findUnique: {
-            args: Prisma.ProcedureConsentFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ProcedureConsentPayload> | null
-          }
-          findUniqueOrThrow: {
-            args: Prisma.ProcedureConsentFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ProcedureConsentPayload>
-          }
-          findFirst: {
-            args: Prisma.ProcedureConsentFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ProcedureConsentPayload> | null
-          }
-          findFirstOrThrow: {
-            args: Prisma.ProcedureConsentFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ProcedureConsentPayload>
-          }
-          findMany: {
-            args: Prisma.ProcedureConsentFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ProcedureConsentPayload>[]
-          }
-          create: {
-            args: Prisma.ProcedureConsentCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ProcedureConsentPayload>
-          }
-          createMany: {
-            args: Prisma.ProcedureConsentCreateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          createManyAndReturn: {
-            args: Prisma.ProcedureConsentCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ProcedureConsentPayload>[]
-          }
-          delete: {
-            args: Prisma.ProcedureConsentDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ProcedureConsentPayload>
-          }
-          update: {
-            args: Prisma.ProcedureConsentUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ProcedureConsentPayload>
-          }
-          deleteMany: {
-            args: Prisma.ProcedureConsentDeleteManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateMany: {
-            args: Prisma.ProcedureConsentUpdateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          upsert: {
-            args: Prisma.ProcedureConsentUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ProcedureConsentPayload>
-          }
-          aggregate: {
-            args: Prisma.ProcedureConsentAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateProcedureConsent>
-          }
-          groupBy: {
-            args: Prisma.ProcedureConsentGroupByArgs<ExtArgs>
-            result: $Utils.Optional<ProcedureConsentGroupByOutputType>[]
-          }
-          count: {
-            args: Prisma.ProcedureConsentCountArgs<ExtArgs>
-            result: $Utils.Optional<ProcedureConsentCountAggregateOutputType> | number
-          }
-        }
-      }
-      ConsentTemplate: {
-        payload: Prisma.$ConsentTemplatePayload<ExtArgs>
-        fields: Prisma.ConsentTemplateFieldRefs
-        operations: {
-          findUnique: {
-            args: Prisma.ConsentTemplateFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ConsentTemplatePayload> | null
-          }
-          findUniqueOrThrow: {
-            args: Prisma.ConsentTemplateFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ConsentTemplatePayload>
-          }
-          findFirst: {
-            args: Prisma.ConsentTemplateFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ConsentTemplatePayload> | null
-          }
-          findFirstOrThrow: {
-            args: Prisma.ConsentTemplateFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ConsentTemplatePayload>
-          }
-          findMany: {
-            args: Prisma.ConsentTemplateFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ConsentTemplatePayload>[]
-          }
-          create: {
-            args: Prisma.ConsentTemplateCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ConsentTemplatePayload>
-          }
-          createMany: {
-            args: Prisma.ConsentTemplateCreateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          createManyAndReturn: {
-            args: Prisma.ConsentTemplateCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ConsentTemplatePayload>[]
-          }
-          delete: {
-            args: Prisma.ConsentTemplateDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ConsentTemplatePayload>
-          }
-          update: {
-            args: Prisma.ConsentTemplateUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ConsentTemplatePayload>
-          }
-          deleteMany: {
-            args: Prisma.ConsentTemplateDeleteManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateMany: {
-            args: Prisma.ConsentTemplateUpdateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          upsert: {
-            args: Prisma.ConsentTemplateUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$ConsentTemplatePayload>
-          }
-          aggregate: {
-            args: Prisma.ConsentTemplateAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateConsentTemplate>
-          }
-          groupBy: {
-            args: Prisma.ConsentTemplateGroupByArgs<ExtArgs>
-            result: $Utils.Optional<ConsentTemplateGroupByOutputType>[]
-          }
-          count: {
-            args: Prisma.ConsentTemplateCountArgs<ExtArgs>
-            result: $Utils.Optional<ConsentTemplateCountAggregateOutputType> | number
+            args: Prisma.PatientConsentCountArgs<ExtArgs>
+            result: $Utils.Optional<PatientConsentCountAggregateOutputType> | number
           }
         }
       }
@@ -11714,33 +11530,33 @@ export namespace Prisma {
 
 
   /**
-   * Count Type DigitalConsentCountOutputType
+   * Count Type ConsentFormTemplateCountOutputType
    */
 
-  export type DigitalConsentCountOutputType = {
-    auditLogs: number
+  export type ConsentFormTemplateCountOutputType = {
+    consents: number
   }
 
-  export type DigitalConsentCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    auditLogs?: boolean | DigitalConsentCountOutputTypeCountAuditLogsArgs
+  export type ConsentFormTemplateCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    consents?: boolean | ConsentFormTemplateCountOutputTypeCountConsentsArgs
   }
 
   // Custom InputTypes
   /**
-   * DigitalConsentCountOutputType without action
+   * ConsentFormTemplateCountOutputType without action
    */
-  export type DigitalConsentCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsentFormTemplateCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the DigitalConsentCountOutputType
+     * Select specific fields to fetch from the ConsentFormTemplateCountOutputType
      */
-    select?: DigitalConsentCountOutputTypeSelect<ExtArgs> | null
+    select?: ConsentFormTemplateCountOutputTypeSelect<ExtArgs> | null
   }
 
   /**
-   * DigitalConsentCountOutputType without action
+   * ConsentFormTemplateCountOutputType without action
    */
-  export type DigitalConsentCountOutputTypeCountAuditLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: ConsentAuditLogWhereInput
+  export type ConsentFormTemplateCountOutputTypeCountConsentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PatientConsentWhereInput
   }
 
 
@@ -41743,5434 +41559,548 @@ export namespace Prisma {
 
 
   /**
-   * Model DigitalConsent
+   * Model ConsentFormTemplate
    */
 
-  export type AggregateDigitalConsent = {
-    _count: DigitalConsentCountAggregateOutputType | null
-    _avg: DigitalConsentAvgAggregateOutputType | null
-    _sum: DigitalConsentSumAggregateOutputType | null
-    _min: DigitalConsentMinAggregateOutputType | null
-    _max: DigitalConsentMaxAggregateOutputType | null
+  export type AggregateConsentFormTemplate = {
+    _count: ConsentFormTemplateCountAggregateOutputType | null
+    _avg: ConsentFormTemplateAvgAggregateOutputType | null
+    _sum: ConsentFormTemplateSumAggregateOutputType | null
+    _min: ConsentFormTemplateMinAggregateOutputType | null
+    _max: ConsentFormTemplateMaxAggregateOutputType | null
   }
 
-  export type DigitalConsentAvgAggregateOutputType = {
-    frequencyValue: number | null
+  export type ConsentFormTemplateAvgAggregateOutputType = {
+    defaultDurationDays: number | null
   }
 
-  export type DigitalConsentSumAggregateOutputType = {
-    frequencyValue: number | null
+  export type ConsentFormTemplateSumAggregateOutputType = {
+    defaultDurationDays: number | null
   }
 
-  export type DigitalConsentMinAggregateOutputType = {
+  export type ConsentFormTemplateMinAggregateOutputType = {
     id: string | null
     tenantId: string | null
-    patientId: string | null
-    consentType: $Enums.ConsentType | null
-    purpose: string | null
-    grantedTo: string | null
-    grantedBy: string | null
-    grantedByType: string | null
-    status: $Enums.ConsentStatus | null
-    grantedAt: Date | null
-    expiresAt: Date | null
-    revokedAt: Date | null
-    revokedBy: string | null
-    revokedReason: string | null
-    abdmConsentId: string | null
-    abdmHiuId: string | null
-    abdmHipId: string | null
-    abdmConsentManagerId: string | null
-    abdmRequestId: string | null
-    abdmLinked: boolean | null
-    scopeStartDate: Date | null
-    scopeEndDate: Date | null
-    frequency: string | null
-    frequencyUnit: string | null
-    frequencyValue: number | null
-    patientSignature: string | null
-    patientSignedAt: Date | null
-    guardianSignature: string | null
-    guardianName: string | null
-    guardianRelation: string | null
-    guardianSignedAt: Date | null
-    witnessSignature: string | null
-    witnessName: string | null
-    witnessDesignation: string | null
-    witnessSignedAt: Date | null
-    doctorSignature: string | null
-    doctorName: string | null
-    doctorSignedAt: Date | null
-    consentFormUrl: string | null
-    consentFormVersion: string | null
-    consentLanguage: string | null
-    consentFormSigned: boolean | null
-    signedFormUrl: string | null
-    ipAddress: string | null
-    userAgent: string | null
-    isValid: boolean | null
-    validityCheckedAt: Date | null
-    validityNotes: string | null
-    dataMinimization: boolean | null
-    isDISHACompliant: boolean | null
-    isABDMCompliant: boolean | null
-    isGDPRCompliant: boolean | null
-    isHIPAACompliant: boolean | null
-    notifyOnAccess: boolean | null
-    notifyOnExpiry: boolean | null
-    notifyOnRevoke: boolean | null
-    linkedAdmissionId: string | null
-    linkedAppointmentId: string | null
-    linkedProcedureId: string | null
-    isActive: boolean | null
-    remarks: string | null
-    createdAt: Date | null
-    updatedAt: Date | null
-    createdBy: string | null
-    updatedBy: string | null
-  }
-
-  export type DigitalConsentMaxAggregateOutputType = {
-    id: string | null
-    tenantId: string | null
-    patientId: string | null
-    consentType: $Enums.ConsentType | null
-    purpose: string | null
-    grantedTo: string | null
-    grantedBy: string | null
-    grantedByType: string | null
-    status: $Enums.ConsentStatus | null
-    grantedAt: Date | null
-    expiresAt: Date | null
-    revokedAt: Date | null
-    revokedBy: string | null
-    revokedReason: string | null
-    abdmConsentId: string | null
-    abdmHiuId: string | null
-    abdmHipId: string | null
-    abdmConsentManagerId: string | null
-    abdmRequestId: string | null
-    abdmLinked: boolean | null
-    scopeStartDate: Date | null
-    scopeEndDate: Date | null
-    frequency: string | null
-    frequencyUnit: string | null
-    frequencyValue: number | null
-    patientSignature: string | null
-    patientSignedAt: Date | null
-    guardianSignature: string | null
-    guardianName: string | null
-    guardianRelation: string | null
-    guardianSignedAt: Date | null
-    witnessSignature: string | null
-    witnessName: string | null
-    witnessDesignation: string | null
-    witnessSignedAt: Date | null
-    doctorSignature: string | null
-    doctorName: string | null
-    doctorSignedAt: Date | null
-    consentFormUrl: string | null
-    consentFormVersion: string | null
-    consentLanguage: string | null
-    consentFormSigned: boolean | null
-    signedFormUrl: string | null
-    ipAddress: string | null
-    userAgent: string | null
-    isValid: boolean | null
-    validityCheckedAt: Date | null
-    validityNotes: string | null
-    dataMinimization: boolean | null
-    isDISHACompliant: boolean | null
-    isABDMCompliant: boolean | null
-    isGDPRCompliant: boolean | null
-    isHIPAACompliant: boolean | null
-    notifyOnAccess: boolean | null
-    notifyOnExpiry: boolean | null
-    notifyOnRevoke: boolean | null
-    linkedAdmissionId: string | null
-    linkedAppointmentId: string | null
-    linkedProcedureId: string | null
-    isActive: boolean | null
-    remarks: string | null
-    createdAt: Date | null
-    updatedAt: Date | null
-    createdBy: string | null
-    updatedBy: string | null
-  }
-
-  export type DigitalConsentCountAggregateOutputType = {
-    id: number
-    tenantId: number
-    patientId: number
-    consentType: number
-    purpose: number
-    dataTypes: number
-    grantedTo: number
-    grantedBy: number
-    grantedByType: number
-    status: number
-    grantedAt: number
-    expiresAt: number
-    revokedAt: number
-    revokedBy: number
-    revokedReason: number
-    abdmConsentId: number
-    abdmConsentArtifact: number
-    abdmHiuId: number
-    abdmHipId: number
-    abdmConsentManagerId: number
-    abdmRequestId: number
-    abdmLinked: number
-    scopeStartDate: number
-    scopeEndDate: number
-    frequency: number
-    frequencyUnit: number
-    frequencyValue: number
-    patientSignature: number
-    patientSignedAt: number
-    guardianSignature: number
-    guardianName: number
-    guardianRelation: number
-    guardianSignedAt: number
-    witnessSignature: number
-    witnessName: number
-    witnessDesignation: number
-    witnessSignedAt: number
-    doctorSignature: number
-    doctorName: number
-    doctorSignedAt: number
-    consentFormUrl: number
-    consentFormVersion: number
-    consentLanguage: number
-    consentFormSigned: number
-    signedFormUrl: number
-    ipAddress: number
-    userAgent: number
-    deviceInfo: number
-    isValid: number
-    validityCheckedAt: number
-    validityNotes: number
-    accessRestrictions: number
-    dataMinimization: number
-    isDISHACompliant: number
-    isABDMCompliant: number
-    isGDPRCompliant: number
-    isHIPAACompliant: number
-    notifyOnAccess: number
-    notifyOnExpiry: number
-    notifyOnRevoke: number
-    linkedAdmissionId: number
-    linkedAppointmentId: number
-    linkedProcedureId: number
-    isActive: number
-    remarks: number
-    createdAt: number
-    updatedAt: number
-    createdBy: number
-    updatedBy: number
-    _all: number
-  }
-
-
-  export type DigitalConsentAvgAggregateInputType = {
-    frequencyValue?: true
-  }
-
-  export type DigitalConsentSumAggregateInputType = {
-    frequencyValue?: true
-  }
-
-  export type DigitalConsentMinAggregateInputType = {
-    id?: true
-    tenantId?: true
-    patientId?: true
-    consentType?: true
-    purpose?: true
-    grantedTo?: true
-    grantedBy?: true
-    grantedByType?: true
-    status?: true
-    grantedAt?: true
-    expiresAt?: true
-    revokedAt?: true
-    revokedBy?: true
-    revokedReason?: true
-    abdmConsentId?: true
-    abdmHiuId?: true
-    abdmHipId?: true
-    abdmConsentManagerId?: true
-    abdmRequestId?: true
-    abdmLinked?: true
-    scopeStartDate?: true
-    scopeEndDate?: true
-    frequency?: true
-    frequencyUnit?: true
-    frequencyValue?: true
-    patientSignature?: true
-    patientSignedAt?: true
-    guardianSignature?: true
-    guardianName?: true
-    guardianRelation?: true
-    guardianSignedAt?: true
-    witnessSignature?: true
-    witnessName?: true
-    witnessDesignation?: true
-    witnessSignedAt?: true
-    doctorSignature?: true
-    doctorName?: true
-    doctorSignedAt?: true
-    consentFormUrl?: true
-    consentFormVersion?: true
-    consentLanguage?: true
-    consentFormSigned?: true
-    signedFormUrl?: true
-    ipAddress?: true
-    userAgent?: true
-    isValid?: true
-    validityCheckedAt?: true
-    validityNotes?: true
-    dataMinimization?: true
-    isDISHACompliant?: true
-    isABDMCompliant?: true
-    isGDPRCompliant?: true
-    isHIPAACompliant?: true
-    notifyOnAccess?: true
-    notifyOnExpiry?: true
-    notifyOnRevoke?: true
-    linkedAdmissionId?: true
-    linkedAppointmentId?: true
-    linkedProcedureId?: true
-    isActive?: true
-    remarks?: true
-    createdAt?: true
-    updatedAt?: true
-    createdBy?: true
-    updatedBy?: true
-  }
-
-  export type DigitalConsentMaxAggregateInputType = {
-    id?: true
-    tenantId?: true
-    patientId?: true
-    consentType?: true
-    purpose?: true
-    grantedTo?: true
-    grantedBy?: true
-    grantedByType?: true
-    status?: true
-    grantedAt?: true
-    expiresAt?: true
-    revokedAt?: true
-    revokedBy?: true
-    revokedReason?: true
-    abdmConsentId?: true
-    abdmHiuId?: true
-    abdmHipId?: true
-    abdmConsentManagerId?: true
-    abdmRequestId?: true
-    abdmLinked?: true
-    scopeStartDate?: true
-    scopeEndDate?: true
-    frequency?: true
-    frequencyUnit?: true
-    frequencyValue?: true
-    patientSignature?: true
-    patientSignedAt?: true
-    guardianSignature?: true
-    guardianName?: true
-    guardianRelation?: true
-    guardianSignedAt?: true
-    witnessSignature?: true
-    witnessName?: true
-    witnessDesignation?: true
-    witnessSignedAt?: true
-    doctorSignature?: true
-    doctorName?: true
-    doctorSignedAt?: true
-    consentFormUrl?: true
-    consentFormVersion?: true
-    consentLanguage?: true
-    consentFormSigned?: true
-    signedFormUrl?: true
-    ipAddress?: true
-    userAgent?: true
-    isValid?: true
-    validityCheckedAt?: true
-    validityNotes?: true
-    dataMinimization?: true
-    isDISHACompliant?: true
-    isABDMCompliant?: true
-    isGDPRCompliant?: true
-    isHIPAACompliant?: true
-    notifyOnAccess?: true
-    notifyOnExpiry?: true
-    notifyOnRevoke?: true
-    linkedAdmissionId?: true
-    linkedAppointmentId?: true
-    linkedProcedureId?: true
-    isActive?: true
-    remarks?: true
-    createdAt?: true
-    updatedAt?: true
-    createdBy?: true
-    updatedBy?: true
-  }
-
-  export type DigitalConsentCountAggregateInputType = {
-    id?: true
-    tenantId?: true
-    patientId?: true
-    consentType?: true
-    purpose?: true
-    dataTypes?: true
-    grantedTo?: true
-    grantedBy?: true
-    grantedByType?: true
-    status?: true
-    grantedAt?: true
-    expiresAt?: true
-    revokedAt?: true
-    revokedBy?: true
-    revokedReason?: true
-    abdmConsentId?: true
-    abdmConsentArtifact?: true
-    abdmHiuId?: true
-    abdmHipId?: true
-    abdmConsentManagerId?: true
-    abdmRequestId?: true
-    abdmLinked?: true
-    scopeStartDate?: true
-    scopeEndDate?: true
-    frequency?: true
-    frequencyUnit?: true
-    frequencyValue?: true
-    patientSignature?: true
-    patientSignedAt?: true
-    guardianSignature?: true
-    guardianName?: true
-    guardianRelation?: true
-    guardianSignedAt?: true
-    witnessSignature?: true
-    witnessName?: true
-    witnessDesignation?: true
-    witnessSignedAt?: true
-    doctorSignature?: true
-    doctorName?: true
-    doctorSignedAt?: true
-    consentFormUrl?: true
-    consentFormVersion?: true
-    consentLanguage?: true
-    consentFormSigned?: true
-    signedFormUrl?: true
-    ipAddress?: true
-    userAgent?: true
-    deviceInfo?: true
-    isValid?: true
-    validityCheckedAt?: true
-    validityNotes?: true
-    accessRestrictions?: true
-    dataMinimization?: true
-    isDISHACompliant?: true
-    isABDMCompliant?: true
-    isGDPRCompliant?: true
-    isHIPAACompliant?: true
-    notifyOnAccess?: true
-    notifyOnExpiry?: true
-    notifyOnRevoke?: true
-    linkedAdmissionId?: true
-    linkedAppointmentId?: true
-    linkedProcedureId?: true
-    isActive?: true
-    remarks?: true
-    createdAt?: true
-    updatedAt?: true
-    createdBy?: true
-    updatedBy?: true
-    _all?: true
-  }
-
-  export type DigitalConsentAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which DigitalConsent to aggregate.
-     */
-    where?: DigitalConsentWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of DigitalConsents to fetch.
-     */
-    orderBy?: DigitalConsentOrderByWithRelationInput | DigitalConsentOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the start position
-     */
-    cursor?: DigitalConsentWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` DigitalConsents from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` DigitalConsents.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Count returned DigitalConsents
-    **/
-    _count?: true | DigitalConsentCountAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to average
-    **/
-    _avg?: DigitalConsentAvgAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to sum
-    **/
-    _sum?: DigitalConsentSumAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the minimum value
-    **/
-    _min?: DigitalConsentMinAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the maximum value
-    **/
-    _max?: DigitalConsentMaxAggregateInputType
-  }
-
-  export type GetDigitalConsentAggregateType<T extends DigitalConsentAggregateArgs> = {
-        [P in keyof T & keyof AggregateDigitalConsent]: P extends '_count' | 'count'
-      ? T[P] extends true
-        ? number
-        : GetScalarType<T[P], AggregateDigitalConsent[P]>
-      : GetScalarType<T[P], AggregateDigitalConsent[P]>
-  }
-
-
-
-
-  export type DigitalConsentGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: DigitalConsentWhereInput
-    orderBy?: DigitalConsentOrderByWithAggregationInput | DigitalConsentOrderByWithAggregationInput[]
-    by: DigitalConsentScalarFieldEnum[] | DigitalConsentScalarFieldEnum
-    having?: DigitalConsentScalarWhereWithAggregatesInput
-    take?: number
-    skip?: number
-    _count?: DigitalConsentCountAggregateInputType | true
-    _avg?: DigitalConsentAvgAggregateInputType
-    _sum?: DigitalConsentSumAggregateInputType
-    _min?: DigitalConsentMinAggregateInputType
-    _max?: DigitalConsentMaxAggregateInputType
-  }
-
-  export type DigitalConsentGroupByOutputType = {
-    id: string
-    tenantId: string
-    patientId: string
-    consentType: $Enums.ConsentType
-    purpose: string
-    dataTypes: string[]
-    grantedTo: string | null
-    grantedBy: string
-    grantedByType: string
-    status: $Enums.ConsentStatus
-    grantedAt: Date
-    expiresAt: Date | null
-    revokedAt: Date | null
-    revokedBy: string | null
-    revokedReason: string | null
-    abdmConsentId: string | null
-    abdmConsentArtifact: JsonValue | null
-    abdmHiuId: string | null
-    abdmHipId: string | null
-    abdmConsentManagerId: string | null
-    abdmRequestId: string | null
-    abdmLinked: boolean
-    scopeStartDate: Date | null
-    scopeEndDate: Date | null
-    frequency: string | null
-    frequencyUnit: string | null
-    frequencyValue: number | null
-    patientSignature: string | null
-    patientSignedAt: Date | null
-    guardianSignature: string | null
-    guardianName: string | null
-    guardianRelation: string | null
-    guardianSignedAt: Date | null
-    witnessSignature: string | null
-    witnessName: string | null
-    witnessDesignation: string | null
-    witnessSignedAt: Date | null
-    doctorSignature: string | null
-    doctorName: string | null
-    doctorSignedAt: Date | null
-    consentFormUrl: string | null
-    consentFormVersion: string | null
-    consentLanguage: string
-    consentFormSigned: boolean
-    signedFormUrl: string | null
-    ipAddress: string | null
-    userAgent: string | null
-    deviceInfo: JsonValue | null
-    isValid: boolean
-    validityCheckedAt: Date | null
-    validityNotes: string | null
-    accessRestrictions: JsonValue | null
-    dataMinimization: boolean
-    isDISHACompliant: boolean
-    isABDMCompliant: boolean
-    isGDPRCompliant: boolean
-    isHIPAACompliant: boolean
-    notifyOnAccess: boolean
-    notifyOnExpiry: boolean
-    notifyOnRevoke: boolean
-    linkedAdmissionId: string | null
-    linkedAppointmentId: string | null
-    linkedProcedureId: string | null
-    isActive: boolean
-    remarks: string | null
-    createdAt: Date
-    updatedAt: Date
-    createdBy: string | null
-    updatedBy: string | null
-    _count: DigitalConsentCountAggregateOutputType | null
-    _avg: DigitalConsentAvgAggregateOutputType | null
-    _sum: DigitalConsentSumAggregateOutputType | null
-    _min: DigitalConsentMinAggregateOutputType | null
-    _max: DigitalConsentMaxAggregateOutputType | null
-  }
-
-  type GetDigitalConsentGroupByPayload<T extends DigitalConsentGroupByArgs> = Prisma.PrismaPromise<
-    Array<
-      PickEnumerable<DigitalConsentGroupByOutputType, T['by']> &
-        {
-          [P in ((keyof T) & (keyof DigitalConsentGroupByOutputType))]: P extends '_count'
-            ? T[P] extends boolean
-              ? number
-              : GetScalarType<T[P], DigitalConsentGroupByOutputType[P]>
-            : GetScalarType<T[P], DigitalConsentGroupByOutputType[P]>
-        }
-      >
-    >
-
-
-  export type DigitalConsentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    tenantId?: boolean
-    patientId?: boolean
-    consentType?: boolean
-    purpose?: boolean
-    dataTypes?: boolean
-    grantedTo?: boolean
-    grantedBy?: boolean
-    grantedByType?: boolean
-    status?: boolean
-    grantedAt?: boolean
-    expiresAt?: boolean
-    revokedAt?: boolean
-    revokedBy?: boolean
-    revokedReason?: boolean
-    abdmConsentId?: boolean
-    abdmConsentArtifact?: boolean
-    abdmHiuId?: boolean
-    abdmHipId?: boolean
-    abdmConsentManagerId?: boolean
-    abdmRequestId?: boolean
-    abdmLinked?: boolean
-    scopeStartDate?: boolean
-    scopeEndDate?: boolean
-    frequency?: boolean
-    frequencyUnit?: boolean
-    frequencyValue?: boolean
-    patientSignature?: boolean
-    patientSignedAt?: boolean
-    guardianSignature?: boolean
-    guardianName?: boolean
-    guardianRelation?: boolean
-    guardianSignedAt?: boolean
-    witnessSignature?: boolean
-    witnessName?: boolean
-    witnessDesignation?: boolean
-    witnessSignedAt?: boolean
-    doctorSignature?: boolean
-    doctorName?: boolean
-    doctorSignedAt?: boolean
-    consentFormUrl?: boolean
-    consentFormVersion?: boolean
-    consentLanguage?: boolean
-    consentFormSigned?: boolean
-    signedFormUrl?: boolean
-    ipAddress?: boolean
-    userAgent?: boolean
-    deviceInfo?: boolean
-    isValid?: boolean
-    validityCheckedAt?: boolean
-    validityNotes?: boolean
-    accessRestrictions?: boolean
-    dataMinimization?: boolean
-    isDISHACompliant?: boolean
-    isABDMCompliant?: boolean
-    isGDPRCompliant?: boolean
-    isHIPAACompliant?: boolean
-    notifyOnAccess?: boolean
-    notifyOnExpiry?: boolean
-    notifyOnRevoke?: boolean
-    linkedAdmissionId?: boolean
-    linkedAppointmentId?: boolean
-    linkedProcedureId?: boolean
-    isActive?: boolean
-    remarks?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-    createdBy?: boolean
-    updatedBy?: boolean
-    auditLogs?: boolean | DigitalConsent$auditLogsArgs<ExtArgs>
-    _count?: boolean | DigitalConsentCountOutputTypeDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["digitalConsent"]>
-
-  export type DigitalConsentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    tenantId?: boolean
-    patientId?: boolean
-    consentType?: boolean
-    purpose?: boolean
-    dataTypes?: boolean
-    grantedTo?: boolean
-    grantedBy?: boolean
-    grantedByType?: boolean
-    status?: boolean
-    grantedAt?: boolean
-    expiresAt?: boolean
-    revokedAt?: boolean
-    revokedBy?: boolean
-    revokedReason?: boolean
-    abdmConsentId?: boolean
-    abdmConsentArtifact?: boolean
-    abdmHiuId?: boolean
-    abdmHipId?: boolean
-    abdmConsentManagerId?: boolean
-    abdmRequestId?: boolean
-    abdmLinked?: boolean
-    scopeStartDate?: boolean
-    scopeEndDate?: boolean
-    frequency?: boolean
-    frequencyUnit?: boolean
-    frequencyValue?: boolean
-    patientSignature?: boolean
-    patientSignedAt?: boolean
-    guardianSignature?: boolean
-    guardianName?: boolean
-    guardianRelation?: boolean
-    guardianSignedAt?: boolean
-    witnessSignature?: boolean
-    witnessName?: boolean
-    witnessDesignation?: boolean
-    witnessSignedAt?: boolean
-    doctorSignature?: boolean
-    doctorName?: boolean
-    doctorSignedAt?: boolean
-    consentFormUrl?: boolean
-    consentFormVersion?: boolean
-    consentLanguage?: boolean
-    consentFormSigned?: boolean
-    signedFormUrl?: boolean
-    ipAddress?: boolean
-    userAgent?: boolean
-    deviceInfo?: boolean
-    isValid?: boolean
-    validityCheckedAt?: boolean
-    validityNotes?: boolean
-    accessRestrictions?: boolean
-    dataMinimization?: boolean
-    isDISHACompliant?: boolean
-    isABDMCompliant?: boolean
-    isGDPRCompliant?: boolean
-    isHIPAACompliant?: boolean
-    notifyOnAccess?: boolean
-    notifyOnExpiry?: boolean
-    notifyOnRevoke?: boolean
-    linkedAdmissionId?: boolean
-    linkedAppointmentId?: boolean
-    linkedProcedureId?: boolean
-    isActive?: boolean
-    remarks?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-    createdBy?: boolean
-    updatedBy?: boolean
-  }, ExtArgs["result"]["digitalConsent"]>
-
-  export type DigitalConsentSelectScalar = {
-    id?: boolean
-    tenantId?: boolean
-    patientId?: boolean
-    consentType?: boolean
-    purpose?: boolean
-    dataTypes?: boolean
-    grantedTo?: boolean
-    grantedBy?: boolean
-    grantedByType?: boolean
-    status?: boolean
-    grantedAt?: boolean
-    expiresAt?: boolean
-    revokedAt?: boolean
-    revokedBy?: boolean
-    revokedReason?: boolean
-    abdmConsentId?: boolean
-    abdmConsentArtifact?: boolean
-    abdmHiuId?: boolean
-    abdmHipId?: boolean
-    abdmConsentManagerId?: boolean
-    abdmRequestId?: boolean
-    abdmLinked?: boolean
-    scopeStartDate?: boolean
-    scopeEndDate?: boolean
-    frequency?: boolean
-    frequencyUnit?: boolean
-    frequencyValue?: boolean
-    patientSignature?: boolean
-    patientSignedAt?: boolean
-    guardianSignature?: boolean
-    guardianName?: boolean
-    guardianRelation?: boolean
-    guardianSignedAt?: boolean
-    witnessSignature?: boolean
-    witnessName?: boolean
-    witnessDesignation?: boolean
-    witnessSignedAt?: boolean
-    doctorSignature?: boolean
-    doctorName?: boolean
-    doctorSignedAt?: boolean
-    consentFormUrl?: boolean
-    consentFormVersion?: boolean
-    consentLanguage?: boolean
-    consentFormSigned?: boolean
-    signedFormUrl?: boolean
-    ipAddress?: boolean
-    userAgent?: boolean
-    deviceInfo?: boolean
-    isValid?: boolean
-    validityCheckedAt?: boolean
-    validityNotes?: boolean
-    accessRestrictions?: boolean
-    dataMinimization?: boolean
-    isDISHACompliant?: boolean
-    isABDMCompliant?: boolean
-    isGDPRCompliant?: boolean
-    isHIPAACompliant?: boolean
-    notifyOnAccess?: boolean
-    notifyOnExpiry?: boolean
-    notifyOnRevoke?: boolean
-    linkedAdmissionId?: boolean
-    linkedAppointmentId?: boolean
-    linkedProcedureId?: boolean
-    isActive?: boolean
-    remarks?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-    createdBy?: boolean
-    updatedBy?: boolean
-  }
-
-  export type DigitalConsentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    auditLogs?: boolean | DigitalConsent$auditLogsArgs<ExtArgs>
-    _count?: boolean | DigitalConsentCountOutputTypeDefaultArgs<ExtArgs>
-  }
-  export type DigitalConsentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
-
-  export type $DigitalConsentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "DigitalConsent"
-    objects: {
-      auditLogs: Prisma.$ConsentAuditLogPayload<ExtArgs>[]
-    }
-    scalars: $Extensions.GetPayloadResult<{
-      id: string
-      tenantId: string
-      patientId: string
-      consentType: $Enums.ConsentType
-      purpose: string
-      dataTypes: string[]
-      grantedTo: string | null
-      grantedBy: string
-      grantedByType: string
-      status: $Enums.ConsentStatus
-      grantedAt: Date
-      expiresAt: Date | null
-      revokedAt: Date | null
-      revokedBy: string | null
-      revokedReason: string | null
-      abdmConsentId: string | null
-      abdmConsentArtifact: Prisma.JsonValue | null
-      abdmHiuId: string | null
-      abdmHipId: string | null
-      abdmConsentManagerId: string | null
-      abdmRequestId: string | null
-      abdmLinked: boolean
-      scopeStartDate: Date | null
-      scopeEndDate: Date | null
-      frequency: string | null
-      frequencyUnit: string | null
-      frequencyValue: number | null
-      patientSignature: string | null
-      patientSignedAt: Date | null
-      guardianSignature: string | null
-      guardianName: string | null
-      guardianRelation: string | null
-      guardianSignedAt: Date | null
-      witnessSignature: string | null
-      witnessName: string | null
-      witnessDesignation: string | null
-      witnessSignedAt: Date | null
-      doctorSignature: string | null
-      doctorName: string | null
-      doctorSignedAt: Date | null
-      consentFormUrl: string | null
-      consentFormVersion: string | null
-      consentLanguage: string
-      consentFormSigned: boolean
-      signedFormUrl: string | null
-      ipAddress: string | null
-      userAgent: string | null
-      deviceInfo: Prisma.JsonValue | null
-      isValid: boolean
-      validityCheckedAt: Date | null
-      validityNotes: string | null
-      accessRestrictions: Prisma.JsonValue | null
-      dataMinimization: boolean
-      isDISHACompliant: boolean
-      isABDMCompliant: boolean
-      isGDPRCompliant: boolean
-      isHIPAACompliant: boolean
-      notifyOnAccess: boolean
-      notifyOnExpiry: boolean
-      notifyOnRevoke: boolean
-      linkedAdmissionId: string | null
-      linkedAppointmentId: string | null
-      linkedProcedureId: string | null
-      isActive: boolean
-      remarks: string | null
-      createdAt: Date
-      updatedAt: Date
-      createdBy: string | null
-      updatedBy: string | null
-    }, ExtArgs["result"]["digitalConsent"]>
-    composites: {}
-  }
-
-  type DigitalConsentGetPayload<S extends boolean | null | undefined | DigitalConsentDefaultArgs> = $Result.GetResult<Prisma.$DigitalConsentPayload, S>
-
-  type DigitalConsentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<DigitalConsentFindManyArgs, 'select' | 'include' | 'distinct'> & {
-      select?: DigitalConsentCountAggregateInputType | true
-    }
-
-  export interface DigitalConsentDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['DigitalConsent'], meta: { name: 'DigitalConsent' } }
-    /**
-     * Find zero or one DigitalConsent that matches the filter.
-     * @param {DigitalConsentFindUniqueArgs} args - Arguments to find a DigitalConsent
-     * @example
-     * // Get one DigitalConsent
-     * const digitalConsent = await prisma.digitalConsent.findUnique({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUnique<T extends DigitalConsentFindUniqueArgs>(args: SelectSubset<T, DigitalConsentFindUniqueArgs<ExtArgs>>): Prisma__DigitalConsentClient<$Result.GetResult<Prisma.$DigitalConsentPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
-
-    /**
-     * Find one DigitalConsent that matches the filter or throw an error with `error.code='P2025'` 
-     * if no matches were found.
-     * @param {DigitalConsentFindUniqueOrThrowArgs} args - Arguments to find a DigitalConsent
-     * @example
-     * // Get one DigitalConsent
-     * const digitalConsent = await prisma.digitalConsent.findUniqueOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUniqueOrThrow<T extends DigitalConsentFindUniqueOrThrowArgs>(args: SelectSubset<T, DigitalConsentFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DigitalConsentClient<$Result.GetResult<Prisma.$DigitalConsentPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
-
-    /**
-     * Find the first DigitalConsent that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {DigitalConsentFindFirstArgs} args - Arguments to find a DigitalConsent
-     * @example
-     * // Get one DigitalConsent
-     * const digitalConsent = await prisma.digitalConsent.findFirst({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirst<T extends DigitalConsentFindFirstArgs>(args?: SelectSubset<T, DigitalConsentFindFirstArgs<ExtArgs>>): Prisma__DigitalConsentClient<$Result.GetResult<Prisma.$DigitalConsentPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
-
-    /**
-     * Find the first DigitalConsent that matches the filter or
-     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {DigitalConsentFindFirstOrThrowArgs} args - Arguments to find a DigitalConsent
-     * @example
-     * // Get one DigitalConsent
-     * const digitalConsent = await prisma.digitalConsent.findFirstOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirstOrThrow<T extends DigitalConsentFindFirstOrThrowArgs>(args?: SelectSubset<T, DigitalConsentFindFirstOrThrowArgs<ExtArgs>>): Prisma__DigitalConsentClient<$Result.GetResult<Prisma.$DigitalConsentPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
-
-    /**
-     * Find zero or more DigitalConsents that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {DigitalConsentFindManyArgs} args - Arguments to filter and select certain fields only.
-     * @example
-     * // Get all DigitalConsents
-     * const digitalConsents = await prisma.digitalConsent.findMany()
-     * 
-     * // Get first 10 DigitalConsents
-     * const digitalConsents = await prisma.digitalConsent.findMany({ take: 10 })
-     * 
-     * // Only select the `id`
-     * const digitalConsentWithIdOnly = await prisma.digitalConsent.findMany({ select: { id: true } })
-     * 
-     */
-    findMany<T extends DigitalConsentFindManyArgs>(args?: SelectSubset<T, DigitalConsentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DigitalConsentPayload<ExtArgs>, T, "findMany">>
-
-    /**
-     * Create a DigitalConsent.
-     * @param {DigitalConsentCreateArgs} args - Arguments to create a DigitalConsent.
-     * @example
-     * // Create one DigitalConsent
-     * const DigitalConsent = await prisma.digitalConsent.create({
-     *   data: {
-     *     // ... data to create a DigitalConsent
-     *   }
-     * })
-     * 
-     */
-    create<T extends DigitalConsentCreateArgs>(args: SelectSubset<T, DigitalConsentCreateArgs<ExtArgs>>): Prisma__DigitalConsentClient<$Result.GetResult<Prisma.$DigitalConsentPayload<ExtArgs>, T, "create">, never, ExtArgs>
-
-    /**
-     * Create many DigitalConsents.
-     * @param {DigitalConsentCreateManyArgs} args - Arguments to create many DigitalConsents.
-     * @example
-     * // Create many DigitalConsents
-     * const digitalConsent = await prisma.digitalConsent.createMany({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *     
-     */
-    createMany<T extends DigitalConsentCreateManyArgs>(args?: SelectSubset<T, DigitalConsentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create many DigitalConsents and returns the data saved in the database.
-     * @param {DigitalConsentCreateManyAndReturnArgs} args - Arguments to create many DigitalConsents.
-     * @example
-     * // Create many DigitalConsents
-     * const digitalConsent = await prisma.digitalConsent.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many DigitalConsents and only return the `id`
-     * const digitalConsentWithIdOnly = await prisma.digitalConsent.createManyAndReturn({ 
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends DigitalConsentCreateManyAndReturnArgs>(args?: SelectSubset<T, DigitalConsentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DigitalConsentPayload<ExtArgs>, T, "createManyAndReturn">>
-
-    /**
-     * Delete a DigitalConsent.
-     * @param {DigitalConsentDeleteArgs} args - Arguments to delete one DigitalConsent.
-     * @example
-     * // Delete one DigitalConsent
-     * const DigitalConsent = await prisma.digitalConsent.delete({
-     *   where: {
-     *     // ... filter to delete one DigitalConsent
-     *   }
-     * })
-     * 
-     */
-    delete<T extends DigitalConsentDeleteArgs>(args: SelectSubset<T, DigitalConsentDeleteArgs<ExtArgs>>): Prisma__DigitalConsentClient<$Result.GetResult<Prisma.$DigitalConsentPayload<ExtArgs>, T, "delete">, never, ExtArgs>
-
-    /**
-     * Update one DigitalConsent.
-     * @param {DigitalConsentUpdateArgs} args - Arguments to update one DigitalConsent.
-     * @example
-     * // Update one DigitalConsent
-     * const digitalConsent = await prisma.digitalConsent.update({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    update<T extends DigitalConsentUpdateArgs>(args: SelectSubset<T, DigitalConsentUpdateArgs<ExtArgs>>): Prisma__DigitalConsentClient<$Result.GetResult<Prisma.$DigitalConsentPayload<ExtArgs>, T, "update">, never, ExtArgs>
-
-    /**
-     * Delete zero or more DigitalConsents.
-     * @param {DigitalConsentDeleteManyArgs} args - Arguments to filter DigitalConsents to delete.
-     * @example
-     * // Delete a few DigitalConsents
-     * const { count } = await prisma.digitalConsent.deleteMany({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     * 
-     */
-    deleteMany<T extends DigitalConsentDeleteManyArgs>(args?: SelectSubset<T, DigitalConsentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more DigitalConsents.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {DigitalConsentUpdateManyArgs} args - Arguments to update one or more rows.
-     * @example
-     * // Update many DigitalConsents
-     * const digitalConsent = await prisma.digitalConsent.updateMany({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    updateMany<T extends DigitalConsentUpdateManyArgs>(args: SelectSubset<T, DigitalConsentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create or update one DigitalConsent.
-     * @param {DigitalConsentUpsertArgs} args - Arguments to update or create a DigitalConsent.
-     * @example
-     * // Update or create a DigitalConsent
-     * const digitalConsent = await prisma.digitalConsent.upsert({
-     *   create: {
-     *     // ... data to create a DigitalConsent
-     *   },
-     *   update: {
-     *     // ... in case it already exists, update
-     *   },
-     *   where: {
-     *     // ... the filter for the DigitalConsent we want to update
-     *   }
-     * })
-     */
-    upsert<T extends DigitalConsentUpsertArgs>(args: SelectSubset<T, DigitalConsentUpsertArgs<ExtArgs>>): Prisma__DigitalConsentClient<$Result.GetResult<Prisma.$DigitalConsentPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
-
-
-    /**
-     * Count the number of DigitalConsents.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {DigitalConsentCountArgs} args - Arguments to filter DigitalConsents to count.
-     * @example
-     * // Count the number of DigitalConsents
-     * const count = await prisma.digitalConsent.count({
-     *   where: {
-     *     // ... the filter for the DigitalConsents we want to count
-     *   }
-     * })
-    **/
-    count<T extends DigitalConsentCountArgs>(
-      args?: Subset<T, DigitalConsentCountArgs>,
-    ): Prisma.PrismaPromise<
-      T extends $Utils.Record<'select', any>
-        ? T['select'] extends true
-          ? number
-          : GetScalarType<T['select'], DigitalConsentCountAggregateOutputType>
-        : number
-    >
-
-    /**
-     * Allows you to perform aggregations operations on a DigitalConsent.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {DigitalConsentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
-     * @example
-     * // Ordered by age ascending
-     * // Where email contains prisma.io
-     * // Limited to the 10 users
-     * const aggregations = await prisma.user.aggregate({
-     *   _avg: {
-     *     age: true,
-     *   },
-     *   where: {
-     *     email: {
-     *       contains: "prisma.io",
-     *     },
-     *   },
-     *   orderBy: {
-     *     age: "asc",
-     *   },
-     *   take: 10,
-     * })
-    **/
-    aggregate<T extends DigitalConsentAggregateArgs>(args: Subset<T, DigitalConsentAggregateArgs>): Prisma.PrismaPromise<GetDigitalConsentAggregateType<T>>
-
-    /**
-     * Group by DigitalConsent.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {DigitalConsentGroupByArgs} args - Group by arguments.
-     * @example
-     * // Group by city, order by createdAt, get count
-     * const result = await prisma.user.groupBy({
-     *   by: ['city', 'createdAt'],
-     *   orderBy: {
-     *     createdAt: true
-     *   },
-     *   _count: {
-     *     _all: true
-     *   },
-     * })
-     * 
-    **/
-    groupBy<
-      T extends DigitalConsentGroupByArgs,
-      HasSelectOrTake extends Or<
-        Extends<'skip', Keys<T>>,
-        Extends<'take', Keys<T>>
-      >,
-      OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: DigitalConsentGroupByArgs['orderBy'] }
-        : { orderBy?: DigitalConsentGroupByArgs['orderBy'] },
-      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
-      ByFields extends MaybeTupleToUnion<T['by']>,
-      ByValid extends Has<ByFields, OrderFields>,
-      HavingFields extends GetHavingFields<T['having']>,
-      HavingValid extends Has<ByFields, HavingFields>,
-      ByEmpty extends T['by'] extends never[] ? True : False,
-      InputErrors extends ByEmpty extends True
-      ? `Error: "by" must not be empty.`
-      : HavingValid extends False
-      ? {
-          [P in HavingFields]: P extends ByFields
-            ? never
-            : P extends string
-            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
-            : [
-                Error,
-                'Field ',
-                P,
-                ` in "having" needs to be provided in "by"`,
-              ]
-        }[HavingFields]
-      : 'take' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "take", you also need to provide "orderBy"'
-      : 'skip' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "skip", you also need to provide "orderBy"'
-      : ByValid extends True
-      ? {}
-      : {
-          [P in OrderFields]: P extends ByFields
-            ? never
-            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-        }[OrderFields]
-    >(args: SubsetIntersection<T, DigitalConsentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDigitalConsentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
-  /**
-   * Fields of the DigitalConsent model
-   */
-  readonly fields: DigitalConsentFieldRefs;
-  }
-
-  /**
-   * The delegate class that acts as a "Promise-like" for DigitalConsent.
-   * Why is this prefixed with `Prisma__`?
-   * Because we want to prevent naming conflicts as mentioned in
-   * https://github.com/prisma/prisma-client-js/issues/707
-   */
-  export interface Prisma__DigitalConsentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
-    readonly [Symbol.toStringTag]: "PrismaPromise"
-    auditLogs<T extends DigitalConsent$auditLogsArgs<ExtArgs> = {}>(args?: Subset<T, DigitalConsent$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConsentAuditLogPayload<ExtArgs>, T, "findMany"> | Null>
-    /**
-     * Attaches callbacks for the resolution and/or rejection of the Promise.
-     * @param onfulfilled The callback to execute when the Promise is resolved.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of which ever callback is executed.
-     */
-    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
-    /**
-     * Attaches a callback for only the rejection of the Promise.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of the callback.
-     */
-    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
-    /**
-     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
-     * resolved value cannot be modified from the callback.
-     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
-     * @returns A Promise for the completion of the callback.
-     */
-    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
-  }
-
-
-
-
-  /**
-   * Fields of the DigitalConsent model
-   */ 
-  interface DigitalConsentFieldRefs {
-    readonly id: FieldRef<"DigitalConsent", 'String'>
-    readonly tenantId: FieldRef<"DigitalConsent", 'String'>
-    readonly patientId: FieldRef<"DigitalConsent", 'String'>
-    readonly consentType: FieldRef<"DigitalConsent", 'ConsentType'>
-    readonly purpose: FieldRef<"DigitalConsent", 'String'>
-    readonly dataTypes: FieldRef<"DigitalConsent", 'String[]'>
-    readonly grantedTo: FieldRef<"DigitalConsent", 'String'>
-    readonly grantedBy: FieldRef<"DigitalConsent", 'String'>
-    readonly grantedByType: FieldRef<"DigitalConsent", 'String'>
-    readonly status: FieldRef<"DigitalConsent", 'ConsentStatus'>
-    readonly grantedAt: FieldRef<"DigitalConsent", 'DateTime'>
-    readonly expiresAt: FieldRef<"DigitalConsent", 'DateTime'>
-    readonly revokedAt: FieldRef<"DigitalConsent", 'DateTime'>
-    readonly revokedBy: FieldRef<"DigitalConsent", 'String'>
-    readonly revokedReason: FieldRef<"DigitalConsent", 'String'>
-    readonly abdmConsentId: FieldRef<"DigitalConsent", 'String'>
-    readonly abdmConsentArtifact: FieldRef<"DigitalConsent", 'Json'>
-    readonly abdmHiuId: FieldRef<"DigitalConsent", 'String'>
-    readonly abdmHipId: FieldRef<"DigitalConsent", 'String'>
-    readonly abdmConsentManagerId: FieldRef<"DigitalConsent", 'String'>
-    readonly abdmRequestId: FieldRef<"DigitalConsent", 'String'>
-    readonly abdmLinked: FieldRef<"DigitalConsent", 'Boolean'>
-    readonly scopeStartDate: FieldRef<"DigitalConsent", 'DateTime'>
-    readonly scopeEndDate: FieldRef<"DigitalConsent", 'DateTime'>
-    readonly frequency: FieldRef<"DigitalConsent", 'String'>
-    readonly frequencyUnit: FieldRef<"DigitalConsent", 'String'>
-    readonly frequencyValue: FieldRef<"DigitalConsent", 'Int'>
-    readonly patientSignature: FieldRef<"DigitalConsent", 'String'>
-    readonly patientSignedAt: FieldRef<"DigitalConsent", 'DateTime'>
-    readonly guardianSignature: FieldRef<"DigitalConsent", 'String'>
-    readonly guardianName: FieldRef<"DigitalConsent", 'String'>
-    readonly guardianRelation: FieldRef<"DigitalConsent", 'String'>
-    readonly guardianSignedAt: FieldRef<"DigitalConsent", 'DateTime'>
-    readonly witnessSignature: FieldRef<"DigitalConsent", 'String'>
-    readonly witnessName: FieldRef<"DigitalConsent", 'String'>
-    readonly witnessDesignation: FieldRef<"DigitalConsent", 'String'>
-    readonly witnessSignedAt: FieldRef<"DigitalConsent", 'DateTime'>
-    readonly doctorSignature: FieldRef<"DigitalConsent", 'String'>
-    readonly doctorName: FieldRef<"DigitalConsent", 'String'>
-    readonly doctorSignedAt: FieldRef<"DigitalConsent", 'DateTime'>
-    readonly consentFormUrl: FieldRef<"DigitalConsent", 'String'>
-    readonly consentFormVersion: FieldRef<"DigitalConsent", 'String'>
-    readonly consentLanguage: FieldRef<"DigitalConsent", 'String'>
-    readonly consentFormSigned: FieldRef<"DigitalConsent", 'Boolean'>
-    readonly signedFormUrl: FieldRef<"DigitalConsent", 'String'>
-    readonly ipAddress: FieldRef<"DigitalConsent", 'String'>
-    readonly userAgent: FieldRef<"DigitalConsent", 'String'>
-    readonly deviceInfo: FieldRef<"DigitalConsent", 'Json'>
-    readonly isValid: FieldRef<"DigitalConsent", 'Boolean'>
-    readonly validityCheckedAt: FieldRef<"DigitalConsent", 'DateTime'>
-    readonly validityNotes: FieldRef<"DigitalConsent", 'String'>
-    readonly accessRestrictions: FieldRef<"DigitalConsent", 'Json'>
-    readonly dataMinimization: FieldRef<"DigitalConsent", 'Boolean'>
-    readonly isDISHACompliant: FieldRef<"DigitalConsent", 'Boolean'>
-    readonly isABDMCompliant: FieldRef<"DigitalConsent", 'Boolean'>
-    readonly isGDPRCompliant: FieldRef<"DigitalConsent", 'Boolean'>
-    readonly isHIPAACompliant: FieldRef<"DigitalConsent", 'Boolean'>
-    readonly notifyOnAccess: FieldRef<"DigitalConsent", 'Boolean'>
-    readonly notifyOnExpiry: FieldRef<"DigitalConsent", 'Boolean'>
-    readonly notifyOnRevoke: FieldRef<"DigitalConsent", 'Boolean'>
-    readonly linkedAdmissionId: FieldRef<"DigitalConsent", 'String'>
-    readonly linkedAppointmentId: FieldRef<"DigitalConsent", 'String'>
-    readonly linkedProcedureId: FieldRef<"DigitalConsent", 'String'>
-    readonly isActive: FieldRef<"DigitalConsent", 'Boolean'>
-    readonly remarks: FieldRef<"DigitalConsent", 'String'>
-    readonly createdAt: FieldRef<"DigitalConsent", 'DateTime'>
-    readonly updatedAt: FieldRef<"DigitalConsent", 'DateTime'>
-    readonly createdBy: FieldRef<"DigitalConsent", 'String'>
-    readonly updatedBy: FieldRef<"DigitalConsent", 'String'>
-  }
-    
-
-  // Custom InputTypes
-  /**
-   * DigitalConsent findUnique
-   */
-  export type DigitalConsentFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the DigitalConsent
-     */
-    select?: DigitalConsentSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: DigitalConsentInclude<ExtArgs> | null
-    /**
-     * Filter, which DigitalConsent to fetch.
-     */
-    where: DigitalConsentWhereUniqueInput
-  }
-
-  /**
-   * DigitalConsent findUniqueOrThrow
-   */
-  export type DigitalConsentFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the DigitalConsent
-     */
-    select?: DigitalConsentSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: DigitalConsentInclude<ExtArgs> | null
-    /**
-     * Filter, which DigitalConsent to fetch.
-     */
-    where: DigitalConsentWhereUniqueInput
-  }
-
-  /**
-   * DigitalConsent findFirst
-   */
-  export type DigitalConsentFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the DigitalConsent
-     */
-    select?: DigitalConsentSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: DigitalConsentInclude<ExtArgs> | null
-    /**
-     * Filter, which DigitalConsent to fetch.
-     */
-    where?: DigitalConsentWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of DigitalConsents to fetch.
-     */
-    orderBy?: DigitalConsentOrderByWithRelationInput | DigitalConsentOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for DigitalConsents.
-     */
-    cursor?: DigitalConsentWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` DigitalConsents from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` DigitalConsents.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of DigitalConsents.
-     */
-    distinct?: DigitalConsentScalarFieldEnum | DigitalConsentScalarFieldEnum[]
-  }
-
-  /**
-   * DigitalConsent findFirstOrThrow
-   */
-  export type DigitalConsentFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the DigitalConsent
-     */
-    select?: DigitalConsentSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: DigitalConsentInclude<ExtArgs> | null
-    /**
-     * Filter, which DigitalConsent to fetch.
-     */
-    where?: DigitalConsentWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of DigitalConsents to fetch.
-     */
-    orderBy?: DigitalConsentOrderByWithRelationInput | DigitalConsentOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for DigitalConsents.
-     */
-    cursor?: DigitalConsentWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` DigitalConsents from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` DigitalConsents.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of DigitalConsents.
-     */
-    distinct?: DigitalConsentScalarFieldEnum | DigitalConsentScalarFieldEnum[]
-  }
-
-  /**
-   * DigitalConsent findMany
-   */
-  export type DigitalConsentFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the DigitalConsent
-     */
-    select?: DigitalConsentSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: DigitalConsentInclude<ExtArgs> | null
-    /**
-     * Filter, which DigitalConsents to fetch.
-     */
-    where?: DigitalConsentWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of DigitalConsents to fetch.
-     */
-    orderBy?: DigitalConsentOrderByWithRelationInput | DigitalConsentOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for listing DigitalConsents.
-     */
-    cursor?: DigitalConsentWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` DigitalConsents from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` DigitalConsents.
-     */
-    skip?: number
-    distinct?: DigitalConsentScalarFieldEnum | DigitalConsentScalarFieldEnum[]
-  }
-
-  /**
-   * DigitalConsent create
-   */
-  export type DigitalConsentCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the DigitalConsent
-     */
-    select?: DigitalConsentSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: DigitalConsentInclude<ExtArgs> | null
-    /**
-     * The data needed to create a DigitalConsent.
-     */
-    data: XOR<DigitalConsentCreateInput, DigitalConsentUncheckedCreateInput>
-  }
-
-  /**
-   * DigitalConsent createMany
-   */
-  export type DigitalConsentCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to create many DigitalConsents.
-     */
-    data: DigitalConsentCreateManyInput | DigitalConsentCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * DigitalConsent createManyAndReturn
-   */
-  export type DigitalConsentCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the DigitalConsent
-     */
-    select?: DigitalConsentSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * The data used to create many DigitalConsents.
-     */
-    data: DigitalConsentCreateManyInput | DigitalConsentCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * DigitalConsent update
-   */
-  export type DigitalConsentUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the DigitalConsent
-     */
-    select?: DigitalConsentSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: DigitalConsentInclude<ExtArgs> | null
-    /**
-     * The data needed to update a DigitalConsent.
-     */
-    data: XOR<DigitalConsentUpdateInput, DigitalConsentUncheckedUpdateInput>
-    /**
-     * Choose, which DigitalConsent to update.
-     */
-    where: DigitalConsentWhereUniqueInput
-  }
-
-  /**
-   * DigitalConsent updateMany
-   */
-  export type DigitalConsentUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to update DigitalConsents.
-     */
-    data: XOR<DigitalConsentUpdateManyMutationInput, DigitalConsentUncheckedUpdateManyInput>
-    /**
-     * Filter which DigitalConsents to update
-     */
-    where?: DigitalConsentWhereInput
-  }
-
-  /**
-   * DigitalConsent upsert
-   */
-  export type DigitalConsentUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the DigitalConsent
-     */
-    select?: DigitalConsentSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: DigitalConsentInclude<ExtArgs> | null
-    /**
-     * The filter to search for the DigitalConsent to update in case it exists.
-     */
-    where: DigitalConsentWhereUniqueInput
-    /**
-     * In case the DigitalConsent found by the `where` argument doesn't exist, create a new DigitalConsent with this data.
-     */
-    create: XOR<DigitalConsentCreateInput, DigitalConsentUncheckedCreateInput>
-    /**
-     * In case the DigitalConsent was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<DigitalConsentUpdateInput, DigitalConsentUncheckedUpdateInput>
-  }
-
-  /**
-   * DigitalConsent delete
-   */
-  export type DigitalConsentDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the DigitalConsent
-     */
-    select?: DigitalConsentSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: DigitalConsentInclude<ExtArgs> | null
-    /**
-     * Filter which DigitalConsent to delete.
-     */
-    where: DigitalConsentWhereUniqueInput
-  }
-
-  /**
-   * DigitalConsent deleteMany
-   */
-  export type DigitalConsentDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which DigitalConsents to delete
-     */
-    where?: DigitalConsentWhereInput
-  }
-
-  /**
-   * DigitalConsent.auditLogs
-   */
-  export type DigitalConsent$auditLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the ConsentAuditLog
-     */
-    select?: ConsentAuditLogSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: ConsentAuditLogInclude<ExtArgs> | null
-    where?: ConsentAuditLogWhereInput
-    orderBy?: ConsentAuditLogOrderByWithRelationInput | ConsentAuditLogOrderByWithRelationInput[]
-    cursor?: ConsentAuditLogWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: ConsentAuditLogScalarFieldEnum | ConsentAuditLogScalarFieldEnum[]
-  }
-
-  /**
-   * DigitalConsent without action
-   */
-  export type DigitalConsentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the DigitalConsent
-     */
-    select?: DigitalConsentSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: DigitalConsentInclude<ExtArgs> | null
-  }
-
-
-  /**
-   * Model ConsentAuditLog
-   */
-
-  export type AggregateConsentAuditLog = {
-    _count: ConsentAuditLogCountAggregateOutputType | null
-    _avg: ConsentAuditLogAvgAggregateOutputType | null
-    _sum: ConsentAuditLogSumAggregateOutputType | null
-    _min: ConsentAuditLogMinAggregateOutputType | null
-    _max: ConsentAuditLogMaxAggregateOutputType | null
-  }
-
-  export type ConsentAuditLogAvgAggregateOutputType = {
-    accessDuration: number | null
-  }
-
-  export type ConsentAuditLogSumAggregateOutputType = {
-    accessDuration: number | null
-  }
-
-  export type ConsentAuditLogMinAggregateOutputType = {
-    id: string | null
-    tenantId: string | null
-    digitalConsentId: string | null
-    action: string | null
-    actionBy: string | null
-    actionByType: string | null
-    actionDate: Date | null
-    actionReason: string | null
-    accessedBy: string | null
-    accessedByType: string | null
-    accessPurpose: string | null
-    accessDuration: number | null
-    accessLocation: string | null
-    ipAddress: string | null
-    userAgent: string | null
-    complianceChecked: boolean | null
-    complianceStatus: string | null
-    complianceNotes: string | null
-    abdmTransactionId: string | null
-    abdmRequestId: string | null
-    isSuccessful: boolean | null
-    errorMessage: string | null
-    createdAt: Date | null
-  }
-
-  export type ConsentAuditLogMaxAggregateOutputType = {
-    id: string | null
-    tenantId: string | null
-    digitalConsentId: string | null
-    action: string | null
-    actionBy: string | null
-    actionByType: string | null
-    actionDate: Date | null
-    actionReason: string | null
-    accessedBy: string | null
-    accessedByType: string | null
-    accessPurpose: string | null
-    accessDuration: number | null
-    accessLocation: string | null
-    ipAddress: string | null
-    userAgent: string | null
-    complianceChecked: boolean | null
-    complianceStatus: string | null
-    complianceNotes: string | null
-    abdmTransactionId: string | null
-    abdmRequestId: string | null
-    isSuccessful: boolean | null
-    errorMessage: string | null
-    createdAt: Date | null
-  }
-
-  export type ConsentAuditLogCountAggregateOutputType = {
-    id: number
-    tenantId: number
-    digitalConsentId: number
-    action: number
-    actionBy: number
-    actionByType: number
-    actionDate: number
-    actionReason: number
-    actionDetails: number
-    accessedBy: number
-    accessedByType: number
-    accessPurpose: number
-    dataTypesAccessed: number
-    accessDuration: number
-    accessLocation: number
-    ipAddress: number
-    userAgent: number
-    deviceInfo: number
-    complianceChecked: number
-    complianceStatus: number
-    complianceNotes: number
-    abdmTransactionId: number
-    abdmRequestId: number
-    isSuccessful: number
-    errorMessage: number
-    createdAt: number
-    _all: number
-  }
-
-
-  export type ConsentAuditLogAvgAggregateInputType = {
-    accessDuration?: true
-  }
-
-  export type ConsentAuditLogSumAggregateInputType = {
-    accessDuration?: true
-  }
-
-  export type ConsentAuditLogMinAggregateInputType = {
-    id?: true
-    tenantId?: true
-    digitalConsentId?: true
-    action?: true
-    actionBy?: true
-    actionByType?: true
-    actionDate?: true
-    actionReason?: true
-    accessedBy?: true
-    accessedByType?: true
-    accessPurpose?: true
-    accessDuration?: true
-    accessLocation?: true
-    ipAddress?: true
-    userAgent?: true
-    complianceChecked?: true
-    complianceStatus?: true
-    complianceNotes?: true
-    abdmTransactionId?: true
-    abdmRequestId?: true
-    isSuccessful?: true
-    errorMessage?: true
-    createdAt?: true
-  }
-
-  export type ConsentAuditLogMaxAggregateInputType = {
-    id?: true
-    tenantId?: true
-    digitalConsentId?: true
-    action?: true
-    actionBy?: true
-    actionByType?: true
-    actionDate?: true
-    actionReason?: true
-    accessedBy?: true
-    accessedByType?: true
-    accessPurpose?: true
-    accessDuration?: true
-    accessLocation?: true
-    ipAddress?: true
-    userAgent?: true
-    complianceChecked?: true
-    complianceStatus?: true
-    complianceNotes?: true
-    abdmTransactionId?: true
-    abdmRequestId?: true
-    isSuccessful?: true
-    errorMessage?: true
-    createdAt?: true
-  }
-
-  export type ConsentAuditLogCountAggregateInputType = {
-    id?: true
-    tenantId?: true
-    digitalConsentId?: true
-    action?: true
-    actionBy?: true
-    actionByType?: true
-    actionDate?: true
-    actionReason?: true
-    actionDetails?: true
-    accessedBy?: true
-    accessedByType?: true
-    accessPurpose?: true
-    dataTypesAccessed?: true
-    accessDuration?: true
-    accessLocation?: true
-    ipAddress?: true
-    userAgent?: true
-    deviceInfo?: true
-    complianceChecked?: true
-    complianceStatus?: true
-    complianceNotes?: true
-    abdmTransactionId?: true
-    abdmRequestId?: true
-    isSuccessful?: true
-    errorMessage?: true
-    createdAt?: true
-    _all?: true
-  }
-
-  export type ConsentAuditLogAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which ConsentAuditLog to aggregate.
-     */
-    where?: ConsentAuditLogWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of ConsentAuditLogs to fetch.
-     */
-    orderBy?: ConsentAuditLogOrderByWithRelationInput | ConsentAuditLogOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the start position
-     */
-    cursor?: ConsentAuditLogWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` ConsentAuditLogs from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` ConsentAuditLogs.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Count returned ConsentAuditLogs
-    **/
-    _count?: true | ConsentAuditLogCountAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to average
-    **/
-    _avg?: ConsentAuditLogAvgAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to sum
-    **/
-    _sum?: ConsentAuditLogSumAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the minimum value
-    **/
-    _min?: ConsentAuditLogMinAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the maximum value
-    **/
-    _max?: ConsentAuditLogMaxAggregateInputType
-  }
-
-  export type GetConsentAuditLogAggregateType<T extends ConsentAuditLogAggregateArgs> = {
-        [P in keyof T & keyof AggregateConsentAuditLog]: P extends '_count' | 'count'
-      ? T[P] extends true
-        ? number
-        : GetScalarType<T[P], AggregateConsentAuditLog[P]>
-      : GetScalarType<T[P], AggregateConsentAuditLog[P]>
-  }
-
-
-
-
-  export type ConsentAuditLogGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: ConsentAuditLogWhereInput
-    orderBy?: ConsentAuditLogOrderByWithAggregationInput | ConsentAuditLogOrderByWithAggregationInput[]
-    by: ConsentAuditLogScalarFieldEnum[] | ConsentAuditLogScalarFieldEnum
-    having?: ConsentAuditLogScalarWhereWithAggregatesInput
-    take?: number
-    skip?: number
-    _count?: ConsentAuditLogCountAggregateInputType | true
-    _avg?: ConsentAuditLogAvgAggregateInputType
-    _sum?: ConsentAuditLogSumAggregateInputType
-    _min?: ConsentAuditLogMinAggregateInputType
-    _max?: ConsentAuditLogMaxAggregateInputType
-  }
-
-  export type ConsentAuditLogGroupByOutputType = {
-    id: string
-    tenantId: string
-    digitalConsentId: string
-    action: string
-    actionBy: string
-    actionByType: string
-    actionDate: Date
-    actionReason: string | null
-    actionDetails: JsonValue | null
-    accessedBy: string | null
-    accessedByType: string | null
-    accessPurpose: string | null
-    dataTypesAccessed: string[]
-    accessDuration: number | null
-    accessLocation: string | null
-    ipAddress: string | null
-    userAgent: string | null
-    deviceInfo: JsonValue | null
-    complianceChecked: boolean
-    complianceStatus: string | null
-    complianceNotes: string | null
-    abdmTransactionId: string | null
-    abdmRequestId: string | null
-    isSuccessful: boolean
-    errorMessage: string | null
-    createdAt: Date
-    _count: ConsentAuditLogCountAggregateOutputType | null
-    _avg: ConsentAuditLogAvgAggregateOutputType | null
-    _sum: ConsentAuditLogSumAggregateOutputType | null
-    _min: ConsentAuditLogMinAggregateOutputType | null
-    _max: ConsentAuditLogMaxAggregateOutputType | null
-  }
-
-  type GetConsentAuditLogGroupByPayload<T extends ConsentAuditLogGroupByArgs> = Prisma.PrismaPromise<
-    Array<
-      PickEnumerable<ConsentAuditLogGroupByOutputType, T['by']> &
-        {
-          [P in ((keyof T) & (keyof ConsentAuditLogGroupByOutputType))]: P extends '_count'
-            ? T[P] extends boolean
-              ? number
-              : GetScalarType<T[P], ConsentAuditLogGroupByOutputType[P]>
-            : GetScalarType<T[P], ConsentAuditLogGroupByOutputType[P]>
-        }
-      >
-    >
-
-
-  export type ConsentAuditLogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    tenantId?: boolean
-    digitalConsentId?: boolean
-    action?: boolean
-    actionBy?: boolean
-    actionByType?: boolean
-    actionDate?: boolean
-    actionReason?: boolean
-    actionDetails?: boolean
-    accessedBy?: boolean
-    accessedByType?: boolean
-    accessPurpose?: boolean
-    dataTypesAccessed?: boolean
-    accessDuration?: boolean
-    accessLocation?: boolean
-    ipAddress?: boolean
-    userAgent?: boolean
-    deviceInfo?: boolean
-    complianceChecked?: boolean
-    complianceStatus?: boolean
-    complianceNotes?: boolean
-    abdmTransactionId?: boolean
-    abdmRequestId?: boolean
-    isSuccessful?: boolean
-    errorMessage?: boolean
-    createdAt?: boolean
-    digitalConsent?: boolean | DigitalConsentDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["consentAuditLog"]>
-
-  export type ConsentAuditLogSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    tenantId?: boolean
-    digitalConsentId?: boolean
-    action?: boolean
-    actionBy?: boolean
-    actionByType?: boolean
-    actionDate?: boolean
-    actionReason?: boolean
-    actionDetails?: boolean
-    accessedBy?: boolean
-    accessedByType?: boolean
-    accessPurpose?: boolean
-    dataTypesAccessed?: boolean
-    accessDuration?: boolean
-    accessLocation?: boolean
-    ipAddress?: boolean
-    userAgent?: boolean
-    deviceInfo?: boolean
-    complianceChecked?: boolean
-    complianceStatus?: boolean
-    complianceNotes?: boolean
-    abdmTransactionId?: boolean
-    abdmRequestId?: boolean
-    isSuccessful?: boolean
-    errorMessage?: boolean
-    createdAt?: boolean
-    digitalConsent?: boolean | DigitalConsentDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["consentAuditLog"]>
-
-  export type ConsentAuditLogSelectScalar = {
-    id?: boolean
-    tenantId?: boolean
-    digitalConsentId?: boolean
-    action?: boolean
-    actionBy?: boolean
-    actionByType?: boolean
-    actionDate?: boolean
-    actionReason?: boolean
-    actionDetails?: boolean
-    accessedBy?: boolean
-    accessedByType?: boolean
-    accessPurpose?: boolean
-    dataTypesAccessed?: boolean
-    accessDuration?: boolean
-    accessLocation?: boolean
-    ipAddress?: boolean
-    userAgent?: boolean
-    deviceInfo?: boolean
-    complianceChecked?: boolean
-    complianceStatus?: boolean
-    complianceNotes?: boolean
-    abdmTransactionId?: boolean
-    abdmRequestId?: boolean
-    isSuccessful?: boolean
-    errorMessage?: boolean
-    createdAt?: boolean
-  }
-
-  export type ConsentAuditLogInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    digitalConsent?: boolean | DigitalConsentDefaultArgs<ExtArgs>
-  }
-  export type ConsentAuditLogIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    digitalConsent?: boolean | DigitalConsentDefaultArgs<ExtArgs>
-  }
-
-  export type $ConsentAuditLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "ConsentAuditLog"
-    objects: {
-      digitalConsent: Prisma.$DigitalConsentPayload<ExtArgs>
-    }
-    scalars: $Extensions.GetPayloadResult<{
-      id: string
-      tenantId: string
-      digitalConsentId: string
-      action: string
-      actionBy: string
-      actionByType: string
-      actionDate: Date
-      actionReason: string | null
-      actionDetails: Prisma.JsonValue | null
-      accessedBy: string | null
-      accessedByType: string | null
-      accessPurpose: string | null
-      dataTypesAccessed: string[]
-      accessDuration: number | null
-      accessLocation: string | null
-      ipAddress: string | null
-      userAgent: string | null
-      deviceInfo: Prisma.JsonValue | null
-      complianceChecked: boolean
-      complianceStatus: string | null
-      complianceNotes: string | null
-      abdmTransactionId: string | null
-      abdmRequestId: string | null
-      isSuccessful: boolean
-      errorMessage: string | null
-      createdAt: Date
-    }, ExtArgs["result"]["consentAuditLog"]>
-    composites: {}
-  }
-
-  type ConsentAuditLogGetPayload<S extends boolean | null | undefined | ConsentAuditLogDefaultArgs> = $Result.GetResult<Prisma.$ConsentAuditLogPayload, S>
-
-  type ConsentAuditLogCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<ConsentAuditLogFindManyArgs, 'select' | 'include' | 'distinct'> & {
-      select?: ConsentAuditLogCountAggregateInputType | true
-    }
-
-  export interface ConsentAuditLogDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ConsentAuditLog'], meta: { name: 'ConsentAuditLog' } }
-    /**
-     * Find zero or one ConsentAuditLog that matches the filter.
-     * @param {ConsentAuditLogFindUniqueArgs} args - Arguments to find a ConsentAuditLog
-     * @example
-     * // Get one ConsentAuditLog
-     * const consentAuditLog = await prisma.consentAuditLog.findUnique({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUnique<T extends ConsentAuditLogFindUniqueArgs>(args: SelectSubset<T, ConsentAuditLogFindUniqueArgs<ExtArgs>>): Prisma__ConsentAuditLogClient<$Result.GetResult<Prisma.$ConsentAuditLogPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
-
-    /**
-     * Find one ConsentAuditLog that matches the filter or throw an error with `error.code='P2025'` 
-     * if no matches were found.
-     * @param {ConsentAuditLogFindUniqueOrThrowArgs} args - Arguments to find a ConsentAuditLog
-     * @example
-     * // Get one ConsentAuditLog
-     * const consentAuditLog = await prisma.consentAuditLog.findUniqueOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUniqueOrThrow<T extends ConsentAuditLogFindUniqueOrThrowArgs>(args: SelectSubset<T, ConsentAuditLogFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ConsentAuditLogClient<$Result.GetResult<Prisma.$ConsentAuditLogPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
-
-    /**
-     * Find the first ConsentAuditLog that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {ConsentAuditLogFindFirstArgs} args - Arguments to find a ConsentAuditLog
-     * @example
-     * // Get one ConsentAuditLog
-     * const consentAuditLog = await prisma.consentAuditLog.findFirst({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirst<T extends ConsentAuditLogFindFirstArgs>(args?: SelectSubset<T, ConsentAuditLogFindFirstArgs<ExtArgs>>): Prisma__ConsentAuditLogClient<$Result.GetResult<Prisma.$ConsentAuditLogPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
-
-    /**
-     * Find the first ConsentAuditLog that matches the filter or
-     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {ConsentAuditLogFindFirstOrThrowArgs} args - Arguments to find a ConsentAuditLog
-     * @example
-     * // Get one ConsentAuditLog
-     * const consentAuditLog = await prisma.consentAuditLog.findFirstOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirstOrThrow<T extends ConsentAuditLogFindFirstOrThrowArgs>(args?: SelectSubset<T, ConsentAuditLogFindFirstOrThrowArgs<ExtArgs>>): Prisma__ConsentAuditLogClient<$Result.GetResult<Prisma.$ConsentAuditLogPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
-
-    /**
-     * Find zero or more ConsentAuditLogs that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {ConsentAuditLogFindManyArgs} args - Arguments to filter and select certain fields only.
-     * @example
-     * // Get all ConsentAuditLogs
-     * const consentAuditLogs = await prisma.consentAuditLog.findMany()
-     * 
-     * // Get first 10 ConsentAuditLogs
-     * const consentAuditLogs = await prisma.consentAuditLog.findMany({ take: 10 })
-     * 
-     * // Only select the `id`
-     * const consentAuditLogWithIdOnly = await prisma.consentAuditLog.findMany({ select: { id: true } })
-     * 
-     */
-    findMany<T extends ConsentAuditLogFindManyArgs>(args?: SelectSubset<T, ConsentAuditLogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConsentAuditLogPayload<ExtArgs>, T, "findMany">>
-
-    /**
-     * Create a ConsentAuditLog.
-     * @param {ConsentAuditLogCreateArgs} args - Arguments to create a ConsentAuditLog.
-     * @example
-     * // Create one ConsentAuditLog
-     * const ConsentAuditLog = await prisma.consentAuditLog.create({
-     *   data: {
-     *     // ... data to create a ConsentAuditLog
-     *   }
-     * })
-     * 
-     */
-    create<T extends ConsentAuditLogCreateArgs>(args: SelectSubset<T, ConsentAuditLogCreateArgs<ExtArgs>>): Prisma__ConsentAuditLogClient<$Result.GetResult<Prisma.$ConsentAuditLogPayload<ExtArgs>, T, "create">, never, ExtArgs>
-
-    /**
-     * Create many ConsentAuditLogs.
-     * @param {ConsentAuditLogCreateManyArgs} args - Arguments to create many ConsentAuditLogs.
-     * @example
-     * // Create many ConsentAuditLogs
-     * const consentAuditLog = await prisma.consentAuditLog.createMany({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *     
-     */
-    createMany<T extends ConsentAuditLogCreateManyArgs>(args?: SelectSubset<T, ConsentAuditLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create many ConsentAuditLogs and returns the data saved in the database.
-     * @param {ConsentAuditLogCreateManyAndReturnArgs} args - Arguments to create many ConsentAuditLogs.
-     * @example
-     * // Create many ConsentAuditLogs
-     * const consentAuditLog = await prisma.consentAuditLog.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many ConsentAuditLogs and only return the `id`
-     * const consentAuditLogWithIdOnly = await prisma.consentAuditLog.createManyAndReturn({ 
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends ConsentAuditLogCreateManyAndReturnArgs>(args?: SelectSubset<T, ConsentAuditLogCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConsentAuditLogPayload<ExtArgs>, T, "createManyAndReturn">>
-
-    /**
-     * Delete a ConsentAuditLog.
-     * @param {ConsentAuditLogDeleteArgs} args - Arguments to delete one ConsentAuditLog.
-     * @example
-     * // Delete one ConsentAuditLog
-     * const ConsentAuditLog = await prisma.consentAuditLog.delete({
-     *   where: {
-     *     // ... filter to delete one ConsentAuditLog
-     *   }
-     * })
-     * 
-     */
-    delete<T extends ConsentAuditLogDeleteArgs>(args: SelectSubset<T, ConsentAuditLogDeleteArgs<ExtArgs>>): Prisma__ConsentAuditLogClient<$Result.GetResult<Prisma.$ConsentAuditLogPayload<ExtArgs>, T, "delete">, never, ExtArgs>
-
-    /**
-     * Update one ConsentAuditLog.
-     * @param {ConsentAuditLogUpdateArgs} args - Arguments to update one ConsentAuditLog.
-     * @example
-     * // Update one ConsentAuditLog
-     * const consentAuditLog = await prisma.consentAuditLog.update({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    update<T extends ConsentAuditLogUpdateArgs>(args: SelectSubset<T, ConsentAuditLogUpdateArgs<ExtArgs>>): Prisma__ConsentAuditLogClient<$Result.GetResult<Prisma.$ConsentAuditLogPayload<ExtArgs>, T, "update">, never, ExtArgs>
-
-    /**
-     * Delete zero or more ConsentAuditLogs.
-     * @param {ConsentAuditLogDeleteManyArgs} args - Arguments to filter ConsentAuditLogs to delete.
-     * @example
-     * // Delete a few ConsentAuditLogs
-     * const { count } = await prisma.consentAuditLog.deleteMany({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     * 
-     */
-    deleteMany<T extends ConsentAuditLogDeleteManyArgs>(args?: SelectSubset<T, ConsentAuditLogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more ConsentAuditLogs.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {ConsentAuditLogUpdateManyArgs} args - Arguments to update one or more rows.
-     * @example
-     * // Update many ConsentAuditLogs
-     * const consentAuditLog = await prisma.consentAuditLog.updateMany({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    updateMany<T extends ConsentAuditLogUpdateManyArgs>(args: SelectSubset<T, ConsentAuditLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create or update one ConsentAuditLog.
-     * @param {ConsentAuditLogUpsertArgs} args - Arguments to update or create a ConsentAuditLog.
-     * @example
-     * // Update or create a ConsentAuditLog
-     * const consentAuditLog = await prisma.consentAuditLog.upsert({
-     *   create: {
-     *     // ... data to create a ConsentAuditLog
-     *   },
-     *   update: {
-     *     // ... in case it already exists, update
-     *   },
-     *   where: {
-     *     // ... the filter for the ConsentAuditLog we want to update
-     *   }
-     * })
-     */
-    upsert<T extends ConsentAuditLogUpsertArgs>(args: SelectSubset<T, ConsentAuditLogUpsertArgs<ExtArgs>>): Prisma__ConsentAuditLogClient<$Result.GetResult<Prisma.$ConsentAuditLogPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
-
-
-    /**
-     * Count the number of ConsentAuditLogs.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {ConsentAuditLogCountArgs} args - Arguments to filter ConsentAuditLogs to count.
-     * @example
-     * // Count the number of ConsentAuditLogs
-     * const count = await prisma.consentAuditLog.count({
-     *   where: {
-     *     // ... the filter for the ConsentAuditLogs we want to count
-     *   }
-     * })
-    **/
-    count<T extends ConsentAuditLogCountArgs>(
-      args?: Subset<T, ConsentAuditLogCountArgs>,
-    ): Prisma.PrismaPromise<
-      T extends $Utils.Record<'select', any>
-        ? T['select'] extends true
-          ? number
-          : GetScalarType<T['select'], ConsentAuditLogCountAggregateOutputType>
-        : number
-    >
-
-    /**
-     * Allows you to perform aggregations operations on a ConsentAuditLog.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {ConsentAuditLogAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
-     * @example
-     * // Ordered by age ascending
-     * // Where email contains prisma.io
-     * // Limited to the 10 users
-     * const aggregations = await prisma.user.aggregate({
-     *   _avg: {
-     *     age: true,
-     *   },
-     *   where: {
-     *     email: {
-     *       contains: "prisma.io",
-     *     },
-     *   },
-     *   orderBy: {
-     *     age: "asc",
-     *   },
-     *   take: 10,
-     * })
-    **/
-    aggregate<T extends ConsentAuditLogAggregateArgs>(args: Subset<T, ConsentAuditLogAggregateArgs>): Prisma.PrismaPromise<GetConsentAuditLogAggregateType<T>>
-
-    /**
-     * Group by ConsentAuditLog.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {ConsentAuditLogGroupByArgs} args - Group by arguments.
-     * @example
-     * // Group by city, order by createdAt, get count
-     * const result = await prisma.user.groupBy({
-     *   by: ['city', 'createdAt'],
-     *   orderBy: {
-     *     createdAt: true
-     *   },
-     *   _count: {
-     *     _all: true
-     *   },
-     * })
-     * 
-    **/
-    groupBy<
-      T extends ConsentAuditLogGroupByArgs,
-      HasSelectOrTake extends Or<
-        Extends<'skip', Keys<T>>,
-        Extends<'take', Keys<T>>
-      >,
-      OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: ConsentAuditLogGroupByArgs['orderBy'] }
-        : { orderBy?: ConsentAuditLogGroupByArgs['orderBy'] },
-      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
-      ByFields extends MaybeTupleToUnion<T['by']>,
-      ByValid extends Has<ByFields, OrderFields>,
-      HavingFields extends GetHavingFields<T['having']>,
-      HavingValid extends Has<ByFields, HavingFields>,
-      ByEmpty extends T['by'] extends never[] ? True : False,
-      InputErrors extends ByEmpty extends True
-      ? `Error: "by" must not be empty.`
-      : HavingValid extends False
-      ? {
-          [P in HavingFields]: P extends ByFields
-            ? never
-            : P extends string
-            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
-            : [
-                Error,
-                'Field ',
-                P,
-                ` in "having" needs to be provided in "by"`,
-              ]
-        }[HavingFields]
-      : 'take' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "take", you also need to provide "orderBy"'
-      : 'skip' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "skip", you also need to provide "orderBy"'
-      : ByValid extends True
-      ? {}
-      : {
-          [P in OrderFields]: P extends ByFields
-            ? never
-            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-        }[OrderFields]
-    >(args: SubsetIntersection<T, ConsentAuditLogGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetConsentAuditLogGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
-  /**
-   * Fields of the ConsentAuditLog model
-   */
-  readonly fields: ConsentAuditLogFieldRefs;
-  }
-
-  /**
-   * The delegate class that acts as a "Promise-like" for ConsentAuditLog.
-   * Why is this prefixed with `Prisma__`?
-   * Because we want to prevent naming conflicts as mentioned in
-   * https://github.com/prisma/prisma-client-js/issues/707
-   */
-  export interface Prisma__ConsentAuditLogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
-    readonly [Symbol.toStringTag]: "PrismaPromise"
-    digitalConsent<T extends DigitalConsentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, DigitalConsentDefaultArgs<ExtArgs>>): Prisma__DigitalConsentClient<$Result.GetResult<Prisma.$DigitalConsentPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
-    /**
-     * Attaches callbacks for the resolution and/or rejection of the Promise.
-     * @param onfulfilled The callback to execute when the Promise is resolved.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of which ever callback is executed.
-     */
-    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
-    /**
-     * Attaches a callback for only the rejection of the Promise.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of the callback.
-     */
-    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
-    /**
-     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
-     * resolved value cannot be modified from the callback.
-     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
-     * @returns A Promise for the completion of the callback.
-     */
-    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
-  }
-
-
-
-
-  /**
-   * Fields of the ConsentAuditLog model
-   */ 
-  interface ConsentAuditLogFieldRefs {
-    readonly id: FieldRef<"ConsentAuditLog", 'String'>
-    readonly tenantId: FieldRef<"ConsentAuditLog", 'String'>
-    readonly digitalConsentId: FieldRef<"ConsentAuditLog", 'String'>
-    readonly action: FieldRef<"ConsentAuditLog", 'String'>
-    readonly actionBy: FieldRef<"ConsentAuditLog", 'String'>
-    readonly actionByType: FieldRef<"ConsentAuditLog", 'String'>
-    readonly actionDate: FieldRef<"ConsentAuditLog", 'DateTime'>
-    readonly actionReason: FieldRef<"ConsentAuditLog", 'String'>
-    readonly actionDetails: FieldRef<"ConsentAuditLog", 'Json'>
-    readonly accessedBy: FieldRef<"ConsentAuditLog", 'String'>
-    readonly accessedByType: FieldRef<"ConsentAuditLog", 'String'>
-    readonly accessPurpose: FieldRef<"ConsentAuditLog", 'String'>
-    readonly dataTypesAccessed: FieldRef<"ConsentAuditLog", 'String[]'>
-    readonly accessDuration: FieldRef<"ConsentAuditLog", 'Int'>
-    readonly accessLocation: FieldRef<"ConsentAuditLog", 'String'>
-    readonly ipAddress: FieldRef<"ConsentAuditLog", 'String'>
-    readonly userAgent: FieldRef<"ConsentAuditLog", 'String'>
-    readonly deviceInfo: FieldRef<"ConsentAuditLog", 'Json'>
-    readonly complianceChecked: FieldRef<"ConsentAuditLog", 'Boolean'>
-    readonly complianceStatus: FieldRef<"ConsentAuditLog", 'String'>
-    readonly complianceNotes: FieldRef<"ConsentAuditLog", 'String'>
-    readonly abdmTransactionId: FieldRef<"ConsentAuditLog", 'String'>
-    readonly abdmRequestId: FieldRef<"ConsentAuditLog", 'String'>
-    readonly isSuccessful: FieldRef<"ConsentAuditLog", 'Boolean'>
-    readonly errorMessage: FieldRef<"ConsentAuditLog", 'String'>
-    readonly createdAt: FieldRef<"ConsentAuditLog", 'DateTime'>
-  }
-    
-
-  // Custom InputTypes
-  /**
-   * ConsentAuditLog findUnique
-   */
-  export type ConsentAuditLogFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the ConsentAuditLog
-     */
-    select?: ConsentAuditLogSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: ConsentAuditLogInclude<ExtArgs> | null
-    /**
-     * Filter, which ConsentAuditLog to fetch.
-     */
-    where: ConsentAuditLogWhereUniqueInput
-  }
-
-  /**
-   * ConsentAuditLog findUniqueOrThrow
-   */
-  export type ConsentAuditLogFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the ConsentAuditLog
-     */
-    select?: ConsentAuditLogSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: ConsentAuditLogInclude<ExtArgs> | null
-    /**
-     * Filter, which ConsentAuditLog to fetch.
-     */
-    where: ConsentAuditLogWhereUniqueInput
-  }
-
-  /**
-   * ConsentAuditLog findFirst
-   */
-  export type ConsentAuditLogFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the ConsentAuditLog
-     */
-    select?: ConsentAuditLogSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: ConsentAuditLogInclude<ExtArgs> | null
-    /**
-     * Filter, which ConsentAuditLog to fetch.
-     */
-    where?: ConsentAuditLogWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of ConsentAuditLogs to fetch.
-     */
-    orderBy?: ConsentAuditLogOrderByWithRelationInput | ConsentAuditLogOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for ConsentAuditLogs.
-     */
-    cursor?: ConsentAuditLogWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` ConsentAuditLogs from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` ConsentAuditLogs.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of ConsentAuditLogs.
-     */
-    distinct?: ConsentAuditLogScalarFieldEnum | ConsentAuditLogScalarFieldEnum[]
-  }
-
-  /**
-   * ConsentAuditLog findFirstOrThrow
-   */
-  export type ConsentAuditLogFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the ConsentAuditLog
-     */
-    select?: ConsentAuditLogSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: ConsentAuditLogInclude<ExtArgs> | null
-    /**
-     * Filter, which ConsentAuditLog to fetch.
-     */
-    where?: ConsentAuditLogWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of ConsentAuditLogs to fetch.
-     */
-    orderBy?: ConsentAuditLogOrderByWithRelationInput | ConsentAuditLogOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for ConsentAuditLogs.
-     */
-    cursor?: ConsentAuditLogWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` ConsentAuditLogs from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` ConsentAuditLogs.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of ConsentAuditLogs.
-     */
-    distinct?: ConsentAuditLogScalarFieldEnum | ConsentAuditLogScalarFieldEnum[]
-  }
-
-  /**
-   * ConsentAuditLog findMany
-   */
-  export type ConsentAuditLogFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the ConsentAuditLog
-     */
-    select?: ConsentAuditLogSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: ConsentAuditLogInclude<ExtArgs> | null
-    /**
-     * Filter, which ConsentAuditLogs to fetch.
-     */
-    where?: ConsentAuditLogWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of ConsentAuditLogs to fetch.
-     */
-    orderBy?: ConsentAuditLogOrderByWithRelationInput | ConsentAuditLogOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for listing ConsentAuditLogs.
-     */
-    cursor?: ConsentAuditLogWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` ConsentAuditLogs from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` ConsentAuditLogs.
-     */
-    skip?: number
-    distinct?: ConsentAuditLogScalarFieldEnum | ConsentAuditLogScalarFieldEnum[]
-  }
-
-  /**
-   * ConsentAuditLog create
-   */
-  export type ConsentAuditLogCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the ConsentAuditLog
-     */
-    select?: ConsentAuditLogSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: ConsentAuditLogInclude<ExtArgs> | null
-    /**
-     * The data needed to create a ConsentAuditLog.
-     */
-    data: XOR<ConsentAuditLogCreateInput, ConsentAuditLogUncheckedCreateInput>
-  }
-
-  /**
-   * ConsentAuditLog createMany
-   */
-  export type ConsentAuditLogCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to create many ConsentAuditLogs.
-     */
-    data: ConsentAuditLogCreateManyInput | ConsentAuditLogCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * ConsentAuditLog createManyAndReturn
-   */
-  export type ConsentAuditLogCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the ConsentAuditLog
-     */
-    select?: ConsentAuditLogSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * The data used to create many ConsentAuditLogs.
-     */
-    data: ConsentAuditLogCreateManyInput | ConsentAuditLogCreateManyInput[]
-    skipDuplicates?: boolean
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: ConsentAuditLogIncludeCreateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * ConsentAuditLog update
-   */
-  export type ConsentAuditLogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the ConsentAuditLog
-     */
-    select?: ConsentAuditLogSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: ConsentAuditLogInclude<ExtArgs> | null
-    /**
-     * The data needed to update a ConsentAuditLog.
-     */
-    data: XOR<ConsentAuditLogUpdateInput, ConsentAuditLogUncheckedUpdateInput>
-    /**
-     * Choose, which ConsentAuditLog to update.
-     */
-    where: ConsentAuditLogWhereUniqueInput
-  }
-
-  /**
-   * ConsentAuditLog updateMany
-   */
-  export type ConsentAuditLogUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to update ConsentAuditLogs.
-     */
-    data: XOR<ConsentAuditLogUpdateManyMutationInput, ConsentAuditLogUncheckedUpdateManyInput>
-    /**
-     * Filter which ConsentAuditLogs to update
-     */
-    where?: ConsentAuditLogWhereInput
-  }
-
-  /**
-   * ConsentAuditLog upsert
-   */
-  export type ConsentAuditLogUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the ConsentAuditLog
-     */
-    select?: ConsentAuditLogSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: ConsentAuditLogInclude<ExtArgs> | null
-    /**
-     * The filter to search for the ConsentAuditLog to update in case it exists.
-     */
-    where: ConsentAuditLogWhereUniqueInput
-    /**
-     * In case the ConsentAuditLog found by the `where` argument doesn't exist, create a new ConsentAuditLog with this data.
-     */
-    create: XOR<ConsentAuditLogCreateInput, ConsentAuditLogUncheckedCreateInput>
-    /**
-     * In case the ConsentAuditLog was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<ConsentAuditLogUpdateInput, ConsentAuditLogUncheckedUpdateInput>
-  }
-
-  /**
-   * ConsentAuditLog delete
-   */
-  export type ConsentAuditLogDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the ConsentAuditLog
-     */
-    select?: ConsentAuditLogSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: ConsentAuditLogInclude<ExtArgs> | null
-    /**
-     * Filter which ConsentAuditLog to delete.
-     */
-    where: ConsentAuditLogWhereUniqueInput
-  }
-
-  /**
-   * ConsentAuditLog deleteMany
-   */
-  export type ConsentAuditLogDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which ConsentAuditLogs to delete
-     */
-    where?: ConsentAuditLogWhereInput
-  }
-
-  /**
-   * ConsentAuditLog without action
-   */
-  export type ConsentAuditLogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the ConsentAuditLog
-     */
-    select?: ConsentAuditLogSelect<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: ConsentAuditLogInclude<ExtArgs> | null
-  }
-
-
-  /**
-   * Model ProcedureConsent
-   */
-
-  export type AggregateProcedureConsent = {
-    _count: ProcedureConsentCountAggregateOutputType | null
-    _avg: ProcedureConsentAvgAggregateOutputType | null
-    _sum: ProcedureConsentSumAggregateOutputType | null
-    _min: ProcedureConsentMinAggregateOutputType | null
-    _max: ProcedureConsentMaxAggregateOutputType | null
-  }
-
-  export type ProcedureConsentAvgAggregateOutputType = {
-    estimatedDuration: number | null
-  }
-
-  export type ProcedureConsentSumAggregateOutputType = {
-    estimatedDuration: number | null
-  }
-
-  export type ProcedureConsentMinAggregateOutputType = {
-    id: string | null
-    tenantId: string | null
-    patientId: string | null
-    admissionId: string | null
-    procedureId: string | null
-    consentType: $Enums.ConsentType | null
-    procedureName: string | null
-    procedureCode: string | null
-    procedureDescription: string | null
-    procedureRisks: string | null
-    procedureBenefits: string | null
-    procedureAlternatives: string | null
-    expectedOutcome: string | null
-    recoveryTime: string | null
-    anesthesiaType: string | null
-    anesthesiaRisks: string | null
-    anesthesiologist: string | null
-    anesthesiologistId: string | null
-    bloodType: string | null
-    transfusionReason: string | null
-    transfusionRisks: string | null
-    bloodSourceType: string | null
-    surgeonName: string | null
-    surgeonId: string | null
-    scheduledDate: Date | null
-    scheduledTime: string | null
-    estimatedDuration: number | null
-    status: $Enums.ConsentStatus | null
-    grantedAt: Date | null
-    expiresAt: Date | null
-    revokedAt: Date | null
-    revokedBy: string | null
-    revokedReason: string | null
-    patientSignature: string | null
-    patientSignedAt: Date | null
-    patientUnderstands: boolean | null
-    guardianSignature: string | null
-    guardianName: string | null
-    guardianRelation: string | null
-    guardianSignedAt: Date | null
-    witnessSignature: string | null
-    witnessName: string | null
-    witnessDesignation: string | null
-    witnessSignedAt: Date | null
-    doctorSignature: string | null
-    doctorName: string | null
-    doctorSignedAt: Date | null
-    consentFormUrl: string | null
-    consentFormVersion: string | null
-    consentLanguage: string | null
-    signedFormUrl: string | null
-    risksExplained: boolean | null
-    benefitsExplained: boolean | null
-    alternativesExplained: boolean | null
-    questionsAnswered: boolean | null
-    patientQuestions: string | null
-    hasAllergies: boolean | null
-    allergyDetails: string | null
-    hasChronicConditions: boolean | null
-    chronicConditionDetails: string | null
-    currentMedications: string | null
-    previousSurgeries: string | null
-    emergencyContactName: string | null
-    emergencyContactPhone: string | null
-    emergencyContactRelation: string | null
-    ipAddress: string | null
-    userAgent: string | null
-    isDISHACompliant: boolean | null
-    isNABLCompliant: boolean | null
-    isJCICompliant: boolean | null
-    isActive: boolean | null
-    remarks: string | null
-    createdAt: Date | null
-    updatedAt: Date | null
-    createdBy: string | null
-    updatedBy: string | null
-  }
-
-  export type ProcedureConsentMaxAggregateOutputType = {
-    id: string | null
-    tenantId: string | null
-    patientId: string | null
-    admissionId: string | null
-    procedureId: string | null
-    consentType: $Enums.ConsentType | null
-    procedureName: string | null
-    procedureCode: string | null
-    procedureDescription: string | null
-    procedureRisks: string | null
-    procedureBenefits: string | null
-    procedureAlternatives: string | null
-    expectedOutcome: string | null
-    recoveryTime: string | null
-    anesthesiaType: string | null
-    anesthesiaRisks: string | null
-    anesthesiologist: string | null
-    anesthesiologistId: string | null
-    bloodType: string | null
-    transfusionReason: string | null
-    transfusionRisks: string | null
-    bloodSourceType: string | null
-    surgeonName: string | null
-    surgeonId: string | null
-    scheduledDate: Date | null
-    scheduledTime: string | null
-    estimatedDuration: number | null
-    status: $Enums.ConsentStatus | null
-    grantedAt: Date | null
-    expiresAt: Date | null
-    revokedAt: Date | null
-    revokedBy: string | null
-    revokedReason: string | null
-    patientSignature: string | null
-    patientSignedAt: Date | null
-    patientUnderstands: boolean | null
-    guardianSignature: string | null
-    guardianName: string | null
-    guardianRelation: string | null
-    guardianSignedAt: Date | null
-    witnessSignature: string | null
-    witnessName: string | null
-    witnessDesignation: string | null
-    witnessSignedAt: Date | null
-    doctorSignature: string | null
-    doctorName: string | null
-    doctorSignedAt: Date | null
-    consentFormUrl: string | null
-    consentFormVersion: string | null
-    consentLanguage: string | null
-    signedFormUrl: string | null
-    risksExplained: boolean | null
-    benefitsExplained: boolean | null
-    alternativesExplained: boolean | null
-    questionsAnswered: boolean | null
-    patientQuestions: string | null
-    hasAllergies: boolean | null
-    allergyDetails: string | null
-    hasChronicConditions: boolean | null
-    chronicConditionDetails: string | null
-    currentMedications: string | null
-    previousSurgeries: string | null
-    emergencyContactName: string | null
-    emergencyContactPhone: string | null
-    emergencyContactRelation: string | null
-    ipAddress: string | null
-    userAgent: string | null
-    isDISHACompliant: boolean | null
-    isNABLCompliant: boolean | null
-    isJCICompliant: boolean | null
-    isActive: boolean | null
-    remarks: string | null
-    createdAt: Date | null
-    updatedAt: Date | null
-    createdBy: string | null
-    updatedBy: string | null
-  }
-
-  export type ProcedureConsentCountAggregateOutputType = {
-    id: number
-    tenantId: number
-    patientId: number
-    admissionId: number
-    procedureId: number
-    consentType: number
-    procedureName: number
-    procedureCode: number
-    procedureDescription: number
-    procedureRisks: number
-    procedureBenefits: number
-    procedureAlternatives: number
-    expectedOutcome: number
-    recoveryTime: number
-    anesthesiaType: number
-    anesthesiaRisks: number
-    anesthesiologist: number
-    anesthesiologistId: number
-    bloodType: number
-    bloodComponents: number
-    transfusionReason: number
-    transfusionRisks: number
-    bloodSourceType: number
-    surgeonName: number
-    surgeonId: number
-    assistantSurgeons: number
-    consultingDoctors: number
-    scheduledDate: number
-    scheduledTime: number
-    estimatedDuration: number
-    status: number
-    grantedAt: number
-    expiresAt: number
-    revokedAt: number
-    revokedBy: number
-    revokedReason: number
-    patientSignature: number
-    patientSignedAt: number
-    patientUnderstands: number
-    guardianSignature: number
-    guardianName: number
-    guardianRelation: number
-    guardianSignedAt: number
-    witnessSignature: number
-    witnessName: number
-    witnessDesignation: number
-    witnessSignedAt: number
-    doctorSignature: number
-    doctorName: number
-    doctorSignedAt: number
-    consentFormUrl: number
-    consentFormVersion: number
-    consentLanguage: number
-    signedFormUrl: number
-    risksExplained: number
-    benefitsExplained: number
-    alternativesExplained: number
-    questionsAnswered: number
-    patientQuestions: number
-    hasAllergies: number
-    allergyDetails: number
-    hasChronicConditions: number
-    chronicConditionDetails: number
-    currentMedications: number
-    previousSurgeries: number
-    emergencyContactName: number
-    emergencyContactPhone: number
-    emergencyContactRelation: number
-    ipAddress: number
-    userAgent: number
-    deviceInfo: number
-    isDISHACompliant: number
-    isNABLCompliant: number
-    isJCICompliant: number
-    isActive: number
-    remarks: number
-    createdAt: number
-    updatedAt: number
-    createdBy: number
-    updatedBy: number
-    _all: number
-  }
-
-
-  export type ProcedureConsentAvgAggregateInputType = {
-    estimatedDuration?: true
-  }
-
-  export type ProcedureConsentSumAggregateInputType = {
-    estimatedDuration?: true
-  }
-
-  export type ProcedureConsentMinAggregateInputType = {
-    id?: true
-    tenantId?: true
-    patientId?: true
-    admissionId?: true
-    procedureId?: true
-    consentType?: true
-    procedureName?: true
-    procedureCode?: true
-    procedureDescription?: true
-    procedureRisks?: true
-    procedureBenefits?: true
-    procedureAlternatives?: true
-    expectedOutcome?: true
-    recoveryTime?: true
-    anesthesiaType?: true
-    anesthesiaRisks?: true
-    anesthesiologist?: true
-    anesthesiologistId?: true
-    bloodType?: true
-    transfusionReason?: true
-    transfusionRisks?: true
-    bloodSourceType?: true
-    surgeonName?: true
-    surgeonId?: true
-    scheduledDate?: true
-    scheduledTime?: true
-    estimatedDuration?: true
-    status?: true
-    grantedAt?: true
-    expiresAt?: true
-    revokedAt?: true
-    revokedBy?: true
-    revokedReason?: true
-    patientSignature?: true
-    patientSignedAt?: true
-    patientUnderstands?: true
-    guardianSignature?: true
-    guardianName?: true
-    guardianRelation?: true
-    guardianSignedAt?: true
-    witnessSignature?: true
-    witnessName?: true
-    witnessDesignation?: true
-    witnessSignedAt?: true
-    doctorSignature?: true
-    doctorName?: true
-    doctorSignedAt?: true
-    consentFormUrl?: true
-    consentFormVersion?: true
-    consentLanguage?: true
-    signedFormUrl?: true
-    risksExplained?: true
-    benefitsExplained?: true
-    alternativesExplained?: true
-    questionsAnswered?: true
-    patientQuestions?: true
-    hasAllergies?: true
-    allergyDetails?: true
-    hasChronicConditions?: true
-    chronicConditionDetails?: true
-    currentMedications?: true
-    previousSurgeries?: true
-    emergencyContactName?: true
-    emergencyContactPhone?: true
-    emergencyContactRelation?: true
-    ipAddress?: true
-    userAgent?: true
-    isDISHACompliant?: true
-    isNABLCompliant?: true
-    isJCICompliant?: true
-    isActive?: true
-    remarks?: true
-    createdAt?: true
-    updatedAt?: true
-    createdBy?: true
-    updatedBy?: true
-  }
-
-  export type ProcedureConsentMaxAggregateInputType = {
-    id?: true
-    tenantId?: true
-    patientId?: true
-    admissionId?: true
-    procedureId?: true
-    consentType?: true
-    procedureName?: true
-    procedureCode?: true
-    procedureDescription?: true
-    procedureRisks?: true
-    procedureBenefits?: true
-    procedureAlternatives?: true
-    expectedOutcome?: true
-    recoveryTime?: true
-    anesthesiaType?: true
-    anesthesiaRisks?: true
-    anesthesiologist?: true
-    anesthesiologistId?: true
-    bloodType?: true
-    transfusionReason?: true
-    transfusionRisks?: true
-    bloodSourceType?: true
-    surgeonName?: true
-    surgeonId?: true
-    scheduledDate?: true
-    scheduledTime?: true
-    estimatedDuration?: true
-    status?: true
-    grantedAt?: true
-    expiresAt?: true
-    revokedAt?: true
-    revokedBy?: true
-    revokedReason?: true
-    patientSignature?: true
-    patientSignedAt?: true
-    patientUnderstands?: true
-    guardianSignature?: true
-    guardianName?: true
-    guardianRelation?: true
-    guardianSignedAt?: true
-    witnessSignature?: true
-    witnessName?: true
-    witnessDesignation?: true
-    witnessSignedAt?: true
-    doctorSignature?: true
-    doctorName?: true
-    doctorSignedAt?: true
-    consentFormUrl?: true
-    consentFormVersion?: true
-    consentLanguage?: true
-    signedFormUrl?: true
-    risksExplained?: true
-    benefitsExplained?: true
-    alternativesExplained?: true
-    questionsAnswered?: true
-    patientQuestions?: true
-    hasAllergies?: true
-    allergyDetails?: true
-    hasChronicConditions?: true
-    chronicConditionDetails?: true
-    currentMedications?: true
-    previousSurgeries?: true
-    emergencyContactName?: true
-    emergencyContactPhone?: true
-    emergencyContactRelation?: true
-    ipAddress?: true
-    userAgent?: true
-    isDISHACompliant?: true
-    isNABLCompliant?: true
-    isJCICompliant?: true
-    isActive?: true
-    remarks?: true
-    createdAt?: true
-    updatedAt?: true
-    createdBy?: true
-    updatedBy?: true
-  }
-
-  export type ProcedureConsentCountAggregateInputType = {
-    id?: true
-    tenantId?: true
-    patientId?: true
-    admissionId?: true
-    procedureId?: true
-    consentType?: true
-    procedureName?: true
-    procedureCode?: true
-    procedureDescription?: true
-    procedureRisks?: true
-    procedureBenefits?: true
-    procedureAlternatives?: true
-    expectedOutcome?: true
-    recoveryTime?: true
-    anesthesiaType?: true
-    anesthesiaRisks?: true
-    anesthesiologist?: true
-    anesthesiologistId?: true
-    bloodType?: true
-    bloodComponents?: true
-    transfusionReason?: true
-    transfusionRisks?: true
-    bloodSourceType?: true
-    surgeonName?: true
-    surgeonId?: true
-    assistantSurgeons?: true
-    consultingDoctors?: true
-    scheduledDate?: true
-    scheduledTime?: true
-    estimatedDuration?: true
-    status?: true
-    grantedAt?: true
-    expiresAt?: true
-    revokedAt?: true
-    revokedBy?: true
-    revokedReason?: true
-    patientSignature?: true
-    patientSignedAt?: true
-    patientUnderstands?: true
-    guardianSignature?: true
-    guardianName?: true
-    guardianRelation?: true
-    guardianSignedAt?: true
-    witnessSignature?: true
-    witnessName?: true
-    witnessDesignation?: true
-    witnessSignedAt?: true
-    doctorSignature?: true
-    doctorName?: true
-    doctorSignedAt?: true
-    consentFormUrl?: true
-    consentFormVersion?: true
-    consentLanguage?: true
-    signedFormUrl?: true
-    risksExplained?: true
-    benefitsExplained?: true
-    alternativesExplained?: true
-    questionsAnswered?: true
-    patientQuestions?: true
-    hasAllergies?: true
-    allergyDetails?: true
-    hasChronicConditions?: true
-    chronicConditionDetails?: true
-    currentMedications?: true
-    previousSurgeries?: true
-    emergencyContactName?: true
-    emergencyContactPhone?: true
-    emergencyContactRelation?: true
-    ipAddress?: true
-    userAgent?: true
-    deviceInfo?: true
-    isDISHACompliant?: true
-    isNABLCompliant?: true
-    isJCICompliant?: true
-    isActive?: true
-    remarks?: true
-    createdAt?: true
-    updatedAt?: true
-    createdBy?: true
-    updatedBy?: true
-    _all?: true
-  }
-
-  export type ProcedureConsentAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which ProcedureConsent to aggregate.
-     */
-    where?: ProcedureConsentWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of ProcedureConsents to fetch.
-     */
-    orderBy?: ProcedureConsentOrderByWithRelationInput | ProcedureConsentOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the start position
-     */
-    cursor?: ProcedureConsentWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` ProcedureConsents from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` ProcedureConsents.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Count returned ProcedureConsents
-    **/
-    _count?: true | ProcedureConsentCountAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to average
-    **/
-    _avg?: ProcedureConsentAvgAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to sum
-    **/
-    _sum?: ProcedureConsentSumAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the minimum value
-    **/
-    _min?: ProcedureConsentMinAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the maximum value
-    **/
-    _max?: ProcedureConsentMaxAggregateInputType
-  }
-
-  export type GetProcedureConsentAggregateType<T extends ProcedureConsentAggregateArgs> = {
-        [P in keyof T & keyof AggregateProcedureConsent]: P extends '_count' | 'count'
-      ? T[P] extends true
-        ? number
-        : GetScalarType<T[P], AggregateProcedureConsent[P]>
-      : GetScalarType<T[P], AggregateProcedureConsent[P]>
-  }
-
-
-
-
-  export type ProcedureConsentGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: ProcedureConsentWhereInput
-    orderBy?: ProcedureConsentOrderByWithAggregationInput | ProcedureConsentOrderByWithAggregationInput[]
-    by: ProcedureConsentScalarFieldEnum[] | ProcedureConsentScalarFieldEnum
-    having?: ProcedureConsentScalarWhereWithAggregatesInput
-    take?: number
-    skip?: number
-    _count?: ProcedureConsentCountAggregateInputType | true
-    _avg?: ProcedureConsentAvgAggregateInputType
-    _sum?: ProcedureConsentSumAggregateInputType
-    _min?: ProcedureConsentMinAggregateInputType
-    _max?: ProcedureConsentMaxAggregateInputType
-  }
-
-  export type ProcedureConsentGroupByOutputType = {
-    id: string
-    tenantId: string
-    patientId: string
-    admissionId: string | null
-    procedureId: string | null
-    consentType: $Enums.ConsentType
-    procedureName: string
-    procedureCode: string | null
-    procedureDescription: string
-    procedureRisks: string
-    procedureBenefits: string
-    procedureAlternatives: string
-    expectedOutcome: string | null
-    recoveryTime: string | null
-    anesthesiaType: string | null
-    anesthesiaRisks: string | null
-    anesthesiologist: string | null
-    anesthesiologistId: string | null
-    bloodType: string | null
-    bloodComponents: string[]
-    transfusionReason: string | null
-    transfusionRisks: string | null
-    bloodSourceType: string | null
-    surgeonName: string | null
-    surgeonId: string | null
-    assistantSurgeons: string[]
-    consultingDoctors: string[]
-    scheduledDate: Date | null
-    scheduledTime: string | null
-    estimatedDuration: number | null
-    status: $Enums.ConsentStatus
-    grantedAt: Date
-    expiresAt: Date | null
-    revokedAt: Date | null
-    revokedBy: string | null
-    revokedReason: string | null
-    patientSignature: string | null
-    patientSignedAt: Date | null
-    patientUnderstands: boolean
-    guardianSignature: string | null
-    guardianName: string | null
-    guardianRelation: string | null
-    guardianSignedAt: Date | null
-    witnessSignature: string | null
-    witnessName: string | null
-    witnessDesignation: string | null
-    witnessSignedAt: Date | null
-    doctorSignature: string | null
-    doctorName: string | null
-    doctorSignedAt: Date | null
-    consentFormUrl: string | null
-    consentFormVersion: string | null
-    consentLanguage: string
-    signedFormUrl: string | null
-    risksExplained: boolean
-    benefitsExplained: boolean
-    alternativesExplained: boolean
-    questionsAnswered: boolean
-    patientQuestions: string | null
-    hasAllergies: boolean
-    allergyDetails: string | null
-    hasChronicConditions: boolean
-    chronicConditionDetails: string | null
-    currentMedications: string | null
-    previousSurgeries: string | null
-    emergencyContactName: string | null
-    emergencyContactPhone: string | null
-    emergencyContactRelation: string | null
-    ipAddress: string | null
-    userAgent: string | null
-    deviceInfo: JsonValue | null
-    isDISHACompliant: boolean
-    isNABLCompliant: boolean
-    isJCICompliant: boolean
-    isActive: boolean
-    remarks: string | null
-    createdAt: Date
-    updatedAt: Date
-    createdBy: string | null
-    updatedBy: string | null
-    _count: ProcedureConsentCountAggregateOutputType | null
-    _avg: ProcedureConsentAvgAggregateOutputType | null
-    _sum: ProcedureConsentSumAggregateOutputType | null
-    _min: ProcedureConsentMinAggregateOutputType | null
-    _max: ProcedureConsentMaxAggregateOutputType | null
-  }
-
-  type GetProcedureConsentGroupByPayload<T extends ProcedureConsentGroupByArgs> = Prisma.PrismaPromise<
-    Array<
-      PickEnumerable<ProcedureConsentGroupByOutputType, T['by']> &
-        {
-          [P in ((keyof T) & (keyof ProcedureConsentGroupByOutputType))]: P extends '_count'
-            ? T[P] extends boolean
-              ? number
-              : GetScalarType<T[P], ProcedureConsentGroupByOutputType[P]>
-            : GetScalarType<T[P], ProcedureConsentGroupByOutputType[P]>
-        }
-      >
-    >
-
-
-  export type ProcedureConsentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    tenantId?: boolean
-    patientId?: boolean
-    admissionId?: boolean
-    procedureId?: boolean
-    consentType?: boolean
-    procedureName?: boolean
-    procedureCode?: boolean
-    procedureDescription?: boolean
-    procedureRisks?: boolean
-    procedureBenefits?: boolean
-    procedureAlternatives?: boolean
-    expectedOutcome?: boolean
-    recoveryTime?: boolean
-    anesthesiaType?: boolean
-    anesthesiaRisks?: boolean
-    anesthesiologist?: boolean
-    anesthesiologistId?: boolean
-    bloodType?: boolean
-    bloodComponents?: boolean
-    transfusionReason?: boolean
-    transfusionRisks?: boolean
-    bloodSourceType?: boolean
-    surgeonName?: boolean
-    surgeonId?: boolean
-    assistantSurgeons?: boolean
-    consultingDoctors?: boolean
-    scheduledDate?: boolean
-    scheduledTime?: boolean
-    estimatedDuration?: boolean
-    status?: boolean
-    grantedAt?: boolean
-    expiresAt?: boolean
-    revokedAt?: boolean
-    revokedBy?: boolean
-    revokedReason?: boolean
-    patientSignature?: boolean
-    patientSignedAt?: boolean
-    patientUnderstands?: boolean
-    guardianSignature?: boolean
-    guardianName?: boolean
-    guardianRelation?: boolean
-    guardianSignedAt?: boolean
-    witnessSignature?: boolean
-    witnessName?: boolean
-    witnessDesignation?: boolean
-    witnessSignedAt?: boolean
-    doctorSignature?: boolean
-    doctorName?: boolean
-    doctorSignedAt?: boolean
-    consentFormUrl?: boolean
-    consentFormVersion?: boolean
-    consentLanguage?: boolean
-    signedFormUrl?: boolean
-    risksExplained?: boolean
-    benefitsExplained?: boolean
-    alternativesExplained?: boolean
-    questionsAnswered?: boolean
-    patientQuestions?: boolean
-    hasAllergies?: boolean
-    allergyDetails?: boolean
-    hasChronicConditions?: boolean
-    chronicConditionDetails?: boolean
-    currentMedications?: boolean
-    previousSurgeries?: boolean
-    emergencyContactName?: boolean
-    emergencyContactPhone?: boolean
-    emergencyContactRelation?: boolean
-    ipAddress?: boolean
-    userAgent?: boolean
-    deviceInfo?: boolean
-    isDISHACompliant?: boolean
-    isNABLCompliant?: boolean
-    isJCICompliant?: boolean
-    isActive?: boolean
-    remarks?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-    createdBy?: boolean
-    updatedBy?: boolean
-  }, ExtArgs["result"]["procedureConsent"]>
-
-  export type ProcedureConsentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    tenantId?: boolean
-    patientId?: boolean
-    admissionId?: boolean
-    procedureId?: boolean
-    consentType?: boolean
-    procedureName?: boolean
-    procedureCode?: boolean
-    procedureDescription?: boolean
-    procedureRisks?: boolean
-    procedureBenefits?: boolean
-    procedureAlternatives?: boolean
-    expectedOutcome?: boolean
-    recoveryTime?: boolean
-    anesthesiaType?: boolean
-    anesthesiaRisks?: boolean
-    anesthesiologist?: boolean
-    anesthesiologistId?: boolean
-    bloodType?: boolean
-    bloodComponents?: boolean
-    transfusionReason?: boolean
-    transfusionRisks?: boolean
-    bloodSourceType?: boolean
-    surgeonName?: boolean
-    surgeonId?: boolean
-    assistantSurgeons?: boolean
-    consultingDoctors?: boolean
-    scheduledDate?: boolean
-    scheduledTime?: boolean
-    estimatedDuration?: boolean
-    status?: boolean
-    grantedAt?: boolean
-    expiresAt?: boolean
-    revokedAt?: boolean
-    revokedBy?: boolean
-    revokedReason?: boolean
-    patientSignature?: boolean
-    patientSignedAt?: boolean
-    patientUnderstands?: boolean
-    guardianSignature?: boolean
-    guardianName?: boolean
-    guardianRelation?: boolean
-    guardianSignedAt?: boolean
-    witnessSignature?: boolean
-    witnessName?: boolean
-    witnessDesignation?: boolean
-    witnessSignedAt?: boolean
-    doctorSignature?: boolean
-    doctorName?: boolean
-    doctorSignedAt?: boolean
-    consentFormUrl?: boolean
-    consentFormVersion?: boolean
-    consentLanguage?: boolean
-    signedFormUrl?: boolean
-    risksExplained?: boolean
-    benefitsExplained?: boolean
-    alternativesExplained?: boolean
-    questionsAnswered?: boolean
-    patientQuestions?: boolean
-    hasAllergies?: boolean
-    allergyDetails?: boolean
-    hasChronicConditions?: boolean
-    chronicConditionDetails?: boolean
-    currentMedications?: boolean
-    previousSurgeries?: boolean
-    emergencyContactName?: boolean
-    emergencyContactPhone?: boolean
-    emergencyContactRelation?: boolean
-    ipAddress?: boolean
-    userAgent?: boolean
-    deviceInfo?: boolean
-    isDISHACompliant?: boolean
-    isNABLCompliant?: boolean
-    isJCICompliant?: boolean
-    isActive?: boolean
-    remarks?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-    createdBy?: boolean
-    updatedBy?: boolean
-  }, ExtArgs["result"]["procedureConsent"]>
-
-  export type ProcedureConsentSelectScalar = {
-    id?: boolean
-    tenantId?: boolean
-    patientId?: boolean
-    admissionId?: boolean
-    procedureId?: boolean
-    consentType?: boolean
-    procedureName?: boolean
-    procedureCode?: boolean
-    procedureDescription?: boolean
-    procedureRisks?: boolean
-    procedureBenefits?: boolean
-    procedureAlternatives?: boolean
-    expectedOutcome?: boolean
-    recoveryTime?: boolean
-    anesthesiaType?: boolean
-    anesthesiaRisks?: boolean
-    anesthesiologist?: boolean
-    anesthesiologistId?: boolean
-    bloodType?: boolean
-    bloodComponents?: boolean
-    transfusionReason?: boolean
-    transfusionRisks?: boolean
-    bloodSourceType?: boolean
-    surgeonName?: boolean
-    surgeonId?: boolean
-    assistantSurgeons?: boolean
-    consultingDoctors?: boolean
-    scheduledDate?: boolean
-    scheduledTime?: boolean
-    estimatedDuration?: boolean
-    status?: boolean
-    grantedAt?: boolean
-    expiresAt?: boolean
-    revokedAt?: boolean
-    revokedBy?: boolean
-    revokedReason?: boolean
-    patientSignature?: boolean
-    patientSignedAt?: boolean
-    patientUnderstands?: boolean
-    guardianSignature?: boolean
-    guardianName?: boolean
-    guardianRelation?: boolean
-    guardianSignedAt?: boolean
-    witnessSignature?: boolean
-    witnessName?: boolean
-    witnessDesignation?: boolean
-    witnessSignedAt?: boolean
-    doctorSignature?: boolean
-    doctorName?: boolean
-    doctorSignedAt?: boolean
-    consentFormUrl?: boolean
-    consentFormVersion?: boolean
-    consentLanguage?: boolean
-    signedFormUrl?: boolean
-    risksExplained?: boolean
-    benefitsExplained?: boolean
-    alternativesExplained?: boolean
-    questionsAnswered?: boolean
-    patientQuestions?: boolean
-    hasAllergies?: boolean
-    allergyDetails?: boolean
-    hasChronicConditions?: boolean
-    chronicConditionDetails?: boolean
-    currentMedications?: boolean
-    previousSurgeries?: boolean
-    emergencyContactName?: boolean
-    emergencyContactPhone?: boolean
-    emergencyContactRelation?: boolean
-    ipAddress?: boolean
-    userAgent?: boolean
-    deviceInfo?: boolean
-    isDISHACompliant?: boolean
-    isNABLCompliant?: boolean
-    isJCICompliant?: boolean
-    isActive?: boolean
-    remarks?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-    createdBy?: boolean
-    updatedBy?: boolean
-  }
-
-
-  export type $ProcedureConsentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "ProcedureConsent"
-    objects: {}
-    scalars: $Extensions.GetPayloadResult<{
-      id: string
-      tenantId: string
-      patientId: string
-      admissionId: string | null
-      procedureId: string | null
-      consentType: $Enums.ConsentType
-      procedureName: string
-      procedureCode: string | null
-      procedureDescription: string
-      procedureRisks: string
-      procedureBenefits: string
-      procedureAlternatives: string
-      expectedOutcome: string | null
-      recoveryTime: string | null
-      anesthesiaType: string | null
-      anesthesiaRisks: string | null
-      anesthesiologist: string | null
-      anesthesiologistId: string | null
-      bloodType: string | null
-      bloodComponents: string[]
-      transfusionReason: string | null
-      transfusionRisks: string | null
-      bloodSourceType: string | null
-      surgeonName: string | null
-      surgeonId: string | null
-      assistantSurgeons: string[]
-      consultingDoctors: string[]
-      scheduledDate: Date | null
-      scheduledTime: string | null
-      estimatedDuration: number | null
-      status: $Enums.ConsentStatus
-      grantedAt: Date
-      expiresAt: Date | null
-      revokedAt: Date | null
-      revokedBy: string | null
-      revokedReason: string | null
-      patientSignature: string | null
-      patientSignedAt: Date | null
-      patientUnderstands: boolean
-      guardianSignature: string | null
-      guardianName: string | null
-      guardianRelation: string | null
-      guardianSignedAt: Date | null
-      witnessSignature: string | null
-      witnessName: string | null
-      witnessDesignation: string | null
-      witnessSignedAt: Date | null
-      doctorSignature: string | null
-      doctorName: string | null
-      doctorSignedAt: Date | null
-      consentFormUrl: string | null
-      consentFormVersion: string | null
-      consentLanguage: string
-      signedFormUrl: string | null
-      risksExplained: boolean
-      benefitsExplained: boolean
-      alternativesExplained: boolean
-      questionsAnswered: boolean
-      patientQuestions: string | null
-      hasAllergies: boolean
-      allergyDetails: string | null
-      hasChronicConditions: boolean
-      chronicConditionDetails: string | null
-      currentMedications: string | null
-      previousSurgeries: string | null
-      emergencyContactName: string | null
-      emergencyContactPhone: string | null
-      emergencyContactRelation: string | null
-      ipAddress: string | null
-      userAgent: string | null
-      deviceInfo: Prisma.JsonValue | null
-      isDISHACompliant: boolean
-      isNABLCompliant: boolean
-      isJCICompliant: boolean
-      isActive: boolean
-      remarks: string | null
-      createdAt: Date
-      updatedAt: Date
-      createdBy: string | null
-      updatedBy: string | null
-    }, ExtArgs["result"]["procedureConsent"]>
-    composites: {}
-  }
-
-  type ProcedureConsentGetPayload<S extends boolean | null | undefined | ProcedureConsentDefaultArgs> = $Result.GetResult<Prisma.$ProcedureConsentPayload, S>
-
-  type ProcedureConsentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<ProcedureConsentFindManyArgs, 'select' | 'include' | 'distinct'> & {
-      select?: ProcedureConsentCountAggregateInputType | true
-    }
-
-  export interface ProcedureConsentDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ProcedureConsent'], meta: { name: 'ProcedureConsent' } }
-    /**
-     * Find zero or one ProcedureConsent that matches the filter.
-     * @param {ProcedureConsentFindUniqueArgs} args - Arguments to find a ProcedureConsent
-     * @example
-     * // Get one ProcedureConsent
-     * const procedureConsent = await prisma.procedureConsent.findUnique({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUnique<T extends ProcedureConsentFindUniqueArgs>(args: SelectSubset<T, ProcedureConsentFindUniqueArgs<ExtArgs>>): Prisma__ProcedureConsentClient<$Result.GetResult<Prisma.$ProcedureConsentPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
-
-    /**
-     * Find one ProcedureConsent that matches the filter or throw an error with `error.code='P2025'` 
-     * if no matches were found.
-     * @param {ProcedureConsentFindUniqueOrThrowArgs} args - Arguments to find a ProcedureConsent
-     * @example
-     * // Get one ProcedureConsent
-     * const procedureConsent = await prisma.procedureConsent.findUniqueOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUniqueOrThrow<T extends ProcedureConsentFindUniqueOrThrowArgs>(args: SelectSubset<T, ProcedureConsentFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProcedureConsentClient<$Result.GetResult<Prisma.$ProcedureConsentPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
-
-    /**
-     * Find the first ProcedureConsent that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {ProcedureConsentFindFirstArgs} args - Arguments to find a ProcedureConsent
-     * @example
-     * // Get one ProcedureConsent
-     * const procedureConsent = await prisma.procedureConsent.findFirst({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirst<T extends ProcedureConsentFindFirstArgs>(args?: SelectSubset<T, ProcedureConsentFindFirstArgs<ExtArgs>>): Prisma__ProcedureConsentClient<$Result.GetResult<Prisma.$ProcedureConsentPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
-
-    /**
-     * Find the first ProcedureConsent that matches the filter or
-     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {ProcedureConsentFindFirstOrThrowArgs} args - Arguments to find a ProcedureConsent
-     * @example
-     * // Get one ProcedureConsent
-     * const procedureConsent = await prisma.procedureConsent.findFirstOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirstOrThrow<T extends ProcedureConsentFindFirstOrThrowArgs>(args?: SelectSubset<T, ProcedureConsentFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProcedureConsentClient<$Result.GetResult<Prisma.$ProcedureConsentPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
-
-    /**
-     * Find zero or more ProcedureConsents that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {ProcedureConsentFindManyArgs} args - Arguments to filter and select certain fields only.
-     * @example
-     * // Get all ProcedureConsents
-     * const procedureConsents = await prisma.procedureConsent.findMany()
-     * 
-     * // Get first 10 ProcedureConsents
-     * const procedureConsents = await prisma.procedureConsent.findMany({ take: 10 })
-     * 
-     * // Only select the `id`
-     * const procedureConsentWithIdOnly = await prisma.procedureConsent.findMany({ select: { id: true } })
-     * 
-     */
-    findMany<T extends ProcedureConsentFindManyArgs>(args?: SelectSubset<T, ProcedureConsentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProcedureConsentPayload<ExtArgs>, T, "findMany">>
-
-    /**
-     * Create a ProcedureConsent.
-     * @param {ProcedureConsentCreateArgs} args - Arguments to create a ProcedureConsent.
-     * @example
-     * // Create one ProcedureConsent
-     * const ProcedureConsent = await prisma.procedureConsent.create({
-     *   data: {
-     *     // ... data to create a ProcedureConsent
-     *   }
-     * })
-     * 
-     */
-    create<T extends ProcedureConsentCreateArgs>(args: SelectSubset<T, ProcedureConsentCreateArgs<ExtArgs>>): Prisma__ProcedureConsentClient<$Result.GetResult<Prisma.$ProcedureConsentPayload<ExtArgs>, T, "create">, never, ExtArgs>
-
-    /**
-     * Create many ProcedureConsents.
-     * @param {ProcedureConsentCreateManyArgs} args - Arguments to create many ProcedureConsents.
-     * @example
-     * // Create many ProcedureConsents
-     * const procedureConsent = await prisma.procedureConsent.createMany({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *     
-     */
-    createMany<T extends ProcedureConsentCreateManyArgs>(args?: SelectSubset<T, ProcedureConsentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create many ProcedureConsents and returns the data saved in the database.
-     * @param {ProcedureConsentCreateManyAndReturnArgs} args - Arguments to create many ProcedureConsents.
-     * @example
-     * // Create many ProcedureConsents
-     * const procedureConsent = await prisma.procedureConsent.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many ProcedureConsents and only return the `id`
-     * const procedureConsentWithIdOnly = await prisma.procedureConsent.createManyAndReturn({ 
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends ProcedureConsentCreateManyAndReturnArgs>(args?: SelectSubset<T, ProcedureConsentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProcedureConsentPayload<ExtArgs>, T, "createManyAndReturn">>
-
-    /**
-     * Delete a ProcedureConsent.
-     * @param {ProcedureConsentDeleteArgs} args - Arguments to delete one ProcedureConsent.
-     * @example
-     * // Delete one ProcedureConsent
-     * const ProcedureConsent = await prisma.procedureConsent.delete({
-     *   where: {
-     *     // ... filter to delete one ProcedureConsent
-     *   }
-     * })
-     * 
-     */
-    delete<T extends ProcedureConsentDeleteArgs>(args: SelectSubset<T, ProcedureConsentDeleteArgs<ExtArgs>>): Prisma__ProcedureConsentClient<$Result.GetResult<Prisma.$ProcedureConsentPayload<ExtArgs>, T, "delete">, never, ExtArgs>
-
-    /**
-     * Update one ProcedureConsent.
-     * @param {ProcedureConsentUpdateArgs} args - Arguments to update one ProcedureConsent.
-     * @example
-     * // Update one ProcedureConsent
-     * const procedureConsent = await prisma.procedureConsent.update({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    update<T extends ProcedureConsentUpdateArgs>(args: SelectSubset<T, ProcedureConsentUpdateArgs<ExtArgs>>): Prisma__ProcedureConsentClient<$Result.GetResult<Prisma.$ProcedureConsentPayload<ExtArgs>, T, "update">, never, ExtArgs>
-
-    /**
-     * Delete zero or more ProcedureConsents.
-     * @param {ProcedureConsentDeleteManyArgs} args - Arguments to filter ProcedureConsents to delete.
-     * @example
-     * // Delete a few ProcedureConsents
-     * const { count } = await prisma.procedureConsent.deleteMany({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     * 
-     */
-    deleteMany<T extends ProcedureConsentDeleteManyArgs>(args?: SelectSubset<T, ProcedureConsentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more ProcedureConsents.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {ProcedureConsentUpdateManyArgs} args - Arguments to update one or more rows.
-     * @example
-     * // Update many ProcedureConsents
-     * const procedureConsent = await prisma.procedureConsent.updateMany({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    updateMany<T extends ProcedureConsentUpdateManyArgs>(args: SelectSubset<T, ProcedureConsentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create or update one ProcedureConsent.
-     * @param {ProcedureConsentUpsertArgs} args - Arguments to update or create a ProcedureConsent.
-     * @example
-     * // Update or create a ProcedureConsent
-     * const procedureConsent = await prisma.procedureConsent.upsert({
-     *   create: {
-     *     // ... data to create a ProcedureConsent
-     *   },
-     *   update: {
-     *     // ... in case it already exists, update
-     *   },
-     *   where: {
-     *     // ... the filter for the ProcedureConsent we want to update
-     *   }
-     * })
-     */
-    upsert<T extends ProcedureConsentUpsertArgs>(args: SelectSubset<T, ProcedureConsentUpsertArgs<ExtArgs>>): Prisma__ProcedureConsentClient<$Result.GetResult<Prisma.$ProcedureConsentPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
-
-
-    /**
-     * Count the number of ProcedureConsents.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {ProcedureConsentCountArgs} args - Arguments to filter ProcedureConsents to count.
-     * @example
-     * // Count the number of ProcedureConsents
-     * const count = await prisma.procedureConsent.count({
-     *   where: {
-     *     // ... the filter for the ProcedureConsents we want to count
-     *   }
-     * })
-    **/
-    count<T extends ProcedureConsentCountArgs>(
-      args?: Subset<T, ProcedureConsentCountArgs>,
-    ): Prisma.PrismaPromise<
-      T extends $Utils.Record<'select', any>
-        ? T['select'] extends true
-          ? number
-          : GetScalarType<T['select'], ProcedureConsentCountAggregateOutputType>
-        : number
-    >
-
-    /**
-     * Allows you to perform aggregations operations on a ProcedureConsent.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {ProcedureConsentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
-     * @example
-     * // Ordered by age ascending
-     * // Where email contains prisma.io
-     * // Limited to the 10 users
-     * const aggregations = await prisma.user.aggregate({
-     *   _avg: {
-     *     age: true,
-     *   },
-     *   where: {
-     *     email: {
-     *       contains: "prisma.io",
-     *     },
-     *   },
-     *   orderBy: {
-     *     age: "asc",
-     *   },
-     *   take: 10,
-     * })
-    **/
-    aggregate<T extends ProcedureConsentAggregateArgs>(args: Subset<T, ProcedureConsentAggregateArgs>): Prisma.PrismaPromise<GetProcedureConsentAggregateType<T>>
-
-    /**
-     * Group by ProcedureConsent.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {ProcedureConsentGroupByArgs} args - Group by arguments.
-     * @example
-     * // Group by city, order by createdAt, get count
-     * const result = await prisma.user.groupBy({
-     *   by: ['city', 'createdAt'],
-     *   orderBy: {
-     *     createdAt: true
-     *   },
-     *   _count: {
-     *     _all: true
-     *   },
-     * })
-     * 
-    **/
-    groupBy<
-      T extends ProcedureConsentGroupByArgs,
-      HasSelectOrTake extends Or<
-        Extends<'skip', Keys<T>>,
-        Extends<'take', Keys<T>>
-      >,
-      OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: ProcedureConsentGroupByArgs['orderBy'] }
-        : { orderBy?: ProcedureConsentGroupByArgs['orderBy'] },
-      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
-      ByFields extends MaybeTupleToUnion<T['by']>,
-      ByValid extends Has<ByFields, OrderFields>,
-      HavingFields extends GetHavingFields<T['having']>,
-      HavingValid extends Has<ByFields, HavingFields>,
-      ByEmpty extends T['by'] extends never[] ? True : False,
-      InputErrors extends ByEmpty extends True
-      ? `Error: "by" must not be empty.`
-      : HavingValid extends False
-      ? {
-          [P in HavingFields]: P extends ByFields
-            ? never
-            : P extends string
-            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
-            : [
-                Error,
-                'Field ',
-                P,
-                ` in "having" needs to be provided in "by"`,
-              ]
-        }[HavingFields]
-      : 'take' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "take", you also need to provide "orderBy"'
-      : 'skip' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "skip", you also need to provide "orderBy"'
-      : ByValid extends True
-      ? {}
-      : {
-          [P in OrderFields]: P extends ByFields
-            ? never
-            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-        }[OrderFields]
-    >(args: SubsetIntersection<T, ProcedureConsentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProcedureConsentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
-  /**
-   * Fields of the ProcedureConsent model
-   */
-  readonly fields: ProcedureConsentFieldRefs;
-  }
-
-  /**
-   * The delegate class that acts as a "Promise-like" for ProcedureConsent.
-   * Why is this prefixed with `Prisma__`?
-   * Because we want to prevent naming conflicts as mentioned in
-   * https://github.com/prisma/prisma-client-js/issues/707
-   */
-  export interface Prisma__ProcedureConsentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
-    readonly [Symbol.toStringTag]: "PrismaPromise"
-    /**
-     * Attaches callbacks for the resolution and/or rejection of the Promise.
-     * @param onfulfilled The callback to execute when the Promise is resolved.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of which ever callback is executed.
-     */
-    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
-    /**
-     * Attaches a callback for only the rejection of the Promise.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of the callback.
-     */
-    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
-    /**
-     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
-     * resolved value cannot be modified from the callback.
-     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
-     * @returns A Promise for the completion of the callback.
-     */
-    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
-  }
-
-
-
-
-  /**
-   * Fields of the ProcedureConsent model
-   */ 
-  interface ProcedureConsentFieldRefs {
-    readonly id: FieldRef<"ProcedureConsent", 'String'>
-    readonly tenantId: FieldRef<"ProcedureConsent", 'String'>
-    readonly patientId: FieldRef<"ProcedureConsent", 'String'>
-    readonly admissionId: FieldRef<"ProcedureConsent", 'String'>
-    readonly procedureId: FieldRef<"ProcedureConsent", 'String'>
-    readonly consentType: FieldRef<"ProcedureConsent", 'ConsentType'>
-    readonly procedureName: FieldRef<"ProcedureConsent", 'String'>
-    readonly procedureCode: FieldRef<"ProcedureConsent", 'String'>
-    readonly procedureDescription: FieldRef<"ProcedureConsent", 'String'>
-    readonly procedureRisks: FieldRef<"ProcedureConsent", 'String'>
-    readonly procedureBenefits: FieldRef<"ProcedureConsent", 'String'>
-    readonly procedureAlternatives: FieldRef<"ProcedureConsent", 'String'>
-    readonly expectedOutcome: FieldRef<"ProcedureConsent", 'String'>
-    readonly recoveryTime: FieldRef<"ProcedureConsent", 'String'>
-    readonly anesthesiaType: FieldRef<"ProcedureConsent", 'String'>
-    readonly anesthesiaRisks: FieldRef<"ProcedureConsent", 'String'>
-    readonly anesthesiologist: FieldRef<"ProcedureConsent", 'String'>
-    readonly anesthesiologistId: FieldRef<"ProcedureConsent", 'String'>
-    readonly bloodType: FieldRef<"ProcedureConsent", 'String'>
-    readonly bloodComponents: FieldRef<"ProcedureConsent", 'String[]'>
-    readonly transfusionReason: FieldRef<"ProcedureConsent", 'String'>
-    readonly transfusionRisks: FieldRef<"ProcedureConsent", 'String'>
-    readonly bloodSourceType: FieldRef<"ProcedureConsent", 'String'>
-    readonly surgeonName: FieldRef<"ProcedureConsent", 'String'>
-    readonly surgeonId: FieldRef<"ProcedureConsent", 'String'>
-    readonly assistantSurgeons: FieldRef<"ProcedureConsent", 'String[]'>
-    readonly consultingDoctors: FieldRef<"ProcedureConsent", 'String[]'>
-    readonly scheduledDate: FieldRef<"ProcedureConsent", 'DateTime'>
-    readonly scheduledTime: FieldRef<"ProcedureConsent", 'String'>
-    readonly estimatedDuration: FieldRef<"ProcedureConsent", 'Int'>
-    readonly status: FieldRef<"ProcedureConsent", 'ConsentStatus'>
-    readonly grantedAt: FieldRef<"ProcedureConsent", 'DateTime'>
-    readonly expiresAt: FieldRef<"ProcedureConsent", 'DateTime'>
-    readonly revokedAt: FieldRef<"ProcedureConsent", 'DateTime'>
-    readonly revokedBy: FieldRef<"ProcedureConsent", 'String'>
-    readonly revokedReason: FieldRef<"ProcedureConsent", 'String'>
-    readonly patientSignature: FieldRef<"ProcedureConsent", 'String'>
-    readonly patientSignedAt: FieldRef<"ProcedureConsent", 'DateTime'>
-    readonly patientUnderstands: FieldRef<"ProcedureConsent", 'Boolean'>
-    readonly guardianSignature: FieldRef<"ProcedureConsent", 'String'>
-    readonly guardianName: FieldRef<"ProcedureConsent", 'String'>
-    readonly guardianRelation: FieldRef<"ProcedureConsent", 'String'>
-    readonly guardianSignedAt: FieldRef<"ProcedureConsent", 'DateTime'>
-    readonly witnessSignature: FieldRef<"ProcedureConsent", 'String'>
-    readonly witnessName: FieldRef<"ProcedureConsent", 'String'>
-    readonly witnessDesignation: FieldRef<"ProcedureConsent", 'String'>
-    readonly witnessSignedAt: FieldRef<"ProcedureConsent", 'DateTime'>
-    readonly doctorSignature: FieldRef<"ProcedureConsent", 'String'>
-    readonly doctorName: FieldRef<"ProcedureConsent", 'String'>
-    readonly doctorSignedAt: FieldRef<"ProcedureConsent", 'DateTime'>
-    readonly consentFormUrl: FieldRef<"ProcedureConsent", 'String'>
-    readonly consentFormVersion: FieldRef<"ProcedureConsent", 'String'>
-    readonly consentLanguage: FieldRef<"ProcedureConsent", 'String'>
-    readonly signedFormUrl: FieldRef<"ProcedureConsent", 'String'>
-    readonly risksExplained: FieldRef<"ProcedureConsent", 'Boolean'>
-    readonly benefitsExplained: FieldRef<"ProcedureConsent", 'Boolean'>
-    readonly alternativesExplained: FieldRef<"ProcedureConsent", 'Boolean'>
-    readonly questionsAnswered: FieldRef<"ProcedureConsent", 'Boolean'>
-    readonly patientQuestions: FieldRef<"ProcedureConsent", 'String'>
-    readonly hasAllergies: FieldRef<"ProcedureConsent", 'Boolean'>
-    readonly allergyDetails: FieldRef<"ProcedureConsent", 'String'>
-    readonly hasChronicConditions: FieldRef<"ProcedureConsent", 'Boolean'>
-    readonly chronicConditionDetails: FieldRef<"ProcedureConsent", 'String'>
-    readonly currentMedications: FieldRef<"ProcedureConsent", 'String'>
-    readonly previousSurgeries: FieldRef<"ProcedureConsent", 'String'>
-    readonly emergencyContactName: FieldRef<"ProcedureConsent", 'String'>
-    readonly emergencyContactPhone: FieldRef<"ProcedureConsent", 'String'>
-    readonly emergencyContactRelation: FieldRef<"ProcedureConsent", 'String'>
-    readonly ipAddress: FieldRef<"ProcedureConsent", 'String'>
-    readonly userAgent: FieldRef<"ProcedureConsent", 'String'>
-    readonly deviceInfo: FieldRef<"ProcedureConsent", 'Json'>
-    readonly isDISHACompliant: FieldRef<"ProcedureConsent", 'Boolean'>
-    readonly isNABLCompliant: FieldRef<"ProcedureConsent", 'Boolean'>
-    readonly isJCICompliant: FieldRef<"ProcedureConsent", 'Boolean'>
-    readonly isActive: FieldRef<"ProcedureConsent", 'Boolean'>
-    readonly remarks: FieldRef<"ProcedureConsent", 'String'>
-    readonly createdAt: FieldRef<"ProcedureConsent", 'DateTime'>
-    readonly updatedAt: FieldRef<"ProcedureConsent", 'DateTime'>
-    readonly createdBy: FieldRef<"ProcedureConsent", 'String'>
-    readonly updatedBy: FieldRef<"ProcedureConsent", 'String'>
-  }
-    
-
-  // Custom InputTypes
-  /**
-   * ProcedureConsent findUnique
-   */
-  export type ProcedureConsentFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the ProcedureConsent
-     */
-    select?: ProcedureConsentSelect<ExtArgs> | null
-    /**
-     * Filter, which ProcedureConsent to fetch.
-     */
-    where: ProcedureConsentWhereUniqueInput
-  }
-
-  /**
-   * ProcedureConsent findUniqueOrThrow
-   */
-  export type ProcedureConsentFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the ProcedureConsent
-     */
-    select?: ProcedureConsentSelect<ExtArgs> | null
-    /**
-     * Filter, which ProcedureConsent to fetch.
-     */
-    where: ProcedureConsentWhereUniqueInput
-  }
-
-  /**
-   * ProcedureConsent findFirst
-   */
-  export type ProcedureConsentFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the ProcedureConsent
-     */
-    select?: ProcedureConsentSelect<ExtArgs> | null
-    /**
-     * Filter, which ProcedureConsent to fetch.
-     */
-    where?: ProcedureConsentWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of ProcedureConsents to fetch.
-     */
-    orderBy?: ProcedureConsentOrderByWithRelationInput | ProcedureConsentOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for ProcedureConsents.
-     */
-    cursor?: ProcedureConsentWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` ProcedureConsents from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` ProcedureConsents.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of ProcedureConsents.
-     */
-    distinct?: ProcedureConsentScalarFieldEnum | ProcedureConsentScalarFieldEnum[]
-  }
-
-  /**
-   * ProcedureConsent findFirstOrThrow
-   */
-  export type ProcedureConsentFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the ProcedureConsent
-     */
-    select?: ProcedureConsentSelect<ExtArgs> | null
-    /**
-     * Filter, which ProcedureConsent to fetch.
-     */
-    where?: ProcedureConsentWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of ProcedureConsents to fetch.
-     */
-    orderBy?: ProcedureConsentOrderByWithRelationInput | ProcedureConsentOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for ProcedureConsents.
-     */
-    cursor?: ProcedureConsentWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` ProcedureConsents from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` ProcedureConsents.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of ProcedureConsents.
-     */
-    distinct?: ProcedureConsentScalarFieldEnum | ProcedureConsentScalarFieldEnum[]
-  }
-
-  /**
-   * ProcedureConsent findMany
-   */
-  export type ProcedureConsentFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the ProcedureConsent
-     */
-    select?: ProcedureConsentSelect<ExtArgs> | null
-    /**
-     * Filter, which ProcedureConsents to fetch.
-     */
-    where?: ProcedureConsentWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of ProcedureConsents to fetch.
-     */
-    orderBy?: ProcedureConsentOrderByWithRelationInput | ProcedureConsentOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for listing ProcedureConsents.
-     */
-    cursor?: ProcedureConsentWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` ProcedureConsents from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` ProcedureConsents.
-     */
-    skip?: number
-    distinct?: ProcedureConsentScalarFieldEnum | ProcedureConsentScalarFieldEnum[]
-  }
-
-  /**
-   * ProcedureConsent create
-   */
-  export type ProcedureConsentCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the ProcedureConsent
-     */
-    select?: ProcedureConsentSelect<ExtArgs> | null
-    /**
-     * The data needed to create a ProcedureConsent.
-     */
-    data: XOR<ProcedureConsentCreateInput, ProcedureConsentUncheckedCreateInput>
-  }
-
-  /**
-   * ProcedureConsent createMany
-   */
-  export type ProcedureConsentCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to create many ProcedureConsents.
-     */
-    data: ProcedureConsentCreateManyInput | ProcedureConsentCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * ProcedureConsent createManyAndReturn
-   */
-  export type ProcedureConsentCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the ProcedureConsent
-     */
-    select?: ProcedureConsentSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * The data used to create many ProcedureConsents.
-     */
-    data: ProcedureConsentCreateManyInput | ProcedureConsentCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * ProcedureConsent update
-   */
-  export type ProcedureConsentUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the ProcedureConsent
-     */
-    select?: ProcedureConsentSelect<ExtArgs> | null
-    /**
-     * The data needed to update a ProcedureConsent.
-     */
-    data: XOR<ProcedureConsentUpdateInput, ProcedureConsentUncheckedUpdateInput>
-    /**
-     * Choose, which ProcedureConsent to update.
-     */
-    where: ProcedureConsentWhereUniqueInput
-  }
-
-  /**
-   * ProcedureConsent updateMany
-   */
-  export type ProcedureConsentUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to update ProcedureConsents.
-     */
-    data: XOR<ProcedureConsentUpdateManyMutationInput, ProcedureConsentUncheckedUpdateManyInput>
-    /**
-     * Filter which ProcedureConsents to update
-     */
-    where?: ProcedureConsentWhereInput
-  }
-
-  /**
-   * ProcedureConsent upsert
-   */
-  export type ProcedureConsentUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the ProcedureConsent
-     */
-    select?: ProcedureConsentSelect<ExtArgs> | null
-    /**
-     * The filter to search for the ProcedureConsent to update in case it exists.
-     */
-    where: ProcedureConsentWhereUniqueInput
-    /**
-     * In case the ProcedureConsent found by the `where` argument doesn't exist, create a new ProcedureConsent with this data.
-     */
-    create: XOR<ProcedureConsentCreateInput, ProcedureConsentUncheckedCreateInput>
-    /**
-     * In case the ProcedureConsent was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<ProcedureConsentUpdateInput, ProcedureConsentUncheckedUpdateInput>
-  }
-
-  /**
-   * ProcedureConsent delete
-   */
-  export type ProcedureConsentDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the ProcedureConsent
-     */
-    select?: ProcedureConsentSelect<ExtArgs> | null
-    /**
-     * Filter which ProcedureConsent to delete.
-     */
-    where: ProcedureConsentWhereUniqueInput
-  }
-
-  /**
-   * ProcedureConsent deleteMany
-   */
-  export type ProcedureConsentDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which ProcedureConsents to delete
-     */
-    where?: ProcedureConsentWhereInput
-  }
-
-  /**
-   * ProcedureConsent without action
-   */
-  export type ProcedureConsentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the ProcedureConsent
-     */
-    select?: ProcedureConsentSelect<ExtArgs> | null
-  }
-
-
-  /**
-   * Model ConsentTemplate
-   */
-
-  export type AggregateConsentTemplate = {
-    _count: ConsentTemplateCountAggregateOutputType | null
-    _avg: ConsentTemplateAvgAggregateOutputType | null
-    _sum: ConsentTemplateSumAggregateOutputType | null
-    _min: ConsentTemplateMinAggregateOutputType | null
-    _max: ConsentTemplateMaxAggregateOutputType | null
-  }
-
-  export type ConsentTemplateAvgAggregateOutputType = {
-    usageCount: number | null
-  }
-
-  export type ConsentTemplateSumAggregateOutputType = {
-    usageCount: number | null
-  }
-
-  export type ConsentTemplateMinAggregateOutputType = {
-    id: string | null
-    tenantId: string | null
-    templateName: string | null
-    templateCode: string | null
+    code: string | null
+    name: string | null
+    version: string | null
     consentType: $Enums.ConsentType | null
     category: string | null
-    title: string | null
-    description: string | null
-    content: string | null
-    contentLanguage: string | null
-    version: string | null
-    versionDate: Date | null
-    previousVersionId: string | null
-    validFrom: Date | null
-    validUntil: Date | null
+    triggerEvent: string | null
+    isRequired: boolean | null
+    defaultDurationDays: number | null
+    isRenewable: boolean | null
+    witnessRequired: boolean | null
     isActive: boolean | null
-    isDefault: boolean | null
-    isDISHACompliant: boolean | null
-    isABDMCompliant: boolean | null
-    complianceNotes: string | null
-    isApproved: boolean | null
-    approvedBy: string | null
-    approvedAt: Date | null
-    approvalNotes: string | null
-    usageCount: number | null
-    lastUsedAt: Date | null
-    templateFileUrl: string | null
-    templateFormat: string | null
-    remarks: string | null
+    effectiveFrom: Date | null
+    effectiveTo: Date | null
+    createdBy: string | null
     createdAt: Date | null
     updatedAt: Date | null
-    createdBy: string | null
-    updatedBy: string | null
   }
 
-  export type ConsentTemplateMaxAggregateOutputType = {
+  export type ConsentFormTemplateMaxAggregateOutputType = {
     id: string | null
     tenantId: string | null
-    templateName: string | null
-    templateCode: string | null
+    code: string | null
+    name: string | null
+    version: string | null
     consentType: $Enums.ConsentType | null
     category: string | null
-    title: string | null
-    description: string | null
-    content: string | null
-    contentLanguage: string | null
-    version: string | null
-    versionDate: Date | null
-    previousVersionId: string | null
-    validFrom: Date | null
-    validUntil: Date | null
+    triggerEvent: string | null
+    isRequired: boolean | null
+    defaultDurationDays: number | null
+    isRenewable: boolean | null
+    witnessRequired: boolean | null
     isActive: boolean | null
-    isDefault: boolean | null
-    isDISHACompliant: boolean | null
-    isABDMCompliant: boolean | null
-    complianceNotes: string | null
-    isApproved: boolean | null
-    approvedBy: string | null
-    approvedAt: Date | null
-    approvalNotes: string | null
-    usageCount: number | null
-    lastUsedAt: Date | null
-    templateFileUrl: string | null
-    templateFormat: string | null
-    remarks: string | null
+    effectiveFrom: Date | null
+    effectiveTo: Date | null
+    createdBy: string | null
     createdAt: Date | null
     updatedAt: Date | null
-    createdBy: string | null
-    updatedBy: string | null
   }
 
-  export type ConsentTemplateCountAggregateOutputType = {
+  export type ConsentFormTemplateCountAggregateOutputType = {
     id: number
     tenantId: number
-    templateName: number
-    templateCode: number
+    code: number
+    name: number
+    version: number
     consentType: number
     category: number
-    title: number
-    description: number
+    triggerEvent: number
+    isRequired: number
+    departments: number
+    defaultDurationDays: number
+    isRenewable: number
+    allowedSignatories: number
+    witnessRequired: number
+    signatureMethods: number
+    dataScope: number
     content: number
-    contentLanguage: number
-    translations: number
-    sections: number
-    requiredSignatures: number
-    requiredFields: number
-    version: number
-    versionDate: number
-    previousVersionId: number
-    validFrom: number
-    validUntil: number
     isActive: number
-    isDefault: number
-    isDISHACompliant: number
-    isABDMCompliant: number
-    complianceNotes: number
-    isApproved: number
-    approvedBy: number
-    approvedAt: number
-    approvalNotes: number
-    usageCount: number
-    lastUsedAt: number
-    templateFileUrl: number
-    templateFormat: number
-    remarks: number
+    effectiveFrom: number
+    effectiveTo: number
+    createdBy: number
     createdAt: number
     updatedAt: number
-    createdBy: number
-    updatedBy: number
     _all: number
   }
 
 
-  export type ConsentTemplateAvgAggregateInputType = {
-    usageCount?: true
+  export type ConsentFormTemplateAvgAggregateInputType = {
+    defaultDurationDays?: true
   }
 
-  export type ConsentTemplateSumAggregateInputType = {
-    usageCount?: true
+  export type ConsentFormTemplateSumAggregateInputType = {
+    defaultDurationDays?: true
   }
 
-  export type ConsentTemplateMinAggregateInputType = {
+  export type ConsentFormTemplateMinAggregateInputType = {
     id?: true
     tenantId?: true
-    templateName?: true
-    templateCode?: true
+    code?: true
+    name?: true
+    version?: true
     consentType?: true
     category?: true
-    title?: true
-    description?: true
-    content?: true
-    contentLanguage?: true
-    version?: true
-    versionDate?: true
-    previousVersionId?: true
-    validFrom?: true
-    validUntil?: true
+    triggerEvent?: true
+    isRequired?: true
+    defaultDurationDays?: true
+    isRenewable?: true
+    witnessRequired?: true
     isActive?: true
-    isDefault?: true
-    isDISHACompliant?: true
-    isABDMCompliant?: true
-    complianceNotes?: true
-    isApproved?: true
-    approvedBy?: true
-    approvedAt?: true
-    approvalNotes?: true
-    usageCount?: true
-    lastUsedAt?: true
-    templateFileUrl?: true
-    templateFormat?: true
-    remarks?: true
+    effectiveFrom?: true
+    effectiveTo?: true
+    createdBy?: true
     createdAt?: true
     updatedAt?: true
-    createdBy?: true
-    updatedBy?: true
   }
 
-  export type ConsentTemplateMaxAggregateInputType = {
+  export type ConsentFormTemplateMaxAggregateInputType = {
     id?: true
     tenantId?: true
-    templateName?: true
-    templateCode?: true
+    code?: true
+    name?: true
+    version?: true
     consentType?: true
     category?: true
-    title?: true
-    description?: true
-    content?: true
-    contentLanguage?: true
-    version?: true
-    versionDate?: true
-    previousVersionId?: true
-    validFrom?: true
-    validUntil?: true
+    triggerEvent?: true
+    isRequired?: true
+    defaultDurationDays?: true
+    isRenewable?: true
+    witnessRequired?: true
     isActive?: true
-    isDefault?: true
-    isDISHACompliant?: true
-    isABDMCompliant?: true
-    complianceNotes?: true
-    isApproved?: true
-    approvedBy?: true
-    approvedAt?: true
-    approvalNotes?: true
-    usageCount?: true
-    lastUsedAt?: true
-    templateFileUrl?: true
-    templateFormat?: true
-    remarks?: true
+    effectiveFrom?: true
+    effectiveTo?: true
+    createdBy?: true
     createdAt?: true
     updatedAt?: true
-    createdBy?: true
-    updatedBy?: true
   }
 
-  export type ConsentTemplateCountAggregateInputType = {
+  export type ConsentFormTemplateCountAggregateInputType = {
     id?: true
     tenantId?: true
-    templateName?: true
-    templateCode?: true
+    code?: true
+    name?: true
+    version?: true
     consentType?: true
     category?: true
-    title?: true
-    description?: true
+    triggerEvent?: true
+    isRequired?: true
+    departments?: true
+    defaultDurationDays?: true
+    isRenewable?: true
+    allowedSignatories?: true
+    witnessRequired?: true
+    signatureMethods?: true
+    dataScope?: true
     content?: true
-    contentLanguage?: true
-    translations?: true
-    sections?: true
-    requiredSignatures?: true
-    requiredFields?: true
-    version?: true
-    versionDate?: true
-    previousVersionId?: true
-    validFrom?: true
-    validUntil?: true
     isActive?: true
-    isDefault?: true
-    isDISHACompliant?: true
-    isABDMCompliant?: true
-    complianceNotes?: true
-    isApproved?: true
-    approvedBy?: true
-    approvedAt?: true
-    approvalNotes?: true
-    usageCount?: true
-    lastUsedAt?: true
-    templateFileUrl?: true
-    templateFormat?: true
-    remarks?: true
+    effectiveFrom?: true
+    effectiveTo?: true
+    createdBy?: true
     createdAt?: true
     updatedAt?: true
-    createdBy?: true
-    updatedBy?: true
     _all?: true
   }
 
-  export type ConsentTemplateAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsentFormTemplateAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which ConsentTemplate to aggregate.
+     * Filter which ConsentFormTemplate to aggregate.
      */
-    where?: ConsentTemplateWhereInput
+    where?: ConsentFormTemplateWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of ConsentTemplates to fetch.
+     * Determine the order of ConsentFormTemplates to fetch.
      */
-    orderBy?: ConsentTemplateOrderByWithRelationInput | ConsentTemplateOrderByWithRelationInput[]
+    orderBy?: ConsentFormTemplateOrderByWithRelationInput | ConsentFormTemplateOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
      * Sets the start position
      */
-    cursor?: ConsentTemplateWhereUniqueInput
+    cursor?: ConsentFormTemplateWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` ConsentTemplates from the position of the cursor.
+     * Take `±n` ConsentFormTemplates from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` ConsentTemplates.
+     * Skip the first `n` ConsentFormTemplates.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
-     * Count returned ConsentTemplates
+     * Count returned ConsentFormTemplates
     **/
-    _count?: true | ConsentTemplateCountAggregateInputType
+    _count?: true | ConsentFormTemplateCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to average
     **/
-    _avg?: ConsentTemplateAvgAggregateInputType
+    _avg?: ConsentFormTemplateAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to sum
     **/
-    _sum?: ConsentTemplateSumAggregateInputType
+    _sum?: ConsentFormTemplateSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the minimum value
     **/
-    _min?: ConsentTemplateMinAggregateInputType
+    _min?: ConsentFormTemplateMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the maximum value
     **/
-    _max?: ConsentTemplateMaxAggregateInputType
+    _max?: ConsentFormTemplateMaxAggregateInputType
   }
 
-  export type GetConsentTemplateAggregateType<T extends ConsentTemplateAggregateArgs> = {
-        [P in keyof T & keyof AggregateConsentTemplate]: P extends '_count' | 'count'
+  export type GetConsentFormTemplateAggregateType<T extends ConsentFormTemplateAggregateArgs> = {
+        [P in keyof T & keyof AggregateConsentFormTemplate]: P extends '_count' | 'count'
       ? T[P] extends true
         ? number
-        : GetScalarType<T[P], AggregateConsentTemplate[P]>
-      : GetScalarType<T[P], AggregateConsentTemplate[P]>
+        : GetScalarType<T[P], AggregateConsentFormTemplate[P]>
+      : GetScalarType<T[P], AggregateConsentFormTemplate[P]>
   }
 
 
 
 
-  export type ConsentTemplateGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: ConsentTemplateWhereInput
-    orderBy?: ConsentTemplateOrderByWithAggregationInput | ConsentTemplateOrderByWithAggregationInput[]
-    by: ConsentTemplateScalarFieldEnum[] | ConsentTemplateScalarFieldEnum
-    having?: ConsentTemplateScalarWhereWithAggregatesInput
+  export type ConsentFormTemplateGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ConsentFormTemplateWhereInput
+    orderBy?: ConsentFormTemplateOrderByWithAggregationInput | ConsentFormTemplateOrderByWithAggregationInput[]
+    by: ConsentFormTemplateScalarFieldEnum[] | ConsentFormTemplateScalarFieldEnum
+    having?: ConsentFormTemplateScalarWhereWithAggregatesInput
     take?: number
     skip?: number
-    _count?: ConsentTemplateCountAggregateInputType | true
-    _avg?: ConsentTemplateAvgAggregateInputType
-    _sum?: ConsentTemplateSumAggregateInputType
-    _min?: ConsentTemplateMinAggregateInputType
-    _max?: ConsentTemplateMaxAggregateInputType
+    _count?: ConsentFormTemplateCountAggregateInputType | true
+    _avg?: ConsentFormTemplateAvgAggregateInputType
+    _sum?: ConsentFormTemplateSumAggregateInputType
+    _min?: ConsentFormTemplateMinAggregateInputType
+    _max?: ConsentFormTemplateMaxAggregateInputType
   }
 
-  export type ConsentTemplateGroupByOutputType = {
+  export type ConsentFormTemplateGroupByOutputType = {
     id: string
     tenantId: string
-    templateName: string
-    templateCode: string
-    consentType: $Enums.ConsentType
-    category: string
-    title: string
-    description: string
-    content: string
-    contentLanguage: string
-    translations: JsonValue | null
-    sections: JsonValue | null
-    requiredSignatures: string[]
-    requiredFields: string[]
+    code: string
+    name: string
     version: string
-    versionDate: Date
-    previousVersionId: string | null
-    validFrom: Date
-    validUntil: Date | null
+    consentType: $Enums.ConsentType
+    category: string | null
+    triggerEvent: string
+    isRequired: boolean
+    departments: string[]
+    defaultDurationDays: number | null
+    isRenewable: boolean
+    allowedSignatories: string[]
+    witnessRequired: boolean
+    signatureMethods: string[]
+    dataScope: string[]
+    content: JsonValue
     isActive: boolean
-    isDefault: boolean
-    isDISHACompliant: boolean
-    isABDMCompliant: boolean
-    complianceNotes: string | null
-    isApproved: boolean
-    approvedBy: string | null
-    approvedAt: Date | null
-    approvalNotes: string | null
-    usageCount: number
-    lastUsedAt: Date | null
-    templateFileUrl: string | null
-    templateFormat: string | null
-    remarks: string | null
+    effectiveFrom: Date
+    effectiveTo: Date | null
+    createdBy: string
     createdAt: Date
     updatedAt: Date
-    createdBy: string | null
-    updatedBy: string | null
-    _count: ConsentTemplateCountAggregateOutputType | null
-    _avg: ConsentTemplateAvgAggregateOutputType | null
-    _sum: ConsentTemplateSumAggregateOutputType | null
-    _min: ConsentTemplateMinAggregateOutputType | null
-    _max: ConsentTemplateMaxAggregateOutputType | null
+    _count: ConsentFormTemplateCountAggregateOutputType | null
+    _avg: ConsentFormTemplateAvgAggregateOutputType | null
+    _sum: ConsentFormTemplateSumAggregateOutputType | null
+    _min: ConsentFormTemplateMinAggregateOutputType | null
+    _max: ConsentFormTemplateMaxAggregateOutputType | null
   }
 
-  type GetConsentTemplateGroupByPayload<T extends ConsentTemplateGroupByArgs> = Prisma.PrismaPromise<
+  type GetConsentFormTemplateGroupByPayload<T extends ConsentFormTemplateGroupByArgs> = Prisma.PrismaPromise<
     Array<
-      PickEnumerable<ConsentTemplateGroupByOutputType, T['by']> &
+      PickEnumerable<ConsentFormTemplateGroupByOutputType, T['by']> &
         {
-          [P in ((keyof T) & (keyof ConsentTemplateGroupByOutputType))]: P extends '_count'
+          [P in ((keyof T) & (keyof ConsentFormTemplateGroupByOutputType))]: P extends '_count'
             ? T[P] extends boolean
               ? number
-              : GetScalarType<T[P], ConsentTemplateGroupByOutputType[P]>
-            : GetScalarType<T[P], ConsentTemplateGroupByOutputType[P]>
+              : GetScalarType<T[P], ConsentFormTemplateGroupByOutputType[P]>
+            : GetScalarType<T[P], ConsentFormTemplateGroupByOutputType[P]>
         }
       >
     >
 
 
-  export type ConsentTemplateSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type ConsentFormTemplateSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     tenantId?: boolean
-    templateName?: boolean
-    templateCode?: boolean
+    code?: boolean
+    name?: boolean
+    version?: boolean
     consentType?: boolean
     category?: boolean
-    title?: boolean
-    description?: boolean
+    triggerEvent?: boolean
+    isRequired?: boolean
+    departments?: boolean
+    defaultDurationDays?: boolean
+    isRenewable?: boolean
+    allowedSignatories?: boolean
+    witnessRequired?: boolean
+    signatureMethods?: boolean
+    dataScope?: boolean
     content?: boolean
-    contentLanguage?: boolean
-    translations?: boolean
-    sections?: boolean
-    requiredSignatures?: boolean
-    requiredFields?: boolean
-    version?: boolean
-    versionDate?: boolean
-    previousVersionId?: boolean
-    validFrom?: boolean
-    validUntil?: boolean
     isActive?: boolean
-    isDefault?: boolean
-    isDISHACompliant?: boolean
-    isABDMCompliant?: boolean
-    complianceNotes?: boolean
-    isApproved?: boolean
-    approvedBy?: boolean
-    approvedAt?: boolean
-    approvalNotes?: boolean
-    usageCount?: boolean
-    lastUsedAt?: boolean
-    templateFileUrl?: boolean
-    templateFormat?: boolean
-    remarks?: boolean
+    effectiveFrom?: boolean
+    effectiveTo?: boolean
+    createdBy?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-    createdBy?: boolean
-    updatedBy?: boolean
-  }, ExtArgs["result"]["consentTemplate"]>
+    consents?: boolean | ConsentFormTemplate$consentsArgs<ExtArgs>
+    _count?: boolean | ConsentFormTemplateCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["consentFormTemplate"]>
 
-  export type ConsentTemplateSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type ConsentFormTemplateSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     tenantId?: boolean
-    templateName?: boolean
-    templateCode?: boolean
+    code?: boolean
+    name?: boolean
+    version?: boolean
     consentType?: boolean
     category?: boolean
-    title?: boolean
-    description?: boolean
+    triggerEvent?: boolean
+    isRequired?: boolean
+    departments?: boolean
+    defaultDurationDays?: boolean
+    isRenewable?: boolean
+    allowedSignatories?: boolean
+    witnessRequired?: boolean
+    signatureMethods?: boolean
+    dataScope?: boolean
     content?: boolean
-    contentLanguage?: boolean
-    translations?: boolean
-    sections?: boolean
-    requiredSignatures?: boolean
-    requiredFields?: boolean
-    version?: boolean
-    versionDate?: boolean
-    previousVersionId?: boolean
-    validFrom?: boolean
-    validUntil?: boolean
     isActive?: boolean
-    isDefault?: boolean
-    isDISHACompliant?: boolean
-    isABDMCompliant?: boolean
-    complianceNotes?: boolean
-    isApproved?: boolean
-    approvedBy?: boolean
-    approvedAt?: boolean
-    approvalNotes?: boolean
-    usageCount?: boolean
-    lastUsedAt?: boolean
-    templateFileUrl?: boolean
-    templateFormat?: boolean
-    remarks?: boolean
+    effectiveFrom?: boolean
+    effectiveTo?: boolean
+    createdBy?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-    createdBy?: boolean
-    updatedBy?: boolean
-  }, ExtArgs["result"]["consentTemplate"]>
+  }, ExtArgs["result"]["consentFormTemplate"]>
 
-  export type ConsentTemplateSelectScalar = {
+  export type ConsentFormTemplateSelectScalar = {
     id?: boolean
     tenantId?: boolean
-    templateName?: boolean
-    templateCode?: boolean
+    code?: boolean
+    name?: boolean
+    version?: boolean
     consentType?: boolean
     category?: boolean
-    title?: boolean
-    description?: boolean
+    triggerEvent?: boolean
+    isRequired?: boolean
+    departments?: boolean
+    defaultDurationDays?: boolean
+    isRenewable?: boolean
+    allowedSignatories?: boolean
+    witnessRequired?: boolean
+    signatureMethods?: boolean
+    dataScope?: boolean
     content?: boolean
-    contentLanguage?: boolean
-    translations?: boolean
-    sections?: boolean
-    requiredSignatures?: boolean
-    requiredFields?: boolean
-    version?: boolean
-    versionDate?: boolean
-    previousVersionId?: boolean
-    validFrom?: boolean
-    validUntil?: boolean
     isActive?: boolean
-    isDefault?: boolean
-    isDISHACompliant?: boolean
-    isABDMCompliant?: boolean
-    complianceNotes?: boolean
-    isApproved?: boolean
-    approvedBy?: boolean
-    approvedAt?: boolean
-    approvalNotes?: boolean
-    usageCount?: boolean
-    lastUsedAt?: boolean
-    templateFileUrl?: boolean
-    templateFormat?: boolean
-    remarks?: boolean
+    effectiveFrom?: boolean
+    effectiveTo?: boolean
+    createdBy?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-    createdBy?: boolean
-    updatedBy?: boolean
   }
 
+  export type ConsentFormTemplateInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    consents?: boolean | ConsentFormTemplate$consentsArgs<ExtArgs>
+    _count?: boolean | ConsentFormTemplateCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type ConsentFormTemplateIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
 
-  export type $ConsentTemplatePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "ConsentTemplate"
-    objects: {}
+  export type $ConsentFormTemplatePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ConsentFormTemplate"
+    objects: {
+      consents: Prisma.$PatientConsentPayload<ExtArgs>[]
+    }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       tenantId: string
-      templateName: string
-      templateCode: string
-      consentType: $Enums.ConsentType
-      category: string
-      title: string
-      description: string
-      content: string
-      contentLanguage: string
-      translations: Prisma.JsonValue | null
-      sections: Prisma.JsonValue | null
-      requiredSignatures: string[]
-      requiredFields: string[]
+      code: string
+      name: string
       version: string
-      versionDate: Date
-      previousVersionId: string | null
-      validFrom: Date
-      validUntil: Date | null
+      consentType: $Enums.ConsentType
+      category: string | null
+      triggerEvent: string
+      isRequired: boolean
+      departments: string[]
+      defaultDurationDays: number | null
+      isRenewable: boolean
+      allowedSignatories: string[]
+      witnessRequired: boolean
+      signatureMethods: string[]
+      dataScope: string[]
+      content: Prisma.JsonValue
       isActive: boolean
-      isDefault: boolean
-      isDISHACompliant: boolean
-      isABDMCompliant: boolean
-      complianceNotes: string | null
-      isApproved: boolean
-      approvedBy: string | null
-      approvedAt: Date | null
-      approvalNotes: string | null
-      usageCount: number
-      lastUsedAt: Date | null
-      templateFileUrl: string | null
-      templateFormat: string | null
-      remarks: string | null
+      effectiveFrom: Date
+      effectiveTo: Date | null
+      createdBy: string
       createdAt: Date
       updatedAt: Date
-      createdBy: string | null
-      updatedBy: string | null
-    }, ExtArgs["result"]["consentTemplate"]>
+    }, ExtArgs["result"]["consentFormTemplate"]>
     composites: {}
   }
 
-  type ConsentTemplateGetPayload<S extends boolean | null | undefined | ConsentTemplateDefaultArgs> = $Result.GetResult<Prisma.$ConsentTemplatePayload, S>
+  type ConsentFormTemplateGetPayload<S extends boolean | null | undefined | ConsentFormTemplateDefaultArgs> = $Result.GetResult<Prisma.$ConsentFormTemplatePayload, S>
 
-  type ConsentTemplateCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<ConsentTemplateFindManyArgs, 'select' | 'include' | 'distinct'> & {
-      select?: ConsentTemplateCountAggregateInputType | true
+  type ConsentFormTemplateCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<ConsentFormTemplateFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: ConsentFormTemplateCountAggregateInputType | true
     }
 
-  export interface ConsentTemplateDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ConsentTemplate'], meta: { name: 'ConsentTemplate' } }
+  export interface ConsentFormTemplateDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ConsentFormTemplate'], meta: { name: 'ConsentFormTemplate' } }
     /**
-     * Find zero or one ConsentTemplate that matches the filter.
-     * @param {ConsentTemplateFindUniqueArgs} args - Arguments to find a ConsentTemplate
+     * Find zero or one ConsentFormTemplate that matches the filter.
+     * @param {ConsentFormTemplateFindUniqueArgs} args - Arguments to find a ConsentFormTemplate
      * @example
-     * // Get one ConsentTemplate
-     * const consentTemplate = await prisma.consentTemplate.findUnique({
+     * // Get one ConsentFormTemplate
+     * const consentFormTemplate = await prisma.consentFormTemplate.findUnique({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUnique<T extends ConsentTemplateFindUniqueArgs>(args: SelectSubset<T, ConsentTemplateFindUniqueArgs<ExtArgs>>): Prisma__ConsentTemplateClient<$Result.GetResult<Prisma.$ConsentTemplatePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends ConsentFormTemplateFindUniqueArgs>(args: SelectSubset<T, ConsentFormTemplateFindUniqueArgs<ExtArgs>>): Prisma__ConsentFormTemplateClient<$Result.GetResult<Prisma.$ConsentFormTemplatePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
 
     /**
-     * Find one ConsentTemplate that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one ConsentFormTemplate that matches the filter or throw an error with `error.code='P2025'` 
      * if no matches were found.
-     * @param {ConsentTemplateFindUniqueOrThrowArgs} args - Arguments to find a ConsentTemplate
+     * @param {ConsentFormTemplateFindUniqueOrThrowArgs} args - Arguments to find a ConsentFormTemplate
      * @example
-     * // Get one ConsentTemplate
-     * const consentTemplate = await prisma.consentTemplate.findUniqueOrThrow({
+     * // Get one ConsentFormTemplate
+     * const consentFormTemplate = await prisma.consentFormTemplate.findUniqueOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUniqueOrThrow<T extends ConsentTemplateFindUniqueOrThrowArgs>(args: SelectSubset<T, ConsentTemplateFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ConsentTemplateClient<$Result.GetResult<Prisma.$ConsentTemplatePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends ConsentFormTemplateFindUniqueOrThrowArgs>(args: SelectSubset<T, ConsentFormTemplateFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ConsentFormTemplateClient<$Result.GetResult<Prisma.$ConsentFormTemplatePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
 
     /**
-     * Find the first ConsentTemplate that matches the filter.
+     * Find the first ConsentFormTemplate that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ConsentTemplateFindFirstArgs} args - Arguments to find a ConsentTemplate
+     * @param {ConsentFormTemplateFindFirstArgs} args - Arguments to find a ConsentFormTemplate
      * @example
-     * // Get one ConsentTemplate
-     * const consentTemplate = await prisma.consentTemplate.findFirst({
+     * // Get one ConsentFormTemplate
+     * const consentFormTemplate = await prisma.consentFormTemplate.findFirst({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirst<T extends ConsentTemplateFindFirstArgs>(args?: SelectSubset<T, ConsentTemplateFindFirstArgs<ExtArgs>>): Prisma__ConsentTemplateClient<$Result.GetResult<Prisma.$ConsentTemplatePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends ConsentFormTemplateFindFirstArgs>(args?: SelectSubset<T, ConsentFormTemplateFindFirstArgs<ExtArgs>>): Prisma__ConsentFormTemplateClient<$Result.GetResult<Prisma.$ConsentFormTemplatePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
 
     /**
-     * Find the first ConsentTemplate that matches the filter or
+     * Find the first ConsentFormTemplate that matches the filter or
      * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ConsentTemplateFindFirstOrThrowArgs} args - Arguments to find a ConsentTemplate
+     * @param {ConsentFormTemplateFindFirstOrThrowArgs} args - Arguments to find a ConsentFormTemplate
      * @example
-     * // Get one ConsentTemplate
-     * const consentTemplate = await prisma.consentTemplate.findFirstOrThrow({
+     * // Get one ConsentFormTemplate
+     * const consentFormTemplate = await prisma.consentFormTemplate.findFirstOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirstOrThrow<T extends ConsentTemplateFindFirstOrThrowArgs>(args?: SelectSubset<T, ConsentTemplateFindFirstOrThrowArgs<ExtArgs>>): Prisma__ConsentTemplateClient<$Result.GetResult<Prisma.$ConsentTemplatePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends ConsentFormTemplateFindFirstOrThrowArgs>(args?: SelectSubset<T, ConsentFormTemplateFindFirstOrThrowArgs<ExtArgs>>): Prisma__ConsentFormTemplateClient<$Result.GetResult<Prisma.$ConsentFormTemplatePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
 
     /**
-     * Find zero or more ConsentTemplates that matches the filter.
+     * Find zero or more ConsentFormTemplates that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ConsentTemplateFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @param {ConsentFormTemplateFindManyArgs} args - Arguments to filter and select certain fields only.
      * @example
-     * // Get all ConsentTemplates
-     * const consentTemplates = await prisma.consentTemplate.findMany()
+     * // Get all ConsentFormTemplates
+     * const consentFormTemplates = await prisma.consentFormTemplate.findMany()
      * 
-     * // Get first 10 ConsentTemplates
-     * const consentTemplates = await prisma.consentTemplate.findMany({ take: 10 })
+     * // Get first 10 ConsentFormTemplates
+     * const consentFormTemplates = await prisma.consentFormTemplate.findMany({ take: 10 })
      * 
      * // Only select the `id`
-     * const consentTemplateWithIdOnly = await prisma.consentTemplate.findMany({ select: { id: true } })
+     * const consentFormTemplateWithIdOnly = await prisma.consentFormTemplate.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends ConsentTemplateFindManyArgs>(args?: SelectSubset<T, ConsentTemplateFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConsentTemplatePayload<ExtArgs>, T, "findMany">>
+    findMany<T extends ConsentFormTemplateFindManyArgs>(args?: SelectSubset<T, ConsentFormTemplateFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConsentFormTemplatePayload<ExtArgs>, T, "findMany">>
 
     /**
-     * Create a ConsentTemplate.
-     * @param {ConsentTemplateCreateArgs} args - Arguments to create a ConsentTemplate.
+     * Create a ConsentFormTemplate.
+     * @param {ConsentFormTemplateCreateArgs} args - Arguments to create a ConsentFormTemplate.
      * @example
-     * // Create one ConsentTemplate
-     * const ConsentTemplate = await prisma.consentTemplate.create({
+     * // Create one ConsentFormTemplate
+     * const ConsentFormTemplate = await prisma.consentFormTemplate.create({
      *   data: {
-     *     // ... data to create a ConsentTemplate
+     *     // ... data to create a ConsentFormTemplate
      *   }
      * })
      * 
      */
-    create<T extends ConsentTemplateCreateArgs>(args: SelectSubset<T, ConsentTemplateCreateArgs<ExtArgs>>): Prisma__ConsentTemplateClient<$Result.GetResult<Prisma.$ConsentTemplatePayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends ConsentFormTemplateCreateArgs>(args: SelectSubset<T, ConsentFormTemplateCreateArgs<ExtArgs>>): Prisma__ConsentFormTemplateClient<$Result.GetResult<Prisma.$ConsentFormTemplatePayload<ExtArgs>, T, "create">, never, ExtArgs>
 
     /**
-     * Create many ConsentTemplates.
-     * @param {ConsentTemplateCreateManyArgs} args - Arguments to create many ConsentTemplates.
+     * Create many ConsentFormTemplates.
+     * @param {ConsentFormTemplateCreateManyArgs} args - Arguments to create many ConsentFormTemplates.
      * @example
-     * // Create many ConsentTemplates
-     * const consentTemplate = await prisma.consentTemplate.createMany({
+     * // Create many ConsentFormTemplates
+     * const consentFormTemplate = await prisma.consentFormTemplate.createMany({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      *     
      */
-    createMany<T extends ConsentTemplateCreateManyArgs>(args?: SelectSubset<T, ConsentTemplateCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    createMany<T extends ConsentFormTemplateCreateManyArgs>(args?: SelectSubset<T, ConsentFormTemplateCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many ConsentTemplates and returns the data saved in the database.
-     * @param {ConsentTemplateCreateManyAndReturnArgs} args - Arguments to create many ConsentTemplates.
+     * Create many ConsentFormTemplates and returns the data saved in the database.
+     * @param {ConsentFormTemplateCreateManyAndReturnArgs} args - Arguments to create many ConsentFormTemplates.
      * @example
-     * // Create many ConsentTemplates
-     * const consentTemplate = await prisma.consentTemplate.createManyAndReturn({
+     * // Create many ConsentFormTemplates
+     * const consentFormTemplate = await prisma.consentFormTemplate.createManyAndReturn({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      * 
-     * // Create many ConsentTemplates and only return the `id`
-     * const consentTemplateWithIdOnly = await prisma.consentTemplate.createManyAndReturn({ 
+     * // Create many ConsentFormTemplates and only return the `id`
+     * const consentFormTemplateWithIdOnly = await prisma.consentFormTemplate.createManyAndReturn({ 
      *   select: { id: true },
      *   data: [
      *     // ... provide data here
@@ -47180,28 +42110,28 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    createManyAndReturn<T extends ConsentTemplateCreateManyAndReturnArgs>(args?: SelectSubset<T, ConsentTemplateCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConsentTemplatePayload<ExtArgs>, T, "createManyAndReturn">>
+    createManyAndReturn<T extends ConsentFormTemplateCreateManyAndReturnArgs>(args?: SelectSubset<T, ConsentFormTemplateCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConsentFormTemplatePayload<ExtArgs>, T, "createManyAndReturn">>
 
     /**
-     * Delete a ConsentTemplate.
-     * @param {ConsentTemplateDeleteArgs} args - Arguments to delete one ConsentTemplate.
+     * Delete a ConsentFormTemplate.
+     * @param {ConsentFormTemplateDeleteArgs} args - Arguments to delete one ConsentFormTemplate.
      * @example
-     * // Delete one ConsentTemplate
-     * const ConsentTemplate = await prisma.consentTemplate.delete({
+     * // Delete one ConsentFormTemplate
+     * const ConsentFormTemplate = await prisma.consentFormTemplate.delete({
      *   where: {
-     *     // ... filter to delete one ConsentTemplate
+     *     // ... filter to delete one ConsentFormTemplate
      *   }
      * })
      * 
      */
-    delete<T extends ConsentTemplateDeleteArgs>(args: SelectSubset<T, ConsentTemplateDeleteArgs<ExtArgs>>): Prisma__ConsentTemplateClient<$Result.GetResult<Prisma.$ConsentTemplatePayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends ConsentFormTemplateDeleteArgs>(args: SelectSubset<T, ConsentFormTemplateDeleteArgs<ExtArgs>>): Prisma__ConsentFormTemplateClient<$Result.GetResult<Prisma.$ConsentFormTemplatePayload<ExtArgs>, T, "delete">, never, ExtArgs>
 
     /**
-     * Update one ConsentTemplate.
-     * @param {ConsentTemplateUpdateArgs} args - Arguments to update one ConsentTemplate.
+     * Update one ConsentFormTemplate.
+     * @param {ConsentFormTemplateUpdateArgs} args - Arguments to update one ConsentFormTemplate.
      * @example
-     * // Update one ConsentTemplate
-     * const consentTemplate = await prisma.consentTemplate.update({
+     * // Update one ConsentFormTemplate
+     * const consentFormTemplate = await prisma.consentFormTemplate.update({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -47211,30 +42141,30 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends ConsentTemplateUpdateArgs>(args: SelectSubset<T, ConsentTemplateUpdateArgs<ExtArgs>>): Prisma__ConsentTemplateClient<$Result.GetResult<Prisma.$ConsentTemplatePayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends ConsentFormTemplateUpdateArgs>(args: SelectSubset<T, ConsentFormTemplateUpdateArgs<ExtArgs>>): Prisma__ConsentFormTemplateClient<$Result.GetResult<Prisma.$ConsentFormTemplatePayload<ExtArgs>, T, "update">, never, ExtArgs>
 
     /**
-     * Delete zero or more ConsentTemplates.
-     * @param {ConsentTemplateDeleteManyArgs} args - Arguments to filter ConsentTemplates to delete.
+     * Delete zero or more ConsentFormTemplates.
+     * @param {ConsentFormTemplateDeleteManyArgs} args - Arguments to filter ConsentFormTemplates to delete.
      * @example
-     * // Delete a few ConsentTemplates
-     * const { count } = await prisma.consentTemplate.deleteMany({
+     * // Delete a few ConsentFormTemplates
+     * const { count } = await prisma.consentFormTemplate.deleteMany({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      * 
      */
-    deleteMany<T extends ConsentTemplateDeleteManyArgs>(args?: SelectSubset<T, ConsentTemplateDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    deleteMany<T extends ConsentFormTemplateDeleteManyArgs>(args?: SelectSubset<T, ConsentFormTemplateDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more ConsentTemplates.
+     * Update zero or more ConsentFormTemplates.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ConsentTemplateUpdateManyArgs} args - Arguments to update one or more rows.
+     * @param {ConsentFormTemplateUpdateManyArgs} args - Arguments to update one or more rows.
      * @example
-     * // Update many ConsentTemplates
-     * const consentTemplate = await prisma.consentTemplate.updateMany({
+     * // Update many ConsentFormTemplates
+     * const consentFormTemplate = await prisma.consentFormTemplate.updateMany({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -47244,56 +42174,56 @@ export namespace Prisma {
      * })
      * 
      */
-    updateMany<T extends ConsentTemplateUpdateManyArgs>(args: SelectSubset<T, ConsentTemplateUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    updateMany<T extends ConsentFormTemplateUpdateManyArgs>(args: SelectSubset<T, ConsentFormTemplateUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create or update one ConsentTemplate.
-     * @param {ConsentTemplateUpsertArgs} args - Arguments to update or create a ConsentTemplate.
+     * Create or update one ConsentFormTemplate.
+     * @param {ConsentFormTemplateUpsertArgs} args - Arguments to update or create a ConsentFormTemplate.
      * @example
-     * // Update or create a ConsentTemplate
-     * const consentTemplate = await prisma.consentTemplate.upsert({
+     * // Update or create a ConsentFormTemplate
+     * const consentFormTemplate = await prisma.consentFormTemplate.upsert({
      *   create: {
-     *     // ... data to create a ConsentTemplate
+     *     // ... data to create a ConsentFormTemplate
      *   },
      *   update: {
      *     // ... in case it already exists, update
      *   },
      *   where: {
-     *     // ... the filter for the ConsentTemplate we want to update
+     *     // ... the filter for the ConsentFormTemplate we want to update
      *   }
      * })
      */
-    upsert<T extends ConsentTemplateUpsertArgs>(args: SelectSubset<T, ConsentTemplateUpsertArgs<ExtArgs>>): Prisma__ConsentTemplateClient<$Result.GetResult<Prisma.$ConsentTemplatePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends ConsentFormTemplateUpsertArgs>(args: SelectSubset<T, ConsentFormTemplateUpsertArgs<ExtArgs>>): Prisma__ConsentFormTemplateClient<$Result.GetResult<Prisma.$ConsentFormTemplatePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
 
 
     /**
-     * Count the number of ConsentTemplates.
+     * Count the number of ConsentFormTemplates.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ConsentTemplateCountArgs} args - Arguments to filter ConsentTemplates to count.
+     * @param {ConsentFormTemplateCountArgs} args - Arguments to filter ConsentFormTemplates to count.
      * @example
-     * // Count the number of ConsentTemplates
-     * const count = await prisma.consentTemplate.count({
+     * // Count the number of ConsentFormTemplates
+     * const count = await prisma.consentFormTemplate.count({
      *   where: {
-     *     // ... the filter for the ConsentTemplates we want to count
+     *     // ... the filter for the ConsentFormTemplates we want to count
      *   }
      * })
     **/
-    count<T extends ConsentTemplateCountArgs>(
-      args?: Subset<T, ConsentTemplateCountArgs>,
+    count<T extends ConsentFormTemplateCountArgs>(
+      args?: Subset<T, ConsentFormTemplateCountArgs>,
     ): Prisma.PrismaPromise<
       T extends $Utils.Record<'select', any>
         ? T['select'] extends true
           ? number
-          : GetScalarType<T['select'], ConsentTemplateCountAggregateOutputType>
+          : GetScalarType<T['select'], ConsentFormTemplateCountAggregateOutputType>
         : number
     >
 
     /**
-     * Allows you to perform aggregations operations on a ConsentTemplate.
+     * Allows you to perform aggregations operations on a ConsentFormTemplate.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ConsentTemplateAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @param {ConsentFormTemplateAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
      * @example
      * // Ordered by age ascending
      * // Where email contains prisma.io
@@ -47313,13 +42243,13 @@ export namespace Prisma {
      *   take: 10,
      * })
     **/
-    aggregate<T extends ConsentTemplateAggregateArgs>(args: Subset<T, ConsentTemplateAggregateArgs>): Prisma.PrismaPromise<GetConsentTemplateAggregateType<T>>
+    aggregate<T extends ConsentFormTemplateAggregateArgs>(args: Subset<T, ConsentFormTemplateAggregateArgs>): Prisma.PrismaPromise<GetConsentFormTemplateAggregateType<T>>
 
     /**
-     * Group by ConsentTemplate.
+     * Group by ConsentFormTemplate.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {ConsentTemplateGroupByArgs} args - Group by arguments.
+     * @param {ConsentFormTemplateGroupByArgs} args - Group by arguments.
      * @example
      * // Group by city, order by createdAt, get count
      * const result = await prisma.user.groupBy({
@@ -47334,14 +42264,14 @@ export namespace Prisma {
      * 
     **/
     groupBy<
-      T extends ConsentTemplateGroupByArgs,
+      T extends ConsentFormTemplateGroupByArgs,
       HasSelectOrTake extends Or<
         Extends<'skip', Keys<T>>,
         Extends<'take', Keys<T>>
       >,
       OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: ConsentTemplateGroupByArgs['orderBy'] }
-        : { orderBy?: ConsentTemplateGroupByArgs['orderBy'] },
+        ? { orderBy: ConsentFormTemplateGroupByArgs['orderBy'] }
+        : { orderBy?: ConsentFormTemplateGroupByArgs['orderBy'] },
       OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
       ByFields extends MaybeTupleToUnion<T['by']>,
       ByValid extends Has<ByFields, OrderFields>,
@@ -47390,21 +42320,22 @@ export namespace Prisma {
             ? never
             : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
         }[OrderFields]
-    >(args: SubsetIntersection<T, ConsentTemplateGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetConsentTemplateGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+    >(args: SubsetIntersection<T, ConsentFormTemplateGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetConsentFormTemplateGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
   /**
-   * Fields of the ConsentTemplate model
+   * Fields of the ConsentFormTemplate model
    */
-  readonly fields: ConsentTemplateFieldRefs;
+  readonly fields: ConsentFormTemplateFieldRefs;
   }
 
   /**
-   * The delegate class that acts as a "Promise-like" for ConsentTemplate.
+   * The delegate class that acts as a "Promise-like" for ConsentFormTemplate.
    * Why is this prefixed with `Prisma__`?
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__ConsentTemplateClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__ConsentFormTemplateClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    consents<T extends ConsentFormTemplate$consentsArgs<ExtArgs> = {}>(args?: Subset<T, ConsentFormTemplate$consentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PatientConsentPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -47431,331 +42362,1678 @@ export namespace Prisma {
 
 
   /**
-   * Fields of the ConsentTemplate model
+   * Fields of the ConsentFormTemplate model
    */ 
-  interface ConsentTemplateFieldRefs {
-    readonly id: FieldRef<"ConsentTemplate", 'String'>
-    readonly tenantId: FieldRef<"ConsentTemplate", 'String'>
-    readonly templateName: FieldRef<"ConsentTemplate", 'String'>
-    readonly templateCode: FieldRef<"ConsentTemplate", 'String'>
-    readonly consentType: FieldRef<"ConsentTemplate", 'ConsentType'>
-    readonly category: FieldRef<"ConsentTemplate", 'String'>
-    readonly title: FieldRef<"ConsentTemplate", 'String'>
-    readonly description: FieldRef<"ConsentTemplate", 'String'>
-    readonly content: FieldRef<"ConsentTemplate", 'String'>
-    readonly contentLanguage: FieldRef<"ConsentTemplate", 'String'>
-    readonly translations: FieldRef<"ConsentTemplate", 'Json'>
-    readonly sections: FieldRef<"ConsentTemplate", 'Json'>
-    readonly requiredSignatures: FieldRef<"ConsentTemplate", 'String[]'>
-    readonly requiredFields: FieldRef<"ConsentTemplate", 'String[]'>
-    readonly version: FieldRef<"ConsentTemplate", 'String'>
-    readonly versionDate: FieldRef<"ConsentTemplate", 'DateTime'>
-    readonly previousVersionId: FieldRef<"ConsentTemplate", 'String'>
-    readonly validFrom: FieldRef<"ConsentTemplate", 'DateTime'>
-    readonly validUntil: FieldRef<"ConsentTemplate", 'DateTime'>
-    readonly isActive: FieldRef<"ConsentTemplate", 'Boolean'>
-    readonly isDefault: FieldRef<"ConsentTemplate", 'Boolean'>
-    readonly isDISHACompliant: FieldRef<"ConsentTemplate", 'Boolean'>
-    readonly isABDMCompliant: FieldRef<"ConsentTemplate", 'Boolean'>
-    readonly complianceNotes: FieldRef<"ConsentTemplate", 'String'>
-    readonly isApproved: FieldRef<"ConsentTemplate", 'Boolean'>
-    readonly approvedBy: FieldRef<"ConsentTemplate", 'String'>
-    readonly approvedAt: FieldRef<"ConsentTemplate", 'DateTime'>
-    readonly approvalNotes: FieldRef<"ConsentTemplate", 'String'>
-    readonly usageCount: FieldRef<"ConsentTemplate", 'Int'>
-    readonly lastUsedAt: FieldRef<"ConsentTemplate", 'DateTime'>
-    readonly templateFileUrl: FieldRef<"ConsentTemplate", 'String'>
-    readonly templateFormat: FieldRef<"ConsentTemplate", 'String'>
-    readonly remarks: FieldRef<"ConsentTemplate", 'String'>
-    readonly createdAt: FieldRef<"ConsentTemplate", 'DateTime'>
-    readonly updatedAt: FieldRef<"ConsentTemplate", 'DateTime'>
-    readonly createdBy: FieldRef<"ConsentTemplate", 'String'>
-    readonly updatedBy: FieldRef<"ConsentTemplate", 'String'>
+  interface ConsentFormTemplateFieldRefs {
+    readonly id: FieldRef<"ConsentFormTemplate", 'String'>
+    readonly tenantId: FieldRef<"ConsentFormTemplate", 'String'>
+    readonly code: FieldRef<"ConsentFormTemplate", 'String'>
+    readonly name: FieldRef<"ConsentFormTemplate", 'String'>
+    readonly version: FieldRef<"ConsentFormTemplate", 'String'>
+    readonly consentType: FieldRef<"ConsentFormTemplate", 'ConsentType'>
+    readonly category: FieldRef<"ConsentFormTemplate", 'String'>
+    readonly triggerEvent: FieldRef<"ConsentFormTemplate", 'String'>
+    readonly isRequired: FieldRef<"ConsentFormTemplate", 'Boolean'>
+    readonly departments: FieldRef<"ConsentFormTemplate", 'String[]'>
+    readonly defaultDurationDays: FieldRef<"ConsentFormTemplate", 'Int'>
+    readonly isRenewable: FieldRef<"ConsentFormTemplate", 'Boolean'>
+    readonly allowedSignatories: FieldRef<"ConsentFormTemplate", 'String[]'>
+    readonly witnessRequired: FieldRef<"ConsentFormTemplate", 'Boolean'>
+    readonly signatureMethods: FieldRef<"ConsentFormTemplate", 'String[]'>
+    readonly dataScope: FieldRef<"ConsentFormTemplate", 'String[]'>
+    readonly content: FieldRef<"ConsentFormTemplate", 'Json'>
+    readonly isActive: FieldRef<"ConsentFormTemplate", 'Boolean'>
+    readonly effectiveFrom: FieldRef<"ConsentFormTemplate", 'DateTime'>
+    readonly effectiveTo: FieldRef<"ConsentFormTemplate", 'DateTime'>
+    readonly createdBy: FieldRef<"ConsentFormTemplate", 'String'>
+    readonly createdAt: FieldRef<"ConsentFormTemplate", 'DateTime'>
+    readonly updatedAt: FieldRef<"ConsentFormTemplate", 'DateTime'>
   }
     
 
   // Custom InputTypes
   /**
-   * ConsentTemplate findUnique
+   * ConsentFormTemplate findUnique
    */
-  export type ConsentTemplateFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsentFormTemplateFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ConsentTemplate
+     * Select specific fields to fetch from the ConsentFormTemplate
      */
-    select?: ConsentTemplateSelect<ExtArgs> | null
+    select?: ConsentFormTemplateSelect<ExtArgs> | null
     /**
-     * Filter, which ConsentTemplate to fetch.
+     * Choose, which related nodes to fetch as well
      */
-    where: ConsentTemplateWhereUniqueInput
+    include?: ConsentFormTemplateInclude<ExtArgs> | null
+    /**
+     * Filter, which ConsentFormTemplate to fetch.
+     */
+    where: ConsentFormTemplateWhereUniqueInput
   }
 
   /**
-   * ConsentTemplate findUniqueOrThrow
+   * ConsentFormTemplate findUniqueOrThrow
    */
-  export type ConsentTemplateFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsentFormTemplateFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ConsentTemplate
+     * Select specific fields to fetch from the ConsentFormTemplate
      */
-    select?: ConsentTemplateSelect<ExtArgs> | null
+    select?: ConsentFormTemplateSelect<ExtArgs> | null
     /**
-     * Filter, which ConsentTemplate to fetch.
+     * Choose, which related nodes to fetch as well
      */
-    where: ConsentTemplateWhereUniqueInput
+    include?: ConsentFormTemplateInclude<ExtArgs> | null
+    /**
+     * Filter, which ConsentFormTemplate to fetch.
+     */
+    where: ConsentFormTemplateWhereUniqueInput
   }
 
   /**
-   * ConsentTemplate findFirst
+   * ConsentFormTemplate findFirst
    */
-  export type ConsentTemplateFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsentFormTemplateFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ConsentTemplate
+     * Select specific fields to fetch from the ConsentFormTemplate
      */
-    select?: ConsentTemplateSelect<ExtArgs> | null
+    select?: ConsentFormTemplateSelect<ExtArgs> | null
     /**
-     * Filter, which ConsentTemplate to fetch.
+     * Choose, which related nodes to fetch as well
      */
-    where?: ConsentTemplateWhereInput
+    include?: ConsentFormTemplateInclude<ExtArgs> | null
+    /**
+     * Filter, which ConsentFormTemplate to fetch.
+     */
+    where?: ConsentFormTemplateWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of ConsentTemplates to fetch.
+     * Determine the order of ConsentFormTemplates to fetch.
      */
-    orderBy?: ConsentTemplateOrderByWithRelationInput | ConsentTemplateOrderByWithRelationInput[]
+    orderBy?: ConsentFormTemplateOrderByWithRelationInput | ConsentFormTemplateOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for ConsentTemplates.
+     * Sets the position for searching for ConsentFormTemplates.
      */
-    cursor?: ConsentTemplateWhereUniqueInput
+    cursor?: ConsentFormTemplateWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` ConsentTemplates from the position of the cursor.
+     * Take `±n` ConsentFormTemplates from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` ConsentTemplates.
+     * Skip the first `n` ConsentFormTemplates.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of ConsentTemplates.
+     * Filter by unique combinations of ConsentFormTemplates.
      */
-    distinct?: ConsentTemplateScalarFieldEnum | ConsentTemplateScalarFieldEnum[]
+    distinct?: ConsentFormTemplateScalarFieldEnum | ConsentFormTemplateScalarFieldEnum[]
   }
 
   /**
-   * ConsentTemplate findFirstOrThrow
+   * ConsentFormTemplate findFirstOrThrow
    */
-  export type ConsentTemplateFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsentFormTemplateFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ConsentTemplate
+     * Select specific fields to fetch from the ConsentFormTemplate
      */
-    select?: ConsentTemplateSelect<ExtArgs> | null
+    select?: ConsentFormTemplateSelect<ExtArgs> | null
     /**
-     * Filter, which ConsentTemplate to fetch.
+     * Choose, which related nodes to fetch as well
      */
-    where?: ConsentTemplateWhereInput
+    include?: ConsentFormTemplateInclude<ExtArgs> | null
+    /**
+     * Filter, which ConsentFormTemplate to fetch.
+     */
+    where?: ConsentFormTemplateWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of ConsentTemplates to fetch.
+     * Determine the order of ConsentFormTemplates to fetch.
      */
-    orderBy?: ConsentTemplateOrderByWithRelationInput | ConsentTemplateOrderByWithRelationInput[]
+    orderBy?: ConsentFormTemplateOrderByWithRelationInput | ConsentFormTemplateOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for ConsentTemplates.
+     * Sets the position for searching for ConsentFormTemplates.
      */
-    cursor?: ConsentTemplateWhereUniqueInput
+    cursor?: ConsentFormTemplateWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` ConsentTemplates from the position of the cursor.
+     * Take `±n` ConsentFormTemplates from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` ConsentTemplates.
+     * Skip the first `n` ConsentFormTemplates.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of ConsentTemplates.
+     * Filter by unique combinations of ConsentFormTemplates.
      */
-    distinct?: ConsentTemplateScalarFieldEnum | ConsentTemplateScalarFieldEnum[]
+    distinct?: ConsentFormTemplateScalarFieldEnum | ConsentFormTemplateScalarFieldEnum[]
   }
 
   /**
-   * ConsentTemplate findMany
+   * ConsentFormTemplate findMany
    */
-  export type ConsentTemplateFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsentFormTemplateFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ConsentTemplate
+     * Select specific fields to fetch from the ConsentFormTemplate
      */
-    select?: ConsentTemplateSelect<ExtArgs> | null
+    select?: ConsentFormTemplateSelect<ExtArgs> | null
     /**
-     * Filter, which ConsentTemplates to fetch.
+     * Choose, which related nodes to fetch as well
      */
-    where?: ConsentTemplateWhereInput
+    include?: ConsentFormTemplateInclude<ExtArgs> | null
+    /**
+     * Filter, which ConsentFormTemplates to fetch.
+     */
+    where?: ConsentFormTemplateWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of ConsentTemplates to fetch.
+     * Determine the order of ConsentFormTemplates to fetch.
      */
-    orderBy?: ConsentTemplateOrderByWithRelationInput | ConsentTemplateOrderByWithRelationInput[]
+    orderBy?: ConsentFormTemplateOrderByWithRelationInput | ConsentFormTemplateOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for listing ConsentTemplates.
+     * Sets the position for listing ConsentFormTemplates.
      */
-    cursor?: ConsentTemplateWhereUniqueInput
+    cursor?: ConsentFormTemplateWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` ConsentTemplates from the position of the cursor.
+     * Take `±n` ConsentFormTemplates from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` ConsentTemplates.
+     * Skip the first `n` ConsentFormTemplates.
      */
     skip?: number
-    distinct?: ConsentTemplateScalarFieldEnum | ConsentTemplateScalarFieldEnum[]
+    distinct?: ConsentFormTemplateScalarFieldEnum | ConsentFormTemplateScalarFieldEnum[]
   }
 
   /**
-   * ConsentTemplate create
+   * ConsentFormTemplate create
    */
-  export type ConsentTemplateCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsentFormTemplateCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ConsentTemplate
+     * Select specific fields to fetch from the ConsentFormTemplate
      */
-    select?: ConsentTemplateSelect<ExtArgs> | null
+    select?: ConsentFormTemplateSelect<ExtArgs> | null
     /**
-     * The data needed to create a ConsentTemplate.
+     * Choose, which related nodes to fetch as well
      */
-    data: XOR<ConsentTemplateCreateInput, ConsentTemplateUncheckedCreateInput>
+    include?: ConsentFormTemplateInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ConsentFormTemplate.
+     */
+    data: XOR<ConsentFormTemplateCreateInput, ConsentFormTemplateUncheckedCreateInput>
   }
 
   /**
-   * ConsentTemplate createMany
+   * ConsentFormTemplate createMany
    */
-  export type ConsentTemplateCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsentFormTemplateCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to create many ConsentTemplates.
+     * The data used to create many ConsentFormTemplates.
      */
-    data: ConsentTemplateCreateManyInput | ConsentTemplateCreateManyInput[]
+    data: ConsentFormTemplateCreateManyInput | ConsentFormTemplateCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * ConsentTemplate createManyAndReturn
+   * ConsentFormTemplate createManyAndReturn
    */
-  export type ConsentTemplateCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsentFormTemplateCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ConsentTemplate
+     * Select specific fields to fetch from the ConsentFormTemplate
      */
-    select?: ConsentTemplateSelectCreateManyAndReturn<ExtArgs> | null
+    select?: ConsentFormTemplateSelectCreateManyAndReturn<ExtArgs> | null
     /**
-     * The data used to create many ConsentTemplates.
+     * The data used to create many ConsentFormTemplates.
      */
-    data: ConsentTemplateCreateManyInput | ConsentTemplateCreateManyInput[]
+    data: ConsentFormTemplateCreateManyInput | ConsentFormTemplateCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * ConsentTemplate update
+   * ConsentFormTemplate update
    */
-  export type ConsentTemplateUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsentFormTemplateUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ConsentTemplate
+     * Select specific fields to fetch from the ConsentFormTemplate
      */
-    select?: ConsentTemplateSelect<ExtArgs> | null
+    select?: ConsentFormTemplateSelect<ExtArgs> | null
     /**
-     * The data needed to update a ConsentTemplate.
+     * Choose, which related nodes to fetch as well
      */
-    data: XOR<ConsentTemplateUpdateInput, ConsentTemplateUncheckedUpdateInput>
+    include?: ConsentFormTemplateInclude<ExtArgs> | null
     /**
-     * Choose, which ConsentTemplate to update.
+     * The data needed to update a ConsentFormTemplate.
      */
-    where: ConsentTemplateWhereUniqueInput
+    data: XOR<ConsentFormTemplateUpdateInput, ConsentFormTemplateUncheckedUpdateInput>
+    /**
+     * Choose, which ConsentFormTemplate to update.
+     */
+    where: ConsentFormTemplateWhereUniqueInput
   }
 
   /**
-   * ConsentTemplate updateMany
+   * ConsentFormTemplate updateMany
    */
-  export type ConsentTemplateUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsentFormTemplateUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to update ConsentTemplates.
+     * The data used to update ConsentFormTemplates.
      */
-    data: XOR<ConsentTemplateUpdateManyMutationInput, ConsentTemplateUncheckedUpdateManyInput>
+    data: XOR<ConsentFormTemplateUpdateManyMutationInput, ConsentFormTemplateUncheckedUpdateManyInput>
     /**
-     * Filter which ConsentTemplates to update
+     * Filter which ConsentFormTemplates to update
      */
-    where?: ConsentTemplateWhereInput
+    where?: ConsentFormTemplateWhereInput
   }
 
   /**
-   * ConsentTemplate upsert
+   * ConsentFormTemplate upsert
    */
-  export type ConsentTemplateUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsentFormTemplateUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ConsentTemplate
+     * Select specific fields to fetch from the ConsentFormTemplate
      */
-    select?: ConsentTemplateSelect<ExtArgs> | null
+    select?: ConsentFormTemplateSelect<ExtArgs> | null
     /**
-     * The filter to search for the ConsentTemplate to update in case it exists.
+     * Choose, which related nodes to fetch as well
      */
-    where: ConsentTemplateWhereUniqueInput
+    include?: ConsentFormTemplateInclude<ExtArgs> | null
     /**
-     * In case the ConsentTemplate found by the `where` argument doesn't exist, create a new ConsentTemplate with this data.
+     * The filter to search for the ConsentFormTemplate to update in case it exists.
      */
-    create: XOR<ConsentTemplateCreateInput, ConsentTemplateUncheckedCreateInput>
+    where: ConsentFormTemplateWhereUniqueInput
     /**
-     * In case the ConsentTemplate was found with the provided `where` argument, update it with this data.
+     * In case the ConsentFormTemplate found by the `where` argument doesn't exist, create a new ConsentFormTemplate with this data.
      */
-    update: XOR<ConsentTemplateUpdateInput, ConsentTemplateUncheckedUpdateInput>
+    create: XOR<ConsentFormTemplateCreateInput, ConsentFormTemplateUncheckedCreateInput>
+    /**
+     * In case the ConsentFormTemplate was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ConsentFormTemplateUpdateInput, ConsentFormTemplateUncheckedUpdateInput>
   }
 
   /**
-   * ConsentTemplate delete
+   * ConsentFormTemplate delete
    */
-  export type ConsentTemplateDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsentFormTemplateDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ConsentTemplate
+     * Select specific fields to fetch from the ConsentFormTemplate
      */
-    select?: ConsentTemplateSelect<ExtArgs> | null
+    select?: ConsentFormTemplateSelect<ExtArgs> | null
     /**
-     * Filter which ConsentTemplate to delete.
+     * Choose, which related nodes to fetch as well
      */
-    where: ConsentTemplateWhereUniqueInput
+    include?: ConsentFormTemplateInclude<ExtArgs> | null
+    /**
+     * Filter which ConsentFormTemplate to delete.
+     */
+    where: ConsentFormTemplateWhereUniqueInput
   }
 
   /**
-   * ConsentTemplate deleteMany
+   * ConsentFormTemplate deleteMany
    */
-  export type ConsentTemplateDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsentFormTemplateDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which ConsentTemplates to delete
+     * Filter which ConsentFormTemplates to delete
      */
-    where?: ConsentTemplateWhereInput
+    where?: ConsentFormTemplateWhereInput
   }
 
   /**
-   * ConsentTemplate without action
+   * ConsentFormTemplate.consents
    */
-  export type ConsentTemplateDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ConsentFormTemplate$consentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the ConsentTemplate
+     * Select specific fields to fetch from the PatientConsent
      */
-    select?: ConsentTemplateSelect<ExtArgs> | null
+    select?: PatientConsentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PatientConsentInclude<ExtArgs> | null
+    where?: PatientConsentWhereInput
+    orderBy?: PatientConsentOrderByWithRelationInput | PatientConsentOrderByWithRelationInput[]
+    cursor?: PatientConsentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PatientConsentScalarFieldEnum | PatientConsentScalarFieldEnum[]
+  }
+
+  /**
+   * ConsentFormTemplate without action
+   */
+  export type ConsentFormTemplateDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConsentFormTemplate
+     */
+    select?: ConsentFormTemplateSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConsentFormTemplateInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PatientConsent
+   */
+
+  export type AggregatePatientConsent = {
+    _count: PatientConsentCountAggregateOutputType | null
+    _min: PatientConsentMinAggregateOutputType | null
+    _max: PatientConsentMaxAggregateOutputType | null
+  }
+
+  export type PatientConsentMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    patientId: string | null
+    templateId: string | null
+    templateCode: string | null
+    templateVersion: string | null
+    purpose: string | null
+    grantedAt: Date | null
+    expiresAt: Date | null
+    withdrawnAt: Date | null
+    withdrawnReason: string | null
+    withdrawnBy: string | null
+    signatoryType: string | null
+    signatoryName: string | null
+    signatoryRelation: string | null
+    signatoryIdType: string | null
+    signatoryIdNumber: string | null
+    signatureMethod: string | null
+    signatureData: string | null
+    signedDocumentUrl: string | null
+    signedDocumentKey: string | null
+    witnessName: string | null
+    witnessDesignation: string | null
+    witnessSignature: string | null
+    linkedProcedureId: string | null
+    linkedProcedureType: string | null
+    procedureNotes: string | null
+    verifiedBy: string | null
+    verifiedAt: Date | null
+    collectedBy: string | null
+    collectedAt: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PatientConsentMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    patientId: string | null
+    templateId: string | null
+    templateCode: string | null
+    templateVersion: string | null
+    purpose: string | null
+    grantedAt: Date | null
+    expiresAt: Date | null
+    withdrawnAt: Date | null
+    withdrawnReason: string | null
+    withdrawnBy: string | null
+    signatoryType: string | null
+    signatoryName: string | null
+    signatoryRelation: string | null
+    signatoryIdType: string | null
+    signatoryIdNumber: string | null
+    signatureMethod: string | null
+    signatureData: string | null
+    signedDocumentUrl: string | null
+    signedDocumentKey: string | null
+    witnessName: string | null
+    witnessDesignation: string | null
+    witnessSignature: string | null
+    linkedProcedureId: string | null
+    linkedProcedureType: string | null
+    procedureNotes: string | null
+    verifiedBy: string | null
+    verifiedAt: Date | null
+    collectedBy: string | null
+    collectedAt: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PatientConsentCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    patientId: number
+    templateId: number
+    templateCode: number
+    templateVersion: number
+    purpose: number
+    dataScope: number
+    grantedAt: number
+    expiresAt: number
+    withdrawnAt: number
+    withdrawnReason: number
+    withdrawnBy: number
+    signatoryType: number
+    signatoryName: number
+    signatoryRelation: number
+    signatoryIdType: number
+    signatoryIdNumber: number
+    signatureMethod: number
+    signatureData: number
+    signedDocumentUrl: number
+    signedDocumentKey: number
+    witnessName: number
+    witnessDesignation: number
+    witnessSignature: number
+    linkedProcedureId: number
+    linkedProcedureType: number
+    procedureNotes: number
+    verifiedBy: number
+    verifiedAt: number
+    collectedBy: number
+    collectedAt: number
+    ipAddress: number
+    userAgent: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type PatientConsentMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    patientId?: true
+    templateId?: true
+    templateCode?: true
+    templateVersion?: true
+    purpose?: true
+    grantedAt?: true
+    expiresAt?: true
+    withdrawnAt?: true
+    withdrawnReason?: true
+    withdrawnBy?: true
+    signatoryType?: true
+    signatoryName?: true
+    signatoryRelation?: true
+    signatoryIdType?: true
+    signatoryIdNumber?: true
+    signatureMethod?: true
+    signatureData?: true
+    signedDocumentUrl?: true
+    signedDocumentKey?: true
+    witnessName?: true
+    witnessDesignation?: true
+    witnessSignature?: true
+    linkedProcedureId?: true
+    linkedProcedureType?: true
+    procedureNotes?: true
+    verifiedBy?: true
+    verifiedAt?: true
+    collectedBy?: true
+    collectedAt?: true
+    ipAddress?: true
+    userAgent?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PatientConsentMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    patientId?: true
+    templateId?: true
+    templateCode?: true
+    templateVersion?: true
+    purpose?: true
+    grantedAt?: true
+    expiresAt?: true
+    withdrawnAt?: true
+    withdrawnReason?: true
+    withdrawnBy?: true
+    signatoryType?: true
+    signatoryName?: true
+    signatoryRelation?: true
+    signatoryIdType?: true
+    signatoryIdNumber?: true
+    signatureMethod?: true
+    signatureData?: true
+    signedDocumentUrl?: true
+    signedDocumentKey?: true
+    witnessName?: true
+    witnessDesignation?: true
+    witnessSignature?: true
+    linkedProcedureId?: true
+    linkedProcedureType?: true
+    procedureNotes?: true
+    verifiedBy?: true
+    verifiedAt?: true
+    collectedBy?: true
+    collectedAt?: true
+    ipAddress?: true
+    userAgent?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PatientConsentCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    patientId?: true
+    templateId?: true
+    templateCode?: true
+    templateVersion?: true
+    purpose?: true
+    dataScope?: true
+    grantedAt?: true
+    expiresAt?: true
+    withdrawnAt?: true
+    withdrawnReason?: true
+    withdrawnBy?: true
+    signatoryType?: true
+    signatoryName?: true
+    signatoryRelation?: true
+    signatoryIdType?: true
+    signatoryIdNumber?: true
+    signatureMethod?: true
+    signatureData?: true
+    signedDocumentUrl?: true
+    signedDocumentKey?: true
+    witnessName?: true
+    witnessDesignation?: true
+    witnessSignature?: true
+    linkedProcedureId?: true
+    linkedProcedureType?: true
+    procedureNotes?: true
+    verifiedBy?: true
+    verifiedAt?: true
+    collectedBy?: true
+    collectedAt?: true
+    ipAddress?: true
+    userAgent?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type PatientConsentAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PatientConsent to aggregate.
+     */
+    where?: PatientConsentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PatientConsents to fetch.
+     */
+    orderBy?: PatientConsentOrderByWithRelationInput | PatientConsentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PatientConsentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PatientConsents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PatientConsents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PatientConsents
+    **/
+    _count?: true | PatientConsentCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PatientConsentMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PatientConsentMaxAggregateInputType
+  }
+
+  export type GetPatientConsentAggregateType<T extends PatientConsentAggregateArgs> = {
+        [P in keyof T & keyof AggregatePatientConsent]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePatientConsent[P]>
+      : GetScalarType<T[P], AggregatePatientConsent[P]>
+  }
+
+
+
+
+  export type PatientConsentGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PatientConsentWhereInput
+    orderBy?: PatientConsentOrderByWithAggregationInput | PatientConsentOrderByWithAggregationInput[]
+    by: PatientConsentScalarFieldEnum[] | PatientConsentScalarFieldEnum
+    having?: PatientConsentScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PatientConsentCountAggregateInputType | true
+    _min?: PatientConsentMinAggregateInputType
+    _max?: PatientConsentMaxAggregateInputType
+  }
+
+  export type PatientConsentGroupByOutputType = {
+    id: string
+    tenantId: string
+    patientId: string
+    templateId: string
+    templateCode: string
+    templateVersion: string
+    purpose: string
+    dataScope: string[]
+    grantedAt: Date
+    expiresAt: Date | null
+    withdrawnAt: Date | null
+    withdrawnReason: string | null
+    withdrawnBy: string | null
+    signatoryType: string
+    signatoryName: string | null
+    signatoryRelation: string | null
+    signatoryIdType: string | null
+    signatoryIdNumber: string | null
+    signatureMethod: string
+    signatureData: string | null
+    signedDocumentUrl: string | null
+    signedDocumentKey: string | null
+    witnessName: string | null
+    witnessDesignation: string | null
+    witnessSignature: string | null
+    linkedProcedureId: string | null
+    linkedProcedureType: string | null
+    procedureNotes: string | null
+    verifiedBy: string | null
+    verifiedAt: Date | null
+    collectedBy: string
+    collectedAt: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: PatientConsentCountAggregateOutputType | null
+    _min: PatientConsentMinAggregateOutputType | null
+    _max: PatientConsentMaxAggregateOutputType | null
+  }
+
+  type GetPatientConsentGroupByPayload<T extends PatientConsentGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PatientConsentGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PatientConsentGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PatientConsentGroupByOutputType[P]>
+            : GetScalarType<T[P], PatientConsentGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PatientConsentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    patientId?: boolean
+    templateId?: boolean
+    templateCode?: boolean
+    templateVersion?: boolean
+    purpose?: boolean
+    dataScope?: boolean
+    grantedAt?: boolean
+    expiresAt?: boolean
+    withdrawnAt?: boolean
+    withdrawnReason?: boolean
+    withdrawnBy?: boolean
+    signatoryType?: boolean
+    signatoryName?: boolean
+    signatoryRelation?: boolean
+    signatoryIdType?: boolean
+    signatoryIdNumber?: boolean
+    signatureMethod?: boolean
+    signatureData?: boolean
+    signedDocumentUrl?: boolean
+    signedDocumentKey?: boolean
+    witnessName?: boolean
+    witnessDesignation?: boolean
+    witnessSignature?: boolean
+    linkedProcedureId?: boolean
+    linkedProcedureType?: boolean
+    procedureNotes?: boolean
+    verifiedBy?: boolean
+    verifiedAt?: boolean
+    collectedBy?: boolean
+    collectedAt?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    template?: boolean | ConsentFormTemplateDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["patientConsent"]>
+
+  export type PatientConsentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    patientId?: boolean
+    templateId?: boolean
+    templateCode?: boolean
+    templateVersion?: boolean
+    purpose?: boolean
+    dataScope?: boolean
+    grantedAt?: boolean
+    expiresAt?: boolean
+    withdrawnAt?: boolean
+    withdrawnReason?: boolean
+    withdrawnBy?: boolean
+    signatoryType?: boolean
+    signatoryName?: boolean
+    signatoryRelation?: boolean
+    signatoryIdType?: boolean
+    signatoryIdNumber?: boolean
+    signatureMethod?: boolean
+    signatureData?: boolean
+    signedDocumentUrl?: boolean
+    signedDocumentKey?: boolean
+    witnessName?: boolean
+    witnessDesignation?: boolean
+    witnessSignature?: boolean
+    linkedProcedureId?: boolean
+    linkedProcedureType?: boolean
+    procedureNotes?: boolean
+    verifiedBy?: boolean
+    verifiedAt?: boolean
+    collectedBy?: boolean
+    collectedAt?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    template?: boolean | ConsentFormTemplateDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["patientConsent"]>
+
+  export type PatientConsentSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    patientId?: boolean
+    templateId?: boolean
+    templateCode?: boolean
+    templateVersion?: boolean
+    purpose?: boolean
+    dataScope?: boolean
+    grantedAt?: boolean
+    expiresAt?: boolean
+    withdrawnAt?: boolean
+    withdrawnReason?: boolean
+    withdrawnBy?: boolean
+    signatoryType?: boolean
+    signatoryName?: boolean
+    signatoryRelation?: boolean
+    signatoryIdType?: boolean
+    signatoryIdNumber?: boolean
+    signatureMethod?: boolean
+    signatureData?: boolean
+    signedDocumentUrl?: boolean
+    signedDocumentKey?: boolean
+    witnessName?: boolean
+    witnessDesignation?: boolean
+    witnessSignature?: boolean
+    linkedProcedureId?: boolean
+    linkedProcedureType?: boolean
+    procedureNotes?: boolean
+    verifiedBy?: boolean
+    verifiedAt?: boolean
+    collectedBy?: boolean
+    collectedAt?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type PatientConsentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    template?: boolean | ConsentFormTemplateDefaultArgs<ExtArgs>
+  }
+  export type PatientConsentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    template?: boolean | ConsentFormTemplateDefaultArgs<ExtArgs>
+  }
+
+  export type $PatientConsentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PatientConsent"
+    objects: {
+      template: Prisma.$ConsentFormTemplatePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      patientId: string
+      templateId: string
+      templateCode: string
+      templateVersion: string
+      purpose: string
+      dataScope: string[]
+      grantedAt: Date
+      expiresAt: Date | null
+      withdrawnAt: Date | null
+      withdrawnReason: string | null
+      withdrawnBy: string | null
+      signatoryType: string
+      signatoryName: string | null
+      signatoryRelation: string | null
+      signatoryIdType: string | null
+      signatoryIdNumber: string | null
+      signatureMethod: string
+      signatureData: string | null
+      signedDocumentUrl: string | null
+      signedDocumentKey: string | null
+      witnessName: string | null
+      witnessDesignation: string | null
+      witnessSignature: string | null
+      linkedProcedureId: string | null
+      linkedProcedureType: string | null
+      procedureNotes: string | null
+      verifiedBy: string | null
+      verifiedAt: Date | null
+      collectedBy: string
+      collectedAt: string | null
+      ipAddress: string | null
+      userAgent: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["patientConsent"]>
+    composites: {}
+  }
+
+  type PatientConsentGetPayload<S extends boolean | null | undefined | PatientConsentDefaultArgs> = $Result.GetResult<Prisma.$PatientConsentPayload, S>
+
+  type PatientConsentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<PatientConsentFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: PatientConsentCountAggregateInputType | true
+    }
+
+  export interface PatientConsentDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PatientConsent'], meta: { name: 'PatientConsent' } }
+    /**
+     * Find zero or one PatientConsent that matches the filter.
+     * @param {PatientConsentFindUniqueArgs} args - Arguments to find a PatientConsent
+     * @example
+     * // Get one PatientConsent
+     * const patientConsent = await prisma.patientConsent.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PatientConsentFindUniqueArgs>(args: SelectSubset<T, PatientConsentFindUniqueArgs<ExtArgs>>): Prisma__PatientConsentClient<$Result.GetResult<Prisma.$PatientConsentPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one PatientConsent that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {PatientConsentFindUniqueOrThrowArgs} args - Arguments to find a PatientConsent
+     * @example
+     * // Get one PatientConsent
+     * const patientConsent = await prisma.patientConsent.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PatientConsentFindUniqueOrThrowArgs>(args: SelectSubset<T, PatientConsentFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PatientConsentClient<$Result.GetResult<Prisma.$PatientConsentPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first PatientConsent that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PatientConsentFindFirstArgs} args - Arguments to find a PatientConsent
+     * @example
+     * // Get one PatientConsent
+     * const patientConsent = await prisma.patientConsent.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PatientConsentFindFirstArgs>(args?: SelectSubset<T, PatientConsentFindFirstArgs<ExtArgs>>): Prisma__PatientConsentClient<$Result.GetResult<Prisma.$PatientConsentPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first PatientConsent that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PatientConsentFindFirstOrThrowArgs} args - Arguments to find a PatientConsent
+     * @example
+     * // Get one PatientConsent
+     * const patientConsent = await prisma.patientConsent.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PatientConsentFindFirstOrThrowArgs>(args?: SelectSubset<T, PatientConsentFindFirstOrThrowArgs<ExtArgs>>): Prisma__PatientConsentClient<$Result.GetResult<Prisma.$PatientConsentPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more PatientConsents that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PatientConsentFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PatientConsents
+     * const patientConsents = await prisma.patientConsent.findMany()
+     * 
+     * // Get first 10 PatientConsents
+     * const patientConsents = await prisma.patientConsent.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const patientConsentWithIdOnly = await prisma.patientConsent.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PatientConsentFindManyArgs>(args?: SelectSubset<T, PatientConsentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PatientConsentPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a PatientConsent.
+     * @param {PatientConsentCreateArgs} args - Arguments to create a PatientConsent.
+     * @example
+     * // Create one PatientConsent
+     * const PatientConsent = await prisma.patientConsent.create({
+     *   data: {
+     *     // ... data to create a PatientConsent
+     *   }
+     * })
+     * 
+     */
+    create<T extends PatientConsentCreateArgs>(args: SelectSubset<T, PatientConsentCreateArgs<ExtArgs>>): Prisma__PatientConsentClient<$Result.GetResult<Prisma.$PatientConsentPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many PatientConsents.
+     * @param {PatientConsentCreateManyArgs} args - Arguments to create many PatientConsents.
+     * @example
+     * // Create many PatientConsents
+     * const patientConsent = await prisma.patientConsent.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PatientConsentCreateManyArgs>(args?: SelectSubset<T, PatientConsentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PatientConsents and returns the data saved in the database.
+     * @param {PatientConsentCreateManyAndReturnArgs} args - Arguments to create many PatientConsents.
+     * @example
+     * // Create many PatientConsents
+     * const patientConsent = await prisma.patientConsent.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PatientConsents and only return the `id`
+     * const patientConsentWithIdOnly = await prisma.patientConsent.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PatientConsentCreateManyAndReturnArgs>(args?: SelectSubset<T, PatientConsentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PatientConsentPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a PatientConsent.
+     * @param {PatientConsentDeleteArgs} args - Arguments to delete one PatientConsent.
+     * @example
+     * // Delete one PatientConsent
+     * const PatientConsent = await prisma.patientConsent.delete({
+     *   where: {
+     *     // ... filter to delete one PatientConsent
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PatientConsentDeleteArgs>(args: SelectSubset<T, PatientConsentDeleteArgs<ExtArgs>>): Prisma__PatientConsentClient<$Result.GetResult<Prisma.$PatientConsentPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one PatientConsent.
+     * @param {PatientConsentUpdateArgs} args - Arguments to update one PatientConsent.
+     * @example
+     * // Update one PatientConsent
+     * const patientConsent = await prisma.patientConsent.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PatientConsentUpdateArgs>(args: SelectSubset<T, PatientConsentUpdateArgs<ExtArgs>>): Prisma__PatientConsentClient<$Result.GetResult<Prisma.$PatientConsentPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more PatientConsents.
+     * @param {PatientConsentDeleteManyArgs} args - Arguments to filter PatientConsents to delete.
+     * @example
+     * // Delete a few PatientConsents
+     * const { count } = await prisma.patientConsent.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PatientConsentDeleteManyArgs>(args?: SelectSubset<T, PatientConsentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PatientConsents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PatientConsentUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PatientConsents
+     * const patientConsent = await prisma.patientConsent.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PatientConsentUpdateManyArgs>(args: SelectSubset<T, PatientConsentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PatientConsent.
+     * @param {PatientConsentUpsertArgs} args - Arguments to update or create a PatientConsent.
+     * @example
+     * // Update or create a PatientConsent
+     * const patientConsent = await prisma.patientConsent.upsert({
+     *   create: {
+     *     // ... data to create a PatientConsent
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PatientConsent we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PatientConsentUpsertArgs>(args: SelectSubset<T, PatientConsentUpsertArgs<ExtArgs>>): Prisma__PatientConsentClient<$Result.GetResult<Prisma.$PatientConsentPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of PatientConsents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PatientConsentCountArgs} args - Arguments to filter PatientConsents to count.
+     * @example
+     * // Count the number of PatientConsents
+     * const count = await prisma.patientConsent.count({
+     *   where: {
+     *     // ... the filter for the PatientConsents we want to count
+     *   }
+     * })
+    **/
+    count<T extends PatientConsentCountArgs>(
+      args?: Subset<T, PatientConsentCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PatientConsentCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PatientConsent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PatientConsentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PatientConsentAggregateArgs>(args: Subset<T, PatientConsentAggregateArgs>): Prisma.PrismaPromise<GetPatientConsentAggregateType<T>>
+
+    /**
+     * Group by PatientConsent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PatientConsentGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PatientConsentGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PatientConsentGroupByArgs['orderBy'] }
+        : { orderBy?: PatientConsentGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PatientConsentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPatientConsentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PatientConsent model
+   */
+  readonly fields: PatientConsentFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PatientConsent.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PatientConsentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    template<T extends ConsentFormTemplateDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ConsentFormTemplateDefaultArgs<ExtArgs>>): Prisma__ConsentFormTemplateClient<$Result.GetResult<Prisma.$ConsentFormTemplatePayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PatientConsent model
+   */ 
+  interface PatientConsentFieldRefs {
+    readonly id: FieldRef<"PatientConsent", 'String'>
+    readonly tenantId: FieldRef<"PatientConsent", 'String'>
+    readonly patientId: FieldRef<"PatientConsent", 'String'>
+    readonly templateId: FieldRef<"PatientConsent", 'String'>
+    readonly templateCode: FieldRef<"PatientConsent", 'String'>
+    readonly templateVersion: FieldRef<"PatientConsent", 'String'>
+    readonly purpose: FieldRef<"PatientConsent", 'String'>
+    readonly dataScope: FieldRef<"PatientConsent", 'String[]'>
+    readonly grantedAt: FieldRef<"PatientConsent", 'DateTime'>
+    readonly expiresAt: FieldRef<"PatientConsent", 'DateTime'>
+    readonly withdrawnAt: FieldRef<"PatientConsent", 'DateTime'>
+    readonly withdrawnReason: FieldRef<"PatientConsent", 'String'>
+    readonly withdrawnBy: FieldRef<"PatientConsent", 'String'>
+    readonly signatoryType: FieldRef<"PatientConsent", 'String'>
+    readonly signatoryName: FieldRef<"PatientConsent", 'String'>
+    readonly signatoryRelation: FieldRef<"PatientConsent", 'String'>
+    readonly signatoryIdType: FieldRef<"PatientConsent", 'String'>
+    readonly signatoryIdNumber: FieldRef<"PatientConsent", 'String'>
+    readonly signatureMethod: FieldRef<"PatientConsent", 'String'>
+    readonly signatureData: FieldRef<"PatientConsent", 'String'>
+    readonly signedDocumentUrl: FieldRef<"PatientConsent", 'String'>
+    readonly signedDocumentKey: FieldRef<"PatientConsent", 'String'>
+    readonly witnessName: FieldRef<"PatientConsent", 'String'>
+    readonly witnessDesignation: FieldRef<"PatientConsent", 'String'>
+    readonly witnessSignature: FieldRef<"PatientConsent", 'String'>
+    readonly linkedProcedureId: FieldRef<"PatientConsent", 'String'>
+    readonly linkedProcedureType: FieldRef<"PatientConsent", 'String'>
+    readonly procedureNotes: FieldRef<"PatientConsent", 'String'>
+    readonly verifiedBy: FieldRef<"PatientConsent", 'String'>
+    readonly verifiedAt: FieldRef<"PatientConsent", 'DateTime'>
+    readonly collectedBy: FieldRef<"PatientConsent", 'String'>
+    readonly collectedAt: FieldRef<"PatientConsent", 'String'>
+    readonly ipAddress: FieldRef<"PatientConsent", 'String'>
+    readonly userAgent: FieldRef<"PatientConsent", 'String'>
+    readonly createdAt: FieldRef<"PatientConsent", 'DateTime'>
+    readonly updatedAt: FieldRef<"PatientConsent", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PatientConsent findUnique
+   */
+  export type PatientConsentFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PatientConsent
+     */
+    select?: PatientConsentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PatientConsentInclude<ExtArgs> | null
+    /**
+     * Filter, which PatientConsent to fetch.
+     */
+    where: PatientConsentWhereUniqueInput
+  }
+
+  /**
+   * PatientConsent findUniqueOrThrow
+   */
+  export type PatientConsentFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PatientConsent
+     */
+    select?: PatientConsentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PatientConsentInclude<ExtArgs> | null
+    /**
+     * Filter, which PatientConsent to fetch.
+     */
+    where: PatientConsentWhereUniqueInput
+  }
+
+  /**
+   * PatientConsent findFirst
+   */
+  export type PatientConsentFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PatientConsent
+     */
+    select?: PatientConsentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PatientConsentInclude<ExtArgs> | null
+    /**
+     * Filter, which PatientConsent to fetch.
+     */
+    where?: PatientConsentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PatientConsents to fetch.
+     */
+    orderBy?: PatientConsentOrderByWithRelationInput | PatientConsentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PatientConsents.
+     */
+    cursor?: PatientConsentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PatientConsents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PatientConsents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PatientConsents.
+     */
+    distinct?: PatientConsentScalarFieldEnum | PatientConsentScalarFieldEnum[]
+  }
+
+  /**
+   * PatientConsent findFirstOrThrow
+   */
+  export type PatientConsentFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PatientConsent
+     */
+    select?: PatientConsentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PatientConsentInclude<ExtArgs> | null
+    /**
+     * Filter, which PatientConsent to fetch.
+     */
+    where?: PatientConsentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PatientConsents to fetch.
+     */
+    orderBy?: PatientConsentOrderByWithRelationInput | PatientConsentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PatientConsents.
+     */
+    cursor?: PatientConsentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PatientConsents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PatientConsents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PatientConsents.
+     */
+    distinct?: PatientConsentScalarFieldEnum | PatientConsentScalarFieldEnum[]
+  }
+
+  /**
+   * PatientConsent findMany
+   */
+  export type PatientConsentFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PatientConsent
+     */
+    select?: PatientConsentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PatientConsentInclude<ExtArgs> | null
+    /**
+     * Filter, which PatientConsents to fetch.
+     */
+    where?: PatientConsentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PatientConsents to fetch.
+     */
+    orderBy?: PatientConsentOrderByWithRelationInput | PatientConsentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PatientConsents.
+     */
+    cursor?: PatientConsentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PatientConsents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PatientConsents.
+     */
+    skip?: number
+    distinct?: PatientConsentScalarFieldEnum | PatientConsentScalarFieldEnum[]
+  }
+
+  /**
+   * PatientConsent create
+   */
+  export type PatientConsentCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PatientConsent
+     */
+    select?: PatientConsentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PatientConsentInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PatientConsent.
+     */
+    data: XOR<PatientConsentCreateInput, PatientConsentUncheckedCreateInput>
+  }
+
+  /**
+   * PatientConsent createMany
+   */
+  export type PatientConsentCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PatientConsents.
+     */
+    data: PatientConsentCreateManyInput | PatientConsentCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PatientConsent createManyAndReturn
+   */
+  export type PatientConsentCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PatientConsent
+     */
+    select?: PatientConsentSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many PatientConsents.
+     */
+    data: PatientConsentCreateManyInput | PatientConsentCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PatientConsentIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PatientConsent update
+   */
+  export type PatientConsentUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PatientConsent
+     */
+    select?: PatientConsentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PatientConsentInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PatientConsent.
+     */
+    data: XOR<PatientConsentUpdateInput, PatientConsentUncheckedUpdateInput>
+    /**
+     * Choose, which PatientConsent to update.
+     */
+    where: PatientConsentWhereUniqueInput
+  }
+
+  /**
+   * PatientConsent updateMany
+   */
+  export type PatientConsentUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PatientConsents.
+     */
+    data: XOR<PatientConsentUpdateManyMutationInput, PatientConsentUncheckedUpdateManyInput>
+    /**
+     * Filter which PatientConsents to update
+     */
+    where?: PatientConsentWhereInput
+  }
+
+  /**
+   * PatientConsent upsert
+   */
+  export type PatientConsentUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PatientConsent
+     */
+    select?: PatientConsentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PatientConsentInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PatientConsent to update in case it exists.
+     */
+    where: PatientConsentWhereUniqueInput
+    /**
+     * In case the PatientConsent found by the `where` argument doesn't exist, create a new PatientConsent with this data.
+     */
+    create: XOR<PatientConsentCreateInput, PatientConsentUncheckedCreateInput>
+    /**
+     * In case the PatientConsent was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PatientConsentUpdateInput, PatientConsentUncheckedUpdateInput>
+  }
+
+  /**
+   * PatientConsent delete
+   */
+  export type PatientConsentDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PatientConsent
+     */
+    select?: PatientConsentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PatientConsentInclude<ExtArgs> | null
+    /**
+     * Filter which PatientConsent to delete.
+     */
+    where: PatientConsentWhereUniqueInput
+  }
+
+  /**
+   * PatientConsent deleteMany
+   */
+  export type PatientConsentDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PatientConsents to delete
+     */
+    where?: PatientConsentWhereInput
+  }
+
+  /**
+   * PatientConsent without action
+   */
+  export type PatientConsentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PatientConsent
+     */
+    select?: PatientConsentSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PatientConsentInclude<ExtArgs> | null
   }
 
 
@@ -183747,240 +180025,75 @@ export namespace Prisma {
   export type NotificationPreferenceScalarFieldEnum = (typeof NotificationPreferenceScalarFieldEnum)[keyof typeof NotificationPreferenceScalarFieldEnum]
 
 
-  export const DigitalConsentScalarFieldEnum: {
+  export const ConsentFormTemplateScalarFieldEnum: {
     id: 'id',
     tenantId: 'tenantId',
-    patientId: 'patientId',
-    consentType: 'consentType',
-    purpose: 'purpose',
-    dataTypes: 'dataTypes',
-    grantedTo: 'grantedTo',
-    grantedBy: 'grantedBy',
-    grantedByType: 'grantedByType',
-    status: 'status',
-    grantedAt: 'grantedAt',
-    expiresAt: 'expiresAt',
-    revokedAt: 'revokedAt',
-    revokedBy: 'revokedBy',
-    revokedReason: 'revokedReason',
-    abdmConsentId: 'abdmConsentId',
-    abdmConsentArtifact: 'abdmConsentArtifact',
-    abdmHiuId: 'abdmHiuId',
-    abdmHipId: 'abdmHipId',
-    abdmConsentManagerId: 'abdmConsentManagerId',
-    abdmRequestId: 'abdmRequestId',
-    abdmLinked: 'abdmLinked',
-    scopeStartDate: 'scopeStartDate',
-    scopeEndDate: 'scopeEndDate',
-    frequency: 'frequency',
-    frequencyUnit: 'frequencyUnit',
-    frequencyValue: 'frequencyValue',
-    patientSignature: 'patientSignature',
-    patientSignedAt: 'patientSignedAt',
-    guardianSignature: 'guardianSignature',
-    guardianName: 'guardianName',
-    guardianRelation: 'guardianRelation',
-    guardianSignedAt: 'guardianSignedAt',
-    witnessSignature: 'witnessSignature',
-    witnessName: 'witnessName',
-    witnessDesignation: 'witnessDesignation',
-    witnessSignedAt: 'witnessSignedAt',
-    doctorSignature: 'doctorSignature',
-    doctorName: 'doctorName',
-    doctorSignedAt: 'doctorSignedAt',
-    consentFormUrl: 'consentFormUrl',
-    consentFormVersion: 'consentFormVersion',
-    consentLanguage: 'consentLanguage',
-    consentFormSigned: 'consentFormSigned',
-    signedFormUrl: 'signedFormUrl',
-    ipAddress: 'ipAddress',
-    userAgent: 'userAgent',
-    deviceInfo: 'deviceInfo',
-    isValid: 'isValid',
-    validityCheckedAt: 'validityCheckedAt',
-    validityNotes: 'validityNotes',
-    accessRestrictions: 'accessRestrictions',
-    dataMinimization: 'dataMinimization',
-    isDISHACompliant: 'isDISHACompliant',
-    isABDMCompliant: 'isABDMCompliant',
-    isGDPRCompliant: 'isGDPRCompliant',
-    isHIPAACompliant: 'isHIPAACompliant',
-    notifyOnAccess: 'notifyOnAccess',
-    notifyOnExpiry: 'notifyOnExpiry',
-    notifyOnRevoke: 'notifyOnRevoke',
-    linkedAdmissionId: 'linkedAdmissionId',
-    linkedAppointmentId: 'linkedAppointmentId',
-    linkedProcedureId: 'linkedProcedureId',
-    isActive: 'isActive',
-    remarks: 'remarks',
-    createdAt: 'createdAt',
-    updatedAt: 'updatedAt',
-    createdBy: 'createdBy',
-    updatedBy: 'updatedBy'
-  };
-
-  export type DigitalConsentScalarFieldEnum = (typeof DigitalConsentScalarFieldEnum)[keyof typeof DigitalConsentScalarFieldEnum]
-
-
-  export const ConsentAuditLogScalarFieldEnum: {
-    id: 'id',
-    tenantId: 'tenantId',
-    digitalConsentId: 'digitalConsentId',
-    action: 'action',
-    actionBy: 'actionBy',
-    actionByType: 'actionByType',
-    actionDate: 'actionDate',
-    actionReason: 'actionReason',
-    actionDetails: 'actionDetails',
-    accessedBy: 'accessedBy',
-    accessedByType: 'accessedByType',
-    accessPurpose: 'accessPurpose',
-    dataTypesAccessed: 'dataTypesAccessed',
-    accessDuration: 'accessDuration',
-    accessLocation: 'accessLocation',
-    ipAddress: 'ipAddress',
-    userAgent: 'userAgent',
-    deviceInfo: 'deviceInfo',
-    complianceChecked: 'complianceChecked',
-    complianceStatus: 'complianceStatus',
-    complianceNotes: 'complianceNotes',
-    abdmTransactionId: 'abdmTransactionId',
-    abdmRequestId: 'abdmRequestId',
-    isSuccessful: 'isSuccessful',
-    errorMessage: 'errorMessage',
-    createdAt: 'createdAt'
-  };
-
-  export type ConsentAuditLogScalarFieldEnum = (typeof ConsentAuditLogScalarFieldEnum)[keyof typeof ConsentAuditLogScalarFieldEnum]
-
-
-  export const ProcedureConsentScalarFieldEnum: {
-    id: 'id',
-    tenantId: 'tenantId',
-    patientId: 'patientId',
-    admissionId: 'admissionId',
-    procedureId: 'procedureId',
-    consentType: 'consentType',
-    procedureName: 'procedureName',
-    procedureCode: 'procedureCode',
-    procedureDescription: 'procedureDescription',
-    procedureRisks: 'procedureRisks',
-    procedureBenefits: 'procedureBenefits',
-    procedureAlternatives: 'procedureAlternatives',
-    expectedOutcome: 'expectedOutcome',
-    recoveryTime: 'recoveryTime',
-    anesthesiaType: 'anesthesiaType',
-    anesthesiaRisks: 'anesthesiaRisks',
-    anesthesiologist: 'anesthesiologist',
-    anesthesiologistId: 'anesthesiologistId',
-    bloodType: 'bloodType',
-    bloodComponents: 'bloodComponents',
-    transfusionReason: 'transfusionReason',
-    transfusionRisks: 'transfusionRisks',
-    bloodSourceType: 'bloodSourceType',
-    surgeonName: 'surgeonName',
-    surgeonId: 'surgeonId',
-    assistantSurgeons: 'assistantSurgeons',
-    consultingDoctors: 'consultingDoctors',
-    scheduledDate: 'scheduledDate',
-    scheduledTime: 'scheduledTime',
-    estimatedDuration: 'estimatedDuration',
-    status: 'status',
-    grantedAt: 'grantedAt',
-    expiresAt: 'expiresAt',
-    revokedAt: 'revokedAt',
-    revokedBy: 'revokedBy',
-    revokedReason: 'revokedReason',
-    patientSignature: 'patientSignature',
-    patientSignedAt: 'patientSignedAt',
-    patientUnderstands: 'patientUnderstands',
-    guardianSignature: 'guardianSignature',
-    guardianName: 'guardianName',
-    guardianRelation: 'guardianRelation',
-    guardianSignedAt: 'guardianSignedAt',
-    witnessSignature: 'witnessSignature',
-    witnessName: 'witnessName',
-    witnessDesignation: 'witnessDesignation',
-    witnessSignedAt: 'witnessSignedAt',
-    doctorSignature: 'doctorSignature',
-    doctorName: 'doctorName',
-    doctorSignedAt: 'doctorSignedAt',
-    consentFormUrl: 'consentFormUrl',
-    consentFormVersion: 'consentFormVersion',
-    consentLanguage: 'consentLanguage',
-    signedFormUrl: 'signedFormUrl',
-    risksExplained: 'risksExplained',
-    benefitsExplained: 'benefitsExplained',
-    alternativesExplained: 'alternativesExplained',
-    questionsAnswered: 'questionsAnswered',
-    patientQuestions: 'patientQuestions',
-    hasAllergies: 'hasAllergies',
-    allergyDetails: 'allergyDetails',
-    hasChronicConditions: 'hasChronicConditions',
-    chronicConditionDetails: 'chronicConditionDetails',
-    currentMedications: 'currentMedications',
-    previousSurgeries: 'previousSurgeries',
-    emergencyContactName: 'emergencyContactName',
-    emergencyContactPhone: 'emergencyContactPhone',
-    emergencyContactRelation: 'emergencyContactRelation',
-    ipAddress: 'ipAddress',
-    userAgent: 'userAgent',
-    deviceInfo: 'deviceInfo',
-    isDISHACompliant: 'isDISHACompliant',
-    isNABLCompliant: 'isNABLCompliant',
-    isJCICompliant: 'isJCICompliant',
-    isActive: 'isActive',
-    remarks: 'remarks',
-    createdAt: 'createdAt',
-    updatedAt: 'updatedAt',
-    createdBy: 'createdBy',
-    updatedBy: 'updatedBy'
-  };
-
-  export type ProcedureConsentScalarFieldEnum = (typeof ProcedureConsentScalarFieldEnum)[keyof typeof ProcedureConsentScalarFieldEnum]
-
-
-  export const ConsentTemplateScalarFieldEnum: {
-    id: 'id',
-    tenantId: 'tenantId',
-    templateName: 'templateName',
-    templateCode: 'templateCode',
+    code: 'code',
+    name: 'name',
+    version: 'version',
     consentType: 'consentType',
     category: 'category',
-    title: 'title',
-    description: 'description',
+    triggerEvent: 'triggerEvent',
+    isRequired: 'isRequired',
+    departments: 'departments',
+    defaultDurationDays: 'defaultDurationDays',
+    isRenewable: 'isRenewable',
+    allowedSignatories: 'allowedSignatories',
+    witnessRequired: 'witnessRequired',
+    signatureMethods: 'signatureMethods',
+    dataScope: 'dataScope',
     content: 'content',
-    contentLanguage: 'contentLanguage',
-    translations: 'translations',
-    sections: 'sections',
-    requiredSignatures: 'requiredSignatures',
-    requiredFields: 'requiredFields',
-    version: 'version',
-    versionDate: 'versionDate',
-    previousVersionId: 'previousVersionId',
-    validFrom: 'validFrom',
-    validUntil: 'validUntil',
     isActive: 'isActive',
-    isDefault: 'isDefault',
-    isDISHACompliant: 'isDISHACompliant',
-    isABDMCompliant: 'isABDMCompliant',
-    complianceNotes: 'complianceNotes',
-    isApproved: 'isApproved',
-    approvedBy: 'approvedBy',
-    approvedAt: 'approvedAt',
-    approvalNotes: 'approvalNotes',
-    usageCount: 'usageCount',
-    lastUsedAt: 'lastUsedAt',
-    templateFileUrl: 'templateFileUrl',
-    templateFormat: 'templateFormat',
-    remarks: 'remarks',
-    createdAt: 'createdAt',
-    updatedAt: 'updatedAt',
+    effectiveFrom: 'effectiveFrom',
+    effectiveTo: 'effectiveTo',
     createdBy: 'createdBy',
-    updatedBy: 'updatedBy'
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
   };
 
-  export type ConsentTemplateScalarFieldEnum = (typeof ConsentTemplateScalarFieldEnum)[keyof typeof ConsentTemplateScalarFieldEnum]
+  export type ConsentFormTemplateScalarFieldEnum = (typeof ConsentFormTemplateScalarFieldEnum)[keyof typeof ConsentFormTemplateScalarFieldEnum]
+
+
+  export const PatientConsentScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    patientId: 'patientId',
+    templateId: 'templateId',
+    templateCode: 'templateCode',
+    templateVersion: 'templateVersion',
+    purpose: 'purpose',
+    dataScope: 'dataScope',
+    grantedAt: 'grantedAt',
+    expiresAt: 'expiresAt',
+    withdrawnAt: 'withdrawnAt',
+    withdrawnReason: 'withdrawnReason',
+    withdrawnBy: 'withdrawnBy',
+    signatoryType: 'signatoryType',
+    signatoryName: 'signatoryName',
+    signatoryRelation: 'signatoryRelation',
+    signatoryIdType: 'signatoryIdType',
+    signatoryIdNumber: 'signatoryIdNumber',
+    signatureMethod: 'signatureMethod',
+    signatureData: 'signatureData',
+    signedDocumentUrl: 'signedDocumentUrl',
+    signedDocumentKey: 'signedDocumentKey',
+    witnessName: 'witnessName',
+    witnessDesignation: 'witnessDesignation',
+    witnessSignature: 'witnessSignature',
+    linkedProcedureId: 'linkedProcedureId',
+    linkedProcedureType: 'linkedProcedureType',
+    procedureNotes: 'procedureNotes',
+    verifiedBy: 'verifiedBy',
+    verifiedAt: 'verifiedAt',
+    collectedBy: 'collectedBy',
+    collectedAt: 'collectedAt',
+    ipAddress: 'ipAddress',
+    userAgent: 'userAgent',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type PatientConsentScalarFieldEnum = (typeof PatientConsentScalarFieldEnum)[keyof typeof PatientConsentScalarFieldEnum]
 
 
   export const ConsumableScalarFieldEnum: {
@@ -188540,20 +184653,6 @@ export namespace Prisma {
    * Reference to a field of type 'ConsentType[]'
    */
   export type ListEnumConsentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ConsentType[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'ConsentStatus'
-   */
-  export type EnumConsentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ConsentStatus'>
-    
-
-
-  /**
-   * Reference to a field of type 'ConsentStatus[]'
-   */
-  export type ListEnumConsentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ConsentStatus[]'>
     
 
 
@@ -194073,1187 +190172,362 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"NotificationPreference"> | Date | string
   }
 
-  export type DigitalConsentWhereInput = {
-    AND?: DigitalConsentWhereInput | DigitalConsentWhereInput[]
-    OR?: DigitalConsentWhereInput[]
-    NOT?: DigitalConsentWhereInput | DigitalConsentWhereInput[]
-    id?: StringFilter<"DigitalConsent"> | string
-    tenantId?: StringFilter<"DigitalConsent"> | string
-    patientId?: StringFilter<"DigitalConsent"> | string
-    consentType?: EnumConsentTypeFilter<"DigitalConsent"> | $Enums.ConsentType
-    purpose?: StringFilter<"DigitalConsent"> | string
-    dataTypes?: StringNullableListFilter<"DigitalConsent">
-    grantedTo?: StringNullableFilter<"DigitalConsent"> | string | null
-    grantedBy?: StringFilter<"DigitalConsent"> | string
-    grantedByType?: StringFilter<"DigitalConsent"> | string
-    status?: EnumConsentStatusFilter<"DigitalConsent"> | $Enums.ConsentStatus
-    grantedAt?: DateTimeFilter<"DigitalConsent"> | Date | string
-    expiresAt?: DateTimeNullableFilter<"DigitalConsent"> | Date | string | null
-    revokedAt?: DateTimeNullableFilter<"DigitalConsent"> | Date | string | null
-    revokedBy?: StringNullableFilter<"DigitalConsent"> | string | null
-    revokedReason?: StringNullableFilter<"DigitalConsent"> | string | null
-    abdmConsentId?: StringNullableFilter<"DigitalConsent"> | string | null
-    abdmConsentArtifact?: JsonNullableFilter<"DigitalConsent">
-    abdmHiuId?: StringNullableFilter<"DigitalConsent"> | string | null
-    abdmHipId?: StringNullableFilter<"DigitalConsent"> | string | null
-    abdmConsentManagerId?: StringNullableFilter<"DigitalConsent"> | string | null
-    abdmRequestId?: StringNullableFilter<"DigitalConsent"> | string | null
-    abdmLinked?: BoolFilter<"DigitalConsent"> | boolean
-    scopeStartDate?: DateTimeNullableFilter<"DigitalConsent"> | Date | string | null
-    scopeEndDate?: DateTimeNullableFilter<"DigitalConsent"> | Date | string | null
-    frequency?: StringNullableFilter<"DigitalConsent"> | string | null
-    frequencyUnit?: StringNullableFilter<"DigitalConsent"> | string | null
-    frequencyValue?: IntNullableFilter<"DigitalConsent"> | number | null
-    patientSignature?: StringNullableFilter<"DigitalConsent"> | string | null
-    patientSignedAt?: DateTimeNullableFilter<"DigitalConsent"> | Date | string | null
-    guardianSignature?: StringNullableFilter<"DigitalConsent"> | string | null
-    guardianName?: StringNullableFilter<"DigitalConsent"> | string | null
-    guardianRelation?: StringNullableFilter<"DigitalConsent"> | string | null
-    guardianSignedAt?: DateTimeNullableFilter<"DigitalConsent"> | Date | string | null
-    witnessSignature?: StringNullableFilter<"DigitalConsent"> | string | null
-    witnessName?: StringNullableFilter<"DigitalConsent"> | string | null
-    witnessDesignation?: StringNullableFilter<"DigitalConsent"> | string | null
-    witnessSignedAt?: DateTimeNullableFilter<"DigitalConsent"> | Date | string | null
-    doctorSignature?: StringNullableFilter<"DigitalConsent"> | string | null
-    doctorName?: StringNullableFilter<"DigitalConsent"> | string | null
-    doctorSignedAt?: DateTimeNullableFilter<"DigitalConsent"> | Date | string | null
-    consentFormUrl?: StringNullableFilter<"DigitalConsent"> | string | null
-    consentFormVersion?: StringNullableFilter<"DigitalConsent"> | string | null
-    consentLanguage?: StringFilter<"DigitalConsent"> | string
-    consentFormSigned?: BoolFilter<"DigitalConsent"> | boolean
-    signedFormUrl?: StringNullableFilter<"DigitalConsent"> | string | null
-    ipAddress?: StringNullableFilter<"DigitalConsent"> | string | null
-    userAgent?: StringNullableFilter<"DigitalConsent"> | string | null
-    deviceInfo?: JsonNullableFilter<"DigitalConsent">
-    isValid?: BoolFilter<"DigitalConsent"> | boolean
-    validityCheckedAt?: DateTimeNullableFilter<"DigitalConsent"> | Date | string | null
-    validityNotes?: StringNullableFilter<"DigitalConsent"> | string | null
-    accessRestrictions?: JsonNullableFilter<"DigitalConsent">
-    dataMinimization?: BoolFilter<"DigitalConsent"> | boolean
-    isDISHACompliant?: BoolFilter<"DigitalConsent"> | boolean
-    isABDMCompliant?: BoolFilter<"DigitalConsent"> | boolean
-    isGDPRCompliant?: BoolFilter<"DigitalConsent"> | boolean
-    isHIPAACompliant?: BoolFilter<"DigitalConsent"> | boolean
-    notifyOnAccess?: BoolFilter<"DigitalConsent"> | boolean
-    notifyOnExpiry?: BoolFilter<"DigitalConsent"> | boolean
-    notifyOnRevoke?: BoolFilter<"DigitalConsent"> | boolean
-    linkedAdmissionId?: StringNullableFilter<"DigitalConsent"> | string | null
-    linkedAppointmentId?: StringNullableFilter<"DigitalConsent"> | string | null
-    linkedProcedureId?: StringNullableFilter<"DigitalConsent"> | string | null
-    isActive?: BoolFilter<"DigitalConsent"> | boolean
-    remarks?: StringNullableFilter<"DigitalConsent"> | string | null
-    createdAt?: DateTimeFilter<"DigitalConsent"> | Date | string
-    updatedAt?: DateTimeFilter<"DigitalConsent"> | Date | string
-    createdBy?: StringNullableFilter<"DigitalConsent"> | string | null
-    updatedBy?: StringNullableFilter<"DigitalConsent"> | string | null
-    auditLogs?: ConsentAuditLogListRelationFilter
+  export type ConsentFormTemplateWhereInput = {
+    AND?: ConsentFormTemplateWhereInput | ConsentFormTemplateWhereInput[]
+    OR?: ConsentFormTemplateWhereInput[]
+    NOT?: ConsentFormTemplateWhereInput | ConsentFormTemplateWhereInput[]
+    id?: StringFilter<"ConsentFormTemplate"> | string
+    tenantId?: StringFilter<"ConsentFormTemplate"> | string
+    code?: StringFilter<"ConsentFormTemplate"> | string
+    name?: StringFilter<"ConsentFormTemplate"> | string
+    version?: StringFilter<"ConsentFormTemplate"> | string
+    consentType?: EnumConsentTypeFilter<"ConsentFormTemplate"> | $Enums.ConsentType
+    category?: StringNullableFilter<"ConsentFormTemplate"> | string | null
+    triggerEvent?: StringFilter<"ConsentFormTemplate"> | string
+    isRequired?: BoolFilter<"ConsentFormTemplate"> | boolean
+    departments?: StringNullableListFilter<"ConsentFormTemplate">
+    defaultDurationDays?: IntNullableFilter<"ConsentFormTemplate"> | number | null
+    isRenewable?: BoolFilter<"ConsentFormTemplate"> | boolean
+    allowedSignatories?: StringNullableListFilter<"ConsentFormTemplate">
+    witnessRequired?: BoolFilter<"ConsentFormTemplate"> | boolean
+    signatureMethods?: StringNullableListFilter<"ConsentFormTemplate">
+    dataScope?: StringNullableListFilter<"ConsentFormTemplate">
+    content?: JsonFilter<"ConsentFormTemplate">
+    isActive?: BoolFilter<"ConsentFormTemplate"> | boolean
+    effectiveFrom?: DateTimeFilter<"ConsentFormTemplate"> | Date | string
+    effectiveTo?: DateTimeNullableFilter<"ConsentFormTemplate"> | Date | string | null
+    createdBy?: StringFilter<"ConsentFormTemplate"> | string
+    createdAt?: DateTimeFilter<"ConsentFormTemplate"> | Date | string
+    updatedAt?: DateTimeFilter<"ConsentFormTemplate"> | Date | string
+    consents?: PatientConsentListRelationFilter
   }
 
-  export type DigitalConsentOrderByWithRelationInput = {
+  export type ConsentFormTemplateOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    version?: SortOrder
+    consentType?: SortOrder
+    category?: SortOrderInput | SortOrder
+    triggerEvent?: SortOrder
+    isRequired?: SortOrder
+    departments?: SortOrder
+    defaultDurationDays?: SortOrderInput | SortOrder
+    isRenewable?: SortOrder
+    allowedSignatories?: SortOrder
+    witnessRequired?: SortOrder
+    signatureMethods?: SortOrder
+    dataScope?: SortOrder
+    content?: SortOrder
+    isActive?: SortOrder
+    effectiveFrom?: SortOrder
+    effectiveTo?: SortOrderInput | SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    consents?: PatientConsentOrderByRelationAggregateInput
+  }
+
+  export type ConsentFormTemplateWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenantId_code_version?: ConsentFormTemplateTenantIdCodeVersionCompoundUniqueInput
+    AND?: ConsentFormTemplateWhereInput | ConsentFormTemplateWhereInput[]
+    OR?: ConsentFormTemplateWhereInput[]
+    NOT?: ConsentFormTemplateWhereInput | ConsentFormTemplateWhereInput[]
+    tenantId?: StringFilter<"ConsentFormTemplate"> | string
+    code?: StringFilter<"ConsentFormTemplate"> | string
+    name?: StringFilter<"ConsentFormTemplate"> | string
+    version?: StringFilter<"ConsentFormTemplate"> | string
+    consentType?: EnumConsentTypeFilter<"ConsentFormTemplate"> | $Enums.ConsentType
+    category?: StringNullableFilter<"ConsentFormTemplate"> | string | null
+    triggerEvent?: StringFilter<"ConsentFormTemplate"> | string
+    isRequired?: BoolFilter<"ConsentFormTemplate"> | boolean
+    departments?: StringNullableListFilter<"ConsentFormTemplate">
+    defaultDurationDays?: IntNullableFilter<"ConsentFormTemplate"> | number | null
+    isRenewable?: BoolFilter<"ConsentFormTemplate"> | boolean
+    allowedSignatories?: StringNullableListFilter<"ConsentFormTemplate">
+    witnessRequired?: BoolFilter<"ConsentFormTemplate"> | boolean
+    signatureMethods?: StringNullableListFilter<"ConsentFormTemplate">
+    dataScope?: StringNullableListFilter<"ConsentFormTemplate">
+    content?: JsonFilter<"ConsentFormTemplate">
+    isActive?: BoolFilter<"ConsentFormTemplate"> | boolean
+    effectiveFrom?: DateTimeFilter<"ConsentFormTemplate"> | Date | string
+    effectiveTo?: DateTimeNullableFilter<"ConsentFormTemplate"> | Date | string | null
+    createdBy?: StringFilter<"ConsentFormTemplate"> | string
+    createdAt?: DateTimeFilter<"ConsentFormTemplate"> | Date | string
+    updatedAt?: DateTimeFilter<"ConsentFormTemplate"> | Date | string
+    consents?: PatientConsentListRelationFilter
+  }, "id" | "tenantId_code_version">
+
+  export type ConsentFormTemplateOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    version?: SortOrder
+    consentType?: SortOrder
+    category?: SortOrderInput | SortOrder
+    triggerEvent?: SortOrder
+    isRequired?: SortOrder
+    departments?: SortOrder
+    defaultDurationDays?: SortOrderInput | SortOrder
+    isRenewable?: SortOrder
+    allowedSignatories?: SortOrder
+    witnessRequired?: SortOrder
+    signatureMethods?: SortOrder
+    dataScope?: SortOrder
+    content?: SortOrder
+    isActive?: SortOrder
+    effectiveFrom?: SortOrder
+    effectiveTo?: SortOrderInput | SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ConsentFormTemplateCountOrderByAggregateInput
+    _avg?: ConsentFormTemplateAvgOrderByAggregateInput
+    _max?: ConsentFormTemplateMaxOrderByAggregateInput
+    _min?: ConsentFormTemplateMinOrderByAggregateInput
+    _sum?: ConsentFormTemplateSumOrderByAggregateInput
+  }
+
+  export type ConsentFormTemplateScalarWhereWithAggregatesInput = {
+    AND?: ConsentFormTemplateScalarWhereWithAggregatesInput | ConsentFormTemplateScalarWhereWithAggregatesInput[]
+    OR?: ConsentFormTemplateScalarWhereWithAggregatesInput[]
+    NOT?: ConsentFormTemplateScalarWhereWithAggregatesInput | ConsentFormTemplateScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ConsentFormTemplate"> | string
+    tenantId?: StringWithAggregatesFilter<"ConsentFormTemplate"> | string
+    code?: StringWithAggregatesFilter<"ConsentFormTemplate"> | string
+    name?: StringWithAggregatesFilter<"ConsentFormTemplate"> | string
+    version?: StringWithAggregatesFilter<"ConsentFormTemplate"> | string
+    consentType?: EnumConsentTypeWithAggregatesFilter<"ConsentFormTemplate"> | $Enums.ConsentType
+    category?: StringNullableWithAggregatesFilter<"ConsentFormTemplate"> | string | null
+    triggerEvent?: StringWithAggregatesFilter<"ConsentFormTemplate"> | string
+    isRequired?: BoolWithAggregatesFilter<"ConsentFormTemplate"> | boolean
+    departments?: StringNullableListFilter<"ConsentFormTemplate">
+    defaultDurationDays?: IntNullableWithAggregatesFilter<"ConsentFormTemplate"> | number | null
+    isRenewable?: BoolWithAggregatesFilter<"ConsentFormTemplate"> | boolean
+    allowedSignatories?: StringNullableListFilter<"ConsentFormTemplate">
+    witnessRequired?: BoolWithAggregatesFilter<"ConsentFormTemplate"> | boolean
+    signatureMethods?: StringNullableListFilter<"ConsentFormTemplate">
+    dataScope?: StringNullableListFilter<"ConsentFormTemplate">
+    content?: JsonWithAggregatesFilter<"ConsentFormTemplate">
+    isActive?: BoolWithAggregatesFilter<"ConsentFormTemplate"> | boolean
+    effectiveFrom?: DateTimeWithAggregatesFilter<"ConsentFormTemplate"> | Date | string
+    effectiveTo?: DateTimeNullableWithAggregatesFilter<"ConsentFormTemplate"> | Date | string | null
+    createdBy?: StringWithAggregatesFilter<"ConsentFormTemplate"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"ConsentFormTemplate"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ConsentFormTemplate"> | Date | string
+  }
+
+  export type PatientConsentWhereInput = {
+    AND?: PatientConsentWhereInput | PatientConsentWhereInput[]
+    OR?: PatientConsentWhereInput[]
+    NOT?: PatientConsentWhereInput | PatientConsentWhereInput[]
+    id?: StringFilter<"PatientConsent"> | string
+    tenantId?: StringFilter<"PatientConsent"> | string
+    patientId?: StringFilter<"PatientConsent"> | string
+    templateId?: StringFilter<"PatientConsent"> | string
+    templateCode?: StringFilter<"PatientConsent"> | string
+    templateVersion?: StringFilter<"PatientConsent"> | string
+    purpose?: StringFilter<"PatientConsent"> | string
+    dataScope?: StringNullableListFilter<"PatientConsent">
+    grantedAt?: DateTimeFilter<"PatientConsent"> | Date | string
+    expiresAt?: DateTimeNullableFilter<"PatientConsent"> | Date | string | null
+    withdrawnAt?: DateTimeNullableFilter<"PatientConsent"> | Date | string | null
+    withdrawnReason?: StringNullableFilter<"PatientConsent"> | string | null
+    withdrawnBy?: StringNullableFilter<"PatientConsent"> | string | null
+    signatoryType?: StringFilter<"PatientConsent"> | string
+    signatoryName?: StringNullableFilter<"PatientConsent"> | string | null
+    signatoryRelation?: StringNullableFilter<"PatientConsent"> | string | null
+    signatoryIdType?: StringNullableFilter<"PatientConsent"> | string | null
+    signatoryIdNumber?: StringNullableFilter<"PatientConsent"> | string | null
+    signatureMethod?: StringFilter<"PatientConsent"> | string
+    signatureData?: StringNullableFilter<"PatientConsent"> | string | null
+    signedDocumentUrl?: StringNullableFilter<"PatientConsent"> | string | null
+    signedDocumentKey?: StringNullableFilter<"PatientConsent"> | string | null
+    witnessName?: StringNullableFilter<"PatientConsent"> | string | null
+    witnessDesignation?: StringNullableFilter<"PatientConsent"> | string | null
+    witnessSignature?: StringNullableFilter<"PatientConsent"> | string | null
+    linkedProcedureId?: StringNullableFilter<"PatientConsent"> | string | null
+    linkedProcedureType?: StringNullableFilter<"PatientConsent"> | string | null
+    procedureNotes?: StringNullableFilter<"PatientConsent"> | string | null
+    verifiedBy?: StringNullableFilter<"PatientConsent"> | string | null
+    verifiedAt?: DateTimeNullableFilter<"PatientConsent"> | Date | string | null
+    collectedBy?: StringFilter<"PatientConsent"> | string
+    collectedAt?: StringNullableFilter<"PatientConsent"> | string | null
+    ipAddress?: StringNullableFilter<"PatientConsent"> | string | null
+    userAgent?: StringNullableFilter<"PatientConsent"> | string | null
+    createdAt?: DateTimeFilter<"PatientConsent"> | Date | string
+    updatedAt?: DateTimeFilter<"PatientConsent"> | Date | string
+    template?: XOR<ConsentFormTemplateRelationFilter, ConsentFormTemplateWhereInput>
+  }
+
+  export type PatientConsentOrderByWithRelationInput = {
     id?: SortOrder
     tenantId?: SortOrder
     patientId?: SortOrder
-    consentType?: SortOrder
+    templateId?: SortOrder
+    templateCode?: SortOrder
+    templateVersion?: SortOrder
     purpose?: SortOrder
-    dataTypes?: SortOrder
-    grantedTo?: SortOrderInput | SortOrder
-    grantedBy?: SortOrder
-    grantedByType?: SortOrder
-    status?: SortOrder
+    dataScope?: SortOrder
     grantedAt?: SortOrder
     expiresAt?: SortOrderInput | SortOrder
-    revokedAt?: SortOrderInput | SortOrder
-    revokedBy?: SortOrderInput | SortOrder
-    revokedReason?: SortOrderInput | SortOrder
-    abdmConsentId?: SortOrderInput | SortOrder
-    abdmConsentArtifact?: SortOrderInput | SortOrder
-    abdmHiuId?: SortOrderInput | SortOrder
-    abdmHipId?: SortOrderInput | SortOrder
-    abdmConsentManagerId?: SortOrderInput | SortOrder
-    abdmRequestId?: SortOrderInput | SortOrder
-    abdmLinked?: SortOrder
-    scopeStartDate?: SortOrderInput | SortOrder
-    scopeEndDate?: SortOrderInput | SortOrder
-    frequency?: SortOrderInput | SortOrder
-    frequencyUnit?: SortOrderInput | SortOrder
-    frequencyValue?: SortOrderInput | SortOrder
-    patientSignature?: SortOrderInput | SortOrder
-    patientSignedAt?: SortOrderInput | SortOrder
-    guardianSignature?: SortOrderInput | SortOrder
-    guardianName?: SortOrderInput | SortOrder
-    guardianRelation?: SortOrderInput | SortOrder
-    guardianSignedAt?: SortOrderInput | SortOrder
-    witnessSignature?: SortOrderInput | SortOrder
+    withdrawnAt?: SortOrderInput | SortOrder
+    withdrawnReason?: SortOrderInput | SortOrder
+    withdrawnBy?: SortOrderInput | SortOrder
+    signatoryType?: SortOrder
+    signatoryName?: SortOrderInput | SortOrder
+    signatoryRelation?: SortOrderInput | SortOrder
+    signatoryIdType?: SortOrderInput | SortOrder
+    signatoryIdNumber?: SortOrderInput | SortOrder
+    signatureMethod?: SortOrder
+    signatureData?: SortOrderInput | SortOrder
+    signedDocumentUrl?: SortOrderInput | SortOrder
+    signedDocumentKey?: SortOrderInput | SortOrder
     witnessName?: SortOrderInput | SortOrder
     witnessDesignation?: SortOrderInput | SortOrder
-    witnessSignedAt?: SortOrderInput | SortOrder
-    doctorSignature?: SortOrderInput | SortOrder
-    doctorName?: SortOrderInput | SortOrder
-    doctorSignedAt?: SortOrderInput | SortOrder
-    consentFormUrl?: SortOrderInput | SortOrder
-    consentFormVersion?: SortOrderInput | SortOrder
-    consentLanguage?: SortOrder
-    consentFormSigned?: SortOrder
-    signedFormUrl?: SortOrderInput | SortOrder
-    ipAddress?: SortOrderInput | SortOrder
-    userAgent?: SortOrderInput | SortOrder
-    deviceInfo?: SortOrderInput | SortOrder
-    isValid?: SortOrder
-    validityCheckedAt?: SortOrderInput | SortOrder
-    validityNotes?: SortOrderInput | SortOrder
-    accessRestrictions?: SortOrderInput | SortOrder
-    dataMinimization?: SortOrder
-    isDISHACompliant?: SortOrder
-    isABDMCompliant?: SortOrder
-    isGDPRCompliant?: SortOrder
-    isHIPAACompliant?: SortOrder
-    notifyOnAccess?: SortOrder
-    notifyOnExpiry?: SortOrder
-    notifyOnRevoke?: SortOrder
-    linkedAdmissionId?: SortOrderInput | SortOrder
-    linkedAppointmentId?: SortOrderInput | SortOrder
-    linkedProcedureId?: SortOrderInput | SortOrder
-    isActive?: SortOrder
-    remarks?: SortOrderInput | SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-    createdBy?: SortOrderInput | SortOrder
-    updatedBy?: SortOrderInput | SortOrder
-    auditLogs?: ConsentAuditLogOrderByRelationAggregateInput
-  }
-
-  export type DigitalConsentWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
-    abdmConsentId?: string
-    AND?: DigitalConsentWhereInput | DigitalConsentWhereInput[]
-    OR?: DigitalConsentWhereInput[]
-    NOT?: DigitalConsentWhereInput | DigitalConsentWhereInput[]
-    tenantId?: StringFilter<"DigitalConsent"> | string
-    patientId?: StringFilter<"DigitalConsent"> | string
-    consentType?: EnumConsentTypeFilter<"DigitalConsent"> | $Enums.ConsentType
-    purpose?: StringFilter<"DigitalConsent"> | string
-    dataTypes?: StringNullableListFilter<"DigitalConsent">
-    grantedTo?: StringNullableFilter<"DigitalConsent"> | string | null
-    grantedBy?: StringFilter<"DigitalConsent"> | string
-    grantedByType?: StringFilter<"DigitalConsent"> | string
-    status?: EnumConsentStatusFilter<"DigitalConsent"> | $Enums.ConsentStatus
-    grantedAt?: DateTimeFilter<"DigitalConsent"> | Date | string
-    expiresAt?: DateTimeNullableFilter<"DigitalConsent"> | Date | string | null
-    revokedAt?: DateTimeNullableFilter<"DigitalConsent"> | Date | string | null
-    revokedBy?: StringNullableFilter<"DigitalConsent"> | string | null
-    revokedReason?: StringNullableFilter<"DigitalConsent"> | string | null
-    abdmConsentArtifact?: JsonNullableFilter<"DigitalConsent">
-    abdmHiuId?: StringNullableFilter<"DigitalConsent"> | string | null
-    abdmHipId?: StringNullableFilter<"DigitalConsent"> | string | null
-    abdmConsentManagerId?: StringNullableFilter<"DigitalConsent"> | string | null
-    abdmRequestId?: StringNullableFilter<"DigitalConsent"> | string | null
-    abdmLinked?: BoolFilter<"DigitalConsent"> | boolean
-    scopeStartDate?: DateTimeNullableFilter<"DigitalConsent"> | Date | string | null
-    scopeEndDate?: DateTimeNullableFilter<"DigitalConsent"> | Date | string | null
-    frequency?: StringNullableFilter<"DigitalConsent"> | string | null
-    frequencyUnit?: StringNullableFilter<"DigitalConsent"> | string | null
-    frequencyValue?: IntNullableFilter<"DigitalConsent"> | number | null
-    patientSignature?: StringNullableFilter<"DigitalConsent"> | string | null
-    patientSignedAt?: DateTimeNullableFilter<"DigitalConsent"> | Date | string | null
-    guardianSignature?: StringNullableFilter<"DigitalConsent"> | string | null
-    guardianName?: StringNullableFilter<"DigitalConsent"> | string | null
-    guardianRelation?: StringNullableFilter<"DigitalConsent"> | string | null
-    guardianSignedAt?: DateTimeNullableFilter<"DigitalConsent"> | Date | string | null
-    witnessSignature?: StringNullableFilter<"DigitalConsent"> | string | null
-    witnessName?: StringNullableFilter<"DigitalConsent"> | string | null
-    witnessDesignation?: StringNullableFilter<"DigitalConsent"> | string | null
-    witnessSignedAt?: DateTimeNullableFilter<"DigitalConsent"> | Date | string | null
-    doctorSignature?: StringNullableFilter<"DigitalConsent"> | string | null
-    doctorName?: StringNullableFilter<"DigitalConsent"> | string | null
-    doctorSignedAt?: DateTimeNullableFilter<"DigitalConsent"> | Date | string | null
-    consentFormUrl?: StringNullableFilter<"DigitalConsent"> | string | null
-    consentFormVersion?: StringNullableFilter<"DigitalConsent"> | string | null
-    consentLanguage?: StringFilter<"DigitalConsent"> | string
-    consentFormSigned?: BoolFilter<"DigitalConsent"> | boolean
-    signedFormUrl?: StringNullableFilter<"DigitalConsent"> | string | null
-    ipAddress?: StringNullableFilter<"DigitalConsent"> | string | null
-    userAgent?: StringNullableFilter<"DigitalConsent"> | string | null
-    deviceInfo?: JsonNullableFilter<"DigitalConsent">
-    isValid?: BoolFilter<"DigitalConsent"> | boolean
-    validityCheckedAt?: DateTimeNullableFilter<"DigitalConsent"> | Date | string | null
-    validityNotes?: StringNullableFilter<"DigitalConsent"> | string | null
-    accessRestrictions?: JsonNullableFilter<"DigitalConsent">
-    dataMinimization?: BoolFilter<"DigitalConsent"> | boolean
-    isDISHACompliant?: BoolFilter<"DigitalConsent"> | boolean
-    isABDMCompliant?: BoolFilter<"DigitalConsent"> | boolean
-    isGDPRCompliant?: BoolFilter<"DigitalConsent"> | boolean
-    isHIPAACompliant?: BoolFilter<"DigitalConsent"> | boolean
-    notifyOnAccess?: BoolFilter<"DigitalConsent"> | boolean
-    notifyOnExpiry?: BoolFilter<"DigitalConsent"> | boolean
-    notifyOnRevoke?: BoolFilter<"DigitalConsent"> | boolean
-    linkedAdmissionId?: StringNullableFilter<"DigitalConsent"> | string | null
-    linkedAppointmentId?: StringNullableFilter<"DigitalConsent"> | string | null
-    linkedProcedureId?: StringNullableFilter<"DigitalConsent"> | string | null
-    isActive?: BoolFilter<"DigitalConsent"> | boolean
-    remarks?: StringNullableFilter<"DigitalConsent"> | string | null
-    createdAt?: DateTimeFilter<"DigitalConsent"> | Date | string
-    updatedAt?: DateTimeFilter<"DigitalConsent"> | Date | string
-    createdBy?: StringNullableFilter<"DigitalConsent"> | string | null
-    updatedBy?: StringNullableFilter<"DigitalConsent"> | string | null
-    auditLogs?: ConsentAuditLogListRelationFilter
-  }, "id" | "abdmConsentId">
-
-  export type DigitalConsentOrderByWithAggregationInput = {
-    id?: SortOrder
-    tenantId?: SortOrder
-    patientId?: SortOrder
-    consentType?: SortOrder
-    purpose?: SortOrder
-    dataTypes?: SortOrder
-    grantedTo?: SortOrderInput | SortOrder
-    grantedBy?: SortOrder
-    grantedByType?: SortOrder
-    status?: SortOrder
-    grantedAt?: SortOrder
-    expiresAt?: SortOrderInput | SortOrder
-    revokedAt?: SortOrderInput | SortOrder
-    revokedBy?: SortOrderInput | SortOrder
-    revokedReason?: SortOrderInput | SortOrder
-    abdmConsentId?: SortOrderInput | SortOrder
-    abdmConsentArtifact?: SortOrderInput | SortOrder
-    abdmHiuId?: SortOrderInput | SortOrder
-    abdmHipId?: SortOrderInput | SortOrder
-    abdmConsentManagerId?: SortOrderInput | SortOrder
-    abdmRequestId?: SortOrderInput | SortOrder
-    abdmLinked?: SortOrder
-    scopeStartDate?: SortOrderInput | SortOrder
-    scopeEndDate?: SortOrderInput | SortOrder
-    frequency?: SortOrderInput | SortOrder
-    frequencyUnit?: SortOrderInput | SortOrder
-    frequencyValue?: SortOrderInput | SortOrder
-    patientSignature?: SortOrderInput | SortOrder
-    patientSignedAt?: SortOrderInput | SortOrder
-    guardianSignature?: SortOrderInput | SortOrder
-    guardianName?: SortOrderInput | SortOrder
-    guardianRelation?: SortOrderInput | SortOrder
-    guardianSignedAt?: SortOrderInput | SortOrder
     witnessSignature?: SortOrderInput | SortOrder
-    witnessName?: SortOrderInput | SortOrder
-    witnessDesignation?: SortOrderInput | SortOrder
-    witnessSignedAt?: SortOrderInput | SortOrder
-    doctorSignature?: SortOrderInput | SortOrder
-    doctorName?: SortOrderInput | SortOrder
-    doctorSignedAt?: SortOrderInput | SortOrder
-    consentFormUrl?: SortOrderInput | SortOrder
-    consentFormVersion?: SortOrderInput | SortOrder
-    consentLanguage?: SortOrder
-    consentFormSigned?: SortOrder
-    signedFormUrl?: SortOrderInput | SortOrder
+    linkedProcedureId?: SortOrderInput | SortOrder
+    linkedProcedureType?: SortOrderInput | SortOrder
+    procedureNotes?: SortOrderInput | SortOrder
+    verifiedBy?: SortOrderInput | SortOrder
+    verifiedAt?: SortOrderInput | SortOrder
+    collectedBy?: SortOrder
+    collectedAt?: SortOrderInput | SortOrder
     ipAddress?: SortOrderInput | SortOrder
     userAgent?: SortOrderInput | SortOrder
-    deviceInfo?: SortOrderInput | SortOrder
-    isValid?: SortOrder
-    validityCheckedAt?: SortOrderInput | SortOrder
-    validityNotes?: SortOrderInput | SortOrder
-    accessRestrictions?: SortOrderInput | SortOrder
-    dataMinimization?: SortOrder
-    isDISHACompliant?: SortOrder
-    isABDMCompliant?: SortOrder
-    isGDPRCompliant?: SortOrder
-    isHIPAACompliant?: SortOrder
-    notifyOnAccess?: SortOrder
-    notifyOnExpiry?: SortOrder
-    notifyOnRevoke?: SortOrder
-    linkedAdmissionId?: SortOrderInput | SortOrder
-    linkedAppointmentId?: SortOrderInput | SortOrder
-    linkedProcedureId?: SortOrderInput | SortOrder
-    isActive?: SortOrder
-    remarks?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-    createdBy?: SortOrderInput | SortOrder
-    updatedBy?: SortOrderInput | SortOrder
-    _count?: DigitalConsentCountOrderByAggregateInput
-    _avg?: DigitalConsentAvgOrderByAggregateInput
-    _max?: DigitalConsentMaxOrderByAggregateInput
-    _min?: DigitalConsentMinOrderByAggregateInput
-    _sum?: DigitalConsentSumOrderByAggregateInput
+    template?: ConsentFormTemplateOrderByWithRelationInput
   }
 
-  export type DigitalConsentScalarWhereWithAggregatesInput = {
-    AND?: DigitalConsentScalarWhereWithAggregatesInput | DigitalConsentScalarWhereWithAggregatesInput[]
-    OR?: DigitalConsentScalarWhereWithAggregatesInput[]
-    NOT?: DigitalConsentScalarWhereWithAggregatesInput | DigitalConsentScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"DigitalConsent"> | string
-    tenantId?: StringWithAggregatesFilter<"DigitalConsent"> | string
-    patientId?: StringWithAggregatesFilter<"DigitalConsent"> | string
-    consentType?: EnumConsentTypeWithAggregatesFilter<"DigitalConsent"> | $Enums.ConsentType
-    purpose?: StringWithAggregatesFilter<"DigitalConsent"> | string
-    dataTypes?: StringNullableListFilter<"DigitalConsent">
-    grantedTo?: StringNullableWithAggregatesFilter<"DigitalConsent"> | string | null
-    grantedBy?: StringWithAggregatesFilter<"DigitalConsent"> | string
-    grantedByType?: StringWithAggregatesFilter<"DigitalConsent"> | string
-    status?: EnumConsentStatusWithAggregatesFilter<"DigitalConsent"> | $Enums.ConsentStatus
-    grantedAt?: DateTimeWithAggregatesFilter<"DigitalConsent"> | Date | string
-    expiresAt?: DateTimeNullableWithAggregatesFilter<"DigitalConsent"> | Date | string | null
-    revokedAt?: DateTimeNullableWithAggregatesFilter<"DigitalConsent"> | Date | string | null
-    revokedBy?: StringNullableWithAggregatesFilter<"DigitalConsent"> | string | null
-    revokedReason?: StringNullableWithAggregatesFilter<"DigitalConsent"> | string | null
-    abdmConsentId?: StringNullableWithAggregatesFilter<"DigitalConsent"> | string | null
-    abdmConsentArtifact?: JsonNullableWithAggregatesFilter<"DigitalConsent">
-    abdmHiuId?: StringNullableWithAggregatesFilter<"DigitalConsent"> | string | null
-    abdmHipId?: StringNullableWithAggregatesFilter<"DigitalConsent"> | string | null
-    abdmConsentManagerId?: StringNullableWithAggregatesFilter<"DigitalConsent"> | string | null
-    abdmRequestId?: StringNullableWithAggregatesFilter<"DigitalConsent"> | string | null
-    abdmLinked?: BoolWithAggregatesFilter<"DigitalConsent"> | boolean
-    scopeStartDate?: DateTimeNullableWithAggregatesFilter<"DigitalConsent"> | Date | string | null
-    scopeEndDate?: DateTimeNullableWithAggregatesFilter<"DigitalConsent"> | Date | string | null
-    frequency?: StringNullableWithAggregatesFilter<"DigitalConsent"> | string | null
-    frequencyUnit?: StringNullableWithAggregatesFilter<"DigitalConsent"> | string | null
-    frequencyValue?: IntNullableWithAggregatesFilter<"DigitalConsent"> | number | null
-    patientSignature?: StringNullableWithAggregatesFilter<"DigitalConsent"> | string | null
-    patientSignedAt?: DateTimeNullableWithAggregatesFilter<"DigitalConsent"> | Date | string | null
-    guardianSignature?: StringNullableWithAggregatesFilter<"DigitalConsent"> | string | null
-    guardianName?: StringNullableWithAggregatesFilter<"DigitalConsent"> | string | null
-    guardianRelation?: StringNullableWithAggregatesFilter<"DigitalConsent"> | string | null
-    guardianSignedAt?: DateTimeNullableWithAggregatesFilter<"DigitalConsent"> | Date | string | null
-    witnessSignature?: StringNullableWithAggregatesFilter<"DigitalConsent"> | string | null
-    witnessName?: StringNullableWithAggregatesFilter<"DigitalConsent"> | string | null
-    witnessDesignation?: StringNullableWithAggregatesFilter<"DigitalConsent"> | string | null
-    witnessSignedAt?: DateTimeNullableWithAggregatesFilter<"DigitalConsent"> | Date | string | null
-    doctorSignature?: StringNullableWithAggregatesFilter<"DigitalConsent"> | string | null
-    doctorName?: StringNullableWithAggregatesFilter<"DigitalConsent"> | string | null
-    doctorSignedAt?: DateTimeNullableWithAggregatesFilter<"DigitalConsent"> | Date | string | null
-    consentFormUrl?: StringNullableWithAggregatesFilter<"DigitalConsent"> | string | null
-    consentFormVersion?: StringNullableWithAggregatesFilter<"DigitalConsent"> | string | null
-    consentLanguage?: StringWithAggregatesFilter<"DigitalConsent"> | string
-    consentFormSigned?: BoolWithAggregatesFilter<"DigitalConsent"> | boolean
-    signedFormUrl?: StringNullableWithAggregatesFilter<"DigitalConsent"> | string | null
-    ipAddress?: StringNullableWithAggregatesFilter<"DigitalConsent"> | string | null
-    userAgent?: StringNullableWithAggregatesFilter<"DigitalConsent"> | string | null
-    deviceInfo?: JsonNullableWithAggregatesFilter<"DigitalConsent">
-    isValid?: BoolWithAggregatesFilter<"DigitalConsent"> | boolean
-    validityCheckedAt?: DateTimeNullableWithAggregatesFilter<"DigitalConsent"> | Date | string | null
-    validityNotes?: StringNullableWithAggregatesFilter<"DigitalConsent"> | string | null
-    accessRestrictions?: JsonNullableWithAggregatesFilter<"DigitalConsent">
-    dataMinimization?: BoolWithAggregatesFilter<"DigitalConsent"> | boolean
-    isDISHACompliant?: BoolWithAggregatesFilter<"DigitalConsent"> | boolean
-    isABDMCompliant?: BoolWithAggregatesFilter<"DigitalConsent"> | boolean
-    isGDPRCompliant?: BoolWithAggregatesFilter<"DigitalConsent"> | boolean
-    isHIPAACompliant?: BoolWithAggregatesFilter<"DigitalConsent"> | boolean
-    notifyOnAccess?: BoolWithAggregatesFilter<"DigitalConsent"> | boolean
-    notifyOnExpiry?: BoolWithAggregatesFilter<"DigitalConsent"> | boolean
-    notifyOnRevoke?: BoolWithAggregatesFilter<"DigitalConsent"> | boolean
-    linkedAdmissionId?: StringNullableWithAggregatesFilter<"DigitalConsent"> | string | null
-    linkedAppointmentId?: StringNullableWithAggregatesFilter<"DigitalConsent"> | string | null
-    linkedProcedureId?: StringNullableWithAggregatesFilter<"DigitalConsent"> | string | null
-    isActive?: BoolWithAggregatesFilter<"DigitalConsent"> | boolean
-    remarks?: StringNullableWithAggregatesFilter<"DigitalConsent"> | string | null
-    createdAt?: DateTimeWithAggregatesFilter<"DigitalConsent"> | Date | string
-    updatedAt?: DateTimeWithAggregatesFilter<"DigitalConsent"> | Date | string
-    createdBy?: StringNullableWithAggregatesFilter<"DigitalConsent"> | string | null
-    updatedBy?: StringNullableWithAggregatesFilter<"DigitalConsent"> | string | null
-  }
-
-  export type ConsentAuditLogWhereInput = {
-    AND?: ConsentAuditLogWhereInput | ConsentAuditLogWhereInput[]
-    OR?: ConsentAuditLogWhereInput[]
-    NOT?: ConsentAuditLogWhereInput | ConsentAuditLogWhereInput[]
-    id?: StringFilter<"ConsentAuditLog"> | string
-    tenantId?: StringFilter<"ConsentAuditLog"> | string
-    digitalConsentId?: StringFilter<"ConsentAuditLog"> | string
-    action?: StringFilter<"ConsentAuditLog"> | string
-    actionBy?: StringFilter<"ConsentAuditLog"> | string
-    actionByType?: StringFilter<"ConsentAuditLog"> | string
-    actionDate?: DateTimeFilter<"ConsentAuditLog"> | Date | string
-    actionReason?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    actionDetails?: JsonNullableFilter<"ConsentAuditLog">
-    accessedBy?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    accessedByType?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    accessPurpose?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    dataTypesAccessed?: StringNullableListFilter<"ConsentAuditLog">
-    accessDuration?: IntNullableFilter<"ConsentAuditLog"> | number | null
-    accessLocation?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    ipAddress?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    userAgent?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    deviceInfo?: JsonNullableFilter<"ConsentAuditLog">
-    complianceChecked?: BoolFilter<"ConsentAuditLog"> | boolean
-    complianceStatus?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    complianceNotes?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    abdmTransactionId?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    abdmRequestId?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    isSuccessful?: BoolFilter<"ConsentAuditLog"> | boolean
-    errorMessage?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    createdAt?: DateTimeFilter<"ConsentAuditLog"> | Date | string
-    digitalConsent?: XOR<DigitalConsentRelationFilter, DigitalConsentWhereInput>
-  }
-
-  export type ConsentAuditLogOrderByWithRelationInput = {
-    id?: SortOrder
-    tenantId?: SortOrder
-    digitalConsentId?: SortOrder
-    action?: SortOrder
-    actionBy?: SortOrder
-    actionByType?: SortOrder
-    actionDate?: SortOrder
-    actionReason?: SortOrderInput | SortOrder
-    actionDetails?: SortOrderInput | SortOrder
-    accessedBy?: SortOrderInput | SortOrder
-    accessedByType?: SortOrderInput | SortOrder
-    accessPurpose?: SortOrderInput | SortOrder
-    dataTypesAccessed?: SortOrder
-    accessDuration?: SortOrderInput | SortOrder
-    accessLocation?: SortOrderInput | SortOrder
-    ipAddress?: SortOrderInput | SortOrder
-    userAgent?: SortOrderInput | SortOrder
-    deviceInfo?: SortOrderInput | SortOrder
-    complianceChecked?: SortOrder
-    complianceStatus?: SortOrderInput | SortOrder
-    complianceNotes?: SortOrderInput | SortOrder
-    abdmTransactionId?: SortOrderInput | SortOrder
-    abdmRequestId?: SortOrderInput | SortOrder
-    isSuccessful?: SortOrder
-    errorMessage?: SortOrderInput | SortOrder
-    createdAt?: SortOrder
-    digitalConsent?: DigitalConsentOrderByWithRelationInput
-  }
-
-  export type ConsentAuditLogWhereUniqueInput = Prisma.AtLeast<{
+  export type PatientConsentWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    AND?: ConsentAuditLogWhereInput | ConsentAuditLogWhereInput[]
-    OR?: ConsentAuditLogWhereInput[]
-    NOT?: ConsentAuditLogWhereInput | ConsentAuditLogWhereInput[]
-    tenantId?: StringFilter<"ConsentAuditLog"> | string
-    digitalConsentId?: StringFilter<"ConsentAuditLog"> | string
-    action?: StringFilter<"ConsentAuditLog"> | string
-    actionBy?: StringFilter<"ConsentAuditLog"> | string
-    actionByType?: StringFilter<"ConsentAuditLog"> | string
-    actionDate?: DateTimeFilter<"ConsentAuditLog"> | Date | string
-    actionReason?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    actionDetails?: JsonNullableFilter<"ConsentAuditLog">
-    accessedBy?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    accessedByType?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    accessPurpose?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    dataTypesAccessed?: StringNullableListFilter<"ConsentAuditLog">
-    accessDuration?: IntNullableFilter<"ConsentAuditLog"> | number | null
-    accessLocation?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    ipAddress?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    userAgent?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    deviceInfo?: JsonNullableFilter<"ConsentAuditLog">
-    complianceChecked?: BoolFilter<"ConsentAuditLog"> | boolean
-    complianceStatus?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    complianceNotes?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    abdmTransactionId?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    abdmRequestId?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    isSuccessful?: BoolFilter<"ConsentAuditLog"> | boolean
-    errorMessage?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    createdAt?: DateTimeFilter<"ConsentAuditLog"> | Date | string
-    digitalConsent?: XOR<DigitalConsentRelationFilter, DigitalConsentWhereInput>
+    AND?: PatientConsentWhereInput | PatientConsentWhereInput[]
+    OR?: PatientConsentWhereInput[]
+    NOT?: PatientConsentWhereInput | PatientConsentWhereInput[]
+    tenantId?: StringFilter<"PatientConsent"> | string
+    patientId?: StringFilter<"PatientConsent"> | string
+    templateId?: StringFilter<"PatientConsent"> | string
+    templateCode?: StringFilter<"PatientConsent"> | string
+    templateVersion?: StringFilter<"PatientConsent"> | string
+    purpose?: StringFilter<"PatientConsent"> | string
+    dataScope?: StringNullableListFilter<"PatientConsent">
+    grantedAt?: DateTimeFilter<"PatientConsent"> | Date | string
+    expiresAt?: DateTimeNullableFilter<"PatientConsent"> | Date | string | null
+    withdrawnAt?: DateTimeNullableFilter<"PatientConsent"> | Date | string | null
+    withdrawnReason?: StringNullableFilter<"PatientConsent"> | string | null
+    withdrawnBy?: StringNullableFilter<"PatientConsent"> | string | null
+    signatoryType?: StringFilter<"PatientConsent"> | string
+    signatoryName?: StringNullableFilter<"PatientConsent"> | string | null
+    signatoryRelation?: StringNullableFilter<"PatientConsent"> | string | null
+    signatoryIdType?: StringNullableFilter<"PatientConsent"> | string | null
+    signatoryIdNumber?: StringNullableFilter<"PatientConsent"> | string | null
+    signatureMethod?: StringFilter<"PatientConsent"> | string
+    signatureData?: StringNullableFilter<"PatientConsent"> | string | null
+    signedDocumentUrl?: StringNullableFilter<"PatientConsent"> | string | null
+    signedDocumentKey?: StringNullableFilter<"PatientConsent"> | string | null
+    witnessName?: StringNullableFilter<"PatientConsent"> | string | null
+    witnessDesignation?: StringNullableFilter<"PatientConsent"> | string | null
+    witnessSignature?: StringNullableFilter<"PatientConsent"> | string | null
+    linkedProcedureId?: StringNullableFilter<"PatientConsent"> | string | null
+    linkedProcedureType?: StringNullableFilter<"PatientConsent"> | string | null
+    procedureNotes?: StringNullableFilter<"PatientConsent"> | string | null
+    verifiedBy?: StringNullableFilter<"PatientConsent"> | string | null
+    verifiedAt?: DateTimeNullableFilter<"PatientConsent"> | Date | string | null
+    collectedBy?: StringFilter<"PatientConsent"> | string
+    collectedAt?: StringNullableFilter<"PatientConsent"> | string | null
+    ipAddress?: StringNullableFilter<"PatientConsent"> | string | null
+    userAgent?: StringNullableFilter<"PatientConsent"> | string | null
+    createdAt?: DateTimeFilter<"PatientConsent"> | Date | string
+    updatedAt?: DateTimeFilter<"PatientConsent"> | Date | string
+    template?: XOR<ConsentFormTemplateRelationFilter, ConsentFormTemplateWhereInput>
   }, "id">
 
-  export type ConsentAuditLogOrderByWithAggregationInput = {
-    id?: SortOrder
-    tenantId?: SortOrder
-    digitalConsentId?: SortOrder
-    action?: SortOrder
-    actionBy?: SortOrder
-    actionByType?: SortOrder
-    actionDate?: SortOrder
-    actionReason?: SortOrderInput | SortOrder
-    actionDetails?: SortOrderInput | SortOrder
-    accessedBy?: SortOrderInput | SortOrder
-    accessedByType?: SortOrderInput | SortOrder
-    accessPurpose?: SortOrderInput | SortOrder
-    dataTypesAccessed?: SortOrder
-    accessDuration?: SortOrderInput | SortOrder
-    accessLocation?: SortOrderInput | SortOrder
-    ipAddress?: SortOrderInput | SortOrder
-    userAgent?: SortOrderInput | SortOrder
-    deviceInfo?: SortOrderInput | SortOrder
-    complianceChecked?: SortOrder
-    complianceStatus?: SortOrderInput | SortOrder
-    complianceNotes?: SortOrderInput | SortOrder
-    abdmTransactionId?: SortOrderInput | SortOrder
-    abdmRequestId?: SortOrderInput | SortOrder
-    isSuccessful?: SortOrder
-    errorMessage?: SortOrderInput | SortOrder
-    createdAt?: SortOrder
-    _count?: ConsentAuditLogCountOrderByAggregateInput
-    _avg?: ConsentAuditLogAvgOrderByAggregateInput
-    _max?: ConsentAuditLogMaxOrderByAggregateInput
-    _min?: ConsentAuditLogMinOrderByAggregateInput
-    _sum?: ConsentAuditLogSumOrderByAggregateInput
-  }
-
-  export type ConsentAuditLogScalarWhereWithAggregatesInput = {
-    AND?: ConsentAuditLogScalarWhereWithAggregatesInput | ConsentAuditLogScalarWhereWithAggregatesInput[]
-    OR?: ConsentAuditLogScalarWhereWithAggregatesInput[]
-    NOT?: ConsentAuditLogScalarWhereWithAggregatesInput | ConsentAuditLogScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"ConsentAuditLog"> | string
-    tenantId?: StringWithAggregatesFilter<"ConsentAuditLog"> | string
-    digitalConsentId?: StringWithAggregatesFilter<"ConsentAuditLog"> | string
-    action?: StringWithAggregatesFilter<"ConsentAuditLog"> | string
-    actionBy?: StringWithAggregatesFilter<"ConsentAuditLog"> | string
-    actionByType?: StringWithAggregatesFilter<"ConsentAuditLog"> | string
-    actionDate?: DateTimeWithAggregatesFilter<"ConsentAuditLog"> | Date | string
-    actionReason?: StringNullableWithAggregatesFilter<"ConsentAuditLog"> | string | null
-    actionDetails?: JsonNullableWithAggregatesFilter<"ConsentAuditLog">
-    accessedBy?: StringNullableWithAggregatesFilter<"ConsentAuditLog"> | string | null
-    accessedByType?: StringNullableWithAggregatesFilter<"ConsentAuditLog"> | string | null
-    accessPurpose?: StringNullableWithAggregatesFilter<"ConsentAuditLog"> | string | null
-    dataTypesAccessed?: StringNullableListFilter<"ConsentAuditLog">
-    accessDuration?: IntNullableWithAggregatesFilter<"ConsentAuditLog"> | number | null
-    accessLocation?: StringNullableWithAggregatesFilter<"ConsentAuditLog"> | string | null
-    ipAddress?: StringNullableWithAggregatesFilter<"ConsentAuditLog"> | string | null
-    userAgent?: StringNullableWithAggregatesFilter<"ConsentAuditLog"> | string | null
-    deviceInfo?: JsonNullableWithAggregatesFilter<"ConsentAuditLog">
-    complianceChecked?: BoolWithAggregatesFilter<"ConsentAuditLog"> | boolean
-    complianceStatus?: StringNullableWithAggregatesFilter<"ConsentAuditLog"> | string | null
-    complianceNotes?: StringNullableWithAggregatesFilter<"ConsentAuditLog"> | string | null
-    abdmTransactionId?: StringNullableWithAggregatesFilter<"ConsentAuditLog"> | string | null
-    abdmRequestId?: StringNullableWithAggregatesFilter<"ConsentAuditLog"> | string | null
-    isSuccessful?: BoolWithAggregatesFilter<"ConsentAuditLog"> | boolean
-    errorMessage?: StringNullableWithAggregatesFilter<"ConsentAuditLog"> | string | null
-    createdAt?: DateTimeWithAggregatesFilter<"ConsentAuditLog"> | Date | string
-  }
-
-  export type ProcedureConsentWhereInput = {
-    AND?: ProcedureConsentWhereInput | ProcedureConsentWhereInput[]
-    OR?: ProcedureConsentWhereInput[]
-    NOT?: ProcedureConsentWhereInput | ProcedureConsentWhereInput[]
-    id?: StringFilter<"ProcedureConsent"> | string
-    tenantId?: StringFilter<"ProcedureConsent"> | string
-    patientId?: StringFilter<"ProcedureConsent"> | string
-    admissionId?: StringNullableFilter<"ProcedureConsent"> | string | null
-    procedureId?: StringNullableFilter<"ProcedureConsent"> | string | null
-    consentType?: EnumConsentTypeFilter<"ProcedureConsent"> | $Enums.ConsentType
-    procedureName?: StringFilter<"ProcedureConsent"> | string
-    procedureCode?: StringNullableFilter<"ProcedureConsent"> | string | null
-    procedureDescription?: StringFilter<"ProcedureConsent"> | string
-    procedureRisks?: StringFilter<"ProcedureConsent"> | string
-    procedureBenefits?: StringFilter<"ProcedureConsent"> | string
-    procedureAlternatives?: StringFilter<"ProcedureConsent"> | string
-    expectedOutcome?: StringNullableFilter<"ProcedureConsent"> | string | null
-    recoveryTime?: StringNullableFilter<"ProcedureConsent"> | string | null
-    anesthesiaType?: StringNullableFilter<"ProcedureConsent"> | string | null
-    anesthesiaRisks?: StringNullableFilter<"ProcedureConsent"> | string | null
-    anesthesiologist?: StringNullableFilter<"ProcedureConsent"> | string | null
-    anesthesiologistId?: StringNullableFilter<"ProcedureConsent"> | string | null
-    bloodType?: StringNullableFilter<"ProcedureConsent"> | string | null
-    bloodComponents?: StringNullableListFilter<"ProcedureConsent">
-    transfusionReason?: StringNullableFilter<"ProcedureConsent"> | string | null
-    transfusionRisks?: StringNullableFilter<"ProcedureConsent"> | string | null
-    bloodSourceType?: StringNullableFilter<"ProcedureConsent"> | string | null
-    surgeonName?: StringNullableFilter<"ProcedureConsent"> | string | null
-    surgeonId?: StringNullableFilter<"ProcedureConsent"> | string | null
-    assistantSurgeons?: StringNullableListFilter<"ProcedureConsent">
-    consultingDoctors?: StringNullableListFilter<"ProcedureConsent">
-    scheduledDate?: DateTimeNullableFilter<"ProcedureConsent"> | Date | string | null
-    scheduledTime?: StringNullableFilter<"ProcedureConsent"> | string | null
-    estimatedDuration?: IntNullableFilter<"ProcedureConsent"> | number | null
-    status?: EnumConsentStatusFilter<"ProcedureConsent"> | $Enums.ConsentStatus
-    grantedAt?: DateTimeFilter<"ProcedureConsent"> | Date | string
-    expiresAt?: DateTimeNullableFilter<"ProcedureConsent"> | Date | string | null
-    revokedAt?: DateTimeNullableFilter<"ProcedureConsent"> | Date | string | null
-    revokedBy?: StringNullableFilter<"ProcedureConsent"> | string | null
-    revokedReason?: StringNullableFilter<"ProcedureConsent"> | string | null
-    patientSignature?: StringNullableFilter<"ProcedureConsent"> | string | null
-    patientSignedAt?: DateTimeNullableFilter<"ProcedureConsent"> | Date | string | null
-    patientUnderstands?: BoolFilter<"ProcedureConsent"> | boolean
-    guardianSignature?: StringNullableFilter<"ProcedureConsent"> | string | null
-    guardianName?: StringNullableFilter<"ProcedureConsent"> | string | null
-    guardianRelation?: StringNullableFilter<"ProcedureConsent"> | string | null
-    guardianSignedAt?: DateTimeNullableFilter<"ProcedureConsent"> | Date | string | null
-    witnessSignature?: StringNullableFilter<"ProcedureConsent"> | string | null
-    witnessName?: StringNullableFilter<"ProcedureConsent"> | string | null
-    witnessDesignation?: StringNullableFilter<"ProcedureConsent"> | string | null
-    witnessSignedAt?: DateTimeNullableFilter<"ProcedureConsent"> | Date | string | null
-    doctorSignature?: StringNullableFilter<"ProcedureConsent"> | string | null
-    doctorName?: StringNullableFilter<"ProcedureConsent"> | string | null
-    doctorSignedAt?: DateTimeNullableFilter<"ProcedureConsent"> | Date | string | null
-    consentFormUrl?: StringNullableFilter<"ProcedureConsent"> | string | null
-    consentFormVersion?: StringNullableFilter<"ProcedureConsent"> | string | null
-    consentLanguage?: StringFilter<"ProcedureConsent"> | string
-    signedFormUrl?: StringNullableFilter<"ProcedureConsent"> | string | null
-    risksExplained?: BoolFilter<"ProcedureConsent"> | boolean
-    benefitsExplained?: BoolFilter<"ProcedureConsent"> | boolean
-    alternativesExplained?: BoolFilter<"ProcedureConsent"> | boolean
-    questionsAnswered?: BoolFilter<"ProcedureConsent"> | boolean
-    patientQuestions?: StringNullableFilter<"ProcedureConsent"> | string | null
-    hasAllergies?: BoolFilter<"ProcedureConsent"> | boolean
-    allergyDetails?: StringNullableFilter<"ProcedureConsent"> | string | null
-    hasChronicConditions?: BoolFilter<"ProcedureConsent"> | boolean
-    chronicConditionDetails?: StringNullableFilter<"ProcedureConsent"> | string | null
-    currentMedications?: StringNullableFilter<"ProcedureConsent"> | string | null
-    previousSurgeries?: StringNullableFilter<"ProcedureConsent"> | string | null
-    emergencyContactName?: StringNullableFilter<"ProcedureConsent"> | string | null
-    emergencyContactPhone?: StringNullableFilter<"ProcedureConsent"> | string | null
-    emergencyContactRelation?: StringNullableFilter<"ProcedureConsent"> | string | null
-    ipAddress?: StringNullableFilter<"ProcedureConsent"> | string | null
-    userAgent?: StringNullableFilter<"ProcedureConsent"> | string | null
-    deviceInfo?: JsonNullableFilter<"ProcedureConsent">
-    isDISHACompliant?: BoolFilter<"ProcedureConsent"> | boolean
-    isNABLCompliant?: BoolFilter<"ProcedureConsent"> | boolean
-    isJCICompliant?: BoolFilter<"ProcedureConsent"> | boolean
-    isActive?: BoolFilter<"ProcedureConsent"> | boolean
-    remarks?: StringNullableFilter<"ProcedureConsent"> | string | null
-    createdAt?: DateTimeFilter<"ProcedureConsent"> | Date | string
-    updatedAt?: DateTimeFilter<"ProcedureConsent"> | Date | string
-    createdBy?: StringNullableFilter<"ProcedureConsent"> | string | null
-    updatedBy?: StringNullableFilter<"ProcedureConsent"> | string | null
-  }
-
-  export type ProcedureConsentOrderByWithRelationInput = {
+  export type PatientConsentOrderByWithAggregationInput = {
     id?: SortOrder
     tenantId?: SortOrder
     patientId?: SortOrder
-    admissionId?: SortOrderInput | SortOrder
-    procedureId?: SortOrderInput | SortOrder
-    consentType?: SortOrder
-    procedureName?: SortOrder
-    procedureCode?: SortOrderInput | SortOrder
-    procedureDescription?: SortOrder
-    procedureRisks?: SortOrder
-    procedureBenefits?: SortOrder
-    procedureAlternatives?: SortOrder
-    expectedOutcome?: SortOrderInput | SortOrder
-    recoveryTime?: SortOrderInput | SortOrder
-    anesthesiaType?: SortOrderInput | SortOrder
-    anesthesiaRisks?: SortOrderInput | SortOrder
-    anesthesiologist?: SortOrderInput | SortOrder
-    anesthesiologistId?: SortOrderInput | SortOrder
-    bloodType?: SortOrderInput | SortOrder
-    bloodComponents?: SortOrder
-    transfusionReason?: SortOrderInput | SortOrder
-    transfusionRisks?: SortOrderInput | SortOrder
-    bloodSourceType?: SortOrderInput | SortOrder
-    surgeonName?: SortOrderInput | SortOrder
-    surgeonId?: SortOrderInput | SortOrder
-    assistantSurgeons?: SortOrder
-    consultingDoctors?: SortOrder
-    scheduledDate?: SortOrderInput | SortOrder
-    scheduledTime?: SortOrderInput | SortOrder
-    estimatedDuration?: SortOrderInput | SortOrder
-    status?: SortOrder
+    templateId?: SortOrder
+    templateCode?: SortOrder
+    templateVersion?: SortOrder
+    purpose?: SortOrder
+    dataScope?: SortOrder
     grantedAt?: SortOrder
     expiresAt?: SortOrderInput | SortOrder
-    revokedAt?: SortOrderInput | SortOrder
-    revokedBy?: SortOrderInput | SortOrder
-    revokedReason?: SortOrderInput | SortOrder
-    patientSignature?: SortOrderInput | SortOrder
-    patientSignedAt?: SortOrderInput | SortOrder
-    patientUnderstands?: SortOrder
-    guardianSignature?: SortOrderInput | SortOrder
-    guardianName?: SortOrderInput | SortOrder
-    guardianRelation?: SortOrderInput | SortOrder
-    guardianSignedAt?: SortOrderInput | SortOrder
-    witnessSignature?: SortOrderInput | SortOrder
+    withdrawnAt?: SortOrderInput | SortOrder
+    withdrawnReason?: SortOrderInput | SortOrder
+    withdrawnBy?: SortOrderInput | SortOrder
+    signatoryType?: SortOrder
+    signatoryName?: SortOrderInput | SortOrder
+    signatoryRelation?: SortOrderInput | SortOrder
+    signatoryIdType?: SortOrderInput | SortOrder
+    signatoryIdNumber?: SortOrderInput | SortOrder
+    signatureMethod?: SortOrder
+    signatureData?: SortOrderInput | SortOrder
+    signedDocumentUrl?: SortOrderInput | SortOrder
+    signedDocumentKey?: SortOrderInput | SortOrder
     witnessName?: SortOrderInput | SortOrder
     witnessDesignation?: SortOrderInput | SortOrder
-    witnessSignedAt?: SortOrderInput | SortOrder
-    doctorSignature?: SortOrderInput | SortOrder
-    doctorName?: SortOrderInput | SortOrder
-    doctorSignedAt?: SortOrderInput | SortOrder
-    consentFormUrl?: SortOrderInput | SortOrder
-    consentFormVersion?: SortOrderInput | SortOrder
-    consentLanguage?: SortOrder
-    signedFormUrl?: SortOrderInput | SortOrder
-    risksExplained?: SortOrder
-    benefitsExplained?: SortOrder
-    alternativesExplained?: SortOrder
-    questionsAnswered?: SortOrder
-    patientQuestions?: SortOrderInput | SortOrder
-    hasAllergies?: SortOrder
-    allergyDetails?: SortOrderInput | SortOrder
-    hasChronicConditions?: SortOrder
-    chronicConditionDetails?: SortOrderInput | SortOrder
-    currentMedications?: SortOrderInput | SortOrder
-    previousSurgeries?: SortOrderInput | SortOrder
-    emergencyContactName?: SortOrderInput | SortOrder
-    emergencyContactPhone?: SortOrderInput | SortOrder
-    emergencyContactRelation?: SortOrderInput | SortOrder
-    ipAddress?: SortOrderInput | SortOrder
-    userAgent?: SortOrderInput | SortOrder
-    deviceInfo?: SortOrderInput | SortOrder
-    isDISHACompliant?: SortOrder
-    isNABLCompliant?: SortOrder
-    isJCICompliant?: SortOrder
-    isActive?: SortOrder
-    remarks?: SortOrderInput | SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-    createdBy?: SortOrderInput | SortOrder
-    updatedBy?: SortOrderInput | SortOrder
-  }
-
-  export type ProcedureConsentWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
-    AND?: ProcedureConsentWhereInput | ProcedureConsentWhereInput[]
-    OR?: ProcedureConsentWhereInput[]
-    NOT?: ProcedureConsentWhereInput | ProcedureConsentWhereInput[]
-    tenantId?: StringFilter<"ProcedureConsent"> | string
-    patientId?: StringFilter<"ProcedureConsent"> | string
-    admissionId?: StringNullableFilter<"ProcedureConsent"> | string | null
-    procedureId?: StringNullableFilter<"ProcedureConsent"> | string | null
-    consentType?: EnumConsentTypeFilter<"ProcedureConsent"> | $Enums.ConsentType
-    procedureName?: StringFilter<"ProcedureConsent"> | string
-    procedureCode?: StringNullableFilter<"ProcedureConsent"> | string | null
-    procedureDescription?: StringFilter<"ProcedureConsent"> | string
-    procedureRisks?: StringFilter<"ProcedureConsent"> | string
-    procedureBenefits?: StringFilter<"ProcedureConsent"> | string
-    procedureAlternatives?: StringFilter<"ProcedureConsent"> | string
-    expectedOutcome?: StringNullableFilter<"ProcedureConsent"> | string | null
-    recoveryTime?: StringNullableFilter<"ProcedureConsent"> | string | null
-    anesthesiaType?: StringNullableFilter<"ProcedureConsent"> | string | null
-    anesthesiaRisks?: StringNullableFilter<"ProcedureConsent"> | string | null
-    anesthesiologist?: StringNullableFilter<"ProcedureConsent"> | string | null
-    anesthesiologistId?: StringNullableFilter<"ProcedureConsent"> | string | null
-    bloodType?: StringNullableFilter<"ProcedureConsent"> | string | null
-    bloodComponents?: StringNullableListFilter<"ProcedureConsent">
-    transfusionReason?: StringNullableFilter<"ProcedureConsent"> | string | null
-    transfusionRisks?: StringNullableFilter<"ProcedureConsent"> | string | null
-    bloodSourceType?: StringNullableFilter<"ProcedureConsent"> | string | null
-    surgeonName?: StringNullableFilter<"ProcedureConsent"> | string | null
-    surgeonId?: StringNullableFilter<"ProcedureConsent"> | string | null
-    assistantSurgeons?: StringNullableListFilter<"ProcedureConsent">
-    consultingDoctors?: StringNullableListFilter<"ProcedureConsent">
-    scheduledDate?: DateTimeNullableFilter<"ProcedureConsent"> | Date | string | null
-    scheduledTime?: StringNullableFilter<"ProcedureConsent"> | string | null
-    estimatedDuration?: IntNullableFilter<"ProcedureConsent"> | number | null
-    status?: EnumConsentStatusFilter<"ProcedureConsent"> | $Enums.ConsentStatus
-    grantedAt?: DateTimeFilter<"ProcedureConsent"> | Date | string
-    expiresAt?: DateTimeNullableFilter<"ProcedureConsent"> | Date | string | null
-    revokedAt?: DateTimeNullableFilter<"ProcedureConsent"> | Date | string | null
-    revokedBy?: StringNullableFilter<"ProcedureConsent"> | string | null
-    revokedReason?: StringNullableFilter<"ProcedureConsent"> | string | null
-    patientSignature?: StringNullableFilter<"ProcedureConsent"> | string | null
-    patientSignedAt?: DateTimeNullableFilter<"ProcedureConsent"> | Date | string | null
-    patientUnderstands?: BoolFilter<"ProcedureConsent"> | boolean
-    guardianSignature?: StringNullableFilter<"ProcedureConsent"> | string | null
-    guardianName?: StringNullableFilter<"ProcedureConsent"> | string | null
-    guardianRelation?: StringNullableFilter<"ProcedureConsent"> | string | null
-    guardianSignedAt?: DateTimeNullableFilter<"ProcedureConsent"> | Date | string | null
-    witnessSignature?: StringNullableFilter<"ProcedureConsent"> | string | null
-    witnessName?: StringNullableFilter<"ProcedureConsent"> | string | null
-    witnessDesignation?: StringNullableFilter<"ProcedureConsent"> | string | null
-    witnessSignedAt?: DateTimeNullableFilter<"ProcedureConsent"> | Date | string | null
-    doctorSignature?: StringNullableFilter<"ProcedureConsent"> | string | null
-    doctorName?: StringNullableFilter<"ProcedureConsent"> | string | null
-    doctorSignedAt?: DateTimeNullableFilter<"ProcedureConsent"> | Date | string | null
-    consentFormUrl?: StringNullableFilter<"ProcedureConsent"> | string | null
-    consentFormVersion?: StringNullableFilter<"ProcedureConsent"> | string | null
-    consentLanguage?: StringFilter<"ProcedureConsent"> | string
-    signedFormUrl?: StringNullableFilter<"ProcedureConsent"> | string | null
-    risksExplained?: BoolFilter<"ProcedureConsent"> | boolean
-    benefitsExplained?: BoolFilter<"ProcedureConsent"> | boolean
-    alternativesExplained?: BoolFilter<"ProcedureConsent"> | boolean
-    questionsAnswered?: BoolFilter<"ProcedureConsent"> | boolean
-    patientQuestions?: StringNullableFilter<"ProcedureConsent"> | string | null
-    hasAllergies?: BoolFilter<"ProcedureConsent"> | boolean
-    allergyDetails?: StringNullableFilter<"ProcedureConsent"> | string | null
-    hasChronicConditions?: BoolFilter<"ProcedureConsent"> | boolean
-    chronicConditionDetails?: StringNullableFilter<"ProcedureConsent"> | string | null
-    currentMedications?: StringNullableFilter<"ProcedureConsent"> | string | null
-    previousSurgeries?: StringNullableFilter<"ProcedureConsent"> | string | null
-    emergencyContactName?: StringNullableFilter<"ProcedureConsent"> | string | null
-    emergencyContactPhone?: StringNullableFilter<"ProcedureConsent"> | string | null
-    emergencyContactRelation?: StringNullableFilter<"ProcedureConsent"> | string | null
-    ipAddress?: StringNullableFilter<"ProcedureConsent"> | string | null
-    userAgent?: StringNullableFilter<"ProcedureConsent"> | string | null
-    deviceInfo?: JsonNullableFilter<"ProcedureConsent">
-    isDISHACompliant?: BoolFilter<"ProcedureConsent"> | boolean
-    isNABLCompliant?: BoolFilter<"ProcedureConsent"> | boolean
-    isJCICompliant?: BoolFilter<"ProcedureConsent"> | boolean
-    isActive?: BoolFilter<"ProcedureConsent"> | boolean
-    remarks?: StringNullableFilter<"ProcedureConsent"> | string | null
-    createdAt?: DateTimeFilter<"ProcedureConsent"> | Date | string
-    updatedAt?: DateTimeFilter<"ProcedureConsent"> | Date | string
-    createdBy?: StringNullableFilter<"ProcedureConsent"> | string | null
-    updatedBy?: StringNullableFilter<"ProcedureConsent"> | string | null
-  }, "id">
-
-  export type ProcedureConsentOrderByWithAggregationInput = {
-    id?: SortOrder
-    tenantId?: SortOrder
-    patientId?: SortOrder
-    admissionId?: SortOrderInput | SortOrder
-    procedureId?: SortOrderInput | SortOrder
-    consentType?: SortOrder
-    procedureName?: SortOrder
-    procedureCode?: SortOrderInput | SortOrder
-    procedureDescription?: SortOrder
-    procedureRisks?: SortOrder
-    procedureBenefits?: SortOrder
-    procedureAlternatives?: SortOrder
-    expectedOutcome?: SortOrderInput | SortOrder
-    recoveryTime?: SortOrderInput | SortOrder
-    anesthesiaType?: SortOrderInput | SortOrder
-    anesthesiaRisks?: SortOrderInput | SortOrder
-    anesthesiologist?: SortOrderInput | SortOrder
-    anesthesiologistId?: SortOrderInput | SortOrder
-    bloodType?: SortOrderInput | SortOrder
-    bloodComponents?: SortOrder
-    transfusionReason?: SortOrderInput | SortOrder
-    transfusionRisks?: SortOrderInput | SortOrder
-    bloodSourceType?: SortOrderInput | SortOrder
-    surgeonName?: SortOrderInput | SortOrder
-    surgeonId?: SortOrderInput | SortOrder
-    assistantSurgeons?: SortOrder
-    consultingDoctors?: SortOrder
-    scheduledDate?: SortOrderInput | SortOrder
-    scheduledTime?: SortOrderInput | SortOrder
-    estimatedDuration?: SortOrderInput | SortOrder
-    status?: SortOrder
-    grantedAt?: SortOrder
-    expiresAt?: SortOrderInput | SortOrder
-    revokedAt?: SortOrderInput | SortOrder
-    revokedBy?: SortOrderInput | SortOrder
-    revokedReason?: SortOrderInput | SortOrder
-    patientSignature?: SortOrderInput | SortOrder
-    patientSignedAt?: SortOrderInput | SortOrder
-    patientUnderstands?: SortOrder
-    guardianSignature?: SortOrderInput | SortOrder
-    guardianName?: SortOrderInput | SortOrder
-    guardianRelation?: SortOrderInput | SortOrder
-    guardianSignedAt?: SortOrderInput | SortOrder
     witnessSignature?: SortOrderInput | SortOrder
-    witnessName?: SortOrderInput | SortOrder
-    witnessDesignation?: SortOrderInput | SortOrder
-    witnessSignedAt?: SortOrderInput | SortOrder
-    doctorSignature?: SortOrderInput | SortOrder
-    doctorName?: SortOrderInput | SortOrder
-    doctorSignedAt?: SortOrderInput | SortOrder
-    consentFormUrl?: SortOrderInput | SortOrder
-    consentFormVersion?: SortOrderInput | SortOrder
-    consentLanguage?: SortOrder
-    signedFormUrl?: SortOrderInput | SortOrder
-    risksExplained?: SortOrder
-    benefitsExplained?: SortOrder
-    alternativesExplained?: SortOrder
-    questionsAnswered?: SortOrder
-    patientQuestions?: SortOrderInput | SortOrder
-    hasAllergies?: SortOrder
-    allergyDetails?: SortOrderInput | SortOrder
-    hasChronicConditions?: SortOrder
-    chronicConditionDetails?: SortOrderInput | SortOrder
-    currentMedications?: SortOrderInput | SortOrder
-    previousSurgeries?: SortOrderInput | SortOrder
-    emergencyContactName?: SortOrderInput | SortOrder
-    emergencyContactPhone?: SortOrderInput | SortOrder
-    emergencyContactRelation?: SortOrderInput | SortOrder
+    linkedProcedureId?: SortOrderInput | SortOrder
+    linkedProcedureType?: SortOrderInput | SortOrder
+    procedureNotes?: SortOrderInput | SortOrder
+    verifiedBy?: SortOrderInput | SortOrder
+    verifiedAt?: SortOrderInput | SortOrder
+    collectedBy?: SortOrder
+    collectedAt?: SortOrderInput | SortOrder
     ipAddress?: SortOrderInput | SortOrder
     userAgent?: SortOrderInput | SortOrder
-    deviceInfo?: SortOrderInput | SortOrder
-    isDISHACompliant?: SortOrder
-    isNABLCompliant?: SortOrder
-    isJCICompliant?: SortOrder
-    isActive?: SortOrder
-    remarks?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-    createdBy?: SortOrderInput | SortOrder
-    updatedBy?: SortOrderInput | SortOrder
-    _count?: ProcedureConsentCountOrderByAggregateInput
-    _avg?: ProcedureConsentAvgOrderByAggregateInput
-    _max?: ProcedureConsentMaxOrderByAggregateInput
-    _min?: ProcedureConsentMinOrderByAggregateInput
-    _sum?: ProcedureConsentSumOrderByAggregateInput
+    _count?: PatientConsentCountOrderByAggregateInput
+    _max?: PatientConsentMaxOrderByAggregateInput
+    _min?: PatientConsentMinOrderByAggregateInput
   }
 
-  export type ProcedureConsentScalarWhereWithAggregatesInput = {
-    AND?: ProcedureConsentScalarWhereWithAggregatesInput | ProcedureConsentScalarWhereWithAggregatesInput[]
-    OR?: ProcedureConsentScalarWhereWithAggregatesInput[]
-    NOT?: ProcedureConsentScalarWhereWithAggregatesInput | ProcedureConsentScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"ProcedureConsent"> | string
-    tenantId?: StringWithAggregatesFilter<"ProcedureConsent"> | string
-    patientId?: StringWithAggregatesFilter<"ProcedureConsent"> | string
-    admissionId?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    procedureId?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    consentType?: EnumConsentTypeWithAggregatesFilter<"ProcedureConsent"> | $Enums.ConsentType
-    procedureName?: StringWithAggregatesFilter<"ProcedureConsent"> | string
-    procedureCode?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    procedureDescription?: StringWithAggregatesFilter<"ProcedureConsent"> | string
-    procedureRisks?: StringWithAggregatesFilter<"ProcedureConsent"> | string
-    procedureBenefits?: StringWithAggregatesFilter<"ProcedureConsent"> | string
-    procedureAlternatives?: StringWithAggregatesFilter<"ProcedureConsent"> | string
-    expectedOutcome?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    recoveryTime?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    anesthesiaType?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    anesthesiaRisks?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    anesthesiologist?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    anesthesiologistId?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    bloodType?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    bloodComponents?: StringNullableListFilter<"ProcedureConsent">
-    transfusionReason?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    transfusionRisks?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    bloodSourceType?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    surgeonName?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    surgeonId?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    assistantSurgeons?: StringNullableListFilter<"ProcedureConsent">
-    consultingDoctors?: StringNullableListFilter<"ProcedureConsent">
-    scheduledDate?: DateTimeNullableWithAggregatesFilter<"ProcedureConsent"> | Date | string | null
-    scheduledTime?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    estimatedDuration?: IntNullableWithAggregatesFilter<"ProcedureConsent"> | number | null
-    status?: EnumConsentStatusWithAggregatesFilter<"ProcedureConsent"> | $Enums.ConsentStatus
-    grantedAt?: DateTimeWithAggregatesFilter<"ProcedureConsent"> | Date | string
-    expiresAt?: DateTimeNullableWithAggregatesFilter<"ProcedureConsent"> | Date | string | null
-    revokedAt?: DateTimeNullableWithAggregatesFilter<"ProcedureConsent"> | Date | string | null
-    revokedBy?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    revokedReason?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    patientSignature?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    patientSignedAt?: DateTimeNullableWithAggregatesFilter<"ProcedureConsent"> | Date | string | null
-    patientUnderstands?: BoolWithAggregatesFilter<"ProcedureConsent"> | boolean
-    guardianSignature?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    guardianName?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    guardianRelation?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    guardianSignedAt?: DateTimeNullableWithAggregatesFilter<"ProcedureConsent"> | Date | string | null
-    witnessSignature?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    witnessName?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    witnessDesignation?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    witnessSignedAt?: DateTimeNullableWithAggregatesFilter<"ProcedureConsent"> | Date | string | null
-    doctorSignature?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    doctorName?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    doctorSignedAt?: DateTimeNullableWithAggregatesFilter<"ProcedureConsent"> | Date | string | null
-    consentFormUrl?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    consentFormVersion?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    consentLanguage?: StringWithAggregatesFilter<"ProcedureConsent"> | string
-    signedFormUrl?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    risksExplained?: BoolWithAggregatesFilter<"ProcedureConsent"> | boolean
-    benefitsExplained?: BoolWithAggregatesFilter<"ProcedureConsent"> | boolean
-    alternativesExplained?: BoolWithAggregatesFilter<"ProcedureConsent"> | boolean
-    questionsAnswered?: BoolWithAggregatesFilter<"ProcedureConsent"> | boolean
-    patientQuestions?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    hasAllergies?: BoolWithAggregatesFilter<"ProcedureConsent"> | boolean
-    allergyDetails?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    hasChronicConditions?: BoolWithAggregatesFilter<"ProcedureConsent"> | boolean
-    chronicConditionDetails?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    currentMedications?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    previousSurgeries?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    emergencyContactName?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    emergencyContactPhone?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    emergencyContactRelation?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    ipAddress?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    userAgent?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    deviceInfo?: JsonNullableWithAggregatesFilter<"ProcedureConsent">
-    isDISHACompliant?: BoolWithAggregatesFilter<"ProcedureConsent"> | boolean
-    isNABLCompliant?: BoolWithAggregatesFilter<"ProcedureConsent"> | boolean
-    isJCICompliant?: BoolWithAggregatesFilter<"ProcedureConsent"> | boolean
-    isActive?: BoolWithAggregatesFilter<"ProcedureConsent"> | boolean
-    remarks?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    createdAt?: DateTimeWithAggregatesFilter<"ProcedureConsent"> | Date | string
-    updatedAt?: DateTimeWithAggregatesFilter<"ProcedureConsent"> | Date | string
-    createdBy?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-    updatedBy?: StringNullableWithAggregatesFilter<"ProcedureConsent"> | string | null
-  }
-
-  export type ConsentTemplateWhereInput = {
-    AND?: ConsentTemplateWhereInput | ConsentTemplateWhereInput[]
-    OR?: ConsentTemplateWhereInput[]
-    NOT?: ConsentTemplateWhereInput | ConsentTemplateWhereInput[]
-    id?: StringFilter<"ConsentTemplate"> | string
-    tenantId?: StringFilter<"ConsentTemplate"> | string
-    templateName?: StringFilter<"ConsentTemplate"> | string
-    templateCode?: StringFilter<"ConsentTemplate"> | string
-    consentType?: EnumConsentTypeFilter<"ConsentTemplate"> | $Enums.ConsentType
-    category?: StringFilter<"ConsentTemplate"> | string
-    title?: StringFilter<"ConsentTemplate"> | string
-    description?: StringFilter<"ConsentTemplate"> | string
-    content?: StringFilter<"ConsentTemplate"> | string
-    contentLanguage?: StringFilter<"ConsentTemplate"> | string
-    translations?: JsonNullableFilter<"ConsentTemplate">
-    sections?: JsonNullableFilter<"ConsentTemplate">
-    requiredSignatures?: StringNullableListFilter<"ConsentTemplate">
-    requiredFields?: StringNullableListFilter<"ConsentTemplate">
-    version?: StringFilter<"ConsentTemplate"> | string
-    versionDate?: DateTimeFilter<"ConsentTemplate"> | Date | string
-    previousVersionId?: StringNullableFilter<"ConsentTemplate"> | string | null
-    validFrom?: DateTimeFilter<"ConsentTemplate"> | Date | string
-    validUntil?: DateTimeNullableFilter<"ConsentTemplate"> | Date | string | null
-    isActive?: BoolFilter<"ConsentTemplate"> | boolean
-    isDefault?: BoolFilter<"ConsentTemplate"> | boolean
-    isDISHACompliant?: BoolFilter<"ConsentTemplate"> | boolean
-    isABDMCompliant?: BoolFilter<"ConsentTemplate"> | boolean
-    complianceNotes?: StringNullableFilter<"ConsentTemplate"> | string | null
-    isApproved?: BoolFilter<"ConsentTemplate"> | boolean
-    approvedBy?: StringNullableFilter<"ConsentTemplate"> | string | null
-    approvedAt?: DateTimeNullableFilter<"ConsentTemplate"> | Date | string | null
-    approvalNotes?: StringNullableFilter<"ConsentTemplate"> | string | null
-    usageCount?: IntFilter<"ConsentTemplate"> | number
-    lastUsedAt?: DateTimeNullableFilter<"ConsentTemplate"> | Date | string | null
-    templateFileUrl?: StringNullableFilter<"ConsentTemplate"> | string | null
-    templateFormat?: StringNullableFilter<"ConsentTemplate"> | string | null
-    remarks?: StringNullableFilter<"ConsentTemplate"> | string | null
-    createdAt?: DateTimeFilter<"ConsentTemplate"> | Date | string
-    updatedAt?: DateTimeFilter<"ConsentTemplate"> | Date | string
-    createdBy?: StringNullableFilter<"ConsentTemplate"> | string | null
-    updatedBy?: StringNullableFilter<"ConsentTemplate"> | string | null
-  }
-
-  export type ConsentTemplateOrderByWithRelationInput = {
-    id?: SortOrder
-    tenantId?: SortOrder
-    templateName?: SortOrder
-    templateCode?: SortOrder
-    consentType?: SortOrder
-    category?: SortOrder
-    title?: SortOrder
-    description?: SortOrder
-    content?: SortOrder
-    contentLanguage?: SortOrder
-    translations?: SortOrderInput | SortOrder
-    sections?: SortOrderInput | SortOrder
-    requiredSignatures?: SortOrder
-    requiredFields?: SortOrder
-    version?: SortOrder
-    versionDate?: SortOrder
-    previousVersionId?: SortOrderInput | SortOrder
-    validFrom?: SortOrder
-    validUntil?: SortOrderInput | SortOrder
-    isActive?: SortOrder
-    isDefault?: SortOrder
-    isDISHACompliant?: SortOrder
-    isABDMCompliant?: SortOrder
-    complianceNotes?: SortOrderInput | SortOrder
-    isApproved?: SortOrder
-    approvedBy?: SortOrderInput | SortOrder
-    approvedAt?: SortOrderInput | SortOrder
-    approvalNotes?: SortOrderInput | SortOrder
-    usageCount?: SortOrder
-    lastUsedAt?: SortOrderInput | SortOrder
-    templateFileUrl?: SortOrderInput | SortOrder
-    templateFormat?: SortOrderInput | SortOrder
-    remarks?: SortOrderInput | SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-    createdBy?: SortOrderInput | SortOrder
-    updatedBy?: SortOrderInput | SortOrder
-  }
-
-  export type ConsentTemplateWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
-    tenantId_templateCode_version?: ConsentTemplateTenantIdTemplateCodeVersionCompoundUniqueInput
-    AND?: ConsentTemplateWhereInput | ConsentTemplateWhereInput[]
-    OR?: ConsentTemplateWhereInput[]
-    NOT?: ConsentTemplateWhereInput | ConsentTemplateWhereInput[]
-    tenantId?: StringFilter<"ConsentTemplate"> | string
-    templateName?: StringFilter<"ConsentTemplate"> | string
-    templateCode?: StringFilter<"ConsentTemplate"> | string
-    consentType?: EnumConsentTypeFilter<"ConsentTemplate"> | $Enums.ConsentType
-    category?: StringFilter<"ConsentTemplate"> | string
-    title?: StringFilter<"ConsentTemplate"> | string
-    description?: StringFilter<"ConsentTemplate"> | string
-    content?: StringFilter<"ConsentTemplate"> | string
-    contentLanguage?: StringFilter<"ConsentTemplate"> | string
-    translations?: JsonNullableFilter<"ConsentTemplate">
-    sections?: JsonNullableFilter<"ConsentTemplate">
-    requiredSignatures?: StringNullableListFilter<"ConsentTemplate">
-    requiredFields?: StringNullableListFilter<"ConsentTemplate">
-    version?: StringFilter<"ConsentTemplate"> | string
-    versionDate?: DateTimeFilter<"ConsentTemplate"> | Date | string
-    previousVersionId?: StringNullableFilter<"ConsentTemplate"> | string | null
-    validFrom?: DateTimeFilter<"ConsentTemplate"> | Date | string
-    validUntil?: DateTimeNullableFilter<"ConsentTemplate"> | Date | string | null
-    isActive?: BoolFilter<"ConsentTemplate"> | boolean
-    isDefault?: BoolFilter<"ConsentTemplate"> | boolean
-    isDISHACompliant?: BoolFilter<"ConsentTemplate"> | boolean
-    isABDMCompliant?: BoolFilter<"ConsentTemplate"> | boolean
-    complianceNotes?: StringNullableFilter<"ConsentTemplate"> | string | null
-    isApproved?: BoolFilter<"ConsentTemplate"> | boolean
-    approvedBy?: StringNullableFilter<"ConsentTemplate"> | string | null
-    approvedAt?: DateTimeNullableFilter<"ConsentTemplate"> | Date | string | null
-    approvalNotes?: StringNullableFilter<"ConsentTemplate"> | string | null
-    usageCount?: IntFilter<"ConsentTemplate"> | number
-    lastUsedAt?: DateTimeNullableFilter<"ConsentTemplate"> | Date | string | null
-    templateFileUrl?: StringNullableFilter<"ConsentTemplate"> | string | null
-    templateFormat?: StringNullableFilter<"ConsentTemplate"> | string | null
-    remarks?: StringNullableFilter<"ConsentTemplate"> | string | null
-    createdAt?: DateTimeFilter<"ConsentTemplate"> | Date | string
-    updatedAt?: DateTimeFilter<"ConsentTemplate"> | Date | string
-    createdBy?: StringNullableFilter<"ConsentTemplate"> | string | null
-    updatedBy?: StringNullableFilter<"ConsentTemplate"> | string | null
-  }, "id" | "tenantId_templateCode_version">
-
-  export type ConsentTemplateOrderByWithAggregationInput = {
-    id?: SortOrder
-    tenantId?: SortOrder
-    templateName?: SortOrder
-    templateCode?: SortOrder
-    consentType?: SortOrder
-    category?: SortOrder
-    title?: SortOrder
-    description?: SortOrder
-    content?: SortOrder
-    contentLanguage?: SortOrder
-    translations?: SortOrderInput | SortOrder
-    sections?: SortOrderInput | SortOrder
-    requiredSignatures?: SortOrder
-    requiredFields?: SortOrder
-    version?: SortOrder
-    versionDate?: SortOrder
-    previousVersionId?: SortOrderInput | SortOrder
-    validFrom?: SortOrder
-    validUntil?: SortOrderInput | SortOrder
-    isActive?: SortOrder
-    isDefault?: SortOrder
-    isDISHACompliant?: SortOrder
-    isABDMCompliant?: SortOrder
-    complianceNotes?: SortOrderInput | SortOrder
-    isApproved?: SortOrder
-    approvedBy?: SortOrderInput | SortOrder
-    approvedAt?: SortOrderInput | SortOrder
-    approvalNotes?: SortOrderInput | SortOrder
-    usageCount?: SortOrder
-    lastUsedAt?: SortOrderInput | SortOrder
-    templateFileUrl?: SortOrderInput | SortOrder
-    templateFormat?: SortOrderInput | SortOrder
-    remarks?: SortOrderInput | SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-    createdBy?: SortOrderInput | SortOrder
-    updatedBy?: SortOrderInput | SortOrder
-    _count?: ConsentTemplateCountOrderByAggregateInput
-    _avg?: ConsentTemplateAvgOrderByAggregateInput
-    _max?: ConsentTemplateMaxOrderByAggregateInput
-    _min?: ConsentTemplateMinOrderByAggregateInput
-    _sum?: ConsentTemplateSumOrderByAggregateInput
-  }
-
-  export type ConsentTemplateScalarWhereWithAggregatesInput = {
-    AND?: ConsentTemplateScalarWhereWithAggregatesInput | ConsentTemplateScalarWhereWithAggregatesInput[]
-    OR?: ConsentTemplateScalarWhereWithAggregatesInput[]
-    NOT?: ConsentTemplateScalarWhereWithAggregatesInput | ConsentTemplateScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"ConsentTemplate"> | string
-    tenantId?: StringWithAggregatesFilter<"ConsentTemplate"> | string
-    templateName?: StringWithAggregatesFilter<"ConsentTemplate"> | string
-    templateCode?: StringWithAggregatesFilter<"ConsentTemplate"> | string
-    consentType?: EnumConsentTypeWithAggregatesFilter<"ConsentTemplate"> | $Enums.ConsentType
-    category?: StringWithAggregatesFilter<"ConsentTemplate"> | string
-    title?: StringWithAggregatesFilter<"ConsentTemplate"> | string
-    description?: StringWithAggregatesFilter<"ConsentTemplate"> | string
-    content?: StringWithAggregatesFilter<"ConsentTemplate"> | string
-    contentLanguage?: StringWithAggregatesFilter<"ConsentTemplate"> | string
-    translations?: JsonNullableWithAggregatesFilter<"ConsentTemplate">
-    sections?: JsonNullableWithAggregatesFilter<"ConsentTemplate">
-    requiredSignatures?: StringNullableListFilter<"ConsentTemplate">
-    requiredFields?: StringNullableListFilter<"ConsentTemplate">
-    version?: StringWithAggregatesFilter<"ConsentTemplate"> | string
-    versionDate?: DateTimeWithAggregatesFilter<"ConsentTemplate"> | Date | string
-    previousVersionId?: StringNullableWithAggregatesFilter<"ConsentTemplate"> | string | null
-    validFrom?: DateTimeWithAggregatesFilter<"ConsentTemplate"> | Date | string
-    validUntil?: DateTimeNullableWithAggregatesFilter<"ConsentTemplate"> | Date | string | null
-    isActive?: BoolWithAggregatesFilter<"ConsentTemplate"> | boolean
-    isDefault?: BoolWithAggregatesFilter<"ConsentTemplate"> | boolean
-    isDISHACompliant?: BoolWithAggregatesFilter<"ConsentTemplate"> | boolean
-    isABDMCompliant?: BoolWithAggregatesFilter<"ConsentTemplate"> | boolean
-    complianceNotes?: StringNullableWithAggregatesFilter<"ConsentTemplate"> | string | null
-    isApproved?: BoolWithAggregatesFilter<"ConsentTemplate"> | boolean
-    approvedBy?: StringNullableWithAggregatesFilter<"ConsentTemplate"> | string | null
-    approvedAt?: DateTimeNullableWithAggregatesFilter<"ConsentTemplate"> | Date | string | null
-    approvalNotes?: StringNullableWithAggregatesFilter<"ConsentTemplate"> | string | null
-    usageCount?: IntWithAggregatesFilter<"ConsentTemplate"> | number
-    lastUsedAt?: DateTimeNullableWithAggregatesFilter<"ConsentTemplate"> | Date | string | null
-    templateFileUrl?: StringNullableWithAggregatesFilter<"ConsentTemplate"> | string | null
-    templateFormat?: StringNullableWithAggregatesFilter<"ConsentTemplate"> | string | null
-    remarks?: StringNullableWithAggregatesFilter<"ConsentTemplate"> | string | null
-    createdAt?: DateTimeWithAggregatesFilter<"ConsentTemplate"> | Date | string
-    updatedAt?: DateTimeWithAggregatesFilter<"ConsentTemplate"> | Date | string
-    createdBy?: StringNullableWithAggregatesFilter<"ConsentTemplate"> | string | null
-    updatedBy?: StringNullableWithAggregatesFilter<"ConsentTemplate"> | string | null
+  export type PatientConsentScalarWhereWithAggregatesInput = {
+    AND?: PatientConsentScalarWhereWithAggregatesInput | PatientConsentScalarWhereWithAggregatesInput[]
+    OR?: PatientConsentScalarWhereWithAggregatesInput[]
+    NOT?: PatientConsentScalarWhereWithAggregatesInput | PatientConsentScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PatientConsent"> | string
+    tenantId?: StringWithAggregatesFilter<"PatientConsent"> | string
+    patientId?: StringWithAggregatesFilter<"PatientConsent"> | string
+    templateId?: StringWithAggregatesFilter<"PatientConsent"> | string
+    templateCode?: StringWithAggregatesFilter<"PatientConsent"> | string
+    templateVersion?: StringWithAggregatesFilter<"PatientConsent"> | string
+    purpose?: StringWithAggregatesFilter<"PatientConsent"> | string
+    dataScope?: StringNullableListFilter<"PatientConsent">
+    grantedAt?: DateTimeWithAggregatesFilter<"PatientConsent"> | Date | string
+    expiresAt?: DateTimeNullableWithAggregatesFilter<"PatientConsent"> | Date | string | null
+    withdrawnAt?: DateTimeNullableWithAggregatesFilter<"PatientConsent"> | Date | string | null
+    withdrawnReason?: StringNullableWithAggregatesFilter<"PatientConsent"> | string | null
+    withdrawnBy?: StringNullableWithAggregatesFilter<"PatientConsent"> | string | null
+    signatoryType?: StringWithAggregatesFilter<"PatientConsent"> | string
+    signatoryName?: StringNullableWithAggregatesFilter<"PatientConsent"> | string | null
+    signatoryRelation?: StringNullableWithAggregatesFilter<"PatientConsent"> | string | null
+    signatoryIdType?: StringNullableWithAggregatesFilter<"PatientConsent"> | string | null
+    signatoryIdNumber?: StringNullableWithAggregatesFilter<"PatientConsent"> | string | null
+    signatureMethod?: StringWithAggregatesFilter<"PatientConsent"> | string
+    signatureData?: StringNullableWithAggregatesFilter<"PatientConsent"> | string | null
+    signedDocumentUrl?: StringNullableWithAggregatesFilter<"PatientConsent"> | string | null
+    signedDocumentKey?: StringNullableWithAggregatesFilter<"PatientConsent"> | string | null
+    witnessName?: StringNullableWithAggregatesFilter<"PatientConsent"> | string | null
+    witnessDesignation?: StringNullableWithAggregatesFilter<"PatientConsent"> | string | null
+    witnessSignature?: StringNullableWithAggregatesFilter<"PatientConsent"> | string | null
+    linkedProcedureId?: StringNullableWithAggregatesFilter<"PatientConsent"> | string | null
+    linkedProcedureType?: StringNullableWithAggregatesFilter<"PatientConsent"> | string | null
+    procedureNotes?: StringNullableWithAggregatesFilter<"PatientConsent"> | string | null
+    verifiedBy?: StringNullableWithAggregatesFilter<"PatientConsent"> | string | null
+    verifiedAt?: DateTimeNullableWithAggregatesFilter<"PatientConsent"> | Date | string | null
+    collectedBy?: StringWithAggregatesFilter<"PatientConsent"> | string
+    collectedAt?: StringNullableWithAggregatesFilter<"PatientConsent"> | string | null
+    ipAddress?: StringNullableWithAggregatesFilter<"PatientConsent"> | string | null
+    userAgent?: StringNullableWithAggregatesFilter<"PatientConsent"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"PatientConsent"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"PatientConsent"> | Date | string
   }
 
   export type ConsumableWhereInput = {
@@ -223966,1575 +219240,462 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type DigitalConsentCreateInput = {
+  export type ConsentFormTemplateCreateInput = {
     id?: string
     tenantId: string
-    patientId: string
-    consentType: $Enums.ConsentType
-    purpose: string
-    dataTypes?: DigitalConsentCreatedataTypesInput | string[]
-    grantedTo?: string | null
-    grantedBy: string
-    grantedByType?: string
-    status: $Enums.ConsentStatus
-    grantedAt?: Date | string
-    expiresAt?: Date | string | null
-    revokedAt?: Date | string | null
-    revokedBy?: string | null
-    revokedReason?: string | null
-    abdmConsentId?: string | null
-    abdmConsentArtifact?: NullableJsonNullValueInput | InputJsonValue
-    abdmHiuId?: string | null
-    abdmHipId?: string | null
-    abdmConsentManagerId?: string | null
-    abdmRequestId?: string | null
-    abdmLinked?: boolean
-    scopeStartDate?: Date | string | null
-    scopeEndDate?: Date | string | null
-    frequency?: string | null
-    frequencyUnit?: string | null
-    frequencyValue?: number | null
-    patientSignature?: string | null
-    patientSignedAt?: Date | string | null
-    guardianSignature?: string | null
-    guardianName?: string | null
-    guardianRelation?: string | null
-    guardianSignedAt?: Date | string | null
-    witnessSignature?: string | null
-    witnessName?: string | null
-    witnessDesignation?: string | null
-    witnessSignedAt?: Date | string | null
-    doctorSignature?: string | null
-    doctorName?: string | null
-    doctorSignedAt?: Date | string | null
-    consentFormUrl?: string | null
-    consentFormVersion?: string | null
-    consentLanguage?: string
-    consentFormSigned?: boolean
-    signedFormUrl?: string | null
-    ipAddress?: string | null
-    userAgent?: string | null
-    deviceInfo?: NullableJsonNullValueInput | InputJsonValue
-    isValid?: boolean
-    validityCheckedAt?: Date | string | null
-    validityNotes?: string | null
-    accessRestrictions?: NullableJsonNullValueInput | InputJsonValue
-    dataMinimization?: boolean
-    isDISHACompliant?: boolean
-    isABDMCompliant?: boolean
-    isGDPRCompliant?: boolean
-    isHIPAACompliant?: boolean
-    notifyOnAccess?: boolean
-    notifyOnExpiry?: boolean
-    notifyOnRevoke?: boolean
-    linkedAdmissionId?: string | null
-    linkedAppointmentId?: string | null
-    linkedProcedureId?: string | null
-    isActive?: boolean
-    remarks?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    createdBy?: string | null
-    updatedBy?: string | null
-    auditLogs?: ConsentAuditLogCreateNestedManyWithoutDigitalConsentInput
-  }
-
-  export type DigitalConsentUncheckedCreateInput = {
-    id?: string
-    tenantId: string
-    patientId: string
-    consentType: $Enums.ConsentType
-    purpose: string
-    dataTypes?: DigitalConsentCreatedataTypesInput | string[]
-    grantedTo?: string | null
-    grantedBy: string
-    grantedByType?: string
-    status: $Enums.ConsentStatus
-    grantedAt?: Date | string
-    expiresAt?: Date | string | null
-    revokedAt?: Date | string | null
-    revokedBy?: string | null
-    revokedReason?: string | null
-    abdmConsentId?: string | null
-    abdmConsentArtifact?: NullableJsonNullValueInput | InputJsonValue
-    abdmHiuId?: string | null
-    abdmHipId?: string | null
-    abdmConsentManagerId?: string | null
-    abdmRequestId?: string | null
-    abdmLinked?: boolean
-    scopeStartDate?: Date | string | null
-    scopeEndDate?: Date | string | null
-    frequency?: string | null
-    frequencyUnit?: string | null
-    frequencyValue?: number | null
-    patientSignature?: string | null
-    patientSignedAt?: Date | string | null
-    guardianSignature?: string | null
-    guardianName?: string | null
-    guardianRelation?: string | null
-    guardianSignedAt?: Date | string | null
-    witnessSignature?: string | null
-    witnessName?: string | null
-    witnessDesignation?: string | null
-    witnessSignedAt?: Date | string | null
-    doctorSignature?: string | null
-    doctorName?: string | null
-    doctorSignedAt?: Date | string | null
-    consentFormUrl?: string | null
-    consentFormVersion?: string | null
-    consentLanguage?: string
-    consentFormSigned?: boolean
-    signedFormUrl?: string | null
-    ipAddress?: string | null
-    userAgent?: string | null
-    deviceInfo?: NullableJsonNullValueInput | InputJsonValue
-    isValid?: boolean
-    validityCheckedAt?: Date | string | null
-    validityNotes?: string | null
-    accessRestrictions?: NullableJsonNullValueInput | InputJsonValue
-    dataMinimization?: boolean
-    isDISHACompliant?: boolean
-    isABDMCompliant?: boolean
-    isGDPRCompliant?: boolean
-    isHIPAACompliant?: boolean
-    notifyOnAccess?: boolean
-    notifyOnExpiry?: boolean
-    notifyOnRevoke?: boolean
-    linkedAdmissionId?: string | null
-    linkedAppointmentId?: string | null
-    linkedProcedureId?: string | null
-    isActive?: boolean
-    remarks?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    createdBy?: string | null
-    updatedBy?: string | null
-    auditLogs?: ConsentAuditLogUncheckedCreateNestedManyWithoutDigitalConsentInput
-  }
-
-  export type DigitalConsentUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
-    patientId?: StringFieldUpdateOperationsInput | string
-    consentType?: EnumConsentTypeFieldUpdateOperationsInput | $Enums.ConsentType
-    purpose?: StringFieldUpdateOperationsInput | string
-    dataTypes?: DigitalConsentUpdatedataTypesInput | string[]
-    grantedTo?: NullableStringFieldUpdateOperationsInput | string | null
-    grantedBy?: StringFieldUpdateOperationsInput | string
-    grantedByType?: StringFieldUpdateOperationsInput | string
-    status?: EnumConsentStatusFieldUpdateOperationsInput | $Enums.ConsentStatus
-    grantedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmConsentId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmConsentArtifact?: NullableJsonNullValueInput | InputJsonValue
-    abdmHiuId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmHipId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmConsentManagerId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmRequestId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmLinked?: BoolFieldUpdateOperationsInput | boolean
-    scopeStartDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    scopeEndDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    frequency?: NullableStringFieldUpdateOperationsInput | string | null
-    frequencyUnit?: NullableStringFieldUpdateOperationsInput | string | null
-    frequencyValue?: NullableIntFieldUpdateOperationsInput | number | null
-    patientSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    patientSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    guardianSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    guardianName?: NullableStringFieldUpdateOperationsInput | string | null
-    guardianRelation?: NullableStringFieldUpdateOperationsInput | string | null
-    guardianSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    witnessSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    witnessName?: NullableStringFieldUpdateOperationsInput | string | null
-    witnessDesignation?: NullableStringFieldUpdateOperationsInput | string | null
-    witnessSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    doctorSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    doctorName?: NullableStringFieldUpdateOperationsInput | string | null
-    doctorSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    consentFormUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    consentFormVersion?: NullableStringFieldUpdateOperationsInput | string | null
-    consentLanguage?: StringFieldUpdateOperationsInput | string
-    consentFormSigned?: BoolFieldUpdateOperationsInput | boolean
-    signedFormUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
-    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
-    deviceInfo?: NullableJsonNullValueInput | InputJsonValue
-    isValid?: BoolFieldUpdateOperationsInput | boolean
-    validityCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    validityNotes?: NullableStringFieldUpdateOperationsInput | string | null
-    accessRestrictions?: NullableJsonNullValueInput | InputJsonValue
-    dataMinimization?: BoolFieldUpdateOperationsInput | boolean
-    isDISHACompliant?: BoolFieldUpdateOperationsInput | boolean
-    isABDMCompliant?: BoolFieldUpdateOperationsInput | boolean
-    isGDPRCompliant?: BoolFieldUpdateOperationsInput | boolean
-    isHIPAACompliant?: BoolFieldUpdateOperationsInput | boolean
-    notifyOnAccess?: BoolFieldUpdateOperationsInput | boolean
-    notifyOnExpiry?: BoolFieldUpdateOperationsInput | boolean
-    notifyOnRevoke?: BoolFieldUpdateOperationsInput | boolean
-    linkedAdmissionId?: NullableStringFieldUpdateOperationsInput | string | null
-    linkedAppointmentId?: NullableStringFieldUpdateOperationsInput | string | null
-    linkedProcedureId?: NullableStringFieldUpdateOperationsInput | string | null
-    isActive?: BoolFieldUpdateOperationsInput | boolean
-    remarks?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
-    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    auditLogs?: ConsentAuditLogUpdateManyWithoutDigitalConsentNestedInput
-  }
-
-  export type DigitalConsentUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
-    patientId?: StringFieldUpdateOperationsInput | string
-    consentType?: EnumConsentTypeFieldUpdateOperationsInput | $Enums.ConsentType
-    purpose?: StringFieldUpdateOperationsInput | string
-    dataTypes?: DigitalConsentUpdatedataTypesInput | string[]
-    grantedTo?: NullableStringFieldUpdateOperationsInput | string | null
-    grantedBy?: StringFieldUpdateOperationsInput | string
-    grantedByType?: StringFieldUpdateOperationsInput | string
-    status?: EnumConsentStatusFieldUpdateOperationsInput | $Enums.ConsentStatus
-    grantedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmConsentId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmConsentArtifact?: NullableJsonNullValueInput | InputJsonValue
-    abdmHiuId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmHipId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmConsentManagerId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmRequestId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmLinked?: BoolFieldUpdateOperationsInput | boolean
-    scopeStartDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    scopeEndDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    frequency?: NullableStringFieldUpdateOperationsInput | string | null
-    frequencyUnit?: NullableStringFieldUpdateOperationsInput | string | null
-    frequencyValue?: NullableIntFieldUpdateOperationsInput | number | null
-    patientSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    patientSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    guardianSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    guardianName?: NullableStringFieldUpdateOperationsInput | string | null
-    guardianRelation?: NullableStringFieldUpdateOperationsInput | string | null
-    guardianSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    witnessSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    witnessName?: NullableStringFieldUpdateOperationsInput | string | null
-    witnessDesignation?: NullableStringFieldUpdateOperationsInput | string | null
-    witnessSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    doctorSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    doctorName?: NullableStringFieldUpdateOperationsInput | string | null
-    doctorSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    consentFormUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    consentFormVersion?: NullableStringFieldUpdateOperationsInput | string | null
-    consentLanguage?: StringFieldUpdateOperationsInput | string
-    consentFormSigned?: BoolFieldUpdateOperationsInput | boolean
-    signedFormUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
-    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
-    deviceInfo?: NullableJsonNullValueInput | InputJsonValue
-    isValid?: BoolFieldUpdateOperationsInput | boolean
-    validityCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    validityNotes?: NullableStringFieldUpdateOperationsInput | string | null
-    accessRestrictions?: NullableJsonNullValueInput | InputJsonValue
-    dataMinimization?: BoolFieldUpdateOperationsInput | boolean
-    isDISHACompliant?: BoolFieldUpdateOperationsInput | boolean
-    isABDMCompliant?: BoolFieldUpdateOperationsInput | boolean
-    isGDPRCompliant?: BoolFieldUpdateOperationsInput | boolean
-    isHIPAACompliant?: BoolFieldUpdateOperationsInput | boolean
-    notifyOnAccess?: BoolFieldUpdateOperationsInput | boolean
-    notifyOnExpiry?: BoolFieldUpdateOperationsInput | boolean
-    notifyOnRevoke?: BoolFieldUpdateOperationsInput | boolean
-    linkedAdmissionId?: NullableStringFieldUpdateOperationsInput | string | null
-    linkedAppointmentId?: NullableStringFieldUpdateOperationsInput | string | null
-    linkedProcedureId?: NullableStringFieldUpdateOperationsInput | string | null
-    isActive?: BoolFieldUpdateOperationsInput | boolean
-    remarks?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
-    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    auditLogs?: ConsentAuditLogUncheckedUpdateManyWithoutDigitalConsentNestedInput
-  }
-
-  export type DigitalConsentCreateManyInput = {
-    id?: string
-    tenantId: string
-    patientId: string
-    consentType: $Enums.ConsentType
-    purpose: string
-    dataTypes?: DigitalConsentCreatedataTypesInput | string[]
-    grantedTo?: string | null
-    grantedBy: string
-    grantedByType?: string
-    status: $Enums.ConsentStatus
-    grantedAt?: Date | string
-    expiresAt?: Date | string | null
-    revokedAt?: Date | string | null
-    revokedBy?: string | null
-    revokedReason?: string | null
-    abdmConsentId?: string | null
-    abdmConsentArtifact?: NullableJsonNullValueInput | InputJsonValue
-    abdmHiuId?: string | null
-    abdmHipId?: string | null
-    abdmConsentManagerId?: string | null
-    abdmRequestId?: string | null
-    abdmLinked?: boolean
-    scopeStartDate?: Date | string | null
-    scopeEndDate?: Date | string | null
-    frequency?: string | null
-    frequencyUnit?: string | null
-    frequencyValue?: number | null
-    patientSignature?: string | null
-    patientSignedAt?: Date | string | null
-    guardianSignature?: string | null
-    guardianName?: string | null
-    guardianRelation?: string | null
-    guardianSignedAt?: Date | string | null
-    witnessSignature?: string | null
-    witnessName?: string | null
-    witnessDesignation?: string | null
-    witnessSignedAt?: Date | string | null
-    doctorSignature?: string | null
-    doctorName?: string | null
-    doctorSignedAt?: Date | string | null
-    consentFormUrl?: string | null
-    consentFormVersion?: string | null
-    consentLanguage?: string
-    consentFormSigned?: boolean
-    signedFormUrl?: string | null
-    ipAddress?: string | null
-    userAgent?: string | null
-    deviceInfo?: NullableJsonNullValueInput | InputJsonValue
-    isValid?: boolean
-    validityCheckedAt?: Date | string | null
-    validityNotes?: string | null
-    accessRestrictions?: NullableJsonNullValueInput | InputJsonValue
-    dataMinimization?: boolean
-    isDISHACompliant?: boolean
-    isABDMCompliant?: boolean
-    isGDPRCompliant?: boolean
-    isHIPAACompliant?: boolean
-    notifyOnAccess?: boolean
-    notifyOnExpiry?: boolean
-    notifyOnRevoke?: boolean
-    linkedAdmissionId?: string | null
-    linkedAppointmentId?: string | null
-    linkedProcedureId?: string | null
-    isActive?: boolean
-    remarks?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    createdBy?: string | null
-    updatedBy?: string | null
-  }
-
-  export type DigitalConsentUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
-    patientId?: StringFieldUpdateOperationsInput | string
-    consentType?: EnumConsentTypeFieldUpdateOperationsInput | $Enums.ConsentType
-    purpose?: StringFieldUpdateOperationsInput | string
-    dataTypes?: DigitalConsentUpdatedataTypesInput | string[]
-    grantedTo?: NullableStringFieldUpdateOperationsInput | string | null
-    grantedBy?: StringFieldUpdateOperationsInput | string
-    grantedByType?: StringFieldUpdateOperationsInput | string
-    status?: EnumConsentStatusFieldUpdateOperationsInput | $Enums.ConsentStatus
-    grantedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmConsentId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmConsentArtifact?: NullableJsonNullValueInput | InputJsonValue
-    abdmHiuId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmHipId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmConsentManagerId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmRequestId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmLinked?: BoolFieldUpdateOperationsInput | boolean
-    scopeStartDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    scopeEndDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    frequency?: NullableStringFieldUpdateOperationsInput | string | null
-    frequencyUnit?: NullableStringFieldUpdateOperationsInput | string | null
-    frequencyValue?: NullableIntFieldUpdateOperationsInput | number | null
-    patientSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    patientSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    guardianSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    guardianName?: NullableStringFieldUpdateOperationsInput | string | null
-    guardianRelation?: NullableStringFieldUpdateOperationsInput | string | null
-    guardianSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    witnessSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    witnessName?: NullableStringFieldUpdateOperationsInput | string | null
-    witnessDesignation?: NullableStringFieldUpdateOperationsInput | string | null
-    witnessSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    doctorSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    doctorName?: NullableStringFieldUpdateOperationsInput | string | null
-    doctorSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    consentFormUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    consentFormVersion?: NullableStringFieldUpdateOperationsInput | string | null
-    consentLanguage?: StringFieldUpdateOperationsInput | string
-    consentFormSigned?: BoolFieldUpdateOperationsInput | boolean
-    signedFormUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
-    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
-    deviceInfo?: NullableJsonNullValueInput | InputJsonValue
-    isValid?: BoolFieldUpdateOperationsInput | boolean
-    validityCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    validityNotes?: NullableStringFieldUpdateOperationsInput | string | null
-    accessRestrictions?: NullableJsonNullValueInput | InputJsonValue
-    dataMinimization?: BoolFieldUpdateOperationsInput | boolean
-    isDISHACompliant?: BoolFieldUpdateOperationsInput | boolean
-    isABDMCompliant?: BoolFieldUpdateOperationsInput | boolean
-    isGDPRCompliant?: BoolFieldUpdateOperationsInput | boolean
-    isHIPAACompliant?: BoolFieldUpdateOperationsInput | boolean
-    notifyOnAccess?: BoolFieldUpdateOperationsInput | boolean
-    notifyOnExpiry?: BoolFieldUpdateOperationsInput | boolean
-    notifyOnRevoke?: BoolFieldUpdateOperationsInput | boolean
-    linkedAdmissionId?: NullableStringFieldUpdateOperationsInput | string | null
-    linkedAppointmentId?: NullableStringFieldUpdateOperationsInput | string | null
-    linkedProcedureId?: NullableStringFieldUpdateOperationsInput | string | null
-    isActive?: BoolFieldUpdateOperationsInput | boolean
-    remarks?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
-    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
-  export type DigitalConsentUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
-    patientId?: StringFieldUpdateOperationsInput | string
-    consentType?: EnumConsentTypeFieldUpdateOperationsInput | $Enums.ConsentType
-    purpose?: StringFieldUpdateOperationsInput | string
-    dataTypes?: DigitalConsentUpdatedataTypesInput | string[]
-    grantedTo?: NullableStringFieldUpdateOperationsInput | string | null
-    grantedBy?: StringFieldUpdateOperationsInput | string
-    grantedByType?: StringFieldUpdateOperationsInput | string
-    status?: EnumConsentStatusFieldUpdateOperationsInput | $Enums.ConsentStatus
-    grantedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmConsentId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmConsentArtifact?: NullableJsonNullValueInput | InputJsonValue
-    abdmHiuId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmHipId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmConsentManagerId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmRequestId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmLinked?: BoolFieldUpdateOperationsInput | boolean
-    scopeStartDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    scopeEndDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    frequency?: NullableStringFieldUpdateOperationsInput | string | null
-    frequencyUnit?: NullableStringFieldUpdateOperationsInput | string | null
-    frequencyValue?: NullableIntFieldUpdateOperationsInput | number | null
-    patientSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    patientSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    guardianSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    guardianName?: NullableStringFieldUpdateOperationsInput | string | null
-    guardianRelation?: NullableStringFieldUpdateOperationsInput | string | null
-    guardianSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    witnessSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    witnessName?: NullableStringFieldUpdateOperationsInput | string | null
-    witnessDesignation?: NullableStringFieldUpdateOperationsInput | string | null
-    witnessSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    doctorSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    doctorName?: NullableStringFieldUpdateOperationsInput | string | null
-    doctorSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    consentFormUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    consentFormVersion?: NullableStringFieldUpdateOperationsInput | string | null
-    consentLanguage?: StringFieldUpdateOperationsInput | string
-    consentFormSigned?: BoolFieldUpdateOperationsInput | boolean
-    signedFormUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
-    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
-    deviceInfo?: NullableJsonNullValueInput | InputJsonValue
-    isValid?: BoolFieldUpdateOperationsInput | boolean
-    validityCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    validityNotes?: NullableStringFieldUpdateOperationsInput | string | null
-    accessRestrictions?: NullableJsonNullValueInput | InputJsonValue
-    dataMinimization?: BoolFieldUpdateOperationsInput | boolean
-    isDISHACompliant?: BoolFieldUpdateOperationsInput | boolean
-    isABDMCompliant?: BoolFieldUpdateOperationsInput | boolean
-    isGDPRCompliant?: BoolFieldUpdateOperationsInput | boolean
-    isHIPAACompliant?: BoolFieldUpdateOperationsInput | boolean
-    notifyOnAccess?: BoolFieldUpdateOperationsInput | boolean
-    notifyOnExpiry?: BoolFieldUpdateOperationsInput | boolean
-    notifyOnRevoke?: BoolFieldUpdateOperationsInput | boolean
-    linkedAdmissionId?: NullableStringFieldUpdateOperationsInput | string | null
-    linkedAppointmentId?: NullableStringFieldUpdateOperationsInput | string | null
-    linkedProcedureId?: NullableStringFieldUpdateOperationsInput | string | null
-    isActive?: BoolFieldUpdateOperationsInput | boolean
-    remarks?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
-    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
-  export type ConsentAuditLogCreateInput = {
-    id?: string
-    tenantId: string
-    action: string
-    actionBy: string
-    actionByType?: string
-    actionDate?: Date | string
-    actionReason?: string | null
-    actionDetails?: NullableJsonNullValueInput | InputJsonValue
-    accessedBy?: string | null
-    accessedByType?: string | null
-    accessPurpose?: string | null
-    dataTypesAccessed?: ConsentAuditLogCreatedataTypesAccessedInput | string[]
-    accessDuration?: number | null
-    accessLocation?: string | null
-    ipAddress?: string | null
-    userAgent?: string | null
-    deviceInfo?: NullableJsonNullValueInput | InputJsonValue
-    complianceChecked?: boolean
-    complianceStatus?: string | null
-    complianceNotes?: string | null
-    abdmTransactionId?: string | null
-    abdmRequestId?: string | null
-    isSuccessful?: boolean
-    errorMessage?: string | null
-    createdAt?: Date | string
-    digitalConsent: DigitalConsentCreateNestedOneWithoutAuditLogsInput
-  }
-
-  export type ConsentAuditLogUncheckedCreateInput = {
-    id?: string
-    tenantId: string
-    digitalConsentId: string
-    action: string
-    actionBy: string
-    actionByType?: string
-    actionDate?: Date | string
-    actionReason?: string | null
-    actionDetails?: NullableJsonNullValueInput | InputJsonValue
-    accessedBy?: string | null
-    accessedByType?: string | null
-    accessPurpose?: string | null
-    dataTypesAccessed?: ConsentAuditLogCreatedataTypesAccessedInput | string[]
-    accessDuration?: number | null
-    accessLocation?: string | null
-    ipAddress?: string | null
-    userAgent?: string | null
-    deviceInfo?: NullableJsonNullValueInput | InputJsonValue
-    complianceChecked?: boolean
-    complianceStatus?: string | null
-    complianceNotes?: string | null
-    abdmTransactionId?: string | null
-    abdmRequestId?: string | null
-    isSuccessful?: boolean
-    errorMessage?: string | null
-    createdAt?: Date | string
-  }
-
-  export type ConsentAuditLogUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
-    action?: StringFieldUpdateOperationsInput | string
-    actionBy?: StringFieldUpdateOperationsInput | string
-    actionByType?: StringFieldUpdateOperationsInput | string
-    actionDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    actionReason?: NullableStringFieldUpdateOperationsInput | string | null
-    actionDetails?: NullableJsonNullValueInput | InputJsonValue
-    accessedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    accessedByType?: NullableStringFieldUpdateOperationsInput | string | null
-    accessPurpose?: NullableStringFieldUpdateOperationsInput | string | null
-    dataTypesAccessed?: ConsentAuditLogUpdatedataTypesAccessedInput | string[]
-    accessDuration?: NullableIntFieldUpdateOperationsInput | number | null
-    accessLocation?: NullableStringFieldUpdateOperationsInput | string | null
-    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
-    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
-    deviceInfo?: NullableJsonNullValueInput | InputJsonValue
-    complianceChecked?: BoolFieldUpdateOperationsInput | boolean
-    complianceStatus?: NullableStringFieldUpdateOperationsInput | string | null
-    complianceNotes?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmTransactionId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmRequestId?: NullableStringFieldUpdateOperationsInput | string | null
-    isSuccessful?: BoolFieldUpdateOperationsInput | boolean
-    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    digitalConsent?: DigitalConsentUpdateOneRequiredWithoutAuditLogsNestedInput
-  }
-
-  export type ConsentAuditLogUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
-    digitalConsentId?: StringFieldUpdateOperationsInput | string
-    action?: StringFieldUpdateOperationsInput | string
-    actionBy?: StringFieldUpdateOperationsInput | string
-    actionByType?: StringFieldUpdateOperationsInput | string
-    actionDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    actionReason?: NullableStringFieldUpdateOperationsInput | string | null
-    actionDetails?: NullableJsonNullValueInput | InputJsonValue
-    accessedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    accessedByType?: NullableStringFieldUpdateOperationsInput | string | null
-    accessPurpose?: NullableStringFieldUpdateOperationsInput | string | null
-    dataTypesAccessed?: ConsentAuditLogUpdatedataTypesAccessedInput | string[]
-    accessDuration?: NullableIntFieldUpdateOperationsInput | number | null
-    accessLocation?: NullableStringFieldUpdateOperationsInput | string | null
-    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
-    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
-    deviceInfo?: NullableJsonNullValueInput | InputJsonValue
-    complianceChecked?: BoolFieldUpdateOperationsInput | boolean
-    complianceStatus?: NullableStringFieldUpdateOperationsInput | string | null
-    complianceNotes?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmTransactionId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmRequestId?: NullableStringFieldUpdateOperationsInput | string | null
-    isSuccessful?: BoolFieldUpdateOperationsInput | boolean
-    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type ConsentAuditLogCreateManyInput = {
-    id?: string
-    tenantId: string
-    digitalConsentId: string
-    action: string
-    actionBy: string
-    actionByType?: string
-    actionDate?: Date | string
-    actionReason?: string | null
-    actionDetails?: NullableJsonNullValueInput | InputJsonValue
-    accessedBy?: string | null
-    accessedByType?: string | null
-    accessPurpose?: string | null
-    dataTypesAccessed?: ConsentAuditLogCreatedataTypesAccessedInput | string[]
-    accessDuration?: number | null
-    accessLocation?: string | null
-    ipAddress?: string | null
-    userAgent?: string | null
-    deviceInfo?: NullableJsonNullValueInput | InputJsonValue
-    complianceChecked?: boolean
-    complianceStatus?: string | null
-    complianceNotes?: string | null
-    abdmTransactionId?: string | null
-    abdmRequestId?: string | null
-    isSuccessful?: boolean
-    errorMessage?: string | null
-    createdAt?: Date | string
-  }
-
-  export type ConsentAuditLogUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
-    action?: StringFieldUpdateOperationsInput | string
-    actionBy?: StringFieldUpdateOperationsInput | string
-    actionByType?: StringFieldUpdateOperationsInput | string
-    actionDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    actionReason?: NullableStringFieldUpdateOperationsInput | string | null
-    actionDetails?: NullableJsonNullValueInput | InputJsonValue
-    accessedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    accessedByType?: NullableStringFieldUpdateOperationsInput | string | null
-    accessPurpose?: NullableStringFieldUpdateOperationsInput | string | null
-    dataTypesAccessed?: ConsentAuditLogUpdatedataTypesAccessedInput | string[]
-    accessDuration?: NullableIntFieldUpdateOperationsInput | number | null
-    accessLocation?: NullableStringFieldUpdateOperationsInput | string | null
-    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
-    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
-    deviceInfo?: NullableJsonNullValueInput | InputJsonValue
-    complianceChecked?: BoolFieldUpdateOperationsInput | boolean
-    complianceStatus?: NullableStringFieldUpdateOperationsInput | string | null
-    complianceNotes?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmTransactionId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmRequestId?: NullableStringFieldUpdateOperationsInput | string | null
-    isSuccessful?: BoolFieldUpdateOperationsInput | boolean
-    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type ConsentAuditLogUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
-    digitalConsentId?: StringFieldUpdateOperationsInput | string
-    action?: StringFieldUpdateOperationsInput | string
-    actionBy?: StringFieldUpdateOperationsInput | string
-    actionByType?: StringFieldUpdateOperationsInput | string
-    actionDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    actionReason?: NullableStringFieldUpdateOperationsInput | string | null
-    actionDetails?: NullableJsonNullValueInput | InputJsonValue
-    accessedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    accessedByType?: NullableStringFieldUpdateOperationsInput | string | null
-    accessPurpose?: NullableStringFieldUpdateOperationsInput | string | null
-    dataTypesAccessed?: ConsentAuditLogUpdatedataTypesAccessedInput | string[]
-    accessDuration?: NullableIntFieldUpdateOperationsInput | number | null
-    accessLocation?: NullableStringFieldUpdateOperationsInput | string | null
-    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
-    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
-    deviceInfo?: NullableJsonNullValueInput | InputJsonValue
-    complianceChecked?: BoolFieldUpdateOperationsInput | boolean
-    complianceStatus?: NullableStringFieldUpdateOperationsInput | string | null
-    complianceNotes?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmTransactionId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmRequestId?: NullableStringFieldUpdateOperationsInput | string | null
-    isSuccessful?: BoolFieldUpdateOperationsInput | boolean
-    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type ProcedureConsentCreateInput = {
-    id?: string
-    tenantId: string
-    patientId: string
-    admissionId?: string | null
-    procedureId?: string | null
-    consentType: $Enums.ConsentType
-    procedureName: string
-    procedureCode?: string | null
-    procedureDescription: string
-    procedureRisks: string
-    procedureBenefits: string
-    procedureAlternatives: string
-    expectedOutcome?: string | null
-    recoveryTime?: string | null
-    anesthesiaType?: string | null
-    anesthesiaRisks?: string | null
-    anesthesiologist?: string | null
-    anesthesiologistId?: string | null
-    bloodType?: string | null
-    bloodComponents?: ProcedureConsentCreatebloodComponentsInput | string[]
-    transfusionReason?: string | null
-    transfusionRisks?: string | null
-    bloodSourceType?: string | null
-    surgeonName?: string | null
-    surgeonId?: string | null
-    assistantSurgeons?: ProcedureConsentCreateassistantSurgeonsInput | string[]
-    consultingDoctors?: ProcedureConsentCreateconsultingDoctorsInput | string[]
-    scheduledDate?: Date | string | null
-    scheduledTime?: string | null
-    estimatedDuration?: number | null
-    status: $Enums.ConsentStatus
-    grantedAt?: Date | string
-    expiresAt?: Date | string | null
-    revokedAt?: Date | string | null
-    revokedBy?: string | null
-    revokedReason?: string | null
-    patientSignature?: string | null
-    patientSignedAt?: Date | string | null
-    patientUnderstands?: boolean
-    guardianSignature?: string | null
-    guardianName?: string | null
-    guardianRelation?: string | null
-    guardianSignedAt?: Date | string | null
-    witnessSignature?: string | null
-    witnessName?: string | null
-    witnessDesignation?: string | null
-    witnessSignedAt?: Date | string | null
-    doctorSignature?: string | null
-    doctorName?: string | null
-    doctorSignedAt?: Date | string | null
-    consentFormUrl?: string | null
-    consentFormVersion?: string | null
-    consentLanguage?: string
-    signedFormUrl?: string | null
-    risksExplained?: boolean
-    benefitsExplained?: boolean
-    alternativesExplained?: boolean
-    questionsAnswered?: boolean
-    patientQuestions?: string | null
-    hasAllergies?: boolean
-    allergyDetails?: string | null
-    hasChronicConditions?: boolean
-    chronicConditionDetails?: string | null
-    currentMedications?: string | null
-    previousSurgeries?: string | null
-    emergencyContactName?: string | null
-    emergencyContactPhone?: string | null
-    emergencyContactRelation?: string | null
-    ipAddress?: string | null
-    userAgent?: string | null
-    deviceInfo?: NullableJsonNullValueInput | InputJsonValue
-    isDISHACompliant?: boolean
-    isNABLCompliant?: boolean
-    isJCICompliant?: boolean
-    isActive?: boolean
-    remarks?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    createdBy?: string | null
-    updatedBy?: string | null
-  }
-
-  export type ProcedureConsentUncheckedCreateInput = {
-    id?: string
-    tenantId: string
-    patientId: string
-    admissionId?: string | null
-    procedureId?: string | null
-    consentType: $Enums.ConsentType
-    procedureName: string
-    procedureCode?: string | null
-    procedureDescription: string
-    procedureRisks: string
-    procedureBenefits: string
-    procedureAlternatives: string
-    expectedOutcome?: string | null
-    recoveryTime?: string | null
-    anesthesiaType?: string | null
-    anesthesiaRisks?: string | null
-    anesthesiologist?: string | null
-    anesthesiologistId?: string | null
-    bloodType?: string | null
-    bloodComponents?: ProcedureConsentCreatebloodComponentsInput | string[]
-    transfusionReason?: string | null
-    transfusionRisks?: string | null
-    bloodSourceType?: string | null
-    surgeonName?: string | null
-    surgeonId?: string | null
-    assistantSurgeons?: ProcedureConsentCreateassistantSurgeonsInput | string[]
-    consultingDoctors?: ProcedureConsentCreateconsultingDoctorsInput | string[]
-    scheduledDate?: Date | string | null
-    scheduledTime?: string | null
-    estimatedDuration?: number | null
-    status: $Enums.ConsentStatus
-    grantedAt?: Date | string
-    expiresAt?: Date | string | null
-    revokedAt?: Date | string | null
-    revokedBy?: string | null
-    revokedReason?: string | null
-    patientSignature?: string | null
-    patientSignedAt?: Date | string | null
-    patientUnderstands?: boolean
-    guardianSignature?: string | null
-    guardianName?: string | null
-    guardianRelation?: string | null
-    guardianSignedAt?: Date | string | null
-    witnessSignature?: string | null
-    witnessName?: string | null
-    witnessDesignation?: string | null
-    witnessSignedAt?: Date | string | null
-    doctorSignature?: string | null
-    doctorName?: string | null
-    doctorSignedAt?: Date | string | null
-    consentFormUrl?: string | null
-    consentFormVersion?: string | null
-    consentLanguage?: string
-    signedFormUrl?: string | null
-    risksExplained?: boolean
-    benefitsExplained?: boolean
-    alternativesExplained?: boolean
-    questionsAnswered?: boolean
-    patientQuestions?: string | null
-    hasAllergies?: boolean
-    allergyDetails?: string | null
-    hasChronicConditions?: boolean
-    chronicConditionDetails?: string | null
-    currentMedications?: string | null
-    previousSurgeries?: string | null
-    emergencyContactName?: string | null
-    emergencyContactPhone?: string | null
-    emergencyContactRelation?: string | null
-    ipAddress?: string | null
-    userAgent?: string | null
-    deviceInfo?: NullableJsonNullValueInput | InputJsonValue
-    isDISHACompliant?: boolean
-    isNABLCompliant?: boolean
-    isJCICompliant?: boolean
-    isActive?: boolean
-    remarks?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    createdBy?: string | null
-    updatedBy?: string | null
-  }
-
-  export type ProcedureConsentUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
-    patientId?: StringFieldUpdateOperationsInput | string
-    admissionId?: NullableStringFieldUpdateOperationsInput | string | null
-    procedureId?: NullableStringFieldUpdateOperationsInput | string | null
-    consentType?: EnumConsentTypeFieldUpdateOperationsInput | $Enums.ConsentType
-    procedureName?: StringFieldUpdateOperationsInput | string
-    procedureCode?: NullableStringFieldUpdateOperationsInput | string | null
-    procedureDescription?: StringFieldUpdateOperationsInput | string
-    procedureRisks?: StringFieldUpdateOperationsInput | string
-    procedureBenefits?: StringFieldUpdateOperationsInput | string
-    procedureAlternatives?: StringFieldUpdateOperationsInput | string
-    expectedOutcome?: NullableStringFieldUpdateOperationsInput | string | null
-    recoveryTime?: NullableStringFieldUpdateOperationsInput | string | null
-    anesthesiaType?: NullableStringFieldUpdateOperationsInput | string | null
-    anesthesiaRisks?: NullableStringFieldUpdateOperationsInput | string | null
-    anesthesiologist?: NullableStringFieldUpdateOperationsInput | string | null
-    anesthesiologistId?: NullableStringFieldUpdateOperationsInput | string | null
-    bloodType?: NullableStringFieldUpdateOperationsInput | string | null
-    bloodComponents?: ProcedureConsentUpdatebloodComponentsInput | string[]
-    transfusionReason?: NullableStringFieldUpdateOperationsInput | string | null
-    transfusionRisks?: NullableStringFieldUpdateOperationsInput | string | null
-    bloodSourceType?: NullableStringFieldUpdateOperationsInput | string | null
-    surgeonName?: NullableStringFieldUpdateOperationsInput | string | null
-    surgeonId?: NullableStringFieldUpdateOperationsInput | string | null
-    assistantSurgeons?: ProcedureConsentUpdateassistantSurgeonsInput | string[]
-    consultingDoctors?: ProcedureConsentUpdateconsultingDoctorsInput | string[]
-    scheduledDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    scheduledTime?: NullableStringFieldUpdateOperationsInput | string | null
-    estimatedDuration?: NullableIntFieldUpdateOperationsInput | number | null
-    status?: EnumConsentStatusFieldUpdateOperationsInput | $Enums.ConsentStatus
-    grantedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
-    patientSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    patientSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    patientUnderstands?: BoolFieldUpdateOperationsInput | boolean
-    guardianSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    guardianName?: NullableStringFieldUpdateOperationsInput | string | null
-    guardianRelation?: NullableStringFieldUpdateOperationsInput | string | null
-    guardianSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    witnessSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    witnessName?: NullableStringFieldUpdateOperationsInput | string | null
-    witnessDesignation?: NullableStringFieldUpdateOperationsInput | string | null
-    witnessSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    doctorSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    doctorName?: NullableStringFieldUpdateOperationsInput | string | null
-    doctorSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    consentFormUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    consentFormVersion?: NullableStringFieldUpdateOperationsInput | string | null
-    consentLanguage?: StringFieldUpdateOperationsInput | string
-    signedFormUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    risksExplained?: BoolFieldUpdateOperationsInput | boolean
-    benefitsExplained?: BoolFieldUpdateOperationsInput | boolean
-    alternativesExplained?: BoolFieldUpdateOperationsInput | boolean
-    questionsAnswered?: BoolFieldUpdateOperationsInput | boolean
-    patientQuestions?: NullableStringFieldUpdateOperationsInput | string | null
-    hasAllergies?: BoolFieldUpdateOperationsInput | boolean
-    allergyDetails?: NullableStringFieldUpdateOperationsInput | string | null
-    hasChronicConditions?: BoolFieldUpdateOperationsInput | boolean
-    chronicConditionDetails?: NullableStringFieldUpdateOperationsInput | string | null
-    currentMedications?: NullableStringFieldUpdateOperationsInput | string | null
-    previousSurgeries?: NullableStringFieldUpdateOperationsInput | string | null
-    emergencyContactName?: NullableStringFieldUpdateOperationsInput | string | null
-    emergencyContactPhone?: NullableStringFieldUpdateOperationsInput | string | null
-    emergencyContactRelation?: NullableStringFieldUpdateOperationsInput | string | null
-    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
-    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
-    deviceInfo?: NullableJsonNullValueInput | InputJsonValue
-    isDISHACompliant?: BoolFieldUpdateOperationsInput | boolean
-    isNABLCompliant?: BoolFieldUpdateOperationsInput | boolean
-    isJCICompliant?: BoolFieldUpdateOperationsInput | boolean
-    isActive?: BoolFieldUpdateOperationsInput | boolean
-    remarks?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
-    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
-  export type ProcedureConsentUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
-    patientId?: StringFieldUpdateOperationsInput | string
-    admissionId?: NullableStringFieldUpdateOperationsInput | string | null
-    procedureId?: NullableStringFieldUpdateOperationsInput | string | null
-    consentType?: EnumConsentTypeFieldUpdateOperationsInput | $Enums.ConsentType
-    procedureName?: StringFieldUpdateOperationsInput | string
-    procedureCode?: NullableStringFieldUpdateOperationsInput | string | null
-    procedureDescription?: StringFieldUpdateOperationsInput | string
-    procedureRisks?: StringFieldUpdateOperationsInput | string
-    procedureBenefits?: StringFieldUpdateOperationsInput | string
-    procedureAlternatives?: StringFieldUpdateOperationsInput | string
-    expectedOutcome?: NullableStringFieldUpdateOperationsInput | string | null
-    recoveryTime?: NullableStringFieldUpdateOperationsInput | string | null
-    anesthesiaType?: NullableStringFieldUpdateOperationsInput | string | null
-    anesthesiaRisks?: NullableStringFieldUpdateOperationsInput | string | null
-    anesthesiologist?: NullableStringFieldUpdateOperationsInput | string | null
-    anesthesiologistId?: NullableStringFieldUpdateOperationsInput | string | null
-    bloodType?: NullableStringFieldUpdateOperationsInput | string | null
-    bloodComponents?: ProcedureConsentUpdatebloodComponentsInput | string[]
-    transfusionReason?: NullableStringFieldUpdateOperationsInput | string | null
-    transfusionRisks?: NullableStringFieldUpdateOperationsInput | string | null
-    bloodSourceType?: NullableStringFieldUpdateOperationsInput | string | null
-    surgeonName?: NullableStringFieldUpdateOperationsInput | string | null
-    surgeonId?: NullableStringFieldUpdateOperationsInput | string | null
-    assistantSurgeons?: ProcedureConsentUpdateassistantSurgeonsInput | string[]
-    consultingDoctors?: ProcedureConsentUpdateconsultingDoctorsInput | string[]
-    scheduledDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    scheduledTime?: NullableStringFieldUpdateOperationsInput | string | null
-    estimatedDuration?: NullableIntFieldUpdateOperationsInput | number | null
-    status?: EnumConsentStatusFieldUpdateOperationsInput | $Enums.ConsentStatus
-    grantedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
-    patientSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    patientSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    patientUnderstands?: BoolFieldUpdateOperationsInput | boolean
-    guardianSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    guardianName?: NullableStringFieldUpdateOperationsInput | string | null
-    guardianRelation?: NullableStringFieldUpdateOperationsInput | string | null
-    guardianSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    witnessSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    witnessName?: NullableStringFieldUpdateOperationsInput | string | null
-    witnessDesignation?: NullableStringFieldUpdateOperationsInput | string | null
-    witnessSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    doctorSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    doctorName?: NullableStringFieldUpdateOperationsInput | string | null
-    doctorSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    consentFormUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    consentFormVersion?: NullableStringFieldUpdateOperationsInput | string | null
-    consentLanguage?: StringFieldUpdateOperationsInput | string
-    signedFormUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    risksExplained?: BoolFieldUpdateOperationsInput | boolean
-    benefitsExplained?: BoolFieldUpdateOperationsInput | boolean
-    alternativesExplained?: BoolFieldUpdateOperationsInput | boolean
-    questionsAnswered?: BoolFieldUpdateOperationsInput | boolean
-    patientQuestions?: NullableStringFieldUpdateOperationsInput | string | null
-    hasAllergies?: BoolFieldUpdateOperationsInput | boolean
-    allergyDetails?: NullableStringFieldUpdateOperationsInput | string | null
-    hasChronicConditions?: BoolFieldUpdateOperationsInput | boolean
-    chronicConditionDetails?: NullableStringFieldUpdateOperationsInput | string | null
-    currentMedications?: NullableStringFieldUpdateOperationsInput | string | null
-    previousSurgeries?: NullableStringFieldUpdateOperationsInput | string | null
-    emergencyContactName?: NullableStringFieldUpdateOperationsInput | string | null
-    emergencyContactPhone?: NullableStringFieldUpdateOperationsInput | string | null
-    emergencyContactRelation?: NullableStringFieldUpdateOperationsInput | string | null
-    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
-    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
-    deviceInfo?: NullableJsonNullValueInput | InputJsonValue
-    isDISHACompliant?: BoolFieldUpdateOperationsInput | boolean
-    isNABLCompliant?: BoolFieldUpdateOperationsInput | boolean
-    isJCICompliant?: BoolFieldUpdateOperationsInput | boolean
-    isActive?: BoolFieldUpdateOperationsInput | boolean
-    remarks?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
-    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
-  export type ProcedureConsentCreateManyInput = {
-    id?: string
-    tenantId: string
-    patientId: string
-    admissionId?: string | null
-    procedureId?: string | null
-    consentType: $Enums.ConsentType
-    procedureName: string
-    procedureCode?: string | null
-    procedureDescription: string
-    procedureRisks: string
-    procedureBenefits: string
-    procedureAlternatives: string
-    expectedOutcome?: string | null
-    recoveryTime?: string | null
-    anesthesiaType?: string | null
-    anesthesiaRisks?: string | null
-    anesthesiologist?: string | null
-    anesthesiologistId?: string | null
-    bloodType?: string | null
-    bloodComponents?: ProcedureConsentCreatebloodComponentsInput | string[]
-    transfusionReason?: string | null
-    transfusionRisks?: string | null
-    bloodSourceType?: string | null
-    surgeonName?: string | null
-    surgeonId?: string | null
-    assistantSurgeons?: ProcedureConsentCreateassistantSurgeonsInput | string[]
-    consultingDoctors?: ProcedureConsentCreateconsultingDoctorsInput | string[]
-    scheduledDate?: Date | string | null
-    scheduledTime?: string | null
-    estimatedDuration?: number | null
-    status: $Enums.ConsentStatus
-    grantedAt?: Date | string
-    expiresAt?: Date | string | null
-    revokedAt?: Date | string | null
-    revokedBy?: string | null
-    revokedReason?: string | null
-    patientSignature?: string | null
-    patientSignedAt?: Date | string | null
-    patientUnderstands?: boolean
-    guardianSignature?: string | null
-    guardianName?: string | null
-    guardianRelation?: string | null
-    guardianSignedAt?: Date | string | null
-    witnessSignature?: string | null
-    witnessName?: string | null
-    witnessDesignation?: string | null
-    witnessSignedAt?: Date | string | null
-    doctorSignature?: string | null
-    doctorName?: string | null
-    doctorSignedAt?: Date | string | null
-    consentFormUrl?: string | null
-    consentFormVersion?: string | null
-    consentLanguage?: string
-    signedFormUrl?: string | null
-    risksExplained?: boolean
-    benefitsExplained?: boolean
-    alternativesExplained?: boolean
-    questionsAnswered?: boolean
-    patientQuestions?: string | null
-    hasAllergies?: boolean
-    allergyDetails?: string | null
-    hasChronicConditions?: boolean
-    chronicConditionDetails?: string | null
-    currentMedications?: string | null
-    previousSurgeries?: string | null
-    emergencyContactName?: string | null
-    emergencyContactPhone?: string | null
-    emergencyContactRelation?: string | null
-    ipAddress?: string | null
-    userAgent?: string | null
-    deviceInfo?: NullableJsonNullValueInput | InputJsonValue
-    isDISHACompliant?: boolean
-    isNABLCompliant?: boolean
-    isJCICompliant?: boolean
-    isActive?: boolean
-    remarks?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    createdBy?: string | null
-    updatedBy?: string | null
-  }
-
-  export type ProcedureConsentUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
-    patientId?: StringFieldUpdateOperationsInput | string
-    admissionId?: NullableStringFieldUpdateOperationsInput | string | null
-    procedureId?: NullableStringFieldUpdateOperationsInput | string | null
-    consentType?: EnumConsentTypeFieldUpdateOperationsInput | $Enums.ConsentType
-    procedureName?: StringFieldUpdateOperationsInput | string
-    procedureCode?: NullableStringFieldUpdateOperationsInput | string | null
-    procedureDescription?: StringFieldUpdateOperationsInput | string
-    procedureRisks?: StringFieldUpdateOperationsInput | string
-    procedureBenefits?: StringFieldUpdateOperationsInput | string
-    procedureAlternatives?: StringFieldUpdateOperationsInput | string
-    expectedOutcome?: NullableStringFieldUpdateOperationsInput | string | null
-    recoveryTime?: NullableStringFieldUpdateOperationsInput | string | null
-    anesthesiaType?: NullableStringFieldUpdateOperationsInput | string | null
-    anesthesiaRisks?: NullableStringFieldUpdateOperationsInput | string | null
-    anesthesiologist?: NullableStringFieldUpdateOperationsInput | string | null
-    anesthesiologistId?: NullableStringFieldUpdateOperationsInput | string | null
-    bloodType?: NullableStringFieldUpdateOperationsInput | string | null
-    bloodComponents?: ProcedureConsentUpdatebloodComponentsInput | string[]
-    transfusionReason?: NullableStringFieldUpdateOperationsInput | string | null
-    transfusionRisks?: NullableStringFieldUpdateOperationsInput | string | null
-    bloodSourceType?: NullableStringFieldUpdateOperationsInput | string | null
-    surgeonName?: NullableStringFieldUpdateOperationsInput | string | null
-    surgeonId?: NullableStringFieldUpdateOperationsInput | string | null
-    assistantSurgeons?: ProcedureConsentUpdateassistantSurgeonsInput | string[]
-    consultingDoctors?: ProcedureConsentUpdateconsultingDoctorsInput | string[]
-    scheduledDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    scheduledTime?: NullableStringFieldUpdateOperationsInput | string | null
-    estimatedDuration?: NullableIntFieldUpdateOperationsInput | number | null
-    status?: EnumConsentStatusFieldUpdateOperationsInput | $Enums.ConsentStatus
-    grantedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
-    patientSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    patientSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    patientUnderstands?: BoolFieldUpdateOperationsInput | boolean
-    guardianSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    guardianName?: NullableStringFieldUpdateOperationsInput | string | null
-    guardianRelation?: NullableStringFieldUpdateOperationsInput | string | null
-    guardianSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    witnessSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    witnessName?: NullableStringFieldUpdateOperationsInput | string | null
-    witnessDesignation?: NullableStringFieldUpdateOperationsInput | string | null
-    witnessSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    doctorSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    doctorName?: NullableStringFieldUpdateOperationsInput | string | null
-    doctorSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    consentFormUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    consentFormVersion?: NullableStringFieldUpdateOperationsInput | string | null
-    consentLanguage?: StringFieldUpdateOperationsInput | string
-    signedFormUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    risksExplained?: BoolFieldUpdateOperationsInput | boolean
-    benefitsExplained?: BoolFieldUpdateOperationsInput | boolean
-    alternativesExplained?: BoolFieldUpdateOperationsInput | boolean
-    questionsAnswered?: BoolFieldUpdateOperationsInput | boolean
-    patientQuestions?: NullableStringFieldUpdateOperationsInput | string | null
-    hasAllergies?: BoolFieldUpdateOperationsInput | boolean
-    allergyDetails?: NullableStringFieldUpdateOperationsInput | string | null
-    hasChronicConditions?: BoolFieldUpdateOperationsInput | boolean
-    chronicConditionDetails?: NullableStringFieldUpdateOperationsInput | string | null
-    currentMedications?: NullableStringFieldUpdateOperationsInput | string | null
-    previousSurgeries?: NullableStringFieldUpdateOperationsInput | string | null
-    emergencyContactName?: NullableStringFieldUpdateOperationsInput | string | null
-    emergencyContactPhone?: NullableStringFieldUpdateOperationsInput | string | null
-    emergencyContactRelation?: NullableStringFieldUpdateOperationsInput | string | null
-    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
-    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
-    deviceInfo?: NullableJsonNullValueInput | InputJsonValue
-    isDISHACompliant?: BoolFieldUpdateOperationsInput | boolean
-    isNABLCompliant?: BoolFieldUpdateOperationsInput | boolean
-    isJCICompliant?: BoolFieldUpdateOperationsInput | boolean
-    isActive?: BoolFieldUpdateOperationsInput | boolean
-    remarks?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
-    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
-  export type ProcedureConsentUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    tenantId?: StringFieldUpdateOperationsInput | string
-    patientId?: StringFieldUpdateOperationsInput | string
-    admissionId?: NullableStringFieldUpdateOperationsInput | string | null
-    procedureId?: NullableStringFieldUpdateOperationsInput | string | null
-    consentType?: EnumConsentTypeFieldUpdateOperationsInput | $Enums.ConsentType
-    procedureName?: StringFieldUpdateOperationsInput | string
-    procedureCode?: NullableStringFieldUpdateOperationsInput | string | null
-    procedureDescription?: StringFieldUpdateOperationsInput | string
-    procedureRisks?: StringFieldUpdateOperationsInput | string
-    procedureBenefits?: StringFieldUpdateOperationsInput | string
-    procedureAlternatives?: StringFieldUpdateOperationsInput | string
-    expectedOutcome?: NullableStringFieldUpdateOperationsInput | string | null
-    recoveryTime?: NullableStringFieldUpdateOperationsInput | string | null
-    anesthesiaType?: NullableStringFieldUpdateOperationsInput | string | null
-    anesthesiaRisks?: NullableStringFieldUpdateOperationsInput | string | null
-    anesthesiologist?: NullableStringFieldUpdateOperationsInput | string | null
-    anesthesiologistId?: NullableStringFieldUpdateOperationsInput | string | null
-    bloodType?: NullableStringFieldUpdateOperationsInput | string | null
-    bloodComponents?: ProcedureConsentUpdatebloodComponentsInput | string[]
-    transfusionReason?: NullableStringFieldUpdateOperationsInput | string | null
-    transfusionRisks?: NullableStringFieldUpdateOperationsInput | string | null
-    bloodSourceType?: NullableStringFieldUpdateOperationsInput | string | null
-    surgeonName?: NullableStringFieldUpdateOperationsInput | string | null
-    surgeonId?: NullableStringFieldUpdateOperationsInput | string | null
-    assistantSurgeons?: ProcedureConsentUpdateassistantSurgeonsInput | string[]
-    consultingDoctors?: ProcedureConsentUpdateconsultingDoctorsInput | string[]
-    scheduledDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    scheduledTime?: NullableStringFieldUpdateOperationsInput | string | null
-    estimatedDuration?: NullableIntFieldUpdateOperationsInput | number | null
-    status?: EnumConsentStatusFieldUpdateOperationsInput | $Enums.ConsentStatus
-    grantedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
-    patientSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    patientSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    patientUnderstands?: BoolFieldUpdateOperationsInput | boolean
-    guardianSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    guardianName?: NullableStringFieldUpdateOperationsInput | string | null
-    guardianRelation?: NullableStringFieldUpdateOperationsInput | string | null
-    guardianSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    witnessSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    witnessName?: NullableStringFieldUpdateOperationsInput | string | null
-    witnessDesignation?: NullableStringFieldUpdateOperationsInput | string | null
-    witnessSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    doctorSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    doctorName?: NullableStringFieldUpdateOperationsInput | string | null
-    doctorSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    consentFormUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    consentFormVersion?: NullableStringFieldUpdateOperationsInput | string | null
-    consentLanguage?: StringFieldUpdateOperationsInput | string
-    signedFormUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    risksExplained?: BoolFieldUpdateOperationsInput | boolean
-    benefitsExplained?: BoolFieldUpdateOperationsInput | boolean
-    alternativesExplained?: BoolFieldUpdateOperationsInput | boolean
-    questionsAnswered?: BoolFieldUpdateOperationsInput | boolean
-    patientQuestions?: NullableStringFieldUpdateOperationsInput | string | null
-    hasAllergies?: BoolFieldUpdateOperationsInput | boolean
-    allergyDetails?: NullableStringFieldUpdateOperationsInput | string | null
-    hasChronicConditions?: BoolFieldUpdateOperationsInput | boolean
-    chronicConditionDetails?: NullableStringFieldUpdateOperationsInput | string | null
-    currentMedications?: NullableStringFieldUpdateOperationsInput | string | null
-    previousSurgeries?: NullableStringFieldUpdateOperationsInput | string | null
-    emergencyContactName?: NullableStringFieldUpdateOperationsInput | string | null
-    emergencyContactPhone?: NullableStringFieldUpdateOperationsInput | string | null
-    emergencyContactRelation?: NullableStringFieldUpdateOperationsInput | string | null
-    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
-    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
-    deviceInfo?: NullableJsonNullValueInput | InputJsonValue
-    isDISHACompliant?: BoolFieldUpdateOperationsInput | boolean
-    isNABLCompliant?: BoolFieldUpdateOperationsInput | boolean
-    isJCICompliant?: BoolFieldUpdateOperationsInput | boolean
-    isActive?: BoolFieldUpdateOperationsInput | boolean
-    remarks?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
-    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
-  export type ConsentTemplateCreateInput = {
-    id?: string
-    tenantId: string
-    templateName: string
-    templateCode: string
-    consentType: $Enums.ConsentType
-    category: string
-    title: string
-    description: string
-    content: string
-    contentLanguage?: string
-    translations?: NullableJsonNullValueInput | InputJsonValue
-    sections?: NullableJsonNullValueInput | InputJsonValue
-    requiredSignatures?: ConsentTemplateCreaterequiredSignaturesInput | string[]
-    requiredFields?: ConsentTemplateCreaterequiredFieldsInput | string[]
+    code: string
+    name: string
     version: string
-    versionDate?: Date | string
-    previousVersionId?: string | null
-    validFrom?: Date | string
-    validUntil?: Date | string | null
+    consentType: $Enums.ConsentType
+    category?: string | null
+    triggerEvent: string
+    isRequired?: boolean
+    departments?: ConsentFormTemplateCreatedepartmentsInput | string[]
+    defaultDurationDays?: number | null
+    isRenewable?: boolean
+    allowedSignatories?: ConsentFormTemplateCreateallowedSignatoriesInput | string[]
+    witnessRequired?: boolean
+    signatureMethods?: ConsentFormTemplateCreatesignatureMethodsInput | string[]
+    dataScope?: ConsentFormTemplateCreatedataScopeInput | string[]
+    content: JsonNullValueInput | InputJsonValue
     isActive?: boolean
-    isDefault?: boolean
-    isDISHACompliant?: boolean
-    isABDMCompliant?: boolean
-    complianceNotes?: string | null
-    isApproved?: boolean
-    approvedBy?: string | null
-    approvedAt?: Date | string | null
-    approvalNotes?: string | null
-    usageCount?: number
-    lastUsedAt?: Date | string | null
-    templateFileUrl?: string | null
-    templateFormat?: string | null
-    remarks?: string | null
+    effectiveFrom?: Date | string
+    effectiveTo?: Date | string | null
+    createdBy: string
     createdAt?: Date | string
     updatedAt?: Date | string
-    createdBy?: string | null
-    updatedBy?: string | null
+    consents?: PatientConsentCreateNestedManyWithoutTemplateInput
   }
 
-  export type ConsentTemplateUncheckedCreateInput = {
+  export type ConsentFormTemplateUncheckedCreateInput = {
     id?: string
     tenantId: string
-    templateName: string
-    templateCode: string
-    consentType: $Enums.ConsentType
-    category: string
-    title: string
-    description: string
-    content: string
-    contentLanguage?: string
-    translations?: NullableJsonNullValueInput | InputJsonValue
-    sections?: NullableJsonNullValueInput | InputJsonValue
-    requiredSignatures?: ConsentTemplateCreaterequiredSignaturesInput | string[]
-    requiredFields?: ConsentTemplateCreaterequiredFieldsInput | string[]
+    code: string
+    name: string
     version: string
-    versionDate?: Date | string
-    previousVersionId?: string | null
-    validFrom?: Date | string
-    validUntil?: Date | string | null
+    consentType: $Enums.ConsentType
+    category?: string | null
+    triggerEvent: string
+    isRequired?: boolean
+    departments?: ConsentFormTemplateCreatedepartmentsInput | string[]
+    defaultDurationDays?: number | null
+    isRenewable?: boolean
+    allowedSignatories?: ConsentFormTemplateCreateallowedSignatoriesInput | string[]
+    witnessRequired?: boolean
+    signatureMethods?: ConsentFormTemplateCreatesignatureMethodsInput | string[]
+    dataScope?: ConsentFormTemplateCreatedataScopeInput | string[]
+    content: JsonNullValueInput | InputJsonValue
     isActive?: boolean
-    isDefault?: boolean
-    isDISHACompliant?: boolean
-    isABDMCompliant?: boolean
-    complianceNotes?: string | null
-    isApproved?: boolean
-    approvedBy?: string | null
-    approvedAt?: Date | string | null
-    approvalNotes?: string | null
-    usageCount?: number
-    lastUsedAt?: Date | string | null
-    templateFileUrl?: string | null
-    templateFormat?: string | null
-    remarks?: string | null
+    effectiveFrom?: Date | string
+    effectiveTo?: Date | string | null
+    createdBy: string
     createdAt?: Date | string
     updatedAt?: Date | string
-    createdBy?: string | null
-    updatedBy?: string | null
+    consents?: PatientConsentUncheckedCreateNestedManyWithoutTemplateInput
   }
 
-  export type ConsentTemplateUpdateInput = {
+  export type ConsentFormTemplateUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
-    templateName?: StringFieldUpdateOperationsInput | string
-    templateCode?: StringFieldUpdateOperationsInput | string
-    consentType?: EnumConsentTypeFieldUpdateOperationsInput | $Enums.ConsentType
-    category?: StringFieldUpdateOperationsInput | string
-    title?: StringFieldUpdateOperationsInput | string
-    description?: StringFieldUpdateOperationsInput | string
-    content?: StringFieldUpdateOperationsInput | string
-    contentLanguage?: StringFieldUpdateOperationsInput | string
-    translations?: NullableJsonNullValueInput | InputJsonValue
-    sections?: NullableJsonNullValueInput | InputJsonValue
-    requiredSignatures?: ConsentTemplateUpdaterequiredSignaturesInput | string[]
-    requiredFields?: ConsentTemplateUpdaterequiredFieldsInput | string[]
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
     version?: StringFieldUpdateOperationsInput | string
-    versionDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    previousVersionId?: NullableStringFieldUpdateOperationsInput | string | null
-    validFrom?: DateTimeFieldUpdateOperationsInput | Date | string
-    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    consentType?: EnumConsentTypeFieldUpdateOperationsInput | $Enums.ConsentType
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    triggerEvent?: StringFieldUpdateOperationsInput | string
+    isRequired?: BoolFieldUpdateOperationsInput | boolean
+    departments?: ConsentFormTemplateUpdatedepartmentsInput | string[]
+    defaultDurationDays?: NullableIntFieldUpdateOperationsInput | number | null
+    isRenewable?: BoolFieldUpdateOperationsInput | boolean
+    allowedSignatories?: ConsentFormTemplateUpdateallowedSignatoriesInput | string[]
+    witnessRequired?: BoolFieldUpdateOperationsInput | boolean
+    signatureMethods?: ConsentFormTemplateUpdatesignatureMethodsInput | string[]
+    dataScope?: ConsentFormTemplateUpdatedataScopeInput | string[]
+    content?: JsonNullValueInput | InputJsonValue
     isActive?: BoolFieldUpdateOperationsInput | boolean
-    isDefault?: BoolFieldUpdateOperationsInput | boolean
-    isDISHACompliant?: BoolFieldUpdateOperationsInput | boolean
-    isABDMCompliant?: BoolFieldUpdateOperationsInput | boolean
-    complianceNotes?: NullableStringFieldUpdateOperationsInput | string | null
-    isApproved?: BoolFieldUpdateOperationsInput | boolean
-    approvedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    approvalNotes?: NullableStringFieldUpdateOperationsInput | string | null
-    usageCount?: IntFieldUpdateOperationsInput | number
-    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    templateFileUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    templateFormat?: NullableStringFieldUpdateOperationsInput | string | null
-    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    effectiveTo?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
-    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    consents?: PatientConsentUpdateManyWithoutTemplateNestedInput
   }
 
-  export type ConsentTemplateUncheckedUpdateInput = {
+  export type ConsentFormTemplateUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
-    templateName?: StringFieldUpdateOperationsInput | string
-    templateCode?: StringFieldUpdateOperationsInput | string
-    consentType?: EnumConsentTypeFieldUpdateOperationsInput | $Enums.ConsentType
-    category?: StringFieldUpdateOperationsInput | string
-    title?: StringFieldUpdateOperationsInput | string
-    description?: StringFieldUpdateOperationsInput | string
-    content?: StringFieldUpdateOperationsInput | string
-    contentLanguage?: StringFieldUpdateOperationsInput | string
-    translations?: NullableJsonNullValueInput | InputJsonValue
-    sections?: NullableJsonNullValueInput | InputJsonValue
-    requiredSignatures?: ConsentTemplateUpdaterequiredSignaturesInput | string[]
-    requiredFields?: ConsentTemplateUpdaterequiredFieldsInput | string[]
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
     version?: StringFieldUpdateOperationsInput | string
-    versionDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    previousVersionId?: NullableStringFieldUpdateOperationsInput | string | null
-    validFrom?: DateTimeFieldUpdateOperationsInput | Date | string
-    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    consentType?: EnumConsentTypeFieldUpdateOperationsInput | $Enums.ConsentType
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    triggerEvent?: StringFieldUpdateOperationsInput | string
+    isRequired?: BoolFieldUpdateOperationsInput | boolean
+    departments?: ConsentFormTemplateUpdatedepartmentsInput | string[]
+    defaultDurationDays?: NullableIntFieldUpdateOperationsInput | number | null
+    isRenewable?: BoolFieldUpdateOperationsInput | boolean
+    allowedSignatories?: ConsentFormTemplateUpdateallowedSignatoriesInput | string[]
+    witnessRequired?: BoolFieldUpdateOperationsInput | boolean
+    signatureMethods?: ConsentFormTemplateUpdatesignatureMethodsInput | string[]
+    dataScope?: ConsentFormTemplateUpdatedataScopeInput | string[]
+    content?: JsonNullValueInput | InputJsonValue
     isActive?: BoolFieldUpdateOperationsInput | boolean
-    isDefault?: BoolFieldUpdateOperationsInput | boolean
-    isDISHACompliant?: BoolFieldUpdateOperationsInput | boolean
-    isABDMCompliant?: BoolFieldUpdateOperationsInput | boolean
-    complianceNotes?: NullableStringFieldUpdateOperationsInput | string | null
-    isApproved?: BoolFieldUpdateOperationsInput | boolean
-    approvedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    approvalNotes?: NullableStringFieldUpdateOperationsInput | string | null
-    usageCount?: IntFieldUpdateOperationsInput | number
-    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    templateFileUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    templateFormat?: NullableStringFieldUpdateOperationsInput | string | null
-    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    effectiveTo?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
-    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    consents?: PatientConsentUncheckedUpdateManyWithoutTemplateNestedInput
   }
 
-  export type ConsentTemplateCreateManyInput = {
+  export type ConsentFormTemplateCreateManyInput = {
     id?: string
     tenantId: string
-    templateName: string
-    templateCode: string
-    consentType: $Enums.ConsentType
-    category: string
-    title: string
-    description: string
-    content: string
-    contentLanguage?: string
-    translations?: NullableJsonNullValueInput | InputJsonValue
-    sections?: NullableJsonNullValueInput | InputJsonValue
-    requiredSignatures?: ConsentTemplateCreaterequiredSignaturesInput | string[]
-    requiredFields?: ConsentTemplateCreaterequiredFieldsInput | string[]
+    code: string
+    name: string
     version: string
-    versionDate?: Date | string
-    previousVersionId?: string | null
-    validFrom?: Date | string
-    validUntil?: Date | string | null
+    consentType: $Enums.ConsentType
+    category?: string | null
+    triggerEvent: string
+    isRequired?: boolean
+    departments?: ConsentFormTemplateCreatedepartmentsInput | string[]
+    defaultDurationDays?: number | null
+    isRenewable?: boolean
+    allowedSignatories?: ConsentFormTemplateCreateallowedSignatoriesInput | string[]
+    witnessRequired?: boolean
+    signatureMethods?: ConsentFormTemplateCreatesignatureMethodsInput | string[]
+    dataScope?: ConsentFormTemplateCreatedataScopeInput | string[]
+    content: JsonNullValueInput | InputJsonValue
     isActive?: boolean
-    isDefault?: boolean
-    isDISHACompliant?: boolean
-    isABDMCompliant?: boolean
-    complianceNotes?: string | null
-    isApproved?: boolean
-    approvedBy?: string | null
-    approvedAt?: Date | string | null
-    approvalNotes?: string | null
-    usageCount?: number
-    lastUsedAt?: Date | string | null
-    templateFileUrl?: string | null
-    templateFormat?: string | null
-    remarks?: string | null
+    effectiveFrom?: Date | string
+    effectiveTo?: Date | string | null
+    createdBy: string
     createdAt?: Date | string
     updatedAt?: Date | string
-    createdBy?: string | null
-    updatedBy?: string | null
   }
 
-  export type ConsentTemplateUpdateManyMutationInput = {
+  export type ConsentFormTemplateUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
-    templateName?: StringFieldUpdateOperationsInput | string
-    templateCode?: StringFieldUpdateOperationsInput | string
-    consentType?: EnumConsentTypeFieldUpdateOperationsInput | $Enums.ConsentType
-    category?: StringFieldUpdateOperationsInput | string
-    title?: StringFieldUpdateOperationsInput | string
-    description?: StringFieldUpdateOperationsInput | string
-    content?: StringFieldUpdateOperationsInput | string
-    contentLanguage?: StringFieldUpdateOperationsInput | string
-    translations?: NullableJsonNullValueInput | InputJsonValue
-    sections?: NullableJsonNullValueInput | InputJsonValue
-    requiredSignatures?: ConsentTemplateUpdaterequiredSignaturesInput | string[]
-    requiredFields?: ConsentTemplateUpdaterequiredFieldsInput | string[]
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
     version?: StringFieldUpdateOperationsInput | string
-    versionDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    previousVersionId?: NullableStringFieldUpdateOperationsInput | string | null
-    validFrom?: DateTimeFieldUpdateOperationsInput | Date | string
-    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    consentType?: EnumConsentTypeFieldUpdateOperationsInput | $Enums.ConsentType
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    triggerEvent?: StringFieldUpdateOperationsInput | string
+    isRequired?: BoolFieldUpdateOperationsInput | boolean
+    departments?: ConsentFormTemplateUpdatedepartmentsInput | string[]
+    defaultDurationDays?: NullableIntFieldUpdateOperationsInput | number | null
+    isRenewable?: BoolFieldUpdateOperationsInput | boolean
+    allowedSignatories?: ConsentFormTemplateUpdateallowedSignatoriesInput | string[]
+    witnessRequired?: BoolFieldUpdateOperationsInput | boolean
+    signatureMethods?: ConsentFormTemplateUpdatesignatureMethodsInput | string[]
+    dataScope?: ConsentFormTemplateUpdatedataScopeInput | string[]
+    content?: JsonNullValueInput | InputJsonValue
     isActive?: BoolFieldUpdateOperationsInput | boolean
-    isDefault?: BoolFieldUpdateOperationsInput | boolean
-    isDISHACompliant?: BoolFieldUpdateOperationsInput | boolean
-    isABDMCompliant?: BoolFieldUpdateOperationsInput | boolean
-    complianceNotes?: NullableStringFieldUpdateOperationsInput | string | null
-    isApproved?: BoolFieldUpdateOperationsInput | boolean
-    approvedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    approvalNotes?: NullableStringFieldUpdateOperationsInput | string | null
-    usageCount?: IntFieldUpdateOperationsInput | number
-    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    templateFileUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    templateFormat?: NullableStringFieldUpdateOperationsInput | string | null
-    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    effectiveTo?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
-    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
-  export type ConsentTemplateUncheckedUpdateManyInput = {
+  export type ConsentFormTemplateUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
-    templateName?: StringFieldUpdateOperationsInput | string
-    templateCode?: StringFieldUpdateOperationsInput | string
-    consentType?: EnumConsentTypeFieldUpdateOperationsInput | $Enums.ConsentType
-    category?: StringFieldUpdateOperationsInput | string
-    title?: StringFieldUpdateOperationsInput | string
-    description?: StringFieldUpdateOperationsInput | string
-    content?: StringFieldUpdateOperationsInput | string
-    contentLanguage?: StringFieldUpdateOperationsInput | string
-    translations?: NullableJsonNullValueInput | InputJsonValue
-    sections?: NullableJsonNullValueInput | InputJsonValue
-    requiredSignatures?: ConsentTemplateUpdaterequiredSignaturesInput | string[]
-    requiredFields?: ConsentTemplateUpdaterequiredFieldsInput | string[]
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
     version?: StringFieldUpdateOperationsInput | string
-    versionDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    previousVersionId?: NullableStringFieldUpdateOperationsInput | string | null
-    validFrom?: DateTimeFieldUpdateOperationsInput | Date | string
-    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    consentType?: EnumConsentTypeFieldUpdateOperationsInput | $Enums.ConsentType
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    triggerEvent?: StringFieldUpdateOperationsInput | string
+    isRequired?: BoolFieldUpdateOperationsInput | boolean
+    departments?: ConsentFormTemplateUpdatedepartmentsInput | string[]
+    defaultDurationDays?: NullableIntFieldUpdateOperationsInput | number | null
+    isRenewable?: BoolFieldUpdateOperationsInput | boolean
+    allowedSignatories?: ConsentFormTemplateUpdateallowedSignatoriesInput | string[]
+    witnessRequired?: BoolFieldUpdateOperationsInput | boolean
+    signatureMethods?: ConsentFormTemplateUpdatesignatureMethodsInput | string[]
+    dataScope?: ConsentFormTemplateUpdatedataScopeInput | string[]
+    content?: JsonNullValueInput | InputJsonValue
     isActive?: BoolFieldUpdateOperationsInput | boolean
-    isDefault?: BoolFieldUpdateOperationsInput | boolean
-    isDISHACompliant?: BoolFieldUpdateOperationsInput | boolean
-    isABDMCompliant?: BoolFieldUpdateOperationsInput | boolean
-    complianceNotes?: NullableStringFieldUpdateOperationsInput | string | null
-    isApproved?: BoolFieldUpdateOperationsInput | boolean
-    approvedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    approvalNotes?: NullableStringFieldUpdateOperationsInput | string | null
-    usageCount?: IntFieldUpdateOperationsInput | number
-    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    templateFileUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    templateFormat?: NullableStringFieldUpdateOperationsInput | string | null
-    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    effectiveTo?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
-    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type PatientConsentCreateInput = {
+    id?: string
+    tenantId: string
+    patientId: string
+    templateCode: string
+    templateVersion: string
+    purpose: string
+    dataScope?: PatientConsentCreatedataScopeInput | string[]
+    grantedAt?: Date | string
+    expiresAt?: Date | string | null
+    withdrawnAt?: Date | string | null
+    withdrawnReason?: string | null
+    withdrawnBy?: string | null
+    signatoryType: string
+    signatoryName?: string | null
+    signatoryRelation?: string | null
+    signatoryIdType?: string | null
+    signatoryIdNumber?: string | null
+    signatureMethod: string
+    signatureData?: string | null
+    signedDocumentUrl?: string | null
+    signedDocumentKey?: string | null
+    witnessName?: string | null
+    witnessDesignation?: string | null
+    witnessSignature?: string | null
+    linkedProcedureId?: string | null
+    linkedProcedureType?: string | null
+    procedureNotes?: string | null
+    verifiedBy?: string | null
+    verifiedAt?: Date | string | null
+    collectedBy: string
+    collectedAt?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    template: ConsentFormTemplateCreateNestedOneWithoutConsentsInput
+  }
+
+  export type PatientConsentUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    patientId: string
+    templateId: string
+    templateCode: string
+    templateVersion: string
+    purpose: string
+    dataScope?: PatientConsentCreatedataScopeInput | string[]
+    grantedAt?: Date | string
+    expiresAt?: Date | string | null
+    withdrawnAt?: Date | string | null
+    withdrawnReason?: string | null
+    withdrawnBy?: string | null
+    signatoryType: string
+    signatoryName?: string | null
+    signatoryRelation?: string | null
+    signatoryIdType?: string | null
+    signatoryIdNumber?: string | null
+    signatureMethod: string
+    signatureData?: string | null
+    signedDocumentUrl?: string | null
+    signedDocumentKey?: string | null
+    witnessName?: string | null
+    witnessDesignation?: string | null
+    witnessSignature?: string | null
+    linkedProcedureId?: string | null
+    linkedProcedureType?: string | null
+    procedureNotes?: string | null
+    verifiedBy?: string | null
+    verifiedAt?: Date | string | null
+    collectedBy: string
+    collectedAt?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PatientConsentUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    patientId?: StringFieldUpdateOperationsInput | string
+    templateCode?: StringFieldUpdateOperationsInput | string
+    templateVersion?: StringFieldUpdateOperationsInput | string
+    purpose?: StringFieldUpdateOperationsInput | string
+    dataScope?: PatientConsentUpdatedataScopeInput | string[]
+    grantedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    withdrawnAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    withdrawnReason?: NullableStringFieldUpdateOperationsInput | string | null
+    withdrawnBy?: NullableStringFieldUpdateOperationsInput | string | null
+    signatoryType?: StringFieldUpdateOperationsInput | string
+    signatoryName?: NullableStringFieldUpdateOperationsInput | string | null
+    signatoryRelation?: NullableStringFieldUpdateOperationsInput | string | null
+    signatoryIdType?: NullableStringFieldUpdateOperationsInput | string | null
+    signatoryIdNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureMethod?: StringFieldUpdateOperationsInput | string
+    signatureData?: NullableStringFieldUpdateOperationsInput | string | null
+    signedDocumentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    signedDocumentKey?: NullableStringFieldUpdateOperationsInput | string | null
+    witnessName?: NullableStringFieldUpdateOperationsInput | string | null
+    witnessDesignation?: NullableStringFieldUpdateOperationsInput | string | null
+    witnessSignature?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedProcedureId?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedProcedureType?: NullableStringFieldUpdateOperationsInput | string | null
+    procedureNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    verifiedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    collectedBy?: StringFieldUpdateOperationsInput | string
+    collectedAt?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    template?: ConsentFormTemplateUpdateOneRequiredWithoutConsentsNestedInput
+  }
+
+  export type PatientConsentUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    patientId?: StringFieldUpdateOperationsInput | string
+    templateId?: StringFieldUpdateOperationsInput | string
+    templateCode?: StringFieldUpdateOperationsInput | string
+    templateVersion?: StringFieldUpdateOperationsInput | string
+    purpose?: StringFieldUpdateOperationsInput | string
+    dataScope?: PatientConsentUpdatedataScopeInput | string[]
+    grantedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    withdrawnAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    withdrawnReason?: NullableStringFieldUpdateOperationsInput | string | null
+    withdrawnBy?: NullableStringFieldUpdateOperationsInput | string | null
+    signatoryType?: StringFieldUpdateOperationsInput | string
+    signatoryName?: NullableStringFieldUpdateOperationsInput | string | null
+    signatoryRelation?: NullableStringFieldUpdateOperationsInput | string | null
+    signatoryIdType?: NullableStringFieldUpdateOperationsInput | string | null
+    signatoryIdNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureMethod?: StringFieldUpdateOperationsInput | string
+    signatureData?: NullableStringFieldUpdateOperationsInput | string | null
+    signedDocumentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    signedDocumentKey?: NullableStringFieldUpdateOperationsInput | string | null
+    witnessName?: NullableStringFieldUpdateOperationsInput | string | null
+    witnessDesignation?: NullableStringFieldUpdateOperationsInput | string | null
+    witnessSignature?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedProcedureId?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedProcedureType?: NullableStringFieldUpdateOperationsInput | string | null
+    procedureNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    verifiedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    collectedBy?: StringFieldUpdateOperationsInput | string
+    collectedAt?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PatientConsentCreateManyInput = {
+    id?: string
+    tenantId: string
+    patientId: string
+    templateId: string
+    templateCode: string
+    templateVersion: string
+    purpose: string
+    dataScope?: PatientConsentCreatedataScopeInput | string[]
+    grantedAt?: Date | string
+    expiresAt?: Date | string | null
+    withdrawnAt?: Date | string | null
+    withdrawnReason?: string | null
+    withdrawnBy?: string | null
+    signatoryType: string
+    signatoryName?: string | null
+    signatoryRelation?: string | null
+    signatoryIdType?: string | null
+    signatoryIdNumber?: string | null
+    signatureMethod: string
+    signatureData?: string | null
+    signedDocumentUrl?: string | null
+    signedDocumentKey?: string | null
+    witnessName?: string | null
+    witnessDesignation?: string | null
+    witnessSignature?: string | null
+    linkedProcedureId?: string | null
+    linkedProcedureType?: string | null
+    procedureNotes?: string | null
+    verifiedBy?: string | null
+    verifiedAt?: Date | string | null
+    collectedBy: string
+    collectedAt?: string | null
+    ipAddress?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PatientConsentUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    patientId?: StringFieldUpdateOperationsInput | string
+    templateCode?: StringFieldUpdateOperationsInput | string
+    templateVersion?: StringFieldUpdateOperationsInput | string
+    purpose?: StringFieldUpdateOperationsInput | string
+    dataScope?: PatientConsentUpdatedataScopeInput | string[]
+    grantedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    withdrawnAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    withdrawnReason?: NullableStringFieldUpdateOperationsInput | string | null
+    withdrawnBy?: NullableStringFieldUpdateOperationsInput | string | null
+    signatoryType?: StringFieldUpdateOperationsInput | string
+    signatoryName?: NullableStringFieldUpdateOperationsInput | string | null
+    signatoryRelation?: NullableStringFieldUpdateOperationsInput | string | null
+    signatoryIdType?: NullableStringFieldUpdateOperationsInput | string | null
+    signatoryIdNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureMethod?: StringFieldUpdateOperationsInput | string
+    signatureData?: NullableStringFieldUpdateOperationsInput | string | null
+    signedDocumentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    signedDocumentKey?: NullableStringFieldUpdateOperationsInput | string | null
+    witnessName?: NullableStringFieldUpdateOperationsInput | string | null
+    witnessDesignation?: NullableStringFieldUpdateOperationsInput | string | null
+    witnessSignature?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedProcedureId?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedProcedureType?: NullableStringFieldUpdateOperationsInput | string | null
+    procedureNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    verifiedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    collectedBy?: StringFieldUpdateOperationsInput | string
+    collectedAt?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PatientConsentUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    patientId?: StringFieldUpdateOperationsInput | string
+    templateId?: StringFieldUpdateOperationsInput | string
+    templateCode?: StringFieldUpdateOperationsInput | string
+    templateVersion?: StringFieldUpdateOperationsInput | string
+    purpose?: StringFieldUpdateOperationsInput | string
+    dataScope?: PatientConsentUpdatedataScopeInput | string[]
+    grantedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    withdrawnAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    withdrawnReason?: NullableStringFieldUpdateOperationsInput | string | null
+    withdrawnBy?: NullableStringFieldUpdateOperationsInput | string | null
+    signatoryType?: StringFieldUpdateOperationsInput | string
+    signatoryName?: NullableStringFieldUpdateOperationsInput | string | null
+    signatoryRelation?: NullableStringFieldUpdateOperationsInput | string | null
+    signatoryIdType?: NullableStringFieldUpdateOperationsInput | string | null
+    signatoryIdNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureMethod?: StringFieldUpdateOperationsInput | string
+    signatureData?: NullableStringFieldUpdateOperationsInput | string | null
+    signedDocumentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    signedDocumentKey?: NullableStringFieldUpdateOperationsInput | string | null
+    witnessName?: NullableStringFieldUpdateOperationsInput | string | null
+    witnessDesignation?: NullableStringFieldUpdateOperationsInput | string | null
+    witnessSignature?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedProcedureId?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedProcedureType?: NullableStringFieldUpdateOperationsInput | string | null
+    procedureNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    verifiedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    collectedBy?: StringFieldUpdateOperationsInput | string
+    collectedAt?: NullableStringFieldUpdateOperationsInput | string | null
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ConsumableCreateInput = {
@@ -257495,238 +251656,119 @@ export namespace Prisma {
     notIn?: $Enums.ConsentType[] | ListEnumConsentTypeFieldRefInput<$PrismaModel>
     not?: NestedEnumConsentTypeFilter<$PrismaModel> | $Enums.ConsentType
   }
+  export type JsonFilter<$PrismaModel = never> = 
+    | PatchUndefined<
+        Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonFilterBase<$PrismaModel>>, 'path'>>
 
-  export type EnumConsentStatusFilter<$PrismaModel = never> = {
-    equals?: $Enums.ConsentStatus | EnumConsentStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.ConsentStatus[] | ListEnumConsentStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.ConsentStatus[] | ListEnumConsentStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumConsentStatusFilter<$PrismaModel> | $Enums.ConsentStatus
+  export type JsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
-  export type ConsentAuditLogListRelationFilter = {
-    every?: ConsentAuditLogWhereInput
-    some?: ConsentAuditLogWhereInput
-    none?: ConsentAuditLogWhereInput
+  export type PatientConsentListRelationFilter = {
+    every?: PatientConsentWhereInput
+    some?: PatientConsentWhereInput
+    none?: PatientConsentWhereInput
   }
 
-  export type ConsentAuditLogOrderByRelationAggregateInput = {
+  export type PatientConsentOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
-  export type DigitalConsentCountOrderByAggregateInput = {
+  export type ConsentFormTemplateTenantIdCodeVersionCompoundUniqueInput = {
+    tenantId: string
+    code: string
+    version: string
+  }
+
+  export type ConsentFormTemplateCountOrderByAggregateInput = {
     id?: SortOrder
     tenantId?: SortOrder
-    patientId?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    version?: SortOrder
     consentType?: SortOrder
-    purpose?: SortOrder
-    dataTypes?: SortOrder
-    grantedTo?: SortOrder
-    grantedBy?: SortOrder
-    grantedByType?: SortOrder
-    status?: SortOrder
-    grantedAt?: SortOrder
-    expiresAt?: SortOrder
-    revokedAt?: SortOrder
-    revokedBy?: SortOrder
-    revokedReason?: SortOrder
-    abdmConsentId?: SortOrder
-    abdmConsentArtifact?: SortOrder
-    abdmHiuId?: SortOrder
-    abdmHipId?: SortOrder
-    abdmConsentManagerId?: SortOrder
-    abdmRequestId?: SortOrder
-    abdmLinked?: SortOrder
-    scopeStartDate?: SortOrder
-    scopeEndDate?: SortOrder
-    frequency?: SortOrder
-    frequencyUnit?: SortOrder
-    frequencyValue?: SortOrder
-    patientSignature?: SortOrder
-    patientSignedAt?: SortOrder
-    guardianSignature?: SortOrder
-    guardianName?: SortOrder
-    guardianRelation?: SortOrder
-    guardianSignedAt?: SortOrder
-    witnessSignature?: SortOrder
-    witnessName?: SortOrder
-    witnessDesignation?: SortOrder
-    witnessSignedAt?: SortOrder
-    doctorSignature?: SortOrder
-    doctorName?: SortOrder
-    doctorSignedAt?: SortOrder
-    consentFormUrl?: SortOrder
-    consentFormVersion?: SortOrder
-    consentLanguage?: SortOrder
-    consentFormSigned?: SortOrder
-    signedFormUrl?: SortOrder
-    ipAddress?: SortOrder
-    userAgent?: SortOrder
-    deviceInfo?: SortOrder
-    isValid?: SortOrder
-    validityCheckedAt?: SortOrder
-    validityNotes?: SortOrder
-    accessRestrictions?: SortOrder
-    dataMinimization?: SortOrder
-    isDISHACompliant?: SortOrder
-    isABDMCompliant?: SortOrder
-    isGDPRCompliant?: SortOrder
-    isHIPAACompliant?: SortOrder
-    notifyOnAccess?: SortOrder
-    notifyOnExpiry?: SortOrder
-    notifyOnRevoke?: SortOrder
-    linkedAdmissionId?: SortOrder
-    linkedAppointmentId?: SortOrder
-    linkedProcedureId?: SortOrder
+    category?: SortOrder
+    triggerEvent?: SortOrder
+    isRequired?: SortOrder
+    departments?: SortOrder
+    defaultDurationDays?: SortOrder
+    isRenewable?: SortOrder
+    allowedSignatories?: SortOrder
+    witnessRequired?: SortOrder
+    signatureMethods?: SortOrder
+    dataScope?: SortOrder
+    content?: SortOrder
     isActive?: SortOrder
-    remarks?: SortOrder
+    effectiveFrom?: SortOrder
+    effectiveTo?: SortOrder
+    createdBy?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-    createdBy?: SortOrder
-    updatedBy?: SortOrder
   }
 
-  export type DigitalConsentAvgOrderByAggregateInput = {
-    frequencyValue?: SortOrder
+  export type ConsentFormTemplateAvgOrderByAggregateInput = {
+    defaultDurationDays?: SortOrder
   }
 
-  export type DigitalConsentMaxOrderByAggregateInput = {
+  export type ConsentFormTemplateMaxOrderByAggregateInput = {
     id?: SortOrder
     tenantId?: SortOrder
-    patientId?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    version?: SortOrder
     consentType?: SortOrder
-    purpose?: SortOrder
-    grantedTo?: SortOrder
-    grantedBy?: SortOrder
-    grantedByType?: SortOrder
-    status?: SortOrder
-    grantedAt?: SortOrder
-    expiresAt?: SortOrder
-    revokedAt?: SortOrder
-    revokedBy?: SortOrder
-    revokedReason?: SortOrder
-    abdmConsentId?: SortOrder
-    abdmHiuId?: SortOrder
-    abdmHipId?: SortOrder
-    abdmConsentManagerId?: SortOrder
-    abdmRequestId?: SortOrder
-    abdmLinked?: SortOrder
-    scopeStartDate?: SortOrder
-    scopeEndDate?: SortOrder
-    frequency?: SortOrder
-    frequencyUnit?: SortOrder
-    frequencyValue?: SortOrder
-    patientSignature?: SortOrder
-    patientSignedAt?: SortOrder
-    guardianSignature?: SortOrder
-    guardianName?: SortOrder
-    guardianRelation?: SortOrder
-    guardianSignedAt?: SortOrder
-    witnessSignature?: SortOrder
-    witnessName?: SortOrder
-    witnessDesignation?: SortOrder
-    witnessSignedAt?: SortOrder
-    doctorSignature?: SortOrder
-    doctorName?: SortOrder
-    doctorSignedAt?: SortOrder
-    consentFormUrl?: SortOrder
-    consentFormVersion?: SortOrder
-    consentLanguage?: SortOrder
-    consentFormSigned?: SortOrder
-    signedFormUrl?: SortOrder
-    ipAddress?: SortOrder
-    userAgent?: SortOrder
-    isValid?: SortOrder
-    validityCheckedAt?: SortOrder
-    validityNotes?: SortOrder
-    dataMinimization?: SortOrder
-    isDISHACompliant?: SortOrder
-    isABDMCompliant?: SortOrder
-    isGDPRCompliant?: SortOrder
-    isHIPAACompliant?: SortOrder
-    notifyOnAccess?: SortOrder
-    notifyOnExpiry?: SortOrder
-    notifyOnRevoke?: SortOrder
-    linkedAdmissionId?: SortOrder
-    linkedAppointmentId?: SortOrder
-    linkedProcedureId?: SortOrder
+    category?: SortOrder
+    triggerEvent?: SortOrder
+    isRequired?: SortOrder
+    defaultDurationDays?: SortOrder
+    isRenewable?: SortOrder
+    witnessRequired?: SortOrder
     isActive?: SortOrder
-    remarks?: SortOrder
+    effectiveFrom?: SortOrder
+    effectiveTo?: SortOrder
+    createdBy?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-    createdBy?: SortOrder
-    updatedBy?: SortOrder
   }
 
-  export type DigitalConsentMinOrderByAggregateInput = {
+  export type ConsentFormTemplateMinOrderByAggregateInput = {
     id?: SortOrder
     tenantId?: SortOrder
-    patientId?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    version?: SortOrder
     consentType?: SortOrder
-    purpose?: SortOrder
-    grantedTo?: SortOrder
-    grantedBy?: SortOrder
-    grantedByType?: SortOrder
-    status?: SortOrder
-    grantedAt?: SortOrder
-    expiresAt?: SortOrder
-    revokedAt?: SortOrder
-    revokedBy?: SortOrder
-    revokedReason?: SortOrder
-    abdmConsentId?: SortOrder
-    abdmHiuId?: SortOrder
-    abdmHipId?: SortOrder
-    abdmConsentManagerId?: SortOrder
-    abdmRequestId?: SortOrder
-    abdmLinked?: SortOrder
-    scopeStartDate?: SortOrder
-    scopeEndDate?: SortOrder
-    frequency?: SortOrder
-    frequencyUnit?: SortOrder
-    frequencyValue?: SortOrder
-    patientSignature?: SortOrder
-    patientSignedAt?: SortOrder
-    guardianSignature?: SortOrder
-    guardianName?: SortOrder
-    guardianRelation?: SortOrder
-    guardianSignedAt?: SortOrder
-    witnessSignature?: SortOrder
-    witnessName?: SortOrder
-    witnessDesignation?: SortOrder
-    witnessSignedAt?: SortOrder
-    doctorSignature?: SortOrder
-    doctorName?: SortOrder
-    doctorSignedAt?: SortOrder
-    consentFormUrl?: SortOrder
-    consentFormVersion?: SortOrder
-    consentLanguage?: SortOrder
-    consentFormSigned?: SortOrder
-    signedFormUrl?: SortOrder
-    ipAddress?: SortOrder
-    userAgent?: SortOrder
-    isValid?: SortOrder
-    validityCheckedAt?: SortOrder
-    validityNotes?: SortOrder
-    dataMinimization?: SortOrder
-    isDISHACompliant?: SortOrder
-    isABDMCompliant?: SortOrder
-    isGDPRCompliant?: SortOrder
-    isHIPAACompliant?: SortOrder
-    notifyOnAccess?: SortOrder
-    notifyOnExpiry?: SortOrder
-    notifyOnRevoke?: SortOrder
-    linkedAdmissionId?: SortOrder
-    linkedAppointmentId?: SortOrder
-    linkedProcedureId?: SortOrder
+    category?: SortOrder
+    triggerEvent?: SortOrder
+    isRequired?: SortOrder
+    defaultDurationDays?: SortOrder
+    isRenewable?: SortOrder
+    witnessRequired?: SortOrder
     isActive?: SortOrder
-    remarks?: SortOrder
+    effectiveFrom?: SortOrder
+    effectiveTo?: SortOrder
+    createdBy?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-    createdBy?: SortOrder
-    updatedBy?: SortOrder
   }
 
-  export type DigitalConsentSumOrderByAggregateInput = {
-    frequencyValue?: SortOrder
+  export type ConsentFormTemplateSumOrderByAggregateInput = {
+    defaultDurationDays?: SortOrder
   }
 
   export type EnumConsentTypeWithAggregatesFilter<$PrismaModel = never> = {
@@ -257738,484 +251780,150 @@ export namespace Prisma {
     _min?: NestedEnumConsentTypeFilter<$PrismaModel>
     _max?: NestedEnumConsentTypeFilter<$PrismaModel>
   }
+  export type JsonWithAggregatesFilter<$PrismaModel = never> = 
+    | PatchUndefined<
+        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
 
-  export type EnumConsentStatusWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.ConsentStatus | EnumConsentStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.ConsentStatus[] | ListEnumConsentStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.ConsentStatus[] | ListEnumConsentStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumConsentStatusWithAggregatesFilter<$PrismaModel> | $Enums.ConsentStatus
+  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
     _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumConsentStatusFilter<$PrismaModel>
-    _max?: NestedEnumConsentStatusFilter<$PrismaModel>
+    _min?: NestedJsonFilter<$PrismaModel>
+    _max?: NestedJsonFilter<$PrismaModel>
   }
 
-  export type DigitalConsentRelationFilter = {
-    is?: DigitalConsentWhereInput
-    isNot?: DigitalConsentWhereInput
+  export type ConsentFormTemplateRelationFilter = {
+    is?: ConsentFormTemplateWhereInput
+    isNot?: ConsentFormTemplateWhereInput
   }
 
-  export type ConsentAuditLogCountOrderByAggregateInput = {
-    id?: SortOrder
-    tenantId?: SortOrder
-    digitalConsentId?: SortOrder
-    action?: SortOrder
-    actionBy?: SortOrder
-    actionByType?: SortOrder
-    actionDate?: SortOrder
-    actionReason?: SortOrder
-    actionDetails?: SortOrder
-    accessedBy?: SortOrder
-    accessedByType?: SortOrder
-    accessPurpose?: SortOrder
-    dataTypesAccessed?: SortOrder
-    accessDuration?: SortOrder
-    accessLocation?: SortOrder
-    ipAddress?: SortOrder
-    userAgent?: SortOrder
-    deviceInfo?: SortOrder
-    complianceChecked?: SortOrder
-    complianceStatus?: SortOrder
-    complianceNotes?: SortOrder
-    abdmTransactionId?: SortOrder
-    abdmRequestId?: SortOrder
-    isSuccessful?: SortOrder
-    errorMessage?: SortOrder
-    createdAt?: SortOrder
-  }
-
-  export type ConsentAuditLogAvgOrderByAggregateInput = {
-    accessDuration?: SortOrder
-  }
-
-  export type ConsentAuditLogMaxOrderByAggregateInput = {
-    id?: SortOrder
-    tenantId?: SortOrder
-    digitalConsentId?: SortOrder
-    action?: SortOrder
-    actionBy?: SortOrder
-    actionByType?: SortOrder
-    actionDate?: SortOrder
-    actionReason?: SortOrder
-    accessedBy?: SortOrder
-    accessedByType?: SortOrder
-    accessPurpose?: SortOrder
-    accessDuration?: SortOrder
-    accessLocation?: SortOrder
-    ipAddress?: SortOrder
-    userAgent?: SortOrder
-    complianceChecked?: SortOrder
-    complianceStatus?: SortOrder
-    complianceNotes?: SortOrder
-    abdmTransactionId?: SortOrder
-    abdmRequestId?: SortOrder
-    isSuccessful?: SortOrder
-    errorMessage?: SortOrder
-    createdAt?: SortOrder
-  }
-
-  export type ConsentAuditLogMinOrderByAggregateInput = {
-    id?: SortOrder
-    tenantId?: SortOrder
-    digitalConsentId?: SortOrder
-    action?: SortOrder
-    actionBy?: SortOrder
-    actionByType?: SortOrder
-    actionDate?: SortOrder
-    actionReason?: SortOrder
-    accessedBy?: SortOrder
-    accessedByType?: SortOrder
-    accessPurpose?: SortOrder
-    accessDuration?: SortOrder
-    accessLocation?: SortOrder
-    ipAddress?: SortOrder
-    userAgent?: SortOrder
-    complianceChecked?: SortOrder
-    complianceStatus?: SortOrder
-    complianceNotes?: SortOrder
-    abdmTransactionId?: SortOrder
-    abdmRequestId?: SortOrder
-    isSuccessful?: SortOrder
-    errorMessage?: SortOrder
-    createdAt?: SortOrder
-  }
-
-  export type ConsentAuditLogSumOrderByAggregateInput = {
-    accessDuration?: SortOrder
-  }
-
-  export type ProcedureConsentCountOrderByAggregateInput = {
+  export type PatientConsentCountOrderByAggregateInput = {
     id?: SortOrder
     tenantId?: SortOrder
     patientId?: SortOrder
-    admissionId?: SortOrder
-    procedureId?: SortOrder
-    consentType?: SortOrder
-    procedureName?: SortOrder
-    procedureCode?: SortOrder
-    procedureDescription?: SortOrder
-    procedureRisks?: SortOrder
-    procedureBenefits?: SortOrder
-    procedureAlternatives?: SortOrder
-    expectedOutcome?: SortOrder
-    recoveryTime?: SortOrder
-    anesthesiaType?: SortOrder
-    anesthesiaRisks?: SortOrder
-    anesthesiologist?: SortOrder
-    anesthesiologistId?: SortOrder
-    bloodType?: SortOrder
-    bloodComponents?: SortOrder
-    transfusionReason?: SortOrder
-    transfusionRisks?: SortOrder
-    bloodSourceType?: SortOrder
-    surgeonName?: SortOrder
-    surgeonId?: SortOrder
-    assistantSurgeons?: SortOrder
-    consultingDoctors?: SortOrder
-    scheduledDate?: SortOrder
-    scheduledTime?: SortOrder
-    estimatedDuration?: SortOrder
-    status?: SortOrder
+    templateId?: SortOrder
+    templateCode?: SortOrder
+    templateVersion?: SortOrder
+    purpose?: SortOrder
+    dataScope?: SortOrder
     grantedAt?: SortOrder
     expiresAt?: SortOrder
-    revokedAt?: SortOrder
-    revokedBy?: SortOrder
-    revokedReason?: SortOrder
-    patientSignature?: SortOrder
-    patientSignedAt?: SortOrder
-    patientUnderstands?: SortOrder
-    guardianSignature?: SortOrder
-    guardianName?: SortOrder
-    guardianRelation?: SortOrder
-    guardianSignedAt?: SortOrder
-    witnessSignature?: SortOrder
+    withdrawnAt?: SortOrder
+    withdrawnReason?: SortOrder
+    withdrawnBy?: SortOrder
+    signatoryType?: SortOrder
+    signatoryName?: SortOrder
+    signatoryRelation?: SortOrder
+    signatoryIdType?: SortOrder
+    signatoryIdNumber?: SortOrder
+    signatureMethod?: SortOrder
+    signatureData?: SortOrder
+    signedDocumentUrl?: SortOrder
+    signedDocumentKey?: SortOrder
     witnessName?: SortOrder
     witnessDesignation?: SortOrder
-    witnessSignedAt?: SortOrder
-    doctorSignature?: SortOrder
-    doctorName?: SortOrder
-    doctorSignedAt?: SortOrder
-    consentFormUrl?: SortOrder
-    consentFormVersion?: SortOrder
-    consentLanguage?: SortOrder
-    signedFormUrl?: SortOrder
-    risksExplained?: SortOrder
-    benefitsExplained?: SortOrder
-    alternativesExplained?: SortOrder
-    questionsAnswered?: SortOrder
-    patientQuestions?: SortOrder
-    hasAllergies?: SortOrder
-    allergyDetails?: SortOrder
-    hasChronicConditions?: SortOrder
-    chronicConditionDetails?: SortOrder
-    currentMedications?: SortOrder
-    previousSurgeries?: SortOrder
-    emergencyContactName?: SortOrder
-    emergencyContactPhone?: SortOrder
-    emergencyContactRelation?: SortOrder
+    witnessSignature?: SortOrder
+    linkedProcedureId?: SortOrder
+    linkedProcedureType?: SortOrder
+    procedureNotes?: SortOrder
+    verifiedBy?: SortOrder
+    verifiedAt?: SortOrder
+    collectedBy?: SortOrder
+    collectedAt?: SortOrder
     ipAddress?: SortOrder
     userAgent?: SortOrder
-    deviceInfo?: SortOrder
-    isDISHACompliant?: SortOrder
-    isNABLCompliant?: SortOrder
-    isJCICompliant?: SortOrder
-    isActive?: SortOrder
-    remarks?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-    createdBy?: SortOrder
-    updatedBy?: SortOrder
   }
 
-  export type ProcedureConsentAvgOrderByAggregateInput = {
-    estimatedDuration?: SortOrder
-  }
-
-  export type ProcedureConsentMaxOrderByAggregateInput = {
+  export type PatientConsentMaxOrderByAggregateInput = {
     id?: SortOrder
     tenantId?: SortOrder
     patientId?: SortOrder
-    admissionId?: SortOrder
-    procedureId?: SortOrder
-    consentType?: SortOrder
-    procedureName?: SortOrder
-    procedureCode?: SortOrder
-    procedureDescription?: SortOrder
-    procedureRisks?: SortOrder
-    procedureBenefits?: SortOrder
-    procedureAlternatives?: SortOrder
-    expectedOutcome?: SortOrder
-    recoveryTime?: SortOrder
-    anesthesiaType?: SortOrder
-    anesthesiaRisks?: SortOrder
-    anesthesiologist?: SortOrder
-    anesthesiologistId?: SortOrder
-    bloodType?: SortOrder
-    transfusionReason?: SortOrder
-    transfusionRisks?: SortOrder
-    bloodSourceType?: SortOrder
-    surgeonName?: SortOrder
-    surgeonId?: SortOrder
-    scheduledDate?: SortOrder
-    scheduledTime?: SortOrder
-    estimatedDuration?: SortOrder
-    status?: SortOrder
+    templateId?: SortOrder
+    templateCode?: SortOrder
+    templateVersion?: SortOrder
+    purpose?: SortOrder
     grantedAt?: SortOrder
     expiresAt?: SortOrder
-    revokedAt?: SortOrder
-    revokedBy?: SortOrder
-    revokedReason?: SortOrder
-    patientSignature?: SortOrder
-    patientSignedAt?: SortOrder
-    patientUnderstands?: SortOrder
-    guardianSignature?: SortOrder
-    guardianName?: SortOrder
-    guardianRelation?: SortOrder
-    guardianSignedAt?: SortOrder
-    witnessSignature?: SortOrder
+    withdrawnAt?: SortOrder
+    withdrawnReason?: SortOrder
+    withdrawnBy?: SortOrder
+    signatoryType?: SortOrder
+    signatoryName?: SortOrder
+    signatoryRelation?: SortOrder
+    signatoryIdType?: SortOrder
+    signatoryIdNumber?: SortOrder
+    signatureMethod?: SortOrder
+    signatureData?: SortOrder
+    signedDocumentUrl?: SortOrder
+    signedDocumentKey?: SortOrder
     witnessName?: SortOrder
     witnessDesignation?: SortOrder
-    witnessSignedAt?: SortOrder
-    doctorSignature?: SortOrder
-    doctorName?: SortOrder
-    doctorSignedAt?: SortOrder
-    consentFormUrl?: SortOrder
-    consentFormVersion?: SortOrder
-    consentLanguage?: SortOrder
-    signedFormUrl?: SortOrder
-    risksExplained?: SortOrder
-    benefitsExplained?: SortOrder
-    alternativesExplained?: SortOrder
-    questionsAnswered?: SortOrder
-    patientQuestions?: SortOrder
-    hasAllergies?: SortOrder
-    allergyDetails?: SortOrder
-    hasChronicConditions?: SortOrder
-    chronicConditionDetails?: SortOrder
-    currentMedications?: SortOrder
-    previousSurgeries?: SortOrder
-    emergencyContactName?: SortOrder
-    emergencyContactPhone?: SortOrder
-    emergencyContactRelation?: SortOrder
+    witnessSignature?: SortOrder
+    linkedProcedureId?: SortOrder
+    linkedProcedureType?: SortOrder
+    procedureNotes?: SortOrder
+    verifiedBy?: SortOrder
+    verifiedAt?: SortOrder
+    collectedBy?: SortOrder
+    collectedAt?: SortOrder
     ipAddress?: SortOrder
     userAgent?: SortOrder
-    isDISHACompliant?: SortOrder
-    isNABLCompliant?: SortOrder
-    isJCICompliant?: SortOrder
-    isActive?: SortOrder
-    remarks?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-    createdBy?: SortOrder
-    updatedBy?: SortOrder
   }
 
-  export type ProcedureConsentMinOrderByAggregateInput = {
+  export type PatientConsentMinOrderByAggregateInput = {
     id?: SortOrder
     tenantId?: SortOrder
     patientId?: SortOrder
-    admissionId?: SortOrder
-    procedureId?: SortOrder
-    consentType?: SortOrder
-    procedureName?: SortOrder
-    procedureCode?: SortOrder
-    procedureDescription?: SortOrder
-    procedureRisks?: SortOrder
-    procedureBenefits?: SortOrder
-    procedureAlternatives?: SortOrder
-    expectedOutcome?: SortOrder
-    recoveryTime?: SortOrder
-    anesthesiaType?: SortOrder
-    anesthesiaRisks?: SortOrder
-    anesthesiologist?: SortOrder
-    anesthesiologistId?: SortOrder
-    bloodType?: SortOrder
-    transfusionReason?: SortOrder
-    transfusionRisks?: SortOrder
-    bloodSourceType?: SortOrder
-    surgeonName?: SortOrder
-    surgeonId?: SortOrder
-    scheduledDate?: SortOrder
-    scheduledTime?: SortOrder
-    estimatedDuration?: SortOrder
-    status?: SortOrder
+    templateId?: SortOrder
+    templateCode?: SortOrder
+    templateVersion?: SortOrder
+    purpose?: SortOrder
     grantedAt?: SortOrder
     expiresAt?: SortOrder
-    revokedAt?: SortOrder
-    revokedBy?: SortOrder
-    revokedReason?: SortOrder
-    patientSignature?: SortOrder
-    patientSignedAt?: SortOrder
-    patientUnderstands?: SortOrder
-    guardianSignature?: SortOrder
-    guardianName?: SortOrder
-    guardianRelation?: SortOrder
-    guardianSignedAt?: SortOrder
-    witnessSignature?: SortOrder
+    withdrawnAt?: SortOrder
+    withdrawnReason?: SortOrder
+    withdrawnBy?: SortOrder
+    signatoryType?: SortOrder
+    signatoryName?: SortOrder
+    signatoryRelation?: SortOrder
+    signatoryIdType?: SortOrder
+    signatoryIdNumber?: SortOrder
+    signatureMethod?: SortOrder
+    signatureData?: SortOrder
+    signedDocumentUrl?: SortOrder
+    signedDocumentKey?: SortOrder
     witnessName?: SortOrder
     witnessDesignation?: SortOrder
-    witnessSignedAt?: SortOrder
-    doctorSignature?: SortOrder
-    doctorName?: SortOrder
-    doctorSignedAt?: SortOrder
-    consentFormUrl?: SortOrder
-    consentFormVersion?: SortOrder
-    consentLanguage?: SortOrder
-    signedFormUrl?: SortOrder
-    risksExplained?: SortOrder
-    benefitsExplained?: SortOrder
-    alternativesExplained?: SortOrder
-    questionsAnswered?: SortOrder
-    patientQuestions?: SortOrder
-    hasAllergies?: SortOrder
-    allergyDetails?: SortOrder
-    hasChronicConditions?: SortOrder
-    chronicConditionDetails?: SortOrder
-    currentMedications?: SortOrder
-    previousSurgeries?: SortOrder
-    emergencyContactName?: SortOrder
-    emergencyContactPhone?: SortOrder
-    emergencyContactRelation?: SortOrder
+    witnessSignature?: SortOrder
+    linkedProcedureId?: SortOrder
+    linkedProcedureType?: SortOrder
+    procedureNotes?: SortOrder
+    verifiedBy?: SortOrder
+    verifiedAt?: SortOrder
+    collectedBy?: SortOrder
+    collectedAt?: SortOrder
     ipAddress?: SortOrder
     userAgent?: SortOrder
-    isDISHACompliant?: SortOrder
-    isNABLCompliant?: SortOrder
-    isJCICompliant?: SortOrder
-    isActive?: SortOrder
-    remarks?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-    createdBy?: SortOrder
-    updatedBy?: SortOrder
-  }
-
-  export type ProcedureConsentSumOrderByAggregateInput = {
-    estimatedDuration?: SortOrder
-  }
-
-  export type ConsentTemplateTenantIdTemplateCodeVersionCompoundUniqueInput = {
-    tenantId: string
-    templateCode: string
-    version: string
-  }
-
-  export type ConsentTemplateCountOrderByAggregateInput = {
-    id?: SortOrder
-    tenantId?: SortOrder
-    templateName?: SortOrder
-    templateCode?: SortOrder
-    consentType?: SortOrder
-    category?: SortOrder
-    title?: SortOrder
-    description?: SortOrder
-    content?: SortOrder
-    contentLanguage?: SortOrder
-    translations?: SortOrder
-    sections?: SortOrder
-    requiredSignatures?: SortOrder
-    requiredFields?: SortOrder
-    version?: SortOrder
-    versionDate?: SortOrder
-    previousVersionId?: SortOrder
-    validFrom?: SortOrder
-    validUntil?: SortOrder
-    isActive?: SortOrder
-    isDefault?: SortOrder
-    isDISHACompliant?: SortOrder
-    isABDMCompliant?: SortOrder
-    complianceNotes?: SortOrder
-    isApproved?: SortOrder
-    approvedBy?: SortOrder
-    approvedAt?: SortOrder
-    approvalNotes?: SortOrder
-    usageCount?: SortOrder
-    lastUsedAt?: SortOrder
-    templateFileUrl?: SortOrder
-    templateFormat?: SortOrder
-    remarks?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-    createdBy?: SortOrder
-    updatedBy?: SortOrder
-  }
-
-  export type ConsentTemplateAvgOrderByAggregateInput = {
-    usageCount?: SortOrder
-  }
-
-  export type ConsentTemplateMaxOrderByAggregateInput = {
-    id?: SortOrder
-    tenantId?: SortOrder
-    templateName?: SortOrder
-    templateCode?: SortOrder
-    consentType?: SortOrder
-    category?: SortOrder
-    title?: SortOrder
-    description?: SortOrder
-    content?: SortOrder
-    contentLanguage?: SortOrder
-    version?: SortOrder
-    versionDate?: SortOrder
-    previousVersionId?: SortOrder
-    validFrom?: SortOrder
-    validUntil?: SortOrder
-    isActive?: SortOrder
-    isDefault?: SortOrder
-    isDISHACompliant?: SortOrder
-    isABDMCompliant?: SortOrder
-    complianceNotes?: SortOrder
-    isApproved?: SortOrder
-    approvedBy?: SortOrder
-    approvedAt?: SortOrder
-    approvalNotes?: SortOrder
-    usageCount?: SortOrder
-    lastUsedAt?: SortOrder
-    templateFileUrl?: SortOrder
-    templateFormat?: SortOrder
-    remarks?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-    createdBy?: SortOrder
-    updatedBy?: SortOrder
-  }
-
-  export type ConsentTemplateMinOrderByAggregateInput = {
-    id?: SortOrder
-    tenantId?: SortOrder
-    templateName?: SortOrder
-    templateCode?: SortOrder
-    consentType?: SortOrder
-    category?: SortOrder
-    title?: SortOrder
-    description?: SortOrder
-    content?: SortOrder
-    contentLanguage?: SortOrder
-    version?: SortOrder
-    versionDate?: SortOrder
-    previousVersionId?: SortOrder
-    validFrom?: SortOrder
-    validUntil?: SortOrder
-    isActive?: SortOrder
-    isDefault?: SortOrder
-    isDISHACompliant?: SortOrder
-    isABDMCompliant?: SortOrder
-    complianceNotes?: SortOrder
-    isApproved?: SortOrder
-    approvedBy?: SortOrder
-    approvedAt?: SortOrder
-    approvalNotes?: SortOrder
-    usageCount?: SortOrder
-    lastUsedAt?: SortOrder
-    templateFileUrl?: SortOrder
-    templateFormat?: SortOrder
-    remarks?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-    createdBy?: SortOrder
-    updatedBy?: SortOrder
-  }
-
-  export type ConsentTemplateSumOrderByAggregateInput = {
-    usageCount?: SortOrder
   }
 
   export type ConsumableMovementListRelationFilter = {
@@ -264628,28 +258336,6 @@ export namespace Prisma {
   export type InsuranceClaimDocumentSumOrderByAggregateInput = {
     fileSize?: SortOrder
   }
-  export type JsonFilter<$PrismaModel = never> = 
-    | PatchUndefined<
-        Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-  }
 
   export type IntegrationLogListRelationFilter = {
     every?: IntegrationLogWhereInput
@@ -264800,31 +258486,6 @@ export namespace Prisma {
     requestsPerDay?: SortOrder
     requestsPerMonth?: SortOrder
     rateLimit?: SortOrder
-  }
-  export type JsonWithAggregatesFilter<$PrismaModel = never> = 
-    | PatchUndefined<
-        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedJsonFilter<$PrismaModel>
-    _max?: NestedJsonFilter<$PrismaModel>
   }
 
   export type IntegrationNullableRelationFilter = {
@@ -273932,131 +267593,109 @@ export namespace Prisma {
     push?: string | string[]
   }
 
-  export type DigitalConsentCreatedataTypesInput = {
+  export type ConsentFormTemplateCreatedepartmentsInput = {
     set: string[]
   }
 
-  export type ConsentAuditLogCreateNestedManyWithoutDigitalConsentInput = {
-    create?: XOR<ConsentAuditLogCreateWithoutDigitalConsentInput, ConsentAuditLogUncheckedCreateWithoutDigitalConsentInput> | ConsentAuditLogCreateWithoutDigitalConsentInput[] | ConsentAuditLogUncheckedCreateWithoutDigitalConsentInput[]
-    connectOrCreate?: ConsentAuditLogCreateOrConnectWithoutDigitalConsentInput | ConsentAuditLogCreateOrConnectWithoutDigitalConsentInput[]
-    createMany?: ConsentAuditLogCreateManyDigitalConsentInputEnvelope
-    connect?: ConsentAuditLogWhereUniqueInput | ConsentAuditLogWhereUniqueInput[]
+  export type ConsentFormTemplateCreateallowedSignatoriesInput = {
+    set: string[]
   }
 
-  export type ConsentAuditLogUncheckedCreateNestedManyWithoutDigitalConsentInput = {
-    create?: XOR<ConsentAuditLogCreateWithoutDigitalConsentInput, ConsentAuditLogUncheckedCreateWithoutDigitalConsentInput> | ConsentAuditLogCreateWithoutDigitalConsentInput[] | ConsentAuditLogUncheckedCreateWithoutDigitalConsentInput[]
-    connectOrCreate?: ConsentAuditLogCreateOrConnectWithoutDigitalConsentInput | ConsentAuditLogCreateOrConnectWithoutDigitalConsentInput[]
-    createMany?: ConsentAuditLogCreateManyDigitalConsentInputEnvelope
-    connect?: ConsentAuditLogWhereUniqueInput | ConsentAuditLogWhereUniqueInput[]
+  export type ConsentFormTemplateCreatesignatureMethodsInput = {
+    set: string[]
+  }
+
+  export type ConsentFormTemplateCreatedataScopeInput = {
+    set: string[]
+  }
+
+  export type PatientConsentCreateNestedManyWithoutTemplateInput = {
+    create?: XOR<PatientConsentCreateWithoutTemplateInput, PatientConsentUncheckedCreateWithoutTemplateInput> | PatientConsentCreateWithoutTemplateInput[] | PatientConsentUncheckedCreateWithoutTemplateInput[]
+    connectOrCreate?: PatientConsentCreateOrConnectWithoutTemplateInput | PatientConsentCreateOrConnectWithoutTemplateInput[]
+    createMany?: PatientConsentCreateManyTemplateInputEnvelope
+    connect?: PatientConsentWhereUniqueInput | PatientConsentWhereUniqueInput[]
+  }
+
+  export type PatientConsentUncheckedCreateNestedManyWithoutTemplateInput = {
+    create?: XOR<PatientConsentCreateWithoutTemplateInput, PatientConsentUncheckedCreateWithoutTemplateInput> | PatientConsentCreateWithoutTemplateInput[] | PatientConsentUncheckedCreateWithoutTemplateInput[]
+    connectOrCreate?: PatientConsentCreateOrConnectWithoutTemplateInput | PatientConsentCreateOrConnectWithoutTemplateInput[]
+    createMany?: PatientConsentCreateManyTemplateInputEnvelope
+    connect?: PatientConsentWhereUniqueInput | PatientConsentWhereUniqueInput[]
   }
 
   export type EnumConsentTypeFieldUpdateOperationsInput = {
     set?: $Enums.ConsentType
   }
 
-  export type DigitalConsentUpdatedataTypesInput = {
+  export type ConsentFormTemplateUpdatedepartmentsInput = {
     set?: string[]
     push?: string | string[]
   }
 
-  export type EnumConsentStatusFieldUpdateOperationsInput = {
-    set?: $Enums.ConsentStatus
+  export type ConsentFormTemplateUpdateallowedSignatoriesInput = {
+    set?: string[]
+    push?: string | string[]
   }
 
-  export type ConsentAuditLogUpdateManyWithoutDigitalConsentNestedInput = {
-    create?: XOR<ConsentAuditLogCreateWithoutDigitalConsentInput, ConsentAuditLogUncheckedCreateWithoutDigitalConsentInput> | ConsentAuditLogCreateWithoutDigitalConsentInput[] | ConsentAuditLogUncheckedCreateWithoutDigitalConsentInput[]
-    connectOrCreate?: ConsentAuditLogCreateOrConnectWithoutDigitalConsentInput | ConsentAuditLogCreateOrConnectWithoutDigitalConsentInput[]
-    upsert?: ConsentAuditLogUpsertWithWhereUniqueWithoutDigitalConsentInput | ConsentAuditLogUpsertWithWhereUniqueWithoutDigitalConsentInput[]
-    createMany?: ConsentAuditLogCreateManyDigitalConsentInputEnvelope
-    set?: ConsentAuditLogWhereUniqueInput | ConsentAuditLogWhereUniqueInput[]
-    disconnect?: ConsentAuditLogWhereUniqueInput | ConsentAuditLogWhereUniqueInput[]
-    delete?: ConsentAuditLogWhereUniqueInput | ConsentAuditLogWhereUniqueInput[]
-    connect?: ConsentAuditLogWhereUniqueInput | ConsentAuditLogWhereUniqueInput[]
-    update?: ConsentAuditLogUpdateWithWhereUniqueWithoutDigitalConsentInput | ConsentAuditLogUpdateWithWhereUniqueWithoutDigitalConsentInput[]
-    updateMany?: ConsentAuditLogUpdateManyWithWhereWithoutDigitalConsentInput | ConsentAuditLogUpdateManyWithWhereWithoutDigitalConsentInput[]
-    deleteMany?: ConsentAuditLogScalarWhereInput | ConsentAuditLogScalarWhereInput[]
+  export type ConsentFormTemplateUpdatesignatureMethodsInput = {
+    set?: string[]
+    push?: string | string[]
   }
 
-  export type ConsentAuditLogUncheckedUpdateManyWithoutDigitalConsentNestedInput = {
-    create?: XOR<ConsentAuditLogCreateWithoutDigitalConsentInput, ConsentAuditLogUncheckedCreateWithoutDigitalConsentInput> | ConsentAuditLogCreateWithoutDigitalConsentInput[] | ConsentAuditLogUncheckedCreateWithoutDigitalConsentInput[]
-    connectOrCreate?: ConsentAuditLogCreateOrConnectWithoutDigitalConsentInput | ConsentAuditLogCreateOrConnectWithoutDigitalConsentInput[]
-    upsert?: ConsentAuditLogUpsertWithWhereUniqueWithoutDigitalConsentInput | ConsentAuditLogUpsertWithWhereUniqueWithoutDigitalConsentInput[]
-    createMany?: ConsentAuditLogCreateManyDigitalConsentInputEnvelope
-    set?: ConsentAuditLogWhereUniqueInput | ConsentAuditLogWhereUniqueInput[]
-    disconnect?: ConsentAuditLogWhereUniqueInput | ConsentAuditLogWhereUniqueInput[]
-    delete?: ConsentAuditLogWhereUniqueInput | ConsentAuditLogWhereUniqueInput[]
-    connect?: ConsentAuditLogWhereUniqueInput | ConsentAuditLogWhereUniqueInput[]
-    update?: ConsentAuditLogUpdateWithWhereUniqueWithoutDigitalConsentInput | ConsentAuditLogUpdateWithWhereUniqueWithoutDigitalConsentInput[]
-    updateMany?: ConsentAuditLogUpdateManyWithWhereWithoutDigitalConsentInput | ConsentAuditLogUpdateManyWithWhereWithoutDigitalConsentInput[]
-    deleteMany?: ConsentAuditLogScalarWhereInput | ConsentAuditLogScalarWhereInput[]
+  export type ConsentFormTemplateUpdatedataScopeInput = {
+    set?: string[]
+    push?: string | string[]
   }
 
-  export type ConsentAuditLogCreatedataTypesAccessedInput = {
+  export type PatientConsentUpdateManyWithoutTemplateNestedInput = {
+    create?: XOR<PatientConsentCreateWithoutTemplateInput, PatientConsentUncheckedCreateWithoutTemplateInput> | PatientConsentCreateWithoutTemplateInput[] | PatientConsentUncheckedCreateWithoutTemplateInput[]
+    connectOrCreate?: PatientConsentCreateOrConnectWithoutTemplateInput | PatientConsentCreateOrConnectWithoutTemplateInput[]
+    upsert?: PatientConsentUpsertWithWhereUniqueWithoutTemplateInput | PatientConsentUpsertWithWhereUniqueWithoutTemplateInput[]
+    createMany?: PatientConsentCreateManyTemplateInputEnvelope
+    set?: PatientConsentWhereUniqueInput | PatientConsentWhereUniqueInput[]
+    disconnect?: PatientConsentWhereUniqueInput | PatientConsentWhereUniqueInput[]
+    delete?: PatientConsentWhereUniqueInput | PatientConsentWhereUniqueInput[]
+    connect?: PatientConsentWhereUniqueInput | PatientConsentWhereUniqueInput[]
+    update?: PatientConsentUpdateWithWhereUniqueWithoutTemplateInput | PatientConsentUpdateWithWhereUniqueWithoutTemplateInput[]
+    updateMany?: PatientConsentUpdateManyWithWhereWithoutTemplateInput | PatientConsentUpdateManyWithWhereWithoutTemplateInput[]
+    deleteMany?: PatientConsentScalarWhereInput | PatientConsentScalarWhereInput[]
+  }
+
+  export type PatientConsentUncheckedUpdateManyWithoutTemplateNestedInput = {
+    create?: XOR<PatientConsentCreateWithoutTemplateInput, PatientConsentUncheckedCreateWithoutTemplateInput> | PatientConsentCreateWithoutTemplateInput[] | PatientConsentUncheckedCreateWithoutTemplateInput[]
+    connectOrCreate?: PatientConsentCreateOrConnectWithoutTemplateInput | PatientConsentCreateOrConnectWithoutTemplateInput[]
+    upsert?: PatientConsentUpsertWithWhereUniqueWithoutTemplateInput | PatientConsentUpsertWithWhereUniqueWithoutTemplateInput[]
+    createMany?: PatientConsentCreateManyTemplateInputEnvelope
+    set?: PatientConsentWhereUniqueInput | PatientConsentWhereUniqueInput[]
+    disconnect?: PatientConsentWhereUniqueInput | PatientConsentWhereUniqueInput[]
+    delete?: PatientConsentWhereUniqueInput | PatientConsentWhereUniqueInput[]
+    connect?: PatientConsentWhereUniqueInput | PatientConsentWhereUniqueInput[]
+    update?: PatientConsentUpdateWithWhereUniqueWithoutTemplateInput | PatientConsentUpdateWithWhereUniqueWithoutTemplateInput[]
+    updateMany?: PatientConsentUpdateManyWithWhereWithoutTemplateInput | PatientConsentUpdateManyWithWhereWithoutTemplateInput[]
+    deleteMany?: PatientConsentScalarWhereInput | PatientConsentScalarWhereInput[]
+  }
+
+  export type PatientConsentCreatedataScopeInput = {
     set: string[]
   }
 
-  export type DigitalConsentCreateNestedOneWithoutAuditLogsInput = {
-    create?: XOR<DigitalConsentCreateWithoutAuditLogsInput, DigitalConsentUncheckedCreateWithoutAuditLogsInput>
-    connectOrCreate?: DigitalConsentCreateOrConnectWithoutAuditLogsInput
-    connect?: DigitalConsentWhereUniqueInput
+  export type ConsentFormTemplateCreateNestedOneWithoutConsentsInput = {
+    create?: XOR<ConsentFormTemplateCreateWithoutConsentsInput, ConsentFormTemplateUncheckedCreateWithoutConsentsInput>
+    connectOrCreate?: ConsentFormTemplateCreateOrConnectWithoutConsentsInput
+    connect?: ConsentFormTemplateWhereUniqueInput
   }
 
-  export type ConsentAuditLogUpdatedataTypesAccessedInput = {
+  export type PatientConsentUpdatedataScopeInput = {
     set?: string[]
     push?: string | string[]
   }
 
-  export type DigitalConsentUpdateOneRequiredWithoutAuditLogsNestedInput = {
-    create?: XOR<DigitalConsentCreateWithoutAuditLogsInput, DigitalConsentUncheckedCreateWithoutAuditLogsInput>
-    connectOrCreate?: DigitalConsentCreateOrConnectWithoutAuditLogsInput
-    upsert?: DigitalConsentUpsertWithoutAuditLogsInput
-    connect?: DigitalConsentWhereUniqueInput
-    update?: XOR<XOR<DigitalConsentUpdateToOneWithWhereWithoutAuditLogsInput, DigitalConsentUpdateWithoutAuditLogsInput>, DigitalConsentUncheckedUpdateWithoutAuditLogsInput>
-  }
-
-  export type ProcedureConsentCreatebloodComponentsInput = {
-    set: string[]
-  }
-
-  export type ProcedureConsentCreateassistantSurgeonsInput = {
-    set: string[]
-  }
-
-  export type ProcedureConsentCreateconsultingDoctorsInput = {
-    set: string[]
-  }
-
-  export type ProcedureConsentUpdatebloodComponentsInput = {
-    set?: string[]
-    push?: string | string[]
-  }
-
-  export type ProcedureConsentUpdateassistantSurgeonsInput = {
-    set?: string[]
-    push?: string | string[]
-  }
-
-  export type ProcedureConsentUpdateconsultingDoctorsInput = {
-    set?: string[]
-    push?: string | string[]
-  }
-
-  export type ConsentTemplateCreaterequiredSignaturesInput = {
-    set: string[]
-  }
-
-  export type ConsentTemplateCreaterequiredFieldsInput = {
-    set: string[]
-  }
-
-  export type ConsentTemplateUpdaterequiredSignaturesInput = {
-    set?: string[]
-    push?: string | string[]
-  }
-
-  export type ConsentTemplateUpdaterequiredFieldsInput = {
-    set?: string[]
-    push?: string | string[]
+  export type ConsentFormTemplateUpdateOneRequiredWithoutConsentsNestedInput = {
+    create?: XOR<ConsentFormTemplateCreateWithoutConsentsInput, ConsentFormTemplateUncheckedCreateWithoutConsentsInput>
+    connectOrCreate?: ConsentFormTemplateCreateOrConnectWithoutConsentsInput
+    upsert?: ConsentFormTemplateUpsertWithoutConsentsInput
+    connect?: ConsentFormTemplateWhereUniqueInput
+    update?: XOR<XOR<ConsentFormTemplateUpdateToOneWithWhereWithoutConsentsInput, ConsentFormTemplateUpdateWithoutConsentsInput>, ConsentFormTemplateUncheckedUpdateWithoutConsentsInput>
   }
 
   export type ConsumableMovementCreateNestedManyWithoutConsumableInput = {
@@ -279776,13 +273415,6 @@ export namespace Prisma {
     not?: NestedEnumConsentTypeFilter<$PrismaModel> | $Enums.ConsentType
   }
 
-  export type NestedEnumConsentStatusFilter<$PrismaModel = never> = {
-    equals?: $Enums.ConsentStatus | EnumConsentStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.ConsentStatus[] | ListEnumConsentStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.ConsentStatus[] | ListEnumConsentStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumConsentStatusFilter<$PrismaModel> | $Enums.ConsentStatus
-  }
-
   export type NestedEnumConsentTypeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.ConsentType | EnumConsentTypeFieldRefInput<$PrismaModel>
     in?: $Enums.ConsentType[] | ListEnumConsentTypeFieldRefInput<$PrismaModel>
@@ -279792,15 +273424,27 @@ export namespace Prisma {
     _min?: NestedEnumConsentTypeFilter<$PrismaModel>
     _max?: NestedEnumConsentTypeFilter<$PrismaModel>
   }
+  export type NestedJsonFilter<$PrismaModel = never> = 
+    | PatchUndefined<
+        Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
 
-  export type NestedEnumConsentStatusWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.ConsentStatus | EnumConsentStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.ConsentStatus[] | ListEnumConsentStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.ConsentStatus[] | ListEnumConsentStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumConsentStatusWithAggregatesFilter<$PrismaModel> | $Enums.ConsentStatus
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumConsentStatusFilter<$PrismaModel>
-    _max?: NestedEnumConsentStatusFilter<$PrismaModel>
+  export type NestedJsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
   export type NestedEnumBillingCycleFilter<$PrismaModel = never> = {
@@ -280039,28 +273683,6 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedEnumGovernmentSchemeTypeNullableFilter<$PrismaModel>
     _max?: NestedEnumGovernmentSchemeTypeNullableFilter<$PrismaModel>
-  }
-  export type NestedJsonFilter<$PrismaModel = never> = 
-    | PatchUndefined<
-        Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
-        Required<NestedJsonFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
-
-  export type NestedJsonFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
   export type NestedEnumGenderFilter<$PrismaModel = never> = {
@@ -285301,422 +278923,268 @@ export namespace Prisma {
     treatmentPlans?: TreatmentPlanUncheckedUpdateManyWithoutMedicalRecordNestedInput
   }
 
-  export type ConsentAuditLogCreateWithoutDigitalConsentInput = {
+  export type PatientConsentCreateWithoutTemplateInput = {
     id?: string
     tenantId: string
-    action: string
-    actionBy: string
-    actionByType?: string
-    actionDate?: Date | string
-    actionReason?: string | null
-    actionDetails?: NullableJsonNullValueInput | InputJsonValue
-    accessedBy?: string | null
-    accessedByType?: string | null
-    accessPurpose?: string | null
-    dataTypesAccessed?: ConsentAuditLogCreatedataTypesAccessedInput | string[]
-    accessDuration?: number | null
-    accessLocation?: string | null
+    patientId: string
+    templateCode: string
+    templateVersion: string
+    purpose: string
+    dataScope?: PatientConsentCreatedataScopeInput | string[]
+    grantedAt?: Date | string
+    expiresAt?: Date | string | null
+    withdrawnAt?: Date | string | null
+    withdrawnReason?: string | null
+    withdrawnBy?: string | null
+    signatoryType: string
+    signatoryName?: string | null
+    signatoryRelation?: string | null
+    signatoryIdType?: string | null
+    signatoryIdNumber?: string | null
+    signatureMethod: string
+    signatureData?: string | null
+    signedDocumentUrl?: string | null
+    signedDocumentKey?: string | null
+    witnessName?: string | null
+    witnessDesignation?: string | null
+    witnessSignature?: string | null
+    linkedProcedureId?: string | null
+    linkedProcedureType?: string | null
+    procedureNotes?: string | null
+    verifiedBy?: string | null
+    verifiedAt?: Date | string | null
+    collectedBy: string
+    collectedAt?: string | null
     ipAddress?: string | null
     userAgent?: string | null
-    deviceInfo?: NullableJsonNullValueInput | InputJsonValue
-    complianceChecked?: boolean
-    complianceStatus?: string | null
-    complianceNotes?: string | null
-    abdmTransactionId?: string | null
-    abdmRequestId?: string | null
-    isSuccessful?: boolean
-    errorMessage?: string | null
     createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
-  export type ConsentAuditLogUncheckedCreateWithoutDigitalConsentInput = {
+  export type PatientConsentUncheckedCreateWithoutTemplateInput = {
     id?: string
     tenantId: string
-    action: string
-    actionBy: string
-    actionByType?: string
-    actionDate?: Date | string
-    actionReason?: string | null
-    actionDetails?: NullableJsonNullValueInput | InputJsonValue
-    accessedBy?: string | null
-    accessedByType?: string | null
-    accessPurpose?: string | null
-    dataTypesAccessed?: ConsentAuditLogCreatedataTypesAccessedInput | string[]
-    accessDuration?: number | null
-    accessLocation?: string | null
+    patientId: string
+    templateCode: string
+    templateVersion: string
+    purpose: string
+    dataScope?: PatientConsentCreatedataScopeInput | string[]
+    grantedAt?: Date | string
+    expiresAt?: Date | string | null
+    withdrawnAt?: Date | string | null
+    withdrawnReason?: string | null
+    withdrawnBy?: string | null
+    signatoryType: string
+    signatoryName?: string | null
+    signatoryRelation?: string | null
+    signatoryIdType?: string | null
+    signatoryIdNumber?: string | null
+    signatureMethod: string
+    signatureData?: string | null
+    signedDocumentUrl?: string | null
+    signedDocumentKey?: string | null
+    witnessName?: string | null
+    witnessDesignation?: string | null
+    witnessSignature?: string | null
+    linkedProcedureId?: string | null
+    linkedProcedureType?: string | null
+    procedureNotes?: string | null
+    verifiedBy?: string | null
+    verifiedAt?: Date | string | null
+    collectedBy: string
+    collectedAt?: string | null
     ipAddress?: string | null
     userAgent?: string | null
-    deviceInfo?: NullableJsonNullValueInput | InputJsonValue
-    complianceChecked?: boolean
-    complianceStatus?: string | null
-    complianceNotes?: string | null
-    abdmTransactionId?: string | null
-    abdmRequestId?: string | null
-    isSuccessful?: boolean
-    errorMessage?: string | null
     createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
-  export type ConsentAuditLogCreateOrConnectWithoutDigitalConsentInput = {
-    where: ConsentAuditLogWhereUniqueInput
-    create: XOR<ConsentAuditLogCreateWithoutDigitalConsentInput, ConsentAuditLogUncheckedCreateWithoutDigitalConsentInput>
+  export type PatientConsentCreateOrConnectWithoutTemplateInput = {
+    where: PatientConsentWhereUniqueInput
+    create: XOR<PatientConsentCreateWithoutTemplateInput, PatientConsentUncheckedCreateWithoutTemplateInput>
   }
 
-  export type ConsentAuditLogCreateManyDigitalConsentInputEnvelope = {
-    data: ConsentAuditLogCreateManyDigitalConsentInput | ConsentAuditLogCreateManyDigitalConsentInput[]
+  export type PatientConsentCreateManyTemplateInputEnvelope = {
+    data: PatientConsentCreateManyTemplateInput | PatientConsentCreateManyTemplateInput[]
     skipDuplicates?: boolean
   }
 
-  export type ConsentAuditLogUpsertWithWhereUniqueWithoutDigitalConsentInput = {
-    where: ConsentAuditLogWhereUniqueInput
-    update: XOR<ConsentAuditLogUpdateWithoutDigitalConsentInput, ConsentAuditLogUncheckedUpdateWithoutDigitalConsentInput>
-    create: XOR<ConsentAuditLogCreateWithoutDigitalConsentInput, ConsentAuditLogUncheckedCreateWithoutDigitalConsentInput>
+  export type PatientConsentUpsertWithWhereUniqueWithoutTemplateInput = {
+    where: PatientConsentWhereUniqueInput
+    update: XOR<PatientConsentUpdateWithoutTemplateInput, PatientConsentUncheckedUpdateWithoutTemplateInput>
+    create: XOR<PatientConsentCreateWithoutTemplateInput, PatientConsentUncheckedCreateWithoutTemplateInput>
   }
 
-  export type ConsentAuditLogUpdateWithWhereUniqueWithoutDigitalConsentInput = {
-    where: ConsentAuditLogWhereUniqueInput
-    data: XOR<ConsentAuditLogUpdateWithoutDigitalConsentInput, ConsentAuditLogUncheckedUpdateWithoutDigitalConsentInput>
+  export type PatientConsentUpdateWithWhereUniqueWithoutTemplateInput = {
+    where: PatientConsentWhereUniqueInput
+    data: XOR<PatientConsentUpdateWithoutTemplateInput, PatientConsentUncheckedUpdateWithoutTemplateInput>
   }
 
-  export type ConsentAuditLogUpdateManyWithWhereWithoutDigitalConsentInput = {
-    where: ConsentAuditLogScalarWhereInput
-    data: XOR<ConsentAuditLogUpdateManyMutationInput, ConsentAuditLogUncheckedUpdateManyWithoutDigitalConsentInput>
+  export type PatientConsentUpdateManyWithWhereWithoutTemplateInput = {
+    where: PatientConsentScalarWhereInput
+    data: XOR<PatientConsentUpdateManyMutationInput, PatientConsentUncheckedUpdateManyWithoutTemplateInput>
   }
 
-  export type ConsentAuditLogScalarWhereInput = {
-    AND?: ConsentAuditLogScalarWhereInput | ConsentAuditLogScalarWhereInput[]
-    OR?: ConsentAuditLogScalarWhereInput[]
-    NOT?: ConsentAuditLogScalarWhereInput | ConsentAuditLogScalarWhereInput[]
-    id?: StringFilter<"ConsentAuditLog"> | string
-    tenantId?: StringFilter<"ConsentAuditLog"> | string
-    digitalConsentId?: StringFilter<"ConsentAuditLog"> | string
-    action?: StringFilter<"ConsentAuditLog"> | string
-    actionBy?: StringFilter<"ConsentAuditLog"> | string
-    actionByType?: StringFilter<"ConsentAuditLog"> | string
-    actionDate?: DateTimeFilter<"ConsentAuditLog"> | Date | string
-    actionReason?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    actionDetails?: JsonNullableFilter<"ConsentAuditLog">
-    accessedBy?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    accessedByType?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    accessPurpose?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    dataTypesAccessed?: StringNullableListFilter<"ConsentAuditLog">
-    accessDuration?: IntNullableFilter<"ConsentAuditLog"> | number | null
-    accessLocation?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    ipAddress?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    userAgent?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    deviceInfo?: JsonNullableFilter<"ConsentAuditLog">
-    complianceChecked?: BoolFilter<"ConsentAuditLog"> | boolean
-    complianceStatus?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    complianceNotes?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    abdmTransactionId?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    abdmRequestId?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    isSuccessful?: BoolFilter<"ConsentAuditLog"> | boolean
-    errorMessage?: StringNullableFilter<"ConsentAuditLog"> | string | null
-    createdAt?: DateTimeFilter<"ConsentAuditLog"> | Date | string
+  export type PatientConsentScalarWhereInput = {
+    AND?: PatientConsentScalarWhereInput | PatientConsentScalarWhereInput[]
+    OR?: PatientConsentScalarWhereInput[]
+    NOT?: PatientConsentScalarWhereInput | PatientConsentScalarWhereInput[]
+    id?: StringFilter<"PatientConsent"> | string
+    tenantId?: StringFilter<"PatientConsent"> | string
+    patientId?: StringFilter<"PatientConsent"> | string
+    templateId?: StringFilter<"PatientConsent"> | string
+    templateCode?: StringFilter<"PatientConsent"> | string
+    templateVersion?: StringFilter<"PatientConsent"> | string
+    purpose?: StringFilter<"PatientConsent"> | string
+    dataScope?: StringNullableListFilter<"PatientConsent">
+    grantedAt?: DateTimeFilter<"PatientConsent"> | Date | string
+    expiresAt?: DateTimeNullableFilter<"PatientConsent"> | Date | string | null
+    withdrawnAt?: DateTimeNullableFilter<"PatientConsent"> | Date | string | null
+    withdrawnReason?: StringNullableFilter<"PatientConsent"> | string | null
+    withdrawnBy?: StringNullableFilter<"PatientConsent"> | string | null
+    signatoryType?: StringFilter<"PatientConsent"> | string
+    signatoryName?: StringNullableFilter<"PatientConsent"> | string | null
+    signatoryRelation?: StringNullableFilter<"PatientConsent"> | string | null
+    signatoryIdType?: StringNullableFilter<"PatientConsent"> | string | null
+    signatoryIdNumber?: StringNullableFilter<"PatientConsent"> | string | null
+    signatureMethod?: StringFilter<"PatientConsent"> | string
+    signatureData?: StringNullableFilter<"PatientConsent"> | string | null
+    signedDocumentUrl?: StringNullableFilter<"PatientConsent"> | string | null
+    signedDocumentKey?: StringNullableFilter<"PatientConsent"> | string | null
+    witnessName?: StringNullableFilter<"PatientConsent"> | string | null
+    witnessDesignation?: StringNullableFilter<"PatientConsent"> | string | null
+    witnessSignature?: StringNullableFilter<"PatientConsent"> | string | null
+    linkedProcedureId?: StringNullableFilter<"PatientConsent"> | string | null
+    linkedProcedureType?: StringNullableFilter<"PatientConsent"> | string | null
+    procedureNotes?: StringNullableFilter<"PatientConsent"> | string | null
+    verifiedBy?: StringNullableFilter<"PatientConsent"> | string | null
+    verifiedAt?: DateTimeNullableFilter<"PatientConsent"> | Date | string | null
+    collectedBy?: StringFilter<"PatientConsent"> | string
+    collectedAt?: StringNullableFilter<"PatientConsent"> | string | null
+    ipAddress?: StringNullableFilter<"PatientConsent"> | string | null
+    userAgent?: StringNullableFilter<"PatientConsent"> | string | null
+    createdAt?: DateTimeFilter<"PatientConsent"> | Date | string
+    updatedAt?: DateTimeFilter<"PatientConsent"> | Date | string
   }
 
-  export type DigitalConsentCreateWithoutAuditLogsInput = {
+  export type ConsentFormTemplateCreateWithoutConsentsInput = {
     id?: string
     tenantId: string
-    patientId: string
+    code: string
+    name: string
+    version: string
     consentType: $Enums.ConsentType
-    purpose: string
-    dataTypes?: DigitalConsentCreatedataTypesInput | string[]
-    grantedTo?: string | null
-    grantedBy: string
-    grantedByType?: string
-    status: $Enums.ConsentStatus
-    grantedAt?: Date | string
-    expiresAt?: Date | string | null
-    revokedAt?: Date | string | null
-    revokedBy?: string | null
-    revokedReason?: string | null
-    abdmConsentId?: string | null
-    abdmConsentArtifact?: NullableJsonNullValueInput | InputJsonValue
-    abdmHiuId?: string | null
-    abdmHipId?: string | null
-    abdmConsentManagerId?: string | null
-    abdmRequestId?: string | null
-    abdmLinked?: boolean
-    scopeStartDate?: Date | string | null
-    scopeEndDate?: Date | string | null
-    frequency?: string | null
-    frequencyUnit?: string | null
-    frequencyValue?: number | null
-    patientSignature?: string | null
-    patientSignedAt?: Date | string | null
-    guardianSignature?: string | null
-    guardianName?: string | null
-    guardianRelation?: string | null
-    guardianSignedAt?: Date | string | null
-    witnessSignature?: string | null
-    witnessName?: string | null
-    witnessDesignation?: string | null
-    witnessSignedAt?: Date | string | null
-    doctorSignature?: string | null
-    doctorName?: string | null
-    doctorSignedAt?: Date | string | null
-    consentFormUrl?: string | null
-    consentFormVersion?: string | null
-    consentLanguage?: string
-    consentFormSigned?: boolean
-    signedFormUrl?: string | null
-    ipAddress?: string | null
-    userAgent?: string | null
-    deviceInfo?: NullableJsonNullValueInput | InputJsonValue
-    isValid?: boolean
-    validityCheckedAt?: Date | string | null
-    validityNotes?: string | null
-    accessRestrictions?: NullableJsonNullValueInput | InputJsonValue
-    dataMinimization?: boolean
-    isDISHACompliant?: boolean
-    isABDMCompliant?: boolean
-    isGDPRCompliant?: boolean
-    isHIPAACompliant?: boolean
-    notifyOnAccess?: boolean
-    notifyOnExpiry?: boolean
-    notifyOnRevoke?: boolean
-    linkedAdmissionId?: string | null
-    linkedAppointmentId?: string | null
-    linkedProcedureId?: string | null
+    category?: string | null
+    triggerEvent: string
+    isRequired?: boolean
+    departments?: ConsentFormTemplateCreatedepartmentsInput | string[]
+    defaultDurationDays?: number | null
+    isRenewable?: boolean
+    allowedSignatories?: ConsentFormTemplateCreateallowedSignatoriesInput | string[]
+    witnessRequired?: boolean
+    signatureMethods?: ConsentFormTemplateCreatesignatureMethodsInput | string[]
+    dataScope?: ConsentFormTemplateCreatedataScopeInput | string[]
+    content: JsonNullValueInput | InputJsonValue
     isActive?: boolean
-    remarks?: string | null
+    effectiveFrom?: Date | string
+    effectiveTo?: Date | string | null
+    createdBy: string
     createdAt?: Date | string
     updatedAt?: Date | string
-    createdBy?: string | null
-    updatedBy?: string | null
   }
 
-  export type DigitalConsentUncheckedCreateWithoutAuditLogsInput = {
+  export type ConsentFormTemplateUncheckedCreateWithoutConsentsInput = {
     id?: string
     tenantId: string
-    patientId: string
+    code: string
+    name: string
+    version: string
     consentType: $Enums.ConsentType
-    purpose: string
-    dataTypes?: DigitalConsentCreatedataTypesInput | string[]
-    grantedTo?: string | null
-    grantedBy: string
-    grantedByType?: string
-    status: $Enums.ConsentStatus
-    grantedAt?: Date | string
-    expiresAt?: Date | string | null
-    revokedAt?: Date | string | null
-    revokedBy?: string | null
-    revokedReason?: string | null
-    abdmConsentId?: string | null
-    abdmConsentArtifact?: NullableJsonNullValueInput | InputJsonValue
-    abdmHiuId?: string | null
-    abdmHipId?: string | null
-    abdmConsentManagerId?: string | null
-    abdmRequestId?: string | null
-    abdmLinked?: boolean
-    scopeStartDate?: Date | string | null
-    scopeEndDate?: Date | string | null
-    frequency?: string | null
-    frequencyUnit?: string | null
-    frequencyValue?: number | null
-    patientSignature?: string | null
-    patientSignedAt?: Date | string | null
-    guardianSignature?: string | null
-    guardianName?: string | null
-    guardianRelation?: string | null
-    guardianSignedAt?: Date | string | null
-    witnessSignature?: string | null
-    witnessName?: string | null
-    witnessDesignation?: string | null
-    witnessSignedAt?: Date | string | null
-    doctorSignature?: string | null
-    doctorName?: string | null
-    doctorSignedAt?: Date | string | null
-    consentFormUrl?: string | null
-    consentFormVersion?: string | null
-    consentLanguage?: string
-    consentFormSigned?: boolean
-    signedFormUrl?: string | null
-    ipAddress?: string | null
-    userAgent?: string | null
-    deviceInfo?: NullableJsonNullValueInput | InputJsonValue
-    isValid?: boolean
-    validityCheckedAt?: Date | string | null
-    validityNotes?: string | null
-    accessRestrictions?: NullableJsonNullValueInput | InputJsonValue
-    dataMinimization?: boolean
-    isDISHACompliant?: boolean
-    isABDMCompliant?: boolean
-    isGDPRCompliant?: boolean
-    isHIPAACompliant?: boolean
-    notifyOnAccess?: boolean
-    notifyOnExpiry?: boolean
-    notifyOnRevoke?: boolean
-    linkedAdmissionId?: string | null
-    linkedAppointmentId?: string | null
-    linkedProcedureId?: string | null
+    category?: string | null
+    triggerEvent: string
+    isRequired?: boolean
+    departments?: ConsentFormTemplateCreatedepartmentsInput | string[]
+    defaultDurationDays?: number | null
+    isRenewable?: boolean
+    allowedSignatories?: ConsentFormTemplateCreateallowedSignatoriesInput | string[]
+    witnessRequired?: boolean
+    signatureMethods?: ConsentFormTemplateCreatesignatureMethodsInput | string[]
+    dataScope?: ConsentFormTemplateCreatedataScopeInput | string[]
+    content: JsonNullValueInput | InputJsonValue
     isActive?: boolean
-    remarks?: string | null
+    effectiveFrom?: Date | string
+    effectiveTo?: Date | string | null
+    createdBy: string
     createdAt?: Date | string
     updatedAt?: Date | string
-    createdBy?: string | null
-    updatedBy?: string | null
   }
 
-  export type DigitalConsentCreateOrConnectWithoutAuditLogsInput = {
-    where: DigitalConsentWhereUniqueInput
-    create: XOR<DigitalConsentCreateWithoutAuditLogsInput, DigitalConsentUncheckedCreateWithoutAuditLogsInput>
+  export type ConsentFormTemplateCreateOrConnectWithoutConsentsInput = {
+    where: ConsentFormTemplateWhereUniqueInput
+    create: XOR<ConsentFormTemplateCreateWithoutConsentsInput, ConsentFormTemplateUncheckedCreateWithoutConsentsInput>
   }
 
-  export type DigitalConsentUpsertWithoutAuditLogsInput = {
-    update: XOR<DigitalConsentUpdateWithoutAuditLogsInput, DigitalConsentUncheckedUpdateWithoutAuditLogsInput>
-    create: XOR<DigitalConsentCreateWithoutAuditLogsInput, DigitalConsentUncheckedCreateWithoutAuditLogsInput>
-    where?: DigitalConsentWhereInput
+  export type ConsentFormTemplateUpsertWithoutConsentsInput = {
+    update: XOR<ConsentFormTemplateUpdateWithoutConsentsInput, ConsentFormTemplateUncheckedUpdateWithoutConsentsInput>
+    create: XOR<ConsentFormTemplateCreateWithoutConsentsInput, ConsentFormTemplateUncheckedCreateWithoutConsentsInput>
+    where?: ConsentFormTemplateWhereInput
   }
 
-  export type DigitalConsentUpdateToOneWithWhereWithoutAuditLogsInput = {
-    where?: DigitalConsentWhereInput
-    data: XOR<DigitalConsentUpdateWithoutAuditLogsInput, DigitalConsentUncheckedUpdateWithoutAuditLogsInput>
+  export type ConsentFormTemplateUpdateToOneWithWhereWithoutConsentsInput = {
+    where?: ConsentFormTemplateWhereInput
+    data: XOR<ConsentFormTemplateUpdateWithoutConsentsInput, ConsentFormTemplateUncheckedUpdateWithoutConsentsInput>
   }
 
-  export type DigitalConsentUpdateWithoutAuditLogsInput = {
+  export type ConsentFormTemplateUpdateWithoutConsentsInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
-    patientId?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    version?: StringFieldUpdateOperationsInput | string
     consentType?: EnumConsentTypeFieldUpdateOperationsInput | $Enums.ConsentType
-    purpose?: StringFieldUpdateOperationsInput | string
-    dataTypes?: DigitalConsentUpdatedataTypesInput | string[]
-    grantedTo?: NullableStringFieldUpdateOperationsInput | string | null
-    grantedBy?: StringFieldUpdateOperationsInput | string
-    grantedByType?: StringFieldUpdateOperationsInput | string
-    status?: EnumConsentStatusFieldUpdateOperationsInput | $Enums.ConsentStatus
-    grantedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmConsentId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmConsentArtifact?: NullableJsonNullValueInput | InputJsonValue
-    abdmHiuId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmHipId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmConsentManagerId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmRequestId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmLinked?: BoolFieldUpdateOperationsInput | boolean
-    scopeStartDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    scopeEndDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    frequency?: NullableStringFieldUpdateOperationsInput | string | null
-    frequencyUnit?: NullableStringFieldUpdateOperationsInput | string | null
-    frequencyValue?: NullableIntFieldUpdateOperationsInput | number | null
-    patientSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    patientSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    guardianSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    guardianName?: NullableStringFieldUpdateOperationsInput | string | null
-    guardianRelation?: NullableStringFieldUpdateOperationsInput | string | null
-    guardianSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    witnessSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    witnessName?: NullableStringFieldUpdateOperationsInput | string | null
-    witnessDesignation?: NullableStringFieldUpdateOperationsInput | string | null
-    witnessSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    doctorSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    doctorName?: NullableStringFieldUpdateOperationsInput | string | null
-    doctorSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    consentFormUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    consentFormVersion?: NullableStringFieldUpdateOperationsInput | string | null
-    consentLanguage?: StringFieldUpdateOperationsInput | string
-    consentFormSigned?: BoolFieldUpdateOperationsInput | boolean
-    signedFormUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
-    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
-    deviceInfo?: NullableJsonNullValueInput | InputJsonValue
-    isValid?: BoolFieldUpdateOperationsInput | boolean
-    validityCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    validityNotes?: NullableStringFieldUpdateOperationsInput | string | null
-    accessRestrictions?: NullableJsonNullValueInput | InputJsonValue
-    dataMinimization?: BoolFieldUpdateOperationsInput | boolean
-    isDISHACompliant?: BoolFieldUpdateOperationsInput | boolean
-    isABDMCompliant?: BoolFieldUpdateOperationsInput | boolean
-    isGDPRCompliant?: BoolFieldUpdateOperationsInput | boolean
-    isHIPAACompliant?: BoolFieldUpdateOperationsInput | boolean
-    notifyOnAccess?: BoolFieldUpdateOperationsInput | boolean
-    notifyOnExpiry?: BoolFieldUpdateOperationsInput | boolean
-    notifyOnRevoke?: BoolFieldUpdateOperationsInput | boolean
-    linkedAdmissionId?: NullableStringFieldUpdateOperationsInput | string | null
-    linkedAppointmentId?: NullableStringFieldUpdateOperationsInput | string | null
-    linkedProcedureId?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    triggerEvent?: StringFieldUpdateOperationsInput | string
+    isRequired?: BoolFieldUpdateOperationsInput | boolean
+    departments?: ConsentFormTemplateUpdatedepartmentsInput | string[]
+    defaultDurationDays?: NullableIntFieldUpdateOperationsInput | number | null
+    isRenewable?: BoolFieldUpdateOperationsInput | boolean
+    allowedSignatories?: ConsentFormTemplateUpdateallowedSignatoriesInput | string[]
+    witnessRequired?: BoolFieldUpdateOperationsInput | boolean
+    signatureMethods?: ConsentFormTemplateUpdatesignatureMethodsInput | string[]
+    dataScope?: ConsentFormTemplateUpdatedataScopeInput | string[]
+    content?: JsonNullValueInput | InputJsonValue
     isActive?: BoolFieldUpdateOperationsInput | boolean
-    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    effectiveTo?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
-    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
-  export type DigitalConsentUncheckedUpdateWithoutAuditLogsInput = {
+  export type ConsentFormTemplateUncheckedUpdateWithoutConsentsInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
-    patientId?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    version?: StringFieldUpdateOperationsInput | string
     consentType?: EnumConsentTypeFieldUpdateOperationsInput | $Enums.ConsentType
-    purpose?: StringFieldUpdateOperationsInput | string
-    dataTypes?: DigitalConsentUpdatedataTypesInput | string[]
-    grantedTo?: NullableStringFieldUpdateOperationsInput | string | null
-    grantedBy?: StringFieldUpdateOperationsInput | string
-    grantedByType?: StringFieldUpdateOperationsInput | string
-    status?: EnumConsentStatusFieldUpdateOperationsInput | $Enums.ConsentStatus
-    grantedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    revokedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    revokedReason?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmConsentId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmConsentArtifact?: NullableJsonNullValueInput | InputJsonValue
-    abdmHiuId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmHipId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmConsentManagerId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmRequestId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmLinked?: BoolFieldUpdateOperationsInput | boolean
-    scopeStartDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    scopeEndDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    frequency?: NullableStringFieldUpdateOperationsInput | string | null
-    frequencyUnit?: NullableStringFieldUpdateOperationsInput | string | null
-    frequencyValue?: NullableIntFieldUpdateOperationsInput | number | null
-    patientSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    patientSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    guardianSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    guardianName?: NullableStringFieldUpdateOperationsInput | string | null
-    guardianRelation?: NullableStringFieldUpdateOperationsInput | string | null
-    guardianSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    witnessSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    witnessName?: NullableStringFieldUpdateOperationsInput | string | null
-    witnessDesignation?: NullableStringFieldUpdateOperationsInput | string | null
-    witnessSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    doctorSignature?: NullableStringFieldUpdateOperationsInput | string | null
-    doctorName?: NullableStringFieldUpdateOperationsInput | string | null
-    doctorSignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    consentFormUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    consentFormVersion?: NullableStringFieldUpdateOperationsInput | string | null
-    consentLanguage?: StringFieldUpdateOperationsInput | string
-    consentFormSigned?: BoolFieldUpdateOperationsInput | boolean
-    signedFormUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
-    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
-    deviceInfo?: NullableJsonNullValueInput | InputJsonValue
-    isValid?: BoolFieldUpdateOperationsInput | boolean
-    validityCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    validityNotes?: NullableStringFieldUpdateOperationsInput | string | null
-    accessRestrictions?: NullableJsonNullValueInput | InputJsonValue
-    dataMinimization?: BoolFieldUpdateOperationsInput | boolean
-    isDISHACompliant?: BoolFieldUpdateOperationsInput | boolean
-    isABDMCompliant?: BoolFieldUpdateOperationsInput | boolean
-    isGDPRCompliant?: BoolFieldUpdateOperationsInput | boolean
-    isHIPAACompliant?: BoolFieldUpdateOperationsInput | boolean
-    notifyOnAccess?: BoolFieldUpdateOperationsInput | boolean
-    notifyOnExpiry?: BoolFieldUpdateOperationsInput | boolean
-    notifyOnRevoke?: BoolFieldUpdateOperationsInput | boolean
-    linkedAdmissionId?: NullableStringFieldUpdateOperationsInput | string | null
-    linkedAppointmentId?: NullableStringFieldUpdateOperationsInput | string | null
-    linkedProcedureId?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    triggerEvent?: StringFieldUpdateOperationsInput | string
+    isRequired?: BoolFieldUpdateOperationsInput | boolean
+    departments?: ConsentFormTemplateUpdatedepartmentsInput | string[]
+    defaultDurationDays?: NullableIntFieldUpdateOperationsInput | number | null
+    isRenewable?: BoolFieldUpdateOperationsInput | boolean
+    allowedSignatories?: ConsentFormTemplateUpdateallowedSignatoriesInput | string[]
+    witnessRequired?: BoolFieldUpdateOperationsInput | boolean
+    signatureMethods?: ConsentFormTemplateUpdatesignatureMethodsInput | string[]
+    dataScope?: ConsentFormTemplateUpdatedataScopeInput | string[]
+    content?: JsonNullValueInput | InputJsonValue
     isActive?: BoolFieldUpdateOperationsInput | boolean
-    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
+    effectiveTo?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdBy?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
-    updatedBy?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ConsumableMovementCreateWithoutConsumableInput = {
@@ -316404,116 +309872,156 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type ConsentAuditLogCreateManyDigitalConsentInput = {
+  export type PatientConsentCreateManyTemplateInput = {
     id?: string
     tenantId: string
-    action: string
-    actionBy: string
-    actionByType?: string
-    actionDate?: Date | string
-    actionReason?: string | null
-    actionDetails?: NullableJsonNullValueInput | InputJsonValue
-    accessedBy?: string | null
-    accessedByType?: string | null
-    accessPurpose?: string | null
-    dataTypesAccessed?: ConsentAuditLogCreatedataTypesAccessedInput | string[]
-    accessDuration?: number | null
-    accessLocation?: string | null
+    patientId: string
+    templateCode: string
+    templateVersion: string
+    purpose: string
+    dataScope?: PatientConsentCreatedataScopeInput | string[]
+    grantedAt?: Date | string
+    expiresAt?: Date | string | null
+    withdrawnAt?: Date | string | null
+    withdrawnReason?: string | null
+    withdrawnBy?: string | null
+    signatoryType: string
+    signatoryName?: string | null
+    signatoryRelation?: string | null
+    signatoryIdType?: string | null
+    signatoryIdNumber?: string | null
+    signatureMethod: string
+    signatureData?: string | null
+    signedDocumentUrl?: string | null
+    signedDocumentKey?: string | null
+    witnessName?: string | null
+    witnessDesignation?: string | null
+    witnessSignature?: string | null
+    linkedProcedureId?: string | null
+    linkedProcedureType?: string | null
+    procedureNotes?: string | null
+    verifiedBy?: string | null
+    verifiedAt?: Date | string | null
+    collectedBy: string
+    collectedAt?: string | null
     ipAddress?: string | null
     userAgent?: string | null
-    deviceInfo?: NullableJsonNullValueInput | InputJsonValue
-    complianceChecked?: boolean
-    complianceStatus?: string | null
-    complianceNotes?: string | null
-    abdmTransactionId?: string | null
-    abdmRequestId?: string | null
-    isSuccessful?: boolean
-    errorMessage?: string | null
     createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
-  export type ConsentAuditLogUpdateWithoutDigitalConsentInput = {
+  export type PatientConsentUpdateWithoutTemplateInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
-    action?: StringFieldUpdateOperationsInput | string
-    actionBy?: StringFieldUpdateOperationsInput | string
-    actionByType?: StringFieldUpdateOperationsInput | string
-    actionDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    actionReason?: NullableStringFieldUpdateOperationsInput | string | null
-    actionDetails?: NullableJsonNullValueInput | InputJsonValue
-    accessedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    accessedByType?: NullableStringFieldUpdateOperationsInput | string | null
-    accessPurpose?: NullableStringFieldUpdateOperationsInput | string | null
-    dataTypesAccessed?: ConsentAuditLogUpdatedataTypesAccessedInput | string[]
-    accessDuration?: NullableIntFieldUpdateOperationsInput | number | null
-    accessLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    patientId?: StringFieldUpdateOperationsInput | string
+    templateCode?: StringFieldUpdateOperationsInput | string
+    templateVersion?: StringFieldUpdateOperationsInput | string
+    purpose?: StringFieldUpdateOperationsInput | string
+    dataScope?: PatientConsentUpdatedataScopeInput | string[]
+    grantedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    withdrawnAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    withdrawnReason?: NullableStringFieldUpdateOperationsInput | string | null
+    withdrawnBy?: NullableStringFieldUpdateOperationsInput | string | null
+    signatoryType?: StringFieldUpdateOperationsInput | string
+    signatoryName?: NullableStringFieldUpdateOperationsInput | string | null
+    signatoryRelation?: NullableStringFieldUpdateOperationsInput | string | null
+    signatoryIdType?: NullableStringFieldUpdateOperationsInput | string | null
+    signatoryIdNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureMethod?: StringFieldUpdateOperationsInput | string
+    signatureData?: NullableStringFieldUpdateOperationsInput | string | null
+    signedDocumentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    signedDocumentKey?: NullableStringFieldUpdateOperationsInput | string | null
+    witnessName?: NullableStringFieldUpdateOperationsInput | string | null
+    witnessDesignation?: NullableStringFieldUpdateOperationsInput | string | null
+    witnessSignature?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedProcedureId?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedProcedureType?: NullableStringFieldUpdateOperationsInput | string | null
+    procedureNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    verifiedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    collectedBy?: StringFieldUpdateOperationsInput | string
+    collectedAt?: NullableStringFieldUpdateOperationsInput | string | null
     ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
     userAgent?: NullableStringFieldUpdateOperationsInput | string | null
-    deviceInfo?: NullableJsonNullValueInput | InputJsonValue
-    complianceChecked?: BoolFieldUpdateOperationsInput | boolean
-    complianceStatus?: NullableStringFieldUpdateOperationsInput | string | null
-    complianceNotes?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmTransactionId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmRequestId?: NullableStringFieldUpdateOperationsInput | string | null
-    isSuccessful?: BoolFieldUpdateOperationsInput | boolean
-    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type ConsentAuditLogUncheckedUpdateWithoutDigitalConsentInput = {
+  export type PatientConsentUncheckedUpdateWithoutTemplateInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
-    action?: StringFieldUpdateOperationsInput | string
-    actionBy?: StringFieldUpdateOperationsInput | string
-    actionByType?: StringFieldUpdateOperationsInput | string
-    actionDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    actionReason?: NullableStringFieldUpdateOperationsInput | string | null
-    actionDetails?: NullableJsonNullValueInput | InputJsonValue
-    accessedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    accessedByType?: NullableStringFieldUpdateOperationsInput | string | null
-    accessPurpose?: NullableStringFieldUpdateOperationsInput | string | null
-    dataTypesAccessed?: ConsentAuditLogUpdatedataTypesAccessedInput | string[]
-    accessDuration?: NullableIntFieldUpdateOperationsInput | number | null
-    accessLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    patientId?: StringFieldUpdateOperationsInput | string
+    templateCode?: StringFieldUpdateOperationsInput | string
+    templateVersion?: StringFieldUpdateOperationsInput | string
+    purpose?: StringFieldUpdateOperationsInput | string
+    dataScope?: PatientConsentUpdatedataScopeInput | string[]
+    grantedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    withdrawnAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    withdrawnReason?: NullableStringFieldUpdateOperationsInput | string | null
+    withdrawnBy?: NullableStringFieldUpdateOperationsInput | string | null
+    signatoryType?: StringFieldUpdateOperationsInput | string
+    signatoryName?: NullableStringFieldUpdateOperationsInput | string | null
+    signatoryRelation?: NullableStringFieldUpdateOperationsInput | string | null
+    signatoryIdType?: NullableStringFieldUpdateOperationsInput | string | null
+    signatoryIdNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureMethod?: StringFieldUpdateOperationsInput | string
+    signatureData?: NullableStringFieldUpdateOperationsInput | string | null
+    signedDocumentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    signedDocumentKey?: NullableStringFieldUpdateOperationsInput | string | null
+    witnessName?: NullableStringFieldUpdateOperationsInput | string | null
+    witnessDesignation?: NullableStringFieldUpdateOperationsInput | string | null
+    witnessSignature?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedProcedureId?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedProcedureType?: NullableStringFieldUpdateOperationsInput | string | null
+    procedureNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    verifiedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    collectedBy?: StringFieldUpdateOperationsInput | string
+    collectedAt?: NullableStringFieldUpdateOperationsInput | string | null
     ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
     userAgent?: NullableStringFieldUpdateOperationsInput | string | null
-    deviceInfo?: NullableJsonNullValueInput | InputJsonValue
-    complianceChecked?: BoolFieldUpdateOperationsInput | boolean
-    complianceStatus?: NullableStringFieldUpdateOperationsInput | string | null
-    complianceNotes?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmTransactionId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmRequestId?: NullableStringFieldUpdateOperationsInput | string | null
-    isSuccessful?: BoolFieldUpdateOperationsInput | boolean
-    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type ConsentAuditLogUncheckedUpdateManyWithoutDigitalConsentInput = {
+  export type PatientConsentUncheckedUpdateManyWithoutTemplateInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenantId?: StringFieldUpdateOperationsInput | string
-    action?: StringFieldUpdateOperationsInput | string
-    actionBy?: StringFieldUpdateOperationsInput | string
-    actionByType?: StringFieldUpdateOperationsInput | string
-    actionDate?: DateTimeFieldUpdateOperationsInput | Date | string
-    actionReason?: NullableStringFieldUpdateOperationsInput | string | null
-    actionDetails?: NullableJsonNullValueInput | InputJsonValue
-    accessedBy?: NullableStringFieldUpdateOperationsInput | string | null
-    accessedByType?: NullableStringFieldUpdateOperationsInput | string | null
-    accessPurpose?: NullableStringFieldUpdateOperationsInput | string | null
-    dataTypesAccessed?: ConsentAuditLogUpdatedataTypesAccessedInput | string[]
-    accessDuration?: NullableIntFieldUpdateOperationsInput | number | null
-    accessLocation?: NullableStringFieldUpdateOperationsInput | string | null
+    patientId?: StringFieldUpdateOperationsInput | string
+    templateCode?: StringFieldUpdateOperationsInput | string
+    templateVersion?: StringFieldUpdateOperationsInput | string
+    purpose?: StringFieldUpdateOperationsInput | string
+    dataScope?: PatientConsentUpdatedataScopeInput | string[]
+    grantedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    withdrawnAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    withdrawnReason?: NullableStringFieldUpdateOperationsInput | string | null
+    withdrawnBy?: NullableStringFieldUpdateOperationsInput | string | null
+    signatoryType?: StringFieldUpdateOperationsInput | string
+    signatoryName?: NullableStringFieldUpdateOperationsInput | string | null
+    signatoryRelation?: NullableStringFieldUpdateOperationsInput | string | null
+    signatoryIdType?: NullableStringFieldUpdateOperationsInput | string | null
+    signatoryIdNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureMethod?: StringFieldUpdateOperationsInput | string
+    signatureData?: NullableStringFieldUpdateOperationsInput | string | null
+    signedDocumentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    signedDocumentKey?: NullableStringFieldUpdateOperationsInput | string | null
+    witnessName?: NullableStringFieldUpdateOperationsInput | string | null
+    witnessDesignation?: NullableStringFieldUpdateOperationsInput | string | null
+    witnessSignature?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedProcedureId?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedProcedureType?: NullableStringFieldUpdateOperationsInput | string | null
+    procedureNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    verifiedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    collectedBy?: StringFieldUpdateOperationsInput | string
+    collectedAt?: NullableStringFieldUpdateOperationsInput | string | null
     ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
     userAgent?: NullableStringFieldUpdateOperationsInput | string | null
-    deviceInfo?: NullableJsonNullValueInput | InputJsonValue
-    complianceChecked?: BoolFieldUpdateOperationsInput | boolean
-    complianceStatus?: NullableStringFieldUpdateOperationsInput | string | null
-    complianceNotes?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmTransactionId?: NullableStringFieldUpdateOperationsInput | string | null
-    abdmRequestId?: NullableStringFieldUpdateOperationsInput | string | null
-    isSuccessful?: BoolFieldUpdateOperationsInput | boolean
-    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ConsumableMovementCreateManyConsumableInput = {
@@ -328854,9 +322362,9 @@ export namespace Prisma {
      */
     export type MedicalRecordCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = MedicalRecordCountOutputTypeDefaultArgs<ExtArgs>
     /**
-     * @deprecated Use DigitalConsentCountOutputTypeDefaultArgs instead
+     * @deprecated Use ConsentFormTemplateCountOutputTypeDefaultArgs instead
      */
-    export type DigitalConsentCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = DigitalConsentCountOutputTypeDefaultArgs<ExtArgs>
+    export type ConsentFormTemplateCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ConsentFormTemplateCountOutputTypeDefaultArgs<ExtArgs>
     /**
      * @deprecated Use ConsumableCountOutputTypeDefaultArgs instead
      */
@@ -329082,21 +322590,13 @@ export namespace Prisma {
      */
     export type NotificationPreferenceArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = NotificationPreferenceDefaultArgs<ExtArgs>
     /**
-     * @deprecated Use DigitalConsentDefaultArgs instead
+     * @deprecated Use ConsentFormTemplateDefaultArgs instead
      */
-    export type DigitalConsentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = DigitalConsentDefaultArgs<ExtArgs>
+    export type ConsentFormTemplateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ConsentFormTemplateDefaultArgs<ExtArgs>
     /**
-     * @deprecated Use ConsentAuditLogDefaultArgs instead
+     * @deprecated Use PatientConsentDefaultArgs instead
      */
-    export type ConsentAuditLogArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ConsentAuditLogDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use ProcedureConsentDefaultArgs instead
-     */
-    export type ProcedureConsentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ProcedureConsentDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use ConsentTemplateDefaultArgs instead
-     */
-    export type ConsentTemplateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ConsentTemplateDefaultArgs<ExtArgs>
+    export type PatientConsentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PatientConsentDefaultArgs<ExtArgs>
     /**
      * @deprecated Use ConsumableDefaultArgs instead
      */

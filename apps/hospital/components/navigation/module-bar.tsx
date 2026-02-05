@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 /**
  * Module Bar Component
@@ -9,11 +9,21 @@
  * Requirements: 2.1, 2.2, 2.7
  */
 
-import React from 'react'
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { cn } from '@/lib/utils'
-import { Button } from '@healthai/ui'
+import React from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { cn } from "@/lib/utils";
+import {
+  Button,
+  Avatar,
+  AvatarFallback,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@healthai/ui";
 import {
   LayoutDashboard,
   Users,
@@ -26,19 +36,22 @@ import {
   Search,
   Bell,
   Command,
-} from 'lucide-react'
+  User,
+  LogOut,
+} from "lucide-react";
+import { ServiceURLs } from "@healthai/config";
 
 // =============================================================================
 // MODULE CONFIGURATION
 // =============================================================================
 
 export interface Module {
-  id: string
-  label: string
-  icon: React.ComponentType<{ className?: string }>
-  href: string
-  badge?: number
-  badgeVariant?: 'default' | 'destructive' | 'warning'
+  id: string;
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+  href: string;
+  badge?: number;
+  badgeVariant?: "default" | "destructive" | "warning";
 }
 
 /**
@@ -47,99 +60,154 @@ export interface Module {
  */
 export const MODULES: Module[] = [
   {
-    id: 'dashboard',
-    label: 'Dashboard',
+    id: "dashboard",
+    label: "Dashboard",
     icon: LayoutDashboard,
-    href: '/dashboard',
+    href: "/dashboard",
   },
   {
-    id: 'patients',
-    label: 'Patients',
+    id: "patients",
+    label: "Patients",
     icon: Users,
-    href: '/dashboard/patients',
+    href: "/dashboard/patients",
   },
   {
-    id: 'opd',
-    label: 'OPD',
+    id: "opd",
+    label: "OPD",
     icon: Stethoscope,
-    href: '/dashboard/opd',
+    href: "/dashboard/opd",
   },
   {
-    id: 'ipd',
-    label: 'IPD',
+    id: "ipd",
+    label: "IPD",
     icon: BedDouble,
-    href: '/dashboard/ipd',
+    href: "/dashboard/ipd",
   },
   {
-    id: 'emergency',
-    label: 'Emergency',
+    id: "emergency",
+    label: "Emergency",
     icon: Siren,
-    href: '/dashboard/emergency',
+    href: "/dashboard/emergency",
   },
   {
-    id: 'billing',
-    label: 'Billing',
+    id: "billing",
+    label: "Billing",
     icon: Receipt,
-    href: '/dashboard/billing',
+    href: "/dashboard/billing",
   },
   {
-    id: 'reports',
-    label: 'Reports',
+    id: "reports",
+    label: "Reports",
     icon: BarChart3,
-    href: '/dashboard/reports',
+    href: "/dashboard/reports",
   },
   {
-    id: 'settings',
-    label: 'Settings',
+    id: "settings",
+    label: "Settings",
     icon: Settings,
-    href: '/dashboard/settings',
+    href: "/dashboard/settings",
   },
-]
+];
 
 // =============================================================================
 // MODULE BAR COMPONENT
 // =============================================================================
 
 interface ModuleBarProps {
-  hospitalName?: string
-  hospitalLogo?: string
+  hospitalName?: string;
+  hospitalLogo?: string;
   user?: {
-    name: string
-    avatar?: string
-    initials: string
-  }
-  onCommandPaletteOpen?: () => void
-  notifications?: number
+    name: string;
+    firstName?: string;
+    lastName?: string;
+    avatar?: string;
+    initials: string;
+    email?: string;
+    role?: string;
+  };
+  onCommandPaletteOpen?: () => void;
+  notifications?: number;
   /** Dynamic badge counts for modules (keyed by module id) */
-  moduleBadges?: Record<string, { count: number; variant?: 'default' | 'destructive' | 'warning' }>
+  moduleBadges?: Record<
+    string,
+    { count: number; variant?: "default" | "destructive" | "warning" }
+  >;
+}
+
+/**
+ * Get initials from first name and last name
+ * Returns first letter of first name + first letter of last name
+ */
+function getInitials(
+  firstName?: string,
+  lastName?: string,
+  fallbackName?: string,
+): string {
+  if (firstName && lastName) {
+    return `${firstName[0]}${lastName[0]}`.toUpperCase();
+  }
+  if (firstName) {
+    return firstName.substring(0, 2).toUpperCase();
+  }
+  if (fallbackName) {
+    const parts = fallbackName.split(" ");
+    if (parts.length >= 2) {
+      return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+    }
+    return fallbackName.substring(0, 2).toUpperCase();
+  }
+  return "U";
+}
+
+/**
+ * Handle logout - calls auth gateway logout API and redirects to login
+ */
+async function handleLogout() {
+  try {
+    const authGatewayUrl = ServiceURLs.authGateway.public;
+
+    await fetch(`${authGatewayUrl}/api/auth/logout`, {
+      method: "POST",
+      credentials: "include",
+    });
+
+    window.location.href = `${authGatewayUrl}/login`;
+  } catch (error) {
+    console.error("[Logout] Error:", error);
+    // Show error message to user
+    alert("Logout failed. Please try refreshing the page or contact support.");
+  }
 }
 
 export function ModuleBar({
-  hospitalName = 'Hospital',
+  hospitalName = "Hospital",
   hospitalLogo,
   user,
   onCommandPaletteOpen,
   notifications = 0,
   moduleBadges = {},
 }: ModuleBarProps) {
-  const pathname = usePathname()
+  const pathname = usePathname();
 
   // Determine active module based on pathname (Requirement 2.2)
   const activeModule = MODULES.find(
-    (m) => pathname === m.href || pathname?.startsWith(m.href + '/')
-  )
+    (m) => pathname === m.href || pathname?.startsWith(m.href + "/"),
+  );
 
   // Merge static badges with dynamic badges
   const getModuleBadge = (module: Module) => {
-    const dynamicBadge = moduleBadges[module.id]
+    const dynamicBadge = moduleBadges[module.id];
     if (dynamicBadge) {
-      return { count: dynamicBadge.count, variant: dynamicBadge.variant || 'default' }
+      return {
+        count: dynamicBadge.count,
+        variant: dynamicBadge.variant || "default",
+      };
     }
     if (module.badge) {
-      return { count: module.badge, variant: module.badgeVariant || 'default' }
+      return { count: module.badge, variant: module.badgeVariant || "default" };
     }
-    return null
-  }
+    return null;
+  };
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-card">
@@ -197,26 +265,77 @@ export function ModuleBar({
               <Bell className="h-5 w-5" />
               {notifications > 0 && (
                 <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-destructive text-destructive-foreground text-[10px] font-medium flex items-center justify-center">
-                  {notifications > 9 ? '9+' : notifications}
+                  {notifications > 9 ? "9+" : notifications}
                 </span>
               )}
             </Button>
 
-            {/* User Avatar */}
+            {/* User Avatar with Dropdown */}
             {user && (
-              <Button variant="ghost" size="icon" className="rounded-full">
-                {user.avatar ? (
-                  <img
-                    src={user.avatar}
-                    alt={user.name}
-                    className="h-8 w-8 rounded-full object-cover"
-                  />
-                ) : (
-                  <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-medium text-sm">
-                    {user.initials}
-                  </div>
-                )}
-              </Button>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    className="flex items-center gap-2 pl-0 pr-2"
+                  >
+                    <Avatar className="h-8 w-8 bg-primary">
+                      {user.avatar ? (
+                        <img
+                          src={user.avatar}
+                          alt={user.name}
+                          className="h-8 w-8 rounded-full object-cover"
+                        />
+                      ) : (
+                        <AvatarFallback className="bg-primary text-primary-foreground text-xs">
+                          {getInitials(
+                            user.firstName,
+                            user.lastName,
+                            user.name,
+                          )}
+                        </AvatarFallback>
+                      )}
+                    </Avatar>
+                    <div className="hidden md:block text-left">
+                      <p className="text-sm font-medium">{user.name}</p>
+                      {user.role && (
+                        <p className="text-xs text-muted-foreground capitalize">
+                          {user.role.replace(/_/g, " ")}
+                        </p>
+                      )}
+                    </div>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-56">
+                  <DropdownMenuLabel>
+                    <div className="flex flex-col space-y-1">
+                      <p className="text-sm font-medium">{user.name}</p>
+                      {user.email && (
+                        <p className="text-xs text-muted-foreground">
+                          {user.email}
+                        </p>
+                      )}
+                    </div>
+                  </DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild>
+                    <Link
+                      href="/dashboard/settings/profile"
+                      className="flex items-center cursor-pointer"
+                    >
+                      <User className="mr-2 h-4 w-4" />
+                      My Profile
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem
+                    onClick={handleLogout}
+                    className="flex items-center cursor-pointer text-destructive focus:text-destructive"
+                  >
+                    <LogOut className="mr-2 h-4 w-4" />
+                    Sign Out
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             )}
           </div>
         </div>
@@ -224,19 +343,19 @@ export function ModuleBar({
         {/* Module Tabs - Requirement 2.2: Active module highlighting */}
         <nav className="flex items-center gap-1 overflow-x-auto pb-1 -mb-[1px]">
           {MODULES.map((module) => {
-            const isActive = activeModule?.id === module.id
-            const Icon = module.icon
-            const badge = getModuleBadge(module)
+            const isActive = activeModule?.id === module.id;
+            const Icon = module.icon;
+            const badge = getModuleBadge(module);
 
             return (
               <Link
                 key={module.id}
                 href={module.href}
                 className={cn(
-                  'flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap',
+                  "flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap",
                   isActive
-                    ? 'bg-primary/10 text-primary'
-                    : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                    ? "bg-primary/10 text-primary"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
               >
                 <Icon className="h-4 w-4" />
@@ -245,35 +364,35 @@ export function ModuleBar({
                 {badge && badge.count > 0 && (
                   <span
                     className={cn(
-                      'ml-1 px-1.5 py-0.5 rounded-full text-[10px] font-medium',
-                      badge.variant === 'destructive'
-                        ? 'bg-destructive text-destructive-foreground'
-                        : badge.variant === 'warning'
-                          ? 'bg-warning text-warning-foreground'
-                          : 'bg-muted text-muted-foreground'
+                      "ml-1 px-1.5 py-0.5 rounded-full text-[10px] font-medium",
+                      badge.variant === "destructive"
+                        ? "bg-destructive text-destructive-foreground"
+                        : badge.variant === "warning"
+                          ? "bg-warning text-warning-foreground"
+                          : "bg-muted text-muted-foreground",
                     )}
                   >
                     {badge.count}
                   </span>
                 )}
               </Link>
-            )
+            );
           })}
         </nav>
       </div>
     </header>
-  )
+  );
 }
 
 /**
  * Get the active module ID from a pathname
  */
 export function getActiveModuleId(pathname: string | null): string {
-  if (!pathname) return 'dashboard'
-  
+  if (!pathname) return "dashboard";
+
   const module = MODULES.find(
-    (m) => pathname === m.href || pathname.startsWith(m.href + '/')
-  )
-  
-  return module?.id || 'dashboard'
+    (m) => pathname === m.href || pathname.startsWith(m.href + "/"),
+  );
+
+  return module?.id || "dashboard";
 }

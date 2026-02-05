@@ -107,11 +107,13 @@ enum GovernmentSchemeType {
 
 // Consent Management
 enum ConsentType {
+  TREATMENT
   DATA_SHARING
   TELEMEDICINE
   RESEARCH
   INSURANCE
   MARKETING
+  SENSITIVE
   SURGERY
   ANESTHESIA
   BLOOD_TRANSFUSION
@@ -2276,420 +2278,140 @@ model NotificationPreference {
   @@map("notification_preferences")
 }
 
-// Digital Consent Management and Compliance Models
-// This file contains DigitalConsent, ConsentAuditLog, ProcedureConsent, and ConsentTemplate models
-// for ABDM and DISHA Act compliance
+// Consent Management Models
+// This file contains consent-related models for DPDP Act 2023 compliance
+//
+// Models:
+// - ConsentFormTemplate: Admin-defined templates with trigger rules, signature methods, data scope
+// - PatientConsent: Actual consent records granted by patients
 
 // ============================================================================
-// DIGITAL CONSENT MODEL
+// CONSENT FORM TEMPLATE MODEL (Admin-defined templates)
 // ============================================================================
 
-model DigitalConsent {
+model ConsentFormTemplate {
   id       String @id @default(cuid())
   tenantId String
 
-  // Patient Information
-  patientId String
+  // Identity
+  code    String // CONSENT_TREATMENT_GENERAL
+  name    String // "General Treatment Consent"
+  version String // "2.1"
 
-  // Consent Type and Purpose
-  consentType ConsentType // DATA_SHARING, TELEMEDICINE, RESEARCH, INSURANCE, MARKETING, SURGERY, ANESTHESIA, BLOOD_TRANSFUSION, PROCEDURE
-  purpose     String      @db.Text // Detailed purpose of consent
+  // Classification
+  consentType ConsentType // treatment, procedure, insurance, research, marketing, sensitive
+  category    String? // general, surgical, diagnostic
 
-  // Data Types (for data sharing consents)
-  dataTypes String[] // medical_records, lab_reports, prescriptions, imaging, vitals, diagnoses, procedures, medications, allergies, immunizations
-
-  // Parties Involved
-  grantedTo     String? // HIU ID, organization name, or entity receiving consent
-  grantedBy     String // Patient ID or guardian ID
-  grantedByType String  @default("patient") // patient, guardian, legal_representative
-
-  // Consent Lifecycle
-  status        ConsentStatus // ACTIVE, EXPIRED, REVOKED, PENDING
-  grantedAt     DateTime      @default(now())
-  expiresAt     DateTime? // Expiry date for time-bound consents
-  revokedAt     DateTime? // Date when consent was revoked
-  revokedBy     String? // User ID who revoked the consent
-  revokedReason String?       @db.Text // Reason for revocation
-
-  // ABDM Integration (Ayushman Bharat Digital Mission)
-  abdmConsentId        String? @unique // ABDM consent ID
-  abdmConsentArtifact  Json? // ABDM consent artifact (JSON structure as per ABDM specs)
-  abdmHiuId            String? // Health Information User ID
-  abdmHipId            String? // Health Information Provider ID
-  abdmConsentManagerId String? // Consent Manager ID
-  abdmRequestId        String? // ABDM request ID
-  abdmLinked           Boolean @default(false) // Whether consent is linked to ABDM
-
-  // Consent Scope
-  scopeStartDate DateTime? // Start date for data access period
-  scopeEndDate   DateTime? // End date for data access period
-  frequency      String? // one_time, recurring, continuous
-  frequencyUnit  String? // hour, day, week, month, year
-  frequencyValue Int? // Number of times (e.g., 3 times per month)
-
-  // Digital Signatures
-  patientSignature   String? // Digital signature or signature image URL
-  patientSignedAt    DateTime?
-  guardianSignature  String? // Guardian signature (for minors or dependents)
-  guardianName       String? // Guardian name
-  guardianRelation   String? // Guardian relationship to patient
-  guardianSignedAt   DateTime?
-  witnessSignature   String? // Witness signature
-  witnessName        String? // Witness name
-  witnessDesignation String? // Witness designation (e.g., "Nurse", "Doctor")
-  witnessSignedAt    DateTime?
-  doctorSignature    String? // Doctor signature (for procedure consents)
-  doctorName         String? // Doctor name
-  doctorSignedAt     DateTime?
-
-  // Consent Form Details
-  consentFormUrl     String? // URL to consent form template
-  consentFormVersion String? // Version of consent form used
-  consentLanguage    String  @default("en") // Language of consent form
-  consentFormSigned  Boolean @default(false) // Whether physical form was signed
-  signedFormUrl      String? // URL to signed consent form scan
-
-  // IP and Device Information (for audit)
-  ipAddress  String? // IP address from which consent was granted
-  userAgent  String? @db.Text // Browser/device user agent
-  deviceInfo Json? // Additional device information
-
-  // Consent Validity
-  isValid           Boolean   @default(true) // Whether consent is currently valid
-  validityCheckedAt DateTime?
-  validityNotes     String?   @db.Text
-
-  // Access Control
-  accessRestrictions Json? // JSON defining access restrictions (time-based, location-based, etc.)
-  dataMinimization   Boolean @default(true) // Whether data minimization principle is applied
-
-  // Compliance Flags
-  isDISHACompliant Boolean @default(true) // DISHA Act compliance
-  isABDMCompliant  Boolean @default(false) // ABDM compliance
-  isGDPRCompliant  Boolean @default(false) // GDPR compliance (if applicable)
-  isHIPAACompliant Boolean @default(false) // HIPAA compliance (if applicable)
-
-  // Notification Preferences
-  notifyOnAccess Boolean @default(true) // Notify patient when data is accessed
-  notifyOnExpiry Boolean @default(true) // Notify patient before consent expires
-  notifyOnRevoke Boolean @default(true) // Notify parties when consent is revoked
-
-  // Linked Records
-  linkedAdmissionId   String? // Link to admission (for procedure consents)
-  linkedAppointmentId String? // Link to appointment
-  linkedProcedureId   String? // Link to specific procedure
-
-  // Status
-  isActive Boolean @default(true)
-
-  // Remarks
-  remarks String? @db.Text
-
-  // Timestamps
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  createdBy String? // User ID who created the consent record
-  updatedBy String? // User ID who last updated the record
-
-  // Relations
-  auditLogs ConsentAuditLog[]
-
-  @@index([tenantId])
-  @@index([tenantId, patientId])
-  @@index([tenantId, consentType])
-  @@index([tenantId, status])
-  @@index([patientId])
-  @@index([consentType])
-  @@index([status])
-  @@index([expiresAt])
-  @@index([grantedAt])
-  @@index([abdmConsentId])
-  @@index([isActive])
-  @@index([tenantId, patientId, consentType, status])
-  @@map("digital_consents")
-}
-
-// ============================================================================
-// CONSENT AUDIT LOG MODEL
-// ============================================================================
-
-model ConsentAuditLog {
-  id       String @id @default(cuid())
-  tenantId String
-
-  // Consent Reference
-  digitalConsentId String
-
-  // Action Details
-  action       String // granted, accessed, modified, revoked, expired, renewed, viewed, downloaded, shared
-  actionBy     String // User ID who performed the action
-  actionByType String   @default("user") // user, system, patient, external_entity
-  actionDate   DateTime @default(now())
-
-  // Action Context
-  actionReason  String? @db.Text // Reason for the action
-  actionDetails Json? // Additional details about the action
-
-  // Access Details (for 'accessed' actions)
-  accessedBy        String? // Entity that accessed the data
-  accessedByType    String? // hiu, doctor, nurse, lab, pharmacy, insurance, tpa, external
-  accessPurpose     String? // Purpose of access
-  dataTypesAccessed String[] // Types of data accessed
-  accessDuration    Int? // Duration of access in seconds
-  accessLocation    String? // Location from where data was accessed
-
-  // IP and Device Information
-  ipAddress  String? // IP address
-  userAgent  String? @db.Text // Browser/device user agent
-  deviceInfo Json? // Additional device information
-
-  // Compliance
-  complianceChecked Boolean @default(false) // Whether compliance was verified
-  complianceStatus  String? // compliant, non_compliant, warning
-  complianceNotes   String? @db.Text
-
-  // ABDM Integration
-  abdmTransactionId String? // ABDM transaction ID (if applicable)
-  abdmRequestId     String? // ABDM request ID
-
-  // Status
-  isSuccessful Boolean @default(true) // Whether action was successful
-  errorMessage String? @db.Text // Error message if action failed
-
-  // Timestamps
-  createdAt DateTime @default(now())
-
-  // Relations
-  digitalConsent DigitalConsent @relation(fields: [digitalConsentId], references: [id], onDelete: Cascade)
-
-  @@index([tenantId])
-  @@index([digitalConsentId])
-  @@index([tenantId, digitalConsentId])
-  @@index([action])
-  @@index([actionBy])
-  @@index([actionDate])
-  @@index([accessedBy])
-  @@index([tenantId, action, actionDate])
-  @@map("consent_audit_logs")
-}
-
-// ============================================================================
-// PROCEDURE CONSENT MODEL
-// ============================================================================
-
-model ProcedureConsent {
-  id       String @id @default(cuid())
-  tenantId String
-
-  // Patient and Procedure Information
-  patientId   String
-  admissionId String? // Link to admission (if IPD procedure)
-  procedureId String? // Link to specific procedure/surgery
-
-  // Consent Type
-  consentType   ConsentType // SURGERY, ANESTHESIA, BLOOD_TRANSFUSION, PROCEDURE
-  procedureName String // Name of the procedure
-  procedureCode String? // Procedure code (CPT, ICD-10-PCS, etc.)
-
-  // Procedure Details
-  procedureDescription  String  @db.Text // Detailed description of the procedure
-  procedureRisks        String  @db.Text // Risks associated with the procedure
-  procedureBenefits     String  @db.Text // Benefits of the procedure
-  procedureAlternatives String  @db.Text // Alternative treatment options
-  expectedOutcome       String? @db.Text // Expected outcome
-  recoveryTime          String? // Expected recovery time
-
-  // Anesthesia Details (for anesthesia consents)
-  anesthesiaType     String? // general, regional, local, sedation
-  anesthesiaRisks    String? @db.Text // Risks specific to anesthesia
-  anesthesiologist   String? // Anesthesiologist name
-  anesthesiologistId String? // Anesthesiologist user ID
-
-  // Blood Transfusion Details (for blood transfusion consents)
-  bloodType         String? // A+, A-, B+, B-, AB+, AB-, O+, O-
-  bloodComponents   String[] // whole_blood, packed_cells, platelets, plasma, cryoprecipitate
-  transfusionReason String?  @db.Text // Reason for transfusion
-  transfusionRisks  String?  @db.Text // Risks specific to transfusion
-  bloodSourceType   String? // donor, blood_bank, autologous
-
-  // Surgeon/Doctor Information
-  surgeonName       String? // Primary surgeon name
-  surgeonId         String? // Primary surgeon user ID
-  assistantSurgeons String[] // Names of assistant surgeons
-  consultingDoctors String[] // Names of consulting doctors
-
-  // Scheduled Date and Time
-  scheduledDate     DateTime?
-  scheduledTime     String? // Time of procedure
-  estimatedDuration Int? // Estimated duration in minutes
-
-  // Consent Status
-  status        ConsentStatus // ACTIVE, EXPIRED, REVOKED, PENDING
-  grantedAt     DateTime      @default(now())
-  expiresAt     DateTime? // Expiry date (usually 30 days for surgical consents)
-  revokedAt     DateTime?
-  revokedBy     String?
-  revokedReason String?       @db.Text
-
-  // Digital Signatures
-  patientSignature   String? // Digital signature or signature image URL
-  patientSignedAt    DateTime?
-  patientUnderstands Boolean   @default(false) // Patient confirms understanding
-  guardianSignature  String? // Guardian signature (for minors)
-  guardianName       String?
-  guardianRelation   String?
-  guardianSignedAt   DateTime?
-  witnessSignature   String? // Witness signature
-  witnessName        String?
-  witnessDesignation String?
-  witnessSignedAt    DateTime?
-  doctorSignature    String? // Doctor/surgeon signature
-  doctorName         String?
-  doctorSignedAt     DateTime?
-
-  // Consent Form Details
-  consentFormUrl     String? // URL to consent form template
-  consentFormVersion String? // Version of consent form
-  consentLanguage    String  @default("en") // Language of consent
-  signedFormUrl      String? // URL to signed form scan
-
-  // Patient Acknowledgements
-  risksExplained        Boolean @default(false) // Risks were explained to patient
-  benefitsExplained     Boolean @default(false) // Benefits were explained
-  alternativesExplained Boolean @default(false) // Alternatives were explained
-  questionsAnswered     Boolean @default(false) // Patient's questions were answered
-  patientQuestions      String? @db.Text // Patient's questions (if any)
-
-  // Special Conditions
-  hasAllergies            Boolean @default(false) // Patient has allergies
-  allergyDetails          String? @db.Text // Allergy details
-  hasChronicConditions    Boolean @default(false) // Patient has chronic conditions
-  chronicConditionDetails String? @db.Text // Chronic condition details
-  currentMedications      String? @db.Text // Current medications
-  previousSurgeries       String? @db.Text // Previous surgeries
-
-  // Emergency Contact (for procedure)
-  emergencyContactName     String?
-  emergencyContactPhone    String?
-  emergencyContactRelation String?
-
-  // IP and Device Information
-  ipAddress  String?
-  userAgent  String? @db.Text
-  deviceInfo Json?
-
-  // Compliance
-  isDISHACompliant Boolean @default(true)
-  isNABLCompliant  Boolean @default(false) // NABL compliance (if applicable)
-  isJCICompliant   Boolean @default(false) // JCI compliance (if applicable)
-
-  // Status
-  isActive Boolean @default(true)
-
-  // Remarks
-  remarks String? @db.Text
-
-  // Timestamps
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  createdBy String? // User ID who created the consent
-  updatedBy String? // User ID who last updated
-
-  @@index([tenantId])
-  @@index([tenantId, patientId])
-  @@index([tenantId, consentType])
-  @@index([tenantId, status])
-  @@index([patientId])
-  @@index([admissionId])
-  @@index([procedureId])
-  @@index([consentType])
-  @@index([status])
-  @@index([scheduledDate])
-  @@index([surgeonId])
-  @@index([isActive])
-  @@index([tenantId, patientId, consentType, status])
-  @@map("procedure_consents")
-}
-
-// ============================================================================
-// CONSENT TEMPLATE MODEL
-// ============================================================================
-
-model ConsentTemplate {
-  id       String @id @default(cuid())
-  tenantId String
-
-  // Template Information
-  templateName String // Name of the template
-  templateCode String // Unique code for the template
-  consentType  ConsentType // Type of consent this template is for
-  category     String // medical, administrative, research, marketing, data_sharing
-
-  // Template Content
-  title           String // Title of the consent form
-  description     String @db.Text // Description of what the consent covers
-  content         String @db.Text // Full content of the consent form (can include HTML/Markdown)
-  contentLanguage String @default("en") // Primary language of the template
-
-  // Multi-lingual Support
-  translations Json? // JSON object with translations in different languages
-
-  // Template Sections
-  sections Json? // JSON array of sections (introduction, risks, benefits, alternatives, etc.)
-
-  // Required Fields
-  requiredSignatures String[] // patient, guardian, witness, doctor, anesthesiologist
-  requiredFields     String[] // Fields that must be filled
-
-  // Template Version
-  version           String // Version number (e.g., "1.0", "2.1")
-  versionDate       DateTime @default(now()) // Date of this version
-  previousVersionId String? // Link to previous version (for version history)
+  // Trigger Rules
+  triggerEvent String // registration, admission, pre_surgery, on_demand
+  isRequired   Boolean  @default(false)
+  departments  String[] // ["all"] or specific department IDs
 
   // Validity
-  validFrom  DateTime  @default(now())
-  validUntil DateTime? // Expiry date for the template
-  isActive   Boolean   @default(true)
-  isDefault  Boolean   @default(false) // Default template for this consent type
+  defaultDurationDays Int? // null = indefinite
+  isRenewable         Boolean @default(true)
 
-  // Compliance
-  isDISHACompliant Boolean @default(true)
-  isABDMCompliant  Boolean @default(false)
-  complianceNotes  String? @db.Text
+  // Signature Rules
+  allowedSignatories String[] // ["patient", "guardian", "legal_rep"]
+  witnessRequired    Boolean  @default(false)
+  signatureMethods   String[] // ["digital", "physical", "aadhaar_esign"]
 
-  // Approval Workflow
-  isApproved    Boolean   @default(false)
-  approvedBy    String? // User ID who approved
-  approvedAt    DateTime?
-  approvalNotes String?   @db.Text
+  // Data Scope
+  dataScope String[] // ["medical_records", "lab_results", "prescriptions"]
 
-  // Usage Statistics
-  usageCount Int       @default(0) // Number of times template has been used
-  lastUsedAt DateTime?
+  // Content (multi-language)
+  content Json // { "en": { "title": "...", "body": "..." }, "hi": {...} }
 
-  // Template File
-  templateFileUrl String? // URL to template file (PDF, DOCX, etc.)
-  templateFormat  String? // pdf, docx, html, markdown
+  // Status
+  isActive      Boolean   @default(true)
+  effectiveFrom DateTime  @default(now())
+  effectiveTo   DateTime?
 
-  // Remarks
-  remarks String? @db.Text
-
-  // Timestamps
+  // Audit
+  createdBy String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  createdBy String? // User ID who created the template
-  updatedBy String? // User ID who last updated
 
-  @@unique([tenantId, templateCode, version])
-  @@index([tenantId])
-  @@index([tenantId, consentType])
+  // Relations
+  consents PatientConsent[]
+
+  @@unique([tenantId, code, version])
   @@index([tenantId, isActive])
-  @@index([consentType])
-  @@index([templateCode])
-  @@index([isActive])
-  @@index([isDefault])
-  @@index([version])
-  @@map("consent_templates")
+  @@index([tenantId, triggerEvent])
+  @@index([tenantId, consentType])
+  @@map("consent_form_templates")
+}
+
+// ============================================================================
+// PATIENT CONSENT MODEL (Actual consent records)
+// ============================================================================
+
+model PatientConsent {
+  id         String @id @default(cuid())
+  tenantId   String
+  patientId  String
+  templateId String
+
+  // Consent Details (denormalized for quick access)
+  templateCode    String
+  templateVersion String
+  purpose         String // Consent type from template
+  dataScope       String[] // What data this consent covers
+
+  // Validity
+  grantedAt       DateTime  @default(now())
+  expiresAt       DateTime?
+  withdrawnAt     DateTime?
+  withdrawnReason String?
+  withdrawnBy     String? // User who processed withdrawal
+
+  // Signatory Info
+  signatoryType     String // patient, guardian, legal_rep
+  signatoryName     String? // Name if not patient
+  signatoryRelation String? // parent, spouse, legal_guardian
+  signatoryIdType   String? // aadhaar, pan, passport
+  signatoryIdNumber String? // Encrypted
+
+  // Signature
+  signatureMethod   String // digital, physical, aadhaar_esign
+  signatureData     String? @db.Text // Base64 of digital signature image
+  signedDocumentUrl String? // S3 URL for uploaded physical form
+  signedDocumentKey String? // S3 key for deletion
+
+  // Witness (if required)
+  witnessName        String?
+  witnessDesignation String?
+  witnessSignature   String? @db.Text // Base64 of witness signature
+
+  // Procedure Link (for procedure-specific consents)
+  linkedProcedureId   String?
+  linkedProcedureType String? // surgery, anesthesia, transfusion
+  procedureNotes      String? @db.Text
+
+  // Verification (for physical uploads)
+  verifiedBy String? // Staff who verified physical signature
+  verifiedAt DateTime?
+
+  // Collection Context
+  collectedBy String // Staff who collected consent
+  collectedAt String? // Location/department
+  ipAddress   String?
+  userAgent   String? @db.Text
+
+  // Audit
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  template ConsentFormTemplate @relation(fields: [templateId], references: [id])
+
+  @@index([tenantId, patientId])
+  @@index([tenantId, purpose])
+  @@index([tenantId, templateCode])
+  @@index([patientId, purpose])
+  @@index([expiresAt])
+  @@index([withdrawnAt])
+  @@map("patient_consents")
 }
 
 // Consumables and Assets Management Models
