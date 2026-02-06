@@ -11,6 +11,7 @@ import {
   Users,
   FolderTree,
   FileText,
+  ClipboardList,
 } from "lucide-react";
 
 import { getCurrentUser } from "@/lib/auth";
@@ -80,6 +81,13 @@ const SETTINGS_ITEMS = [
     icon: FileText,
     href: "/dashboard/settings/consent-templates",
     description: "Manage consent form templates for DPDP compliance",
+  },
+  {
+    id: "survey-templates",
+    label: "Survey Templates",
+    icon: ClipboardList,
+    href: "/dashboard/settings/survey-templates",
+    description: "Manage patient feedback survey templates and questions",
   },
   {
     id: "integrations",

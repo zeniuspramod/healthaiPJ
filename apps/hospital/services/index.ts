@@ -58,6 +58,7 @@ export {
   staffCategoryEnum,
   employmentTypeEnum,
   staffStatusEnum,
+  accessStatusEnum,
   validateCreateStaffMemberRequest,
   validateUpdateStaffMemberRequest,
   validateQueryStaffMemberParams,
@@ -69,6 +70,7 @@ export {
   type StaffCategory,
   type EmploymentType,
   type StaffStatus,
+  type AccessStatus,
 } from "./staff-member/staff-member.contract";
 
 export {
@@ -325,3 +327,33 @@ export {
 // Import them directly in API routes:
 // import { UserRoleService } from '@/services/user-role/user-role.service'
 // import { UserRoleRepository } from '@/services/user-role/user-role.repository'
+
+// Staff Provisioning domain
+export {
+  MINIMAL_DATA_DEFAULTS,
+  provisionStaffRequestSchema,
+  grantAccessRequestSchema,
+  linkOrphanedUserRequestSchema,
+  revokeAccessRequestSchema,
+  updateRolesRequestSchema,
+  validateProvisionStaffRequest,
+  validateGrantAccessRequest,
+  validateLinkOrphanedUserRequest,
+  validateRevokeAccessRequest,
+  validateUpdateRolesRequest,
+  type ProvisionStaffRequest,
+  type GrantAccessRequest,
+  type LinkOrphanedUserRequest,
+  type RevokeAccessRequest,
+  type UpdateRolesRequest,
+} from "./staff-provisioning/staff-provisioning.contract";
+
+export {
+  StaffProvisioningErrorCodes,
+  StaffProvisioningError,
+  isStaffProvisioningError,
+} from "./staff-provisioning/staff-provisioning.errors";
+
+// DO NOT export StaffProvisioningService here!
+// Import it directly in API routes:
+// import { StaffProvisioningService } from '@/services/staff-provisioning/staff-provisioning.service'

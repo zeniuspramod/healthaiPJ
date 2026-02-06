@@ -121,7 +121,7 @@ async function handleGet(request: Request) {
       description: `Listed departments with ${result.data?.length || 0} results`,
     });
 
-    return NextResponse.json({ success: true, ...result });
+    return successResponse(result);
   } catch (error) {
     return handleError(error);
   }

@@ -61,10 +61,10 @@ export const createRateListRequestSchema = z.object({
     .array(applicabilityEnum)
     .min(1, "At least one applicability required"),
   roomCategory: roomCategoryEnum.optional().nullable(),
-  priority: z.coerce.number().int().min(1).max(100).default(1),
+  priority: z.coerce.number().int().min(1).max(100).optional().default(1),
   effectiveFrom: z.coerce.date(),
   effectiveTo: z.coerce.date().optional().nullable(),
-  isDefault: z.boolean().default(false),
+  isDefault: z.boolean().optional().default(false),
 });
 
 export const updateRateListRequestSchema = createRateListRequestSchema
@@ -116,11 +116,11 @@ export const createRateListItemRequestSchema = z.object({
   superDeluxePrice: z.coerce.number().min(0).optional().nullable(),
   icuPrice: z.coerce.number().min(0).optional().nullable(),
   // Unit and quantity
-  unit: unitEnum.default("per_service"),
-  quantity: z.coerce.number().min(0).default(1),
+  unit: unitEnum.optional().default("per_service"),
+  quantity: z.coerce.number().min(0).optional().default(1),
   // Tax
-  isTaxable: z.boolean().default(true),
-  gstRate: z.coerce.number().min(0).max(28).default(0),
+  isTaxable: z.boolean().optional().default(true),
+  gstRate: z.coerce.number().min(0).max(28).optional().default(0),
   hsnCode: z
     .string()
     .regex(/^\d{4,8}$/)

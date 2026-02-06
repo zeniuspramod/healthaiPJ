@@ -88,14 +88,16 @@ export interface RoleResponse {
 // ============================================================================
 
 const MODULE_PERMISSION_MAP: Record<string, string[]> = {
+  dashboard: ["patient:read", "appointment:read"], // Dashboard needs basic read access
   patients: ["patient:read", "patient:list"],
   appointments: ["appointment:read", "appointment:list"],
   opd: ["appointment:read", "appointment:list"],
   ipd: ["admission:read", "admission:list"],
+  emergency: ["patient:read", "appointment:read"], // Emergency needs patient and appointment access
   billing: ["billing:read", "billing:list"],
+  reports: ["audit_log:read", "financial_reports:read"],
   staff: ["staff:read", "staff:list"],
   settings: ["hospital_config:read", "role:read"],
-  reports: ["audit_log:read", "financial_reports:read"],
 };
 
 // ============================================================================

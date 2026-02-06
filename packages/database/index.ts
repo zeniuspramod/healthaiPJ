@@ -18,18 +18,21 @@ export {
   getTenantContext,
   getDiagnosticTenantContext,
   disconnectAll,
+  registerDisconnectHandlers,
 } from "./src/factories/client-factory";
 
 export {
   sharedDentalDb,
   getDentalTenantContext,
   disconnectDentalClients,
+  registerDentalDisconnectHandlers,
 } from "./src/factories/dental-client";
 
 export {
   sharedHospitalDb,
   getHospitalTenantContext,
   disconnectHospitalClients,
+  registerHospitalDisconnectHandlers,
   type HospitalTenantContext,
 } from "./src/factories/hospital-client";
 

@@ -63,7 +63,7 @@ export function RateListItemForm({
   const [isSaving, setIsSaving] = useState(false);
   const { data: categoriesData } = useServiceCategories({ pageSize: 100 });
 
-  const form = useForm<Omit<CreateRateListItemRequest, "rateListId">>({
+  const form = useForm({
     resolver: zodResolver(
       createRateListItemRequestSchema.omit({ rateListId: true }),
     ),

@@ -25,4 +25,5 @@ export * from "./use-role";
 export * from "./use-service-category";
 export * from "./use-shift";
 export * from "./use-staff-member";
+export * from "./use-staff-provisioning";
 export * from "./use-staff-shift-assignment";

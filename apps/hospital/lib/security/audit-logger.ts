@@ -86,6 +86,7 @@ export enum AuditResource {
   SERVICE_CATEGORY = "service_category",
   RATE_LIST = "rate_list",
   CONSENT_TEMPLATE = "consent_template",
+  SURVEY_TEMPLATE = "survey_template",
 }
 
 // ============================================================================

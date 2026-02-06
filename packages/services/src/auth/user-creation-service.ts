@@ -11,6 +11,39 @@ import { AuthIdentityService } from "./auth-identity-service";
 import { UserValidationService } from "../validation/user-validation-service";
 import bcrypt from "bcryptjs";
 
+// ---------------------------------------------------------------------------
+// CONSTANTS — Hospital Staff Provisioning Defaults
+// ---------------------------------------------------------------------------
+
+const HOSPITAL_STAFF_DEFAULTS = {
+  category: "admin",
+  employmentType: "full_time",
+  designation: "Hospital Administrator",
+  status: "active",
+} as const;
+
+const EMPLOYEE_ID_PREFIX = "EMP";
+const EMPLOYEE_ID_PAD_LENGTH = 4;
+const HOSPITAL_ADMIN_ROLE_NAME = "admin";
+
+/** Minimal Prisma client shape needed by hospital staff provisioning helpers */
+interface HospitalStaffDb {
+  staffMember: {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    findFirst: (...args: any[]) => Promise<{ employeeId: string } | null>;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    create: (...args: any[]) => Promise<unknown>;
+  };
+  role: {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    findUnique: (...args: any[]) => Promise<{ id: string } | null>;
+  };
+  userRole: {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    create: (...args: any[]) => Promise<unknown>;
+  };
+}
+
 export interface CreateUserInput {
   email: string;
   password?: string;
@@ -249,8 +282,20 @@ export class UserCreationService {
         },
       });
 
+      // Provision StaffMember + admin UserRole for the hospital admin (Req 2.1, 2.2)
+      try {
+        await this.provisionHospitalStaff(db, input, user.id);
+      } catch (staffError) {
+        console.error(
+          `[UserCreation] StaffMember/UserRole creation failed. Rolling back hospital user ${user.id}`,
+          staffError,
+        );
+        await this.rollbackProfile(input, user.id);
+        throw staffError;
+      }
+
       console.log(
-        `[UserCreation] Successfully created user in hospital DB: ${user.id}`,
+        `[UserCreation] Successfully created user + staff in hospital DB: ${user.id}`,
       );
       return user.id;
     }
@@ -340,6 +385,84 @@ export class UserCreationService {
     }
 
     throw new Error("Invalid Target for User Creation");
+  }
+
+  /**
+   * Generate the next sequential employee ID for a hospital tenant.
+   * Replicates StaffMemberRepository.getNextEmployeeId() logic inline
+   * since we cannot import from the hospital app into the shared package.
+   */
+  private static async generateNextEmployeeId(
+    db: Pick<HospitalStaffDb, "staffMember">,
+    tenantId: string,
+  ): Promise<string> {
+    const year = new Date().getFullYear();
+    const prefix = `${EMPLOYEE_ID_PREFIX}-${year}-`;
+
+    const lastEmployee = await db.staffMember.findFirst({
+      where: { tenantId, employeeId: { startsWith: prefix } },
+      orderBy: { employeeId: "desc" },
+      select: { employeeId: true },
+    });
+
+    let nextNumber = 1;
+    if (lastEmployee?.employeeId) {
+      const parts = lastEmployee.employeeId.split("-");
+      const lastNumber = parseInt(parts[parts.length - 1], 10);
+      if (!isNaN(lastNumber)) {
+        nextNumber = lastNumber + 1;
+      }
+    }
+
+    return `${prefix}${String(nextNumber).padStart(EMPLOYEE_ID_PAD_LENGTH, "0")}`;
+  }
+
+  /**
+   * Create StaffMember + admin UserRole for a newly created hospital User.
+   * Called during super-admin tenant provisioning to ensure the admin
+   * is fully provisioned from day one (Requirement 2.1, 2.2).
+   */
+  private static async provisionHospitalStaff(
+    db: HospitalStaffDb,
+    input: CreateUserInput,
+    userId: string,
+  ): Promise<void> {
+    const tenantId = input.tenantId!;
+
+    const employeeId = await this.generateNextEmployeeId(db, tenantId);
+
+    await db.staffMember.create({
+      data: {
+        tenantId,
+        userId,
+        employeeId,
+        firstName: input.firstName,
+        lastName: input.lastName,
+        phone: input.phone || "",
+        category: HOSPITAL_STAFF_DEFAULTS.category,
+        employmentType: HOSPITAL_STAFF_DEFAULTS.employmentType,
+        designation: HOSPITAL_STAFF_DEFAULTS.designation,
+        joiningDate: new Date(),
+        status: HOSPITAL_STAFF_DEFAULTS.status,
+      },
+    });
+
+    const adminRole = await db.role.findUnique({
+      where: { tenantId_name: { tenantId, name: HOSPITAL_ADMIN_ROLE_NAME } },
+    });
+
+    if (adminRole) {
+      await db.userRole.create({
+        data: {
+          tenantId,
+          userId,
+          roleId: adminRole.id,
+          assignedBy: userId,
+          assignedAt: new Date(),
+          isActive: true,
+        },
+      });
+    }
   }
 
   private static async reactivateProfile(

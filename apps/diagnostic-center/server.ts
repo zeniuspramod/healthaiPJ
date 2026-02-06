@@ -12,7 +12,13 @@ import {
   IntegrationConfigurationService,
   decryptConfig,
 } from "@healthai/services";
-import { getDiagnosticTenantContext } from "@healthai/database";
+import {
+  getDiagnosticTenantContext,
+  registerDisconnectHandlers,
+} from "@healthai/database";
+
+// Register database disconnect handlers for graceful shutdown
+registerDisconnectHandlers();
 
 const dev = process.env.NODE_ENV !== "production";
 const hostname = "localhost";

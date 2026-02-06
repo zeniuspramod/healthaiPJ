@@ -52,148 +52,148 @@ interface PermissionDefinition {
 }
 
 const CLINICAL_PERMISSIONS: PermissionDefinition[] = [
-  // Patients
+  // Patient
   {
-    resource: "patients",
+    resource: "patient",
     action: ACTIONS.CREATE,
     displayName: "Create Patients",
     description: "Register new patients",
     category: PERMISSION_CATEGORIES.CLINICAL,
   },
   {
-    resource: "patients",
+    resource: "patient",
     action: ACTIONS.READ,
     displayName: "View Patients",
     description: "View patient information",
     category: PERMISSION_CATEGORIES.CLINICAL,
   },
   {
-    resource: "patients",
+    resource: "patient",
     action: ACTIONS.UPDATE,
     displayName: "Update Patients",
     description: "Modify patient information",
     category: PERMISSION_CATEGORIES.CLINICAL,
   },
   {
-    resource: "patients",
+    resource: "patient",
     action: ACTIONS.DELETE,
     displayName: "Delete Patients",
     description: "Remove patient records",
     category: PERMISSION_CATEGORIES.CLINICAL,
   },
   {
-    resource: "patients",
+    resource: "patient",
     action: ACTIONS.LIST,
     displayName: "List Patients",
     description: "View patient list",
     category: PERMISSION_CATEGORIES.CLINICAL,
   },
   {
-    resource: "patients",
+    resource: "patient",
     action: ACTIONS.EXPORT,
     displayName: "Export Patients",
     description: "Export patient data",
     category: PERMISSION_CATEGORIES.CLINICAL,
   },
 
-  // Appointments
+  // Appointment
   {
-    resource: "appointments",
+    resource: "appointment",
     action: ACTIONS.CREATE,
     displayName: "Create Appointments",
     description: "Schedule new appointments",
     category: PERMISSION_CATEGORIES.CLINICAL,
   },
   {
-    resource: "appointments",
+    resource: "appointment",
     action: ACTIONS.READ,
     displayName: "View Appointments",
     description: "View appointment schedules",
     category: PERMISSION_CATEGORIES.CLINICAL,
   },
   {
-    resource: "appointments",
+    resource: "appointment",
     action: ACTIONS.UPDATE,
     displayName: "Update Appointments",
     description: "Modify appointment details",
     category: PERMISSION_CATEGORIES.CLINICAL,
   },
   {
-    resource: "appointments",
+    resource: "appointment",
     action: ACTIONS.LIST,
     displayName: "List Appointments",
     description: "View appointment list",
     category: PERMISSION_CATEGORIES.CLINICAL,
   },
   {
-    resource: "appointments",
+    resource: "appointment",
     action: ACTIONS.CANCEL,
     displayName: "Cancel Appointments",
     description: "Cancel scheduled appointments",
     category: PERMISSION_CATEGORIES.CLINICAL,
   },
 
-  // Prescriptions
+  // Prescription
   {
-    resource: "prescriptions",
+    resource: "prescription",
     action: ACTIONS.CREATE,
     displayName: "Create Prescriptions",
     description: "Write prescriptions",
     category: PERMISSION_CATEGORIES.CLINICAL,
   },
   {
-    resource: "prescriptions",
+    resource: "prescription",
     action: ACTIONS.READ,
     displayName: "View Prescriptions",
     description: "View prescription history",
     category: PERMISSION_CATEGORIES.CLINICAL,
   },
   {
-    resource: "prescriptions",
+    resource: "prescription",
     action: ACTIONS.UPDATE,
     displayName: "Update Prescriptions",
     description: "Modify prescriptions",
     category: PERMISSION_CATEGORIES.CLINICAL,
   },
   {
-    resource: "prescriptions",
+    resource: "prescription",
     action: ACTIONS.LIST,
     displayName: "List Prescriptions",
     description: "View prescription list",
     category: PERMISSION_CATEGORIES.CLINICAL,
   },
 
-  // Lab Orders
+  // Lab Order
   {
-    resource: "lab_orders",
+    resource: "lab_order",
     action: ACTIONS.CREATE,
     displayName: "Create Lab Orders",
     description: "Order laboratory tests",
     category: PERMISSION_CATEGORIES.CLINICAL,
   },
   {
-    resource: "lab_orders",
+    resource: "lab_order",
     action: ACTIONS.READ,
     displayName: "View Lab Orders",
     description: "View lab order details",
     category: PERMISSION_CATEGORIES.CLINICAL,
   },
   {
-    resource: "lab_orders",
+    resource: "lab_order",
     action: ACTIONS.UPDATE,
     displayName: "Update Lab Orders",
     description: "Modify lab orders",
     category: PERMISSION_CATEGORIES.CLINICAL,
   },
   {
-    resource: "lab_orders",
+    resource: "lab_order",
     action: ACTIONS.LIST,
     displayName: "List Lab Orders",
     description: "View lab order list",
     category: PERMISSION_CATEGORIES.CLINICAL,
   },
   {
-    resource: "lab_orders",
+    resource: "lab_order",
     action: ACTIONS.CANCEL,
     displayName: "Cancel Lab Orders",
     description: "Cancel lab orders",
@@ -269,28 +269,28 @@ const CLINICAL_PERMISSIONS: PermissionDefinition[] = [
 
   // Medical Records
   {
-    resource: "medical_records",
+    resource: "medical_record",
     action: ACTIONS.CREATE,
     displayName: "Create Medical Records",
     description: "Add medical records",
     category: PERMISSION_CATEGORIES.CLINICAL,
   },
   {
-    resource: "medical_records",
+    resource: "medical_record",
     action: ACTIONS.READ,
     displayName: "View Medical Records",
     description: "View medical history",
     category: PERMISSION_CATEGORIES.CLINICAL,
   },
   {
-    resource: "medical_records",
+    resource: "medical_record",
     action: ACTIONS.UPDATE,
     displayName: "Update Medical Records",
     description: "Modify medical records",
     category: PERMISSION_CATEGORIES.CLINICAL,
   },
   {
-    resource: "medical_records",
+    resource: "medical_record",
     action: ACTIONS.LIST,
     displayName: "List Medical Records",
     description: "View medical records list",
@@ -320,23 +320,23 @@ const CLINICAL_PERMISSIONS: PermissionDefinition[] = [
     category: PERMISSION_CATEGORIES.CLINICAL,
   },
 
-  // Pharmacy
+  // Inventory (Pharmacy)
   {
-    resource: "pharmacy",
+    resource: "inventory",
     action: ACTIONS.READ,
     displayName: "View Pharmacy",
     description: "View pharmacy inventory",
     category: PERMISSION_CATEGORIES.CLINICAL,
   },
   {
-    resource: "pharmacy",
+    resource: "inventory",
     action: ACTIONS.UPDATE,
     displayName: "Manage Pharmacy",
     description: "Manage pharmacy stock",
     category: PERMISSION_CATEGORIES.CLINICAL,
   },
   {
-    resource: "pharmacy",
+    resource: "inventory",
     action: ACTIONS.LIST,
     displayName: "List Pharmacy",
     description: "View pharmacy inventory list",
@@ -345,37 +345,37 @@ const CLINICAL_PERMISSIONS: PermissionDefinition[] = [
 ];
 
 const ADMINISTRATIVE_PERMISSIONS: PermissionDefinition[] = [
-  // Departments
+  // Department
   {
-    resource: "departments",
+    resource: "department",
     action: ACTIONS.CREATE,
     displayName: "Create Departments",
     description: "Add new departments",
     category: PERMISSION_CATEGORIES.ADMINISTRATIVE,
   },
   {
-    resource: "departments",
+    resource: "department",
     action: ACTIONS.READ,
     displayName: "View Departments",
     description: "View department list",
     category: PERMISSION_CATEGORIES.ADMINISTRATIVE,
   },
   {
-    resource: "departments",
+    resource: "department",
     action: ACTIONS.UPDATE,
     displayName: "Update Departments",
     description: "Modify department details",
     category: PERMISSION_CATEGORIES.ADMINISTRATIVE,
   },
   {
-    resource: "departments",
+    resource: "department",
     action: ACTIONS.DELETE,
     displayName: "Delete Departments",
     description: "Remove departments",
     category: PERMISSION_CATEGORIES.ADMINISTRATIVE,
   },
   {
-    resource: "departments",
+    resource: "department",
     action: ACTIONS.LIST,
     displayName: "List Departments",
     description: "View departments list",
@@ -551,44 +551,44 @@ const ADMINISTRATIVE_PERMISSIONS: PermissionDefinition[] = [
     category: PERMISSION_CATEGORIES.ADMINISTRATIVE,
   },
 
-  // Roles
+  // Role
   {
-    resource: "roles",
+    resource: "role",
     action: ACTIONS.CREATE,
     displayName: "Create Roles",
     description: "Create new roles",
     category: PERMISSION_CATEGORIES.ADMINISTRATIVE,
   },
   {
-    resource: "roles",
+    resource: "role",
     action: ACTIONS.READ,
     displayName: "View Roles",
     description: "View role definitions",
     category: PERMISSION_CATEGORIES.ADMINISTRATIVE,
   },
   {
-    resource: "roles",
+    resource: "role",
     action: ACTIONS.UPDATE,
     displayName: "Update Roles",
     description: "Modify role permissions",
     category: PERMISSION_CATEGORIES.ADMINISTRATIVE,
   },
   {
-    resource: "roles",
+    resource: "role",
     action: ACTIONS.DELETE,
     displayName: "Delete Roles",
     description: "Remove custom roles",
     category: PERMISSION_CATEGORIES.ADMINISTRATIVE,
   },
   {
-    resource: "roles",
+    resource: "role",
     action: ACTIONS.LIST,
     displayName: "List Roles",
     description: "View roles list",
     category: PERMISSION_CATEGORIES.ADMINISTRATIVE,
   },
   {
-    resource: "roles",
+    resource: "role",
     action: ACTIONS.ASSIGN,
     displayName: "Assign Roles",
     description: "Assign roles to users",
@@ -664,23 +664,23 @@ const ADMINISTRATIVE_PERMISSIONS: PermissionDefinition[] = [
     category: PERMISSION_CATEGORIES.ADMINISTRATIVE,
   },
 
-  // Audit Logs
+  // Audit Log
   {
-    resource: "audit_logs",
+    resource: "audit_log",
     action: ACTIONS.READ,
     displayName: "View Audit Logs",
     description: "View system audit logs",
     category: PERMISSION_CATEGORIES.ADMINISTRATIVE,
   },
   {
-    resource: "audit_logs",
+    resource: "audit_log",
     action: ACTIONS.LIST,
     displayName: "List Audit Logs",
     description: "View audit logs list",
     category: PERMISSION_CATEGORIES.ADMINISTRATIVE,
   },
   {
-    resource: "audit_logs",
+    resource: "audit_log",
     action: ACTIONS.EXPORT,
     displayName: "Export Audit Logs",
     description: "Export audit log data",

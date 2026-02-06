@@ -63,7 +63,7 @@ export function RateListForm({ rateList, onClose }: RateListFormProps) {
     rateList?.applicableFor || ["general"],
   );
 
-  const form = useForm<CreateRateListRequest>({
+  const form = useForm({
     resolver: zodResolver(createRateListRequestSchema),
     defaultValues: rateList
       ? {
@@ -85,7 +85,7 @@ export function RateListForm({ rateList, onClose }: RateListFormProps) {
           name: "",
           code: "",
           description: "",
-          applicableFor: ["general"],
+          applicableFor: ["general"] as CreateRateListRequest["applicableFor"],
           roomCategory: null,
           priority: 1,
           effectiveFrom: new Date(),

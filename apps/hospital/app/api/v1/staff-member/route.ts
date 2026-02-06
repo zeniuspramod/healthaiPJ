@@ -99,7 +99,11 @@ async function handleGet(req: Request) {
       page: searchParams.get("page") || undefined,
       pageSize: searchParams.get("pageSize") || undefined,
       search: searchParams.get("search") || undefined,
-      isActive: searchParams.get("isActive") || undefined,
+      status: searchParams.get("status") || undefined,
+      category: searchParams.get("category") || undefined,
+      employmentType: searchParams.get("employmentType") || undefined,
+      departmentId: searchParams.get("departmentId") || undefined,
+      accessStatus: searchParams.get("accessStatus") || undefined,
       sortBy: searchParams.get("sortBy") || undefined,
       sortOrder: searchParams.get("sortOrder") || undefined,
     };

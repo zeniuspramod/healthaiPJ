@@ -47,7 +47,6 @@ import {
   PieChart,
   FileSpreadsheet,
   Building,
-  UsersRound,
   Layers,
   FolderTree,
   Link2,
@@ -358,12 +357,6 @@ export const MODULE_CONTEXTS: ModuleContext[] = [
         href: "/dashboard/settings/hospital",
       },
       {
-        id: "users",
-        label: "Users",
-        icon: UsersRound,
-        href: "/dashboard/settings/users",
-      },
-      {
         id: "roles",
         label: "Roles & Permissions",
         icon: Shield,
@@ -410,6 +403,12 @@ export const MODULE_CONTEXTS: ModuleContext[] = [
         label: "Consent Templates",
         icon: FileText,
         href: "/dashboard/settings/consent-templates",
+      },
+      {
+        id: "survey-templates",
+        label: "Survey Templates",
+        icon: ClipboardList,
+        href: "/dashboard/settings/survey-templates",
       },
       {
         id: "integrations",
